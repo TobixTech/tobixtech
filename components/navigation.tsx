@@ -18,8 +18,10 @@ const navItems = [
     label: "Projects",
     icon: Code,
     dropdown: [
+      { href: "/projects", label: "All Projects" },
       { href: "/projects?category=web", label: "Web Development" },
       { href: "/projects?category=mobile", label: "Mobile Apps" },
+      { href: "/projects?category=design", label: "UI/UX Design" },
     ],
   },
   {
@@ -27,6 +29,7 @@ const navItems = [
     label: "Skills",
     icon: Zap,
     dropdown: [
+      { href: "/skills", label: "All Skills" },
       { href: "/skills#frontend", label: "Frontend" },
       { href: "/skills#backend", label: "Backend" },
       { href: "/skills#tools", label: "Tools & Technologies" },
@@ -37,6 +40,7 @@ const navItems = [
     label: "Courses",
     icon: BookOpen,
     dropdown: [
+      { href: "/courses", label: "All Courses" },
       { href: "/courses/meta-facebook-ads", label: "Facebook Ads Mastery" },
       { href: "/courses/web-development-fundamentals", label: "Web Development" },
       { href: "/courses/react-nextjs-bootcamp", label: "React & Next.js" },
@@ -91,39 +95,52 @@ export function Navigation() {
                     <div className="relative">
                       <button
                         onClick={() => handleDropdownToggle(item.label)}
-                        className={`nav-link flex items-center space-x-1 py-2 transition-colors duration-300 ${
-                          pathname === item.href ? "text-blue-500" : "hover:text-blue-500"
+                        className={`nav-link flex items-center space-x-1 py-2 transition-all duration-300 hover:text-blue-500 ${
+                          pathname === item.href ? "text-blue-500" : ""
                         }`}
                       >
                         {item.icon && <item.icon className="h-4 w-4" />}
                         <span>{item.label}</span>
                         <ChevronDown
-                          className={`h-3 w-3 transition-transform duration-300 ${
-                            activeDropdown === item.label ? "rotate-180" : ""
+                          className={`h-3 w-3 transition-all duration-300 ${
+                            activeDropdown === item.label ? "rotate-180 text-blue-500" : ""
                           }`}
                         />
                       </button>
 
-                      {activeDropdown === item.label && (
-                        <div className="absolute top-full left-0 mt-2 w-48 bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-2 dropdown-enter-active">
-                          {item.dropdown.map((dropdownItem) => (
-                            <Link
-                              key={dropdownItem.href}
-                              href={dropdownItem.href}
-                              className="block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors duration-200"
-                              onClick={() => setActiveDropdown(null)}
-                            >
-                              {dropdownItem.label}
-                            </Link>
-                          ))}
-                        </div>
-                      )}
+                      {/* Dropdown Menu with Animation */}
+                      <div
+                        className={`absolute top-full left-0 mt-2 w-48 bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 py-2 transition-all duration-300 transform ${
+                          activeDropdown === item.label
+                            ? "opacity-100 translate-y-0 scale-100 visible"
+                            : "opacity-0 -translate-y-2 scale-95 invisible"
+                        }`}
+                        style={{
+                          transformOrigin: "top center",
+                        }}
+                      >
+                        {item.dropdown.map((dropdownItem, index) => (
+                          <Link
+                            key={dropdownItem.href}
+                            href={dropdownItem.href}
+                            className={`block px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-slate-700 transition-all duration-200 hover:text-blue-500 transform hover:translate-x-1 ${
+                              activeDropdown === item.label ? "animate-slideIn" : ""
+                            }`}
+                            style={{
+                              animationDelay: `${index * 50}ms`,
+                            }}
+                            onClick={() => setActiveDropdown(null)}
+                          >
+                            {dropdownItem.label}
+                          </Link>
+                        ))}
+                      </div>
                     </div>
                   ) : (
                     <Link
                       href={item.href}
-                      className={`nav-link flex items-center space-x-1 py-2 transition-colors duration-300 ${
-                        pathname === item.href ? "text-blue-500" : "hover:text-blue-500"
+                      className={`nav-link flex items-center space-x-1 py-2 transition-all duration-300 hover:text-blue-500 ${
+                        pathname === item.href ? "text-blue-500" : ""
                       }`}
                     >
                       {item.icon && <item.icon className="h-4 w-4" />}
@@ -153,15 +170,27 @@ export function Navigation() {
           </div>
         </div>
 
-        {/* Mobile Menu */}
-        {isOpen && (
-          <div className="md:hidden py-4 space-y-4 border-t border-gray-200 dark:border-gray-700 dropdown-enter-active">
-            {navItems.map((item) => (
-              <div key={item.href}>
+        {/* Mobile Menu with Animation */}
+        <div
+          className={`md:hidden border-t border-gray-200 dark:border-gray-700 transition-all duration-300 overflow-hidden ${
+            isOpen ? "max-h-96 opacity-100 py-4" : "max-h-0 opacity-0 py-0"
+          }`}
+        >
+          <div className="space-y-4">
+            {navItems.map((item, index) => (
+              <div
+                key={item.href}
+                className={`transform transition-all duration-300 ${
+                  isOpen ? "translate-x-0 opacity-100" : "-translate-x-4 opacity-0"
+                }`}
+                style={{
+                  transitionDelay: isOpen ? `${index * 100}ms` : "0ms",
+                }}
+              >
                 <Link
                   href={item.href}
-                  className={`flex items-center space-x-2 py-2 transition-colors duration-300 ${
-                    pathname === item.href ? "text-blue-500" : "hover:text-blue-500"
+                  className={`flex items-center space-x-2 py-2 transition-colors duration-300 hover:text-blue-500 ${
+                    pathname === item.href ? "text-blue-500" : ""
                   }`}
                   onClick={() => setIsOpen(false)}
                 >
@@ -170,11 +199,16 @@ export function Navigation() {
                 </Link>
                 {item.dropdown && (
                   <div className="ml-6 mt-2 space-y-2">
-                    {item.dropdown.map((dropdownItem) => (
+                    {item.dropdown.map((dropdownItem, dropdownIndex) => (
                       <Link
                         key={dropdownItem.href}
                         href={dropdownItem.href}
-                        className="block text-sm text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors duration-200"
+                        className={`block text-sm text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-all duration-200 transform ${
+                          isOpen ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"
+                        }`}
+                        style={{
+                          transitionDelay: isOpen ? `${(index + dropdownIndex + 1) * 100}ms` : "0ms",
+                        }}
                         onClick={() => setIsOpen(false)}
                       >
                         {dropdownItem.label}
@@ -185,7 +219,7 @@ export function Navigation() {
               </div>
             ))}
           </div>
-        )}
+        </div>
       </div>
     </nav>
   )

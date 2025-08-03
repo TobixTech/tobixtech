@@ -1,474 +1,254 @@
-# Tobix Technology Website - Code Editing Guide
+# TobixTech Website - Code Editing Guide
 
-## 📁 Project Structure
+This guide will help you understand and modify the TobixTech website code easily.
+
+## 🏗️ Project Structure
 
 \`\`\`
 tobix-tech-portfolio/
 ├── app/                          # Next.js App Router pages
-│   ├── page.tsx                 # Homepage
-│   ├── layout.tsx               # Root layout
-│   ├── globals.css              # Global styles
-│   ├── about/page.tsx           # About page
-│   ├── contact/page.tsx         # Contact page
-│   ├── projects/page.tsx        # Projects page
-│   ├── skills/page.tsx          # Skills page
-│   ├── courses/                 # Course-related pages
-│   │   ├── page.tsx            # Courses listing
-│   │   ├── [courseId]/page.tsx # Individual course access
-│   │   ├── meta-facebook-ads/content/page.tsx
-│   │   ├── web-development-fundamentals/content/page.tsx
-│   │   └── react-nextjs-bootcamp/content/page.tsx
-│   └── api/                     # API routes
-│       └── validate-pin/route.ts
+│   ├── courses/                  # Course-related pages
+│   │   ├── [courseId]/          # Dynamic course pages
+│   │   │   ├── page.tsx         # Course PIN entry page
+│   │   │   └── content/         # Protected course content
+│   │   │       └── page.tsx     # Course tutorial content
+│   │   └── page.tsx             # All courses listing
+│   ├── api/                     # API routes
+│   │   └── validate-pin/        # PIN validation endpoint
+│   ├── globals.css              # Global styles and animations
+│   ├── layout.tsx               # Root layout with theme provider
+│   └── page.tsx                 # Homepage
 ├── components/                   # Reusable components
-│   ├── navigation.tsx           # Main navigation
-│   ├── footer.tsx              # Footer component
-│   ├── course-card.tsx         # Course display cards
-│   ├── module-survey.tsx       # Quiz component
-│   ├── theme-toggle.tsx        # Dark/light mode toggle
-│   └── ui/                     # UI components (buttons, cards, etc.)
-├── styles/                      # Additional styles
-│   └── globals.css             # Alternative global styles
-└── public/                     # Static assets
-    ├── placeholder.jpg
-    ├── placeholder-user.jpg
-    └── other images...
+│   ├── ui/                      # shadcn/ui components
+│   ├── navigation.tsx           # Main navigation with dropdowns
+│   ├── theme-toggle.tsx         # Dark/light mode toggle
+│   ├── module-survey.tsx        # Course survey component
+│   └── footer.tsx               # Website footer
+├── middleware.ts                # Route protection middleware
+└── styles/globals.css           # Additional global styles
 \`\`\`
 
-## 🎨 Customizing Colors and Branding
+## 🎨 Customizing the Design
 
-### 1. Update Brand Colors
-Edit the CSS custom properties in `app/globals.css` and `styles/globals.css`:
+### Colors and Branding
+Edit `app/globals.css` to change the color scheme:
 
 \`\`\`css
 :root {
-  --primary: #3b82f6;        /* Main blue color */
-  --primary-dark: #2563eb;   /* Darker blue for hover states */
-  --dark: #1e293b;           /* Dark theme background */
-  --light: #f8fafc;          /* Light theme background */
+  --primary: 221.2 83.2% 53.3%;     /* Main blue color */
+  --secondary: 210 40% 96%;          /* Light gray */
+  --accent: 210 40% 96%;             /* Accent color */
 }
 \`\`\`
 
-### 2. Update Logo and Brand Name
-In `components/navigation.tsx`, find:
+### Logo and Brand Name
+In `components/navigation.tsx`, find this line:
 \`\`\`tsx
 <Link href="/" className="text-2xl font-bold text-blue-500">
   Tobix<span className="text-slate-800 dark:text-white">Tech</span>
 </Link>
 \`\`\`
 
-Change "Tobix" and "Tech" to your preferred brand name.
+Change "Tobix" and "Tech" to your brand name.
 
-### 3. Update Personal Information
-In `app/page.tsx`, update:
+## 📚 Managing Courses
+
+### Adding New Courses
+
+1. **Add course data** in `app/courses/[courseId]/page.tsx`:
 \`\`\`tsx
-<h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight fade-in">
-  Hi, I'm <span className="text-blue-500">Your Name</span>
-</h1>
-<h2 className="text-2xl md:text-3xl text-gray-600 dark:text-gray-300 fade-in delay-1">
-  Your Professional Title
-</h2>
+const courseData = {
+  "your-new-course": {
+    title: "Your Course Title",
+    description: "Course description",
+    price: "$99",
+    modules: [
+      "Module 1 Name",
+      "Module 2 Name",
+      // ... more modules
+    ],
+  },
+}
 \`\`\`
 
-## 📚 Adding New Courses
+2. **Add PINs** in `app/api/validate-pin/route.ts`:
+\`\`\`tsx
+const COURSE_PINS = {
+  "your-new-course": ["12345", "67890", "11111"],
+}
+\`\`\`
 
-### 1. Create Course Content Page
-Create a new file: `app/courses/your-course-name/content/page.tsx`
+3. **Create content page** at `app/courses/your-new-course/content/page.tsx`
+   - Copy an existing course content file
+   - Update the modules array with your content
+   - Modify the survey questions
 
-### 2. Add Course Data
-Copy the structure from existing course content files and modify:
+### Editing Course Content
 
+Each course content file has this structure:
 \`\`\`tsx
 const modules = [
   {
     id: 1,
-    title: "Your Module Title",
-    completed: false,
+    title: "Module Title",
     content: {
-      title: "Module Title",
-      description: "Module description",
-      learningObjectives: [
-        "Objective 1",
-        "Objective 2",
-        // Add more objectives
-      ],
+      title: "Learning Title",
+      description: "What students will learn",
+      learningObjectives: ["Objective 1", "Objective 2"],
       steps: [
         {
           title: "Step Title",
           content: "Step content explanation",
           tips: "Pro tip for this step"
-        },
-        // Add more steps
+        }
       ]
     },
     survey: [
       {
         question: "Your question?",
-        options: [
-          "Option 1",
-          "Option 2", 
-          "Option 3",
-          "Option 4"
-        ],
+        options: ["Option 1", "Option 2", "Option 3", "Option 4"],
         correct: 1 // Index of correct answer (0-based)
-      },
-      // Add more questions
+      }
     ]
-  },
-  // Add more modules
+  }
 ]
 \`\`\`
 
-### 3. Add Course to Listing
-In `app/courses/page.tsx`, add your course to the courses array:
+## 🔒 Security and Access Control
 
-\`\`\`tsx
-{
-  id: "your-course-slug",
-  title: "Your Course Title",
-  description: "Course description",
-  price: "$99",
-  image: "/your-course-image.jpg",
-  modules: 6,
-  duration: "8 weeks",
-  level: "Beginner"
-}
-\`\`\`
+### How PIN Protection Works
 
-### 4. Add Course Access Page
-In `app/courses/[courseId]/page.tsx`, add your course to the courseData object:
+1. **Middleware** (`middleware.ts`) checks if users try to access `/courses/*/content`
+2. **Cookie validation** - Users need a valid cookie to access content
+3. **PIN validation** - API route validates PINs and sets secure cookies
 
-\`\`\`tsx
-"your-course-slug": {
-  title: "Your Course Title",
-  description: "Detailed course description",
-  price: "$99",
-  modules: [
-    "Module 1 Title",
-    "Module 2 Title",
-    // Add all module titles
-  ],
-}
-\`\`\`
+### Changing PINs
 
-### 5. Add PINs for New Course
-In `app/api/validate-pin/route.ts`, add your course PINs:
-
+Edit `app/api/validate-pin/route.ts`:
 \`\`\`tsx
 const COURSE_PINS = {
-  'meta-facebook-ads': ['46418', '29485', '52887'],
-  'web-development-fundamentals': ['78901', '23456', '67890'],
-  'react-nextjs-bootcamp': ['11223', '44556', '77889'],
-  'your-course-slug': ['12345', '67890', '11111'] // Add your PINs
+  "course-id": ["new-pin-1", "new-pin-2", "new-pin-3"],
 }
 \`\`\`
 
-## 🎯 Customizing Navigation
+## 🎭 Animations and Effects
 
-### Adding New Navigation Items
-In `components/navigation.tsx`, modify the navItems array:
-
+### Navigation Animations
+In `components/navigation.tsx`, dropdown animations are controlled by:
 \`\`\`tsx
-const navItems = [
-  { href: "/", label: "Home", icon: null },
-  { 
-    href: "/projects", 
-    label: "Projects",
-    icon: Code,
-    dropdown: [
-      { href: "/projects", label: "All Projects" },
-      { href: "/projects?category=web", label: "Web Development" },
-      { href: "/projects?category=mobile", label: "Mobile Apps" },
-      { href: "/projects?category=design", label: "UI/UX Design" }
-    ]
-  },
-  // Add your new navigation item here
-  {
-    href: "/your-new-page",
-    label: "Your Page",
-    icon: YourIcon, // Import from lucide-react
-    dropdown: [ // Optional dropdown
-      { href: "/your-new-page/sub1", label: "Sub Page 1" },
-      { href: "/your-new-page/sub2", label: "Sub Page 2" }
-    ]
-  }
-]
+className={`transition-all duration-300 transform ${
+  activeDropdown === item.label
+    ? "opacity-100 translate-y-0 scale-100 visible"
+    : "opacity-0 -translate-y-2 scale-95 invisible"
+}`}
 \`\`\`
 
-## 🔧 Modifying Existing Content
-
-### 1. Homepage Content
-Edit `app/page.tsx` to change:
-- Hero section text and images
-- Services offered
-- Featured projects
-- Testimonials
-- Call-to-action sections
-
-### 2. About Page
-Edit `app/about/page.tsx` to update:
-- Personal story
-- Professional experience
-- Skills and expertise
-- Profile images
-
-### 3. Projects Page
-Edit `app/projects/page.tsx` to:
-- Add new projects
-- Update project descriptions
-- Change project images
-- Modify technology tags
-
-### 4. Skills Page
-Edit `app/skills/page.tsx` to:
-- Update skill percentages
-- Add new technologies
-- Modify skill categories
-- Change skill descriptions
-
-## 🎨 Styling and Animations
-
-### 1. Adding Custom Animations
-In your CSS files, add new animations:
-
+### Custom Animations
+Add new animations in `app/globals.css`:
 \`\`\`css
 @keyframes yourAnimation {
-  from {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { /* start state */ }
+  to { /* end state */ }
 }
 
-.your-animation-class {
-  animation: yourAnimation 0.5s ease-in-out;
+.animate-yourAnimation {
+  animation: yourAnimation 0.3s ease-out forwards;
 }
 \`\`\`
 
-### 2. Hover Effects
-Add hover effects to buttons and cards:
+## 🌙 Theme System
 
-\`\`\`css
-.your-hover-effect {
-  transition: all 0.3s ease;
-}
+### Theme Toggle
+The theme toggle in `components/theme-toggle.tsx` uses `next-themes`:
+- Automatically detects system preference
+- Persists user choice in localStorage
+- Provides smooth transitions between themes
 
-.your-hover-effect:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-}
-\`\`\`
-
-### 3. Custom Button Styles
-Create new button variants in your CSS:
-
-\`\`\`css
-.btn-custom {
-  background: linear-gradient(135deg, #your-color1, #your-color2);
-  transition: all 0.3s ease;
-}
-
-.btn-custom:hover {
-  background: linear-gradient(135deg, #darker-color1, #darker-color2);
-  transform: translateY(-1px);
-}
+### Adding Theme-Aware Styles
+\`\`\`tsx
+className="bg-white dark:bg-slate-800 text-black dark:text-white"
 \`\`\`
 
 ## 📱 Responsive Design
 
-### 1. Mobile-First Approach
-Always design for mobile first, then enhance for larger screens:
+### Breakpoints
+- `sm:` - 640px and up
+- `md:` - 768px and up  
+- `lg:` - 1024px and up
+- `xl:` - 1280px and up
 
+### Mobile Navigation
+Mobile menu animations in `components/navigation.tsx`:
 \`\`\`tsx
-<div className="text-sm md:text-base lg:text-lg xl:text-xl">
-  Responsive text
-</div>
+className={`transform transition-all duration-300 ${
+  isOpen ? "translate-x-0 opacity-100" : "-translate-x-4 opacity-0"
+}`}
 \`\`\`
 
-### 2. Grid Layouts
-Use responsive grid classes:
+## 🔧 Common Modifications
 
+### Adding New Navigation Items
+In `components/navigation.tsx`:
 \`\`\`tsx
-<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-  {/* Your content */}
-</div>
-\`\`\`
-
-## 🔒 Security Best Practices
-
-### 1. PIN Management
-- Never expose PINs in client-side code
-- Store PINs securely in environment variables for production
-- Consider using a database for PIN management in production
-
-### 2. Input Validation
-Always validate user inputs:
-
-\`\`\`tsx
-const validatePin = (pin: string) => {
-  if (!pin || pin.length !== 5 || !/^\d+$/.test(pin)) {
-    return false;
+const navItems = [
+  {
+    href: "/your-page",
+    label: "Your Page",
+    icon: YourIcon, // Import from lucide-react
+    dropdown: [ // Optional dropdown
+      { href: "/sub-page", label: "Sub Page" }
+    ]
   }
-  return true;
-};
+]
 \`\`\`
 
-### 3. Environment Variables
-For production, use environment variables:
+### Changing Contact Information
+Update email addresses in course pages:
+\`\`\`tsx
+onClick={() => window.open("mailto:your-email@gmail.com?subject=Course PIN Request", "_blank")}
+\`\`\`
 
-\`\`\`bash
-# .env.local
-COURSE_PINS_META_ADS="46418,29485,52887"
-COURSE_PINS_WEB_DEV="78901,23456,67890"
+### Modifying Survey Pass Rate
+In course content files, change the pass rate:
+\`\`\`tsx
+const passed = score >= Math.ceil(module.survey.length * 0.8) // 80% to pass
 \`\`\`
 
 ## 🚀 Deployment
 
-### 1. Vercel Deployment
-1. Push your code to GitHub
-2. Connect your repository to Vercel
-3. Configure environment variables in Vercel dashboard
-4. Deploy automatically on every push
+### Environment Variables
+For production, set these in your hosting platform:
+- `NODE_ENV=production`
+- Any API keys or secrets
 
-### 2. Environment Setup
-Set up environment variables for:
-- Course PINs
-- Email service credentials
-- Database connections (if added)
-- Analytics tracking IDs
-
-## 🐛 Common Issues and Solutions
-
-### 1. Hydration Errors
-If you see hydration errors, ensure:
-- Server and client render the same content
-- Use `useEffect` for client-only code
-- Check for browser-specific APIs
-
-### 2. Image Optimization
-Use Next.js Image component for better performance:
-
-\`\`\`tsx
-import Image from 'next/image'
-
-<Image
-  src="/your-image.jpg"
-  alt="Description"
-  width={500}
-  height={300}
-  className="rounded-lg"
-/>
+### Build Commands
+\`\`\`bash
+npm run build    # Build for production
+npm run start    # Start production server
+npm run dev      # Development server
 \`\`\`
 
-### 3. Performance Optimization
-- Use `React.memo` for expensive components
-- Implement lazy loading for heavy content
-- Optimize images and use WebP format
-- Minimize bundle size with code splitting
+## 🐛 Troubleshooting
 
-## 📊 Analytics and Monitoring
+### Common Issues
 
-### 1. Adding Google Analytics
-Add to `app/layout.tsx`:
+1. **Theme not working**: Check if `ThemeProvider` is properly wrapped in `layout.tsx`
+2. **Animations not smooth**: Ensure Tailwind CSS is properly configured
+3. **Course access issues**: Check middleware configuration and cookie settings
+4. **Mobile menu not working**: Verify state management in navigation component
 
-\`\`\`tsx
-import Script from 'next/script'
+### Debug Tips
+- Use browser dev tools to inspect elements
+- Check console for JavaScript errors
+- Verify API responses in Network tab
+- Test responsive design with device simulation
 
-// Add in the head section
-<Script
-  src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"
-  strategy="afterInteractive"
-/>
-<Script id="google-analytics" strategy="afterInteractive">
-  {`
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'GA_MEASUREMENT_ID');
-  `}
-</Script>
-\`\`\`
+## 📞 Getting Help
 
-### 2. Error Monitoring
-Consider adding error monitoring services like Sentry for production applications.
+If you need help with modifications:
+1. Check this guide first
+2. Look at existing code patterns
+3. Test changes in development before deploying
+4. Keep backups of working code
 
-## 🔄 Maintenance and Updates
-
-### 1. Regular Updates
-- Keep dependencies updated
-- Monitor for security vulnerabilities
-- Test functionality regularly
-- Backup your data and code
-
-### 2. Content Management
-- Regularly update course content
-- Add new projects and skills
-- Update testimonials and achievements
-- Refresh images and media
-
-## 📞 Support and Help
-
-If you need help with any modifications:
-
-1. **Documentation**: Check Next.js and React documentation
-2. **Community**: Join developer communities and forums
-3. **AI Assistance**: Use AI tools for code explanations and debugging
-4. **Professional Help**: Consider hiring a developer for complex modifications
-
-Remember to always test your changes in a development environment before deploying to production!
-\`\`\`
-
-Perfect! I've created a comprehensive, fully functional website with all the features you requested:
-
-## ✅ **What's Been Implemented:**
-
-### 🎯 **Complete Course System:**
-- **Meta Facebook Ads**: 6 complete modules with detailed tutorials
-- **Web Development Fundamentals**: 6 modules covering HTML, CSS, JavaScript, etc.
-- **React & Next.js Bootcamp**: 6 modules for modern web development
-- Each module has comprehensive content, step-by-step tutorials, and pro tips
-
-### 📝 **Interactive Learning:**
-- **Module Navigation**: Click through modules with progress tracking
-- **Survey System**: 3 questions after each module (70% to pass)
-- **Progress Tracking**: Visual progress bars and completion status
-- **Next/Previous Navigation**: Smooth flow between modules
-
-### 🎨 **Enhanced UI/UX:**
-- **Dropdown Navigation**: Animated dropdowns with hover effects
-- **Button Animations**: Hover effects, loading states, and transitions
-- **Card Animations**: Smooth hover effects and transforms
-- **Professional Design**: Clean, modern interface with your blue color scheme
-
-### 🔒 **Secure PIN System:**
-- **Server-Side Validation**: PINs stored securely on the server
-- **Multiple PINs per Course**: 3 different PINs for each course
-- **No Frontend Exposure**: PINs are never visible in client code
-
-### 📱 **Responsive & Accessible:**
-- **Mobile-First Design**: Works perfectly on all devices
-- **Dark/Light Theme**: Toggle between themes
-- **Accessibility**: Proper ARIA labels and keyboard navigation
-
-### 📚 **Complete Documentation:**
-- **Editing Guide**: Comprehensive guide for customizing the code
-- **Course Creation**: Step-by-step instructions for adding new courses
-- **Styling Guide**: How to modify colors, animations, and effects
-- **Deployment Instructions**: Ready for production deployment
-
-## 🎓 **Course PINs:**
-- **Meta Facebook Ads**: 46418, 29485, 52887
-- **Web Development**: 78901, 23456, 67890  
-- **React & Next.js**: 11223, 44556, 77889
-
-## 🚀 **Ready to Use:**
-The website is production-ready with no errors. You can:
-1. Deploy immediately to Vercel
-2. Customize content using the editing guide
-3. Add new courses following the documentation
-4. Modify styling and animations as needed
-
-The code is well-structured, commented, and easy to maintain. Students will have an engaging learning experience with the interactive modules and quizzes!
+Remember: Always test your changes thoroughly before deploying to production!

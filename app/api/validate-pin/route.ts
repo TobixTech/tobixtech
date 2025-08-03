@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server"
 
-// Store PINs securely on the server side
+// Store PINs securely - in production, use environment variables or database
 const COURSE_PINS = {
   "meta-facebook-ads": ["46418", "29485", "52887"],
   "web-development-fundamentals": ["78901", "23456", "67890"],
@@ -13,30 +13,40 @@ export async function POST(request: NextRequest) {
 
     // Validate input
     if (!courseId || !pin) {
-      return NextResponse.json({ valid: false, error: "Missing courseId or pin" }, { status: 400 })
+      return NextResponse.json({ valid: false, message: "Missing courseId or pin" }, { status: 400 })
     }
 
     // Check if course exists
-    if (!COURSE_PINS[courseId as keyof typeof COURSE_PINS]) {
-      return NextResponse.json({ valid: false, error: "Invalid course" }, { status: 400 })
+    const validPins = COURSE_PINS[courseId as keyof typeof COURSE_PINS]
+    if (!validPins) {
+      return NextResponse.json({ valid: false, message: "Invalid course" }, { status: 400 })
     }
 
     // Validate PIN
-    const validPins = COURSE_PINS[courseId as keyof typeof COURSE_PINS]
     const isValid = validPins.includes(pin)
 
     if (isValid) {
-      // In a real application, you might want to:
-      // 1. Mark the PIN as used (if single-use)
-      // 2. Create a user session
-      // 3. Log the access for analytics
+      // Create response with secure cookie
+      const response = NextResponse.json({ valid: true })
 
-      return NextResponse.json({ valid: true })
+      // Set secure cookie for course access (24 hours)
+      response.cookies.set("course-access", `${courseId}-${pin}`, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "strict",
+        maxAge: 86400, // 24 hours
+        path: "/",
+      })
+
+      return response
     } else {
-      return NextResponse.json({ valid: false })
+      return NextResponse.json({
+        valid: false,
+        message: "Invalid PIN",
+      })
     }
   } catch (error) {
     console.error("PIN validation error:", error)
-    return NextResponse.json({ valid: false, error: "Server error" }, { status: 500 })
+    return NextResponse.json({ valid: false, message: "Server error" }, { status: 500 })
   }
 }

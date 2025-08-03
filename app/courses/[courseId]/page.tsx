@@ -99,17 +99,18 @@ export default function CoursePage() {
       const data = await response.json()
 
       if (data.valid) {
+        // Set a secure cookie for course access
+        document.cookie = `course-access=${courseId}-${pin}; path=/; max-age=86400; secure; samesite=strict`
+
         toast({
           title: "Access Granted!",
           description: "Redirecting to course content...",
         })
 
-        // Redirect to course content based on courseId
-        if (courseId === "meta-facebook-ads") {
-          router.push("/courses/meta-facebook-ads/content")
-        } else {
+        // Small delay for better UX
+        setTimeout(() => {
           router.push(`/courses/${courseId}/content`)
-        }
+        }, 1000)
       } else {
         toast({
           title: "Invalid PIN",
