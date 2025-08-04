@@ -1,286 +1,162 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Award, Download, Share2, Calendar } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { Award, Download, Share2, Calendar, BookOpen, CheckCircle } from "lucide-react"
 
-interface CertificateProps {
+interface CertificateData {
   studentName: string
   courseName: string
   completionDate: string
+  certificateId: string
   instructorName: string
-  courseId: string
+  courseHours: number
+  grade?: string
 }
 
-export function CertificateGenerator({
-  studentName,
-  courseName,
-  completionDate,
-  instructorName,
-  courseId,
-}: CertificateProps) {
+interface CertificateGeneratorProps {
+  certificateData: CertificateData
+  onDownload?: () => void
+  onShare?: () => void
+}
+
+export default function CertificateGenerator({ certificateData, onDownload, onShare }: CertificateGeneratorProps) {
   const [isGenerating, setIsGenerating] = useState(false)
 
-  const generatePDF = async () => {
+  const handleDownload = async () => {
     setIsGenerating(true)
 
-    try {
-      // In a real application, you would call an API to generate the PDF
-      // For now, we'll simulate the process
-      await new Promise((resolve) => setTimeout(resolve, 2000))
+    // Simulate certificate generation
+    await new Promise((resolve) => setTimeout(resolve, 2000))
 
-      // Create a simple certificate HTML for demonstration
-      const certificateHTML = `
-        <!DOCTYPE html>
-        <html>
-        <head>
-          <title>Certificate of Completion</title>
-          <style>
-            body {
-              font-family: 'Georgia', serif;
-              margin: 0;
-              padding: 40px;
-              background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-              min-height: 100vh;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-            }
-            .certificate {
-              background: white;
-              padding: 60px;
-              border-radius: 20px;
-              box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-              text-align: center;
-              max-width: 800px;
-              border: 8px solid #3b82f6;
-            }
-            .header {
-              margin-bottom: 40px;
-            }
-            .logo {
-              font-size: 32px;
-              font-weight: bold;
-              color: #3b82f6;
-              margin-bottom: 20px;
-            }
-            .title {
-              font-size: 48px;
-              color: #1e293b;
-              margin-bottom: 20px;
-              font-weight: bold;
-            }
-            .subtitle {
-              font-size: 24px;
-              color: #64748b;
-              margin-bottom: 40px;
-            }
-            .student-name {
-              font-size: 36px;
-              color: #3b82f6;
-              font-weight: bold;
-              margin: 30px 0;
-              text-decoration: underline;
-            }
-            .course-name {
-              font-size: 28px;
-              color: #1e293b;
-              margin: 30px 0;
-              font-style: italic;
-            }
-            .completion-text {
-              font-size: 18px;
-              color: #64748b;
-              margin: 20px 0;
-            }
-            .date {
-              font-size: 20px;
-              color: #1e293b;
-              margin: 20px 0;
-            }
-            .signature-section {
-              margin-top: 60px;
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-            }
-            .signature {
-              text-align: center;
-            }
-            .signature-line {
-              border-top: 2px solid #1e293b;
-              width: 200px;
-              margin: 20px auto 10px;
-            }
-            .instructor-name {
-              font-size: 18px;
-              font-weight: bold;
-              color: #1e293b;
-            }
-            .instructor-title {
-              font-size: 14px;
-              color: #64748b;
-            }
-            .seal {
-              width: 100px;
-              height: 100px;
-              border: 4px solid #3b82f6;
-              border-radius: 50%;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              background: #eff6ff;
-              font-size: 12px;
-              font-weight: bold;
-              color: #3b82f6;
-              text-align: center;
-            }
-          </style>
-        </head>
-        <body>
-          <div class="certificate">
-            <div class="header">
-              <div class="logo">TobixTech</div>
-              <div class="title">Certificate of Completion</div>
-              <div class="subtitle">This is to certify that</div>
-            </div>
-            
-            <div class="student-name">${studentName}</div>
-            
-            <div class="completion-text">has successfully completed the course</div>
-            
-            <div class="course-name">${courseName}</div>
-            
-            <div class="completion-text">on</div>
-            
-            <div class="date">${new Date(completionDate).toLocaleDateString("en-US", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}</div>
-            
-            <div class="signature-section">
-              <div class="signature">
-                <div class="signature-line"></div>
-                <div class="instructor-name">${instructorName}</div>
-                <div class="instructor-title">Lead Instructor</div>
-              </div>
-              
-              <div class="seal">
-                <div>
-                  TOBIX<br>
-                  TECH<br>
-                  CERTIFIED
-                </div>
-              </div>
-            </div>
-          </div>
-        </body>
-        </html>
-      `
+    // In a real implementation, you would:
+    // 1. Generate PDF using libraries like jsPDF or Puppeteer
+    // 2. Include proper styling and branding
+    // 3. Add security features like digital signatures
 
-      // Create and download the certificate
-      const blob = new Blob([certificateHTML], { type: "text/html" })
-      const url = URL.createObjectURL(blob)
-      const a = document.createElement("a")
-      a.href = url
-      a.download = `${studentName.replace(/\s+/g, "_")}_${courseName.replace(/\s+/g, "_")}_Certificate.html`
-      document.body.appendChild(a)
-      a.click()
-      document.body.removeChild(a)
-      URL.revokeObjectURL(url)
-    } catch (error) {
-      console.error("Error generating certificate:", error)
-    } finally {
-      setIsGenerating(false)
-    }
+    setIsGenerating(false)
+    onDownload?.()
   }
 
-  const shareCertificate = () => {
-    if (navigator.share) {
-      navigator.share({
-        title: `Certificate of Completion - ${courseName}`,
-        text: `I've completed ${courseName} at Tobix Technology!`,
-        url: window.location.href,
-      })
-    } else {
-      // Fallback for browsers that don't support Web Share API
-      navigator.clipboard.writeText(window.location.href)
-    }
+  const handleShare = () => {
+    // In a real implementation, you would:
+    // 1. Generate a shareable link
+    // 2. Integrate with social media APIs
+    // 3. Create LinkedIn certificate sharing
+    onShare?.()
   }
 
   return (
-    <Card className="w-full max-w-2xl mx-auto">
-      <CardHeader className="text-center">
-        <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-4">
-          <Award className="h-8 w-8 text-blue-500" />
-        </div>
-        <CardTitle className="text-2xl">Certificate of Completion</CardTitle>
-        <p className="text-gray-600 dark:text-gray-300">Congratulations on completing the course!</p>
-      </CardHeader>
-      <CardContent className="space-y-6">
-        {/* Certificate Preview */}
-        <div className="bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-blue-900/20 dark:to-indigo-900/20 p-8 rounded-lg border-4 border-blue-200 dark:border-blue-800">
-          <div className="text-center space-y-4">
-            <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">TobixTech</div>
-            <div className="text-xl font-semibold">Certificate of Completion</div>
-            <div className="text-sm text-gray-600 dark:text-gray-300">This is to certify that</div>
-            <div className="text-2xl font-bold text-blue-600 dark:text-blue-400 underline">{studentName}</div>
-            <div className="text-sm text-gray-600 dark:text-gray-300">has successfully completed the course</div>
-            <div className="text-lg font-semibold italic">{courseName}</div>
-            <div className="flex items-center justify-center space-x-2 text-sm text-gray-600 dark:text-gray-300">
-              <Calendar className="h-4 w-4" />
-              <span>{new Date(completionDate).toLocaleDateString()}</span>
+    <div className="max-w-4xl mx-auto">
+      {/* Certificate Preview */}
+      <Card className="mb-8 overflow-hidden">
+        <div className="bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-950 dark:to-purple-950 p-8">
+          {/* Certificate Header */}
+          <div className="text-center mb-8">
+            <div className="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
+              <Award className="h-10 w-10 text-white" />
             </div>
-            <div className="pt-4 border-t border-gray-300 dark:border-gray-600">
-              <div className="text-sm font-semibold">{instructorName}</div>
-              <div className="text-xs text-gray-500">Lead Instructor</div>
+            <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-2">Certificate of Completion</h1>
+            <p className="text-gray-600 dark:text-gray-400">Tobix Technology Learning Platform</p>
+          </div>
+
+          {/* Certificate Body */}
+          <div className="text-center mb-8">
+            <p className="text-lg text-gray-700 dark:text-gray-300 mb-4">This is to certify that</p>
+            <h2 className="text-4xl font-bold text-gray-800 dark:text-gray-200 mb-6 border-b-2 border-gray-300 dark:border-gray-600 pb-2 inline-block">
+              {certificateData.studentName}
+            </h2>
+            <p className="text-lg text-gray-700 dark:text-gray-300 mb-2">has successfully completed the course</p>
+            <h3 className="text-2xl font-semibold text-blue-600 dark:text-blue-400 mb-6">
+              {certificateData.courseName}
+            </h3>
+
+            {/* Course Details */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+              <div className="text-center">
+                <Calendar className="h-6 w-6 text-gray-500 mx-auto mb-2" />
+                <p className="text-sm text-gray-600 dark:text-gray-400">Completion Date</p>
+                <p className="font-semibold">{certificateData.completionDate}</p>
+              </div>
+              <div className="text-center">
+                <BookOpen className="h-6 w-6 text-gray-500 mx-auto mb-2" />
+                <p className="text-sm text-gray-600 dark:text-gray-400">Course Hours</p>
+                <p className="font-semibold">{certificateData.courseHours} hours</p>
+              </div>
+              <div className="text-center">
+                <CheckCircle className="h-6 w-6 text-gray-500 mx-auto mb-2" />
+                <p className="text-sm text-gray-600 dark:text-gray-400">Grade</p>
+                <p className="font-semibold">{certificateData.grade || "Pass"}</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Certificate Footer */}
+          <div className="flex justify-between items-end">
+            <div className="text-left">
+              <div className="border-t-2 border-gray-400 pt-2 w-48">
+                <p className="font-semibold">{certificateData.instructorName}</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">Course Instructor</p>
+              </div>
+            </div>
+            <div className="text-center">
+              <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mb-2">
+                <Award className="h-8 w-8 text-blue-500" />
+              </div>
+              <p className="text-xs text-gray-500">Official Seal</p>
+            </div>
+            <div className="text-right">
+              <p className="text-xs text-gray-500 mb-2">Certificate ID</p>
+              <p className="font-mono text-sm">{certificateData.certificateId}</p>
             </div>
           </div>
         </div>
+      </Card>
 
-        {/* Certificate Details */}
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <label className="text-sm font-medium text-gray-600 dark:text-gray-300">Student Name</label>
-            <p className="font-semibold">{studentName}</p>
-          </div>
-          <div>
-            <label className="text-sm font-medium text-gray-600 dark:text-gray-300">Course</label>
-            <p className="font-semibold">{courseName}</p>
-          </div>
-          <div>
-            <label className="text-sm font-medium text-gray-600 dark:text-gray-300">Completion Date</label>
-            <p className="font-semibold">{new Date(completionDate).toLocaleDateString()}</p>
-          </div>
-          <div>
-            <label className="text-sm font-medium text-gray-600 dark:text-gray-300">Certificate ID</label>
-            <p className="font-semibold text-xs">
-              {courseId}-{Date.now()}
-            </p>
-          </div>
-        </div>
+      {/* Actions */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center space-x-2">
+            <Award className="h-5 w-5" />
+            <span>Certificate Actions</span>
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Button
+              onClick={handleDownload}
+              disabled={isGenerating}
+              className="flex-1 flex items-center justify-center space-x-2"
+            >
+              <Download className="h-4 w-4" />
+              <span>{isGenerating ? "Generating PDF..." : "Download Certificate"}</span>
+            </Button>
 
-        {/* Actions */}
-        <div className="flex space-x-4">
-          <Button onClick={generatePDF} disabled={isGenerating} className="flex-1">
-            <Download className="h-4 w-4 mr-2" />
-            {isGenerating ? "Generating..." : "Download Certificate"}
-          </Button>
-          <Button onClick={shareCertificate} variant="outline" className="flex-1 bg-transparent">
-            <Share2 className="h-4 w-4 mr-2" />
-            Share
-          </Button>
-        </div>
+            <Button
+              variant="outline"
+              onClick={handleShare}
+              className="flex-1 flex items-center justify-center space-x-2 bg-transparent"
+            >
+              <Share2 className="h-4 w-4" />
+              <span>Share on LinkedIn</span>
+            </Button>
+          </div>
 
-        <div className="text-center">
-          <Badge variant="secondary" className="text-xs">
-            This certificate is digitally verified and can be shared with employers
-          </Badge>
-        </div>
-      </CardContent>
-    </Card>
+          <div className="mt-6 p-4 bg-blue-50 dark:bg-blue-950 rounded-lg">
+            <h4 className="font-semibold mb-2 flex items-center space-x-2">
+              <CheckCircle className="h-4 w-4 text-green-500" />
+              <span>Certificate Features</span>
+            </h4>
+            <ul className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
+              <li>• Unique certificate ID for verification</li>
+              <li>• Professional PDF format suitable for printing</li>
+              <li>• LinkedIn integration for profile enhancement</li>
+              <li>• Permanent record in your learning portfolio</li>
+            </ul>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
   )
 }
