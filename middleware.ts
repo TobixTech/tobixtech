@@ -8,8 +8,19 @@ const protectedRoutes = [
   "/courses/react-nextjs-bootcamp/content",
 ]
 
+// Admin routes protection
+const adminRoutes = ["/Adminpage"]
+
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
+
+  // Check admin routes
+  if (adminRoutes.some((route) => pathname.startsWith(route))) {
+    const adminAccess = request.cookies.get("admin-access")?.value
+    if (!adminAccess) {
+      return NextResponse.redirect(new URL("/admin-login", request.url))
+    }
+  }
 
   // Check if the current path is a protected course content route
   if (protectedRoutes.some((route) => pathname.startsWith(route))) {
@@ -28,5 +39,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/courses/:path*/content/:path*"],
+  matcher: ["/courses/:path*/content/:path*", "/Adminpage/:path*"],
 }
