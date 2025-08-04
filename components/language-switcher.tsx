@@ -9,7 +9,8 @@ const languages = [
   { code: "en", name: "English", flag: "🇺🇸" },
   { code: "es", name: "Español", flag: "🇪🇸" },
   { code: "fr", name: "Français", flag: "🇫🇷" },
-  { code: "ar", name: "العربية", flag: "🇸🇦" },
+  { code: "de", name: "Deutsch", flag: "🇩🇪" },
+  { code: "zh", name: "中文", flag: "🇨🇳" },
 ]
 
 export function LanguageSwitcher() {
@@ -18,15 +19,15 @@ export function LanguageSwitcher() {
   const handleLanguageChange = (language: (typeof languages)[0]) => {
     setCurrentLanguage(language)
     // In a real app, you would implement actual language switching logic here
-    // For example, using next-i18next or similar library
+    // For example, using next-i18next or react-i18next
   }
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="flex items-center space-x-2">
+        <Button variant="ghost" size="sm" className="h-8 w-8 px-0">
           <Globe className="h-4 w-4" />
-          <span className="hidden sm:inline">{currentLanguage.flag}</span>
+          <span className="sr-only">Switch language</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
@@ -34,10 +35,10 @@ export function LanguageSwitcher() {
           <DropdownMenuItem
             key={language.code}
             onClick={() => handleLanguageChange(language)}
-            className="flex items-center space-x-2"
+            className={currentLanguage.code === language.code ? "bg-accent" : ""}
           >
-            <span>{language.flag}</span>
-            <span>{language.name}</span>
+            <span className="mr-2">{language.flag}</span>
+            {language.name}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

@@ -2,44 +2,47 @@ import { type NextRequest, NextResponse } from "next/server"
 
 export async function POST(request: NextRequest) {
   try {
-    const reviewData = await request.json()
+    const body = await request.json()
+    const { courseId, rating, comment, studentName } = body
 
     // Validate required fields
-    if (!reviewData.courseId || !reviewData.rating || !reviewData.comment) {
-      return NextResponse.json({ error: "Course ID, rating, and comment are required" }, { status: 400 })
+    if (!courseId || !rating || !comment || !studentName) {
+      return NextResponse.json({ error: "Missing required fields" }, { status: 400 })
     }
 
     // Validate rating range
-    if (reviewData.rating < 1 || reviewData.rating > 5) {
+    if (rating < 1 || rating > 5) {
       return NextResponse.json({ error: "Rating must be between 1 and 5" }, { status: 400 })
     }
 
     // In a real application, you would:
     // 1. Authenticate the user
-    // 2. Check if user has completed the course
-    // 3. Check if user has already reviewed this course
+    // 2. Check if user has access to the course
+    // 3. Prevent duplicate reviews from the same user
     // 4. Save to database
-    // 5. Send notification to admin for moderation
-    // 6. Update course average rating
+    // 5. Send notifications to instructors
 
-    console.log("New course review received:", {
-      courseId: reviewData.courseId,
-      rating: reviewData.rating,
-      comment: reviewData.comment.substring(0, 100) + "...",
-      submittedAt: new Date().toISOString(),
-    })
+    // Simulate database save
+    await new Promise((resolve) => setTimeout(resolve, 500))
 
-    // Simulate processing delay
-    await new Promise((resolve) => setTimeout(resolve, 1000))
+    const review = {
+      id: Date.now(),
+      courseId,
+      studentName,
+      rating,
+      comment,
+      date: new Date().toISOString().split("T")[0],
+      helpful: 0,
+    }
 
     return NextResponse.json({
       success: true,
       message: "Review submitted successfully",
-      reviewId: `REV-${Date.now()}`,
+      review,
     })
   } catch (error) {
-    console.error("Error processing course review:", error)
-    return NextResponse.json({ error: "Failed to process review" }, { status: 500 })
+    console.error("Error submitting review:", error)
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 })
   }
 }
 
@@ -53,27 +56,34 @@ export async function GET(request: NextRequest) {
     }
 
     // In a real application, you would fetch reviews from database
+    // This is mock data for demonstration
     const mockReviews = [
       {
         id: 1,
         courseId,
-        studentName: "John Doe",
+        studentName: "Sarah Johnson",
         rating: 5,
         comment: "Excellent course! Very comprehensive and well-structured.",
         date: "2024-01-15",
         helpful: 12,
-        notHelpful: 1,
-        verified: true,
+      },
+      {
+        id: 2,
+        courseId,
+        studentName: "Mike Chen",
+        rating: 4,
+        comment: "Great content, learned a lot. Could use more practical examples.",
+        date: "2024-01-10",
+        helpful: 8,
       },
     ]
 
     return NextResponse.json({
+      success: true,
       reviews: mockReviews,
-      averageRating: 4.5,
-      totalReviews: mockReviews.length,
     })
   } catch (error) {
-    console.error("Error fetching course reviews:", error)
-    return NextResponse.json({ error: "Failed to fetch reviews" }, { status: 500 })
+    console.error("Error fetching reviews:", error)
+    return NextResponse.json({ error: "Internal server error" }, { status: 500 })
   }
 }

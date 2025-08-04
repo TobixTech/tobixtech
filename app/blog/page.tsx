@@ -1,13 +1,13 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Search, Calendar, User, ArrowRight, TrendingUp } from "lucide-react"
+import { Skeleton } from "@/components/ui/skeleton"
+import { Calendar, Clock, User, Search, ArrowRight, BookOpen } from "lucide-react"
 
 interface BlogPost {
   id: string
@@ -15,114 +15,189 @@ interface BlogPost {
   excerpt: string
   content: string
   author: string
-  authorAvatar?: string
   date: string
-  category: string
   readTime: string
-  featured: boolean
+  category: string
   tags: string[]
+  featured: boolean
 }
 
+const mockBlogPosts: BlogPost[] = [
+  {
+    id: "1",
+    title: "The Future of Web Development: Trends to Watch in 2024",
+    excerpt:
+      "Explore the latest trends shaping the web development landscape, from AI integration to new frameworks and tools.",
+    content: "Full blog post content would go here...",
+    author: "Tobix Technology Team",
+    date: "2024-01-15",
+    readTime: "5 min read",
+    category: "Web Development",
+    tags: ["JavaScript", "React", "AI", "Trends"],
+    featured: true,
+  },
+  {
+    id: "2",
+    title: "Mastering Facebook Ads: A Complete Guide for Beginners",
+    excerpt:
+      "Learn how to create effective Facebook ad campaigns that drive results and maximize your return on investment.",
+    content: "Full blog post content would go here...",
+    author: "Marketing Team",
+    date: "2024-01-12",
+    readTime: "8 min read",
+    category: "Digital Marketing",
+    tags: ["Facebook Ads", "Marketing", "ROI"],
+    featured: true,
+  },
+  {
+    id: "3",
+    title: "Building Responsive Websites with Modern CSS",
+    excerpt: "Discover the latest CSS techniques for creating beautiful, responsive websites that work on all devices.",
+    content: "Full blog post content would go here...",
+    author: "Design Team",
+    date: "2024-01-10",
+    readTime: "6 min read",
+    category: "Design",
+    tags: ["CSS", "Responsive Design", "Mobile"],
+    featured: false,
+  },
+  {
+    id: "4",
+    title: "JavaScript ES2024: New Features You Should Know",
+    excerpt: "Stay up-to-date with the latest JavaScript features and how they can improve your development workflow.",
+    content: "Full blog post content would go here...",
+    author: "Development Team",
+    date: "2024-01-08",
+    readTime: "7 min read",
+    category: "Programming",
+    tags: ["JavaScript", "ES2024", "Features"],
+    featured: false,
+  },
+  {
+    id: "5",
+    title: "The Complete Guide to SEO for Developers",
+    excerpt: "Learn how to optimize your websites for search engines and improve your organic traffic.",
+    content: "Full blog post content would go here...",
+    author: "SEO Team",
+    date: "2024-01-05",
+    readTime: "10 min read",
+    category: "SEO",
+    tags: ["SEO", "Optimization", "Traffic"],
+    featured: false,
+  },
+  {
+    id: "6",
+    title: "React Performance Optimization Tips",
+    excerpt:
+      "Improve your React application's performance with these proven optimization techniques and best practices.",
+    content: "Full blog post content would go here...",
+    author: "React Team",
+    date: "2024-01-03",
+    readTime: "9 min read",
+    category: "React",
+    tags: ["React", "Performance", "Optimization"],
+    featured: false,
+  },
+]
+
+const categories = ["All", "Web Development", "Digital Marketing", "Design", "Programming", "SEO", "React"]
+
 export default function BlogPage() {
-  const [searchTerm, setSearchTerm] = useState("")
+  const [posts, setPosts] = useState<BlogPost[]>([])
+  const [filteredPosts, setFilteredPosts] = useState<BlogPost[]>([])
   const [selectedCategory, setSelectedCategory] = useState("All")
+  const [searchQuery, setSearchQuery] = useState("")
+  const [isLoading, setIsLoading] = useState(true)
 
-  // Mock blog posts data
-  const blogPosts: BlogPost[] = [
-    {
-      id: "1",
-      title: "The Future of Web Development: Trends to Watch in 2024",
-      excerpt:
-        "Explore the latest trends shaping the web development landscape, from AI integration to new frameworks.",
-      content: "Full blog post content would go here...",
-      author: "Tobix Technology",
-      authorAvatar: "/placeholder-user.jpg",
-      date: "2024-01-15",
-      category: "Web Development",
-      readTime: "5 min read",
-      featured: true,
-      tags: ["React", "AI", "Trends", "2024"],
-    },
-    {
-      id: "2",
-      title: "Mastering React Hooks: A Complete Guide",
-      excerpt: "Deep dive into React Hooks and learn how to use them effectively in your applications.",
-      content: "Full blog post content would go here...",
-      author: "Tobix Technology",
-      authorAvatar: "/placeholder-user.jpg",
-      date: "2024-01-12",
-      category: "React",
-      readTime: "8 min read",
-      featured: false,
-      tags: ["React", "Hooks", "JavaScript"],
-    },
-    {
-      id: "3",
-      title: "Digital Marketing Strategies That Actually Work",
-      excerpt:
-        "Learn proven digital marketing strategies that can help grow your business in today's competitive market.",
-      content: "Full blog post content would go here...",
-      author: "Tobix Technology",
-      authorAvatar: "/placeholder-user.jpg",
-      date: "2024-01-10",
-      category: "Digital Marketing",
-      readTime: "6 min read",
-      featured: true,
-      tags: ["Marketing", "Strategy", "Business"],
-    },
-    {
-      id: "4",
-      title: "Building Scalable APIs with Node.js",
-      excerpt: "Best practices for creating robust and scalable APIs using Node.js and Express.",
-      content: "Full blog post content would go here...",
-      author: "Tobix Technology",
-      authorAvatar: "/placeholder-user.jpg",
-      date: "2024-01-08",
-      category: "Backend",
-      readTime: "10 min read",
-      featured: false,
-      tags: ["Node.js", "API", "Backend"],
-    },
-  ]
+  useEffect(() => {
+    // Simulate loading
+    const timer = setTimeout(() => {
+      setPosts(mockBlogPosts)
+      setFilteredPosts(mockBlogPosts)
+      setIsLoading(false)
+    }, 1000)
 
-  const categories = ["All", "Web Development", "React", "Digital Marketing", "Backend", "UI/UX"]
+    return () => clearTimeout(timer)
+  }, [])
 
-  const filteredPosts = blogPosts.filter((post) => {
-    const matchesSearch =
-      post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      post.excerpt.toLowerCase().includes(searchTerm.toLowerCase())
-    const matchesCategory = selectedCategory === "All" || post.category === selectedCategory
-    return matchesSearch && matchesCategory
-  })
+  useEffect(() => {
+    let filtered = posts
+
+    // Filter by category
+    if (selectedCategory !== "All") {
+      filtered = filtered.filter((post) => post.category === selectedCategory)
+    }
+
+    // Filter by search query
+    if (searchQuery) {
+      filtered = filtered.filter(
+        (post) =>
+          post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          post.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          post.tags.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase())),
+      )
+    }
+
+    setFilteredPosts(filtered)
+  }, [posts, selectedCategory, searchQuery])
 
   const featuredPosts = filteredPosts.filter((post) => post.featured)
   const regularPosts = filteredPosts.filter((post) => !post.featured)
 
+  if (isLoading) {
+    return (
+      <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <Skeleton className="h-12 w-64 mx-auto mb-4" />
+            <Skeleton className="h-6 w-96 mx-auto" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[...Array(6)].map((_, i) => (
+              <Card key={i}>
+                <CardHeader>
+                  <Skeleton className="h-6 w-full mb-2" />
+                  <Skeleton className="h-4 w-3/4" />
+                </CardHeader>
+                <CardContent>
+                  <Skeleton className="h-20 w-full mb-4" />
+                  <div className="flex justify-between">
+                    <Skeleton className="h-4 w-20" />
+                    <Skeleton className="h-4 w-16" />
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold mb-4">
-            Tech <span className="text-blue-500">Blog</span>
-          </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Stay updated with the latest trends, tutorials, and insights in technology and digital marketing
+          <h1 className="text-4xl font-bold mb-4">Tech Blog</h1>
+          <p className="text-xl text-gray-600 dark:text-gray-300 mb-8">
+            Stay updated with the latest in technology, development, and digital marketing
           </p>
-        </div>
 
-        {/* Search and Filter */}
-        <div className="mb-12">
-          <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
-            <div className="relative flex-1 max-w-md">
+          {/* Search and Filter */}
+          <div className="flex flex-col md:flex-row gap-4 items-center justify-center mb-8">
+            <div className="relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
               <Input
+                type="text"
                 placeholder="Search articles..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-10 w-64"
               />
             </div>
+
             <div className="flex flex-wrap gap-2">
               {categories.map((category) => (
                 <Button
@@ -130,7 +205,7 @@ export default function BlogPage() {
                   variant={selectedCategory === category ? "default" : "outline"}
                   size="sm"
                   onClick={() => setSelectedCategory(category)}
-                  className="text-sm"
+                  className={selectedCategory !== category ? "bg-transparent" : ""}
                 >
                   {category}
                 </Button>
@@ -141,51 +216,56 @@ export default function BlogPage() {
 
         {/* Featured Posts */}
         {featuredPosts.length > 0 && (
-          <div className="mb-16">
-            <div className="flex items-center space-x-2 mb-8">
-              <TrendingUp className="h-5 w-5 text-blue-500" />
-              <h2 className="text-2xl font-bold">Featured Articles</h2>
-            </div>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <div className="mb-12">
+            <h2 className="text-2xl font-bold mb-6 flex items-center">
+              <BookOpen className="h-6 w-6 mr-2" />
+              Featured Articles
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {featuredPosts.map((post) => (
-                <Card key={post.id} className="overflow-hidden hover:shadow-lg transition-shadow">
-                  <div className="aspect-video bg-gradient-to-r from-blue-500 to-purple-500 relative">
-                    <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
-                      <Badge className="bg-white text-black">Featured</Badge>
-                    </div>
-                  </div>
+                <Card key={post.id} className="card-hover group">
                   <CardHeader>
-                    <div className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400 mb-2">
+                    <div className="flex items-center justify-between mb-2">
                       <Badge variant="secondary">{post.category}</Badge>
-                      <span>•</span>
-                      <span>{post.readTime}</span>
+                      <Badge className="bg-yellow-500 text-yellow-900">Featured</Badge>
                     </div>
-                    <CardTitle className="text-xl hover:text-blue-500 transition-colors">
+                    <CardTitle className="group-hover:text-blue-500 transition-colors">
                       <Link href={`/blog/${post.id}`}>{post.title}</Link>
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-gray-600 dark:text-gray-300 mb-4">{post.excerpt}</p>
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center space-x-2">
-                        <Avatar className="h-8 w-8">
-                          <AvatarImage src={post.authorAvatar || "/placeholder.svg"} />
-                          <AvatarFallback>
-                            <User className="h-4 w-4" />
-                          </AvatarFallback>
-                        </Avatar>
-                        <div className="text-sm">
-                          <p className="font-medium">{post.author}</p>
-                          <p className="text-gray-500 flex items-center">
-                            <Calendar className="h-3 w-3 mr-1" />
-                            {new Date(post.date).toLocaleDateString()}
-                          </p>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">{post.excerpt}</p>
+
+                    <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
+                      <div className="flex items-center space-x-4">
+                        <div className="flex items-center">
+                          <User className="h-4 w-4 mr-1" />
+                          {post.author}
+                        </div>
+                        <div className="flex items-center">
+                          <Calendar className="h-4 w-4 mr-1" />
+                          {new Date(post.date).toLocaleDateString()}
+                        </div>
+                        <div className="flex items-center">
+                          <Clock className="h-4 w-4 mr-1" />
+                          {post.readTime}
                         </div>
                       </div>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap gap-1">
+                        {post.tags.slice(0, 3).map((tag) => (
+                          <Badge key={tag} variant="outline" className="text-xs">
+                            {tag}
+                          </Badge>
+                        ))}
+                      </div>
+
                       <Link href={`/blog/${post.id}`}>
-                        <Button variant="ghost" size="sm" className="flex items-center space-x-1">
-                          <span>Read More</span>
-                          <ArrowRight className="h-4 w-4" />
+                        <Button variant="ghost" size="sm" className="group-hover:text-blue-500">
+                          Read More
+                          <ArrowRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
                         </Button>
                       </Link>
                     </div>
@@ -197,54 +277,71 @@ export default function BlogPage() {
         )}
 
         {/* Regular Posts */}
-        <div>
-          <h2 className="text-2xl font-bold mb-8">Latest Articles</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {regularPosts.map((post) => (
-              <Card key={post.id} className="hover:shadow-lg transition-shadow">
-                <div className="aspect-video bg-gradient-to-r from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-800"></div>
-                <CardHeader>
-                  <div className="flex items-center space-x-2 text-sm text-gray-600 dark:text-gray-400 mb-2">
-                    <Badge variant="outline">{post.category}</Badge>
-                    <span>•</span>
-                    <span>{post.readTime}</span>
-                  </div>
-                  <CardTitle className="text-lg hover:text-blue-500 transition-colors">
-                    <Link href={`/blog/${post.id}`}>{post.title}</Link>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600 dark:text-gray-300 mb-4 text-sm">{post.excerpt}</p>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-2">
-                      <Avatar className="h-6 w-6">
-                        <AvatarImage src={post.authorAvatar || "/placeholder.svg"} />
-                        <AvatarFallback>
-                          <User className="h-3 w-3" />
-                        </AvatarFallback>
-                      </Avatar>
-                      <div className="text-xs">
-                        <p className="font-medium">{post.author}</p>
-                        <p className="text-gray-500">{new Date(post.date).toLocaleDateString()}</p>
+        {regularPosts.length > 0 && (
+          <div>
+            <h2 className="text-2xl font-bold mb-6">Latest Articles</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {regularPosts.map((post) => (
+                <Card key={post.id} className="card-hover group">
+                  <CardHeader>
+                    <Badge variant="secondary" className="w-fit mb-2">
+                      {post.category}
+                    </Badge>
+                    <CardTitle className="group-hover:text-blue-500 transition-colors">
+                      <Link href={`/blog/${post.id}`}>{post.title}</Link>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">{post.excerpt}</p>
+
+                    <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
+                      <div className="flex items-center">
+                        <Calendar className="h-4 w-4 mr-1" />
+                        {new Date(post.date).toLocaleDateString()}
+                      </div>
+                      <div className="flex items-center">
+                        <Clock className="h-4 w-4 mr-1" />
+                        {post.readTime}
                       </div>
                     </div>
-                    <Link href={`/blog/${post.id}`}>
-                      <Button variant="ghost" size="sm">
-                        <ArrowRight className="h-4 w-4" />
-                      </Button>
-                    </Link>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+
+                    <div className="flex items-center justify-between">
+                      <div className="flex flex-wrap gap-1">
+                        {post.tags.slice(0, 2).map((tag) => (
+                          <Badge key={tag} variant="outline" className="text-xs">
+                            {tag}
+                          </Badge>
+                        ))}
+                      </div>
+
+                      <Link href={`/blog/${post.id}`}>
+                        <Button variant="ghost" size="sm" className="group-hover:text-blue-500">
+                          Read More
+                          <ArrowRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
+                        </Button>
+                      </Link>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* No Results */}
         {filteredPosts.length === 0 && (
-          <div className="text-center py-16">
+          <div className="text-center py-12">
+            <BookOpen className="h-16 w-16 text-gray-400 mx-auto mb-4" />
             <h3 className="text-xl font-semibold mb-2">No articles found</h3>
-            <p className="text-gray-600 dark:text-gray-300">Try adjusting your search terms or category filter</p>
+            <p className="text-gray-600 dark:text-gray-300 mb-4">Try adjusting your search or filter criteria</p>
+            <Button
+              onClick={() => {
+                setSearchQuery("")
+                setSelectedCategory("All")
+              }}
+            >
+              Clear Filters
+            </Button>
           </div>
         )}
       </div>

@@ -17,34 +17,192 @@ interface CertificateData {
 
 interface CertificateGeneratorProps {
   certificateData: CertificateData
-  onDownload?: () => void
-  onShare?: () => void
 }
 
-export default function CertificateGenerator({ certificateData, onDownload, onShare }: CertificateGeneratorProps) {
+export default function CertificateGenerator({ certificateData }: CertificateGeneratorProps) {
   const [isGenerating, setIsGenerating] = useState(false)
 
   const handleDownload = async () => {
     setIsGenerating(true)
 
-    // Simulate certificate generation
-    await new Promise((resolve) => setTimeout(resolve, 2000))
+    try {
+      // Simulate certificate generation
+      await new Promise((resolve) => setTimeout(resolve, 2000))
 
-    // In a real implementation, you would:
-    // 1. Generate PDF using libraries like jsPDF or Puppeteer
-    // 2. Include proper styling and branding
-    // 3. Add security features like digital signatures
+      // Create certificate HTML content
+      const certificateHTML = `
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <title>Certificate of Completion</title>
+          <style>
+            body {
+              font-family: 'Georgia', serif;
+              margin: 0;
+              padding: 40px;
+              background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+              min-height: 100vh;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            }
+            .certificate {
+              background: white;
+              padding: 60px;
+              border-radius: 20px;
+              box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+              text-align: center;
+              max-width: 800px;
+              border: 8px solid #3b82f6;
+            }
+            .header {
+              margin-bottom: 40px;
+            }
+            .logo {
+              font-size: 32px;
+              font-weight: bold;
+              color: #3b82f6;
+              margin-bottom: 20px;
+            }
+            .title {
+              font-size: 48px;
+              color: #1e293b;
+              margin-bottom: 20px;
+              font-weight: bold;
+            }
+            .subtitle {
+              font-size: 24px;
+              color: #64748b;
+              margin-bottom: 40px;
+            }
+            .student-name {
+              font-size: 36px;
+              color: #3b82f6;
+              font-weight: bold;
+              margin: 30px 0;
+              text-decoration: underline;
+            }
+            .course-name {
+              font-size: 28px;
+              color: #1e293b;
+              margin: 30px 0;
+              font-style: italic;
+            }
+            .completion-text {
+              font-size: 18px;
+              color: #64748b;
+              margin: 20px 0;
+            }
+            .date {
+              font-size: 20px;
+              color: #1e293b;
+              margin: 20px 0;
+            }
+            .signature-section {
+              margin-top: 60px;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+            }
+            .signature {
+              text-align: center;
+            }
+            .signature-line {
+              border-top: 2px solid #1e293b;
+              width: 200px;
+              margin: 20px auto 10px;
+            }
+            .instructor-name {
+              font-size: 18px;
+              font-weight: bold;
+              color: #1e293b;
+            }
+            .instructor-title {
+              font-size: 14px;
+              color: #64748b;
+            }
+            .seal {
+              width: 100px;
+              height: 100px;
+              border: 4px solid #3b82f6;
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              background: #eff6ff;
+              font-size: 12px;
+              font-weight: bold;
+              color: #3b82f6;
+              text-align: center;
+            }
+          </style>
+        </head>
+        <body>
+          <div class="certificate">
+            <div class="header">
+              <div class="logo">TobixTech</div>
+              <div class="title">Certificate of Completion</div>
+              <div class="subtitle">This is to certify that</div>
+            </div>
+            
+            <div class="student-name">${certificateData.studentName}</div>
+            
+            <div class="completion-text">has successfully completed the course</div>
+            
+            <div class="course-name">${certificateData.courseName}</div>
+            
+            <div class="completion-text">on</div>
+            
+            <div class="date">${certificateData.completionDate}</div>
+            
+            <div class="signature-section">
+              <div class="signature">
+                <div class="signature-line"></div>
+                <div class="instructor-name">${certificateData.instructorName}</div>
+                <div class="instructor-title">Lead Instructor</div>
+              </div>
+              
+              <div class="seal">
+                <div>
+                  TOBIX<br>
+                  TECH<br>
+                  CERTIFIED
+                </div>
+              </div>
+            </div>
+          </div>
+        </body>
+        </html>
+      `
 
-    setIsGenerating(false)
-    onDownload?.()
+      // Create and download the certificate
+      const blob = new Blob([certificateHTML], { type: "text/html" })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement("a")
+      a.href = url
+      a.download = `${certificateData.studentName.replace(/\s+/g, "_")}_${certificateData.courseName.replace(/\s+/g, "_")}_Certificate.html`
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      URL.revokeObjectURL(url)
+    } catch (error) {
+      console.error("Error generating certificate:", error)
+    } finally {
+      setIsGenerating(false)
+    }
   }
 
   const handleShare = () => {
-    // In a real implementation, you would:
-    // 1. Generate a shareable link
-    // 2. Integrate with social media APIs
-    // 3. Create LinkedIn certificate sharing
-    onShare?.()
+    if (navigator.share) {
+      navigator.share({
+        title: `Certificate of Completion - ${certificateData.courseName}`,
+        text: `I've completed ${certificateData.courseName} at Tobix Technology!`,
+        url: window.location.href,
+      })
+    } else {
+      // Fallback for browsers that don't support Web Share API
+      navigator.clipboard.writeText(window.location.href)
+    }
   }
 
   return (
