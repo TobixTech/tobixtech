@@ -20,21 +20,14 @@ const navItems = [
     icon: Code,
     dropdown: [
       { href: "/projects", label: "All Projects" },
-      { href: "/projects?category=web", label: "Web Development" },
-      { href: "/projects?category=mobile", label: "Mobile Apps" },
-      { href: "/projects?category=design", label: "UI/UX Design" },
-    ],
+      ],
   },
   {
     href: "/skills",
     label: "Skills",
     icon: Zap,
     dropdown: [
-      { href: "/skills", label: "All Skills" },
-      { href: "/skills#frontend", label: "Frontend" },
-      { href: "/skills#backend", label: "Backend" },
-      { href: "/skills#tools", label: "Tools & Technologies" },
-    ],
+      ],
   },
   {
     href: "/courses",
@@ -42,10 +35,7 @@ const navItems = [
     icon: BookOpen,
     dropdown: [
       { href: "/courses", label: "All Courses" },
-      { href: "/courses/meta-facebook-ads", label: "Facebook Ads Mastery" },
-      { href: "/courses/web-development-fundamentals", label: "Web Development" },
-      { href: "/courses/react-nextjs-bootcamp", label: "React & Next.js" },
-    ],
+      ],
   },
   {
     href: "/blog",
