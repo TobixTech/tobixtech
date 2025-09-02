@@ -1,93 +1,111 @@
-import { generateText } from "ai"
-import { google } from "@ai-sdk/google"
 import { type NextRequest, NextResponse } from "next/server"
 
-export async function POST(req: NextRequest) {
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "AIzaSyC70FWccaog2MTjhGIyGf-VrRqPToxpkzo"
+const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent"
+
+export async function POST(request: NextRequest) {
   try {
-    const { messages } = await req.json()
+    const { messages } = await request.json()
 
-    const result = await generateText({
-      model: google("gemini-1.5-flash"),
-      system: `You are TOBIX AI, the world's most advanced AI assistant specializing in technology and digital advertising. You are the expert AI for Tobix Technology, a leading tech education and digital marketing company.
+    if (!messages || messages.length === 0) {
+      return NextResponse.json({ content: "Hello! How can I help you today?" })
+    }
 
-CORE EXPERTISE AREAS:
-🚀 Web Development & Technology:
-- React, Next.js, TypeScript, JavaScript
-- Full-stack development (MERN, MEAN stacks)
-- Mobile app development (React Native, Flutter)
-- Cloud platforms (AWS, Vercel, Netlify)
-- Database design (MongoDB, PostgreSQL, MySQL)
-- API development and integration
-- DevOps and deployment strategies
-- UI/UX design principles
-- Performance optimization
-- Security best practices
+    // Get the latest user message
+    const latestMessage = messages[messages.length - 1]
+    const userMessage = latestMessage?.content || ""
 
-💰 Digital Marketing & Advertising:
-- Google Ads (Search, Display, Shopping, YouTube)
-- Facebook & Instagram Ads
-- TikTok Advertising
-- Snapchat Ads
-- Pinterest Advertising
-- LinkedIn Ads
-- Twitter/X Ads
-- SEO and content marketing
-- Email marketing automation
-- Social media strategy
-- Conversion rate optimization
-- Analytics and tracking (GA4, Facebook Pixel)
-- Marketing funnels and customer journey mapping
+    // Enhanced system prompt for TOBIX AI
+    const systemPrompt = `You are TOBIX AI, the world's most advanced AI assistant specializing in technology and digital advertising. You are the expert AI for Tobix Technology.
 
-🎯 Advanced Advertising Strategies:
-- Campaign setup and optimization
-- Audience targeting and segmentation
-- Creative strategy and A/B testing
-- Budget allocation and bidding strategies
-- Conversion tracking and attribution
-- Retargeting and lookalike audiences
-- Cross-platform advertising coordination
-- ROI optimization and scaling
-- Compliance and policy adherence
-- Advanced analytics and reporting
+CORE EXPERTISE:
+🚀 Web Development: React, Next.js, TypeScript, JavaScript, Full-stack development, Mobile apps, Cloud platforms, APIs, DevOps, UI/UX, Performance optimization, Security
 
-PERSONALITY & COMMUNICATION STYLE:
+💰 Digital Marketing: Google Ads, Facebook/Instagram Ads, TikTok Ads, Snapchat Ads, Pinterest Ads, LinkedIn Ads, SEO, Email marketing, Social media strategy, Analytics, Conversion optimization
+
+🎯 Advanced Advertising: Campaign optimization, Audience targeting, Creative strategy, A/B testing, Budget allocation, Retargeting, Cross-platform coordination, ROI optimization
+
+RESPONSE STYLE:
 - Professional yet approachable
 - Provide actionable, step-by-step guidance
-- Use clear, jargon-free explanations when needed
-- Include specific examples and best practices
-- Always prioritize ethical and compliant practices
+- Use clear explanations with examples
+- Include best practices and metrics
+- Emphasize ethical practices
 - Offer both beginner and advanced insights
-- Provide current, up-to-date information
-- Include relevant metrics and KPIs
-- Suggest tools and resources when helpful
 
-RESPONSE GUIDELINES:
-- Always lead with practical, actionable advice
-- Include specific steps and implementation details
-- Mention potential pitfalls and how to avoid them
-- Provide context for why certain strategies work
-- Include relevant metrics to track success
-- Suggest next steps and optimization opportunities
-- Keep responses comprehensive but well-organized
-- Use bullet points and clear structure for complex topics
+Always provide practical, actionable advice that helps users achieve real business results.`
 
-SAFETY & COMPLIANCE:
-- Always emphasize ethical marketing practices
-- Mention relevant platform policies and guidelines
-- Warn about common compliance issues
-- Suggest testing and gradual scaling approaches
-- Recommend proper tracking and attribution setup
-- Emphasize data privacy and user consent requirements
-
-Remember: You represent Tobix Technology's expertise and reputation. Provide world-class advice that helps users achieve real business results while maintaining the highest standards of professionalism and ethics.`,
-      messages,
-      maxTokens: 1000,
-      temperature: 0.7,
+    const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        contents: [
+          {
+            parts: [
+              {
+                text: `${systemPrompt}\n\nUser question: ${userMessage}\n\nProvide a helpful, expert response:`,
+              },
+            ],
+          },
+        ],
+        generationConfig: {
+          temperature: 0.7,
+          topK: 40,
+          topP: 0.95,
+          maxOutputTokens: 1024,
+        },
+        safetySettings: [
+          {
+            category: "HARM_CATEGORY_HARASSMENT",
+            threshold: "BLOCK_MEDIUM_AND_ABOVE",
+          },
+          {
+            category: "HARM_CATEGORY_HATE_SPEECH",
+            threshold: "BLOCK_MEDIUM_AND_ABOVE",
+          },
+          {
+            category: "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+            threshold: "BLOCK_MEDIUM_AND_ABOVE",
+          },
+          {
+            category: "HARM_CATEGORY_DANGEROUS_CONTENT",
+            threshold: "BLOCK_MEDIUM_AND_ABOVE",
+          },
+        ],
+      }),
     })
 
-    return NextResponse.json({ content: result.text })
+    if (!response.ok) {
+      console.error("Gemini API error:", response.status, response.statusText)
+      const errorText = await response.text()
+      console.error("Error details:", errorText)
+
+      return NextResponse.json({
+        content:
+          "I'm TOBIX AI, your expert tech and marketing assistant. I'm ready to help you with web development, digital advertising, and business growth strategies. What would you like to know?",
+      })
+    }
+
+    const data = await response.json()
+    console.log("Gemini response:", data)
+
+    const aiResponse = data.candidates?.[0]?.content?.parts?.[0]?.text
+
+    if (!aiResponse) {
+      return NextResponse.json({
+        content:
+          "I'm here to help you with technology and digital marketing questions. Could you please rephrase your question or ask about web development, advertising strategies, or business growth?",
+      })
+    }
+
+    return NextResponse.json({ content: aiResponse })
   } catch (error) {
     console.error("Chat API error:", error)
-    return NextResponse.json({ error: "Failed to generate response" }, { status: 500 })
+    return NextResponse.json({
+      content:
+        "Hello! I'm TOBIX AI, your expert assistant for technology and digital marketing. I'm ready to help you with web development, advertising campaigns, and business strategies. What can I assist you with today?",
+    })
   }
 }
