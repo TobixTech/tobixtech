@@ -201,25 +201,23 @@ Pinterest is a visual discovery platform where users actively search for ideas a
 4. **Mobile Optimization**: Most users browse on mobile
 5. **Test and Learn**: Experiment with different content types
     `,
-    survey: {
-      questions: [
-        {
-          question: "What's the ideal aspect ratio for Pinterest Pins?",
-          options: ["1:1 (Square)", "2:3 (Vertical)", "16:9 (Horizontal)", "4:5 (Portrait)"],
-          correct: 1,
-        },
-        {
-          question: "What should you do immediately after creating a Pinterest Business account?",
-          options: ["Start pinning content", "Verify your website", "Create 50 boards", "Follow competitors"],
-          correct: 1,
-        },
-        {
-          question: "How many characters should your Pin descriptions be for optimal performance?",
-          options: ["50-75 characters", "100-200 characters", "300-500 characters", "As long as possible"],
-          correct: 1,
-        },
-      ],
-    },
+    survey: [
+      {
+        question: "What's the ideal aspect ratio for Pinterest Pins?",
+        options: ["1:1 (Square)", "2:3 (Vertical)", "16:9 (Horizontal)", "4:5 (Portrait)"],
+        correct: 1,
+      },
+      {
+        question: "What should you do immediately after creating a Pinterest Business account?",
+        options: ["Start pinning content", "Verify your website", "Create 50 boards", "Follow competitors"],
+        correct: 1,
+      },
+      {
+        question: "How many characters should your Pin descriptions be for optimal performance?",
+        options: ["50-75 characters", "100-200 characters", "300-500 characters", "As long as possible"],
+        correct: 1,
+      },
+    ],
   },
   {
     id: 2,
@@ -505,25 +503,23 @@ Pinterest is a visual discovery platform where users actively search for ideas a
 5. **Quality Control**: Review all Pins before publishing
 6. **Engagement**: Respond to comments and engage with community
     `,
-    survey: {
-      questions: [
-        {
-          question: "What percentage of your content should be educational according to the content pillar strategy?",
-          options: ["20%", "30%", "40%", "50%"],
-          correct: 2,
-        },
-        {
-          question: "How many hashtags should you use per Pin for optimal performance?",
-          options: ["1-2 hashtags", "2-5 hashtags", "5-10 hashtags", "10+ hashtags"],
-          correct: 1,
-        },
-        {
-          question: "How far in advance should you plan seasonal content?",
-          options: ["1-2 weeks", "2-4 weeks", "45-60 days", "6 months"],
-          correct: 2,
-        },
-      ],
-    },
+    survey: [
+      {
+        question: "What percentage of your content should be educational according to the content pillar strategy?",
+        options: ["20%", "30%", "40%", "50%"],
+        correct: 2,
+      },
+      {
+        question: "How many hashtags should you use per Pin for optimal performance?",
+        options: ["1-2 hashtags", "2-5 hashtags", "5-10 hashtags", "10+ hashtags"],
+        correct: 1,
+      },
+      {
+        question: "How far in advance should you plan seasonal content?",
+        options: ["1-2 weeks", "2-4 weeks", "45-60 days", "6 months"],
+        correct: 2,
+      },
+    ],
   },
   {
     id: 3,
@@ -900,30 +896,28 @@ Pinterest is a visual discovery platform where users actively search for ideas a
 6. **Data-Driven Decisions**: Base optimizations on performance data
 7. **Patience**: Allow time for Pinterest's algorithm to optimize
     `,
-    survey: {
-      questions: [
-        {
-          question: "What are the three levels of Pinterest Ads campaign structure?",
-          options: [
-            "Campaign, Ad Group, Keywords",
-            "Campaign, Ad Group, Ad",
-            "Account, Campaign, Ad",
-            "Campaign, Targeting, Creative",
-          ],
-          correct: 1,
-        },
-        {
-          question: "How far in advance should you plan holiday campaigns?",
-          options: ["2-3 weeks", "4-5 weeks", "6-8 weeks", "3-4 months"],
-          correct: 2,
-        },
-        {
-          question: "What should you do if your campaign has high impressions but low CTR?",
-          options: ["Increase budget", "Improve ad creative quality", "Add more keywords", "Change campaign objective"],
-          correct: 1,
-        },
-      ],
-    },
+    survey: [
+      {
+        question: "What are the three levels of Pinterest Ads campaign structure?",
+        options: [
+          "Campaign, Ad Group, Keywords",
+          "Campaign, Ad Group, Ad",
+          "Account, Campaign, Ad",
+          "Campaign, Targeting, Creative",
+        ],
+        correct: 1,
+      },
+      {
+        question: "How far in advance should you plan holiday campaigns?",
+        options: ["2-3 weeks", "4-5 weeks", "6-8 weeks", "3-4 months"],
+        correct: 2,
+      },
+      {
+        question: "What should you do if your campaign has high impressions but low CTR?",
+        options: ["Increase budget", "Improve ad creative quality", "Add more keywords", "Change campaign objective"],
+        correct: 1,
+      },
+    ],
   },
   {
     id: 4,
@@ -1277,30 +1271,28 @@ ROAS = Revenue / Ad Spend
 9. **Seasonal Planning**: Plan for seasonal trends and events
 10. **Data-Driven Decisions**: Base all optimizations on solid data
     `,
-    survey: {
-      questions: [
-        {
-          question: "What is the minimum amount of data you should collect before making optimization decisions?",
-          options: ["7 days", "14 days", "30 days", "90 days"],
-          correct: 2,
-        },
-        {
-          question: "What does ROAS stand for?",
-          options: [
-            "Return on Advertising Sales",
-            "Return on Ad Spend",
-            "Revenue on Ad Spend",
-            "Return on Advertising Strategy",
-          ],
-          correct: 1,
-        },
-        {
-          question: "What should your landing page loading time be for optimal performance?",
-          options: ["Under 5 seconds", "Under 3 seconds", "Under 10 seconds", "Speed doesn't matter"],
-          correct: 1,
-        },
-      ],
-    },
+    survey: [
+      {
+        question: "What is the minimum amount of data you should collect before making optimization decisions?",
+        options: ["7 days", "14 days", "30 days", "90 days"],
+        correct: 2,
+      },
+      {
+        question: "What does ROAS stand for?",
+        options: [
+          "Return on Advertising Sales",
+          "Return on Ad Spend",
+          "Revenue on Ad Spend",
+          "Return on Advertising Strategy",
+        ],
+        correct: 1,
+      },
+      {
+        question: "What should your landing page loading time be for optimal performance?",
+        options: ["Under 5 seconds", "Under 3 seconds", "Under 10 seconds", "Speed doesn't matter"],
+        correct: 1,
+      },
+    ],
   },
 ]
 
@@ -1410,9 +1402,13 @@ export default function PinterestAdsContentPage() {
               <CardContent>
                 {showSurvey ? (
                   <ModuleSurvey
-                    questions={modules[currentModule - 1]?.survey.questions || []}
+                    module={{
+                      id: currentModule,
+                      title: modules[currentModule - 1]?.title || "",
+                      survey: modules[currentModule - 1]?.survey || []
+                    }}
                     onComplete={handleSurveyComplete}
-                    moduleTitle={modules[currentModule - 1]?.title || ""}
+                    onBack={() => setShowSurvey(false)}
                   />
                 ) : (
                   <div>
@@ -1436,14 +1432,4 @@ export default function PinterestAdsContentPage() {
                       <Button onClick={() => setShowSurvey(true)} className="bg-blue-500 hover:bg-blue-600">
                         Take Knowledge Check
                       </Button>
-                    </div>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
+                    \

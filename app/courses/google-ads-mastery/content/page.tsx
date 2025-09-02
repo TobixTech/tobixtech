@@ -81,25 +81,23 @@ After completing this module, you should understand:
 - Basic navigation and interface elements
 - Initial configuration best practices
     `,
-    survey: {
-      questions: [
-        {
-          question: "What type of email should you use for your Google Ads account?",
-          options: ["Personal email", "Business email", "Any email", "Temporary email"],
-          correct: 1,
-        },
-        {
-          question: "What should you set up from day one in your Google Ads account?",
-          options: ["Conversion tracking", "Multiple campaigns", "Maximum budget", "All ad types"],
-          correct: 0,
-        },
-        {
-          question: "What's important when naming your campaigns?",
-          options: ["Use generic names", "Use clear, descriptive names", "Use numbers only", "Names don't matter"],
-          correct: 1,
-        },
-      ],
-    },
+    survey: [
+      {
+        question: "What type of email should you use for your Google Ads account?",
+        options: ["Personal email", "Business email", "Any email", "Temporary email"],
+        correct: 1,
+      },
+      {
+        question: "What should you set up from day one in your Google Ads account?",
+        options: ["Conversion tracking", "Multiple campaigns", "Maximum budget", "All ad types"],
+        correct: 0,
+      },
+      {
+        question: "What's important when naming your campaigns?",
+        options: ["Use generic names", "Use clear, descriptive names", "Use numbers only", "Names don't matter"],
+        correct: 1,
+      },
+    ],
   },
   {
     id: 2,
@@ -198,25 +196,23 @@ Display campaigns show visual ads across Google's network of websites and apps.
 3. **Landing Page Experience**: Ensure fast loading and mobile-friendly pages
 4. **Seasonal Adjustments**: Adjust bids and budgets based on seasonal trends
     `,
-    survey: {
-      questions: [
-        {
-          question: "How many keywords should you typically have per ad group?",
-          options: ["1-5 keywords", "5-20 keywords", "50-100 keywords", "As many as possible"],
-          correct: 1,
-        },
-        {
-          question: "What should you do with underperforming keywords?",
-          options: ["Increase bids", "Pause them", "Ignore them", "Add more similar keywords"],
-          correct: 1,
-        },
-        {
-          question: "What's important for Display campaign success?",
-          options: ["Using any images", "Audience targeting", "Bidding high", "Running 24/7"],
-          correct: 1,
-        },
-      ],
-    },
+    survey: [
+      {
+        question: "How many keywords should you typically have per ad group?",
+        options: ["1-5 keywords", "5-20 keywords", "50-100 keywords", "As many as possible"],
+        correct: 1,
+      },
+      {
+        question: "What should you do with underperforming keywords?",
+        options: ["Increase bids", "Pause them", "Ignore them", "Add more similar keywords"],
+        correct: 1,
+      },
+      {
+        question: "What's important for Display campaign success?",
+        options: ["Using any images", "Audience targeting", "Bidding high", "Running 24/7"],
+        correct: 1,
+      },
+    ],
   },
   {
     id: 3,
@@ -358,25 +354,23 @@ Display campaigns show visual ads across Google's network of websites and apps.
 3. **Seasonal Optimization**: Adjust for holidays and trends
 4. **Local Inventory**: Use local inventory ads for physical stores
     `,
-    survey: {
-      questions: [
-        {
-          question: "How long should you hook viewers in YouTube ads?",
-          options: ["First 10 seconds", "First 5 seconds", "First 15 seconds", "First 30 seconds"],
-          correct: 1,
-        },
-        {
-          question: "What's required before setting up Shopping campaigns?",
-          options: ["YouTube channel", "Google Merchant Center", "Display campaigns", "Search campaigns"],
-          correct: 1,
-        },
-        {
-          question: "What's the minimum video resolution for YouTube ads?",
-          options: ["480p", "720p", "1080p", "4K"],
-          correct: 1,
-        },
-      ],
-    },
+    survey: [
+      {
+        question: "How long should you hook viewers in YouTube ads?",
+        options: ["First 10 seconds", "First 5 seconds", "First 15 seconds", "First 30 seconds"],
+        correct: 1,
+      },
+      {
+        question: "What's required before setting up Shopping campaigns?",
+        options: ["YouTube channel", "Google Merchant Center", "Display campaigns", "Search campaigns"],
+        correct: 1,
+      },
+      {
+        question: "What's the minimum video resolution for YouTube ads?",
+        options: ["480p", "720p", "1080p", "4K"],
+        correct: 1,
+      },
+    ],
   },
   {
     id: 4,
@@ -566,30 +560,28 @@ Google's machine learning-powered bidding strategies can help optimize your camp
 4. **Stay Updated**: Keep up with Google Ads feature releases
 5. **Documentation**: Keep detailed records of changes and results
     `,
-    survey: {
-      questions: [
-        {
-          question: "How long should you wait for smart bidding to learn and optimize?",
-          options: ["1 week", "2-3 weeks", "1 month", "3 months"],
-          correct: 1,
-        },
-        {
-          question: "What does SKAG stand for?",
-          options: [
-            "Smart Keyword Ad Groups",
-            "Single Keyword Ad Groups",
-            "Strategic Keyword Ad Groups",
-            "Special Keyword Ad Groups",
-          ],
-          correct: 1,
-        },
-        {
-          question: "What should your landing page loading speed be?",
-          options: ["Under 5 seconds", "Under 3 seconds", "Under 10 seconds", "Speed doesn't matter"],
-          correct: 1,
-        },
-      ],
-    },
+    survey: [
+      {
+        question: "How long should you wait for smart bidding to learn and optimize?",
+        options: ["1 week", "2-3 weeks", "1 month", "3 months"],
+        correct: 1,
+      },
+      {
+        question: "What does SKAG stand for?",
+        options: [
+          "Smart Keyword Ad Groups",
+          "Single Keyword Ad Groups",
+          "Strategic Keyword Ad Groups",
+          "Special Keyword Ad Groups",
+        ],
+        correct: 1,
+      },
+      {
+        question: "What should your landing page loading speed be?",
+        options: ["Under 5 seconds", "Under 3 seconds", "Under 10 seconds", "Speed doesn't matter"],
+        correct: 1,
+      },
+    ],
   },
   {
     id: 5,
@@ -829,35 +821,33 @@ Google's machine learning-powered bidding strategies can help optimize your camp
 - Change too many variables at once
 - Ignore seasonal performance patterns
     `,
-    survey: {
-      questions: [
-        {
-          question: "What are the three components of Quality Score?",
-          options: [
-            "CTR, CPC, Conversions",
-            "Expected CTR, Ad Relevance, Landing Page Experience",
-            "Impressions, Clicks, Cost",
-            "Keywords, Ads, Bids",
-          ],
-          correct: 1,
-        },
-        {
-          question: "How often should you review campaign performance in detail?",
-          options: ["Daily", "Weekly", "Monthly", "All of the above for different aspects"],
-          correct: 3,
-        },
-        {
-          question: "What does ROAS stand for?",
-          options: [
-            "Return on Advertising Sales",
-            "Return on Ad Spend",
-            "Revenue on Ad Spend",
-            "Return on Advertising Strategy",
-          ],
-          correct: 1,
-        },
-      ],
-    },
+    survey: [
+      {
+        question: "What are the three components of Quality Score?",
+        options: [
+          "CTR, CPC, Conversions",
+          "Expected CTR, Ad Relevance, Landing Page Experience",
+          "Impressions, Clicks, Cost",
+          "Keywords, Ads, Bids",
+        ],
+        correct: 1,
+      },
+      {
+        question: "How often should you review campaign performance in detail?",
+        options: ["Daily", "Weekly", "Monthly", "All of the above for different aspects"],
+        correct: 3,
+      },
+      {
+        question: "What does ROAS stand for?",
+        options: [
+          "Return on Advertising Sales",
+          "Return on Ad Spend",
+          "Revenue on Ad Spend",
+          "Return on Advertising Strategy",
+        ],
+        correct: 1,
+      },
+    ],
   },
 ]
 
@@ -967,9 +957,13 @@ export default function GoogleAdsContentPage() {
               <CardContent>
                 {showSurvey ? (
                   <ModuleSurvey
-                    questions={modules[currentModule - 1]?.survey.questions || []}
+                    module={{
+                      id: currentModule,
+                      title: modules[currentModule - 1]?.title || "",
+                      survey: modules[currentModule - 1]?.survey || [],
+                    }}
                     onComplete={handleSurveyComplete}
-                    moduleTitle={modules[currentModule - 1]?.title || ""}
+                    onBack={() => setShowSurvey(false)}
                   />
                 ) : (
                   <div>

@@ -4,69 +4,62 @@ import type React from "react"
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
-import { Clock, Users, Star, Award, Lock, CheckCircle, Play, TrendingUp, Target, Video, BarChart3 } from "lucide-react"
-import { useToast } from "@/hooks/use-toast"
+import { Separator } from "@/components/ui/separator"
+import {
+  Clock,
+  Users,
+  BookOpen,
+  Award,
+  CheckCircle,
+  Star,
+  TrendingUp,
+  Target,
+  BarChart3,
+  ArrowRight,
+  Lock,
+  Loader2,
+  Music,
+  Video,
+} from "lucide-react"
 
 export default function TikTokAdsMasteryPage() {
   const [pin, setPin] = useState("")
   const [isValidating, setIsValidating] = useState(false)
+  const [error, setError] = useState("")
   const router = useRouter()
-  const { toast } = useToast()
 
   const handlePinSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-
-    if (!pin || pin.length !== 5) {
-      toast({
-        title: "Invalid PIN",
-        description: "Please enter a 5-digit PIN",
-        variant: "destructive",
-      })
+    if (pin.length !== 5) {
+      setError("Please enter a 5-digit PIN")
       return
     }
 
     setIsValidating(true)
+    setError("")
 
     try {
       const response = await fetch("/api/validate-pin", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          pin: pin.trim(),
-          courseId: "tiktok-ads-mastery",
-        }),
+        body: JSON.stringify({ pin, courseId: "tiktok-ads-mastery" }),
       })
 
       const data = await response.json()
 
-      if (data.valid) {
-        document.cookie = `course-access=tiktok-ads-mastery-${pin}; path=/; max-age=86400; secure; samesite=strict`
-
-        toast({
-          title: "Access Granted!",
-          description: "Redirecting to course content...",
-        })
-
-        setTimeout(() => {
-          router.push("/courses/tiktok-ads-mastery/content")
-        }, 1000)
+      if (data.success) {
+        // Set access cookie
+        document.cookie = `course-access=tiktok-ads-mastery; path=/; max-age=86400`
+        router.push("/courses/tiktok-ads-mastery/content")
       } else {
-        toast({
-          title: "Invalid PIN",
-          description: "The PIN you entered is incorrect. Please try again.",
-          variant: "destructive",
-        })
+        setError(data.message)
       }
     } catch (error) {
-      toast({
-        title: "Error",
-        description: "Something went wrong. Please try again.",
-        variant: "destructive",
-      })
+      setError("Connection error. Please try again.")
     } finally {
       setIsValidating(false)
     }
@@ -75,201 +68,228 @@ export default function TikTokAdsMasteryPage() {
   return (
     <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
       <div className="max-w-6xl mx-auto">
-        {/* Course Header */}
+        {/* Header */}
         <div className="text-center mb-12">
-          <Badge className="mb-4 bg-gradient-to-r from-pink-500 to-purple-600 text-white">Premium Course</Badge>
+          <Badge className="mb-4 bg-gradient-to-r from-pink-500 to-purple-600 text-white">
+            <Music className="w-3 h-3 mr-1" />
+            Mastery Course
+          </Badge>
           <h1 className="text-4xl font-bold mb-4 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
             TikTok Ads Mastery
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-300 mb-6">
-            Master TikTok advertising and reach Gen Z audiences with viral, engaging campaigns that drive real results.
+            Master TikTok advertising with viral content creation, advanced targeting, and optimization strategies for
+            maximum engagement
           </p>
-          <div className="flex justify-center mb-8">
-            <div className="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-6 py-2 rounded-full font-semibold text-lg">
-              $89 Premium Course
-            </div>
-          </div>
         </div>
 
-        {/* Course Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          <div className="text-center p-4 bg-gradient-to-br from-pink-50 to-pink-100 dark:from-pink-900/20 dark:to-pink-800/20 rounded-lg">
-            <Clock className="h-8 w-8 mx-auto mb-2 text-pink-500" />
-            <p className="text-sm text-gray-600 dark:text-gray-300">Duration</p>
-            <p className="font-semibold">10 weeks</p>
-          </div>
-          <div className="text-center p-4 bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 rounded-lg">
-            <Users className="h-8 w-8 mx-auto mb-2 text-purple-500" />
-            <p className="text-sm text-gray-600 dark:text-gray-300">Students</p>
-            <p className="font-semibold">2,100+</p>
-          </div>
-          <div className="text-center p-4 bg-gradient-to-br from-yellow-50 to-yellow-100 dark:from-yellow-900/20 dark:to-yellow-800/20 rounded-lg">
-            <Star className="h-8 w-8 mx-auto mb-2 text-yellow-500" />
-            <p className="text-sm text-gray-600 dark:text-gray-300">Rating</p>
-            <p className="font-semibold">4.9/5</p>
-          </div>
-          <div className="text-center p-4 bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 rounded-lg">
-            <Award className="h-8 w-8 mx-auto mb-2 text-green-500" />
-            <p className="text-sm text-gray-600 dark:text-gray-300">Certificate</p>
-            <p className="font-semibold">Included</p>
-          </div>
-        </div>
-
-        {/* PIN Entry Form */}
-        <Card className="max-w-md mx-auto shadow-2xl border-0 bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 mb-12">
-          <CardHeader className="text-center bg-gradient-to-r from-pink-500/10 to-purple-500/10 rounded-t-lg">
-            <div className="relative">
-              <Lock className="h-12 w-12 mx-auto mb-4 text-pink-500" />
-              <div className="absolute -top-1 -right-8">
-                <div className="w-6 h-6 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full flex items-center justify-center">
-                  <span className="text-white text-xs font-bold">!</span>
-                </div>
-              </div>
-            </div>
-            <CardTitle className="bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
-              Enter Course PIN
-            </CardTitle>
-            <p className="text-sm text-gray-600 dark:text-gray-300">
-              This is a premium course. Please enter your 5-digit PIN to access the comprehensive TikTok advertising
-              content.
-            </p>
-          </CardHeader>
-          <CardContent className="p-6">
-            <form onSubmit={handlePinSubmit} className="space-y-4">
-              <div className="relative">
-                <Input
-                  type="text"
-                  placeholder="Enter PIN (11223 or 22334)"
-                  value={pin}
-                  onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 5))}
-                  maxLength={5}
-                  disabled={isValidating}
-                  className="pl-4 pr-12 h-12 border-2 border-gray-200 dark:border-gray-600 focus:border-pink-500 dark:focus:border-pink-400 rounded-lg text-center text-lg tracking-widest"
-                />
-                <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                  <Lock className="h-5 w-5 text-gray-400" />
-                </div>
-              </div>
-              <Button
-                type="submit"
-                className="w-full h-12 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-semibold rounded-lg shadow-lg transition-all duration-200 transform hover:scale-105"
-                disabled={isValidating || pin.length !== 5}
-              >
-                {isValidating ? (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          {/* Course Info */}
+          <div className="space-y-8">
+            {/* Course Overview */}
+            <Card className="card-hover">
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <BookOpen className="h-5 w-5 mr-2 text-pink-500" />
+                  Course Overview
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
                   <div className="flex items-center">
-                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
-                    Validating...
+                    <Clock className="h-4 w-4 mr-2 text-gray-500" />
+                    <span className="text-sm">4+ Hours</span>
                   </div>
-                ) : (
                   <div className="flex items-center">
-                    <Play className="w-4 h-4 mr-2" />
-                    Access TikTok Ads Mastery
+                    <Users className="h-4 w-4 mr-2 text-gray-500" />
+                    <span className="text-sm">All Levels</span>
                   </div>
-                )}
-              </Button>
-            </form>
-            <div className="mt-4 text-center">
-              <p className="text-xs text-gray-500 dark:text-gray-400">
-                Need help? Contact our support team for assistance.
-              </p>
-            </div>
-          </CardContent>
-        </Card>
+                  <div className="flex items-center">
+                    <Award className="h-4 w-4 mr-2 text-gray-500" />
+                    <span className="text-sm">Certificate</span>
+                  </div>
+                  <div className="flex items-center">
+                    <Star className="h-4 w-4 mr-2 text-yellow-500" />
+                    <span className="text-sm">Premium</span>
+                  </div>
+                </div>
+                <Separator />
+                <p className="text-gray-600 dark:text-gray-300">
+                  Learn to create viral TikTok ads that resonate with Gen Z audiences. Master the art of short-form
+                  video advertising, advanced targeting techniques, and optimization strategies to maximize your TikTok
+                  advertising ROI.
+                </p>
+              </CardContent>
+            </Card>
 
-        {/* Course Features */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          <Card className="text-center p-6 bg-gradient-to-br from-pink-50 to-pink-100 dark:from-pink-900/20 dark:to-pink-800/20 border-pink-200 dark:border-pink-700">
-            <TrendingUp className="h-12 w-12 mx-auto mb-4 text-pink-500" />
-            <h3 className="font-semibold mb-2 text-pink-700 dark:text-pink-300">Viral Content Strategy</h3>
-            <p className="text-sm text-pink-600 dark:text-pink-400">
-              Learn to create content that goes viral and drives massive engagement
-            </p>
-          </Card>
-          <Card className="text-center p-6 bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 border-purple-200 dark:border-purple-700">
-            <Target className="h-12 w-12 mx-auto mb-4 text-purple-500" />
-            <h3 className="font-semibold mb-2 text-purple-700 dark:text-purple-300">Advanced Targeting</h3>
-            <p className="text-sm text-purple-600 dark:text-purple-400">
-              Master TikTok's unique targeting options and audience insights
-            </p>
-          </Card>
-          <Card className="text-center p-6 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 border-blue-200 dark:border-blue-700">
-            <Video className="h-12 w-12 mx-auto mb-4 text-blue-500" />
-            <h3 className="font-semibold mb-2 text-blue-700 dark:text-blue-300">Video Production</h3>
-            <p className="text-sm text-blue-600 dark:text-blue-400">
-              Create professional TikTok ads that convert and engage
-            </p>
-          </Card>
-          <Card className="text-center p-6 bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 border-green-200 dark:border-green-700">
-            <BarChart3 className="h-12 w-12 mx-auto mb-4 text-green-500" />
-            <h3 className="font-semibold mb-2 text-green-700 dark:text-green-300">Performance Analytics</h3>
-            <p className="text-sm text-green-600 dark:text-green-400">
-              Track, analyze, and optimize your TikTok ad campaigns
-            </p>
-          </Card>
+            {/* What You'll Learn */}
+            <Card className="card-hover">
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <TrendingUp className="h-5 w-5 mr-2 text-green-500" />
+                  What You'll Learn
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-3">
+                  {[
+                    "TikTok Ads Manager setup and navigation",
+                    "Viral content creation and video optimization",
+                    "Advanced targeting and audience strategies",
+                    "Campaign optimization and scaling techniques",
+                    "TikTok Shop integration and e-commerce ads",
+                    "Influencer collaboration and partnerships",
+                    "Performance tracking and analytics",
+                    "Trend identification and leveraging strategies",
+                  ].map((item, index) => (
+                    <li key={index} className="flex items-start">
+                      <CheckCircle className="h-4 w-4 mr-2 mt-0.5 text-green-500 flex-shrink-0" />
+                      <span className="text-sm">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+
+            {/* Course Modules */}
+            <Card className="card-hover">
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <BarChart3 className="h-5 w-5 mr-2 text-purple-500" />
+                  Course Modules
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {[
+                    { title: "TikTok Ads Fundamentals", duration: "80 min", icon: <Target className="h-4 w-4" /> },
+                    { title: "Viral Content Creation", duration: "90 min", icon: <Video className="h-4 w-4" /> },
+                    {
+                      title: "Advanced Targeting & Optimization",
+                      duration: "70 min",
+                      icon: <BarChart3 className="h-4 w-4" />,
+                    },
+                  ].map((module, index) => (
+                    <div
+                      key={index}
+                      className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg"
+                    >
+                      <div className="flex items-center">
+                        <div className="p-2 bg-pink-100 dark:bg-pink-900 rounded-lg mr-3">{module.icon}</div>
+                        <div>
+                          <h4 className="font-medium text-sm">{module.title}</h4>
+                          <p className="text-xs text-gray-500">{module.duration}</p>
+                        </div>
+                      </div>
+                      <Badge variant="outline" className="text-xs">
+                        Module {index + 1}
+                      </Badge>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Access Form */}
+          <div className="space-y-8">
+            <Card className="card-hover border-pink-200 dark:border-pink-800">
+              <CardHeader className="bg-gradient-to-r from-pink-50 to-purple-50 dark:from-pink-900/20 dark:to-purple-900/20">
+                <CardTitle className="flex items-center">
+                  <Lock className="h-5 w-5 mr-2 text-pink-500" />
+                  Course Access
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-6">
+                <form onSubmit={handlePinSubmit} className="space-y-4">
+                  <div>
+                    <label htmlFor="pin" className="block text-sm font-medium mb-2">
+                      Enter 5-Digit Access PIN
+                    </label>
+                    <Input
+                      id="pin"
+                      type="text"
+                      value={pin}
+                      onChange={(e) => {
+                        const value = e.target.value.replace(/\D/g, "").slice(0, 5)
+                        setPin(value)
+                        setError("")
+                      }}
+                      placeholder="11223 or 22334"
+                      className="text-center text-lg tracking-widest"
+                      maxLength={5}
+                    />
+                    {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
+                  </div>
+                  <Button
+                    type="submit"
+                    disabled={pin.length !== 5 || isValidating}
+                    className="w-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 btn-hover"
+                  >
+                    {isValidating ? (
+                      <>
+                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                        Validating...
+                      </>
+                    ) : (
+                      <>
+                        Access Course
+                        <ArrowRight className="h-4 w-4 ml-2" />
+                      </>
+                    )}
+                  </Button>
+                </form>
+                <div className="mt-4 p-3 bg-pink-50 dark:bg-pink-900/20 rounded-lg">
+                  <p className="text-xs text-pink-600 dark:text-pink-400">
+                    💡 This is a premium course. Enter your access PIN to unlock all modules and resources.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Course Features */}
+            <Card className="card-hover">
+              <CardHeader>
+                <CardTitle>Course Features</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 gap-4">
+                  {[
+                    { icon: <BookOpen className="h-4 w-4" />, text: "3 Comprehensive Modules" },
+                    { icon: <Award className="h-4 w-4" />, text: "Completion Certificate" },
+                    { icon: <Video className="h-4 w-4" />, text: "Video Creation Guide" },
+                    { icon: <TrendingUp className="h-4 w-4" />, text: "Viral Strategies" },
+                  ].map((feature, index) => (
+                    <div key={index} className="flex items-center p-2">
+                      <div className="p-2 bg-gray-100 dark:bg-gray-800 rounded-lg mr-2">{feature.icon}</div>
+                      <span className="text-xs">{feature.text}</span>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Testimonial */}
+            <Card className="card-hover bg-gradient-to-r from-pink-50 to-purple-50 dark:from-pink-900/20 dark:to-purple-900/20">
+              <CardContent className="p-6">
+                <div className="flex items-start space-x-4">
+                  <div className="flex-shrink-0">
+                    <div className="w-12 h-12 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full flex items-center justify-center">
+                      <Music className="h-6 w-6 text-white" />
+                    </div>
+                  </div>
+                  <div>
+                    <p className="text-sm italic mb-2">
+                      "This TikTok course taught me how to create content that actually converts. My client's TikTok ads
+                      now generate 5x more leads than before!"
+                    </p>
+                    <p className="text-xs font-medium">- Digital Marketing Agency Owner</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         </div>
-
-        {/* What You'll Learn */}
-        <Card className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-700">
-          <CardHeader>
-            <CardTitle className="text-center text-2xl">What You'll Master</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="space-y-3">
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>TikTok Ads Manager setup and navigation</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>Understanding TikTok's algorithm and user behavior</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>Creating viral-worthy video content and hooks</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>Advanced audience targeting and custom audiences</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>TikTok Spark Ads and branded content strategies</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>Campaign optimization and scaling techniques</span>
-                </div>
-              </div>
-              <div className="space-y-3">
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>TikTok Pixel implementation and conversion tracking</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>Influencer collaboration and partnership strategies</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>Creative testing and performance analysis</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>ROI optimization and budget management</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>TikTok Shop integration and e-commerce strategies</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>Compliance and policy best practices</span>
-                </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
       </div>
     </div>
   )
