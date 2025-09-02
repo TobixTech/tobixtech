@@ -12,22 +12,19 @@ const inter = Inter({ subsets: ["latin"] })
 export const metadata: Metadata = {
   metadataBase: new URL("https://tobixtech.vercel.app"),
   title: {
-    default: "TobixTech - Professional Web Development & Digital Marketing Training",
+    default: "TobixTech - Professional Web Development & Digital Marketing",
     template: "%s | TobixTech",
   },
   description:
-    "Master web development, digital marketing, and technology skills with TobixTech. Expert-led courses in React, Next.js, Facebook Ads, and more. Start your tech career today!",
+    "Master web development and digital marketing with expert-led courses. Learn React, Next.js, Google Ads, Facebook Ads, and more.",
   keywords: [
     "web development",
     "digital marketing",
-    "React training",
-    "Next.js courses",
+    "React",
+    "Next.js",
+    "Google Ads",
     "Facebook Ads",
-    "programming bootcamp",
-    "tech education",
     "online courses",
-    "TobixTech",
-    "coding tutorials",
   ],
   authors: [{ name: "TobixTech Team" }],
   creator: "TobixTech",
@@ -81,7 +78,7 @@ export const metadata: Metadata = {
     },
   },
   category: "education",
-    generator: 'v0.dev'
+    generator: 'v0.app'
 }
 
 const jsonLd = {
@@ -123,10 +120,10 @@ export default function RootLayout({
         <meta name="format-detection" content="telephone=no" />
       </head>
       <body className={inter.className}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange={false}>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <div className="min-h-screen bg-background">
             <Navigation />
-            <main className="pt-16">{children}</main>
+            <main>{children}</main>
             <Footer />
           </div>
           <Toaster />
