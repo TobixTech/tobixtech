@@ -2,8 +2,8 @@ import { type NextRequest, NextResponse } from "next/server"
 
 // COURSE PINS - Easy to edit and change
 const VALID_PINS = [
-  "11223", // Primary PIN
-  "22334", // Secondary PIN
+  "46418", // Primary PIN
+  "22948", // Secondary PIN
 ]
 
 export async function POST(request: NextRequest) {
