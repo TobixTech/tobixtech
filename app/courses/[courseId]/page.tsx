@@ -251,7 +251,7 @@ export default function CoursePage() {
                 <Input
                   id="pin"
                   type="text"
-                  placeholder="Enter PIN"
+                  placeholder="Enter PIN (11223 or 22334)"
                   value={pin}
                   onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 5))}
                   maxLength={5}

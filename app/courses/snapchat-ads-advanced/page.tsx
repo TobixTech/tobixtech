@@ -23,10 +23,10 @@ export default function SnapchatAdsCoursePage() {
   const [isValidating, setIsValidating] = useState(false)
 
   const handlePinValidation = async () => {
-    if (!pin || pin.length !== 4) {
+    if (!pin || pin.length !== 5) {
       toast({
         title: "Invalid PIN",
-        description: "Please enter a 4-digit PIN",
+        description: "Please enter a 5-digit PIN",
         variant: "destructive",
       })
       return
@@ -118,21 +118,21 @@ export default function SnapchatAdsCoursePage() {
             <CardContent className="space-y-4">
               <div>
                 <label htmlFor="pin" className="block text-sm font-medium mb-2">
-                  Enter your 4-digit PIN
+                  Enter your 5-digit PIN
                 </label>
                 <Input
                   id="pin"
                   type="text"
-                  placeholder="Enter PIN"
+                  placeholder="Enter PIN (11223 or 22334)"
                   value={pin}
-                  onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 4))}
-                  maxLength={4}
+                  onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 5))}
+                  maxLength={5}
                   className="text-center text-lg tracking-widest"
                 />
               </div>
 
               <div className="space-y-3">
-                <Button onClick={handlePinValidation} disabled={isValidating || pin.length !== 4} className="w-full">
+                <Button onClick={handlePinValidation} disabled={isValidating || pin.length !== 5} className="w-full">
                   {isValidating ? "Validating..." : "Validate PIN"}
                 </Button>
 

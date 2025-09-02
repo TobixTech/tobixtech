@@ -9,24 +9,34 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Clock, Users, Star, Award, Lock, CheckCircle, Play, TrendingUp, Target, Video, BarChart3 } from "lucide-react"
+import { useToast } from "@/hooks/use-toast"
 
 export default function TikTokAdsMasteryPage() {
   const [pin, setPin] = useState("")
   const [isValidating, setIsValidating] = useState(false)
-  const [error, setError] = useState("")
   const router = useRouter()
+  const { toast } = useToast()
 
   const handlePinSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+
+    if (!pin || pin.length !== 5) {
+      toast({
+        title: "Invalid PIN",
+        description: "Please enter a 5-digit PIN",
+        variant: "destructive",
+      })
+      return
+    }
+
     setIsValidating(true)
-    setError("")
 
     try {
       const response = await fetch("/api/validate-pin", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          pin,
+          pin: pin.trim(),
           courseId: "tiktok-ads-mastery",
         }),
       })
@@ -34,12 +44,29 @@ export default function TikTokAdsMasteryPage() {
       const data = await response.json()
 
       if (data.valid) {
-        router.push("/courses/tiktok-ads-mastery/content")
+        document.cookie = `course-access=tiktok-ads-mastery-${pin}; path=/; max-age=86400; secure; samesite=strict`
+
+        toast({
+          title: "Access Granted!",
+          description: "Redirecting to course content...",
+        })
+
+        setTimeout(() => {
+          router.push("/courses/tiktok-ads-mastery/content")
+        }, 1000)
       } else {
-        setError("Invalid PIN. Please try again.")
+        toast({
+          title: "Invalid PIN",
+          description: "The PIN you entered is incorrect. Please try again.",
+          variant: "destructive",
+        })
       }
     } catch (error) {
-      setError("Something went wrong. Please try again.")
+      toast({
+        title: "Error",
+        description: "Something went wrong. Please try again.",
+        variant: "destructive",
+      })
     } finally {
       setIsValidating(false)
     }
@@ -87,6 +114,67 @@ export default function TikTokAdsMasteryPage() {
             <p className="font-semibold">Included</p>
           </div>
         </div>
+
+        {/* PIN Entry Form */}
+        <Card className="max-w-md mx-auto shadow-2xl border-0 bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 mb-12">
+          <CardHeader className="text-center bg-gradient-to-r from-pink-500/10 to-purple-500/10 rounded-t-lg">
+            <div className="relative">
+              <Lock className="h-12 w-12 mx-auto mb-4 text-pink-500" />
+              <div className="absolute -top-1 -right-8">
+                <div className="w-6 h-6 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full flex items-center justify-center">
+                  <span className="text-white text-xs font-bold">!</span>
+                </div>
+              </div>
+            </div>
+            <CardTitle className="bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+              Enter Course PIN
+            </CardTitle>
+            <p className="text-sm text-gray-600 dark:text-gray-300">
+              This is a premium course. Please enter your 5-digit PIN to access the comprehensive TikTok advertising
+              content.
+            </p>
+          </CardHeader>
+          <CardContent className="p-6">
+            <form onSubmit={handlePinSubmit} className="space-y-4">
+              <div className="relative">
+                <Input
+                  type="text"
+                  placeholder="Enter PIN (11223 or 22334)"
+                  value={pin}
+                  onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 5))}
+                  maxLength={5}
+                  disabled={isValidating}
+                  className="pl-4 pr-12 h-12 border-2 border-gray-200 dark:border-gray-600 focus:border-pink-500 dark:focus:border-pink-400 rounded-lg text-center text-lg tracking-widest"
+                />
+                <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+                  <Lock className="h-5 w-5 text-gray-400" />
+                </div>
+              </div>
+              <Button
+                type="submit"
+                className="w-full h-12 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-semibold rounded-lg shadow-lg transition-all duration-200 transform hover:scale-105"
+                disabled={isValidating || pin.length !== 5}
+              >
+                {isValidating ? (
+                  <div className="flex items-center">
+                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+                    Validating...
+                  </div>
+                ) : (
+                  <div className="flex items-center">
+                    <Play className="w-4 h-4 mr-2" />
+                    Access TikTok Ads Mastery
+                  </div>
+                )}
+              </Button>
+            </form>
+            <div className="mt-4 text-center">
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                Need help? Contact our support team for assistance.
+              </p>
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Course Features */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
@@ -182,158 +270,6 @@ export default function TikTokAdsMasteryPage() {
             </div>
           </CardContent>
         </Card>
-
-        {/* PIN Entry Form */}
-        <Card className="max-w-md mx-auto shadow-2xl border-0 bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900">
-          <CardHeader className="text-center bg-gradient-to-r from-pink-500/10 to-purple-500/10 rounded-t-lg">
-            <div className="relative">
-              <Lock className="h-12 w-12 mx-auto mb-4 text-pink-500" />
-              <div className="absolute -top-1 -right-8">
-                <div className="w-6 h-6 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full flex items-center justify-center">
-                  <span className="text-white text-xs font-bold">!</span>
-                </div>
-              </div>
-            </div>
-            <CardTitle className="bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
-              Enter Course PIN
-            </CardTitle>
-            <p className="text-sm text-gray-600 dark:text-gray-300">
-              This is a premium course. Please enter your PIN to access the comprehensive TikTok advertising content.
-            </p>
-          </CardHeader>
-          <CardContent className="p-6">
-            <form onSubmit={handlePinSubmit} className="space-y-4">
-              <div className="relative">
-                <Input
-                  type="password"
-                  placeholder="Enter your course PIN"
-                  value={pin}
-                  onChange={(e) => setPin(e.target.value)}
-                  disabled={isValidating}
-                  className="pl-4 pr-12 h-12 border-2 border-gray-200 dark:border-gray-600 focus:border-pink-500 dark:focus:border-pink-400 rounded-lg"
-                />
-                <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                  <Lock className="h-5 w-5 text-gray-400" />
-                </div>
-              </div>
-              {error && (
-                <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-3">
-                  <p className="text-sm text-red-600 dark:text-red-400 flex items-center">
-                    <span className="w-4 h-4 bg-red-500 rounded-full mr-2 flex-shrink-0"></span>
-                    {error}
-                  </p>
-                </div>
-              )}
-              <Button
-                type="submit"
-                className="w-full h-12 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-semibold rounded-lg shadow-lg transition-all duration-200 transform hover:scale-105"
-                disabled={isValidating || !pin}
-              >
-                {isValidating ? (
-                  <div className="flex items-center">
-                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
-                    Validating...
-                  </div>
-                ) : (
-                  <div className="flex items-center">
-                    <Play className="w-4 h-4 mr-2" />
-                    Access TikTok Ads Mastery
-                  </div>
-                )}
-              </Button>
-            </form>
-            <div className="mt-4 text-center">
-              <p className="text-xs text-gray-500 dark:text-gray-400">
-                Need help? Contact our support team for assistance.
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Course Modules Preview */}
-        <div className="mt-12">
-          <h2 className="text-2xl font-bold text-center mb-8">Course Modules</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Card className="bg-gradient-to-br from-pink-50 to-pink-100 dark:from-pink-900/20 dark:to-pink-800/20 border-pink-200 dark:border-pink-700">
-              <CardContent className="p-6">
-                <div className="text-center">
-                  <div className="w-12 h-12 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-white font-bold">1</span>
-                  </div>
-                  <h3 className="font-semibold mb-2 text-pink-700 dark:text-pink-300">TikTok Ads Fundamentals</h3>
-                  <p className="text-sm text-pink-600 dark:text-pink-400">
-                    Master the basics of TikTok advertising and platform setup
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-            <Card className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 border-purple-200 dark:border-purple-700">
-              <CardContent className="p-6">
-                <div className="text-center">
-                  <div className="w-12 h-12 bg-gradient-to-r from-purple-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-white font-bold">2</span>
-                  </div>
-                  <h3 className="font-semibold mb-2 text-purple-700 dark:text-purple-300">Viral Content Creation</h3>
-                  <p className="text-sm text-purple-600 dark:text-purple-400">
-                    Create engaging videos that capture attention and drive action
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-            <Card className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 border-blue-200 dark:border-blue-700">
-              <CardContent className="p-6">
-                <div className="text-center">
-                  <div className="w-12 h-12 bg-gradient-to-r from-blue-500 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-white font-bold">3</span>
-                  </div>
-                  <h3 className="font-semibold mb-2 text-blue-700 dark:text-blue-300">Advanced Optimization</h3>
-                  <p className="text-sm text-blue-600 dark:text-blue-400">
-                    Scale campaigns and maximize ROI with advanced strategies
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-
-        {/* Testimonials */}
-        <div className="mt-12 text-center">
-          <h2 className="text-2xl font-bold mb-8">What Students Say</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Card className="p-6">
-              <CardContent className="p-0">
-                <div className="flex items-center mb-4">
-                  <div className="flex text-yellow-400">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-current" />
-                    ))}
-                  </div>
-                </div>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  "This course completely transformed my understanding of TikTok advertising. The viral content
-                  strategies alone paid for the course!"
-                </p>
-                <p className="font-semibold">- Sarah M., Digital Marketer</p>
-              </CardContent>
-            </Card>
-            <Card className="p-6">
-              <CardContent className="p-0">
-                <div className="flex items-center mb-4">
-                  <div className="flex text-yellow-400">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-current" />
-                    ))}
-                  </div>
-                </div>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  "Incredible depth and practical insights. I'm now running successful TikTok campaigns for multiple
-                  clients."
-                </p>
-                <p className="font-semibold">- Mike R., Agency Owner</p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
       </div>
     </div>
   )

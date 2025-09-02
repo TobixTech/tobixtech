@@ -1,726 +1,777 @@
 "use client"
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
+import { useState, useEffect } from "react"
+import { useRouter } from "next/navigation"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
-import { CheckCircle, Circle, ArrowLeft, ArrowRight, Award, BookOpen, Target, Zap } from "lucide-react"
-import Link from "next/link"
+import { Badge } from "@/components/ui/badge"
+import { Separator } from "@/components/ui/separator"
 import { ModuleSurvey } from "@/components/module-survey"
 import { FinalSurvey } from "@/components/final-survey"
 import { CertificateGenerator } from "@/components/certificate-generator"
+import {
+  ChevronLeft,
+  ChevronRight,
+  BookOpen,
+  Target,
+  Camera,
+  BarChart3,
+  CheckCircle,
+  Lock,
+  Play,
+  Eye,
+} from "lucide-react"
 
 const courseModules = [
   {
     id: 1,
-    title: "Snapchat Ads Manager Mastery",
-    duration: "45 minutes",
-    content: `
-# Snapchat Ads Manager Mastery
+    title: "Snapchat Ads Manager Fundamentals",
+    icon: <Target className="h-6 w-6" />,
+    duration: "45 min",
+    lessons: 8,
+    content: {
+      overview: "Master the Snapchat Ads Manager interface and learn to set up your first campaigns effectively.",
+      learningObjectives: [
+        "Navigate Snapchat Ads Manager with confidence",
+        "Set up business accounts and billing",
+        "Understand campaign structure and objectives",
+        "Create your first Snapchat ad campaign",
+        "Implement proper tracking and measurement",
+      ],
+      sections: [
+        {
+          title: "Getting Started with Snapchat Ads",
+          content: `
+**Welcome to Snapchat Advertising!**
 
-## Introduction to Snapchat Advertising
+Snapchat is one of the most engaging social media platforms, especially popular among Gen Z and millennials. With over 375 million daily active users, it offers unique advertising opportunities through its innovative AR technology and highly engaged user base.
 
-Snapchat has over 750 million monthly active users, with 75% being Gen Z and Millennials. This makes it a powerful platform for reaching younger demographics.
+**Why Advertise on Snapchat?**
 
-## Setting Up Your Snapchat Ads Manager
+• **Young Audience**: 75% of users are between 13-34 years old
+• **High Engagement**: Users spend an average of 30+ minutes daily on the platform
+• **AR Innovation**: Leading platform for augmented reality advertising
+• **Visual Storytelling**: Perfect for creative, visual brand campaigns
+• **Less Competition**: Lower CPMs compared to Facebook and Instagram
 
-### Step 1: Create Your Business Account
+**Key Snapchat Ad Formats:**
+
+1. **Snap Ads**: Full-screen vertical video ads (3-180 seconds)
+2. **Story Ads**: Ads that appear between user stories
+3. **Collection Ads**: Showcase multiple products in a tappable format
+4. **AR Lenses**: Interactive augmented reality experiences
+5. **Commercials**: Non-skippable 6-second video ads
+
+**Setting Up Your Business Account:**
+
 1. Go to ads.snapchat.com
-2. Click "Get Started"
+2. Click "Get Started" and choose "Business"
 3. Enter your business information
 4. Verify your email and phone number
+5. Set up billing information
+6. Accept Snapchat's advertising policies
 
-### Step 2: Account Structure
-- **Ad Account**: Top-level container for all campaigns
-- **Campaigns**: Groups of ad sets with shared objectives
-- **Ad Sets**: Groups of ads with shared targeting and budget
-- **Ads**: Individual creative assets
+**Pro Tip**: Always use a business email address and ensure your business information matches your legal business name for faster approval.
+          `,
+        },
+        {
+          title: "Snapchat Ads Manager Interface",
+          content: `
+**Navigating the Dashboard:**
 
-## Campaign Objectives
+The Snapchat Ads Manager is organized into several key sections:
 
-### Awareness Objectives
-- **Reach**: Maximize the number of people who see your ads
-- **Video Views**: Drive video completions
-- **Brand Awareness**: Increase brand recognition
+**1. Campaign Level:**
+- Set your advertising objective
+- Define your budget and schedule
+- Choose your target audience
 
-### Consideration Objectives
-- **Traffic**: Drive visits to your website
-- **App Installs**: Increase mobile app downloads
-- **Lead Generation**: Collect user information
+**2. Ad Set Level:**
+- Refine targeting options
+- Set bid strategy and optimization
+- Choose ad placements
 
-### Conversion Objectives
-- **Conversions**: Drive specific actions on your website
-- **Catalog Sales**: Promote products from your catalog
-- **Store Visits**: Drive foot traffic to physical locations
+**3. Ad Level:**
+- Upload creative assets
+- Write ad copy and headlines
+- Add call-to-action buttons
 
-## Pro Tips for Snapchat Success
+**Main Dashboard Sections:**
 
-💡 **Tip 1**: Use vertical video format (9:16) for best performance
-💡 **Tip 2**: Keep videos under 10 seconds for maximum engagement
-💡 **Tip 3**: Include captions as 60% of users watch without sound
-💡 **Tip 4**: Use bright, contrasting colors to stand out
-💡 **Tip 5**: Test different creative formats regularly
+**Campaigns Tab:**
+- View all your campaigns at a glance
+- Monitor performance metrics
+- Pause, edit, or duplicate campaigns
 
-## Targeting Options
+**Assets Tab:**
+- Manage your creative assets
+- Upload videos, images, and audio
+- Organize content by campaign or theme
 
-### Demographics
-- Age: 13-17, 18-24, 25-34, 35-44, 45-54, 55+
-- Gender: All, Male, Female, Non-binary
-- Location: Country, state, city, or custom radius
+**Audiences Tab:**
+- Create and manage custom audiences
+- Build lookalike audiences
+- Import customer lists
 
-### Interests and Behaviors
-- **Lifestyle**: Fitness enthusiasts, foodies, travelers
-- **Shopping**: Fashion lovers, tech early adopters
-- **Entertainment**: Music fans, gamers, sports fans
+**Events Tab:**
+- Set up conversion tracking
+- Monitor pixel events
+- Analyze user actions
 
-### Advanced Targeting
-- **Lookalike Audiences**: Based on your customer data
-- **Custom Audiences**: Upload customer lists
-- **Pixel Audiences**: Retarget website visitors
+**Billing Tab:**
+- View spending and invoices
+- Update payment methods
+- Set spending limits
 
-## Budget and Bidding
+**Key Metrics to Monitor:**
 
-### Budget Types
-- **Daily Budget**: Amount spent per day
-- **Lifetime Budget**: Total amount for campaign duration
+• **Impressions**: How many times your ad was shown
+• **Swipe-Ups**: Users who swiped up on your ad
+• **Video Views**: Complete or partial video views
+• **Cost Per Swipe-Up**: Average cost for each swipe-up
+• **ROAS**: Return on ad spend
+• **Frequency**: Average times users saw your ad
 
-### Bidding Strategies
-- **Auto Bid**: Snapchat optimizes for best results
-- **Target Cost**: Set target cost per result
-- **Bid Cap**: Maximum amount per result
+**Pro Tip**: Use the "Columns" dropdown to customize which metrics you see. Focus on metrics that align with your campaign objectives.
+          `,
+        },
+        {
+          title: "Campaign Objectives and Structure",
+          content: `
+**Choosing the Right Campaign Objective:**
 
-## Key Metrics to Track
+Snapchat offers several campaign objectives aligned with different business goals:
 
-### Awareness Metrics
-- **Impressions**: Number of times ad was shown
-- **Reach**: Unique users who saw your ad
-- **CPM**: Cost per 1,000 impressions
+**Awareness Objectives:**
+• **Reach**: Maximize the number of people who see your ad
+• **Video Views**: Optimize for video view completion
+• **Brand Awareness**: Increase brand recognition and recall
 
-### Engagement Metrics
-- **Swipe Up Rate**: Percentage who swiped up
-- **Video View Rate**: Percentage who watched video
-- **Story Opens**: Opens of Snap Ads stories
+**Consideration Objectives:**
+• **Website Visits**: Drive traffic to your website
+• **App Installs**: Increase mobile app downloads
+• **Lead Generation**: Collect user information through forms
 
-### Conversion Metrics
-- **Click-Through Rate (CTR)**: Clicks divided by impressions
-- **Cost Per Click (CPC)**: Average cost per click
-- **Conversion Rate**: Conversions divided by clicks
-- **Return on Ad Spend (ROAS)**: Revenue divided by ad spend
+**Conversion Objectives:**
+• **Website Conversions**: Drive specific actions on your website
+• **App Conversions**: Optimize for in-app actions
+• **Catalog Sales**: Promote products from your catalog
 
-## Common Mistakes to Avoid
+**Campaign Structure Best Practices:**
 
-❌ **Mistake 1**: Using horizontal video formats
-❌ **Mistake 2**: Creating ads that look too polished
-❌ **Mistake 3**: Ignoring Snapchat's young audience preferences
-❌ **Mistake 4**: Not testing different creative variations
-❌ **Mistake 5**: Setting budgets too low for proper optimization
+**Campaign Naming Convention:**
+Use a consistent naming structure like:
+[Objective]_[Audience]_[Creative]_[Date]
 
-## Advanced Optimization Techniques
+Example: "Conversions_Lookalike_VideoAd_Jan2024"
 
-### Creative Testing
-1. Test 3-5 different creative variations
-2. Run tests for at least 3-7 days
-3. Analyze performance by demographic
-4. Scale winning creatives
+**Budget Allocation:**
+• Start with daily budgets for better control
+• Use lifetime budgets for time-sensitive campaigns
+• Allocate 80% budget to top-performing ad sets
 
-### Audience Optimization
-1. Start with broader audiences
-2. Let Snapchat's algorithm optimize
-3. Create lookalike audiences from converters
-4. Exclude converted users from awareness campaigns
+**Ad Set Organization:**
+• Create separate ad sets for different audiences
+• Test different targeting options in separate ad sets
+• Keep creative themes consistent within ad sets
 
-### Budget Optimization
-1. Start with campaign budget optimization
-2. Allocate 80% budget to top performers
-3. Test new audiences with 20% budget
-4. Increase budgets gradually (20-50% daily)
-    `,
-    learningObjectives: [
-      "Master Snapchat Ads Manager interface and navigation",
-      "Understand campaign structure and objectives",
-      "Learn targeting options and audience creation",
-      "Implement budget and bidding strategies",
-      "Track and analyze key performance metrics",
-    ],
-    quiz: [
-      {
-        question: "What percentage of Snapchat users are Gen Z and Millennials?",
-        options: ["65%", "70%", "75%", "80%"],
-        correct: 2,
-      },
-      {
-        question: "What is the recommended video format for Snapchat ads?",
-        options: ["16:9 Horizontal", "1:1 Square", "9:16 Vertical", "4:3 Standard"],
-        correct: 2,
-      },
-      {
-        question: "What is the ideal video length for maximum engagement?",
-        options: ["Under 5 seconds", "Under 10 seconds", "Under 15 seconds", "Under 30 seconds"],
-        correct: 1,
-      },
-    ],
+**Creative Testing:**
+• Test 3-5 different creatives per ad set
+• Rotate creatives weekly to prevent ad fatigue
+• Use Snapchat's Creative Tools for better performance
+
+**Bidding Strategies:**
+
+**Auto Bid**: Let Snapchat optimize your bids automatically
+**Target Cost**: Set a target cost per result
+**Lowest Cost**: Get the most results for your budget
+**Bid Cap**: Set a maximum bid amount
+
+**Pro Tip**: Start with Auto Bid for new campaigns, then switch to Target Cost once you have performance data.
+          `,
+        },
+      ],
+    },
   },
   {
     id: 2,
-    title: "Creative Formats & Best Practices",
-    duration: "40 minutes",
-    content: `
-# Creative Formats & Best Practices
+    title: "Creative Formats & AR Lenses",
+    icon: <Camera className="h-6 w-6" />,
+    duration: "60 min",
+    lessons: 10,
+    content: {
+      overview: "Learn to create compelling Snapchat ads and leverage AR technology for immersive brand experiences.",
+      learningObjectives: [
+        "Master all Snapchat ad formats and specifications",
+        "Create engaging vertical video content",
+        "Design and implement AR Lenses",
+        "Optimize creative performance",
+        "Use Snapchat's creative tools effectively",
+      ],
+      sections: [
+        {
+          title: "Snapchat Creative Specifications",
+          content: `
+**Video Ad Specifications:**
 
-## Snapchat Ad Formats Overview
+**Snap Ads (Single Video):**
+• **Aspect Ratio**: 9:16 (vertical)
+• **Resolution**: 1080 x 1920 pixels minimum
+• **Duration**: 3-180 seconds (6-10 seconds recommended)
+• **File Size**: Maximum 1GB
+• **Format**: MP4, MOV, or AVI
 
-Snapchat offers various ad formats designed to blend seamlessly with user-generated content while driving engagement and conversions.
+**Story Ads:**
+• **Aspect Ratio**: 9:16 (vertical)
+• **Resolution**: 1080 x 1920 pixels
+• **Duration**: 3-20 seconds
+• **File Size**: Maximum 32MB
+• **Format**: MP4 or MOV
 
-## Snap Ads
+**Image Ad Specifications:**
 
-### Single Image or Video Ads
-- **Format**: 9:16 vertical orientation
-- **Duration**: Up to 10 seconds for video
-- **File Size**: Up to 32MB for video, 5MB for images
-- **Resolution**: 1080x1920 pixels minimum
+**Single Image Ads:**
+• **Aspect Ratio**: 9:16 (vertical)
+• **Resolution**: 1080 x 1920 pixels minimum
+• **File Size**: Maximum 5MB
+• **Format**: JPG or PNG
 
-### Best Practices for Snap Ads
-1. **Hook viewers in first 2 seconds**
-2. **Use bright, contrasting colors**
-3. **Include clear call-to-action**
-4. **Keep text minimal and readable**
-5. **Show product/service in action**
+**Collection Ads:**
+• **Main Image**: 1080 x 1920 pixels
+• **Product Images**: 1080 x 1080 pixels
+• **File Size**: Maximum 5MB per image
+• **Format**: JPG or PNG
 
-## Story Ads
+**Creative Best Practices:**
 
-### Multi-Snap Experience
-Story Ads appear between user stories and can contain multiple Snaps (3-20 tiles).
+**Video Content Guidelines:**
+• Start with a hook in the first 3 seconds
+• Use bright, vibrant colors
+• Include captions for sound-off viewing
+• Show your product or service early
+• End with a clear call-to-action
 
-### Story Ad Components
-- **Snap 1**: Hook and introduce brand/product
-- **Snap 2-3**: Showcase features/benefits
-- **Final Snap**: Strong call-to-action
+**Visual Design Tips:**
+• Use vertical orientation (mobile-first)
+• Keep text large and readable
+• Maintain brand consistency
+• Use high-contrast colors
+• Avoid cluttered compositions
 
-### Story Ad Best Practices
-1. **Create narrative flow between Snaps**
-2. **Use consistent branding throughout**
-3. **Include interactive elements**
-4. **End with compelling CTA**
+**Audio Considerations:**
+• Include engaging background music
+• Use clear voiceovers
+• Add sound effects for emphasis
+• Ensure audio quality is professional
+• Consider sound-off viewing experience
 
-## Collection Ads
+**Pro Tip**: Snapchat users expect authentic, less polished content. Don't over-produce your ads - make them feel native to the platform.
+          `,
+        },
+        {
+          title: "AR Lens Creation and Strategy",
+          content: `
+**Introduction to Snapchat AR Lenses:**
 
-### Product Showcase Format
-Perfect for e-commerce brands wanting to showcase multiple products.
+AR Lenses are interactive augmented reality experiences that allow users to transform their appearance, environment, or interact with virtual objects. They're one of Snapchat's most engaging ad formats.
 
-### Collection Ad Structure
-- **Hero Image/Video**: Main creative asset
-- **Product Tiles**: 4 product images below hero
-- **Instant Storefront**: Full-screen shopping experience
+**Types of AR Lenses:**
 
-### Collection Ad Optimization
-1. **Use high-quality product images**
-2. **Ensure fast loading times**
-3. **Include pricing information**
-4. **Use seasonal/trending products**
+**Face Lenses:**
+• Transform user's face with effects
+• Add virtual makeup, accessories, or animations
+• Perfect for beauty, fashion, and entertainment brands
 
-## Dynamic Ads
+**World Lenses:**
+• Place virtual objects in the real world
+• Allow users to interact with 3D models
+• Great for product demonstrations and experiences
 
-### Automated Product Promotion
-Dynamic Ads automatically promote your products to people who have shown interest.
+**Hand Tracking Lenses:**
+• Respond to hand movements and gestures
+• Create interactive games and experiences
+• Ideal for tech and gaming brands
 
-### Dynamic Ad Requirements
-- **Product Catalog**: Upload product feed
-- **Pixel Implementation**: Track user behavior
-- **Audience Creation**: Define retargeting segments
+**Body Tracking Lenses:**
+• Track full body movement
+• Enable virtual try-ons for clothing
+• Perfect for fashion and fitness brands
 
-### Dynamic Ad Benefits
-- **Personalized**: Shows relevant products
-- **Scalable**: Automatically creates ads
-- **Efficient**: Reduces manual work
-- **Performance**: Higher conversion rates
+**Creating AR Lenses with Lens Studio:**
 
-## AR Lenses (Advanced)
+**Step 1: Download Lens Studio**
+• Free software from Snapchat
+• Available for Mac and Windows
+• Includes templates and tutorials
 
-### Augmented Reality Experiences
-AR Lenses allow users to interact with your brand through augmented reality.
+**Step 2: Choose a Template**
+• Face Mask: Add textures to face
+• Face Paint: Apply makeup effects
+• 3D Object: Place objects in the world
+• Hand Tracking: Create hand interactions
 
-### AR Lens Types
-- **Face Lenses**: Overlay effects on user's face
-- **World Lenses**: Place 3D objects in environment
-- **Hand Tracking**: Interact with virtual objects
+**Step 3: Customize Your Lens**
+• Import your 3D models or textures
+• Adjust lighting and materials
+• Add animations and interactions
+• Test on different devices
 
-### AR Lens Best Practices
-1. **Keep interactions simple**
-2. **Ensure smooth performance**
-3. **Include brand elements subtly**
-4. **Test across different devices**
+**Step 4: Submit for Review**
+• Upload to Lens Studio
+• Add metadata and descriptions
+• Wait for Snapchat approval (1-7 days)
+• Publish to your ad campaigns
 
-## Creative Testing Framework
+**AR Lens Best Practices:**
 
-### A/B Testing Strategy
-Test one element at a time for clear insights.
+**Design Principles:**
+• Keep effects simple and intuitive
+• Ensure good performance on all devices
+• Make interactions obvious to users
+• Include your brand elements subtly
+• Test with different lighting conditions
 
-### Elements to Test
-- **Headlines**: Different value propositions
-- **Images**: Product shots vs lifestyle
-- **Videos**: Different hooks and lengths
-- **CTAs**: Various action words
-- **Colors**: Brand colors vs high contrast
+**User Experience:**
+• Provide clear instructions
+• Make effects shareable and fun
+• Consider different face shapes and skin tones
+• Optimize for quick loading times
+• Include a clear brand connection
 
-### Testing Process
-1. **Hypothesis**: What you expect to happen
-2. **Variables**: What you're testing
-3. **Duration**: Run for statistical significance
-4. **Analysis**: Compare performance metrics
-5. **Implementation**: Scale winning variations
+**Measurement and Optimization:**
+• Track lens opens and shares
+• Monitor completion rates
+• Analyze user-generated content
+• A/B test different versions
+• Iterate based on performance data
 
-## Platform-Specific Creative Guidelines
+**Pro Tip**: The most successful AR Lenses are those that users want to share with friends. Focus on creating fun, shareable experiences rather than overly promotional content.
+          `,
+        },
+        {
+          title: "Creative Testing and Optimization",
+          content: `
+**Creative Testing Framework:**
 
-### Snapchat Creative Principles
-1. **Authentic**: Look native to platform
-2. **Immediate**: Grab attention quickly
-3. **Personal**: Feel like friend's content
-4. **Playful**: Use Snapchat's fun nature
-5. **Mobile-First**: Designed for mobile viewing
+**Testing Variables:**
+• Video length (6s vs 15s vs 30s)
+• Opening hooks (question vs statement vs visual)
+• Call-to-action placement and wording
+• Color schemes and visual styles
+• Music and sound effects
+• Text overlay vs voiceover
 
-### Technical Specifications
+**A/B Testing Setup:**
 
-#### Video Ads
-- **Aspect Ratio**: 9:16 (vertical)
-- **Resolution**: 1080x1920 minimum
-- **Duration**: 3-10 seconds recommended
-- **File Size**: Up to 32MB
-- **Format**: MP4, MOV
+**1. Hypothesis Formation:**
+Create clear hypotheses for each test:
+"Adding captions will increase completion rates by 15%"
+"Using bright colors will improve click-through rates"
 
-#### Image Ads
-- **Aspect Ratio**: 9:16 (vertical)
-- **Resolution**: 1080x1920 minimum
-- **File Size**: Up to 5MB
-- **Format**: JPG, PNG
+**2. Test Structure:**
+• Test one variable at a time
+• Run tests for at least 7 days
+• Ensure statistical significance
+• Use identical targeting for all variants
 
-#### Story Ads
-- **Tiles**: 3-20 individual Snaps
-- **Duration**: 10 seconds per tile
-- **Navigation**: Tap to advance
+**3. Creative Variations:**
+• Create 3-5 versions per test
+• Maintain consistent branding
+• Change only the variable being tested
+• Use Snapchat's Creative Tools for quick variations
 
-## Creative Production Tips
+**Performance Analysis:**
 
-### DIY Creative Production
-1. **Use smartphone for authentic feel**
-2. **Natural lighting works best**
-3. **Keep editing minimal**
-4. **Include captions for accessibility**
-5. **Test on actual device before publishing**
+**Key Creative Metrics:**
+• **Video View Rate**: Percentage who watch your video
+• **Completion Rate**: Users who watch to the end
+• **Swipe-Up Rate**: Click-through rate for your CTA
+• **Share Rate**: Users who share your content
+• **Save Rate**: Users who save your Snap
 
-### Professional Production
-1. **Maintain authentic Snapchat aesthetic**
-2. **Avoid overly polished look**
-3. **Include user-generated content style**
-4. **Focus on storytelling over selling**
+**Creative Scoring System:**
+Rate each creative on:
+• Attention-grabbing (1-10)
+• Brand clarity (1-10)
+• Call-to-action strength (1-10)
+• Overall engagement (1-10)
+• Shareability factor (1-10)
 
-## Performance Optimization
+**Optimization Strategies:**
 
-### Creative Performance Metrics
-- **Swipe Up Rate**: Primary engagement metric
-- **Video View Rate**: Completion percentage
-- **Story Open Rate**: For Story Ads
-- **Time Spent**: Engagement duration
+**Weekly Creative Refresh:**
+• Replace lowest-performing ads
+• Test new hooks and formats
+• Seasonal and trending content updates
+• User-generated content integration
 
-### Optimization Strategies
-1. **Refresh creatives every 3-7 days**
-2. **Use 3-5 creative variations per ad set**
-3. **Analyze performance by demographic**
-4. **Scale top-performing creatives**
-5. **Pause underperforming ads quickly**
+**Creative Fatigue Prevention:**
+• Monitor frequency metrics
+• Rotate creatives every 7-14 days
+• Create seasonal variations
+• Develop evergreen content library
 
-## Seasonal Creative Strategies
+**Snapchat Creative Tools:**
 
-### Holiday Campaigns
-- **Back-to-School**: August-September
-- **Halloween**: October
-- **Black Friday/Cyber Monday**: November
-- **Holiday Season**: December
-- **New Year**: January
+**Snap Publisher:**
+• Create ads from existing content
+• Add text, stickers, and effects
+• Generate multiple variations quickly
+• Optimize for Snapchat's format
 
-### Seasonal Best Practices
-1. **Plan creative 4-6 weeks ahead**
-2. **Use seasonal colors and themes**
-3. **Include holiday-specific offers**
-4. **Create urgency with limited-time deals**
-5. **Test seasonal vs evergreen creative**
-    `,
-    learningObjectives: [
-      "Master all Snapchat ad formats and specifications",
-      "Implement creative best practices for maximum engagement",
-      "Develop effective creative testing strategies",
-      "Optimize creative performance using data insights",
-      "Create platform-native content that resonates with users",
-    ],
-    quiz: [
-      {
-        question: "What is the recommended aspect ratio for Snapchat ads?",
-        options: ["16:9", "1:1", "9:16", "4:3"],
-        correct: 2,
-      },
-      {
-        question: "How many tiles can a Story Ad contain?",
-        options: ["3-10", "3-15", "3-20", "5-25"],
-        correct: 2,
-      },
-      {
-        question: "What is the maximum file size for Snapchat video ads?",
-        options: ["16MB", "24MB", "32MB", "48MB"],
-        correct: 2,
-      },
-    ],
+**Creative Kit:**
+• Access to Snapchat's creative assets
+• Pre-made templates and layouts
+• Brand-safe music library
+• AR effect templates
+
+**Video Creation Kit:**
+• Turn static images into videos
+• Add motion and transitions
+• Include trending music
+• Generate multiple formats
+
+**Pro Tip**: The best-performing Snapchat ads feel native to the platform. Study organic Snapchat content and trending formats to inspire your creative strategy.
+          `,
+        },
+      ],
+    },
   },
   {
     id: 3,
-    title: "AR Lenses & Advanced Features",
-    duration: "50 minutes",
-    content: `
-# AR Lenses & Advanced Features
+    title: "Advanced Targeting & Optimization",
+    icon: <BarChart3 className="h-6 w-6" />,
+    duration: "50 min",
+    lessons: 9,
+    content: {
+      overview:
+        "Master advanced targeting techniques and optimization strategies to maximize your Snapchat ad performance.",
+      learningObjectives: [
+        "Implement advanced audience targeting strategies",
+        "Create and optimize custom audiences",
+        "Use lookalike audiences effectively",
+        "Master bid optimization techniques",
+        "Analyze and improve campaign performance",
+      ],
+      sections: [
+        {
+          title: "Advanced Audience Targeting",
+          content: `
+**Snapchat Targeting Options:**
 
-## Introduction to Snapchat AR
+**Demographic Targeting:**
+• **Age**: 13-17, 18-24, 25-34, 35-44, 45-54, 55+
+• **Gender**: Male, Female, All
+• **Location**: Country, state, city, postal code, radius
+• **Language**: 15+ languages available
+• **Device**: iOS, Android, specific models
 
-Augmented Reality (AR) on Snapchat allows brands to create immersive, interactive experiences that blend digital content with the real world.
+**Interest-Based Targeting:**
 
-## Types of AR Lenses
+**Lifestyle Categories:**
+• Beauty & Fashion
+• Entertainment & Media
+• Food & Beverage
+• Health & Fitness
+• Shopping & Retail
+• Sports & Outdoors
+• Technology
+• Travel & Transportation
 
-### Face Lenses
-Face Lenses use facial recognition to overlay digital effects on users' faces.
+**Behavioral Targeting:**
+• App usage patterns
+• Purchase behavior
+• Content engagement
+• Device upgrade cycles
+• Travel patterns
 
-#### Face Lens Applications
-- **Beauty/Cosmetics**: Virtual makeup try-ons
-- **Fashion**: Virtual accessories (glasses, hats)
-- **Entertainment**: Character transformations
-- **Food & Beverage**: Branded face filters
+**Advanced Targeting Strategies:**
 
-#### Face Lens Best Practices
-1. **Ensure smooth tracking across different face shapes**
-2. **Test with various lighting conditions**
-3. **Keep effects subtle for broad appeal**
-4. **Include brand elements without overwhelming**
-5. **Optimize for selfie-taking behavior**
+**Layered Targeting:**
+Combine multiple targeting options for precision:
+• Age 18-34 + Beauty Interest + iOS Users
+• Location + Income Level + Shopping Behavior
+• Lookalike + Interest + Behavioral signals
 
-### World Lenses
-World Lenses place 3D objects and effects in the user's environment.
+**Exclusion Targeting:**
+Exclude audiences to improve efficiency:
+• Existing customers (for acquisition campaigns)
+• Recent converters (to avoid over-targeting)
+• Competitors' employees
+• Irrelevant demographics
 
-#### World Lens Applications
-- **Retail**: Virtual product placement
-- **Real Estate**: Virtual home staging
-- **Automotive**: Car visualization
-- **Travel**: Destination previews
-- **Gaming**: Interactive AR games
+**Custom Audiences:**
 
-#### World Lens Best Practices
-1. **Design for various environments**
-2. **Include clear interaction cues**
-3. **Optimize for different device capabilities**
-4. **Test ground plane detection**
-5. **Consider lighting and shadows**
+**Customer List Upload:**
+• Email addresses (hashed)
+• Phone numbers (hashed)
+• Mobile Advertiser IDs (MAIDs)
+• Snapchat User IDs
 
-### Hand Tracking Lenses
-Advanced lenses that recognize and track hand movements.
+**Website Visitors:**
+• All website visitors
+• Specific page visitors
+• Time-based segments (7, 14, 30 days)
+• Behavioral segments (cart abandoners, purchasers)
 
-#### Hand Tracking Applications
-- **Interactive Games**: Gesture-based gameplay
-- **Product Demos**: Virtual product interaction
-- **Educational**: Learning through interaction
-- **Art & Creativity**: Digital drawing/sculpting
+**App Activity:**
+• App installers
+• In-app event completers
+• High-value users
+• Retention cohorts
 
-## Lens Studio Overview
+**Engagement Audiences:**
+• Video viewers (25%, 50%, 75%, 95%)
+• Profile visitors
+• Ad engagers
+• Lens users
 
-### Getting Started with Lens Studio
-Lens Studio is Snapchat's free desktop application for creating AR experiences.
+**Pro Tip**: Start broad with targeting and use Snapchat's algorithm to find your best audiences, then create custom audiences based on high-performing segments.
+          `,
+        },
+        {
+          title: "Lookalike Audiences and Scaling",
+          content: `
+**Creating Effective Lookalike Audiences:**
 
-#### Installation and Setup
-1. Download from lensstudio.snapchat.com
-2. Install on Windows or macOS
-3. Sign in with Snapchat account
-4. Complete tutorial projects
+**Source Audience Selection:**
+**Best Source Audiences:**
+• High-value customers (top 20% by revenue)
+• Recent purchasers (last 30 days)
+• Highly engaged users (multiple sessions)
+• Long-term customers (6+ months)
+• High lifetime value segments
 
-#### Lens Studio Interface
-- **Objects Panel**: Scene hierarchy
-- **Scene Panel**: 3D viewport
-- **Inspector Panel**: Object properties
-- **Resources Panel**: Assets and materials
-- **Preview Panel**: Real-time testing
+**Audience Size Guidelines:**
+• Minimum: 1,000 users for stable lookalikes
+• Optimal: 10,000-50,000 users for best performance
+• Maximum: 100,000+ users (may dilute quality)
 
-### Templates and Examples
-Lens Studio provides templates for common use cases:
+**Lookalike Percentage Options:**
+• **1%**: Most similar, smallest reach, highest quality
+• **2-5%**: Balanced similarity and reach
+• **6-10%**: Broader reach, lower similarity
+• **10%+**: Maximum reach, lowest similarity
 
-#### Face Templates
-- **Face Mesh**: 3D face tracking
-- **Face Stretch**: Face distortion effects
-- **Makeup**: Virtual cosmetics
-- **Sunglasses**: Virtual accessories
+**Scaling Strategies:**
 
-#### World Templates
-- **Object Placement**: Place 3D objects
-- **Ground Grid**: Floor plane detection
-- **Marker Tracking**: Image-based AR
-- **Hand Tracking**: Gesture recognition
+**Horizontal Scaling:**
+• Create multiple lookalike percentages (1%, 3%, 5%)
+• Test different source audiences
+• Expand to new geographic markets
+• Add complementary interest targeting
 
-## Creating Your First AR Lens
+**Vertical Scaling:**
+• Increase budgets on winning ad sets
+• Raise bids for better auction performance
+• Extend campaign duration
+• Add more creative variations
 
-### Planning Your AR Experience
-Before development, consider:
+**Campaign Budget Optimization (CBO):**
+• Let Snapchat distribute budget automatically
+• Set minimum spend per ad set if needed
+• Monitor for budget concentration issues
+• Adjust based on performance data
 
-#### User Experience Goals
-- **Engagement**: How long will users interact?
-- **Sharing**: Will users share their creations?
-- **Brand Integration**: How does it serve your brand?
-- **Technical Feasibility**: What's possible with current tech?
+**Geographic Expansion:**
+• Start with English-speaking countries
+• Expand to similar demographic markets
+• Localize creative content and copy
+• Adjust for cultural preferences
 
-#### Technical Requirements
-- **Device Compatibility**: iOS vs Android capabilities
-- **Performance**: Frame rate and battery usage
-- **File Size**: Lens download size limits
-- **Tracking Requirements**: Face, world, or hand tracking
+**Pro Tip**: Create lookalike audiences from your highest-value customers, not just your largest customer list. Quality over quantity always wins.
+          `,
+        },
+        {
+          title: "Bid Optimization and Performance Analysis",
+          content: `
+**Advanced Bidding Strategies:**
 
-### Development Process
+**Bid Strategy Selection:**
 
-#### Step 1: Concept and Storyboard
-1. Define user journey
-2. Sketch key interactions
-3. Plan brand integration points
-4. Consider sharing moments
+**Auto Bid (Recommended for Beginners):**
+• Snapchat optimizes bids automatically
+• Good for testing new audiences
+• Requires minimal management
+• Best for stable performance
 
-#### Step 2: Asset Creation
-1. **3D Models**: Create or source 3D assets
-2. **Textures**: Design materials and textures
-3. **Animations**: Plan movement and transitions
-4. **Audio**: Consider sound effects (optional)
+**Target Cost:**
+• Set target cost per result
+• More predictable costs
+• Good for budget planning
+• Requires performance history
 
-#### Step 3: Lens Studio Implementation
-1. Choose appropriate template
-2. Import 3D assets
-3. Configure tracking settings
-4. Add interactions and animations
-5. Test across different scenarios
+**Lowest Cost:**
+• Maximize results within budget
+• Can lead to cost fluctuations
+• Best for volume campaigns
+• Monitor closely for efficiency
 
-#### Step 4: Testing and Optimization
-1. Test on multiple devices
-2. Check performance metrics
-3. Validate user experience
-4. Optimize for file size
-5. Ensure brand guidelines compliance
+**Bid Cap:**
+• Set maximum bid amount
+• Prevents overspending
+• Good for competitive auctions
+• May limit delivery volume
 
-## Advanced AR Features
+**Performance Analysis Framework:**
 
-### Segmentation
-Separate people from background for advanced effects.
+**Daily Monitoring:**
+• Check spend pacing
+• Monitor key metrics
+• Identify performance anomalies
+• Pause underperforming ads
 
-#### Segmentation Applications
-- **Background Replacement**: Virtual environments
-- **Person Effects**: Isolate person for effects
-- **Object Occlusion**: Hide objects behind people
+**Weekly Analysis:**
+• Compare week-over-week performance
+• Analyze audience performance
+• Review creative metrics
+• Plan optimization actions
 
-### Machine Learning
-Use ML models for advanced recognition and classification.
+**Monthly Reviews:**
+• Comprehensive performance analysis
+• ROI and ROAS calculations
+• Audience insights and trends
+• Strategic planning adjustments
 
-#### ML Applications
-- **Object Recognition**: Identify real-world objects
-- **Style Transfer**: Apply artistic styles
-- **Pose Estimation**: Full body tracking
-- **Sentiment Analysis**: Emotion recognition
+**Key Performance Indicators:**
 
-### Physics Simulation
-Add realistic physics to AR objects.
+**Efficiency Metrics:**
+• Cost Per Mille (CPM)
+• Cost Per Click (CPC)
+• Cost Per Acquisition (CPA)
+• Return on Ad Spend (ROAS)
 
-#### Physics Applications
-- **Particle Systems**: Realistic particle effects
-- **Collision Detection**: Objects interact with environment
-- **Gravity Simulation**: Objects fall naturally
-- **Cloth Simulation**: Realistic fabric movement
+**Engagement Metrics:**
+• Click-Through Rate (CTR)
+• Video View Rate (VVR)
+• Completion Rate
+• Engagement Rate
 
-## Branded AR Lens Strategy
+**Business Metrics:**
+• Conversion Rate
+• Average Order Value
+• Customer Lifetime Value
+• Revenue Attribution
 
-### Campaign Integration
-AR Lenses work best as part of broader campaigns.
+**Optimization Techniques:**
 
-#### Campaign Types
-- **Product Launches**: Interactive product reveals
-- **Brand Awareness**: Memorable brand experiences
-- **User-Generated Content**: Encourage sharing
-- **Event Marketing**: Virtual event experiences
+**Audience Optimization:**
+• Exclude converting audiences from prospecting
+• Create suppression lists for recent customers
+• Refresh lookalike source audiences monthly
+• Test audience expansion options
 
-### Distribution Strategy
+**Creative Optimization:**
+• Rotate creatives every 7-14 days
+• Test new formats and styles
+• Use dynamic creative optimization
+• Implement user-generated content
 
-#### Organic Distribution
-- **Snapcode**: QR-like code for lens access
-- **Lens Carousel**: Featured in Snapchat's lens selection
-- **Search**: Users find through keyword search
-- **Sharing**: Users share lens with friends
+**Bid Optimization:**
+• Adjust bids based on performance data
+• Use dayparting for optimal timing
+• Implement device-specific bidding
+• Test different optimization events
 
-#### Paid Distribution
-- **Sponsored Lenses**: Promoted lens placement
-- **Lens Ads**: Traditional ads that unlock lenses
-- **Influencer Partnerships**: Creators promote lens
-- **Cross-Platform**: Promote lens on other channels
+**Budget Optimization:**
+• Reallocate budget to top performers
+• Pause underperforming ad sets
+• Scale successful campaigns gradually
+• Maintain testing budget allocation
 
-## Measuring AR Lens Performance
+**Troubleshooting Common Issues:**
 
-### Key Metrics
+**Low Delivery:**
+• Increase bid amounts
+• Expand audience size
+• Improve ad relevance score
+• Check for policy violations
 
-#### Engagement Metrics
-- **Opens**: Number of times lens was opened
-- **Plays**: Number of times lens was used
-- **Shares**: Number of Snaps shared with lens
-- **Screenshots**: Number of photos taken
+**High Costs:**
+• Narrow audience targeting
+• Improve creative quality
+• Adjust bid strategy
+• Exclude irrelevant audiences
 
-#### Reach Metrics
-- **Unique Users**: Individual users who tried lens
-- **Impressions**: Total lens exposures
-- **Viral Coefficient**: Sharing rate per user
-- **Retention**: Users who return to lens
+**Low Engagement:**
+• Test new creative formats
+• Improve opening hooks
+• Adjust targeting parameters
+• Analyze competitor strategies
 
-#### Brand Metrics
-- **Brand Recall**: Unaided brand awareness
-- **Purchase Intent**: Likelihood to buy
-- **Brand Sentiment**: Positive/negative feelings
-- **Share of Voice**: Brand mention frequency
-
-### Performance Optimization
-
-#### Creative Optimization
-1. **A/B Test Different Versions**: Test variations
-2. **Analyze User Behavior**: Where do users drop off?
-3. **Optimize for Sharing**: Make moments shareable
-4. **Refresh Content**: Keep lens feeling new
-
-#### Technical Optimization
-1. **Reduce File Size**: Faster download times
-2. **Improve Performance**: Smooth frame rates
-3. **Enhance Tracking**: Better recognition accuracy
-4. **Cross-Device Testing**: Ensure compatibility
-
-## Future of AR Advertising
-
-### Emerging Trends
-- **Shopping Integration**: Direct purchase from AR
-- **Location-Based AR**: Geo-targeted experiences
-- **Multi-User AR**: Shared AR experiences
-- **AI-Powered Personalization**: Adaptive content
-
-### Preparing for the Future
-1. **Stay Updated**: Follow Lens Studio updates
-2. **Experiment Regularly**: Try new features
-3. **Build AR Expertise**: Invest in team training
-4. **Monitor Competitors**: Learn from others' successes
-5. **Plan Long-Term**: AR as ongoing strategy
-
-## Case Studies
-
-### Beauty Brand Success
-**Challenge**: Increase product trial and purchase intent
-**Solution**: Virtual makeup try-on lens
-**Results**: 
-- 2.3M lens opens in first month
-- 67% increase in product page visits
-- 23% increase in online sales
-
-### Fashion Retailer Campaign
-**Challenge**: Drive awareness for new collection
-**Solution**: Virtual clothing try-on experience
-**Results**:
-- 5.1M unique users engaged
-- 89% completion rate
-- 45% increase in brand searches
-
-### Entertainment Property
-**Challenge**: Promote movie release
-**Solution**: Character transformation lens
-**Results**:
-- 12.7M lens plays
-- 3.2M shares to Stories
-- #1 trending lens for 2 weeks
-
-## Getting Started Checklist
-
-### Pre-Development
-- [ ] Define clear objectives
-- [ ] Research target audience preferences
-- [ ] Plan brand integration strategy
-- [ ] Allocate sufficient development time
-- [ ] Prepare 3D assets and materials
-
-### Development Phase
-- [ ] Download and learn Lens Studio
-- [ ] Start with template closest to vision
-- [ ] Test frequently during development
-- [ ] Optimize for performance
-- [ ] Prepare submission materials
-
-### Launch and Promotion
-- [ ] Submit lens for review
-- [ ] Create promotional content
-- [ ] Plan influencer partnerships
-- [ ] Set up tracking and analytics
-- [ ] Prepare for ongoing optimization
-
-### Post-Launch
-- [ ] Monitor performance metrics
-- [ ] Gather user feedback
-- [ ] Plan creative refreshes
-- [ ] Analyze ROI and learnings
-- [ ] Plan next AR experience
-    `,
-    learningObjectives: [
-      "Understand different types of AR lenses and their applications",
-      "Master Lens Studio for creating custom AR experiences",
-      "Develop strategic approach to branded AR campaigns",
-      "Implement advanced AR features and optimization techniques",
-      "Measure and optimize AR lens performance effectively",
-    ],
-    quiz: [
-      {
-        question: "What is Snapchat's desktop application for creating AR experiences?",
-        options: ["AR Studio", "Lens Creator", "Lens Studio", "Snap Studio"],
-        correct: 2,
-      },
-      {
-        question: "Which type of lens overlays effects on users' faces?",
-        options: ["World Lens", "Face Lens", "Hand Lens", "Object Lens"],
-        correct: 1,
-      },
-      {
-        question: "What is the primary metric for measuring lens engagement?",
-        options: ["Downloads", "Opens", "Clicks", "Impressions"],
-        correct: 1,
-      },
-    ],
+**Pro Tip**: Set up automated rules in Snapchat Ads Manager to pause ads that exceed your target CPA or have low engagement rates. This prevents budget waste while you're not actively monitoring.
+          `,
+        },
+      ],
+    },
   },
 ]
 
-export default function SnapchatAdsContent() {
+export default function SnapchatAdsAdvancedContent() {
+  const router = useRouter()
   const [currentModule, setCurrentModule] = useState(0)
+  const [currentSection, setCurrentSection] = useState(0)
   const [completedModules, setCompletedModules] = useState<number[]>([])
   const [showSurvey, setShowSurvey] = useState(false)
   const [showFinalSurvey, setShowFinalSurvey] = useState(false)
   const [showCertificate, setShowCertificate] = useState(false)
+  const [surveyAnswers, setSurveyAnswers] = useState<Record<string, any>>({})
 
-  const progress = (completedModules.length / courseModules.length) * 100
-
-  const handleModuleComplete = () => {
-    if (!completedModules.includes(currentModule)) {
-      setCompletedModules([...completedModules, currentModule])
+  useEffect(() => {
+    // Check if user has access
+    const hasAccess = document.cookie.includes("course-access=snapchat-ads-advanced")
+    if (!hasAccess) {
+      router.push("/courses/snapchat-ads-advanced")
     }
-    setShowSurvey(true)
+  }, [router])
+
+  const currentModuleData = courseModules[currentModule]
+  const currentSectionData = currentModuleData.content.sections[currentSection]
+  const totalSections = currentModuleData.content.sections.length
+  const progress = ((currentSection + 1) / totalSections) * 100
+
+  const handleNextSection = () => {
+    if (currentSection < totalSections - 1) {
+      setCurrentSection(currentSection + 1)
+    } else {
+      setShowSurvey(true)
+    }
   }
 
-  const handleSurveyComplete = () => {
+  const handlePrevSection = () => {
+    if (currentSection > 0) {
+      setCurrentSection(currentSection - 1)
+    }
+  }
+
+  const handleModuleComplete = (answers: any) => {
+    const newCompletedModules = [...completedModules, currentModule]
+    setCompletedModules(newCompletedModules)
+    setSurveyAnswers({ ...surveyAnswers, [`module_${currentModule}`]: answers })
     setShowSurvey(false)
+
     if (currentModule < courseModules.length - 1) {
       setCurrentModule(currentModule + 1)
+      setCurrentSection(0)
     } else {
       setShowFinalSurvey(true)
     }
   }
 
-  const handleFinalSurveyComplete = () => {
+  const handleFinalSurveyComplete = (answers: any) => {
+    setSurveyAnswers({ ...surveyAnswers, final: answers })
     setShowFinalSurvey(false)
     setShowCertificate(true)
   }
 
-  const currentModuleData = courseModules[currentModule]
+  const handleModuleSelect = (moduleIndex: number) => {
+    if (moduleIndex <= completedModules.length) {
+      setCurrentModule(moduleIndex)
+      setCurrentSection(0)
+      setShowSurvey(false)
+    }
+  }
 
   if (showCertificate) {
     return (
@@ -728,150 +779,225 @@ export default function SnapchatAdsContent() {
         courseName="Snapchat Ads Advanced"
         studentName="Course Participant"
         completionDate={new Date().toLocaleDateString()}
-        courseHours="2.25"
-        onBack={() => setShowCertificate(false)}
+        courseId="snapchat-ads-advanced"
       />
     )
   }
 
   if (showFinalSurvey) {
+    return <FinalSurvey courseName="Snapchat Ads Advanced" onComplete={handleFinalSurveyComplete} />
+  }
+
+  if (showSurvey) {
+    const surveyQuestions = [
+      {
+        id: "understanding",
+        question: `How well do you understand the concepts covered in "${currentModuleData.title}"?`,
+        type: "rating" as const,
+        required: true,
+      },
+      {
+        id: "practical",
+        question: "Which aspect of this module do you find most practical for your advertising goals?",
+        type: "text" as const,
+        required: true,
+      },
+      {
+        id: "challenges",
+        question: "What challenges do you anticipate when implementing these Snapchat advertising strategies?",
+        type: "text" as const,
+        required: false,
+      },
+    ]
+
     return (
-      <FinalSurvey
-        courseName="Snapchat Ads Advanced"
-        onComplete={handleFinalSurveyComplete}
-        onBack={() => setShowFinalSurvey(false)}
+      <ModuleSurvey
+        moduleTitle={currentModuleData.title}
+        questions={surveyQuestions}
+        onComplete={handleModuleComplete}
       />
     )
   }
 
-  if (showSurvey) {
-    return (
-      <ModuleSurvey module={currentModuleData} onComplete={handleSurveyComplete} onBack={() => setShowSurvey(false)} />
-    )
-  }
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-yellow-50 via-white to-yellow-100 dark:from-gray-900 dark:via-gray-800 dark:to-yellow-900/20">
-      <div className="container mx-auto px-4 py-8 max-w-4xl">
+    <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-100 dark:from-gray-900 dark:to-gray-800">
+      <div className="container mx-auto px-4 py-8 max-w-6xl">
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-          <Link href="/courses/snapchat-ads-advanced">
-            <Button variant="outline" className="flex items-center gap-2 bg-transparent">
-              <ArrowLeft className="w-4 h-4" />
+        <div className="mb-8">
+          <div className="flex items-center justify-between mb-4">
+            <Button
+              variant="ghost"
+              onClick={() => router.push("/courses/snapchat-ads-advanced")}
+              className="flex items-center text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
+            >
+              <ChevronLeft className="h-4 w-4 mr-2" />
               Back to Course
             </Button>
-          </Link>
-          <Badge variant="secondary" className="bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200">
-            <Target className="w-4 h-4 mr-1" />
-            Snapchat Ads Advanced
-          </Badge>
+            <Badge
+              variant="secondary"
+              className="bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200"
+            >
+              Module {currentModule + 1} of {courseModules.length}
+            </Badge>
+          </div>
+
+          <div className="text-center mb-6">
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Snapchat Ads Advanced</h1>
+            <p className="text-gray-600 dark:text-gray-300">
+              Master Snapchat advertising with AR technology and advanced targeting
+            </p>
+          </div>
+
+          {/* Progress Bar */}
+          <div className="mb-6">
+            <div className="flex justify-between text-sm text-gray-600 dark:text-gray-300 mb-2">
+              <span>Module Progress</span>
+              <span>{Math.round(progress)}% Complete</span>
+            </div>
+            <Progress value={progress} className="h-2" />
+          </div>
         </div>
 
-        {/* Progress */}
-        <Card className="mb-8 border-yellow-200 dark:border-yellow-800">
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <CardTitle className="flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-yellow-600" />
-                Course Progress
-              </CardTitle>
-              <span className="text-sm text-gray-600 dark:text-gray-400">
-                {completedModules.length} of {courseModules.length} modules completed
-              </span>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <Progress value={progress} className="mb-4" />
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {courseModules.map((module, index) => (
-                <div
-                  key={module.id}
-                  className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer transition-all ${
-                    index === currentModule
-                      ? "border-yellow-300 bg-yellow-50 dark:border-yellow-600 dark:bg-yellow-900/20"
-                      : completedModules.includes(index)
-                        ? "border-green-300 bg-green-50 dark:border-green-600 dark:bg-green-900/20"
-                        : "border-gray-200 bg-gray-50 dark:border-gray-600 dark:bg-gray-800"
-                  }`}
-                  onClick={() => setCurrentModule(index)}
-                >
-                  {completedModules.includes(index) ? (
-                    <CheckCircle className="w-5 h-5 text-green-600" />
-                  ) : (
-                    <Circle className="w-5 h-5 text-gray-400" />
-                  )}
-                  <div>
-                    <h4 className="font-medium text-sm">{module.title}</h4>
-                    <p className="text-xs text-gray-600 dark:text-gray-400">{module.duration}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Current Module */}
-        <Card className="mb-8 border-yellow-200 dark:border-yellow-800">
-          <CardHeader className="bg-gradient-to-r from-yellow-500/10 to-orange-500/10">
-            <CardTitle className="flex items-center gap-2">
-              <Zap className="w-5 h-5 text-yellow-600" />
-              {currentModuleData.title}
-            </CardTitle>
-            <p className="text-sm text-gray-600 dark:text-gray-400">Duration: {currentModuleData.duration}</p>
-          </CardHeader>
-          <CardContent className="p-6">
-            {/* Learning Objectives */}
-            <div className="mb-6">
-              <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
-                <Target className="w-5 h-5 text-yellow-600" />
-                Learning Objectives
-              </h3>
-              <ul className="space-y-2">
-                {currentModuleData.learningObjectives.map((objective, index) => (
-                  <li key={index} className="flex items-start gap-2">
-                    <CheckCircle className="w-4 h-4 text-green-600 mt-0.5 flex-shrink-0" />
-                    <span className="text-sm">{objective}</span>
-                  </li>
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+          {/* Sidebar */}
+          <div className="lg:col-span-1">
+            <Card className="sticky top-8">
+              <CardHeader>
+                <CardTitle className="flex items-center text-lg">
+                  <BookOpen className="h-5 w-5 mr-2" />
+                  Course Modules
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                {courseModules.map((module, index) => (
+                  <button
+                    key={module.id}
+                    onClick={() => handleModuleSelect(index)}
+                    disabled={index > completedModules.length}
+                    className={`w-full text-left p-3 rounded-lg transition-colors ${
+                      index === currentModule
+                        ? "bg-yellow-100 text-yellow-900 dark:bg-yellow-900 dark:text-yellow-100"
+                        : index <= completedModules.length
+                          ? "hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300"
+                          : "text-gray-400 dark:text-gray-500 cursor-not-allowed"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center">
+                        {completedModules.includes(index) ? (
+                          <CheckCircle className="h-4 w-4 mr-2 text-green-500" />
+                        ) : index === currentModule ? (
+                          <Play className="h-4 w-4 mr-2" />
+                        ) : (
+                          <Lock className="h-4 w-4 mr-2" />
+                        )}
+                        <div>
+                          <div className="font-medium text-sm">{module.title}</div>
+                          <div className="text-xs opacity-75">
+                            {module.lessons} lessons • {module.duration}
+                          </div>
+                        </div>
+                      </div>
+                      {module.icon}
+                    </div>
+                  </button>
                 ))}
-              </ul>
-            </div>
+              </CardContent>
+            </Card>
+          </div>
 
-            {/* Module Content */}
-            <div className="prose prose-sm max-w-none dark:prose-invert">
-              <div className="whitespace-pre-wrap">{currentModuleData.content}</div>
-            </div>
+          {/* Main Content */}
+          <div className="lg:col-span-3">
+            <Card className="mb-6">
+              <CardHeader className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-t-lg">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <CardTitle className="flex items-center text-xl">
+                      {currentModuleData.icon}
+                      <span className="ml-2">{currentModuleData.title}</span>
+                    </CardTitle>
+                    <p className="mt-2 opacity-90">{currentModuleData.content.overview}</p>
+                  </div>
+                  <Badge variant="secondary" className="bg-white/20 text-white border-white/30">
+                    {currentModuleData.duration}
+                  </Badge>
+                </div>
+              </CardHeader>
+              <CardContent className="p-6">
+                <div className="mb-6">
+                  <h3 className="font-semibold text-lg mb-3">Learning Objectives</h3>
+                  <ul className="space-y-2">
+                    {currentModuleData.content.learningObjectives.map((objective, index) => (
+                      <li key={index} className="flex items-start">
+                        <Target className="h-4 w-4 mr-2 mt-1 text-yellow-500 flex-shrink-0" />
+                        <span className="text-gray-700 dark:text-gray-300">{objective}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <Separator />
+              </CardContent>
+            </Card>
 
-            {/* Navigation */}
-            <div className="flex items-center justify-between mt-8 pt-6 border-t">
-              <Button
-                variant="outline"
-                onClick={() => setCurrentModule(Math.max(0, currentModule - 1))}
-                disabled={currentModule === 0}
-                className="flex items-center gap-2"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                Previous Module
-              </Button>
-
-              <Button
-                onClick={handleModuleComplete}
-                className="flex items-center gap-2 bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600"
-              >
-                {currentModule === courseModules.length - 1 ? (
-                  <>
-                    Complete Course
-                    <Award className="w-4 h-4" />
-                  </>
-                ) : (
-                  <>
-                    Complete Module
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
+            {/* Section Content */}
+            <Card>
+              <CardHeader>
+                <div className="flex items-center justify-between">
+                  <CardTitle className="text-xl">{currentSectionData.title}</CardTitle>
+                  <Badge variant="outline">
+                    Section {currentSection + 1} of {totalSections}
+                  </Badge>
+                </div>
+              </CardHeader>
+              <CardContent className="prose prose-gray dark:prose-invert max-w-none">
+                <div
+                  className="space-y-4"
+                  dangerouslySetInnerHTML={{
+                    __html: currentSectionData.content
+                      .split("\n\n")
+                      .map((paragraph) => {
+                        if (paragraph.startsWith("**") && paragraph.endsWith("**")) {
+                          return `<h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">${paragraph.slice(2, -2)}</h3>`
+                        }
+                        if (paragraph.startsWith("• ")) {
+                          const items = paragraph.split("\n").filter((item) => item.startsWith("• "))
+                          return `<ul class="list-disc list-inside space-y-1 ml-4">${items.map((item) => `<li class="text-gray-700 dark:text-gray-300">${item.slice(2)}</li>`).join("")}</ul>`
+                        }
+                        return `<p class="text-gray-700 dark:text-gray-300 leading-relaxed">${paragraph}</p>`
+                      })
+                      .join(""),
+                  }}
+                />
+              </CardContent>
+              <CardContent className="border-t bg-gray-50 dark:bg-gray-800/50">
+                <div className="flex items-center justify-between">
+                  <Button
+                    variant="outline"
+                    onClick={handlePrevSection}
+                    disabled={currentSection === 0}
+                    className="flex items-center bg-transparent"
+                  >
+                    <ChevronLeft className="h-4 w-4 mr-2" />
+                    Previous
+                  </Button>
+                  <div className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
+                    <Eye className="h-4 w-4" />
+                    <span>
+                      Section {currentSection + 1} of {totalSections}
+                    </span>
+                  </div>
+                  <Button
+                    onClick={handleNextSection}
+                    className="flex items-center bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600"
+                  >
+                    {currentSection === totalSections - 1 ? "Complete Module" : "Next"}
+                    <ChevronRight className="h-4 w-4 ml-2" />
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
       </div>
     </div>
   )
