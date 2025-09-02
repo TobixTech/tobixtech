@@ -1,197 +1,154 @@
 "use client"
 
-import * as React from "react"
+import { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { cn } from "@/lib/utils"
+import { Menu, X, Code, Palette, BookOpen, User, Phone, Briefcase, GraduationCap, MessageSquare } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  NavigationMenuTrigger,
-} from "@/components/ui/navigation-menu"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { Menu, Bot, GraduationCap, Users, Mail } from "lucide-react"
+import { LanguageSwitcher } from "@/components/language-switcher"
 
-const courses = [
-  {
-    title: "Google Ads Mastery",
-    href: "/courses/google-ads-mastery",
-    description: "Master Google Ads with advanced strategies and techniques",
-  },
-  {
-    title: "Facebook Ads Pro",
-    href: "/courses/meta-facebook-ads",
-    description: "Professional Facebook and Instagram advertising",
-  },
-  {
-    title: "Pinterest Ads Pro",
-    href: "/courses/pinterest-ads-pro",
-    description: "Visual marketing mastery with Pinterest advertising",
-  },
-  {
-    title: "Snapchat Ads Advanced",
-    href: "/courses/snapchat-ads-advanced",
-    description: "Advanced Snapchat advertising for Gen Z marketing",
-  },
-  {
-    title: "Web Development",
-    href: "/courses/web-development-fundamentals",
-    description: "Learn HTML, CSS, JavaScript and modern web development",
-  },
-  {
-    title: "React & Next.js",
-    href: "/courses/react-nextjs-bootcamp",
-    description: "Build modern web applications with React and Next.js",
-  },
+const navItems = [
+  { name: "Home", href: "/", icon: Code },
+  { name: "About", href: "/about", icon: User },
+  { name: "Skills", href: "/skills", icon: Palette },
+  { name: "Projects", href: "/projects", icon: Briefcase },
+  { name: "Courses", href: "/courses", icon: GraduationCap },
+  { name: "Blog", href: "/blog", icon: BookOpen },
+  { name: "Tobix AI", href: "/tobix-ai", icon: MessageSquare },
+  { name: "Contact", href: "/contact", icon: Phone },
 ]
 
 export function Navigation() {
+  const [isOpen, setIsOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
-  const [isOpen, setIsOpen] = React.useState(false)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20)
+    }
+    window.addEventListener("scroll", handleScroll)
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
+
+  const toggleMenu = () => setIsOpen(!isOpen)
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center justify-between">
-        <div className="flex items-center space-x-4">
-          <Link href="/" className="flex items-center space-x-2">
-            <GraduationCap className="h-6 w-6 text-primary" />
-            <span className="font-bold text-xl gradient-text">Tobix Tech</span>
+    <nav
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-lg border-b border-gray-200/20 dark:border-gray-700/20"
+          : "bg-transparent"
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          {/* Logo */}
+          <Link href="/" className="flex items-center space-x-2 group">
+            <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center transform group-hover:scale-110 transition-all duration-300 group-hover:rotate-3">
+              <Code className="h-6 w-6 text-white" />
+            </div>
+            <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent group-hover:from-purple-600 group-hover:to-blue-600 transition-all duration-300">
+              TobixTech
+            </span>
           </Link>
-        </div>
 
-        {/* Desktop Navigation */}
-        <NavigationMenu className="hidden md:flex">
-          <NavigationMenuList>
-            <NavigationMenuItem>
-              <Link href="/" legacyBehavior passHref>
-                <NavigationMenuLink
-                  className={cn(
-                    "group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50",
-                    pathname === "/" && "bg-accent/50",
-                  )}
-                >
-                  Home
-                </NavigationMenuLink>
-              </Link>
-            </NavigationMenuItem>
-
-            <NavigationMenuItem>
-              <NavigationMenuTrigger>Courses</NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
-                  {courses.map((course) => (
-                    <li key={course.title}>
-                      <NavigationMenuLink asChild>
-                        <Link
-                          href={course.href}
-                          className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
-                        >
-                          <div className="text-sm font-medium leading-none">{course.title}</div>
-                          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-                            {course.description}
-                          </p>
-                        </Link>
-                      </NavigationMenuLink>
-                    </li>
-                  ))}
-                </ul>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-
-            <NavigationMenuItem>
-              <Link href="/about" legacyBehavior passHref>
-                <NavigationMenuLink
-                  className={cn(
-                    "group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50",
-                    pathname === "/about" && "bg-accent/50",
-                  )}
-                >
-                  About
-                </NavigationMenuLink>
-              </Link>
-            </NavigationMenuItem>
-
-            <NavigationMenuItem>
-              <Link href="/contact" legacyBehavior passHref>
-                <NavigationMenuLink
-                  className={cn(
-                    "group inline-flex h-10 w-max items-center justify-center rounded-md bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground focus:outline-none disabled:pointer-events-none disabled:opacity-50 data-[active]:bg-accent/50 data-[state=open]:bg-accent/50",
-                    pathname === "/contact" && "bg-accent/50",
-                  )}
-                >
-                  Contact
-                </NavigationMenuLink>
-              </Link>
-            </NavigationMenuItem>
-          </NavigationMenuList>
-        </NavigationMenu>
-
-        <div className="flex items-center space-x-2">
-          <Button asChild variant="ghost" size="sm" className="hidden md:flex">
-            <Link href="/ai-chat" className="flex items-center space-x-2">
-              <Bot className="h-4 w-4" />
-              <span>AI Assistant</span>
-            </Link>
-          </Button>
-          <ThemeToggle />
-
-          {/* Mobile Navigation */}
-          <Sheet open={isOpen} onOpenChange={setIsOpen}>
-            <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="icon">
-                <Menu className="h-5 w-5" />
-                <span className="sr-only">Toggle menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-              <nav className="flex flex-col space-y-4">
+          {/* Desktop Navigation */}
+          <div className="hidden md:flex items-center space-x-1">
+            {navItems.map((item) => {
+              const Icon = item.icon
+              const isActive = pathname === item.href
+              return (
                 <Link
-                  href="/"
-                  className="flex items-center space-x-2 text-lg font-semibold"
-                  onClick={() => setIsOpen(false)}
+                  key={item.name}
+                  href={item.href}
+                  className={`relative px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 group ${
+                    isActive
+                      ? "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20"
+                      : "text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800"
+                  }`}
                 >
-                  <GraduationCap className="h-5 w-5" />
-                  <span>Home</span>
+                  <div className="flex items-center space-x-2">
+                    <Icon className="h-4 w-4" />
+                    <span>{item.name}</span>
+                  </div>
+                  {isActive && (
+                    <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-1 h-1 bg-blue-600 dark:bg-blue-400 rounded-full"></div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-r from-blue-500/10 to-purple-500/10 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 </Link>
+              )
+            })}
+          </div>
 
-                <div className="space-y-2">
-                  <h4 className="font-medium text-sm text-muted-foreground">Courses</h4>
-                  {courses.map((course) => (
-                    <Link
-                      key={course.title}
-                      href={course.href}
-                      className="block px-2 py-1 text-sm hover:bg-accent rounded-md"
-                      onClick={() => setIsOpen(false)}
-                    >
-                      {course.title}
-                    </Link>
-                  ))}
-                </div>
+          {/* Right side items */}
+          <div className="flex items-center space-x-4">
+            <LanguageSwitcher />
+            <ThemeToggle />
 
-                <Link href="/about" className="flex items-center space-x-2" onClick={() => setIsOpen(false)}>
-                  <Users className="h-4 w-4" />
-                  <span>About</span>
-                </Link>
-
-                <Link href="/contact" className="flex items-center space-x-2" onClick={() => setIsOpen(false)}>
-                  <Mail className="h-4 w-4" />
-                  <span>Contact</span>
-                </Link>
-
-                <Link href="/ai-chat" className="flex items-center space-x-2" onClick={() => setIsOpen(false)}>
-                  <Bot className="h-4 w-4" />
-                  <span>AI Assistant</span>
-                </Link>
-              </nav>
-            </SheetContent>
-          </Sheet>
+            {/* Mobile menu button */}
+            <Button
+              variant="ghost"
+              size="sm"
+              className="md:hidden w-10 h-10 p-0"
+              onClick={toggleMenu}
+              aria-label="Toggle menu"
+            >
+              {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </Button>
+          </div>
         </div>
       </div>
-    </header>
+
+      {/* Mobile Navigation */}
+      <div
+        className={`md:hidden transition-all duration-300 ease-in-out ${
+          isOpen
+            ? "max-h-screen opacity-100 bg-white/95 dark:bg-gray-900/95 backdrop-blur-md border-b border-gray-200/20 dark:border-gray-700/20"
+            : "max-h-0 opacity-0 overflow-hidden"
+        }`}
+      >
+        <div className="px-4 py-4 space-y-2">
+          {navItems.map((item, index) => {
+            const Icon = item.icon
+            const isActive = pathname === item.href
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                onClick={() => setIsOpen(false)}
+                className={`flex items-center space-x-3 px-4 py-3 rounded-lg text-sm font-medium transition-all duration-300 transform ${
+                  isActive
+                    ? "text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 scale-105"
+                    : "text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-100 dark:hover:bg-gray-800 hover:scale-105"
+                }`}
+                style={{
+                  animationDelay: isOpen ? `${index * 50}ms` : "0ms",
+                  animation: isOpen ? "slideInLeft 0.3s ease-out forwards" : "none",
+                }}
+              >
+                <Icon className="h-5 w-5" />
+                <span>{item.name}</span>
+                {isActive && <div className="ml-auto w-2 h-2 bg-blue-600 dark:bg-blue-400 rounded-full"></div>}
+              </Link>
+            )
+          })}
+        </div>
+      </div>
+
+      <style jsx>{`
+        @keyframes slideInLeft {
+          from {
+            opacity: 0;
+            transform: translateX(-20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateX(0);
+          }
+        }
+      `}</style>
+    </nav>
   )
 }

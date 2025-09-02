@@ -19,15 +19,17 @@ interface CertificateGeneratorProps {
   certificateData: CertificateData
 }
 
-export function CertificateGenerator({ certificateData }: CertificateGeneratorProps) {
+export default function CertificateGenerator({ certificateData }: CertificateGeneratorProps) {
   const [isGenerating, setIsGenerating] = useState(false)
 
   const handleDownload = async () => {
     setIsGenerating(true)
 
     try {
+      // Simulate certificate generation
       await new Promise((resolve) => setTimeout(resolve, 2000))
 
+      // Create certificate HTML content
       const certificateHTML = `
         <!DOCTYPE html>
         <html>
@@ -173,6 +175,7 @@ export function CertificateGenerator({ certificateData }: CertificateGeneratorPr
         </html>
       `
 
+      // Create and download the certificate
       const blob = new Blob([certificateHTML], { type: "text/html" })
       const url = URL.createObjectURL(blob)
       const a = document.createElement("a")
@@ -197,6 +200,7 @@ export function CertificateGenerator({ certificateData }: CertificateGeneratorPr
         url: window.location.href,
       })
     } else {
+      // Fallback for browsers that don't support Web Share API
       navigator.clipboard.writeText(window.location.href)
     }
   }
@@ -314,6 +318,3 @@ export function CertificateGenerator({ certificateData }: CertificateGeneratorPr
     </div>
   )
 }
-
-// Named export for compatibility
-export default CertificateGenerator

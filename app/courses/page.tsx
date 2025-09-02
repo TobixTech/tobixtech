@@ -1,250 +1,203 @@
-import Link from "next/link"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
+import { CourseCard } from "@/components/course-card"
 import { Button } from "@/components/ui/button"
-import { Clock, Users, Star, ArrowRight, BookOpen, Target, Code, Smartphone, Globe, TrendingUp } from "lucide-react"
+import { BookOpen, Users, Clock, Award } from "lucide-react"
 
 const courses = [
   {
-    id: "google-ads-mastery",
-    title: "Google Ads Mastery",
-    description:
-      "Master Google Ads with advanced strategies, campaign optimization, and ROI maximization techniques. Learn Search, Display, Shopping, YouTube, and Performance Max campaigns.",
-    image: "/placeholder.svg?height=200&width=300&text=Google+Ads",
-    duration: "8 weeks",
-    level: "Intermediate",
-    students: "2,847",
-    rating: 4.9,
-    price: "$199",
-    category: "Digital Marketing",
-    icon: Target,
-    features: [
-      "Search Campaigns",
-      "Display Ads",
-      "Shopping Ads",
-      "YouTube Ads",
-      "Performance Max",
-      "Analytics & Optimization",
-    ],
-  },
-  {
     id: "meta-facebook-ads",
-    title: "Facebook Ads Pro",
-    description:
-      "Professional Facebook and Instagram advertising with advanced targeting, creative strategies, and conversion optimization for maximum ROI.",
-    image: "/placeholder.svg?height=200&width=300&text=Facebook+Ads",
+    title: "Meta Facebook Ads Mastery",
+    description: "Complete guide to Facebook advertising, from setup to advanced optimization strategies.",
+    price: "$97",
     duration: "6 weeks",
-    level: "Intermediate",
-    students: "1,923",
-    rating: 4.8,
-    price: "$149",
-    category: "Digital Marketing",
-    icon: Users,
+    students: "1,200+",
+    level: "Beginner to Advanced",
+    image: "/placeholder.svg?height=300&width=400",
     features: [
-      "Campaign Setup",
-      "Audience Targeting",
-      "Creative Testing",
-      "Pixel Implementation",
-      "Analytics",
-      "Scaling Strategies",
-    ],
-  },
-  {
-    id: "pinterest-ads-pro",
-    title: "Pinterest Ads Pro",
-    description:
-      "Master Pinterest advertising with visual marketing strategies, audience targeting, and campaign optimization for e-commerce and brand awareness.",
-    image: "/placeholder.svg?height=200&width=300&text=Pinterest+Ads",
-    duration: "4 weeks",
-    level: "Beginner",
-    students: "856",
-    rating: 4.7,
-    price: "$99",
-    category: "Digital Marketing",
-    icon: TrendingUp,
-    features: [
-      "Visual Marketing",
-      "Pin Creation",
-      "Audience Research",
-      "Shopping Ads",
-      "Analytics",
-      "Seasonal Campaigns",
-    ],
-  },
-  {
-    id: "snapchat-ads-advanced",
-    title: "Snapchat Ads Advanced",
-    description:
-      "Advanced Snapchat advertising strategies for Gen Z marketing, AR lenses, story ads, and mobile-first campaign optimization.",
-    image: "/placeholder.svg?height=200&width=300&text=Snapchat+Ads",
-    duration: "5 weeks",
-    level: "Advanced",
-    students: "634",
-    rating: 4.6,
-    price: "$129",
-    category: "Digital Marketing",
-    icon: Smartphone,
-    features: [
-      "AR Lens Creation",
-      "Story Ads",
-      "Snap Pixel",
-      "Gen Z Marketing",
-      "Mobile Optimization",
-      "Creative Best Practices",
+      "Campaign setup and optimization",
+      "Audience targeting strategies",
+      "Ad creative best practices",
+      "Analytics and reporting",
+      "Advanced scaling techniques",
     ],
   },
   {
     id: "web-development-fundamentals",
     title: "Web Development Fundamentals",
-    description:
-      "Learn HTML, CSS, JavaScript and modern web development practices from scratch. Build responsive websites and understand web technologies.",
-    image: "/placeholder.svg?height=200&width=300&text=Web+Development",
-    duration: "12 weeks",
+    description: "Learn HTML, CSS, JavaScript, and modern web development practices from scratch.",
+    price: "$127",
+    duration: "8 weeks",
+    students: "800+",
     level: "Beginner",
-    students: "3,456",
-    rating: 4.9,
-    price: "$299",
-    category: "Web Development",
-    icon: Globe,
+    image: "/placeholder.svg?height=300&width=400",
     features: [
-      "HTML5 & CSS3",
-      "JavaScript ES6+",
-      "Responsive Design",
-      "Git & GitHub",
-      "Deployment",
-      "Portfolio Projects",
+      "HTML5 & CSS3 mastery",
+      "JavaScript fundamentals",
+      "Responsive design",
+      "Git version control",
+      "Project deployment",
     ],
   },
   {
     id: "react-nextjs-bootcamp",
     title: "React & Next.js Bootcamp",
-    description:
-      "Build modern web applications with React and Next.js. Learn hooks, state management, server-side rendering, and full-stack development.",
-    image: "/placeholder.svg?height=200&width=300&text=React+Next.js",
+    description: "Build modern web applications with React and Next.js framework.",
+    price: "$197",
     duration: "10 weeks",
+    students: "600+",
     level: "Intermediate",
-    students: "2,134",
-    rating: 4.8,
-    price: "$399",
-    category: "Web Development",
-    icon: Code,
-    features: ["React Hooks", "Next.js 14", "TypeScript", "API Routes", "Database Integration", "Deployment"],
+    image: "/placeholder.svg?height=300&width=400",
+    features: [
+      "React fundamentals & hooks",
+      "Next.js app router",
+      "State management",
+      "API integration",
+      "Full-stack development",
+    ],
+  },
+  {
+    id: "google-ads-mastery",
+    title: "Google Ads Complete Mastery",
+    description:
+      "Master Google Ads from basics to advanced strategies. Learn Search, Display, YouTube, and Shopping campaigns.",
+    price: "$89",
+    duration: "5 weeks",
+    students: "950+",
+    level: "Beginner to Advanced",
+    image: "/placeholder.svg?height=300&width=400",
+    features: [
+      "Google Ads account setup",
+      "Search & Display campaigns",
+      "YouTube advertising",
+      "Shopping campaigns",
+      "Advanced optimization",
+    ],
+  },
+  {
+    id: "pinterest-ads-pro",
+    title: "Pinterest Ads Professional",
+    description: "Learn Pinterest advertising strategies to drive traffic and sales with visual content marketing.",
+    price: "$59",
+    duration: "4 weeks",
+    students: "720+",
+    level: "Beginner to Intermediate",
+    image: "/placeholder.svg?height=300&width=400",
+    features: [
+      "Pinterest Business setup",
+      "Pin creation strategies",
+      "Audience targeting",
+      "Campaign optimization",
+      "Analytics & reporting",
+    ],
+  },
+  {
+    id: "snapchat-ads-advanced",
+    title: "Snapchat Ads Advanced",
+    description: "Master Snapchat advertising to reach younger audiences with engaging AR and video content.",
+    price: "$79",
+    duration: "4 weeks",
+    students: "540+",
+    level: "Intermediate",
+    image: "/placeholder.svg?height=300&width=400",
+    features: [
+      "Snapchat Ads Manager",
+      "AR Lens advertising",
+      "Video ad creation",
+      "Audience targeting",
+      "Campaign optimization",
+    ],
+  },
+  {
+    id: "tiktok-ads-mastery",
+    title: "TikTok Ads Complete Mastery",
+    description: "Learn TikTok advertising to reach Gen Z and millennials with viral video content strategies.",
+    price: "$89",
+    duration: "5 weeks",
+    students: "680+",
+    level: "Beginner to Advanced",
+    image: "/placeholder.svg?height=300&width=400",
+    features: [
+      "TikTok Ads Manager setup",
+      "Video content creation",
+      "Viral marketing strategies",
+      "Audience targeting",
+      "Performance optimization",
+    ],
+  },
+  {
+    id: "other-ads-coming-soon",
+    title: "Other Advertising Platforms",
+    description: "COMING SOON....... More advertising platforms and strategies will be available soon!",
+    price: "TBA",
+    duration: "Coming Soon",
+    students: "0",
+    level: "All Levels",
+    image: "/placeholder.svg?height=300&width=400",
+    features: ["LinkedIn Ads", "Twitter Ads", "Reddit Ads", "Quora Ads", "And many more..."],
   },
 ]
 
-const categories = ["All", "Digital Marketing", "Web Development"]
-
 export default function CoursesPage() {
   return (
-    <div className="container py-12">
-      <div className="space-y-8">
+    <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
+      <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="text-center space-y-4">
-          <h1 className="text-4xl font-bold">Our Courses</h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Master in-demand skills with our comprehensive courses designed by industry experts
+        <div className="text-center mb-16">
+          <h1 className="text-4xl md:text-5xl font-bold mb-6">
+            Professional <span className="text-blue-500">Courses</span>
+          </h1>
+          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
+            Master web development and digital marketing with our comprehensive courses. Learn from industry experience
+            and build real-world projects.
           </p>
         </div>
 
-        {/* Category Filter */}
-        <div className="flex justify-center space-x-2">
-          {categories.map((category) => (
-            <Badge
-              key={category}
-              variant="secondary"
-              className="cursor-pointer hover:bg-primary hover:text-primary-foreground"
-            >
-              {category}
-            </Badge>
-          ))}
+        {/* Stats */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
+          <div className="text-center">
+            <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mx-auto mb-3">
+              <Users className="h-6 w-6 text-blue-500" />
+            </div>
+            <div className="text-2xl font-bold">4,590+</div>
+            <div className="text-gray-600 dark:text-gray-300">Students</div>
+          </div>
+          <div className="text-center">
+            <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mx-auto mb-3">
+              <BookOpen className="h-6 w-6 text-blue-500" />
+            </div>
+            <div className="text-2xl font-bold">8</div>
+            <div className="text-gray-600 dark:text-gray-300">Courses</div>
+          </div>
+          <div className="text-center">
+            <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mx-auto mb-3">
+              <Clock className="h-6 w-6 text-blue-500" />
+            </div>
+            <div className="text-2xl font-bold">50+</div>
+            <div className="text-gray-600 dark:text-gray-300">Hours</div>
+          </div>
+          <div className="text-center">
+            <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mx-auto mb-3">
+              <Award className="h-6 w-6 text-blue-500" />
+            </div>
+            <div className="text-2xl font-bold">95%</div>
+            <div className="text-gray-600 dark:text-gray-300">Success Rate</div>
+          </div>
         </div>
 
         {/* Courses Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {courses.map((course) => (
-            <Card key={course.id} className="group hover:shadow-lg transition-all duration-300">
-              <div className="aspect-video bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-950 dark:to-purple-950 rounded-t-lg flex items-center justify-center relative overflow-hidden">
-                <course.icon className="h-16 w-16 text-primary group-hover:scale-110 transition-transform" />
-                <Badge className="absolute top-4 right-4" variant="secondary">
-                  {course.category}
-                </Badge>
-              </div>
-
-              <CardHeader>
-                <div className="flex items-center justify-between mb-2">
-                  <Badge
-                    variant={
-                      course.level === "Beginner"
-                        ? "default"
-                        : course.level === "Intermediate"
-                          ? "secondary"
-                          : "destructive"
-                    }
-                  >
-                    {course.level}
-                  </Badge>
-                  <div className="flex items-center space-x-1">
-                    <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                    <span className="text-sm font-medium">{course.rating}</span>
-                  </div>
-                </div>
-                <CardTitle className="group-hover:text-primary transition-colors">{course.title}</CardTitle>
-                <CardDescription className="line-clamp-3">{course.description}</CardDescription>
-              </CardHeader>
-
-              <CardContent className="space-y-4">
-                <div className="flex items-center justify-between text-sm text-muted-foreground">
-                  <div className="flex items-center space-x-1">
-                    <Clock className="h-4 w-4" />
-                    <span>{course.duration}</span>
-                  </div>
-                  <div className="flex items-center space-x-1">
-                    <Users className="h-4 w-4" />
-                    <span>{course.students} students</span>
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <h4 className="font-medium text-sm">What you'll learn:</h4>
-                  <div className="flex flex-wrap gap-1">
-                    {course.features.slice(0, 3).map((feature, index) => (
-                      <Badge key={index} variant="outline" className="text-xs">
-                        {feature}
-                      </Badge>
-                    ))}
-                    {course.features.length > 3 && (
-                      <Badge variant="outline" className="text-xs">
-                        +{course.features.length - 3} more
-                      </Badge>
-                    )}
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between pt-4 border-t">
-                  <span className="text-2xl font-bold text-primary">{course.price}</span>
-                  <Button asChild>
-                    <Link href={`/courses/${course.id}`}>
-                      Learn More
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
+            <CourseCard key={course.id} course={course} />
           ))}
         </div>
 
         {/* CTA Section */}
-        <div className="text-center space-y-4 pt-12">
-          <h2 className="text-2xl font-bold">Can't find what you're looking for?</h2>
-          <p className="text-muted-foreground">
-            We're constantly adding new courses. Contact us to suggest a topic or get notified about upcoming courses.
+        <div className="mt-16 text-center bg-blue-50 dark:bg-slate-800 rounded-2xl p-8">
+          <h2 className="text-2xl font-bold mb-4">Ready to Start Learning?</h2>
+          <p className="text-gray-600 dark:text-gray-300 mb-6">
+            Join thousands of students who have transformed their careers with our courses.
           </p>
-          <Button asChild variant="outline">
-            <Link href="/contact">
-              <BookOpen className="mr-2 h-4 w-4" />
-              Request a Course
-            </Link>
+          <Button size="lg" className="bg-blue-500 hover:bg-blue-600">
+            Get Started Today
           </Button>
         </div>
       </div>
