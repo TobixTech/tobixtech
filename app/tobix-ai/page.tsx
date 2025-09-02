@@ -8,8 +8,8 @@ import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Send, Bot, User, Sparkles, Code, Lightbulb, Zap, MessageSquare, TrendingUp } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
+import { Send, Bot, User, Sparkles, Zap, Brain } from "lucide-react"
 
 interface Message {
   id: string
@@ -18,25 +18,12 @@ interface Message {
   timestamp: Date
 }
 
-const suggestions = [
-  "How do I create a React component?",
-  "Explain JavaScript closures",
-  "Best practices for responsive design",
-  "How to optimize Google Ads campaigns?",
-  "Facebook Ads targeting strategies",
-  "Pinterest marketing tips",
-  "Snapchat Ads for Gen Z",
-  "TikTok Ads best practices",
-  "Next.js vs React differences",
-  "SEO optimization techniques",
-]
-
-export default function TobixAIPage() {
+export default function TobixAI() {
   const [messages, setMessages] = useState<Message[]>([
     {
-      id: "1",
+      id: "welcome",
       content:
-        "Hello! I'm Tobix AI, your expert development and digital marketing assistant. I specialize in cutting-edge web technologies and advanced advertising strategies. How can I help you dominate your field today?",
+        "Hello! I'm TOBIX AI, your expert assistant for technology and digital advertising. I specialize in web development, digital marketing strategies, ad campaigns, and tech solutions. How can I help you today?",
       role: "assistant",
       timestamp: new Date(),
     },
@@ -54,7 +41,8 @@ export default function TobixAIPage() {
     scrollToBottom()
   }, [messages])
 
-  const handleSendMessage = async () => {
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
     if (!input.trim() || isLoading) return
 
     const userMessage: Message = {
@@ -75,8 +63,10 @@ export default function TobixAIPage() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          message: input.trim(),
-          messages: messages.slice(-10), // Send last 10 messages for context
+          messages: [...messages, userMessage].map((msg) => ({
+            role: msg.role,
+            content: msg.content,
+          })),
         }),
       })
 
@@ -88,7 +78,7 @@ export default function TobixAIPage() {
 
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
-        content: data.response || "I apologize, but I'm having trouble responding right now. Please try again.",
+        content: data.content,
         role: "assistant",
         timestamp: new Date(),
       }
@@ -98,7 +88,7 @@ export default function TobixAIPage() {
       console.error("Error:", error)
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
-        content: "I'm sorry, I'm having trouble connecting right now. Please try again in a moment.",
+        content: "I apologize, but I'm experiencing technical difficulties. Please try again in a moment.",
         role: "assistant",
         timestamp: new Date(),
       }
@@ -108,210 +98,174 @@ export default function TobixAIPage() {
     }
   }
 
-  const handleSuggestionClick = (suggestion: string) => {
-    setInput(suggestion)
-  }
-
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault()
-      handleSendMessage()
-    }
-  }
-
   return (
-    <div className="min-h-screen pt-16 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-700">
-      <div className="container mx-auto px-4 py-8 max-w-5xl">
-        {/* Enhanced Header */}
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-blue-900">
+      <div className="container mx-auto px-4 py-8 max-w-4xl">
+        {/* Header */}
         <div className="text-center mb-8">
-          <div className="flex items-center justify-center mb-6">
+          <div className="flex items-center justify-center mb-4">
             <div className="relative">
-              <div className="w-20 h-20 bg-gradient-to-r from-purple-500 via-pink-500 to-blue-500 rounded-full flex items-center justify-center mr-6 shadow-2xl">
-                <Bot className="h-10 w-10 text-white animate-pulse" />
+              <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center shadow-lg">
+                <Brain className="w-8 h-8 text-white" />
               </div>
-              <div className="absolute -top-1 -right-1 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
-                <Sparkles className="h-3 w-3 text-white" />
+              <div className="absolute -top-1 -right-1">
+                <Sparkles className="w-6 h-6 text-yellow-400 animate-pulse" />
               </div>
-            </div>
-            <div className="text-left">
-              <h1 className="text-5xl font-bold bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600 bg-clip-text text-transparent mb-2">
-                Tobix AI
-              </h1>
-              <p className="text-xl text-gray-600 dark:text-gray-300 font-medium">
-                Elite Development & Marketing Intelligence
-              </p>
-              <p className="text-sm text-gray-500 dark:text-gray-400">Powered by Advanced AI • Real-time Insights</p>
             </div>
           </div>
-
-          <div className="flex flex-wrap justify-center gap-3 mb-8">
-            <Badge variant="secondary" className="flex items-center gap-2 px-4 py-2 text-sm">
-              <Code className="h-4 w-4" />
-              Advanced Web Development
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-2">
+            TOBIX AI
+          </h1>
+          <p className="text-lg text-gray-600 dark:text-gray-300 mb-4">
+            Your Expert Tech & Digital Marketing Assistant
+          </p>
+          <div className="flex flex-wrap justify-center gap-2">
+            <Badge variant="secondary" className="bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300">
+              <Zap className="w-3 h-3 mr-1" />
+              Web Development
             </Badge>
-            <Badge variant="secondary" className="flex items-center gap-2 px-4 py-2 text-sm">
-              <TrendingUp className="h-4 w-4" />
-              Performance Marketing
+            <Badge
+              variant="secondary"
+              className="bg-purple-100 text-purple-700 dark:bg-purple-900 dark:text-purple-300"
+            >
+              <Brain className="w-3 h-3 mr-1" />
+              Digital Marketing
             </Badge>
-            <Badge variant="secondary" className="flex items-center gap-2 px-4 py-2 text-sm">
-              <Zap className="h-4 w-4" />
-              AI-Powered Solutions
-            </Badge>
-            <Badge variant="secondary" className="flex items-center gap-2 px-4 py-2 text-sm">
-              <Lightbulb className="h-4 w-4" />
-              Strategic Consulting
+            <Badge variant="secondary" className="bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300">
+              <Sparkles className="w-3 h-3 mr-1" />
+              Ad Campaigns
             </Badge>
           </div>
         </div>
 
-        {/* Enhanced Chat Interface */}
-        <Card className="shadow-2xl border-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl">
-          <CardHeader className="border-b bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-blue-500/10 rounded-t-lg">
-            <CardTitle className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <MessageSquare className="h-6 w-6 text-purple-500" />
-                <span className="text-xl">Chat with Tobix AI</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                <span className="text-sm text-gray-500">Online</span>
-              </div>
+        {/* Chat Interface */}
+        <Card className="shadow-2xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm">
+          <CardHeader className="border-b bg-gradient-to-r from-blue-500/10 to-purple-500/10">
+            <CardTitle className="flex items-center">
+              <Bot className="w-5 h-5 mr-2 text-blue-500" />
+              Chat with TOBIX AI
             </CardTitle>
           </CardHeader>
-
           <CardContent className="p-0">
-            {/* Fixed Messages Container */}
-            <div className="h-[500px] flex flex-col">
-              <ScrollArea className="flex-1 px-6 py-4">
-                <div className="space-y-6">
-                  {messages.map((message) => (
-                    <div
-                      key={message.id}
-                      className={`flex items-start gap-4 ${message.role === "user" ? "flex-row-reverse" : "flex-row"}`}
-                    >
-                      <Avatar className="w-10 h-10 shadow-lg">
-                        <AvatarFallback
-                          className={
-                            message.role === "user"
-                              ? "bg-gradient-to-r from-blue-500 to-cyan-500 text-white"
-                              : "bg-gradient-to-r from-purple-500 to-pink-500 text-white"
-                          }
-                        >
-                          {message.role === "user" ? <User className="h-5 w-5" /> : <Bot className="h-5 w-5" />}
-                        </AvatarFallback>
-                      </Avatar>
-
+            {/* Messages Area */}
+            <ScrollArea className="h-[500px] p-4" ref={scrollAreaRef}>
+              <div className="space-y-4">
+                {messages.map((message) => (
+                  <div
+                    key={message.id}
+                    className={`flex items-start space-x-3 ${
+                      message.role === "user" ? "flex-row-reverse space-x-reverse" : ""
+                    }`}
+                  >
+                    <Avatar className="w-8 h-8 flex-shrink-0">
+                      {message.role === "assistant" ? (
+                        <>
+                          <AvatarFallback className="bg-gradient-to-r from-blue-500 to-purple-600 text-white">
+                            <Bot className="w-4 h-4" />
+                          </AvatarFallback>
+                        </>
+                      ) : (
+                        <>
+                          <AvatarFallback className="bg-gradient-to-r from-green-500 to-blue-500 text-white">
+                            <User className="w-4 h-4" />
+                          </AvatarFallback>
+                        </>
+                      )}
+                    </Avatar>
+                    <div className={`flex-1 max-w-[80%] ${message.role === "user" ? "text-right" : "text-left"}`}>
                       <div
-                        className={`max-w-[75%] rounded-2xl px-6 py-4 shadow-lg ${
+                        className={`inline-block p-3 rounded-2xl shadow-sm ${
                           message.role === "user"
-                            ? "bg-gradient-to-r from-blue-500 to-cyan-500 text-white"
-                            : "bg-white dark:bg-slate-800 text-gray-900 dark:text-gray-100 border border-gray-200 dark:border-slate-700"
+                            ? "bg-gradient-to-r from-blue-500 to-purple-600 text-white"
+                            : "bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-100"
                         }`}
                       >
-                        <div className="prose prose-sm max-w-none">
-                          <p className="text-sm leading-relaxed whitespace-pre-wrap break-words">{message.content}</p>
-                        </div>
-                        <div className="flex items-center justify-between mt-3 pt-2 border-t border-white/20 dark:border-slate-600/20">
-                          <span className="text-xs opacity-70">
-                            {message.timestamp.toLocaleTimeString([], {
-                              hour: "2-digit",
-                              minute: "2-digit",
-                              hour12: true,
-                            })}
-                          </span>
-                          {message.role === "assistant" && (
-                            <Badge variant="outline" className="text-xs">
-                              Tobix AI
-                            </Badge>
-                          )}
-                        </div>
+                        <p className="text-sm leading-relaxed whitespace-pre-wrap break-words">{message.content}</p>
                       </div>
-                    </div>
-                  ))}
-
-                  {isLoading && (
-                    <div className="flex items-start gap-4">
-                      <Avatar className="w-10 h-10 shadow-lg">
-                        <AvatarFallback className="bg-gradient-to-r from-purple-500 to-pink-500 text-white">
-                          <Bot className="h-5 w-5" />
-                        </AvatarFallback>
-                      </Avatar>
-                      <div className="bg-white dark:bg-slate-800 rounded-2xl px-6 py-4 shadow-lg border border-gray-200 dark:border-slate-700">
-                        <div className="flex items-center space-x-2">
-                          <div className="flex space-x-1">
-                            <div className="w-2 h-2 bg-purple-500 rounded-full animate-bounce"></div>
-                            <div
-                              className="w-2 h-2 bg-purple-500 rounded-full animate-bounce"
-                              style={{ animationDelay: "0.1s" }}
-                            ></div>
-                            <div
-                              className="w-2 h-2 bg-purple-500 rounded-full animate-bounce"
-                              style={{ animationDelay: "0.2s" }}
-                            ></div>
-                          </div>
-                          <span className="text-sm text-gray-500">Tobix AI is thinking...</span>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                  <div ref={messagesEndRef} />
-                </div>
-              </ScrollArea>
-
-              {/* Enhanced Suggestions */}
-              {messages.length === 1 && (
-                <div className="px-6 py-4 border-t bg-gradient-to-r from-gray-50 to-blue-50 dark:from-slate-800 dark:to-slate-700">
-                  <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-4 flex items-center gap-2">
-                    <Lightbulb className="h-4 w-4" />
-                    Popular topics to explore:
-                  </p>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                    {suggestions.slice(0, 6).map((suggestion, index) => (
-                      <Button
-                        key={index}
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handleSuggestionClick(suggestion)}
-                        className="text-xs h-9 justify-start hover:bg-purple-50 hover:border-purple-200 dark:hover:bg-slate-700"
-                      >
-                        {suggestion}
-                      </Button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Enhanced Input */}
-              <div className="px-6 py-4 border-t bg-white dark:bg-slate-900">
-                <div className="flex gap-3">
-                  <div className="flex-1 relative">
-                    <Input
-                      value={input}
-                      onChange={(e) => setInput(e.target.value)}
-                      onKeyPress={handleKeyPress}
-                      placeholder="Ask me about advanced development techniques, marketing strategies, or anything tech-related..."
-                      disabled={isLoading}
-                      className="pr-12 h-12 text-sm border-2 focus:border-purple-300 dark:focus:border-purple-600 rounded-xl"
-                    />
-                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                      <kbd className="px-2 py-1 text-xs bg-gray-100 dark:bg-slate-700 rounded">Enter</kbd>
+                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                        {message.timestamp.toLocaleTimeString([], {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })}
+                      </p>
                     </div>
                   </div>
-                  <Button
-                    onClick={handleSendMessage}
-                    disabled={!input.trim() || isLoading}
-                    className="h-12 px-6 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 rounded-xl shadow-lg"
-                  >
-                    <Send className="h-4 w-4" />
-                  </Button>
-                </div>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 text-center">
-                  Tobix AI can help with development, marketing, and business strategy
-                </p>
+                ))}
+                {isLoading && (
+                  <div className="flex items-start space-x-3">
+                    <Avatar className="w-8 h-8">
+                      <AvatarFallback className="bg-gradient-to-r from-blue-500 to-purple-600 text-white">
+                        <Bot className="w-4 h-4" />
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="bg-gray-100 dark:bg-gray-700 p-3 rounded-2xl">
+                      <div className="flex space-x-1">
+                        <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                        <div
+                          className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
+                          style={{ animationDelay: "0.1s" }}
+                        ></div>
+                        <div
+                          className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
+                          style={{ animationDelay: "0.2s" }}
+                        ></div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                <div ref={messagesEndRef} />
               </div>
+            </ScrollArea>
+
+            {/* Input Area */}
+            <div className="border-t bg-gray-50 dark:bg-gray-800/50 p-4">
+              <form onSubmit={handleSubmit} className="flex space-x-2">
+                <Input
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  placeholder="Ask me about web development, digital marketing, ad campaigns..."
+                  disabled={isLoading}
+                  className="flex-1 border-gray-200 dark:border-gray-600 focus:border-blue-500 dark:focus:border-blue-400"
+                />
+                <Button
+                  type="submit"
+                  disabled={isLoading || !input.trim()}
+                  className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white shadow-lg"
+                >
+                  <Send className="w-4 h-4" />
+                </Button>
+              </form>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 text-center">
+                TOBIX AI specializes in technology and digital marketing advice
+              </p>
             </div>
           </CardContent>
         </Card>
+
+        {/* Features */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+          <Card className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 border-blue-200 dark:border-blue-700">
+            <CardContent className="p-4 text-center">
+              <Zap className="w-8 h-8 text-blue-500 mx-auto mb-2" />
+              <h3 className="font-semibold text-blue-700 dark:text-blue-300">Web Development</h3>
+              <p className="text-sm text-blue-600 dark:text-blue-400">React, Next.js, and modern web technologies</p>
+            </CardContent>
+          </Card>
+          <Card className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 border-purple-200 dark:border-purple-700">
+            <CardContent className="p-4 text-center">
+              <Brain className="w-8 h-8 text-purple-500 mx-auto mb-2" />
+              <h3 className="font-semibold text-purple-700 dark:text-purple-300">Digital Marketing</h3>
+              <p className="text-sm text-purple-600 dark:text-purple-400">SEO, social media, and growth strategies</p>
+            </CardContent>
+          </Card>
+          <Card className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 border-green-200 dark:border-green-700">
+            <CardContent className="p-4 text-center">
+              <Sparkles className="w-8 h-8 text-green-500 mx-auto mb-2" />
+              <h3 className="font-semibold text-green-700 dark:text-green-300">Ad Campaigns</h3>
+              <p className="text-sm text-green-600 dark:text-green-400">Google, Facebook, TikTok, and more</p>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </div>
   )

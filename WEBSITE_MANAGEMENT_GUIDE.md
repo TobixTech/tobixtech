@@ -1,17 +1,20 @@
-# TobixTech Website - Complete Management Guide
+# Tobix Technology Website Management Guide
 
-This comprehensive guide will teach you how to manage, update, and expand your TobixTech website without breaking any existing functionality.
+## 🚀 Complete Guide to Managing Your Website
 
-## 📋 Table of Contents
+This guide will teach you how to safely add, edit, and manage content on your Tobix Technology website without breaking any code.
 
-1. [Project Overview](#project-overview)
-2. [Adding New Courses](#adding-new-courses)
-3. [Creating Blog Posts](#creating-blog-posts)
-4. [Managing Content](#managing-content)
-5. [Customizing Design](#customizing-design)
-6. [AI Assistant Management](#ai-assistant-management)
-7. [Safety Guidelines](#safety-guidelines)
-8. [Troubleshooting](#troubleshooting)
+---
+
+## 📚 Table of Contents
+
+1. [Adding New Courses](#adding-new-courses)
+2. [Creating Blog Posts](#creating-blog-posts)
+3. [Editing Existing Content](#editing-existing-content)
+4. [Managing Course Content](#managing-course-content)
+5. [Safety Guidelines](#safety-guidelines)
+6. [Troubleshooting](#troubleshooting)
+7. [Professional Tips](#professional-tips)
 
 ---
 
@@ -45,84 +48,63 @@ tobix-tech-portfolio/
 
 ## 📚 Adding New Courses
 
-### Step 1: Plan Your Course
+### Step 1: Update the Main Courses Page
 
-Before coding, plan:
-- Course title and description
-- Price point
-- PIN codes for access
-- Module structure
-- Learning objectives
-- Survey questions
+**File to Edit:** `app/courses/page.tsx`
 
-### Step 2: Add Course to Main Listing
+**What to Add:** Add your new course to the `courses` array:
 
-Edit `app/courses/page.tsx` and add your course to the `courses` array:
-
-\`\`\`tsx
+\`\`\`typescript
 const courses = [
   // ... existing courses
   {
-    id: "your-new-course-id",
+    id: "your-course-slug",
     title: "Your Course Title",
-    description: "Detailed course description that explains what students will learn",
-    price: "$99",
+    description: "Brief description of your course",
+    price: 99, // Your course price
     duration: "8 weeks",
-    level: "Beginner", // or "Intermediate", "Advanced"
-    modules: [
-      "Module 1: Introduction",
-      "Module 2: Core Concepts",
-      "Module 3: Advanced Techniques",
-      "Module 4: Real-world Applications",
-      "Module 5: Best Practices"
-    ],
+    level: "Beginner", // or "Intermediate" or "Advanced"
+    image: "/placeholder.svg?height=200&width=300&text=Your+Course",
+    category: "Marketing", // or "Development" or "Design"
+    rating: 4.9,
+    students: 1250,
+    instructor: "Tobix Technology",
     features: [
-      "Step-by-step tutorials",
-      "Practical exercises",
-      "Expert guidance",
-      "Certificate of completion"
-    ]
+      "Feature 1",
+      "Feature 2", 
+      "Feature 3"
+    ],
+    locked: true, // Set to true if course requires PIN
+    pin: "your-pin-here" // Only if locked is true
   }
 ]
 \`\`\`
 
-### Step 3: Create Course PIN Entry Page
+### Step 2: Create Course Landing Page
 
-Create `app/courses/your-new-course-id/page.tsx`:
+**Create New File:** `app/courses/your-course-slug/page.tsx`
 
-\`\`\`tsx
+**Template to Use:**
+\`\`\`typescript
 "use client"
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Lock, BookOpen, Clock, Users } from 'lucide-react'
+import { Clock, Users, Star, Award, Lock, CheckCircle, Play, Download } from 'lucide-react'
 
-const courseData = {
-  title: "Your Course Title",
-  description: "Detailed description of what the course covers",
-  price: "$99",
-  duration: "8 weeks",
-  level: "Beginner",
-  modules: [
-    "Module 1: Introduction",
-    "Module 2: Core Concepts",
-    // ... add all modules
-  ]
-}
-
-export default function CourseAccessPage() {
+export default function YourCoursePage() {
   const [pin, setPin] = useState("")
-  const [isLoading, setIsLoading] = useState(false)
+  const [isValidating, setIsValidating] = useState(false)
   const [error, setError] = useState("")
   const router = useRouter()
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handlePinSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setIsLoading(true)
+    setIsValidating(true)
     setError("")
 
     try {
@@ -130,355 +112,119 @@ export default function CourseAccessPage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ 
-          pin: pin.trim(), 
-          courseId: "your-new-course-id" 
+          pin, 
+          courseId: "your-course-slug" 
         }),
       })
 
       const data = await response.json()
 
-      if (data.success) {
-        router.push("/courses/your-new-course-id/content")
+      if (data.valid) {
+        router.push("/courses/your-course-slug/content")
       } else {
-        setError("Invalid PIN. Please check your PIN and try again.")
+        setError("Invalid PIN. Please try again.")
       }
     } catch (error) {
       setError("Something went wrong. Please try again.")
     } finally {
-      setIsLoading(false)
+      setIsValidating(false)
     }
   }
 
   return (
-    <div className="min-h-screen pt-16 bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-slate-900 dark:to-slate-800">
-      <div className="container mx-auto px-4 py-8 max-w-4xl">
-        {/* Course Info Section */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            {courseData.title}
-          </h1>
+    <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
+      <div className="max-w-6xl mx-auto">
+        {/* Course Header */}
+        <div className="text-center mb-12">
+          <Badge className="mb-4 bg-blue-500">Premium Course</Badge>
+          <h1 className="text-4xl font-bold mb-4">Your Course Title</h1>
           <p className="text-xl text-gray-600 dark:text-gray-300 mb-6">
-            {courseData.description}
+            Course description goes here
           </p>
-          
-          <div className="flex flex-wrap justify-center gap-4 mb-8">
-            <Badge variant="secondary" className="flex items-center gap-2">
-              <BookOpen className="h-4 w-4" />
-              {courseData.level}
-            </Badge>
-            <Badge variant="secondary" className="flex items-center gap-2">
-              <Clock className="h-4 w-4" />
-              {courseData.duration}
-            </Badge>
-            <Badge variant="secondary" className="flex items-center gap-2">
-              <Users className="h-4 w-4" />
-              {courseData.price}
-            </Badge>
+        </div>
+
+        {/* Course Stats */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          <div className="text-center">
+            <Clock className="h-8 w-8 mx-auto mb-2 text-blue-500" />
+            <p className="text-sm text-gray-600 dark:text-gray-300">Duration</p>
+            <p className="font-semibold">8 weeks</p>
+          </div>
+          <div className="text-center">
+            <Users className="h-8 w-8 mx-auto mb-2 text-green-500" />
+            <p className="text-sm text-gray-600 dark:text-gray-300">Students</p>
+            <p className="font-semibold">1,250+</p>
+          </div>
+          <div className="text-center">
+            <Star className="h-8 w-8 mx-auto mb-2 text-yellow-500" />
+            <p className="text-sm text-gray-600 dark:text-gray-300">Rating</p>
+            <p className="font-semibold">4.9/5</p>
+          </div>
+          <div className="text-center">
+            <Award className="h-8 w-8 mx-auto mb-2 text-purple-500" />
+            <p className="text-sm text-gray-600 dark:text-gray-300">Certificate</p>
+            <p className="font-semibold">Included</p>
           </div>
         </div>
 
         {/* PIN Entry Form */}
         <Card className="max-w-md mx-auto">
           <CardHeader className="text-center">
-            <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Lock className="h-8 w-8 text-blue-600 dark:text-blue-400" />
-            </div>
+            <Lock className="h-12 w-12 mx-auto mb-4 text-blue-500" />
             <CardTitle>Enter Course PIN</CardTitle>
+            <p className="text-sm text-gray-600 dark:text-gray-300">
+              This is a premium course. Please enter your PIN to access the content.
+            </p>
           </CardHeader>
           <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handlePinSubmit} className="space-y-4">
               <Input
-                type="text"
-                placeholder="Enter your PIN"
+                type="password"
+                placeholder="Enter PIN"
                 value={pin}
                 onChange={(e) => setPin(e.target.value)}
-                className="text-center text-lg"
-                disabled={isLoading}
+                disabled={isValidating}
               />
-              
               {error && (
-                <p className="text-red-500 text-sm text-center">{error}</p>
+                <p className="text-sm text-red-500">{error}</p>
               )}
-              
               <Button 
                 type="submit" 
                 className="w-full" 
-                disabled={isLoading || !pin.trim()}
+                disabled={isValidating || !pin}
               >
-                {isLoading ? "Validating..." : "Access Course"}
+                {isValidating ? "Validating..." : "Access Course"}
               </Button>
             </form>
-
-            <div className="mt-6 text-center">
-              <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
-                Don't have a PIN?
-              </p>
-              <Button
-                variant="outline"
-                onClick={() => window.open("mailto:your-email@gmail.com?subject=Course PIN Request - Your Course Title", "_blank")}
-              >
-                Request PIN
-              </Button>
-            </div>
           </CardContent>
         </Card>
-
-        {/* Course Modules Preview */}
-        <div className="mt-12">
-          <h2 className="text-2xl font-bold text-center mb-8">Course Modules</h2>
-          <div className="grid md:grid-cols-2 gap-4">
-            {courseData.modules.map((module, index) => (
-              <div key={index} className="flex items-center p-4 bg-white dark:bg-slate-800 rounded-lg shadow">
-                <div className="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center mr-3 text-sm font-bold">
-                  {index + 1}
-                </div>
-                <span className="text-gray-900 dark:text-white">{module}</span>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </div>
   )
 }
 \`\`\`
 
-### Step 4: Add PIN to Validation System
+### Step 3: Create Course Content Page
 
-Edit `app/api/validate-pin/route.ts` and add your course PIN:
+**Create New File:** `app/courses/your-course-slug/content/page.tsx`
 
-\`\`\`tsx
-const COURSE_PINS = {
-  // ... existing courses
-  "your-new-course-id": ["1234", "5678", "9999"], // Add your PINs here
-}
-\`\`\`
+**Use the existing course content files as templates** (like `app/courses/google-ads-mastery/content/page.tsx`)
 
-### Step 5: Create Course Content
+### Step 4: Update PIN Validation
 
-Create `app/courses/your-new-course-id/content/page.tsx`:
+**File to Edit:** `app/api/validate-pin/route.ts`
 
-\`\`\`tsx
-"use client"
-
-import { useState, useEffect } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Progress } from "@/components/ui/progress"
-import { Badge } from "@/components/ui/badge"
-import { ModuleSurvey } from "@/components/module-survey"
-import { CheckCircle, BookOpen, AlertCircle, Lightbulb } from 'lucide-react'
-
-const modules = [
-  {
-    id: 1,
-    title: "Module 1: Introduction to Your Topic",
-    content: {
-      title: "Getting Started with Your Topic",
-      description: "Learn the fundamentals and set up your environment",
-      learningObjectives: [
-        "Understand basic concepts",
-        "Set up development environment",
-        "Create your first project",
-        "Learn best practices"
-      ],
-      steps: [
-        {
-          title: "Understanding the Basics",
-          content: "Start by understanding what your topic is about. This includes learning the core concepts, terminology, and how it fits into the broader ecosystem.",
-          tips: "Take notes as you learn - this will help reinforce the concepts."
-        },
-        {
-          title: "Setting Up Your Environment",
-          content: "Before you can start working, you need to set up your development environment. This includes installing necessary tools and configuring your workspace.",
-          tips: "Make sure to follow the setup instructions carefully to avoid issues later."
-        },
-        {
-          title: "Your First Project",
-          content: "Now that you have everything set up, let's create your first project. This will help you apply what you've learned and get hands-on experience.",
-          tips: "Don't worry if it's not perfect - the goal is to learn and practice."
-        }
-      ]
-    },
-    survey: [
-      {
-        question: "What is the main purpose of this topic?",
-        options: [
-          "To make things complicated",
-          "To solve specific problems efficiently",
-          "To replace all existing solutions",
-          "To create more work"
-        ],
-        correct: 1
-      },
-      {
-        question: "What should you do before starting your first project?",
-        options: [
-          "Jump right in without preparation",
-          "Set up your development environment properly",
-          "Skip the learning phase",
-          "Copy someone else's work"
-        ],
-        correct: 1
-      }
-    ]
-  },
-  // Add more modules following the same structure
-]
-
-export default function CourseContent() {
-  const [currentModule, setCurrentModule] = useState(0)
-  const [completedModules, setCompletedModules] = useState<number[]>([])
-  const [showSurvey, setShowSurvey] = useState(false)
-
-  const handleModuleComplete = (moduleId: number) => {
-    if (!completedModules.includes(moduleId)) {
-      setCompletedModules([...completedModules, moduleId])
-    }
-    setShowSurvey(false)
-    
-    // Move to next module if available
-    if (currentModule < modules.length - 1) {
-      setCurrentModule(currentModule + 1)
-    }
-  }
-
-  const progress = (completedModules.length / modules.length) * 100
-
-  return (
-    <div className="min-h-screen pt-16 bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-slate-900 dark:to-slate-800">
-      <div className="container mx-auto px-4 py-8 max-w-4xl">
-        {/* Course Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            Your Course Title
-          </h1>
-          <div className="flex items-center justify-center gap-4 mb-6">
-            <Badge variant="secondary">
-              Module {currentModule + 1} of {modules.length}
-            </Badge>
-            <Badge variant="secondary">
-              {completedModules.length} Completed
-            </Badge>
-          </div>
-          <div className="max-w-md mx-auto">
-            <div className="flex justify-between text-sm text-gray-600 dark:text-gray-400 mb-2">
-              <span>Progress</span>
-              <span>{Math.round(progress)}%</span>
-            </div>
-            <Progress value={progress} className="h-2" />
-          </div>
-        </div>
-
-        {/* Module Navigation */}
-        <div className="flex flex-wrap justify-center gap-2 mb-8">
-          {modules.map((module, index) => (
-            <Button
-              key={module.id}
-              variant={currentModule === index ? "default" : "outline"}
-              size="sm"
-              onClick={() => {
-                setCurrentModule(index)
-                setShowSurvey(false)
-              }}
-              className="flex items-center gap-2"
-            >
-              {completedModules.includes(module.id) && (
-                <CheckCircle className="h-4 w-4 text-green-500" />
-              )}
-              Module {module.id}
-            </Button>
-          ))}
-        </div>
-
-        {/* Current Module Content */}
-        {!showSurvey ? (
-          <Card className="mb-8">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <BookOpen className="h-6 w-6 text-blue-500" />
-                {modules[currentModule].title}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              <div>
-                <h3 className="text-xl font-semibold mb-2">
-                  {modules[currentModule].content.title}
-                </h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  {modules[currentModule].content.description}
-                </p>
-              </div>
-
-              <div>
-                <h4 className="font-semibold mb-3 flex items-center gap-2">
-                  <AlertCircle className="h-5 w-5 text-orange-500" />
-                  Learning Objectives
-                </h4>
-                <ul className="space-y-2">
-                  {modules[currentModule].content.learningObjectives.map((objective, index) => (
-                    <li key={index} className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 text-green-500" />
-                      {objective}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="space-y-6">
-                {modules[currentModule].content.steps.map((step, index) => (
-                  <div key={index} className="border-l-4 border-blue-500 pl-4">
-                    <h5 className="font-semibold text-lg mb-2">{step.title}</h5>
-                    <p className="text-gray-700 dark:text-gray-300 mb-3">
-                      {step.content}
-                    </p>
-                    <div className="bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg p-3">
-                      <div className="flex items-center gap-2 mb-1">
-                        <Lightbulb className="h-4 w-4 text-yellow-600" />
-                        <span className="font-medium text-yellow-800 dark:text-yellow-200">
-                          Pro Tip
-                        </span>
-                      </div>
-                      <p className="text-yellow-700 dark:text-yellow-300 text-sm">
-                        {step.tips}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex justify-between pt-6">
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    if (currentModule > 0) {
-                      setCurrentModule(currentModule - 1)
-                    }
-                  }}
-                  disabled={currentModule === 0}
-                >
-                  Previous Module
-                </Button>
-                
-                <Button
-                  onClick={() => setShowSurvey(true)}
-                  className="bg-blue-500 hover:bg-blue-600"
-                >
-                  Take Module Quiz
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        ) : (
-          <ModuleSurvey
-            module={modules[currentModule]}
-            onComplete={() => handleModuleComplete(modules[currentModule].id)}
-            onBack={() => setShowSurvey(false)}
-          />
-        )}
-      </div>
-    </div>
-  )
+**Add your course PIN:**
+\`\`\`typescript
+const validPins: { [key: string]: string } = {
+  "meta-facebook-ads": "123456",
+  "web-development-fundamentals": "123456", 
+  "react-nextjs-bootcamp": "123456",
+  "google-ads-mastery": "1234",
+  "pinterest-ads-pro": "1234",
+  "snapchat-ads-advanced": "1234",
+  "tiktok-ads-mastery": "1234",
+  "your-course-slug": "your-pin-here" // Add this line
 }
 \`\`\`
 
@@ -486,82 +232,59 @@ export default function CourseContent() {
 
 ## 📝 Creating Blog Posts
 
-### Step 1: Understanding the Blog System
+### Step 1: Understanding Blog Structure
 
-The blog system is located in `app/blog/` and consists of:
-- `page.tsx` - Blog listing page
+**Blog files are located in:** `app/blog/`
+- `page.tsx` - Main blog listing page
 - `[id]/page.tsx` - Individual blog post page
-- `loading.tsx` - Loading component
 
 ### Step 2: Adding New Blog Posts
 
-Edit `app/blog/page.tsx` and add your post to the `blogPosts` array:
+**File to Edit:** `app/blog/page.tsx`
 
-\`\`\`tsx
+**Add to the `blogPosts` array:**
+\`\`\`typescript
 const blogPosts = [
   // ... existing posts
   {
     id: "your-blog-post-slug",
     title: "Your Blog Post Title",
-    excerpt: "A compelling excerpt that summarizes your post and encourages readers to click.",
-    content: `
-# Your Blog Post Title
-
-## Introduction
-
-Start with an engaging introduction that hooks your readers.
-
-## Main Content
-
-### Subheading 1
-
-Your content here. You can use:
-- Bullet points
-- **Bold text**
-- *Italic text*
-- [Links](https://example.com)
-
-### Subheading 2
-
-More content with examples:
-
-\`\`\`javascript
-// Code examples
-function example() {
-  console.log("Hello, world!");
-}
-\`\`\`
-
-## Conclusion
-
-Wrap up your post with key takeaways and next steps.
-    `,
-    author: "Your Name",
+    excerpt: "Brief description of your blog post...",
+    content: `Your full blog post content goes here. You can use markdown formatting.
+  
+  ## Subheading
+  
+  Your content with **bold text** and *italic text*.
+  
+  - List item 1
+  - List item 2
+  - List item 3
+  `,
+    author: "Tobix Technology",
     date: "2024-01-15",
     readTime: "5 min read",
-    tags: ["Web Development", "Tutorial", "JavaScript"],
-    image: "/placeholder.svg?height=400&width=600&text=Blog+Post+Image"
+    category: "Technology", // or "Marketing", "Design", etc.
+    image: "/placeholder.svg?height=400&width=600&text=Blog+Post",
+    tags: ["tag1", "tag2", "tag3"]
   }
 ]
 \`\`\`
 
-### Step 3: Blog Post Best Practices
+### Step 3: Blog Post Content Guidelines
 
-**Title Guidelines:**
-- Keep titles under 60 characters
-- Use action words and numbers
-- Make them specific and valuable
+**DO:**
+- Use clear, engaging titles
+- Write informative excerpts (150-200 characters)
+- Include relevant tags and categories
+- Use proper markdown formatting
+- Add estimated read time
+- Include high-quality images
 
-**Content Structure:**
-- Start with a hook
-- Use subheadings for easy scanning
-- Include code examples when relevant
-- End with actionable takeaways
-
-**SEO Optimization:**
-- Use relevant tags
-- Include meta descriptions
-- Optimize images with alt text
+**DON'T:**
+- Use special characters in the `id` field
+- Make excerpts too long
+- Forget to add publication date
+- Use low-quality or copyrighted images
 
 ---
 
@@ -665,40 +388,42 @@ You can extend the AI with:
 
 ## 🛡️ Safety Guidelines
 
-### What NOT to Touch
+### ⚠️ CRITICAL: What NOT to Touch
 
-**Never modify these files directly:**
-- `components/ui/*` - These are shadcn components
-- `middleware.ts` - Security configurations
-- `next.config.mjs` - Build configurations
-- `tailwind.config.ts` - Unless you know what you're doing
+**NEVER edit these files unless you're a developer:**
+- `package.json`
+- `next.config.mjs`
+- `tailwind.config.ts`
+- `tsconfig.json`
+- Any file in `components/ui/`
+- Any file in `lib/`
+- Any file in `hooks/`
 
-### Safe Modification Areas
+### ✅ Safe Files to Edit
 
-**Always safe to edit:**
-- Course content files
-- Blog post content
-- Color variables in `globals.css`
-- Navigation items in `components/navigation.tsx`
-- Footer content in `components/footer.tsx`
+**These files are safe to modify:**
+- `app/courses/page.tsx` (course listings)
+- `app/blog/page.tsx` (blog posts)
+- Course content files in `app/courses/[course-name]/content/page.tsx`
+- `app/about/page.tsx`
+- `app/contact/page.tsx`
+- `WEBSITE_MANAGEMENT_GUIDE.md` (this file)
 
-### Testing Your Changes
+### 🔒 Before Making Changes
 
-**Before deploying:**
-1. Test in development mode: `npm run dev`
-2. Check all pages load correctly
-3. Test responsive design on mobile
-4. Verify dark/light mode works
-5. Test course PIN validation
-6. Check AI chat functionality
+**Always:**
+1. **Backup first:** Make a copy of the file before editing
+2. **Test locally:** If possible, test changes on a development environment
+3. **Small changes:** Make one change at a time
+4. **Check syntax:** Ensure proper formatting and syntax
+5. **Save frequently:** Save your work regularly
 
-### Backup Strategy
-
-**Before making changes:**
-1. Create a backup of your current code
-2. Use version control (Git) to track changes
-3. Test changes in a development environment first
-4. Keep a list of what you modified
+**Never:**
+1. Delete entire sections of code
+2. Change file extensions
+3. Modify import statements
+4. Edit TypeScript interfaces unless you understand them
+5. Change component names or function names
 
 ---
 
@@ -706,142 +431,160 @@ You can extend the AI with:
 
 ### Common Issues and Solutions
 
-**Course PIN not working:**
-1. Check `app/api/validate-pin/route.ts` for correct PIN
-2. Verify course ID matches exactly
-3. Clear browser cookies and try again
+#### Issue: "Build Failed" Error
+**Cause:** Syntax error in your code
+**Solution:**
+1. Check for missing commas, brackets, or quotes
+2. Ensure all strings are properly quoted
+3. Verify array and object syntax
+4. Revert to the last working version
 
-**AI chat not responding:**
-1. Check API key in `app/api/chat/route.ts`
-2. Verify internet connection
-3. Check browser console for errors
+#### Issue: Course Not Showing Up
+**Cause:** Course not added to main courses array
+**Solution:**
+1. Check `app/courses/page.tsx`
+2. Ensure your course is in the `courses` array
+3. Verify the course `id` matches the folder name
 
-**Styling issues:**
-1. Clear browser cache
-2. Check for typos in class names
-3. Verify Tailwind classes are valid
+#### Issue: PIN Not Working
+**Cause:** PIN not added to validation system
+**Solution:**
+1. Check `app/api/validate-pin/route.ts`
+2. Add your course and PIN to the `validPins` object
+3. Ensure the course ID matches exactly
 
-**Build errors:**
-1. Check for TypeScript errors
-2. Verify all imports are correct
-3. Run `npm run build` to see specific errors
+#### Issue: Blog Post Not Displaying
+**Cause:** Blog post not added to blog array
+**Solution:**
+1. Check `app/blog/page.tsx`
+2. Add your blog post to the `blogPosts` array
+3. Verify the blog post `id` is unique
 
-### Getting Help
+### Emergency Recovery
 
-**When you need assistance:**
-1. Check this guide first
-2. Look at existing code patterns
-3. Search for similar implementations in the codebase
-4. Test changes incrementally
-
-### Performance Optimization
-
-**Keep your site fast:**
-- Optimize images before uploading
-- Keep course content concise
-- Use lazy loading for heavy components
-- Monitor Core Web Vitals
-
----
-
-## 📈 Advanced Features
-
-### Adding Analytics
-
-To track user behavior:
-
-\`\`\`tsx
-// Add to app/layout.tsx
-import { Analytics } from '@vercel/analytics/react'
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
-  return (
-    <html lang="en">
-      <body>
-        {children}
-        <Analytics />
-      </body>
-    </html>
-  )
-}
-\`\`\`
-
-### SEO Optimization
-
-Add meta tags to pages:
-
-\`\`\`tsx
-import { Metadata } from 'next'
-
-export const metadata: Metadata = {
-  title: 'Your Page Title',
-  description: 'Your page description',
-  keywords: 'relevant, keywords, here',
-  openGraph: {
-    title: 'Your Page Title',
-    description: 'Your page description',
-    images: ['/your-image.jpg'],
-  },
-}
-\`\`\`
-
-### Database Integration
-
-For dynamic content, consider adding:
-- Supabase for user data
-- Prisma for database management
-- Authentication systems
+**If something breaks:**
+1. **Don't panic** - most issues are fixable
+2. **Revert changes** - Go back to the last working version
+3. **Check the error message** - It usually tells you what's wrong
+4. **Ask for help** - Contact your developer if needed
 
 ---
 
-## 🚀 Deployment
+## 💡 Professional Tips
 
-### Pre-deployment Checklist
+### Content Creation Best Practices
 
-- [ ] All courses have proper PIN validation
-- [ ] AI chat is working correctly
-- [ ] All pages load without errors
-- [ ] Responsive design works on mobile
-- [ ] Dark/light mode functions properly
-- [ ] All links work correctly
-- [ ] Images load properly
-- [ ] Forms submit successfully
+#### For Courses:
+- **Clear Learning Objectives:** Define what students will learn
+- **Progressive Difficulty:** Start easy, build complexity
+- **Practical Examples:** Include real-world applications
+- **Interactive Elements:** Use surveys and quizzes
+- **Professional Presentation:** Maintain consistent formatting
 
-### Environment Variables
+#### For Blog Posts:
+- **SEO-Friendly Titles:** Use keywords naturally
+- **Engaging Introductions:** Hook readers immediately
+- **Scannable Content:** Use headings, bullets, and short paragraphs
+- **Call-to-Actions:** Guide readers to next steps
+- **Regular Updates:** Keep content fresh and relevant
 
-Set these in your hosting platform:
-\`\`\`
-GEMINI_API_KEY=your_api_key_here
-NODE_ENV=production
-\`\`\`
+### Maintenance Schedule
 
-### Build Commands
+#### Weekly:
+- Review new blog post ideas
+- Check course completion rates
+- Monitor user feedback
 
-\`\`\`bash
-npm run build    # Build for production
-npm run start    # Start production server
-npm run dev      # Development server
-\`\`\`
+#### Monthly:
+- Update course content based on feedback
+- Add new blog posts
+- Review and update pricing
+- Check for broken links or issues
+
+#### Quarterly:
+- Major content updates
+- New course development
+- Site performance review
+- SEO optimization
+
+### Growth Strategies
+
+#### Content Marketing:
+- Create valuable, educational content
+- Share expertise through blog posts
+- Develop comprehensive course materials
+- Build authority in your niche
+
+#### User Experience:
+- Keep navigation simple and intuitive
+- Ensure fast loading times
+- Make content easily accessible
+- Provide clear value propositions
+
+#### Community Building:
+- Engage with students and readers
+- Respond to comments and feedback
+- Create discussion opportunities
+- Build email lists for updates
 
 ---
 
-## 📞 Support
+## 📞 Getting Help
 
-If you encounter issues:
+### When to Ask for Developer Help
 
-1. **Check this guide** - Most common tasks are covered
-2. **Review existing code** - Look for similar patterns
-3. **Test incrementally** - Make small changes and test
-4. **Keep backups** - Always have a working version to fall back to
+**Contact a developer if you need to:**
+- Add new functionality
+- Modify the site structure
+- Fix technical errors you can't resolve
+- Integrate new tools or services
+- Optimize site performance
 
-Remember: The key to successful website management is making small, tested changes rather than large modifications all at once.
+### Self-Help Resources
+
+**Before asking for help:**
+1. Check this guide thoroughly
+2. Look at existing examples in the code
+3. Search for similar issues online
+4. Try reverting to a working version
+
+### Documentation
+
+**Keep track of:**
+- Changes you make and when
+- Course PINs and access codes
+- Blog post publication schedule
+- User feedback and requests
+- Performance metrics and goals
 
 ---
 
-**Happy coding! 🎉**
+## 🎯 Final Reminders
 
-*This guide will help you maintain and grow your TobixTech website while keeping it professional and functional.*
+### Success Checklist
+
+- [ ] Always backup before making changes
+- [ ] Test changes in small increments
+- [ ] Keep content professional and valuable
+- [ ] Maintain consistent formatting
+- [ ] Update this guide when you learn new processes
+- [ ] Monitor site performance regularly
+- [ ] Engage with your audience
+- [ ] Keep learning and improving
+
+### Quality Standards
+
+**Maintain these standards:**
+- **Professional presentation** in all content
+- **Accurate information** in courses and blog posts
+- **Consistent branding** across all materials
+- **User-friendly navigation** and experience
+- **Regular updates** and fresh content
+- **Responsive design** for all devices
+- **Fast loading times** and performance
+
+---
+
+**Remember:** This website represents your brand and expertise. Every piece of content should reflect the high-quality, professional standards that Tobix Technology is known for.
+
+**Happy content creating! 🚀**

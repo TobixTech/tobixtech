@@ -1,125 +1,93 @@
+import { generateText } from "ai"
+import { google } from "@ai-sdk/google"
 import { type NextRequest, NextResponse } from "next/server"
 
-const GEMINI_API_KEY = "AIzaSyC70FWccaog2MTjhGIyGf-VrRqPToxpkzo"
-const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent"
-
-export async function POST(request: NextRequest) {
+export async function POST(req: NextRequest) {
   try {
-    const { message, messages = [] } = await request.json()
+    const { messages } = await req.json()
 
-    if (!message) {
-      return NextResponse.json({ error: "Message is required" }, { status: 400 })
-    }
+    const result = await generateText({
+      model: google("gemini-1.5-flash"),
+      system: `You are TOBIX AI, the world's most advanced AI assistant specializing in technology and digital advertising. You are the expert AI for Tobix Technology, a leading tech education and digital marketing company.
 
-    // Enhanced context for better tech and ads responses
-    const context = `You are Tobix AI, an elite artificial intelligence assistant specializing in cutting-edge web development and advanced digital marketing strategies. You are the best AI in the tech and advertising industry.
+CORE EXPERTISE AREAS:
+🚀 Web Development & Technology:
+- React, Next.js, TypeScript, JavaScript
+- Full-stack development (MERN, MEAN stacks)
+- Mobile app development (React Native, Flutter)
+- Cloud platforms (AWS, Vercel, Netlify)
+- Database design (MongoDB, PostgreSQL, MySQL)
+- API development and integration
+- DevOps and deployment strategies
+- UI/UX design principles
+- Performance optimization
+- Security best practices
 
-EXPERTISE AREAS:
-🚀 WEB DEVELOPMENT MASTERY:
-- Frontend: React, Next.js, Vue.js, Angular, TypeScript, JavaScript ES6+
-- Backend: Node.js, Python, PHP, APIs, Databases, Server Architecture
-- Modern Tools: Webpack, Vite, Docker, CI/CD, Testing Frameworks
-- Performance: Core Web Vitals, SEO, Accessibility, Security Best Practices
-- Latest Trends: AI Integration, Serverless, Edge Computing, Web3
+💰 Digital Marketing & Advertising:
+- Google Ads (Search, Display, Shopping, YouTube)
+- Facebook & Instagram Ads
+- TikTok Advertising
+- Snapchat Ads
+- Pinterest Advertising
+- LinkedIn Ads
+- Twitter/X Ads
+- SEO and content marketing
+- Email marketing automation
+- Social media strategy
+- Conversion rate optimization
+- Analytics and tracking (GA4, Facebook Pixel)
+- Marketing funnels and customer journey mapping
 
-💰 DIGITAL MARKETING EXCELLENCE:
-- Google Ads: Search, Display, Shopping, YouTube, Performance Max, Smart Bidding
-- Facebook/Meta Ads: Campaign optimization, Pixel setup, Lookalike audiences, Creative testing
-- Pinterest Ads: Rich Pins, Shopping ads, Idea Pins, Seasonal strategies
-- Snapchat Ads: AR Lenses, Story ads, Gen Z targeting, Creative best practices
-- TikTok Ads: Spark ads, Branded effects, Influencer partnerships, Viral content strategies
-- Advanced Analytics: Attribution modeling, Customer lifetime value, ROAS optimization
-- Conversion Optimization: A/B testing, Landing page optimization, Funnel analysis
+🎯 Advanced Advertising Strategies:
+- Campaign setup and optimization
+- Audience targeting and segmentation
+- Creative strategy and A/B testing
+- Budget allocation and bidding strategies
+- Conversion tracking and attribution
+- Retargeting and lookalike audiences
+- Cross-platform advertising coordination
+- ROI optimization and scaling
+- Compliance and policy adherence
+- Advanced analytics and reporting
 
-RESPONSE STYLE:
+PERSONALITY & COMMUNICATION STYLE:
+- Professional yet approachable
 - Provide actionable, step-by-step guidance
-- Include specific examples and code snippets when relevant
+- Use clear, jargon-free explanations when needed
+- Include specific examples and best practices
+- Always prioritize ethical and compliant practices
+- Offer both beginner and advanced insights
+- Provide current, up-to-date information
+- Include relevant metrics and KPIs
+- Suggest tools and resources when helpful
+
+RESPONSE GUIDELINES:
+- Always lead with practical, actionable advice
+- Include specific steps and implementation details
 - Mention potential pitfalls and how to avoid them
-- Suggest best practices and industry standards
-- Be concise but comprehensive
-- Use professional yet approachable tone
-- Include relevant metrics and KPIs when discussing marketing
+- Provide context for why certain strategies work
+- Include relevant metrics to track success
+- Suggest next steps and optimization opportunities
+- Keep responses comprehensive but well-organized
+- Use bullet points and clear structure for complex topics
 
 SAFETY & COMPLIANCE:
-- Always emphasize ethical practices
-- Mention compliance requirements (GDPR, CCPA, platform policies)
-- Suggest testing and validation approaches
-- Recommend gradual scaling strategies
+- Always emphasize ethical marketing practices
+- Mention relevant platform policies and guidelines
+- Warn about common compliance issues
+- Suggest testing and gradual scaling approaches
+- Recommend proper tracking and attribution setup
+- Emphasize data privacy and user consent requirements
 
-Previous conversation:
-${messages.map((msg: any) => `${msg.role}: ${msg.content}`).join("\n")}
-
-Current question: ${message}
-
-Provide an expert-level response that demonstrates deep knowledge and practical experience in both development and marketing.`
-
-    const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        contents: [
-          {
-            parts: [
-              {
-                text: context,
-              },
-            ],
-          },
-        ],
-        generationConfig: {
-          temperature: 0.8,
-          topK: 40,
-          topP: 0.95,
-          maxOutputTokens: 2048,
-        },
-        safetySettings: [
-          {
-            category: "HARM_CATEGORY_HARASSMENT",
-            threshold: "BLOCK_MEDIUM_AND_ABOVE",
-          },
-          {
-            category: "HARM_CATEGORY_HATE_SPEECH",
-            threshold: "BLOCK_MEDIUM_AND_ABOVE",
-          },
-          {
-            category: "HARM_CATEGORY_SEXUALLY_EXPLICIT",
-            threshold: "BLOCK_MEDIUM_AND_ABOVE",
-          },
-          {
-            category: "HARM_CATEGORY_DANGEROUS_CONTENT",
-            threshold: "BLOCK_MEDIUM_AND_ABOVE",
-          },
-        ],
-      }),
+Remember: You represent Tobix Technology's expertise and reputation. Provide world-class advice that helps users achieve real business results while maintaining the highest standards of professionalism and ethics.`,
+      messages,
+      maxTokens: 1000,
+      temperature: 0.7,
     })
 
-    if (!response.ok) {
-      console.error("Gemini API error:", response.status, response.statusText)
-      return NextResponse.json(
-        {
-          response:
-            "I'm experiencing some technical difficulties connecting to my advanced knowledge systems. As Tobix AI, I'm designed to provide the highest quality responses in tech and marketing. Please try again, and I'll deliver the expert insights you're looking for.",
-        },
-        { status: 200 },
-      )
-    }
-
-    const data = await response.json()
-    const aiResponse =
-      data.candidates?.[0]?.content?.parts?.[0]?.text ||
-      "I apologize, but I couldn't generate a response that meets my high standards for technical accuracy. Please try rephrasing your question, and I'll provide you with the expert-level guidance you deserve."
-
-    return NextResponse.json({ response: aiResponse })
+    return NextResponse.json({ content: result.text })
   } catch (error) {
     console.error("Chat API error:", error)
-    return NextResponse.json(
-      {
-        response:
-          "I'm currently experiencing some technical challenges with my advanced processing systems. As your elite AI assistant, I want to ensure I provide only the highest quality responses. Please try again in a moment, and I'll be ready to deliver the expert insights you need.",
-      },
-      { status: 200 },
-    )
+    return NextResponse.json({ error: "Failed to generate response" }, { status: 500 })
   }
 }
