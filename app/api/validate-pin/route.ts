@@ -2,8 +2,8 @@ import { type NextRequest, NextResponse } from "next/server"
 
 // Define valid PINs here - easy to edit
 const VALID_PINS = [
-  "11223", // Primary PIN
-  "22334", // Secondary PIN
+  "46418", // Primary PIN
+  "22948", // Secondary PIN
 ]
 
 export async function POST(request: NextRequest) {
@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
     // Validate PIN format (5 digits)
     if (!pin || pin.length !== 5 || !/^\d{5}$/.test(pin)) {
       return NextResponse.json({ success: false, message: "Please enter a valid 5-digit PIN" }, { status: 400 })
-    }
+    } 
 
     // Check if PIN is valid
     if (VALID_PINS.includes(pin)) {
