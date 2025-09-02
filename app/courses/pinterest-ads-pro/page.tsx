@@ -1,66 +1,77 @@
 "use client"
 
-import type React from "react"
-
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Separator } from "@/components/ui/separator"
-import {
-  Clock,
-  Users,
-  BookOpen,
-  Award,
-  CheckCircle,
-  Star,
-  TrendingUp,
-  Target,
-  BarChart3,
-  Zap,
-  ArrowRight,
-  Lock,
-  Loader2,
-  Heart,
-  ImageIcon,
-} from "lucide-react"
+import { useToast } from "@/hooks/use-toast"
+import { Lock, CheckCircle, Play } from "lucide-react"
 
-export default function PinterestAdsProPage() {
+const courseData = {
+  title: "Pinterest Ads Professional",
+  description: "Learn Pinterest advertising strategies to drive traffic and sales with visual content marketing.",
+  price: "$59",
+  modules: ["Pinterest Business Setup", "Pin Creation & Strategy", "Campaign Management", "Optimization & Analytics"],
+}
+
+export default function PinterestAdsCoursePage() {
+  const router = useRouter()
+  const { toast } = useToast()
   const [pin, setPin] = useState("")
   const [isValidating, setIsValidating] = useState(false)
-  const [error, setError] = useState("")
-  const router = useRouter()
 
-  const handlePinSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (pin.length !== 5) {
-      setError("Please enter a 5-digit PIN")
+  const handlePinValidation = async () => {
+    if (!pin || pin.length !== 5) {
+      toast({
+        title: "Invalid PIN",
+        description: "Please enter a 5-digit PIN",
+        variant: "destructive",
+      })
       return
     }
 
     setIsValidating(true)
-    setError("")
 
     try {
       const response = await fetch("/api/validate-pin", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pin, courseId: "pinterest-ads-pro" }),
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.JSON({
+          courseId: "pinterest-ads-pro",
+          pin,
+        }),
       })
 
       const data = await response.json()
 
-      if (data.success) {
-        // Set access cookie
-        document.cookie = `course-access=pinterest-ads-pro; path=/; max-age=86400`
-        router.push("/courses/pinterest-ads-pro/content")
+      if (data.valid) {
+        document.cookie = `course-access=pinterest-ads-pro-${pin}; path=/; max-age=86400; secure; samesite=strict`
+
+        toast({
+          title: "Access Granted!",
+          description: "Redirecting to course content...",
+        })
+
+        setTimeout(() => {
+          router.push(`/courses/pinterest-ads-pro/content`)
+        }, 1000)
       } else {
-        setError(data.message)
+        toast({
+          title: "Invalid PIN",
+          description: "The PIN you entered is incorrect. Please try again.",
+          variant: "destructive",
+        })
       }
     } catch (error) {
-      setError("Connection error. Please try again.")
+      toast({
+        title: "Error",
+        description: "Something went wrong. Please try again.",
+        variant: "destructive",
+      })
     } finally {
       setIsValidating(false)
     }
@@ -68,225 +79,79 @@ export default function PinterestAdsProPage() {
 
   return (
     <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
+      <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
-          <Badge className="mb-4 bg-gradient-to-r from-pink-500 to-red-600 text-white">
-            <Heart className="w-3 h-3 mr-1" />
-            Professional Course
+          <h1 className="text-4xl font-bold mb-4">{courseData.title}</h1>
+          <p className="text-xl text-gray-600 dark:text-gray-300 mb-6">{courseData.description}</p>
+          <Badge variant="secondary" className="text-lg px-4 py-2">
+            {courseData.price}
           </Badge>
-          <h1 className="text-4xl font-bold mb-4 bg-gradient-to-r from-pink-600 to-red-600 bg-clip-text text-transparent">
-            Pinterest Ads Professional
-          </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 mb-6">
-            Master Pinterest advertising with visual storytelling, advanced targeting, and conversion optimization
-            strategies
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Course Info */}
-          <div className="space-y-8">
-            {/* Course Overview */}
-            <Card className="card-hover">
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <BookOpen className="h-5 w-5 mr-2 text-pink-500" />
-                  Course Overview
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="flex items-center">
-                    <Clock className="h-4 w-4 mr-2 text-gray-500" />
-                    <span className="text-sm">6+ Hours</span>
-                  </div>
-                  <div className="flex items-center">
-                    <Users className="h-4 w-4 mr-2 text-gray-500" />
-                    <span className="text-sm">All Levels</span>
-                  </div>
-                  <div className="flex items-center">
-                    <Award className="h-4 w-4 mr-2 text-gray-500" />
-                    <span className="text-sm">Certificate</span>
-                  </div>
-                  <div className="flex items-center">
-                    <Star className="h-4 w-4 mr-2 text-yellow-500" />
-                    <span className="text-sm">Premium</span>
-                  </div>
-                </div>
-                <Separator />
-                <p className="text-gray-600 dark:text-gray-300">
-                  Learn to leverage Pinterest's unique visual discovery platform for business growth. Master pin
-                  creation, campaign management, and advanced optimization techniques to drive traffic, leads, and sales
-                  through Pinterest advertising.
-                </p>
-              </CardContent>
-            </Card>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <Play className="h-5 w-5 mr-2" />
+                Course Modules
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-3">
+                {courseData.modules.map((module, index) => (
+                  <li key={index} className="flex items-center">
+                    <CheckCircle className="h-4 w-4 text-green-500 mr-3" />
+                    <span>{module}</span>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
 
-            {/* What You'll Learn */}
-            <Card className="card-hover">
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <TrendingUp className="h-5 w-5 mr-2 text-green-500" />
-                  What You'll Learn
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-3">
-                  {[
-                    "Pinterest Business account setup and optimization",
-                    "Pin creation strategies and visual design principles",
-                    "Campaign management and advanced targeting",
-                    "Pinterest SEO and keyword optimization",
-                    "Analytics and performance measurement",
-                    "Seasonal marketing and trend leveraging",
-                    "E-commerce integration and Shopping ads",
-                    "ROI optimization and scaling strategies",
-                  ].map((item, index) => (
-                    <li key={index} className="flex items-start">
-                      <CheckCircle className="h-4 w-4 mr-2 mt-0.5 text-green-500 flex-shrink-0" />
-                      <span className="text-sm">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <Lock className="h-5 w-5 mr-2" />
+                Course Access
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <label htmlFor="pin" className="block text-sm font-medium mb-2">
+                  Enter your 5-digit PIN
+                </label>
+                <Input
+                  id="pin"
+                  type="text"
+                  placeholder="Enter PIN (11223 or 22334)"
+                  value={pin}
+                  onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 5))}
+                  maxLength={5}
+                  className="text-center text-lg tracking-widest"
+                />
+              </div>
 
-            {/* Course Modules */}
-            <Card className="card-hover">
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <BarChart3 className="h-5 w-5 mr-2 text-purple-500" />
-                  Course Modules
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  {[
-                    { title: "Pinterest Business Setup", duration: "75 min", icon: <Target className="h-4 w-4" /> },
-                    { title: "Pin Creation & Strategy", duration: "90 min", icon: <ImageIcon className="h-4 w-4" /> },
-                    { title: "Campaign Management", duration: "100 min", icon: <Zap className="h-4 w-4" /> },
-                    { title: "Optimization & Analytics", duration: "85 min", icon: <BarChart3 className="h-4 w-4" /> },
-                  ].map((module, index) => (
-                    <div
-                      key={index}
-                      className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg"
-                    >
-                      <div className="flex items-center">
-                        <div className="p-2 bg-pink-100 dark:bg-pink-900 rounded-lg mr-3">{module.icon}</div>
-                        <div>
-                          <h4 className="font-medium text-sm">{module.title}</h4>
-                          <p className="text-xs text-gray-500">{module.duration}</p>
-                        </div>
-                      </div>
-                      <Badge variant="outline" className="text-xs">
-                        Module {index + 1}
-                      </Badge>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+              <div className="space-y-3">
+                <Button onClick={handlePinValidation} disabled={isValidating || pin.length !== 5} className="w-full">
+                  {isValidating ? "Validating..." : "Validate PIN"}
+                </Button>
 
-          {/* Access Form */}
-          <div className="space-y-8">
-            <Card className="card-hover border-pink-200 dark:border-pink-800">
-              <CardHeader className="bg-gradient-to-r from-pink-50 to-red-50 dark:from-pink-900/20 dark:to-red-900/20">
-                <CardTitle className="flex items-center">
-                  <Lock className="h-5 w-5 mr-2 text-pink-500" />
-                  Course Access
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-6">
-                <form onSubmit={handlePinSubmit} className="space-y-4">
-                  <div>
-                    <label htmlFor="pin" className="block text-sm font-medium mb-2">
-                      Enter 5-Digit Access PIN
-                    </label>
-                    <Input
-                      id="pin"
-                      type="text"
-                      value={pin}
-                      onChange={(e) => {
-                        const value = e.target.value.replace(/\D/g, "").slice(0, 5)
-                        setPin(value)
-                        setError("")
-                      }}
-                      placeholder="11223 or 22334"
-                      className="text-center text-lg tracking-widest"
-                      maxLength={5}
-                    />
-                    {error && <p className="text-red-500 text-sm mt-2">{error}</p>}
-                  </div>
-                  <Button
-                    type="submit"
-                    disabled={pin.length !== 5 || isValidating}
-                    className="w-full bg-gradient-to-r from-pink-500 to-red-600 hover:from-pink-600 hover:to-red-700 btn-hover"
-                  >
-                    {isValidating ? (
-                      <>
-                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                        Validating...
-                      </>
-                    ) : (
-                      <>
-                        Access Course
-                        <ArrowRight className="h-4 w-4 ml-2" />
-                      </>
-                    )}
-                  </Button>
-                </form>
-                <div className="mt-4 p-3 bg-pink-50 dark:bg-pink-900/20 rounded-lg">
-                  <p className="text-xs text-pink-600 dark:text-pink-400">
-                    💡 This is a premium course. Enter your access PIN to unlock all modules and resources.
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
+                <Button
+                  variant="outline"
+                  className="w-full bg-transparent"
+                  onClick={() =>
+                    window.open("mailto:tobixtech@gmail.com?subject=Pinterest Ads Course PIN Request", "_blank")
+                  }
+                >
+                  Buy PIN
+                </Button>
+              </div>
 
-            {/* Course Features */}
-            <Card className="card-hover">
-              <CardHeader>
-                <CardTitle>Course Features</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-2 gap-4">
-                  {[
-                    { icon: <BookOpen className="h-4 w-4" />, text: "4 Comprehensive Modules" },
-                    { icon: <Award className="h-4 w-4" />, text: "Completion Certificate" },
-                    { icon: <Users className="h-4 w-4" />, text: "Expert Instruction" },
-                    { icon: <TrendingUp className="h-4 w-4" />, text: "Visual Examples" },
-                  ].map((feature, index) => (
-                    <div key={index} className="flex items-center p-2">
-                      <div className="p-2 bg-gray-100 dark:bg-gray-800 rounded-lg mr-2">{feature.icon}</div>
-                      <span className="text-xs">{feature.text}</span>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Testimonial */}
-            <Card className="card-hover bg-gradient-to-r from-pink-50 to-red-50 dark:from-pink-900/20 dark:to-red-900/20">
-              <CardContent className="p-6">
-                <div className="flex items-start space-x-4">
-                  <div className="flex-shrink-0">
-                    <div className="w-12 h-12 bg-gradient-to-r from-pink-500 to-red-600 rounded-full flex items-center justify-center">
-                      <Heart className="h-6 w-6 text-white" />
-                    </div>
-                  </div>
-                  <div>
-                    <p className="text-sm italic mb-2">
-                      "Pinterest Ads Pro course helped me understand visual marketing like never before. My e-commerce
-                      sales increased by 250% using the strategies taught in this course."
-                    </p>
-                    <p className="text-xs font-medium">- E-commerce Business Owner</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+              <p className="text-sm text-gray-600 dark:text-gray-300 text-center">
+                Don't have a PIN? Contact us to purchase course access.
+              </p>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </div>
