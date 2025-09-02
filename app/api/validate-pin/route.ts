@@ -1,31 +1,24 @@
 import { type NextRequest, NextResponse } from "next/server"
 
+const COURSE_PINS = {
+  "google-ads-mastery": "1111",
+  "meta-facebook-ads": "1111",
+  "pinterest-ads-pro": "1111",
+  "snapchat-ads-advanced": "1111",
+  "web-development-fundamentals": "1111",
+  "react-nextjs-bootcamp": "1111",
+}
+
 export async function POST(request: NextRequest) {
   try {
     const { courseId, pin } = await request.json()
 
-    // All courses use PIN: 1111
-    const validPin = "1111"
+    const validPin = COURSE_PINS[courseId as keyof typeof COURSE_PINS]
+    const isValid = pin === validPin
 
-    const validCourses = [
-      "google-ads-mastery",
-      "facebook-ads-pro",
-      "pinterest-ads-pro",
-      "snapchat-ads-advanced",
-      "web-development-fundamentals",
-      "react-nextjs-bootcamp",
-    ]
-
-    if (!validCourses.includes(courseId)) {
-      return NextResponse.json({ valid: false, message: "Invalid course" })
-    }
-
-    if (pin === validPin) {
-      return NextResponse.json({ valid: true, message: "Access granted" })
-    } else {
-      return NextResponse.json({ valid: false, message: "Invalid PIN" })
-    }
+    return NextResponse.json({ valid: isValid })
   } catch (error) {
-    return NextResponse.json({ valid: false, message: "Server error" }, { status: 500 })
+    console.error("Error validating PIN:", error)
+    return NextResponse.json({ valid: false }, { status: 500 })
   }
 }
