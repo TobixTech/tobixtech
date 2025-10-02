@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { CheckCircle, Play, Download, ExternalLink, ArrowRight, ArrowLeft, Mail, Award } from "lucide-react"
 import { ModuleSurvey } from "@/components/module-survey"
-import CertificateGenerator from "@/components/certificate-generator"
+import { CertificateGenerator } from "@/components/certificate-generator"
 
 const modules = [
   {
@@ -247,15 +247,19 @@ export default function TikTokAdsMasteryContent() {
       <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8">
-            <Badge className="mb-4 bg-green-500">Course Completed!</Badge>
-            <h1 className="text-4xl font-bold mb-4">Congratulations!</h1>
-            <p className="text-xl text-gray-600 dark:text-gray-300 mb-6">
+            <Badge className="mb-4 bg-green-500 text-foreground">Course Completed!</Badge>
+            <h1 className="text-4xl font-bold mb-4 text-foreground">Congratulations!</h1>
+            <p className="text-xl text-gray-600 dark:text-gray-300 mb-6 text-muted-foreground">
               You have successfully completed the TikTok Ads Mastery course.
             </p>
           </div>
-          <CertificateGenerator certificateData={certificateData} />
+          <CertificateGenerator />
           <div className="text-center mt-8">
-            <Button onClick={() => setShowCertificate(false)} variant="outline" className="bg-transparent">
+            <Button
+              onClick={() => setShowCertificate(false)}
+              variant="outline"
+              className="bg-transparent text-foreground"
+            >
               Back to Course
             </Button>
           </div>
@@ -274,16 +278,18 @@ export default function TikTokAdsMasteryContent() {
     <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
-          <Badge className="mb-4 bg-gradient-to-r from-pink-500 to-purple-600 text-white animate-pulse">
+          <Badge className="mb-4 bg-gradient-to-r from-pink-500 to-purple-600 text-white animate-pulse text-foreground">
             Access Granted
           </Badge>
-          <h1 className="text-4xl font-bold mb-4 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
+          <h1 className="text-4xl font-bold mb-4 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent text-foreground">
             TikTok Ads Mastery
           </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 mb-6">Complete Tutorial & Resources</p>
+          <p className="text-xl text-gray-600 dark:text-gray-300 mb-6 text-muted-foreground">
+            Complete Tutorial & Resources
+          </p>
 
           <div className="max-w-md mx-auto mb-6">
-            <div className="flex justify-between text-sm mb-2">
+            <div className="flex justify-between text-sm mb-2 text-muted-foreground">
               <span>Course Progress</span>
               <span>{Math.round(progress)}%</span>
             </div>
@@ -295,22 +301,24 @@ export default function TikTokAdsMasteryContent() {
           <div className="lg:col-span-2 space-y-8">
             <Card className="card-hover">
               <CardHeader>
-                <CardTitle className="flex items-center">
+                <CardTitle className="flex items-center text-foreground">
                   <Play className="h-5 w-5 mr-2" />
                   Module {currentModule}: {currentModuleData?.title}
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div>
-                  <h3 className="text-lg font-semibold mb-2">{currentModuleData?.content.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300 mb-4">{currentModuleData?.content.description}</p>
+                  <h3 className="text-lg font-semibold mb-2 text-foreground">{currentModuleData?.content.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300 mb-4 text-muted-foreground">
+                    {currentModuleData?.content.description}
+                  </p>
                 </div>
 
                 <div className="bg-gradient-to-r from-pink-50 to-purple-50 dark:from-pink-900/20 dark:to-purple-900/20 p-4 rounded-lg">
-                  <h4 className="font-semibold mb-2">What You'll Learn:</h4>
+                  <h4 className="font-semibold mb-2 text-foreground">What You'll Learn:</h4>
                   <ul className="space-y-1 text-sm">
                     {currentModuleData?.content.learningObjectives.map((objective, index) => (
-                      <li key={index} className="flex items-center">
+                      <li key={index} className="flex items-center text-foreground">
                         <CheckCircle className="h-4 w-4 text-green-500 mr-2 flex-shrink-0" />
                         {objective}
                       </li>
@@ -321,12 +329,16 @@ export default function TikTokAdsMasteryContent() {
                 <div className="space-y-6">
                   {currentModuleData?.content.steps.map((step, index) => (
                     <div key={index} className="border-l-4 border-gradient-to-b from-pink-500 to-purple-500 pl-4">
-                      <h4 className="font-semibold mb-2">{step.title}</h4>
-                      <p className="text-gray-600 dark:text-gray-300 mb-3">{step.content}</p>
+                      <h4 className="font-semibold mb-2 text-foreground">{step.title}</h4>
+                      <p className="text-gray-600 dark:text-gray-300 mb-3 text-muted-foreground">{step.content}</p>
                       {step.tips && (
                         <div className="bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 p-3 rounded-lg">
-                          <h5 className="font-semibold text-yellow-800 dark:text-yellow-200 mb-1">💡 Pro Tip:</h5>
-                          <p className="text-yellow-700 dark:text-yellow-300 text-sm">{step.tips}</p>
+                          <h5 className="font-semibold text-yellow-800 dark:text-yellow-200 mb-1 text-foreground">
+                            💡 Pro Tip:
+                          </h5>
+                          <p className="text-yellow-700 dark:text-yellow-300 text-sm text-muted-foreground">
+                            {step.tips}
+                          </p>
                         </div>
                       )}
                     </div>
@@ -338,7 +350,7 @@ export default function TikTokAdsMasteryContent() {
                     variant="outline"
                     onClick={handlePreviousModule}
                     disabled={currentModule === 1}
-                    className="btn-hover bg-transparent"
+                    className="btn-hover bg-transparent text-foreground"
                   >
                     <ArrowLeft className="h-4 w-4 mr-2" />
                     Previous Module
@@ -347,7 +359,7 @@ export default function TikTokAdsMasteryContent() {
                   <Button
                     onClick={handleNextModule}
                     disabled={currentModule === modules.length && completedModules.includes(currentModule)}
-                    className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white btn-hover"
+                    className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white btn-hover text-foreground"
                   >
                     {currentModule === modules.length ? "Complete Course" : "Next Module"}
                     <ArrowRight className="h-4 w-4 ml-2" />
@@ -360,7 +372,7 @@ export default function TikTokAdsMasteryContent() {
           <div className="space-y-6">
             <Card className="card-hover">
               <CardHeader>
-                <CardTitle>Course Progress</CardTitle>
+                <CardTitle className="text-foreground">Course Progress</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
@@ -372,17 +384,17 @@ export default function TikTokAdsMasteryContent() {
                           setShowSurvey(false)
                         }}
                         className={`text-sm text-left hover:text-pink-500 transition-colors ${
-                          currentModule === module.id ? "text-pink-500 font-medium" : ""
+                          currentModule === module.id ? "text-pink-500 font-medium text-foreground" : "text-foreground"
                         }`}
                       >
                         Module {module.id}: {module.title}
                       </button>
                       {completedModules.includes(module.id) ? (
-                        <CheckCircle className="h-4 w-4 text-green-500" />
+                        <CheckCircle className="h-4 w-4 text-green-500 text-foreground" />
                       ) : currentModule === module.id ? (
-                        <div className="w-4 h-4 border-2 border-pink-500 rounded-full animate-pulse" />
+                        <div className="w-4 h-4 border-2 border-pink-500 rounded-full animate-pulse text-foreground" />
                       ) : (
-                        <div className="w-4 h-4 border-2 border-gray-300 rounded-full" />
+                        <div className="w-4 h-4 border-2 border-gray-300 rounded-full text-foreground" />
                       )}
                     </div>
                   ))}
@@ -392,22 +404,38 @@ export default function TikTokAdsMasteryContent() {
 
             <Card className="card-hover">
               <CardHeader>
-                <CardTitle>Resources</CardTitle>
+                <CardTitle className="text-foreground">Resources</CardTitle>
               </CardHeader>
               <CardContent className="space-y-3">
-                <Button variant="outline" size="sm" className="w-full justify-start bg-transparent btn-hover">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full justify-start bg-transparent btn-hover text-foreground"
+                >
                   <Download className="h-4 w-4 mr-2" />
                   TikTok Ads Guide
                 </Button>
-                <Button variant="outline" size="sm" className="w-full justify-start bg-transparent btn-hover">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full justify-start bg-transparent btn-hover text-foreground"
+                >
                   <Download className="h-4 w-4 mr-2" />
                   Creative Templates
                 </Button>
-                <Button variant="outline" size="sm" className="w-full justify-start bg-transparent btn-hover">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full justify-start bg-transparent btn-hover text-foreground"
+                >
                   <ExternalLink className="h-4 w-4 mr-2" />
                   TikTok Ads Manager
                 </Button>
-                <Button variant="outline" size="sm" className="w-full justify-start bg-transparent btn-hover">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full justify-start bg-transparent btn-hover text-foreground"
+                >
                   <ExternalLink className="h-4 w-4 mr-2" />
                   TikTok Creative Center
                 </Button>
@@ -416,11 +444,13 @@ export default function TikTokAdsMasteryContent() {
 
             <Card className="card-hover">
               <CardHeader>
-                <CardTitle>Need Help?</CardTitle>
+                <CardTitle className="text-foreground">Need Help?</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">Have questions about this course?</p>
-                <Button size="sm" className="w-full btn-hover">
+                <p className="text-sm text-gray-600 dark:text-gray-300 mb-3 text-muted-foreground">
+                  Have questions about this course?
+                </p>
+                <Button size="sm" className="w-full btn-hover text-foreground">
                   <Mail className="h-4 w-4 mr-2" />
                   Contact Support
                 </Button>
@@ -430,13 +460,19 @@ export default function TikTokAdsMasteryContent() {
             {completedModules.length === modules.length && (
               <Card className="card-hover border-green-200 dark:border-green-800">
                 <CardHeader>
-                  <CardTitle className="text-green-600 dark:text-green-400">Course Completed!</CardTitle>
+                  <CardTitle className="text-green-600 dark:text-green-400 text-foreground">
+                    Course Completed!
+                  </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">
+                  <p className="text-sm text-gray-600 dark:text-gray-300 mb-3 text-muted-foreground">
                     Congratulations! You've completed all modules.
                   </p>
-                  <Button onClick={() => setShowCertificate(true)} size="sm" className="w-full btn-hover">
+                  <Button
+                    onClick={() => setShowCertificate(true)}
+                    size="sm"
+                    className="w-full btn-hover text-foreground"
+                  >
                     <Award className="h-4 w-4 mr-2" />
                     Get Certificate
                   </Button>

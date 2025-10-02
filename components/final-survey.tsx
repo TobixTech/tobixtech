@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 import { CheckCircle, X, ArrowLeft, RotateCcw, Award } from "lucide-react"
-import CertificateGenerator from "@/components/certificate-generator"
+import { CertificateGenerator } from "@/components/certificate-generator"
 
 interface Question {
   question: string
@@ -38,7 +38,6 @@ export function FinalSurvey({ courseId, courseName, questions, onBack }: FinalSu
     if (currentQuestion < questions.length - 1) {
       setCurrentQuestion(currentQuestion + 1)
     } else {
-      // Calculate score
       let correctAnswers = 0
       questions.forEach((question, index) => {
         if (selectedAnswers[index] === question.correct) {
@@ -70,20 +69,10 @@ export function FinalSurvey({ courseId, courseName, questions, onBack }: FinalSu
 
   const progress = ((currentQuestion + 1) / questions.length) * 100
   const currentQ = questions[currentQuestion]
-  const passed = score >= Math.ceil(questions.length * 0.7) // 70% to pass
+  const passed = score >= Math.ceil(questions.length * 0.7)
   const percentage = Math.round((score / questions.length) * 100)
 
   if (showCertificate) {
-    const certificateData = {
-      studentName: "Student Name", // This would come from user context
-      courseName: courseName,
-      completionDate: new Date().toLocaleDateString(),
-      certificateId: `CERT-${courseId.toUpperCase()}-${Date.now()}`,
-      instructorName: "TobixTech Team",
-      courseHours: 40, // This would be dynamic based on course
-      grade: `${percentage}%`,
-    }
-
     return (
       <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
         <div className="max-w-4xl mx-auto">
@@ -92,12 +81,12 @@ export function FinalSurvey({ courseId, courseName, questions, onBack }: FinalSu
               <ArrowLeft className="h-4 w-4 mr-2" />
               Back to Results
             </Button>
-            <h1 className="text-3xl font-bold mb-2">🎉 Congratulations!</h1>
-            <p className="text-gray-600 dark:text-gray-300">
+            <h1 className="text-3xl font-bold mb-2 text-foreground">🎉 Congratulations!</h1>
+            <p className="text-muted-foreground">
               You've successfully completed {courseName} with a score of {percentage}%
             </p>
           </div>
-          <CertificateGenerator certificateData={certificateData} />
+          <CertificateGenerator />
         </div>
       </div>
     )
@@ -109,7 +98,7 @@ export function FinalSurvey({ courseId, courseName, questions, onBack }: FinalSu
         <div className="max-w-2xl mx-auto">
           <Card className="card-hover">
             <CardHeader className="text-center">
-              <CardTitle className="flex items-center justify-center mb-4">
+              <CardTitle className="flex items-center justify-center mb-4 text-foreground">
                 {passed ? (
                   <CheckCircle className="h-8 w-8 text-green-500 mr-2" />
                 ) : (
@@ -123,8 +112,8 @@ export function FinalSurvey({ courseId, courseName, questions, onBack }: FinalSu
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="text-center">
-                <div className="text-4xl font-bold mb-2">{percentage}%</div>
-                <p className="text-gray-600 dark:text-gray-300">
+                <div className="text-4xl font-bold mb-2 text-foreground">{percentage}%</div>
+                <p className="text-muted-foreground">
                   You got {score} out of {questions.length} questions correct
                 </p>
                 {passed && (
@@ -138,13 +127,13 @@ export function FinalSurvey({ courseId, courseName, questions, onBack }: FinalSu
               </div>
 
               <div className="space-y-4">
-                <h3 className="font-semibold">Review Your Answers:</h3>
+                <h3 className="font-semibold text-foreground">Review Your Answers:</h3>
                 {questions.map((question, index) => {
                   const isCorrect = selectedAnswers[index] === question.correct
                   return (
-                    <div key={index} className="border rounded-lg p-4">
+                    <div key={index} className="border rounded-lg p-4 bg-card">
                       <div className="flex items-start justify-between mb-2">
-                        <p className="font-medium text-sm">
+                        <p className="font-medium text-sm text-foreground">
                           Q{index + 1}: {question.question}
                         </p>
                         {isCorrect ? (
@@ -154,9 +143,7 @@ export function FinalSurvey({ courseId, courseName, questions, onBack }: FinalSu
                         )}
                       </div>
                       <div className="space-y-1 text-sm">
-                        <p className="text-gray-600 dark:text-gray-300">
-                          Your answer: {question.options[selectedAnswers[index]]}
-                        </p>
+                        <p className="text-muted-foreground">Your answer: {question.options[selectedAnswers[index]]}</p>
                         {!isCorrect && (
                           <p className="text-green-600 dark:text-green-400">
                             Correct answer: {question.options[question.correct]}
@@ -201,25 +188,25 @@ export function FinalSurvey({ courseId, courseName, questions, onBack }: FinalSu
         <Card className="card-hover">
           <CardHeader>
             <div className="flex items-center justify-between mb-4">
-              <CardTitle>Final Course Assessment</CardTitle>
+              <CardTitle className="text-foreground">Final Course Assessment</CardTitle>
               <Badge variant="outline">
                 {currentQuestion + 1} of {questions.length}
               </Badge>
             </div>
             <div className="space-y-2">
-              <div className="flex justify-between text-sm">
+              <div className="flex justify-between text-sm text-foreground">
                 <span>Progress</span>
                 <span>{Math.round(progress)}%</span>
               </div>
               <Progress value={progress} className="h-2" />
             </div>
-            <p className="text-sm text-gray-600 dark:text-gray-300 mt-2">
+            <p className="text-sm text-muted-foreground mt-2">
               You need 70% or higher to pass and receive your certificate.
             </p>
           </CardHeader>
           <CardContent className="space-y-6">
             <div>
-              <h3 className="text-lg font-semibold mb-4">
+              <h3 className="text-lg font-semibold mb-4 text-foreground">
                 Question {currentQuestion + 1}: {currentQ.question}
               </h3>
               <div className="space-y-3">
@@ -227,23 +214,23 @@ export function FinalSurvey({ courseId, courseName, questions, onBack }: FinalSu
                   <button
                     key={index}
                     onClick={() => handleAnswerSelect(index)}
-                    className={`w-full text-left p-4 rounded-lg border transition-all duration-200 hover:border-blue-500 ${
+                    className={`w-full text-left p-4 rounded-lg border transition-all duration-200 hover:border-cyan-500 ${
                       selectedAnswers[currentQuestion] === index
-                        ? "border-blue-500 bg-blue-50 dark:bg-blue-900/20"
-                        : "border-gray-200 dark:border-gray-700"
+                        ? "border-cyan-500 bg-cyan-50 dark:bg-cyan-900/20"
+                        : "border-border bg-card"
                     }`}
                   >
                     <div className="flex items-center">
                       <div
                         className={`w-4 h-4 rounded-full border-2 mr-3 flex-shrink-0 ${
-                          selectedAnswers[currentQuestion] === index ? "border-blue-500 bg-blue-500" : "border-gray-300"
+                          selectedAnswers[currentQuestion] === index ? "border-cyan-500 bg-cyan-500" : "border-gray-300"
                         }`}
                       >
                         {selectedAnswers[currentQuestion] === index && (
                           <div className="w-full h-full rounded-full bg-white scale-50"></div>
                         )}
                       </div>
-                      <span>{option}</span>
+                      <span className="text-foreground">{option}</span>
                     </div>
                   </button>
                 ))}
@@ -263,7 +250,7 @@ export function FinalSurvey({ courseId, courseName, questions, onBack }: FinalSu
               <Button
                 onClick={handleNext}
                 disabled={selectedAnswers[currentQuestion] === undefined}
-                className="btn-primary btn-hover"
+                className="btn-primary btn-hover bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600"
               >
                 {currentQuestion === questions.length - 1 ? "Finish Assessment" : "Next Question"}
               </Button>

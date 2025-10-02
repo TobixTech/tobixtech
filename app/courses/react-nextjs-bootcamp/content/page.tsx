@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { CheckCircle, Play, Download, ExternalLink, ArrowRight, ArrowLeft, Mail, Award } from "lucide-react"
 import { ModuleSurvey } from "@/components/module-survey"
-import CertificateGenerator from "@/components/certificate-generator"
+import { CertificateGenerator } from "@/components/certificate-generator"
 
 const modules = [
   {
@@ -235,18 +235,22 @@ export default function ReactNextjsContent() {
 
   if (showCertificate) {
     return (
-      <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
+      <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24 text-foreground">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-8">
             <Badge className="mb-4 bg-green-500">Course Completed!</Badge>
-            <h1 className="text-4xl font-bold mb-4">Congratulations!</h1>
-            <p className="text-xl text-gray-600 dark:text-gray-300 mb-6">
+            <h1 className="text-4xl font-bold mb-4 text-foreground">Congratulations!</h1>
+            <p className="text-xl text-gray-600 dark:text-gray-300 mb-6 text-muted-foreground">
               You have successfully completed the React Next.js Bootcamp.
             </p>
           </div>
-          <CertificateGenerator certificateData={certificateData} />
+          <CertificateGenerator />
           <div className="text-center mt-8">
-            <Button onClick={() => setShowCertificate(false)} variant="outline" className="bg-transparent">
+            <Button
+              onClick={() => setShowCertificate(false)}
+              variant="outline"
+              className="bg-transparent text-foreground"
+            >
               Back to Course
             </Button>
           </div>
@@ -262,15 +266,17 @@ export default function ReactNextjsContent() {
   }
 
   return (
-    <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
+    <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24 text-foreground">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-12">
           <Badge className="mb-4 bg-green-500 animate-pulse">Access Granted</Badge>
-          <h1 className="text-4xl font-bold mb-4">React Next.js Bootcamp</h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 mb-6">Complete Tutorial & Resources</p>
+          <h1 className="text-4xl font-bold mb-4 text-foreground">React Next.js Bootcamp</h1>
+          <p className="text-xl text-gray-600 dark:text-gray-300 mb-6 text-muted-foreground">
+            Complete Tutorial & Resources
+          </p>
 
           <div className="max-w-md mx-auto mb-6">
-            <div className="flex justify-between text-sm mb-2">
+            <div className="flex justify-between text-sm mb-2 text-muted-foreground">
               <span>Course Progress</span>
               <span>{Math.round(progress)}%</span>
             </div>
@@ -282,22 +288,24 @@ export default function ReactNextjsContent() {
           <div className="lg:col-span-2 space-y-8">
             <Card className="card-hover">
               <CardHeader>
-                <CardTitle className="flex items-center">
-                  <Play className="h-5 w-5 mr-2" />
+                <CardTitle className="flex items-center text-foreground">
+                  <Play className="h-5 w-5 mr-2 text-cyan-500" />
                   Module {currentModule}: {currentModuleData?.title}
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-6">
+              <CardContent className="space-y-6 text-foreground">
                 <div>
-                  <h3 className="text-lg font-semibold mb-2">{currentModuleData?.content.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-300 mb-4">{currentModuleData?.content.description}</p>
+                  <h3 className="text-lg font-semibold mb-2 text-foreground">{currentModuleData?.content.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300 mb-4 text-muted-foreground">
+                    {currentModuleData?.content.description}
+                  </p>
                 </div>
 
-                <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
-                  <h4 className="font-semibold mb-2">What You'll Learn:</h4>
-                  <ul className="space-y-1 text-sm">
+                <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg text-foreground">
+                  <h4 className="font-semibold mb-2 text-foreground">What You'll Learn:</h4>
+                  <ul className="space-y-1 text-sm text-foreground">
                     {currentModuleData?.content.learningObjectives.map((objective, index) => (
-                      <li key={index} className="flex items-center">
+                      <li key={index} className="flex items-center text-foreground">
                         <CheckCircle className="h-4 w-4 text-green-500 mr-2 flex-shrink-0" />
                         {objective}
                       </li>
@@ -305,61 +313,63 @@ export default function ReactNextjsContent() {
                   </ul>
                 </div>
 
-                <div className="space-y-6">
+                <div className="space-y-6 text-foreground">
                   {currentModuleData?.content.steps.map((step, index) => (
-                    <div key={index} className="border-l-4 border-blue-500 pl-4">
-                      <h4 className="font-semibold mb-2">{step.title}</h4>
-                      <p className="text-gray-600 dark:text-gray-300 mb-3">{step.content}</p>
+                    <div key={index} className="border-l-4 border-cyan-500 pl-4 text-foreground">
+                      <h4 className="font-semibold mb-2 text-foreground">{step.title}</h4>
+                      <p className="text-gray-600 dark:text-gray-300 mb-3 text-muted-foreground">{step.content}</p>
                       {step.tips && (
-                        <div className="bg-yellow-50 dark:bg-yellow-900/20 p-3 rounded-lg">
-                          <h5 className="font-semibold text-yellow-800 dark:text-yellow-200 mb-1">💡 Pro Tip:</h5>
-                          <p className="text-yellow-700 dark:text-yellow-300 text-sm">{step.tips}</p>
+                        <div className="bg-yellow-50 dark:bg-yellow-900/20 p-3 rounded-lg text-foreground">
+                          <h5 className="font-semibold text-yellow-800 dark:text-yellow-200 mb-1 text-foreground">
+                            💡 Pro Tip:
+                          </h5>
+                          <p className="text-yellow-700 dark:text-yellow-300 text-sm text-foreground">{step.tips}</p>
                         </div>
                       )}
                     </div>
                   ))}
                 </div>
 
-                <div className="flex justify-between pt-6 border-t">
+                <div className="flex justify-between pt-6 border-t text-foreground">
                   <Button
                     variant="outline"
                     onClick={handlePreviousModule}
                     disabled={currentModule === 1}
-                    className="btn-hover bg-transparent"
+                    className="btn-hover bg-transparent text-foreground"
                   >
-                    <ArrowLeft className="h-4 w-4 mr-2" />
+                    <ArrowLeft className="h-4 w-4 mr-2 text-cyan-500" />
                     Previous Module
                   </Button>
 
                   <Button
                     onClick={handleNextModule}
                     disabled={currentModule === modules.length && completedModules.includes(currentModule)}
-                    className="btn-primary btn-hover"
+                    className="btn-primary btn-hover text-foreground"
                   >
                     {currentModule === modules.length ? "Complete Course" : "Next Module"}
-                    <ArrowRight className="h-4 w-4 ml-2" />
+                    <ArrowRight className="h-4 w-4 ml-2 text-cyan-500" />
                   </Button>
                 </div>
               </CardContent>
             </Card>
           </div>
 
-          <div className="space-y-6">
+          <div className="space-y-6 text-foreground">
             <Card className="card-hover">
               <CardHeader>
-                <CardTitle>Course Progress</CardTitle>
+                <CardTitle className="text-foreground">Course Progress</CardTitle>
               </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
+              <CardContent className="text-foreground">
+                <div className="space-y-3 text-foreground">
                   {modules.map((module) => (
-                    <div key={module.id} className="flex items-center justify-between">
+                    <div key={module.id} className="flex items-center justify-between text-foreground">
                       <button
                         onClick={() => {
                           setCurrentModule(module.id)
                           setShowSurvey(false)
                         }}
-                        className={`text-sm text-left hover:text-blue-500 transition-colors ${
-                          currentModule === module.id ? "text-blue-500 font-medium" : ""
+                        className={`text-sm text-left hover:text-cyan-500 transition-colors ${
+                          currentModule === module.id ? "text-cyan-500 font-medium" : "text-foreground"
                         }`}
                       >
                         Module {module.id}: {module.title}
@@ -367,7 +377,7 @@ export default function ReactNextjsContent() {
                       {completedModules.includes(module.id) ? (
                         <CheckCircle className="h-4 w-4 text-green-500" />
                       ) : currentModule === module.id ? (
-                        <div className="w-4 h-4 border-2 border-blue-500 rounded-full animate-pulse" />
+                        <div className="w-4 h-4 border-2 border-cyan-500 rounded-full animate-pulse" />
                       ) : (
                         <div className="w-4 h-4 border-2 border-gray-300 rounded-full" />
                       )}
@@ -379,23 +389,39 @@ export default function ReactNextjsContent() {
 
             <Card className="card-hover">
               <CardHeader>
-                <CardTitle>Resources</CardTitle>
+                <CardTitle className="text-foreground">Resources</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-3">
-                <Button variant="outline" size="sm" className="w-full justify-start bg-transparent btn-hover">
-                  <Download className="h-4 w-4 mr-2" />
+              <CardContent className="space-y-3 text-foreground">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full justify-start bg-transparent btn-hover text-foreground"
+                >
+                  <Download className="h-4 w-4 mr-2 text-cyan-500" />
                   React Cheat Sheet
                 </Button>
-                <Button variant="outline" size="sm" className="w-full justify-start bg-transparent btn-hover">
-                  <Download className="h-4 w-4 mr-2" />
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full justify-start bg-transparent btn-hover text-foreground"
+                >
+                  <Download className="h-4 w-4 mr-2 text-cyan-500" />
                   Next.js Guide
                 </Button>
-                <Button variant="outline" size="sm" className="w-full justify-start bg-transparent btn-hover">
-                  <ExternalLink className="h-4 w-4 mr-2" />
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full justify-start bg-transparent btn-hover text-foreground"
+                >
+                  <ExternalLink className="h-4 w-4 mr-2 text-cyan-500" />
                   React Documentation
                 </Button>
-                <Button variant="outline" size="sm" className="w-full justify-start bg-transparent btn-hover">
-                  <ExternalLink className="h-4 w-4 mr-2" />
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full justify-start bg-transparent btn-hover text-foreground"
+                >
+                  <ExternalLink className="h-4 w-4 mr-2 text-cyan-500" />
                   Next.js Documentation
                 </Button>
               </CardContent>
@@ -403,28 +429,36 @@ export default function ReactNextjsContent() {
 
             <Card className="card-hover">
               <CardHeader>
-                <CardTitle>Need Help?</CardTitle>
+                <CardTitle className="text-foreground">Need Help?</CardTitle>
               </CardHeader>
-              <CardContent>
-                <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">Have questions about this course?</p>
-                <Button size="sm" className="w-full btn-hover">
-                  <Mail className="h-4 w-4 mr-2" />
+              <CardContent className="text-foreground">
+                <p className="text-sm text-gray-600 dark:text-gray-300 mb-3 text-muted-foreground">
+                  Have questions about this course?
+                </p>
+                <Button size="sm" className="w-full btn-hover text-foreground">
+                  <Mail className="h-4 w-4 mr-2 text-cyan-500" />
                   Contact Support
                 </Button>
               </CardContent>
             </Card>
 
             {completedModules.length === modules.length && (
-              <Card className="card-hover border-green-200 dark:border-green-800">
+              <Card className="card-hover border-green-200 dark:border-green-800 text-foreground">
                 <CardHeader>
-                  <CardTitle className="text-green-600 dark:text-green-400">Course Completed!</CardTitle>
+                  <CardTitle className="text-green-600 dark:text-green-400 text-foreground">
+                    Course Completed!
+                  </CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">
+                <CardContent className="text-foreground">
+                  <p className="text-sm text-gray-600 dark:text-gray-300 mb-3 text-muted-foreground">
                     Congratulations! You've completed all modules.
                   </p>
-                  <Button onClick={() => setShowCertificate(true)} size="sm" className="w-full btn-hover">
-                    <Award className="h-4 w-4 mr-2" />
+                  <Button
+                    onClick={() => setShowCertificate(true)}
+                    size="sm"
+                    className="w-full btn-hover text-foreground"
+                  >
+                    <Award className="h-4 w-4 mr-2 text-cyan-500" />
                     Get Certificate
                   </Button>
                 </CardContent>

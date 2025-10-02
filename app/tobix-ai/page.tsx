@@ -3,7 +3,7 @@
 import type React from "react"
 import { useState, useRef, useEffect } from "react"
 import { Button } from "@/components/ui/button"
-import { Textarea } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
@@ -120,8 +120,10 @@ export default function TobixAI() {
               <Sparkles className="h-5 w-5 text-cyan-400 absolute -top-1 -right-1 animate-pulse" />
             </div>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-3 gradient-text">TOBIX AI</h1>
-          <p className="text-lg text-muted-foreground">Your Intelligent Tech & Marketing Assistant</p>
+          <h1 className="text-4xl md:text-5xl font-bold mb-3 bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
+            TOBIX AI
+          </h1>
+          <p className="text-lg text-gray-600 dark:text-gray-300">Your Intelligent Tech & Marketing Assistant</p>
           <p className="text-sm text-cyan-600 dark:text-cyan-400 mt-2">
             Powered by Gemini 2.0 Flash • Real-time AI Integration
           </p>
@@ -129,9 +131,9 @@ export default function TobixAI() {
 
         {/* Chat Interface */}
         <Card className="shadow-2xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm animate-scaleIn">
-          <CardHeader className="border-b bg-gradient-to-r from-blue-500/10 to-purple-500/10">
-            <CardTitle className="flex items-center">
-              <Bot className="w-5 h-5 mr-2 text-blue-500" />
+          <CardHeader className="border-b bg-gradient-to-r from-cyan-500/10 to-blue-500/10 dark:from-cyan-500/20 dark:to-blue-500/20">
+            <CardTitle className="flex items-center text-foreground">
+              <Bot className="w-5 h-5 mr-2 text-cyan-500" />
               Chat with TOBIX AI
             </CardTitle>
           </CardHeader>
@@ -148,24 +150,20 @@ export default function TobixAI() {
                   >
                     <Avatar className="w-8 h-8 flex-shrink-0">
                       {message.role === "assistant" ? (
-                        <>
-                          <AvatarFallback className="bg-gradient-to-r from-blue-500 to-purple-600 text-white">
-                            <Bot className="w-4 h-4" />
-                          </AvatarFallback>
-                        </>
+                        <AvatarFallback className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white">
+                          <Bot className="w-4 h-4" />
+                        </AvatarFallback>
                       ) : (
-                        <>
-                          <AvatarFallback className="bg-gradient-to-r from-green-500 to-blue-500 text-white">
-                            <User className="w-4 h-4" />
-                          </AvatarFallback>
-                        </>
+                        <AvatarFallback className="bg-gradient-to-r from-green-500 to-cyan-500 text-white">
+                          <User className="w-4 h-4" />
+                        </AvatarFallback>
                       )}
                     </Avatar>
                     <div className={`flex-1 max-w-[80%] ${message.role === "user" ? "text-right" : "text-left"}`}>
                       <div
                         className={`inline-block p-3 rounded-2xl shadow-sm ${
                           message.role === "user"
-                            ? "bg-gradient-to-r from-blue-500 to-purple-600 text-white"
+                            ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white"
                             : "bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-100"
                         }`}
                       >
@@ -184,19 +182,19 @@ export default function TobixAI() {
                 {isLoading && (
                   <div className="flex items-start space-x-3">
                     <Avatar className="w-8 h-8">
-                      <AvatarFallback className="bg-gradient-to-r from-blue-500 to-purple-600 text-white">
+                      <AvatarFallback className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white">
                         <Bot className="w-4 h-4" />
                       </AvatarFallback>
                     </Avatar>
                     <div className="bg-gray-100 dark:bg-gray-700 p-3 rounded-2xl">
                       <div className="flex space-x-1">
-                        <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                        <div className="w-2 h-2 bg-cyan-400 rounded-full animate-bounce"></div>
                         <div
-                          className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
+                          className="w-2 h-2 bg-cyan-400 rounded-full animate-bounce"
                           style={{ animationDelay: "0.1s" }}
                         ></div>
                         <div
-                          className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"
+                          className="w-2 h-2 bg-cyan-400 rounded-full animate-bounce"
                           style={{ animationDelay: "0.2s" }}
                         ></div>
                       </div>
@@ -218,7 +216,7 @@ export default function TobixAI() {
                       variant="outline"
                       size="sm"
                       onClick={() => handleSuggestedPrompt(prompt)}
-                      className="text-xs border-cyan-200 dark:border-cyan-800 hover:bg-cyan-50 dark:hover:bg-cyan-950/30"
+                      className="text-xs border-cyan-200 dark:border-cyan-800 hover:bg-cyan-50 dark:hover:bg-cyan-950/30 text-foreground"
                     >
                       {prompt}
                     </Button>
@@ -241,14 +239,14 @@ export default function TobixAI() {
                     }
                   }}
                   placeholder="Ask me anything about web development, digital marketing, or tech..."
-                  className="min-h-[60px] max-h-[120px] resize-none border-cyan-200 dark:border-cyan-800 focus:border-cyan-500 dark:focus:border-cyan-500"
+                  className="min-h-[60px] max-h-[120px] resize-none border-cyan-200 dark:border-cyan-800 focus:border-cyan-500 dark:focus:border-cyan-500 bg-background text-foreground"
                   disabled={isLoading}
                 />
                 <Button
                   type="submit"
                   size="icon"
                   disabled={!input.trim() || isLoading}
-                  className="h-[60px] w-[60px] bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white shrink-0 btn-hover"
+                  className="h-[60px] w-[60px] bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white shrink-0"
                 >
                   {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
                 </Button>
@@ -262,25 +260,25 @@ export default function TobixAI() {
 
         {/* Features */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+          <Card className="bg-gradient-to-br from-cyan-50 to-cyan-100 dark:from-cyan-900/20 dark:to-cyan-800/20 border-cyan-200 dark:border-cyan-700">
+            <CardContent className="p-4 text-center">
+              <Zap className="w-8 h-8 text-cyan-500 mx-auto mb-2" />
+              <h3 className="font-semibold text-cyan-700 dark:text-cyan-300">Web Development</h3>
+              <p className="text-sm text-cyan-600 dark:text-cyan-400">React, Next.js, and modern web technologies</p>
+            </CardContent>
+          </Card>
           <Card className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 border-blue-200 dark:border-blue-700">
             <CardContent className="p-4 text-center">
-              <Zap className="w-8 h-8 text-blue-500 mx-auto mb-2" />
-              <h3 className="font-semibold text-blue-700 dark:text-blue-300">Web Development</h3>
-              <p className="text-sm text-blue-600 dark:text-blue-400">React, Next.js, and modern web technologies</p>
+              <Brain className="w-8 h-8 text-blue-500 mx-auto mb-2" />
+              <h3 className="font-semibold text-blue-700 dark:text-blue-300">Digital Marketing</h3>
+              <p className="text-sm text-blue-600 dark:text-blue-400">SEO, social media, and growth strategies</p>
             </CardContent>
           </Card>
           <Card className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 border-purple-200 dark:border-purple-700">
             <CardContent className="p-4 text-center">
-              <Brain className="w-8 h-8 text-purple-500 mx-auto mb-2" />
-              <h3 className="font-semibold text-purple-700 dark:text-purple-300">Digital Marketing</h3>
-              <p className="text-sm text-purple-600 dark:text-purple-400">SEO, social media, and growth strategies</p>
-            </CardContent>
-          </Card>
-          <Card className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 border-green-200 dark:border-green-700">
-            <CardContent className="p-4 text-center">
-              <Sparkles className="w-8 h-8 text-green-500 mx-auto mb-2" />
-              <h3 className="font-semibold text-green-700 dark:text-green-300">Ad Campaigns</h3>
-              <p className="text-sm text-green-600 dark:text-green-400">Google, Facebook, TikTok, and more</p>
+              <Sparkles className="w-8 h-8 text-purple-500 mx-auto mb-2" />
+              <h3 className="font-semibold text-purple-700 dark:text-purple-300">Ad Campaigns</h3>
+              <p className="text-sm text-purple-600 dark:text-purple-400">Google, Facebook, TikTok, and more</p>
             </CardContent>
           </Card>
         </div>
