@@ -1,173 +1,136 @@
 "use client"
 
 import { useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Award, Download, Share2, Calendar, BookOpen, CheckCircle } from "lucide-react"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Download, Award } from "lucide-react"
 
 interface CertificateData {
   studentName: string
   courseName: string
   completionDate: string
-  certificateId: string
   instructorName: string
-  courseHours: number
-  grade?: string
 }
 
-interface CertificateGeneratorProps {
-  certificateData: CertificateData
-}
+export function CertificateGenerator({ courseName }: { courseName: string }) {
+  const [certificateData, setCertificateData] = useState<CertificateData>({
+    studentName: "",
+    courseName: courseName,
+    completionDate: new Date().toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    }),
+    instructorName: "Ikeh Dominion",
+  })
 
-export function CertificateGenerator({ certificateData }: CertificateGeneratorProps) {
   const [isGenerating, setIsGenerating] = useState(false)
 
-  const handleDownload = async () => {
+  const generateCertificate = async () => {
     setIsGenerating(true)
 
-    try {
-      // Simulate certificate generation
-      await new Promise((resolve) => setTimeout(resolve, 2000))
-
-      // Create certificate HTML content
+    // Simulate certificate generation
+    setTimeout(() => {
+      // Create a simple certificate HTML
       const certificateHTML = `
         <!DOCTYPE html>
         <html>
         <head>
-          <title>Certificate of Completion</title>
           <style>
             body {
               font-family: 'Georgia', serif;
-              margin: 0;
-              padding: 40px;
-              background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-              min-height: 100vh;
               display: flex;
-              align-items: center;
               justify-content: center;
+              align-items: center;
+              min-height: 100vh;
+              margin: 0;
+              background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             }
             .certificate {
-              background: white;
+              width: 800px;
               padding: 60px;
-              border-radius: 20px;
-              box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-              text-align: center;
-              max-width: 800px;
-              border: 8px solid #3b82f6;
+              background: white;
+              border: 20px solid #06b6d4;
+              box-shadow: 0 20px 60px rgba(0,0,0,0.3);
             }
             .header {
+              text-align: center;
               margin-bottom: 40px;
-            }
-            .logo {
-              font-size: 32px;
-              font-weight: bold;
-              color: #3b82f6;
-              margin-bottom: 20px;
             }
             .title {
               font-size: 48px;
-              color: #1e293b;
-              margin-bottom: 20px;
+              color: #06b6d4;
+              margin: 20px 0;
               font-weight: bold;
             }
             .subtitle {
               font-size: 24px;
-              color: #64748b;
-              margin-bottom: 40px;
+              color: #666;
+              margin: 10px 0;
+            }
+            .content {
+              text-align: center;
+              margin: 40px 0;
             }
             .student-name {
               font-size: 36px;
-              color: #3b82f6;
+              color: #333;
               font-weight: bold;
-              margin: 30px 0;
-              text-decoration: underline;
+              margin: 20px 0;
+              border-bottom: 3px solid #06b6d4;
+              display: inline-block;
+              padding-bottom: 10px;
             }
             .course-name {
               font-size: 28px;
-              color: #1e293b;
-              margin: 30px 0;
-              font-style: italic;
-            }
-            .completion-text {
-              font-size: 18px;
-              color: #64748b;
+              color: #06b6d4;
               margin: 20px 0;
+              font-weight: bold;
             }
             .date {
-              font-size: 20px;
-              color: #1e293b;
+              font-size: 18px;
+              color: #666;
               margin: 20px 0;
             }
-            .signature-section {
+            .signature {
               margin-top: 60px;
               display: flex;
-              justify-content: space-between;
-              align-items: center;
+              justify-content: space-around;
             }
-            .signature {
+            .sig-line {
               text-align: center;
             }
-            .signature-line {
-              border-top: 2px solid #1e293b;
+            .sig-line .line {
+              border-top: 2px solid #333;
               width: 200px;
-              margin: 20px auto 10px;
-            }
-            .instructor-name {
-              font-size: 18px;
-              font-weight: bold;
-              color: #1e293b;
-            }
-            .instructor-title {
-              font-size: 14px;
-              color: #64748b;
-            }
-            .seal {
-              width: 100px;
-              height: 100px;
-              border: 4px solid #3b82f6;
-              border-radius: 50%;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-              background: #eff6ff;
-              font-size: 12px;
-              font-weight: bold;
-              color: #3b82f6;
-              text-align: center;
+              margin: 10px auto;
             }
           </style>
         </head>
         <body>
           <div class="certificate">
             <div class="header">
-              <div class="logo">TobixTech</div>
-              <div class="title">Certificate of Completion</div>
-              <div class="subtitle">This is to certify that</div>
+              <h1 class="title">Certificate of Completion</h1>
+              <p class="subtitle">This is to certify that</p>
             </div>
-            
-            <div class="student-name">${certificateData.studentName}</div>
-            
-            <div class="completion-text">has successfully completed the course</div>
-            
-            <div class="course-name">${certificateData.courseName}</div>
-            
-            <div class="completion-text">on</div>
-            
-            <div class="date">${certificateData.completionDate}</div>
-            
-            <div class="signature-section">
-              <div class="signature">
-                <div class="signature-line"></div>
-                <div class="instructor-name">${certificateData.instructorName}</div>
-                <div class="instructor-title">Lead Instructor</div>
+            <div class="content">
+              <div class="student-name">${certificateData.studentName}</div>
+              <p class="subtitle">has successfully completed the course</p>
+              <div class="course-name">${certificateData.courseName}</div>
+              <p class="date">Completed on ${certificateData.completionDate}</p>
+            </div>
+            <div class="signature">
+              <div class="sig-line">
+                <div class="line"></div>
+                <p>${certificateData.instructorName}</p>
+                <p>Instructor</p>
               </div>
-              
-              <div class="seal">
-                <div>
-                  TOBIX<br>
-                  TECH<br>
-                  CERTIFIED
-                </div>
+              <div class="sig-line">
+                <div class="line"></div>
+                <p>TobixTech</p>
+                <p>Organization</p>
               </div>
             </div>
           </div>
@@ -175,146 +138,54 @@ export function CertificateGenerator({ certificateData }: CertificateGeneratorPr
         </html>
       `
 
-      // Create and download the certificate
+      // Create a blob and download
       const blob = new Blob([certificateHTML], { type: "text/html" })
       const url = URL.createObjectURL(blob)
       const a = document.createElement("a")
       a.href = url
-      a.download = `${certificateData.studentName.replace(/\s+/g, "_")}_${certificateData.courseName.replace(/\s+/g, "_")}_Certificate.html`
-      document.body.appendChild(a)
+      a.download = `${certificateData.studentName.replace(/\s+/g, "_")}_Certificate.html`
       a.click()
-      document.body.removeChild(a)
       URL.revokeObjectURL(url)
-    } catch (error) {
-      console.error("Error generating certificate:", error)
-    } finally {
-      setIsGenerating(false)
-    }
-  }
 
-  const handleShare = () => {
-    if (navigator.share) {
-      navigator.share({
-        title: `Certificate of Completion - ${certificateData.courseName}`,
-        text: `I've completed ${certificateData.courseName} at Tobix Technology!`,
-        url: window.location.href,
-      })
-    } else {
-      // Fallback for browsers that don't support Web Share API
-      navigator.clipboard.writeText(window.location.href)
-    }
+      setIsGenerating(false)
+    }, 2000)
   }
 
   return (
-    <div className="max-w-4xl mx-auto">
-      {/* Certificate Preview */}
-      <Card className="mb-8 overflow-hidden">
-        <div className="bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-950 dark:to-purple-950 p-8">
-          {/* Certificate Header */}
-          <div className="text-center mb-8">
-            <div className="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Award className="h-10 w-10 text-white" />
-            </div>
-            <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-200 mb-2">Certificate of Completion</h1>
-            <p className="text-gray-600 dark:text-gray-400">Tobix Technology Learning Platform</p>
-          </div>
-
-          {/* Certificate Body */}
-          <div className="text-center mb-8">
-            <p className="text-lg text-gray-700 dark:text-gray-300 mb-4">This is to certify that</p>
-            <h2 className="text-4xl font-bold text-gray-800 dark:text-gray-200 mb-6 border-b-2 border-gray-300 dark:border-gray-600 pb-2 inline-block">
-              {certificateData.studentName}
-            </h2>
-            <p className="text-lg text-gray-700 dark:text-gray-300 mb-2">has successfully completed the course</p>
-            <h3 className="text-2xl font-semibold text-blue-600 dark:text-blue-400 mb-6">
-              {certificateData.courseName}
-            </h3>
-
-            {/* Course Details */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-              <div className="text-center">
-                <Calendar className="h-6 w-6 text-gray-500 mx-auto mb-2" />
-                <p className="text-sm text-gray-600 dark:text-gray-400">Completion Date</p>
-                <p className="font-semibold">{certificateData.completionDate}</p>
-              </div>
-              <div className="text-center">
-                <BookOpen className="h-6 w-6 text-gray-500 mx-auto mb-2" />
-                <p className="text-sm text-gray-600 dark:text-gray-400">Course Hours</p>
-                <p className="font-semibold">{certificateData.courseHours} hours</p>
-              </div>
-              <div className="text-center">
-                <CheckCircle className="h-6 w-6 text-gray-500 mx-auto mb-2" />
-                <p className="text-sm text-gray-600 dark:text-gray-400">Grade</p>
-                <p className="font-semibold">{certificateData.grade || "Pass"}</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Certificate Footer */}
-          <div className="flex justify-between items-end">
-            <div className="text-left">
-              <div className="border-t-2 border-gray-400 pt-2 w-48">
-                <p className="font-semibold">{certificateData.instructorName}</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Course Instructor</p>
-              </div>
-            </div>
-            <div className="text-center">
-              <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mb-2">
-                <Award className="h-8 w-8 text-blue-500" />
-              </div>
-              <p className="text-xs text-gray-500">Official Seal</p>
-            </div>
-            <div className="text-right">
-              <p className="text-xs text-gray-500 mb-2">Certificate ID</p>
-              <p className="font-mono text-sm">{certificateData.certificateId}</p>
-            </div>
-          </div>
+    <Card className="border-cyan-200 dark:border-cyan-800">
+      <CardHeader>
+        <CardTitle className="flex items-center text-cyan-600 dark:text-cyan-400">
+          <Award className="h-5 w-5 mr-2" />
+          Generate Your Certificate
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div>
+          <Label htmlFor="studentName">Your Name</Label>
+          <Input
+            id="studentName"
+            value={certificateData.studentName}
+            onChange={(e) => setCertificateData({ ...certificateData, studentName: e.target.value })}
+            placeholder="Enter your full name"
+            className="border-cyan-200 dark:border-cyan-800 focus:ring-cyan-500"
+          />
         </div>
-      </Card>
 
-      {/* Actions */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center space-x-2">
-            <Award className="h-5 w-5" />
-            <span>Certificate Actions</span>
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Button
-              onClick={handleDownload}
-              disabled={isGenerating}
-              className="flex-1 flex items-center justify-center space-x-2"
-            >
-              <Download className="h-4 w-4" />
-              <span>{isGenerating ? "Generating PDF..." : "Download Certificate"}</span>
-            </Button>
-
-            <Button
-              variant="outline"
-              onClick={handleShare}
-              className="flex-1 flex items-center justify-center space-x-2 bg-transparent"
-            >
-              <Share2 className="h-4 w-4" />
-              <span>Share on LinkedIn</span>
-            </Button>
-          </div>
-
-          <div className="mt-6 p-4 bg-blue-50 dark:bg-blue-950 rounded-lg">
-            <h4 className="font-semibold mb-2 flex items-center space-x-2">
-              <CheckCircle className="h-4 w-4 text-green-500" />
-              <span>Certificate Features</span>
-            </h4>
-            <ul className="text-sm text-gray-600 dark:text-gray-400 space-y-1">
-              <li>• Unique certificate ID for verification</li>
-              <li>• Professional PDF format suitable for printing</li>
-              <li>• LinkedIn integration for profile enhancement</li>
-              <li>• Permanent record in your learning portfolio</li>
-            </ul>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+        <Button
+          onClick={generateCertificate}
+          disabled={!certificateData.studentName || isGenerating}
+          className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white"
+        >
+          {isGenerating ? (
+            "Generating..."
+          ) : (
+            <>
+              <Download className="h-4 w-4 mr-2" />
+              Generate Certificate
+            </>
+          )}
+        </Button>
+      </CardContent>
+    </Card>
   )
 }

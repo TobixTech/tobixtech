@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { useToast } from "@/hooks/use-toast"
-import { Lock, CheckCircle, Play } from "lucide-react"
+import { Lock, CheckCircle, Play, Sparkles } from "lucide-react"
 
 const courseData = {
   "meta-facebook-ads": {
@@ -112,9 +112,11 @@ export default function CoursePage() {
   if (!course) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
+        <div className="text-center animate-fadeInUp">
           <h1 className="text-2xl font-bold mb-4">Course Not Found</h1>
-          <Button onClick={() => router.push("/courses")}>Back to Courses</Button>
+          <Button onClick={() => router.push("/courses")} className="btn-hover">
+            Back to Courses
+          </Button>
         </div>
       </div>
     )
@@ -122,25 +124,38 @@ export default function CoursePage() {
 
   if (courseId === "other-ads-coming-soon") {
     return (
-      <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl font-bold mb-4">{course.title}</h1>
+      <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24 relative z-10">
+        <div className="max-w-4xl mx-auto text-center animate-fadeInUp">
+          <div className="mb-8">
+            <Sparkles className="h-16 w-16 mx-auto text-cyan-500 animate-pulse" />
+          </div>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 gradient-text">{course.title}</h1>
           <p className="text-xl text-gray-600 dark:text-gray-300 mb-8">{course.description}</p>
 
-          <div className="bg-blue-50 dark:bg-slate-800 rounded-2xl p-12 mb-8">
-            <h2 className="text-3xl font-bold mb-6">COMING SOON......</h2>
+          <div className="bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-cyan-950/30 dark:to-blue-950/30 rounded-2xl p-12 mb-8 border border-cyan-200 dark:border-cyan-800">
+            <h2 className="text-3xl font-bold mb-6 gradient-text">COMING SOON......</h2>
             <p className="text-lg text-gray-600 dark:text-gray-300 mb-6">
               We're working hard to bring you more advertising platforms including:
             </p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-              <div className="p-4 bg-white dark:bg-slate-700 rounded-lg">LinkedIn Ads</div>
-              <div className="p-4 bg-white dark:bg-slate-700 rounded-lg">Twitter Ads</div>
-              <div className="p-4 bg-white dark:bg-slate-700 rounded-lg">Reddit Ads</div>
-              <div className="p-4 bg-white dark:bg-slate-700 rounded-lg">Quora Ads</div>
+              <div className="p-4 bg-white dark:bg-slate-800 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                LinkedIn Ads
+              </div>
+              <div className="p-4 bg-white dark:bg-slate-800 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                Twitter Ads
+              </div>
+              <div className="p-4 bg-white dark:bg-slate-800 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                Reddit Ads
+              </div>
+              <div className="p-4 bg-white dark:bg-slate-800 rounded-lg shadow-md hover:shadow-lg transition-shadow">
+                Quora Ads
+              </div>
             </div>
           </div>
 
-          <Button onClick={() => router.push("/courses")}>Back to Courses</Button>
+          <Button onClick={() => router.push("/courses")} className="btn-hover">
+            Back to Courses
+          </Button>
         </div>
       </div>
     )
@@ -173,7 +188,6 @@ export default function CoursePage() {
       const data = await response.json()
 
       if (data.valid) {
-        // Set a secure cookie for course access
         document.cookie = `course-access=${courseId}-${pin}; path=/; max-age=86400; secure; samesite=strict`
 
         toast({
@@ -181,7 +195,6 @@ export default function CoursePage() {
           description: "Redirecting to course content...",
         })
 
-        // Small delay for better UX
         setTimeout(() => {
           router.push(`/courses/${courseId}/content`)
         }, 1000)
@@ -204,21 +217,23 @@ export default function CoursePage() {
   }
 
   return (
-    <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
+    <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24 relative z-10">
       <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold mb-4">{course.title}</h1>
+        <div className="text-center mb-12 animate-fadeInUp">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 gradient-text">{course.title}</h1>
           <p className="text-xl text-gray-600 dark:text-gray-300 mb-6">{course.description}</p>
-          <Badge variant="secondary" className="text-lg px-4 py-2">
+          <Badge
+            variant="secondary"
+            className="text-lg px-6 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 text-white"
+          >
             {course.price}
           </Badge>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Course Modules */}
-          <Card>
+          <Card className="card-hover border-cyan-200 dark:border-cyan-800 animate-slideInLeft">
             <CardHeader>
-              <CardTitle className="flex items-center">
+              <CardTitle className="flex items-center text-cyan-600 dark:text-cyan-400">
                 <Play className="h-5 w-5 mr-2" />
                 Course Modules
               </CardTitle>
@@ -226,8 +241,8 @@ export default function CoursePage() {
             <CardContent>
               <ul className="space-y-3">
                 {course.modules.map((module, index) => (
-                  <li key={index} className="flex items-center">
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-3" />
+                  <li key={index} className="flex items-center group">
+                    <CheckCircle className="h-4 w-4 text-cyan-500 mr-3 group-hover:scale-110 transition-transform" />
                     <span>{module}</span>
                   </li>
                 ))}
@@ -235,10 +250,12 @@ export default function CoursePage() {
             </CardContent>
           </Card>
 
-          {/* Access Form */}
-          <Card>
+          <Card
+            className="card-hover border-cyan-200 dark:border-cyan-800 animate-slideInLeft"
+            style={{ animationDelay: "0.1s" }}
+          >
             <CardHeader>
-              <CardTitle className="flex items-center">
+              <CardTitle className="flex items-center text-cyan-600 dark:text-cyan-400">
                 <Lock className="h-5 w-5 mr-2" />
                 Course Access
               </CardTitle>
@@ -250,23 +267,28 @@ export default function CoursePage() {
                 </label>
                 <Input
                   id="pin"
-                  type="text"
-                  placeholder="Enter PIN (11223 or 22334)"
+                  type="password"
+                  inputMode="numeric"
+                  placeholder="•••••"
                   value={pin}
                   onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 5))}
                   maxLength={5}
-                  className="text-center text-lg tracking-widest"
+                  className="text-center text-2xl tracking-widest border-cyan-200 dark:border-cyan-800"
                 />
               </div>
 
               <div className="space-y-3">
-                <Button onClick={handlePinValidation} disabled={isValidating || pin.length !== 5} className="w-full">
+                <Button
+                  onClick={handlePinValidation}
+                  disabled={isValidating || pin.length !== 5}
+                  className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white btn-hover"
+                >
                   {isValidating ? "Validating..." : "Validate PIN"}
                 </Button>
 
                 <Button
                   variant="outline"
-                  className="w-full bg-transparent"
+                  className="w-full border-cyan-500 text-cyan-600 hover:bg-cyan-50 dark:hover:bg-cyan-950/30 bg-transparent"
                   onClick={() => window.open("mailto:tobixtech@gmail.com?subject=Course PIN Request", "_blank")}
                 >
                   Buy PIN
