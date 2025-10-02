@@ -19,7 +19,7 @@ interface CertificateGeneratorProps {
   certificateData: CertificateData
 }
 
-export default function CertificateGenerator({ certificateData }: CertificateGeneratorProps) {
+export function CertificateGenerator({ certificateData }: CertificateGeneratorProps) {
   const [isGenerating, setIsGenerating] = useState(false)
 
   const handleDownload = async () => {
