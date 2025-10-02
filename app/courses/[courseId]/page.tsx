@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { useToast } from "@/hooks/use-toast"
 import { Lock, CheckCircle, Play, Sparkles } from "lucide-react"
+import { PaystackPayment } from "@/components/paystack-payment"
 
 const courseData = {
   "meta-facebook-ads": {
@@ -113,7 +114,7 @@ export default function CoursePage() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center animate-fadeInUp">
-          <h1 className="text-2xl font-bold mb-4">Course Not Found</h1>
+          <h1 className="text-2xl font-bold mb-4 text-foreground">Course Not Found</h1>
           <Button onClick={() => router.push("/courses")} className="btn-hover">
             Back to Courses
           </Button>
@@ -139,16 +140,16 @@ export default function CoursePage() {
             </p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
               <div className="p-4 bg-white dark:bg-slate-800 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-                LinkedIn Ads
+                <span className="text-foreground">LinkedIn Ads</span>
               </div>
               <div className="p-4 bg-white dark:bg-slate-800 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-                Twitter Ads
+                <span className="text-foreground">Twitter Ads</span>
               </div>
               <div className="p-4 bg-white dark:bg-slate-800 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-                Reddit Ads
+                <span className="text-foreground">Reddit Ads</span>
               </div>
               <div className="p-4 bg-white dark:bg-slate-800 rounded-lg shadow-md hover:shadow-lg transition-shadow">
-                Quora Ads
+                <span className="text-foreground">Quora Ads</span>
               </div>
             </div>
           </div>
@@ -214,6 +215,17 @@ export default function CoursePage() {
     } finally {
       setIsValidating(false)
     }
+  }
+
+  const handlePaymentSuccess = (receivedPin: string) => {
+    setPin(receivedPin)
+    // Auto-fill the PIN field
+    setTimeout(() => {
+      toast({
+        title: "PIN Ready!",
+        description: "Your PIN has been filled in. Click Validate PIN to continue.",
+      })
+    }, 500)
   }
 
   return (
@@ -286,17 +298,11 @@ export default function CoursePage() {
                   {isValidating ? "Validating..." : "Validate PIN"}
                 </Button>
 
-                <Button
-                  variant="outline"
-                  className="w-full border-cyan-500 text-cyan-600 hover:bg-cyan-50 dark:hover:bg-cyan-950/30 bg-transparent"
-                  onClick={() => window.open("mailto:tobixtech@gmail.com?subject=Course PIN Request", "_blank")}
-                >
-                  Buy PIN
-                </Button>
+                <PaystackPayment courseTitle={course.title} price={course.price} onSuccess={handlePaymentSuccess} />
               </div>
 
               <p className="text-sm text-foreground/70 text-center">
-                Don't have a PIN? Contact us to purchase course access.
+                Don't have a PIN? Purchase instant access above or contact support.
               </p>
             </CardContent>
           </Card>
