@@ -10,12 +10,34 @@ import { Input } from "@/components/ui/input"
 import { Badge } from "@/components/ui/badge"
 import { Clock, Users, Star, Award, Lock, CheckCircle, Play, TrendingUp, Target, Video, BarChart3 } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
+import { PaystackPayment } from "@/components/paystack-payment"
 
 export default function TikTokAdsMasteryPage() {
   const [pin, setPin] = useState("")
   const [isValidating, setIsValidating] = useState(false)
   const router = useRouter()
   const { toast } = useToast()
+
+  const courseData = {
+    title: "TikTok Ads Mastery",
+    description:
+      "Master TikTok advertising and reach Gen Z audiences with viral, engaging campaigns that drive real results.",
+    price: "$89",
+    modules: [
+      "TikTok Ads Manager Setup",
+      "Understanding TikTok's Algorithm",
+      "Creating Viral Video Content",
+      "Advanced Audience Targeting",
+      "TikTok Spark Ads & Branded Content",
+      "Campaign Optimization & Scaling",
+      "TikTok Pixel & Conversion Tracking",
+      "Influencer Collaboration Strategies",
+      "Creative Testing & Performance Analysis",
+      "ROI Optimization & Budget Management",
+      "TikTok Shop Integration",
+      "Compliance & Policy Best Practices",
+    ],
+  }
 
   const handlePinSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -72,6 +94,16 @@ export default function TikTokAdsMasteryPage() {
     }
   }
 
+  const handlePaymentSuccess = (receivedPin: string) => {
+    setPin(receivedPin)
+    setTimeout(() => {
+      toast({
+        title: "PIN Ready!",
+        description: "Your PIN has been filled in. Click Validate PIN to continue.",
+      })
+    }, 500)
+  }
+
   return (
     <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
       <div className="max-w-6xl mx-auto">
@@ -79,14 +111,12 @@ export default function TikTokAdsMasteryPage() {
         <div className="text-center mb-12">
           <Badge className="mb-4 bg-gradient-to-r from-pink-500 to-purple-600 text-white">Premium Course</Badge>
           <h1 className="text-4xl font-bold mb-4 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
-            TikTok Ads Mastery
+            {courseData.title}
           </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 mb-6">
-            Master TikTok advertising and reach Gen Z audiences with viral, engaging campaigns that drive real results.
-          </p>
+          <p className="text-xl text-muted-foreground mb-6">{courseData.description}</p>
           <div className="flex justify-center mb-8">
             <div className="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-6 py-2 rounded-full font-semibold text-lg">
-              $89 Premium Course
+              {courseData.price} Premium Course
             </div>
           </div>
         </div>
@@ -95,23 +125,23 @@ export default function TikTokAdsMasteryPage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
           <div className="text-center p-4 bg-gradient-to-br from-pink-50 to-pink-100 dark:from-pink-900/20 dark:to-pink-800/20 rounded-lg">
             <Clock className="h-8 w-8 mx-auto mb-2 text-pink-500" />
-            <p className="text-sm text-gray-600 dark:text-gray-300">Duration</p>
-            <p className="font-semibold">10 weeks</p>
+            <p className="text-sm text-muted-foreground">Duration</p>
+            <p className="font-semibold text-foreground">10 weeks</p>
           </div>
           <div className="text-center p-4 bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 rounded-lg">
             <Users className="h-8 w-8 mx-auto mb-2 text-purple-500" />
-            <p className="text-sm text-gray-600 dark:text-gray-300">Students</p>
-            <p className="font-semibold">2,100+</p>
+            <p className="text-sm text-muted-foreground">Students</p>
+            <p className="font-semibold text-foreground">2,100+</p>
           </div>
           <div className="text-center p-4 bg-gradient-to-br from-yellow-50 to-yellow-100 dark:from-yellow-900/20 dark:to-yellow-800/20 rounded-lg">
             <Star className="h-8 w-8 mx-auto mb-2 text-yellow-500" />
-            <p className="text-sm text-gray-600 dark:text-gray-300">Rating</p>
-            <p className="font-semibold">4.9/5</p>
+            <p className="text-sm text-muted-foreground">Rating</p>
+            <p className="font-semibold text-foreground">4.9/5</p>
           </div>
           <div className="text-center p-4 bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 rounded-lg">
             <Award className="h-8 w-8 mx-auto mb-2 text-green-500" />
-            <p className="text-sm text-gray-600 dark:text-gray-300">Certificate</p>
-            <p className="font-semibold">Included</p>
+            <p className="text-sm text-muted-foreground">Certificate</p>
+            <p className="font-semibold text-foreground">Included</p>
           </div>
         </div>
 
@@ -129,7 +159,7 @@ export default function TikTokAdsMasteryPage() {
             <CardTitle className="bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent">
               Enter Course PIN
             </CardTitle>
-            <p className="text-sm text-gray-600 dark:text-gray-300">
+            <p className="text-sm text-muted-foreground">
               This is a premium course. Please enter your 5-digit PIN to access the comprehensive TikTok advertising
               content.
             </p>
@@ -138,13 +168,14 @@ export default function TikTokAdsMasteryPage() {
             <form onSubmit={handlePinSubmit} className="space-y-4">
               <div className="relative">
                 <Input
-                  type="text"
-                  placeholder="Enter PIN (11223 or 22334)"
+                  type="password"
+                  inputMode="numeric"
+                  placeholder="•••••"
                   value={pin}
                   onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 5))}
                   maxLength={5}
                   disabled={isValidating}
-                  className="pl-4 pr-12 h-12 border-2 border-gray-200 dark:border-gray-600 focus:border-pink-500 dark:focus:border-pink-400 rounded-lg text-center text-lg tracking-widest"
+                  className="pl-4 pr-12 h-12 border-2 border-gray-200 dark:border-gray-600 focus:border-pink-500 dark:focus:border-pink-400 rounded-lg text-center text-2xl tracking-[0.5em]"
                 />
                 <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
                   <Lock className="h-5 w-5 text-gray-400" />
@@ -168,10 +199,17 @@ export default function TikTokAdsMasteryPage() {
                 )}
               </Button>
             </form>
+
+            <div className="mt-4">
+              <PaystackPayment
+                courseTitle={courseData.title}
+                price={courseData.price}
+                onSuccess={handlePaymentSuccess}
+              />
+            </div>
+
             <div className="mt-4 text-center">
-              <p className="text-xs text-gray-500 dark:text-gray-400">
-                Need help? Contact our support team for assistance.
-              </p>
+              <p className="text-xs text-muted-foreground">Need help? Contact our support team for assistance.</p>
             </div>
           </CardContent>
         </Card>
@@ -211,61 +249,25 @@ export default function TikTokAdsMasteryPage() {
         {/* What You'll Learn */}
         <Card className="mb-8 bg-gradient-to-br from-gray-50 to-white dark:from-gray-800 dark:to-gray-700">
           <CardHeader>
-            <CardTitle className="text-center text-2xl">What You'll Master</CardTitle>
+            <CardTitle className="text-center text-2xl text-foreground">What You'll Master</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-3">
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>TikTok Ads Manager setup and navigation</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>Understanding TikTok's algorithm and user behavior</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>Creating viral-worthy video content and hooks</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>Advanced audience targeting and custom audiences</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>TikTok Spark Ads and branded content strategies</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>Campaign optimization and scaling techniques</span>
-                </div>
+                {courseData.modules.slice(0, 6).map((module, index) => (
+                  <div key={index} className="flex items-center">
+                    <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
+                    <span className="text-foreground">{module}</span>
+                  </div>
+                ))}
               </div>
               <div className="space-y-3">
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>TikTok Pixel implementation and conversion tracking</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>Influencer collaboration and partnership strategies</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>Creative testing and performance analysis</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>ROI optimization and budget management</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>TikTok Shop integration and e-commerce strategies</span>
-                </div>
-                <div className="flex items-center">
-                  <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
-                  <span>Compliance and policy best practices</span>
-                </div>
+                {courseData.modules.slice(6).map((module, index) => (
+                  <div key={index} className="flex items-center">
+                    <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
+                    <span className="text-foreground">{module}</span>
+                  </div>
+                ))}
               </div>
             </div>
           </CardContent>

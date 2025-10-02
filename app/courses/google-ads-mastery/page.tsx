@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { useToast } from "@/hooks/use-toast"
 import { Lock, CheckCircle, Play } from "lucide-react"
+import { PaystackPayment } from "@/components/paystack-payment"
 
 const courseData = {
   title: "Google Ads Complete Mastery",
@@ -84,21 +85,34 @@ export default function GoogleAdsCoursePage() {
     }
   }
 
+  const handlePaymentSuccess = (receivedPin: string) => {
+    setPin(receivedPin)
+    setTimeout(() => {
+      toast({
+        title: "PIN Ready!",
+        description: "Your PIN has been filled in. Click Validate PIN to continue.",
+      })
+    }, 500)
+  }
+
   return (
-    <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
+    <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24 relative z-10">
       <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold mb-4">{courseData.title}</h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 mb-6">{courseData.description}</p>
-          <Badge variant="secondary" className="text-lg px-4 py-2">
+        <div className="text-center mb-12 animate-fadeInUp">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 gradient-text">{courseData.title}</h1>
+          <p className="text-xl text-foreground/80 mb-6">{courseData.description}</p>
+          <Badge
+            variant="secondary"
+            className="text-lg px-6 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 text-white"
+          >
             {courseData.price}
           </Badge>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <Card>
+          <Card className="card-hover border-cyan-200 dark:border-cyan-800 animate-slideInLeft bg-card">
             <CardHeader>
-              <CardTitle className="flex items-center">
+              <CardTitle className="flex items-center text-cyan-600 dark:text-cyan-400">
                 <Play className="h-5 w-5 mr-2" />
                 Course Modules
               </CardTitle>
@@ -106,8 +120,8 @@ export default function GoogleAdsCoursePage() {
             <CardContent>
               <ul className="space-y-3">
                 {courseData.modules.map((module, index) => (
-                  <li key={index} className="flex items-center">
-                    <CheckCircle className="h-4 w-4 text-green-500 mr-3" />
+                  <li key={index} className="flex items-center group text-foreground">
+                    <CheckCircle className="h-4 w-4 text-cyan-500 mr-3 group-hover:scale-110 transition-transform" />
                     <span>{module}</span>
                   </li>
                 ))}
@@ -115,47 +129,51 @@ export default function GoogleAdsCoursePage() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card
+            className="card-hover border-cyan-200 dark:border-cyan-800 animate-slideInLeft bg-card"
+            style={{ animationDelay: "0.1s" }}
+          >
             <CardHeader>
-              <CardTitle className="flex items-center">
+              <CardTitle className="flex items-center text-cyan-600 dark:text-cyan-400">
                 <Lock className="h-5 w-5 mr-2" />
                 Course Access
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <label htmlFor="pin" className="block text-sm font-medium mb-2">
+                <label htmlFor="pin" className="block text-sm font-medium mb-2 text-foreground">
                   Enter your 5-digit PIN
                 </label>
                 <Input
                   id="pin"
-                  type="text"
-                  placeholder="Enter PIN (11223 or 22334)"
+                  type="password"
+                  inputMode="numeric"
+                  placeholder="•••••"
                   value={pin}
                   onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 5))}
                   maxLength={5}
-                  className="text-center text-lg tracking-widest"
+                  className="text-center text-2xl tracking-[0.5em] border-cyan-200 dark:border-cyan-800 bg-background text-foreground"
                 />
               </div>
 
               <div className="space-y-3">
-                <Button onClick={handlePinValidation} disabled={isValidating || pin.length !== 5} className="w-full">
+                <Button
+                  onClick={handlePinValidation}
+                  disabled={isValidating || pin.length !== 5}
+                  className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white btn-hover"
+                >
                   {isValidating ? "Validating..." : "Validate PIN"}
                 </Button>
 
-                <Button
-                  variant="outline"
-                  className="w-full bg-transparent"
-                  onClick={() =>
-                    window.open("mailto:tobixtech@gmail.com?subject=Google Ads Course PIN Request", "_blank")
-                  }
-                >
-                  Buy PIN
-                </Button>
+                <PaystackPayment
+                  courseTitle={courseData.title}
+                  price={courseData.price}
+                  onSuccess={handlePaymentSuccess}
+                />
               </div>
 
-              <p className="text-sm text-gray-600 dark:text-gray-300 text-center">
-                Don't have a PIN? Contact us to purchase course access.
+              <p className="text-sm text-foreground/70 text-center">
+                Don't have a PIN? Purchase instant access above or contact support.
               </p>
             </CardContent>
           </Card>
