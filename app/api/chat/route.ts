@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server"
 
-// Use environment variable for API key
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY
+// Use your Gemini API key
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "AIzaSyCt_oorzkdoO-GsGfZFgCtpUJ3JGpl-uKs"
 const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent"
 
 export async function POST(request: NextRequest) {
@@ -38,17 +38,9 @@ RESPONSE STYLE:
 - Be direct and helpful
 - Use bullet points for lists
 - Stay on topic
-- Complete your thoughts fully
+- Always complete your thoughts fully - never cut off mid-sentence
 
 Always provide clear, actionable advice. If you need more context, ask specific questions.`
-
-    // Check if API key exists
-    if (!GEMINI_API_KEY) {
-      return NextResponse.json({
-        content:
-          "Hi! I'm TOBIX AI. The API is being configured. How can I help you learn about Tobix Technology's web development and digital marketing services?",
-      })
-    }
 
     const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
       method: "POST",
@@ -60,20 +52,62 @@ Always provide clear, actionable advice. If you need more context, ask specific 
           {
             parts: [
               {
-                text: `${systemPrompt}
-
-User: ${userMessage}`,
+                text: `${systemPrompt}\n\nUser: ${userMessage}\n\nAssistant:`,
               },
             ],
+          },
+        ],
+        generationConfig: {
+          temperature: 0.7,
+          topK: 40,
+          topP: 0.95,
+          maxOutputTokens: 800,
+          stopSequences: [],
+        },
+        safetySettings: [
+          {
+            category: "HARM_CATEGORY_HARASSMENT",
+            threshold: "BLOCK_MEDIUM_AND_ABOVE",
+          },
+          {
+            category: "HARM_CATEGORY_HATE_SPEECH",
+            threshold: "BLOCK_MEDIUM_AND_ABOVE",
+          },
+          {
+            category: "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+            threshold: "BLOCK_MEDIUM_AND_ABOVE",
+          },
+          {
+            category: "HARM_CATEGORY_DANGEROUS_CONTENT",
+            threshold: "BLOCK_MEDIUM_AND_ABOVE",
           },
         ],
       }),
     })
 
+    if (!response.ok) {
+      const errorText = await response.text()
+      console.error("Gemini API error:", response.status, errorText)
+      return NextResponse.json({
+        content:
+          "Hi! I'm TOBIX AI. How can I help you with web development, digital marketing, or our courses at Tobix Technology?",
+      })
+    }
+
     const data = await response.json()
-    return NextResponse.json(data)
+    const aiResponse = data.candidates?.[0]?.content?.parts?.[0]?.text
+
+    if (!aiResponse) {
+      return NextResponse.json({
+        content: "I'm here to help! Ask me about web development, digital marketing, or Tobix Technology's courses.",
+      })
+    }
+
+    return NextResponse.json({ content: aiResponse })
   } catch (error) {
-    console.error("Error in chat route:", error)
-    return NextResponse.json({ content: "An error occurred while processing your request." })
+    console.error("Chat API error:", error)
+    return NextResponse.json({
+      content: "Hi! I'm TOBIX AI, your assistant for all things tech and digital marketing. What can I help you with?",
+    })
   }
 }

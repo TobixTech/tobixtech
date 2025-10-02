@@ -130,11 +130,11 @@ export default function CoursePage() {
             <Sparkles className="h-16 w-16 mx-auto text-cyan-500 animate-pulse" />
           </div>
           <h1 className="text-4xl md:text-5xl font-bold mb-4 gradient-text">{course.title}</h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 mb-8">{course.description}</p>
+          <p className="text-xl text-foreground/80 mb-8">{course.description}</p>
 
           <div className="bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-cyan-950/30 dark:to-blue-950/30 rounded-2xl p-12 mb-8 border border-cyan-200 dark:border-cyan-800">
             <h2 className="text-3xl font-bold mb-6 gradient-text">COMING SOON......</h2>
-            <p className="text-lg text-gray-600 dark:text-gray-300 mb-6">
+            <p className="text-lg text-foreground/70 mb-6">
               We're working hard to bring you more advertising platforms including:
             </p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
@@ -221,7 +221,7 @@ export default function CoursePage() {
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12 animate-fadeInUp">
           <h1 className="text-4xl md:text-5xl font-bold mb-4 gradient-text">{course.title}</h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 mb-6">{course.description}</p>
+          <p className="text-xl text-foreground/80 mb-6">{course.description}</p>
           <Badge
             variant="secondary"
             className="text-lg px-6 py-2 bg-gradient-to-r from-cyan-500 to-blue-500 text-white"
@@ -231,7 +231,7 @@ export default function CoursePage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <Card className="card-hover border-cyan-200 dark:border-cyan-800 animate-slideInLeft">
+          <Card className="card-hover border-cyan-200 dark:border-cyan-800 animate-slideInLeft bg-card">
             <CardHeader>
               <CardTitle className="flex items-center text-cyan-600 dark:text-cyan-400">
                 <Play className="h-5 w-5 mr-2" />
@@ -241,7 +241,7 @@ export default function CoursePage() {
             <CardContent>
               <ul className="space-y-3">
                 {course.modules.map((module, index) => (
-                  <li key={index} className="flex items-center group">
+                  <li key={index} className="flex items-center group text-foreground">
                     <CheckCircle className="h-4 w-4 text-cyan-500 mr-3 group-hover:scale-110 transition-transform" />
                     <span>{module}</span>
                   </li>
@@ -251,7 +251,7 @@ export default function CoursePage() {
           </Card>
 
           <Card
-            className="card-hover border-cyan-200 dark:border-cyan-800 animate-slideInLeft"
+            className="card-hover border-cyan-200 dark:border-cyan-800 animate-slideInLeft bg-card"
             style={{ animationDelay: "0.1s" }}
           >
             <CardHeader>
@@ -262,7 +262,7 @@ export default function CoursePage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <label htmlFor="pin" className="block text-sm font-medium mb-2">
+                <label htmlFor="pin" className="block text-sm font-medium mb-2 text-foreground">
                   Enter your 5-digit PIN
                 </label>
                 <Input
@@ -273,7 +273,7 @@ export default function CoursePage() {
                   value={pin}
                   onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 5))}
                   maxLength={5}
-                  className="text-center text-2xl tracking-widest border-cyan-200 dark:border-cyan-800"
+                  className="text-center text-2xl tracking-[0.5em] border-cyan-200 dark:border-cyan-800 bg-background text-foreground"
                 />
               </div>
 
@@ -295,7 +295,7 @@ export default function CoursePage() {
                 </Button>
               </div>
 
-              <p className="text-sm text-gray-600 dark:text-gray-300 text-center">
+              <p className="text-sm text-foreground/70 text-center">
                 Don't have a PIN? Contact us to purchase course access.
               </p>
             </CardContent>

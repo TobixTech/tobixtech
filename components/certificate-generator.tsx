@@ -4,8 +4,7 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Download, Award } from "lucide-react"
+import { Download } from "lucide-react"
 
 interface CertificateData {
   studentName: string
@@ -14,21 +13,12 @@ interface CertificateData {
   instructorName: string
 }
 
-export function CertificateGenerator({ courseName }: { courseName: string }) {
-  const [certificateData, setCertificateData] = useState<CertificateData>({
-    studentName: "",
-    courseName: courseName,
-    completionDate: new Date().toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    }),
-    instructorName: "Ikeh Dominion",
-  })
-
+export function CertificateGenerator() {
+  const [name, setName] = useState("")
+  const [courseName, setCourseName] = useState("")
   const [isGenerating, setIsGenerating] = useState(false)
 
-  const generateCertificate = async () => {
+  const generateCertificate = () => {
     setIsGenerating(true)
 
     // Simulate certificate generation
@@ -116,15 +106,19 @@ export function CertificateGenerator({ courseName }: { courseName: string }) {
               <p class="subtitle">This is to certify that</p>
             </div>
             <div class="content">
-              <div class="student-name">${certificateData.studentName}</div>
+              <div class="student-name">${name}</div>
               <p class="subtitle">has successfully completed the course</p>
-              <div class="course-name">${certificateData.courseName}</div>
-              <p class="date">Completed on ${certificateData.completionDate}</p>
+              <div class="course-name">${courseName}</div>
+              <p class="date">Completed on ${new Date().toLocaleDateString("en-US", {
+                year: "numeric",
+                month: "long",
+                day: "numeric",
+              })}</p>
             </div>
             <div class="signature">
               <div class="sig-line">
                 <div class="line"></div>
-                <p>${certificateData.instructorName}</p>
+                <p>Ikeh Dominion</p>
                 <p>Instructor</p>
               </div>
               <div class="sig-line">
@@ -143,7 +137,7 @@ export function CertificateGenerator({ courseName }: { courseName: string }) {
       const url = URL.createObjectURL(blob)
       const a = document.createElement("a")
       a.href = url
-      a.download = `${certificateData.studentName.replace(/\s+/g, "_")}_Certificate.html`
+      a.download = `${name.replace(/\s+/g, "_")}_Certificate.html`
       a.click()
       URL.revokeObjectURL(url)
 
@@ -152,28 +146,26 @@ export function CertificateGenerator({ courseName }: { courseName: string }) {
   }
 
   return (
-    <Card className="border-cyan-200 dark:border-cyan-800">
+    <Card className="border-cyan-200 dark:border-cyan-800 bg-card">
       <CardHeader>
-        <CardTitle className="flex items-center text-cyan-600 dark:text-cyan-400">
-          <Award className="h-5 w-5 mr-2" />
-          Generate Your Certificate
-        </CardTitle>
+        <CardTitle className="text-foreground">Generate Your Certificate</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div>
-          <Label htmlFor="studentName">Your Name</Label>
-          <Input
-            id="studentName"
-            value={certificateData.studentName}
-            onChange={(e) => setCertificateData({ ...certificateData, studentName: e.target.value })}
-            placeholder="Enter your full name"
-            className="border-cyan-200 dark:border-cyan-800 focus:ring-cyan-500"
-          />
-        </div>
-
+        <Input
+          placeholder="Your Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          className="bg-background text-foreground"
+        />
+        <Input
+          placeholder="Course Name"
+          value={courseName}
+          onChange={(e) => setCourseName(e.target.value)}
+          className="bg-background text-foreground"
+        />
         <Button
           onClick={generateCertificate}
-          disabled={!certificateData.studentName || isGenerating}
+          disabled={!name || !courseName || isGenerating}
           className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white"
         >
           {isGenerating ? (
@@ -181,7 +173,7 @@ export function CertificateGenerator({ courseName }: { courseName: string }) {
           ) : (
             <>
               <Download className="h-4 w-4 mr-2" />
-              Generate Certificate
+              Download Certificate
             </>
           )}
         </Button>

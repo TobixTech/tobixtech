@@ -1,15 +1,13 @@
 "use client"
 
 import type React from "react"
-
 import { useState, useRef, useEffect } from "react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/input"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Badge } from "@/components/ui/badge"
-import { Send, Bot, User, Sparkles, Zap, Brain } from "lucide-react"
+import { Send, Bot, User, Sparkles, Zap, Brain, Loader2 } from "lucide-react"
 
 interface Message {
   id: string
@@ -32,6 +30,7 @@ export default function TobixAI() {
   const [isLoading, setIsLoading] = useState(false)
   const scrollAreaRef = useRef<HTMLDivElement>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
+  const textareaRef = useRef<HTMLTextAreaElement>(null)
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
@@ -40,6 +39,13 @@ export default function TobixAI() {
   useEffect(() => {
     scrollToBottom()
   }, [messages])
+
+  const suggestedPrompts = [
+    "How do I start with React?",
+    "Facebook Ads tips for beginners",
+    "Tell me about Tobix Technology",
+    "Best practices for Next.js",
+  ]
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -78,7 +84,7 @@ export default function TobixAI() {
 
       const assistantMessage: Message = {
         id: (Date.now() + 1).toString(),
-        content: data.content,
+        content: data.content || "I apologize, but I couldn't generate a response. Please try again.",
         role: "assistant",
         timestamp: new Date(),
       }
@@ -88,7 +94,7 @@ export default function TobixAI() {
       console.error("Error:", error)
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
-        content: "I apologize, but I'm experiencing technical difficulties. Please try again in a moment.",
+        content: "Sorry, I'm having trouble connecting. Please try again in a moment.",
         role: "assistant",
         timestamp: new Date(),
       }
@@ -98,48 +104,31 @@ export default function TobixAI() {
     }
   }
 
+  const handleSuggestedPrompt = (prompt: string) => {
+    setInput(prompt)
+    textareaRef.current?.focus()
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-blue-900">
       <div className="container mx-auto px-4 py-8 max-w-4xl">
         {/* Header */}
-        <div className="text-center mb-8">
-          <div className="flex items-center justify-center mb-4">
+        <div className="text-center mb-8 animate-fadeInUp">
+          <div className="flex items-center justify-center gap-3 mb-4">
             <div className="relative">
-              <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center shadow-lg">
-                <Brain className="w-8 h-8 text-white" />
-              </div>
-              <div className="absolute -top-1 -right-1">
-                <Sparkles className="w-6 h-6 text-yellow-400 animate-pulse" />
-              </div>
+              <Bot className="h-12 w-12 text-cyan-500" />
+              <Sparkles className="h-5 w-5 text-cyan-400 absolute -top-1 -right-1 animate-pulse" />
             </div>
           </div>
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-2">
-            TOBIX AI
-          </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-300 mb-4">
-            Your Expert Tech & Digital Marketing Assistant
+          <h1 className="text-4xl md:text-5xl font-bold mb-3 gradient-text">TOBIX AI</h1>
+          <p className="text-lg text-muted-foreground">Your Intelligent Tech & Marketing Assistant</p>
+          <p className="text-sm text-cyan-600 dark:text-cyan-400 mt-2">
+            Powered by Gemini 2.0 Flash • Real-time AI Integration
           </p>
-          <div className="flex flex-wrap justify-center gap-2">
-            <Badge variant="secondary" className="bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300">
-              <Zap className="w-3 h-3 mr-1" />
-              Web Development
-            </Badge>
-            <Badge
-              variant="secondary"
-              className="bg-purple-100 text-purple-700 dark:bg-purple-900 dark:text-purple-300"
-            >
-              <Brain className="w-3 h-3 mr-1" />
-              Digital Marketing
-            </Badge>
-            <Badge variant="secondary" className="bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300">
-              <Sparkles className="w-3 h-3 mr-1" />
-              Ad Campaigns
-            </Badge>
-          </div>
         </div>
 
         {/* Chat Interface */}
-        <Card className="shadow-2xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm">
+        <Card className="shadow-2xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm animate-scaleIn">
           <CardHeader className="border-b bg-gradient-to-r from-blue-500/10 to-purple-500/10">
             <CardTitle className="flex items-center">
               <Bot className="w-5 h-5 mr-2 text-blue-500" />
@@ -191,6 +180,7 @@ export default function TobixAI() {
                     </div>
                   </div>
                 ))}
+                {/* Loading Animation */}
                 {isLoading && (
                   <div className="flex items-start space-x-3">
                     <Avatar className="w-8 h-8">
@@ -217,28 +207,56 @@ export default function TobixAI() {
               </div>
             </ScrollArea>
 
+            {/* Suggested Prompts */}
+            {messages.length === 1 && (
+              <div className="px-4 py-3 border-t border-border bg-muted/30">
+                <p className="text-xs text-muted-foreground mb-2 font-medium">Suggested questions:</p>
+                <div className="flex flex-wrap gap-2">
+                  {suggestedPrompts.map((prompt, index) => (
+                    <Button
+                      key={index}
+                      variant="outline"
+                      size="sm"
+                      onClick={() => handleSuggestedPrompt(prompt)}
+                      className="text-xs border-cyan-200 dark:border-cyan-800 hover:bg-cyan-50 dark:hover:bg-cyan-950/30"
+                    >
+                      {prompt}
+                    </Button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Input Area */}
-            <div className="border-t bg-gray-50 dark:bg-gray-800/50 p-4">
-              <form onSubmit={handleSubmit} className="flex space-x-2">
-                <Input
+            <form onSubmit={handleSubmit} className="p-4 border-t border-border bg-card">
+              <div className="flex gap-2">
+                <Textarea
+                  ref={textareaRef}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="Ask me about web development, digital marketing, ad campaigns..."
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault()
+                      handleSubmit(e)
+                    }
+                  }}
+                  placeholder="Ask me anything about web development, digital marketing, or tech..."
+                  className="min-h-[60px] max-h-[120px] resize-none border-cyan-200 dark:border-cyan-800 focus:border-cyan-500 dark:focus:border-cyan-500"
                   disabled={isLoading}
-                  className="flex-1 border-gray-200 dark:border-gray-600 focus:border-blue-500 dark:focus:border-blue-400"
                 />
                 <Button
                   type="submit"
-                  disabled={isLoading || !input.trim()}
-                  className="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white shadow-lg"
+                  size="icon"
+                  disabled={!input.trim() || isLoading}
+                  className="h-[60px] w-[60px] bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white shrink-0 btn-hover"
                 >
-                  <Send className="w-4 h-4" />
+                  {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
                 </Button>
-              </form>
+              </div>
               <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 text-center">
-                TOBIX AI specializes in technology and digital marketing advice
+                Press Enter to send • Shift+Enter for new line
               </p>
-            </div>
+            </form>
           </CardContent>
         </Card>
 
@@ -265,6 +283,14 @@ export default function TobixAI() {
               <p className="text-sm text-green-600 dark:text-green-400">Google, Facebook, TikTok, and more</p>
             </CardContent>
           </Card>
+        </div>
+
+        {/* Footer Info */}
+        <div className="text-center mt-6 text-sm text-muted-foreground">
+          <p>
+            Built by <span className="text-cyan-600 dark:text-cyan-400 font-semibold">Tobix Technology</span>
+          </p>
+          <p className="mt-1">Need help? Contact us at tobixtech@gmail.com</p>
         </div>
       </div>
     </div>
