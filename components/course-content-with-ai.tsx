@@ -9,11 +9,11 @@ interface CourseContentWithAIProps {
 
 export function CourseContentWithAI({ children }: CourseContentWithAIProps) {
   const [selectedText, setSelectedText] = useState("")
-  const [showAssistant, setShowAssistant] = useState(false)
   const [position, setPosition] = useState({ x: 0, y: 0 })
+  const [showAssistant, setShowAssistant] = useState(false)
 
   useEffect(() => {
-    const handleTextSelection = () => {
+    const handleSelection = () => {
       const selection = window.getSelection()
       const text = selection?.toString().trim()
 
@@ -24,24 +24,24 @@ export function CourseContentWithAI({ children }: CourseContentWithAIProps) {
         if (rect) {
           setSelectedText(text)
           setPosition({
-            x: Math.min(rect.left, window.innerWidth - 400),
-            y: rect.bottom + 10,
+            x: rect.left + rect.width / 2 - 200,
+            y: rect.bottom + window.scrollY + 10,
           })
           setShowAssistant(true)
         }
       }
     }
 
-    document.addEventListener("mouseup", handleTextSelection)
-    return () => document.removeEventListener("mouseup", handleTextSelection)
+    document.addEventListener("mouseup", handleSelection)
+    return () => document.removeEventListener("mouseup", handleSelection)
   }, [])
 
   return (
-    <div>
+    <>
       {children}
       {showAssistant && (
-        <CourseAIAssistant selectedText={selectedText} onClose={() => setShowAssistant(false)} position={position} />
+        <CourseAIAssistant selectedText={selectedText} position={position} onClose={() => setShowAssistant(false)} />
       )}
-    </div>
+    </>
   )
 }
