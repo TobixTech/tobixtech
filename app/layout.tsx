@@ -6,90 +6,37 @@ import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
+import Script from "next/script"
 
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Tobix Technology - Web Development & Digital Marketing Courses",
+  title: "Tobix Technology - Digital Marketing & Web Development Courses",
   description:
-    "Learn web development and digital marketing from industry experts. Master React, Next.js, and advertising platforms like Facebook Ads, Google Ads, TikTok Ads, and more.",
-  keywords: [
-    "web development",
-    "digital marketing",
-    "React",
-    "Next.js",
-    "Facebook Ads",
-    "Google Ads",
-    "TikTok Ads",
-    "online courses",
-    "programming",
-    "advertising",
-  ],
-  authors: [{ name: "Tobix Technology", url: "https://tobixtechnology.com" }],
-  creator: "Tobix Technology",
-  publisher: "Tobix Technology",
+    "Learn digital marketing, web development, and advertising with expert-led courses from Tobix Technology",
+  keywords: "digital marketing, web development, online courses, advertising, Google Ads, Facebook Ads, TikTok Ads",
+  authors: [{ name: "Tobix Technology" }],
   openGraph: {
+    title: "Tobix Technology - Digital Marketing & Web Development Courses",
+    description: "Learn digital marketing, web development, and advertising with expert-led courses",
     type: "website",
-    locale: "en_US",
-    url: "https://tobixtechnology.com",
-    siteName: "Tobix Technology",
-    title: "Tobix Technology - Web Development & Digital Marketing Courses",
-    description:
-      "Learn web development and digital marketing from industry experts. Master modern technologies and advertising platforms.",
-    images: [
-      {
-        url: "/placeholder-logo.png",
-        width: 1200,
-        height: 630,
-        alt: "Tobix Technology",
-      },
-    ],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Tobix Technology - Web Development & Digital Marketing Courses",
-    description:
-      "Learn web development and digital marketing from industry experts. Master modern technologies and advertising platforms.",
-    images: ["/placeholder-logo.png"],
-    creator: "@tobixtechnology",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  icons: {
-    icon: [
-      { url: "/favicon.ico" },
-      { url: "/favicon-16x16.jpg", sizes: "16x16", type: "image/jpeg" },
-      { url: "/favicon-32x32.jpg", sizes: "32x32", type: "image/jpeg" },
-    ],
-    apple: [{ url: "/apple-touch-icon.jpg", sizes: "180x180", type: "image/jpeg" }],
-  },
-  manifest: "/site.webmanifest",
     generator: 'v0.app'
 }
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode
-}>) {
+}) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script src="https://js.paystack.co/v1/inline.js" async></script>
+        <Script src="https://js.paystack.co/v1/inline.js" strategy="afterInteractive" />
       </head>
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <div className="relative min-h-screen flex flex-col">
-            <div className="fixed inset-0 bg-gradient-to-br from-cyan-50 via-blue-50 to-purple-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800 -z-10" />
+          <div className="relative flex min-h-screen flex-col">
             <Navigation />
             <main className="flex-1">{children}</main>
             <Footer />
