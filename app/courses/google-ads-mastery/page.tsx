@@ -2,36 +2,24 @@
 
 import type React from "react"
 
-import { useState, useEffect } from "react"
-import { useRouter } from "next/navigation"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { useState } from "react"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
-import { Alert, AlertDescription } from "@/components/ui/alert"
-import { Lock, CheckCircle, GraduationCap, Clock, Target, TrendingUp, DollarSign } from "lucide-react"
+import { CheckCircle2, Lock, BookOpen, Trophy, Clock } from "lucide-react"
+import Link from "next/link"
 import { PaystackPayment } from "@/components/paystack-payment"
 import { CourseContentWithAI } from "@/components/course-content-with-ai"
 
+const COURSE_PIN = "11223"
+
 export default function GoogleAdsMasteryPage() {
-  const router = useRouter()
   const [pin, setPin] = useState("")
+  const [isUnlocked, setIsUnlocked] = useState(false)
   const [error, setError] = useState("")
   const [isValidating, setIsValidating] = useState(false)
-  const [hasAccess, setHasAccess] = useState(false)
-
-  useEffect(() => {
-    const checkAccess = () => {
-      const cookies = document.cookie.split(";")
-      const accessCookie = cookies.find(
-        (cookie) => cookie.trim().startsWith("course-access=") && cookie.includes("google-ads-mastery"),
-      )
-      if (accessCookie) {
-        setHasAccess(true)
-      }
-    }
-    checkAccess()
-  }, [])
 
   const handlePinSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -42,20 +30,15 @@ export default function GoogleAdsMasteryPage() {
       const response = await fetch("/api/validate-pin", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          pin: pin,
-          courseId: "google-ads-mastery",
-        }),
+        body: JSON.stringify({ pin, courseId: "google-ads-mastery" }),
       })
 
       const data = await response.json()
 
       if (data.valid) {
-        document.cookie = `course-access=google-ads-mastery; path=/; max-age=2592000`
-        setHasAccess(true)
-        router.push("/courses/google-ads-mastery/content")
+        setIsUnlocked(true)
       } else {
-        setError("Invalid PIN. Please check and try again.")
+        setError("Invalid PIN. Please try again or purchase access.")
       }
     } catch (error) {
       setError("An error occurred. Please try again.")
@@ -64,169 +47,238 @@ export default function GoogleAdsMasteryPage() {
     }
   }
 
-  const handlePaymentSuccess = (pin: string) => {
-    setPin(pin)
-    setHasAccess(true)
-    document.cookie = `course-access=google-ads-mastery; path=/; max-age=2592000`
+  const handlePaymentSuccess = () => {
+    setPin(COURSE_PIN)
+    setIsUnlocked(true)
   }
 
-  if (hasAccess) {
-    router.push("/courses/google-ads-mastery/content")
-    return null
+  if (!isUnlocked) {
+    return (
+      <div className="min-h-screen bg-gradient-to-b from-background to-muted/20 py-12 px-4">
+        <div className="max-w-4xl mx-auto">
+          <Card className="border-2">
+            <CardHeader className="text-center space-y-4">
+              <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center">
+                <Lock className="h-8 w-8 text-primary" />
+              </div>
+              <CardTitle className="text-3xl font-bold">Google Ads Mastery</CardTitle>
+              <CardDescription className="text-lg">Master Google Ads from beginner to advanced level</CardDescription>
+            </CardHeader>
+
+            <CardContent className="space-y-6">
+              <div className="grid md:grid-cols-3 gap-4 text-center">
+                <div className="p-4 rounded-lg bg-muted/50">
+                  <BookOpen className="h-6 w-6 mx-auto mb-2 text-primary" />
+                  <p className="font-semibold">12 Modules</p>
+                  <p className="text-sm text-muted-foreground">Comprehensive Content</p>
+                </div>
+                <div className="p-4 rounded-lg bg-muted/50">
+                  <Clock className="h-6 w-6 mx-auto mb-2 text-primary" />
+                  <p className="font-semibold">8 Hours</p>
+                  <p className="text-sm text-muted-foreground">Video Content</p>
+                </div>
+                <div className="p-4 rounded-lg bg-muted/50">
+                  <Trophy className="h-6 w-6 mx-auto mb-2 text-primary" />
+                  <p className="font-semibold">Certificate</p>
+                  <p className="text-sm text-muted-foreground">Upon Completion</p>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <h3 className="font-semibold text-lg">What You'll Learn:</h3>
+                <ul className="space-y-2">
+                  {[
+                    "Complete Google Ads fundamentals",
+                    "Campaign setup and optimization",
+                    "Keyword research and bidding strategies",
+                    "Ad copywriting and A/B testing",
+                    "Conversion tracking and analytics",
+                    "Advanced targeting techniques",
+                  ].map((item, index) => (
+                    <li key={index} className="flex items-start gap-2">
+                      <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 flex-shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="border-t pt-6 space-y-4">
+                <form onSubmit={handlePinSubmit} className="space-y-4">
+                  <div>
+                    <label className="block text-sm font-medium mb-2">Enter Your Course PIN</label>
+                    <Input
+                      type="password"
+                      inputMode="numeric"
+                      maxLength={5}
+                      value={pin}
+                      onChange={(e) => setPin(e.target.value)}
+                      placeholder="Enter 5-digit PIN"
+                      className="text-center text-lg tracking-widest"
+                    />
+                  </div>
+                  {error && <p className="text-sm text-destructive">{error}</p>}
+                  <Button type="submit" className="w-full" disabled={pin.length !== 5 || isValidating}>
+                    {isValidating ? "Validating..." : "Unlock Course"}
+                  </Button>
+                </form>
+
+                <div className="relative">
+                  <div className="absolute inset-0 flex items-center">
+                    <span className="w-full border-t" />
+                  </div>
+                  <div className="relative flex justify-center text-xs uppercase">
+                    <span className="bg-background px-2 text-muted-foreground">Or</span>
+                  </div>
+                </div>
+
+                <PaystackPayment
+                  courseId="google-ads-mastery"
+                  courseName="Google Ads Mastery"
+                  amount={15000}
+                  onSuccess={handlePaymentSuccess}
+                />
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    )
   }
 
   return (
     <CourseContentWithAI>
-      <div className="min-h-screen py-8 px-4 md:px-12 lg:px-24">
-        <div className="max-w-4xl mx-auto">
-          {/* Course Header */}
-          <div className="text-center mb-12">
-            <Badge className="mb-4 bg-gradient-to-r from-red-500 to-orange-500 text-white">
-              🎯 Professional Course
-            </Badge>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-red-600 to-orange-600 bg-clip-text text-transparent">
-              Google Ads Complete Mastery
-            </h1>
-            <p className="text-xl text-muted-foreground mb-8">
-              Master Google Ads from beginner to advanced level with proven strategies
-            </p>
-
-            {/* Course Stats */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-              <div className="bg-card p-4 rounded-lg border border-border">
-                <Clock className="h-6 w-6 text-red-500 mx-auto mb-2" />
-                <p className="font-semibold text-foreground">40+ Hours</p>
-                <p className="text-sm text-muted-foreground">Content</p>
-              </div>
-              <div className="bg-card p-4 rounded-lg border border-border">
-                <Target className="h-6 w-6 text-orange-500 mx-auto mb-2" />
-                <p className="font-semibold text-foreground">5 Modules</p>
-                <p className="text-sm text-muted-foreground">In-depth</p>
-              </div>
-              <div className="bg-card p-4 rounded-lg border border-border">
-                <TrendingUp className="h-6 w-6 text-red-500 mx-auto mb-2" />
-                <p className="font-semibold text-foreground">Advanced</p>
-                <p className="text-sm text-muted-foreground">Strategies</p>
-              </div>
-              <div className="bg-card p-4 rounded-lg border border-border">
-                <GraduationCap className="h-6 w-6 text-orange-500 mx-auto mb-2" />
-                <p className="font-semibold text-foreground">Certificate</p>
-                <p className="text-sm text-muted-foreground">Included</p>
-              </div>
+      <div className="min-h-screen bg-gradient-to-b from-background to-muted/20 py-8 px-4">
+        <div className="max-w-6xl mx-auto space-y-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-4xl font-bold">Google Ads Mastery</h1>
+              <p className="text-muted-foreground mt-2">Master the art of Google Ads advertising</p>
             </div>
+            <Badge variant="default" className="text-lg px-4 py-2">
+              <CheckCircle2 className="mr-2 h-5 w-5" />
+              Unlocked
+            </Badge>
           </div>
 
-          {/* Access Card */}
-          <Card className="shadow-xl border-2 border-red-200 dark:border-red-800">
-            <CardHeader className="bg-gradient-to-r from-red-500 to-orange-500 text-white rounded-t-lg">
-              <CardTitle className="flex items-center text-2xl">
-                <Lock className="h-6 w-6 mr-2" />
-                Unlock Course Access
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="p-8">
-              {/* What You'll Learn */}
-              <div className="mb-8">
-                <h3 className="text-xl font-semibold mb-4 text-foreground">What You'll Master:</h3>
-                <div className="grid md:grid-cols-2 gap-3">
-                  {[
-                    "Google Ads account setup & structure",
-                    "Search & Display campaigns",
-                    "YouTube & Shopping ads",
-                    "Advanced targeting strategies",
-                    "Conversion tracking & analytics",
-                    "Budget optimization techniques",
-                    "Quality Score improvement",
-                    "Remarketing strategies",
-                    "Automated bidding strategies",
-                    "Performance Max campaigns",
-                  ].map((item, index) => (
-                    <div key={index} className="flex items-start">
-                      <CheckCircle className="h-5 w-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-foreground">{item}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+          <Link href="/courses/google-ads-mastery/content">
+            <Button size="lg" className="w-full md:w-auto">
+              <BookOpen className="mr-2 h-5 w-5" />
+              Start Learning
+            </Button>
+          </Link>
 
-              {/* PIN Input Form */}
-              <form onSubmit={handlePinSubmit} className="mb-6">
-                <label className="block text-sm font-medium mb-2 text-foreground">Enter Course PIN:</label>
-                <div className="flex gap-3">
-                  <Input
-                    type="password"
-                    value={pin}
-                    onChange={(e) => setPin(e.target.value)}
-                    placeholder="•••••"
-                    maxLength={5}
-                    className="flex-1 text-center text-2xl tracking-widest bg-background text-foreground border-red-300 dark:border-red-700"
-                    required
-                  />
-                  <Button
-                    type="submit"
-                    disabled={isValidating || pin.length !== 5}
-                    className="px-8 bg-gradient-to-r from-red-500 to-orange-500 hover:from-red-600 hover:to-orange-600"
-                  >
-                    {isValidating ? "Validating..." : "Access Course"}
-                  </Button>
-                </div>
-                {error && (
-                  <Alert variant="destructive" className="mt-3">
-                    <AlertDescription>{error}</AlertDescription>
-                  </Alert>
-                )}
-              </form>
+          <Tabs defaultValue="overview" className="w-full">
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="overview">Overview</TabsTrigger>
+              <TabsTrigger value="curriculum">Curriculum</TabsTrigger>
+              <TabsTrigger value="resources">Resources</TabsTrigger>
+            </TabsList>
 
-              {/* Payment Option */}
-              <div className="pt-6 border-t border-border">
-                <p className="text-center text-muted-foreground mb-4">Don't have a PIN?</p>
-                <PaystackPayment
-                  courseId="google-ads-mastery"
-                  courseName="Google Ads Complete Mastery"
-                  amount={25000}
-                  onSuccess={handlePaymentSuccess}
-                />
-              </div>
+            <TabsContent value="overview" className="space-y-4">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Course Overview</CardTitle>
+                </CardHeader>
+                <CardContent className="prose dark:prose-invert max-w-none">
+                  <p>
+                    Welcome to Google Ads Mastery! This comprehensive course will take you from a complete beginner to
+                    an advanced Google Ads specialist.
+                  </p>
+                  <h3>What Makes This Course Special</h3>
+                  <ul>
+                    <li>Real-world campaign examples and case studies</li>
+                    <li>Step-by-step tutorials with screenshots</li>
+                    <li>Quizzes after each module to test your knowledge</li>
+                    <li>Downloadable resources and templates</li>
+                    <li>Certificate of completion</li>
+                  </ul>
+                  <h3>Who This Course Is For</h3>
+                  <ul>
+                    <li>Beginners wanting to learn Google Ads</li>
+                    <li>Marketers looking to improve their skills</li>
+                    <li>Business owners wanting to run their own ads</li>
+                    <li>Freelancers expanding their service offerings</li>
+                  </ul>
+                </CardContent>
+              </Card>
+            </TabsContent>
 
-              {/* Course Price */}
-              <div className="mt-6 text-center">
-                <div className="inline-flex items-center gap-2 bg-green-50 dark:bg-green-900/20 px-6 py-3 rounded-full">
-                  <DollarSign className="h-5 w-5 text-green-600 dark:text-green-400" />
-                  <span className="text-2xl font-bold text-green-600 dark:text-green-400">₦25,000</span>
-                  <span className="text-sm text-muted-foreground">One-time payment</span>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+            <TabsContent value="curriculum" className="space-y-4">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Course Curriculum</CardTitle>
+                  <CardDescription>12 comprehensive modules</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-4">
+                    {[
+                      { title: "Introduction to Google Ads", lessons: 5, duration: "45 min" },
+                      { title: "Account Setup and Structure", lessons: 6, duration: "1 hour" },
+                      { title: "Keyword Research Mastery", lessons: 7, duration: "1.5 hours" },
+                      { title: "Creating Your First Campaign", lessons: 8, duration: "1 hour" },
+                      { title: "Ad Copy and Creative Best Practices", lessons: 6, duration: "50 min" },
+                      { title: "Bidding Strategies", lessons: 7, duration: "1 hour" },
+                      { title: "Quality Score Optimization", lessons: 5, duration: "40 min" },
+                      { title: "Conversion Tracking", lessons: 6, duration: "45 min" },
+                      { title: "Campaign Optimization", lessons: 8, duration: "1.5 hours" },
+                      { title: "Advanced Targeting", lessons: 7, duration: "1 hour" },
+                      { title: "Remarketing Strategies", lessons: 6, duration: "50 min" },
+                      { title: "Analytics and Reporting", lessons: 7, duration: "1 hour" },
+                    ].map((module, index) => (
+                      <div
+                        key={index}
+                        className="flex items-center justify-between p-4 rounded-lg border hover:border-primary/50 transition-colors"
+                      >
+                        <div className="flex items-center gap-4">
+                          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                            <span className="font-semibold text-primary">{index + 1}</span>
+                          </div>
+                          <div>
+                            <p className="font-semibold">{module.title}</p>
+                            <p className="text-sm text-muted-foreground">
+                              {module.lessons} lessons • {module.duration}
+                            </p>
+                          </div>
+                        </div>
+                        <CheckCircle2 className="h-5 w-5 text-muted-foreground" />
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
 
-          {/* Course Features */}
-          <div className="grid md:grid-cols-3 gap-6 mt-12">
-            <Card className="text-center p-6 hover:shadow-lg transition-shadow">
-              <div className="bg-red-100 dark:bg-red-900/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Target className="h-8 w-8 text-red-600 dark:text-red-400" />
-              </div>
-              <h3 className="font-semibold mb-2 text-foreground">Expert-Led Training</h3>
-              <p className="text-sm text-muted-foreground">
-                Learn from certified Google Ads professionals with years of experience
-              </p>
-            </Card>
-            <Card className="text-center p-6 hover:shadow-lg transition-shadow">
-              <div className="bg-orange-100 dark:bg-orange-900/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <TrendingUp className="h-8 w-8 text-orange-600 dark:text-orange-400" />
-              </div>
-              <h3 className="font-semibold mb-2 text-foreground">Real-World Projects</h3>
-              <p className="text-sm text-muted-foreground">Work on actual campaigns and get hands-on experience</p>
-            </Card>
-            <Card className="text-center p-6 hover:shadow-lg transition-shadow">
-              <div className="bg-red-100 dark:bg-red-900/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <GraduationCap className="h-8 w-8 text-red-600 dark:text-red-400" />
-              </div>
-              <h3 className="font-semibold mb-2 text-foreground">Lifetime Access</h3>
-              <p className="text-sm text-muted-foreground">
-                Access course materials forever with free updates included
-              </p>
-            </Card>
-          </div>
+            <TabsContent value="resources" className="space-y-4">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Course Resources</CardTitle>
+                  <CardDescription>Downloadable materials and tools</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid gap-4">
+                    {[
+                      "Google Ads Campaign Planning Template",
+                      "Keyword Research Worksheet",
+                      "Ad Copy Swipe File",
+                      "Quality Score Checklist",
+                      "Conversion Tracking Setup Guide",
+                      "Campaign Optimization Checklist",
+                      "Reporting Templates",
+                      "Industry Benchmarks Guide",
+                    ].map((resource, index) => (
+                      <div key={index} className="flex items-center justify-between p-4 rounded-lg border">
+                        <p className="font-medium">{resource}</p>
+                        <Button variant="outline" size="sm">
+                          Download
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
         </div>
       </div>
     </CourseContentWithAI>

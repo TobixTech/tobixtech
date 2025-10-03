@@ -1,90 +1,38 @@
 import { type NextRequest, NextResponse } from "next/server"
+import { GoogleGenerativeAI } from "@google/generative-ai"
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "AIzaSyCt_oorzkdoO-GsGfZFgCtpUJ3JGpl-uKs"
-const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp:generateContent"
+const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "")
 
 export async function POST(request: NextRequest) {
   try {
     const { text } = await request.json()
 
     if (!text) {
-      return NextResponse.json({ explanation: "Please provide text to explain." })
+      return NextResponse.json({ error: "Text is required" }, { status: 400 })
     }
 
-    const systemPrompt = `You are Tobix AI Course Assistant, helping students understand course content better.
+    const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash-exp" })
 
-Your role:
-- Explain highlighted text in simple, clear terms
-- Break down complex concepts into easy-to-understand explanations
-- Provide practical examples when helpful
-- Keep responses concise (2-4 sentences)
-- Be encouraging and supportive
+    const prompt = `You are Tobix AI, a helpful course assistant for Tobix Technology courses. 
+A student has highlighted this text and needs clarification:
 
-The student has highlighted this text from their course material. Explain it clearly:`
+"${text}"
 
-    const response = await fetch(`${GEMINI_API_URL}?key=${GEMINI_API_KEY}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        contents: [
-          {
-            parts: [
-              {
-                text: `${systemPrompt}\n\n"${text}"\n\nProvide a clear, helpful explanation:`,
-              },
-            ],
-          },
-        ],
-        generationConfig: {
-          temperature: 0.7,
-          topK: 40,
-          topP: 0.95,
-          maxOutputTokens: 500,
-        },
-        safetySettings: [
-          {
-            category: "HARM_CATEGORY_HARASSMENT",
-            threshold: "BLOCK_MEDIUM_AND_ABOVE",
-          },
-          {
-            category: "HARM_CATEGORY_HATE_SPEECH",
-            threshold: "BLOCK_MEDIUM_AND_ABOVE",
-          },
-          {
-            category: "HARM_CATEGORY_SEXUALLY_EXPLICIT",
-            threshold: "BLOCK_MEDIUM_AND_ABOVE",
-          },
-          {
-            category: "HARM_CATEGORY_DANGEROUS_CONTENT",
-            threshold: "BLOCK_MEDIUM_AND_ABOVE",
-          },
-        ],
-      }),
-    })
+Please provide a clear, concise, and helpful explanation of this concept. Keep it:
+- Easy to understand
+- Practical with examples if relevant
+- Under 200 words
+- Focused on digital marketing/web development context
 
-    if (!response.ok) {
-      console.error("Gemini API error:", response.status)
-      return NextResponse.json({
-        explanation: "I'm having trouble generating an explanation right now. Please try again.",
-      })
-    }
+Explanation:`
 
-    const data = await response.json()
-    const aiResponse = data.candidates?.[0]?.content?.parts?.[0]?.text
+    const result = await model.generateContent(prompt)
+    const response = result.response
+    const explanation = response.text()
 
-    if (!aiResponse) {
-      return NextResponse.json({
-        explanation: "I couldn't generate an explanation. Please try selecting different text.",
-      })
-    }
-
-    return NextResponse.json({ explanation: aiResponse })
+    return NextResponse.json({ explanation })
   } catch (error) {
     console.error("Course AI error:", error)
-    return NextResponse.json({
-      explanation: "An error occurred while generating the explanation. Please try again.",
-    })
+    return NextResponse.json({ error: "Failed to generate explanation" }, { status: 500 })
   }
 }
