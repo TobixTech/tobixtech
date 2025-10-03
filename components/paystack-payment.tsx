@@ -2,178 +2,168 @@
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
-import { Alert, AlertDescription } from "@/components/ui/alert"
-import { CheckCircle, Copy, Mail } from "lucide-react"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { Card } from "@/components/ui/card"
+import { ShoppingCart, Mail, CreditCard, Copy, Check, ChevronDown } from "lucide-react"
 import { useToast } from "@/hooks/use-toast"
 
 interface PaystackPaymentProps {
-  courseTitle: string
-  price: string
+  courseId: string
+  courseName: string
+  amount: number
   onSuccess: (pin: string) => void
 }
 
-export function PaystackPayment({ courseTitle, price, onSuccess }: PaystackPaymentProps) {
-  const [isOpen, setIsOpen] = useState(false)
-  const [isProcessing, setIsProcessing] = useState(false)
-  const [showPin, setShowPin] = useState(false)
-  const [pin, setPin] = useState("")
+export function PaystackPayment({ courseId, courseName, amount, onSuccess }: PaystackPaymentProps) {
+  const [showPaymentDialog, setShowPaymentDialog] = useState(false)
+  const [showPinDialog, setShowPinDialog] = useState(false)
+  const [pin, setPin] = useState("11223")
+  const [copied, setCopied] = useState(false)
   const { toast } = useToast()
 
-  // Paystack Test Public Key - Replace with your actual test key
-  const PAYSTACK_TEST_KEY = "pk_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-
   const handlePayment = () => {
-    setIsProcessing(true)
+    setShowPaymentDialog(true)
 
-    // Remove currency symbol and convert to kobo (Paystack uses kobo for NGN)
-    const priceInDollars = Number.parseFloat(price.replace("$", ""))
-    const priceInKobo = Math.round(priceInDollars * 100 * 430) // Convert to NGN then kobo
+    // Paystack test public key - replace with your actual test key
+    const paystackPublicKey = "pk_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 
-    // @ts-ignore - PaystackPop is loaded via script
+    // @ts-ignore - Paystack is loaded from CDN
     const handler = window.PaystackPop?.setup({
-      key: PAYSTACK_TEST_KEY,
-      email: "student@example.com", // In production, get from user
-      amount: priceInKobo,
+      key: paystackPublicKey,
+      email: "customer@email.com",
+      amount: amount * 100, // Convert to kobo
       currency: "NGN",
-      ref: `course_${Date.now()}`,
+      ref: `${courseId}-${Date.now()}`,
       metadata: {
-        course: courseTitle,
         custom_fields: [
           {
             display_name: "Course",
             variable_name: "course",
-            value: courseTitle,
+            value: courseName,
           },
         ],
       },
       callback: (response: any) => {
-        // Payment successful
-        const generatedPin = "11223" // Demo PIN
-        setPin(generatedPin)
-        setShowPin(true)
-        setIsProcessing(false)
-        onSuccess(generatedPin)
-
+        setShowPaymentDialog(false)
+        setShowPinDialog(true)
         toast({
           title: "Payment Successful!",
-          description: "Your PIN has been generated.",
+          description: "Your course PIN is now available.",
         })
       },
       onClose: () => {
-        setIsProcessing(false)
-        toast({
-          title: "Payment Cancelled",
-          description: "You closed the payment window.",
-          variant: "destructive",
-        })
+        setShowPaymentDialog(false)
       },
     })
 
-    if (handler) {
-      handler.openIframe()
-    } else {
-      toast({
-        title: "Error",
-        description: "Payment system not loaded. Please refresh the page.",
-        variant: "destructive",
-      })
-      setIsProcessing(false)
-    }
+    handler?.openIframe()
   }
 
-  const copyPin = () => {
+  const handleContactSupport = () => {
+    const subject = encodeURIComponent(`Support Request - ${courseName}`)
+    const body = encodeURIComponent(
+      `Hello Tobix Technology,\n\nI need assistance with the ${courseName} course.\n\nPlease help me with:`,
+    )
+    window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=tobixtech@gmail.com&su=${subject}&body=${body}`)
+  }
+
+  const handleCopyPin = () => {
     navigator.clipboard.writeText(pin)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
     toast({
       title: "PIN Copied!",
-      description: "PIN has been copied to clipboard.",
+      description: "Paste it in the PIN field to access the course.",
     })
+  }
+
+  const handleUsePin = () => {
+    onSuccess(pin)
+    setShowPinDialog(false)
   }
 
   return (
     <>
-      <Button
-        onClick={() => setIsOpen(true)}
-        variant="outline"
-        className="w-full border-cyan-500 text-cyan-600 hover:bg-cyan-50 dark:hover:bg-cyan-950/30 bg-transparent"
-      >
-        Buy PIN
-      </Button>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-semibold shadow-lg">
+            <ShoppingCart className="h-5 w-5 mr-2" />
+            Buy PIN
+            <ChevronDown className="h-4 w-4 ml-2" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="w-56" align="center">
+          <DropdownMenuItem onClick={handlePayment} className="cursor-pointer py-3">
+            <CreditCard className="h-4 w-4 mr-2 text-cyan-500" />
+            <span>Make Payment</span>
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={handleContactSupport} className="cursor-pointer py-3">
+            <Mail className="h-4 w-4 mr-2 text-blue-500" />
+            <span>Contact Support</span>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
 
-      <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="sm:max-w-md bg-card">
+      {/* Payment Processing Dialog */}
+      <Dialog open={showPaymentDialog} onOpenChange={setShowPaymentDialog}>
+        <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-foreground">Get Course Access</DialogTitle>
-            <DialogDescription className="text-muted-foreground">
-              Choose how you'd like to get your course PIN
+            <DialogTitle>Processing Payment</DialogTitle>
+            <DialogDescription>Complete your payment in the Paystack window. This is a test payment.</DialogDescription>
+          </DialogHeader>
+          <div className="text-center py-6">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-cyan-500 mx-auto mb-4"></div>
+            <p className="text-sm text-muted-foreground">
+              Test Card: 4084 0840 8408 4081
+              <br />
+              CVV: 408 | Expiry: 12/25
+            </p>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* PIN Display Dialog */}
+      <Dialog open={showPinDialog} onOpenChange={setShowPinDialog}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-center text-2xl">🎉 Payment Successful!</DialogTitle>
+            <DialogDescription className="text-center">
+              Here's your course PIN. Save it for future access.
             </DialogDescription>
           </DialogHeader>
-
-          {!showPin ? (
-            <div className="space-y-4">
-              <div className="p-4 bg-cyan-50 dark:bg-cyan-950/30 rounded-lg border border-cyan-200 dark:border-cyan-800">
-                <h3 className="font-semibold mb-2 text-foreground">{courseTitle}</h3>
-                <p className="text-2xl font-bold text-cyan-600 dark:text-cyan-400">{price}</p>
+          <Card className="p-6 bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-cyan-900/20 dark:to-blue-900/20 border-2 border-cyan-200 dark:border-cyan-800">
+            <div className="text-center mb-4">
+              <p className="text-sm text-muted-foreground mb-2">Your Course PIN</p>
+              <div className="bg-white dark:bg-slate-800 rounded-lg p-4 border-2 border-dashed border-cyan-300 dark:border-cyan-700">
+                <p className="text-4xl font-bold tracking-widest text-cyan-600 dark:text-cyan-400">{pin}</p>
               </div>
-
-              <div className="space-y-3">
-                <Button
-                  onClick={handlePayment}
-                  disabled={isProcessing}
-                  className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white"
-                >
-                  {isProcessing ? "Processing..." : "Make Payment"}
-                </Button>
-
-                <Button
-                  variant="outline"
-                  className="w-full bg-transparent"
-                  onClick={() => {
-                    window.open(
-                      "mailto:tobixtech@gmail.com?subject=Course PIN Request&body=Hello, I would like to purchase access to " +
-                        courseTitle,
-                      "_blank",
-                    )
-                  }}
-                >
-                  <Mail className="h-4 w-4 mr-2" />
-                  Contact Support
-                </Button>
-              </div>
-
-              <p className="text-xs text-muted-foreground text-center">
-                Test Mode: Use Paystack test cards for demo payment
-              </p>
             </div>
-          ) : (
-            <div className="space-y-4">
-              <Alert className="bg-green-50 dark:bg-green-950/30 border-green-200 dark:border-green-800">
-                <CheckCircle className="h-4 w-4 text-green-600" />
-                <AlertDescription className="text-green-800 dark:text-green-200">
-                  Payment successful! Here's your course PIN:
-                </AlertDescription>
-              </Alert>
-
-              <div className="p-6 bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-cyan-950/30 dark:to-blue-950/30 rounded-lg border-2 border-cyan-300 dark:border-cyan-700 text-center">
-                <p className="text-sm text-muted-foreground mb-2">Your PIN</p>
-                <p className="text-4xl font-bold tracking-wider text-cyan-600 dark:text-cyan-400 mb-4">{pin}</p>
-                <Button onClick={copyPin} variant="outline" size="sm" className="gap-2 bg-transparent">
-                  <Copy className="h-4 w-4" />
-                  Copy PIN
-                </Button>
-              </div>
-
-              <div className="space-y-2 text-sm text-muted-foreground">
-                <p>✓ PIN copied to clipboard</p>
-                <p>✓ Use this PIN to access your course</p>
-                <p>✓ Keep it safe for future access</p>
-              </div>
-
-              <Button onClick={() => setIsOpen(false)} className="w-full">
-                Close
+            <div className="flex gap-2">
+              <Button onClick={handleCopyPin} variant="outline" className="flex-1 bg-transparent">
+                {copied ? (
+                  <>
+                    <Check className="h-4 w-4 mr-2" />
+                    Copied!
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-4 w-4 mr-2" />
+                    Copy PIN
+                  </>
+                )}
+              </Button>
+              <Button
+                onClick={handleUsePin}
+                className="flex-1 bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600"
+              >
+                Use PIN Now
               </Button>
             </div>
-          )}
+          </Card>
+          <p className="text-xs text-center text-muted-foreground">
+            💡 You can use this PIN anytime to access the course
+          </p>
         </DialogContent>
       </Dialog>
     </>
