@@ -1,23 +1,24 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Loader2, Copy, X, Sparkles } from "lucide-react"
-import { motion, AnimatePresence } from "framer-motion"
+import { Button } from "@/components/ui/button"
+import { Loader2, Copy, Check, Sparkles } from "lucide-react"
+import { useToast } from "@/hooks/use-toast"
 
 interface CourseAIAssistantProps {
   selectedText: string
-  position: { x: number; y: number }
   onClose: () => void
+  position: { x: number; y: number }
 }
 
-export function CourseAIAssistant({ selectedText, position, onClose }: CourseAIAssistantProps) {
+export function CourseAIAssistant({ selectedText, onClose, position }: CourseAIAssistantProps) {
   const [explanation, setExplanation] = useState("")
   const [isLoading, setIsLoading] = useState(false)
-  const [hasExplained, setHasExplained] = useState(false)
+  const [copied, setCopied] = useState(false)
+  const { toast } = useToast()
 
-  const getExplanation = async () => {
+  const handleExplain = async () => {
     setIsLoading(true)
     try {
       const response = await fetch("/api/course-ai", {
@@ -28,84 +29,87 @@ export function CourseAIAssistant({ selectedText, position, onClose }: CourseAIA
 
       const data = await response.json()
       setExplanation(data.explanation)
-      setHasExplained(true)
     } catch (error) {
-      setExplanation("Sorry, I could not generate an explanation. Please try again.")
+      toast({
+        title: "Error",
+        description: "Failed to get explanation. Please try again.",
+        variant: "destructive",
+      })
     } finally {
       setIsLoading(false)
     }
   }
 
-  const copyToClipboard = () => {
+  const handleCopy = () => {
     navigator.clipboard.writeText(explanation)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+    toast({
+      title: "Copied!",
+      description: "Explanation copied to clipboard.",
+    })
   }
 
   return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9, y: 10 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.9, y: 10 }}
-        transition={{ duration: 0.2 }}
-        style={{
-          position: "fixed",
-          left: `${position.x}px`,
-          top: `${position.y}px`,
-          zIndex: 1000,
-        }}
-        className="max-w-md"
-      >
-        <Card className="border-2 border-primary/20 shadow-2xl">
-          <CardHeader className="pb-3 space-y-0">
-            <div className="flex items-center justify-between">
-              <CardTitle className="text-lg font-bold flex items-center gap-2">
-                <Sparkles className="h-5 w-5 text-primary" />
-                Tobix AI
-              </CardTitle>
-              <Button variant="ghost" size="icon" onClick={onClose} className="h-6 w-6">
-                <X className="h-4 w-4" />
-              </Button>
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="p-3 bg-muted/50 rounded-lg">
-              <p className="text-sm italic line-clamp-3">&quot;{selectedText}&quot;</p>
-            </div>
+    <Card
+      className="fixed z-50 w-96 shadow-2xl border-2 border-cyan-200 dark:border-cyan-800 animate-in fade-in slide-in-from-bottom-4"
+      style={{
+        left: `${position.x}px`,
+        top: `${position.y}px`,
+      }}
+    >
+      <CardHeader className="pb-3">
+        <CardTitle className="text-lg flex items-center gap-2">
+          <Sparkles className="h-5 w-5 text-cyan-500" />
+          Tobix AI Course Assistant
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="text-sm bg-muted p-3 rounded-md">
+          <p className="font-medium mb-1">Selected Text:</p>
+          <p className="text-muted-foreground italic">"{selectedText.substring(0, 100)}..."</p>
+        </div>
 
-            {!hasExplained ? (
-              <Button onClick={getExplanation} disabled={isLoading} className="w-full">
-                {isLoading ? (
+        {!explanation && !isLoading && (
+          <Button onClick={handleExplain} className="w-full" size="sm">
+            <Sparkles className="mr-2 h-4 w-4" />
+            Explain This
+          </Button>
+        )}
+
+        {isLoading && (
+          <div className="flex items-center justify-center py-8">
+            <Loader2 className="h-6 w-6 animate-spin text-cyan-500" />
+            <span className="ml-2 text-sm text-muted-foreground">Getting explanation...</span>
+          </div>
+        )}
+
+        {explanation && !isLoading && (
+          <div className="space-y-3">
+            <div className="text-sm bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-cyan-900/20 dark:to-blue-900/20 p-4 rounded-md border border-cyan-200 dark:border-cyan-800">
+              <p className="whitespace-pre-wrap">{explanation}</p>
+            </div>
+            <div className="flex gap-2">
+              <Button onClick={handleCopy} variant="outline" size="sm" className="flex-1 bg-transparent">
+                {copied ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Thinking...
+                    <Check className="mr-2 h-4 w-4" />
+                    Copied!
                   </>
                 ) : (
                   <>
-                    <Sparkles className="mr-2 h-4 w-4" />
-                    Explain This
+                    <Copy className="mr-2 h-4 w-4" />
+                    Copy
                   </>
                 )}
               </Button>
-            ) : (
-              <>
-                <div className="p-3 bg-background rounded-lg border max-h-64 overflow-y-auto">
-                  <p className="text-sm whitespace-pre-wrap">{explanation}</p>
-                </div>
-                <div className="flex gap-2">
-                  <Button onClick={copyToClipboard} variant="outline" size="sm" className="flex-1 bg-transparent">
-                    <Copy className="mr-2 h-3 w-3" />
-                    Copy
-                  </Button>
-                  <Button onClick={getExplanation} variant="outline" size="sm" className="flex-1 bg-transparent">
-                    <Sparkles className="mr-2 h-3 w-3" />
-                    Re-explain
-                  </Button>
-                </div>
-              </>
-            )}
-          </CardContent>
-        </Card>
-      </motion.div>
-    </AnimatePresence>
+              <Button onClick={onClose} variant="outline" size="sm" className="flex-1 bg-transparent">
+                Close
+              </Button>
+            </div>
+          </div>
+        )}
+      </CardContent>
+    </Card>
   )
 }

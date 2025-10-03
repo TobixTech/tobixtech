@@ -1,9 +1,9 @@
-import { type NextRequest, NextResponse } from "next/server"
 import { GoogleGenerativeAI } from "@google/generative-ai"
+import { NextResponse } from "next/server"
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "")
 
-export async function POST(request: NextRequest) {
+export async function POST(request: Request) {
   try {
     const { text } = await request.json()
 
@@ -14,25 +14,19 @@ export async function POST(request: NextRequest) {
     const model = genAI.getGenerativeModel({ model: "gemini-2.0-flash-exp" })
 
     const prompt = `You are Tobix AI, a helpful course assistant for Tobix Technology courses. 
-A student has highlighted this text and needs clarification:
+A student has highlighted the following text from their course material and needs clarification:
 
 "${text}"
 
-Please provide a clear, concise, and helpful explanation of this concept. Keep it:
-- Easy to understand
-- Practical with examples if relevant
-- Under 200 words
-- Focused on digital marketing/web development context
-
-Explanation:`
+Provide a clear, concise explanation of this content. Break it down into simple terms and provide examples if helpful. 
+Keep your response under 200 words and focus on helping the student understand the concept better.`
 
     const result = await model.generateContent(prompt)
-    const response = result.response
-    const explanation = response.text()
+    const explanation = result.response.text()
 
     return NextResponse.json({ explanation })
   } catch (error) {
-    console.error("Course AI error:", error)
+    console.error("Error in course AI:", error)
     return NextResponse.json({ error: "Failed to generate explanation" }, { status: 500 })
   }
 }
