@@ -2,47 +2,56 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
+import { Navigation } from "@/components/navigation"
+import { Footer } from "@/components/footer"
 import { ThemeProvider } from "@/components/theme-provider"
-import Navigation from "@/components/navigation"
-import Footer from "@/components/footer"
-import { Toaster } from "@/components/ui/sonner"
-import Script from "next/script"
+import { Toaster } from "@/components/ui/toaster"
 
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Tobix Tech - Digital Marketing & Web Development Courses",
+  title: "Tobix Technology - Web Development & Digital Marketing Courses",
   description:
-    "Master Google Ads, Facebook Ads, Pinterest Ads, Snapchat Ads, TikTok Ads, and Web Development with expert-led courses. Learn digital marketing strategies that drive real results.",
-  keywords:
-    "digital marketing courses, google ads training, facebook ads course, pinterest ads, snapchat ads, tiktok ads, web development, react course, next.js training, tobix tech",
-  authors: [{ name: "Tobix Tech" }],
-  creator: "Tobix Tech",
-  publisher: "Tobix Tech",
-  metadataBase: new URL("https://tobixtech.vercel.app"),
+    "Learn web development and digital marketing from industry experts. Master React, Next.js, and advertising platforms like Facebook Ads, Google Ads, TikTok Ads, and more.",
+  keywords: [
+    "web development",
+    "digital marketing",
+    "React",
+    "Next.js",
+    "Facebook Ads",
+    "Google Ads",
+    "TikTok Ads",
+    "online courses",
+    "programming",
+    "advertising",
+  ],
+  authors: [{ name: "Tobix Technology", url: "https://tobixtechnology.com" }],
+  creator: "Tobix Technology",
+  publisher: "Tobix Technology",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://tobixtech.vercel.app",
-    title: "Tobix Tech - Digital Marketing & Web Development Courses",
+    url: "https://tobixtechnology.com",
+    siteName: "Tobix Technology",
+    title: "Tobix Technology - Web Development & Digital Marketing Courses",
     description:
-      "Master digital marketing and web development with expert-led courses in Google Ads, Facebook Ads, and modern web technologies.",
-    siteName: "Tobix Tech",
+      "Learn web development and digital marketing from industry experts. Master modern technologies and advertising platforms.",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/placeholder-logo.png",
         width: 1200,
         height: 630,
-        alt: "Tobix Tech - Digital Marketing Courses",
+        alt: "Tobix Technology",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tobix Tech - Digital Marketing & Web Development Courses",
-    description: "Master digital marketing and web development with expert-led courses.",
-    images: ["/og-image.jpg"],
-    creator: "@tobixtech",
+    title: "Tobix Technology - Web Development & Digital Marketing Courses",
+    description:
+      "Learn web development and digital marketing from industry experts. Master modern technologies and advertising platforms.",
+    images: ["/placeholder-logo.png"],
+    creator: "@tobixtechnology",
   },
   robots: {
     index: true,
@@ -55,9 +64,15 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  verification: {
-    google: "your-google-verification-code",
+  icons: {
+    icon: [
+      { url: "/favicon.ico" },
+      { url: "/favicon-16x16.jpg", sizes: "16x16", type: "image/jpeg" },
+      { url: "/favicon-32x32.jpg", sizes: "32x32", type: "image/jpeg" },
+    ],
+    apple: [{ url: "/apple-touch-icon.jpg", sizes: "180x180", type: "image/jpeg" }],
   },
+  manifest: "/site.webmanifest",
     generator: 'v0.app'
 }
 
@@ -69,15 +84,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.jpg" />
-        <link rel="icon" type="image/jpg" sizes="32x32" href="/favicon-32x32.jpg" />
-        <link rel="icon" type="image/jpg" sizes="16x16" href="/favicon-16x16.jpg" />
-        <Script src="https://js.paystack.co/v1/inline.js" strategy="beforeInteractive" />
+        <script src="https://js.paystack.co/v1/inline.js" async></script>
       </head>
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <div className="flex min-h-screen flex-col">
+          <div className="relative min-h-screen flex flex-col">
+            <div className="fixed inset-0 bg-gradient-to-br from-cyan-50 via-blue-50 to-purple-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800 -z-10" />
             <Navigation />
             <main className="flex-1">{children}</main>
             <Footer />

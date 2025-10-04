@@ -10,6 +10,7 @@ import { Separator } from "@/components/ui/separator"
 import { ModuleSurvey } from "@/components/module-survey"
 import { FinalSurvey } from "@/components/final-survey"
 import { CertificateGenerator } from "@/components/certificate-generator"
+import { CourseContentWithAI } from "@/components/course-content-with-ai"
 import {
   ChevronLeft,
   ChevronRight,
@@ -185,8 +186,7 @@ Example: "Conversions_Lookalike_VideoAd_Jan2024"
 
 **Auto Bid**: Let Snapchat optimize your bids automatically
 **Target Cost**: Set a target cost per result
-**Lowest Cost**: Get the most results for your budget
-**Bid Cap**: Set a maximum bid amount
+• Set a maximum bid amount
 
 **Pro Tip**: Start with Auto Bid for new campaigns, then switch to Target Cost once you have performance data.
           `,
@@ -238,7 +238,7 @@ Example: "Conversions_Lookalike_VideoAd_Jan2024"
 • **Format**: JPG or PNG
 
 **Collection Ads:**
-• **Main Image**: 1080 x 1920 pixels
+• **Main Image**: 1080 x 1080 pixels
 • **Product Images**: 1080 x 1080 pixels
 • **File Size**: Maximum 5MB per image
 • **Format**: JPG or PNG
@@ -820,185 +820,187 @@ export default function SnapchatAdsAdvancedContent() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-100 dark:from-gray-900 dark:to-gray-800">
-      <div className="container mx-auto px-4 py-8 max-w-6xl">
-        {/* Header */}
-        <div className="mb-8">
-          <div className="flex items-center justify-between mb-4">
-            <Button
-              variant="ghost"
-              onClick={() => router.push("/courses/snapchat-ads-advanced")}
-              className="flex items-center text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
-            >
-              <ChevronLeft className="h-4 w-4 mr-2" />
-              Back to Course
-            </Button>
-            <Badge
-              variant="secondary"
-              className="bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200"
-            >
-              Module {currentModule + 1} of {courseModules.length}
-            </Badge>
-          </div>
-
-          <div className="text-center mb-6">
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Snapchat Ads Advanced</h1>
-            <p className="text-gray-600 dark:text-gray-300">
-              Master Snapchat advertising with AR technology and advanced targeting
-            </p>
-          </div>
-
-          {/* Progress Bar */}
-          <div className="mb-6">
-            <div className="flex justify-between text-sm text-gray-600 dark:text-gray-300 mb-2">
-              <span>Module Progress</span>
-              <span>{Math.round(progress)}% Complete</span>
+    <CourseContentWithAI>
+      <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-100 dark:from-gray-900 dark:to-gray-800">
+        <div className="container mx-auto px-4 py-8 max-w-6xl">
+          {/* Header */}
+          <div className="mb-8">
+            <div className="flex items-center justify-between mb-4">
+              <Button
+                variant="ghost"
+                onClick={() => router.push("/courses/snapchat-ads-advanced")}
+                className="flex items-center text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
+              >
+                <ChevronLeft className="h-4 w-4 mr-2" />
+                Back to Course
+              </Button>
+              <Badge
+                variant="secondary"
+                className="bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200"
+              >
+                Module {currentModule + 1} of {courseModules.length}
+              </Badge>
             </div>
-            <Progress value={progress} className="h-2" />
-          </div>
-        </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          {/* Sidebar */}
-          <div className="lg:col-span-1">
-            <Card className="sticky top-8">
-              <CardHeader>
-                <CardTitle className="flex items-center text-lg">
-                  <BookOpen className="h-5 w-5 mr-2" />
-                  Course Modules
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                {courseModules.map((module, index) => (
-                  <button
-                    key={module.id}
-                    onClick={() => handleModuleSelect(index)}
-                    disabled={index > completedModules.length}
-                    className={`w-full text-left p-3 rounded-lg transition-colors ${
-                      index === currentModule
-                        ? "bg-yellow-100 text-yellow-900 dark:bg-yellow-900 dark:text-yellow-100"
-                        : index <= completedModules.length
-                          ? "hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300"
-                          : "text-gray-400 dark:text-gray-500 cursor-not-allowed"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center">
-                        {completedModules.includes(index) ? (
-                          <CheckCircle className="h-4 w-4 mr-2 text-green-500" />
-                        ) : index === currentModule ? (
-                          <Play className="h-4 w-4 mr-2" />
-                        ) : (
-                          <Lock className="h-4 w-4 mr-2" />
-                        )}
-                        <div>
-                          <div className="font-medium text-sm">{module.title}</div>
-                          <div className="text-xs opacity-75">
-                            {module.lessons} lessons • {module.duration}
+            <div className="text-center mb-6">
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Snapchat Ads Advanced</h1>
+              <p className="text-gray-600 dark:text-gray-300">
+                Master Snapchat advertising with AR technology and advanced targeting
+              </p>
+            </div>
+
+            {/* Progress Bar */}
+            <div className="mb-6">
+              <div className="flex justify-between text-sm text-gray-600 dark:text-gray-300 mb-2">
+                <span>Module Progress</span>
+                <span>{Math.round(progress)}% Complete</span>
+              </div>
+              <Progress value={progress} className="h-2" />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            {/* Sidebar */}
+            <div className="lg:col-span-1">
+              <Card className="sticky top-8">
+                <CardHeader>
+                  <CardTitle className="flex items-center text-lg">
+                    <BookOpen className="h-5 w-5 mr-2" />
+                    Course Modules
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-2">
+                  {courseModules.map((module, index) => (
+                    <button
+                      key={module.id}
+                      onClick={() => handleModuleSelect(index)}
+                      disabled={index > completedModules.length}
+                      className={`w-full text-left p-3 rounded-lg transition-colors ${
+                        index === currentModule
+                          ? "bg-yellow-100 text-yellow-900 dark:bg-yellow-900 dark:text-yellow-100"
+                          : index <= completedModules.length
+                            ? "hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300"
+                            : "text-gray-400 dark:text-gray-500 cursor-not-allowed"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center">
+                          {completedModules.includes(index) ? (
+                            <CheckCircle className="h-4 w-4 mr-2 text-green-500" />
+                          ) : index === currentModule ? (
+                            <Play className="h-4 w-4 mr-2" />
+                          ) : (
+                            <Lock className="h-4 w-4 mr-2" />
+                          )}
+                          <div>
+                            <div className="font-medium text-sm">{module.title}</div>
+                            <div className="text-xs opacity-75">
+                              {module.lessons} lessons • {module.duration}
+                            </div>
                           </div>
                         </div>
+                        {module.icon}
                       </div>
-                      {module.icon}
+                    </button>
+                  ))}
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Main Content */}
+            <div className="lg:col-span-3">
+              <Card className="mb-6">
+                <CardHeader className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-t-lg">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <CardTitle className="flex items-center text-xl">
+                        {currentModuleData.icon}
+                        <span className="ml-2">{currentModuleData.title}</span>
+                      </CardTitle>
+                      <p className="mt-2 opacity-90">{currentModuleData.content.overview}</p>
                     </div>
-                  </button>
-                ))}
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Main Content */}
-          <div className="lg:col-span-3">
-            <Card className="mb-6">
-              <CardHeader className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-t-lg">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <CardTitle className="flex items-center text-xl">
-                      {currentModuleData.icon}
-                      <span className="ml-2">{currentModuleData.title}</span>
-                    </CardTitle>
-                    <p className="mt-2 opacity-90">{currentModuleData.content.overview}</p>
+                    <Badge variant="secondary" className="bg-white/20 text-white border-white/30">
+                      {currentModuleData.duration}
+                    </Badge>
                   </div>
-                  <Badge variant="secondary" className="bg-white/20 text-white border-white/30">
-                    {currentModuleData.duration}
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="p-6">
-                <div className="mb-6">
-                  <h3 className="font-semibold text-lg mb-3">Learning Objectives</h3>
-                  <ul className="space-y-2">
-                    {currentModuleData.content.learningObjectives.map((objective, index) => (
-                      <li key={index} className="flex items-start">
-                        <Target className="h-4 w-4 mr-2 mt-1 text-yellow-500 flex-shrink-0" />
-                        <span className="text-gray-700 dark:text-gray-300">{objective}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <Separator />
-              </CardContent>
-            </Card>
+                </CardHeader>
+                <CardContent className="p-6">
+                  <div className="mb-6">
+                    <h3 className="font-semibold text-lg mb-3">Learning Objectives</h3>
+                    <ul className="space-y-2">
+                      {currentModuleData.content.learningObjectives.map((objective, index) => (
+                        <li key={index} className="flex items-start">
+                          <Target className="h-4 w-4 mr-2 mt-1 text-yellow-500 flex-shrink-0" />
+                          <span className="text-gray-700 dark:text-gray-300">{objective}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <Separator />
+                </CardContent>
+              </Card>
 
-            {/* Section Content */}
-            <Card>
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <CardTitle className="text-xl">{currentSectionData.title}</CardTitle>
-                  <Badge variant="outline">
-                    Section {currentSection + 1} of {totalSections}
-                  </Badge>
-                </div>
-              </CardHeader>
-              <CardContent className="prose prose-gray dark:prose-invert max-w-none">
-                <div
-                  className="space-y-4"
-                  dangerouslySetInnerHTML={{
-                    __html: currentSectionData.content
-                      .split("\n\n")
-                      .map((paragraph) => {
-                        if (paragraph.startsWith("**") && paragraph.endsWith("**")) {
-                          return `<h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">${paragraph.slice(2, -2)}</h3>`
-                        }
-                        if (paragraph.startsWith("• ")) {
-                          const items = paragraph.split("\n").filter((item) => item.startsWith("• "))
-                          return `<ul class="list-disc list-inside space-y-1 ml-4">${items.map((item) => `<li class="text-gray-700 dark:text-gray-300">${item.slice(2)}</li>`).join("")}</ul>`
-                        }
-                        return `<p class="text-gray-700 dark:text-gray-300 leading-relaxed">${paragraph}</p>`
-                      })
-                      .join(""),
-                  }}
-                />
-              </CardContent>
-              <CardContent className="border-t bg-gray-50 dark:bg-gray-800/50">
-                <div className="flex items-center justify-between">
-                  <Button
-                    variant="outline"
-                    onClick={handlePrevSection}
-                    disabled={currentSection === 0}
-                    className="flex items-center bg-transparent"
-                  >
-                    <ChevronLeft className="h-4 w-4 mr-2" />
-                    Previous
-                  </Button>
-                  <div className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
-                    <Eye className="h-4 w-4" />
-                    <span>
+              {/* Section Content */}
+              <Card>
+                <CardHeader>
+                  <div className="flex items-center justify-between">
+                    <CardTitle className="text-xl">{currentSectionData.title}</CardTitle>
+                    <Badge variant="outline">
                       Section {currentSection + 1} of {totalSections}
-                    </span>
+                    </Badge>
                   </div>
-                  <Button
-                    onClick={handleNextSection}
-                    className="flex items-center bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600"
-                  >
-                    {currentSection === totalSections - 1 ? "Complete Module" : "Next"}
-                    <ChevronRight className="h-4 w-4 ml-2" />
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
+                </CardHeader>
+                <CardContent className="prose prose-gray dark:prose-invert max-w-none">
+                  <div
+                    className="space-y-4"
+                    dangerouslySetInnerHTML={{
+                      __html: currentSectionData.content
+                        .split("\n\n")
+                        .map((paragraph) => {
+                          if (paragraph.startsWith("**") && paragraph.endsWith("**")) {
+                            return `<h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">${paragraph.slice(2, -2)}</h3>`
+                          }
+                          if (paragraph.startsWith("• ")) {
+                            const items = paragraph.split("\n").filter((item) => item.startsWith("• "))
+                            return `<ul class="list-disc list-inside space-y-1 ml-4">${items.map((item) => `<li class="text-gray-700 dark:text-gray-300">${item.slice(2)}</li>`).join("")}</ul>`
+                          }
+                          return `<p class="text-gray-700 dark:text-gray-300 leading-relaxed">${paragraph}</p>`
+                        })
+                        .join(""),
+                    }}
+                  />
+                </CardContent>
+                <CardContent className="border-t bg-gray-50 dark:bg-gray-800/50">
+                  <div className="flex items-center justify-between">
+                    <Button
+                      variant="outline"
+                      onClick={handlePrevSection}
+                      disabled={currentSection === 0}
+                      className="flex items-center bg-transparent"
+                    >
+                      <ChevronLeft className="h-4 w-4 mr-2" />
+                      Previous
+                    </Button>
+                    <div className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
+                      <Eye className="h-4 w-4" />
+                      <span>
+                        Section {currentSection + 1} of {totalSections}
+                      </span>
+                    </div>
+                    <Button
+                      onClick={handleNextSection}
+                      className="flex items-center bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600"
+                    >
+                      {currentSection === totalSections - 1 ? "Complete Module" : "Next"}
+                      <ChevronRight className="h-4 w-4 ml-2" />
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </CourseContentWithAI>
   )
 }
