@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 import { CheckCircle, Lock, Play, BookOpen } from "lucide-react"
 import { ModuleSurvey } from "@/components/module-survey"
+import { CourseContentWithAI } from "@/components/course-content-with-ai"
 
 const modules = [
   {
@@ -148,13 +149,13 @@ Display campaigns show visual ads across Google's network of websites and apps.
    - Focus on buyer-intent keywords
    - Include long-tail variations
 
-2. **Ad Group Structure**
+2. **Ad Group Structure
    - Group similar keywords together
    - Create specific ad copy for each group
    - Use keyword insertion when appropriate
    - Test multiple ad variations
 
-3. **Bidding Strategy**
+3. **Bidding Strategy
    - Start with manual CPC for control
    - Set realistic bid amounts
    - Monitor and adjust based on performance
@@ -634,197 +635,6 @@ Google's machine learning-powered bidding strategies can help optimize your camp
 - Ignore Quality Score warnings
 - Use irrelevant keywords in ad groups
 - Send traffic to generic or slow-loading pages
-- Neglect mobile user experience
-
-## Advanced Analytics Setup
-
-### Conversion Tracking Implementation
-
-**Types of Conversions to Track:**
-1. **Primary Conversions**: Sales, leads, sign-ups
-2. **Micro Conversions**: Email subscriptions, downloads
-3. **Offline Conversions**: Phone calls, store visits
-4. **Cross-Device Conversions**: Multi-device customer journeys
-
-**Enhanced Conversions Setup:**
-- Implement enhanced conversions for better accuracy
-- Use first-party data for improved measurement
-- Set up offline conversion imports
-- Configure store visit tracking for local businesses
-
-### Google Analytics 4 Integration
-
-**Key Benefits:**
-- More comprehensive user journey tracking
-- Better cross-platform measurement
-- Enhanced audience insights
-- Improved conversion attribution
-
-**Setup Steps:**
-1. Link Google Ads and GA4 accounts
-2. Import GA4 goals as Google Ads conversions
-3. Set up enhanced ecommerce tracking
-4. Configure audience sharing between platforms
-
-## Performance Analysis Techniques
-
-### Campaign Performance Analysis
-
-**Regular Review Schedule:**
-- **Daily**: Budget pacing, major performance changes
-- **Weekly**: Keyword performance, ad copy testing results
-- **Monthly**: Overall campaign performance, strategic adjustments
-- **Quarterly**: Account structure review, competitive analysis
-
-**Key Questions to Ask:**
-1. Which campaigns are driving the most valuable conversions?
-2. What time of day/week performs best?
-3. Which devices and locations generate the highest ROAS?
-4. Are there seasonal patterns in performance?
-
-### Keyword Performance Analysis
-
-**High-Performing Keywords:**
-- Increase bids to capture more traffic
-- Expand with similar keyword variations
-- Create dedicated ad groups for top performers
-- Use in ad copy and landing page content
-
-**Underperforming Keywords:**
-- Lower bids or pause if consistently poor
-- Improve ad relevance and landing page experience
-- Add as negative keywords to other campaigns
-- Analyze search terms for optimization opportunities
-
-## Reporting and Dashboards
-
-### Custom Report Creation
-
-**Essential Reports:**
-1. **Campaign Performance Report**: Overall campaign metrics
-2. **Keyword Performance Report**: Individual keyword analysis
-3. **Search Terms Report**: Actual search queries triggering ads
-4. **Demographic Performance Report**: Age, gender, income analysis
-5. **Geographic Performance Report**: Location-based performance
-
-**Report Customization:**
-- Add relevant columns for your business goals
-- Set up automated email delivery
-- Use filters to focus on important data
-- Create different reports for different stakeholders
-
-### Dashboard Creation
-
-**Google Data Studio Integration:**
-- Connect Google Ads data automatically
-- Create visual charts and graphs
-- Combine with other data sources (GA4, social media)
-- Share interactive dashboards with team members
-
-**Key Dashboard Elements:**
-- Performance overview (impressions, clicks, conversions)
-- Trend analysis (performance over time)
-- Goal tracking (CPA, ROAS targets)
-- Budget utilization and pacing
-
-## Attribution and Customer Journey Analysis
-
-### Attribution Models
-
-**Understanding Different Models:**
-- **Last Click**: Simple but may undervalue upper-funnel touchpoints
-- **First Click**: Good for awareness campaigns
-- **Linear**: Equal credit to all touchpoints
-- **Time Decay**: More credit to recent interactions
-- **Data-Driven**: Uses machine learning for optimal attribution
-
-**Choosing the Right Model:**
-- Consider your sales cycle length
-- Evaluate touchpoint importance
-- Test different models with your data
-- Align with business objectives
-
-### Customer Journey Insights
-
-**Multi-Touch Analysis:**
-- Identify common conversion paths
-- Understand the role of different campaigns
-- Optimize budget allocation across touchpoints
-- Improve cross-channel coordination
-
-## Performance Optimization Based on Data
-
-### Data-Driven Optimization Process
-
-**Step 1: Data Collection**
-- Ensure proper tracking implementation
-- Allow sufficient data collection time
-- Verify data accuracy and completeness
-
-**Step 2: Analysis and Insights**
-- Identify performance patterns and trends
-- Compare against benchmarks and goals
-- Find optimization opportunities
-
-**Step 3: Hypothesis Formation**
-- Develop testable optimization theories
-- Prioritize based on potential impact
-- Create clear success metrics
-
-**Step 4: Implementation and Testing**
-- Make changes systematically
-- Monitor results closely
-- Document all changes and outcomes
-
-**Step 5: Results Analysis**
-- Measure against success criteria
-- Determine statistical significance
-- Apply learnings to other campaigns
-
-## Advanced Analytics Features
-
-### Audience Insights
-
-**Demographic Analysis:**
-- Age and gender performance
-- Household income correlations
-- Parental status impact
-- Geographic performance variations
-
-**Interest and Behavior Analysis:**
-- In-market audience performance
-- Affinity audience insights
-- Custom audience effectiveness
-- Similar audience expansion opportunities
-
-### Competitive Intelligence
-
-**Auction Insights Report:**
-- Impression share comparison
-- Average position analysis
-- Overlap rate with competitors
-- Top of page rate comparison
-
-**Market Analysis:**
-- Seasonal trend identification
-- Competitive landscape changes
-- Opportunity identification
-- Threat assessment
-
-## Pro Tips for Analytics Success
-
-1. **Set Up Proper Tracking First**: Ensure accurate data collection before optimization
-2. **Focus on Business Metrics**: Prioritize metrics that align with business goals
-3. **Use Statistical Significance**: Don't make decisions on small data samples
-4. **Regular Audits**: Periodically review tracking setup and data accuracy
-5. **Continuous Learning**: Stay updated on new analytics features and best practices
-
-## Common Analytics Mistakes to Avoid
-
-**DON'T:**
-- Make decisions based on insufficient data
-- Ignore mobile vs desktop performance differences
-- Focus only on last-click attribution
 - Neglect to set up proper conversion tracking
 - Change too many variables at once
 - Ignore seasonal performance patterns
@@ -908,99 +718,101 @@ export default function GoogleAdsContentPage() {
   }
 
   return (
-    <div className="min-h-screen py-8 px-4 md:px-12 lg:px-24">
-      <div className="max-w-4xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-4">Google Ads Complete Mastery</h1>
-          <div className="flex items-center justify-between mb-4">
-            <span className="text-sm text-gray-600 dark:text-gray-300">
-              Progress: {completedModules.length}/{modules.length} modules completed
-            </span>
-            <span className="text-sm font-medium">{Math.round(progress)}%</span>
-          </div>
-          <Progress value={progress} className="w-full" />
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          <div className="lg:col-span-1">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <BookOpen className="h-5 w-5 mr-2" />
-                  Course Modules
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-2">
-                  {modules.map((module) => (
-                    <button
-                      key={module.id}
-                      onClick={() => setCurrentModule(module.id)}
-                      className={`w-full text-left p-3 rounded-lg transition-colors ${
-                        currentModule === module.id
-                          ? "bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300"
-                          : "hover:bg-gray-100 dark:hover:bg-gray-800"
-                      }`}
-                    >
-                      <div className="flex items-center">
-                        {completedModules.includes(module.id) ? (
-                          <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-                        ) : currentModule === module.id ? (
-                          <Play className="h-4 w-4 text-blue-500 mr-2" />
-                        ) : (
-                          <Lock className="h-4 w-4 text-gray-400 mr-2" />
-                        )}
-                        <span className="text-sm font-medium">{module.title}</span>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+    <CourseContentWithAI>
+      <div className="min-h-screen py-8 px-4 md:px-12 lg:px-24">
+        <div className="max-w-4xl mx-auto">
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold mb-4">Google Ads Complete Mastery</h1>
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-sm text-gray-600 dark:text-gray-300">
+                Progress: {completedModules.length}/{modules.length} modules completed
+              </span>
+              <span className="text-sm font-medium">{Math.round(progress)}%</span>
+            </div>
+            <Progress value={progress} className="w-full" />
           </div>
 
-          <div className="lg:col-span-3">
-            <Card>
-              <CardHeader>
-                <CardTitle>{modules[currentModule - 1]?.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                {showSurvey ? (
-                  <ModuleSurvey
-                    questions={modules[currentModule - 1]?.survey.questions || []}
-                    onComplete={handleSurveyComplete}
-                    moduleTitle={modules[currentModule - 1]?.title || ""}
-                  />
-                ) : (
-                  <div>
-                    <div className="prose dark:prose-invert max-w-none mb-8">
-                      <div
-                        dangerouslySetInnerHTML={{
-                          __html: modules[currentModule - 1]?.content.replace(/\n/g, "<br>") || "",
-                        }}
-                      />
-                    </div>
-
-                    <div className="flex justify-between">
-                      <Button
-                        variant="outline"
-                        onClick={() => setCurrentModule(Math.max(1, currentModule - 1))}
-                        disabled={currentModule === 1}
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <div className="lg:col-span-1">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <BookOpen className="h-5 w-5 mr-2" />
+                    Course Modules
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-2">
+                    {modules.map((module) => (
+                      <button
+                        key={module.id}
+                        onClick={() => setCurrentModule(module.id)}
+                        className={`w-full text-left p-3 rounded-lg transition-colors ${
+                          currentModule === module.id
+                            ? "bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300"
+                            : "hover:bg-gray-100 dark:hover:bg-gray-800"
+                        }`}
                       >
-                        Previous Module
-                      </Button>
-
-                      <Button onClick={() => setShowSurvey(true)} className="bg-blue-500 hover:bg-blue-600">
-                        Take Knowledge Check
-                      </Button>
-                    </div>
+                        <div className="flex items-center">
+                          {completedModules.includes(module.id) ? (
+                            <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
+                          ) : currentModule === module.id ? (
+                            <Play className="h-4 w-4 text-blue-500 mr-2" />
+                          ) : (
+                            <Lock className="h-4 w-4 text-gray-400 mr-2" />
+                          )}
+                          <span className="text-sm font-medium">{module.title}</span>
+                        </div>
+                      </button>
+                    ))}
                   </div>
-                )}
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </div>
+
+            <div className="lg:col-span-3">
+              <Card>
+                <CardHeader>
+                  <CardTitle>{modules[currentModule - 1]?.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {showSurvey ? (
+                    <ModuleSurvey
+                      module={modules[currentModule - 1]}
+                      onComplete={handleSurveyComplete}
+                      onBack={() => setShowSurvey(false)}
+                    />
+                  ) : (
+                    <div>
+                      <div className="prose dark:prose-invert max-w-none mb-8">
+                        <div
+                          dangerouslySetInnerHTML={{
+                            __html: modules[currentModule - 1]?.content.replace(/\n/g, "<br>") || "",
+                          }}
+                        />
+                      </div>
+
+                      <div className="flex justify-between">
+                        <Button
+                          variant="outline"
+                          onClick={() => setCurrentModule(Math.max(1, currentModule - 1))}
+                          disabled={currentModule === 1}
+                        >
+                          Previous Module
+                        </Button>
+
+                        <Button onClick={() => setShowSurvey(true)} className="bg-blue-500 hover:bg-blue-600">
+                          Take Knowledge Check
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </CourseContentWithAI>
   )
 }

@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
 import { CheckCircle, Lock, Play, BookOpen } from "lucide-react"
 import { ModuleSurvey } from "@/components/module-survey"
+import { CourseContentWithAI } from "@/components/course-content-with-ai"
 
 const modules = [
   {
@@ -564,7 +565,7 @@ Pinterest is a visual discovery platform where users actively search for ideas a
 
 **DON'T:**
 - Mix different objectives in one campaign
-- Use confusing or generic naming conventions
+- Use vague or generic naming conventions
 - Set unrealistic budget expectations
 - Create overly complex campaign structures
 
@@ -1158,7 +1159,7 @@ ROI = (Revenue - Cost) / Cost × 100
 ROAS = Revenue / Ad Spend
 
 **Key Considerations:**
-- Include all costs (ad spend, time, tools)
+- Include all costs (ad spend, promoted Pin costs)
 - Track both direct and indirect revenue
 - Consider lifetime customer value
 - Account for attribution windows
@@ -1351,99 +1352,101 @@ export default function PinterestAdsContentPage() {
   }
 
   return (
-    <div className="min-h-screen py-8 px-4 md:px-12 lg:px-24">
-      <div className="max-w-4xl mx-auto">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-4">Pinterest Ads Professional</h1>
-          <div className="flex items-center justify-between mb-4">
-            <span className="text-sm text-gray-600 dark:text-gray-300">
-              Progress: {completedModules.length}/{modules.length} modules completed
-            </span>
-            <span className="text-sm font-medium">{Math.round(progress)}%</span>
-          </div>
-          <Progress value={progress} className="w-full" />
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-          <div className="lg:col-span-1">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <BookOpen className="h-5 w-5 mr-2" />
-                  Course Modules
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-2">
-                  {modules.map((module) => (
-                    <button
-                      key={module.id}
-                      onClick={() => setCurrentModule(module.id)}
-                      className={`w-full text-left p-3 rounded-lg transition-colors ${
-                        currentModule === module.id
-                          ? "bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300"
-                          : "hover:bg-gray-100 dark:hover:bg-gray-800"
-                      }`}
-                    >
-                      <div className="flex items-center">
-                        {completedModules.includes(module.id) ? (
-                          <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
-                        ) : currentModule === module.id ? (
-                          <Play className="h-4 w-4 text-blue-500 mr-2" />
-                        ) : (
-                          <Lock className="h-4 w-4 text-gray-400 mr-2" />
-                        )}
-                        <span className="text-sm font-medium">{module.title}</span>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+    <CourseContentWithAI>
+      <div className="min-h-screen py-8 px-4 md:px-12 lg:px-24">
+        <div className="max-w-4xl mx-auto">
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold mb-4">Pinterest Ads Professional</h1>
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-sm text-gray-600 dark:text-gray-300">
+                Progress: {completedModules.length}/{modules.length} modules completed
+              </span>
+              <span className="text-sm font-medium">{Math.round(progress)}%</span>
+            </div>
+            <Progress value={progress} className="w-full" />
           </div>
 
-          <div className="lg:col-span-3">
-            <Card>
-              <CardHeader>
-                <CardTitle>{modules[currentModule - 1]?.title}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                {showSurvey ? (
-                  <ModuleSurvey
-                    questions={modules[currentModule - 1]?.survey.questions || []}
-                    onComplete={handleSurveyComplete}
-                    moduleTitle={modules[currentModule - 1]?.title || ""}
-                  />
-                ) : (
-                  <div>
-                    <div className="prose dark:prose-invert max-w-none mb-8">
-                      <div
-                        dangerouslySetInnerHTML={{
-                          __html: modules[currentModule - 1]?.content.replace(/\n/g, "<br>") || "",
-                        }}
-                      />
-                    </div>
-
-                    <div className="flex justify-between">
-                      <Button
-                        variant="outline"
-                        onClick={() => setCurrentModule(Math.max(1, currentModule - 1))}
-                        disabled={currentModule === 1}
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <div className="lg:col-span-1">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center">
+                    <BookOpen className="h-5 w-5 mr-2" />
+                    Course Modules
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-2">
+                    {modules.map((module) => (
+                      <button
+                        key={module.id}
+                        onClick={() => setCurrentModule(module.id)}
+                        className={`w-full text-left p-3 rounded-lg transition-colors ${
+                          currentModule === module.id
+                            ? "bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300"
+                            : "hover:bg-gray-100 dark:hover:bg-gray-800"
+                        }`}
                       >
-                        Previous Module
-                      </Button>
-
-                      <Button onClick={() => setShowSurvey(true)} className="bg-blue-500 hover:bg-blue-600">
-                        Take Knowledge Check
-                      </Button>
-                    </div>
+                        <div className="flex items-center">
+                          {completedModules.includes(module.id) ? (
+                            <CheckCircle className="h-4 w-4 text-green-500 mr-2" />
+                          ) : currentModule === module.id ? (
+                            <Play className="h-4 w-4 text-blue-500 mr-2" />
+                          ) : (
+                            <Lock className="h-4 w-4 text-gray-400 mr-2" />
+                          )}
+                          <span className="text-sm font-medium">{module.title}</span>
+                        </div>
+                      </button>
+                    ))}
                   </div>
-                )}
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            </div>
+
+            <div className="lg:col-span-3">
+              <Card>
+                <CardHeader>
+                  <CardTitle>{modules[currentModule - 1]?.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  {showSurvey ? (
+                    <ModuleSurvey
+                      questions={modules[currentModule - 1]?.survey.questions || []}
+                      onComplete={handleSurveyComplete}
+                      moduleTitle={modules[currentModule - 1]?.title || ""}
+                    />
+                  ) : (
+                    <div>
+                      <div className="prose dark:prose-invert max-w-none mb-8">
+                        <div
+                          dangerouslySetInnerHTML={{
+                            __html: modules[currentModule - 1]?.content.replace(/\n/g, "<br>") || "",
+                          }}
+                        />
+                      </div>
+
+                      <div className="flex justify-between">
+                        <Button
+                          variant="outline"
+                          onClick={() => setCurrentModule(Math.max(1, currentModule - 1))}
+                          disabled={currentModule === 1}
+                        >
+                          Previous Module
+                        </Button>
+
+                        <Button onClick={() => setShowSurvey(true)} className="bg-blue-500 hover:bg-blue-600">
+                          Take Knowledge Check
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </CourseContentWithAI>
   )
 }
