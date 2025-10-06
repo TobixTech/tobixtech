@@ -5,9 +5,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
-import { CheckCircle, Play, ChevronLeft, ChevronRight, BookOpen, Target, Eye, Lock } from "lucide-react"
-import { CourseContentWithAI } from "@/components/course-content-with-ai"
-import { useRouter } from "next/router"
+import { CheckCircle, Play, Download, ExternalLink, ArrowRight, ArrowLeft, Mail, Award } from "lucide-react"
+import { ModuleSurvey } from "@/components/module-survey"
+import { CertificateGenerator } from "@/components/certificate-generator"
 
 const modules = [
   {
@@ -77,6 +77,7 @@ const modules = [
   {
     id: 2,
     title: "Viral Content Creation",
+    completed: false,
     content: {
       title: "Creating TikTok Content That Converts",
       description:
@@ -114,29 +115,28 @@ const modules = [
         },
       ],
     },
-    survey: {
-      questions: [
-        {
-          question: "What is the optimal video length for TikTok ads?",
-          options: ["9-15 seconds", "15-30 seconds", "30-45 seconds", "45-60 seconds"],
-          correct: 1,
-        },
-        {
-          question: "Within how many seconds do most users decide to continue watching?",
-          options: ["1 second", "3 seconds", "5 seconds", "7 seconds"],
-          correct: 1,
-        },
-        {
-          question: "How much can Spark Ads boost performance compared to regular ads?",
-          options: ["42%", "92%", "142%", "192%"],
-          correct: 2,
-        },
-      ],
-    },
+    survey: [
+      {
+        question: "What is the optimal video length for TikTok ads?",
+        options: ["9-15 seconds", "15-30 seconds", "30-45 seconds", "45-60 seconds"],
+        correct: 1,
+      },
+      {
+        question: "Within how many seconds do most users decide to continue watching?",
+        options: ["1 second", "3 seconds", "5 seconds", "7 seconds"],
+        correct: 1,
+      },
+      {
+        question: "How much can Spark Ads boost performance compared to regular ads?",
+        options: ["42%", "92%", "142%", "192%"],
+        correct: 2,
+      },
+    ],
   },
   {
     id: 3,
     title: "Advanced Targeting & Optimization",
+    completed: false,
     content: {
       title: "Advanced TikTok Advertising Strategies",
       description:
@@ -174,41 +174,45 @@ const modules = [
         },
       ],
     },
-    survey: {
-      questions: [
-        {
-          question: "How much should you increase budgets when scaling successful campaigns?",
-          options: ["10-20%", "20-50%", "50-100%", "100-200%"],
-          correct: 1,
-        },
-        {
-          question: "How long should you let campaigns run before making major changes?",
-          options: ["1-2 days", "3-7 days", "7-14 days", "14-30 days"],
-          correct: 1,
-        },
-        {
-          question: "How much higher are TikTok Shop ad conversion rates compared to regular traffic campaigns?",
-          options: ["1.2x higher", "1.5x higher", "2x higher", "2.5x higher"],
-          correct: 1,
-        },
-      ],
-    },
+    survey: [
+      {
+        question: "How much should you increase budgets when scaling successful campaigns?",
+        options: ["10-20%", "20-50%", "50-100%", "100-200%"],
+        correct: 1,
+      },
+      {
+        question: "How long should you let campaigns run before making major changes?",
+        options: ["1-2 days", "3-7 days", "7-14 days", "14-30 days"],
+        correct: 1,
+      },
+      {
+        question: "How much higher are TikTok Shop ad conversion rates compared to regular traffic campaigns?",
+        options: ["1.2x higher", "1.5x higher", "2x higher", "2.5x higher"],
+        correct: 1,
+      },
+    ],
   },
 ]
 
+const certificateData = {
+  studentName: "TikTok Advertiser",
+  courseName: "TikTok Ads Mastery",
+  completionDate: new Date().toLocaleDateString(),
+  certificateId: `CERT-TT-${Date.now()}`,
+  instructorName: "Tobix Technology",
+  courseHours: 25,
+  grade: "A+",
+}
+
 export default function TikTokAdsMasteryContent() {
-  const router = useRouter()
   const [currentModule, setCurrentModule] = useState(1)
   const [completedModules, setCompletedModules] = useState<number[]>([])
   const [showSurvey, setShowSurvey] = useState(false)
   const [surveyCompleted, setSurveyCompleted] = useState<number[]>([])
   const [showCertificate, setShowCertificate] = useState(false)
-  const [currentSection, setCurrentSection] = useState(0)
 
   const currentModuleData = modules.find((m) => m.id === currentModule)
   const progress = (completedModules.length / modules.length) * 100
-  const totalSections = currentModuleData ? currentModuleData.content.steps.length : 0
-  const currentSectionData = currentModuleData ? currentModuleData.content.steps[currentSection] : {}
 
   const handleNextModule = () => {
     if (currentModule < modules.length) {
@@ -223,7 +227,6 @@ export default function TikTokAdsMasteryContent() {
       setShowSurvey(false)
       if (currentModule < modules.length) {
         setCurrentModule((prev) => prev + 1)
-        setCurrentSection(0)
       } else {
         setShowCertificate(true)
       }
@@ -235,212 +238,250 @@ export default function TikTokAdsMasteryContent() {
   const handlePreviousModule = () => {
     if (currentModule > 1) {
       setCurrentModule((prev) => prev - 1)
-      setCurrentSection(0)
       setShowSurvey(false)
     }
   }
 
-  const handleModuleSelect = (index: number) => {
-    setCurrentModule(index + 1)
-    setCurrentSection(0)
-  }
-
-  const handleNextSection = () => {
-    if (currentSection < totalSections - 1) {
-      setCurrentSection((prev) => prev + 1)
-    } else {
-      setShowSurvey(true)
-    }
-  }
-
-  const handlePrevSection = () => {
-    if (currentSection > 0) {
-      setCurrentSection((prev) => prev - 1)
-    }
-  }
-
-  return (
-    <CourseContentWithAI>
-      <div className="min-h-screen bg-gradient-to-br from-yellow-50 to-orange-100 dark:from-gray-900 dark:to-gray-800">
-        <div className="container mx-auto px-4 py-8 max-w-6xl">
-          {/* Header */}
-          <div className="mb-8">
-            <div className="flex items-center justify-between mb-4">
-              <Button
-                variant="ghost"
-                onClick={() => router.push("/courses/tiktok-ads-mastery")}
-                className="flex items-center text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
-              >
-                <ChevronLeft className="h-4 w-4 mr-2" />
-                Back to Course
-              </Button>
-              <Badge
-                variant="secondary"
-                className="bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200"
-              >
-                Module {currentModule} of {modules.length}
-              </Badge>
-            </div>
-
-            <div className="text-center mb-6">
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">TikTok Ads Mastery</h1>
-              <p className="text-gray-600 dark:text-gray-300">
-                Master TikTok advertising with AR technology and advanced targeting
-              </p>
-            </div>
-
-            {/* Progress Bar */}
-            <div className="mb-6">
-              <div className="flex justify-between text-sm text-gray-600 dark:text-gray-300 mb-2">
-                <span>Module Progress</span>
-                <span>{Math.round(progress)}% Complete</span>
-              </div>
-              <Progress value={progress} className="h-2" />
-            </div>
+  if (showCertificate) {
+    return (
+      <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-8">
+            <Badge className="mb-4 bg-green-500 text-foreground">Course Completed!</Badge>
+            <h1 className="text-4xl font-bold mb-4 text-foreground">Congratulations!</h1>
+            <p className="text-xl text-gray-600 dark:text-gray-300 mb-6 text-muted-foreground">
+              You have successfully completed the TikTok Ads Mastery course.
+            </p>
           </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-            {/* Sidebar */}
-            <div className="lg:col-span-1">
-              <Card className="sticky top-8">
-                <CardHeader>
-                  <CardTitle className="flex items-center text-lg">
-                    <BookOpen className="h-5 w-5 mr-2" />
-                    Course Modules
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-2">
-                  {modules.map((module, index) => (
-                    <button
-                      key={module.id}
-                      onClick={() => handleModuleSelect(index)}
-                      disabled={index > completedModules.length}
-                      className={`w-full text-left p-3 rounded-lg transition-colors ${
-                        index === currentModule - 1
-                          ? "bg-yellow-100 text-yellow-900 dark:bg-yellow-900 dark:text-yellow-100"
-                          : index <= completedModules.length
-                            ? "hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300"
-                            : "text-gray-400 dark:text-gray-500 cursor-not-allowed"
-                      }`}
-                    >
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center">
-                          {completedModules.includes(index) ? (
-                            <CheckCircle className="h-4 w-4 mr-2 text-green-500" />
-                          ) : index === currentModule - 1 ? (
-                            <Play className="h-4 w-4 mr-2" />
-                          ) : (
-                            <Lock className="h-4 w-4 mr-2" />
-                          )}
-                          <div>
-                            <div className="font-medium text-sm">{module.title}</div>
-                            <div className="text-xs opacity-75">
-                              {module.content.steps.length} lessons • {module.content.steps.length * 10} minutes
-                            </div>
-                          </div>
-                        </div>
-                        {/* module.icon */}
-                      </div>
-                    </button>
-                  ))}
-                </CardContent>
-              </Card>
-            </div>
-
-            {/* Main Content */}
-            <div className="lg:col-span-3">
-              <Card className="mb-6">
-                <CardHeader className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-t-lg">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <CardTitle className="flex items-center text-xl">
-                        {currentModuleData?.icon}
-                        <span className="ml-2">{currentModuleData?.title}</span>
-                      </CardTitle>
-                      <p className="mt-2 opacity-90">{currentModuleData?.content.description}</p>
-                    </div>
-                    <Badge variant="secondary" className="bg-white/20 text-white border-white/30">
-                      {totalSections * 10} minutes
-                    </Badge>
-                  </div>
-                </CardHeader>
-                <CardContent className="p-6">
-                  <div className="mb-6">
-                    <h3 className="font-semibold text-lg mb-3">Learning Objectives</h3>
-                    <ul className="space-y-2">
-                      {currentModuleData?.content.learningObjectives.map((objective, index) => (
-                        <li key={index} className="flex items-start">
-                          <Target className="h-4 w-4 mr-2 mt-1 text-yellow-500 flex-shrink-0" />
-                          <span className="text-gray-700 dark:text-gray-300">{objective}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  {/* <Separator /> */}
-                </CardContent>
-              </Card>
-
-              {/* Section Content */}
-              <Card>
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <CardTitle className="text-xl">{currentSectionData.title}</CardTitle>
-                    <Badge variant="outline">
-                      Section {currentSection + 1} of {totalSections}
-                    </Badge>
-                  </div>
-                </CardHeader>
-                <CardContent className="prose prose-gray dark:prose-invert max-w-none">
-                  <div
-                    className="space-y-4"
-                    dangerouslySetInnerHTML={{
-                      __html: currentSectionData.content
-                        .split("\n\n")
-                        .map((paragraph) => {
-                          if (paragraph.startsWith("**") && paragraph.endsWith("**")) {
-                            return `<h3 class="text-lg font-semibold text-gray-900 dark:text-white mt-6 mb-3">${paragraph.slice(2, -2)}</h3>`
-                          }
-                          if (paragraph.startsWith("• ")) {
-                            const items = paragraph.split("\n").filter((item) => item.startsWith("• "))
-                            return `<ul class="list-disc list-inside space-y-1 ml-4">${items.map((item) => `<li class="text-gray-700 dark:text-gray-300">${item.slice(2)}</li>`).join("")}</ul>`
-                          }
-                          return `<p class="text-gray-700 dark:text-gray-300 leading-relaxed">${paragraph}</p>`
-                        })
-                        .join(""),
-                    }}
-                  />
-                </CardContent>
-                <CardContent className="border-t bg-gray-50 dark:bg-gray-800/50">
-                  <div className="flex items-center justify-between">
-                    <Button
-                      variant="outline"
-                      onClick={handlePrevSection}
-                      disabled={currentSection === 0}
-                      className="flex items-center bg-transparent"
-                    >
-                      <ChevronLeft className="h-4 w-4 mr-2" />
-                      Previous
-                    </Button>
-                    <div className="flex items-center space-x-2 text-sm text-gray-500 dark:text-gray-400">
-                      <Eye className="h-4 w-4" />
-                      <span>
-                        Section {currentSection + 1} of {totalSections}
-                      </span>
-                    </div>
-                    <Button
-                      onClick={handleNextSection}
-                      className="flex items-center bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600"
-                    >
-                      {currentSection === totalSections - 1 ? "Complete Module" : "Next"}
-                      <ChevronRight className="h-4 w-4 ml-2" />
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+          <CertificateGenerator />
+          <div className="text-center mt-8">
+            <Button
+              onClick={() => setShowCertificate(false)}
+              variant="outline"
+              className="bg-transparent text-foreground"
+            >
+              Back to Course
+            </Button>
           </div>
         </div>
       </div>
-    </CourseContentWithAI>
+    )
+  }
+
+  if (showSurvey && currentModuleData) {
+    return (
+      <ModuleSurvey module={currentModuleData} onComplete={handleSurveyComplete} onBack={() => setShowSurvey(false)} />
+    )
+  }
+
+  return (
+    <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-12">
+          <Badge className="mb-4 bg-gradient-to-r from-pink-500 to-purple-600 text-white animate-pulse text-foreground">
+            Access Granted
+          </Badge>
+          <h1 className="text-4xl font-bold mb-4 bg-gradient-to-r from-pink-600 to-purple-600 bg-clip-text text-transparent text-foreground">
+            TikTok Ads Mastery
+          </h1>
+          <p className="text-xl text-gray-600 dark:text-gray-300 mb-6 text-muted-foreground">
+            Complete Tutorial & Resources
+          </p>
+
+          <div className="max-w-md mx-auto mb-6">
+            <div className="flex justify-between text-sm mb-2 text-muted-foreground">
+              <span>Course Progress</span>
+              <span>{Math.round(progress)}%</span>
+            </div>
+            <Progress value={progress} className="h-2" />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-2 space-y-8">
+            <Card className="card-hover">
+              <CardHeader>
+                <CardTitle className="flex items-center text-foreground">
+                  <Play className="h-5 w-5 mr-2" />
+                  Module {currentModule}: {currentModuleData?.title}
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div>
+                  <h3 className="text-lg font-semibold mb-2 text-foreground">{currentModuleData?.content.title}</h3>
+                  <p className="text-gray-600 dark:text-gray-300 mb-4 text-muted-foreground">
+                    {currentModuleData?.content.description}
+                  </p>
+                </div>
+
+                <div className="bg-gradient-to-r from-pink-50 to-purple-50 dark:from-pink-900/20 dark:to-purple-900/20 p-4 rounded-lg">
+                  <h4 className="font-semibold mb-2 text-foreground">What You'll Learn:</h4>
+                  <ul className="space-y-1 text-sm">
+                    {currentModuleData?.content.learningObjectives.map((objective, index) => (
+                      <li key={index} className="flex items-center text-foreground">
+                        <CheckCircle className="h-4 w-4 text-green-500 mr-2 flex-shrink-0" />
+                        {objective}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="space-y-6">
+                  {currentModuleData?.content.steps.map((step, index) => (
+                    <div key={index} className="border-l-4 border-gradient-to-b from-pink-500 to-purple-500 pl-4">
+                      <h4 className="font-semibold mb-2 text-foreground">{step.title}</h4>
+                      <p className="text-gray-600 dark:text-gray-300 mb-3 text-muted-foreground">{step.content}</p>
+                      {step.tips && (
+                        <div className="bg-gradient-to-r from-yellow-50 to-orange-50 dark:from-yellow-900/20 dark:to-orange-900/20 p-3 rounded-lg">
+                          <h5 className="font-semibold text-yellow-800 dark:text-yellow-200 mb-1 text-foreground">
+                            💡 Pro Tip:
+                          </h5>
+                          <p className="text-yellow-700 dark:text-yellow-300 text-sm text-muted-foreground">
+                            {step.tips}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex justify-between pt-6 border-t">
+                  <Button
+                    variant="outline"
+                    onClick={handlePreviousModule}
+                    disabled={currentModule === 1}
+                    className="btn-hover bg-transparent text-foreground"
+                  >
+                    <ArrowLeft className="h-4 w-4 mr-2" />
+                    Previous Module
+                  </Button>
+
+                  <Button
+                    onClick={handleNextModule}
+                    disabled={currentModule === modules.length && completedModules.includes(currentModule)}
+                    className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white btn-hover text-foreground"
+                  >
+                    {currentModule === modules.length ? "Complete Course" : "Next Module"}
+                    <ArrowRight className="h-4 w-4 ml-2" />
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="space-y-6">
+            <Card className="card-hover">
+              <CardHeader>
+                <CardTitle className="text-foreground">Course Progress</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {modules.map((module) => (
+                    <div key={module.id} className="flex items-center justify-between">
+                      <button
+                        onClick={() => {
+                          setCurrentModule(module.id)
+                          setShowSurvey(false)
+                        }}
+                        className={`text-sm text-left hover:text-pink-500 transition-colors ${
+                          currentModule === module.id ? "text-pink-500 font-medium text-foreground" : "text-foreground"
+                        }`}
+                      >
+                        Module {module.id}: {module.title}
+                      </button>
+                      {completedModules.includes(module.id) ? (
+                        <CheckCircle className="h-4 w-4 text-green-500 text-foreground" />
+                      ) : currentModule === module.id ? (
+                        <div className="w-4 h-4 border-2 border-pink-500 rounded-full animate-pulse text-foreground" />
+                      ) : (
+                        <div className="w-4 h-4 border-2 border-gray-300 rounded-full text-foreground" />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card className="card-hover">
+              <CardHeader>
+                <CardTitle className="text-foreground">Resources</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full justify-start bg-transparent btn-hover text-foreground"
+                >
+                  <Download className="h-4 w-4 mr-2" />
+                  TikTok Ads Guide
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full justify-start bg-transparent btn-hover text-foreground"
+                >
+                  <Download className="h-4 w-4 mr-2" />
+                  Creative Templates
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full justify-start bg-transparent btn-hover text-foreground"
+                >
+                  <ExternalLink className="h-4 w-4 mr-2" />
+                  TikTok Ads Manager
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="w-full justify-start bg-transparent btn-hover text-foreground"
+                >
+                  <ExternalLink className="h-4 w-4 mr-2" />
+                  TikTok Creative Center
+                </Button>
+              </CardContent>
+            </Card>
+
+            <Card className="card-hover">
+              <CardHeader>
+                <CardTitle className="text-foreground">Need Help?</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-gray-600 dark:text-gray-300 mb-3 text-muted-foreground">
+                  Have questions about this course?
+                </p>
+                <Button size="sm" className="w-full btn-hover text-foreground">
+                  <Mail className="h-4 w-4 mr-2" />
+                  Contact Support
+                </Button>
+              </CardContent>
+            </Card>
+
+            {completedModules.length === modules.length && (
+              <Card className="card-hover border-green-200 dark:border-green-800">
+                <CardHeader>
+                  <CardTitle className="text-green-600 dark:text-green-400 text-foreground">
+                    Course Completed!
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-sm text-gray-600 dark:text-gray-300 mb-3 text-muted-foreground">
+                    Congratulations! You've completed all modules.
+                  </p>
+                  <Button
+                    onClick={() => setShowCertificate(true)}
+                    size="sm"
+                    className="w-full btn-hover text-foreground"
+                  >
+                    <Award className="h-4 w-4 mr-2" />
+                    Get Certificate
+                  </Button>
+                </CardContent>
+              </Card>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
   )
 }
