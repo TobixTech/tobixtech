@@ -10,12 +10,10 @@ import { Toaster } from "@/components/ui/toaster"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Tobix Technology - A Tech company By Ikeh Dominion | Web Development & Digital Marketing Courses",
-  description: "Learn web development and digital marketing from industry experts Ikeh Dominion and Tobix Technology. Master React, Next.js, and advertising platforms like Facebook Ads, Google Ads, TikTok Ads, and more.",
+  title: "Tobix Technology - Web Development & Digital Marketing Courses",
+  description:
+    "Learn web development and digital marketing from industry experts. Master React, Next.js, and advertising platforms like Facebook Ads, Google Ads, TikTok Ads, and more.",
   keywords: [
-    "Ikeh Dominion",
-    "Tobix Technology",
-    "Tobix Tech",
     "web development",
     "digital marketing",
     "React",
@@ -27,16 +25,17 @@ export const metadata: Metadata = {
     "programming",
     "advertising",
   ],
-  authors: [{ name: "Tobix Technology", url: "https:                            
-  creator: "Ikeh Dominion",
+  authors: [{ name: "Tobix Technology", url: "https://tobixtechnology.com" }],
+  creator: "Tobix Technology",
   publisher: "Tobix Technology",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://www.tobixtech.name.ng",
+    url: "https://tobixtechnology.com",
     siteName: "Tobix Technology",
-    title: "Tobix Technology - A Tech company By Ikeh Dominion | Web Development & Digital Marketing Courses",
-    description: "Learn web development and digital marketing from industry experts Ikeh Dominion and Tobix Technology. Master modern technologies and advertising platforms.",
+    title: "Tobix Technology - Web Development & Digital Marketing Courses",
+    description:
+      "Learn web development and digital marketing from industry experts. Master modern technologies and advertising platforms.",
     images: [
       {
         url: "/placeholder-logo.png",
@@ -48,10 +47,11 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tobix Technology - A Tech company By Ikeh Dominion | Web Development & Digital Marketing Courses",
-    description: "Learn web development and digital marketing from industry experts Ikeh Dominion and Tobix Technology. Master modern technologies and advertising platforms.",
+    title: "Tobix Technology - Web Development & Digital Marketing Courses",
+    description:
+      "Learn web development and digital marketing from industry experts. Master modern technologies and advertising platforms.",
     images: ["/placeholder-logo.png"],
-    creator: "@tobixtech",
+    creator: "@tobixtechnology",
   },
   robots: {
     index: true,
@@ -73,17 +73,18 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.jpg", sizes: "180x180", type: "image/jpeg" }],
   },
   manifest: "/site.webmanifest",
-  generator: 'v0.app',
-  other: {
-    'google-site-verification': 'KsHLVKImP75WO9cPCvAMo6LNrIctfONwIOWxvzYiUEI',
-  },
+    generator: 'v0.app'
 }
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script src="https:                                              
+        <script src="https://js.paystack.co/v1/inline.js" async></script>
       </head>
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
@@ -98,5 +99,4 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       </body>
     </html>
   )
-}
-
+    }
