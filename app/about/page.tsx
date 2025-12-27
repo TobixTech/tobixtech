@@ -70,7 +70,7 @@ export default function AboutPage() {
           <div className="relative">
             <div className="relative w-full max-w-md mx-auto">
               <Image
-                src="/placeholder.svg?height=500&width=400"
+                src="https://media.licdn.com/dms/image/v2/D4D03AQFsxaCLzgT60A/profile-displayphoto-shrink_400_400/B4DZthQJFjIEAg-/0/1766863180935?e=2147483647&v=beta&t=RAP2CuUqa9QTZxum3Nopf0GzM1aMLTErquUgraeIiNY"
                 alt="Ikeh Dominion working at a modern workspace"
                 width={400}
                 height={500}
