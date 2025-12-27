@@ -22,13 +22,13 @@ export function Footer() {
             >
               <Mail className="h-5 w-5" />
             </Link>
-            <Link href="#" className="text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors">
+            <Link href="https://github.com/TobixTech/" className="text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors">
               <Github className="h-5 w-5" />
             </Link>
-            <Link href="#" className="text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors">
+            <Link href="https://www.linkedin.com/in/ikehdominion-oluwa-0b9802262?trk=contact-info" className="text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors">
               <Linkedin className="h-5 w-5" />
             </Link>
-            <Link href="#" className="text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors">
+            <Link href="https://x.com/ikehdomi" className="text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors">
               <Twitter className="h-5 w-5" />
             </Link>
           </div>
