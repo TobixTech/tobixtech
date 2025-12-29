@@ -4,6 +4,10 @@ import { Github, Linkedin, Twitter, Mail } from "lucide-react"
 export function Footer() {
   const currentYear = new Date().getFullYear()
 
+  const githubUrl = process.env.NEXT_PUBLIC_GITHUB_URL
+  const linkedinUrl = process.env.NEXT_PUBLIC_LINKEDIN_URL
+  const xUrl = process.env.NEXT_PUBLIC_X_URL
+
   return (
     <footer className="bg-gray-50 dark:bg-slate-900 border-t">
       <div className="max-w-7xl mx-auto px-4 md:px-12 lg:px-24 py-8">
@@ -22,15 +26,36 @@ export function Footer() {
             >
               <Mail className="h-5 w-5" />
             </Link>
-            <Link href="#" className="text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors">
-              <Github className="h-5 w-5" />
-            </Link>
-            <Link href="#" className="text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors">
-              <Linkedin className="h-5 w-5" />
-            </Link>
-            <Link href="#" className="text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors">
-              <Twitter className="h-5 w-5" />
-            </Link>
+            {githubUrl && (
+              <Link
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors"
+              >
+                <Github className="h-5 w-5" />
+              </Link>
+            )}
+            {linkedinUrl && (
+              <Link
+                href={linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors"
+              >
+                <Linkedin className="h-5 w-5" />
+              </Link>
+            )}
+            {xUrl && (
+              <Link
+                href={xUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors"
+              >
+                <Twitter className="h-5 w-5" />
+              </Link>
+            )}
           </div>
         </div>
 

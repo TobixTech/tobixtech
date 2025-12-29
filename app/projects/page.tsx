@@ -7,6 +7,17 @@ import { ExternalLink, Github } from "lucide-react"
 
 const projects = [
   {
+    id: 0,
+    title: "moBix TV",
+    description:
+      "A strategic partnership showcasing moBix TV - a premium streaming platform built on cutting-edge technology. As the development team behind moBix TV, Tobix Tech provides the technical infrastructure for seamless movie streaming and content delivery.",
+    image: "https://tobixtech.publit.io/file/1763334604246.jpg",
+    technologies: ["Next.js", "TypeScript", "Streaming", "Cloud Infrastructure"],
+    liveUrl: "/projects/mobix-tv",
+    githubUrl: null,
+    featured: true,
+  },
+  {
     id: 1,
     title: "E-commerce Platform",
     description:
@@ -92,7 +103,9 @@ export default function ProjectsPage() {
 
         {/* Featured Projects */}
         <section className="mb-16">
-          <h2 className="text-2xl font-bold mb-8">Featured Projects</h2>
+          <h2 className="text-2xl font-bold mb-8">
+            {featuredProjects.length === 1 ? "Featured Project" : "Featured Projects"}
+          </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {featuredProjects.map((project) => (
               <Card key={project.id} className="overflow-hidden hover:shadow-lg transition-shadow">
@@ -104,7 +117,7 @@ export default function ProjectsPage() {
                       fill
                       className="object-cover transition-transform hover:scale-105"
                     />
-                    <Badge className="absolute top-4 left-4 bg-blue-500">Featured</Badge>
+                    {project.featured && <Badge className="absolute top-4 left-4 bg-blue-500">Featured</Badge>}
                   </div>
                 </CardHeader>
 
@@ -123,16 +136,18 @@ export default function ProjectsPage() {
 
                 <CardFooter className="p-6 pt-0 flex gap-3">
                   <Button asChild size="sm" className="flex-1">
-                    <Link href={project.liveUrl} target="_blank">
+                    <Link href={project.liveUrl} target={project.liveUrl.startsWith("http") ? "_blank" : undefined}>
                       <ExternalLink className="h-4 w-4 mr-2" />
-                      Live Demo
+                      {project.liveUrl.startsWith("/") ? "View Project" : "Live Demo"}
                     </Link>
                   </Button>
-                  <Button variant="outline" size="sm" asChild>
-                    <Link href={project.githubUrl} target="_blank">
-                      <Github className="h-4 w-4" />
-                    </Link>
-                  </Button>
+                  {project.githubUrl && (
+                    <Button variant="outline" size="sm" asChild>
+                      <Link href={project.githubUrl} target="_blank">
+                        <Github className="h-4 w-4" />
+                      </Link>
+                    </Button>
+                  )}
                 </CardFooter>
               </Card>
             ))}

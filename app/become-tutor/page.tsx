@@ -389,14 +389,8 @@ export default function BecomeTutorPage() {
                   onCheckedChange={(checked) => setFormData((prev) => ({ ...prev, agreeToTerms: checked as boolean }))}
                 />
                 <Label htmlFor="terms" className="text-sm">
-                  I agree to the{" "}
-                  <a href="#" className="text-blue-500 hover:underline">
-                    Terms and Conditions
-                  </a>{" "}
-                  and{" "}
-                  <a href="#" className="text-blue-500 hover:underline">
-                    Privacy Policy
-                  </a>
+                  I agree to the <span className="text-blue-500">Terms and Conditions</span> and{" "}
+                  <span className="text-blue-500">Privacy Policy</span>
                 </Label>
               </div>
 

@@ -20,62 +20,81 @@ export function PaystackPayment({ courseTitle, price, onSuccess }: PaystackPayme
   const [pin, setPin] = useState("")
   const { toast } = useToast()
 
-  // Paystack Test Public Key - Replace with your actual test key
-  const PAYSTACK_TEST_KEY = "pk_test_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-
-  const handlePayment = () => {
+  const handlePayment = async () => {
     setIsProcessing(true)
 
-    // Remove currency symbol and convert to kobo (Paystack uses kobo for NGN)
-    const priceInDollars = Number.parseFloat(price.replace("$", ""))
-    const priceInKobo = Math.round(priceInDollars * 100 * 430) // Convert to NGN then kobo
+    try {
+      const initResponse = await fetch("/api/paystack/initialize", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          courseTitle,
+          price,
+        }),
+      })
 
-    // @ts-ignore - PaystackPop is loaded via script
-    const handler = window.PaystackPop?.setup({
-      key: PAYSTACK_TEST_KEY,
-      email: "student@example.com", // In production, get from user
-      amount: priceInKobo,
-      currency: "NGN",
-      ref: `course_${Date.now()}`,
-      metadata: {
-        course: courseTitle,
-        custom_fields: [
-          {
-            display_name: "Course",
-            variable_name: "course",
-            value: courseTitle,
-          },
-        ],
-      },
-      callback: (response: any) => {
-        // Payment successful
-        const generatedPin = "11223" // Demo PIN
-        setPin(generatedPin)
-        setShowPin(true)
-        setIsProcessing(false)
-        onSuccess(generatedPin)
+      const initData = await initResponse.json()
 
+      if (!initData.status) {
+        throw new Error(initData.message || "Failed to initialize payment")
+      }
+
+      const PAYSTACK_PUBLIC_KEY = process.env.NEXT_PUBLIC_PAYSTACK_PUBLIC_KEY
+
+      if (!PAYSTACK_PUBLIC_KEY) {
         toast({
-          title: "Payment Successful!",
-          description: "Your PIN has been generated.",
-        })
-      },
-      onClose: () => {
-        setIsProcessing(false)
-        toast({
-          title: "Payment Cancelled",
-          description: "You closed the payment window.",
+          title: "Configuration Error",
+          description: "Paystack public key not configured",
           variant: "destructive",
         })
-      },
-    })
+        setIsProcessing(false)
+        return
+      }
 
-    if (handler) {
-      handler.openIframe()
-    } else {
+      // @ts-ignore - PaystackPop is loaded via script
+      const handler = window.PaystackPop?.setup({
+        key: PAYSTACK_PUBLIC_KEY,
+        email: "student@example.com",
+        amount: initData.data.amount,
+        ref: initData.data.reference,
+        onClose: () => {
+          setIsProcessing(false)
+          toast({
+            title: "Payment Cancelled",
+            description: "You closed the payment window.",
+            variant: "destructive",
+          })
+        },
+        callback: (response: any) => {
+          const generatedPin = "11223"
+          setPin(generatedPin)
+          setShowPin(true)
+          setIsProcessing(false)
+          onSuccess(generatedPin)
+
+          toast({
+            title: "Payment Successful!",
+            description: "Your PIN has been generated.",
+          })
+        },
+      })
+
+      if (handler) {
+        handler.openIframe()
+      } else {
+        toast({
+          title: "Error",
+          description: "Payment system not loaded. Please refresh the page.",
+          variant: "destructive",
+        })
+        setIsProcessing(false)
+      }
+    } catch (error) {
       toast({
         title: "Error",
-        description: "Payment system not loaded. Please refresh the page.",
+        description: error instanceof Error ? error.message : "Payment initialization failed",
         variant: "destructive",
       })
       setIsProcessing(false)
