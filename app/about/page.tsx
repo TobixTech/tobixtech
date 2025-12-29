@@ -70,7 +70,7 @@ export default function AboutPage() {
           <div className="relative">
             <div className="relative w-full max-w-md mx-auto">
               <Image
-                src="/profile-pic.png"
+                src="https://tobixtech.publit.io/file/1766852066935.jpg"
                 alt="Ikeh Dominion working at a modern workspace"
                 width={400}
                 height={500}

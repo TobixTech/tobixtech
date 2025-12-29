@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     siteName: "Tobix Tech",
     images: [
       {
-        url: "/mobix-tv-banner.png",
+        url: "https://tobixtech.publit.io/file/1763334604246.jpg",
         width: 1200,
         height: 630,
         alt: "moBix TV - Streaming Platform",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     title: "moBix TV - Modern Streaming Platform by Tobix Tech",
     description:
       "Discover moBix TV, a streaming platform built with cutting-edge technology by Tobix Tech and Ikeh Dominion.",
-    images: ["/mobix-tv-banner.png"],
+    images: ["https://tobixtech.publit.io/file/1763334604246.jpg"],
   },
   robots: {
     index: true,
@@ -71,7 +71,7 @@ export default function MoBixTVPage() {
         <div className="mb-12 rounded-xl overflow-hidden shadow-xl">
           <div className="relative h-96 md:h-96">
             <Image
-              src="/mobix-tv-banner.png"
+              src="https://tobixtech.publit.io/file/1763334604246.jpg"
               alt="moBix TV - Modern Streaming Platform Interface"
               fill
               className="object-cover"

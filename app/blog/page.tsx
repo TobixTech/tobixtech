@@ -24,6 +24,19 @@ interface BlogPost {
 
 const mockBlogPosts: BlogPost[] = [
   {
+    id: "7",
+    title: "moBix TV: How Tobix Tech is Revolutionizing Streaming Entertainment",
+    excerpt:
+      "Discover how Ikeh Dominion and Tobix Technology are building moBix TV, a next-generation streaming platform designed to deliver premium content with innovative technology and user-first features.",
+    content: "Full blog post content would go here...",
+    author: "Tobix Technology Team",
+    date: "2024-12-29",
+    readTime: "8 min read",
+    category: "Projects",
+    tags: ["moBix TV", "Streaming", "Technology", "Tobix Tech", "Innovation"],
+    featured: true,
+  },
+  {
     id: "1",
     title: "The Future of Web Development: Trends to Watch in 2024",
     excerpt:
@@ -100,7 +113,7 @@ const mockBlogPosts: BlogPost[] = [
   },
 ]
 
-const categories = ["All", "Web Development", "Digital Marketing", "Design", "Programming", "SEO", "React"]
+const categories = ["All", "Web Development", "Digital Marketing", "Design", "Programming", "SEO", "React", "Projects"]
 
 export default function BlogPage() {
   const [posts, setPosts] = useState<BlogPost[]>([])
@@ -227,7 +240,7 @@ export default function BlogPage() {
                   <CardHeader>
                     <div className="flex items-center justify-between mb-2">
                       <Badge variant="secondary">{post.category}</Badge>
-                      <Badge className="bg-yellow-500 text-yellow-900">Featured</Badge>
+                      {post.featured && <Badge className="bg-yellow-500 text-yellow-900">Featured</Badge>}
                     </div>
                     <CardTitle className="group-hover:text-blue-500 transition-colors">
                       <Link href={`/blog/${post.id}`}>{post.title}</Link>
@@ -295,13 +308,19 @@ export default function BlogPage() {
                     <p className="text-gray-600 dark:text-gray-300 mb-4 line-clamp-3">{post.excerpt}</p>
 
                     <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
-                      <div className="flex items-center">
-                        <Calendar className="h-4 w-4 mr-1" />
-                        {new Date(post.date).toLocaleDateString()}
-                      </div>
-                      <div className="flex items-center">
-                        <Clock className="h-4 w-4 mr-1" />
-                        {post.readTime}
+                      <div className="flex items-center space-x-4">
+                        <div className="flex items-center">
+                          <User className="h-4 w-4 mr-1" />
+                          {post.author}
+                        </div>
+                        <div className="flex items-center">
+                          <Calendar className="h-4 w-4 mr-1" />
+                          {new Date(post.date).toLocaleDateString()}
+                        </div>
+                        <div className="flex items-center">
+                          <Clock className="h-4 w-4 mr-1" />
+                          {post.readTime}
+                        </div>
                       </div>
                     </div>
 

@@ -67,7 +67,7 @@ export default function HomePage() {
               <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-indigo-500 rounded-full blur-3xl opacity-20 animate-pulse" />
               <div className="relative aspect-square rounded-full overflow-hidden border-8 border-blue-500 shadow-2xl">
                 <img
-                  src="/profile-pic.png"
+                  src="https://tobixtech.publit.io/file/1766852066935.jpg"
                   alt="Ikeh Dominion - Professional Web Developer and Digital Marketing Expert"
                   className="w-full h-full object-cover"
                 />
