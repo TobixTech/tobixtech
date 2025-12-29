@@ -1,7 +1,6 @@
+import type React from "react"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
-import Script from "next/script"
-
 import "./globals.css"
 import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
@@ -11,116 +10,98 @@ import { Toaster } from "@/components/ui/toaster"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: {
-    default: "Tobix Technology | Ikeh Dominion",
-    template: "%s | Tobix Technology",
-  },
-
+  title: "Ikeh Dominion – Tobix Technology | Web Development & Digital Marketing Courses",
   description:
-    "Tobix Technology by Ikeh Dominion. Web development, software engineering, and digital solutions.",
-
+    "Master web development and digital marketing with Tobix Technology. Learn React, Next.js, Google Ads, Facebook Ads, TikTok Ads, Pinterest Ads, and more from industry expert Ikeh Dominion.",
   keywords: [
+    "web development",
+    "digital marketing",
+    "React",
+    "Next.js",
+    "Facebook Ads",
+    "Google Ads",
+    "TikTok Ads",
+    "Pinterest Ads",
+    "Snapchat Ads",
+    "online courses",
+    "programming",
+    "advertising",
     "Ikeh Dominion",
-    "Tobix Tech",
     "Tobix Technology",
-    "web developer",
-    "software developer",
-    "frontend developer",
-    "backend developer",
-    "Nigeria tech",
   ],
-
-  authors: [{ name: "Ikeh Dominion" }],
+  authors: [{ name: "Ikeh Dominion – Tobix Technology", url: "https://tobixtech.name.ng" }],
   creator: "Ikeh Dominion",
   publisher: "Tobix Technology",
-
-  verification: {
-    google: "KsHLVKImP75WO9cPCvAMo6LNrIctfONwIOWxvzYiUEI",
-  },
-
   openGraph: {
-    title: "Tobix Technology | Ikeh Dominion",
-    description:
-      "Official tech space of Ikeh Dominion. Building modern web platforms and digital products.",
+    type: "website",
+    locale: "en_US",
     url: "https://tobixtech.name.ng",
     siteName: "Tobix Technology",
-    type: "website",
+    title: "Ikeh Dominion – Tobix Technology | Web Development & Digital Marketing Courses",
+    description:
+      "Master web development and digital marketing with Tobix Technology. Learn from industry expert Ikeh Dominion.",
     images: [
       {
-        url: "/og-image.png",
+        url: "https://tobixtech.name.ng/placeholder-logo.png",
         width: 1200,
         height: 630,
-        alt: "Tobix Technology",
+        alt: "Tobix Technology - Ikeh Dominion",
       },
     ],
   },
-
   twitter: {
     card: "summary_large_image",
-    title: "Tobix Technology | Ikeh Dominion",
+    title: "Ikeh Dominion – Tobix Technology | Web Development & Digital Marketing Courses",
     description:
-      "Web development and software projects by Ikeh Dominion.",
-    images: ["/og-image.png"],
+      "Master web development and digital marketing with Tobix Technology. Learn from industry expert Ikeh Dominion.",
+    images: ["https://tobixtech.name.ng/placeholder-logo.png"],
+    creator: "@tobixtechnology",
   },
-
   robots: {
     index: true,
     follow: true,
     googleBot: {
       index: true,
       follow: true,
+      "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
     },
   },
-
   icons: {
     icon: [
       { url: "/favicon.ico" },
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.jpg", sizes: "16x16", type: "image/jpeg" },
+      { url: "/favicon-32x32.jpg", sizes: "32x32", type: "image/jpeg" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    apple: [{ url: "/apple-touch-icon.jpg", sizes: "180x180", type: "image/jpeg" }],
   },
-
   manifest: "/site.webmanifest",
-
-  generator: "Next.js",
+    generator: 'v0.app'
 }
 
 export default function RootLayout({
   children,
-}: {
+}: Readonly<{
   children: React.ReactNode
-}) {
+}>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <meta name="google-site-verification" content="KsHLVKImP75WO9cPCvAMo6LNrIctfONwIOWxvzYiUEI" />
+        <script src="https://js.paystack.co/v1/inline.js" async></script>
+      </head>
       <body className={inter.className}>
-        {/* Paystack Script */}
-        <Script
-          src="https://js.paystack.co/v1/inline.js"
-          strategy="afterInteractive"
-        />
-
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <div className="relative min-h-screen flex flex-col">
             <div className="fixed inset-0 bg-gradient-to-br from-cyan-50 via-blue-50 to-purple-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800 -z-10" />
-
             <Navigation />
-
             <main className="flex-1">{children}</main>
-
             <Footer />
           </div>
-
           <Toaster />
         </ThemeProvider>
       </body>
     </html>
   )
-  }
+}
