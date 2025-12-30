@@ -69,8 +69,9 @@ export default function AboutPage() {
 
           <div className="relative">
             <div className="relative w-full max-w-md mx-auto">
+              {/* Updated profile picture to new Vercel blob storage URL */}
               <Image
-                src="https://tobixtech.publit.io/file/1766852066935.jpg"
+                src="https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg"
                 alt="Ikeh Dominion working at a modern workspace"
                 width={400}
                 height={500}

@@ -3,35 +3,11 @@
 import { useState, useCallback } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { generateText, openai } from "ai"
 
 interface AICourseAssistantProps {
   selectedText: string | null
   onClose: () => void
 }
-
-const systemPrompt = `You are TOBIX AI, the official AI assistant for Tobix Technology (tobixtech.name.ng).
-
-  ABOUT TOBIX TECHNOLOGY:
-  - Founded by Ikeh Dominion, a full-stack developer and digital marketing expert
-  - Offers professional web development, digital marketing courses, and tech training
-  - Specializes in: React, Next.js, Facebook Ads, Google Ads, TikTok Ads, Snapchat Ads, Pinterest Ads
-  - Based in Nigeria, serving clients globally
-  - Contact: tobixtech@gmail.com
-
-  YOUR EXPERTISE:
-  - Web Development: React, Next.js, JavaScript, TypeScript, Full-stack
-  - Digital Marketing: Facebook Ads, Google Ads, TikTok Ads, Social Media Marketing
-  - Tech Education: Course guidance, career advice, project help
-
-  RESPONSE STYLE:
-  - Keep responses concise (2-4 sentences max)
-  - Be direct and helpful
-  - Use bullet points for lists
-  - Stay on topic
-  - Always complete your thoughts fully - never cut off mid-sentence
-
-  Always provide clear, actionable advice. If you need more context, ask specific questions.`
 
 export function AICourseAssistant({ selectedText, onClose }: AICourseAssistantProps) {
   const [explanation, setExplanation] = useState<string | null>(null)
@@ -42,12 +18,20 @@ export function AICourseAssistant({ selectedText, onClose }: AICourseAssistantPr
 
     setLoading(true)
     try {
-      const { text } = await generateText({
-        model: openai("gpt-4o"),
-        prompt: `Explain the following text:\n${selectedText}\n\nAssistant:`,
-        system: systemPrompt,
+      const response = await fetch("/api/ai-explanation", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ selectedText }),
       })
-      setExplanation(text)
+
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`)
+      }
+
+      const data = await response.json()
+      setExplanation(data.explanation)
     } catch (error) {
       console.error("Error generating explanation:", error)
       setExplanation("Failed to generate explanation. Please try again.")

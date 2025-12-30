@@ -1,0 +1,31 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ikeh Dominion",
+  "url": "https://tobixtech.name.ng",
+  "image": "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg",
+  "description": "Full-Stack Web Developer and Digital Marketing Expert. Founder of Tobix Technology.",
+  "jobTitle": "Web Developer & Digital Marketing Expert",
+  "worksFor": {
+    "@type": "Organization",
+    "name": "Tobix Technology",
+    "url": "https://tobixtech.name.ng"
+  },
+  "knowsAbout": [
+    "Web Development",
+    "React",
+    "Next.js",
+    "Digital Marketing",
+    "Google Ads",
+    "Facebook Ads",
+    "TikTok Ads",
+    "Pinterest Ads",
+    "Snapchat Ads"
+  ],
+  "sameAs": ["https://linkedin.com/in/ikeh-dominion", "https://github.com/ikeh-dominion", "https://x.com/ikehdominion"],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "Customer Service",
+    "email": "tobixtech@gmail.com"
+  }
+}

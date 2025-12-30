@@ -1,5 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
+import Script from "next/script"
 import { Inter } from "next/font/google"
 import "./globals.css"
 import { Navigation } from "@/components/navigation"
@@ -28,6 +29,18 @@ export const metadata: Metadata = {
     "advertising",
     "Ikeh Dominion",
     "Tobix Technology",
+    "moBix",
+    "moBix TV",
+    "streaming",
+    "tobix",
+    "tech",
+    "dominion",
+    "ikeh",
+    "full-stack developer",
+    "digital marketing expert",
+    "web developer Nigeria",
+    "tech courses",
+    "ads management",
   ],
   authors: [{ name: "Ikeh Dominion – Tobix Technology", url: "https://tobixtech.name.ng" }],
   creator: "Ikeh Dominion",
@@ -42,10 +55,10 @@ export const metadata: Metadata = {
       "Master web development and digital marketing with Tobix Technology. Learn from industry expert Ikeh Dominion.",
     images: [
       {
-        url: "https://tobixtech.name.ng/placeholder-logo.png",
+        url: "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg",
         width: 1200,
         height: 630,
-        alt: "Tobix Technology - Ikeh Dominion",
+        alt: "Ikeh Dominion - Tobix Technology",
       },
     ],
   },
@@ -54,7 +67,9 @@ export const metadata: Metadata = {
     title: "Ikeh Dominion – Tobix Technology | Web Development & Digital Marketing Courses",
     description:
       "Master web development and digital marketing with Tobix Technology. Learn from industry expert Ikeh Dominion.",
-    images: ["https://tobixtech.name.ng/placeholder-logo.png"],
+    images: [
+      "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg",
+    ],
     creator: "@tobixtechnology",
   },
   robots: {
@@ -94,7 +109,93 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="google-site-verification" content="KsHLVKImP75WO9cPCvAMo6LNrIctfONwIOWxvzYiUEI" />
+        <meta name="author" content="Ikeh Dominion" />
+        <meta name="creator" content="Ikeh Dominion" />
         <script src="https://js.paystack.co/v1/inline.js" async></script>
+
+        <Script
+          id="schema-person"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Ikeh Dominion",
+              url: "https://tobixtech.name.ng",
+              image:
+                "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg",
+              description: "Full-Stack Web Developer and Digital Marketing Expert. Founder of Tobix Technology.",
+              jobTitle: "Web Developer & Digital Marketing Expert",
+              worksFor: {
+                "@type": "Organization",
+                name: "Tobix Technology",
+                url: "https://tobixtech.name.ng",
+              },
+              sameAs: [
+                "https://linkedin.com/in/ikeh-dominion",
+                "https://github.com/ikeh-dominion",
+                "https://x.com/tobixtechnology",
+              ],
+              contactPoint: {
+                "@type": "ContactPoint",
+                contactType: "Customer Service",
+                email: "tobixtech@gmail.com",
+              },
+            }),
+          }}
+        />
+
+        <Script
+          id="schema-org"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "Tobix Technology",
+              url: "https://tobixtech.name.ng",
+              logo: "https://tobixtech.name.ng/favicon.ico",
+              description:
+                "Web development and digital marketing courses founded by Ikeh Dominion. Learn React, Next.js, Google Ads, Facebook Ads, TikTok Ads, Pinterest Ads, and Snapchat Ads.",
+              foundingDate: "2019",
+              founder: {
+                "@type": "Person",
+                name: "Ikeh Dominion",
+              },
+              contactPoint: {
+                "@type": "ContactPoint",
+                contactType: "Customer Service",
+                email: "tobixtech@gmail.com",
+              },
+              sameAs: [
+                "https://linkedin.com/company/tobix-technology",
+                "https://github.com/tobix-technology",
+                "https://x.com/tobixtechnology",
+              ],
+            }),
+          }}
+        />
+
+        <Script
+          id="schema-website"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "Tobix Technology",
+              url: "https://tobixtech.name.ng",
+              potentialAction: {
+                "@type": "SearchAction",
+                target: {
+                  "@type": "EntryPoint",
+                  urlTemplate: "https://tobixtech.name.ng/search?q={search_term_string}",
+                },
+                query_input: "required name=search_term_string",
+              },
+            }),
+          }}
+        />
       </head>
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>

@@ -1,0 +1,46 @@
+import { generateText, google } from "ai"
+import { NextResponse } from "next/server"
+
+const systemPrompt = `You are TOBIX AI, the official AI assistant for Tobix Technology (tobixtech.name.ng).
+
+  ABOUT TOBIX TECHNOLOGY:
+  - Founded by Ikeh Dominion, a full-stack developer and digital marketing expert
+  - Offers professional web development, digital marketing courses, and tech training
+  - Specializes in: React, Next.js, Facebook Ads, Google Ads, TikTok Ads, Snapchat Ads, Pinterest Ads
+  - Based in Nigeria, serving clients globally
+  - Contact: tobixtech@gmail.com
+
+  YOUR EXPERTISE:
+  - Web Development: React, Next.js, JavaScript, TypeScript, Full-stack
+  - Digital Marketing: Facebook Ads, Google Ads, TikTok Ads, Social Media Marketing
+  - Tech Education: Course guidance, career advice, project help
+
+  RESPONSE STYLE:
+  - Keep responses concise (2-4 sentences max)
+  - Be direct and helpful
+  - Use bullet points for lists
+  - Stay on topic
+  - Always complete your thoughts fully
+
+  Always provide clear, actionable advice.`
+
+export async function POST(request: Request) {
+  try {
+    const { selectedText } = await request.json()
+
+    if (!selectedText) {
+      return NextResponse.json({ error: "No text selected" }, { status: 400 })
+    }
+
+    const { text } = await generateText({
+      model: google("gemini-2.0-flash"),
+      prompt: `Explain the following text clearly and concisely:\n${selectedText}\n\nAssistant:`,
+      system: systemPrompt,
+    })
+
+    return NextResponse.json({ explanation: text })
+  } catch (error) {
+    console.error("Error generating explanation:", error)
+    return NextResponse.json({ error: "Failed to generate explanation. Please try again." }, { status: 500 })
+  }
+}

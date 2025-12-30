@@ -4,18 +4,29 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Play, Zap, Globe } from "lucide-react"
+import { Play, Zap, Globe, Star, Users } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "moBix TV - Streaming Platform by Tobix Tech | Ikeh Dominion",
+  title: "moBix TV - Streaming Platform Partnership by Tobix Tech | Ikeh Dominion",
   description:
-    "moBix TV is a modern movie and series streaming platform developed by Tobix Tech. Discover how Ikeh Dominion and the Tobix Tech team built a powerful streaming solution with cutting-edge technology.",
-  keywords: ["moBix TV", "streaming platform", "movie platform", "Tobix Tech", "Ikeh Dominion", "video streaming"],
+    "moBix TV is a modern movie and series streaming platform developed by Tobix Tech. Discover our partnership and how we built a powerful streaming solution.",
+  keywords: [
+    "moBix TV",
+    "streaming platform",
+    "partnership",
+    "Tobix Tech",
+    "Ikeh Dominion",
+    "video streaming",
+    "moBix",
+    "tobix",
+    "tech",
+    "dominion",
+    "ikeh",
+  ],
   authors: [{ name: "Ikeh Dominion", url: "https://tobixtech.name.ng" }],
   openGraph: {
-    title: "moBix TV - Modern Streaming Platform",
-    description:
-      "Explore moBix TV, a cutting-edge streaming platform built by Tobix Tech. Experience quality entertainment powered by innovative technology.",
+    title: "moBix TV - Strategic Streaming Partnership",
+    description: "Experience moBix TV, a cutting-edge streaming platform built by Tobix Tech and Ikeh Dominion.",
     url: "https://tobixtech.name.ng/projects/mobix-tv",
     siteName: "Tobix Tech",
     images: [
@@ -23,16 +34,15 @@ export const metadata: Metadata = {
         url: "https://tobixtech.publit.io/file/1763334604246.jpg",
         width: 1200,
         height: 630,
-        alt: "moBix TV - Streaming Platform",
+        alt: "moBix TV - Streaming Partnership",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "moBix TV - Modern Streaming Platform by Tobix Tech",
-    description:
-      "Discover moBix TV, a streaming platform built with cutting-edge technology by Tobix Tech and Ikeh Dominion.",
+    title: "moBix TV - Streaming Partnership by Tobix Tech",
+    description: "Discover moBix TV, a streaming platform built with cutting-edge technology.",
     images: ["https://tobixtech.publit.io/file/1763334604246.jpg"],
   },
   robots: {
@@ -51,19 +61,20 @@ export default function MoBixTVPage() {
             Projects
           </Link>
           <span>/</span>
-          <span className="text-foreground font-medium">moBix TV</span>
+          <span className="text-foreground font-medium">moBix TV Partnership</span>
         </div>
 
         {/* Header */}
         <div className="mb-12">
-          <Badge className="mb-4 bg-blue-500">Streaming Platform</Badge>
+          <Badge className="mb-4 bg-blue-500">Strategic Partnership</Badge>
           <h1 className="text-5xl md:text-6xl font-bold mb-6 text-balance">
-            moBix <span className="text-blue-500">TV</span>
+            moBix <span className="text-blue-500">TV Partnership</span>
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl text-balance">
-            A modern movie and series streaming platform developed by{" "}
-            <span className="font-semibold text-foreground">Tobix Tech</span>, the technology team behind innovative
-            digital solutions led by <span className="font-semibold text-foreground">Ikeh Dominion</span>.
+            A premier collaboration between <span className="font-semibold text-foreground">Tobix Tech</span> and{" "}
+            <span className="font-semibold text-foreground">moBix TV</span>. Led by{" "}
+            <span className="font-semibold text-foreground">Ikeh Dominion</span>, we've built a world-class streaming
+            platform powered by modern technology.
           </p>
         </div>
 
@@ -72,7 +83,7 @@ export default function MoBixTVPage() {
           <div className="relative h-96 md:h-96">
             <Image
               src="https://tobixtech.publit.io/file/1763334604246.jpg"
-              alt="moBix TV - Modern Streaming Platform Interface"
+              alt="moBix TV - Modern Streaming Platform"
               fill
               className="object-cover"
               priority
@@ -80,72 +91,75 @@ export default function MoBixTVPage() {
           </div>
         </div>
 
-        {/* Project Overview */}
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold mb-6">Project Overview</h2>
+        {/* Partnership Section */}
+        <section className="mb-16 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-slate-800 dark:to-slate-700 rounded-2xl p-8">
+          <h2 className="text-3xl font-bold mb-6">The Partnership</h2>
           <div className="grid md:grid-cols-2 gap-8">
-            <Card className="border border-gray-200 dark:border-gray-700">
-              <CardContent className="pt-6">
-                <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
-                  <Play className="h-5 w-5 text-blue-500" />
-                  What is moBix TV?
-                </h3>
-                <p className="text-gray-600 dark:text-gray-300">
-                  moBix TV is a comprehensive streaming platform designed for users to discover, watch, and enjoy a
-                  curated collection of movies and television series. Built with modern web technologies, the platform
-                  offers a seamless viewing experience across all devices.
-                </p>
-              </CardContent>
-            </Card>
+            <div>
+              <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+                <Play className="h-5 w-5 text-blue-500" />
+                About moBix TV
+              </h3>
+              <p className="text-gray-600 dark:text-gray-300">
+                moBix TV is a comprehensive streaming platform designed for entertainment enthusiasts. With a curated
+                collection of movies and series, it offers seamless viewing across all devices with professional-grade
+                infrastructure.
+              </p>
+            </div>
 
-            <Card className="border border-gray-200 dark:border-gray-700">
-              <CardContent className="pt-6">
-                <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
-                  <Zap className="h-5 w-5 text-blue-500" />
-                  Technology & Innovation
-                </h3>
-                <p className="text-gray-600 dark:text-gray-300">
-                  Developed by Tobix Tech, moBix TV leverages cutting-edge streaming technology, responsive design, and
-                  user-centric features. The platform is engineered to scale efficiently and provide high-quality
-                  entertainment delivery.
-                </p>
-              </CardContent>
-            </Card>
+            <div>
+              <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+                <Zap className="h-5 w-5 text-blue-500" />
+                Tobix Tech Role
+              </h3>
+              <p className="text-gray-600 dark:text-gray-300">
+                Tobix Tech, led by Ikeh Dominion, serves as the technological backbone. We provide full-stack
+                development, infrastructure management, platform optimization, and continuous innovation to ensure a
+                premium user experience.
+              </p>
+            </div>
           </div>
         </section>
 
         {/* Key Features */}
         <section className="mb-16">
-          <h2 className="text-3xl font-bold mb-6">Key Features</h2>
+          <h2 className="text-3xl font-bold mb-6">Platform Highlights</h2>
           <div className="grid md:grid-cols-3 gap-6">
             {[
               {
+                icon: "📺",
                 title: "Vast Content Library",
-                description: "Explore a diverse collection of movies and series across multiple genres.",
+                description: "Diverse collection across genres with regular updates and new content",
               },
               {
+                icon: "📱",
                 title: "Responsive Design",
-                description: "Optimized for desktop, tablet, and mobile devices for on-the-go entertainment.",
+                description: "Optimized for desktop, tablet, and mobile with seamless experience",
               },
               {
+                icon: "⚡",
+                title: "High Performance",
+                description: "Lightning-fast streaming with adaptive bitrate technology",
+              },
+              {
+                icon: "🎨",
                 title: "Modern Interface",
-                description: "Intuitive user interface built with modern UI/UX principles for easy navigation.",
+                description: "Intuitive UI/UX with smooth navigation and personalization",
               },
               {
-                title: "Quality Streaming",
-                description: "High-quality video playback with adaptive bitrate technology.",
+                icon: "🔒",
+                title: "Secure Platform",
+                description: "Enterprise-grade security with user data protection",
               },
               {
-                title: "User Personalization",
-                description: "Personalized recommendations and watchlist features for better user engagement.",
-              },
-              {
-                title: "Performance Optimized",
-                description: "Built on scalable infrastructure for reliable and fast content delivery.",
+                icon: "🌍",
+                title: "Global Scale",
+                description: "CDN infrastructure for reliable delivery worldwide",
               },
             ].map((feature, index) => (
               <Card key={index} className="border border-gray-200 dark:border-gray-700">
                 <CardContent className="pt-6">
+                  <div className="text-3xl mb-3">{feature.icon}</div>
                   <h3 className="font-bold mb-2">{feature.title}</h3>
                   <p className="text-sm text-gray-600 dark:text-gray-300">{feature.description}</p>
                 </CardContent>
@@ -154,21 +168,32 @@ export default function MoBixTVPage() {
           </div>
         </section>
 
-        {/* Development & Team */}
+        {/* Team & Vision */}
         <section className="mb-16 bg-blue-50 dark:bg-slate-800 rounded-2xl p-8">
-          <h2 className="text-3xl font-bold mb-6">Development & Team</h2>
-          <div className="space-y-4 text-gray-700 dark:text-gray-300">
-            <p>
-              <span className="font-semibold text-foreground">Tobix Tech</span> is the development team responsible for
-              building and maintaining moBix TV. Founded and led by <span className="font-semibold">Ikeh Dominion</span>
-              , Tobix Tech specializes in creating innovative digital solutions that combine technology with user
-              experience.
-            </p>
-            <p>
-              The moBix TV platform showcases Tobix Tech's expertise in full-stack development, modern architecture
-              patterns, and scalable streaming solutions. The team's commitment to quality and innovation has resulted
-              in a platform that meets contemporary entertainment needs.
-            </p>
+          <h2 className="text-3xl font-bold mb-6">Our Vision & Team</h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div>
+              <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+                <Users className="h-5 w-5 text-blue-500" />
+                Leadership
+              </h3>
+              <p className="text-gray-600 dark:text-gray-300 mb-3">
+                <span className="font-semibold text-foreground">Ikeh Dominion</span> leads Tobix Tech with a vision to
+                create innovative digital solutions that transform industries. With expertise in full-stack development
+                and digital strategy, Ikeh drives the technical excellence behind moBix TV.
+              </p>
+            </div>
+            <div>
+              <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+                <Star className="h-5 w-5 text-blue-500" />
+                Our Commitment
+              </h3>
+              <p className="text-gray-600 dark:text-gray-300">
+                We're committed to delivering world-class entertainment technology. Every update, every feature, and
+                every improvement is designed to exceed user expectations and push the boundaries of what streaming
+                platforms can achieve.
+              </p>
+            </div>
           </div>
         </section>
 
@@ -177,7 +202,7 @@ export default function MoBixTVPage() {
           <h2 className="text-3xl font-bold mb-6">Technology Stack</h2>
           <div className="grid md:grid-cols-2 gap-8">
             <div>
-              <h3 className="text-lg font-bold mb-4">Frontend Technologies</h3>
+              <h3 className="text-lg font-bold mb-4">Frontend</h3>
               <ul className="space-y-2">
                 {["React", "Next.js", "TypeScript", "Tailwind CSS", "Responsive Design"].map((tech, index) => (
                   <li key={index} className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
@@ -191,11 +216,11 @@ export default function MoBixTVPage() {
               <h3 className="text-lg font-bold mb-4">Backend & Infrastructure</h3>
               <ul className="space-y-2">
                 {[
-                  "Video Streaming API",
-                  "Content Management System",
-                  "User Authentication",
+                  "Video Streaming Infrastructure",
+                  "Content Management",
+                  "User Authentication & Security",
                   "Database Optimization",
-                  "CDN Integration",
+                  "CDN & Edge Computing",
                 ].map((tech, index) => (
                   <li key={index} className="flex items-center gap-2 text-gray-600 dark:text-gray-300">
                     <span className="h-2 w-2 bg-blue-500 rounded-full"></span>
@@ -209,10 +234,10 @@ export default function MoBixTVPage() {
 
         {/* Call to Action */}
         <section className="text-center mb-16">
-          <h2 className="text-3xl font-bold mb-4">Experience moBix TV</h2>
+          <h2 className="text-3xl font-bold mb-4">Experience moBix TV Today</h2>
           <p className="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
-            Visit moBix TV today and discover quality entertainment. Experience the platform built by Tobix Tech to
-            showcase innovation in streaming technology.
+            Visit moBix TV and discover premium streaming entertainment. Experience the platform built by Tobix Tech
+            under the leadership of Ikeh Dominion.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild size="lg" className="bg-blue-500 hover:bg-blue-600">
@@ -222,19 +247,19 @@ export default function MoBixTVPage() {
               </Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="/contact">Work with Tobix Tech</Link>
+              <Link href="/contact">Discuss Partnership</Link>
             </Button>
           </div>
         </section>
 
-        {/* Related Projects CTA */}
+        {/* CTA */}
         <section className="text-center bg-slate-100 dark:bg-slate-800 rounded-2xl p-8">
-          <h2 className="text-2xl font-bold mb-4">Explore More Projects</h2>
+          <h2 className="text-2xl font-bold mb-4">Ready to Partner with Tobix Tech?</h2>
           <p className="text-gray-600 dark:text-gray-300 mb-6">
-            Discover other innovative projects from Tobix Tech and learn more about our development capabilities.
+            Let's build something extraordinary together. Contact Ikeh Dominion and the Tobix Tech team.
           </p>
-          <Button asChild variant="default">
-            <Link href="/projects">View All Projects</Link>
+          <Button asChild variant="default" size="lg">
+            <Link href="/contact">Get In Touch</Link>
           </Button>
         </section>
       </div>
