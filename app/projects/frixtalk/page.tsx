@@ -9,7 +9,7 @@ import { Heart, MessageCircle, Users, Zap, Shield, Globe } from "lucide-react"
 export const metadata: Metadata = {
   title: "FrixTalk - Mental Wellness Communication Platform by Tobix Tech",
   description:
-    "FrixTalk is a mental health and wellness communication app developed by Tobix Tech. Pour your heart out, be heard, feel lighter. A safe space for emotional expression and support.",
+    "FrixTalk is a mental health and wellness communication app developed by Tobix Tech. Pour your heart out, be heard, feel lighter. A safe space for emotional expression and support. Visit frixtalk.space.",
   keywords: [
     "FrixTalk",
     "mental health",
@@ -21,11 +21,12 @@ export const metadata: Metadata = {
     "mental wellness app",
     "safe space",
     "emotional expression",
+    "frixtalk.space",
   ],
   authors: [{ name: "Ikeh Dominion", url: "https://tobixtech.name.ng" }],
   openGraph: {
     title: "FrixTalk - Mental Wellness Communication Platform",
-    description: "A safe space to pour your heart out, be heard, and feel lighter with FrixTalk.",
+    description: "A safe space to pour your heart out, be heard, and feel lighter with FrixTalk at frixtalk.space.",
     url: "https://tobixtech.name.ng/projects/frixtalk",
     siteName: "Tobix Tech",
     images: [
@@ -41,8 +42,11 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "FrixTalk - Mental Wellness Communication Platform",
-    description: "Pour your heart out. Be heard. Feel lighter.",
+    description: "Pour your heart out. Be heard. Feel lighter. Visit frixtalk.space.",
     images: ["https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/1002834394-dmIxWDzCRXfYkPAI0aJxHDDrEtbN24.jpg"],
+  },
+  alternates: {
+    canonical: "https://frixtalk.space",
   },
   robots: {
     index: true,
