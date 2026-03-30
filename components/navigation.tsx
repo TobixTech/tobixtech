@@ -7,6 +7,7 @@ import { Menu, X, Code, Palette, BookOpen, User, Phone, Briefcase, GraduationCap
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { LanguageSwitcher } from "@/components/language-switcher"
+import Image from "next/image"
 
 const navItems = [
   { name: "Home", href: "/", icon: Code },
@@ -46,9 +47,13 @@ export function Navigation() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2 group">
-            <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center transform group-hover:scale-110 transition-all duration-300 group-hover:rotate-3">
-              <Code className="h-6 w-6 text-white" />
-            </div>
+            <Image
+              src="/tobix-logo.jpg"
+              alt="Tobix Technology Logo"
+              width={40}
+              height={40}
+              className="rounded-lg transform group-hover:scale-110 transition-all duration-300 group-hover:rotate-3"
+            />
             <span className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent group-hover:from-purple-600 group-hover:to-blue-600 transition-all duration-300">
               TobixTech
             </span>
