@@ -24,6 +24,19 @@ interface BlogPost {
 
 const mockBlogPosts: BlogPost[] = [
   {
+    id: "8",
+    title: "FrixTalk: Revolutionizing Mental Wellness Through Technology",
+    excerpt:
+      "Discover how FrixTalk is transforming mental health support with a community-driven platform that combines innovative technology with genuine human connection.",
+    content: "Full blog post content would go here...",
+    author: "Tobix Technology Team",
+    date: "2024-12-30",
+    readTime: "10 min read",
+    category: "Projects",
+    tags: ["FrixTalk", "Mental Health", "Wellness", "Technology", "Community"],
+    featured: true,
+  },
+  {
     id: "7",
     title: "moBix TV: How Tobix Tech is Revolutionizing Streaming Entertainment",
     excerpt:

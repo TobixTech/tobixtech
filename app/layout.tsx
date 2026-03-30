@@ -156,7 +156,7 @@ export default function RootLayout({
               url: "https://tobixtech.name.ng",
               logo: "https://tobixtech.name.ng/favicon.ico",
               description:
-                "Web development and digital marketing courses founded by Ikeh Dominion. Learn React, Next.js, Google Ads, Facebook Ads, TikTok Ads, Pinterest Ads, and Snapchat Ads.",
+                "Web development and digital marketing courses founded by Ikeh Dominion. Learn React, Next.js, Google Ads, Facebook Ads, TikTok Ads, Pinterest Ads, and Snapchat Ads. Building innovative projects like moBix TV and FrixTalk.",
               foundingDate: "2019",
               founder: {
                 "@type": "Person",
@@ -167,6 +167,20 @@ export default function RootLayout({
                 contactType: "Customer Service",
                 email: "tobixtech@gmail.com",
               },
+              owns: [
+                {
+                  "@type": "SoftwareApplication",
+                  name: "FrixTalk",
+                  url: "https://frixtalk.space",
+                  description: "Mental wellness communication platform",
+                },
+                {
+                  "@type": "SoftwareApplication",
+                  name: "moBix TV",
+                  url: "https://mobixtv.online",
+                  description: "Premium streaming entertainment platform",
+                },
+              ],
               sameAs: [
                 "https://linkedin.com/company/tobix-technology",
                 "https://github.com/tobix-technology",

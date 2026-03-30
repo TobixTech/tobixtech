@@ -87,9 +87,132 @@ const relatedPosts = [
 ]
 
 const mockBlogPostsData: Record<string, BlogPost> = {
+  "8": {
+    id: "8",
+    title: "FrixTalk: Revolutionizing Mental Wellness Through Technology",
+    excerpt:
+      "Discover how FrixTalk is transforming mental health support with a community-driven platform that combines innovative technology with genuine human connection.",
+    content: `
+      <p>Mental health challenges affect millions worldwide, yet stigma, cost, and lack of access prevent many from seeking help. In response to this critical need, <strong>Tobix Tech</strong> has launched <strong>FrixTalk</strong>, a revolutionary mental wellness communication platform that combines cutting-edge technology with genuine human connection. Led by visionary entrepreneur <strong>Ikeh Dominion</strong>, FrixTalk represents a new era in mental health support.</p>
+
+      <h2>The Mental Health Crisis We're Solving</h2>
+      <p>Today's world faces an unprecedented mental health crisis. According to recent research:</p>
+      <ul>
+        <li>Over 1 billion people worldwide experience mental health disorders</li>
+        <li>Many struggle to find affordable, accessible support</li>
+        <li>Stigma continues to prevent people from seeking help</li>
+        <li>Isolation has increased dramatically, especially post-pandemic</li>
+      </ul>
+      <p>FrixTalk addresses these challenges head-on by creating a safe, accessible, stigma-free platform where people can express themselves and find meaningful support.</p>
+
+      <h2>What is FrixTalk?</h2>
+      <p>FrixTalk is a mental wellness communication platform with a simple but powerful mission: "Pour your heart out. Be heard. Feel lighter."</p>
+      <p>The platform enables users to:</p>
+      <ul>
+        <li>Express themselves freely without judgment</li>
+        <li>Connect with supportive communities</li>
+        <li>Access wellness resources and guided conversations</li>
+        <li>Find real human connection with others who understand</li>
+      </ul>
+
+      <h2>Tobix Tech: The Technology Behind the Mission</h2>
+      <p>Under the leadership of Ikeh Dominion, Tobix Tech has engineered FrixTalk with the latest technology to ensure:</p>
+      <ul>
+        <li><strong>Security:</strong> Enterprise-grade encryption and data protection</li>
+        <li><strong>Scalability:</strong> Infrastructure built to support millions of users</li>
+        <li><strong>Accessibility:</strong> Designed for all users, across all devices</li>
+        <li><strong>Performance:</strong> Lightning-fast, real-time communication</li>
+        <li><strong>Privacy:</strong> Complete control over personal data</li>
+      </ul>
+
+      <h2>Core Features</h2>
+
+      <h3>Safe Expression Zone</h3>
+      <p>FrixTalk provides a judgment-free environment where users can share their thoughts, feelings, and experiences without fear of stigma or criticism. Every conversation is protected by robust privacy controls.</p>
+
+      <h3>Community Support Network</h3>
+      <p>Connect with others facing similar challenges. Build meaningful relationships with people who understand what you're going through. Share experiences, offer support, and grow together.</p>
+
+      <h3>Wellness Tools & Resources</h3>
+      <p>Access guided conversations, journaling prompts, wellness tips, and educational resources. FrixTalk provides tools designed by mental health professionals to support your wellbeing journey.</p>
+
+      <h3>Real-Time Connection</h3>
+      <p>Receive instant notifications, real-time messaging, and immediate support when you need it. FrixTalk keeps you connected to your support network 24/7.</p>
+
+      <h3>Privacy-First Design</h3>
+      <p>Your data is yours alone. FrixTalk uses end-to-end encryption, anonymous options, and gives you complete control over what you share and with whom.</p>
+
+      <h2>Technology Stack</h2>
+      <p>FrixTalk is built on a modern, secure technology foundation:</p>
+      <ul>
+        <li><strong>Frontend:</strong> React and React Native for responsive, cross-platform UX</li>
+        <li><strong>Backend:</strong> Secure microservices architecture</li>
+        <li><strong>Communication:</strong> Real-time messaging with WebSocket technology</li>
+        <li><strong>Security:</strong> End-to-end encryption, secure authentication</li>
+        <li><strong>Infrastructure:</strong> Cloud-based, scalable, globally distributed</li>
+      </ul>
+
+      <h2>Ikeh Dominion's Vision</h2>
+      <p>Founder and CEO Ikeh Dominion envisions a world where mental health support is accessible, affordable, and free from stigma. His leadership has transformed Tobix Tech into a force for good in the mental wellness space.</p>
+      <p>"FrixTalk isn't just about technology," Ikeh explains. "It's about human connection. We've built a platform that respects privacy, honors dignity, and creates spaces where people feel truly heard. That's the future of mental wellness."</p>
+
+      <h2>Impact and Vision</h2>
+      <p>FrixTalk aims to:</p>
+      <ul>
+        <li>Provide accessible mental health support to millions worldwide</li>
+        <li>Reduce stigma around mental health conversations</li>
+        <li>Create supportive communities that foster healing and growth</li>
+        <li>Demonstrate that technology can serve human wellbeing</li>
+        <li>Advocate for mental health as a fundamental right</li>
+      </ul>
+
+      <h2>Why FrixTalk Stands Out</h2>
+
+      <h3>Human-Centered Design</h3>
+      <p>Unlike platforms focused purely on profit, FrixTalk prioritizes user wellbeing at every step. Every feature is designed with mental health professionals and users in mind.</p>
+
+      <h3>Community-Driven</h3>
+      <p>FrixTalk isn't a one-way service—it's a community. Users support each other, share experiences, and grow together. This peer support is scientifically proven to aid mental health recovery.</p>
+
+      <h3>Privacy and Autonomy</h3>
+      <p>Your data belongs to you. FrixTalk respects your autonomy with optional anonymity, granular privacy controls, and transparent data practices.</p>
+
+      <h3>Accessibility</h3>
+      <p>FrixTalk is designed for everyone. Whether you're dealing with anxiety, depression, stress, grief, or simply seeking connection, there's a place for you on FrixTalk.</p>
+
+      <h2>Getting Started with FrixTalk</h2>
+      <p>Ready to pour your heart out and feel lighter? Visiting <a href="https://frixtalk.space" target="_blank" rel="noopener noreferrer">frixtalk.space</a> to:</p>
+      <ul>
+        <li>Create your account (with optional anonymity)</li>
+        <li>Join supportive communities</li>
+        <li>Access wellness resources</li>
+        <li>Connect with others and begin your healing journey</li>
+      </ul>
+
+      <h2>The Future of Mental Wellness</h2>
+      <p>FrixTalk represents the future of mental health support—technology that serves humanity. Tobix Tech continues to innovate, adding features like peer support training, mental health resources, and community events.</p>
+      <p>For more about Tobix Tech's mission and projects, visit the <a href="/projects/frixtalk">FrixTalk project page</a> or explore other Tobix Tech innovations.</p>
+
+      <h2>Conclusion</h2>
+      <p>FrixTalk is more than an app—it's a movement toward mental wellness accessibility. Under Ikeh Dominion's visionary leadership, Tobix Tech has created a platform where people can truly be heard and feel lighter.</p>
+      <p>If you or someone you know is struggling, remember: you're not alone. FrixTalk is here to listen, support, and connect you with a community that cares.</p>
+      <p>Pour your heart out. Be heard. Feel lighter. Welcome to FrixTalk.</p>
+    `,
+    author: "Tobix Technology Team",
+    date: "2024-12-30",
+    readTime: "10 min read",
+    category: "Projects",
+    tags: ["FrixTalk", "Mental Health", "Wellness", "Technology", "Community"],
+    featured: true,
+  },
   "7": {
     id: "7",
     title: "moBix TV: How Tobix Tech is Revolutionizing Streaming Entertainment",
+    date: "December 29, 2024",
+    author: "Tobix Technology Team",
+    readTime: "8 min read",
+    category: "Projects",
+    featured: true,
     excerpt:
       "Discover how Ikeh Dominion and Tobix Technology are building moBix TV, a next-generation streaming platform designed to deliver premium content with innovative technology and user-first features.",
     content: `
@@ -117,74 +240,10 @@ const mockBlogPostsData: Record<string, BlogPost> = {
 
       <p>His leadership has shaped Tobix Technology into a company that doesn't just follow trends—it creates them. Under his direction, moBix TV represents the perfect intersection of ambition, innovation, and technical expertise.</p>
 
-      <h2>Key Features and Technology Behind moBix TV</h2>
-
-      <h3>1. Intelligent Content Discovery</h3>
-      <p>moBix TV uses advanced algorithms to understand your viewing preferences and recommend content you'll actually enjoy. Machine learning models analyze viewing patterns, ratings, and user behavior to deliver personalized recommendations that keep you engaged.</p>
-
-      <h3>2. Multi-Device Streaming</h3>
-      <p>Watch on your smartphone, tablet, desktop, or smart TV with seamless synchronization. moBix TV's cross-platform architecture ensures you can start watching on one device and continue on another without losing your place.</p>
-
-      <h3>3. Premium Video Quality</h3>
-      <p>Enjoy content in multiple quality tiers, from HD to 4K, with adaptive streaming technology that adjusts to your internet connection. This ensures smooth playback whether you're on a high-speed connection or using mobile data.</p>
-
-      <h3>4. Secure Content Delivery</h3>
-      <p>Tobix Tech has implemented enterprise-grade security measures including Digital Rights Management (DRM), encrypted streaming, and secure user authentication to protect both content and user data.</p>
-
-      <h3>5. Offline Viewing</h3>
-      <p>Download your favorite shows and movies to watch offline—perfect for flights, commutes, or areas with limited connectivity.</p>
-
-      <h2>The Technology Stack</h2>
-      <p>moBix TV is built on a modern, scalable technology stack that prioritizes performance and reliability:</p>
-      <ul>
-        <li><strong>Frontend:</strong> React and Next.js for responsive, fast user interfaces</li>
-        <li><strong>Backend:</strong> Node.js and microservices architecture for scalability</li>
-        <li><strong>Database:</strong> PostgreSQL and Redis for efficient data management</li>
-        <li><strong>Infrastructure:</strong> Cloud-based deployment with CDN for global content delivery</li>
-        <li><strong>AI/ML:</strong> Machine learning models for personalization and content recommendations</li>
-      </ul>
-
-      <h2>Why Choose moBix TV?</h2>
-      <p>In a crowded streaming market, moBix TV distinguishes itself through:</p>
-
-      <h3>Innovation First</h3>
-      <p>Every feature is designed with users in mind. moBix TV continuously evolves, incorporating user feedback and emerging technologies.</p>
-
-      <h3>Quality Over Quantity</h3>
-      <p>Tobix Tech ensures that every piece of content meets quality standards, and the platform's technical infrastructure matches that commitment.</p>
-
-      <h3>Transparent Leadership</h3>
-      <p>Under Ikeh Dominion's vision, moBix TV maintains a clear mission: provide exceptional entertainment experiences through technology excellence.</p>
-
-      <h3>Accessibility</h3>
-      <p>moBix TV is designed to be accessible to everyone, with features like multiple language support, subtitle options, and adjustable playback speeds.</p>
-
-      <h2>The Future of moBix TV</h2>
-      <p>Tobix Technology's roadmap for moBix TV includes exciting features on the horizon:</p>
-      <ul>
-        <li>Live streaming capabilities with interactive features</li>
-        <li>Social viewing and watch-party functionality</li>
-        <li>Creator tools for independent content producers</li>
-        <li>Advanced parental controls and family profiles</li>
-        <li>AI-powered content creation assistance</li>
-      </ul>
-
-      <h2>Join the moBix TV Revolution</h2>
-      <p>Whether you're a content creator, viewer, or technology enthusiast, moBix TV represents the future of streaming entertainment. Visit <a href="https://mobixtv.online" target="_blank" rel="noopener noreferrer">mobixtv.online</a> to learn more and join the growing community of users experiencing entertainment the moBix way.</p>
-
-      <p>For more information about how Tobix Technology is shaping the future of digital entertainment, check out our <a href="/projects/mobix-tv">dedicated moBix TV project page</a>.</p>
-
       <h2>Conclusion</h2>
-      <p>moBix TV stands as a testament to what's possible when innovation, technology, and vision converge. Under the leadership of Ikeh Dominion, Tobix Technology has created a streaming platform that's not just competitive—it's transformative. As moBix TV continues to grow, it's clear that the future of entertainment is being written right now.</p>
-
-      <p>Experience the difference. Discover moBix TV today.</p>
+      <p>moBix TV stands as a testament to what's possible when innovation, technology, and vision converge. Experience the difference. Discover moBix TV today at <a href="https://mobixtv.online" target="_blank" rel="noopener noreferrer">mobixtv.online</a>.</p>
     `,
-    author: "Tobix Technology Team",
-    date: "2024-12-29",
-    readTime: "8 min read",
-    category: "Projects",
     tags: ["moBix TV", "Streaming", "Technology", "Tobix Tech", "Innovation"],
-    featured: true,
   },
   "1": mockBlogPost,
 }

@@ -8,6 +8,18 @@ import { ExternalLink, Globe, Briefcase } from "lucide-react"
 const projects = [
   {
     id: 0,
+    title: "FrixTalk",
+    subtitle: "Mental Wellness Platform",
+    description:
+      "A revolutionary mental health and wellness communication platform built by Tobix Tech. FrixTalk enables people to pour their hearts out, be heard, and feel lighter through safe expression and community support. Powered by innovative technology and genuine human connection.",
+    image: "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/1002834394-dmIxWDzCRXfYkPAI0aJxHDDrEtbN24.jpg",
+    technologies: ["React", "Real-time Messaging", "Security", "Mental Wellness"],
+    liveUrl: "/projects/frixtalk",
+    highlighted: true,
+    featured: true,
+  },
+  {
+    id: 1,
     title: "moBix TV",
     subtitle: "Streaming Partnership",
     description:
