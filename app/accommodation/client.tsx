@@ -1,0 +1,339 @@
+"use client"
+
+import { useState, useRef, useEffect } from "react"
+import { useChat } from "@ai-sdk/react"
+import {
+  MapPin,
+  Wifi,
+  Zap,
+  Droplets,
+  ShieldCheck,
+  UtensilsCrossed,
+  MessageCircle,
+  X,
+  Send,
+  Bot,
+  ChevronRight,
+  Home,
+  Search,
+  Filter,
+} from "lucide-react"
+import Link from "next/link"
+
+interface Accommodation {
+  id: string
+  name: string
+  location: string
+  type: string
+  min_price: number
+  max_price: number
+  rooms_available: number
+  amenities: string[]
+  description: string
+  image_url: string
+  landlord_whatsapp: string
+  is_available: boolean
+}
+
+const amenityIcons: Record<string, React.ReactNode> = {
+  Wifi: <Wifi size={13} />,
+  Electricity: <Zap size={13} />,
+  Water: <Droplets size={13} />,
+  Security: <ShieldCheck size={13} />,
+  Kitchen: <UtensilsCrossed size={13} />,
+}
+
+export default function AccommodationClient({ accommodations }: { accommodations: Accommodation[] }) {
+  const [selectedListing, setSelectedListing] = useState<Accommodation | null>(null)
+  const [chatOpen, setChatOpen] = useState(false)
+  const [search, setSearch] = useState("")
+  const [typeFilter, setTypeFilter] = useState("All")
+  const messagesEndRef = useRef<HTMLDivElement>(null)
+
+  const { messages, input, handleInputChange, handleSubmit, isLoading, setMessages } = useChat({
+    api: "/api/accommodation/negotiate",
+    body: { accommodationId: selectedListing?.id },
+  })
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
+  }, [messages])
+
+  function openChat(listing: Accommodation) {
+    setSelectedListing(listing)
+    setMessages([])
+    setChatOpen(true)
+  }
+
+  function closeChat() {
+    setChatOpen(false)
+    setSelectedListing(null)
+    setMessages([])
+  }
+
+  const types = ["All", ...Array.from(new Set(accommodations.map((a) => a.type)))]
+
+  const filtered = accommodations.filter((a) => {
+    const matchSearch =
+      a.name.toLowerCase().includes(search.toLowerCase()) ||
+      a.location.toLowerCase().includes(search.toLowerCase())
+    const matchType = typeFilter === "All" || a.type === typeFilter
+    return matchSearch && matchType
+  })
+
+  return (
+    <div className="min-h-screen bg-[#080d17] text-white">
+      {/* Hero */}
+      <section className="relative pt-20 pb-12 px-4 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-cyan-950/20 to-transparent pointer-events-none" />
+        <div className="max-w-4xl mx-auto relative text-center">
+          <div className="inline-flex items-center gap-2 bg-cyan-400/10 border border-cyan-400/20 text-cyan-400 text-xs font-medium px-3 py-1.5 rounded-full mb-5">
+            <Home size={12} />
+            FUOYE Student Accommodation
+          </div>
+          <h1 className="text-3xl md:text-4xl font-bold text-white mb-3 text-balance">
+            Find Your Room Near <span className="text-cyan-400">FUOYE</span>
+          </h1>
+          <p className="text-slate-400 max-w-lg mx-auto text-sm leading-relaxed">
+            Browse verified listings in Oye-Ekiti. Negotiate prices directly with{" "}
+            <span className="text-cyan-400 font-medium">TobixAI</span> — get a fair deal before you move in.
+          </p>
+        </div>
+      </section>
+
+      {/* Search & Filter */}
+      <section className="max-w-5xl mx-auto px-4 mb-8">
+        <div className="flex flex-col sm:flex-row gap-3">
+          <div className="relative flex-1">
+            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search by name or location..."
+              className="w-full bg-slate-900/60 border border-slate-700/60 text-white placeholder-slate-500 rounded-xl pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-cyan-400/50"
+            />
+          </div>
+          <div className="relative">
+            <Filter size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+            <select
+              value={typeFilter}
+              onChange={(e) => setTypeFilter(e.target.value)}
+              className="bg-slate-900/60 border border-slate-700/60 text-white rounded-xl pl-10 pr-8 py-2.5 text-sm focus:outline-none focus:border-cyan-400/50 appearance-none cursor-pointer"
+            >
+              {types.map((t) => <option key={t} value={t}>{t}</option>)}
+            </select>
+          </div>
+        </div>
+      </section>
+
+      {/* Listings Grid */}
+      <section className="max-w-5xl mx-auto px-4 pb-24">
+        {filtered.length === 0 ? (
+          <div className="text-center py-20 text-slate-500">
+            <Home size={40} className="mx-auto mb-3 opacity-30" />
+            <p>No listings found. Check back soon — more are added regularly.</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {filtered.map((listing) => (
+              <div
+                key={listing.id}
+                className="bg-slate-900/60 border border-slate-700/50 hover:border-cyan-400/30 rounded-2xl overflow-hidden transition-all duration-300 group"
+              >
+                {/* Image placeholder */}
+                <div className="h-40 bg-gradient-to-br from-slate-800 to-slate-900 relative overflow-hidden">
+                  {listing.image_url ? (
+                    <img src={listing.image_url} alt={listing.name} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <Home size={40} className="text-slate-700" />
+                    </div>
+                  )}
+                  <div className="absolute top-3 right-3">
+                    <span className="bg-slate-900/80 border border-slate-700 text-slate-300 text-xs px-2.5 py-1 rounded-full">
+                      {listing.type}
+                    </span>
+                  </div>
+                  <div className="absolute top-3 left-3">
+                    <span className="bg-cyan-500/90 text-slate-900 text-xs font-bold px-2.5 py-1 rounded-full">
+                      {listing.rooms_available} room{listing.rooms_available !== 1 ? "s" : ""} left
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-5">
+                  <h2 className="font-bold text-white text-base mb-1">{listing.name}</h2>
+                  <div className="flex items-center gap-1.5 text-slate-400 text-xs mb-3">
+                    <MapPin size={12} />
+                    {listing.location}
+                  </div>
+
+                  {/* Price */}
+                  <div className="flex items-baseline gap-1 mb-3">
+                    <span className="text-cyan-400 font-bold text-lg">₦{listing.min_price.toLocaleString()}</span>
+                    <span className="text-slate-500 text-xs">– ₦{listing.max_price.toLocaleString()} / year</span>
+                  </div>
+
+                  {/* Description */}
+                  {listing.description && (
+                    <p className="text-slate-400 text-xs leading-relaxed mb-3 line-clamp-2">{listing.description}</p>
+                  )}
+
+                  {/* Amenities */}
+                  <div className="flex flex-wrap gap-1.5 mb-4">
+                    {listing.amenities?.map((a) => (
+                      <span
+                        key={a}
+                        className="flex items-center gap-1 bg-slate-800/80 text-slate-300 text-xs px-2 py-1 rounded-lg"
+                      >
+                        {amenityIcons[a] ?? null}
+                        {a}
+                      </span>
+                    ))}
+                  </div>
+
+                  {/* Actions */}
+                  <button
+                    onClick={() => openChat(listing)}
+                    className="w-full flex items-center justify-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold text-sm py-2.5 rounded-xl transition-colors"
+                  >
+                    <MessageCircle size={15} />
+                    Negotiate with TobixAI
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Admin note */}
+        <p className="text-center text-slate-600 text-xs mt-10">
+          Are you a landlord or agent near FUOYE?{" "}
+          <Link href="/contact" className="text-cyan-400 hover:underline">
+            Contact us to list your property
+          </Link>
+        </p>
+      </section>
+
+      {/* AI Chat Modal */}
+      {chatOpen && selectedListing && (
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div className="w-full max-w-lg bg-[#0e1420] border border-slate-700/60 rounded-2xl overflow-hidden flex flex-col shadow-2xl" style={{ height: "560px" }}>
+            {/* Chat header */}
+            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-700/50 bg-slate-900/60">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center">
+                  <Bot size={18} className="text-cyan-400" />
+                </div>
+                <div>
+                  <p className="font-semibold text-white text-sm">TobixAI</p>
+                  <p className="text-slate-500 text-xs truncate max-w-[200px]">Negotiating: {selectedListing.name}</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <span className="text-xs text-slate-500 hidden sm:block">Powered by Tobix Tech 💙</span>
+                <button onClick={closeChat} className="text-slate-400 hover:text-white transition-colors">
+                  <X size={18} />
+                </button>
+              </div>
+            </div>
+
+            {/* Listing tag */}
+            <div className="px-5 py-2.5 bg-cyan-400/5 border-b border-cyan-400/10 flex items-center gap-2">
+              <div className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+              <span className="text-xs text-cyan-300 font-medium">{selectedListing.name}</span>
+              <span className="text-slate-500 text-xs">•</span>
+              <span className="text-xs text-slate-400">₦{selectedListing.min_price.toLocaleString()} – ₦{selectedListing.max_price.toLocaleString()}</span>
+              <span className="text-slate-500 text-xs">•</span>
+              <span className="text-xs text-slate-400">{selectedListing.type}</span>
+            </div>
+
+            {/* Messages */}
+            <div className="flex-1 overflow-y-auto px-5 py-4 space-y-3">
+              {messages.length === 0 && (
+                <div className="flex flex-col items-center justify-center h-full text-center gap-3">
+                  <div className="w-12 h-12 rounded-full bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center">
+                    <Bot size={22} className="text-cyan-400" />
+                  </div>
+                  <div>
+                    <p className="text-white font-semibold text-sm">Hi, I am TobixAI!</p>
+                    <p className="text-slate-400 text-xs mt-1 max-w-xs">
+                      I can help you negotiate the best price for <span className="text-cyan-400">{selectedListing.name}</span>.
+                      Ask me anything or make an offer!
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2 justify-center mt-1">
+                    {["What's the best price you can offer?", "Tell me more about this place", "I can pay ₦15,000"].map((s) => (
+                      <button
+                        key={s}
+                        onClick={() => {
+                          handleInputChange({ target: { value: s } } as React.ChangeEvent<HTMLInputElement>)
+                        }}
+                        className="text-xs bg-slate-800/80 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-full border border-slate-700 transition-colors"
+                      >
+                        {s}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {messages.map((m) => (
+                <div key={m.id} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
+                  {m.role === "assistant" && (
+                    <div className="w-6 h-6 rounded-full bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center mr-2 mt-1 shrink-0">
+                      <Bot size={12} className="text-cyan-400" />
+                    </div>
+                  )}
+                  <div
+                    className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+                      m.role === "user"
+                        ? "bg-cyan-500 text-slate-900 font-medium rounded-br-sm"
+                        : "bg-slate-800/80 text-slate-200 rounded-bl-sm border border-slate-700/50"
+                    }`}
+                  >
+                    {m.content}
+                  </div>
+                </div>
+              ))}
+
+              {isLoading && (
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 rounded-full bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center">
+                    <Bot size={12} className="text-cyan-400" />
+                  </div>
+                  <div className="bg-slate-800/80 border border-slate-700/50 rounded-2xl rounded-bl-sm px-4 py-2.5">
+                    <div className="flex gap-1">
+                      <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
+                      <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
+                      <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
+                    </div>
+                  </div>
+                </div>
+              )}
+              <div ref={messagesEndRef} />
+            </div>
+
+            {/* Input */}
+            <form onSubmit={handleSubmit} className="px-4 py-3 border-t border-slate-700/50 flex gap-2">
+              <input
+                value={input}
+                onChange={handleInputChange}
+                placeholder="Make an offer or ask a question..."
+                className="flex-1 bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-cyan-400/50"
+              />
+              <button
+                type="submit"
+                disabled={isLoading || !input.trim()}
+                className="bg-cyan-500 hover:bg-cyan-400 disabled:bg-slate-700 disabled:text-slate-500 text-slate-900 p-2.5 rounded-xl transition-colors"
+              >
+                <Send size={16} />
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}

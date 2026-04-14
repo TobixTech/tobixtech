@@ -72,15 +72,18 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon-light-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icon-dark-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/apple-icon.png", sizes: "192x192", type: "image/png" },
+      {
+        url: "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/1002834394-dmIxWDzCRXfYkPAI0aJxHDDrEtbN24.jpg",
+        type: "image/jpeg",
+      },
     ],
-    shortcut: "/favicon.ico",
+    shortcut: "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/1002834394-dmIxWDzCRXfYkPAI0aJxHDDrEtbN24.jpg",
     apple: [
-      { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
-      { url: "/apple-touch-icon.jpg", sizes: "180x180", type: "image/jpeg" },
+      {
+        url: "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/1002834394-dmIxWDzCRXfYkPAI0aJxHDDrEtbN24.jpg",
+        sizes: "180x180",
+        type: "image/jpeg",
+      },
     ],
   },
   manifest: "/site.webmanifest",
@@ -111,8 +114,8 @@ export default function RootLayout({
               url: "https://tobixtech.name.ng",
               image:
                 "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg",
-              description: "Full-Stack Web Developer and Digital Marketing Expert. Founder of Tobix Technology.",
-              jobTitle: "Web Developer & Digital Marketing Expert",
+              description: "Full-Stack Web Developer, Digital Marketing Expert, and Software Engineering student at FUOYE (Federal University Oye-Ekiti). Founder of Tobix Technology.",
+              jobTitle: "Web Developer, Digital Marketer & FUOYE Software Engineering Student",
               worksFor: {
                 "@type": "Organization",
                 name: "Tobix Technology",
