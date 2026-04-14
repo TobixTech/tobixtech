@@ -252,6 +252,10 @@ export default function AdminPage() {
   const [uploadingMedia, setUploadingMedia] = useState(false)
   const [partnerFilter, setPartnerFilter] = useState<"all" | "pending" | "approved" | "rejected">("all")
   const [editingAppRules, setEditingAppRules] = useState<string>("")
+  const [adminNotesInput, setAdminNotesInput] = useState<string>("")
+  const [mediaImgUrls, setMediaImgUrls] = useState<string>("")
+  const [mediaVideoUrl, setMediaVideoUrl] = useState<string>("")
+  const [mediaExtraFiles, setMediaExtraFiles] = useState<string>("")
 
   // Courses sub-tab
   const [courseSubTab, setCourseSubTab] = useState<"list" | "modules" | "quizzes">("list")
@@ -349,6 +353,10 @@ export default function AdminPage() {
   async function selectPartnerApp(app: HostelApplication) {
     setSelectedPartnerApp(app)
     setEditingAppRules(app.ai_rules ?? "")
+    setAdminNotesInput(app.admin_notes ?? "")
+    setMediaImgUrls((app.image_urls ?? []).join(", "))
+    setMediaVideoUrl(app.video_url ?? "")
+    setMediaExtraFiles((app.additional_files ?? []).join(", "))
     await loadPartnerMessages(app.id)
   }
 
@@ -2454,9 +2462,9 @@ export default function AdminPage() {
 
             {/* ===== PARTNER APPLICATIONS ===== */}
             {tab === "partner_applications" && (
-              <div className="flex gap-6 h-[calc(100vh-200px)]">
-                {/* Applications list */}
-                <div className="w-80 shrink-0 flex flex-col gap-3 overflow-y-auto">
+              <div className="flex flex-col gap-4 md:flex-row md:gap-6 md:h-[calc(100vh-200px)]">
+                {/* Applications list — hidden on mobile when a detail is selected */}
+                <div className={`md:w-80 md:shrink-0 flex flex-col gap-3 md:overflow-y-auto ${selectedPartnerApp ? "hidden md:flex" : "flex"}`}>
                   <div className="flex items-center justify-between">
                     <h2 className="text-base font-bold text-white">Partner Applications</h2>
                     <button onClick={fetchAll} className="text-slate-400 hover:text-white p-1">
@@ -2485,10 +2493,10 @@ export default function AdminPage() {
                       <button
                         key={app.id}
                         onClick={() => selectPartnerApp(app)}
-                        className={`text-left bg-slate-900/60 border rounded-xl p-3 transition-colors ${
+                        className={`w-full text-left bg-slate-900/60 border rounded-xl p-3 transition-colors ${
                           selectedPartnerApp?.id === app.id
                             ? "border-cyan-400/40 bg-cyan-500/5"
-                            : "border-slate-700/50 hover:border-slate-600"
+                            : "border-slate-700/50 hover:border-slate-600 active:bg-slate-800"
                         }`}
                       >
                         <div className="flex items-start justify-between gap-2">
@@ -2512,17 +2520,24 @@ export default function AdminPage() {
                   )}
                 </div>
 
-                {/* Application detail panel */}
+                {/* Application detail panel — full screen on mobile */}
                 {selectedPartnerApp ? (
-                  <div className="flex-1 overflow-y-auto space-y-4">
+                  <div className="flex-1 md:overflow-y-auto space-y-4">
+                    {/* Back button (mobile only) */}
+                    <button
+                      onClick={() => setSelectedPartnerApp(null)}
+                      className="md:hidden flex items-center gap-2 text-slate-400 hover:text-white text-sm mb-1"
+                    >
+                      <ChevronDown size={14} className="rotate-90" /> Back to list
+                    </button>
                     {/* Header */}
-                    <div className="flex items-start justify-between">
-                      <div>
-                        <h3 className="text-white font-bold text-lg">{selectedPartnerApp.hostel_name}</h3>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <h3 className="text-white font-bold text-lg truncate">{selectedPartnerApp.hostel_name}</h3>
                         <p className="text-slate-400 text-sm">{selectedPartnerApp.applicant_name} · {selectedPartnerApp.applicant_email}</p>
                         <p className="text-slate-500 text-xs">{selectedPartnerApp.applicant_phone} · WhatsApp: {selectedPartnerApp.landlord_whatsapp}</p>
                       </div>
-                      <span className={`text-xs px-3 py-1 rounded-full border ${
+                      <span className={`shrink-0 text-xs px-3 py-1 rounded-full border ${
                         selectedPartnerApp.status === "pending" ? "bg-yellow-400/10 border-yellow-400/30 text-yellow-400" :
                         selectedPartnerApp.status === "approved" ? "bg-green-400/10 border-green-400/30 text-green-400" :
                         "bg-red-400/10 border-red-400/30 text-red-400"
@@ -2558,33 +2573,36 @@ export default function AdminPage() {
                       <div className="bg-slate-900/60 border border-slate-700/40 rounded-xl p-4 space-y-3">
                         <h4 className="text-white font-semibold text-sm">Review Decision</h4>
                         <textarea
-                          id="admin-notes-input"
+                          value={adminNotesInput}
+                          onChange={(e) => setAdminNotesInput(e.target.value)}
                           placeholder="Admin notes (optional — shown to applicant)..."
                           rows={2}
                           className={textareaCls}
                         />
                         <div className="flex gap-3">
                           <button
-                            onClick={() => {
-                              const notes = (document.getElementById("admin-notes-input") as HTMLTextAreaElement)?.value ?? ""
-                              updatePartnerStatus(selectedPartnerApp, "approved", notes)
-                            }}
+                            onClick={() => updatePartnerStatus(selectedPartnerApp, "approved", adminNotesInput)}
                             disabled={saving}
-                            className="flex-1 bg-green-500/20 hover:bg-green-500/30 text-green-400 border border-green-400/30 font-semibold text-sm py-2 rounded-xl transition-colors flex items-center justify-center gap-2"
+                            className="flex-1 bg-green-500/20 hover:bg-green-500/30 text-green-400 border border-green-400/30 font-semibold text-sm py-2.5 rounded-xl transition-colors flex items-center justify-center gap-2"
                           >
                             <Check size={14} /> Approve & List
                           </button>
                           <button
-                            onClick={() => {
-                              const notes = (document.getElementById("admin-notes-input") as HTMLTextAreaElement)?.value ?? ""
-                              updatePartnerStatus(selectedPartnerApp, "rejected", notes)
-                            }}
+                            onClick={() => updatePartnerStatus(selectedPartnerApp, "rejected", adminNotesInput)}
                             disabled={saving}
-                            className="flex-1 bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-400/20 font-semibold text-sm py-2 rounded-xl transition-colors flex items-center justify-center gap-2"
+                            className="flex-1 bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-400/20 font-semibold text-sm py-2.5 rounded-xl transition-colors flex items-center justify-center gap-2"
                           >
                             <X size={14} /> Reject
                           </button>
                         </div>
+                      </div>
+                    )}
+
+                    {/* Show admin notes if already actioned */}
+                    {selectedPartnerApp.status !== "pending" && selectedPartnerApp.admin_notes && (
+                      <div className="bg-slate-900/60 border border-slate-700/40 rounded-xl p-4">
+                        <h4 className="text-slate-400 text-xs mb-1">Admin Notes</h4>
+                        <p className="text-slate-200 text-sm">{selectedPartnerApp.admin_notes}</p>
                       </div>
                     )}
 
@@ -2594,28 +2612,28 @@ export default function AdminPage() {
                         <Upload size={14} className="text-cyan-400" /> Upload Media
                       </h4>
                       <div>
-                        <label className="text-slate-400 text-xs mb-1 block flex items-center gap-1.5"><ImageIcon size={11} /> Image URLs (comma-separated)</label>
+                        <label className="text-slate-400 text-xs mb-1 flex items-center gap-1.5"><ImageIcon size={11} /> Image URLs (comma-separated)</label>
                         <input
-                          defaultValue={(selectedPartnerApp.image_urls ?? []).join(", ")}
-                          id="img-urls-input"
+                          value={mediaImgUrls}
+                          onChange={(e) => setMediaImgUrls(e.target.value)}
                           placeholder="https://..., https://..."
                           className={inputCls}
                         />
                       </div>
                       <div>
-                        <label className="text-slate-400 text-xs mb-1 block flex items-center gap-1.5"><Video size={11} /> Video URL</label>
+                        <label className="text-slate-400 text-xs mb-1 flex items-center gap-1.5"><Video size={11} /> Video URL</label>
                         <input
-                          defaultValue={selectedPartnerApp.video_url ?? ""}
-                          id="video-url-input"
+                          value={mediaVideoUrl}
+                          onChange={(e) => setMediaVideoUrl(e.target.value)}
                           placeholder="https://..."
                           className={inputCls}
                         />
                       </div>
                       <div>
-                        <label className="text-slate-400 text-xs mb-1 block flex items-center gap-1.5"><FileText size={11} /> Additional File URLs (comma-separated)</label>
+                        <label className="text-slate-400 text-xs mb-1 flex items-center gap-1.5"><FileText size={11} /> Additional File URLs (comma-separated)</label>
                         <input
-                          defaultValue={(selectedPartnerApp.additional_files ?? []).join(", ")}
-                          id="extra-files-input"
+                          value={mediaExtraFiles}
+                          onChange={(e) => setMediaExtraFiles(e.target.value)}
                           placeholder="https://..."
                           className={inputCls}
                         />
@@ -2623,18 +2641,16 @@ export default function AdminPage() {
                       <button
                         disabled={uploadingMedia || saving}
                         onClick={() => {
-                          const imgUrls = (document.getElementById("img-urls-input") as HTMLInputElement)?.value
-                            .split(",").map((s) => s.trim()).filter(Boolean)
-                          const videoUrl = (document.getElementById("video-url-input") as HTMLInputElement)?.value.trim() || null
-                          const extraFiles = (document.getElementById("extra-files-input") as HTMLInputElement)?.value
-                            .split(",").map((s) => s.trim()).filter(Boolean)
+                          const imgUrls = mediaImgUrls.split(",").map((s) => s.trim()).filter(Boolean)
+                          const videoUrl = mediaVideoUrl.trim() || undefined
+                          const extraFiles = mediaExtraFiles.split(",").map((s) => s.trim()).filter(Boolean)
                           updatePartnerMedia(selectedPartnerApp.id, {
                             image_urls: imgUrls,
-                            video_url: videoUrl ?? undefined,
+                            video_url: videoUrl,
                             additional_files: extraFiles,
                           })
                         }}
-                        className="bg-cyan-500 hover:bg-cyan-400 disabled:opacity-60 text-slate-900 font-semibold text-sm px-4 py-2 rounded-xl transition-colors flex items-center gap-2"
+                        className="bg-cyan-500 hover:bg-cyan-400 disabled:opacity-60 text-slate-900 font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors flex items-center gap-2"
                       >
                         <Upload size={13} /> Save Media
                       </button>
@@ -2705,7 +2721,7 @@ export default function AdminPage() {
                     </div>
                   </div>
                 ) : (
-                  <div className="flex-1 flex items-center justify-center">
+                  <div className="hidden md:flex flex-1 items-center justify-center">
                     <div className="text-center">
                       <Building2 size={36} className="text-slate-700 mx-auto mb-3" />
                       <p className="text-slate-500 text-sm">Select an application to review</p>
