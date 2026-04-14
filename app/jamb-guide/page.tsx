@@ -84,10 +84,46 @@ const jambFaqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: [
-    { "@type": "Question", name: "What documents do I need for FUOYE clearance?", acceptedAnswer: { "@type": "Answer", text: "For FUOYE clearance you need: original JAMB result slip, WAEC or NECO certificate and scratch card, JAMB admission letter, birth certificate, state of origin certificate, at least 10 passport photographs, and the FUOYE acceptance fee payment receipt." } },
-    { "@type": "Question", name: "How long does FUOYE clearance take?", acceptedAnswer: { "@type": "Answer", text: "FUOYE clearance typically takes 1–3 days. It involves submitting documents at the admissions office, departmental verification, and collecting your student ID. Come early in the morning to avoid long queues." } },
-    { "@type": "Question", name: "Can I change my course after JAMB registration for FUOYE?", acceptedAnswer: { "@type": "Answer", text: "Changing your course after JAMB registration is difficult and may incur additional fees. You can apply for a change of course or institution on the JAMB portal (e-Facility) before the deadline. Contact JAMB directly for guidance on your specific situation." } },
-    { "@type": "Question", name: "What is the FUOYE acceptance fee for 2025?", acceptedAnswer: { "@type": "Answer", text: "The FUOYE acceptance fee varies by session. Check the current fee on the FUOYE official website (fuoye.edu.ng) or JAMB CAPS portal. It is typically between NGN 20,000 and NGN 50,000." } },
+    {
+      "@type": "Question",
+      name: "What documents do I need for FUOYE clearance?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "For FUOYE clearance you need: original JAMB result slip, WAEC or NECO certificate and scratch card, JAMB admission letter, birth certificate, state of origin certificate, at least 10 passport photographs, and the FUOYE acceptance fee payment receipt.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How long does FUOYE clearance take?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "FUOYE clearance typically takes 1 to 3 days. It involves submitting documents at the admissions office, departmental verification, and collecting your student ID. Come early in the morning to avoid long queues.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "Can I change my course after JAMB registration for FUOYE?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Changing your course after JAMB registration is difficult and may incur additional fees. You can apply for a change of course or institution on the JAMB portal (e-Facility) before the deadline. Contact JAMB directly for guidance on your specific situation.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is the FUOYE acceptance fee for 2025?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "The FUOYE acceptance fee varies by session. Check the current fee on the FUOYE official website (fuoye.edu.ng) or JAMB CAPS portal. It is typically between NGN 20,000 and NGN 50,000.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "How much is accommodation near FUOYE campus?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Accommodation near FUOYE in Oye-Ekiti ranges depending on room type. Self-contained rooms (private bathroom and kitchen) typically cost between NGN 250,000 and NGN 350,000 per year based on location. Shared rooms are cheaper at NGN 80,000 to NGN 150,000 per year. Use the Tobix Technology accommodation finder at tobixtech.name.ng/accommodation to browse verified listings.",
+      },
+    },
   ],
 }
 
