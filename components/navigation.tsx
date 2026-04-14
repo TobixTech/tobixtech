@@ -5,6 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu, X, Home, BookOpen, User, Phone, Briefcase, GraduationCap, MessageSquare, Users, Map } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { ThemeToggle } from "@/components/theme-toggle"
 import Image from "next/image"
 
 const navItems = [
@@ -33,7 +34,7 @@ export function Navigation() {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#080d17]/90 backdrop-blur-md border-b border-white/8 shadow-lg shadow-black/20"
+          ? "bg-background/90 backdrop-blur-md border-b border-border shadow-lg shadow-black/10 dark:shadow-black/30"
           : "bg-transparent"
       }`}
     >
@@ -52,7 +53,7 @@ export function Navigation() {
               />
             </div>
             <div className="flex flex-col leading-none">
-              <span className="text-white group-hover:text-cyan-400 transition-colors duration-200 tracking-tight text-sm font-bold">
+              <span className="text-foreground group-hover:text-cyan-400 transition-colors duration-200 tracking-tight text-sm font-bold">
                 Ikeh Dominion
               </span>
               <span className="text-cyan-400 text-xs font-medium tracking-wide">Tobix Technology</span>
@@ -70,7 +71,7 @@ export function Navigation() {
                   className={`relative px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 ${
                     isActive
                       ? "text-cyan-400 bg-cyan-400/10"
-                      : "text-gray-400 hover:text-white hover:bg-white/5"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted"
                   }`}
                 >
                   {item.name}
@@ -84,6 +85,7 @@ export function Navigation() {
 
           {/* Right CTA */}
           <div className="hidden lg:flex items-center gap-3">
+            <ThemeToggle />
             <Button
               asChild
               size="sm"
@@ -110,14 +112,15 @@ export function Navigation() {
           isOpen ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <div className="bg-[#0c1220] border-t border-white/8 px-4 py-4 space-y-1">
+        <div className="bg-background border-t border-border px-4 py-4 space-y-1">
           {/* Mobile brand row */}
-          <div className="flex items-center gap-2 px-3 py-2 mb-3 border-b border-white/8 pb-4">
+          <div className="flex items-center gap-2 px-3 py-2 mb-3 border-b border-border pb-4">
             <Image src="/tobix-logo.jpg" alt="Tobix Technology" width={28} height={28} className="rounded-md" />
-            <div className="flex flex-col leading-none">
-              <span className="text-white font-bold text-sm tracking-tight">Ikeh Dominion</span>
+            <div className="flex flex-col leading-none flex-1">
+              <span className="text-foreground font-bold text-sm tracking-tight">Ikeh Dominion</span>
               <span className="text-cyan-400 text-xs">Tobix Technology</span>
             </div>
+            <ThemeToggle />
           </div>
 
           {navItems.map((item) => {
@@ -130,7 +133,7 @@ export function Navigation() {
                 className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
                   isActive
                     ? "text-cyan-400 bg-cyan-400/10 border border-cyan-400/20"
-                    : "text-gray-400 hover:text-white hover:bg-white/5"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted"
                 }`}
               >
                 <span>{item.name}</span>

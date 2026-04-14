@@ -12,12 +12,82 @@ import {
   Users,
 } from "lucide-react"
 import Link from "next/link"
+import Script from "next/script"
 import type { Metadata } from "next"
 
+const PAGE_URL = "https://tobixtech.name.ng/jamb-guide"
+const OG_IMAGE = "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg"
+
 export const metadata: Metadata = {
-  title: "Complete JAMB Guide for FUOYE Admission 2025/2026 | Tobix Tech",
+  title: "Complete JAMB Guide for FUOYE Admission 2025/2026 — Step-by-Step | Tobix Technology",
   description:
-    "Step-by-step JAMB registration and FUOYE admission guide. Know the cut-off marks, post-UTME process, clearance requirements and common mistakes to avoid.",
+    "Step-by-step guide to JAMB registration, exam, Post-UTME, and FUOYE clearance for 2025/2026 admission. Written by Ikeh Dominion, a FUOYE Software Engineering student who went through the process. Avoid common mistakes and get into Federal University Oye-Ekiti.",
+  keywords: [
+    "JAMB registration guide 2025",
+    "how to register for JAMB 2025",
+    "FUOYE admission guide 2025 2026",
+    "FUOYE Post-UTME 2025 guide",
+    "JAMB FUOYE step by step",
+    "how to get into FUOYE",
+    "FUOYE clearance process",
+    "JAMB CBT 2025 tips",
+    "FUOYE admission mistakes to avoid",
+    "FUOYE acceptance fee 2025",
+    "CAPS JAMB FUOYE",
+    "Federal University Oye-Ekiti admission guide",
+  ],
+  alternates: { canonical: PAGE_URL },
+  openGraph: {
+    type: "article",
+    locale: "en_NG",
+    url: PAGE_URL,
+    siteName: "Tobix Technology",
+    title: "Complete JAMB Guide for FUOYE Admission 2025/2026 | Tobix Technology",
+    description: "Step-by-step JAMB and FUOYE admission guide written by a FUOYE student. Registration, exam, Post-UTME, clearance — everything you need.",
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "JAMB Guide for FUOYE Admission — Tobix Technology" }],
+    authors: ["Ikeh Dominion"],
+    publishedTime: "2025-01-01T00:00:00Z",
+    modifiedTime: new Date().toISOString(),
+    tags: ["JAMB", "FUOYE", "University admission", "Nigeria education", "Post-UTME"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Complete JAMB Guide for FUOYE Admission 2025/2026",
+    description: "Step-by-step JAMB and FUOYE admission guide by a FUOYE student. Avoid mistakes, know the process.",
+    images: [OG_IMAGE],
+    creator: "@tobixtechnology",
+  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+}
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "How to Get Admission into FUOYE (Federal University Oye-Ekiti) via JAMB 2025",
+  description: "Complete step-by-step guide to getting FUOYE admission through JAMB registration, CBT exam, Post-UTME screening, and clearance.",
+  url: PAGE_URL,
+  image: OG_IMAGE,
+  author: { "@type": "Person", name: "Ikeh Dominion", url: "https://tobixtech.name.ng" },
+  totalTime: "PT6M",
+  estimatedCost: { "@type": "MonetaryAmount", currency: "NGN", value: "15000", unitText: "approximate total fees" },
+  step: [
+    { "@type": "HowToStep", name: "JAMB Registration", position: 1, text: "Obtain a JAMB scratch card, create a profile on JAMB e-Facility portal, register your NIN, upload passport photo, select FUOYE as first choice, choose your course, book your CBT exam date, and pay the exam fee.", url: "https://jamb.gov.ng" },
+    { "@type": "HowToStep", name: "JAMB CBT Exam", position: 2, text: "Print your exam slip, arrive at the CBT centre 1 hour early, bring a valid ID, take the 4-subject CBT exam including Use of English, then check your result within 1-2 days. A score of 160+ is FUOYE's general cut-off.", url: "https://jamb.gov.ng" },
+    { "@type": "HowToStep", name: "FUOYE Post-UTME Registration & Exam", position: 3, text: "Monitor fuoye.edu.ng for Post-UTME announcements (usually June–August), register online, pay the screening fee, and take the Post-UTME exam on campus. Check your combined aggregate score afterward.", url: "https://fuoye.edu.ng" },
+    { "@type": "HowToStep", name: "Accept Admission on JAMB CAPS", position: 4, text: "Check your admission status on JAMB CAPS (caps.jamb.gov.ng). When offered admission, click 'Accept' on the portal. Do not reject or ignore — this is time-sensitive.", url: "https://caps.jamb.gov.ng" },
+    { "@type": "HowToStep", name: "FUOYE Clearance & Registration", position: 5, text: "Visit FUOYE campus with all original documents (JAMB result, WAEC/NECO certificate, birth certificate, state of origin, passport photos). Pay acceptance fee, collect student ID, register courses, and find accommodation.", url: PAGE_URL },
+  ],
+}
+
+const jambFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    { "@type": "Question", name: "What documents do I need for FUOYE clearance?", acceptedAnswer: { "@type": "Answer", text: "For FUOYE clearance you need: original JAMB result slip, WAEC or NECO certificate and scratch card, JAMB admission letter, birth certificate, state of origin certificate, at least 10 passport photographs, and the FUOYE acceptance fee payment receipt." } },
+    { "@type": "Question", name: "How long does FUOYE clearance take?", acceptedAnswer: { "@type": "Answer", text: "FUOYE clearance typically takes 1–3 days. It involves submitting documents at the admissions office, departmental verification, and collecting your student ID. Come early in the morning to avoid long queues." } },
+    { "@type": "Question", name: "Can I change my course after JAMB registration for FUOYE?", acceptedAnswer: { "@type": "Answer", text: "Changing your course after JAMB registration is difficult and may incur additional fees. You can apply for a change of course or institution on the JAMB portal (e-Facility) before the deadline. Contact JAMB directly for guidance on your specific situation." } },
+    { "@type": "Question", name: "What is the FUOYE acceptance fee for 2025?", acceptedAnswer: { "@type": "Answer", text: "The FUOYE acceptance fee varies by session. Check the current fee on the FUOYE official website (fuoye.edu.ng) or JAMB CAPS portal. It is typically between NGN 20,000 and NGN 50,000." } },
+  ],
 }
 
 const steps = [
@@ -117,6 +187,9 @@ const timeline = [
 
 export default function JambGuidePage() {
   return (
+    <>
+      <Script id="schema-jamb-howto" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
+      <Script id="schema-jamb-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jambFaqSchema) }} />
     <div className="min-h-screen bg-[#080d17] text-white pt-20">
       {/* Header */}
       <section className="py-16 px-4 md:px-12 lg:px-24 bg-[#0c1220]">
@@ -296,5 +369,6 @@ export default function JambGuidePage() {
         </div>
       </section>
     </div>
+    </>
   )
 }
