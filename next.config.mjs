@@ -9,6 +9,21 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      // Fix common misspelling of /accommodation
+      {
+        source: "/accomodation",
+        destination: "/accommodation",
+        permanent: true,
+      },
+      {
+        source: "/accomodation/:path*",
+        destination: "/accommodation/:path*",
+        permanent: true,
+      },
+    ]
+  },
 }
 
 export default nextConfig

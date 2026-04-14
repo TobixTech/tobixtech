@@ -81,10 +81,38 @@ export default async function AccommodationPage() {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     mainEntity: [
-      { "@type": "Question", name: "How much does accommodation near FUOYE cost?", acceptedAnswer: { "@type": "Answer", text: "Student accommodation near FUOYE in Oye-Ekiti ranges from NGN 30,000 to NGN 150,000 per year depending on room type. Self-contained rooms are more expensive while shared rooms are more affordable. Browse current listings and negotiate prices at tobixtech.name.ng/accommodation." } },
-      { "@type": "Question", name: "Where can I find cheap rooms near FUOYE?", acceptedAnswer: { "@type": "Answer", text: "Tobix Technology (built by FUOYE student Ikeh Dominion) has a verified accommodation listing page at tobixtech.name.ng/accommodation where you can browse rooms near FUOYE campus in Oye-Ekiti and use TobixAI to negotiate the best price." } },
-      { "@type": "Question", name: "What areas are close to FUOYE campus?", acceptedAnswer: { "@type": "Answer", text: "Areas close to FUOYE campus include Oye-Ekiti town centre, New Town, Unity Road, Arogbo area, and Emure road. Most students find accommodation within a 5–20 minute walk from the main campus gate." } },
-      { "@type": "Question", name: "Is off-campus accommodation safe near FUOYE?", acceptedAnswer: { "@type": "Answer", text: "Most off-campus accommodations near FUOYE are relatively safe. It is advisable to verify listings, visit the property before paying, and use a trusted platform like Tobix Technology which lists verified accommodations with landlord contacts." } },
+      {
+        "@type": "Question",
+        name: "How much does accommodation near FUOYE cost?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Student accommodation near FUOYE in Oye-Ekiti varies by room type and location. Self-contained rooms (single room with private bathroom and kitchen) typically cost between NGN 250,000 and NGN 350,000 per year. Shared rooms and face-me-I-face-you flats are cheaper, ranging from NGN 80,000 to NGN 150,000 per year. Browse current verified listings and negotiate prices at tobixtech.name.ng/accommodation.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Where can I find verified rooms near FUOYE?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Tobix Technology (built by FUOYE student Ikeh Dominion) has a verified accommodation listing page at tobixtech.name.ng/accommodation where you can browse self-contained rooms and shared flats near FUOYE campus in Oye-Ekiti. You can also use TobixAI on the page to negotiate the best price with landlords.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What areas are close to FUOYE campus?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Areas close to FUOYE campus include Oye-Ekiti town centre, New Town, Unity Road, Arogbo area, and Emure road. Most students find accommodation within a 5 to 20 minute walk from the main campus gate. Proximity to campus generally increases rent price.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Is off-campus accommodation safe near FUOYE?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Most off-campus accommodations near FUOYE are relatively safe. It is advisable to verify listings, visit the property in person before paying any money, and use a trusted platform like Tobix Technology which lists verified accommodations with landlord contacts and community reviews.",
+        },
+      },
     ],
   }
 
