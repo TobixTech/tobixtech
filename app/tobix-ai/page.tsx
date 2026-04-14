@@ -164,7 +164,7 @@ export default function TobixAI() {
           <form onSubmit={handleSubmit} className="p-4 border-t border-white/8">
             <div className="flex gap-2">
               <Textarea
-                value={input}
+                value={input ?? ""}
                 onChange={handleInputChange}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey) {
@@ -179,7 +179,7 @@ export default function TobixAI() {
               <Button
                 type="submit"
                 size="icon"
-                disabled={!input.trim() || isLoading}
+                disabled={!input?.trim() || isLoading}
                 className="h-[52px] w-[52px] bg-cyan-500 hover:bg-cyan-400 text-[#080d17] shrink-0 rounded-xl"
               >
                 {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
