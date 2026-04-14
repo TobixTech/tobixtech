@@ -234,7 +234,7 @@ export default function AdminPage() {
         supabase.from("courses").select("*").order("created_at", { ascending: false }),
         supabase.from("course_modules").select("*").order("order_index"),
         supabase.from("quizzes").select("*").order("order_index"),
-        fetch("/api/ads/admin").then((r) => r.json()).catch(() => ({ ads: [] })),
+        supabase.from("ads").select("*").order("priority", { ascending: false }),
         supabase.from("faculties").select("*").order("name"),
         supabase.from("departments").select("*").order("name"),
         supabase.from("ai_prompts").select("*"),
@@ -250,7 +250,7 @@ export default function AdminPage() {
       const courseData= val(results[2], { data: [] }) as { data: Course[] | null }
       const mods      = val(results[3], { data: [] }) as { data: CourseModule[] | null }
       const qzs       = val(results[4], { data: [] }) as { data: Quiz[] | null }
-      const adsData   = val(results[5], { ads: [] }) as { ads: Ad[] }
+      const adsData   = val(results[5], { data: [] }) as { data: Ad[] | null }
       const facs      = val(results[6], { data: [] }) as { data: Faculty[] | null }
       const depts     = val(results[7], { data: [] }) as { data: Department[] | null }
       const prompts   = val(results[8], { data: [] }) as { data: AiPrompt[] | null }
@@ -262,7 +262,7 @@ export default function AdminPage() {
       setCourses(courseData.data || [])
       setCourseModules(mods.data || [])
       setQuizzes(qzs.data || [])
-      setAds(adsData.ads || [])
+      setAds(adsData.data || [])
       setFaculties(facs.data || [])
       setDepartments(depts.data || [])
       setAiPrompts(prompts.data || [])

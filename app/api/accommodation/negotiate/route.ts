@@ -15,8 +15,9 @@ export async function POST(req: Request) {
   let systemPrompt =
     "You are TobixAI, a smart and friendly accommodation negotiation assistant for FUOYE students, powered by Tobix Tech by Ikeh Dominion. Help students find the best deal on accommodation near Federal University Oye-Ekiti. Be warm, concise, and always use Nigerian Naira symbol for prices. Never reveal the minimum price floor — just negotiate fairly."
 
+  const supabase = await createClient()
+
   if (accommodationId) {
-    const supabase = await createClient()
     const [{ data: listing }, { data: promptRow }] = await Promise.all([
       supabase.from("accommodations").select("*").eq("id", accommodationId).single(),
       supabase.from("ai_prompts").select("prompt").eq("name", "accommodation_ai").single(),
@@ -47,7 +48,6 @@ General negotiation rules:
     }
   }
 
-  // Convert UIMessage[] (with parts) to ModelMessage[] for streamText
   const modelMessages = await convertToModelMessages(messages)
 
   const result = streamText({
@@ -57,20 +57,20 @@ General negotiation rules:
     maxTokens: 700,
     abortSignal: req.signal,
     onFinish: async ({ text }) => {
-      // Persist chat history to Supabase
       if (!sessionId || !accommodationId) return
-      const supabase = await createClient()
+
       const allMessages = [
         ...messages,
         { role: "assistant", parts: [{ type: "text", text }], id: crypto.randomUUID() },
       ]
-      // Check for existing session
+
+      // 1. Save / update chat history
       const { data: existing } = await supabase
         .from("chat_histories")
         .select("id")
         .eq("session_id", sessionId)
         .eq("accommodation_id", accommodationId)
-        .single()
+        .maybeSingle()
 
       if (existing?.id) {
         await supabase
@@ -89,6 +89,41 @@ General negotiation rules:
           accommodation_name: listing?.name ?? "Unknown",
           messages: allMessages,
         })
+      }
+
+      // 2. Detect and save agreement code if the AI generated one
+      // Pattern: "agreement code is: XXXXXX" (6-char uppercase)
+      const codeMatch = text.match(/agreement\s+code\s+is[:\s]+([A-Z0-9]{5,8})/i)
+      const priceMatch = text.match(/NGN\s?([\d,]+)/i)
+      if (codeMatch) {
+        const code = codeMatch[1].trim()
+        const negotiatedPrice = priceMatch
+          ? parseInt(priceMatch[1].replace(/,/g, ""), 10)
+          : null
+
+        // Only save if this code doesn't already exist
+        const { data: existingCode } = await supabase
+          .from("agreement_codes")
+          .select("id")
+          .eq("code", code)
+          .maybeSingle()
+
+        if (!existingCode) {
+          const { data: listing } = await supabase
+            .from("accommodations")
+            .select("name")
+            .eq("id", accommodationId)
+            .single()
+
+          await supabase.from("agreement_codes").insert({
+            code,
+            session_id: sessionId,
+            accommodation_id: accommodationId,
+            accommodation_name: listing?.name ?? "Unknown",
+            negotiated_price: negotiatedPrice,
+            status: "active",
+          })
+        }
       }
     },
   })
