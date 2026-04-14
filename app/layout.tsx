@@ -199,9 +199,8 @@ export default function RootLayout({
         />
       </head>
       <body className={inter.className}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <div className="relative min-h-screen flex flex-col">
-
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+          <div className="relative min-h-screen flex flex-col bg-[#080d17] text-white">
             <Navigation />
             <main className="flex-1">{children}</main>
             <Footer />
