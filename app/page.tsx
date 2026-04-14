@@ -1,377 +1,385 @@
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import Link from "next/link"
-import { ArrowRight, Code, Palette, Zap, Users, Star, ChevronRight, Bot, Sparkles } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import {
+  ArrowRight,
+  Home,
+  BookOpen,
+  Users,
+  GraduationCap,
+  Code2,
+  Briefcase,
+  ExternalLink,
+  MapPin,
+} from "lucide-react"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Ikeh Dominion | Full-Stack Developer & Founder of Tobix Technology",
+  description:
+    "Ikeh Dominion is a Full-Stack Developer, Digital Marketing Expert, and Software Engineering student at Federal University Oye-Ekiti (FUOYE). Founder of Tobix Technology — building web apps, teaching digital skills, and creating tools that help FUOYE students thrive.",
+  keywords: [
+    "Ikeh Dominion",
+    "Tobix Technology",
+    "Full-Stack Developer Nigeria",
+    "Software Engineering FUOYE",
+    "FUOYE student developer",
+    "web development courses Nigeria",
+    "FUOYE accommodation finder",
+    "digital marketing expert Nigeria",
+    "React Next.js developer",
+    "FrixTalk",
+    "moBix TV",
+  ],
+  openGraph: {
+    title: "Ikeh Dominion | Full-Stack Developer & Founder of Tobix Technology",
+    description:
+      "Software Engineering student at FUOYE. Building Tobix Tech, FrixTalk, moBix TV, and tools that help students navigate university life.",
+    url: "https://tobixtech.name.ng",
+    siteName: "Ikeh Dominion — Tobix Technology",
+    type: "website",
+  },
+  robots: { index: true, follow: true },
+}
+
+const projects = [
+  {
+    name: "FrixTalk",
+    desc: "Mental wellness communication platform — pour your heart out, feel lighter.",
+    url: "https://frixtalk.space",
+    tag: "Live",
+    color: "text-cyan-400",
+    border: "border-cyan-400/20",
+    bg: "bg-cyan-400/5",
+  },
+  {
+    name: "moBix TV",
+    desc: "Premium streaming entertainment platform for African audiences.",
+    url: "https://mobixtv.online",
+    tag: "Live",
+    color: "text-sky-400",
+    border: "border-sky-400/20",
+    bg: "bg-sky-400/5",
+  },
+  {
+    name: "FUOYE Student Hub",
+    desc: "Accommodation finder, cut-off marks, JAMB guide and campus resources for FUOYE students.",
+    url: "/admission",
+    tag: "Ongoing",
+    color: "text-teal-400",
+    border: "border-teal-400/20",
+    bg: "bg-teal-400/5",
+    internal: true,
+  },
+]
+
+const fuoyeTools = [
+  {
+    icon: Home,
+    label: "Accommodation Finder",
+    desc: "Browse verified rooms near FUOYE campus and negotiate prices with TobixAI.",
+    href: "/accommodation",
+    color: "text-cyan-400",
+    bg: "bg-cyan-400/8",
+    border: "border-cyan-400/20",
+  },
+  {
+    icon: GraduationCap,
+    label: "Cut-off Marks & Courses",
+    desc: "JAMB and Post-UTME cut-off marks for every FUOYE faculty and department.",
+    href: "/admission",
+    color: "text-sky-400",
+    bg: "bg-sky-400/8",
+    border: "border-sky-400/20",
+  },
+  {
+    icon: BookOpen,
+    label: "JAMB Guide",
+    desc: "Step-by-step admission guide for students targeting FUOYE.",
+    href: "/jamb-guide",
+    color: "text-teal-400",
+    bg: "bg-teal-400/8",
+    border: "border-teal-400/20",
+  },
+  {
+    icon: Users,
+    label: "Student Community",
+    desc: "Connect with FUOYE students — WhatsApp groups, tips, and campus life.",
+    href: "/community",
+    color: "text-sky-300",
+    bg: "bg-sky-300/8",
+    border: "border-sky-300/20",
+  },
+]
+
+const skills = [
+  "React & Next.js", "TypeScript", "Node.js", "Supabase",
+  "Google Ads", "Meta Ads", "TikTok Ads", "Pinterest Ads",
+  "Snapchat Ads", "UI/UX Design", "SEO", "AI Integration",
+]
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative py-20 px-4 md:px-12 lg:px-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-slate-900 dark:to-slate-800 -z-10" />
-        <div className="absolute inset-0 bg-grid-pattern opacity-5 -z-10" />
+    <div className="min-h-screen bg-[#080d17] text-white">
 
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      {/* ── Hero ── */}
+      <section className="relative min-h-[90vh] flex items-center pt-24 pb-16 px-4 md:px-12 lg:px-24 overflow-hidden">
+        {/* grid + glow */}
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(34,211,238,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,0.04)_1px,transparent_1px)] bg-[size:64px_64px] pointer-events-none" />
+        <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-cyan-500/6 rounded-full blur-[130px] pointer-events-none" />
+        <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-sky-500/6 rounded-full blur-[100px] pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          {/* Left — identity */}
           <div className="space-y-8">
+            <div className="flex items-center gap-3">
+              <div className="h-px w-10 bg-cyan-400" />
+              <span className="text-cyan-400 text-xs font-semibold tracking-widest uppercase">
+                Full-Stack Developer · FUOYE Software Engineering Student
+              </span>
+            </div>
+
             <div className="space-y-4">
-              <Badge className="bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200 animate-pulse">
-                Welcome to Tobix Technology
-              </Badge>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight fade-in">
-                Hi, I'm{" "}
-                <span className="text-blue-500 bg-gradient-to-r from-blue-500 to-indigo-600 bg-clip-text text-transparent">
+              <h1 className="text-4xl md:text-5xl lg:text-[3.4rem] font-bold leading-[1.1] tracking-tight text-pretty">
+                Hi, I&apos;m{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-sky-400">
                   Ikeh Dominion
                 </span>
               </h1>
-              <h2 className="text-2xl md:text-3xl text-gray-600 dark:text-gray-300 fade-in delay-1">
-                Full-Stack Web Developer & Digital Marketing Expert
-              </h2>
-              <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl fade-in delay-2">
-                I create stunning, high-performance websites and teach digital marketing strategies that drive real
-                results. From modern web applications to Facebook ads mastery, I help businesses grow online.
+              <p className="text-base md:text-lg text-gray-400 leading-relaxed max-w-xl">
+                I build fast, real-world web applications and teach digital marketing. Founder of{" "}
+                <span className="text-cyan-400 font-semibold">Tobix Technology</span> — and a Software
+                Engineering student at{" "}
+                <span className="text-cyan-400 font-semibold">Federal University Oye-Ekiti (FUOYE)</span>.
+              </p>
+              <p className="text-sm text-gray-500 leading-relaxed max-w-lg">
+                Because I study at FUOYE, I built tools that make life easier for incoming and current
+                students — from finding accommodation to navigating JAMB admission. Get familiar with what
+                I&apos;m building.
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4 fade-in delay-3">
-              <Button asChild size="lg" className="btn-primary btn-hover">
-                <Link href="/projects">
-                  View My Work <ArrowRight className="ml-2 h-4 w-4" />
+            <div className="flex flex-wrap gap-4">
+              <Button
+                asChild
+                size="lg"
+                className="bg-cyan-400 hover:bg-cyan-300 text-[#080d17] font-bold px-8 rounded-xl shadow-lg shadow-cyan-400/20 transition-all duration-200 hover:-translate-y-0.5"
+              >
+                <Link href="/courses">
+                  Explore Courses <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="btn-hover bg-transparent">
-                <Link href="/courses">
-                  Explore Courses <ChevronRight className="ml-2 h-4 w-4" />
-                </Link>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="border-white/15 text-white hover:bg-white/5 rounded-xl bg-transparent transition-all duration-200 hover:-translate-y-0.5"
+              >
+                <Link href="/about">About Me</Link>
               </Button>
             </div>
 
-            <div className="flex items-center space-x-8 pt-4">
-              <div className="text-center">
-                <div className="text-2xl font-bold text-blue-500">50+</div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">Projects Completed</div>
+            {/* Tags */}
+            <div className="flex items-center gap-3 flex-wrap pt-2">
+              <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                <MapPin className="h-3.5 w-3.5 text-cyan-400" />
+                <span>Oye-Ekiti, Nigeria</span>
               </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold text-blue-500">100+</div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">Happy Clients</div>
+              <span className="text-white/20">·</span>
+              <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                <Code2 className="h-3.5 w-3.5 text-cyan-400" />
+                <span>Software Engineering, FUOYE</span>
               </div>
-              <div className="text-center">
-                <div className="text-2xl font-bold text-blue-500">5+</div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">Years Experience</div>
+              <span className="text-white/20">·</span>
+              <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                <Briefcase className="h-3.5 w-3.5 text-cyan-400" />
+                <span>Founder, Tobix Tech</span>
               </div>
             </div>
           </div>
 
-          <div className="relative">
-            <div className="relative w-full max-w-md mx-auto">
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-indigo-500 rounded-full blur-3xl opacity-20 animate-pulse" />
-              <div className="relative aspect-square rounded-full overflow-hidden border-8 border-blue-500 shadow-2xl">
-                <img
-                  src="https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg"
-                  alt="Ikeh Dominion - Professional Web Developer and Digital Marketing Expert"
-                  className="w-full h-full object-cover"
-                />
+          {/* Right — stats card */}
+          <div className="hidden lg:block">
+            <div className="bg-[#0c1525] border border-white/8 rounded-2xl p-7 space-y-5">
+              <div className="flex items-center justify-between border-b border-white/8 pb-4">
+                <div>
+                  <p className="text-xs text-gray-500 uppercase tracking-widest">Building</p>
+                  <p className="text-white font-bold text-lg mt-1">Tobix Technology</p>
+                </div>
+                <div className="w-10 h-10 rounded-xl bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center">
+                  <Code2 className="h-5 w-5 text-cyan-400" />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                {[
+                  { label: "Projects Live", value: "3+" },
+                  { label: "Courses Offered", value: "6+" },
+                  { label: "Skills", value: "12+" },
+                  { label: "University", value: "FUOYE" },
+                ].map((s) => (
+                  <div key={s.label} className="bg-white/3 rounded-xl p-4">
+                    <p className="text-cyan-400 font-bold text-xl">{s.value}</p>
+                    <p className="text-gray-500 text-xs mt-1">{s.label}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="bg-cyan-400/5 border border-cyan-400/15 rounded-xl p-4">
+                <p className="text-xs text-gray-500 mb-2">Currently studying</p>
+                <p className="text-white text-sm font-semibold">B.Sc. Software Engineering</p>
+                <p className="text-cyan-400 text-xs mt-0.5">Faculty of Computing — FUOYE</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Floating AI Button */}
-      <Link href="/tobix-ai" className="fixed bottom-6 right-6 z-40 group">
-        <Button
-          size="lg"
-          className="rounded-full w-16 h-16 bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 shadow-lg hover:shadow-xl transition-all duration-300 animate-bounce hover:animate-none group-hover:scale-110"
-        >
-          <Bot className="h-8 w-8 text-white" />
-          <Sparkles className="absolute -top-1 -right-1 h-4 w-4 text-yellow-300 animate-pulse" />
-        </Button>
-        <div className="absolute -top-12 right-0 bg-black/80 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
-          Chat with Tobix AI
-        </div>
-      </Link>
-
-      {/* Services Section */}
-      <section className="py-16 px-4 md:px-12 lg:px-24 bg-white dark:bg-slate-900">
+      {/* ── Skills ── */}
+      <section className="py-12 px-4 md:px-12 lg:px-24 border-y border-white/5">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">
-              What I <span className="text-blue-500">Offer</span>
+          <p className="text-xs text-gray-600 uppercase tracking-widest mb-5">Skills & Stack</p>
+          <div className="flex flex-wrap gap-2">
+            {skills.map((s) => (
+              <span
+                key={s}
+                className="bg-white/4 border border-white/8 text-gray-300 text-xs px-3 py-1.5 rounded-full hover:border-cyan-400/30 hover:text-cyan-400 transition-colors"
+              >
+                {s}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Projects ── */}
+      <section className="py-20 px-4 md:px-12 lg:px-24">
+        <div className="max-w-7xl mx-auto space-y-10">
+          <div className="flex items-end justify-between gap-4">
+            <div className="space-y-2">
+              <div className="flex items-center gap-3">
+                <div className="h-px w-8 bg-cyan-400" />
+                <span className="text-cyan-400 text-xs font-semibold tracking-widest uppercase">What I&apos;ve Built</span>
+              </div>
+              <h2 className="text-2xl md:text-3xl font-bold">Projects</h2>
+            </div>
+            <Link
+              href="/projects"
+              className="text-cyan-400 text-xs font-medium hover:text-cyan-300 flex items-center gap-1 shrink-0"
+            >
+              View all <ArrowRight className="h-3 w-3" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {projects.map((p) => (
+              <div
+                key={p.name}
+                className={`${p.bg} border ${p.border} rounded-2xl p-6 flex flex-col gap-4 hover:scale-[1.01] transition-transform duration-200`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className={`text-base font-bold ${p.color}`}>{p.name}</span>
+                  <span className="text-xs bg-white/5 border border-white/10 text-gray-400 px-2 py-0.5 rounded-full">
+                    {p.tag}
+                  </span>
+                </div>
+                <p className="text-gray-400 text-sm leading-relaxed flex-1">{p.desc}</p>
+                {p.internal ? (
+                  <Link
+                    href={p.url}
+                    className={`flex items-center gap-1.5 text-xs font-semibold ${p.color} hover:underline`}
+                  >
+                    Visit <ArrowRight className="h-3 w-3" />
+                  </Link>
+                ) : (
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`flex items-center gap-1.5 text-xs font-semibold ${p.color} hover:underline`}
+                  >
+                    Visit <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── FUOYE Student Tools ── */}
+      <section className="py-20 px-4 md:px-12 lg:px-24 bg-[#0a1018]">
+        <div className="max-w-7xl mx-auto space-y-10">
+          <div className="space-y-3 max-w-2xl">
+            <div className="flex items-center gap-3">
+              <div className="h-px w-8 bg-cyan-400" />
+              <span className="text-cyan-400 text-xs font-semibold tracking-widest uppercase">Built for FUOYE Students</span>
+            </div>
+            <h2 className="text-2xl md:text-3xl font-bold text-pretty">
+              I&apos;m a student at FUOYE — so I built tools to help
             </h2>
-            <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              Comprehensive web development and digital marketing solutions to help your business thrive online
+            <p className="text-gray-400 text-sm leading-relaxed">
+              As a Software Engineering student at Federal University Oye-Ekiti, I know first-hand how
+              hard it is to find accommodation, understand admission requirements, and navigate campus life.
+              I built these resources so the next student has it easier.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card className="card-hover border-0 shadow-lg">
-              <CardHeader className="text-center">
-                <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mx-auto mb-4">
-                  <Code className="h-6 w-6 text-blue-500" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {fuoyeTools.map((tool) => (
+              <Link
+                key={tool.label}
+                href={tool.href}
+                className={`group ${tool.bg} border ${tool.border} hover:border-opacity-60 rounded-2xl p-5 flex flex-col gap-3 transition-all duration-200 hover:-translate-y-0.5`}
+              >
+                <div className={`w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center`}>
+                  <tool.icon className={`h-4 w-4 ${tool.color}`} />
                 </div>
-                <CardTitle className="text-lg">Web Development</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-gray-600 dark:text-gray-300 text-center">
-                  Modern, responsive websites built with the latest technologies
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="card-hover border-0 shadow-lg">
-              <CardHeader className="text-center">
-                <div className="w-12 h-12 bg-green-100 dark:bg-green-900 rounded-lg flex items-center justify-center mx-auto mb-4">
-                  <Palette className="h-6 w-6 text-green-500" />
+                <div className="space-y-1.5">
+                  <p className="font-semibold text-white text-sm">{tool.label}</p>
+                  <p className="text-gray-500 text-xs leading-relaxed">{tool.desc}</p>
                 </div>
-                <CardTitle className="text-lg">UI/UX Design</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-gray-600 dark:text-gray-300 text-center">
-                  Beautiful, user-friendly interfaces that convert visitors to customers
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="card-hover border-0 shadow-lg">
-              <CardHeader className="text-center">
-                <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center mx-auto mb-4">
-                  <Zap className="h-6 w-6 text-purple-500" />
+                <div className={`flex items-center gap-1 text-xs font-medium ${tool.color} mt-auto`}>
+                  Explore <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
                 </div>
-                <CardTitle className="text-lg">Digital Marketing</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-gray-600 dark:text-gray-300 text-center">
-                  Google Ads, Facebook Ads, Pinterest Ads, Snapchat Ads, and comprehensive marketing strategies
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="card-hover border-0 shadow-lg">
-              <CardHeader className="text-center">
-                <div className="w-12 h-12 bg-orange-100 dark:bg-orange-900 rounded-lg flex items-center justify-center mx-auto mb-4">
-                  <Users className="h-6 w-6 text-orange-500" />
-                </div>
-                <CardTitle className="text-lg">Consulting</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-sm text-gray-600 dark:text-gray-300 text-center">
-                  Strategic guidance to help your business grow and succeed online
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Projects */}
-      <section className="py-16 px-4 md:px-12 lg:px-24 bg-gray-50 dark:bg-slate-800">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">
-              Featured <span className="text-blue-500">Projects</span>
-            </h2>
-            <p className="text-gray-600 dark:text-gray-300">Some of my recent work</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <Card className="project-card border-0 shadow-lg overflow-hidden">
-              <div className="h-48 overflow-hidden">
-                <img
-                  src="/placeholder.jpg"
-                  alt="E-commerce platform with modern design"
-                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                />
-              </div>
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold mb-2">E-commerce Platform</h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  Full-stack e-commerce solution with React, Node.js, and MongoDB
-                </p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  <Badge variant="secondary">React</Badge>
-                  <Badge variant="secondary">Node.js</Badge>
-                  <Badge variant="secondary">MongoDB</Badge>
-                </div>
-                <Button asChild variant="outline" size="sm" className="btn-hover bg-transparent">
-                  <Link href="/projects">View Details</Link>
-                </Button>
-              </CardContent>
-            </Card>
-
-            <Card className="project-card border-0 shadow-lg overflow-hidden">
-              <div className="h-48 overflow-hidden">
-                <img
-                  src="/placeholder.jpg"
-                  alt="Task management application"
-                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                />
-              </div>
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold mb-2">Task Management App</h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  Productivity app with real-time collaboration features
-                </p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  <Badge variant="secondary">Vue.js</Badge>
-                  <Badge variant="secondary">Firebase</Badge>
-                  <Badge variant="secondary">Tailwind</Badge>
-                </div>
-                <Button asChild variant="outline" size="sm" className="btn-hover bg-transparent">
-                  <Link href="/projects">View Details</Link>
-                </Button>
-              </CardContent>
-            </Card>
-
-            <Card className="project-card border-0 shadow-lg overflow-hidden">
-              <div className="h-48 overflow-hidden">
-                <img
-                  src="/placeholder.jpg"
-                  alt="Financial dashboard application"
-                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                />
-              </div>
-              <CardContent className="p-6">
-                <h3 className="text-xl font-bold mb-2">Finance Dashboard</h3>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
-                  Personal finance tracker with data visualization
-                </p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  <Badge variant="secondary">Angular</Badge>
-                  <Badge variant="secondary">TypeScript</Badge>
-                  <Badge variant="secondary">D3.js</Badge>
-                </div>
-                <Button asChild variant="outline" size="sm" className="btn-hover bg-transparent">
-                  <Link href="/projects">View Details</Link>
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
-
-          <div className="text-center mt-8">
-            <Button asChild size="lg" className="btn-hover">
-              <Link href="/projects">
-                View All Projects <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Skills Overview */}
-      <section className="py-16 px-4 md:px-12 lg:px-24">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">
-              My <span className="text-blue-500">Expertise</span>
-            </h2>
-            <p className="text-gray-600 dark:text-gray-300">Technologies and skills I work with</p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
-            {[
-              { name: "React", icon: "⚛️" },
-              { name: "Next.js", icon: "▲" },
-              { name: "TypeScript", icon: "📘" },
-              { name: "Node.js", icon: "🟢" },
-              { name: "Python", icon: "🐍" },
-              { name: "MongoDB", icon: "🍃" },
-            ].map((skill, index) => (
-              <Card key={skill.name} className="card-hover text-center p-4 border-0 shadow-md">
-                <div className="text-3xl mb-2">{skill.icon}</div>
-                <div className="font-medium">{skill.name}</div>
-              </Card>
-            ))}
-          </div>
-
-          <div className="text-center mt-8">
-            <Button asChild variant="outline" size="lg" className="btn-hover bg-transparent">
-              <Link href="/skills">
-                View All Skills <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="py-16 px-4 md:px-12 lg:px-24 bg-gray-50 dark:bg-slate-800">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">
-              What Clients <span className="text-blue-500">Say</span>
-            </h2>
-            <p className="text-gray-600 dark:text-gray-300">Testimonials from satisfied clients</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                name: "Sarah Johnson",
-                role: "CEO, TechStart",
-                content:
-                  "Dominion delivered an exceptional website that exceeded our expectations. His attention to detail and technical expertise is outstanding.",
-                rating: 5,
-              },
-              {
-                name: "Michael Chen",
-                role: "Marketing Director",
-                content:
-                  "The Facebook ads course was incredibly valuable. Our ROI improved by 300% after implementing the strategies taught.",
-                rating: 5,
-              },
-              {
-                name: "Emily Davis",
-                role: "Small Business Owner",
-                content:
-                  "Professional, reliable, and delivers quality work on time. I highly recommend Tobix Technology for any web development needs.",
-                rating: 5,
-              },
-            ].map((testimonial, index) => (
-              <Card key={index} className="card-hover border-0 shadow-lg">
-                <CardContent className="p-6">
-                  <div className="flex mb-4">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                    ))}
-                  </div>
-                  <p className="text-gray-600 dark:text-gray-300 mb-4">"{testimonial.content}"</p>
-                  <div>
-                    <div className="font-semibold">{testimonial.name}</div>
-                    <div className="text-sm text-gray-500">{testimonial.role}</div>
-                  </div>
-                </CardContent>
-              </Card>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 px-4 md:px-12 lg:px-24 bg-gradient-to-r from-blue-500 to-indigo-600 text-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Start Your Project?</h2>
-          <p className="text-xl mb-8 opacity-90">
-            Let's work together to bring your ideas to life and grow your business online
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" variant="secondary" className="btn-hover">
-              <Link href="/contact">
-                Get In Touch <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="btn-hover border-white text-white hover:bg-white hover:text-blue-600 bg-transparent"
-            >
-              <Link href="/courses">
-                View Courses <ChevronRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
+      {/* ── Get Familiar with Tobix Tech ── */}
+      <section className="py-20 px-4 md:px-12 lg:px-24">
+        <div className="max-w-7xl mx-auto">
+          <div className="bg-gradient-to-br from-cyan-950/40 to-sky-950/20 border border-cyan-400/15 rounded-2xl p-10 md:p-14 text-center space-y-6">
+            <div className="inline-flex items-center gap-2 bg-cyan-400/10 border border-cyan-400/20 text-cyan-400 text-xs font-semibold px-3 py-1.5 rounded-full">
+              Get Familiar with Tobix Tech
+            </div>
+            <h2 className="text-2xl md:text-3xl font-bold text-pretty max-w-xl mx-auto">
+              Learn to build real things and run profitable ad campaigns
+            </h2>
+            <p className="text-gray-400 text-sm max-w-lg mx-auto leading-relaxed">
+              Tobix Tech offers hands-on courses in web development and digital advertising. Whether
+              you&apos;re a student or professional, these skills will set you apart.
+            </p>
+            <div className="flex flex-wrap gap-4 justify-center">
+              <Button
+                asChild
+                size="lg"
+                className="bg-cyan-400 hover:bg-cyan-300 text-[#080d17] font-bold px-8 rounded-xl"
+              >
+                <Link href="/courses">Browse Courses</Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="border-white/15 text-white hover:bg-white/5 bg-transparent rounded-xl"
+              >
+                <Link href="/contact">Get in Touch</Link>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
+
     </div>
   )
 }

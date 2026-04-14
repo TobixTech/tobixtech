@@ -11,36 +11,23 @@ import { Toaster } from "@/components/ui/toaster"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Ikeh Dominion – Tobix Technology | Web Development & Digital Marketing Courses",
+  title: "FUOYE Student Hub | Accommodation, JAMB Guide & Campus Life | Tobix Tech by Ikeh Dominion",
   description:
-    "Master web development and digital marketing with Tobix Technology. Learn React, Next.js, Google Ads, Facebook Ads, TikTok Ads, Pinterest Ads, and more from industry expert Ikeh Dominion.",
+    "Your complete guide to Federal University Oye-Ekiti (FUOYE). Find accommodation with AI negotiation, check JAMB cut-off marks, join the student community, and get admission guidance. Built by Ikeh Dominion, FUOYE student and founder of Tobix Tech.",
   keywords: [
-    "web development",
-    "digital marketing",
-    "React",
-    "Next.js",
-    "Facebook Ads",
-    "Google Ads",
-    "TikTok Ads",
-    "Pinterest Ads",
-    "Snapchat Ads",
-    "online courses",
-    "programming",
-    "advertising",
-    "Ikeh Dominion",
+    "FUOYE accommodation",
+    "Federal University Oye-Ekiti",
+    "FUOYE JAMB cut-off marks",
+    "FUOYE student guide",
+    "student accommodation Oye-Ekiti",
+    "FUOYE admission 2025 2026",
+    "JAMB FUOYE",
+    "FUOYE hostel",
+    "Oye-Ekiti accommodation",
+    "Ikeh Dominion FUOYE",
     "Tobix Technology",
-    "moBix",
-    "moBix TV",
-    "streaming",
-    "tobix",
-    "tech",
-    "dominion",
-    "ikeh",
-    "full-stack developer",
-    "digital marketing expert",
-    "web developer Nigeria",
-    "tech courses",
-    "ads management",
+    "web development Nigeria",
+    "full-stack developer FUOYE",
   ],
   authors: [{ name: "Ikeh Dominion – Tobix Technology", url: "https://tobixtech.name.ng" }],
   creator: "Ikeh Dominion",
@@ -85,15 +72,18 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon-light-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icon-dark-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/apple-icon.png", sizes: "192x192", type: "image/png" },
+      {
+        url: "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/1002834394-dmIxWDzCRXfYkPAI0aJxHDDrEtbN24.jpg",
+        type: "image/jpeg",
+      },
     ],
-    shortcut: "/favicon.ico",
+    shortcut: "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/1002834394-dmIxWDzCRXfYkPAI0aJxHDDrEtbN24.jpg",
     apple: [
-      { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
-      { url: "/apple-touch-icon.jpg", sizes: "180x180", type: "image/jpeg" },
+      {
+        url: "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/1002834394-dmIxWDzCRXfYkPAI0aJxHDDrEtbN24.jpg",
+        sizes: "180x180",
+        type: "image/jpeg",
+      },
     ],
   },
   manifest: "/site.webmanifest",
@@ -106,7 +96,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className="bg-[#080d17]">
       <head>
         <meta name="google-site-verification" content="KsHLVKImP75WO9cPCvAMo6LNrIctfONwIOWxvzYiUEI" />
         <meta name="author" content="Ikeh Dominion" />
@@ -124,8 +114,8 @@ export default function RootLayout({
               url: "https://tobixtech.name.ng",
               image:
                 "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg",
-              description: "Full-Stack Web Developer and Digital Marketing Expert. Founder of Tobix Technology.",
-              jobTitle: "Web Developer & Digital Marketing Expert",
+              description: "Full-Stack Web Developer, Digital Marketing Expert, and Software Engineering student at FUOYE (Federal University Oye-Ekiti). Founder of Tobix Technology.",
+              jobTitle: "Web Developer, Digital Marketer & FUOYE Software Engineering Student",
               worksFor: {
                 "@type": "Organization",
                 name: "Tobix Technology",
@@ -212,9 +202,8 @@ export default function RootLayout({
         />
       </head>
       <body className={inter.className}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <div className="relative min-h-screen flex flex-col">
-            <div className="fixed inset-0 bg-gradient-to-br from-cyan-50 via-blue-50 to-purple-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800 -z-10" />
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+          <div className="relative min-h-screen flex flex-col bg-[#080d17] text-white">
             <Navigation />
             <main className="flex-1">{children}</main>
             <Footer />

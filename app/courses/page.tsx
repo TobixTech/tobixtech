@@ -1,206 +1,194 @@
-import { CourseCard } from "@/components/course-card"
-import { Button } from "@/components/ui/button"
-import { BookOpen, Users, Clock, Award } from "lucide-react"
+import Link from "next/link"
+import { createClient } from "@/lib/supabase/server"
+import {
+  BookOpen,
+  Clock,
+  MonitorPlay,
+  Star,
+  Users,
+  ArrowRight,
+  MessageCircle,
+} from "lucide-react"
 
-const courses = [
-  {
-    id: "meta-facebook-ads",
-    title: "Meta Facebook Ads Mastery",
-    description: "Complete guide to Facebook advertising, from setup to advanced optimization strategies.",
-    price: "$97",
-    duration: "6 weeks",
-    students: "1,200+",
-    level: "Beginner to Advanced",
-    image: "/placeholder.svg?height=300&width=400",
-    features: [
-      "Campaign setup and optimization",
-      "Audience targeting strategies",
-      "Ad creative best practices",
-      "Analytics and reporting",
-      "Advanced scaling techniques",
-    ],
-  },
-  {
-    id: "web-development-fundamentals",
-    title: "Web Development Fundamentals",
-    description: "Learn HTML, CSS, JavaScript, and modern web development practices from scratch.",
-    price: "$127",
-    duration: "8 weeks",
-    students: "800+",
-    level: "Beginner",
-    image: "/placeholder.svg?height=300&width=400",
-    features: [
-      "HTML5 & CSS3 mastery",
-      "JavaScript fundamentals",
-      "Responsive design",
-      "Git version control",
-      "Project deployment",
-    ],
-  },
-  {
-    id: "react-nextjs-bootcamp",
-    title: "React & Next.js Bootcamp",
-    description: "Build modern web applications with React and Next.js framework.",
-    price: "$197",
-    duration: "10 weeks",
-    students: "600+",
-    level: "Intermediate",
-    image: "/placeholder.svg?height=300&width=400",
-    features: [
-      "React fundamentals & hooks",
-      "Next.js app router",
-      "State management",
-      "API integration",
-      "Full-stack development",
-    ],
-  },
-  {
-    id: "google-ads-mastery",
-    title: "Google Ads Complete Mastery",
-    description:
-      "Master Google Ads from basics to advanced strategies. Learn Search, Display, YouTube, and Shopping campaigns.",
-    price: "$89",
-    duration: "5 weeks",
-    students: "950+",
-    level: "Beginner to Advanced",
-    image: "/placeholder.svg?height=300&width=400",
-    features: [
-      "Google Ads account setup",
-      "Search & Display campaigns",
-      "YouTube advertising",
-      "Shopping campaigns",
-      "Advanced optimization",
-    ],
-  },
-  {
-    id: "pinterest-ads-pro",
-    title: "Pinterest Ads Professional",
-    description: "Learn Pinterest advertising strategies to drive traffic and sales with visual content marketing.",
-    price: "$59",
-    duration: "4 weeks",
-    students: "720+",
-    level: "Beginner to Intermediate",
-    image: "/placeholder.svg?height=300&width=400",
-    features: [
-      "Pinterest Business setup",
-      "Pin creation strategies",
-      "Audience targeting",
-      "Campaign optimization",
-      "Analytics & reporting",
-    ],
-  },
-  {
-    id: "snapchat-ads-advanced",
-    title: "Snapchat Ads Advanced",
-    description: "Master Snapchat advertising to reach younger audiences with engaging AR and video content.",
-    price: "$79",
-    duration: "4 weeks",
-    students: "540+",
-    level: "Intermediate",
-    image: "/placeholder.svg?height=300&width=400",
-    features: [
-      "Snapchat Ads Manager",
-      "AR Lens advertising",
-      "Video ad creation",
-      "Audience targeting",
-      "Campaign optimization",
-    ],
-  },
-  {
-    id: "tiktok-ads-mastery",
-    title: "TikTok Ads Complete Mastery",
-    description: "Learn TikTok advertising to reach Gen Z and millennials with viral video content strategies.",
-    price: "$89",
-    duration: "5 weeks",
-    students: "680+",
-    level: "Beginner to Advanced",
-    image: "/placeholder.svg?height=300&width=400",
-    features: [
-      "TikTok Ads Manager setup",
-      "Video content creation",
-      "Viral marketing strategies",
-      "Audience targeting",
-      "Performance optimization",
-    ],
-  },
-  {
-    id: "other-ads-coming-soon",
-    title: "Other Advertising Platforms",
-    description: "COMING SOON....... More advertising platforms and strategies will be available soon!",
-    price: "TBA",
-    duration: "Coming Soon",
-    students: "0",
-    level: "All Levels",
-    image: "/placeholder.svg?height=300&width=400",
-    features: ["LinkedIn Ads", "Twitter Ads", "Reddit Ads", "Quora Ads", "And many more..."],
-  },
-]
+interface Course {
+  id: string
+  title: string
+  slug: string
+  description: string
+  price: number
+  duration: string
+  level: string
+  category: string
+  cover_image_url: string
+  whatsapp_link: string
+  is_published: boolean
+  is_featured: boolean
+}
 
-export default function CoursesPage() {
-  return (
-    <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">
-            Professional <span className="text-blue-500">Courses</span>
-          </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Master web development and digital marketing with our comprehensive courses. Learn from industry experience
-            and build real-world projects.
-          </p>
-        </div>
+export const revalidate = 60
 
-        {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-16">
-          <div className="text-center">
-            <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mx-auto mb-3">
-              <Users className="h-6 w-6 text-blue-500" />
-            </div>
-            <div className="text-2xl font-bold">4,590+</div>
-            <div className="text-gray-600 dark:text-gray-300">Students</div>
+export default async function CoursesPage() {
+  const supabase = await createClient()
+  const { data: courses } = await supabase
+    .from("courses")
+    .select("*")
+    .eq("is_published", true)
+    .order("is_featured", { ascending: false })
+    .order("created_at", { ascending: false })
+
+  const allCourses: Course[] = courses || []
+  const featured = allCourses.filter((c) => c.is_featured)
+  const rest = allCourses.filter((c) => !c.is_featured)
+
+  const levelColor: Record<string, string> = {
+    Beginner: "bg-cyan-400/10 text-cyan-400",
+    Intermediate: "bg-amber-400/10 text-amber-400",
+    Advanced: "bg-rose-400/10 text-rose-400",
+  }
+
+  function CourseCard({ course }: { course: Course }) {
+    return (
+      <div className="bg-slate-900/60 border border-slate-700/50 hover:border-cyan-400/30 rounded-2xl overflow-hidden flex flex-col transition-all duration-300 group">
+        {course.cover_image_url ? (
+          <div className="h-44 overflow-hidden">
+            <img
+              src={course.cover_image_url}
+              alt={course.title}
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
           </div>
-          <div className="text-center">
-            <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mx-auto mb-3">
-              <BookOpen className="h-6 w-6 text-blue-500" />
-            </div>
-            <div className="text-2xl font-bold">8</div>
-            <div className="text-gray-600 dark:text-gray-300">Courses</div>
+        ) : (
+          <div className="h-44 bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center">
+            <MonitorPlay size={36} className="text-slate-700" />
           </div>
-          <div className="text-center">
-            <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mx-auto mb-3">
-              <Clock className="h-6 w-6 text-blue-500" />
-            </div>
-            <div className="text-2xl font-bold">50+</div>
-            <div className="text-gray-600 dark:text-gray-300">Hours</div>
-          </div>
-          <div className="text-center">
-            <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mx-auto mb-3">
-              <Award className="h-6 w-6 text-blue-500" />
-            </div>
-            <div className="text-2xl font-bold">95%</div>
-            <div className="text-gray-600 dark:text-gray-300">Success Rate</div>
-          </div>
-        </div>
+        )}
 
-        {/* Courses Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {courses.map((course) => (
-            <CourseCard key={course.id} course={course} />
-          ))}
-        </div>
+        <div className="p-5 flex flex-col flex-1">
+          <div className="flex items-center gap-2 mb-3 flex-wrap">
+            {course.is_featured && (
+              <span className="flex items-center gap-1 text-xs bg-yellow-400/10 text-yellow-400 px-2 py-0.5 rounded-full font-medium">
+                <Star size={9} /> Featured
+              </span>
+            )}
+            <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${levelColor[course.level] ?? "bg-slate-700 text-slate-300"}`}>
+              {course.level}
+            </span>
+            {course.category && (
+              <span className="text-xs text-slate-500">{course.category}</span>
+            )}
+          </div>
 
-        {/* CTA Section */}
-        <div className="mt-16 text-center bg-blue-50 dark:bg-slate-800 rounded-2xl p-8">
-          <h2 className="text-2xl font-bold mb-4">Ready to Start Learning?</h2>
-          <p className="text-gray-600 dark:text-gray-300 mb-6">
-            Join thousands of students who have transformed their careers with our courses.
-          </p>
-          <Button size="lg" className="bg-blue-500 hover:bg-blue-600">
-            Get Started Today
-          </Button>
+          <h2 className="font-bold text-white text-sm leading-snug mb-2 group-hover:text-cyan-400 transition-colors">
+            {course.title}
+          </h2>
+
+          {course.description && (
+            <p className="text-slate-400 text-xs leading-relaxed line-clamp-3 flex-1 mb-4">
+              {course.description}
+            </p>
+          )}
+
+          <div className="flex items-center gap-3 text-slate-500 text-xs mb-4">
+            {course.duration && (
+              <span className="flex items-center gap-1">
+                <Clock size={11} /> {course.duration}
+              </span>
+            )}
+          </div>
+
+          <div className="flex items-center justify-between mt-auto pt-3 border-t border-slate-700/40">
+            <span className="text-cyan-400 font-bold text-base">
+              {course.price === 0 ? "Free" : `₦${course.price.toLocaleString()}`}
+            </span>
+            {course.whatsapp_link ? (
+              <a
+                href={course.whatsapp_link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold text-xs px-3.5 py-2 rounded-xl transition-colors"
+              >
+                <MessageCircle size={13} /> Enroll
+              </a>
+            ) : (
+              <Link
+                href={`/courses/${course.slug}`}
+                className="flex items-center gap-1.5 text-xs text-cyan-400 hover:gap-2.5 transition-all"
+              >
+                Learn more <ArrowRight size={12} />
+              </Link>
+            )}
+          </div>
         </div>
       </div>
+    )
+  }
+
+  return (
+    <div className="min-h-screen bg-[#080d17] text-white">
+      {/* Hero */}
+      <section className="relative pt-24 pb-12 px-4 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-cyan-950/20 to-transparent pointer-events-none" />
+        <div className="max-w-4xl mx-auto relative text-center">
+          <div className="inline-flex items-center gap-2 bg-cyan-400/10 border border-cyan-400/20 text-cyan-400 text-xs font-medium px-3 py-1.5 rounded-full mb-5">
+            <MonitorPlay size={12} />
+            Tobix Tech Courses
+          </div>
+          <h1 className="text-3xl md:text-4xl font-bold text-white mb-3 text-balance">
+            Level Up Your <span className="text-cyan-400">Skills</span>
+          </h1>
+          <p className="text-slate-400 max-w-lg mx-auto text-sm leading-relaxed">
+            Practical courses in web development and digital marketing — built by Tobix Tech for students and professionals.
+          </p>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="max-w-5xl mx-auto px-4 mb-10">
+        <div className="grid grid-cols-3 gap-4">
+          {[
+            { icon: <BookOpen size={18} />, value: `${allCourses.length}`, label: "Courses" },
+            { icon: <Users size={18} />, value: "500+", label: "Students" },
+            { icon: <Star size={18} />, value: `${featured.length}`, label: "Featured" },
+          ].map((stat) => (
+            <div key={stat.label} className="bg-slate-900/60 border border-slate-700/40 rounded-2xl p-5 text-center">
+              <div className="text-cyan-400 flex justify-center mb-2">{stat.icon}</div>
+              <p className="text-white font-bold text-xl">{stat.value}</p>
+              <p className="text-slate-500 text-xs mt-0.5">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Courses */}
+      <section className="max-w-5xl mx-auto px-4 pb-24 space-y-10">
+        {allCourses.length === 0 ? (
+          <div className="text-center py-20 text-slate-500">
+            <MonitorPlay size={40} className="mx-auto mb-3 opacity-30" />
+            <p>No courses available yet. Check back soon.</p>
+          </div>
+        ) : (
+          <>
+            {featured.length > 0 && (
+              <div>
+                <h2 className="text-base font-bold text-white mb-4 flex items-center gap-2">
+                  <Star size={15} className="text-yellow-400" /> Featured Courses
+                </h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {featured.map((c) => <CourseCard key={c.id} course={c} />)}
+                </div>
+              </div>
+            )}
+            {rest.length > 0 && (
+              <div>
+                <h2 className="text-base font-bold text-white mb-4">All Courses</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {rest.map((c) => <CourseCard key={c.id} course={c} />)}
+                </div>
+              </div>
+            )}
+          </>
+        )}
+      </section>
     </div>
   )
 }
