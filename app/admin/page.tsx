@@ -28,6 +28,13 @@ import {
   HelpCircle,
   ChevronDown,
   ChevronUp,
+  Send,
+  Upload,
+  MessageCircle,
+  RefreshCw,
+  FileText,
+  Video,
+  ImageIcon,
 } from "lucide-react"
 
 type Tab =
@@ -40,6 +47,39 @@ type Tab =
   | "agreements"
   | "chat_history"
   | "ads"
+  | "partner_applications"
+
+interface HostelApplication {
+  id: string
+  applicant_name: string
+  applicant_email: string
+  applicant_phone: string
+  hostel_name: string
+  location: string
+  type: string
+  min_price: number
+  max_price: number
+  rooms_available: number
+  landlord_whatsapp: string
+  description: string | null
+  amenities: string[]
+  image_urls: string[]
+  video_url: string | null
+  additional_files: string[]
+  status: "pending" | "approved" | "rejected"
+  admin_notes: string | null
+  ai_rules: string | null
+  accommodation_id: string | null
+  created_at: string
+}
+
+interface PartnerMessage {
+  id: string
+  application_id: string
+  sender: "partner" | "admin"
+  message: string
+  created_at: string
+}
 
 interface Accommodation {
   id: string
@@ -205,6 +245,13 @@ export default function AdminPage() {
   const [agreements, setAgreements] = useState<AgreementCode[]>([])
   const [chatHistories, setChatHistories] = useState<ChatHistory[]>([])
   const [expandedChat, setExpandedChat] = useState<string | null>(null)
+  const [partnerApplications, setPartnerApplications] = useState<HostelApplication[]>([])
+  const [selectedPartnerApp, setSelectedPartnerApp] = useState<HostelApplication | null>(null)
+  const [partnerMessages, setPartnerMessages] = useState<PartnerMessage[]>([])
+  const [partnerAdminMsg, setPartnerAdminMsg] = useState("")
+  const [uploadingMedia, setUploadingMedia] = useState(false)
+  const [partnerFilter, setPartnerFilter] = useState<"all" | "pending" | "approved" | "rejected">("all")
+  const [editingAppRules, setEditingAppRules] = useState<string>("")
 
   // Courses sub-tab
   const [courseSubTab, setCourseSubTab] = useState<"list" | "modules" | "quizzes">("list")
@@ -240,6 +287,7 @@ export default function AdminPage() {
         supabase.from("ai_prompts").select("*"),
         supabase.from("agreement_codes").select("*").order("created_at", { ascending: false }),
         supabase.from("chat_histories").select("*").order("updated_at", { ascending: false }),
+        supabase.from("hostel_applications").select("*").order("created_at", { ascending: false }),
       ])
 
       const val = <T,>(r: PromiseSettledResult<T>, fallback: T): T =>
@@ -256,6 +304,7 @@ export default function AdminPage() {
       const prompts   = val(results[8], { data: [] }) as { data: AiPrompt[] | null }
       const codes     = val(results[9], { data: [] }) as { data: AgreementCode[] | null }
       const chats     = val(results[10], { data: [] }) as { data: ChatHistory[] | null }
+      const partnerApps = val(results[11], { data: [] }) as { data: HostelApplication[] | null }
 
       setAccommodations(accoms.data || [])
       setBlogPosts(posts.data || [])
@@ -268,6 +317,7 @@ export default function AdminPage() {
       setAiPrompts(prompts.data || [])
       setAgreements(codes.data || [])
       setChatHistories(chats.data || [])
+      setPartnerApplications(partnerApps.data || [])
     } catch (err) {
       console.error("[admin] fetchAll error:", err)
     } finally {
@@ -284,6 +334,101 @@ export default function AdminPage() {
   function flash(m: string) {
     setMsg(m)
     setTimeout(() => setMsg(""), 3000)
+  }
+
+  // --- PARTNER APPLICATIONS ---
+  async function loadPartnerMessages(appId: string) {
+    const { data } = await supabase
+      .from("partner_messages")
+      .select("*")
+      .eq("application_id", appId)
+      .order("created_at", { ascending: true })
+    setPartnerMessages(data ?? [])
+  }
+
+  async function selectPartnerApp(app: HostelApplication) {
+    setSelectedPartnerApp(app)
+    setEditingAppRules(app.ai_rules ?? "")
+    await loadPartnerMessages(app.id)
+  }
+
+  async function updatePartnerStatus(app: HostelApplication, status: "approved" | "rejected", notes: string) {
+    setSaving(true)
+    const updates: Partial<HostelApplication> = { status, admin_notes: notes || null }
+
+    if (status === "approved") {
+      // Create accommodation entry from application
+      const { data: newAccom } = await supabase.from("accommodations").insert({
+        name: app.hostel_name,
+        location: app.location,
+        type: app.type,
+        min_price: app.min_price,
+        max_price: app.max_price,
+        rooms_available: app.rooms_available,
+        landlord_whatsapp: app.landlord_whatsapp,
+        description: app.description,
+        amenities: app.amenities,
+        image_url: app.image_urls?.[0] ?? null,
+        image_urls: app.image_urls ?? [],
+        video_url: app.video_url,
+        ai_rules: app.ai_rules,
+        is_available: true,
+      }).select("id").single()
+
+      if (newAccom?.id) updates.accommodation_id = newAccom.id
+    }
+
+    await supabase.from("hostel_applications").update(updates).eq("id", app.id)
+    await fetchAll()
+    setSelectedPartnerApp((p) => p ? { ...p, ...updates } : null)
+    flash(status === "approved" ? "Application approved and hostel listed!" : "Application rejected.")
+    setSaving(false)
+  }
+
+  async function savePartnerAiRules(appId: string) {
+    setSaving(true)
+    await supabase.from("hostel_applications").update({ ai_rules: editingAppRules }).eq("id", appId)
+    // also update linked accommodation if it exists
+    const app = partnerApplications.find((a) => a.id === appId)
+    if (app?.accommodation_id) {
+      await supabase.from("accommodations").update({ ai_rules: editingAppRules }).eq("id", app.accommodation_id)
+    }
+    await fetchAll()
+    flash("AI rules saved.")
+    setSaving(false)
+  }
+
+  async function updatePartnerMedia(appId: string, fields: { image_urls?: string[]; video_url?: string; additional_files?: string[] }) {
+    setSaving(true)
+    await supabase.from("hostel_applications").update(fields).eq("id", appId)
+    const app = partnerApplications.find((a) => a.id === appId)
+    if (app?.accommodation_id) {
+      const accomUpdate: Record<string, unknown> = {}
+      if (fields.image_urls) {
+        accomUpdate.image_url = fields.image_urls[0] ?? null
+        accomUpdate.image_urls = fields.image_urls
+      }
+      if (fields.video_url !== undefined) accomUpdate.video_url = fields.video_url
+      if (Object.keys(accomUpdate).length > 0) {
+        await supabase.from("accommodations").update(accomUpdate).eq("id", app.accommodation_id)
+      }
+    }
+    await fetchAll()
+    setSelectedPartnerApp((p) => p ? { ...p, ...fields } : null)
+    flash("Media updated!")
+    setSaving(false)
+  }
+
+  async function sendPartnerAdminMessage(appId: string) {
+    if (!partnerAdminMsg.trim()) return
+    await supabase.from("partner_messages").insert({
+      application_id: appId,
+      sender: "admin",
+      message: partnerAdminMsg.trim(),
+    })
+    setPartnerAdminMsg("")
+    await loadPartnerMessages(appId)
+    flash("Message sent.")
   }
 
   // --- ACCOMMODATIONS ---
@@ -558,6 +703,12 @@ export default function AdminPage() {
       count: agreements.filter((a) => !a.is_verified).length,
     },
     { id: "chat_history", label: "Chat History", icon: <History size={14} />, count: chatHistories.length },
+    {
+      id: "partner_applications",
+      label: "Partner Applications",
+      icon: <Building2 size={14} />,
+      count: partnerApplications.filter((a) => a.status === "pending").length,
+    },
   ]
 
   const SaveCancel = ({ onSave, onCancel }: { onSave: () => void; onCancel: () => void }) => (
@@ -2298,6 +2449,269 @@ export default function AdminPage() {
                     <p className="text-slate-500 text-sm text-center py-8">No chat histories yet.</p>
                   )}
                 </div>
+              </div>
+            )}
+
+            {/* ===== PARTNER APPLICATIONS ===== */}
+            {tab === "partner_applications" && (
+              <div className="flex gap-6 h-[calc(100vh-200px)]">
+                {/* Applications list */}
+                <div className="w-80 shrink-0 flex flex-col gap-3 overflow-y-auto">
+                  <div className="flex items-center justify-between">
+                    <h2 className="text-base font-bold text-white">Partner Applications</h2>
+                    <button onClick={fetchAll} className="text-slate-400 hover:text-white p-1">
+                      <RefreshCw size={14} />
+                    </button>
+                  </div>
+                  {/* Filter */}
+                  <div className="flex gap-1">
+                    {(["all", "pending", "approved", "rejected"] as const).map((f) => (
+                      <button
+                        key={f}
+                        onClick={() => setPartnerFilter(f)}
+                        className={`flex-1 text-xs py-1.5 rounded-lg capitalize transition-colors ${
+                          partnerFilter === f
+                            ? "bg-cyan-500/20 text-cyan-400 border border-cyan-400/30"
+                            : "bg-slate-800/60 text-slate-400 hover:text-white"
+                        }`}
+                      >
+                        {f}
+                      </button>
+                    ))}
+                  </div>
+                  {partnerApplications
+                    .filter((a) => partnerFilter === "all" || a.status === partnerFilter)
+                    .map((app) => (
+                      <button
+                        key={app.id}
+                        onClick={() => selectPartnerApp(app)}
+                        className={`text-left bg-slate-900/60 border rounded-xl p-3 transition-colors ${
+                          selectedPartnerApp?.id === app.id
+                            ? "border-cyan-400/40 bg-cyan-500/5"
+                            : "border-slate-700/50 hover:border-slate-600"
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="flex-1 min-w-0">
+                            <p className="text-white text-sm font-medium truncate">{app.hostel_name}</p>
+                            <p className="text-slate-500 text-xs truncate">{app.applicant_name}</p>
+                            <p className="text-slate-600 text-xs">{new Date(app.created_at).toLocaleDateString()}</p>
+                          </div>
+                          <span className={`shrink-0 text-xs px-2 py-0.5 rounded-full border ${
+                            app.status === "pending" ? "bg-yellow-400/10 border-yellow-400/30 text-yellow-400" :
+                            app.status === "approved" ? "bg-green-400/10 border-green-400/30 text-green-400" :
+                            "bg-red-400/10 border-red-400/30 text-red-400"
+                          }`}>
+                            {app.status}
+                          </span>
+                        </div>
+                      </button>
+                    ))}
+                  {partnerApplications.filter((a) => partnerFilter === "all" || a.status === partnerFilter).length === 0 && (
+                    <p className="text-slate-500 text-sm text-center py-8">No {partnerFilter !== "all" ? partnerFilter : ""} applications.</p>
+                  )}
+                </div>
+
+                {/* Application detail panel */}
+                {selectedPartnerApp ? (
+                  <div className="flex-1 overflow-y-auto space-y-4">
+                    {/* Header */}
+                    <div className="flex items-start justify-between">
+                      <div>
+                        <h3 className="text-white font-bold text-lg">{selectedPartnerApp.hostel_name}</h3>
+                        <p className="text-slate-400 text-sm">{selectedPartnerApp.applicant_name} · {selectedPartnerApp.applicant_email}</p>
+                        <p className="text-slate-500 text-xs">{selectedPartnerApp.applicant_phone} · WhatsApp: {selectedPartnerApp.landlord_whatsapp}</p>
+                      </div>
+                      <span className={`text-xs px-3 py-1 rounded-full border ${
+                        selectedPartnerApp.status === "pending" ? "bg-yellow-400/10 border-yellow-400/30 text-yellow-400" :
+                        selectedPartnerApp.status === "approved" ? "bg-green-400/10 border-green-400/30 text-green-400" :
+                        "bg-red-400/10 border-red-400/30 text-red-400"
+                      }`}>
+                        {selectedPartnerApp.status}
+                      </span>
+                    </div>
+
+                    {/* Details */}
+                    <div className="bg-slate-900/60 border border-slate-700/40 rounded-xl p-4 grid grid-cols-2 gap-3 text-sm">
+                      {[
+                        ["Location", selectedPartnerApp.location],
+                        ["Type", selectedPartnerApp.type],
+                        ["Price Range", `NGN ${selectedPartnerApp.min_price.toLocaleString()} – ${selectedPartnerApp.max_price.toLocaleString()}`],
+                        ["Rooms", String(selectedPartnerApp.rooms_available)],
+                        ["Amenities", (selectedPartnerApp.amenities ?? []).join(", ") || "None"],
+                      ].map(([label, value]) => (
+                        <div key={label}>
+                          <span className="text-slate-500 text-xs block">{label}</span>
+                          <span className="text-slate-200 text-xs">{value}</span>
+                        </div>
+                      ))}
+                      {selectedPartnerApp.description && (
+                        <div className="col-span-2">
+                          <span className="text-slate-500 text-xs block">Description</span>
+                          <span className="text-slate-200 text-xs">{selectedPartnerApp.description}</span>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Approve / Reject — only show if pending */}
+                    {selectedPartnerApp.status === "pending" && (
+                      <div className="bg-slate-900/60 border border-slate-700/40 rounded-xl p-4 space-y-3">
+                        <h4 className="text-white font-semibold text-sm">Review Decision</h4>
+                        <textarea
+                          id="admin-notes-input"
+                          placeholder="Admin notes (optional — shown to applicant)..."
+                          rows={2}
+                          className={textareaCls}
+                        />
+                        <div className="flex gap-3">
+                          <button
+                            onClick={() => {
+                              const notes = (document.getElementById("admin-notes-input") as HTMLTextAreaElement)?.value ?? ""
+                              updatePartnerStatus(selectedPartnerApp, "approved", notes)
+                            }}
+                            disabled={saving}
+                            className="flex-1 bg-green-500/20 hover:bg-green-500/30 text-green-400 border border-green-400/30 font-semibold text-sm py-2 rounded-xl transition-colors flex items-center justify-center gap-2"
+                          >
+                            <Check size={14} /> Approve & List
+                          </button>
+                          <button
+                            onClick={() => {
+                              const notes = (document.getElementById("admin-notes-input") as HTMLTextAreaElement)?.value ?? ""
+                              updatePartnerStatus(selectedPartnerApp, "rejected", notes)
+                            }}
+                            disabled={saving}
+                            className="flex-1 bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-400/20 font-semibold text-sm py-2 rounded-xl transition-colors flex items-center justify-center gap-2"
+                          >
+                            <X size={14} /> Reject
+                          </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Media Upload */}
+                    <div className="bg-slate-900/60 border border-slate-700/40 rounded-xl p-4 space-y-3">
+                      <h4 className="text-white font-semibold text-sm flex items-center gap-2">
+                        <Upload size={14} className="text-cyan-400" /> Upload Media
+                      </h4>
+                      <div>
+                        <label className="text-slate-400 text-xs mb-1 block flex items-center gap-1.5"><ImageIcon size={11} /> Image URLs (comma-separated)</label>
+                        <input
+                          defaultValue={(selectedPartnerApp.image_urls ?? []).join(", ")}
+                          id="img-urls-input"
+                          placeholder="https://..., https://..."
+                          className={inputCls}
+                        />
+                      </div>
+                      <div>
+                        <label className="text-slate-400 text-xs mb-1 block flex items-center gap-1.5"><Video size={11} /> Video URL</label>
+                        <input
+                          defaultValue={selectedPartnerApp.video_url ?? ""}
+                          id="video-url-input"
+                          placeholder="https://..."
+                          className={inputCls}
+                        />
+                      </div>
+                      <div>
+                        <label className="text-slate-400 text-xs mb-1 block flex items-center gap-1.5"><FileText size={11} /> Additional File URLs (comma-separated)</label>
+                        <input
+                          defaultValue={(selectedPartnerApp.additional_files ?? []).join(", ")}
+                          id="extra-files-input"
+                          placeholder="https://..."
+                          className={inputCls}
+                        />
+                      </div>
+                      <button
+                        disabled={uploadingMedia || saving}
+                        onClick={() => {
+                          const imgUrls = (document.getElementById("img-urls-input") as HTMLInputElement)?.value
+                            .split(",").map((s) => s.trim()).filter(Boolean)
+                          const videoUrl = (document.getElementById("video-url-input") as HTMLInputElement)?.value.trim() || null
+                          const extraFiles = (document.getElementById("extra-files-input") as HTMLInputElement)?.value
+                            .split(",").map((s) => s.trim()).filter(Boolean)
+                          updatePartnerMedia(selectedPartnerApp.id, {
+                            image_urls: imgUrls,
+                            video_url: videoUrl ?? undefined,
+                            additional_files: extraFiles,
+                          })
+                        }}
+                        className="bg-cyan-500 hover:bg-cyan-400 disabled:opacity-60 text-slate-900 font-semibold text-sm px-4 py-2 rounded-xl transition-colors flex items-center gap-2"
+                      >
+                        <Upload size={13} /> Save Media
+                      </button>
+                    </div>
+
+                    {/* AI Rules */}
+                    <div className="bg-slate-900/60 border border-slate-700/40 rounded-xl p-4 space-y-3">
+                      <h4 className="text-white font-semibold text-sm flex items-center gap-2">
+                        <Bot size={14} className="text-cyan-400" /> AI Negotiation Rules
+                      </h4>
+                      <textarea
+                        value={editingAppRules}
+                        onChange={(e) => setEditingAppRules(e.target.value)}
+                        rows={4}
+                        placeholder="e.g. Accept all offers above NGN 60,000. Highlight the security feature. Do not negotiate below NGN 55,000."
+                        className={textareaCls}
+                      />
+                      <button
+                        onClick={() => savePartnerAiRules(selectedPartnerApp.id)}
+                        disabled={saving}
+                        className="bg-cyan-500 hover:bg-cyan-400 disabled:opacity-60 text-slate-900 font-semibold text-sm px-4 py-2 rounded-xl transition-colors flex items-center gap-2"
+                      >
+                        <Check size={13} /> Save AI Rules
+                      </button>
+                    </div>
+
+                    {/* Chat with partner */}
+                    <div className="bg-slate-900/60 border border-slate-700/40 rounded-xl overflow-hidden flex flex-col" style={{ height: 320 }}>
+                      <div className="px-4 py-3 border-b border-slate-700/50 flex items-center justify-between">
+                        <span className="text-white text-sm font-medium flex items-center gap-2">
+                          <MessageCircle size={13} className="text-cyan-400" /> Chat with Partner
+                        </span>
+                        <button onClick={() => loadPartnerMessages(selectedPartnerApp.id)} className="text-slate-400 hover:text-white p-1">
+                          <RefreshCw size={12} />
+                        </button>
+                      </div>
+                      <div className="flex-1 overflow-y-auto px-4 py-3 space-y-2">
+                        {partnerMessages.length === 0 ? (
+                          <p className="text-slate-600 text-xs text-center py-6">No messages yet.</p>
+                        ) : partnerMessages.map((m) => (
+                          <div key={m.id} className={`flex ${m.sender === "admin" ? "justify-end" : "justify-start"}`}>
+                            <div className={`max-w-[80%] rounded-xl px-3 py-2 text-xs ${
+                              m.sender === "admin"
+                                ? "bg-cyan-500 text-slate-900 font-medium"
+                                : "bg-slate-800 text-slate-200 border border-slate-700/50"
+                            }`}>
+                              {m.sender === "partner" && <p className="text-slate-400 font-semibold mb-0.5">Partner</p>}
+                              <p>{m.message}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="px-3 py-2 border-t border-slate-700/50 flex gap-2">
+                        <input
+                          value={partnerAdminMsg}
+                          onChange={(e) => setPartnerAdminMsg(e.target.value)}
+                          onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendPartnerAdminMessage(selectedPartnerApp.id) } }}
+                          placeholder="Reply to partner..."
+                          className="flex-1 bg-slate-800 border border-slate-700 text-white placeholder-slate-500 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-cyan-400/50"
+                        />
+                        <button
+                          onClick={() => sendPartnerAdminMessage(selectedPartnerApp.id)}
+                          className="bg-cyan-500 hover:bg-cyan-400 text-slate-900 rounded-xl px-3 py-2 transition-colors"
+                        >
+                          <Send size={13} />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex-1 flex items-center justify-center">
+                    <div className="text-center">
+                      <Building2 size={36} className="text-slate-700 mx-auto mb-3" />
+                      <p className="text-slate-500 text-sm">Select an application to review</p>
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </>

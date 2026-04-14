@@ -84,8 +84,16 @@ ALTER TABLE public.agreement_codes
 -- We handle this in application code (validate-pin route), not a trigger,
 -- so we just ensure the column exists with the right constraints.
 -- rooms_available should never go below 0
-ALTER TABLE public.accommodations
-  ADD CONSTRAINT IF NOT EXISTS rooms_non_negative CHECK (rooms_available >= 0);
+-- Add rooms_non_negative constraint only if it doesn't exist
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'rooms_non_negative' AND conrelid = 'public.accommodations'::regclass
+  ) THEN
+    ALTER TABLE public.accommodations ADD CONSTRAINT rooms_non_negative CHECK (rooms_available >= 0);
+  END IF;
+END$$;
 
 -- Index for performance
 CREATE INDEX IF NOT EXISTS idx_hostel_apps_status ON public.hostel_applications(status);

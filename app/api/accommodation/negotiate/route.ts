@@ -43,7 +43,7 @@ ${listing.ai_rules ?? "Standard negotiation: accept at or above minimum price, p
 General negotiation rules:
 1. If student offers at or above min price -> accept warmly, generate agreement code.
 2. If student offers below min price -> counter slightly above min, explain the listing value using the rules above.
-3. When deal is reached -> say exactly: "Deal confirmed! Your agreement code is: [generate a random 6-character uppercase alphanumeric code, NO hyphens, e.g. TBX4K9 or FX9421]. Share this with your landlord on WhatsApp to confirm your negotiated price of NGN [amount] per year."
+3. When deal is reached -> FIRST ask: "Great! Before I generate your agreement code, what is your full name?" Then once the student provides their name, respond: "Deal confirmed, [name]! Your agreement code is: [generate a random 6-character uppercase alphanumeric code, NO hyphens, e.g. TBX4K9 or FX9421]. Share this code and your name with the landlord on WhatsApp to confirm your negotiated price of NGN [amount] per year."
 4. Be concise, warm, and professional.`
     }
   }
@@ -118,6 +118,11 @@ General negotiation rules:
             .eq("id", accommodationId)
             .single()
 
+          // Try to extract the student's name from the confirmation message
+          // Pattern: "Deal confirmed, [Name]!" or "confirmed, [Name]"
+          const nameMatch = text.match(/(?:confirmed|confirmed,)\s+([A-Z][a-zA-Z\s]{1,40})!/i)
+          const verifiedByName = nameMatch ? nameMatch[1].trim() : null
+
           await supabase.from("agreement_codes").insert({
             code,
             session_id: sessionId,
@@ -125,6 +130,7 @@ General negotiation rules:
             accommodation_name: listing?.name ?? "Unknown",
             negotiated_price: negotiatedPrice,
             status: "active",
+            verified_by_name: verifiedByName,
           })
         }
       }

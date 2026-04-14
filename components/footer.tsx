@@ -11,6 +11,7 @@ export function Footer() {
 
   const links = [
     { label: "Accommodation", href: "/accommodation" },
+    { label: "List Your Hostel", href: "/list-hostel" },
     { label: "Cut-off Marks", href: "/admission" },
     { label: "JAMB Guide", href: "/jamb-guide" },
     { label: "Community", href: "/community" },
@@ -131,7 +132,21 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 pt-8 border-t border-white/8 flex flex-col md:flex-row justify-between items-center gap-3">
+        {/* Partner CTA */}
+        <div className="mt-8 bg-cyan-400/5 border border-cyan-400/10 rounded-2xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <p className="text-white text-sm font-semibold">Own a hostel near FUOYE?</p>
+            <p className="text-gray-500 text-xs mt-0.5">List it on Tobix and earn by connecting with verified students.</p>
+          </div>
+          <Link
+            href="/list-hostel"
+            className="shrink-0 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold text-sm px-5 py-2.5 rounded-xl transition-colors"
+          >
+            Apply as a Partner
+          </Link>
+        </div>
+
+        <div className="mt-8 pt-6 border-t border-white/8 flex flex-col md:flex-row justify-between items-center gap-3">
           <p className="text-xs text-gray-600">
             &copy; {currentYear} Tobix Technology. Built by{" "}
             <Link href="/about" className="text-cyan-400 hover:underline">
@@ -139,10 +154,15 @@ export function Footer() {
             </Link>{" "}
             — FUOYE Student & Developer.
           </p>
-          <p className="text-xs text-gray-700">
-            Get familiar with Tobix Tech{" "}
-            <span className="text-cyan-400">💙</span>
-          </p>
+          <div className="flex items-center gap-4">
+            <Link href="/partner/dashboard" className="text-xs text-gray-600 hover:text-cyan-400 transition-colors">
+              Partner Dashboard
+            </Link>
+            <p className="text-xs text-gray-700">
+              Get familiar with Tobix Tech{" "}
+              <span className="text-cyan-400">💙</span>
+            </p>
+          </div>
         </div>
       </div>
     </footer>
