@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react"
 import { useChat } from "@ai-sdk/react"
+import { DefaultChatTransport } from "ai"
 import {
   MapPin,
   Wifi,
@@ -13,7 +14,6 @@ import {
   X,
   Send,
   Bot,
-  ChevronRight,
   Home,
   Search,
   Filter,
@@ -43,18 +43,27 @@ const amenityIcons: Record<string, React.ReactNode> = {
   Kitchen: <UtensilsCrossed size={13} />,
 }
 
+const SUGGESTIONS = [
+  "What is the best price you can offer?",
+  "Tell me more about this place",
+  "I can pay NGN 15,000",
+]
+
 export default function AccommodationClient({ accommodations }: { accommodations: Accommodation[] }) {
   const [selectedListing, setSelectedListing] = useState<Accommodation | null>(null)
   const [chatOpen, setChatOpen] = useState(false)
   const [search, setSearch] = useState("")
   const [typeFilter, setTypeFilter] = useState("All")
+  const [input, setInput] = useState("")
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
-  const { messages, input, handleInputChange, handleSubmit, isLoading, setMessages } = useChat({
-    api: "/api/accommodation/negotiate",
-    body: { accommodationId: selectedListing?.id ?? null },
-    id: selectedListing?.id ?? "accommodation-chat",
+  const { messages, sendMessage, setMessages, status } = useChat({
+    transport: new DefaultChatTransport({
+      api: "/api/accommodation/negotiate",
+    }),
   })
+
+  const isLoading = status === "streaming" || status === "submitted"
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
@@ -63,6 +72,7 @@ export default function AccommodationClient({ accommodations }: { accommodations
   function openChat(listing: Accommodation) {
     setSelectedListing(listing)
     setMessages([])
+    setInput("")
     setChatOpen(true)
   }
 
@@ -70,6 +80,16 @@ export default function AccommodationClient({ accommodations }: { accommodations
     setChatOpen(false)
     setSelectedListing(null)
     setMessages([])
+    setInput("")
+  }
+
+  function handleSend(text: string) {
+    if (!text.trim() || isLoading || !selectedListing) return
+    sendMessage(
+      { text },
+      { body: { accommodationId: selectedListing.id } }
+    )
+    setInput("")
   }
 
   const types = ["All", ...Array.from(new Set(accommodations.map((a) => a.type)))]
@@ -85,7 +105,7 @@ export default function AccommodationClient({ accommodations }: { accommodations
   return (
     <div className="min-h-screen bg-[#080d17] text-white">
       {/* Hero */}
-      <section className="relative pt-20 pb-12 px-4 overflow-hidden">
+      <section className="relative pt-24 pb-12 px-4 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-cyan-950/20 to-transparent pointer-events-none" />
         <div className="max-w-4xl mx-auto relative text-center">
           <div className="inline-flex items-center gap-2 bg-cyan-400/10 border border-cyan-400/20 text-cyan-400 text-xs font-medium px-3 py-1.5 rounded-full mb-5">
@@ -142,7 +162,7 @@ export default function AccommodationClient({ accommodations }: { accommodations
                 key={listing.id}
                 className="bg-slate-900/60 border border-slate-700/50 hover:border-cyan-400/30 rounded-2xl overflow-hidden transition-all duration-300 group"
               >
-                {/* Image placeholder */}
+                {/* Image */}
                 <div className="h-40 bg-gradient-to-br from-slate-800 to-slate-900 relative overflow-hidden">
                   {listing.image_url ? (
                     <img src={listing.image_url} alt={listing.name} className="w-full h-full object-cover" />
@@ -170,18 +190,21 @@ export default function AccommodationClient({ accommodations }: { accommodations
                     {listing.location}
                   </div>
 
-                  {/* Price */}
                   <div className="flex items-baseline gap-1 mb-3">
-                    <span className="text-cyan-400 font-bold text-lg">₦{listing.min_price.toLocaleString()}</span>
-                    <span className="text-slate-500 text-xs">– ₦{listing.max_price.toLocaleString()} / year</span>
+                    <span className="text-cyan-400 font-bold text-lg">
+                      &#8358;{listing.min_price.toLocaleString()}
+                    </span>
+                    <span className="text-slate-500 text-xs">
+                      {" "}– &#8358;{listing.max_price.toLocaleString()} / year
+                    </span>
                   </div>
 
-                  {/* Description */}
                   {listing.description && (
-                    <p className="text-slate-400 text-xs leading-relaxed mb-3 line-clamp-2">{listing.description}</p>
+                    <p className="text-slate-400 text-xs leading-relaxed mb-3 line-clamp-2">
+                      {listing.description}
+                    </p>
                   )}
 
-                  {/* Amenities */}
                   <div className="flex flex-wrap gap-1.5 mb-4">
                     {listing.amenities?.map((a) => (
                       <span
@@ -194,7 +217,6 @@ export default function AccommodationClient({ accommodations }: { accommodations
                     ))}
                   </div>
 
-                  {/* Actions */}
                   <button
                     onClick={() => openChat(listing)}
                     className="w-full flex items-center justify-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold text-sm py-2.5 rounded-xl transition-colors"
@@ -208,7 +230,6 @@ export default function AccommodationClient({ accommodations }: { accommodations
           </div>
         )}
 
-        {/* Admin note */}
         <p className="text-center text-slate-600 text-xs mt-10">
           Are you a landlord or agent near FUOYE?{" "}
           <Link href="/contact" className="text-cyan-400 hover:underline">
@@ -220,7 +241,10 @@ export default function AccommodationClient({ accommodations }: { accommodations
       {/* AI Chat Modal */}
       {chatOpen && selectedListing && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-[#0e1420] border border-slate-700/60 rounded-2xl overflow-hidden flex flex-col shadow-2xl" style={{ height: "560px" }}>
+          <div
+            className="w-full max-w-lg bg-[#0e1420] border border-slate-700/60 rounded-2xl overflow-hidden flex flex-col shadow-2xl"
+            style={{ height: "560px" }}
+          >
             {/* Chat header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-700/50 bg-slate-900/60">
               <div className="flex items-center gap-3">
@@ -229,24 +253,23 @@ export default function AccommodationClient({ accommodations }: { accommodations
                 </div>
                 <div>
                   <p className="font-semibold text-white text-sm">TobixAI</p>
-                  <p className="text-slate-500 text-xs truncate max-w-[200px]">Negotiating: {selectedListing.name}</p>
+                  <p className="text-slate-500 text-xs">Powered by Tobix Tech</p>
                 </div>
               </div>
-              <div className="flex items-center gap-3">
-                <span className="text-xs text-slate-500 hidden sm:block">Powered by Tobix Tech 💙</span>
-                <button onClick={closeChat} className="text-slate-400 hover:text-white transition-colors">
-                  <X size={18} />
-                </button>
-              </div>
+              <button onClick={closeChat} className="text-slate-400 hover:text-white transition-colors">
+                <X size={18} />
+              </button>
             </div>
 
             {/* Listing tag */}
-            <div className="px-5 py-2.5 bg-cyan-400/5 border-b border-cyan-400/10 flex items-center gap-2">
-              <div className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
+            <div className="px-5 py-2.5 bg-cyan-400/5 border-b border-cyan-400/10 flex items-center gap-2 flex-wrap">
+              <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
               <span className="text-xs text-cyan-300 font-medium">{selectedListing.name}</span>
-              <span className="text-slate-500 text-xs">•</span>
-              <span className="text-xs text-slate-400">₦{selectedListing.min_price.toLocaleString()} – ₦{selectedListing.max_price.toLocaleString()}</span>
-              <span className="text-slate-500 text-xs">•</span>
+              <span className="text-slate-500 text-xs">|</span>
+              <span className="text-xs text-slate-400">
+                &#8358;{selectedListing.min_price.toLocaleString()} – &#8358;{selectedListing.max_price.toLocaleString()}
+              </span>
+              <span className="text-slate-500 text-xs">|</span>
               <span className="text-xs text-slate-400">{selectedListing.type}</span>
             </div>
 
@@ -260,17 +283,15 @@ export default function AccommodationClient({ accommodations }: { accommodations
                   <div>
                     <p className="text-white font-semibold text-sm">Hi, I am TobixAI!</p>
                     <p className="text-slate-400 text-xs mt-1 max-w-xs">
-                      I can help you negotiate the best price for <span className="text-cyan-400">{selectedListing.name}</span>.
-                      Ask me anything or make an offer!
+                      I can help you negotiate the best price for{" "}
+                      <span className="text-cyan-400">{selectedListing.name}</span>. Ask me anything or make an offer!
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2 justify-center mt-1">
-                    {["What's the best price you can offer?", "Tell me more about this place", "I can pay ₦15,000"].map((s) => (
+                    {SUGGESTIONS.map((s) => (
                       <button
                         key={s}
-                        onClick={() => {
-                          handleInputChange({ target: { value: s } } as React.ChangeEvent<HTMLInputElement>)
-                        }}
+                        onClick={() => handleSend(s)}
                         className="text-xs bg-slate-800/80 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-full border border-slate-700 transition-colors"
                       >
                         {s}
@@ -280,24 +301,32 @@ export default function AccommodationClient({ accommodations }: { accommodations
                 </div>
               )}
 
-              {messages.map((m) => (
-                <div key={m.id} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
-                  {m.role === "assistant" && (
-                    <div className="w-6 h-6 rounded-full bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center mr-2 mt-1 shrink-0">
-                      <Bot size={12} className="text-cyan-400" />
+              {messages.map((m) => {
+                // AI SDK 6: messages use parts, not content
+                const text = m.parts
+                  ?.filter((p): p is { type: "text"; text: string } => p.type === "text")
+                  .map((p) => p.text)
+                  .join("") ?? ""
+
+                return (
+                  <div key={m.id} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
+                    {m.role === "assistant" && (
+                      <div className="w-6 h-6 rounded-full bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center mr-2 mt-1 shrink-0">
+                        <Bot size={12} className="text-cyan-400" />
+                      </div>
+                    )}
+                    <div
+                      className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap ${
+                        m.role === "user"
+                          ? "bg-cyan-500 text-slate-900 font-medium rounded-br-sm"
+                          : "bg-slate-800/80 text-slate-200 rounded-bl-sm border border-slate-700/50"
+                      }`}
+                    >
+                      {text}
                     </div>
-                  )}
-                  <div
-                    className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
-                      m.role === "user"
-                        ? "bg-cyan-500 text-slate-900 font-medium rounded-br-sm"
-                        : "bg-slate-800/80 text-slate-200 rounded-bl-sm border border-slate-700/50"
-                    }`}
-                  >
-                    {m.content}
                   </div>
-                </div>
-              ))}
+                )
+              })}
 
               {isLoading && (
                 <div className="flex items-center gap-2">
@@ -306,9 +335,9 @@ export default function AccommodationClient({ accommodations }: { accommodations
                   </div>
                   <div className="bg-slate-800/80 border border-slate-700/50 rounded-2xl rounded-bl-sm px-4 py-2.5">
                     <div className="flex gap-1">
-                      <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
-                      <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
-                      <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
+                      <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce [animation-delay:0ms]" />
+                      <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce [animation-delay:150ms]" />
+                      <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce [animation-delay:300ms]" />
                     </div>
                   </div>
                 </div>
@@ -317,12 +346,19 @@ export default function AccommodationClient({ accommodations }: { accommodations
             </div>
 
             {/* Input */}
-            <form onSubmit={handleSubmit} className="px-4 py-3 border-t border-slate-700/50 flex gap-2">
+            <form
+              onSubmit={(e) => {
+                e.preventDefault()
+                handleSend(input)
+              }}
+              className="px-4 py-3 border-t border-slate-700/50 flex gap-2"
+            >
               <input
                 value={input}
-                onChange={handleInputChange}
+                onChange={(e) => setInput(e.target.value)}
                 placeholder="Make an offer or ask a question..."
-                className="flex-1 bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-cyan-400/50"
+                disabled={isLoading}
+                className="flex-1 bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-cyan-400/50 disabled:opacity-50"
               />
               <button
                 type="submit"
