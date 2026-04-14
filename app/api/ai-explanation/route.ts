@@ -1,5 +1,8 @@
-import { generateText, google } from "ai"
+import { generateText } from "ai"
+import { createGroq } from "@ai-sdk/groq"
 import { NextResponse } from "next/server"
+
+const groq = createGroq({ apiKey: process.env.GROQ_API_KEY })
 
 const systemPrompt = `You are TOBIX AI, the official AI assistant for Tobix Technology (tobixtech.name.ng).
 
@@ -33,9 +36,10 @@ export async function POST(request: Request) {
     }
 
     const { text } = await generateText({
-      model: google("gemini-2.0-flash"),
-      prompt: `Explain the following text clearly and concisely:\n${selectedText}\n\nAssistant:`,
+      model: groq("llama-3.3-70b-versatile"),
       system: systemPrompt,
+      prompt: `Explain the following text clearly and concisely:\n${selectedText}`,
+      maxTokens: 500,
     })
 
     return NextResponse.json({ explanation: text })

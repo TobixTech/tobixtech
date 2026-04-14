@@ -1,5 +1,8 @@
 import { streamText } from "ai"
+import { createGroq } from "@ai-sdk/groq"
 import { createClient } from "@/lib/supabase/server"
+
+const groq = createGroq({ apiKey: process.env.GROQ_API_KEY })
 
 export async function POST(req: Request) {
   const { messages } = await req.json()
@@ -14,7 +17,7 @@ export async function POST(req: Request) {
   const systemPrompt = promptRow?.prompt ?? "You are TobixAI, a helpful campus guide for FUOYE students, powered by Tobix Tech."
 
   const result = streamText({
-    model: "groq/llama-3.3-70b-versatile",
+    model: groq("llama-3.3-70b-versatile"),
     system: systemPrompt,
     messages,
     maxTokens: 800,
