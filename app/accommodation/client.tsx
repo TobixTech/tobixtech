@@ -323,9 +323,15 @@ export default function AccommodationClient({
                     </span>
                   </div>
                   <div className="absolute top-3 left-3">
-                    <span className="bg-cyan-500/90 text-slate-900 text-xs font-bold px-2.5 py-1 rounded-full">
-                      {listing.rooms_available} room{listing.rooms_available !== 1 ? "s" : ""} left
-                    </span>
+                    {listing.rooms_available === 0 ? (
+                      <span className="bg-red-500/90 text-white text-xs font-bold px-2.5 py-1 rounded-full">
+                        FULL
+                      </span>
+                    ) : (
+                      <span className="bg-cyan-500/90 text-slate-900 text-xs font-bold px-2.5 py-1 rounded-full">
+                        {listing.rooms_available} room{listing.rooms_available !== 1 ? "s" : ""} left
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -379,8 +385,8 @@ export default function AccommodationClient({
 
         <p className="text-center text-slate-600 text-xs mt-10">
           Are you a landlord or agent near FUOYE?{" "}
-          <Link href="/contact" className="text-cyan-400 hover:underline">
-            Contact us to list your property
+          <Link href="/list-hostel" className="text-cyan-400 hover:underline">
+            Apply to list your property and earn
           </Link>
         </p>
       </section>
