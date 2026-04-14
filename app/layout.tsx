@@ -96,7 +96,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="bg-[#080d17]">
+    <html lang="en" suppressHydrationWarning className="bg-background">
       <head>
         <meta name="google-site-verification" content="KsHLVKImP75WO9cPCvAMo6LNrIctfONwIOWxvzYiUEI" />
         <meta name="author" content="Ikeh Dominion" />
@@ -202,8 +202,8 @@ export default function RootLayout({
         />
       </head>
       <body className={inter.className}>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
-          <div className="relative min-h-screen flex flex-col bg-[#080d17] text-white">
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+          <div className="relative min-h-screen flex flex-col bg-background text-foreground">
             <Navigation />
             <main className="flex-1">{children}</main>
             <Footer />
