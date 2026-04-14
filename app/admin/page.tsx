@@ -23,9 +23,23 @@ import {
   Eye,
   EyeOff,
   Star,
+  Megaphone,
+  Layers,
+  HelpCircle,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react"
 
-type Tab = "accommodations" | "blog" | "courses" | "faculties" | "departments" | "ai_prompts" | "agreements" | "chat_history"
+type Tab =
+  | "accommodations"
+  | "blog"
+  | "courses"
+  | "faculties"
+  | "departments"
+  | "ai_prompts"
+  | "agreements"
+  | "chat_history"
+  | "ads"
 
 interface Accommodation {
   id: string
@@ -69,6 +83,44 @@ interface Course {
   whatsapp_link: string
   is_published: boolean
   is_featured: boolean
+}
+
+interface CourseModule {
+  id: string
+  course_id: string
+  title: string
+  description: string
+  content: string
+  video_url: string
+  order_index: number
+  duration_minutes: number
+  is_free_preview: boolean
+}
+
+interface Quiz {
+  id: string
+  course_id: string
+  module_id: string | null
+  question: string
+  options: { label: string; value: string }[]
+  correct_answer: string
+  explanation: string
+  order_index: number
+}
+
+interface Ad {
+  id: string
+  title: string
+  subtitle: string
+  cta_text: string
+  cta_link: string
+  image_url: string
+  badge_text: string
+  variant: "card" | "banner" | "floating"
+  is_active: boolean
+  priority: number
+  page_target: string
+  created_at: string
 }
 
 interface Faculty {
@@ -127,8 +179,10 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
   )
 }
 
-const inputCls = "w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-cyan-400/60"
-const textareaCls = "w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400/60 resize-none"
+const inputCls =
+  "w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-cyan-400/60"
+const textareaCls =
+  "w-full bg-slate-800 border border-slate-700 text-white rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-cyan-400/60 resize-none"
 
 export default function AdminPage() {
   const supabase = createClient()
@@ -142,6 +196,9 @@ export default function AdminPage() {
   const [accommodations, setAccommodations] = useState<Accommodation[]>([])
   const [blogPosts, setBlogPosts] = useState<BlogPost[]>([])
   const [courses, setCourses] = useState<Course[]>([])
+  const [courseModules, setCourseModules] = useState<CourseModule[]>([])
+  const [quizzes, setQuizzes] = useState<Quiz[]>([])
+  const [ads, setAds] = useState<Ad[]>([])
   const [faculties, setFaculties] = useState<Faculty[]>([])
   const [departments, setDepartments] = useState<Department[]>([])
   const [aiPrompts, setAiPrompts] = useState<AiPrompt[]>([])
@@ -149,10 +206,17 @@ export default function AdminPage() {
   const [chatHistories, setChatHistories] = useState<ChatHistory[]>([])
   const [expandedChat, setExpandedChat] = useState<string | null>(null)
 
+  // Courses sub-tab
+  const [courseSubTab, setCourseSubTab] = useState<"list" | "modules" | "quizzes">("list")
+  const [selectedCourseId, setSelectedCourseId] = useState<string>("")
+
   // Editing states
   const [editingAccom, setEditingAccom] = useState<Partial<Accommodation> | null>(null)
   const [editingBlog, setEditingBlog] = useState<Partial<BlogPost> | null>(null)
   const [editingCourse, setEditingCourse] = useState<Partial<Course> | null>(null)
+  const [editingModule, setEditingModule] = useState<Partial<CourseModule> | null>(null)
+  const [editingQuiz, setEditingQuiz] = useState<Partial<Quiz> | null>(null)
+  const [editingAd, setEditingAd] = useState<Partial<Ad> | null>(null)
   const [editingFaculty, setEditingFaculty] = useState<Partial<Faculty> | null>(null)
   const [editingDept, setEditingDept] = useState<Partial<Department> | null>(null)
   const [editingPrompt, setEditingPrompt] = useState<Partial<AiPrompt> | null>(null)
@@ -163,10 +227,13 @@ export default function AdminPage() {
 
   async function fetchAll() {
     setLoading(true)
-    const [accoms, posts, courseData, facs, depts, prompts, codes, chats] = await Promise.all([
+    const [accoms, posts, courseData, mods, qzs, adsData, facs, depts, prompts, codes, chats] = await Promise.all([
       supabase.from("accommodations").select("*").order("created_at", { ascending: false }),
       supabase.from("blog_posts").select("*").order("created_at", { ascending: false }),
       supabase.from("courses").select("*").order("created_at", { ascending: false }),
+      supabase.from("course_modules").select("*").order("order_index"),
+      supabase.from("quizzes").select("*").order("order_index"),
+      supabase.from("ads").select("*").order("priority", { ascending: false }),
       supabase.from("faculties").select("*").order("name"),
       supabase.from("departments").select("*").order("name"),
       supabase.from("ai_prompts").select("*"),
@@ -176,6 +243,9 @@ export default function AdminPage() {
     setAccommodations(accoms.data || [])
     setBlogPosts(posts.data || [])
     setCourses(courseData.data || [])
+    setCourseModules(mods.data || [])
+    setQuizzes(qzs.data || [])
+    setAds(adsData.data || [])
     setFaculties(facs.data || [])
     setDepartments(depts.data || [])
     setAiPrompts(prompts.data || [])
@@ -230,7 +300,10 @@ export default function AdminPage() {
       typeof editingBlog.tags === "string"
         ? (editingBlog.tags as unknown as string).split(",").map((s) => s.trim()).filter(Boolean)
         : editingBlog.tags
-    const slug = editingBlog.slug || editingBlog.title?.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "") || ""
+    const slug =
+      editingBlog.slug ||
+      editingBlog.title?.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "") ||
+      ""
     const payload = { ...editingBlog, tags, slug, updated_at: new Date().toISOString() }
     if (editingBlog.id) {
       await supabase.from("blog_posts").update(payload).eq("id", editingBlog.id)
@@ -260,7 +333,10 @@ export default function AdminPage() {
   async function saveCourse() {
     if (!editingCourse) return
     setSaving(true)
-    const slug = editingCourse.slug || editingCourse.title?.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "") || ""
+    const slug =
+      editingCourse.slug ||
+      editingCourse.title?.toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "") ||
+      ""
     const payload = { ...editingCourse, slug, updated_at: new Date().toISOString() }
     if (editingCourse.id) {
       await supabase.from("courses").update(payload).eq("id", editingCourse.id)
@@ -274,10 +350,94 @@ export default function AdminPage() {
   }
 
   async function deleteCourse(id: string) {
-    if (!confirm("Delete this course?")) return
+    if (!confirm("Delete this course and all its modules/quizzes?")) return
     await supabase.from("courses").delete().eq("id", id)
     await fetchAll()
     flash("Deleted.")
+  }
+
+  // --- COURSE MODULES ---
+  async function saveModule() {
+    if (!editingModule) return
+    setSaving(true)
+    const payload = { ...editingModule, updated_at: new Date().toISOString() }
+    if (editingModule.id) {
+      await supabase.from("course_modules").update(payload).eq("id", editingModule.id)
+    } else {
+      await supabase.from("course_modules").insert(payload)
+    }
+    setEditingModule(null)
+    await fetchAll()
+    flash("Module saved!")
+    setSaving(false)
+  }
+
+  async function deleteModule(id: string) {
+    if (!confirm("Delete this module?")) return
+    await supabase.from("course_modules").delete().eq("id", id)
+    await fetchAll()
+    flash("Module deleted.")
+  }
+
+  // --- QUIZZES ---
+  async function saveQuiz() {
+    if (!editingQuiz) return
+    setSaving(true)
+    // Parse options from string if needed
+    let options = editingQuiz.options
+    if (typeof options === "string") {
+      try {
+        options = JSON.parse(options as unknown as string)
+      } catch {
+        options = []
+      }
+    }
+    const payload = { ...editingQuiz, options, updated_at: new Date().toISOString() }
+    if (editingQuiz.id) {
+      await supabase.from("quizzes").update(payload).eq("id", editingQuiz.id)
+    } else {
+      await supabase.from("quizzes").insert(payload)
+    }
+    setEditingQuiz(null)
+    await fetchAll()
+    flash("Quiz question saved!")
+    setSaving(false)
+  }
+
+  async function deleteQuiz(id: string) {
+    if (!confirm("Delete this quiz question?")) return
+    await supabase.from("quizzes").delete().eq("id", id)
+    await fetchAll()
+    flash("Quiz deleted.")
+  }
+
+  // --- ADS ---
+  async function saveAd() {
+    if (!editingAd) return
+    setSaving(true)
+    const payload = { ...editingAd, updated_at: new Date().toISOString() }
+    if (editingAd.id) {
+      await supabase.from("ads").update(payload).eq("id", editingAd.id)
+    } else {
+      await supabase.from("ads").insert(payload)
+    }
+    setEditingAd(null)
+    await fetchAll()
+    flash("Ad saved!")
+    setSaving(false)
+  }
+
+  async function deleteAd(id: string) {
+    if (!confirm("Delete this ad?")) return
+    await supabase.from("ads").delete().eq("id", id)
+    await fetchAll()
+    flash("Ad deleted.")
+  }
+
+  async function toggleAd(ad: Ad) {
+    await supabase.from("ads").update({ is_active: !ad.is_active }).eq("id", ad.id)
+    await fetchAll()
+    flash(ad.is_active ? "Ad paused." : "Ad activated!")
   }
 
   // --- FACULTIES ---
@@ -345,23 +505,41 @@ export default function AdminPage() {
     flash("Agreement verified!")
   }
 
+  // Filtered helpers
+  const modulesForCourse = courseModules.filter((m) => m.course_id === selectedCourseId)
+  const quizzesForCourse = quizzes.filter((q) => q.course_id === selectedCourseId)
+  const selectedCourseName = courses.find((c) => c.id === selectedCourseId)?.title || ""
+
   const tabs: { id: Tab; label: string; icon: React.ReactNode; count?: number }[] = [
     { id: "accommodations", label: "Accommodations", icon: <Building2 size={14} />, count: accommodations.length },
     { id: "blog", label: "Blog", icon: <Newspaper size={14} />, count: blogPosts.length },
     { id: "courses", label: "Courses", icon: <MonitorPlay size={14} />, count: courses.length },
+    { id: "ads", label: "Ads", icon: <Megaphone size={14} />, count: ads.filter((a) => a.is_active).length },
     { id: "faculties", label: "Faculties", icon: <Home size={14} />, count: faculties.length },
     { id: "departments", label: "Departments", icon: <GraduationCap size={14} />, count: departments.length },
     { id: "ai_prompts", label: "AI Prompts", icon: <Bot size={14} />, count: aiPrompts.length },
-    { id: "agreements", label: "Agreements", icon: <ShieldCheck size={14} />, count: agreements.filter((a) => !a.is_verified).length },
+    {
+      id: "agreements",
+      label: "Agreements",
+      icon: <ShieldCheck size={14} />,
+      count: agreements.filter((a) => !a.is_verified).length,
+    },
     { id: "chat_history", label: "Chat History", icon: <History size={14} />, count: chatHistories.length },
   ]
 
   const SaveCancel = ({ onSave, onCancel }: { onSave: () => void; onCancel: () => void }) => (
     <div className="flex gap-3 pt-2">
-      <button onClick={onSave} disabled={saving} className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold text-sm px-5 py-2 rounded-xl transition-colors">
+      <button
+        onClick={onSave}
+        disabled={saving}
+        className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold text-sm px-5 py-2 rounded-xl transition-colors"
+      >
         <Check size={14} /> {saving ? "Saving..." : "Save"}
       </button>
-      <button onClick={onCancel} className="flex items-center gap-2 bg-slate-700 hover:bg-slate-600 text-white text-sm px-5 py-2 rounded-xl transition-colors">
+      <button
+        onClick={onCancel}
+        className="flex items-center gap-2 bg-slate-700 hover:bg-slate-600 text-white text-sm px-5 py-2 rounded-xl transition-colors"
+      >
         <X size={14} /> Cancel
       </button>
     </div>
@@ -385,7 +563,10 @@ export default function AdminPage() {
               <p className="text-slate-500 text-xs">Dashboard — Ikeh Dominion</p>
             </div>
           </div>
-          <button onClick={signOut} className="flex items-center gap-2 text-slate-400 hover:text-rose-400 text-sm transition-colors">
+          <button
+            onClick={signOut}
+            className="flex items-center gap-2 text-slate-400 hover:text-rose-400 text-sm transition-colors"
+          >
             <LogOut size={15} /> Sign Out
           </button>
         </div>
@@ -405,13 +586,19 @@ export default function AdminPage() {
               key={t.id}
               onClick={() => setTab(t.id)}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium transition-colors ${
-                tab === t.id ? "bg-cyan-500 text-slate-900" : "bg-slate-800/60 text-slate-300 hover:bg-slate-700/60"
+                tab === t.id
+                  ? "bg-cyan-500 text-slate-900"
+                  : "bg-slate-800/60 text-slate-300 hover:bg-slate-700/60"
               }`}
             >
               {t.icon}
               {t.label}
               {t.count !== undefined && (
-                <span className={`text-xs px-1.5 py-0.5 rounded-full font-bold ${tab === t.id ? "bg-slate-900/30" : "bg-slate-700"}`}>
+                <span
+                  className={`text-xs px-1.5 py-0.5 rounded-full font-bold ${
+                    tab === t.id ? "bg-slate-900/30" : "bg-slate-700"
+                  }`}
+                >
                   {t.count}
                 </span>
               )}
@@ -432,10 +619,21 @@ export default function AdminPage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <h2 className="text-lg font-bold">Accommodations</h2>
-                    <p className="text-slate-500 text-xs mt-0.5">Each listing has its own AI rules that TobixAI uses when students negotiate.</p>
+                    <p className="text-slate-500 text-xs mt-0.5">
+                      Each listing has its own AI rules that TobixAI uses when students negotiate.
+                    </p>
                   </div>
                   <button
-                    onClick={() => setEditingAccom({ is_available: true, amenities: [], rooms_available: 1, min_price: 10000, max_price: 30000, ai_rules: "" })}
+                    onClick={() =>
+                      setEditingAccom({
+                        is_available: true,
+                        amenities: [],
+                        rooms_available: 1,
+                        min_price: 10000,
+                        max_price: 30000,
+                        ai_rules: "",
+                      })
+                    }
                     className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold text-sm px-4 py-2 rounded-xl transition-colors"
                   >
                     <Plus size={15} /> Add Listing
@@ -444,39 +642,92 @@ export default function AdminPage() {
 
                 {editingAccom && (
                   <div className="bg-slate-900/80 border border-cyan-400/20 rounded-2xl p-6 space-y-5">
-                    <h3 className="font-semibold text-cyan-400 text-base">{editingAccom.id ? "Edit" : "New"} Accommodation</h3>
-
-                    {/* Basic info */}
+                    <h3 className="font-semibold text-cyan-400 text-base">
+                      {editingAccom.id ? "Edit" : "New"} Accommodation
+                    </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <Field label="Name">
-                        <input type="text" value={editingAccom.name ?? ""} onChange={(e) => setEditingAccom({ ...editingAccom, name: e.target.value })} className={inputCls} placeholder="e.g. Peace Hostel" />
+                        <input
+                          type="text"
+                          value={editingAccom.name ?? ""}
+                          onChange={(e) => setEditingAccom({ ...editingAccom, name: e.target.value })}
+                          className={inputCls}
+                          placeholder="e.g. Peace Hostel"
+                        />
                       </Field>
                       <Field label="Location">
-                        <input type="text" value={editingAccom.location ?? ""} onChange={(e) => setEditingAccom({ ...editingAccom, location: e.target.value })} className={inputCls} placeholder="e.g. Off-campus, Oye-Ekiti" />
+                        <input
+                          type="text"
+                          value={editingAccom.location ?? ""}
+                          onChange={(e) => setEditingAccom({ ...editingAccom, location: e.target.value })}
+                          className={inputCls}
+                          placeholder="e.g. Off-campus, Oye-Ekiti"
+                        />
                       </Field>
                       <Field label="Type">
-                        <input type="text" value={editingAccom.type ?? ""} onChange={(e) => setEditingAccom({ ...editingAccom, type: e.target.value })} className={inputCls} placeholder="e.g. Self-contain, Room & Parlour" />
+                        <input
+                          type="text"
+                          value={editingAccom.type ?? ""}
+                          onChange={(e) => setEditingAccom({ ...editingAccom, type: e.target.value })}
+                          className={inputCls}
+                          placeholder="e.g. Self-contain, Room & Parlour"
+                        />
                       </Field>
                       <Field label="Rooms Available">
-                        <input type="number" value={editingAccom.rooms_available ?? 1} onChange={(e) => setEditingAccom({ ...editingAccom, rooms_available: Number(e.target.value) })} className={inputCls} />
+                        <input
+                          type="number"
+                          value={editingAccom.rooms_available ?? 1}
+                          onChange={(e) =>
+                            setEditingAccom({ ...editingAccom, rooms_available: Number(e.target.value) })
+                          }
+                          className={inputCls}
+                        />
                       </Field>
                       <Field label="Min Price (₦) — AI will never go below this">
-                        <input type="number" value={editingAccom.min_price ?? 0} onChange={(e) => setEditingAccom({ ...editingAccom, min_price: Number(e.target.value) })} className={inputCls} />
+                        <input
+                          type="number"
+                          value={editingAccom.min_price ?? 0}
+                          onChange={(e) => setEditingAccom({ ...editingAccom, min_price: Number(e.target.value) })}
+                          className={inputCls}
+                        />
                       </Field>
                       <Field label="Max Price (₦) — Starting listed price">
-                        <input type="number" value={editingAccom.max_price ?? 0} onChange={(e) => setEditingAccom({ ...editingAccom, max_price: Number(e.target.value) })} className={inputCls} />
+                        <input
+                          type="number"
+                          value={editingAccom.max_price ?? 0}
+                          onChange={(e) => setEditingAccom({ ...editingAccom, max_price: Number(e.target.value) })}
+                          className={inputCls}
+                        />
                       </Field>
                       <Field label="Landlord WhatsApp">
-                        <input type="text" value={editingAccom.landlord_whatsapp ?? ""} onChange={(e) => setEditingAccom({ ...editingAccom, landlord_whatsapp: e.target.value })} className={inputCls} placeholder="+2348012345678" />
+                        <input
+                          type="text"
+                          value={editingAccom.landlord_whatsapp ?? ""}
+                          onChange={(e) => setEditingAccom({ ...editingAccom, landlord_whatsapp: e.target.value })}
+                          className={inputCls}
+                          placeholder="+2348012345678"
+                        />
                       </Field>
                       <Field label="Image URL">
-                        <input type="text" value={editingAccom.image_url ?? ""} onChange={(e) => setEditingAccom({ ...editingAccom, image_url: e.target.value })} className={inputCls} placeholder="https://..." />
+                        <input
+                          type="text"
+                          value={editingAccom.image_url ?? ""}
+                          onChange={(e) => setEditingAccom({ ...editingAccom, image_url: e.target.value })}
+                          className={inputCls}
+                          placeholder="https://..."
+                        />
                       </Field>
                       <Field label="Amenities (comma-separated)">
                         <input
                           type="text"
-                          value={Array.isArray(editingAccom.amenities) ? editingAccom.amenities.join(", ") : (editingAccom.amenities ?? "")}
-                          onChange={(e) => setEditingAccom({ ...editingAccom, amenities: e.target.value as unknown as string[] })}
+                          value={
+                            Array.isArray(editingAccom.amenities)
+                              ? editingAccom.amenities.join(", ")
+                              : (editingAccom.amenities ?? "")
+                          }
+                          onChange={(e) =>
+                            setEditingAccom({ ...editingAccom, amenities: e.target.value as unknown as string[] })
+                          }
                           className={inputCls}
                           placeholder="Water, Electricity, Wifi, Security"
                         />
@@ -484,46 +735,53 @@ export default function AdminPage() {
                       <Field label="Available">
                         <div className="flex items-center gap-3 h-9">
                           <button
-                            onClick={() => setEditingAccom({ ...editingAccom, is_available: !editingAccom.is_available })}
-                            className={`w-10 h-5 rounded-full transition-colors relative ${editingAccom.is_available ? "bg-cyan-500" : "bg-slate-600"}`}
+                            onClick={() =>
+                              setEditingAccom({ ...editingAccom, is_available: !editingAccom.is_available })
+                            }
+                            className={`w-10 h-5 rounded-full transition-colors relative ${
+                              editingAccom.is_available ? "bg-cyan-500" : "bg-slate-600"
+                            }`}
                           >
-                            <span className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-all ${editingAccom.is_available ? "left-5" : "left-0.5"}`} />
+                            <span
+                              className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-all ${
+                                editingAccom.is_available ? "left-5" : "left-0.5"
+                              }`}
+                            />
                           </button>
-                          <span className="text-sm text-slate-300">{editingAccom.is_available ? "Available" : "Unavailable"}</span>
+                          <span className="text-sm text-slate-300">
+                            {editingAccom.is_available ? "Available" : "Unavailable"}
+                          </span>
                         </div>
                       </Field>
                     </div>
-
                     <Field label="Description">
-                      <textarea value={editingAccom.description ?? ""} onChange={(e) => setEditingAccom({ ...editingAccom, description: e.target.value })} rows={3} className={textareaCls} placeholder="Describe the apartment..." />
+                      <textarea
+                        value={editingAccom.description ?? ""}
+                        onChange={(e) => setEditingAccom({ ...editingAccom, description: e.target.value })}
+                        rows={3}
+                        className={textareaCls}
+                        placeholder="Describe the apartment..."
+                      />
                     </Field>
-
-                    {/* AI Settings for this listing */}
                     <div className="border border-cyan-400/20 rounded-xl p-4 bg-cyan-400/3 space-y-3">
                       <div className="flex items-center gap-2 mb-1">
                         <Bot size={15} className="text-cyan-400" />
                         <h4 className="text-cyan-400 font-semibold text-sm">TobixAI Rules for This Listing</h4>
                       </div>
                       <p className="text-slate-400 text-xs leading-relaxed">
-                        Write specific instructions for TobixAI when students negotiate <strong>this apartment</strong>. 
-                        Examples: max discount %, payment terms, special offers, what to say if asked about utilities, etc.
-                        The AI already knows the min/max prices above — these rules add more context.
+                        Write specific instructions for TobixAI when students negotiate{" "}
+                        <strong>this apartment</strong>. Examples: max discount %, payment terms, special offers,
+                        what to say if asked about utilities, etc. The AI already knows the min/max prices above —
+                        these rules add more context.
                       </p>
                       <textarea
                         value={editingAccom.ai_rules ?? ""}
                         onChange={(e) => setEditingAccom({ ...editingAccom, ai_rules: e.target.value })}
                         rows={6}
                         className={`${textareaCls} font-mono text-xs`}
-                        placeholder={`Example rules:
-- Maximum discount allowed: 10% off the listed price
-- Full year payment upfront gets the best deal
-- If student mentions FUOYE student ID, offer 5% extra discount
-- Utilities (water + light) are included in the price
-- Move-in date is flexible, but minimum 6-month lease
-- If asked about security, mention 24hr security guard on-site`}
+                        placeholder={`Example rules:\n- Maximum discount allowed: 10% off the listed price\n- Full year payment upfront gets the best deal\n- Utilities (water + light) are included in the price`}
                       />
                     </div>
-
                     <SaveCancel onSave={saveAccom} onCancel={() => setEditingAccom(null)} />
                   </div>
                 )}
@@ -534,14 +792,26 @@ export default function AdminPage() {
                       <div className="flex items-start justify-between mb-2">
                         <div>
                           <h3 className="font-semibold text-white">{a.name}</h3>
-                          <p className="text-slate-400 text-xs">{a.location} · {a.type}</p>
+                          <p className="text-slate-400 text-xs">
+                            {a.location} · {a.type}
+                          </p>
                         </div>
-                        <span className={`text-xs px-2 py-1 rounded-full font-medium ${a.is_available ? "bg-cyan-400/10 text-cyan-400" : "bg-slate-700 text-slate-400"}`}>
+                        <span
+                          className={`text-xs px-2 py-1 rounded-full font-medium ${
+                            a.is_available
+                              ? "bg-cyan-400/10 text-cyan-400"
+                              : "bg-slate-700 text-slate-400"
+                          }`}
+                        >
                           {a.is_available ? "Available" : "Unavailable"}
                         </span>
                       </div>
-                      <p className="text-cyan-400 text-sm font-semibold mb-1">₦{a.min_price.toLocaleString()} – ₦{a.max_price.toLocaleString()}</p>
-                      <p className="text-slate-500 text-xs mb-2">{a.rooms_available} room(s) · {a.amenities?.join(", ")}</p>
+                      <p className="text-cyan-400 text-sm font-semibold mb-1">
+                        ₦{a.min_price.toLocaleString()} – ₦{a.max_price.toLocaleString()}
+                      </p>
+                      <p className="text-slate-500 text-xs mb-2">
+                        {a.rooms_available} room(s) · {a.amenities?.join(", ")}
+                      </p>
                       {a.ai_rules && (
                         <div className="flex items-center gap-1.5 text-xs text-cyan-400/70 mb-3">
                           <Bot size={11} />
@@ -549,10 +819,16 @@ export default function AdminPage() {
                         </div>
                       )}
                       <div className="flex gap-2">
-                        <button onClick={() => setEditingAccom(a)} className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition-colors">
+                        <button
+                          onClick={() => setEditingAccom(a)}
+                          className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition-colors"
+                        >
                           <Pencil size={12} /> Edit
                         </button>
-                        <button onClick={() => deleteAccom(a.id)} className="flex items-center gap-1.5 text-xs bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 px-3 py-1.5 rounded-lg transition-colors">
+                        <button
+                          onClick={() => deleteAccom(a.id)}
+                          className="flex items-center gap-1.5 text-xs bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 px-3 py-1.5 rounded-lg transition-colors"
+                        >
                           <Trash2 size={12} /> Delete
                         </button>
                       </div>
@@ -568,7 +844,9 @@ export default function AdminPage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <h2 className="text-lg font-bold">Blog Posts</h2>
-                    <p className="text-slate-500 text-xs mt-0.5">Manage all blog articles. Published posts appear on the public blog page.</p>
+                    <p className="text-slate-500 text-xs mt-0.5">
+                      Manage all blog articles. Published posts appear on the public blog page.
+                    </p>
                   </div>
                   <button
                     onClick={() => setEditingBlog({ published: false, tags: [] })}
@@ -583,37 +861,79 @@ export default function AdminPage() {
                     <h3 className="font-semibold text-cyan-400">{editingBlog.id ? "Edit" : "New"} Blog Post</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <Field label="Title">
-                        <input type="text" value={editingBlog.title ?? ""} onChange={(e) => setEditingBlog({ ...editingBlog, title: e.target.value })} className={inputCls} placeholder="Post title..." />
+                        <input
+                          type="text"
+                          value={editingBlog.title ?? ""}
+                          onChange={(e) => setEditingBlog({ ...editingBlog, title: e.target.value })}
+                          className={inputCls}
+                          placeholder="Post title..."
+                        />
                       </Field>
                       <Field label="Slug (auto-generated if empty)">
-                        <input type="text" value={editingBlog.slug ?? ""} onChange={(e) => setEditingBlog({ ...editingBlog, slug: e.target.value })} className={inputCls} placeholder="post-url-slug" />
+                        <input
+                          type="text"
+                          value={editingBlog.slug ?? ""}
+                          onChange={(e) => setEditingBlog({ ...editingBlog, slug: e.target.value })}
+                          className={inputCls}
+                          placeholder="post-url-slug"
+                        />
                       </Field>
                       <Field label="Cover Image URL">
-                        <input type="text" value={editingBlog.cover_image_url ?? ""} onChange={(e) => setEditingBlog({ ...editingBlog, cover_image_url: e.target.value })} className={inputCls} placeholder="https://..." />
+                        <input
+                          type="text"
+                          value={editingBlog.cover_image_url ?? ""}
+                          onChange={(e) => setEditingBlog({ ...editingBlog, cover_image_url: e.target.value })}
+                          className={inputCls}
+                          placeholder="https://..."
+                        />
                       </Field>
                       <Field label="Tags (comma-separated)">
                         <input
                           type="text"
-                          value={Array.isArray(editingBlog.tags) ? editingBlog.tags.join(", ") : (editingBlog.tags ?? "")}
-                          onChange={(e) => setEditingBlog({ ...editingBlog, tags: e.target.value as unknown as string[] })}
+                          value={
+                            Array.isArray(editingBlog.tags)
+                              ? editingBlog.tags.join(", ")
+                              : (editingBlog.tags ?? "")
+                          }
+                          onChange={(e) =>
+                            setEditingBlog({ ...editingBlog, tags: e.target.value as unknown as string[] })
+                          }
                           className={inputCls}
                           placeholder="fuoye, web development, student life"
                         />
                       </Field>
                     </div>
                     <Field label="Excerpt (short summary shown on blog list)">
-                      <textarea value={editingBlog.excerpt ?? ""} onChange={(e) => setEditingBlog({ ...editingBlog, excerpt: e.target.value })} rows={2} className={textareaCls} placeholder="A short summary of the post..." />
+                      <textarea
+                        value={editingBlog.excerpt ?? ""}
+                        onChange={(e) => setEditingBlog({ ...editingBlog, excerpt: e.target.value })}
+                        rows={2}
+                        className={textareaCls}
+                        placeholder="A short summary of the post..."
+                      />
                     </Field>
                     <Field label="Content (full article — supports markdown-style writing)">
-                      <textarea value={editingBlog.content ?? ""} onChange={(e) => setEditingBlog({ ...editingBlog, content: e.target.value })} rows={12} className={`${textareaCls} font-mono text-xs`} placeholder="Write the full blog post here..." />
+                      <textarea
+                        value={editingBlog.content ?? ""}
+                        onChange={(e) => setEditingBlog({ ...editingBlog, content: e.target.value })}
+                        rows={12}
+                        className={`${textareaCls} font-mono text-xs`}
+                        placeholder="Write the full blog post here..."
+                      />
                     </Field>
                     <div className="flex items-center gap-3">
                       <label className="text-slate-400 text-xs">Publish immediately</label>
                       <button
                         onClick={() => setEditingBlog({ ...editingBlog, published: !editingBlog.published })}
-                        className={`w-10 h-5 rounded-full transition-colors relative ${editingBlog.published ? "bg-cyan-500" : "bg-slate-600"}`}
+                        className={`w-10 h-5 rounded-full transition-colors relative ${
+                          editingBlog.published ? "bg-cyan-500" : "bg-slate-600"
+                        }`}
                       >
-                        <span className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-all ${editingBlog.published ? "left-5" : "left-0.5"}`} />
+                        <span
+                          className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-all ${
+                            editingBlog.published ? "left-5" : "left-0.5"
+                          }`}
+                        />
                       </button>
                     </div>
                     <SaveCancel onSave={saveBlog} onCancel={() => setEditingBlog(null)} />
@@ -622,10 +942,19 @@ export default function AdminPage() {
 
                 <div className="space-y-3">
                   {blogPosts.map((p) => (
-                    <div key={p.id} className="bg-slate-900/60 border border-slate-700/50 rounded-2xl p-5 flex items-start justify-between gap-4">
+                    <div
+                      key={p.id}
+                      className="bg-slate-900/60 border border-slate-700/50 rounded-2xl p-5 flex items-start justify-between gap-4"
+                    >
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-1">
-                          <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${p.published ? "bg-cyan-400/10 text-cyan-400" : "bg-slate-700 text-slate-400"}`}>
+                          <span
+                            className={`text-xs px-2 py-0.5 rounded-full font-medium ${
+                              p.published
+                                ? "bg-cyan-400/10 text-cyan-400"
+                                : "bg-slate-700 text-slate-400"
+                            }`}
+                          >
                             {p.published ? "Published" : "Draft"}
                           </span>
                           <span className="text-slate-600 text-xs">{p.views} views</span>
@@ -634,25 +963,44 @@ export default function AdminPage() {
                         <p className="text-slate-400 text-xs mt-1 line-clamp-1">{p.excerpt}</p>
                         <div className="flex flex-wrap gap-1 mt-2">
                           {p.tags?.map((tag) => (
-                            <span key={tag} className="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">{tag}</span>
+                            <span key={tag} className="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">
+                              {tag}
+                            </span>
                           ))}
                         </div>
                       </div>
                       <div className="flex gap-2 shrink-0">
-                        <button onClick={() => togglePublishBlog(p)} className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg transition-colors ${p.published ? "bg-slate-800 hover:bg-slate-700 text-slate-300" : "bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400"}`}>
+                        <button
+                          onClick={() => togglePublishBlog(p)}
+                          className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg transition-colors ${
+                            p.published
+                              ? "bg-slate-800 hover:bg-slate-700 text-slate-300"
+                              : "bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400"
+                          }`}
+                        >
                           {p.published ? <EyeOff size={12} /> : <Eye size={12} />}
                           {p.published ? "Unpublish" : "Publish"}
                         </button>
-                        <button onClick={() => setEditingBlog(p)} className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition-colors">
+                        <button
+                          onClick={() => setEditingBlog(p)}
+                          className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition-colors"
+                        >
                           <Pencil size={12} /> Edit
                         </button>
-                        <button onClick={() => deleteBlog(p.id)} className="flex items-center gap-1.5 text-xs bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 px-3 py-1.5 rounded-lg transition-colors">
+                        <button
+                          onClick={() => deleteBlog(p.id)}
+                          className="flex items-center gap-1.5 text-xs bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 px-3 py-1.5 rounded-lg transition-colors"
+                        >
                           <Trash2 size={12} /> Delete
                         </button>
                       </div>
                     </div>
                   ))}
-                  {blogPosts.length === 0 && <p className="text-slate-500 text-sm text-center py-8">No blog posts yet. Click &quot;New Post&quot; to create one.</p>}
+                  {blogPosts.length === 0 && (
+                    <p className="text-slate-500 text-sm text-center py-8">
+                      No blog posts yet. Click &quot;New Post&quot; to create one.
+                    </p>
+                  )}
                 </div>
               </div>
             )}
@@ -663,104 +1011,908 @@ export default function AdminPage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <h2 className="text-lg font-bold">Courses</h2>
-                    <p className="text-slate-500 text-xs mt-0.5">Manage Tobix Tech courses. Published courses appear on the courses page.</p>
+                    <p className="text-slate-500 text-xs mt-0.5">
+                      Manage Tobix Tech courses, their modules, and quiz questions.
+                    </p>
                   </div>
-                  <button
-                    onClick={() => setEditingCourse({ is_published: false, is_featured: false, price: 0, level: "Beginner" })}
-                    className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold text-sm px-4 py-2 rounded-xl transition-colors"
-                  >
-                    <Plus size={15} /> Add Course
-                  </button>
                 </div>
 
-                {editingCourse && (
-                  <div className="bg-slate-900/80 border border-cyan-400/20 rounded-2xl p-6 space-y-4">
-                    <h3 className="font-semibold text-cyan-400">{editingCourse.id ? "Edit" : "New"} Course</h3>
+                {/* Course sub-tabs */}
+                <div className="flex gap-2 border-b border-slate-800 pb-3">
+                  {[
+                    { id: "list" as const, label: "Course List", icon: <MonitorPlay size={13} /> },
+                    { id: "modules" as const, label: "Modules", icon: <Layers size={13} /> },
+                    { id: "quizzes" as const, label: "Quizzes", icon: <HelpCircle size={13} /> },
+                  ].map((st) => (
+                    <button
+                      key={st.id}
+                      onClick={() => setCourseSubTab(st.id)}
+                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                        courseSubTab === st.id
+                          ? "bg-cyan-500/15 text-cyan-400 border border-cyan-400/30"
+                          : "text-slate-400 hover:text-slate-200"
+                      }`}
+                    >
+                      {st.icon} {st.label}
+                    </button>
+                  ))}
+
+                  {courseSubTab !== "list" && (
+                    <select
+                      value={selectedCourseId}
+                      onChange={(e) => setSelectedCourseId(e.target.value)}
+                      className="ml-auto bg-slate-800 border border-slate-700 text-white rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:border-cyan-400/60"
+                    >
+                      <option value="">— Select a Course —</option>
+                      {courses.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.title}
+                        </option>
+                      ))}
+                    </select>
+                  )}
+                </div>
+
+                {/* ── COURSE LIST ── */}
+                {courseSubTab === "list" && (
+                  <>
+                    <div className="flex justify-end">
+                      <button
+                        onClick={() =>
+                          setEditingCourse({ is_published: false, is_featured: false, price: 0, level: "Beginner" })
+                        }
+                        className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold text-sm px-4 py-2 rounded-xl transition-colors"
+                      >
+                        <Plus size={15} /> Add Course
+                      </button>
+                    </div>
+
+                    {editingCourse && (
+                      <div className="bg-slate-900/80 border border-cyan-400/20 rounded-2xl p-6 space-y-4">
+                        <h3 className="font-semibold text-cyan-400">
+                          {editingCourse.id ? "Edit" : "New"} Course
+                        </h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <Field label="Title">
+                            <input
+                              type="text"
+                              value={editingCourse.title ?? ""}
+                              onChange={(e) => setEditingCourse({ ...editingCourse, title: e.target.value })}
+                              className={inputCls}
+                              placeholder="Course title..."
+                            />
+                          </Field>
+                          <Field label="Slug (auto-generated if empty)">
+                            <input
+                              type="text"
+                              value={editingCourse.slug ?? ""}
+                              onChange={(e) => setEditingCourse({ ...editingCourse, slug: e.target.value })}
+                              className={inputCls}
+                              placeholder="course-url-slug"
+                            />
+                          </Field>
+                          <Field label="Price (₦) — 0 = Free">
+                            <input
+                              type="number"
+                              value={editingCourse.price ?? 0}
+                              onChange={(e) =>
+                                setEditingCourse({ ...editingCourse, price: Number(e.target.value) })
+                              }
+                              className={inputCls}
+                            />
+                          </Field>
+                          <Field label="Duration">
+                            <input
+                              type="text"
+                              value={editingCourse.duration ?? ""}
+                              onChange={(e) => setEditingCourse({ ...editingCourse, duration: e.target.value })}
+                              className={inputCls}
+                              placeholder="e.g. 4 weeks"
+                            />
+                          </Field>
+                          <Field label="Level">
+                            <select
+                              value={editingCourse.level ?? "Beginner"}
+                              onChange={(e) => setEditingCourse({ ...editingCourse, level: e.target.value })}
+                              className={inputCls}
+                            >
+                              <option>Beginner</option>
+                              <option>Intermediate</option>
+                              <option>Advanced</option>
+                            </select>
+                          </Field>
+                          <Field label="Category">
+                            <input
+                              type="text"
+                              value={editingCourse.category ?? ""}
+                              onChange={(e) => setEditingCourse({ ...editingCourse, category: e.target.value })}
+                              className={inputCls}
+                              placeholder="e.g. Web Development, Digital Marketing"
+                            />
+                          </Field>
+                          <Field label="Cover Image URL">
+                            <input
+                              type="text"
+                              value={editingCourse.cover_image_url ?? ""}
+                              onChange={(e) =>
+                                setEditingCourse({ ...editingCourse, cover_image_url: e.target.value })
+                              }
+                              className={inputCls}
+                              placeholder="https://..."
+                            />
+                          </Field>
+                          <Field label="WhatsApp Enroll Link">
+                            <input
+                              type="text"
+                              value={editingCourse.whatsapp_link ?? ""}
+                              onChange={(e) =>
+                                setEditingCourse({ ...editingCourse, whatsapp_link: e.target.value })
+                              }
+                              className={inputCls}
+                              placeholder="https://wa.me/234..."
+                            />
+                          </Field>
+                        </div>
+                        <Field label="Description">
+                          <textarea
+                            value={editingCourse.description ?? ""}
+                            onChange={(e) => setEditingCourse({ ...editingCourse, description: e.target.value })}
+                            rows={3}
+                            className={textareaCls}
+                            placeholder="What will students learn?"
+                          />
+                        </Field>
+                        <div className="flex items-center gap-6">
+                          <div className="flex items-center gap-3">
+                            <label className="text-slate-400 text-xs">Published</label>
+                            <button
+                              onClick={() =>
+                                setEditingCourse({
+                                  ...editingCourse,
+                                  is_published: !editingCourse.is_published,
+                                })
+                              }
+                              className={`w-10 h-5 rounded-full transition-colors relative ${
+                                editingCourse.is_published ? "bg-cyan-500" : "bg-slate-600"
+                              }`}
+                            >
+                              <span
+                                className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-all ${
+                                  editingCourse.is_published ? "left-5" : "left-0.5"
+                                }`}
+                              />
+                            </button>
+                          </div>
+                          <div className="flex items-center gap-3">
+                            <label className="text-slate-400 text-xs">Featured</label>
+                            <button
+                              onClick={() =>
+                                setEditingCourse({
+                                  ...editingCourse,
+                                  is_featured: !editingCourse.is_featured,
+                                })
+                              }
+                              className={`w-10 h-5 rounded-full transition-colors relative ${
+                                editingCourse.is_featured ? "bg-cyan-500" : "bg-slate-600"
+                              }`}
+                            >
+                              <span
+                                className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-all ${
+                                  editingCourse.is_featured ? "left-5" : "left-0.5"
+                                }`}
+                              />
+                            </button>
+                          </div>
+                        </div>
+                        <SaveCancel onSave={saveCourse} onCancel={() => setEditingCourse(null)} />
+                      </div>
+                    )}
+
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <Field label="Title">
-                        <input type="text" value={editingCourse.title ?? ""} onChange={(e) => setEditingCourse({ ...editingCourse, title: e.target.value })} className={inputCls} placeholder="Course title..." />
-                      </Field>
-                      <Field label="Slug (auto-generated if empty)">
-                        <input type="text" value={editingCourse.slug ?? ""} onChange={(e) => setEditingCourse({ ...editingCourse, slug: e.target.value })} className={inputCls} placeholder="course-url-slug" />
-                      </Field>
-                      <Field label="Price (₦) — 0 = Free">
-                        <input type="number" value={editingCourse.price ?? 0} onChange={(e) => setEditingCourse({ ...editingCourse, price: Number(e.target.value) })} className={inputCls} />
-                      </Field>
-                      <Field label="Duration">
-                        <input type="text" value={editingCourse.duration ?? ""} onChange={(e) => setEditingCourse({ ...editingCourse, duration: e.target.value })} className={inputCls} placeholder="e.g. 4 weeks" />
-                      </Field>
-                      <Field label="Level">
-                        <select value={editingCourse.level ?? "Beginner"} onChange={(e) => setEditingCourse({ ...editingCourse, level: e.target.value })} className={inputCls}>
-                          <option>Beginner</option>
-                          <option>Intermediate</option>
-                          <option>Advanced</option>
-                        </select>
-                      </Field>
-                      <Field label="Category">
-                        <input type="text" value={editingCourse.category ?? ""} onChange={(e) => setEditingCourse({ ...editingCourse, category: e.target.value })} className={inputCls} placeholder="e.g. Web Development, Digital Marketing" />
-                      </Field>
-                      <Field label="Cover Image URL">
-                        <input type="text" value={editingCourse.cover_image_url ?? ""} onChange={(e) => setEditingCourse({ ...editingCourse, cover_image_url: e.target.value })} className={inputCls} placeholder="https://..." />
-                      </Field>
-                      <Field label="WhatsApp Enroll Link">
-                        <input type="text" value={editingCourse.whatsapp_link ?? ""} onChange={(e) => setEditingCourse({ ...editingCourse, whatsapp_link: e.target.value })} className={inputCls} placeholder="https://wa.me/234..." />
-                      </Field>
+                      {courses.map((c) => (
+                        <div key={c.id} className="bg-slate-900/60 border border-slate-700/50 rounded-2xl p-5">
+                          <div className="flex items-start justify-between mb-2">
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-center gap-2 mb-1 flex-wrap">
+                                <span
+                                  className={`text-xs px-2 py-0.5 rounded-full font-medium ${
+                                    c.is_published
+                                      ? "bg-cyan-400/10 text-cyan-400"
+                                      : "bg-slate-700 text-slate-400"
+                                  }`}
+                                >
+                                  {c.is_published ? "Published" : "Draft"}
+                                </span>
+                                {c.is_featured && (
+                                  <span className="flex items-center gap-1 text-xs bg-yellow-500/10 text-yellow-400 px-2 py-0.5 rounded-full">
+                                    <Star size={10} /> Featured
+                                  </span>
+                                )}
+                              </div>
+                              <h3 className="font-semibold text-white text-sm">{c.title}</h3>
+                              <p className="text-slate-400 text-xs mt-0.5">
+                                {c.category} · {c.level} · {c.duration}
+                              </p>
+                              <p className="text-xs text-slate-500 mt-1">
+                                {courseModules.filter((m) => m.course_id === c.id).length} module(s) ·{" "}
+                                {quizzes.filter((q) => q.course_id === c.id).length} quiz question(s)
+                              </p>
+                            </div>
+                            <span className="text-cyan-400 font-bold text-sm ml-3 shrink-0">
+                              {c.price === 0 ? "Free" : `₦${c.price.toLocaleString()}`}
+                            </span>
+                          </div>
+                          <p className="text-slate-500 text-xs line-clamp-2 mb-3">{c.description}</p>
+                          <div className="flex gap-2 flex-wrap">
+                            <button
+                              onClick={() => setEditingCourse(c)}
+                              className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition-colors"
+                            >
+                              <Pencil size={12} /> Edit
+                            </button>
+                            <button
+                              onClick={() => {
+                                setSelectedCourseId(c.id)
+                                setCourseSubTab("modules")
+                              }}
+                              className="flex items-center gap-1.5 text-xs bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 px-3 py-1.5 rounded-lg transition-colors"
+                            >
+                              <Layers size={12} /> Modules
+                            </button>
+                            <button
+                              onClick={() => {
+                                setSelectedCourseId(c.id)
+                                setCourseSubTab("quizzes")
+                              }}
+                              className="flex items-center gap-1.5 text-xs bg-violet-500/10 hover:bg-violet-500/20 text-violet-400 px-3 py-1.5 rounded-lg transition-colors"
+                            >
+                              <HelpCircle size={12} /> Quizzes
+                            </button>
+                            <button
+                              onClick={() => deleteCourse(c.id)}
+                              className="flex items-center gap-1.5 text-xs bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 px-3 py-1.5 rounded-lg transition-colors"
+                            >
+                              <Trash2 size={12} /> Delete
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                      {courses.length === 0 && (
+                        <p className="text-slate-500 text-sm col-span-2 text-center py-8">
+                          No courses yet. Click &quot;Add Course&quot; to create one.
+                        </p>
+                      )}
                     </div>
-                    <Field label="Description">
-                      <textarea value={editingCourse.description ?? ""} onChange={(e) => setEditingCourse({ ...editingCourse, description: e.target.value })} rows={3} className={textareaCls} placeholder="What will students learn?" />
-                    </Field>
-                    <div className="flex items-center gap-6">
-                      <div className="flex items-center gap-3">
-                        <label className="text-slate-400 text-xs">Published</label>
-                        <button onClick={() => setEditingCourse({ ...editingCourse, is_published: !editingCourse.is_published })} className={`w-10 h-5 rounded-full transition-colors relative ${editingCourse.is_published ? "bg-cyan-500" : "bg-slate-600"}`}>
-                          <span className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-all ${editingCourse.is_published ? "left-5" : "left-0.5"}`} />
-                        </button>
-                      </div>
-                      <div className="flex items-center gap-3">
-                        <label className="text-slate-400 text-xs">Featured</label>
-                        <button onClick={() => setEditingCourse({ ...editingCourse, is_featured: !editingCourse.is_featured })} className={`w-10 h-5 rounded-full transition-colors relative ${editingCourse.is_featured ? "bg-cyan-500" : "bg-slate-600"}`}>
-                          <span className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-all ${editingCourse.is_featured ? "left-5" : "left-0.5"}`} />
-                        </button>
-                      </div>
-                    </div>
-                    <SaveCancel onSave={saveCourse} onCancel={() => setEditingCourse(null)} />
+                  </>
+                )}
+
+                {/* ── MODULES ── */}
+                {courseSubTab === "modules" && (
+                  <div className="space-y-4">
+                    {!selectedCourseId ? (
+                      <p className="text-slate-500 text-sm text-center py-12">
+                        Select a course from the dropdown above to manage its modules.
+                      </p>
+                    ) : (
+                      <>
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <h3 className="font-semibold text-white">
+                              Modules — <span className="text-cyan-400">{selectedCourseName}</span>
+                            </h3>
+                            <p className="text-slate-500 text-xs mt-0.5">
+                              {modulesForCourse.length} module(s) defined. Students progress through these in order.
+                            </p>
+                          </div>
+                          <button
+                            onClick={() =>
+                              setEditingModule({
+                                course_id: selectedCourseId,
+                                order_index: modulesForCourse.length + 1,
+                                duration_minutes: 30,
+                                is_free_preview: false,
+                              })
+                            }
+                            className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold text-sm px-4 py-2 rounded-xl transition-colors"
+                          >
+                            <Plus size={15} /> Add Module
+                          </button>
+                        </div>
+
+                        {editingModule && (
+                          <div className="bg-slate-900/80 border border-cyan-400/20 rounded-2xl p-6 space-y-4">
+                            <h3 className="font-semibold text-cyan-400">
+                              {editingModule.id ? "Edit" : "New"} Module
+                            </h3>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                              <Field label="Module Title">
+                                <input
+                                  type="text"
+                                  value={editingModule.title ?? ""}
+                                  onChange={(e) => setEditingModule({ ...editingModule, title: e.target.value })}
+                                  className={inputCls}
+                                  placeholder="e.g. Facebook Ads Manager Setup"
+                                />
+                              </Field>
+                              <Field label="Order Index (1 = first)">
+                                <input
+                                  type="number"
+                                  value={editingModule.order_index ?? 1}
+                                  onChange={(e) =>
+                                    setEditingModule({ ...editingModule, order_index: Number(e.target.value) })
+                                  }
+                                  className={inputCls}
+                                />
+                              </Field>
+                              <Field label="Duration (minutes)">
+                                <input
+                                  type="number"
+                                  value={editingModule.duration_minutes ?? 30}
+                                  onChange={(e) =>
+                                    setEditingModule({
+                                      ...editingModule,
+                                      duration_minutes: Number(e.target.value),
+                                    })
+                                  }
+                                  className={inputCls}
+                                />
+                              </Field>
+                              <Field label="Video URL (optional)">
+                                <input
+                                  type="text"
+                                  value={editingModule.video_url ?? ""}
+                                  onChange={(e) =>
+                                    setEditingModule({ ...editingModule, video_url: e.target.value })
+                                  }
+                                  className={inputCls}
+                                  placeholder="https://youtube.com/..."
+                                />
+                              </Field>
+                            </div>
+                            <Field label="Description (shown in module list)">
+                              <textarea
+                                value={editingModule.description ?? ""}
+                                onChange={(e) =>
+                                  setEditingModule({ ...editingModule, description: e.target.value })
+                                }
+                                rows={2}
+                                className={textareaCls}
+                                placeholder="Short overview of what this module covers..."
+                              />
+                            </Field>
+                            <Field label="Content (full module content — markdown supported)">
+                              <textarea
+                                value={editingModule.content ?? ""}
+                                onChange={(e) => setEditingModule({ ...editingModule, content: e.target.value })}
+                                rows={10}
+                                className={`${textareaCls} font-mono text-xs`}
+                                placeholder="Write the full module content here. Use ## for headings, - for bullet points..."
+                              />
+                            </Field>
+                            <div className="flex items-center gap-3">
+                              <label className="text-slate-400 text-xs">Free Preview (visible without payment)</label>
+                              <button
+                                onClick={() =>
+                                  setEditingModule({
+                                    ...editingModule,
+                                    is_free_preview: !editingModule.is_free_preview,
+                                  })
+                                }
+                                className={`w-10 h-5 rounded-full transition-colors relative ${
+                                  editingModule.is_free_preview ? "bg-cyan-500" : "bg-slate-600"
+                                }`}
+                              >
+                                <span
+                                  className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-all ${
+                                    editingModule.is_free_preview ? "left-5" : "left-0.5"
+                                  }`}
+                                />
+                              </button>
+                            </div>
+                            <SaveCancel onSave={saveModule} onCancel={() => setEditingModule(null)} />
+                          </div>
+                        )}
+
+                        <div className="space-y-3">
+                          {modulesForCourse
+                            .sort((a, b) => a.order_index - b.order_index)
+                            .map((m) => (
+                              <div
+                                key={m.id}
+                                className="bg-slate-900/60 border border-slate-700/50 rounded-xl p-4 flex items-center gap-4"
+                              >
+                                <div className="w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-400/20 flex items-center justify-center text-cyan-400 text-xs font-bold shrink-0">
+                                  {m.order_index}
+                                </div>
+                                <div className="flex-1 min-w-0">
+                                  <div className="flex items-center gap-2">
+                                    <p className="text-white text-sm font-medium">{m.title}</p>
+                                    {m.is_free_preview && (
+                                      <span className="text-xs bg-green-500/10 text-green-400 px-1.5 py-0.5 rounded-full">
+                                        Free Preview
+                                      </span>
+                                    )}
+                                  </div>
+                                  <p className="text-slate-500 text-xs mt-0.5 line-clamp-1">{m.description}</p>
+                                  <p className="text-slate-600 text-xs">{m.duration_minutes} min</p>
+                                </div>
+                                <div className="flex gap-2 shrink-0">
+                                  <button
+                                    onClick={() => setEditingModule(m)}
+                                    className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition-colors"
+                                  >
+                                    <Pencil size={12} /> Edit
+                                  </button>
+                                  <button
+                                    onClick={() => deleteModule(m.id)}
+                                    className="flex items-center gap-1.5 text-xs bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 px-3 py-1.5 rounded-lg transition-colors"
+                                  >
+                                    <Trash2 size={12} /> Delete
+                                  </button>
+                                </div>
+                              </div>
+                            ))}
+                          {modulesForCourse.length === 0 && (
+                            <p className="text-slate-500 text-sm text-center py-8">
+                              No modules yet. Click &quot;Add Module&quot; to create the first one.
+                            </p>
+                          )}
+                        </div>
+                      </>
+                    )}
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {courses.map((c) => (
-                    <div key={c.id} className="bg-slate-900/60 border border-slate-700/50 rounded-2xl p-5">
-                      <div className="flex items-start justify-between mb-2">
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 mb-1 flex-wrap">
-                            <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${c.is_published ? "bg-cyan-400/10 text-cyan-400" : "bg-slate-700 text-slate-400"}`}>
-                              {c.is_published ? "Published" : "Draft"}
-                            </span>
-                            {c.is_featured && (
-                              <span className="flex items-center gap-1 text-xs bg-yellow-500/10 text-yellow-400 px-2 py-0.5 rounded-full">
-                                <Star size={10} /> Featured
+                {/* ── QUIZZES ── */}
+                {courseSubTab === "quizzes" && (
+                  <div className="space-y-4">
+                    {!selectedCourseId ? (
+                      <p className="text-slate-500 text-sm text-center py-12">
+                        Select a course from the dropdown above to manage its quiz questions.
+                      </p>
+                    ) : (
+                      <>
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <h3 className="font-semibold text-white">
+                              Quiz Questions — <span className="text-cyan-400">{selectedCourseName}</span>
+                            </h3>
+                            <p className="text-slate-500 text-xs mt-0.5">
+                              {quizzesForCourse.length} question(s). Each question has 4 options and one correct answer.
+                            </p>
+                          </div>
+                          <button
+                            onClick={() =>
+                              setEditingQuiz({
+                                course_id: selectedCourseId,
+                                options: [
+                                  { label: "", value: "a" },
+                                  { label: "", value: "b" },
+                                  { label: "", value: "c" },
+                                  { label: "", value: "d" },
+                                ],
+                                correct_answer: "a",
+                                order_index: quizzesForCourse.length + 1,
+                              })
+                            }
+                            className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold text-sm px-4 py-2 rounded-xl transition-colors"
+                          >
+                            <Plus size={15} /> Add Question
+                          </button>
+                        </div>
+
+                        {editingQuiz && (
+                          <div className="bg-slate-900/80 border border-cyan-400/20 rounded-2xl p-6 space-y-4">
+                            <h3 className="font-semibold text-cyan-400">
+                              {editingQuiz.id ? "Edit" : "New"} Quiz Question
+                            </h3>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                              <div className="md:col-span-2">
+                                <Field label="Question">
+                                  <textarea
+                                    value={editingQuiz.question ?? ""}
+                                    onChange={(e) =>
+                                      setEditingQuiz({ ...editingQuiz, question: e.target.value })
+                                    }
+                                    rows={2}
+                                    className={textareaCls}
+                                    placeholder="What is...?"
+                                  />
+                                </Field>
+                              </div>
+                              {["a", "b", "c", "d"].map((val, i) => (
+                                <Field key={val} label={`Option ${val.toUpperCase()}`}>
+                                  <input
+                                    type="text"
+                                    value={
+                                      Array.isArray(editingQuiz.options)
+                                        ? (editingQuiz.options[i] as { label: string; value: string })?.label ?? ""
+                                        : ""
+                                    }
+                                    onChange={(e) => {
+                                      const opts = Array.isArray(editingQuiz.options)
+                                        ? [...editingQuiz.options]
+                                        : [
+                                            { label: "", value: "a" },
+                                            { label: "", value: "b" },
+                                            { label: "", value: "c" },
+                                            { label: "", value: "d" },
+                                          ]
+                                      opts[i] = { label: e.target.value, value: val }
+                                      setEditingQuiz({ ...editingQuiz, options: opts })
+                                    }}
+                                    className={inputCls}
+                                    placeholder={`Option ${val.toUpperCase()}...`}
+                                  />
+                                </Field>
+                              ))}
+                              <Field label="Correct Answer">
+                                <select
+                                  value={editingQuiz.correct_answer ?? "a"}
+                                  onChange={(e) =>
+                                    setEditingQuiz({ ...editingQuiz, correct_answer: e.target.value })
+                                  }
+                                  className={inputCls}
+                                >
+                                  <option value="a">Option A</option>
+                                  <option value="b">Option B</option>
+                                  <option value="c">Option C</option>
+                                  <option value="d">Option D</option>
+                                </select>
+                              </Field>
+                              <Field label="Order Index">
+                                <input
+                                  type="number"
+                                  value={editingQuiz.order_index ?? 1}
+                                  onChange={(e) =>
+                                    setEditingQuiz({ ...editingQuiz, order_index: Number(e.target.value) })
+                                  }
+                                  className={inputCls}
+                                />
+                              </Field>
+                              <div className="md:col-span-2">
+                                <Field label="Explanation (shown after answering)">
+                                  <textarea
+                                    value={editingQuiz.explanation ?? ""}
+                                    onChange={(e) =>
+                                      setEditingQuiz({ ...editingQuiz, explanation: e.target.value })
+                                    }
+                                    rows={3}
+                                    className={textareaCls}
+                                    placeholder="Explain why this is the correct answer..."
+                                  />
+                                </Field>
+                              </div>
+                            </div>
+                            <SaveCancel onSave={saveQuiz} onCancel={() => setEditingQuiz(null)} />
+                          </div>
+                        )}
+
+                        <div className="space-y-3">
+                          {quizzesForCourse
+                            .sort((a, b) => a.order_index - b.order_index)
+                            .map((q, idx) => (
+                              <div
+                                key={q.id}
+                                className="bg-slate-900/60 border border-slate-700/50 rounded-xl p-4"
+                              >
+                                <div className="flex items-start justify-between gap-3">
+                                  <div className="flex-1 min-w-0">
+                                    <p className="text-white text-sm font-medium">
+                                      {idx + 1}. {q.question}
+                                    </p>
+                                    <div className="grid grid-cols-2 gap-1 mt-2">
+                                      {Array.isArray(q.options) &&
+                                        q.options.map((opt) => {
+                                          const o = opt as { label: string; value: string }
+                                          return (
+                                            <span
+                                              key={o.value}
+                                              className={`text-xs px-2 py-1 rounded-lg ${
+                                                o.value === q.correct_answer
+                                                  ? "bg-green-500/15 text-green-400 border border-green-500/30"
+                                                  : "bg-slate-800 text-slate-400"
+                                              }`}
+                                            >
+                                              {o.value.toUpperCase()}. {o.label}
+                                            </span>
+                                          )
+                                        })}
+                                    </div>
+                                    {q.explanation && (
+                                      <p className="text-slate-500 text-xs mt-2 italic">{q.explanation}</p>
+                                    )}
+                                  </div>
+                                  <div className="flex gap-2 shrink-0">
+                                    <button
+                                      onClick={() => setEditingQuiz(q)}
+                                      className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition-colors"
+                                    >
+                                      <Pencil size={12} /> Edit
+                                    </button>
+                                    <button
+                                      onClick={() => deleteQuiz(q.id)}
+                                      className="flex items-center gap-1.5 text-xs bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 px-3 py-1.5 rounded-lg transition-colors"
+                                    >
+                                      <Trash2 size={12} /> Delete
+                                    </button>
+                                  </div>
+                                </div>
+                              </div>
+                            ))}
+                          {quizzesForCourse.length === 0 && (
+                            <p className="text-slate-500 text-sm text-center py-8">
+                              No quiz questions yet. Click &quot;Add Question&quot; to create the first one.
+                            </p>
+                          )}
+                        </div>
+                      </>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* ===== ADS ===== */}
+            {tab === "ads" && (
+              <div className="space-y-5">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h2 className="text-lg font-bold">In-App Ads</h2>
+                    <p className="text-slate-500 text-xs mt-0.5">
+                      Create and manage promotional banners shown across the site. Active ads rotate on pages automatically.
+                    </p>
+                  </div>
+                  <button
+                    onClick={() =>
+                      setEditingAd({
+                        variant: "card",
+                        is_active: true,
+                        priority: 5,
+                        page_target: "all",
+                        cta_text: "Learn More",
+                        cta_link: "https://tobixtech.name.ng/courses",
+                        image_url:
+                          "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg",
+                      })
+                    }
+                    className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold text-sm px-4 py-2 rounded-xl transition-colors"
+                  >
+                    <Plus size={15} /> Create Ad
+                  </button>
+                </div>
+
+                {editingAd && (
+                  <div className="bg-slate-900/80 border border-cyan-400/20 rounded-2xl p-6 space-y-5">
+                    <h3 className="font-semibold text-cyan-400">{editingAd.id ? "Edit" : "New"} Ad</h3>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <Field label="Headline">
+                        <input
+                          type="text"
+                          value={editingAd.title ?? ""}
+                          onChange={(e) => setEditingAd({ ...editingAd, title: e.target.value })}
+                          className={inputCls}
+                          placeholder="e.g. Learn Web Development at Tobix Tech"
+                        />
+                      </Field>
+                      <Field label="Subtitle">
+                        <input
+                          type="text"
+                          value={editingAd.subtitle ?? ""}
+                          onChange={(e) => setEditingAd({ ...editingAd, subtitle: e.target.value })}
+                          className={inputCls}
+                          placeholder="Short supporting line..."
+                        />
+                      </Field>
+                      <Field label="Badge Text (optional — e.g. 'New Course')">
+                        <input
+                          type="text"
+                          value={editingAd.badge_text ?? ""}
+                          onChange={(e) => setEditingAd({ ...editingAd, badge_text: e.target.value })}
+                          className={inputCls}
+                          placeholder="New Course, Best Seller, Limited..."
+                        />
+                      </Field>
+                      <Field label="CTA Button Text">
+                        <input
+                          type="text"
+                          value={editingAd.cta_text ?? ""}
+                          onChange={(e) => setEditingAd({ ...editingAd, cta_text: e.target.value })}
+                          className={inputCls}
+                          placeholder="Enroll Now, Learn More, Get Started..."
+                        />
+                      </Field>
+                      <Field label="CTA Link (URL)">
+                        <input
+                          type="text"
+                          value={editingAd.cta_link ?? ""}
+                          onChange={(e) => setEditingAd({ ...editingAd, cta_link: e.target.value })}
+                          className={inputCls}
+                          placeholder="https://tobixtech.name.ng/courses"
+                        />
+                      </Field>
+                      <Field label="Image / Photo URL">
+                        <input
+                          type="text"
+                          value={editingAd.image_url ?? ""}
+                          onChange={(e) => setEditingAd({ ...editingAd, image_url: e.target.value })}
+                          className={inputCls}
+                          placeholder="https://..."
+                        />
+                      </Field>
+                      <Field label="Variant (display style)">
+                        <select
+                          value={editingAd.variant ?? "card"}
+                          onChange={(e) =>
+                            setEditingAd({
+                              ...editingAd,
+                              variant: e.target.value as "card" | "banner" | "floating",
+                            })
+                          }
+                          className={inputCls}
+                        >
+                          <option value="card">Card (inline content block)</option>
+                          <option value="banner">Banner (slim top strip)</option>
+                          <option value="floating">Floating (bottom-right popup)</option>
+                        </select>
+                      </Field>
+                      <Field label="Page Target">
+                        <select
+                          value={editingAd.page_target ?? "all"}
+                          onChange={(e) => setEditingAd({ ...editingAd, page_target: e.target.value })}
+                          className={inputCls}
+                        >
+                          <option value="all">All Pages</option>
+                          <option value="home">Home</option>
+                          <option value="courses">Courses Page</option>
+                          <option value="admission">Admission Page</option>
+                          <option value="accommodation">Accommodation Page</option>
+                          <option value="blog">Blog</option>
+                          <option value="jamb">JAMB Guide</option>
+                        </select>
+                      </Field>
+                      <Field label="Priority (higher = shown first)">
+                        <input
+                          type="number"
+                          value={editingAd.priority ?? 5}
+                          onChange={(e) => setEditingAd({ ...editingAd, priority: Number(e.target.value) })}
+                          className={inputCls}
+                        />
+                      </Field>
+                      <Field label="Active">
+                        <div className="flex items-center gap-3 h-9">
+                          <button
+                            onClick={() => setEditingAd({ ...editingAd, is_active: !editingAd.is_active })}
+                            className={`w-10 h-5 rounded-full transition-colors relative ${
+                              editingAd.is_active ? "bg-cyan-500" : "bg-slate-600"
+                            }`}
+                          >
+                            <span
+                              className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-all ${
+                                editingAd.is_active ? "left-5" : "left-0.5"
+                              }`}
+                            />
+                          </button>
+                          <span className="text-sm text-slate-300">
+                            {editingAd.is_active ? "Active" : "Paused"}
+                          </span>
+                        </div>
+                      </Field>
+                    </div>
+
+                    {/* Preview */}
+                    {editingAd.title && (
+                      <div className="border border-slate-700 rounded-xl p-4 bg-slate-900/50">
+                        <p className="text-xs text-slate-500 mb-3 uppercase tracking-wider">Preview</p>
+                        <div className="flex items-center gap-4 bg-gradient-to-r from-slate-800 to-slate-900 rounded-xl p-4 border border-cyan-400/20">
+                          {editingAd.image_url && (
+                            <Image
+                              src={editingAd.image_url}
+                              alt="Ad preview"
+                              width={52}
+                              height={52}
+                              className="rounded-xl object-cover shrink-0"
+                            />
+                          )}
+                          <div className="flex-1 min-w-0">
+                            {editingAd.badge_text && (
+                              <span className="text-xs bg-cyan-500/15 text-cyan-400 px-2 py-0.5 rounded-full font-medium mb-1 inline-block">
+                                {editingAd.badge_text}
                               </span>
                             )}
+                            <p className="text-white text-sm font-semibold">{editingAd.title}</p>
+                            {editingAd.subtitle && (
+                              <p className="text-slate-400 text-xs mt-0.5 line-clamp-1">{editingAd.subtitle}</p>
+                            )}
                           </div>
-                          <h3 className="font-semibold text-white text-sm">{c.title}</h3>
-                          <p className="text-slate-400 text-xs mt-0.5">{c.category} · {c.level} · {c.duration}</p>
+                          <span className="text-xs bg-cyan-500 text-slate-900 font-semibold px-3 py-1.5 rounded-lg shrink-0">
+                            {editingAd.cta_text || "Learn More"}
+                          </span>
                         </div>
-                        <span className="text-cyan-400 font-bold text-sm ml-3 shrink-0">
-                          {c.price === 0 ? "Free" : `₦${c.price.toLocaleString()}`}
-                        </span>
                       </div>
-                      <p className="text-slate-500 text-xs line-clamp-2 mb-3">{c.description}</p>
-                      <div className="flex gap-2">
-                        <button onClick={() => setEditingCourse(c)} className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition-colors">
-                          <Pencil size={12} /> Edit
-                        </button>
-                        <button onClick={() => deleteCourse(c.id)} className="flex items-center gap-1.5 text-xs bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 px-3 py-1.5 rounded-lg transition-colors">
-                          <Trash2 size={12} /> Delete
-                        </button>
+                    )}
+
+                    <SaveCancel onSave={saveAd} onCancel={() => setEditingAd(null)} />
+                  </div>
+                )}
+
+                <div className="space-y-3">
+                  {ads.map((ad) => (
+                    <div
+                      key={ad.id}
+                      className={`bg-slate-900/60 border rounded-2xl p-5 ${
+                        ad.is_active ? "border-slate-700/50" : "border-slate-800/50 opacity-60"
+                      }`}
+                    >
+                      <div className="flex items-start gap-4">
+                        {ad.image_url && (
+                          <Image
+                            src={ad.image_url}
+                            alt={ad.title}
+                            width={48}
+                            height={48}
+                            className="rounded-xl object-cover shrink-0"
+                          />
+                        )}
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-2 mb-1 flex-wrap">
+                            <span
+                              className={`text-xs px-2 py-0.5 rounded-full font-medium ${
+                                ad.is_active
+                                  ? "bg-cyan-400/10 text-cyan-400"
+                                  : "bg-slate-700 text-slate-400"
+                              }`}
+                            >
+                              {ad.is_active ? "Active" : "Paused"}
+                            </span>
+                            <span className="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">
+                              {ad.variant}
+                            </span>
+                            <span className="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">
+                              {ad.page_target === "all" ? "All pages" : ad.page_target}
+                            </span>
+                            <span className="text-xs text-slate-600">Priority: {ad.priority}</span>
+                          </div>
+                          <p className="text-white text-sm font-semibold">{ad.title}</p>
+                          <p className="text-slate-400 text-xs mt-0.5 line-clamp-1">{ad.subtitle}</p>
+                          <p className="text-slate-600 text-xs mt-1">
+                            CTA: {ad.cta_text} → {ad.cta_link}
+                          </p>
+                        </div>
+                        <div className="flex gap-2 shrink-0 flex-wrap justify-end">
+                          <button
+                            onClick={() => toggleAd(ad)}
+                            className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg transition-colors ${
+                              ad.is_active
+                                ? "bg-slate-800 hover:bg-slate-700 text-slate-300"
+                                : "bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400"
+                            }`}
+                          >
+                            {ad.is_active ? <EyeOff size={12} /> : <Eye size={12} />}
+                            {ad.is_active ? "Pause" : "Activate"}
+                          </button>
+                          <button
+                            onClick={() => setEditingAd(ad)}
+                            className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition-colors"
+                          >
+                            <Pencil size={12} /> Edit
+                          </button>
+                          <button
+                            onClick={() => deleteAd(ad.id)}
+                            className="flex items-center gap-1.5 text-xs bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 px-3 py-1.5 rounded-lg transition-colors"
+                          >
+                            <Trash2 size={12} /> Delete
+                          </button>
+                        </div>
                       </div>
                     </div>
                   ))}
-                  {courses.length === 0 && <p className="text-slate-500 text-sm col-span-2 text-center py-8">No courses yet. Click &quot;Add Course&quot; to create one.</p>}
+                  {ads.length === 0 && (
+                    <p className="text-slate-500 text-sm text-center py-8">
+                      No ads yet. Click &quot;Create Ad&quot; to add the first one.
+                    </p>
+                  )}
                 </div>
               </div>
             )}
@@ -770,13 +1922,24 @@ export default function AdminPage() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <h2 className="text-lg font-bold">Faculties</h2>
-                  <button onClick={() => setEditingFaculty({ color_class: "text-cyan-400", border_class: "border-cyan-400/20", bg_class: "bg-cyan-400/5" })} className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold text-sm px-4 py-2 rounded-xl transition-colors">
+                  <button
+                    onClick={() =>
+                      setEditingFaculty({
+                        color_class: "text-cyan-400",
+                        border_class: "border-cyan-400/20",
+                        bg_class: "bg-cyan-400/5",
+                      })
+                    }
+                    className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold text-sm px-4 py-2 rounded-xl transition-colors"
+                  >
                     <Plus size={15} /> Add Faculty
                   </button>
                 </div>
                 {editingFaculty && (
                   <div className="bg-slate-900/80 border border-cyan-400/20 rounded-2xl p-6 space-y-4">
-                    <h3 className="font-semibold text-cyan-400">{editingFaculty.id ? "Edit" : "New"} Faculty</h3>
+                    <h3 className="font-semibold text-cyan-400">
+                      {editingFaculty.id ? "Edit" : "New"} Faculty
+                    </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {[
                         { label: "Faculty Name", key: "name" },
@@ -785,21 +1948,41 @@ export default function AdminPage() {
                         { label: "BG Class (e.g. bg-cyan-400/5)", key: "bg_class" },
                       ].map(({ label, key }) => (
                         <Field key={key} label={label}>
-                          <input type="text" value={(editingFaculty as Record<string, unknown>)[key] as string ?? ""} onChange={(e) => setEditingFaculty({ ...editingFaculty, [key]: e.target.value })} className={inputCls} />
+                          <input
+                            type="text"
+                            value={(editingFaculty as Record<string, string>)[key] ?? ""}
+                            onChange={(e) => setEditingFaculty({ ...editingFaculty, [key]: e.target.value })}
+                            className={inputCls}
+                          />
                         </Field>
                       ))}
                     </div>
                     <SaveCancel onSave={saveFaculty} onCancel={() => setEditingFaculty(null)} />
                   </div>
                 )}
-                <div className="space-y-2">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {faculties.map((f) => (
-                    <div key={f.id} className="bg-slate-900/60 border border-slate-700/50 rounded-xl px-5 py-3 flex items-center justify-between">
-                      <span className={`font-medium text-sm ${f.color_class}`}>{f.name}</span>
-                      <div className="flex gap-2">
-                        <button onClick={() => setEditingFaculty(f)} className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition-colors"><Pencil size={12} /> Edit</button>
-                        <button onClick={() => deleteFaculty(f.id)} className="flex items-center gap-1.5 text-xs bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 px-3 py-1.5 rounded-lg transition-colors"><Trash2 size={12} /> Delete</button>
+                    <div key={f.id} className="bg-slate-900/60 border border-slate-700/50 rounded-xl p-4">
+                      <div className="flex items-center justify-between">
+                        <p className="font-semibold text-white text-sm">{f.name}</p>
+                        <div className="flex gap-2">
+                          <button
+                            onClick={() => setEditingFaculty(f)}
+                            className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition-colors"
+                          >
+                            <Pencil size={12} /> Edit
+                          </button>
+                          <button
+                            onClick={() => deleteFaculty(f.id)}
+                            className="flex items-center gap-1.5 text-xs bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 px-3 py-1.5 rounded-lg transition-colors"
+                          >
+                            <Trash2 size={12} /> Delete
+                          </button>
+                        </div>
                       </div>
+                      <p className="text-slate-500 text-xs mt-1">
+                        {departments.filter((d) => d.faculty_id === f.id).length} department(s)
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -811,54 +1994,121 @@ export default function AdminPage() {
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <h2 className="text-lg font-bold">Departments</h2>
-                  <button onClick={() => setEditingDept({ jamb_cutoff: 160, post_utme: 40, duration: "4 years" })} className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold text-sm px-4 py-2 rounded-xl transition-colors">
+                  <button
+                    onClick={() =>
+                      setEditingDept({ jamb_cutoff: 180, post_utme: 40, duration: "4 years" })
+                    }
+                    className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold text-sm px-4 py-2 rounded-xl transition-colors"
+                  >
                     <Plus size={15} /> Add Department
                   </button>
                 </div>
                 {editingDept && (
                   <div className="bg-slate-900/80 border border-cyan-400/20 rounded-2xl p-6 space-y-4">
-                    <h3 className="font-semibold text-cyan-400">{editingDept.id ? "Edit" : "New"} Department</h3>
+                    <h3 className="font-semibold text-cyan-400">
+                      {editingDept.id ? "Edit" : "New"} Department
+                    </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <Field label="Department Name">
+                        <input
+                          type="text"
+                          value={editingDept.name ?? ""}
+                          onChange={(e) => setEditingDept({ ...editingDept, name: e.target.value })}
+                          className={inputCls}
+                        />
+                      </Field>
                       <Field label="Faculty">
-                        <select value={editingDept.faculty_id ?? ""} onChange={(e) => setEditingDept({ ...editingDept, faculty_id: e.target.value })} className={inputCls}>
+                        <select
+                          value={editingDept.faculty_id ?? ""}
+                          onChange={(e) => setEditingDept({ ...editingDept, faculty_id: e.target.value })}
+                          className={inputCls}
+                        >
                           <option value="">Select Faculty</option>
-                          {faculties.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
+                          {faculties.map((f) => (
+                            <option key={f.id} value={f.id}>
+                              {f.name}
+                            </option>
+                          ))}
                         </select>
                       </Field>
-                      {[
-                        { label: "Department Name", key: "name", type: "text" },
-                        { label: "JAMB Cut-off", key: "jamb_cutoff", type: "number" },
-                        { label: "Post-UTME Score", key: "post_utme", type: "number" },
-                        { label: "Duration", key: "duration", type: "text" },
-                        { label: "Career Paths", key: "careers", type: "text" },
-                      ].map(({ label, key, type }) => (
-                        <Field key={key} label={label}>
-                          <input type={type} value={(editingDept as Record<string, unknown>)[key] as string ?? ""} onChange={(e) => setEditingDept({ ...editingDept, [key]: type === "number" ? Number(e.target.value) : e.target.value })} className={inputCls} />
-                        </Field>
-                      ))}
+                      <Field label="JAMB Cut-off">
+                        <input
+                          type="number"
+                          value={editingDept.jamb_cutoff ?? 180}
+                          onChange={(e) =>
+                            setEditingDept({ ...editingDept, jamb_cutoff: Number(e.target.value) })
+                          }
+                          className={inputCls}
+                        />
+                      </Field>
+                      <Field label="Post-UTME Score (%)">
+                        <input
+                          type="number"
+                          value={editingDept.post_utme ?? 40}
+                          onChange={(e) =>
+                            setEditingDept({ ...editingDept, post_utme: Number(e.target.value) })
+                          }
+                          className={inputCls}
+                        />
+                      </Field>
+                      <Field label="Duration">
+                        <input
+                          type="text"
+                          value={editingDept.duration ?? ""}
+                          onChange={(e) => setEditingDept({ ...editingDept, duration: e.target.value })}
+                          className={inputCls}
+                          placeholder="e.g. 4 years"
+                        />
+                      </Field>
+                      <Field label="Career Paths (comma-separated)">
+                        <input
+                          type="text"
+                          value={editingDept.careers ?? ""}
+                          onChange={(e) => setEditingDept({ ...editingDept, careers: e.target.value })}
+                          className={inputCls}
+                        />
+                      </Field>
                     </div>
                     <Field label="Description">
-                      <textarea value={editingDept.description ?? ""} onChange={(e) => setEditingDept({ ...editingDept, description: e.target.value })} rows={2} className={textareaCls} />
+                      <textarea
+                        value={editingDept.description ?? ""}
+                        onChange={(e) => setEditingDept({ ...editingDept, description: e.target.value })}
+                        rows={3}
+                        className={textareaCls}
+                      />
                     </Field>
                     <SaveCancel onSave={saveDept} onCancel={() => setEditingDept(null)} />
                   </div>
                 )}
                 <div className="space-y-2">
-                  {departments.map((d) => {
-                    const faculty = faculties.find((f) => f.id === d.faculty_id)
-                    return (
-                      <div key={d.id} className="bg-slate-900/60 border border-slate-700/50 rounded-xl px-5 py-3 flex items-center justify-between">
-                        <div>
-                          <p className="font-medium text-sm text-white">{d.name}</p>
-                          <p className="text-slate-500 text-xs">{faculty?.name} · JAMB: {d.jamb_cutoff} · {d.duration}</p>
-                        </div>
-                        <div className="flex gap-2">
-                          <button onClick={() => setEditingDept(d)} className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition-colors"><Pencil size={12} /> Edit</button>
-                          <button onClick={() => deleteDept(d.id)} className="flex items-center gap-1.5 text-xs bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 px-3 py-1.5 rounded-lg transition-colors"><Trash2 size={12} /> Delete</button>
-                        </div>
+                  {departments.map((d) => (
+                    <div
+                      key={d.id}
+                      className="bg-slate-900/60 border border-slate-700/50 rounded-xl p-4 flex items-center justify-between gap-4"
+                    >
+                      <div className="flex-1 min-w-0">
+                        <p className="text-white text-sm font-medium">{d.name}</p>
+                        <p className="text-slate-500 text-xs">
+                          {faculties.find((f) => f.id === d.faculty_id)?.name} · JAMB {d.jamb_cutoff} · Post-UTME{" "}
+                          {d.post_utme}% · {d.duration}
+                        </p>
                       </div>
-                    )
-                  })}
+                      <div className="flex gap-2 shrink-0">
+                        <button
+                          onClick={() => setEditingDept(d)}
+                          className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition-colors"
+                        >
+                          <Pencil size={12} /> Edit
+                        </button>
+                        <button
+                          onClick={() => deleteDept(d.id)}
+                          className="flex items-center gap-1.5 text-xs bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 px-3 py-1.5 rounded-lg transition-colors"
+                        >
+                          <Trash2 size={12} /> Delete
+                        </button>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             )}
@@ -866,64 +2116,86 @@ export default function AdminPage() {
             {/* ===== AI PROMPTS ===== */}
             {tab === "ai_prompts" && (
               <div className="space-y-4">
-                <h2 className="text-lg font-bold">AI System Prompts</h2>
-                <p className="text-slate-400 text-sm">Control what TobixAI knows and how it behaves globally. Per-listing rules are set on each accommodation above.</p>
-                {editingPrompt ? (
-                  <div className="bg-slate-900/80 border border-cyan-400/20 rounded-2xl p-6 space-y-4">
-                    <h3 className="font-semibold text-cyan-400">Editing: {editingPrompt.name}</h3>
-                    <p className="text-slate-500 text-xs">{editingPrompt.description}</p>
-                    <textarea value={editingPrompt.prompt ?? ""} onChange={(e) => setEditingPrompt({ ...editingPrompt, prompt: e.target.value })} rows={14} className={`${textareaCls} font-mono text-xs`} />
-                    <SaveCancel onSave={savePrompt} onCancel={() => setEditingPrompt(null)} />
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    {aiPrompts.map((p) => (
-                      <div key={p.id} className="bg-slate-900/60 border border-slate-700/50 rounded-2xl p-5">
-                        <div className="flex items-center justify-between mb-2">
-                          <div>
-                            <h3 className="font-semibold text-white capitalize">{p.name.replace(/_/g, " ")}</h3>
-                            <p className="text-slate-500 text-xs">{p.description}</p>
-                          </div>
-                          <button onClick={() => setEditingPrompt(p)} className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition-colors">
-                            <Pencil size={12} /> Edit Prompt
-                          </button>
-                        </div>
-                        <pre className="text-slate-400 text-xs font-mono bg-slate-800/50 rounded-xl p-4 overflow-auto max-h-32 whitespace-pre-wrap">{p.prompt.slice(0, 300)}...</pre>
+                <h2 className="text-lg font-bold">AI Prompts</h2>
+                {aiPrompts.map((p) => (
+                  <div key={p.id} className="bg-slate-900/60 border border-slate-700/50 rounded-2xl p-5 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-semibold text-white text-sm">{p.name}</p>
+                        <p className="text-slate-500 text-xs">{p.description}</p>
                       </div>
-                    ))}
+                      <button
+                        onClick={() => setEditingPrompt(p)}
+                        className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition-colors"
+                      >
+                        <Pencil size={12} /> Edit
+                      </button>
+                    </div>
+                    {editingPrompt?.id === p.id && (
+                      <div className="space-y-3">
+                        <textarea
+                          value={editingPrompt.prompt ?? ""}
+                          onChange={(e) => setEditingPrompt({ ...editingPrompt, prompt: e.target.value })}
+                          rows={14}
+                          className={`${textareaCls} font-mono text-xs`}
+                        />
+                        <SaveCancel onSave={savePrompt} onCancel={() => setEditingPrompt(null)} />
+                      </div>
+                    )}
                   </div>
-                )}
+                ))}
               </div>
             )}
 
-            {/* ===== AGREEMENT CODES ===== */}
+            {/* ===== AGREEMENTS ===== */}
             {tab === "agreements" && (
               <div className="space-y-4">
-                <h2 className="text-lg font-bold">Agreement Codes</h2>
-                <p className="text-slate-400 text-sm">Generated when students negotiate via TobixAI. Verify after landlord confirms payment.</p>
+                <div>
+                  <h2 className="text-lg font-bold">Agreement Codes</h2>
+                  <p className="text-slate-500 text-xs mt-0.5">
+                    {agreements.filter((a) => !a.is_verified).length} unverified agreement(s) pending.
+                  </p>
+                </div>
                 <div className="space-y-3">
                   {agreements.map((a) => (
-                    <div key={a.id} className={`border rounded-2xl p-5 ${a.is_verified ? "bg-slate-900/40 border-slate-700/30" : "bg-slate-900/80 border-cyan-400/20"}`}>
-                      <div className="flex items-start justify-between">
-                        <div>
-                          <div className="flex items-center gap-2 mb-1">
-                            <span className="font-mono font-bold text-cyan-400 text-lg">{a.code}</span>
-                            {a.is_verified && <span className="text-xs bg-cyan-400/10 text-cyan-400 px-2 py-0.5 rounded-full">Verified</span>}
-                          </div>
-                          <p className="text-white text-sm font-medium">{a.accommodation_name}</p>
-                          <p className="text-slate-400 text-xs">Agreed: ₦{a.agreed_price?.toLocaleString()}</p>
-                          {a.student_name && <p className="text-slate-400 text-xs">Student: {a.student_name}</p>}
-                          <p className="text-slate-600 text-xs mt-1">{new Date(a.created_at).toLocaleDateString("en-NG", { dateStyle: "medium" })}</p>
+                    <div
+                      key={a.id}
+                      className="bg-slate-900/60 border border-slate-700/50 rounded-xl p-4 flex items-center justify-between gap-4"
+                    >
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-1">
+                          <span
+                            className={`text-xs px-2 py-0.5 rounded-full font-medium ${
+                              a.is_verified
+                                ? "bg-green-500/10 text-green-400"
+                                : "bg-yellow-500/10 text-yellow-400"
+                            }`}
+                          >
+                            {a.is_verified ? "Verified" : "Pending"}
+                          </span>
+                          <span className="text-slate-600 text-xs font-mono">{a.code}</span>
                         </div>
-                        {!a.is_verified && (
-                          <button onClick={() => verifyAgreement(a.id)} className="flex items-center gap-1.5 text-xs bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold px-3 py-1.5 rounded-lg transition-colors">
-                            <ShieldCheck size={12} /> Verify
-                          </button>
-                        )}
+                        <p className="text-white text-sm font-medium">{a.accommodation_name}</p>
+                        <p className="text-slate-400 text-xs">
+                          {a.student_name} · {a.student_contact} · ₦{a.agreed_price?.toLocaleString()}
+                        </p>
+                        <p className="text-slate-600 text-xs mt-0.5">
+                          {new Date(a.created_at).toLocaleDateString()}
+                        </p>
                       </div>
+                      {!a.is_verified && (
+                        <button
+                          onClick={() => verifyAgreement(a.id)}
+                          className="flex items-center gap-1.5 text-xs bg-green-500/10 hover:bg-green-500/20 text-green-400 px-3 py-1.5 rounded-lg transition-colors shrink-0"
+                        >
+                          <Check size={12} /> Verify
+                        </button>
+                      )}
                     </div>
                   ))}
-                  {agreements.length === 0 && <p className="text-slate-500 text-sm text-center py-8">No agreement codes yet.</p>}
+                  {agreements.length === 0 && (
+                    <p className="text-slate-500 text-sm text-center py-8">No agreement codes generated yet.</p>
+                  )}
                 </div>
               </div>
             )}
@@ -931,46 +2203,58 @@ export default function AdminPage() {
             {/* ===== CHAT HISTORY ===== */}
             {tab === "chat_history" && (
               <div className="space-y-4">
-                <h2 className="text-lg font-bold">Chat History</h2>
-                <p className="text-slate-400 text-sm">All TobixAI negotiation conversations from students. Click a session to read the full chat.</p>
+                <div>
+                  <h2 className="text-lg font-bold">Chat Histories</h2>
+                  <p className="text-slate-500 text-xs mt-0.5">
+                    All student negotiation conversations with TobixAI.
+                  </p>
+                </div>
                 <div className="space-y-3">
-                  {chatHistories.map((h) => {
-                    const msgCount = Array.isArray(h.messages) ? h.messages.length : 0
-                    const isExpanded = expandedChat === h.id
-                    return (
-                      <div key={h.id} className="bg-slate-900/60 border border-slate-700/50 rounded-2xl overflow-hidden">
-                        <button
-                          onClick={() => setExpandedChat(isExpanded ? null : h.id)}
-                          className="w-full flex items-center justify-between px-5 py-4 hover:bg-slate-800/40 transition-colors text-left"
-                        >
-                          <div>
-                            <p className="font-semibold text-white text-sm">{h.accommodation_name}</p>
-                            <p className="text-slate-500 text-xs mt-0.5">
-                              {msgCount} messages · Session: {h.session_id.slice(0, 8)}... ·{" "}
-                              {new Date(h.updated_at).toLocaleDateString("en-NG", { dateStyle: "medium" })}
-                            </p>
-                          </div>
-                          <BookOpen size={15} className={`text-slate-500 transition-transform ${isExpanded ? "rotate-180" : ""}`} />
-                        </button>
-                        {isExpanded && (
-                          <div className="border-t border-slate-700/50 px-5 py-4 space-y-3 max-h-80 overflow-y-auto">
-                            {(h.messages as Array<{ role: string; parts?: Array<{ type: string; text: string }> }>).map((m, i) => {
-                              const text = m.parts?.filter((p) => p.type === "text").map((p) => p.text).join("") ?? ""
-                              return (
-                                <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
-                                  <div className={`max-w-[80%] rounded-xl px-4 py-2 text-xs leading-relaxed ${m.role === "user" ? "bg-cyan-500/20 text-cyan-100" : "bg-slate-800 text-slate-300"}`}>
-                                    <span className="block text-xs font-semibold mb-1 opacity-60">{m.role === "user" ? "Student" : "TobixAI"}</span>
-                                    {text}
-                                  </div>
-                                </div>
-                              )
-                            })}
-                          </div>
+                  {chatHistories.map((ch) => (
+                    <div
+                      key={ch.id}
+                      className="bg-slate-900/60 border border-slate-700/50 rounded-xl p-4"
+                    >
+                      <div
+                        className="flex items-center justify-between cursor-pointer"
+                        onClick={() => setExpandedChat(expandedChat === ch.id ? null : ch.id)}
+                      >
+                        <div className="flex-1 min-w-0">
+                          <p className="text-white text-sm font-medium">{ch.accommodation_name}</p>
+                          <p className="text-slate-500 text-xs">
+                            Session: {ch.session_id?.slice(0, 8)}... ·{" "}
+                            {Array.isArray(ch.messages) ? ch.messages.length : 0} messages ·{" "}
+                            {new Date(ch.updated_at).toLocaleDateString()}
+                          </p>
+                        </div>
+                        {expandedChat === ch.id ? (
+                          <ChevronUp size={16} className="text-slate-400 shrink-0" />
+                        ) : (
+                          <ChevronDown size={16} className="text-slate-400 shrink-0" />
                         )}
                       </div>
-                    )
-                  })}
-                  {chatHistories.length === 0 && <p className="text-slate-500 text-sm text-center py-8">No chat history yet. Histories appear after students negotiate with TobixAI.</p>}
+                      {expandedChat === ch.id && Array.isArray(ch.messages) && (
+                        <div className="mt-4 space-y-2 border-t border-slate-800 pt-4 max-h-64 overflow-y-auto">
+                          {(ch.messages as { role: string; content: string }[]).map((m, i) => (
+                            <div
+                              key={i}
+                              className={`text-xs px-3 py-2 rounded-lg max-w-xs ${
+                                m.role === "user"
+                                  ? "bg-slate-800 text-slate-300 ml-auto text-right"
+                                  : "bg-cyan-500/10 text-cyan-300"
+                              }`}
+                            >
+                              <span className="font-semibold block mb-0.5 capitalize">{m.role}</span>
+                              {String(m.content)}
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                  {chatHistories.length === 0 && (
+                    <p className="text-slate-500 text-sm text-center py-8">No chat histories yet.</p>
+                  )}
                 </div>
               </div>
             )}
