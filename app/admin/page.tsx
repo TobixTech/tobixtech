@@ -2208,9 +2208,12 @@ export default function AdminPage() {
                           </span>
                           <span className="text-slate-600 text-xs font-mono">{a.code}</span>
                         </div>
-                        <p className="text-white text-sm font-medium">{a.accommodation_name}</p>
+                        <p className="text-white text-sm font-medium">
+                          {(a as Record<string, unknown>).accommodation_name as string || "—"}
+                        </p>
                         <p className="text-slate-400 text-xs">
-                          {a.student_name} · {a.student_contact} · ₦{a.agreed_price?.toLocaleString()}
+                          {a.student_name ? `${a.student_name} · ${a.student_contact} · ` : ""}
+                          ₦{((a as Record<string, unknown>).negotiated_price as number | undefined ?? a.agreed_price)?.toLocaleString() ?? "—"}
                         </p>
                         <p className="text-slate-600 text-xs mt-0.5">
                           {new Date(a.created_at).toLocaleDateString()}
@@ -2268,19 +2271,25 @@ export default function AdminPage() {
                       </div>
                       {expandedChat === ch.id && Array.isArray(ch.messages) && (
                         <div className="mt-4 space-y-2 border-t border-slate-800 pt-4 max-h-64 overflow-y-auto">
-                          {(ch.messages as { role: string; content: string }[]).map((m, i) => (
-                            <div
-                              key={i}
-                              className={`text-xs px-3 py-2 rounded-lg max-w-xs ${
-                                m.role === "user"
-                                  ? "bg-slate-800 text-slate-300 ml-auto text-right"
-                                  : "bg-cyan-500/10 text-cyan-300"
-                              }`}
-                            >
-                              <span className="font-semibold block mb-0.5 capitalize">{m.role}</span>
-                              {String(m.content)}
-                            </div>
-                          ))}
+                          {(ch.messages as { role: string; content?: string; parts?: { type: string; text: string }[] }[]).map((m, i) => {
+                            // Support both plain `content` string and AI SDK `parts` array format
+                            const text = m.parts
+                              ? m.parts.filter((p) => p.type === "text").map((p) => p.text).join("")
+                              : (m.content ?? "")
+                            return (
+                              <div
+                                key={i}
+                                className={`text-xs px-3 py-2 rounded-lg ${
+                                  m.role === "user"
+                                    ? "bg-slate-800 text-slate-300 ml-auto text-right max-w-[80%]"
+                                    : "bg-cyan-500/10 text-cyan-300 max-w-[80%]"
+                                }`}
+                              >
+                                <span className="font-semibold block mb-0.5 capitalize">{m.role}</span>
+                                {text}
+                              </div>
+                            )
+                          })}
                         </div>
                       )}
                     </div>
