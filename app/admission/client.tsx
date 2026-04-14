@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { GraduationCap, Search, ChevronDown, ChevronUp, Clock, Briefcase, ExternalLink, BookOpen, Star } from "lucide-react"
 import Link from "next/link"
+import IkehAdBanner from "@/components/ikeh-ad-banner"
 
 interface Faculty {
   id: string
@@ -90,6 +91,11 @@ export default function AdmissionClient({ faculties, departments }: Props) {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* In-App Ad */}
+      <section className="max-w-4xl mx-auto px-4 mb-6">
+        <IkehAdBanner variant="card" adIndex={0} dismissKey="admission-card-ad" />
       </section>
 
       {/* Founder spotlight */}

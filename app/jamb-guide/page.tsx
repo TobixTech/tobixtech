@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
+import IkehAdBanner from "@/components/ikeh-ad-banner"
 import {
   CheckCircle,
   AlertCircle,
@@ -190,6 +191,7 @@ export default function JambGuidePage() {
     <>
       <Script id="schema-jamb-howto" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <Script id="schema-jamb-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jambFaqSchema) }} />
+      <IkehAdBanner variant="floating" adIndex={0} dismissKey="jamb-guide-floating-ad" />
     <div className="min-h-screen bg-[#080d17] text-white pt-20">
       {/* Header */}
       <section className="py-16 px-4 md:px-12 lg:px-24 bg-[#0c1220]">

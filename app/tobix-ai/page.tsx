@@ -1,294 +1,258 @@
 "use client"
 
 import type React from "react"
-import { useState, useRef, useEffect } from "react"
+import { useRef, useEffect } from "react"
+import { useChat } from "@ai-sdk/react"
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
-import { Send, Bot, User, Sparkles, Zap, Brain, Loader2 } from "lucide-react"
+import { Send, Bot, User, Sparkles, Zap, Brain, Loader2, GraduationCap, Home } from "lucide-react"
+import Link from "next/link"
+import Image from "next/image"
 
-interface Message {
-  id: string
-  content: string
-  role: "user" | "assistant"
-  timestamp: Date
-}
+const IKEH_IMAGE = "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg"
+
+const suggestedPrompts = [
+  "What is the cut-off mark for Software Engineering at FUOYE?",
+  "Tell me about Tobix Technology and Ikeh Dominion",
+  "How do I start learning React.js?",
+  "Facebook Ads tips for a Nigerian business",
+  "What courses does Tobix Tech offer?",
+  "How do I get admission into FUOYE?",
+]
 
 export default function TobixAI() {
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: "welcome",
-      content:
-        "Hello! I'm TOBIX AI, your expert assistant for technology and digital advertising. I specialize in web development, digital marketing strategies, ad campaigns, and tech solutions. How can I help you today?",
-      role: "assistant",
-      timestamp: new Date(),
-    },
-  ])
-  const [input, setInput] = useState("")
-  const [isLoading, setIsLoading] = useState(false)
-  const scrollAreaRef = useRef<HTMLDivElement>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
-  const textareaRef = useRef<HTMLTextAreaElement>(null)
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
-  }
+  const { messages, input, handleInputChange, handleSubmit, isLoading, setInput } = useChat({
+    api: "/api/chat",
+    initialMessages: [
+      {
+        id: "welcome",
+        role: "assistant",
+        content: "Hello! I'm TobixAI — the official AI for Tobix Technology, built by Ikeh Dominion. I can help with web development, digital marketing, FUOYE admissions, campus life, and Tobix Tech courses. What would you like to know?",
+      },
+    ],
+  })
 
   useEffect(() => {
-    scrollToBottom()
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
   }, [messages])
-
-  const suggestedPrompts = [
-    "How do I start with React?",
-    "Facebook Ads tips for beginners",
-    "Tell me about Tobix Technology",
-    "Best practices for Next.js",
-  ]
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!input.trim() || isLoading) return
-
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      content: input.trim(),
-      role: "user",
-      timestamp: new Date(),
-    }
-
-    setMessages((prev) => [...prev, userMessage])
-    setInput("")
-    setIsLoading(true)
-
-    try {
-      const response = await fetch("/api/chat", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          messages: [...messages, userMessage].map((msg) => ({
-            role: msg.role,
-            content: msg.content,
-          })),
-        }),
-      })
-
-      if (!response.ok) {
-        throw new Error("Failed to get response")
-      }
-
-      const data = await response.json()
-
-      const assistantMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        content: data.content || "I apologize, but I couldn't generate a response. Please try again.",
-        role: "assistant",
-        timestamp: new Date(),
-      }
-
-      setMessages((prev) => [...prev, assistantMessage])
-    } catch (error) {
-      console.error("Error:", error)
-      const errorMessage: Message = {
-        id: (Date.now() + 1).toString(),
-        content: "Sorry, I'm having trouble connecting. Please try again in a moment.",
-        role: "assistant",
-        timestamp: new Date(),
-      }
-      setMessages((prev) => [...prev, errorMessage])
-    } finally {
-      setIsLoading(false)
-    }
-  }
 
   const handleSuggestedPrompt = (prompt: string) => {
     setInput(prompt)
-    textareaRef.current?.focus()
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-blue-900">
-      <div className="container mx-auto px-4 py-8 max-w-4xl">
-        {/* Header */}
-        <div className="text-center mb-8 animate-fadeInUp">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="relative">
-              <Bot className="h-12 w-12 text-cyan-500" />
-              <Sparkles className="h-5 w-5 text-cyan-400 absolute -top-1 -right-1 animate-pulse" />
+    <div className="min-h-screen bg-[#080d17] text-white">
+      {/* Header */}
+      <div className="pt-20 pb-6 px-4 text-center border-b border-white/5">
+        <div className="max-w-3xl mx-auto">
+          {/* Tobix branding strip */}
+          <div className="flex items-center justify-center gap-3 mb-5">
+            <div className="relative w-10 h-10 rounded-xl overflow-hidden border border-cyan-400/30">
+              <Image
+                src={IKEH_IMAGE}
+                alt="Ikeh Dominion"
+                fill
+                className="object-cover"
+              />
+            </div>
+            <div className="text-left">
+              <p className="text-white font-bold text-sm leading-tight">TobixAI</p>
+              <p className="text-cyan-400 text-xs">by Ikeh Dominion · Tobix Technology</p>
+            </div>
+            <div className="ml-2 flex items-center gap-1 bg-green-400/10 border border-green-400/20 text-green-400 text-xs px-2 py-0.5 rounded-full">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
+              Online
             </div>
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold mb-3 bg-gradient-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent">
-            TOBIX AI
+
+          <div className="flex items-center justify-center gap-2 mb-3">
+            <Bot className="h-8 w-8 text-cyan-400" />
+            <Sparkles className="h-4 w-4 text-cyan-300 animate-pulse" />
+          </div>
+          <h1 className="text-3xl md:text-4xl font-bold mb-2 text-white">
+            TOBIX <span className="text-cyan-400">AI</span>
           </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-300">Your Intelligent Tech & Marketing Assistant</p>
-          <p className="text-sm text-cyan-600 dark:text-cyan-400 mt-2">
-            Powered by Gemini 2.0 Flash • Real-time AI Integration
-          </p>
+          <p className="text-slate-400 text-sm">Your expert guide for Tobix Tech courses, FUOYE admissions, web dev, and digital marketing</p>
+          <p className="text-xs text-cyan-500 mt-1.5">Powered by Groq · Llama 3.3 70B · Built by Tobix Tech</p>
         </div>
+      </div>
 
-        {/* Chat Interface */}
-        <Card className="shadow-2xl border-0 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm animate-scaleIn">
-          <CardHeader className="border-b bg-gradient-to-r from-cyan-500/10 to-blue-500/10 dark:from-cyan-500/20 dark:to-blue-500/20">
-            <CardTitle className="flex items-center text-foreground">
-              <Bot className="w-5 h-5 mr-2 text-cyan-500" />
-              Chat with TOBIX AI
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-0">
-            {/* Messages Area */}
-            <ScrollArea className="h-[500px] p-4" ref={scrollAreaRef}>
-              <div className="space-y-4">
-                {messages.map((message) => (
-                  <div
-                    key={message.id}
-                    className={`flex items-start space-x-3 ${
-                      message.role === "user" ? "flex-row-reverse space-x-reverse" : ""
-                    }`}
-                  >
-                    <Avatar className="w-8 h-8 flex-shrink-0">
-                      {message.role === "assistant" ? (
-                        <AvatarFallback className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white">
-                          <Bot className="w-4 h-4" />
-                        </AvatarFallback>
-                      ) : (
-                        <AvatarFallback className="bg-gradient-to-r from-green-500 to-cyan-500 text-white">
-                          <User className="w-4 h-4" />
-                        </AvatarFallback>
-                      )}
-                    </Avatar>
-                    <div className={`flex-1 max-w-[80%] ${message.role === "user" ? "text-right" : "text-left"}`}>
-                      <div
-                        className={`inline-block p-3 rounded-2xl shadow-sm ${
-                          message.role === "user"
-                            ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white"
-                            : "bg-gray-100 dark:bg-gray-700 text-gray-900 dark:text-gray-100"
-                        }`}
-                      >
-                        <p className="text-sm leading-relaxed whitespace-pre-wrap break-words">{message.content}</p>
-                      </div>
-                      <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">
-                        {message.timestamp.toLocaleTimeString([], {
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-                {/* Loading Animation */}
-                {isLoading && (
-                  <div className="flex items-start space-x-3">
-                    <Avatar className="w-8 h-8">
-                      <AvatarFallback className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white">
-                        <Bot className="w-4 h-4" />
-                      </AvatarFallback>
-                    </Avatar>
-                    <div className="bg-gray-100 dark:bg-gray-700 p-3 rounded-2xl">
-                      <div className="flex space-x-1">
-                        <div className="w-2 h-2 bg-cyan-400 rounded-full animate-bounce"></div>
-                        <div
-                          className="w-2 h-2 bg-cyan-400 rounded-full animate-bounce"
-                          style={{ animationDelay: "0.1s" }}
-                        ></div>
-                        <div
-                          className="w-2 h-2 bg-cyan-400 rounded-full animate-bounce"
-                          style={{ animationDelay: "0.2s" }}
-                        ></div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-                <div ref={messagesEndRef} />
-              </div>
-            </ScrollArea>
-
-            {/* Suggested Prompts */}
-            {messages.length === 1 && (
-              <div className="px-4 py-3 border-t border-border bg-muted/30">
-                <p className="text-xs text-muted-foreground mb-2 font-medium">Suggested questions:</p>
-                <div className="flex flex-wrap gap-2">
-                  {suggestedPrompts.map((prompt, index) => (
-                    <Button
-                      key={index}
-                      variant="outline"
-                      size="sm"
-                      onClick={() => handleSuggestedPrompt(prompt)}
-                      className="text-xs border-cyan-200 dark:border-cyan-800 hover:bg-cyan-50 dark:hover:bg-cyan-950/30 text-foreground"
-                    >
-                      {prompt}
-                    </Button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Input Area */}
-            <form onSubmit={handleSubmit} className="p-4 border-t border-border bg-card">
-              <div className="flex gap-2">
-                <Textarea
-                  ref={textareaRef}
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && !e.shiftKey) {
-                      e.preventDefault()
-                      handleSubmit(e)
-                    }
-                  }}
-                  placeholder="Ask me anything about web development, digital marketing, or tech..."
-                  className="min-h-[60px] max-h-[120px] resize-none border-cyan-200 dark:border-cyan-800 focus:border-cyan-500 dark:focus:border-cyan-500 bg-background text-foreground"
-                  disabled={isLoading}
-                />
-                <Button
-                  type="submit"
-                  size="icon"
-                  disabled={!input.trim() || isLoading}
-                  className="h-[60px] w-[60px] bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white shrink-0"
+      {/* Main chat area */}
+      <div className="max-w-3xl mx-auto px-4 py-6">
+        {/* Chat box */}
+        <div className="bg-[#0c1525] border border-white/8 rounded-2xl overflow-hidden shadow-2xl">
+          {/* Messages */}
+          <ScrollArea className="h-[420px] p-4">
+            <div className="space-y-5">
+              {messages.map((message) => (
+                <div
+                  key={message.id}
+                  className={`flex items-start gap-3 ${message.role === "user" ? "flex-row-reverse" : ""}`}
                 >
-                  {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
-                </Button>
-              </div>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mt-2 text-center">
-                Press Enter to send • Shift+Enter for new line
-              </p>
-            </form>
-          </CardContent>
-        </Card>
+                  <Avatar className="w-8 h-8 shrink-0">
+                    {message.role === "assistant" ? (
+                      <AvatarFallback className="bg-cyan-500/20 border border-cyan-400/30">
+                        <Bot className="w-4 h-4 text-cyan-400" />
+                      </AvatarFallback>
+                    ) : (
+                      <AvatarFallback className="bg-sky-500/20 border border-sky-400/30">
+                        <User className="w-4 h-4 text-sky-400" />
+                      </AvatarFallback>
+                    )}
+                  </Avatar>
+                  <div className={`flex-1 max-w-[82%] ${message.role === "user" ? "text-right" : "text-left"}`}>
+                    <div
+                      className={`inline-block px-4 py-3 rounded-2xl text-sm leading-relaxed whitespace-pre-wrap break-words ${
+                        message.role === "user"
+                          ? "bg-cyan-500 text-white rounded-tr-sm"
+                          : "bg-white/5 border border-white/8 text-slate-200 rounded-tl-sm"
+                      }`}
+                    >
+                      {message.content}
+                    </div>
+                  </div>
+                </div>
+              ))}
+              {/* Loading dots */}
+              {isLoading && (
+                <div className="flex items-start gap-3">
+                  <Avatar className="w-8 h-8 shrink-0">
+                    <AvatarFallback className="bg-cyan-500/20 border border-cyan-400/30">
+                      <Bot className="w-4 h-4 text-cyan-400" />
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="bg-white/5 border border-white/8 px-4 py-3 rounded-2xl rounded-tl-sm">
+                    <div className="flex gap-1">
+                      {[0, 1, 2].map((i) => (
+                        <div
+                          key={i}
+                          className="w-2 h-2 bg-cyan-400 rounded-full animate-bounce"
+                          style={{ animationDelay: `${i * 0.1}s` }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+              <div ref={messagesEndRef} />
+            </div>
+          </ScrollArea>
 
-        {/* Features */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
-          <Card className="bg-gradient-to-br from-cyan-50 to-cyan-100 dark:from-cyan-900/20 dark:to-cyan-800/20 border-cyan-200 dark:border-cyan-700">
-            <CardContent className="p-4 text-center">
-              <Zap className="w-8 h-8 text-cyan-500 mx-auto mb-2" />
-              <h3 className="font-semibold text-cyan-700 dark:text-cyan-300">Web Development</h3>
-              <p className="text-sm text-cyan-600 dark:text-cyan-400">React, Next.js, and modern web technologies</p>
-            </CardContent>
-          </Card>
-          <Card className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 border-blue-200 dark:border-blue-700">
-            <CardContent className="p-4 text-center">
-              <Brain className="w-8 h-8 text-blue-500 mx-auto mb-2" />
-              <h3 className="font-semibold text-blue-700 dark:text-blue-300">Digital Marketing</h3>
-              <p className="text-sm text-blue-600 dark:text-blue-400">SEO, social media, and growth strategies</p>
-            </CardContent>
-          </Card>
-          <Card className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 border-purple-200 dark:border-purple-700">
-            <CardContent className="p-4 text-center">
-              <Sparkles className="w-8 h-8 text-purple-500 mx-auto mb-2" />
-              <h3 className="font-semibold text-purple-700 dark:text-purple-300">Ad Campaigns</h3>
-              <p className="text-sm text-purple-600 dark:text-purple-400">Google, Facebook, TikTok, and more</p>
-            </CardContent>
-          </Card>
+          {/* Suggested prompts (only when fresh) */}
+          {messages.length <= 1 && (
+            <div className="px-4 py-3 border-t border-white/5 bg-white/[0.02]">
+              <p className="text-xs text-slate-500 mb-2 font-medium">Try asking:</p>
+              <div className="flex flex-wrap gap-2">
+                {suggestedPrompts.map((prompt, i) => (
+                  <button
+                    key={i}
+                    onClick={() => handleSuggestedPrompt(prompt)}
+                    className="text-xs bg-white/4 border border-white/10 text-slate-300 hover:text-cyan-400 hover:border-cyan-400/30 px-3 py-1.5 rounded-full transition-colors"
+                  >
+                    {prompt}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Input */}
+          <form onSubmit={handleSubmit} className="p-4 border-t border-white/8">
+            <div className="flex gap-2">
+              <Textarea
+                value={input ?? ""}
+                onChange={handleInputChange}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault()
+                    handleSubmit(e as unknown as React.FormEvent<HTMLFormElement>)
+                  }
+                }}
+                placeholder="Ask about FUOYE, Tobix courses, web dev, ads..."
+                className="min-h-[52px] max-h-[120px] resize-none bg-white/5 border-white/10 text-white placeholder-slate-500 focus:border-cyan-400/50 rounded-xl"
+                disabled={isLoading}
+              />
+              <Button
+                type="submit"
+                size="icon"
+                disabled={!input?.trim() || isLoading}
+                className="h-[52px] w-[52px] bg-cyan-500 hover:bg-cyan-400 text-[#080d17] shrink-0 rounded-xl"
+              >
+                {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+              </Button>
+            </div>
+            <p className="text-xs text-slate-600 mt-2 text-center">Enter to send · Shift+Enter for new line</p>
+          </form>
         </div>
 
-        {/* Footer Info */}
-        <div className="text-center mt-6 text-sm text-muted-foreground">
-          <p>
-            Built by <span className="text-cyan-600 dark:text-cyan-400 font-semibold">Tobix Technology</span>
+        {/* Feature cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+          {[
+            {
+              icon: Zap,
+              title: "Web Development",
+              desc: "React, Next.js, TypeScript, Supabase, and full-stack patterns",
+              color: "text-cyan-400",
+              border: "border-cyan-400/15",
+            },
+            {
+              icon: Brain,
+              title: "Digital Marketing",
+              desc: "Google Ads, Meta Ads, TikTok Ads, SEO, and growth strategies",
+              color: "text-sky-400",
+              border: "border-sky-400/15",
+            },
+            {
+              icon: GraduationCap,
+              title: "FUOYE Admissions",
+              desc: "Cut-off marks, Post-UTME tips, department guides for FUOYE",
+              color: "text-teal-400",
+              border: "border-teal-400/15",
+            },
+          ].map((f) => (
+            <div key={f.title} className={`bg-white/3 border ${f.border} rounded-2xl p-4`}>
+              <f.icon className={`w-7 h-7 ${f.color} mb-2`} />
+              <p className={`font-semibold text-sm ${f.color}`}>{f.title}</p>
+              <p className="text-slate-500 text-xs mt-1 leading-relaxed">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* FUOYE Tools quick links */}
+        <div className="mt-6 bg-[#0c1525] border border-white/8 rounded-2xl p-5">
+          <p className="text-xs text-slate-500 uppercase tracking-widest mb-4 font-medium">FUOYE Student Tools</p>
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              { label: "Accommodation Finder", href: "/accommodation", icon: Home, color: "text-cyan-400" },
+              { label: "Cut-off Marks", href: "/admission", icon: GraduationCap, color: "text-sky-400" },
+              { label: "JAMB Guide", href: "/jamb-guide", icon: Brain, color: "text-teal-400" },
+              { label: "Tobix Courses", href: "/courses", icon: Zap, color: "text-amber-400" },
+            ].map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="flex items-center gap-2 bg-white/3 border border-white/8 hover:border-cyan-400/20 rounded-xl px-3 py-2.5 transition-colors group"
+              >
+                <link.icon className={`w-4 h-4 ${link.color} shrink-0`} />
+                <span className="text-xs text-slate-300 group-hover:text-white transition-colors">{link.label}</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* Footer credit */}
+        <div className="text-center mt-6 space-y-1">
+          <p className="text-xs text-slate-600">
+            Built by{" "}
+            <span className="text-cyan-400 font-semibold">Ikeh Dominion</span>{" "}
+            ·{" "}
+            <span className="text-slate-500">Tobix Technology 💙</span>
           </p>
-          <p className="mt-1">Need help? Contact us at tobixtech@gmail.com</p>
+          <p className="text-xs text-slate-600">tobixtech@gmail.com</p>
         </div>
       </div>
     </div>

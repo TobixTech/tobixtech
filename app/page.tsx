@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import IkehAdBanner from "@/components/ikeh-ad-banner"
 import {
   ArrowRight,
   Home,
@@ -344,6 +345,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ── In-App Ad — Courses ── */}
+      <IkehAdBanner variant="floating" adIndex={0} dismissKey="home-floating-ad" />
 
       {/* ── Get Familiar with Tobix Tech ── */}
       <section className="py-20 px-4 md:px-12 lg:px-24">

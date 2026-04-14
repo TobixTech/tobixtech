@@ -20,6 +20,7 @@ import {
   History,
 } from "lucide-react"
 import Link from "next/link"
+import IkehAdBanner from "@/components/ikeh-ad-banner"
 
 interface Accommodation {
   id: string
@@ -198,6 +199,11 @@ export default function AccommodationClient({
             </select>
           </div>
         </div>
+      </section>
+
+      {/* In-App Ad */}
+      <section className="max-w-5xl mx-auto px-4 mb-6">
+        <IkehAdBanner variant="card" adIndex={0} dismissKey="accom-card-ad" />
       </section>
 
       {/* Listings */}
