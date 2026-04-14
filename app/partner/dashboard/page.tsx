@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef, Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 import Link from "next/link"
 import {
@@ -39,7 +39,7 @@ const STATUS_CONFIG = {
   rejected: { color: "text-red-400 bg-red-400/10 border-red-400/30", label: "Rejected", Icon: XCircle },
 }
 
-export default function PartnerDashboardPage() {
+function PartnerDashboardInner() {
   const searchParams = useSearchParams()
   const appId = searchParams.get("id") ?? ""
 
@@ -334,5 +334,19 @@ export default function PartnerDashboardPage() {
         )}
       </div>
     </main>
+  )
+}
+
+export default function PartnerDashboardPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen bg-[#060b14] flex items-center justify-center">
+          <Loader2 size={28} className="text-cyan-400 animate-spin" />
+        </main>
+      }
+    >
+      <PartnerDashboardInner />
+    </Suspense>
   )
 }
