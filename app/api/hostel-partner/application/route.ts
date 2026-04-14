@@ -18,3 +18,43 @@ export async function GET(req: NextRequest) {
 
   return Response.json({ application, messages: messages ?? [] })
 }
+
+export async function PATCH(req: NextRequest) {
+  const body = await req.json()
+  const { id, image_urls, video_url } = body
+  if (!id) return Response.json({ error: "Missing id" }, { status: 400 })
+
+  const supabase = await createClient()
+
+  const updates: Record<string, unknown> = {}
+  if (image_urls !== undefined) updates.image_urls = image_urls
+  if (video_url !== undefined) updates.video_url = video_url
+
+  const { error } = await supabase
+    .from("hostel_applications")
+    .update(updates)
+    .eq("id", id)
+
+  if (error) return Response.json({ error: error.message }, { status: 500 })
+
+  // Also sync to linked accommodation if it exists
+  const { data: app } = await supabase
+    .from("hostel_applications")
+    .select("accommodation_id")
+    .eq("id", id)
+    .maybeSingle()
+
+  if (app?.accommodation_id) {
+    const accomUpdate: Record<string, unknown> = {}
+    if (image_urls !== undefined) {
+      accomUpdate.image_urls = image_urls
+      accomUpdate.image_url = image_urls[0] ?? null
+    }
+    if (video_url !== undefined) accomUpdate.video_url = video_url
+    if (Object.keys(accomUpdate).length > 0) {
+      await supabase.from("accommodations").update(accomUpdate).eq("id", app.accommodation_id)
+    }
+  }
+
+  return Response.json({ success: true })
+}

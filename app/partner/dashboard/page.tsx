@@ -5,7 +5,8 @@ import { useSearchParams } from "next/navigation"
 import Link from "next/link"
 import {
   Building2, ArrowLeft, Send, Clock, CheckCircle, XCircle,
-  Image as ImageIcon, FileText, Video, Loader2, RefreshCw, MessageCircle
+  Image as ImageIcon, FileText, Video, Loader2, RefreshCw, MessageCircle,
+  Plus, X, Upload
 } from "lucide-react"
 
 type Application = {
@@ -52,6 +53,12 @@ function PartnerDashboardInner() {
   const [msgText, setMsgText] = useState("")
   const [sending, setSending] = useState(false)
   const [activeTab, setActiveTab] = useState<"overview" | "chat">("overview")
+  const [uploading, setUploading] = useState(false)
+  const [uploadedImgs, setUploadedImgs] = useState<string[]>([])
+  const [uploadedVideo, setUploadedVideo] = useState<string | null>(null)
+  const [uploadSaved, setUploadSaved] = useState(false)
+  const imgInputRef = useRef<HTMLInputElement>(null)
+  const videoInputRef = useRef<HTMLInputElement>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -75,6 +82,60 @@ function PartnerDashboardInner() {
       setNotFound(true)
     } finally {
       setLoading(false)
+    }
+  }
+
+  async function handleImageFiles(files: FileList | null) {
+    if (!files || files.length === 0 || !app) return
+    setUploading(true)
+    setUploadSaved(false)
+    try {
+      const fd = new FormData()
+      Array.from(files).forEach((f) => fd.append("files", f))
+      const res = await fetch("/api/upload/media", { method: "POST", body: fd })
+      const data = await res.json()
+      if (res.ok) {
+        const urls = data.uploads.map((u: { url: string }) => u.url)
+        setUploadedImgs((prev) => [...prev, ...urls])
+      }
+    } finally {
+      setUploading(false)
+    }
+  }
+
+  async function handleVideoFile(files: FileList | null) {
+    if (!files || files.length === 0 || !app) return
+    setUploading(true)
+    setUploadSaved(false)
+    try {
+      const fd = new FormData()
+      fd.append("files", files[0])
+      const res = await fetch("/api/upload/media", { method: "POST", body: fd })
+      const data = await res.json()
+      if (res.ok) setUploadedVideo(data.uploads[0]?.url ?? null)
+    } finally {
+      setUploading(false)
+    }
+  }
+
+  async function saveUploadedMedia() {
+    if (!app) return
+    setUploading(true)
+    try {
+      const allImgs = [...(app.image_urls ?? []), ...uploadedImgs]
+      const body: Record<string, unknown> = { id: app.id, image_urls: allImgs }
+      if (uploadedVideo) body.video_url = uploadedVideo
+      await fetch("/api/hostel-partner/application", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      })
+      setUploadSaved(true)
+      setUploadedImgs([])
+      setUploadedVideo(null)
+      fetchApplication(app.id)
+    } finally {
+      setUploading(false)
     }
   }
 
@@ -225,47 +286,148 @@ function PartnerDashboardInner() {
             </div>
 
             {/* Media section */}
-            <div className="bg-slate-900/60 border border-slate-700/40 rounded-2xl p-5">
-              <h2 className="text-white font-semibold text-sm mb-3">Media & Files</h2>
+            <div className="bg-slate-900/60 border border-slate-700/40 rounded-2xl p-5 space-y-4">
+              <h2 className="text-white font-semibold text-sm">Media & Files</h2>
+
               {app.status !== "approved" ? (
                 <p className="text-slate-500 text-sm">
-                  Images and videos will be added by the admin after your application is approved.
-                  You can request this via the chat tab.
+                  Images and videos will be visible after your application is approved.
+                  You can upload them now and they will be saved.
                 </p>
-              ) : (
-                <div className="space-y-3">
-                  {app.image_urls?.length > 0 ? (
-                    <div>
-                      <p className="text-slate-400 text-xs mb-2 flex items-center gap-1.5"><ImageIcon size={12} /> Images ({app.image_urls.length})</p>
-                      <div className="grid grid-cols-3 gap-2">
-                        {app.image_urls.map((url, i) => (
-                          <a key={i} href={url} target="_blank" rel="noopener noreferrer">
-                            <img src={url} alt={`Hostel image ${i + 1}`} className="w-full h-20 object-cover rounded-lg border border-slate-700/50 hover:border-cyan-400/40 transition-colors" />
-                          </a>
-                        ))}
+              ) : null}
+
+              {/* Existing images */}
+              {(app.image_urls?.length > 0 || uploadedImgs.length > 0) && (
+                <div>
+                  <p className="text-slate-400 text-xs mb-2 flex items-center gap-1.5">
+                    <ImageIcon size={12} /> Photos ({(app.image_urls?.length ?? 0) + uploadedImgs.length})
+                  </p>
+                  <div className="grid grid-cols-3 gap-2">
+                    {(app.image_urls ?? []).map((url, i) => (
+                      <a key={`saved-${i}`} href={url} target="_blank" rel="noopener noreferrer">
+                        <img src={url} alt={`Hostel photo ${i + 1}`} className="w-full h-24 object-cover rounded-xl border border-slate-700/50 hover:border-cyan-400/40 transition-colors" />
+                      </a>
+                    ))}
+                    {uploadedImgs.map((url, i) => (
+                      <div key={`new-${i}`} className="relative group">
+                        <img src={url} alt={`New photo ${i + 1}`} className="w-full h-24 object-cover rounded-xl border border-cyan-400/40" />
+                        <div className="absolute top-1 right-1 bg-cyan-500 text-slate-900 text-[10px] font-bold px-1.5 rounded">NEW</div>
+                        <button
+                          onClick={() => setUploadedImgs((p) => p.filter((_, idx) => idx !== i))}
+                          className="absolute top-1 left-1 bg-red-500/80 text-white rounded-full p-0.5 hidden group-hover:flex"
+                        >
+                          <X size={10} />
+                        </button>
                       </div>
-                    </div>
-                  ) : <p className="text-slate-600 text-xs flex items-center gap-1.5"><ImageIcon size={12} /> No images uploaded yet</p>}
-
-                  {app.video_url ? (
-                    <div>
-                      <p className="text-slate-400 text-xs mb-2 flex items-center gap-1.5"><Video size={12} /> Video Tour</p>
-                      <video src={app.video_url} controls className="w-full rounded-xl border border-slate-700/50" />
-                    </div>
-                  ) : <p className="text-slate-600 text-xs flex items-center gap-1.5"><Video size={12} /> No video uploaded yet</p>}
-
-                  {app.additional_files?.length > 0 && (
-                    <div>
-                      <p className="text-slate-400 text-xs mb-2 flex items-center gap-1.5"><FileText size={12} /> Additional Files</p>
-                      {app.additional_files.map((url, i) => (
-                        <a key={i} href={url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-cyan-400 text-xs hover:underline mb-1">
-                          <FileText size={11} /> Document {i + 1}
-                        </a>
-                      ))}
-                    </div>
-                  )}
+                    ))}
+                    {/* Add more photos button */}
+                    <button
+                      onClick={() => imgInputRef.current?.click()}
+                      disabled={uploading}
+                      className="w-full h-24 border-2 border-dashed border-slate-700 hover:border-cyan-400/60 rounded-xl flex flex-col items-center justify-center gap-1 text-slate-500 hover:text-cyan-400 transition-colors"
+                    >
+                      {uploading ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />}
+                      <span className="text-[10px]">Add photo</span>
+                    </button>
+                  </div>
                 </div>
               )}
+
+              {/* No images yet — show full photo picker */}
+              {(app.image_urls?.length ?? 0) === 0 && uploadedImgs.length === 0 && (
+                <button
+                  onClick={() => imgInputRef.current?.click()}
+                  disabled={uploading}
+                  className="w-full border-2 border-dashed border-slate-700 hover:border-cyan-400/40 rounded-2xl py-8 flex flex-col items-center gap-2 text-slate-500 hover:text-slate-300 transition-colors"
+                >
+                  {uploading ? <Loader2 size={24} className="animate-spin text-cyan-400" /> : <ImageIcon size={24} />}
+                  <span className="text-sm font-medium">Tap to add photos from your device</span>
+                  <span className="text-xs text-slate-600">JPG, PNG, WEBP supported</span>
+                </button>
+              )}
+
+              {/* Video section */}
+              <div>
+                <p className="text-slate-400 text-xs mb-2 flex items-center gap-1.5"><Video size={12} /> Video Tour</p>
+                {(uploadedVideo ?? app.video_url) ? (
+                  <div className="relative">
+                    <video
+                      src={uploadedVideo ?? app.video_url ?? undefined}
+                      controls
+                      className="w-full rounded-xl border border-slate-700/50"
+                    />
+                    {uploadedVideo && (
+                      <div className="flex items-center justify-between mt-2">
+                        <span className="text-cyan-400 text-xs">New video ready to save</span>
+                        <button onClick={() => setUploadedVideo(null)} className="text-red-400 text-xs hover:underline">Remove</button>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => videoInputRef.current?.click()}
+                    disabled={uploading}
+                    className="w-full border-2 border-dashed border-slate-700 hover:border-cyan-400/40 rounded-2xl py-6 flex flex-col items-center gap-2 text-slate-500 hover:text-slate-300 transition-colors"
+                  >
+                    {uploading ? <Loader2 size={20} className="animate-spin text-cyan-400" /> : <Video size={20} />}
+                    <span className="text-sm font-medium">Tap to add a video tour</span>
+                    <span className="text-xs text-slate-600">MP4, MOV, WEBM supported</span>
+                  </button>
+                )}
+                {!uploadedVideo && app.video_url && (
+                  <button
+                    onClick={() => videoInputRef.current?.click()}
+                    className="mt-2 text-xs text-slate-500 hover:text-cyan-400 transition-colors"
+                  >
+                    Replace video
+                  </button>
+                )}
+              </div>
+
+              {/* Save button — only shown when there are unsaved uploads */}
+              {(uploadedImgs.length > 0 || uploadedVideo) && (
+                <button
+                  onClick={saveUploadedMedia}
+                  disabled={uploading}
+                  className="w-full bg-cyan-500 hover:bg-cyan-400 disabled:opacity-60 text-slate-900 font-semibold py-3 rounded-xl text-sm transition-colors flex items-center justify-center gap-2"
+                >
+                  {uploading ? <Loader2 size={15} className="animate-spin" /> : <Upload size={15} />}
+                  {uploading ? "Saving..." : `Save ${uploadedImgs.length + (uploadedVideo ? 1 : 0)} file(s)`}
+                </button>
+              )}
+
+              {uploadSaved && (
+                <p className="text-green-400 text-xs text-center">Media saved successfully!</p>
+              )}
+
+              {/* Additional files */}
+              {app.additional_files?.length > 0 && (
+                <div>
+                  <p className="text-slate-400 text-xs mb-2 flex items-center gap-1.5"><FileText size={12} /> Additional Files</p>
+                  {app.additional_files.map((url, i) => (
+                    <a key={i} href={url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-cyan-400 text-xs hover:underline mb-1">
+                      <FileText size={11} /> Document {i + 1}
+                    </a>
+                  ))}
+                </div>
+              )}
+
+              {/* Hidden file inputs */}
+              <input
+                ref={imgInputRef}
+                type="file"
+                accept="image/*"
+                multiple
+                className="hidden"
+                onChange={(e) => handleImageFiles(e.target.files)}
+              />
+              <input
+                ref={videoInputRef}
+                type="file"
+                accept="video/*"
+                className="hidden"
+                onChange={(e) => handleVideoFile(e.target.files)}
+              />
             </div>
 
             {app.status === "approved" && (
