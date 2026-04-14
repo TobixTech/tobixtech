@@ -3,19 +3,20 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu, X, Code, Palette, BookOpen, User, Phone, Briefcase, GraduationCap, MessageSquare } from "lucide-react"
+import { Menu, X, Home, BookOpen, User, Phone, Briefcase, GraduationCap, MessageSquare, Users, Map } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { LanguageSwitcher } from "@/components/language-switcher"
 import Image from "next/image"
 
 const navItems = [
-  { name: "FUOYE Hub", href: "/", icon: Code },
-  { name: "Accommodation", href: "/accommodation", icon: GraduationCap },
-  { name: "Admission", href: "/admission", icon: BookOpen },
-  { name: "JAMB Guide", href: "/jamb-guide", icon: Palette },
+  { name: "FUOYE Hub", href: "/", icon: Home },
+  { name: "Accommodation", href: "/accommodation", icon: Map },
+  { name: "Cut-off Marks", href: "/admission", icon: GraduationCap },
+  { name: "JAMB Guide", href: "/jamb-guide", icon: BookOpen },
   { name: "Community", href: "/community", icon: Users },
-  { name: "Ask FUOYE AI", href: "/fuoye-ai", icon: MessageSquare },
+  { name: "Courses", href: "/courses", icon: Briefcase },
+  { name: "Tobix AI", href: "/tobix-ai", icon: MessageSquare },
   { name: "About Tobix", href: "/about", icon: User },
   { name: "Contact", href: "/contact", icon: Phone },
 ]

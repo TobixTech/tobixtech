@@ -1,5 +1,4 @@
 import Link from "next/link"
-import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
@@ -8,134 +7,167 @@ import {
   Home,
   BookOpen,
   Users,
-  Map,
   Bot,
-  ChevronRight,
+  MapPin,
   GraduationCap,
-  MessageCircle,
-  Star,
-  Code,
-  Zap,
+  MessageSquare,
   ExternalLink,
   CheckCircle,
+  ChevronRight,
+  Code2,
+  Sparkles,
+  Star,
 } from "lucide-react"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "FUOYE Student Hub | Accommodation, JAMB Guide & Campus Life - Tobix Tech",
+  description:
+    "Your complete guide to Federal University Oye-Ekiti (FUOYE). Find accommodation with AI negotiation, JAMB cut-off marks, student community, campus life tips. Built by Ikeh Dominion, FUOYE student and founder of Tobix Tech.",
+  keywords: [
+    "FUOYE accommodation",
+    "Federal University Oye-Ekiti",
+    "FUOYE JAMB cut-off marks",
+    "FUOYE courses",
+    "student accommodation Oye-Ekiti",
+    "FUOYE admission 2025 2026",
+    "FUOYE student guide",
+    "Ikeh Dominion FUOYE",
+    "Tobix Tech",
+    "JAMB FUOYE",
+    "FUOYE hostel",
+    "Oye-Ekiti accommodation",
+  ],
+  openGraph: {
+    title: "FUOYE Student Hub | Accommodation, JAMB Guide & Campus Life",
+    description:
+      "Find accommodation, check cut-off marks, join the student community and get JAMB guidance for FUOYE. Built by Ikeh Dominion, FUOYE student and developer.",
+    url: "https://tobixtech.name.ng",
+    siteName: "Tobix Tech x FUOYE",
+    type: "website",
+  },
+  robots: { index: true, follow: true },
+}
 
 const quickLinks = [
   {
     icon: Home,
-    title: "Find Accommodation",
-    desc: "AI-powered negotiation for the best hostel prices near FUOYE",
+    label: "Find Accommodation",
+    desc: "AI-powered hostel and room finder with smart price negotiation",
     href: "/accommodation",
-    color: "from-cyan-500 to-teal-500",
+    color: "text-cyan-400",
+    bg: "bg-cyan-400/10",
+    border: "border-cyan-400/20 hover:border-cyan-400/50",
     badge: "AI Powered",
   },
   {
     icon: GraduationCap,
-    title: "Cut-off Marks & Courses",
-    desc: "All FUOYE departments, cut-off marks, and admission requirements",
+    label: "Cut-off Marks & Courses",
+    desc: "FUOYE department cut-off marks and course requirements for all faculties",
     href: "/admission",
-    color: "from-sky-500 to-cyan-500",
-    badge: "Updated 2025",
+    color: "text-sky-400",
+    bg: "bg-sky-400/10",
+    border: "border-sky-400/20 hover:border-sky-400/50",
+    badge: "2025/2026",
   },
   {
     icon: BookOpen,
-    title: "JAMB Guide",
-    desc: "Step-by-step admission guide for FUOYE applicants",
+    label: "JAMB Guide",
+    desc: "Step-by-step JAMB registration and FUOYE admission process",
     href: "/jamb-guide",
-    color: "from-teal-500 to-emerald-500",
-    badge: "Free",
+    color: "text-teal-400",
+    bg: "bg-teal-400/10",
+    border: "border-teal-400/20 hover:border-teal-400/50",
+    badge: "Free Guide",
   },
   {
     icon: Users,
-    title: "Student Community",
-    desc: "Connect with current FUOYE students, join WhatsApp groups",
+    label: "Student Community",
+    desc: "Connect with fellow FUOYE students and applicants",
     href: "/community",
-    color: "from-cyan-600 to-blue-500",
-    badge: "Active",
-  },
-  {
-    icon: Map,
-    title: "Campus Life Guide",
-    desc: "Where to stay, eat, shop and survive your first days at FUOYE",
-    href: "/campus-life",
-    color: "from-sky-600 to-teal-600",
-    badge: "Insider Tips",
+    color: "text-cyan-300",
+    bg: "bg-cyan-300/10",
+    border: "border-cyan-300/20 hover:border-cyan-300/50",
+    badge: "Join Now",
   },
   {
     icon: Bot,
-    title: "Ask FUOYE AI",
-    desc: "Ask any question about FUOYE, admission, courses or campus life",
-    href: "/fuoye-ai",
-    color: "from-teal-400 to-cyan-600",
-    badge: "Groq Powered",
+    label: "Ask FUOYE AI",
+    desc: "Instant answers about FUOYE campus life powered by Groq AI",
+    href: "/accommodation#ai-chat",
+    color: "text-sky-300",
+    bg: "bg-sky-300/10",
+    border: "border-sky-300/20 hover:border-sky-300/50",
+    badge: "Groq AI",
+  },
+  {
+    icon: MessageSquare,
+    label: "WhatsApp Community",
+    desc: "Join our active WhatsApp group for real-time student support",
+    href: process.env.NEXT_PUBLIC_WHATSAPP_GROUP_URL || "https://wa.me",
+    color: "text-green-400",
+    bg: "bg-green-400/10",
+    border: "border-green-400/20 hover:border-green-400/50",
+    badge: "Active Group",
+    external: true,
   },
 ]
 
-const stats = [
-  { value: "30+", label: "Accommodations Listed" },
-  { value: "80+", label: "Courses Indexed" },
-  { value: "500+", label: "Students Helped" },
-  { value: "13", label: "Faculties Covered" },
+const campusFacts = [
+  { label: "Founded", value: "2011", icon: "🏛" },
+  { label: "Faculties", value: "9+", icon: "📚" },
+  { label: "Departments", value: "40+", icon: "🎓" },
+  { label: "State", value: "Ekiti", icon: "📍" },
 ]
 
-const campusTips = [
-  "Arrive early for clearance — queues get very long after the first week",
-  "Explore off-campus options in Oye town, prices are often more negotiable",
-  "Join your department WhatsApp group on the first day of orientation",
-  "The library opens at 8am — best time for serious study before noise begins",
-  "Learn to cook basics. Buka prices around campus rise every semester",
+const devTips = [
+  "Join the FUOYE tech community early and find your tribe",
+  "Start freelancing on Fiverr using campus wifi to earn while you learn",
+  "Build a portfolio while studying — employers love real side projects",
+  "Tobix Tech courses will give you a strong edge over other graduates",
+  "Network across departments — the best ideas come from collaboration",
 ]
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950">
+    <div className="min-h-screen bg-[#080d17] text-white">
+      {/* Hero Section */}
+      <section className="relative min-h-[90vh] flex items-center pt-20 pb-16 px-4 md:px-12 lg:px-24 overflow-hidden">
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(34,211,238,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,0.04)_1px,transparent_1px)] bg-[size:64px_64px] pointer-events-none" />
+        <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-cyan-500/8 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-sky-500/8 rounded-full blur-[100px] pointer-events-none" />
 
-      {/* HERO */}
-      <section className="relative min-h-[92vh] flex items-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-cyan-950 via-slate-900 to-teal-950" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-cyan-500/20 via-transparent to-transparent" />
-        <div
-          className="absolute inset-0 opacity-10"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(34,211,238,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(34,211,238,0.3) 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-          }}
-        />
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center w-full">
+        <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
           {/* Left */}
           <div className="space-y-8">
-            <div className="flex flex-wrap gap-3">
-              <Badge className="bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-3 py-1">
-                FUOYE Student Hub
-              </Badge>
-              <Badge className="bg-teal-500/20 text-teal-300 border border-teal-500/30 px-3 py-1">
-                Built by a FUOYE Student
-              </Badge>
+            <div className="flex items-center gap-3">
+              <div className="h-px w-10 bg-cyan-400" />
+              <span className="text-cyan-400 text-xs font-semibold tracking-widest uppercase">
+                Federal University Oye-Ekiti
+              </span>
             </div>
 
-            <div className="space-y-4">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight text-balance">
-                Everything you need{" "}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-400">
-                  for FUOYE
+            <div className="space-y-5">
+              <h1 className="text-4xl md:text-5xl lg:text-[3.5rem] font-bold leading-[1.1] tracking-tight text-pretty">
+                Your Complete{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-sky-400">
+                  FUOYE Student Hub
                 </span>{" "}
-                in one place
+                is Here
               </h1>
-              <p className="text-lg text-slate-300 max-w-xl leading-relaxed">
-                Accommodation finder with AI negotiation, cut-off marks, JAMB guide, campus life tips, and a student
-                community — built by{" "}
-                <span className="text-cyan-400 font-semibold">Ikeh Dominion</span>, a Computer Science student and
-                developer at FUOYE.
+              <p className="text-base md:text-lg text-gray-400 max-w-xl leading-relaxed">
+                Find accommodation near campus, check JAMB cut-off marks, get admission guidance, and connect
+                with fellow students. Built by{" "}
+                <span className="text-cyan-400 font-semibold">Ikeh Dominion</span> — a FUOYE student and
+                founder of <span className="text-cyan-400 font-semibold">Tobix Tech</span>.
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-wrap gap-4">
               <Button
                 asChild
                 size="lg"
-                className="bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-600 hover:to-teal-600 text-white border-0 shadow-lg shadow-cyan-500/25"
+                className="bg-cyan-400 hover:bg-cyan-300 text-[#080d17] font-bold px-8 rounded-xl shadow-lg shadow-cyan-400/20 transition-all duration-200 hover:-translate-y-0.5"
               >
                 <Link href="/accommodation">
                   Find Accommodation <Home className="ml-2 h-4 w-4" />
@@ -145,433 +177,494 @@ export default function HomePage() {
                 asChild
                 size="lg"
                 variant="outline"
-                className="border-cyan-500/50 text-cyan-300 hover:bg-cyan-500/10 bg-transparent"
+                className="border-white/15 text-white hover:bg-white/5 hover:border-cyan-400/40 rounded-xl bg-transparent transition-all duration-200"
               >
-                <Link href="/admission">
-                  Check Cut-off Marks <ChevronRight className="ml-2 h-4 w-4" />
+                <Link href="/jamb-guide">
+                  JAMB Guide <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
-              {stats.map((stat) => (
-                <div key={stat.label} className="text-center">
-                  <div className="text-2xl font-bold text-cyan-400">{stat.value}</div>
-                  <div className="text-xs text-slate-400 mt-1">{stat.label}</div>
+            <div className="grid grid-cols-4 gap-3 pt-2 border-t border-white/10">
+              {campusFacts.map((f) => (
+                <div key={f.label} className="text-center">
+                  <div className="text-xl mb-1">{f.icon}</div>
+                  <div className="text-base font-bold text-cyan-400">{f.value}</div>
+                  <div className="text-xs text-gray-500 mt-0.5">{f.label}</div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* Right */}
-          <div className="relative flex flex-col items-center gap-6">
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-teal-500 rounded-3xl blur-2xl opacity-30" />
-              <div className="relative bg-slate-800/60 backdrop-blur-sm border border-cyan-500/20 rounded-3xl p-6 flex flex-col items-center gap-4 w-72">
-                <div className="relative">
-                  <div className="w-24 h-24 rounded-2xl overflow-hidden border-2 border-cyan-400/50">
-                    <Image
-                      src="https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg"
-                      alt="Ikeh Dominion - FUOYE CS student and founder of Tobix Tech"
-                      width={96}
-                      height={96}
-                      className="object-cover w-full h-full"
-                    />
+          {/* Right — Profile card */}
+          <div className="flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-[360px]">
+              <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/15 to-sky-600/10 rounded-3xl blur-2xl scale-110 pointer-events-none" />
+              <div className="relative bg-[#0f1929] border border-white/10 rounded-3xl p-6 space-y-5">
+                <div className="flex items-center gap-4">
+                  <div className="relative shrink-0">
+                    <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-cyan-400/50">
+                      <img
+                        src="https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg"
+                        alt="Ikeh Dominion - FUOYE Student and Tobix Tech Founder"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-400 rounded-full border-2 border-[#0f1929]" />
                   </div>
-                  <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-cyan-500 rounded-full flex items-center justify-center">
-                    <Code className="h-4 w-4 text-white" />
+                  <div>
+                    <div className="font-semibold text-white text-sm">Ikeh Dominion</div>
+                    <div className="text-xs text-cyan-400 mt-0.5">FUOYE Student & Developer</div>
+                    <div className="text-xs text-gray-500 flex items-center gap-1 mt-1">
+                      <MapPin className="h-3 w-3" /> Oye-Ekiti, Ekiti State
+                    </div>
                   </div>
                 </div>
-                <div className="text-center">
-                  <div className="text-white font-bold text-lg">Ikeh Dominion</div>
-                  <div className="text-cyan-400 text-sm">CS Student @ FUOYE</div>
-                  <div className="text-slate-400 text-xs mt-1">Founder, Tobix Tech</div>
-                </div>
-                <div className="w-full space-y-2">
+
+                <div className="h-px bg-white/10" />
+
+                <div className="grid grid-cols-3 gap-2 text-center">
                   {[
-                    "Built moBix TV & FrixTalk",
-                    "Teaching dev at Tobix Tech",
-                    "Helping FUOYE students daily",
-                  ].map((point) => (
-                    <div key={point} className="flex items-center gap-2 bg-slate-700/50 rounded-xl px-3 py-2">
-                      <CheckCircle className="h-4 w-4 text-cyan-400 flex-shrink-0" />
-                      <span className="text-slate-300 text-xs">{point}</span>
+                    { v: "50+", l: "Projects" },
+                    { v: "3+", l: "Yrs Dev" },
+                    { v: "2", l: "Products" },
+                  ].map((s) => (
+                    <div key={s.l} className="bg-white/5 rounded-xl p-2.5">
+                      <div className="text-base font-bold text-cyan-400">{s.v}</div>
+                      <div className="text-xs text-gray-500 mt-0.5">{s.l}</div>
                     </div>
                   ))}
                 </div>
-              </div>
-            </div>
 
-            <div className="bg-gradient-to-r from-cyan-500/10 to-teal-500/10 border border-cyan-500/20 rounded-2xl px-6 py-4 text-center max-w-xs">
-              <div className="text-cyan-400 font-semibold text-sm">Federal University Oye-Ekiti</div>
-              <div className="text-slate-400 text-xs mt-1">Oye-Ekiti, Ekiti State, Nigeria</div>
-              <div className="flex justify-center gap-4 mt-3">
-                <div className="text-center">
-                  <div className="text-white font-bold text-sm">2011</div>
-                  <div className="text-slate-500 text-xs">Founded</div>
+                <div className="flex flex-wrap gap-2">
+                  {["FUOYE Student", "Full-Stack Dev", "Tobix Tech", "moBix TV", "FrixTalk"].map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-xs px-2 py-1 bg-cyan-400/10 text-cyan-400 border border-cyan-400/20 rounded-lg"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
-                <div className="text-center">
-                  <div className="text-white font-bold text-sm">13</div>
-                  <div className="text-slate-500 text-xs">Faculties</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-white font-bold text-sm">NUC</div>
-                  <div className="text-slate-500 text-xs">Accredited</div>
-                </div>
+
+                <Link
+                  href="/about"
+                  className="flex items-center justify-between text-xs text-gray-500 hover:text-cyan-400 transition-colors group"
+                >
+                  <span>View developer portfolio</span>
+                  <ChevronRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+                </Link>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* QUICK ACCESS */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-900">
+      {/* Quick Access Grid */}
+      <section className="py-20 px-4 md:px-12 lg:px-24 bg-[#0c1220]">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-14">
-            <Badge className="bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300 mb-4">
-              All-in-One Platform
-            </Badge>
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-4 text-balance">
-              What can we help you with?
-            </h2>
-            <p className="text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
-              Everything a FUOYE student or applicant needs, built by someone who lives it every day.
+          <div className="text-center mb-12 space-y-3">
+            <div className="flex items-center justify-center gap-3">
+              <div className="h-px w-8 bg-cyan-400" />
+              <span className="text-cyan-400 text-xs font-semibold tracking-widest uppercase">Everything You Need</span>
+              <div className="h-px w-8 bg-cyan-400" />
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold">Your FUOYE Toolkit</h2>
+            <p className="text-gray-400 max-w-lg mx-auto text-sm leading-relaxed">
+              All the resources you need as a FUOYE student or incoming applicant, in one place
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {quickLinks.map((item) => {
               const Icon = item.icon
-              return (
-                <Link key={item.title} href={item.href} className="group">
-                  <Card className="h-full border border-slate-200 dark:border-slate-700 hover:border-cyan-400 dark:hover:border-cyan-500 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10 bg-white dark:bg-slate-800">
-                    <CardContent className="p-6 flex flex-col gap-4 h-full">
-                      <div className="flex items-start justify-between">
-                        <div
-                          className={`w-12 h-12 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-300`}
-                        >
-                          <Icon className="h-6 w-6 text-white" />
-                        </div>
-                        <Badge className="bg-cyan-50 dark:bg-cyan-900/30 text-cyan-600 dark:text-cyan-400 text-xs border-0">
-                          {item.badge}
-                        </Badge>
+              const content = (
+                <Card
+                  className={`bg-[#0f1929] border ${item.border} hover:scale-[1.02] transition-all duration-200 cursor-pointer group h-full`}
+                >
+                  <CardContent className="p-6 space-y-4">
+                    <div className="flex items-start justify-between">
+                      <div className={`w-11 h-11 rounded-xl ${item.bg} flex items-center justify-center`}>
+                        <Icon className={`h-5 w-5 ${item.color}`} />
                       </div>
-                      <div className="flex-1">
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
-                          {item.title}
-                        </h3>
-                        <p className="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">{item.desc}</p>
-                      </div>
-                      <div className="flex items-center text-cyan-600 dark:text-cyan-400 text-sm font-medium">
-                        <span>Get started</span>
-                        <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                      </div>
-                    </CardContent>
-                  </Card>
-                </Link>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ACCOMMODATION HIGHLIGHT */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-950">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div className="space-y-6">
-            <Badge className="bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300">
-              AI Accommodation Finder
-            </Badge>
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white leading-tight text-balance">
-              Find and negotiate your{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-teal-500">
-                perfect hostel
-              </span>{" "}
-              with AI
-            </h2>
-            <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
-              Browse available accommodations near FUOYE. Our AI assistant helps you negotiate the best price within the
-              landlord&apos;s acceptable range. A custom agreement code is generated for secure confirmation on WhatsApp.
-            </p>
-            <ul className="space-y-3">
-              {[
-                "Chat with AI to negotiate room prices",
-                "AI works within landlord's real price limits",
-                "Get a custom code to confirm your agreement",
-                "Share code with landlord on WhatsApp to seal the deal",
-              ].map((point) => (
-                <li key={point} className="flex items-center gap-3 text-slate-600 dark:text-slate-300">
-                  <CheckCircle className="h-5 w-5 text-cyan-500 flex-shrink-0" />
-                  <span className="text-sm">{point}</span>
-                </li>
-              ))}
-            </ul>
-            <Button
-              asChild
-              size="lg"
-              className="bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-600 hover:to-teal-600 text-white border-0"
-            >
-              <Link href="/accommodation">
-                Browse Accommodations <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-
-          {/* AI Chat preview */}
-          <div className="relative">
-            <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 to-teal-500 rounded-3xl blur-2xl opacity-10" />
-            <div className="relative bg-slate-900 rounded-3xl border border-slate-700 overflow-hidden shadow-2xl">
-              <div className="flex items-center gap-2 px-4 py-3 border-b border-slate-700 bg-slate-800">
-                <div className="w-3 h-3 rounded-full bg-cyan-400" />
-                <span className="text-slate-300 text-sm font-medium">FUOYE Accommodation AI</span>
-                <Badge className="ml-auto bg-teal-500/20 text-teal-400 text-xs border-0">Groq Powered</Badge>
-              </div>
-              <div className="p-4 space-y-3">
-                <div className="flex gap-3">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-500 to-teal-500 flex items-center justify-center flex-shrink-0">
-                    <Bot className="h-4 w-4 text-white" />
-                  </div>
-                  <div className="bg-slate-800 rounded-2xl rounded-tl-none px-4 py-3 max-w-xs">
-                    <p className="text-slate-200 text-sm">
-                      Hi! I can help you find accommodation near FUOYE. What is your budget per month?
-                    </p>
-                  </div>
-                </div>
-                <div className="flex gap-3 justify-end">
-                  <div className="bg-cyan-600 rounded-2xl rounded-tr-none px-4 py-3 max-w-xs">
-                    <p className="text-white text-sm">Around 15,000 Naira per month if possible</p>
-                  </div>
-                </div>
-                <div className="flex gap-3">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-500 to-teal-500 flex items-center justify-center flex-shrink-0">
-                    <Bot className="h-4 w-4 text-white" />
-                  </div>
-                  <div className="bg-slate-800 rounded-2xl rounded-tl-none px-4 py-3 max-w-xs">
-                    <p className="text-slate-200 text-sm">
-                      I found 3 options near the campus gate. I negotiated Mama Bisi&apos;s hostel down to{" "}
-                      <span className="text-cyan-400 font-semibold">16,500 Naira</span> — best deal available. Want
-                      your agreement code?
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2 px-2">
-                  <div className="flex-1 bg-slate-700 rounded-full px-4 py-2 text-slate-400 text-sm">
-                    Type your message...
-                  </div>
-                  <div className="w-8 h-8 rounded-full bg-cyan-500 flex items-center justify-center">
-                    <ArrowRight className="h-4 w-4 text-white" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CAMPUS TIPS */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-cyan-950 to-slate-900">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-14">
-            <Badge className="bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 mb-4">Insider Knowledge</Badge>
-            <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4 text-balance">
-              Campus life tips from a FUOYE student
-            </h2>
-            <p className="text-slate-400 max-w-xl mx-auto">
-              Real tips from Ikeh Dominion — someone actually living the FUOYE experience.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-            {campusTips.map((tip, i) => (
-              <div
-                key={i}
-                className="bg-slate-800/50 border border-cyan-500/10 rounded-2xl p-5 flex gap-4 hover:border-cyan-500/30 transition-colors"
-              >
-                <div className="w-8 h-8 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-sm flex-shrink-0">
-                  {i + 1}
-                </div>
-                <p className="text-slate-300 text-sm leading-relaxed">{tip}</p>
-              </div>
-            ))}
-          </div>
-          <div className="text-center">
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="border-cyan-500/50 text-cyan-300 hover:bg-cyan-500/10 bg-transparent"
-            >
-              <Link href="/campus-life">
-                See Full Campus Guide <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* COMMUNITY CTA */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-950">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
-            <Badge className="bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300">
-              Student Community
-            </Badge>
-            <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white text-balance">
-              Connect with other FUOYE students
-            </h2>
-            <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
-              Join thousands of FUOYE students sharing accommodation tips, course notes, campus gist and helping each
-              other navigate university life. There is also a WhatsApp group for fresh students.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Button
-                asChild
-                size="lg"
-                className="bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white border-0"
-              >
-                <Link href="/community">
-                  <MessageCircle className="mr-2 h-4 w-4" />
-                  Join the Community
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="border-teal-500/50 text-teal-600 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-900/20 bg-transparent"
-              >
-                <Link href="/jamb-guide">
-                  <BookOpen className="mr-2 h-4 w-4" />
-                  JAMB Guide
-                </Link>
-              </Button>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            {[
-              { icon: Star, label: "WhatsApp Group", value: "Fresh Students 2025", color: "text-cyan-500" },
-              { icon: Users, label: "Community Members", value: "500+ Students", color: "text-teal-500" },
-              { icon: MessageCircle, label: "Topics Covered", value: "Accommodation, CGPA, Social", color: "text-sky-500" },
-              { icon: GraduationCap, label: "Courses Discussed", value: "All Departments", color: "text-cyan-600" },
-            ].map((item) => {
-              const Icon = item.icon
-              return (
-                <Card key={item.label} className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                  <CardContent className="p-5">
-                    <Icon className={`h-6 w-6 ${item.color} mb-3`} />
-                    <div className="text-slate-900 dark:text-white font-bold text-sm">{item.value}</div>
-                    <div className="text-slate-500 text-xs mt-1">{item.label}</div>
+                      <Badge className="bg-white/5 text-gray-400 border-white/10 text-xs border">{item.badge}</Badge>
+                    </div>
+                    <div>
+                      <h3 className={`font-semibold text-white group-hover:${item.color} transition-colors flex items-center gap-2 text-sm`}>
+                        {item.label}
+                        {item.external && <ExternalLink className="h-3 w-3 text-gray-500" />}
+                      </h3>
+                      <p className="text-xs text-gray-400 mt-1.5 leading-relaxed">{item.desc}</p>
+                    </div>
+                    <div className={`flex items-center gap-1 text-xs ${item.color} font-medium`}>
+                      <span>Get started</span>
+                      <ChevronRight className="h-3 w-3 group-hover:translate-x-1 transition-transform" />
+                    </div>
                   </CardContent>
                 </Card>
               )
+
+              if (item.external) {
+                return (
+                  <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer">
+                    {content}
+                  </a>
+                )
+              }
+              return <Link key={item.label} href={item.href}>{content}</Link>
             })}
           </div>
         </div>
       </section>
 
-      {/* TOBIX TECH PROMO */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-900">
+      {/* Accommodation AI Preview */}
+      <section className="py-20 px-4 md:px-12 lg:px-24 bg-[#080d17] relative overflow-hidden">
+        <div className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-cyan-500/4 to-transparent pointer-events-none" />
         <div className="max-w-7xl mx-auto">
-          <div className="bg-gradient-to-br from-cyan-950 via-slate-900 to-teal-950 rounded-3xl p-8 sm:p-12 border border-cyan-500/20">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <div className="space-y-6">
-                <Badge className="bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-                  Get Familiar with Tobix Tech
-                </Badge>
-                <h2 className="text-3xl font-bold text-white text-balance">
-                  Learn to build the next big thing — while still in school
-                </h2>
-                <p className="text-slate-400 leading-relaxed">
-                  Ikeh Dominion built Tobix Tech, moBix TV, and FrixTalk while studying Computer Science at FUOYE. You
-                  can learn the same skills — web development, digital marketing, and how to ship real products.
-                </p>
-                <div className="flex flex-col sm:flex-row gap-4">
-                  <Button
-                    asChild
-                    size="lg"
-                    className="bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-600 hover:to-teal-600 text-white border-0"
-                  >
-                    <Link href="/courses">
-                      Explore Courses <Zap className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-                  <Button
-                    asChild
-                    size="lg"
-                    variant="outline"
-                    className="border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/10 bg-transparent"
-                  >
-                    <Link href="/about">
-                      About Tobix Tech <ExternalLink className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <Badge className="bg-cyan-400/10 text-cyan-400 border border-cyan-400/30 text-xs">
+                AI Accommodation Finder
+              </Badge>
+              <h2 className="text-3xl md:text-4xl font-bold leading-tight text-pretty">
+                Find Your Room Near{" "}
+                <span className="text-cyan-400">FUOYE Campus</span>
+              </h2>
+              <p className="text-gray-400 leading-relaxed text-sm">
+                Struggling to find accommodation in Oye-Ekiti? Our Groq-powered AI assistant helps you browse
+                verified rooms, negotiate prices within the landlord's set range, and generates a unique
+                agreement code to confirm your deal via WhatsApp.
+              </p>
+              <div className="space-y-3">
+                {[
+                  "Browse verified accommodation listings near FUOYE",
+                  "AI negotiates price on your behalf within allowed limits",
+                  "Get a unique agreement code for WhatsApp confirmation",
+                  "View room photos, prices, and amenities upfront",
+                ].map((point) => (
+                  <div key={point} className="flex items-start gap-3 text-sm text-gray-300">
+                    <CheckCircle className="h-4 w-4 text-cyan-400 mt-0.5 shrink-0" />
+                    <span>{point}</span>
+                  </div>
+                ))}
+              </div>
+              <Button
+                asChild
+                className="bg-cyan-400 hover:bg-cyan-300 text-[#080d17] font-bold rounded-xl shadow-lg shadow-cyan-400/20"
+              >
+                <Link href="/accommodation">
+                  Browse Accommodation <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+
+            {/* Chat preview */}
+            <div className="bg-[#0f1929] border border-white/10 rounded-2xl overflow-hidden">
+              <div className="bg-[#0c1220] border-b border-white/10 px-4 py-3 flex items-center gap-2">
+                <div className="flex gap-1.5">
+                  <div className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                </div>
+                <span className="ml-2 text-xs text-gray-500 font-medium">FUOYE Accommodation AI</span>
+                <div className="ml-auto flex items-center gap-1.5">
+                  <div className="w-1.5 h-1.5 rounded-full bg-green-400" />
+                  <span className="text-xs text-green-400">Powered by Groq</span>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="p-5 space-y-4">
                 {[
-                  { name: "moBix TV", desc: "Streaming platform", href: "https://mobixtv.online", color: "from-cyan-500 to-blue-500", external: true },
-                  { name: "FrixTalk", desc: "Mental wellness app", href: "https://frixtalk.space", color: "from-teal-500 to-cyan-500", external: true },
-                  { name: "Web Dev Courses", desc: "React, Next.js & more", href: "/courses", color: "from-sky-500 to-teal-500", external: false },
-                  { name: "Ads Mastery", desc: "Google, Meta, TikTok", href: "/courses", color: "from-cyan-600 to-teal-600", external: false },
-                ].map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    target={item.external ? "_blank" : undefined}
-                    rel={item.external ? "noopener noreferrer" : undefined}
-                  >
-                    <div className="bg-slate-800/60 border border-slate-700 hover:border-cyan-500/40 rounded-2xl p-4 hover:bg-slate-800 transition-all duration-300 group cursor-pointer h-full">
-                      <div
-                        className={`w-10 h-10 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform`}
-                      >
-                        <Zap className="h-5 w-5 text-white" />
+                  { role: "ai", text: "Hi! I'm your FUOYE accommodation assistant. What is your monthly budget?" },
+                  { role: "user", text: "I have around ₦25,000 per month" },
+                  {
+                    role: "ai",
+                    text: "I found 3 options near the main gate within your range. The best option at ₦23,000 includes water and electricity. Want me to negotiate a lower price?",
+                  },
+                  { role: "user", text: "Yes please!" },
+                  {
+                    role: "ai",
+                    text: `Deal confirmed at ₦22,000/month! Your agreement code is FX-7821. Share this with the landlord on WhatsApp to complete your booking.`,
+                    highlight: true,
+                  },
+                ].map((msg, i) => (
+                  <div key={i} className={`flex gap-3 ${msg.role === "user" ? "justify-end" : ""}`}>
+                    {msg.role === "ai" && (
+                      <div className="w-7 h-7 rounded-full bg-cyan-400/15 flex items-center justify-center shrink-0 mt-0.5">
+                        <Bot className="h-3.5 w-3.5 text-cyan-400" />
                       </div>
-                      <div className="text-white font-semibold text-sm">{item.name}</div>
-                      <div className="text-slate-400 text-xs mt-1">{item.desc}</div>
+                    )}
+                    <div
+                      className={`rounded-2xl px-4 py-2.5 text-xs leading-relaxed max-w-[80%] ${
+                        msg.role === "ai"
+                          ? "bg-white/5 text-gray-300 rounded-tl-sm"
+                          : "bg-cyan-400/15 border border-cyan-400/25 text-cyan-100 rounded-tr-sm"
+                      }`}
+                    >
+                      {msg.highlight
+                        ? "Deal confirmed at "
+                        : null}
+                      {msg.highlight && <span className="text-cyan-400 font-semibold">₦22,000/month</span>}
+                      {msg.highlight
+                        ? "! Your agreement code is "
+                        : null}
+                      {msg.highlight && <span className="font-mono text-cyan-400 font-bold">FX-7821</span>}
+                      {msg.highlight
+                        ? ". Share this with the landlord on WhatsApp to complete your booking."
+                        : msg.text}
                     </div>
-                  </Link>
+                  </div>
                 ))}
+                <div className="pt-1">
+                  <Button
+                    asChild
+                    size="sm"
+                    className="w-full bg-cyan-400/10 text-cyan-400 border border-cyan-400/25 hover:bg-cyan-400/20 rounded-xl text-xs font-medium"
+                  >
+                    <Link href="/accommodation#ai-chat">Start Real Conversation</Link>
+                  </Button>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* DEVELOPER TIPS */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white dark:bg-slate-950">
-        <div className="max-w-7xl mx-auto text-center">
-          <Badge className="bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300 mb-4">
-            For FUOYE Developers
-          </Badge>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-4 text-balance">
-            Developer things to do at FUOYE
-          </h2>
-          <p className="text-slate-500 dark:text-slate-400 max-w-xl mx-auto mb-12">
-            Tips from a developer who is actively building while studying. You can do both — here is how.
-          </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[
-              { num: "01", title: "Join the CS Dept WhatsApp", desc: "Network with senior students and get notes, past questions and project ideas" },
-              { num: "02", title: "Use the FUOYE Library WiFi", desc: "Best internet on campus for downloading resources and pushing code to GitHub" },
-              { num: "03", title: "Start your portfolio early", desc: "Build at least one project every semester. By 300L, you will have a solid portfolio" },
-              { num: "04", title: "Learn Tobix Tech courses", desc: "Practical skills in React, Next.js and digital marketing that employers actually want" },
-            ].map((item) => (
-              <Card
-                key={item.title}
-                className="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-cyan-400 dark:hover:border-cyan-500 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10"
-              >
-                <CardContent className="p-6 text-left">
-                  <div className="text-4xl font-black text-cyan-500/20 dark:text-cyan-500/30 mb-3">{item.num}</div>
-                  <h3 className="text-slate-900 dark:text-white font-bold mb-2 text-sm">{item.title}</h3>
-                  <p className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed">{item.desc}</p>
+      {/* JAMB & Admission */}
+      <section className="py-20 px-4 md:px-12 lg:px-24 bg-[#0c1220]">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12 space-y-3">
+            <div className="flex items-center justify-center gap-3">
+              <div className="h-px w-8 bg-cyan-400" />
+              <span className="text-cyan-400 text-xs font-semibold tracking-widest uppercase">Admission</span>
+              <div className="h-px w-8 bg-cyan-400" />
+            </div>
+            <h2 className="text-3xl md:text-4xl font-bold">FUOYE Admission Made Simple</h2>
+            <p className="text-gray-400 max-w-lg mx-auto text-sm">
+              Check cut-off marks for all departments and follow our step-by-step JAMB guide
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Link href="/admission">
+              <Card className="bg-[#0f1929] border border-sky-400/20 hover:border-sky-400/50 hover:scale-[1.02] transition-all duration-200 cursor-pointer group h-full">
+                <CardContent className="p-8 space-y-4">
+                  <div className="w-12 h-12 rounded-2xl bg-sky-400/10 flex items-center justify-center">
+                    <GraduationCap className="h-6 w-6 text-sky-400" />
+                  </div>
+                  <h3 className="text-xl font-bold group-hover:text-sky-400 transition-colors">
+                    Cut-off Marks & Courses
+                  </h3>
+                  <p className="text-gray-400 leading-relaxed text-sm">
+                    Find JAMB and post-UTME cut-off marks for all FUOYE departments including Engineering,
+                    Sciences, Arts, Law, Agriculture, and more.
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {["Engineering", "Sciences", "Arts", "Law", "Agriculture", "Education"].map((f) => (
+                      <span
+                        key={f}
+                        className="text-xs px-2 py-1 bg-white/5 text-gray-400 rounded-lg border border-white/10"
+                      >
+                        {f}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-1 text-sky-400 text-sm font-medium">
+                    View Cut-off Marks
+                    <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                  </div>
                 </CardContent>
               </Card>
-            ))}
+            </Link>
+
+            <Link href="/jamb-guide">
+              <Card className="bg-[#0f1929] border border-teal-400/20 hover:border-teal-400/50 hover:scale-[1.02] transition-all duration-200 cursor-pointer group h-full">
+                <CardContent className="p-8 space-y-4">
+                  <div className="w-12 h-12 rounded-2xl bg-teal-400/10 flex items-center justify-center">
+                    <BookOpen className="h-6 w-6 text-teal-400" />
+                  </div>
+                  <h3 className="text-xl font-bold group-hover:text-teal-400 transition-colors">
+                    Complete JAMB Guide
+                  </h3>
+                  <p className="text-gray-400 leading-relaxed text-sm">
+                    Step-by-step guide from JAMB registration to FUOYE clearance. Know exactly what to do,
+                    when to do it, and the mistakes to avoid as a first-timer.
+                  </p>
+                  <div className="space-y-2">
+                    {[
+                      "JAMB registration steps",
+                      "Post-UTME preparation tips",
+                      "Clearance documents checklist",
+                      "Full admission timeline",
+                    ].map((s) => (
+                      <div key={s} className="flex items-center gap-2 text-xs text-gray-400">
+                        <CheckCircle className="h-3.5 w-3.5 text-teal-400 shrink-0" />
+                        <span>{s}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="flex items-center gap-1 text-teal-400 text-sm font-medium">
+                    Read the Guide
+                    <ChevronRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
           </div>
-          <div className="mt-10">
-            <Button asChild size="lg" className="bg-gradient-to-r from-cyan-500 to-teal-500 text-white border-0">
-              <Link href="/about">
-                Learn More About Ikeh Dominion & Tobix Tech <ArrowRight className="ml-2 h-4 w-4" />
+        </div>
+      </section>
+
+      {/* Developer / Tobix Tech Section */}
+      <section className="py-20 px-4 md:px-12 lg:px-24 bg-[#080d17] relative overflow-hidden">
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(34,211,238,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,0.02)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
+        <div className="max-w-7xl mx-auto relative">
+          <div className="bg-gradient-to-br from-cyan-400/8 via-[#0f1929] to-sky-600/8 border border-cyan-400/15 rounded-3xl p-8 md:p-12">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+              <div className="space-y-6">
+                <Badge className="bg-cyan-400/10 text-cyan-400 border border-cyan-400/30 text-xs">
+                  Get Familiar with Tobix Tech
+                </Badge>
+                <h2 className="text-3xl md:text-4xl font-bold leading-tight text-pretty">
+                  Learn to Code While at{" "}
+                  <span className="text-cyan-400">FUOYE</span>
+                </h2>
+                <p className="text-gray-400 leading-relaxed text-sm">
+                  Ikeh Dominion built Tobix Tech as a FUOYE student. As a student here, you can access courses
+                  in web development and digital marketing that help you earn real income before graduation.
+                </p>
+                <div className="space-y-2.5">
+                  <div className="text-xs font-semibold text-gray-300 uppercase tracking-wide">
+                    Developer tips for FUOYE students:
+                  </div>
+                  {devTips.map((tip, i) => (
+                    <div key={i} className="flex items-start gap-3 text-xs text-gray-400">
+                      <Star className="h-3.5 w-3.5 text-cyan-400 mt-0.5 shrink-0" />
+                      <span>{tip}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <Button
+                    asChild
+                    className="bg-cyan-400 hover:bg-cyan-300 text-[#080d17] font-bold rounded-xl shadow-lg shadow-cyan-400/20"
+                  >
+                    <Link href="/courses">
+                      Explore Courses <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="border-white/15 text-white hover:bg-white/5 rounded-xl bg-transparent"
+                  >
+                    <Link href="/about">
+                      About Tobix Tech <ChevronRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <div className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-4">
+                  Products built by a FUOYE student:
+                </div>
+                <Link href="/projects/mobix-tv">
+                  <div className="flex items-center gap-4 bg-white/4 hover:bg-white/7 border border-white/8 hover:border-cyan-400/30 rounded-2xl p-4 transition-all group cursor-pointer">
+                    <div className="w-11 h-11 rounded-xl overflow-hidden shrink-0">
+                      <img
+                        src="https://tobixtech.publit.io/file/1763334604246.jpg"
+                        alt="moBix TV streaming platform"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-semibold text-white text-sm group-hover:text-cyan-400 transition-colors">
+                        moBix TV
+                      </div>
+                      <div className="text-xs text-gray-400 mt-0.5">Premium streaming entertainment platform</div>
+                    </div>
+                    <ExternalLink className="h-3.5 w-3.5 text-gray-600 group-hover:text-cyan-400 transition-colors shrink-0" />
+                  </div>
+                </Link>
+
+                <Link href="/projects/frixtalk">
+                  <div className="flex items-center gap-4 bg-white/4 hover:bg-white/7 border border-white/8 hover:border-cyan-400/30 rounded-2xl p-4 transition-all group cursor-pointer">
+                    <div className="w-11 h-11 rounded-xl bg-cyan-400/15 flex items-center justify-center shrink-0">
+                      <MessageSquare className="h-5 w-5 text-cyan-400" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-semibold text-white text-sm group-hover:text-cyan-400 transition-colors">
+                        FrixTalk
+                      </div>
+                      <div className="text-xs text-gray-400 mt-0.5">Mental wellness communication platform</div>
+                    </div>
+                    <ExternalLink className="h-3.5 w-3.5 text-gray-600 group-hover:text-cyan-400 transition-colors shrink-0" />
+                  </div>
+                </Link>
+
+                <div className="bg-white/4 border border-white/8 rounded-2xl p-4 space-y-2">
+                  <div className="flex items-center gap-2">
+                    <Code2 className="h-4 w-4 text-cyan-400" />
+                    <span className="text-sm font-semibold text-white">This very platform</span>
+                    <Badge className="bg-cyan-400/10 text-cyan-400 border-cyan-400/20 text-xs border">
+                      Built at FUOYE
+                    </Badge>
+                  </div>
+                  <p className="text-xs text-gray-500 leading-relaxed">
+                    This student hub was designed and built by a FUOYE student using Next.js, Groq AI,
+                    and Tailwind CSS — proving you can ship real products while in school.
+                  </p>
+                </div>
+
+                <Button
+                  asChild
+                  variant="outline"
+                  className="w-full border-white/15 text-white hover:bg-white/5 rounded-xl bg-transparent text-sm"
+                >
+                  <Link href="/projects">
+                    View All Projects <Sparkles className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Community CTA */}
+      <section className="py-20 px-4 md:px-12 lg:px-24 bg-[#0c1220]">
+        <div className="max-w-4xl mx-auto text-center space-y-6">
+          <Badge className="bg-cyan-400/10 text-cyan-400 border border-cyan-400/30 text-xs">
+            FUOYE Student Community
+          </Badge>
+          <h2 className="text-3xl md:text-4xl font-bold text-pretty">
+            Don&apos;t Navigate FUOYE Alone
+          </h2>
+          <p className="text-gray-400 max-w-2xl mx-auto text-sm leading-relaxed">
+            Join hundreds of FUOYE students and applicants. Get tips on accommodation, academics, campus life,
+            and how to build a tech career while studying.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button
+              asChild
+              size="lg"
+              className="bg-cyan-400 hover:bg-cyan-300 text-[#080d17] font-bold rounded-xl px-8 shadow-lg shadow-cyan-400/20"
+            >
+              <Link href="/community">
+                Join the Community <Users className="ml-2 h-4 w-4" />
               </Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="border-white/15 text-white hover:bg-white/5 rounded-xl bg-transparent"
+            >
+              <a
+                href={process.env.NEXT_PUBLIC_WHATSAPP_GROUP_URL || "https://wa.me"}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp Group <ExternalLink className="ml-2 h-4 w-4" />
+              </a>
             </Button>
           </div>
         </div>

@@ -8,384 +8,416 @@ import { Input } from "@/components/ui/input"
 import {
   Home,
   MapPin,
-  MessageCircle,
-  X,
-  Bot,
-  Send,
-  Copy,
-  CheckCheck,
+  Wifi,
+  Droplets,
+  Zap,
   Search,
-  Filter,
+  Bot,
+  X,
+  Send,
+  ChevronRight,
+  Shield,
+  Phone,
+  ExternalLink,
 } from "lucide-react"
-import { useChat } from "@ai-sdk/react"
 
 const listings = [
   {
-    id: "ACC001",
-    name: "Mama Bisi Hostel",
-    type: "Self-contain",
+    id: 1,
+    name: "Green Gate Hostel",
     location: "5 mins walk from FUOYE main gate",
-    price: "₦15,000 – ₦22,000/month",
-    features: ["Running water", "Pre-paid meter", "Security", "Indoor kitchen"],
-    availability: "available",
-    rooms: 4,
+    type: "Self-contain",
+    minPrice: 20000,
+    maxPrice: 30000,
+    amenities: ["Water", "Electricity", "Security", "Wifi"],
+    rooms: 3,
+    image: "/placeholder.svg?height=200&width=400",
+    description: "Clean, well-secured self-contain rooms close to the main gate. Ideal for fresh students.",
   },
   {
-    id: "ACC002",
-    name: "Green Valley Lodge",
-    type: "Single room",
-    location: "Oye town, 10 mins from campus",
-    price: "₦12,000 – ₦18,000/month",
-    features: ["Running water", "Security", "Shared bathroom"],
-    availability: "available",
-    rooms: 6,
-  },
-  {
-    id: "ACC003",
-    name: "Sunrise Student Hostel",
-    type: "Self-contain with kitchen",
-    location: "3 mins walk from FUOYE gate",
-    price: "₦18,000 – ₦28,000/month",
-    features: ["Running water", "Pre-paid meter", "Security", "Kitchen", "Veranda"],
-    availability: "available",
+    id: 2,
+    name: "Sunshine Apartment",
+    location: "Behind FUOYE Faculty of Sciences",
+    type: "Room & Parlour",
+    minPrice: 30000,
+    maxPrice: 45000,
+    amenities: ["Water", "Electricity", "Kitchen", "Security"],
     rooms: 2,
+    image: "/placeholder.svg?height=200&width=400",
+    description: "Spacious room and parlour with a personal kitchen. Great for students who prefer more privacy.",
   },
   {
-    id: "ACC004",
-    name: "Faith Student Lodge",
-    type: "Room sharing (2 persons)",
-    location: "Behind FUOYE main campus",
-    price: "₦10,000 – ₦16,000/month",
-    features: ["Running water", "Shared bathroom", "Security"],
-    availability: "available",
-    rooms: 8,
+    id: 3,
+    name: "Peace Hostel",
+    location: "Oye town, 10 mins from FUOYE",
+    type: "Single Room",
+    minPrice: 12000,
+    maxPrice: 18000,
+    amenities: ["Water", "Security"],
+    rooms: 5,
+    image: "/placeholder.svg?height=200&width=400",
+    description: "Affordable single rooms in a quiet compound. Shared kitchen and bathroom facilities.",
   },
   {
-    id: "ACC005",
-    name: "Comfort Suites FUOYE",
-    type: "Mini flat",
-    location: "Oye-Ekiti, 7 mins from campus",
-    price: "₦25,000 – ₦40,000/month",
-    features: ["Running water", "Pre-paid meter", "Security", "Sitting room", "Kitchen", "Car park"],
-    availability: "few_left",
+    id: 4,
+    name: "Royal Chambers",
+    location: "2 mins from FUOYE Engineering faculty",
+    type: "Self-contain",
+    minPrice: 25000,
+    maxPrice: 38000,
+    amenities: ["Water", "Electricity", "Wifi", "Security", "Kitchen"],
     rooms: 1,
+    image: "/placeholder.svg?height=200&width=400",
+    description: "Modern self-contain with all utilities. Very close to the Engineering and Sciences faculties.",
   },
 ]
 
-function AgreementCodeDisplay({ code }: { code: string }) {
-  const [copied, setCopied] = useState(false)
-  const handleCopy = () => {
-    navigator.clipboard.writeText(code)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }
-  return (
-    <div className="mt-2 bg-cyan-950/60 border border-cyan-500/30 rounded-xl p-3">
-      <div className="text-cyan-400 text-xs font-semibold mb-1">Agreement Code</div>
-      <div className="flex items-center gap-2">
-        <code className="text-cyan-300 text-xs flex-1 break-all">{code}</code>
-        <button onClick={handleCopy} className="text-slate-400 hover:text-cyan-400 flex-shrink-0">
-          {copied ? <CheckCheck className="h-4 w-4 text-teal-400" /> : <Copy className="h-4 w-4" />}
-        </button>
-      </div>
-      <div className="text-slate-500 text-xs mt-2">
-        Share this code with the landlord on WhatsApp to confirm your agreement.
-      </div>
-    </div>
-  )
+const amenityIcons: Record<string, React.ReactNode> = {
+  Water: <Droplets className="h-3 w-3" />,
+  Electricity: <Zap className="h-3 w-3" />,
+  Wifi: <Wifi className="h-3 w-3" />,
+  Security: <Shield className="h-3 w-3" />,
+  Kitchen: <Home className="h-3 w-3" />,
 }
 
-function renderMessageContent(content: string) {
-  const codeMatch = content.match(/AGREEMENT_CODE:(FUOYE-[^:]+):END/)
-  if (!codeMatch) return <p className="text-sm leading-relaxed">{content}</p>
+type Message = { role: "ai" | "user"; text: string; code?: string }
 
-  const cleanContent = content.replace(/AGREEMENT_CODE:[^:]+:END/, "").trim()
-  return (
-    <div>
-      <p className="text-sm leading-relaxed">{cleanContent}</p>
-      <AgreementCodeDisplay code={codeMatch[1]} />
-    </div>
-  )
-}
+const SYSTEM_PROMPT = `You are FUOYE Accommodation AI — a helpful assistant that helps students find and negotiate accommodation near Federal University Oye-Ekiti (FUOYE) in Oye-Ekiti, Ekiti State, Nigeria.
 
-function AccommodationChat({
-  listingId,
-  listingName,
-  onClose,
-}: {
-  listingId: string
-  listingName: string
-  onClose: () => void
-}) {
-  const { messages, input, handleInputChange, handleSubmit, isLoading } = useChat({
-    api: "/api/accommodation/negotiate",
-    body: { listingId },
-    initialMessages: [
-      {
-        id: "welcome",
-        role: "assistant",
-        content: `Hi! I am here to help you negotiate the best price for ${listingName}. What is your budget per month?`,
-      },
-    ],
-  })
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="w-full max-w-md bg-slate-900 rounded-3xl border border-slate-700 overflow-hidden shadow-2xl flex flex-col max-h-[80vh]">
-        {/* Header */}
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-slate-700 bg-slate-800">
-          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-cyan-500 to-teal-500 flex items-center justify-center flex-shrink-0">
-            <Bot className="h-5 w-5 text-white" />
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="text-white font-semibold text-sm truncate">FUOYE Accommodation AI</div>
-            <div className="text-slate-400 text-xs truncate">{listingName}</div>
-          </div>
-          <Badge className="bg-teal-500/20 text-teal-400 border-0 text-xs">Groq</Badge>
-          <button onClick={onClose} className="text-slate-400 hover:text-white ml-1">
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        {/* Messages */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4">
-          {messages.map((m) => (
-            <div key={m.id} className={`flex gap-3 ${m.role === "user" ? "justify-end" : "justify-start"}`}>
-              {m.role === "assistant" && (
-                <div className="w-7 h-7 rounded-full bg-gradient-to-br from-cyan-500 to-teal-500 flex items-center justify-center flex-shrink-0 mt-1">
-                  <Bot className="h-3.5 w-3.5 text-white" />
-                </div>
-              )}
-              <div
-                className={`max-w-[78%] rounded-2xl px-4 py-3 ${
-                  m.role === "user"
-                    ? "bg-cyan-600 text-white rounded-tr-none"
-                    : "bg-slate-800 text-slate-200 rounded-tl-none"
-                }`}
-              >
-                {renderMessageContent(m.content)}
-              </div>
-            </div>
-          ))}
-          {isLoading && (
-            <div className="flex gap-3">
-              <div className="w-7 h-7 rounded-full bg-gradient-to-br from-cyan-500 to-teal-500 flex items-center justify-center flex-shrink-0">
-                <Bot className="h-3.5 w-3.5 text-white" />
-              </div>
-              <div className="bg-slate-800 rounded-2xl rounded-tl-none px-4 py-3">
-                <div className="flex gap-1">
-                  <span className="w-2 h-2 bg-cyan-400 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
-                  <span className="w-2 h-2 bg-cyan-400 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
-                  <span className="w-2 h-2 bg-cyan-400 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Input */}
-        <form onSubmit={handleSubmit} className="p-4 border-t border-slate-700">
-          <div className="flex gap-2">
-            <Input
-              value={input}
-              onChange={handleInputChange}
-              placeholder="Type your message..."
-              className="flex-1 bg-slate-800 border-slate-600 text-white placeholder:text-slate-500 focus-visible:ring-cyan-500"
-            />
-            <Button
-              type="submit"
-              disabled={isLoading || !input.trim()}
-              className="bg-cyan-500 hover:bg-cyan-600 text-white border-0 px-3"
-            >
-              <Send className="h-4 w-4" />
-            </Button>
-          </div>
-        </form>
-      </div>
-    </div>
-  )
-}
+Your job:
+1. Ask the student their budget per month in Naira
+2. Suggest matching listings from this data:
+${JSON.stringify(listings.map((l) => ({ name: l.name, location: l.location, type: l.type, minPrice: l.minPrice, maxPrice: l.maxPrice, amenities: l.amenities })), null, 2)}
+3. Negotiate on behalf of the student — you can go as low as the minPrice but never below it
+4. When a deal is agreed, generate a 6-character alphanumeric agreement code starting with "FX-" (e.g. FX-4823)
+5. Tell the student to share the code with the landlord on WhatsApp for verification
+6. Be friendly, concise, and helpful. Use Naira (₦) for all prices.
+7. You cannot go below the minPrice for any listing.`
 
 export default function AccommodationPage() {
-  const [activeListing, setActiveListing] = useState<{ id: string; name: string } | null>(null)
   const [search, setSearch] = useState("")
-  const [filter, setFilter] = useState("all")
+  const [chatOpen, setChatOpen] = useState(false)
+  const [messages, setMessages] = useState<Message[]>([
+    {
+      role: "ai",
+      text: "Hi! I'm your FUOYE accommodation assistant powered by Groq AI. What's your monthly budget in Naira? I'll find the best options near campus for you.",
+    },
+  ])
+  const [input, setInput] = useState("")
+  const [loading, setLoading] = useState(false)
 
-  const filtered = listings.filter((l) => {
-    const matchesSearch =
+  const filteredListings = listings.filter(
+    (l) =>
       l.name.toLowerCase().includes(search.toLowerCase()) ||
       l.location.toLowerCase().includes(search.toLowerCase()) ||
       l.type.toLowerCase().includes(search.toLowerCase())
-    if (filter === "available") return matchesSearch && l.availability === "available"
-    if (filter === "few_left") return matchesSearch && l.availability === "few_left"
-    return matchesSearch
-  })
+  )
+
+  async function sendMessage() {
+    if (!input.trim() || loading) return
+    const userMsg = input.trim()
+    setInput("")
+    setMessages((prev) => [...prev, { role: "user", text: userMsg }])
+    setLoading(true)
+
+    try {
+      const res = await fetch("/api/accommodation/negotiate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: [...messages, { role: "user", text: userMsg }],
+          systemPrompt: SYSTEM_PROMPT,
+        }),
+      })
+
+      if (!res.ok) throw new Error("Failed to get response")
+
+      const reader = res.body?.getReader()
+      const decoder = new TextDecoder()
+      let aiText = ""
+
+      setMessages((prev) => [...prev, { role: "ai", text: "" }])
+
+      while (reader) {
+        const { done, value } = await reader.read()
+        if (done) break
+        aiText += decoder.decode(value, { stream: true })
+        setMessages((prev) => {
+          const updated = [...prev]
+          updated[updated.length - 1] = { role: "ai", text: aiText }
+          return updated
+        })
+      }
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        { role: "ai", text: "Sorry, I had trouble connecting. Please try again in a moment." },
+      ])
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
-    <main className="min-h-screen bg-white dark:bg-slate-950">
-      {/* Hero */}
-      <section className="relative py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-cyan-950 via-slate-900 to-teal-950 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-cyan-500/15 via-transparent to-transparent" />
-        <div className="relative max-w-4xl mx-auto text-center space-y-6">
-          <Badge className="bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">Student Accommodation</Badge>
-          <h1 className="text-4xl sm:text-5xl font-bold text-white text-balance">
-            Find your home near{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-400">FUOYE</span>
-          </h1>
-          <p className="text-slate-400 max-w-xl mx-auto text-lg leading-relaxed">
-            Browse verified hostels and self-contains near Federal University Oye-Ekiti. Use our AI to negotiate the
-            best price — then confirm with a secure agreement code.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 max-w-xl mx-auto">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-              <Input
-                placeholder="Search by name, location, type..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="pl-10 bg-slate-800/60 border-slate-600 text-white placeholder:text-slate-400 focus-visible:ring-cyan-500"
-              />
-            </div>
-            <div className="flex gap-2">
-              {["all", "available", "few_left"].map((f) => (
-                <Button
-                  key={f}
-                  size="sm"
-                  variant={filter === f ? "default" : "outline"}
-                  onClick={() => setFilter(f)}
-                  className={
-                    filter === f
-                      ? "bg-cyan-500 hover:bg-cyan-600 text-white border-0"
-                      : "border-slate-600 text-slate-300 hover:bg-slate-700 bg-transparent"
-                  }
-                >
-                  {f === "all" ? "All" : f === "available" ? "Available" : "Few Left"}
-                </Button>
-              ))}
-            </div>
+    <div className="min-h-screen bg-[#080d17] text-white pt-20">
+      {/* Header */}
+      <section className="py-16 px-4 md:px-12 lg:px-24 bg-[#0c1220]">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="h-px w-8 bg-cyan-400" />
+            <span className="text-cyan-400 text-xs font-semibold tracking-widest uppercase">Near FUOYE Campus</span>
           </div>
-        </div>
-      </section>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-3">
+              <h1 className="text-3xl md:text-4xl font-bold">
+                Find Accommodation{" "}
+                <span className="text-cyan-400">Near FUOYE</span>
+              </h1>
+              <p className="text-gray-400 text-sm max-w-lg">
+                Browse verified rooms and hostels. Use our AI assistant to negotiate the best price and get
+                a unique agreement code for your landlord.
+              </p>
+            </div>
+            <Button
+              onClick={() => setChatOpen(true)}
+              className="bg-cyan-400 hover:bg-cyan-300 text-[#080d17] font-bold rounded-xl shadow-lg shadow-cyan-400/20 shrink-0"
+            >
+              <Bot className="mr-2 h-4 w-4" />
+              Negotiate with AI
+            </Button>
+          </div>
 
-      {/* How it works */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
-        <div className="max-w-4xl mx-auto">
-          <div className="flex items-center gap-2 mb-6">
-            <Filter className="h-4 w-4 text-cyan-500" />
-            <span className="text-slate-700 dark:text-slate-300 font-semibold text-sm">How AI Negotiation Works</span>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-            {[
-              { step: "1", text: "Browse available listings below" },
-              { step: "2", text: 'Click "Negotiate with AI" on any listing' },
-              { step: "3", text: "Chat with AI to agree on your price" },
-              { step: "4", text: "Get code — send to landlord on WhatsApp" },
-            ].map((item) => (
-              <div key={item.step} className="flex items-start gap-3">
-                <div className="w-7 h-7 rounded-full bg-cyan-500/20 text-cyan-500 flex items-center justify-center font-bold text-sm flex-shrink-0">
-                  {item.step}
-                </div>
-                <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">{item.text}</p>
-              </div>
-            ))}
+          <div className="mt-8 relative max-w-md">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
+            <Input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search by name, location, or type..."
+              className="pl-10 bg-[#0f1929] border-white/10 text-white placeholder:text-gray-600 focus:border-cyan-400/50 rounded-xl"
+            />
           </div>
         </div>
       </section>
 
       {/* Listings */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              {filtered.length} Listing{filtered.length !== 1 ? "s" : ""} Found
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {filtered.map((listing) => (
+      <section className="py-12 px-4 md:px-12 lg:px-24">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+            {filteredListings.map((listing) => (
               <Card
                 key={listing.id}
-                className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-cyan-400 dark:hover:border-cyan-500 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/10"
+                className="bg-[#0f1929] border border-white/8 hover:border-cyan-400/30 transition-all duration-200 overflow-hidden"
               >
-                <CardContent className="p-6 flex flex-col gap-4 h-full">
-                  {/* Header */}
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-500 flex items-center justify-center flex-shrink-0">
-                        <Home className="h-5 w-5 text-white" />
-                      </div>
-                      <div>
-                        <h3 className="text-slate-900 dark:text-white font-bold text-sm">{listing.name}</h3>
-                        <div className="text-slate-500 text-xs">{listing.type}</div>
+                <div className="h-44 overflow-hidden bg-[#0c1220]">
+                  <img
+                    src={listing.image}
+                    alt={`${listing.name} - accommodation near FUOYE`}
+                    className="w-full h-full object-cover opacity-60"
+                  />
+                </div>
+                <CardContent className="p-6 space-y-4">
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <h3 className="font-semibold text-white text-base">{listing.name}</h3>
+                      <div className="flex items-center gap-1.5 text-xs text-gray-400 mt-1">
+                        <MapPin className="h-3 w-3 text-cyan-400" />
+                        {listing.location}
                       </div>
                     </div>
-                    <Badge
-                      className={`text-xs border-0 flex-shrink-0 ${
-                        listing.availability === "available"
-                          ? "bg-teal-100 dark:bg-teal-900/30 text-teal-700 dark:text-teal-400"
-                          : "bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400"
-                      }`}
-                    >
-                      {listing.availability === "available" ? "Available" : `${listing.rooms} room left`}
+                    <Badge className="bg-cyan-400/10 text-cyan-400 border border-cyan-400/20 text-xs shrink-0">
+                      {listing.type}
                     </Badge>
                   </div>
 
-                  {/* Location */}
-                  <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400">
-                    <MapPin className="h-3.5 w-3.5 text-cyan-500 flex-shrink-0" />
-                    <span className="text-xs">{listing.location}</span>
-                  </div>
+                  <p className="text-xs text-gray-400 leading-relaxed">{listing.description}</p>
 
-                  {/* Price */}
-                  <div className="bg-cyan-50 dark:bg-cyan-900/20 rounded-xl px-4 py-3">
-                    <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">Price Range</div>
-                    <div className="text-cyan-700 dark:text-cyan-400 font-bold">{listing.price}</div>
-                    <div className="text-xs text-slate-400 mt-0.5">AI can negotiate within this range</div>
-                  </div>
-
-                  {/* Features */}
-                  <div className="flex flex-wrap gap-1.5">
-                    {listing.features.map((f) => (
+                  <div className="flex flex-wrap gap-2">
+                    {listing.amenities.map((a) => (
                       <span
-                        key={f}
-                        className="bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs px-2 py-0.5 rounded-full"
+                        key={a}
+                        className="flex items-center gap-1 text-xs text-gray-300 bg-white/5 border border-white/8 px-2 py-1 rounded-lg"
                       >
-                        {f}
+                        {amenityIcons[a]}
+                        {a}
                       </span>
                     ))}
                   </div>
 
-                  {/* CTA */}
-                  <Button
-                    onClick={() => setActiveListing({ id: listing.id, name: listing.name })}
-                    className="mt-auto bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-600 hover:to-teal-600 text-white border-0 w-full"
-                  >
-                    <MessageCircle className="mr-2 h-4 w-4" />
-                    Negotiate with AI
-                  </Button>
+                  <div className="flex items-center justify-between pt-2 border-t border-white/8">
+                    <div>
+                      <div className="text-xs text-gray-500">Price range</div>
+                      <div className="text-sm font-semibold text-cyan-400">
+                        ₦{listing.minPrice.toLocaleString()} – ₦{listing.maxPrice.toLocaleString()}
+                        <span className="text-gray-500 font-normal">/month</span>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Badge className="bg-green-400/10 text-green-400 border-green-400/20 text-xs border">
+                        {listing.rooms} room{listing.rooms !== 1 ? "s" : ""} left
+                      </Badge>
+                      <Button
+                        size="sm"
+                        onClick={() => setChatOpen(true)}
+                        className="bg-cyan-400/15 text-cyan-400 border border-cyan-400/25 hover:bg-cyan-400/25 rounded-xl text-xs"
+                      >
+                        Negotiate <ChevronRight className="ml-1 h-3 w-3" />
+                      </Button>
+                    </div>
+                  </div>
                 </CardContent>
               </Card>
             ))}
           </div>
 
-          {filtered.length === 0 && (
-            <div className="text-center py-20">
-              <Home className="h-12 w-12 text-slate-300 dark:text-slate-600 mx-auto mb-4" />
-              <h3 className="text-slate-900 dark:text-white font-semibold mb-2">No listings found</h3>
-              <p className="text-slate-500 text-sm">Try adjusting your search or filters</p>
+          {filteredListings.length === 0 && (
+            <div className="text-center py-16 space-y-3">
+              <Home className="h-12 w-12 text-gray-600 mx-auto" />
+              <p className="text-gray-400">No listings found for that search.</p>
+              <Button
+                variant="outline"
+                onClick={() => setSearch("")}
+                className="border-white/15 text-white hover:bg-white/5 bg-transparent rounded-xl"
+              >
+                Clear Search
+              </Button>
             </div>
           )}
         </div>
       </section>
 
-      {/* Chat modal */}
-      {activeListing && (
-        <AccommodationChat
-          listingId={activeListing.id}
-          listingName={activeListing.name}
-          onClose={() => setActiveListing(null)}
-        />
+      {/* Verification info */}
+      <section className="py-12 px-4 md:px-12 lg:px-24 bg-[#0c1220]">
+        <div className="max-w-3xl mx-auto text-center space-y-4">
+          <h3 className="text-lg font-semibold">How the Agreement Code Works</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            {[
+              {
+                step: "1",
+                title: "Negotiate with AI",
+                desc: "Chat with our AI to find and agree on a price within the landlord's set range",
+              },
+              {
+                step: "2",
+                title: "Get Your Code",
+                desc: "Receive a unique agreement code (e.g. FX-7821) that confirms your negotiated terms",
+              },
+              {
+                step: "3",
+                title: "Share on WhatsApp",
+                desc: "Send the code to the landlord. They verify it in our system to confirm the agreement",
+              },
+            ].map((s) => (
+              <div
+                key={s.step}
+                className="bg-[#0f1929] border border-white/8 rounded-2xl p-5 space-y-2 text-left"
+              >
+                <div className="w-7 h-7 rounded-full bg-cyan-400/15 flex items-center justify-center text-cyan-400 text-xs font-bold">
+                  {s.step}
+                </div>
+                <div className="font-semibold text-white text-sm">{s.title}</div>
+                <div className="text-xs text-gray-400 leading-relaxed">{s.desc}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* AI Chat panel */}
+      {chatOpen && (
+        <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div
+            id="ai-chat"
+            className="bg-[#0f1929] border border-cyan-400/20 rounded-3xl w-full max-w-lg flex flex-col"
+            style={{ maxHeight: "85vh" }}
+          >
+            {/* Chat header */}
+            <div className="flex items-center justify-between p-4 border-b border-white/10">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-xl bg-cyan-400/15 flex items-center justify-center">
+                  <Bot className="h-5 w-5 text-cyan-400" />
+                </div>
+                <div>
+                  <div className="font-semibold text-white text-sm">FUOYE Accommodation AI</div>
+                  <div className="flex items-center gap-1.5 mt-0.5">
+                    <div className="w-1.5 h-1.5 rounded-full bg-green-400" />
+                    <span className="text-xs text-green-400">Powered by Groq</span>
+                  </div>
+                </div>
+              </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setChatOpen(false)}
+                className="text-gray-400 hover:text-white hover:bg-white/10 rounded-xl w-8 h-8 p-0"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+
+            {/* Messages */}
+            <div className="flex-1 overflow-y-auto p-4 space-y-4 min-h-0">
+              {messages.map((msg, i) => (
+                <div key={i} className={`flex gap-3 ${msg.role === "user" ? "justify-end" : ""}`}>
+                  {msg.role === "ai" && (
+                    <div className="w-7 h-7 rounded-full bg-cyan-400/15 flex items-center justify-center shrink-0 mt-0.5">
+                      <Bot className="h-3.5 w-3.5 text-cyan-400" />
+                    </div>
+                  )}
+                  <div
+                    className={`rounded-2xl px-4 py-2.5 text-xs leading-relaxed max-w-[85%] whitespace-pre-wrap ${
+                      msg.role === "ai"
+                        ? "bg-white/5 text-gray-300 rounded-tl-sm"
+                        : "bg-cyan-400/15 border border-cyan-400/25 text-cyan-100 rounded-tr-sm"
+                    }`}
+                  >
+                    {msg.text}
+                    {!msg.text && loading && i === messages.length - 1 && (
+                      <span className="inline-flex gap-1">
+                        <span className="w-1 h-1 rounded-full bg-cyan-400 animate-bounce [animation-delay:0ms]" />
+                        <span className="w-1 h-1 rounded-full bg-cyan-400 animate-bounce [animation-delay:150ms]" />
+                        <span className="w-1 h-1 rounded-full bg-cyan-400 animate-bounce [animation-delay:300ms]" />
+                      </span>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Input */}
+            <div className="p-4 border-t border-white/10">
+              <div className="flex gap-2">
+                <Input
+                  value={input}
+                  onChange={(e) => setInput(e.target.value)}
+                  onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && sendMessage()}
+                  placeholder="Type your message..."
+                  disabled={loading}
+                  className="bg-white/5 border-white/10 text-white placeholder:text-gray-600 focus:border-cyan-400/50 rounded-xl text-xs"
+                />
+                <Button
+                  onClick={sendMessage}
+                  disabled={loading || !input.trim()}
+                  className="bg-cyan-400 hover:bg-cyan-300 text-[#080d17] rounded-xl w-9 h-9 p-0 shrink-0"
+                >
+                  <Send className="h-4 w-4" />
+                </Button>
+              </div>
+              <div className="flex items-center justify-between mt-2">
+                <p className="text-xs text-gray-600">Press Enter to send</p>
+                <a
+                  href={process.env.NEXT_PUBLIC_WHATSAPP_GROUP_URL || "https://wa.me"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1 text-xs text-green-400 hover:text-green-300"
+                >
+                  <Phone className="h-3 w-3" /> WhatsApp
+                  <ExternalLink className="h-2.5 w-2.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
-    </main>
+    </div>
   )
 }

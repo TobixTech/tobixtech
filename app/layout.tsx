@@ -11,36 +11,23 @@ import { Toaster } from "@/components/ui/toaster"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Ikeh Dominion – Tobix Technology | Web Development & Digital Marketing Courses",
+  title: "FUOYE Student Hub | Accommodation, JAMB Guide & Campus Life | Tobix Tech by Ikeh Dominion",
   description:
-    "Master web development and digital marketing with Tobix Technology. Learn React, Next.js, Google Ads, Facebook Ads, TikTok Ads, Pinterest Ads, and more from industry expert Ikeh Dominion.",
+    "Your complete guide to Federal University Oye-Ekiti (FUOYE). Find accommodation with AI negotiation, check JAMB cut-off marks, join the student community, and get admission guidance. Built by Ikeh Dominion, FUOYE student and founder of Tobix Tech.",
   keywords: [
-    "web development",
-    "digital marketing",
-    "React",
-    "Next.js",
-    "Facebook Ads",
-    "Google Ads",
-    "TikTok Ads",
-    "Pinterest Ads",
-    "Snapchat Ads",
-    "online courses",
-    "programming",
-    "advertising",
-    "Ikeh Dominion",
+    "FUOYE accommodation",
+    "Federal University Oye-Ekiti",
+    "FUOYE JAMB cut-off marks",
+    "FUOYE student guide",
+    "student accommodation Oye-Ekiti",
+    "FUOYE admission 2025 2026",
+    "JAMB FUOYE",
+    "FUOYE hostel",
+    "Oye-Ekiti accommodation",
+    "Ikeh Dominion FUOYE",
     "Tobix Technology",
-    "moBix",
-    "moBix TV",
-    "streaming",
-    "tobix",
-    "tech",
-    "dominion",
-    "ikeh",
-    "full-stack developer",
-    "digital marketing expert",
-    "web developer Nigeria",
-    "tech courses",
-    "ads management",
+    "web development Nigeria",
+    "full-stack developer FUOYE",
   ],
   authors: [{ name: "Ikeh Dominion – Tobix Technology", url: "https://tobixtech.name.ng" }],
   creator: "Ikeh Dominion",
@@ -106,7 +93,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className="bg-[#080d17]">
       <head>
         <meta name="google-site-verification" content="KsHLVKImP75WO9cPCvAMo6LNrIctfONwIOWxvzYiUEI" />
         <meta name="author" content="Ikeh Dominion" />
@@ -214,7 +201,7 @@ export default function RootLayout({
       <body className={inter.className}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <div className="relative min-h-screen flex flex-col">
-            <div className="fixed inset-0 bg-gradient-to-br from-cyan-50 via-blue-50 to-purple-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-800 -z-10" />
+
             <Navigation />
             <main className="flex-1">{children}</main>
             <Footer />

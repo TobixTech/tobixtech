@@ -8,8 +8,32 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${baseUrl}`,
       lastModified: new Date(),
-      changeFrequency: "weekly" as const,
+      changeFrequency: "daily" as const,
       priority: 1.0,
+    },
+    {
+      url: `${baseUrl}/accommodation`,
+      lastModified: new Date(),
+      changeFrequency: "daily" as const,
+      priority: 0.98,
+    },
+    {
+      url: `${baseUrl}/admission`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.97,
+    },
+    {
+      url: `${baseUrl}/jamb-guide`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.96,
+    },
+    {
+      url: `${baseUrl}/community`,
+      lastModified: new Date(),
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/about`,
