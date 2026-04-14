@@ -1,156 +1,64 @@
 import type { MetadataRoute } from "next"
+import { createClient } from "@/lib/supabase/server"
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://tobixtech.name.ng"
+const BASE = "https://tobixtech.name.ng"
 
-  // Public pages with their change frequencies and priorities
-  const routes = [
-    {
-      url: `${baseUrl}`,
-      lastModified: new Date(),
-      changeFrequency: "daily" as const,
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/accommodation`,
-      lastModified: new Date(),
-      changeFrequency: "daily" as const,
-      priority: 0.98,
-    },
-    {
-      url: `${baseUrl}/admission`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: 0.97,
-    },
-    {
-      url: `${baseUrl}/jamb-guide`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: 0.96,
-    },
-    {
-      url: `${baseUrl}/community`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/about-authority`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/skills`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/projects`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/projects/frixtalk`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/projects/mobix-tv`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/courses`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/blog/8`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/blog/7`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/tobix-ai`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    },
-    // Course pages
-    {
-      url: `${baseUrl}/courses/google-ads-mastery`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/courses/meta-facebook-ads`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/courses/pinterest-ads-pro`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/courses/snapchat-ads-advanced`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/courses/tiktok-ads-mastery`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/courses/react-nextjs-bootcamp`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/courses/web-development-fundamentals`,
-      lastModified: new Date(),
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    },
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const supabase = await createClient()
+
+  // Fetch published blog posts and courses for dynamic entries
+  const [{ data: posts }, { data: courses }] = await Promise.all([
+    supabase.from("blog_posts").select("id, created_at, updated_at").eq("published", true),
+    supabase.from("courses").select("slug, created_at, updated_at").eq("is_published", true),
+  ])
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    // Highest priority — FUOYE pages (most searched)
+    { url: BASE, lastModified: new Date(), changeFrequency: "daily", priority: 1.0 },
+    { url: `${BASE}/accommodation`, lastModified: new Date(), changeFrequency: "daily", priority: 0.99 },
+    { url: `${BASE}/admission`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.98 },
+    { url: `${BASE}/jamb-guide`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.97 },
+    // Personal brand & authority
+    { url: `${BASE}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/about-authority`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.95 },
+    { url: `${BASE}/projects`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.85 },
+    { url: `${BASE}/projects/frixtalk`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/projects/mobix-tv`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/skills`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+    // Courses (monetization)
+    { url: `${BASE}/courses`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.95 },
+    { url: `${BASE}/courses/google-ads-mastery`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.85 },
+    { url: `${BASE}/courses/meta-facebook-ads`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.85 },
+    { url: `${BASE}/courses/tiktok-ads-mastery`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.85 },
+    { url: `${BASE}/courses/pinterest-ads-pro`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.82 },
+    { url: `${BASE}/courses/snapchat-ads-advanced`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.82 },
+    { url: `${BASE}/courses/react-nextjs-bootcamp`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.85 },
+    { url: `${BASE}/courses/web-development-fundamentals`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.85 },
+    // Community / FUOYE tools
+    { url: `${BASE}/community`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.85 },
+    { url: `${BASE}/tobix-ai`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/blog`, lastModified: new Date(), changeFrequency: "daily", priority: 0.88 },
+    { url: `${BASE}/contact`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/become-tutor`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
   ]
 
-  return routes
+  // Dynamic blog posts
+  const blogRoutes: MetadataRoute.Sitemap = (posts ?? []).map((post) => ({
+    url: `${BASE}/blog/${post.id}`,
+    lastModified: new Date(post.updated_at ?? post.created_at),
+    changeFrequency: "weekly" as const,
+    priority: 0.82,
+  }))
+
+  // Dynamic courses from DB
+  const courseRoutes: MetadataRoute.Sitemap = (courses ?? [])
+    .filter((c) => c.slug)
+    .map((course) => ({
+      url: `${BASE}/courses/${course.slug}`,
+      lastModified: new Date(course.updated_at ?? course.created_at),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    }))
+
+  return [...staticRoutes, ...blogRoutes, ...courseRoutes]
 }

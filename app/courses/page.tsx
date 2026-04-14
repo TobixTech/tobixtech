@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/server"
+import type { Metadata } from "next"
 import {
   BookOpen,
   Clock,
@@ -9,6 +10,39 @@ import {
   ArrowRight,
   MessageCircle,
 } from "lucide-react"
+
+export const metadata: Metadata = {
+  title: "Online Courses — Web Development & Digital Marketing | Tobix Technology",
+  description:
+    "Learn web development (React, Next.js) and digital marketing (Google Ads, Facebook Ads, TikTok Ads, Pinterest Ads, Snapchat Ads) with practical courses by Ikeh Dominion at Tobix Technology. Available to Nigerian students and professionals.",
+  keywords: [
+    "web development course Nigeria",
+    "digital marketing course Nigeria",
+    "Google Ads course Nigeria",
+    "Facebook Ads course Nigeria",
+    "TikTok Ads course",
+    "Pinterest Ads course",
+    "Snapchat Ads training",
+    "React Next.js course Nigeria",
+    "online courses for Nigerian students",
+    "Tobix Technology courses",
+    "Ikeh Dominion courses",
+    "FUOYE student online courses",
+    "affordable tech courses Nigeria",
+  ],
+  alternates: { canonical: "https://tobixtech.name.ng/courses" },
+  openGraph: {
+    type: "website",
+    locale: "en_NG",
+    url: "https://tobixtech.name.ng/courses",
+    siteName: "Tobix Technology",
+    title: "Online Courses — Web Development & Digital Marketing | Tobix Technology",
+    description: "Practical web development and digital marketing courses by Ikeh Dominion. Learn Google Ads, Facebook Ads, TikTok Ads, React, Next.js and more.",
+    images: [{ url: "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg", width: 1200, height: 630 }],
+  },
+  twitter: { card: "summary_large_image", title: "Tobix Technology Courses", description: "Web development and digital marketing courses by Ikeh Dominion.", creator: "@tobixtechnology" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
+}
 
 interface Course {
   id: string

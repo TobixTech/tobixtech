@@ -1,6 +1,34 @@
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/server"
-import { Calendar, Search, BookOpen, ArrowRight, Tag } from "lucide-react"
+import { Calendar, BookOpen, ArrowRight, Tag } from "lucide-react"
+import type { Metadata } from "next"
+
+export const metadata: Metadata = {
+  title: "Blog — Web Development, FUOYE Student Life & Digital Marketing | Tobix Technology",
+  description:
+    "Read articles on web development, FUOYE student life, digital marketing, and tech from Ikeh Dominion — FUOYE Software Engineering student and founder of Tobix Technology.",
+  keywords: [
+    "Tobix Technology blog",
+    "web development articles Nigeria",
+    "FUOYE student blog",
+    "digital marketing tips Nigeria",
+    "Ikeh Dominion blog",
+    "React Next.js tutorials Nigeria",
+    "Nigerian developer blog",
+  ],
+  alternates: { canonical: "https://tobixtech.name.ng/blog" },
+  openGraph: {
+    type: "website",
+    locale: "en_NG",
+    url: "https://tobixtech.name.ng/blog",
+    siteName: "Tobix Technology",
+    title: "Blog — Tobix Technology | Web Dev, FUOYE Life & Digital Marketing",
+    description: "Articles on web development, FUOYE student life, digital marketing and more by Ikeh Dominion.",
+    images: [{ url: "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg", width: 1200, height: 630 }],
+  },
+  twitter: { card: "summary_large_image", title: "Tobix Technology Blog", description: "Articles on web development, FUOYE life, and digital marketing by Ikeh Dominion.", creator: "@tobixtechnology" },
+  robots: { index: true, follow: true },
+}
 
 interface BlogPost {
   id: string
