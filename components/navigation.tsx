@@ -8,13 +8,13 @@ import { Button } from "@/components/ui/button"
 import Image from "next/image"
 
 const navItems = [
-  { name: "FUOYE Hub", href: "/" },
-  { name: "Accommodation", href: "/accommodation" },
-  { name: "Cut-off Marks", href: "/admission" },
-  { name: "JAMB Guide", href: "/jamb-guide" },
-  { name: "Community", href: "/community" },
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
   { name: "Courses", href: "/courses" },
-  { name: "About Tobix", href: "/about" },
+  { name: "Projects", href: "/projects" },
+  { name: "FUOYE Guide", href: "/admission" },
+  { name: "Accommodation", href: "/accommodation" },
+  { name: "Blog", href: "/blog" },
   { name: "Contact", href: "/contact" },
 ]
 
@@ -40,7 +40,7 @@ export function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
 
-          {/* Logo — TobixTech X FUOYE */}
+          {/* Logo — Ikeh Dominion / TobixTech */}
           <Link href="/" className="flex items-center gap-3 group shrink-0">
             <div className="relative">
               <Image
@@ -51,12 +51,11 @@ export function Navigation() {
                 className="rounded-lg object-cover group-hover:scale-105 transition-transform duration-200"
               />
             </div>
-            <div className="flex items-center gap-2 text-sm font-bold">
-              <span className="text-white group-hover:text-cyan-400 transition-colors duration-200 tracking-tight">
-                TobixTech
+            <div className="flex flex-col leading-none">
+              <span className="text-white group-hover:text-cyan-400 transition-colors duration-200 tracking-tight text-sm font-bold">
+                Ikeh Dominion
               </span>
-              <span className="text-white/30 font-light">×</span>
-              <span className="text-cyan-400 tracking-tight">FUOYE</span>
+              <span className="text-cyan-400 text-xs font-medium tracking-wide">Tobix Technology</span>
             </div>
           </Link>
 
@@ -90,7 +89,7 @@ export function Navigation() {
               size="sm"
               className="bg-cyan-400 hover:bg-cyan-300 text-[#080d17] font-bold text-xs px-4 rounded-lg shadow-md shadow-cyan-400/20 transition-all duration-200 hover:-translate-y-0.5"
             >
-              <Link href="/accommodation">Find a Room</Link>
+              <Link href="/courses">Get Started</Link>
             </Button>
           </div>
 
@@ -115,9 +114,10 @@ export function Navigation() {
           {/* Mobile brand row */}
           <div className="flex items-center gap-2 px-3 py-2 mb-3 border-b border-white/8 pb-4">
             <Image src="/tobix-logo.jpg" alt="Tobix Technology" width={28} height={28} className="rounded-md" />
-            <span className="text-white font-bold text-sm tracking-tight">TobixTech</span>
-            <span className="text-white/30 font-light text-sm">×</span>
-            <span className="text-cyan-400 font-bold text-sm tracking-tight">FUOYE</span>
+            <div className="flex flex-col leading-none">
+              <span className="text-white font-bold text-sm tracking-tight">Ikeh Dominion</span>
+              <span className="text-cyan-400 text-xs">Tobix Technology</span>
+            </div>
           </div>
 
           {navItems.map((item) => {
@@ -144,8 +144,8 @@ export function Navigation() {
               asChild
               className="w-full bg-cyan-400 hover:bg-cyan-300 text-[#080d17] font-bold rounded-xl"
             >
-              <Link href="/accommodation" onClick={() => setIsOpen(false)}>
-                Find Accommodation Near FUOYE
+              <Link href="/courses" onClick={() => setIsOpen(false)}>
+                Explore Courses
               </Link>
             </Button>
           </div>

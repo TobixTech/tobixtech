@@ -52,7 +52,8 @@ export default function AccommodationClient({ accommodations }: { accommodations
 
   const { messages, input, handleInputChange, handleSubmit, isLoading, setMessages } = useChat({
     api: "/api/accommodation/negotiate",
-    body: { accommodationId: selectedListing?.id },
+    body: { accommodationId: selectedListing?.id ?? null },
+    id: selectedListing?.id ?? "accommodation-chat",
   })
 
   useEffect(() => {
