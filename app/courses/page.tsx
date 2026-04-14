@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/server"
+import IkehAdBanner from "@/components/ikeh-ad-banner"
 import type { Metadata } from "next"
 import {
   BookOpen,
@@ -159,6 +160,9 @@ export default async function CoursesPage() {
 
   return (
     <div className="min-h-screen bg-[#080d17] text-white">
+      {/* Top banner ad */}
+      <IkehAdBanner variant="banner" adIndex={2} dismissKey="courses-banner-ad" />
+
       {/* Hero */}
       <section className="relative pt-24 pb-12 px-4 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-cyan-950/20 to-transparent pointer-events-none" />
