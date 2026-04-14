@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { createClient } from "@/lib/supabase/client"
 import { useRouter } from "next/navigation"
 import Image from "next/image"
@@ -35,6 +35,7 @@ import {
   FileText,
   Video,
   ImageIcon,
+  Loader2,
 } from "lucide-react"
 
 type Tab =
@@ -256,6 +257,10 @@ export default function AdminPage() {
   const [mediaImgUrls, setMediaImgUrls] = useState<string>("")
   const [mediaVideoUrl, setMediaVideoUrl] = useState<string>("")
   const [mediaExtraFiles, setMediaExtraFiles] = useState<string>("")
+  const [mediaUploadTab, setMediaUploadTab] = useState<"link" | "upload">("upload")
+  const adminImgInputRef = useRef<HTMLInputElement>(null)
+  const adminVideoInputRef = useRef<HTMLInputElement>(null)
+  const adminFileInputRef = useRef<HTMLInputElement>(null)
 
   // Courses sub-tab
   const [courseSubTab, setCourseSubTab] = useState<"list" | "modules" | "quizzes">("list")
@@ -357,6 +362,7 @@ export default function AdminPage() {
     setMediaImgUrls((app.image_urls ?? []).join(", "))
     setMediaVideoUrl(app.video_url ?? "")
     setMediaExtraFiles((app.additional_files ?? []).join(", "))
+    setMediaUploadTab("upload")
     await loadPartnerMessages(app.id)
   }
 
@@ -425,6 +431,35 @@ export default function AdminPage() {
     setSelectedPartnerApp((p) => p ? { ...p, ...fields } : null)
     flash("Media updated!")
     setSaving(false)
+  }
+
+  async function adminUploadFiles(files: FileList | null, type: "images" | "video" | "files") {
+    if (!files || files.length === 0) return
+    setUploadingMedia(true)
+    try {
+      const fd = new FormData()
+      Array.from(files).forEach((f) => fd.append("files", f))
+      const res = await fetch("/api/upload/media", { method: "POST", body: fd })
+      const data = await res.json()
+      if (!res.ok) { flash("Upload failed: " + (data.error ?? "unknown")); return }
+      const urls: string[] = data.uploads.map((u: { url: string }) => u.url)
+      if (type === "images") {
+        setMediaImgUrls((prev) => {
+          const existing = prev.split(",").map((s) => s.trim()).filter(Boolean)
+          return [...existing, ...urls].join(", ")
+        })
+      } else if (type === "video") {
+        setMediaVideoUrl(urls[0] ?? "")
+      } else {
+        setMediaExtraFiles((prev) => {
+          const existing = prev.split(",").map((s) => s.trim()).filter(Boolean)
+          return [...existing, ...urls].join(", ")
+        })
+      }
+      flash(`${urls.length} file(s) uploaded!`)
+    } finally {
+      setUploadingMedia(false)
+    }
   }
 
   async function sendPartnerAdminMessage(appId: string) {
@@ -2608,36 +2643,122 @@ export default function AdminPage() {
 
                     {/* Media Upload */}
                     <div className="bg-slate-900/60 border border-slate-700/40 rounded-xl p-4 space-y-3">
-                      <h4 className="text-white font-semibold text-sm flex items-center gap-2">
-                        <Upload size={14} className="text-cyan-400" /> Upload Media
-                      </h4>
-                      <div>
-                        <label className="text-slate-400 text-xs mb-1 flex items-center gap-1.5"><ImageIcon size={11} /> Image URLs (comma-separated)</label>
-                        <input
-                          value={mediaImgUrls}
-                          onChange={(e) => setMediaImgUrls(e.target.value)}
-                          placeholder="https://..., https://..."
-                          className={inputCls}
-                        />
+                      <div className="flex items-center justify-between">
+                        <h4 className="text-white font-semibold text-sm flex items-center gap-2">
+                          <Upload size={14} className="text-cyan-400" /> Media
+                        </h4>
+                        {/* Tab toggle */}
+                        <div className="flex gap-1 bg-slate-800 rounded-lg p-0.5">
+                          {(["upload", "link"] as const).map((t) => (
+                            <button
+                              key={t}
+                              onClick={() => setMediaUploadTab(t)}
+                              className={`px-3 py-1 rounded-md text-xs font-medium transition-colors capitalize ${
+                                mediaUploadTab === t
+                                  ? "bg-cyan-500/20 text-cyan-400"
+                                  : "text-slate-400 hover:text-white"
+                              }`}
+                            >
+                              {t === "upload" ? "Upload File" : "Paste URL"}
+                            </button>
+                          ))}
+                        </div>
                       </div>
-                      <div>
-                        <label className="text-slate-400 text-xs mb-1 flex items-center gap-1.5"><Video size={11} /> Video URL</label>
-                        <input
-                          value={mediaVideoUrl}
-                          onChange={(e) => setMediaVideoUrl(e.target.value)}
-                          placeholder="https://..."
-                          className={inputCls}
-                        />
-                      </div>
-                      <div>
-                        <label className="text-slate-400 text-xs mb-1 flex items-center gap-1.5"><FileText size={11} /> Additional File URLs (comma-separated)</label>
-                        <input
-                          value={mediaExtraFiles}
-                          onChange={(e) => setMediaExtraFiles(e.target.value)}
-                          placeholder="https://..."
-                          className={inputCls}
-                        />
-                      </div>
+
+                      {/* Existing media preview */}
+                      {(mediaImgUrls || mediaVideoUrl) && (
+                        <div className="space-y-2">
+                          {mediaImgUrls && (
+                            <div className="grid grid-cols-4 gap-1.5">
+                              {mediaImgUrls.split(",").map((u, i) => u.trim() && (
+                                <img key={i} src={u.trim()} alt="" className="w-full h-14 object-cover rounded-lg border border-slate-700/50" />
+                              ))}
+                            </div>
+                          )}
+                          {mediaVideoUrl && (
+                            <video src={mediaVideoUrl} controls className="w-full rounded-lg border border-slate-700/50 max-h-32" />
+                          )}
+                        </div>
+                      )}
+
+                      {mediaUploadTab === "upload" ? (
+                        <div className="space-y-2">
+                          {/* Images upload */}
+                          <div>
+                            <label className="text-slate-400 text-xs mb-1.5 flex items-center gap-1.5"><ImageIcon size={11} /> Photos</label>
+                            <button
+                              onClick={() => adminImgInputRef.current?.click()}
+                              disabled={uploadingMedia}
+                              className="w-full border-2 border-dashed border-slate-700 hover:border-cyan-400/50 rounded-xl py-4 flex flex-col items-center gap-1.5 text-slate-500 hover:text-slate-300 transition-colors"
+                            >
+                              {uploadingMedia ? <Loader2 size={18} className="animate-spin text-cyan-400" /> : <ImageIcon size={18} />}
+                              <span className="text-xs">Choose photos from device</span>
+                            </button>
+                            <input
+                              ref={adminImgInputRef}
+                              type="file"
+                              accept="image/*"
+                              multiple
+                              className="hidden"
+                              onChange={(e) => adminUploadFiles(e.target.files, "images")}
+                            />
+                          </div>
+                          {/* Video upload */}
+                          <div>
+                            <label className="text-slate-400 text-xs mb-1.5 flex items-center gap-1.5"><Video size={11} /> Video</label>
+                            <button
+                              onClick={() => adminVideoInputRef.current?.click()}
+                              disabled={uploadingMedia}
+                              className="w-full border-2 border-dashed border-slate-700 hover:border-cyan-400/50 rounded-xl py-4 flex flex-col items-center gap-1.5 text-slate-500 hover:text-slate-300 transition-colors"
+                            >
+                              {uploadingMedia ? <Loader2 size={18} className="animate-spin text-cyan-400" /> : <Video size={18} />}
+                              <span className="text-xs">Choose video from device</span>
+                            </button>
+                            <input
+                              ref={adminVideoInputRef}
+                              type="file"
+                              accept="video/*"
+                              className="hidden"
+                              onChange={(e) => adminUploadFiles(e.target.files, "video")}
+                            />
+                          </div>
+                          {/* Additional files upload */}
+                          <div>
+                            <label className="text-slate-400 text-xs mb-1.5 flex items-center gap-1.5"><FileText size={11} /> Additional Files</label>
+                            <button
+                              onClick={() => adminFileInputRef.current?.click()}
+                              disabled={uploadingMedia}
+                              className="w-full border-2 border-dashed border-slate-700 hover:border-cyan-400/50 rounded-xl py-4 flex flex-col items-center gap-1.5 text-slate-500 hover:text-slate-300 transition-colors"
+                            >
+                              {uploadingMedia ? <Loader2 size={18} className="animate-spin text-cyan-400" /> : <FileText size={18} />}
+                              <span className="text-xs">Choose files from device</span>
+                            </button>
+                            <input
+                              ref={adminFileInputRef}
+                              type="file"
+                              multiple
+                              className="hidden"
+                              onChange={(e) => adminUploadFiles(e.target.files, "files")}
+                            />
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="space-y-2">
+                          <div>
+                            <label className="text-slate-400 text-xs mb-1 flex items-center gap-1.5"><ImageIcon size={11} /> Image URLs (comma-separated)</label>
+                            <input value={mediaImgUrls} onChange={(e) => setMediaImgUrls(e.target.value)} placeholder="https://..., https://..." className={inputCls} />
+                          </div>
+                          <div>
+                            <label className="text-slate-400 text-xs mb-1 flex items-center gap-1.5"><Video size={11} /> Video URL</label>
+                            <input value={mediaVideoUrl} onChange={(e) => setMediaVideoUrl(e.target.value)} placeholder="https://..." className={inputCls} />
+                          </div>
+                          <div>
+                            <label className="text-slate-400 text-xs mb-1 flex items-center gap-1.5"><FileText size={11} /> File URLs (comma-separated)</label>
+                            <input value={mediaExtraFiles} onChange={(e) => setMediaExtraFiles(e.target.value)} placeholder="https://..." className={inputCls} />
+                          </div>
+                        </div>
+                      )}
+
                       <button
                         disabled={uploadingMedia || saving}
                         onClick={() => {
@@ -2650,9 +2771,10 @@ export default function AdminPage() {
                             additional_files: extraFiles,
                           })
                         }}
-                        className="bg-cyan-500 hover:bg-cyan-400 disabled:opacity-60 text-slate-900 font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors flex items-center gap-2"
+                        className="w-full bg-cyan-500 hover:bg-cyan-400 disabled:opacity-60 text-slate-900 font-semibold text-sm py-2.5 rounded-xl transition-colors flex items-center justify-center gap-2"
                       >
-                        <Upload size={13} /> Save Media
+                        {saving ? <Loader2 size={13} className="animate-spin" /> : <Upload size={13} />}
+                        Save Media to Listing
                       </button>
                     </div>
 
