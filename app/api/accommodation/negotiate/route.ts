@@ -43,7 +43,7 @@ ${listing.ai_rules ?? "Standard negotiation: accept at or above minimum price, p
 General negotiation rules:
 1. If student offers at or above min price -> accept warmly, generate agreement code.
 2. If student offers below min price -> counter slightly above min, explain the listing value using the rules above.
-3. When deal is reached -> say exactly: "Deal confirmed! Your agreement code is: [generate random 6-char uppercase code e.g. TBX4K9]. Show this to the landlord to confirm your negotiated price of NGN [amount] per year."
+3. When deal is reached -> say exactly: "Deal confirmed! Your agreement code is: [generate a random 6-character uppercase alphanumeric code, NO hyphens, e.g. TBX4K9 or FX9421]. Share this with your landlord on WhatsApp to confirm your negotiated price of NGN [amount] per year."
 4. Be concise, warm, and professional.`
     }
   }
@@ -92,11 +92,14 @@ General negotiation rules:
       }
 
       // 2. Detect and save agreement code if the AI generated one
-      // Pattern: "agreement code is: XXXXXX" (6-char uppercase)
-      const codeMatch = text.match(/agreement\s+code\s+is[:\s]+([A-Z0-9]{5,8})/i)
-      const priceMatch = text.match(/NGN\s?([\d,]+)/i)
-      if (codeMatch) {
-        const code = codeMatch[1].trim()
+      // Pattern: "agreement code is: XXXXXX" — allow letters, digits and hyphens (e.g. FX-9421, TBX4K9)
+      const codeMatch = text.match(/agreement\s+code\s+is[:\s]+([A-Z0-9][A-Z0-9\-]{3,9})/i)
+      // Also handle format: "agreement code: FX-9421"
+      const codeMatchAlt = !codeMatch ? text.match(/agreement\s+code[:\s]+([A-Z0-9][A-Z0-9\-]{3,9})/i) : null
+      const finalCodeMatch = codeMatch ?? codeMatchAlt
+      const priceMatch = text.match(/(?:NGN|₦)\s?([\d,]+)/i)
+      if (finalCodeMatch) {
+        const code = finalCodeMatch[1].trim()
         const negotiatedPrice = priceMatch
           ? parseInt(priceMatch[1].replace(/,/g, ""), 10)
           : null
