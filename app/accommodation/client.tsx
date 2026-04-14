@@ -74,6 +74,9 @@ export default function AccommodationClient({
   const [inputText, setInputText] = useState("")
   const [sessionId] = useState<string>(() => getOrCreateSessionId())
   const [historyLoading, setHistoryLoading] = useState(false)
+  const [historyPanelOpen, setHistoryPanelOpen] = useState(false)
+  const [pastSessions, setPastSessions] = useState<{ id: string; accommodation_id: string; accommodation_name: string; messages: unknown[]; updated_at: string }[]>([])
+  const [pastSessionsLoading, setPastSessionsLoading] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
   // Keep a ref to selected listing so prepareSendMessagesRequest can access latest value
@@ -99,6 +102,21 @@ export default function AccommodationClient({
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
   }, [messages])
+
+  async function loadPastSessions() {
+    setPastSessionsLoading(true)
+    try {
+      const res = await fetch(`/api/accommodation/history?sessionId=${sessionId}&list=true`)
+      if (res.ok) {
+        const { sessions } = await res.json()
+        setPastSessions(sessions ?? [])
+      }
+    } catch {
+      // ignore
+    } finally {
+      setPastSessionsLoading(false)
+    }
+  }
 
   async function loadChatHistory(listing: Accommodation) {
     setHistoryLoading(true)
@@ -198,7 +216,74 @@ export default function AccommodationClient({
               ))}
             </select>
           </div>
+          <button
+            onClick={() => {
+              setHistoryPanelOpen((o) => !o)
+              if (!historyPanelOpen) loadPastSessions()
+            }}
+            className="flex items-center gap-2 bg-slate-900/60 border border-slate-700/60 hover:border-cyan-400/40 text-slate-300 rounded-xl px-4 py-2.5 text-sm transition-colors shrink-0"
+          >
+            <History size={15} />
+            My Chats
+          </button>
         </div>
+
+        {/* Past sessions panel — shows last 7 days of chats for this device */}
+        {historyPanelOpen && (
+          <div className="mt-4 bg-slate-900/60 border border-slate-700/50 rounded-2xl p-5">
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <h3 className="text-white font-semibold text-sm">Your Recent Chats</h3>
+                <p className="text-slate-500 text-xs mt-0.5">Saved for 7 days on this device</p>
+              </div>
+              <button onClick={() => setHistoryPanelOpen(false)} className="text-slate-500 hover:text-white">
+                <X size={16} />
+              </button>
+            </div>
+            {pastSessionsLoading ? (
+              <div className="flex gap-1 justify-center py-6">
+                <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce [animation-delay:0ms]" />
+                <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce [animation-delay:150ms]" />
+                <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-bounce [animation-delay:300ms]" />
+              </div>
+            ) : pastSessions.length === 0 ? (
+              <p className="text-slate-500 text-sm text-center py-6">No recent chats found.</p>
+            ) : (
+              <div className="space-y-2">
+                {pastSessions.map((s) => {
+                  const listing = accommodations.find((a) => a.id === s.accommodation_id)
+                  const msgCount = Array.isArray(s.messages) ? s.messages.length : 0
+                  return (
+                    <div
+                      key={s.id}
+                      className="flex items-center justify-between gap-3 bg-slate-800/60 rounded-xl px-4 py-3"
+                    >
+                      <div className="flex-1 min-w-0">
+                        <p className="text-white text-sm font-medium truncate">{s.accommodation_name}</p>
+                        <p className="text-slate-500 text-xs">
+                          {msgCount} message{msgCount !== 1 ? "s" : ""} ·{" "}
+                          {new Date(s.updated_at).toLocaleDateString()}
+                        </p>
+                      </div>
+                      {listing && (
+                        <button
+                          onClick={() => {
+                            setHistoryPanelOpen(false)
+                            openChat(listing)
+                          }}
+                          className="flex items-center gap-1.5 text-xs bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 px-3 py-1.5 rounded-lg transition-colors shrink-0"
+                        >
+                          <MessageCircle size={12} />
+                          Resume
+                        </button>
+                      )}
+                    </div>
+                  )
+                })}
+              </div>
+            )}
+          </div>
+        )}
       </section>
 
       {/* In-App Ad */}
