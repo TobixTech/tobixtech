@@ -10,13 +10,13 @@ import { LanguageSwitcher } from "@/components/language-switcher"
 import Image from "next/image"
 
 const navItems = [
-  { name: "Home", href: "/", icon: Code },
-  { name: "About", href: "/about", icon: User },
-  { name: "Skills", href: "/skills", icon: Palette },
-  { name: "Projects", href: "/projects", icon: Briefcase },
-  { name: "Courses", href: "/courses", icon: GraduationCap },
-  { name: "Blog", href: "/blog", icon: BookOpen },
-  { name: "Tobix AI", href: "/tobix-ai", icon: MessageSquare },
+  { name: "FUOYE Hub", href: "/", icon: Code },
+  { name: "Accommodation", href: "/accommodation", icon: GraduationCap },
+  { name: "Admission", href: "/admission", icon: BookOpen },
+  { name: "JAMB Guide", href: "/jamb-guide", icon: Palette },
+  { name: "Community", href: "/community", icon: Users },
+  { name: "Ask FUOYE AI", href: "/fuoye-ai", icon: MessageSquare },
+  { name: "About Tobix", href: "/about", icon: User },
   { name: "Contact", href: "/contact", icon: Phone },
 ]
 
