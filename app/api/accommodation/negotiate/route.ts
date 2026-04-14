@@ -1,5 +1,8 @@
 import { convertToModelMessages, streamText, UIMessage } from "ai"
+import { createGroq } from "@ai-sdk/groq"
 import { createClient } from "@/lib/supabase/server"
+
+const groq = createGroq({ apiKey: process.env.GROQ_API_KEY })
 
 export const maxDuration = 30
 
@@ -48,7 +51,7 @@ General negotiation rules:
   const modelMessages = await convertToModelMessages(messages)
 
   const result = streamText({
-    model: "groq/llama-3.3-70b-versatile",
+    model: groq("llama-3.3-70b-versatile"),
     system: systemPrompt,
     messages: modelMessages,
     maxTokens: 700,
