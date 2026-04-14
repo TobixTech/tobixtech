@@ -233,7 +233,7 @@ export default function AdminPage() {
       supabase.from("courses").select("*").order("created_at", { ascending: false }),
       supabase.from("course_modules").select("*").order("order_index"),
       supabase.from("quizzes").select("*").order("order_index"),
-      supabase.from("ads").select("*").order("priority", { ascending: false }),
+      fetch("/api/ads/admin").then((r) => r.json()),
       supabase.from("faculties").select("*").order("name"),
       supabase.from("departments").select("*").order("name"),
       supabase.from("ai_prompts").select("*"),
@@ -245,7 +245,7 @@ export default function AdminPage() {
     setCourses(courseData.data || [])
     setCourseModules(mods.data || [])
     setQuizzes(qzs.data || [])
-    setAds(adsData.data || [])
+    setAds(adsData.ads || [])
     setFaculties(facs.data || [])
     setDepartments(depts.data || [])
     setAiPrompts(prompts.data || [])
@@ -411,33 +411,45 @@ export default function AdminPage() {
     flash("Quiz deleted.")
   }
 
-  // --- ADS ---
+  // --- ADS (all mutations go through /api/ads which uses service-role key) ---
   async function saveAd() {
     if (!editingAd) return
     setSaving(true)
-    const payload = { ...editingAd, updated_at: new Date().toISOString() }
-    if (editingAd.id) {
-      await supabase.from("ads").update(payload).eq("id", editingAd.id)
-    } else {
-      await supabase.from("ads").insert(payload)
-    }
+    const isNew = !editingAd.id
+    const method = isNew ? "POST" : "PATCH"
+    const res = await fetch("/api/ads", {
+      method,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(editingAd),
+    })
+    const json = await res.json()
+    if (!res.ok) { flash("Error saving ad: " + (json.error ?? res.statusText)); setSaving(false); return }
     setEditingAd(null)
     await fetchAll()
-    flash("Ad saved!")
+    flash(isNew ? "Ad created!" : "Ad saved!")
     setSaving(false)
   }
 
   async function deleteAd(id: string) {
     if (!confirm("Delete this ad?")) return
-    await supabase.from("ads").delete().eq("id", id)
+    const res = await fetch(`/api/ads?id=${id}`, { method: "DELETE" })
+    const json = await res.json()
+    if (!res.ok) { flash("Error deleting ad: " + (json.error ?? res.statusText)); return }
     await fetchAll()
     flash("Ad deleted.")
   }
 
   async function toggleAd(ad: Ad) {
-    await supabase.from("ads").update({ is_active: !ad.is_active }).eq("id", ad.id)
+    const newState = !ad.is_active
+    const res = await fetch("/api/ads", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: ad.id, is_active: newState }),
+    })
+    const json = await res.json()
+    if (!res.ok) { flash("Error toggling ad: " + (json.error ?? res.statusText)); return }
     await fetchAll()
-    flash(ad.is_active ? "Ad paused." : "Ad activated!")
+    flash(newState ? "Ad activated!" : "Ad paused.")
   }
 
   // --- FACULTIES ---
