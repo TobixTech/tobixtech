@@ -21,6 +21,7 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
+import { createClient } from "@/lib/supabase/client"
 
 interface Accommodation {
   id: string
@@ -67,6 +68,8 @@ export default function AccommodationClient({
 }: {
   accommodations: Accommodation[]
 }) {
+  // liveListings mirrors the SSR snapshot but gets patched in real-time via Supabase subscription
+  const [liveListings, setLiveListings] = useState<Accommodation[]>(accommodations)
   const [selectedListing, setSelectedListing] = useState<Accommodation | null>(null)
   const [chatOpen, setChatOpen] = useState(false)
   const [search, setSearch] = useState("")
@@ -78,6 +81,38 @@ export default function AccommodationClient({
   const [pastSessions, setPastSessions] = useState<{ id: string; accommodation_id: string; accommodation_name: string; messages: unknown[]; updated_at: string }[]>([])
   const [pastSessionsLoading, setPastSessionsLoading] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
+
+  // Real-time subscription: patch rooms_available and is_available when any accommodation row changes
+  useEffect(() => {
+    const supabase = createClient()
+    const channel = supabase
+      .channel("accommodations-realtime")
+      .on(
+        "postgres_changes",
+        { event: "UPDATE", schema: "public", table: "accommodations" },
+        (payload) => {
+          const updated = payload.new as Accommodation
+          setLiveListings((prev) =>
+            prev.map((a) =>
+              a.id === updated.id
+                ? { ...a, rooms_available: updated.rooms_available, is_available: updated.is_available }
+                : a
+            )
+          )
+          // Also patch selectedListing if it's the updated one
+          setSelectedListing((prev) =>
+            prev && prev.id === updated.id
+              ? { ...prev, rooms_available: updated.rooms_available, is_available: updated.is_available }
+              : prev
+          )
+        }
+      )
+      .subscribe()
+
+    return () => {
+      supabase.removeChannel(channel)
+    }
+  }, [])
 
   // Keep a ref to selected listing so prepareSendMessagesRequest can access latest value
   const selectedListingRef = useRef<Accommodation | null>(null)
@@ -159,9 +194,9 @@ export default function AccommodationClient({
     setInputText("")
   }
 
-  const types = ["All", ...Array.from(new Set(accommodations.map((a) => a.type)))]
+  const types = ["All", ...Array.from(new Set(liveListings.map((a) => a.type)))]
 
-  const filtered = accommodations.filter((a) => {
+  const filtered = liveListings.filter((a) => {
     const matchSearch =
       a.name.toLowerCase().includes(search.toLowerCase()) ||
       a.location.toLowerCase().includes(search.toLowerCase())
@@ -253,6 +288,7 @@ export default function AccommodationClient({
                 {pastSessions.map((s) => {
                   const listing = accommodations.find((a) => a.id === s.accommodation_id)
                   const msgCount = Array.isArray(s.messages) ? s.messages.length : 0
+                  const listing = liveListings.find((a) => a.id === s.accommodation_id)
                   return (
                     <div
                       key={s.id}

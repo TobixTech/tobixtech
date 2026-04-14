@@ -49,8 +49,8 @@ export async function POST(req: NextRequest) {
           .from("accommodations")
           .update({
             rooms_available: newRooms,
-            // Tag as full if no rooms left — admin can undo this
-            ...(newRooms === 0 ? { is_active: false } : {}),
+            // Mark as unavailable if no rooms left — admin can re-enable
+            ...(newRooms === 0 ? { is_available: false } : {}),
           })
           .eq("id", agreementCode.accommodation_id)
 
