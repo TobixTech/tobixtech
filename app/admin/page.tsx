@@ -276,9 +276,8 @@ export default function AdminPage() {
   }
 
   async function signOut() {
-    // Clear the admin cookie by calling the auth route with DELETE, then redirect
-    await fetch("/api/admin-auth", { method: "DELETE" }).catch(() => {})
-    router.push("/admin-login")
+    await supabase.auth.signOut()
+    router.push("/auth/login")
     router.refresh()
   }
 

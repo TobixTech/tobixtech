@@ -4,19 +4,6 @@ import { type NextRequest, NextResponse } from "next/server"
 const ADMIN_PIN_1 = "123456"
 const ADMIN_PIN_2 = "654321"
 
-// DELETE /api/admin-auth — clears the admin cookie (sign out)
-export async function DELETE() {
-  const response = NextResponse.json({ ok: true })
-  response.cookies.set("admin-access", "", {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "strict",
-    maxAge: 0,
-    path: "/",
-  })
-  return response
-}
-
 export async function POST(request: NextRequest) {
   try {
     const { step, pin, pin1, pin2 } = await request.json()
