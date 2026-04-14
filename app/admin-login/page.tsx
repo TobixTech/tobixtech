@@ -88,7 +88,7 @@ export default function AdminLogin() {
           description: "Redirecting to admin dashboard...",
         })
         setTimeout(() => {
-          router.push("/Adminpage")
+          router.push("/admin")
         }, 1000)
       } else {
         toast({

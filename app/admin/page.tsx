@@ -227,31 +227,52 @@ export default function AdminPage() {
 
   async function fetchAll() {
     setLoading(true)
-    const [accoms, posts, courseData, mods, qzs, adsData, facs, depts, prompts, codes, chats] = await Promise.all([
-      supabase.from("accommodations").select("*").order("created_at", { ascending: false }),
-      supabase.from("blog_posts").select("*").order("created_at", { ascending: false }),
-      supabase.from("courses").select("*").order("created_at", { ascending: false }),
-      supabase.from("course_modules").select("*").order("order_index"),
-      supabase.from("quizzes").select("*").order("order_index"),
-      fetch("/api/ads/admin").then((r) => r.json()),
-      supabase.from("faculties").select("*").order("name"),
-      supabase.from("departments").select("*").order("name"),
-      supabase.from("ai_prompts").select("*"),
-      supabase.from("agreement_codes").select("*").order("created_at", { ascending: false }),
-      supabase.from("chat_histories").select("*").order("updated_at", { ascending: false }),
-    ])
-    setAccommodations(accoms.data || [])
-    setBlogPosts(posts.data || [])
-    setCourses(courseData.data || [])
-    setCourseModules(mods.data || [])
-    setQuizzes(qzs.data || [])
-    setAds(adsData.ads || [])
-    setFaculties(facs.data || [])
-    setDepartments(depts.data || [])
-    setAiPrompts(prompts.data || [])
-    setAgreements(codes.data || [])
-    setChatHistories(chats.data || [])
-    setLoading(false)
+    try {
+      const results = await Promise.allSettled([
+        supabase.from("accommodations").select("*").order("created_at", { ascending: false }),
+        supabase.from("blog_posts").select("*").order("created_at", { ascending: false }),
+        supabase.from("courses").select("*").order("created_at", { ascending: false }),
+        supabase.from("course_modules").select("*").order("order_index"),
+        supabase.from("quizzes").select("*").order("order_index"),
+        fetch("/api/ads/admin").then((r) => r.json()).catch(() => ({ ads: [] })),
+        supabase.from("faculties").select("*").order("name"),
+        supabase.from("departments").select("*").order("name"),
+        supabase.from("ai_prompts").select("*"),
+        supabase.from("agreement_codes").select("*").order("created_at", { ascending: false }),
+        supabase.from("chat_histories").select("*").order("updated_at", { ascending: false }),
+      ])
+
+      const val = <T,>(r: PromiseSettledResult<T>, fallback: T): T =>
+        r.status === "fulfilled" ? r.value : fallback
+
+      const accoms    = val(results[0], { data: [] }) as { data: Accommodation[] | null }
+      const posts     = val(results[1], { data: [] }) as { data: BlogPost[] | null }
+      const courseData= val(results[2], { data: [] }) as { data: Course[] | null }
+      const mods      = val(results[3], { data: [] }) as { data: CourseModule[] | null }
+      const qzs       = val(results[4], { data: [] }) as { data: Quiz[] | null }
+      const adsData   = val(results[5], { ads: [] }) as { ads: Ad[] }
+      const facs      = val(results[6], { data: [] }) as { data: Faculty[] | null }
+      const depts     = val(results[7], { data: [] }) as { data: Department[] | null }
+      const prompts   = val(results[8], { data: [] }) as { data: AiPrompt[] | null }
+      const codes     = val(results[9], { data: [] }) as { data: AgreementCode[] | null }
+      const chats     = val(results[10], { data: [] }) as { data: ChatHistory[] | null }
+
+      setAccommodations(accoms.data || [])
+      setBlogPosts(posts.data || [])
+      setCourses(courseData.data || [])
+      setCourseModules(mods.data || [])
+      setQuizzes(qzs.data || [])
+      setAds(adsData.ads || [])
+      setFaculties(facs.data || [])
+      setDepartments(depts.data || [])
+      setAiPrompts(prompts.data || [])
+      setAgreements(codes.data || [])
+      setChatHistories(chats.data || [])
+    } catch (err) {
+      console.error("[admin] fetchAll error:", err)
+    } finally {
+      setLoading(false)
+    }
   }
 
   async function signOut() {
