@@ -15,25 +15,26 @@ import {
 import Link from "next/link"
 import Script from "next/script"
 import type { Metadata } from "next"
+import { getSiteConfig } from "@/lib/site-config"
 
 const PAGE_URL = "https://tobixtech.name.ng/jamb-guide"
 const OG_IMAGE = "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg"
 
 export const metadata: Metadata = {
-  title: "Complete JAMB Guide for FUOYE Admission 2025/2026 — Step-by-Step | Tobix Technology",
+  title: "Complete JAMB Guide for FUOYE Admission 2026/2027 — Step-by-Step | Tobix Technology",
   description:
-    "Step-by-step guide to JAMB registration, exam, Post-UTME, and FUOYE clearance for 2025/2026 admission. Written by Ikeh Dominion, a FUOYE Software Engineering student who went through the process. Avoid common mistakes and get into Federal University Oye-Ekiti.",
+    "Step-by-step guide to JAMB registration, exam, Post-UTME, and FUOYE clearance for 2026/2027 admission. Written by Ikeh Dominion, a FUOYE Software Engineering student who went through the process. Avoid common mistakes and get into Federal University Oye-Ekiti.",
   keywords: [
-    "JAMB registration guide 2025",
-    "how to register for JAMB 2025",
-    "FUOYE admission guide 2025 2026",
-    "FUOYE Post-UTME 2025 guide",
+    "JAMB registration guide 2026",
+    "how to register for JAMB 2026",
+    "FUOYE admission guide 2026 2027",
+    "FUOYE Post-UTME 2026 guide",
     "JAMB FUOYE step by step",
     "how to get into FUOYE",
     "FUOYE clearance process",
-    "JAMB CBT 2025 tips",
+    "JAMB CBT 2026 tips",
     "FUOYE admission mistakes to avoid",
-    "FUOYE acceptance fee 2025",
+    "FUOYE acceptance fee 2026",
     "CAPS JAMB FUOYE",
     "Federal University Oye-Ekiti admission guide",
   ],
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     locale: "en_NG",
     url: PAGE_URL,
     siteName: "Tobix Technology",
-    title: "Complete JAMB Guide for FUOYE Admission 2025/2026 | Tobix Technology",
+    title: "Complete JAMB Guide for FUOYE Admission 2026/2027 | Tobix Technology",
     description: "Step-by-step JAMB and FUOYE admission guide written by a FUOYE student. Registration, exam, Post-UTME, clearance — everything you need.",
     images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "JAMB Guide for FUOYE Admission — Tobix Technology" }],
     authors: ["Ikeh Dominion"],
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Complete JAMB Guide for FUOYE Admission 2025/2026",
+    title: "Complete JAMB Guide for FUOYE Admission 2026/2027",
     description: "Step-by-step JAMB and FUOYE admission guide by a FUOYE student. Avoid mistakes, know the process.",
     images: [OG_IMAGE],
     creator: "@tobixtechnology",
@@ -222,7 +223,9 @@ const timeline = [
   { month: "Oct–Nov", event: "Lectures begin" },
 ]
 
-export default function JambGuidePage() {
+export default async function JambGuidePage() {
+  const { academicYear } = await getSiteConfig()
+
   return (
     <>
       <Script id="schema-jamb-howto" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
@@ -247,7 +250,7 @@ export default function JambGuidePage() {
             This guide is written by a FUOYE student who has been through the process.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Badge className="bg-cyan-400/10 text-cyan-400 border border-cyan-400/30 text-xs">2025/2026 Session</Badge>
+            <Badge className="bg-cyan-400/10 text-cyan-400 border border-cyan-400/30 text-xs">{academicYear} Session</Badge>
             <Badge className="bg-green-400/10 text-green-400 border border-green-400/20 text-xs">Free Guide</Badge>
             <Badge className="bg-white/5 text-gray-400 border border-white/10 text-xs">Updated Regularly</Badge>
           </div>

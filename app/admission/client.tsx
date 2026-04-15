@@ -27,9 +27,10 @@ interface Department {
 interface Props {
   faculties: Faculty[]
   departments: Department[]
+  academicYear: string
 }
 
-export default function AdmissionClient({ faculties, departments }: Props) {
+export default function AdmissionClient({ faculties, departments, academicYear }: Props) {
   const [search, setSearch] = useState("")
   const [expandedFaculty, setExpandedFaculty] = useState<string | null>(null)
 
@@ -69,7 +70,7 @@ export default function AdmissionClient({ faculties, departments }: Props) {
           </h1>
           <p className="text-slate-400 max-w-xl mx-auto text-sm leading-relaxed">
             JAMB cut-off marks and Post-UTME requirements for all faculties at{" "}
-            <strong className="text-white">Federal University Oye-Ekiti (FUOYE)</strong> — updated for 2025/2026 by{" "}
+            <strong className="text-white">Federal University Oye-Ekiti (FUOYE)</strong> — updated for {academicYear} by{" "}
             <span className="text-cyan-400">Ikeh Dominion</span>, Software Engineering student at FUOYE.
           </p>
         </div>

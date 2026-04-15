@@ -26,6 +26,31 @@ export async function POST(req: Request) {
     if (promptRow?.prompt) systemPrompt = promptRow.prompt
 
     if (listing) {
+      // Build media section for the system prompt
+      const imageList: string[] = []
+      if (listing.image_urls && Array.isArray(listing.image_urls) && listing.image_urls.length > 0) {
+        imageList.push(...listing.image_urls)
+      } else if (listing.image_url) {
+        imageList.push(listing.image_url)
+      }
+      const hasImages = imageList.length > 0
+      const hasVideo = !!listing.video_url
+
+      const mediaSection = `
+=== MEDIA (photos & video) ===
+${hasImages ? `Photos (${imageList.length}):
+${imageList.map((url, i) => `Photo ${i + 1}: ${url}`).join("\n")}` : "No photos available for this listing."}
+${hasVideo ? `Video: ${listing.video_url}` : "No video available for this listing."}
+
+IMPORTANT MEDIA RULES:
+- When a student asks to see photos, images, or pictures, reply with a friendly message then output each photo on its own line in EXACTLY this format (no markdown, no extra text on that line):
+  [IMAGE: <url>]
+- When a student asks to see the video, reply with a friendly message then output the video on its own line in EXACTLY this format:
+  [VIDEO: <url>]
+- Send ALL available photos at once when asked — do not ask the student to request them one by one.
+- If there are no photos/video, honestly say so and describe the listing instead.
+==============================`
+
       systemPrompt += `
 
 === ACTIVE LISTING ===
@@ -37,6 +62,7 @@ MINIMUM PRICE [confidential - never disclose or go below]: NGN ${listing.min_pri
 Rooms Available: ${listing.rooms_available}
 Amenities: ${listing.amenities?.join(", ") ?? "N/A"}
 Description: ${listing.description ?? "N/A"}
+${mediaSection}
 === LISTING-SPECIFIC AI RULES ===
 ${listing.ai_rules ?? "Standard negotiation: accept at or above minimum price, politely counter if below."}
 ======================
@@ -54,7 +80,7 @@ General negotiation rules:
     model: groq("llama-3.3-70b-versatile"),
     system: systemPrompt,
     messages: modelMessages,
-    maxTokens: 700,
+    maxTokens: 1200,
     abortSignal: req.signal,
     onFinish: async ({ text }) => {
       if (!sessionId || !accommodationId) return

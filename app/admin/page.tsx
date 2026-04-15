@@ -36,6 +36,7 @@ import {
   Video,
   ImageIcon,
   Loader2,
+  Settings,
 } from "lucide-react"
 
 type Tab =
@@ -49,6 +50,7 @@ type Tab =
   | "chat_history"
   | "ads"
   | "partner_applications"
+  | "settings"
 
 interface HostelApplication {
   id: string
@@ -252,6 +254,8 @@ export default function AdminPage() {
   const [partnerAdminMsg, setPartnerAdminMsg] = useState("")
   const [uploadingMedia, setUploadingMedia] = useState(false)
   const [partnerFilter, setPartnerFilter] = useState<"all" | "pending" | "approved" | "rejected">("all")
+  const [academicYear, setAcademicYear] = useState("2026/2027")
+  const [academicYearInput, setAcademicYearInput] = useState("2026/2027")
   const [editingAppRules, setEditingAppRules] = useState<string>("")
   const [adminNotesInput, setAdminNotesInput] = useState<string>("")
   const [mediaImgUrls, setMediaImgUrls] = useState<string>("")
@@ -297,6 +301,7 @@ export default function AdminPage() {
         supabase.from("agreement_codes").select("*").order("created_at", { ascending: false }),
         supabase.from("chat_histories").select("*").order("updated_at", { ascending: false }),
         supabase.from("hostel_applications").select("*").order("created_at", { ascending: false }),
+        supabase.from("site_settings").select("key, value"),
       ])
 
       const val = <T,>(r: PromiseSettledResult<T>, fallback: T): T =>
@@ -314,6 +319,7 @@ export default function AdminPage() {
       const codes     = val(results[9], { data: [] }) as { data: AgreementCode[] | null }
       const chats     = val(results[10], { data: [] }) as { data: ChatHistory[] | null }
       const partnerApps = val(results[11], { data: [] }) as { data: HostelApplication[] | null }
+      const siteSettings = val(results[12], { data: [] }) as { data: { key: string; value: string }[] | null }
 
       setAccommodations(accoms.data || [])
       setBlogPosts(posts.data || [])
@@ -327,6 +333,10 @@ export default function AdminPage() {
       setAgreements(codes.data || [])
       setChatHistories(chats.data || [])
       setPartnerApplications(partnerApps.data || [])
+      const settingsMap = Object.fromEntries((siteSettings.data || []).map((r) => [r.key, r.value]))
+      const yr = settingsMap["academic_year"] ?? "2026/2027"
+      setAcademicYear(yr)
+      setAcademicYearInput(yr)
     } catch (err) {
       console.error("[admin] fetchAll error:", err)
     } finally {
@@ -343,6 +353,17 @@ export default function AdminPage() {
   function flash(m: string) {
     setMsg(m)
     setTimeout(() => setMsg(""), 3000)
+  }
+
+  async function saveAcademicYear() {
+    if (!academicYearInput.trim()) return
+    setSaving(true)
+    await supabase
+      .from("site_settings")
+      .upsert({ key: "academic_year", value: academicYearInput.trim(), updated_at: new Date().toISOString() })
+    setAcademicYear(academicYearInput.trim())
+    flash(`Academic year updated to ${academicYearInput.trim()}`)
+    setSaving(false)
   }
 
   // --- PARTNER APPLICATIONS ---
@@ -752,6 +773,7 @@ export default function AdminPage() {
       icon: <Building2 size={14} />,
       count: partnerApplications.filter((a) => a.status === "pending").length,
     },
+    { id: "settings", label: "Site Settings", icon: <Settings size={14} /> },
   ]
 
   const SaveCancel = ({ onSave, onCancel }: { onSave: () => void; onCancel: () => void }) => (
@@ -2850,6 +2872,75 @@ export default function AdminPage() {
                     </div>
                   </div>
                 )}
+              </div>
+            )}
+            {/* ===== SITE SETTINGS ===== */}
+            {tab === "settings" && (
+              <div className="space-y-8 max-w-2xl">
+                <div>
+                  <h2 className="text-lg font-bold">Site Settings</h2>
+                  <p className="text-slate-500 text-xs mt-0.5">
+                    Global settings that affect content across the entire website.
+                  </p>
+                </div>
+
+                {/* Academic Year Card */}
+                <div className="bg-slate-900 border border-slate-700 rounded-2xl p-6 space-y-5">
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-cyan-500/10 flex items-center justify-center shrink-0">
+                      <GraduationCap size={18} className="text-cyan-400" />
+                    </div>
+                    <div>
+                      <h3 className="text-white font-semibold text-sm">Academic Year</h3>
+                      <p className="text-slate-500 text-xs mt-0.5 leading-relaxed">
+                        This value is shown on the JAMB Guide, Admission cut-off marks page, accommodation FAQ, and all structured data schemas. Change it once here and it updates everywhere automatically.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="bg-slate-800/60 border border-slate-700 rounded-xl p-4 space-y-1">
+                    <p className="text-xs text-slate-400">Current active academic year</p>
+                    <p className="text-cyan-400 font-bold text-xl">{academicYear}</p>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-slate-400 text-xs block">New Academic Year</label>
+                    <div className="flex gap-3">
+                      <input
+                        className={inputCls + " flex-1"}
+                        value={academicYearInput}
+                        onChange={(e) => setAcademicYearInput(e.target.value)}
+                        placeholder="e.g. 2027/2028"
+                        onKeyDown={(e) => { if (e.key === "Enter") saveAcademicYear() }}
+                      />
+                      <button
+                        onClick={saveAcademicYear}
+                        disabled={saving || academicYearInput === academicYear}
+                        className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-slate-900 font-semibold text-sm px-5 py-2 rounded-xl transition-colors"
+                      >
+                        <Check size={14} /> {saving ? "Saving..." : "Update"}
+                      </button>
+                    </div>
+                    <p className="text-slate-600 text-xs">Format: YYYY/YYYY — e.g. 2026/2027 or 2027/2028</p>
+                  </div>
+
+                  <div className="border-t border-slate-700 pt-4 space-y-2">
+                    <p className="text-xs text-slate-500 font-medium">This updates the following pages:</p>
+                    <div className="grid grid-cols-1 gap-1.5">
+                      {[
+                        "/jamb-guide — badge, guide heading",
+                        "/admission — page title, FAQ questions, dataset schema",
+                        "/accommodation — FAQ answers about rent",
+                        "All structured data (JSON-LD) schemas site-wide",
+                      ].map((item) => (
+                        <div key={item} className="flex items-center gap-2 text-xs text-slate-400">
+                          <Check size={11} className="text-cyan-500 shrink-0" />
+                          {item}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
               </div>
             )}
           </>

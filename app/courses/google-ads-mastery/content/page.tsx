@@ -778,7 +778,10 @@ export default function GoogleAdsContentPage() {
                 <CardContent>
                   {showSurvey ? (
                     <ModuleSurvey
-                      module={modules[currentModule - 1]}
+                      module={{
+                        ...modules[currentModule - 1],
+                        survey: modules[currentModule - 1]?.survey?.questions ?? [],
+                      }}
                       onComplete={handleSurveyComplete}
                       onBack={() => setShowSurvey(false)}
                     />
