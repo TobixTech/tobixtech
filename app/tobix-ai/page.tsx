@@ -1,6 +1,5 @@
 "use client"
 
-import type React from "react"
 import { useRef, useEffect } from "react"
 import { useChat } from "@ai-sdk/react"
 import { Button } from "@/components/ui/button"
@@ -25,7 +24,7 @@ const suggestedPrompts = [
 export default function TobixAI() {
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
-  const { messages, input, handleInputChange, handleSubmit, isLoading, setInput } = useChat({
+  const { messages, input, handleInputChange, handleSubmit, isLoading, append } = useChat({
     api: "/api/chat",
     initialMessages: [
       {
@@ -40,8 +39,11 @@ export default function TobixAI() {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
   }, [messages])
 
+  // Directly append the suggestion as a user message — bypasses the input field entirely
+  // so it works even without a form submit event.
   const handleSuggestedPrompt = (prompt: string) => {
-    setInput(prompt)
+    if (isLoading) return
+    append({ role: "user", content: prompt })
   }
 
   return (
@@ -161,7 +163,7 @@ export default function TobixAI() {
           )}
 
           {/* Input */}
-          <form onSubmit={handleSubmit} className="p-4 border-t border-white/8">
+          <form onSubmit={(e) => { e.preventDefault(); handleSubmit() }} className="p-4 border-t border-white/8">
             <div className="flex gap-2">
               <Textarea
                 value={input ?? ""}
@@ -169,7 +171,8 @@ export default function TobixAI() {
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && !e.shiftKey) {
                     e.preventDefault()
-                    handleSubmit(e as unknown as React.FormEvent<HTMLFormElement>)
+                    if (!input.trim() || isLoading) return
+                    handleSubmit()
                   }
                 }}
                 placeholder="Ask about FUOYE, Tobix courses, web dev, ads..."
