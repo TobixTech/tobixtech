@@ -37,6 +37,9 @@ import {
   ImageIcon,
   Loader2,
   Settings,
+  Users,
+  UserCheck,
+  Link2,
 } from "lucide-react"
 
 type Tab =
@@ -98,6 +101,32 @@ interface Accommodation {
   landlord_whatsapp: string
   is_available: boolean
   ai_rules: string | null
+}
+
+interface RoommateSeeker {
+  id: string
+  session_id: string
+  accommodation_id: string
+  accommodation_name: string
+  full_name: string
+  whatsapp: string
+  faculty: string | null
+  department: string | null
+  level: string | null
+  gender: string | null
+  tribe: string | null
+  religion: string | null
+  language: string | null
+  open_to_other_tribes: boolean
+  open_to_other_religions: boolean
+  sleep_schedule: string | null
+  study_preference: string | null
+  status: "seeking" | "matched" | "expired"
+  matched_with: string | null
+  match_confirmed_by_user: boolean
+  match_confirmed_by_partner: boolean
+  admin_matched: boolean
+  created_at: string
 }
 
 interface BlogPost {
@@ -256,6 +285,8 @@ export default function AdminPage() {
   const [partnerFilter, setPartnerFilter] = useState<"all" | "pending" | "approved" | "rejected">("all")
   const [academicYear, setAcademicYear] = useState("2026/2027")
   const [academicYearInput, setAcademicYearInput] = useState("2026/2027")
+  const [roommateSeekersMap, setRoommateSeekersMap] = useState<Record<string, RoommateSeeker[]>>({})
+  const [expandedRoommateAccom, setExpandedRoommateAccom] = useState<string | null>(null)
   const [editingAppRules, setEditingAppRules] = useState<string>("")
   const [adminNotesInput, setAdminNotesInput] = useState<string>("")
   const [mediaImgUrls, setMediaImgUrls] = useState<string>("")
@@ -302,6 +333,7 @@ export default function AdminPage() {
         supabase.from("chat_histories").select("*").order("updated_at", { ascending: false }),
         supabase.from("hostel_applications").select("*").order("created_at", { ascending: false }),
         supabase.from("site_settings").select("key, value"),
+        supabase.from("roommate_seekers").select("*").order("created_at", { ascending: false }),
       ])
 
       const val = <T,>(r: PromiseSettledResult<T>, fallback: T): T =>
@@ -320,6 +352,7 @@ export default function AdminPage() {
       const chats     = val(results[10], { data: [] }) as { data: ChatHistory[] | null }
       const partnerApps = val(results[11], { data: [] }) as { data: HostelApplication[] | null }
       const siteSettings = val(results[12], { data: [] }) as { data: { key: string; value: string }[] | null }
+      const roommateRows = val(results[13], { data: [] }) as { data: RoommateSeeker[] | null }
 
       setAccommodations(accoms.data || [])
       setBlogPosts(posts.data || [])
@@ -337,6 +370,13 @@ export default function AdminPage() {
       const yr = settingsMap["academic_year"] ?? "2026/2027"
       setAcademicYear(yr)
       setAcademicYearInput(yr)
+      // Group roommate seekers by accommodation_id for easy lookup
+      const rmMap: Record<string, RoommateSeeker[]> = {}
+      for (const seeker of (roommateRows.data || [])) {
+        if (!rmMap[seeker.accommodation_id]) rmMap[seeker.accommodation_id] = []
+        rmMap[seeker.accommodation_id].push(seeker)
+      }
+      setRoommateSeekersMap(rmMap)
     } catch (err) {
       console.error("[admin] fetchAll error:", err)
     } finally {
@@ -353,6 +393,28 @@ export default function AdminPage() {
   function flash(m: string) {
     setMsg(m)
     setTimeout(() => setMsg(""), 3000)
+  }
+
+  async function adminMatchRoommates(seekerA: RoommateSeeker, seekerB: RoommateSeeker) {
+    setSaving(true)
+    await Promise.all([
+      supabase.from("roommate_seekers")
+        .update({ status: "matched", matched_with: seekerB.id, admin_matched: true, updated_at: new Date().toISOString() })
+        .eq("id", seekerA.id),
+      supabase.from("roommate_seekers")
+        .update({ status: "matched", matched_with: seekerA.id, admin_matched: true, updated_at: new Date().toISOString() })
+        .eq("id", seekerB.id),
+    ])
+    await fetchAll()
+    flash(`Matched ${seekerA.full_name} with ${seekerB.full_name}`)
+    setSaving(false)
+  }
+
+  async function confirmRoommateMatch(seeker: RoommateSeeker, field: "match_confirmed_by_user" | "match_confirmed_by_partner") {
+    // Called when a seeker confirms they agree to the match (admin triggers this on their behalf)
+    await supabase.from("roommate_seekers").update({ [field]: true, updated_at: new Date().toISOString() }).eq("id", seeker.id)
+    await fetchAll()
+    flash("Confirmation recorded.")
   }
 
   async function saveAcademicYear() {
@@ -1080,7 +1142,135 @@ export default function AdminPage() {
                         >
                           <Trash2 size={12} /> Delete
                         </button>
+                        {/* Roommate seekers toggle */}
+                        {(roommateSeekersMap[a.id]?.length ?? 0) > 0 && (
+                          <button
+                            onClick={() => setExpandedRoommateAccom(expandedRoommateAccom === a.id ? null : a.id)}
+                            className="flex items-center gap-1.5 text-xs bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 px-3 py-1.5 rounded-lg transition-colors"
+                          >
+                            <Users size={12} />
+                            {roommateSeekersMap[a.id].length} seeking roommate
+                          </button>
+                        )}
                       </div>
+
+                      {/* ===== ROOMMATE SEEKERS PANEL ===== */}
+                      {expandedRoommateAccom === a.id && roommateSeekersMap[a.id] && (
+                        <div className="mt-4 border-t border-slate-700/50 pt-4 space-y-3">
+                          <div className="flex items-center gap-2 mb-1">
+                            <Users size={13} className="text-cyan-400" />
+                            <span className="text-cyan-400 text-xs font-semibold uppercase tracking-wide">
+                              Roommate Seekers — {a.name}
+                            </span>
+                          </div>
+
+                          {/* Group: unmatched seekers */}
+                          {(() => {
+                            const seekers = roommateSeekersMap[a.id]
+                            const seeking = seekers.filter((s) => s.status === "seeking")
+                            const matched = seekers.filter((s) => s.status === "matched")
+
+                            return (
+                              <>
+                                {/* Unmatched — admin can pair manually */}
+                                {seeking.length > 0 && (
+                                  <div className="space-y-2">
+                                    <p className="text-slate-500 text-xs">Unmatched students ({seeking.length}) — click two to match them:</p>
+                                    <div className="grid grid-cols-1 gap-2">
+                                      {seeking.map((s) => (
+                                        <div key={s.id} className="flex items-start justify-between gap-3 bg-slate-800/60 rounded-xl px-4 py-3">
+                                          <div className="space-y-0.5 min-w-0">
+                                            <p className="text-white text-sm font-medium truncate">{s.full_name}</p>
+                                            <p className="text-slate-400 text-xs">{s.faculty || "—"} · {s.department || "—"} · {s.level || "—"}</p>
+                                            <p className="text-slate-500 text-xs">
+                                              {s.gender || "—"} · {s.tribe || "—"} · {s.religion || "—"} · {s.language || "—"}
+                                            </p>
+                                            <p className="text-slate-500 text-xs">
+                                              Open to other tribes: {s.open_to_other_tribes ? "Yes" : "No"} ·
+                                              Open to other religions: {s.open_to_other_religions ? "Yes" : "No"}
+                                            </p>
+                                            {(s.sleep_schedule || s.study_preference) && (
+                                              <p className="text-slate-500 text-xs">
+                                                {s.sleep_schedule || ""} {s.sleep_schedule && s.study_preference ? "·" : ""} {s.study_preference || ""}
+                                              </p>
+                                            )}
+                                          </div>
+                                          {/* Match with another seeker */}
+                                          {seeking.filter((x) => x.id !== s.id).length > 0 && (
+                                            <div className="flex flex-col gap-1 shrink-0">
+                                              {seeking.filter((x) => x.id !== s.id).map((other) => (
+                                                <button
+                                                  key={other.id}
+                                                  onClick={() => adminMatchRoommates(s, other)}
+                                                  disabled={saving}
+                                                  className="flex items-center gap-1 text-xs bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold px-2.5 py-1.5 rounded-lg whitespace-nowrap transition-colors"
+                                                >
+                                                  <Link2 size={11} />
+                                                  Match with {other.full_name.split(" ")[0]}
+                                                </button>
+                                              ))}
+                                            </div>
+                                          )}
+                                        </div>
+                                      ))}
+                                    </div>
+                                  </div>
+                                )}
+
+                                {/* Matched pairs */}
+                                {matched.length > 0 && (
+                                  <div className="space-y-2">
+                                    <p className="text-slate-500 text-xs mt-2">Matched pairs ({matched.length}):</p>
+                                    {matched.map((s) => {
+                                      const partner = matched.find((x) => x.id === s.matched_with)
+                                      if (!partner || s.id > partner.id) return null // render once per pair
+                                      const bothConfirmed = s.match_confirmed_by_user && s.match_confirmed_by_partner
+                                      return (
+                                        <div key={s.id} className="bg-cyan-500/5 border border-cyan-500/20 rounded-xl px-4 py-3 space-y-2">
+                                          <div className="flex items-center gap-2 text-xs text-cyan-400 font-semibold">
+                                            <UserCheck size={12} />
+                                            {s.admin_matched ? "Admin matched" : "AI matched"}
+                                          </div>
+                                          <div className="grid grid-cols-2 gap-3">
+                                            {[s, partner].map((person, pi) => {
+                                              const confirmedField = pi === 0 ? "match_confirmed_by_user" : "match_confirmed_by_partner"
+                                              const confirmed = pi === 0 ? s.match_confirmed_by_user : s.match_confirmed_by_partner
+                                              return (
+                                                <div key={person.id} className="space-y-0.5">
+                                                  <p className="text-white text-sm font-medium">{person.full_name}</p>
+                                                  <p className="text-slate-400 text-xs">{person.department || "—"} · {person.level || "—"}</p>
+                                                  <p className="text-slate-500 text-xs">{person.tribe || "—"} · {person.gender || "—"}</p>
+                                                  {!confirmed ? (
+                                                    <button
+                                                      onClick={() => confirmRoommateMatch(s, confirmedField as "match_confirmed_by_user" | "match_confirmed_by_partner")}
+                                                      className="text-xs text-cyan-400 underline mt-0.5"
+                                                    >
+                                                      Mark as agreed
+                                                    </button>
+                                                  ) : (
+                                                    <span className="text-xs text-emerald-400">Agreed</span>
+                                                  )}
+                                                </div>
+                                              )
+                                            })}
+                                          </div>
+                                          {bothConfirmed && (
+                                            <div className="border-t border-cyan-500/20 pt-2 space-y-1">
+                                              <p className="text-xs text-emerald-400 font-semibold">Both agreed — contacts revealed:</p>
+                                              <p className="text-xs text-slate-300">{s.full_name}: <span className="text-white font-mono">{s.whatsapp}</span></p>
+                                              <p className="text-xs text-slate-300">{partner.full_name}: <span className="text-white font-mono">{partner.whatsapp}</span></p>
+                                            </div>
+                                          )}
+                                        </div>
+                                      )
+                                    })}
+                                  </div>
+                                )}
+                              </>
+                            )
+                          })()}
+                        </div>
+                      )}
                     </div>
                   ))}
                 </div>

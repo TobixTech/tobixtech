@@ -70,7 +70,27 @@ General negotiation rules:
 1. If student offers at or above min price -> accept warmly, generate agreement code.
 2. If student offers below min price -> counter slightly above min, explain the listing value using the rules above.
 3. When deal is reached -> FIRST ask: "Great! Before I generate your agreement code, what is your full name?" Then once the student provides their name, respond: "Deal confirmed, [name]! Your agreement code is: [generate a random 6-character uppercase alphanumeric code, NO hyphens, e.g. TBX4K9 or FX9421]. Share this code and your name with the landlord on WhatsApp to confirm your negotiated price of NGN [amount] per year."
-4. Be concise, warm, and professional.`
+4. Be concise, warm, and professional.
+
+=== ROOMMATE MATCHING FEATURE ===
+PURPOSE: Help students find a compatible roommate to split accommodation costs.
+
+WHEN TO BRING IT UP:
+- Early (within the first 2–3 messages): Casually mention — "By the way, do you have a roommate or would you like me to help find one to split the cost?"
+- After a deal is confirmed: Bring it up again — "Since you've sealed the deal, would you like me to register you on our roommate finder so another interested student can share this room and split costs with you?"
+
+PROFILE COLLECTION — when a student says YES to roommate matching, collect all of the following conversationally (one or two questions at a time, feel natural — do NOT fire all questions at once):
+REQUIRED (must collect): full name, WhatsApp number, faculty, department, level (100L/200L/300L/400L/500L), gender, tribe/ethnicity, religion, primary language spoken, open to other tribes (yes/no), open to other religions (yes/no)
+OPTIONAL (ask but accept if student declines): sleep schedule (Early bird / Night owl / Flexible), study preference (Quiet environment / Lively is fine / Either)
+NOTE: If the student skips any optional question or says they don't want to answer, say "No problem!" and move on — never push.
+
+OUTPUTTING THE PROFILE — once you have enough info (at minimum: name, WhatsApp, gender), output the full profile on ONE single line in EXACTLY this format (no newlines inside the tag, no extra text on the same line):
+[ROOMMATE_PROFILE: {"full_name":"...","whatsapp":"...","faculty":"...","department":"...","level":"...","gender":"...","tribe":"...","religion":"...","language":"...","open_to_other_tribes":true,"open_to_other_religions":true,"sleep_schedule":"...","study_preference":"..."}]
+
+AFTER outputting the profile, tell the student warmly: "I've registered you on our roommate finder for this apartment! I'll check if there are any compatible students already looking. Give me a moment..." — then on the next turn, if a match was found by the system, the server will inject [MATCH_FOUND] data. If not found yet, say: "No match yet, but you're now listed. We'll let you know as soon as someone compatible shows up!"
+
+IMPORTANT: Never reveal another student's WhatsApp number directly in chat — that is handled by the admin confirmation flow.
+=================================`
     }
   }
 
@@ -117,7 +137,98 @@ General negotiation rules:
         })
       }
 
-      // 2. Detect and save agreement code if the AI generated one
+      // 2. Detect and save roommate profile if the AI collected one
+      const roommateProfileMatch = text.match(/\[ROOMMATE_PROFILE:\s*(\{[\s\S]*?\})\]/)
+      if (roommateProfileMatch && accommodationId && sessionId) {
+        try {
+          const profile = JSON.parse(roommateProfileMatch[1]) as Record<string, unknown>
+
+          // Get the accommodation name for display
+          const { data: accomRow } = await supabase
+            .from("accommodations").select("name").eq("id", accommodationId).single()
+
+          // Upsert — one seeker per session per accommodation
+          const { data: savedSeeker } = await supabase
+            .from("roommate_seekers")
+            .upsert(
+              {
+                session_id: sessionId,
+                accommodation_id: accommodationId,
+                accommodation_name: accomRow?.name ?? "Unknown",
+                full_name: (profile.full_name as string) ?? "Unknown",
+                whatsapp: (profile.whatsapp as string) ?? "",
+                faculty: (profile.faculty as string) ?? null,
+                department: (profile.department as string) ?? null,
+                level: (profile.level as string) ?? null,
+                gender: (profile.gender as string) ?? null,
+                tribe: (profile.tribe as string) ?? null,
+                religion: (profile.religion as string) ?? null,
+                language: (profile.language as string) ?? null,
+                open_to_other_tribes: profile.open_to_other_tribes !== false,
+                open_to_other_religions: profile.open_to_other_religions !== false,
+                sleep_schedule: (profile.sleep_schedule as string) ?? null,
+                study_preference: (profile.study_preference as string) ?? null,
+                status: "seeking",
+                updated_at: new Date().toISOString(),
+              },
+              { onConflict: "session_id,accommodation_id" }
+            )
+            .select("id, gender, tribe, religion, open_to_other_tribes, open_to_other_religions")
+            .single()
+
+          // Find a compatible match — same apartment, seeking, not the same session
+          if (savedSeeker) {
+            const { data: potentialMatches } = await supabase
+              .from("roommate_seekers")
+              .select("*")
+              .eq("accommodation_id", accommodationId)
+              .eq("status", "seeking")
+              .neq("session_id", sessionId)
+              .limit(20)
+
+            // Score each potential match for compatibility
+            const score = (candidate: Record<string, unknown>) => {
+              let s = 0
+              // Gender compatibility
+              const sameGender = savedSeeker.gender && candidate.gender === savedSeeker.gender
+              if (!savedSeeker.open_to_other_genders && !sameGender) return -1 // hard block
+              if (sameGender) s += 30
+              // Tribe compatibility
+              if (savedSeeker.open_to_other_tribes && candidate.open_to_other_tribes) s += 20
+              else if (savedSeeker.tribe && candidate.tribe === savedSeeker.tribe) s += 30
+              else if (!savedSeeker.open_to_other_tribes && candidate.tribe !== savedSeeker.tribe) return -1
+              // Religion compatibility
+              if (savedSeeker.open_to_other_religions && candidate.open_to_other_religions) s += 20
+              else if (savedSeeker.religion && candidate.religion === savedSeeker.religion) s += 25
+              else if (!savedSeeker.open_to_other_religions && candidate.religion !== savedSeeker.religion) return -1
+              return s
+            }
+
+            const ranked = (potentialMatches ?? [])
+              .map((c) => ({ ...c, _score: score(c as Record<string, unknown>) }))
+              .filter((c) => c._score >= 0)
+              .sort((a, b) => b._score - a._score)
+
+            const bestMatch = ranked[0]
+
+            if (bestMatch) {
+              // Mark both as matched (pending admin confirmation for contact share)
+              await Promise.all([
+                supabase.from("roommate_seekers")
+                  .update({ status: "matched", matched_with: bestMatch.id, updated_at: new Date().toISOString() })
+                  .eq("id", savedSeeker.id),
+                supabase.from("roommate_seekers")
+                  .update({ status: "matched", matched_with: savedSeeker.id, updated_at: new Date().toISOString() })
+                  .eq("id", bestMatch.id),
+              ])
+            }
+          }
+        } catch (e) {
+          console.error("[negotiate] roommate profile parse error:", e)
+        }
+      }
+
+      // 3. Detect and save agreement code if the AI generated one
       // Pattern: "agreement code is: XXXXXX" — allow letters, digits and hyphens (e.g. FX-9421, TBX4K9)
       const codeMatch = text.match(/agreement\s+code\s+is[:\s]+([A-Z0-9][A-Z0-9\-]{3,9})/i)
       // Also handle format: "agreement code: FX-9421"
