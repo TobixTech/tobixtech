@@ -192,20 +192,6 @@ export default function RootLayout({
           potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: `${BASE_URL}/admission?q={search_term_string}` }, "query-input": "required name=search_term_string" },
         })}} />
 
-        {/* FAQPage Schema — FUOYE top searched questions */}
-        <Script id="schema-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: [
-            { "@type": "Question", name: "What is the JAMB cut-off mark for FUOYE 2025?", acceptedAnswer: { "@type": "Answer", text: "The general FUOYE JAMB cut-off mark for 2025/2026 is 160. However, competitive courses like Medicine, Law, and Software Engineering typically require 200 and above. Check the full department-by-department cut-off marks at tobixtech.name.ng/admission." } },
-            { "@type": "Question", name: "How do I find cheap accommodation near FUOYE?", acceptedAnswer: { "@type": "Answer", text: "Tobix Technology (built by Ikeh Dominion, a FUOYE student) offers an AI-powered accommodation finder at tobixtech.name.ng/accommodation. You can browse verified listings near FUOYE campus in Oye-Ekiti and negotiate prices with TobixAI." } },
-            { "@type": "Question", name: "What are the FUOYE Post-UTME requirements for 2025?", acceptedAnswer: { "@type": "Answer", text: "FUOYE Post-UTME requires a minimum JAMB score of 160. Candidates must register on the FUOYE official portal (fuoye.edu.ng), pay the screening fee, and sit for the screening exam on campus. The combined aggregate of your JAMB and Post-UTME scores determines admission." } },
-            { "@type": "Question", name: "What courses does FUOYE offer?", acceptedAnswer: { "@type": "Answer", text: "Federal University Oye-Ekiti (FUOYE) offers courses in Engineering, Sciences, Social Sciences, Law, Management Sciences, Humanities, Agriculture, and Computing (including Software Engineering and Computer Science)." } },
-            { "@type": "Question", name: "How much is accommodation near FUOYE?", acceptedAnswer: { "@type": "Answer", text: "Student accommodation near FUOYE in Oye-Ekiti typically ranges from NGN 30,000 to NGN 150,000 per year depending on room type (self-contained, shared room, or flat). Browse current listings at tobixtech.name.ng/accommodation and negotiate directly with AI." } },
-            { "@type": "Question", name: "Who is Ikeh Dominion?", acceptedAnswer: { "@type": "Answer", text: "Ikeh Dominion is a Full-Stack Web Developer, Digital Marketing Expert, and Software Engineering student at Federal University Oye-Ekiti (FUOYE). He is the founder of Tobix Technology, a Nigerian EdTech company that builds web development courses, digital marketing training, and student tools for FUOYE students." } },
-          ],
-        })}} />
-
         {/* BreadcrumbList Schema */}
         <Script id="schema-breadcrumb" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",
