@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react"
 import { useChat } from "@ai-sdk/react"
 import { DefaultChatTransport } from "ai"
+import React from "react"
 import {
   MapPin,
   Wifi,
@@ -20,6 +21,7 @@ import {
   History,
   Images,
   Video,
+  Users,
 } from "lucide-react"
 import Link from "next/link"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
@@ -57,35 +59,76 @@ const SUGGESTIONS = [
   "Tell me about this place",
 ]
 
-// Detects image URLs and video URLs embedded in AI text responses and renders them inline.
-// Pattern: the AI wraps each URL on its own line like: [IMAGE: https://...] or [VIDEO: https://...]
+// Detects image URLs, video URLs, and roommate profile tags in AI responses and renders them inline.
 function renderMessageContent(text: string) {
-  const lines = text.split("\n")
-  return lines.map((line, i) => {
-    const imgMatch = line.match(/^\[IMAGE:\s*(https?:\/\/[^\]]+)\]$/)
-    const vidMatch = line.match(/^\[VIDEO:\s*(https?:\/\/[^\]]+)\]$/)
-    if (imgMatch) {
-      return (
-        <img
-          key={i}
-          src={imgMatch[1]}
-          alt="Property photo"
-          className="rounded-xl w-full max-w-[260px] object-cover mt-2 mb-1 border border-slate-700/50"
-        />
+  // Strip the raw [ROOMMATE_PROFILE: {...}] tag and replace with a clean registration card
+  const roommateProfileRegex = /\[ROOMMATE_PROFILE:\s*(\{[\s\S]*?\})\]/
+  const profileMatch = text.match(roommateProfileRegex)
+
+  // Split text around the profile tag so surrounding prose still renders
+  const parts = text.split(roommateProfileRegex)
+
+  const elements: React.ReactNode[] = []
+
+  parts.forEach((part, partIdx) => {
+    // Even indices are prose text; odd indices are the captured JSON group
+    if (partIdx % 2 === 1) {
+      // This is the captured JSON — render the registration card instead
+      let name = "You"
+      try {
+        const p = JSON.parse(part)
+        name = p.full_name || "You"
+      } catch {}
+      elements.push(
+        <div
+          key={`rmcard-${partIdx}`}
+          className="mt-3 mb-1 rounded-xl border border-cyan-500/30 bg-cyan-500/5 px-4 py-3 max-w-[260px]"
+        >
+          <div className="flex items-center gap-2 mb-1">
+            <Users size={14} className="text-cyan-400" />
+            <span className="text-cyan-400 font-semibold text-xs uppercase tracking-wide">Roommate Registered</span>
+          </div>
+          <p className="text-slate-300 text-sm font-medium">{name}</p>
+          <p className="text-slate-500 text-xs mt-0.5">You are now listed on the roommate finder for this apartment.</p>
+        </div>
       )
+      return
     }
-    if (vidMatch) {
-      return (
-        <video
-          key={i}
-          src={vidMatch[1]}
-          controls
-          className="rounded-xl w-full max-w-[260px] mt-2 mb-1 border border-slate-700/50"
-        />
-      )
-    }
-    return <span key={i}>{line}{i < lines.length - 1 ? "\n" : ""}</span>
+
+    // Normal prose — split by lines and handle IMAGE/VIDEO tags
+    const lines = part.split("\n")
+    lines.forEach((line, i) => {
+      const imgMatch = line.match(/^\[IMAGE:\s*(https?:\/\/[^\]]+)\]$/)
+      const vidMatch = line.match(/^\[VIDEO:\s*(https?:\/\/[^\]]+)\]$/)
+      if (imgMatch) {
+        elements.push(
+          <img
+            key={`img-${partIdx}-${i}`}
+            src={imgMatch[1]}
+            alt="Property photo"
+            className="rounded-xl w-full max-w-[260px] object-cover mt-2 mb-1 border border-slate-700/50"
+          />
+        )
+      } else if (vidMatch) {
+        elements.push(
+          <video
+            key={`vid-${partIdx}-${i}`}
+            src={vidMatch[1]}
+            controls
+            className="rounded-xl w-full max-w-[260px] mt-2 mb-1 border border-slate-700/50"
+          />
+        )
+      } else {
+        elements.push(
+          <span key={`ln-${partIdx}-${i}`}>{line}{i < lines.length - 1 ? "\n" : ""}</span>
+        )
+      }
+    })
   })
+
+  // Suppress unused variable warning — profileMatch used for presence check only
+  void profileMatch
+  return elements
 }
 
 function getOrCreateSessionId(): string {

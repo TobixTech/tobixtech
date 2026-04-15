@@ -7,23 +7,26 @@ const PAGE_URL = "https://tobixtech.name.ng/accommodation"
 const OG_IMAGE = "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg"
 
 export const metadata: Metadata = {
-  title: "Student Accommodation Near FUOYE 2025/2026 | Verified Rooms in Oye-Ekiti | Tobix Technology",
+  title: "Student Accommodation Near FUOYE 2026/2027 | Verified Rooms Oye-Ekiti | Tobix Technology",
   description:
-    "Find verified, affordable student accommodation near Federal University Oye-Ekiti (FUOYE) in Oye-Ekiti, Ekiti State. Browse self-contained rooms, shared flats, and hostels. Negotiate the best price using TobixAI — built by Ikeh Dominion, a FUOYE Software Engineering student.",
+    "Find verified, affordable student accommodation near Federal University Oye-Ekiti (FUOYE) in Oye-Ekiti, Ekiti State 2026/2027. Browse self-contained rooms, shared flats, and hostels. Negotiate the best price using TobixAI — built by Ikeh Dominion, a FUOYE Software Engineering student.",
   keywords: [
-    "FUOYE accommodation 2025",
+    "FUOYE accommodation 2026",
+    "FUOYE accommodation 2026 2027",
     "student accommodation near FUOYE",
-    "rooms for rent Oye-Ekiti",
-    "FUOYE hostel 2025 2026",
+    "rooms for rent Oye-Ekiti 2026",
+    "FUOYE hostel 2026 2027",
     "cheap student rooms FUOYE",
     "off-campus accommodation Federal University Oye-Ekiti",
     "self-contained rooms near FUOYE",
     "student housing Oye-Ekiti Ekiti State",
-    "FUOYE off campus room price",
+    "FUOYE off campus room price 2026",
     "how to find accommodation FUOYE",
+    "FUOYE room rent self contained",
     "AI accommodation negotiation FUOYE",
     "Tobix Technology FUOYE accommodation",
     "Ikeh Dominion FUOYE accommodation",
+    "FUOYE roommate finder",
   ],
   alternates: { canonical: PAGE_URL },
   openGraph: {
@@ -31,14 +34,14 @@ export const metadata: Metadata = {
     locale: "en_NG",
     url: PAGE_URL,
     siteName: "Tobix Technology",
-    title: "Student Accommodation Near FUOYE 2025/2026 | Negotiate with AI | Tobix Technology",
+    title: "Student Accommodation Near FUOYE 2026/2027 | Negotiate with AI | Tobix Technology",
     description:
-      "Browse verified student rooms and hostels near FUOYE (Federal University Oye-Ekiti). Use TobixAI to negotiate the best price. Built by Ikeh Dominion, FUOYE student.",
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "FUOYE Student Accommodation — Tobix Technology" }],
+      "Browse verified student rooms and hostels near FUOYE (Federal University Oye-Ekiti) 2026/2027. Use TobixAI to negotiate the best price. Built by Ikeh Dominion, FUOYE student.",
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "FUOYE Student Accommodation 2026 — Tobix Technology" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Student Accommodation Near FUOYE 2025/2026 | Negotiate with AI",
+    title: "Student Accommodation Near FUOYE 2026/2027 | Negotiate with AI",
     description: "Browse verified rooms near FUOYE and negotiate prices with TobixAI. Built by Ikeh Dominion.",
     images: [OG_IMAGE],
     creator: "@tobixtechnology",

@@ -65,7 +65,7 @@ export const metadata: Metadata = {
 const howToSchema = {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  name: "How to Get Admission into FUOYE (Federal University Oye-Ekiti) via JAMB 2025",
+  name: "How to Get Admission into FUOYE (Federal University Oye-Ekiti) via JAMB 2026/2027",
   description: "Complete step-by-step guide to getting FUOYE admission through JAMB registration, CBT exam, Post-UTME screening, and clearance.",
   url: PAGE_URL,
   image: OG_IMAGE,
@@ -111,10 +111,10 @@ const jambFaqSchema = {
     },
     {
       "@type": "Question",
-      name: "What is the FUOYE acceptance fee for 2025?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "The FUOYE acceptance fee varies by session. Check the current fee on the FUOYE official website (fuoye.edu.ng) or JAMB CAPS portal. It is typically between NGN 20,000 and NGN 50,000.",
+      name: "What is the FUOYE acceptance fee for 2026?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "The FUOYE acceptance fee varies by session. Check the current fee on the FUOYE official website (fuoye.edu.ng) or JAMB CAPS portal for the 2026/2027 session. It is typically between NGN 20,000 and NGN 50,000.",
       },
     },
     {
