@@ -25,6 +25,15 @@ export async function POST(req: Request) {
 
     if (promptRow?.prompt) systemPrompt = promptRow.prompt
 
+    // Fetch real roommate seekers for this apartment (seeking status only)
+    const { data: currentSeekers } = await supabase
+      .from("roommate_seekers")
+      .select("id, full_name, faculty, department, level, gender, tribe, religion, language, open_to_other_tribes, open_to_other_religions, sleep_schedule, study_preference, status")
+      .eq("accommodation_id", accommodationId)
+      .eq("status", "seeking")
+      .neq("session_id", sessionId ?? "")
+      .limit(10)
+
     if (listing) {
       // Build media section for the system prompt
       const imageList: string[] = []
@@ -89,11 +98,30 @@ OUTPUTTING THE PROFILE — once you have enough info (at minimum: name, WhatsApp
 
 AFTER outputting the profile, ONLY say: "You are now listed on the roommate finder for this apartment! If a compatible student is already looking or signs up later, our team will reach out to both of you to confirm the match. We will never share contact details without both parties agreeing first."
 
-CRITICAL RULES:
-- NEVER claim a match has been found unless the system explicitly injects [MATCH_FOUND] into the conversation — you have no access to the database.
-- NEVER invent, guess, or hallucinate other students who are seeking roommates.
-- NEVER reveal or guess anyone else's WhatsApp number, name, or details.
-- If the student asks "is there anyone looking?", say honestly: "I can not check that in real time — our team reviews matches and will contact you if someone compatible signs up."
+=== REAL AVAILABLE ROOMMATE SEEKERS FOR THIS APARTMENT ===
+The following data is fetched LIVE from the database right now. These are REAL students already registered as seeking a roommate for this exact apartment. You are allowed — and encouraged — to mention them to the current user if relevant and compatible.
+${(currentSeekers && currentSeekers.length > 0)
+  ? currentSeekers.map((s, i) => `
+Seeker ${i + 1}:
+  - Faculty: ${s.faculty ?? "Not stated"}
+  - Department: ${s.department ?? "Not stated"}
+  - Level: ${s.level ?? "Not stated"}
+  - Gender: ${s.gender ?? "Not stated"}
+  - Tribe: ${s.tribe ?? "Not stated"}
+  - Religion: ${s.religion ?? "Not stated"}
+  - Language: ${s.language ?? "Not stated"}
+  - Open to other tribes: ${s.open_to_other_tribes ? "Yes" : "No"}
+  - Open to other religions: ${s.open_to_other_religions ? "Yes" : "No"}
+  - Sleep schedule: ${s.sleep_schedule ?? "Not stated"}
+  - Study preference: ${s.study_preference ?? "Not stated"}`).join("\n")
+  : "No students are currently seeking a roommate for this apartment. If the user asks, be honest about this."}
+
+RULES FOR USING THIS DATA:
+- You MAY describe available seekers to the current user using the details above (e.g. "There is a 200L female Engineering student who is open to all tribes currently looking for a roommate here").
+- You MUST NEVER reveal or guess any seeker's full name, WhatsApp number, or any identifying detail not listed above.
+- You MUST NEVER invent or fabricate seekers beyond what is listed above. If the list is empty, say honestly that no one is currently registered.
+- If the user seems compatible with a listed seeker, tell them to register their profile and our team will connect them.
+- NEVER show seeker names — refer to them only by their profile attributes (e.g. "a 300L male student from Computer Science").
 =================================`
     }
   }
