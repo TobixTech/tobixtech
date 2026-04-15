@@ -1,11 +1,65 @@
+import type { Metadata } from "next"
+import Script from "next/script"
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Download, MapPin, Calendar, Award } from "lucide-react"
 
+const PAGE_URL = "https://tobixtech.name.ng/about"
+const OG_IMAGE = "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg"
+
+export const metadata: Metadata = {
+  title: "About Ikeh Dominion — FUOYE Student, Full-Stack Developer & Founder of Tobix Technology",
+  description:
+    "Ikeh Dominion is a Software Engineering student at Federal University Oye-Ekiti (FUOYE), full-stack web developer, digital marketing expert, and founder of Tobix Technology. He builds free AI-powered tools for FUOYE students including an accommodation finder, JAMB cut-off marks database, and admission guide.",
+  keywords: [
+    "Ikeh Dominion",
+    "Ikeh Dominion FUOYE",
+    "Ikeh Dominion Tobix Technology",
+    "Ikeh Dominion developer Nigeria",
+    "Tobix Technology founder",
+    "FUOYE Software Engineering student",
+    "web developer Nigeria",
+    "digital marketing expert Nigeria",
+    "full stack developer Ekiti",
+    "Ikeh Dominion about",
+    "who is Ikeh Dominion",
+  ],
+  alternates: { canonical: PAGE_URL },
+  openGraph: {
+    type: "profile",
+    url: PAGE_URL,
+    title: "About Ikeh Dominion — FUOYE Student, Developer & Founder of Tobix Technology",
+    description:
+      "Software Engineering student at FUOYE, full-stack developer, digital marketing expert. Founder of Tobix Technology — building free tools for Nigerian students.",
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Ikeh Dominion — Tobix Technology" }],
+    siteName: "Tobix Technology",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Ikeh Dominion — FUOYE Student & Tobix Technology Founder",
+    description: "Software Engineering student at FUOYE. Full-stack developer & digital marketing expert. Founder of Tobix Technology.",
+    images: [OG_IMAGE],
+  },
+}
+
 export default function AboutPage() {
   return (
+    <>
+      <Script id="schema-about-person" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "Ikeh Dominion",
+        url: PAGE_URL,
+        image: OG_IMAGE,
+        description: "Ikeh Dominion is a Software Engineering student at Federal University Oye-Ekiti (FUOYE) and founder of Tobix Technology. He builds free AI-powered tools for FUOYE students including an accommodation finder, JAMB cut-off marks database, and step-by-step admission guide.",
+        jobTitle: "Full-Stack Developer & Digital Marketing Expert",
+        alumniOf: { "@type": "CollegeOrUniversity", name: "Federal University Oye-Ekiti", alternateName: "FUOYE", url: "https://fuoye.edu.ng" },
+        worksFor: { "@type": "Organization", name: "Tobix Technology", url: "https://tobixtech.name.ng" },
+        knowsAbout: ["Web Development", "React.js", "Next.js", "Digital Marketing", "Google Ads", "Facebook Ads", "TikTok Ads", "FUOYE student resources", "JAMB admissions Nigeria"],
+        sameAs: ["https://linkedin.com/in/ikeh-dominion", "https://github.com/TobixTech", "https://x.com/tobixtechnology"],
+      })}} />
     <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
@@ -200,5 +254,6 @@ export default function AboutPage() {
         </Card>
       </div>
     </div>
+    </>
   )
 }
