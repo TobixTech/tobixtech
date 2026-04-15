@@ -286,7 +286,6 @@ export default function AccommodationClient({
             ) : (
               <div className="space-y-2">
                 {pastSessions.map((s) => {
-                  const listing = accommodations.find((a) => a.id === s.accommodation_id)
                   const msgCount = Array.isArray(s.messages) ? s.messages.length : 0
                   const listing = liveListings.find((a) => a.id === s.accommodation_id)
                   return (
