@@ -18,6 +18,8 @@ import {
   Search,
   Filter,
   History,
+  Images,
+  Video,
 } from "lucide-react"
 import Link from "next/link"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
@@ -34,6 +36,8 @@ interface Accommodation {
   amenities: string[]
   description: string
   image_url: string
+  image_urls: string[] | null
+  video_url: string | null
   landlord_whatsapp: string
   is_available: boolean
   ai_rules: string | null
@@ -49,9 +53,40 @@ const amenityIcons: Record<string, React.ReactNode> = {
 
 const SUGGESTIONS = [
   "What is the best price you can offer?",
+  "Show me photos and videos of this place",
   "Tell me about this place",
-  "I would like to pay NGN 15,000",
 ]
+
+// Detects image URLs and video URLs embedded in AI text responses and renders them inline.
+// Pattern: the AI wraps each URL on its own line like: [IMAGE: https://...] or [VIDEO: https://...]
+function renderMessageContent(text: string) {
+  const lines = text.split("\n")
+  return lines.map((line, i) => {
+    const imgMatch = line.match(/^\[IMAGE:\s*(https?:\/\/[^\]]+)\]$/)
+    const vidMatch = line.match(/^\[VIDEO:\s*(https?:\/\/[^\]]+)\]$/)
+    if (imgMatch) {
+      return (
+        <img
+          key={i}
+          src={imgMatch[1]}
+          alt="Property photo"
+          className="rounded-xl w-full max-w-[260px] object-cover mt-2 mb-1 border border-slate-700/50"
+        />
+      )
+    }
+    if (vidMatch) {
+      return (
+        <video
+          key={i}
+          src={vidMatch[1]}
+          controls
+          className="rounded-xl w-full max-w-[260px] mt-2 mb-1 border border-slate-700/50"
+        />
+      )
+    }
+    return <span key={i}>{line}{i < lines.length - 1 ? "\n" : ""}</span>
+  })
+}
 
 function getOrCreateSessionId(): string {
   if (typeof window === "undefined") return crypto.randomUUID()
@@ -368,6 +403,23 @@ export default function AccommodationClient({
                       </span>
                     )}
                   </div>
+                  {/* Media count indicator bottom-right of image */}
+                  {((listing.image_urls && listing.image_urls.length > 0) || listing.video_url) && (
+                    <div className="absolute bottom-3 right-3 flex items-center gap-1.5">
+                      {listing.image_urls && listing.image_urls.length > 0 && (
+                        <span className="flex items-center gap-1 bg-black/70 text-white text-xs px-2 py-1 rounded-full backdrop-blur-sm">
+                          <Images size={11} />
+                          {listing.image_urls.length}
+                        </span>
+                      )}
+                      {listing.video_url && (
+                        <span className="flex items-center gap-1 bg-black/70 text-white text-xs px-2 py-1 rounded-full backdrop-blur-sm">
+                          <Video size={11} />
+                          Video
+                        </span>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <div className="p-5">
@@ -412,6 +464,18 @@ export default function AccommodationClient({
                     <MessageCircle size={15} />
                     Negotiate with TobixAI
                   </button>
+
+                  {/* Media hint */}
+                  {((listing.image_urls && listing.image_urls.length > 0) || listing.video_url) && (
+                    <p className="flex items-center justify-center gap-1.5 text-slate-500 text-xs mt-2.5">
+                      {listing.image_urls && listing.image_urls.length > 0 && <Images size={11} className="text-cyan-500/70" />}
+                      {listing.video_url && <Video size={11} className="text-cyan-500/70" />}
+                      Ask TobixAI to see{" "}
+                      {listing.image_urls && listing.image_urls.length > 0 ? `${listing.image_urls.length} photo${listing.image_urls.length !== 1 ? "s" : ""}` : ""}
+                      {listing.image_urls && listing.image_urls.length > 0 && listing.video_url ? " & " : ""}
+                      {listing.video_url ? "video" : ""}
+                    </p>
+                  )}
                 </div>
               </div>
             ))}
@@ -525,13 +589,13 @@ export default function AccommodationClient({
                         </div>
                       )}
                       <div
-                        className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap ${
+                        className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap flex flex-col ${
                           m.role === "user"
                             ? "bg-cyan-500 text-slate-900 font-medium rounded-br-sm"
                             : "bg-slate-800/80 text-slate-200 rounded-bl-sm border border-slate-700/50"
                         }`}
                       >
-                        {text}
+                        {m.role === "assistant" ? renderMessageContent(text) : text}
                       </div>
                     </div>
                   )
