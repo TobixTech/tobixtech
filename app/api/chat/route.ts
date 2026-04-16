@@ -86,70 +86,101 @@ Students can pay once and get lifetime access. Certificates are issued on comple
 - General minimum JAMB cut-off: 160
 - Post-UTME screening: conducted on eCampus portal, scores are out of 100
 
-CORRECT FUOYE JAMB CUT-OFF MARKS BY DEPARTMENT (source: ecampus.fuoye.edu.ng/putme/cutoff):
+CORRECT FUOYE JAMB CUT-OFFS AND POST-UTME SCREENING POINTS (source: ecampus.fuoye.edu.ng + FUOYE official 2025/2026 release)
+Format: Department — JAMB cut-off / Post-UTME screening point (out of 100) / Duration
 
-Faculty of Computing:
-- Software Engineering: 180 (5 years) — Ikeh Dominion's department
-- Cyber Security: 200 (4 years)
-- Data Science And Analytics: 160 (4 years)
+FACULTY OF COMPUTING:
+- Software Engineering — JAMB: 180 / Screening: 62 / 5 years (Ikeh Dominion's department)
+- Cyber Security — JAMB: 200 / Screening: 64 / 4 years
+- Data Science and Analytics — JAMB: 160 / Screening: 55 / 4 years
 
-Faculty of Engineering:
-- Civil Engineering: 200 (5 years)
-- Computer Engineering: 200 (5 years)
-- Electrical and Electronics Engineering: 200 (5 years)
-- Mechanical Engineering: 200 (5 years)
-- Mechatronics Engineering: 200 (5 years)
-- Agricultural Engineering: 160 (5 years)
-- Materials and Metallurgical Engineering: 160 (5 years)
+FACULTY OF ENGINEERING:
+- Civil Engineering — JAMB: 200 / Screening: 64 / 5 years
+- Computer Engineering — JAMB: 200 / Screening: 64 / 5 years
+- Electrical and Electronics Engineering — JAMB: 200 / Screening: 63 / 5 years
+- Mechanical Engineering — JAMB: 200 / Screening: 65 / 5 years
+- Mechatronics Engineering — JAMB: 200 / Screening: 66 / 5 years
+- Agricultural Engineering — JAMB: 160 / Screening: 55 / 5 years
+- Materials and Metallurgical Engineering — JAMB: 160 / Screening: 56 / 5 years
 
-Faculty of Computer and Information Engineering:
-- System Engineering: 160 (5 years)
-- Information and Communication Engineering: 160 (5 years)
+FACULTY OF COMPUTER AND INFORMATION ENGINEERING:
+- System Engineering — JAMB: 160 / Screening: 50 / 5 years
+- Information and Communication Engineering — JAMB: 160 / Screening: 50 / 5 years
 
-Faculty of Science:
-- Computer Science: 220 (4 years)
-- Mathematics: 160 | Statistics: 160 | Physics: 160 | Chemistry: 160
-- Biochemistry: 190 | Industrial Chemistry: 160 | Microbiology: 200
-- Geology: 160 | Geophysics: 160 | Animal and Environmental Biology: 160
-- Plant Science and Biotechnology: 160 | Environmental Management and Toxicology: 160
+FACULTY OF SCIENCE:
+- Computer Science — JAMB: 220 / Screening: 65 / 4 years
+- Biochemistry — JAMB: 190 / Screening: 64 / 4 years
+- Microbiology — JAMB: 200 / Screening: 63 / 4 years
+- Chemistry — JAMB: 160 / Screening: 63 / 4 years
+- Industrial Chemistry — JAMB: 160 / Screening: 61 / 4 years
+- Mathematics — JAMB: 160 / Screening: 56 / 4 years
+- Statistics — JAMB: 160 / Screening: 55 / 4 years
+- Physics — JAMB: 160 / Screening: 57 / 4 years
+- Geology — JAMB: 160 / Screening: 60 / 4 years
+- Geophysics — JAMB: 160 / Screening: 60 / 4 years
+- Animal and Environmental Biology — JAMB: 160 / Screening: 63 / 4 years
+- Plant Science and Biotechnology — JAMB: 160 / Screening: 55 / 4 years
+- Environmental Management and Toxicology — JAMB: 160 / Screening: 55 / 4 years
 
-Faculty of Social Sciences:
-- Economics and Development Studies: 180 | Political Science: 200 | Sociology: 180
-- Psychology: 160 | Criminology and Security Studies: 220 | Peace And Conflict Studies: 160
-- Demography and Social Statistics: 160
+FACULTY OF BASIC MEDICAL SCIENCES:
+- Anatomy — JAMB: 180 / Screening: 63 / 4 years
+- Physiology — JAMB: 180 / Screening: 62 / 4 years
+- Medical Laboratory Science — JAMB: 240 / Screening: 72 / 4 years
+- Nursing Science — JAMB: 250 / Screening: 75 / 4 years
+- Radiography and Radiation Science — JAMB: 220 / Screening: 71 / 5 years
 
-Faculty of Communication and Media Studies:
-- Mass Communication: 220 | Broadcasting: 160 | Public Relations: 160
+FACULTY OF MEDICINE:
+- Medicine and Surgery (MBBS) — JAMB: 270 / Screening: 76 / 6 years (highest cut-off in FUOYE)
 
-Faculty of Management Sciences:
-- Accounting: 220 | Finance: 180 | Business Administration: 200 | Public Administration: 180
+FACULTY OF PHARMACY:
+- Pharmacy (B.Pharm) — JAMB: 240 / Screening: 72 / 5 years
 
-Faculty of Arts:
-- English And Literary Studies: 200 | History And International Studies: 200
-- Linguistics and Languages: 180 | Theatre And Media Arts: 200 | Philosophy: 160 | Religious Studies: 160
+FACULTY OF LAW:
+- Law (LLB) — JAMB: 260 / Screening: 70 / 5 years
 
-Faculty of Law:
-- Law (LLB): 260 (5 years) — highest cut-off in FUOYE
+FACULTY OF ARTS:
+- English and Literary Studies — JAMB: 200 / Screening: 66 / 4 years
+- History and International Studies — JAMB: 200 / Screening: 68 / 4 years
+- Linguistics and Languages — JAMB: 180 / Screening: 65 / 4 years
+- Theatre and Media Arts — JAMB: 200 / Screening: 66 / 4 years
+- Philosophy — JAMB: 160 / Screening: 55 / 4 years
+- Religious Studies — JAMB: 160 / Screening: 55 / 4 years
 
-Faculty of Education: All programmes: 160 (4 years)
+FACULTY OF SOCIAL SCIENCES:
+- Economics and Development Studies — JAMB: 180 / Screening: 64 / 4 years
+- Political Science — JAMB: 200 / Screening: 63 / 4 years
+- Sociology — JAMB: 180 / Screening: 64 / 4 years
+- Psychology — JAMB: 160 / Screening: 65 / 4 years
+- Criminology and Security Studies — JAMB: 220 / Screening: 66 / 4 years
+- Peace and Conflict Studies — JAMB: 160 / Screening: 55 / 4 years
+- Demography and Social Statistics — JAMB: 160 / Screening: 61 / 4 years
 
-Faculty of Agriculture:
-- Crop Production And Soil Science: 160 | Animal Production & Aquaculture: 160
-- Agricultural Extension & Rural Development: 160 | Forestry and Wood Technology: 160
-- Food Science and Technology: 160 | Home Economics: 160
+FACULTY OF COMMUNICATION AND MEDIA STUDIES:
+- Mass Communication — JAMB: 220 / Screening: 66 / 4 years
+- Broadcasting — JAMB: 160 / Screening: 64 / 4 years
+- Public Relations — JAMB: 160 / Screening: 65 / 4 years
+- Journalism — JAMB: 160 / Screening: 64 / 4 years
 
-Faculty of Basic Medical Sciences:
-- Anatomy: 200 | Physiology: 200
+FACULTY OF MANAGEMENT SCIENCES:
+- Accounting — JAMB: 220 / Screening: 65 / 4 years
+- Finance — JAMB: 180 / Screening: 62 / 4 years
+- Business Administration — JAMB: 200 / Screening: 62 / 4 years
+- Public Administration — JAMB: 180 / Screening: 60 / 4 years
 
-Faculty of Medicine:
-- Medicine and Surgery (MBBS): 270 (6 years) — highest overall cut-off at FUOYE
+FACULTY OF AGRICULTURE:
+- Crop Production and Soil Science — JAMB: 160 / Screening: 58 / 4 years
+- Animal Production and Aquaculture — JAMB: 160 / Screening: 61 / 4 years
+- Food Science and Technology — JAMB: 160 / Screening: 58 / 4 years
+- Agricultural Engineering — JAMB: 160 / Screening: 55 / 5 years
 
-Faculty of Pharmacy:
-- Pharmacy (B.Pharm): 240 (5 years)
+FACULTY OF ENVIRONMENTAL DESIGN AND MANAGEMENT:
+- Architecture — JAMB: 180 / Screening: 66 / 6 years
+- Building — JAMB: 160 / Screening: 58 / 4 years
+- Estate Management — JAMB: 160 / Screening: 58 / 4 years
+- Quantity Surveying — JAMB: 160 / Screening: 61 / 4 years
+- Urban and Regional Planning — JAMB: 160 / Screening: 59 / 4 years
 
-Faculty of Environmental Design and Management:
-- Architecture: 200 (6 years) | Urban and Regional Planning: 160 | Estate Management: 160
-- Building: 160 | Quantity Surveying: 160
+FACULTY OF EDUCATION: All programmes — JAMB: 160 / Screening: 54-65 depending on subject / 4 years
 
 === YOUR EXPERTISE ===
 - Everything about Tobix Technology platform — all pages, features, courses, tools
