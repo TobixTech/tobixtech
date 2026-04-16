@@ -8,6 +8,7 @@ export async function POST(req: NextRequest) {
       applicant_name, applicant_email, applicant_phone,
       hostel_name, location, type, min_price, max_price,
       rooms_available, landlord_whatsapp, description, amenities,
+      partner_token, lister_type,
     } = body
 
     if (!applicant_name || !applicant_email || !applicant_phone ||
@@ -34,6 +35,8 @@ export async function POST(req: NextRequest) {
         description: description?.trim() ?? null,
         amenities: amenities ?? [],
         status: "pending",
+        partner_token: partner_token ?? null,
+        lister_type: lister_type ?? "owner",
       })
       .select("id")
       .single()
