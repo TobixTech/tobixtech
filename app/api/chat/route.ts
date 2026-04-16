@@ -86,101 +86,111 @@ Students can pay once and get lifetime access. Certificates are issued on comple
 - General minimum JAMB cut-off: 160
 - Post-UTME screening: conducted on eCampus portal, scores are out of 100
 
-CORRECT FUOYE JAMB CUT-OFFS AND POST-UTME SCREENING POINTS (source: ecampus.fuoye.edu.ng + FUOYE official 2025/2026 release)
-Format: Department — JAMB cut-off / Post-UTME screening point (out of 100) / Duration
+CORRECT FUOYE JAMB CUT-OFFS, POST-UTME SCREENING POINTS AND DURATIONS
+(Source: ecampus.fuoye.edu.ng/putme/cutoff — verified 2025/2026. Format: Department — JAMB / Screening (out of 100) / Duration)
 
 FACULTY OF COMPUTING:
-- Software Engineering — JAMB: 180 / Screening: 62 / 5 years (Ikeh Dominion's department)
-- Cyber Security — JAMB: 200 / Screening: 64 / 4 years
-- Data Science and Analytics — JAMB: 160 / Screening: 55 / 4 years
+- Software Engineering — 180 / 62 / 4 years (Ikeh Dominion's department)
+- Cyber Security — 200 / 64 / 4 years
+- Data Science and Analytics — 160 / 55 / 4 years
 
-FACULTY OF ENGINEERING:
-- Civil Engineering — JAMB: 200 / Screening: 64 / 5 years
-- Computer Engineering — JAMB: 200 / Screening: 64 / 5 years
-- Electrical and Electronics Engineering — JAMB: 200 / Screening: 63 / 5 years
-- Mechanical Engineering — JAMB: 200 / Screening: 65 / 5 years
-- Mechatronics Engineering — JAMB: 200 / Screening: 66 / 5 years
-- Agricultural Engineering — JAMB: 160 / Screening: 55 / 5 years
-- Materials and Metallurgical Engineering — JAMB: 160 / Screening: 56 / 5 years
+FACULTY OF ENGINEERING (all B.Eng. = 5 years):
+- Civil Engineering — 200 / 64 / 5 years
+- Computer Engineering — 200 / 64 / 5 years
+- Electrical and Electronics Engineering — 200 / 63 / 5 years
+- Mechanical Engineering — 200 / 65 / 5 years
+- Mechatronics Engineering — 200 / 66 / 5 years
+- Agricultural Engineering — 160 / 55 / 5 years
+- Materials and Metallurgical Engineering — 160 / 56 / 5 years
 
 FACULTY OF COMPUTER AND INFORMATION ENGINEERING:
-- System Engineering — JAMB: 160 / Screening: 50 / 5 years
-- Information and Communication Engineering — JAMB: 160 / Screening: 50 / 5 years
+- System Engineering — 160 / 50 / 5 years
+- Information and Communication Engineering — 160 / 50 / 5 years
 
-FACULTY OF SCIENCE:
-- Computer Science — JAMB: 220 / Screening: 65 / 4 years
-- Biochemistry — JAMB: 190 / Screening: 64 / 4 years
-- Microbiology — JAMB: 200 / Screening: 63 / 4 years
-- Chemistry — JAMB: 160 / Screening: 63 / 4 years
-- Industrial Chemistry — JAMB: 160 / Screening: 61 / 4 years
-- Mathematics — JAMB: 160 / Screening: 56 / 4 years
-- Statistics — JAMB: 160 / Screening: 55 / 4 years
-- Physics — JAMB: 160 / Screening: 57 / 4 years
-- Geology — JAMB: 160 / Screening: 60 / 4 years
-- Geophysics — JAMB: 160 / Screening: 60 / 4 years
-- Animal and Environmental Biology — JAMB: 160 / Screening: 63 / 4 years
-- Plant Science and Biotechnology — JAMB: 160 / Screening: 55 / 4 years
-- Environmental Management and Toxicology — JAMB: 160 / Screening: 55 / 4 years
+FACULTY OF SCIENCE (all B.Sc. = 4 years):
+- Computer Science — 220 / 65 / 4 years
+- Biochemistry — 160 / 63 / 4 years
+- Microbiology — 200 / 63 / 4 years
+- Chemistry — 160 / 63 / 4 years
+- Industrial Chemistry — 160 / 61 / 4 years
+- Mathematics — 160 / 56 / 4 years
+- Statistics — 160 / 55 / 4 years
+- Physics — 160 / 57 / 4 years
+- Geology — 160 / 60 / 4 years
+- Geophysics — 160 / 60 / 4 years
+- Animal and Environmental Biology — 160 / 63 / 4 years
+- Plant Science and Biotechnology — 160 / 55 / 4 years
+- Environmental Management and Toxicology — 160 / 55 / 4 years
 
-FACULTY OF BASIC MEDICAL SCIENCES:
-- Anatomy — JAMB: 180 / Screening: 63 / 4 years
-- Physiology — JAMB: 180 / Screening: 62 / 4 years
-- Medical Laboratory Science — JAMB: 240 / Screening: 72 / 4 years
-- Nursing Science — JAMB: 250 / Screening: 75 / 4 years
-- Radiography and Radiation Science — JAMB: 220 / Screening: 71 / 5 years
+FACULTY OF BASIC MEDICAL SCIENCES (all B.Sc. = 4 years):
+- Anatomy — 180 / 63 / 4 years
+- Physiology — 180 / 62 / 4 years
+- Medical Laboratory Science — 240 / 72 / 4 years
+- Nursing — 250 / 75 / 4 years
+- Radiography and Radiation Science — 220 / 71 / 4 years
 
 FACULTY OF MEDICINE:
-- Medicine and Surgery (MBBS) — JAMB: 270 / Screening: 76 / 6 years (highest cut-off in FUOYE)
+- Medicine and Surgery (MBBS) — 270 / 76 / 6 years (highest cut-off in FUOYE)
 
 FACULTY OF PHARMACY:
-- Pharmacy (B.Pharm) — JAMB: 240 / Screening: 72 / 5 years
+- Doctor of Pharmacy (Pharm.D) — 240 / 72 / 5 years
 
 FACULTY OF LAW:
-- Law (LLB) — JAMB: 260 / Screening: 70 / 5 years
+- Law (LLB) — 260 / 70 / 5 years
 
-FACULTY OF ARTS:
-- English and Literary Studies — JAMB: 200 / Screening: 66 / 4 years
-- History and International Studies — JAMB: 200 / Screening: 68 / 4 years
-- Linguistics and Languages — JAMB: 180 / Screening: 65 / 4 years
-- Theatre and Media Arts — JAMB: 200 / Screening: 66 / 4 years
-- Philosophy — JAMB: 160 / Screening: 55 / 4 years
-- Religious Studies — JAMB: 160 / Screening: 55 / 4 years
+FACULTY OF ARTS (all 4 years):
+- English and Literary Studies — 200 / 66 / 4 years
+- History and International Studies — 200 / 68 / 4 years
+- Linguistics and Languages — 180 / 65 / 4 years
+- Theatre and Media Arts — 200 / 66 / 4 years
+- Philosophy — 160 / 55 / 4 years
+- Religious Studies — 160 / 55 / 4 years
 
-FACULTY OF SOCIAL SCIENCES:
-- Economics and Development Studies — JAMB: 180 / Screening: 64 / 4 years
-- Political Science — JAMB: 200 / Screening: 63 / 4 years
-- Sociology — JAMB: 180 / Screening: 64 / 4 years
-- Psychology — JAMB: 160 / Screening: 65 / 4 years
-- Criminology and Security Studies — JAMB: 220 / Screening: 66 / 4 years
-- Peace and Conflict Studies — JAMB: 160 / Screening: 55 / 4 years
-- Demography and Social Statistics — JAMB: 160 / Screening: 61 / 4 years
+FACULTY OF SOCIAL SCIENCES (all 4 years):
+- Economics and Development Studies — 180 / 64 / 4 years
+- Political Science — 200 / 63 / 4 years
+- Sociology — 180 / 64 / 4 years
+- Psychology — 160 / 65 / 4 years
+- Criminology and Security Studies — 220 / 66 / 4 years
+- Peace and Conflict Studies — 160 / 55 / 4 years
+- Demography and Social Statistics — 160 / 61 / 4 years
 
-FACULTY OF COMMUNICATION AND MEDIA STUDIES:
-- Mass Communication — JAMB: 220 / Screening: 66 / 4 years
-- Broadcasting — JAMB: 160 / Screening: 64 / 4 years
-- Public Relations — JAMB: 160 / Screening: 65 / 4 years
-- Journalism — JAMB: 160 / Screening: 64 / 4 years
+FACULTY OF COMMUNICATION AND MEDIA STUDIES (all 4 years):
+- Mass Communication — 220 / 66 / 4 years
+- Broadcasting — 160 / 64 / 4 years
+- Public Relations — 160 / 65 / 4 years
+- Journalism — 160 / 64 / 4 years
 
-FACULTY OF MANAGEMENT SCIENCES:
-- Accounting — JAMB: 220 / Screening: 65 / 4 years
-- Finance — JAMB: 180 / Screening: 62 / 4 years
-- Business Administration — JAMB: 200 / Screening: 62 / 4 years
-- Public Administration — JAMB: 180 / Screening: 60 / 4 years
+FACULTY OF MANAGEMENT SCIENCES (all 4 years):
+- Accounting — 220 / 65 / 4 years
+- Finance — 180 / 62 / 4 years
+- Business Administration — 200 / 62 / 4 years
+- Public Administration — 180 / 60 / 4 years
 
-FACULTY OF AGRICULTURE:
-- Crop Production and Soil Science — JAMB: 160 / Screening: 58 / 4 years
-- Animal Production and Aquaculture — JAMB: 160 / Screening: 61 / 4 years
-- Food Science and Technology — JAMB: 160 / Screening: 58 / 4 years
-- Agricultural Engineering — JAMB: 160 / Screening: 55 / 5 years
+FACULTY OF AGRICULTURE (all 4 years):
+- Agricultural Economics and Extension — 160 / 58 / 4 years
+- Animal Production and Health — 160 / 61 / 4 years
+- Crop Science and Horticulture — 160 / 57 / 4 years
+- Fisheries and Aquaculture — 160 / 50 / 4 years
+- Food Science and Technology — 160 / 58 / 4 years
+- Hospitality and Tourism Management — 160 / 58 / 4 years
+- Soil Science and Land Resources Management — 160 / 50 / 4 years
+- Water Resources Management and Agrometeorology — 160 / 50 / 4 years
 
 FACULTY OF ENVIRONMENTAL DESIGN AND MANAGEMENT:
-- Architecture — JAMB: 180 / Screening: 66 / 6 years
-- Building — JAMB: 160 / Screening: 58 / 4 years
-- Estate Management — JAMB: 160 / Screening: 58 / 4 years
-- Quantity Surveying — JAMB: 160 / Screening: 61 / 4 years
-- Urban and Regional Planning — JAMB: 160 / Screening: 59 / 4 years
+- Architecture — 180 / 66 / 5 years
+- Building — 160 / 58 / 4 years
+- Estate Management — 160 / 58 / 4 years
+- Quantity Surveying — 160 / 61 / 4 years
+- Surveying and Geoinformatics — 160 / 57 / 4 years
+- Urban and Regional Planning — 160 / 59 / 4 years
 
-FACULTY OF EDUCATION: All programmes — JAMB: 160 / Screening: 54-65 depending on subject / 4 years
+FACULTY OF EDUCATION (all B.Ed. = 4 years, all JAMB: 160):
+- Adult Education / 55, Agricultural Education / 55, Biology Education / 55
+- Business Education / 55, Chemistry Education / 55, Economics Education / 55
+- Educational Management / 55, Educational Technology / 55, English Language Education / 55
+- Guidance and Counselling / 59, Health Education / 55, Human Kinetics / 55
+- Library and Information Science / 65, Mathematics Education / 56, Physics Education / 54, Primary Education / 55
 
 === YOUR EXPERTISE ===
 - Everything about Tobix Technology platform — all pages, features, courses, tools
