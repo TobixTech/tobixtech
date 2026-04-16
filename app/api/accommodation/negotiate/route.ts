@@ -1,8 +1,17 @@
 import { convertToModelMessages, streamText, UIMessage } from "ai"
 import { createGroq } from "@ai-sdk/groq"
 import { createClient } from "@/lib/supabase/server"
+import { createClient as createSupabaseClient } from "@supabase/supabase-js"
 
 const groq = createGroq({ apiKey: process.env.GROQ_API_KEY })
+
+// Service-role client for writes inside onFinish (no cookie context needed)
+function getServiceClient() {
+  return createSupabaseClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+  )
+}
 
 export const maxDuration = 30
 
@@ -26,9 +35,12 @@ export async function POST(req: Request) {
   const supabase = await createClient()
 
   if (accommodationId) {
-    const [{ data: listing }, { data: promptRow }] = await Promise.all([
+    const [{ data: listing }, { data: promptRow }, { data: existingCode }] = await Promise.all([
       supabase.from("accommodations").select("*").eq("id", accommodationId).single(),
       supabase.from("ai_prompts").select("prompt").eq("name", "accommodation_ai").single(),
+      sessionId
+        ? supabase.from("agreement_codes").select("code, accommodation_name").eq("session_id", sessionId).eq("accommodation_id", accommodationId).maybeSingle()
+        : Promise.resolve({ data: null }),
     ])
 
     if (promptRow?.prompt) systemPrompt = promptRow.prompt
@@ -97,8 +109,11 @@ ${listing.ai_rules ?? "Standard negotiation: accept at or above minimum price, p
 3. Once they give their name, respond: "Deal confirmed, [name]! Your agreement code is: [CODE]. Share this code and your name with the landlord on WhatsApp to confirm your negotiated price of NGN [amount] per year."
 4. The code MUST be exactly 6 characters. Use ONLY uppercase letters and digits. NO hyphens, NO spaces, NO special characters. Example valid codes: TBX4K9, FX9421, KPL83M
 5. NEVER generate a code without first asking for the student's name.
-6. NEVER regenerate a code if you have already generated one in this conversation — tell the student to use the one already shared.
-7. If the student says they lost the code, tell them to contact the landlord and mention the accommodation name and their negotiated price instead.
+6. NEVER EVER generate a new code if one already exists for this session — always reuse the existing one.
+7. If the student says they lost the code, remind them of their existing code below.
+${existingCode
+  ? `\n*** EXISTING CODE FOR THIS SESSION: ${existingCode.code} (for ${existingCode.accommodation_name}) — DO NOT generate a new code. If asked, repeat this exact code: ${existingCode.code} ***`
+  : "No code has been issued for this session yet. You may generate one when all conditions above are met."}
 ======================
 
 === ROOMMATE MATCHING FEATURE ===
@@ -171,13 +186,16 @@ RULES FOR USING THIS DATA:
     onFinish: async ({ text }) => {
       if (!sessionId || !accommodationId) return
 
+      // Use service client for all onFinish writes — avoids cookie context issues after streaming
+      const db = getServiceClient()
+
       const allMessages = [
         ...messages,
         { role: "assistant", parts: [{ type: "text", text }], id: crypto.randomUUID() },
       ]
 
       // 1. Save / update chat history
-      const { data: existing } = await supabase
+      const { data: existing } = await db
         .from("chat_histories")
         .select("id")
         .eq("session_id", sessionId)
@@ -185,20 +203,20 @@ RULES FOR USING THIS DATA:
         .maybeSingle()
 
       if (existing?.id) {
-        await supabase
+        await db
           .from("chat_histories")
           .update({ messages: allMessages, updated_at: new Date().toISOString() })
           .eq("id", existing.id)
       } else {
-        const { data: listing } = await supabase
+        const { data: nameLookup } = await db
           .from("accommodations")
           .select("name")
           .eq("id", accommodationId)
           .single()
-        await supabase.from("chat_histories").insert({
+        await db.from("chat_histories").insert({
           session_id: sessionId,
           accommodation_id: accommodationId,
-          accommodation_name: listing?.name ?? "Unknown",
+          accommodation_name: nameLookup?.name ?? "Unknown",
           messages: allMessages,
         })
       }
@@ -209,10 +227,10 @@ RULES FOR USING THIS DATA:
         try {
           const profile = JSON.parse(roommateProfileMatch[1]) as Record<string, unknown>
 
-          const { data: accomRow } = await supabase
+          const { data: accomRow } = await db
             .from("accommodations").select("name").eq("id", accommodationId).single()
 
-          const { data: savedSeeker } = await supabase
+          const { data: savedSeeker } = await db
             .from("roommate_seekers")
             .upsert(
               {
@@ -244,7 +262,7 @@ RULES FOR USING THIS DATA:
 
           // Only attempt auto-match if this seeker is still "seeking" (not already matched)
           if (savedSeeker && savedSeeker.status === "seeking") {
-            const { data: potentialMatches } = await supabase
+            const { data: potentialMatches } = await db
               .from("roommate_seekers")
               .select("*")
               .eq("accommodation_id", accommodationId)
@@ -275,7 +293,7 @@ RULES FOR USING THIS DATA:
             if (bestMatch) {
               // Mark both as matched — consent still pending from both sides
               await Promise.all([
-                supabase.from("roommate_seekers")
+                db.from("roommate_seekers")
                   .update({
                     status: "matched",
                     matched_with: bestMatch.id,
@@ -285,7 +303,7 @@ RULES FOR USING THIS DATA:
                     updated_at: new Date().toISOString(),
                   })
                   .eq("id", savedSeeker.id),
-                supabase.from("roommate_seekers")
+                db.from("roommate_seekers")
                   .update({
                     status: "matched",
                     matched_with: savedSeeker.id,
@@ -297,22 +315,25 @@ RULES FOR USING THIS DATA:
               ])
 
               // Log the match notification
-              await supabase.from("roommate_match_notifications").insert([
+              const { error: notifError } = await db.from("roommate_match_notifications").insert([
                 {
-                  seeker_id: savedSeeker.id,
-                  partner_id: bestMatch.id,
+                  seeker_id: savedSeeker.id as string,
+                  partner_id: bestMatch.id as string,
                   session_id: sessionId,
-                  accommodation_id: accommodationId,
+                  accommodation_id: accommodationId as string,
                   notification_type: "match_found",
                 },
                 {
-                  seeker_id: bestMatch.id,
-                  partner_id: savedSeeker.id,
-                  session_id: bestMatch.session_id,
-                  accommodation_id: accommodationId,
+                  seeker_id: bestMatch.id as string,
+                  partner_id: savedSeeker.id as string,
+                  session_id: bestMatch.session_id as string,
+                  accommodation_id: accommodationId as string,
                   notification_type: "match_proposal",
                 },
               ])
+              if (notifError) {
+                console.error("[negotiate] match notification insert error:", notifError.message, notifError.details)
+              }
 
               // Inject a system match notification into the current user's chat history
               const matchNotificationMsg = {
@@ -337,14 +358,14 @@ RULES FOR USING THIS DATA:
               const messagesWithMatchNote = [...allMessages, matchNotificationMsg]
 
               // Update current user's chat with match notification
-              await supabase
+              await db
                 .from("chat_histories")
                 .update({ messages: messagesWithMatchNote, updated_at: new Date().toISOString() })
                 .eq("session_id", sessionId)
                 .eq("accommodation_id", accommodationId)
 
               // Inject into partner's chat history
-              const { data: partnerChat } = await supabase
+              const { data: partnerChat } = await db
                 .from("chat_histories")
                 .select("id, messages")
                 .eq("session_id", bestMatch.session_id)
@@ -353,7 +374,7 @@ RULES FOR USING THIS DATA:
 
               if (partnerChat) {
                 const partnerMsgs = Array.isArray(partnerChat.messages) ? partnerChat.messages : []
-                await supabase
+                await db
                   .from("chat_histories")
                   .update({
                     messages: [...partnerMsgs, partnerNotificationMsg],
@@ -380,10 +401,10 @@ RULES FOR USING THIS DATA:
           ? parseInt(priceMatch[1].replace(/,/g, ""), 10)
           : null
 
-        // Never save junk words — must be exactly 6 chars, all alphanumeric
+          // Never save junk words — must be exactly 6 chars, all alphanumeric
         if (/^[A-Z0-9]{6}$/.test(code)) {
           // Check if this session already has a code for this accommodation — never save duplicates
-          const { data: existingForSession } = await supabase
+          const { data: existingForSession } = await db
             .from("agreement_codes")
             .select("id, code")
             .eq("session_id", sessionId)
@@ -391,7 +412,7 @@ RULES FOR USING THIS DATA:
             .maybeSingle()
 
           if (!existingForSession) {
-            const { data: listing } = await supabase
+            const { data: codeListing } = await db
               .from("accommodations")
               .select("name")
               .eq("id", accommodationId)
@@ -400,11 +421,11 @@ RULES FOR USING THIS DATA:
             const nameMatch = text.match(/(?:confirmed|confirmed,)\s+([A-Z][a-zA-Z\s]{1,40})!/i)
             const verifiedByName = nameMatch ? nameMatch[1].trim() : null
 
-            await supabase.from("agreement_codes").insert({
+            await db.from("agreement_codes").insert({
               code,
               session_id: sessionId,
               accommodation_id: accommodationId,
-              accommodation_name: listing?.name ?? "Unknown",
+              accommodation_name: codeListing?.name ?? "Unknown",
               negotiated_price: negotiatedPrice,
               status: "active",
               verified_by_name: verifiedByName,
