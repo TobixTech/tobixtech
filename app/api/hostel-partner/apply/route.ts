@@ -19,6 +19,16 @@ export async function POST(req: NextRequest) {
 
     const supabase = await createClient()
 
+    // Check if new listings are currently open
+    const { data: setting } = await supabase
+      .from("site_settings")
+      .select("value")
+      .eq("key", "listings_open")
+      .single()
+    if (setting?.value === "false") {
+      return Response.json({ error: "New hostel listings are currently closed. Please check back later." }, { status: 503 })
+    }
+
     const { data, error } = await supabase
       .from("hostel_applications")
       .insert({

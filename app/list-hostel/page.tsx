@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
-import { Building2, ArrowLeft, CheckCircle, Loader2, ChevronRight, User, Users, GraduationCap } from "lucide-react"
+import { Building2, ArrowLeft, CheckCircle, Loader2, ChevronRight, User, Users, GraduationCap, Lock } from "lucide-react"
 
 const AMENITY_OPTIONS = [
   "Water Supply", "Electricity (NEPA)", "Solar / Generator",
@@ -39,6 +39,7 @@ export default function ListHostelPage() {
   const [partnerToken, setPartnerToken] = useState<string | null>(null)
   const [hasExistingProfile, setHasExistingProfile] = useState(false)
   const [checkingProfile, setCheckingProfile] = useState(true)
+  const [listingsOpen, setListingsOpen] = useState<boolean | null>(null)
 
   const [form, setForm] = useState({
     applicant_name: "",
@@ -60,12 +61,14 @@ export default function ListHostelPage() {
   useEffect(() => {
     const token = getOrCreatePartnerToken()
     setPartnerToken(token)
-    // Check if this device already has a profile
-    fetch(`/api/hostel-partner/profile?token=${token}`)
-      .then((r) => {
-        if (r.ok) setHasExistingProfile(true)
-      })
-      .finally(() => setCheckingProfile(false))
+    // Check listings open status AND existing profile in parallel
+    Promise.all([
+      fetch("/api/site-settings/listings-open").then((r) => r.json()).catch(() => ({ open: true })),
+      fetch(`/api/hostel-partner/profile?token=${token}`).then((r) => r.ok).catch(() => false),
+    ]).then(([settings, hasProfile]) => {
+      setListingsOpen(settings.open !== false)
+      setHasExistingProfile(hasProfile as boolean)
+    }).finally(() => setCheckingProfile(false))
   }, [])
 
   function set(key: keyof typeof form, value: string) {
@@ -138,6 +141,29 @@ export default function ListHostelPage() {
     return (
       <main className="min-h-screen bg-[#060b14] flex items-center justify-center">
         <Loader2 size={28} className="text-cyan-400 animate-spin" />
+      </main>
+    )
+  }
+
+  // Listings are currently closed by admin
+  if (listingsOpen === false) {
+    return (
+      <main className="min-h-screen bg-[#060b14] flex items-center justify-center px-4">
+        <div className="max-w-md w-full bg-slate-900/60 border border-red-500/30 rounded-2xl p-8 text-center">
+          <div className="w-16 h-16 bg-red-500/10 border border-red-400/30 rounded-full flex items-center justify-center mx-auto mb-5">
+            <Lock size={32} className="text-red-400" />
+          </div>
+          <h1 className="text-white font-bold text-xl mb-2">Listings Temporarily Closed</h1>
+          <p className="text-slate-400 text-sm leading-relaxed mb-6">
+            We are not accepting new hostel listing applications at this time. Please check back soon or contact us on WhatsApp for more information.
+          </p>
+          <Link
+            href="/"
+            className="inline-block bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold py-3 px-6 rounded-xl text-sm transition-colors"
+          >
+            Back to Home
+          </Link>
+        </div>
       </main>
     )
   }
