@@ -290,6 +290,8 @@ export default function AdminPage() {
   const [partnerFilter, setPartnerFilter] = useState<"all" | "pending" | "approved" | "rejected">("all")
   const [academicYear, setAcademicYear] = useState("2026/2027")
   const [academicYearInput, setAcademicYearInput] = useState("2026/2027")
+  const [listingsOpen, setListingsOpen] = useState(true)
+  const [togglingListings, setTogglingListings] = useState(false)
   const [roommateSeekersMap, setRoommateSeekersMap] = useState<Record<string, RoommateSeeker[]>>({})
   const [roommateSeekersAll, setRoommateSeekersAll] = useState<RoommateSeeker[]>([])
   const [expandedRoommateAccom, setExpandedRoommateAccom] = useState<string | null>(null)
@@ -382,6 +384,7 @@ export default function AdminPage() {
       const yr = settingsMap["academic_year"] ?? "2026/2027"
       setAcademicYear(yr)
       setAcademicYearInput(yr)
+      setListingsOpen(settingsMap["listings_open"] !== "false")
       // Flat list for the dedicated Roommate Matching tab
       setRoommateSeekersAll(roommateRows.data || [])
       // Group by accommodation_id for the inline accommodation view
@@ -471,6 +474,16 @@ export default function AdminPage() {
     setAcademicYear(academicYearInput.trim())
     flash(`Academic year updated to ${academicYearInput.trim()}`)
     setSaving(false)
+  }
+
+  async function toggleListings(open: boolean) {
+    setTogglingListings(true)
+    await supabase
+      .from("site_settings")
+      .upsert({ key: "listings_open", value: open ? "true" : "false", updated_at: new Date().toISOString() })
+    setListingsOpen(open)
+    flash(open ? "New listings are now OPEN." : "New listings are now CLOSED.")
+    setTogglingListings(false)
   }
 
   // --- PARTNER APPLICATIONS ---
@@ -3176,6 +3189,61 @@ export default function AdminPage() {
                       ].map((item) => (
                         <div key={item} className="flex items-center gap-2 text-xs text-slate-400">
                           <Check size={11} className="text-cyan-500 shrink-0" />
+                          {item}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {/* New Listings Toggle Card */}
+                <div className="bg-slate-900 border border-slate-700 rounded-2xl p-6 space-y-5">
+                  <div className="flex items-start gap-3">
+                    <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${listingsOpen ? "bg-emerald-500/10" : "bg-red-500/10"}`}>
+                      <Building2 size={18} className={listingsOpen ? "text-emerald-400" : "text-red-400"} />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-white font-semibold text-sm">New Hostel Listings</h3>
+                      <p className="text-slate-500 text-xs mt-0.5 leading-relaxed">
+                        Control whether partners (owners, agents, students) can submit new hostel listing applications. When turned off, the listing form is blocked and no new applications can be submitted.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className={`flex items-center justify-between rounded-xl p-4 border ${listingsOpen ? "bg-emerald-500/5 border-emerald-500/30" : "bg-red-500/5 border-red-500/30"}`}>
+                    <div>
+                      <p className={`font-semibold text-sm ${listingsOpen ? "text-emerald-400" : "text-red-400"}`}>
+                        {listingsOpen ? "Open — accepting new listings" : "Closed — new listings blocked"}
+                      </p>
+                      <p className="text-slate-500 text-xs mt-0.5">
+                        {listingsOpen
+                          ? "Partners can submit new hostel listing applications right now."
+                          : "The listing form is currently disabled. No new applications will go through."}
+                      </p>
+                    </div>
+                    <div className="shrink-0 ml-4">
+                      <button
+                        onClick={() => toggleListings(!listingsOpen)}
+                        disabled={togglingListings}
+                        className={`relative inline-flex h-7 w-12 items-center rounded-full transition-colors focus:outline-none disabled:opacity-50 ${listingsOpen ? "bg-emerald-500" : "bg-slate-600"}`}
+                        aria-label="Toggle new listings"
+                      >
+                        <span
+                          className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${listingsOpen ? "translate-x-6" : "translate-x-1"}`}
+                        />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="border-t border-slate-700 pt-4 space-y-2">
+                    <p className="text-xs text-slate-500 font-medium">When closed, this affects:</p>
+                    <div className="grid grid-cols-1 gap-1.5">
+                      {[
+                        "/list-hostel — form is hidden, closed notice is shown",
+                        "/api/hostel-partner/apply — returns 503 for any POST request",
+                      ].map((item) => (
+                        <div key={item} className="flex items-center gap-2 text-xs text-slate-400">
+                          <AlertCircle size={11} className="text-red-400 shrink-0" />
                           {item}
                         </div>
                       ))}

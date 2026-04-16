@@ -1,9 +1,9 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
-import { Building2, ArrowLeft, CheckCircle, Loader2, ChevronRight } from "lucide-react"
+import { Building2, ArrowLeft, CheckCircle, Loader2, ChevronRight, User, Users, GraduationCap, Lock } from "lucide-react"
 
 const AMENITY_OPTIONS = [
   "Water Supply", "Electricity (NEPA)", "Solar / Generator",
@@ -13,17 +13,39 @@ const AMENITY_OPTIONS = [
 
 const HOSTEL_TYPES = ["Single Room", "Self-Contain", "Room & Parlour", "Mini Flat", "Shared Room"]
 
+const LISTER_TYPES = [
+  { value: "owner", label: "Property Owner", desc: "I own the hostel/property", Icon: User },
+  { value: "agent", label: "Agent / Manager", desc: "I manage properties on behalf of owners", Icon: Users },
+  { value: "student", label: "Student Subletter", desc: "I have a spare space in my accommodation", Icon: GraduationCap },
+]
+
+function generateToken(): string {
+  return crypto.randomUUID()
+}
+
+function getOrCreatePartnerToken(): string {
+  const existing = localStorage.getItem("tobix_partner_token")
+  if (existing) return existing
+  const token = generateToken()
+  localStorage.setItem("tobix_partner_token", token)
+  return token
+}
+
 export default function ListHostelPage() {
   const router = useRouter()
   const [step, setStep] = useState<1 | 2 | 3>(1)
   const [loading, setLoading] = useState(false)
   const [submitted, setSubmitted] = useState(false)
-  const [applicationId, setApplicationId] = useState<string | null>(null)
+  const [partnerToken, setPartnerToken] = useState<string | null>(null)
+  const [hasExistingProfile, setHasExistingProfile] = useState(false)
+  const [checkingProfile, setCheckingProfile] = useState(true)
+  const [listingsOpen, setListingsOpen] = useState<boolean | null>(null)
 
   const [form, setForm] = useState({
     applicant_name: "",
     applicant_email: "",
     applicant_phone: "",
+    lister_type: "owner",
     hostel_name: "",
     location: "",
     type: "",
@@ -35,6 +57,19 @@ export default function ListHostelPage() {
     amenities: [] as string[],
   })
   const [errors, setErrors] = useState<Record<string, string>>({})
+
+  useEffect(() => {
+    const token = getOrCreatePartnerToken()
+    setPartnerToken(token)
+    // Check listings open status AND existing profile in parallel
+    Promise.all([
+      fetch("/api/site-settings/listings-open").then((r) => r.json()).catch(() => ({ open: true })),
+      fetch(`/api/hostel-partner/profile?token=${token}`).then((r) => r.ok).catch(() => false),
+    ]).then(([settings, hasProfile]) => {
+      setListingsOpen(settings.open !== false)
+      setHasExistingProfile(hasProfile as boolean)
+    }).finally(() => setCheckingProfile(false))
+  }, [])
 
   function set(key: keyof typeof form, value: string) {
     setForm((p) => ({ ...p, [key]: value }))
@@ -84,11 +119,12 @@ export default function ListHostelPage() {
           min_price: Number(form.min_price),
           max_price: Number(form.max_price),
           rooms_available: Number(form.rooms_available),
+          partner_token: partnerToken,
+          lister_type: form.lister_type,
         }),
       })
       const data = await res.json()
       if (res.ok && data.id) {
-        setApplicationId(data.id)
         setSubmitted(true)
       } else {
         alert(data.error ?? "Submission failed. Please try again.")
@@ -100,7 +136,71 @@ export default function ListHostelPage() {
     }
   }
 
-  if (submitted && applicationId) {
+  // Loading state while checking profile
+  if (checkingProfile) {
+    return (
+      <main className="min-h-screen bg-[#060b14] flex items-center justify-center">
+        <Loader2 size={28} className="text-cyan-400 animate-spin" />
+      </main>
+    )
+  }
+
+  // Listings are currently closed by admin
+  if (listingsOpen === false) {
+    return (
+      <main className="min-h-screen bg-[#060b14] flex items-center justify-center px-4">
+        <div className="max-w-md w-full bg-slate-900/60 border border-red-500/30 rounded-2xl p-8 text-center">
+          <div className="w-16 h-16 bg-red-500/10 border border-red-400/30 rounded-full flex items-center justify-center mx-auto mb-5">
+            <Lock size={32} className="text-red-400" />
+          </div>
+          <h1 className="text-white font-bold text-xl mb-2">Listings Temporarily Closed</h1>
+          <p className="text-slate-400 text-sm leading-relaxed mb-6">
+            We are not accepting new hostel listing applications at this time. Please check back soon or contact us on WhatsApp for more information.
+          </p>
+          <Link
+            href="/"
+            className="inline-block bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold py-3 px-6 rounded-xl text-sm transition-colors"
+          >
+            Back to Home
+          </Link>
+        </div>
+      </main>
+    )
+  }
+
+  // Device already has a profile — redirect them to dashboard
+  if (hasExistingProfile && !submitted) {
+    return (
+      <main className="min-h-screen bg-[#060b14] flex items-center justify-center px-4">
+        <div className="max-w-md w-full bg-slate-900/60 border border-slate-700/50 rounded-2xl p-8 text-center">
+          <div className="w-16 h-16 bg-cyan-500/10 border border-cyan-400/30 rounded-full flex items-center justify-center mx-auto mb-5">
+            <Building2 size={32} className="text-cyan-400" />
+          </div>
+          <h1 className="text-white font-bold text-xl mb-2">You already have a profile</h1>
+          <p className="text-slate-400 text-sm leading-relaxed mb-6">
+            This device is linked to an existing partner profile. Go to your dashboard to check status,
+            add more listings, or chat with admin.
+          </p>
+          <div className="flex flex-col gap-2">
+            <Link
+              href={`/partner/dashboard?token=${partnerToken}`}
+              className="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold py-3 rounded-xl text-sm transition-colors text-center"
+            >
+              Go to My Dashboard
+            </Link>
+            <button
+              onClick={() => setHasExistingProfile(false)}
+              className="w-full bg-slate-800 hover:bg-slate-700 text-slate-400 py-3 rounded-xl text-sm transition-colors"
+            >
+              List another hostel anyway
+            </button>
+          </div>
+        </div>
+      </main>
+    )
+  }
+
+  if (submitted) {
     return (
       <main className="min-h-screen bg-[#060b14] flex items-center justify-center px-4">
         <div className="max-w-md w-full bg-slate-900/60 border border-slate-700/50 rounded-2xl p-8 text-center">
@@ -112,14 +212,12 @@ export default function ListHostelPage() {
             Your hostel listing application has been received. Our team will review it within 24-48 hours.
             You will be notified via email at <span className="text-cyan-400">{form.applicant_email}</span>.
           </p>
-          <div className="bg-slate-800/60 border border-slate-700/50 rounded-xl p-4 mb-6 text-left">
-            <p className="text-slate-500 text-xs mb-1">Your Application ID</p>
-            <p className="text-cyan-400 font-mono text-sm font-bold">{applicationId.slice(0, 8).toUpperCase()}</p>
-            <p className="text-slate-600 text-xs mt-1">Save this to track your application</p>
-          </div>
+          <p className="text-slate-500 text-xs mb-6">
+            Your partner profile is saved to this device — you can always return to your dashboard from this browser.
+          </p>
           <div className="flex flex-col gap-2">
             <Link
-              href={`/partner/dashboard?id=${applicationId}`}
+              href={`/partner/dashboard?token=${partnerToken}`}
               className="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold py-3 rounded-xl text-sm transition-colors text-center"
             >
               Go to Partner Dashboard
@@ -150,7 +248,6 @@ export default function ListHostelPage() {
           </div>
           <span className="ml-auto text-xs text-slate-500">Step {step} of 3</span>
         </div>
-        {/* Progress bar */}
         <div className="h-0.5 bg-slate-800">
           <div
             className="h-full bg-cyan-400 transition-all duration-500"
@@ -160,19 +257,19 @@ export default function ListHostelPage() {
       </div>
 
       <div className="max-w-2xl mx-auto px-4 pt-8">
-        {/* Hero */}
+        {/* Hero — Step 1 only */}
         {step === 1 && (
           <div className="mb-8">
             <h1 className="text-2xl font-bold text-white text-balance mb-2">Earn by listing your hostel</h1>
             <p className="text-slate-400 text-sm leading-relaxed">
-              Tobix acts as the middle man — students negotiate and book through our AI, and you get verified tenants.
-              Fill in your details to apply as a partner.
+              Tobix acts as the middle man — students find your listing, connect via WhatsApp, and you get verified tenants.
+              Open to property owners, agents, and students subletting spare space.
             </p>
             <div className="grid grid-cols-3 gap-3 mt-5">
               {[
                 { title: "Apply", desc: "Submit your hostel details" },
                 { title: "Review", desc: "Admin approves in 24-48hrs" },
-                { title: "Earn", desc: "Get matched with students" },
+                { title: "Connect", desc: "Students reach you on WhatsApp" },
               ].map((s, i) => (
                 <div key={i} className="bg-slate-900/60 border border-slate-700/40 rounded-xl p-3 text-center">
                   <div className="w-6 h-6 bg-cyan-500/20 text-cyan-400 rounded-full flex items-center justify-center text-xs font-bold mx-auto mb-1.5">
@@ -186,10 +283,30 @@ export default function ListHostelPage() {
           </div>
         )}
 
-        {/* Step 1: Contact Info */}
+        {/* Step 1: Contact Info + Lister Type */}
         {step === 1 && (
           <div className="space-y-4">
-            <h2 className="text-white font-semibold text-base">Your Contact Details</h2>
+            <h2 className="text-white font-semibold text-base">Who are you?</h2>
+            <div className="grid grid-cols-3 gap-2">
+              {LISTER_TYPES.map(({ value, label, desc, Icon }) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => set("lister_type", value)}
+                  className={`flex flex-col items-center gap-1.5 p-3 rounded-xl border text-center transition-colors ${
+                    form.lister_type === value
+                      ? "bg-cyan-500/10 border-cyan-400/50 text-cyan-300"
+                      : "bg-slate-900/60 border-slate-700/50 text-slate-400 hover:border-slate-500"
+                  }`}
+                >
+                  <Icon size={18} />
+                  <span className="text-xs font-semibold">{label}</span>
+                  <span className="text-[10px] text-slate-500 hidden sm:block">{desc}</span>
+                </button>
+              ))}
+            </div>
+
+            <h2 className="text-white font-semibold text-base pt-2">Your Contact Details</h2>
             <div>
               <label className="text-slate-400 text-xs mb-1.5 block">Full Name *</label>
               <input
@@ -365,6 +482,7 @@ export default function ListHostelPage() {
             <div className="bg-slate-900/60 border border-slate-700/40 rounded-xl p-4 space-y-2">
               <h3 className="text-white text-xs font-semibold uppercase tracking-wider mb-3">Review Summary</h3>
               {[
+                ["Listing as", LISTER_TYPES.find(l => l.value === form.lister_type)?.label ?? form.lister_type],
                 ["Applicant", form.applicant_name],
                 ["Email", form.applicant_email],
                 ["Phone", form.applicant_phone],
@@ -385,7 +503,7 @@ export default function ListHostelPage() {
 
             <p className="text-slate-500 text-xs leading-relaxed">
               By submitting, you agree that Tobix Tech will review your application and may contact you for verification.
-              Images and supporting documents can be uploaded from your partner dashboard after approval.
+              Your profile is saved to this device — return anytime to manage your listings.
             </p>
 
             <div className="flex gap-3">

@@ -8,6 +8,7 @@ export async function POST(req: NextRequest) {
       applicant_name, applicant_email, applicant_phone,
       hostel_name, location, type, min_price, max_price,
       rooms_available, landlord_whatsapp, description, amenities,
+      partner_token, lister_type,
     } = body
 
     if (!applicant_name || !applicant_email || !applicant_phone ||
@@ -17,6 +18,16 @@ export async function POST(req: NextRequest) {
     }
 
     const supabase = await createClient()
+
+    // Check if new listings are currently open
+    const { data: setting } = await supabase
+      .from("site_settings")
+      .select("value")
+      .eq("key", "listings_open")
+      .single()
+    if (setting?.value === "false") {
+      return Response.json({ error: "New hostel listings are currently closed. Please check back later." }, { status: 503 })
+    }
 
     const { data, error } = await supabase
       .from("hostel_applications")
@@ -34,6 +45,8 @@ export async function POST(req: NextRequest) {
         description: description?.trim() ?? null,
         amenities: amenities ?? [],
         status: "pending",
+        partner_token: partner_token ?? null,
+        lister_type: lister_type ?? "owner",
       })
       .select("id")
       .single()
