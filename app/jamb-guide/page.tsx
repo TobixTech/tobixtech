@@ -12,6 +12,7 @@ import {
   FileText,
   Users,
 } from "lucide-react"
+import Image from "next/image"
 import Link from "next/link"
 import Script from "next/script"
 import type { Metadata } from "next"
@@ -235,11 +236,23 @@ export default async function JambGuidePage() {
       {/* Header */}
       <section className="py-16 px-4 md:px-12 lg:px-24 bg-[#0c1220]">
         <div className="max-w-7xl mx-auto space-y-5">
-          <div className="flex items-center gap-3">
-            <div className="h-px w-8 bg-cyan-400" />
-            <span className="text-cyan-400 text-xs font-semibold tracking-widest uppercase">
-              Admission Guide
-            </span>
+          <div className="flex items-center gap-4">
+            {/* FUOYE official logo */}
+            <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-white p-0.5 shadow-md border border-cyan-400/20 shrink-0">
+              <Image
+                src="https://fuoye.edu.ng/wp-content/uploads/2020/09/fuoye-logo.png"
+                alt="FUOYE official logo"
+                fill
+                className="object-contain p-1"
+                crossOrigin="anonymous"
+              />
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="h-px w-8 bg-cyan-400" />
+              <span className="text-cyan-400 text-xs font-semibold tracking-widest uppercase">
+                Admission Guide
+              </span>
+            </div>
           </div>
           <h1 className="text-3xl md:text-4xl font-bold text-pretty">
             Complete JAMB Guide for{" "}

@@ -1,9 +1,12 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import { GraduationCap, Search, ChevronDown, ChevronUp, Clock, Briefcase, ExternalLink, BookOpen, Star } from "lucide-react"
 import Link from "next/link"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
+
+const FUOYE_LOGO = "https://fuoye.edu.ng/wp-content/uploads/2020/09/fuoye-logo.png"
 
 interface Faculty {
   id: string
@@ -61,6 +64,18 @@ export default function AdmissionClient({ faculties, departments, academicYear }
       <section className="relative pt-20 pb-12 px-4 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-sky-950/20 to-transparent pointer-events-none" />
         <div className="max-w-4xl mx-auto relative text-center">
+          {/* FUOYE official logo */}
+          <div className="flex justify-center mb-4">
+            <div className="relative w-16 h-16 rounded-2xl overflow-hidden bg-white p-1 shadow-lg border border-sky-400/20">
+              <Image
+                src={FUOYE_LOGO}
+                alt="Federal University Oye-Ekiti (FUOYE) official logo"
+                fill
+                className="object-contain p-1"
+                crossOrigin="anonymous"
+              />
+            </div>
+          </div>
           <div className="inline-flex items-center gap-2 bg-sky-400/10 border border-sky-400/20 text-sky-400 text-xs font-medium px-3 py-1.5 rounded-full mb-5">
             <GraduationCap size={12} />
             FUOYE Admission Guide

@@ -40,18 +40,26 @@ export default function TobixAI() {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
   }, [messages])
 
-  const sendMessage = useCallback(() => {
+  const sendMessage = useCallback(async () => {
     const trimmed = inputValue.trim()
     if (!trimmed || isLoading) return
-    append({ role: "user", content: trimmed })
     setInputValue("")
+    try {
+      await append({ role: "user", content: trimmed })
+    } catch (e) {
+      console.error("TobixAI send error:", e)
+    }
     textareaRef.current?.focus()
-  }, [inputValue, isLoading, append])
+  }, [inputValue, isLoading, append, setInputValue])
 
   const handleSuggestion = useCallback(
-    (prompt: string) => {
+    async (prompt: string) => {
       if (isLoading) return
-      append({ role: "user", content: prompt })
+      try {
+        await append({ role: "user", content: prompt })
+      } catch (e) {
+        console.error("TobixAI suggestion error:", e)
+      }
     },
     [isLoading, append]
   )
@@ -179,9 +187,10 @@ export default function TobixAI() {
                 {suggestedPrompts.map((prompt, i) => (
                   <button
                     key={i}
-                    onClick={() => handleSuggestion(prompt)}
+                    type="button"
+                    onClick={() => { void handleSuggestion(prompt) }}
                     disabled={isLoading}
-                    className="text-xs bg-white/4 border border-white/10 text-slate-300 hover:text-cyan-400 hover:border-cyan-400/30 disabled:opacity-40 px-3 py-1.5 rounded-full transition-colors"
+                    className="text-xs bg-white/4 border border-white/10 text-slate-300 hover:text-cyan-400 hover:border-cyan-400/30 disabled:opacity-40 px-3 py-1.5 rounded-full transition-colors cursor-pointer"
                   >
                     {prompt}
                   </button>
@@ -207,9 +216,10 @@ export default function TobixAI() {
                 />
               </div>
               <button
-                onClick={sendMessage}
+                type="button"
+                onClick={() => { void sendMessage() }}
                 disabled={!inputValue.trim() || isLoading}
-                className="h-[52px] w-[52px] bg-cyan-500 hover:bg-cyan-400 disabled:bg-white/10 disabled:text-slate-500 text-slate-900 rounded-xl shrink-0 flex items-center justify-center transition-colors"
+                className="h-[52px] w-[52px] bg-cyan-500 hover:bg-cyan-400 disabled:bg-white/10 disabled:text-slate-500 text-slate-900 rounded-xl shrink-0 flex items-center justify-center transition-colors cursor-pointer"
               >
                 {isLoading ? (
                   <Loader2 className="h-4 w-4 animate-spin text-slate-400" />
