@@ -141,6 +141,16 @@ const modules = [
         ],
         correct: 1,
       },
+      {
+        question: "What is the best source audience for building a high-quality Lookalike Audience?",
+        options: [
+          "Your entire email list",
+          "Anyone who ever visited your page",
+          "Your highest-value customers",
+          "Random Facebook users",
+        ],
+        correct: 2,
+      },
     ],
   },
   {
@@ -196,6 +206,16 @@ const modules = [
           "Test one element at a time",
           "Only test headlines",
           "Never test creatives",
+        ],
+        correct: 1,
+      },
+      {
+        question: "What's the recommended rule for text on Facebook ad images?",
+        options: [
+          "Cover the image with as much text as possible",
+          "Keep text below 20% of the image area",
+          "Never include any text on images",
+          "Text should always be in the corner",
         ],
         correct: 1,
       },
