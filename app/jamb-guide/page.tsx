@@ -240,7 +240,7 @@ export default async function JambGuidePage() {
             {/* FUOYE official logo */}
             <div className="relative w-12 h-12 rounded-xl overflow-hidden bg-white p-0.5 shadow-md border border-cyan-400/20 shrink-0">
               <Image
-                src="https://fuoye.edu.ng/wp-content/uploads/2020/09/fuoye-logo.png"
+                src="/fuoye-logo.png"
                 alt="FUOYE official logo"
                 fill
                 className="object-contain p-1"

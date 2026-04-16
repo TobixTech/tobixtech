@@ -6,7 +6,7 @@ import { GraduationCap, Search, ChevronDown, ChevronUp, Clock, Briefcase, Extern
 import Link from "next/link"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
 
-const FUOYE_LOGO = "https://fuoye.edu.ng/wp-content/uploads/2020/09/fuoye-logo.png"
+const FUOYE_LOGO = "/fuoye-logo.png"
 
 interface Faculty {
   id: string
