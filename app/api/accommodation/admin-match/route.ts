@@ -18,14 +18,20 @@ export async function POST(req: Request) {
   const db = getDb()
 
   // Fetch both seeker rows in full
-  const [{ data: seekerA }, { data: seekerB }] = await Promise.all([
+  const [{ data: seekerA, error: errA }, { data: seekerB, error: errB }] = await Promise.all([
     db.from("roommate_seekers").select("*").eq("id", seekerAId).single(),
     db.from("roommate_seekers").select("*").eq("id", seekerBId).single(),
   ])
 
+  console.log("[admin-match] seekerA:", seekerA?.full_name, "errA:", errA?.message)
+  console.log("[admin-match] seekerB:", seekerB?.full_name, "errB:", errB?.message)
+
   if (!seekerA || !seekerB) {
-    return NextResponse.json({ error: "One or both seekers not found" }, { status: 404 })
+    return NextResponse.json({ error: "One or both seekers not found", errA: errA?.message, errB: errB?.message }, { status: 404 })
   }
+
+  console.log("[admin-match] seekerA session:", seekerA.session_id, "accommodation:", seekerA.accommodation_id)
+  console.log("[admin-match] seekerB session:", seekerB.session_id, "accommodation:", seekerB.accommodation_id)
 
   // 1. Update both seekers to matched status
   await Promise.all([
@@ -105,7 +111,7 @@ export async function POST(req: Request) {
   }
 
   // 4. Inject into seekerA's chat history
-  const { data: chatA } = await db
+  const { data: chatA, error: chatAErr } = await db
     .from("chat_histories")
     .select("id, messages")
     .eq("session_id", seekerA.session_id)
@@ -114,25 +120,32 @@ export async function POST(req: Request) {
     .limit(1)
     .maybeSingle()
 
+  console.log("[admin-match] chatA found:", !!chatA, "chatAErr:", chatAErr?.message)
+
+  let chatAResult: "updated" | "created" | "error" = "error"
   if (chatA) {
     const msgs = Array.isArray(chatA.messages) ? chatA.messages : []
-    await db.from("chat_histories").update({
+    const { error: upErr } = await db.from("chat_histories").update({
       messages: [...msgs, matchFoundMsg],
       updated_at: new Date().toISOString(),
     }).eq("id", chatA.id)
+    console.log("[admin-match] chatA update error:", upErr?.message)
+    chatAResult = upErr ? "error" : "updated"
   } else {
     // No existing chat — create one with just the notification
     const { data: accomRow } = await db.from("accommodations").select("name").eq("id", seekerA.accommodation_id).single()
-    await db.from("chat_histories").insert({
+    const { error: insErr } = await db.from("chat_histories").insert({
       session_id: seekerA.session_id,
       accommodation_id: seekerA.accommodation_id,
       accommodation_name: accomRow?.name ?? seekerA.accommodation_name ?? "Unknown",
       messages: [matchFoundMsg],
     })
+    console.log("[admin-match] chatA insert error:", insErr?.message)
+    chatAResult = insErr ? "error" : "created"
   }
 
   // 5. Inject into seekerB's chat history
-  const { data: chatB } = await db
+  const { data: chatB, error: chatBErr } = await db
     .from("chat_histories")
     .select("id, messages")
     .eq("session_id", seekerB.session_id)
@@ -141,27 +154,36 @@ export async function POST(req: Request) {
     .limit(1)
     .maybeSingle()
 
+  console.log("[admin-match] chatB found:", !!chatB, "chatBErr:", chatBErr?.message)
+
+  let chatBResult: "updated" | "created" | "error" = "error"
   if (chatB) {
     const msgs = Array.isArray(chatB.messages) ? chatB.messages : []
-    await db.from("chat_histories").update({
+    const { error: upErr } = await db.from("chat_histories").update({
       messages: [...msgs, matchProposalMsg],
       updated_at: new Date().toISOString(),
     }).eq("id", chatB.id)
+    console.log("[admin-match] chatB update error:", upErr?.message)
+    chatBResult = upErr ? "error" : "updated"
   } else {
     const { data: accomRow } = await db.from("accommodations").select("name").eq("id", seekerB.accommodation_id).single()
-    await db.from("chat_histories").insert({
+    const { error: insErr } = await db.from("chat_histories").insert({
       session_id: seekerB.session_id,
       accommodation_id: seekerB.accommodation_id,
       accommodation_name: accomRow?.name ?? seekerB.accommodation_name ?? "Unknown",
       messages: [matchProposalMsg],
     })
+    console.log("[admin-match] chatB insert error:", insErr?.message)
+    chatBResult = insErr ? "error" : "created"
   }
+
+  console.log("[admin-match] done. chatA:", chatAResult, "chatB:", chatBResult)
 
   return NextResponse.json({
     success: true,
     seekerA: seekerA.full_name,
     seekerB: seekerB.full_name,
-    chatAUpdated: !!chatA,
-    chatBUpdated: !!chatB,
+    chatAResult,
+    chatBResult,
   })
 }
