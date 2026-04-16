@@ -418,16 +418,27 @@ export default function AdminPage() {
 
   async function adminMatchRoommates(seekerA: RoommateSeeker, seekerB: RoommateSeeker) {
     setSaving(true)
-    await Promise.all([
-      supabase.from("roommate_seekers")
-        .update({ status: "matched", matched_with: seekerB.id, admin_matched: true, updated_at: new Date().toISOString() })
-        .eq("id", seekerA.id),
-      supabase.from("roommate_seekers")
-        .update({ status: "matched", matched_with: seekerA.id, admin_matched: true, updated_at: new Date().toISOString() })
-        .eq("id", seekerB.id),
-    ])
-    await fetchAll()
-    flash(`Matched ${seekerA.full_name} with ${seekerB.full_name}`)
+    try {
+      // Call the server-side route — it updates DB rows AND injects match
+      // notification messages into both users' chat histories so the AI
+      // is immediately aware of the match and can inform them in real-time.
+      const res = await fetch("/api/accommodation/admin-match", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ seekerAId: seekerA.id, seekerBId: seekerB.id }),
+      })
+      const json = await res.json()
+      if (!res.ok) {
+        flash(`Match failed: ${json.error ?? "Unknown error"}`)
+        setSaving(false)
+        return
+      }
+      await fetchAll()
+      flash(`Matched ${seekerA.full_name} with ${seekerB.full_name} — proposal sent to both chats!`)
+    } catch (err) {
+      console.error("[admin] adminMatchRoommates error:", err)
+      flash("Match failed — see console for details.")
+    }
     setSaving(false)
   }
 
