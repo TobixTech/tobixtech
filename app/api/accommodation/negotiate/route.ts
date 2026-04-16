@@ -336,23 +336,38 @@ RULES FOR USING THIS DATA:
               }
 
               // Inject a system match notification into the current user's chat history
+              // Use JSON.stringify to safely serialize all field values (handles quotes, special chars)
+              const matchFoundPayload = JSON.stringify({
+                partner_faculty: bestMatch.faculty ?? "Not stated",
+                partner_level: bestMatch.level ?? "Not stated",
+                partner_gender: bestMatch.gender ?? "Not stated",
+                partner_tribe: bestMatch.tribe ?? "Not stated",
+                partner_religion: bestMatch.religion ?? "Not stated",
+                seeker_id: String(savedSeeker.id),
+                partner_id: String(bestMatch.id),
+                accommodation_id: String(accommodationId),
+              })
               const matchNotificationMsg = {
                 role: "assistant",
                 id: crypto.randomUUID(),
-                parts: [{
-                  type: "text",
-                  text: `[MATCH_FOUND: {"partner_faculty":"${bestMatch.faculty ?? "Not stated"}","partner_level":"${bestMatch.level ?? "Not stated"}","partner_gender":"${bestMatch.gender ?? "Not stated"}","partner_tribe":"${bestMatch.tribe ?? "Not stated"}","partner_religion":"${bestMatch.religion ?? "Not stated"}","seeker_id":"${savedSeeker.id}","partner_id":"${bestMatch.id}","accommodation_id":"${accommodationId}"}]`,
-                }],
+                parts: [{ type: "text", text: `[MATCH_FOUND: ${matchFoundPayload}]` }],
               }
 
               // Inject into partner's chat history too
+              const matchProposalPayload = JSON.stringify({
+                partner_faculty: savedSeeker.faculty ?? "Not stated",
+                partner_level: savedSeeker.level ?? "Not stated",
+                partner_gender: savedSeeker.gender ?? "Not stated",
+                partner_tribe: savedSeeker.tribe ?? "Not stated",
+                partner_religion: savedSeeker.religion ?? "Not stated",
+                seeker_id: String(bestMatch.id),
+                partner_id: String(savedSeeker.id),
+                accommodation_id: String(accommodationId),
+              })
               const partnerNotificationMsg = {
                 role: "assistant",
                 id: crypto.randomUUID(),
-                parts: [{
-                  type: "text",
-                  text: `[MATCH_PROPOSAL: {"partner_faculty":"${savedSeeker.faculty ?? "Not stated"}","partner_level":"${savedSeeker.level ?? "Not stated"}","partner_gender":"${savedSeeker.gender ?? "Not stated"}","partner_tribe":"${savedSeeker.tribe ?? "Not stated"}","partner_religion":"${savedSeeker.religion ?? "Not stated"}","seeker_id":"${bestMatch.id}","partner_id":"${savedSeeker.id}","accommodation_id":"${accommodationId}"}]`,
-                }],
+                parts: [{ type: "text", text: `[MATCH_PROPOSAL: ${matchProposalPayload}]` }],
               }
 
               const messagesWithMatchNote = [...allMessages, matchNotificationMsg]
