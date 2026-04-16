@@ -280,6 +280,22 @@ function getOrCreateSessionId(): string {
   return id
 }
 
+interface PendingMatch {
+  seeker_id: string
+  partner_id: string
+  accommodation_id: string
+  type: "match_found" | "match_proposal"
+  partner_faculty: string
+  partner_level: string
+  partner_gender: string
+  partner_tribe: string
+  partner_religion: string
+  user_consent: string
+  partner_consent: string
+  has_chat_message: boolean
+  chat_id: string | null
+}
+
 export default function AccommodationClient({
   accommodations,
 }: {
@@ -297,6 +313,7 @@ export default function AccommodationClient({
   const [historyPanelOpen, setHistoryPanelOpen] = useState(false)
   const [pastSessions, setPastSessions] = useState<{ id: string; accommodation_id: string; accommodation_name: string; messages: unknown[]; updated_at: string }[]>([])
   const [pastSessionsLoading, setPastSessionsLoading] = useState(false)
+  const [pendingMatch, setPendingMatch] = useState<PendingMatch | null>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
   // Keep a ref to selected listing so prepareSendMessagesRequest can access latest value
@@ -370,18 +387,45 @@ export default function AccommodationClient({
         },
         (payload) => {
           const row = payload.new as { accommodation_id: string; messages: unknown[] }
-          if (
-            chatOpenRef.current &&
-            selectedListingIdRef.current === row.accommodation_id &&
-            Array.isArray(row.messages)
-          ) {
-            setMessages(row.messages as Parameters<typeof setMessages>[0])
+          if (Array.isArray(row.messages)) {
+            if (chatOpenRef.current && selectedListingIdRef.current === row.accommodation_id) {
+              // Chat is open on this listing — patch messages live
+              setMessages(row.messages as Parameters<typeof setMessages>[0])
+            } else {
+              // Chat is closed or on a different listing — check if there's a new match message
+              const hasMatch = row.messages.some((m: { parts?: { text?: string }[] }) =>
+                m?.parts?.some((p) => p?.text?.includes("[MATCH_FOUND") || p?.text?.includes("[MATCH_PROPOSAL"))
+              )
+              if (hasMatch) {
+                // Re-poll the pending-match endpoint to show the banner
+                fetch(`/api/accommodation/pending-match?sessionId=${sessionId}`)
+                  .then((r) => r.json())
+                  .then(({ match }) => { if (match) setPendingMatch(match) })
+                  .catch(() => {})
+              }
+            }
           }
         }
       )
       .subscribe()
     return () => { supabase.removeChannel(channel) }
   }, [sessionId, setMessages])
+
+  // Poll on mount for a pending match notification (covers admin-initiated matches
+  // that arrived while the user was offline or had no chat open)
+  useEffect(() => {
+    if (!sessionId) return
+    const poll = () => {
+      fetch(`/api/accommodation/pending-match?sessionId=${sessionId}`)
+        .then((r) => r.json())
+        .then(({ match }) => { setPendingMatch(match ?? null) })
+        .catch(() => {})
+    }
+    poll()
+    // Re-poll every 30 seconds in case an admin matches while the page is open
+    const interval = setInterval(poll, 30_000)
+    return () => clearInterval(interval)
+  }, [sessionId])
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
@@ -472,6 +516,85 @@ export default function AccommodationClient({
           </p>
         </div>
       </section>
+
+      {/* Pending Match Banner — shown when admin matches this session outside the chat */}
+      {pendingMatch && pendingMatch.user_consent !== "agreed" && (
+        <section className="max-w-5xl mx-auto px-4 mb-4">
+          <div className="rounded-2xl border border-cyan-500/30 bg-cyan-500/5 px-5 py-4">
+            <div className="flex items-start gap-3">
+              <Users size={18} className="text-cyan-400 mt-0.5 shrink-0" />
+              <div className="flex-1 min-w-0">
+                <p className="text-cyan-400 font-semibold text-sm mb-1">Roommate Match Found!</p>
+                <div className="grid grid-cols-2 gap-x-4 gap-y-0.5 text-xs text-slate-300 mb-3">
+                  {pendingMatch.partner_gender && <span>Gender: <span className="text-white font-medium">{pendingMatch.partner_gender}</span></span>}
+                  {pendingMatch.partner_level && <span>Level: <span className="text-white font-medium">{pendingMatch.partner_level}</span></span>}
+                  {pendingMatch.partner_faculty && <span>Faculty: <span className="text-white font-medium">{pendingMatch.partner_faculty}</span></span>}
+                  {pendingMatch.partner_tribe && <span>Tribe: <span className="text-white font-medium">{pendingMatch.partner_tribe}</span></span>}
+                  {pendingMatch.partner_religion && <span>Religion: <span className="text-white font-medium">{pendingMatch.partner_religion}</span></span>}
+                </div>
+                <div className="flex gap-2 flex-wrap">
+                  <button
+                    onClick={async () => {
+                      const res = await fetch("/api/accommodation/roommate-consent", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                          seekerId: pendingMatch.seeker_id,
+                          partnerId: pendingMatch.partner_id,
+                          accommodationId: pendingMatch.accommodation_id,
+                          sessionId,
+                          decision: "agreed",
+                        }),
+                      })
+                      const json = await res.json()
+                      if (json.outcome === "both_agreed" || json.outcome === "waiting" || json.outcome === "agreed") {
+                        setPendingMatch(null)
+                      }
+                    }}
+                    className="bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-xs font-medium px-4 py-1.5 rounded-lg transition-colors"
+                  >
+                    Agree to Match
+                  </button>
+                  <button
+                    onClick={async () => {
+                      await fetch("/api/accommodation/roommate-consent", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                          seekerId: pendingMatch.seeker_id,
+                          partnerId: pendingMatch.partner_id,
+                          accommodationId: pendingMatch.accommodation_id,
+                          sessionId,
+                          decision: "disagreed",
+                        }),
+                      })
+                      setPendingMatch(null)
+                    }}
+                    className="bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 text-xs font-medium px-4 py-1.5 rounded-lg transition-colors"
+                  >
+                    Decline
+                  </button>
+                  <button
+                    onClick={async () => {
+                      // Open the chat for the matched accommodation and load history
+                      const listing = liveListings.find((l) => l.id === pendingMatch.accommodation_id)
+                      if (listing) {
+                        await openChat(listing)
+                      }
+                    }}
+                    className="text-slate-400 hover:text-slate-200 text-xs underline underline-offset-2 transition-colors"
+                  >
+                    View in chat
+                  </button>
+                </div>
+              </div>
+              <button onClick={() => setPendingMatch(null)} className="text-slate-500 hover:text-slate-300 shrink-0">
+                <X size={14} />
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Search & Filter */}
       <section className="max-w-5xl mx-auto px-4 mb-8">
