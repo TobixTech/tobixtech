@@ -299,7 +299,28 @@ export default function AccommodationClient({
   const [pastSessionsLoading, setPastSessionsLoading] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
-  // Real-time subscription: patch rooms_available and is_available when any accommodation row changes
+  // Keep a ref to selected listing so prepareSendMessagesRequest can access latest value
+  const selectedListingRef = useRef<Accommodation | null>(null)
+  selectedListingRef.current = selectedListing
+
+  // useChat MUST be declared before any useEffect that references setMessages
+  const { messages, sendMessage, setMessages, status } = useChat({
+    transport: new DefaultChatTransport({
+      api: "/api/accommodation/negotiate",
+      // prepareSendMessagesRequest is the ONLY correct way to pass dynamic data with DefaultChatTransport
+      prepareSendMessagesRequest: ({ messages }) => ({
+        body: {
+          messages,
+          accommodationId: selectedListingRef.current?.id,
+          sessionId,
+        },
+      }),
+    }),
+  })
+
+  const isStreaming = status === "streaming" || status === "submitted"
+
+  // Real-time: patch rooms_available and is_available live when any accommodation row changes
   useEffect(() => {
     const supabase = createClient()
     const channel = supabase
@@ -316,7 +337,6 @@ export default function AccommodationClient({
                 : a
             )
           )
-          // Also patch selectedListing if it's the updated one
           setSelectedListing((prev) =>
             prev && prev.id === updated.id
               ? { ...prev, rooms_available: updated.rooms_available, is_available: updated.is_available }
@@ -325,15 +345,11 @@ export default function AccommodationClient({
         }
       )
       .subscribe()
-
-    return () => {
-      supabase.removeChannel(channel)
-    }
+    return () => { supabase.removeChannel(channel) }
   }, [])
 
-  // Real-time subscription: pick up match notification messages injected into chat_histories by the server
-  // This fires for user B (match_proposal) who already has chat open when the server writes to their DB row.
-  // It also fires for user A to confirm the match card is visible immediately after onFinish.
+  // Real-time: receive match notification messages injected into chat_histories by the server
+  // Fires for user B (MATCH_PROPOSAL) who has chat open, and confirms for user A immediately after onFinish
   const chatOpenRef = useRef(false)
   chatOpenRef.current = chatOpen
   const selectedListingIdRef = useRef<string | undefined>(undefined)
@@ -354,7 +370,6 @@ export default function AccommodationClient({
         },
         (payload) => {
           const row = payload.new as { accommodation_id: string; messages: unknown[] }
-          // Only update messages if the user currently has this accommodation chat open
           if (
             chatOpenRef.current &&
             selectedListingIdRef.current === row.accommodation_id &&
@@ -365,31 +380,8 @@ export default function AccommodationClient({
         }
       )
       .subscribe()
-
-    return () => {
-      supabase.removeChannel(channel)
-    }
+    return () => { supabase.removeChannel(channel) }
   }, [sessionId, setMessages])
-
-  // Keep a ref to selected listing so prepareSendMessagesRequest can access latest value
-  const selectedListingRef = useRef<Accommodation | null>(null)
-  selectedListingRef.current = selectedListing
-
-  const { messages, sendMessage, setMessages, status } = useChat({
-    transport: new DefaultChatTransport({
-      api: "/api/accommodation/negotiate",
-      // prepareSendMessagesRequest is the ONLY correct way to pass dynamic data with DefaultChatTransport
-      prepareSendMessagesRequest: ({ messages }) => ({
-        body: {
-          messages,
-          accommodationId: selectedListingRef.current?.id,
-          sessionId,
-        },
-      }),
-    }),
-  })
-
-  const isStreaming = status === "streaming" || status === "submitted"
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
