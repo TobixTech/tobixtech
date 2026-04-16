@@ -60,6 +60,7 @@ type Tab =
   | "partner_applications"
   | "settings"
   | "roommate_matching"
+  | "booking_groups"
 
 interface HostelApplication {
   id: string
@@ -101,12 +102,44 @@ interface Accommodation {
   min_price: number
   max_price: number
   rooms_available: number
+  max_roommates: number
   amenities: string[]
   description: string
   image_url: string
   landlord_whatsapp: string
   is_available: boolean
   ai_rules: string | null
+}
+
+interface BookingGroupSummary {
+  id: string
+  group_code: string
+  accommodation_id: string | null
+  accommodation_name: string | null
+  total_price: number
+  max_occupants: number
+  current_occupants: number
+  status: "forming" | "complete" | "paid" | "cancelled" | "expired"
+  created_at: string
+  updated_at: string
+  expires_at: string
+  paid_count: number
+  total_codes: number
+  amount_collected: number
+}
+
+interface AgreementSlot {
+  id: string
+  code: string
+  group_id: string | null
+  slot_number: number | null
+  share_amount: number | null
+  payment_status: "unpaid" | "paid" | "refunded" | null
+  occupant_name: string | null
+  occupant_whatsapp: string | null
+  verified_by_name: string | null
+  paid_at: string | null
+  created_at: string
 }
 
 interface RoommateSeeker {
@@ -305,6 +338,11 @@ export default function AdminPage() {
   const [rmSelectedA, setRmSelectedA] = useState<RoommateSeeker | null>(null)
   const [rmSelectedB, setRmSelectedB] = useState<RoommateSeeker | null>(null)
   const [rmConfirmModal, setRmConfirmModal] = useState(false)
+  const [bookingGroups, setBookingGroups] = useState<BookingGroupSummary[]>([])
+  const [bookingSlots, setBookingSlots] = useState<Record<string, AgreementSlot[]>>({})
+  const [bgSearch, setBgSearch] = useState("")
+  const [bgStatusFilter, setBgStatusFilter] = useState<"all" | "forming" | "complete" | "paid" | "cancelled" | "expired">("all")
+  const [expandedBookingGroup, setExpandedBookingGroup] = useState<string | null>(null)
   const [editingAppRules, setEditingAppRules] = useState<string>("")
   const [adminNotesInput, setAdminNotesInput] = useState<string>("")
   const [mediaImgUrls, setMediaImgUrls] = useState<string>("")
@@ -352,6 +390,12 @@ export default function AdminPage() {
         supabase.from("hostel_applications").select("*").order("created_at", { ascending: false }),
         supabase.from("site_settings").select("key, value"),
         supabase.from("roommate_seekers").select("*").order("created_at", { ascending: false }),
+        supabase.from("booking_group_summary").select("*").order("created_at", { ascending: false }),
+        supabase
+          .from("agreement_codes")
+          .select("id, code, group_id, slot_number, share_amount, payment_status, occupant_name, occupant_whatsapp, verified_by_name, paid_at, created_at")
+          .not("group_id", "is", null)
+          .order("slot_number", { ascending: true }),
       ])
 
       const val = <T,>(r: PromiseSettledResult<T>, fallback: T): T =>
@@ -371,6 +415,8 @@ export default function AdminPage() {
       const partnerApps = val(results[11], { data: [] }) as { data: HostelApplication[] | null }
       const siteSettings = val(results[12], { data: [] }) as { data: { key: string; value: string }[] | null }
       const roommateRows = val(results[13], { data: [] }) as { data: RoommateSeeker[] | null }
+      const bookingGroupsRows = val(results[14], { data: [] }) as { data: BookingGroupSummary[] | null }
+      const bookingSlotsRows = val(results[15], { data: [] }) as { data: AgreementSlot[] | null }
 
       setAccommodations(accoms.data || [])
       setBlogPosts(posts.data || [])
@@ -398,6 +444,16 @@ export default function AdminPage() {
         rmMap[seeker.accommodation_id].push(seeker)
       }
       setRoommateSeekersMap(rmMap)
+
+      // Booking groups
+      setBookingGroups(bookingGroupsRows.data || [])
+      const slotsMap: Record<string, AgreementSlot[]> = {}
+      for (const slot of (bookingSlotsRows.data || [])) {
+        if (!slot.group_id) continue
+        if (!slotsMap[slot.group_id]) slotsMap[slot.group_id] = []
+        slotsMap[slot.group_id].push(slot)
+      }
+      setBookingSlots(slotsMap)
     } catch (err) {
       console.error("[admin] fetchAll error:", err)
     } finally {
@@ -922,6 +978,12 @@ export default function AdminPage() {
       icon: <Heart size={14} />,
       count: roommateSeekersAll.filter((s) => s.status === "seeking").length,
     },
+    {
+      id: "booking_groups",
+      label: "Booking Groups",
+      icon: <Users2 size={14} />,
+      count: bookingGroups.filter((g) => g.status === "forming" || g.status === "complete").length,
+    },
   ]
 
   const SaveCancel = ({ onSave, onCancel }: { onSave: () => void; onCancel: () => void }) => (
@@ -1026,6 +1088,7 @@ export default function AdminPage() {
                         is_available: true,
                         amenities: [],
                         rooms_available: 1,
+                        max_roommates: 1,
                         min_price: 10000,
                         max_price: 30000,
                         ai_rules: "",
@@ -1079,6 +1142,20 @@ export default function AdminPage() {
                           }
                           className={inputCls}
                         />
+                      </Field>
+                      <Field label="Max Roommates per Apartment (1–4)">
+                        <select
+                          value={editingAccom.max_roommates ?? 1}
+                          onChange={(e) =>
+                            setEditingAccom({ ...editingAccom, max_roommates: Number(e.target.value) })
+                          }
+                          className={inputCls}
+                        >
+                          <option value={1}>1 — Solo only</option>
+                          <option value={2}>2 — Up to 2 roommates</option>
+                          <option value={3}>3 — Up to 3 roommates</option>
+                          <option value={4}>4 — Up to 4 roommates</option>
+                        </select>
                       </Field>
                       <Field label="Min Price (₦) — AI will never go below this">
                         <input
@@ -1207,7 +1284,7 @@ export default function AdminPage() {
                         ₦{a.min_price.toLocaleString()} – ₦{a.max_price.toLocaleString()}
                       </p>
                       <p className="text-slate-500 text-xs mb-2">
-                        {a.rooms_available} room(s) · {a.amenities?.join(", ")}
+                        {a.rooms_available} room(s) · Max {a.max_roommates ?? 1} occupant(s) · {a.amenities?.join(", ")}
                       </p>
                       {a.ai_rules && (
                         <div className="flex items-center gap-1.5 text-xs text-cyan-400/70 mb-3">
@@ -3549,6 +3626,208 @@ export default function AdminPage() {
                           <span>Registered: {new Date(seeker.created_at).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" })}</span>
                           {seeker.whatsapp && <span className="text-slate-400">WA: {seeker.whatsapp}</span>}
                         </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+            </div>
+          )
+        })()}
+
+        {/* =================================================================
+             BOOKING GROUPS TAB — every confirmed booking grouped by code.
+             Solo bookings show one slot; shared show 2..4 slots with
+             per-person payment status. This is what the WhatsApp landlord
+             bot will read from to verify payment sessions.
+        ================================================================= */}
+        {tab === "booking_groups" && (() => {
+          const filtered = bookingGroups.filter((g) => {
+            if (bgStatusFilter !== "all" && g.status !== bgStatusFilter) return false
+            if (bgSearch.trim()) {
+              const q = bgSearch.toLowerCase().trim()
+              if (
+                !g.group_code.toLowerCase().includes(q) &&
+                !(g.accommodation_name ?? "").toLowerCase().includes(q)
+              ) return false
+            }
+            return true
+          })
+
+          const statusStyle = (s: BookingGroupSummary["status"]) => {
+            switch (s) {
+              case "forming":   return "bg-amber-500/10 text-amber-400 border-amber-500/20"
+              case "complete":  return "bg-sky-500/10 text-sky-400 border-sky-500/20"
+              case "paid":      return "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+              case "cancelled": return "bg-slate-700 text-slate-400 border-slate-600"
+              case "expired":   return "bg-rose-500/10 text-rose-400 border-rose-500/20"
+              default:          return "bg-slate-700 text-slate-400 border-slate-600"
+            }
+          }
+
+          return (
+            <div className="space-y-6">
+              <div className="flex items-center justify-between flex-wrap gap-3">
+                <div>
+                  <h2 className="text-xl font-bold flex items-center gap-2">
+                    <Users2 size={18} className="text-cyan-400" /> Booking Groups
+                  </h2>
+                  <p className="text-slate-400 text-sm">
+                    Every confirmed accommodation deal. Solo = 1 slot. Shared = up to 4 slots,
+                    each with its own person code like <span className="font-mono text-cyan-400">TBX4K9-1</span>.
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <div className="relative">
+                    <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+                    <input
+                      type="text"
+                      value={bgSearch}
+                      onChange={(e) => setBgSearch(e.target.value)}
+                      placeholder="Search by code or apartment..."
+                      className="bg-slate-900/80 border border-slate-700 rounded-xl text-sm pl-8 pr-3 py-1.5 focus:outline-none focus:border-cyan-400/50"
+                    />
+                  </div>
+                  <select
+                    value={bgStatusFilter}
+                    onChange={(e) => setBgStatusFilter(e.target.value as typeof bgStatusFilter)}
+                    className="bg-slate-900/80 border border-slate-700 rounded-xl text-sm px-3 py-1.5 focus:outline-none focus:border-cyan-400/50"
+                  >
+                    <option value="all">All statuses</option>
+                    <option value="forming">Forming</option>
+                    <option value="complete">Complete</option>
+                    <option value="paid">Paid</option>
+                    <option value="cancelled">Cancelled</option>
+                    <option value="expired">Expired</option>
+                  </select>
+                  <button
+                    onClick={fetchAll}
+                    className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition-colors"
+                  >
+                    <RefreshCw size={12} /> Refresh
+                  </button>
+                </div>
+              </div>
+
+              {filtered.length === 0 ? (
+                <div className="bg-slate-900/60 border border-slate-700/50 rounded-2xl p-10 text-center">
+                  <Users2 size={28} className="mx-auto text-slate-600 mb-2" />
+                  <p className="font-medium">No booking groups yet</p>
+                  <p className="text-xs text-slate-500 mt-1">
+                    Groups are created automatically when a student confirms a deal with TobixAI.
+                  </p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  {filtered.map((group) => {
+                    const slots = bookingSlots[group.id] ?? []
+                    const isOpen = expandedBookingGroup === group.id
+                    const paidPct = group.max_occupants > 0
+                      ? Math.round((group.paid_count / group.max_occupants) * 100)
+                      : 0
+
+                    return (
+                      <div key={group.id} className="bg-slate-900/60 border border-slate-700/50 rounded-2xl p-5">
+                        <div className="flex items-start justify-between gap-3 mb-3">
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2 mb-1">
+                              <span className="font-mono text-lg font-bold text-cyan-400 tracking-wider">
+                                {group.group_code}
+                              </span>
+                              <span className={`text-xs px-2 py-0.5 rounded-full border font-medium ${statusStyle(group.status)}`}>
+                                {group.status}
+                              </span>
+                            </div>
+                            <p className="text-sm text-white truncate">{group.accommodation_name ?? "Unknown apartment"}</p>
+                            <p className="text-xs text-slate-500 mt-0.5">
+                              Created {new Date(group.created_at).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" })}
+                              {" · "}
+                              Expires {new Date(group.expires_at).toLocaleDateString("en-NG", { day: "numeric", month: "short" })}
+                            </p>
+                          </div>
+                          <div className="text-right shrink-0">
+                            <p className="text-emerald-400 font-semibold text-sm">
+                              ₦{(group.total_price ?? 0).toLocaleString()}
+                            </p>
+                            <p className="text-xs text-slate-500">total / year</p>
+                          </div>
+                        </div>
+
+                        {/* Occupancy bar */}
+                        <div className="mb-3">
+                          <div className="flex items-center justify-between text-xs mb-1">
+                            <span className="text-slate-400">
+                              {group.current_occupants}/{group.max_occupants} occupant{group.max_occupants > 1 ? "s" : ""}
+                            </span>
+                            <span className="text-slate-400">
+                              {group.paid_count}/{group.max_occupants} paid · ₦{group.amount_collected.toLocaleString()}
+                            </span>
+                          </div>
+                          <div className="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                            <div
+                              className="h-full bg-cyan-400 transition-all"
+                              style={{ width: `${paidPct}%` }}
+                            />
+                          </div>
+                        </div>
+
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <button
+                            onClick={() => setExpandedBookingGroup(isOpen ? null : group.id)}
+                            className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition-colors"
+                          >
+                            {isOpen ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+                            {isOpen ? "Hide slots" : `View ${slots.length} slot${slots.length === 1 ? "" : "s"}`}
+                          </button>
+                          <a
+                            href={`/booking/${group.group_code}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1.5 text-xs bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 px-3 py-1.5 rounded-lg transition-colors"
+                          >
+                            <Eye size={12} /> Public page
+                          </a>
+                        </div>
+
+                        {isOpen && (
+                          <div className="mt-4 border-t border-slate-700/50 pt-4 space-y-2">
+                            {slots.length === 0 ? (
+                              <p className="text-xs text-slate-500">No slots linked yet.</p>
+                            ) : slots
+                              .slice()
+                              .sort((a, b) => (a.slot_number ?? 0) - (b.slot_number ?? 0))
+                              .map((s) => (
+                                <div key={s.id} className="bg-slate-950/50 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-3">
+                                  <div className="min-w-0">
+                                    <div className="flex items-center gap-2">
+                                      <span className="font-mono text-sm text-cyan-300">{s.code}</span>
+                                      <span className="text-xs text-slate-500">slot {s.slot_number ?? "?"}</span>
+                                    </div>
+                                    <p className="text-xs text-slate-400 truncate">
+                                      {s.occupant_name ?? s.verified_by_name ?? "Not named yet"}
+                                      {s.occupant_whatsapp ? ` · ${s.occupant_whatsapp}` : ""}
+                                    </p>
+                                  </div>
+                                  <div className="text-right shrink-0">
+                                    <p className="text-xs text-slate-400">
+                                      ₦{(s.share_amount ?? 0).toLocaleString()}
+                                    </p>
+                                    <span
+                                      className={`text-[10px] px-2 py-0.5 rounded-full border inline-block mt-0.5 ${
+                                        s.payment_status === "paid"
+                                          ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                                          : s.payment_status === "refunded"
+                                          ? "bg-slate-700 text-slate-400 border-slate-600"
+                                          : "bg-amber-500/10 text-amber-400 border-amber-500/20"
+                                      }`}
+                                    >
+                                      {s.payment_status ?? "unpaid"}
+                                    </span>
+                                  </div>
+                                </div>
+                              ))}
+                          </div>
+                        )}
                       </div>
                     )
                   })}

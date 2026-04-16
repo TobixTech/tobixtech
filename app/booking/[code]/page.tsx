@@ -1,0 +1,133 @@
+import { createClient } from "@/lib/supabase/server"
+import { notFound } from "next/navigation"
+import type { Metadata } from "next"
+import BookingStatusClient from "./booking-status-client"
+
+export const dynamic = "force-dynamic"
+export const revalidate = 0
+
+type BookingGroup = {
+  id: string
+  group_code: string
+  accommodation_id: string | null
+  accommodation_name: string | null
+  total_price: number
+  max_occupants: number
+  current_occupants: number
+  status: "forming" | "complete" | "paid" | "cancelled" | "expired"
+  created_at: string
+  expires_at: string
+}
+
+type Slot = {
+  id: string
+  code: string
+  slot_number: number | null
+  share_amount: number | null
+  payment_status: "unpaid" | "paid" | "refunded" | null
+  occupant_name: string | null
+  occupant_whatsapp: string | null
+  verified_by_name: string | null
+  paid_at: string | null
+}
+
+type Accommodation = {
+  id: string
+  name: string
+  location: string
+  type: string
+  landlord_whatsapp: string | null
+  image_url: string | null
+}
+
+/**
+ * Look up a booking group by either:
+ *   - a group code ("TBX4K9")
+ *   - a person code ("TBX4K9-1") — normalized to the group code
+ */
+async function lookupGroup(input: string): Promise<BookingGroup | null> {
+  const supabase = await createClient()
+  const normalized = input.trim().toUpperCase()
+  const groupCode = normalized.includes("-") ? normalized.split("-")[0] : normalized
+
+  const { data } = await supabase
+    .from("booking_groups")
+    .select("*")
+    .eq("group_code", groupCode)
+    .maybeSingle()
+
+  if (data) return data as BookingGroup
+
+  // Fallback: maybe a legacy agreement_code that never got its group_id backfilled
+  const { data: legacy } = await supabase
+    .from("agreement_codes")
+    .select("group_id")
+    .eq("code", normalized)
+    .maybeSingle()
+
+  if (legacy?.group_id) {
+    const { data: g } = await supabase
+      .from("booking_groups")
+      .select("*")
+      .eq("id", legacy.group_id)
+      .maybeSingle()
+    return (g as BookingGroup) ?? null
+  }
+
+  return null
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ code: string }>
+}): Promise<Metadata> {
+  const { code } = await params
+  const group = await lookupGroup(code)
+  if (!group) {
+    return { title: "Booking not found" }
+  }
+  return {
+    title: `Booking ${group.group_code} — ${group.accommodation_name ?? "Accommodation"}`,
+    description: `Live status for FUOYE accommodation booking ${group.group_code}.`,
+    robots: { index: false, follow: false },
+  }
+}
+
+export default async function BookingStatusPage({
+  params,
+}: {
+  params: Promise<{ code: string }>
+}) {
+  const { code } = await params
+  const group = await lookupGroup(code)
+
+  if (!group) {
+    notFound()
+  }
+
+  const supabase = await createClient()
+
+  const [{ data: slots }, { data: accommodation }] = await Promise.all([
+    supabase
+      .from("agreement_codes")
+      .select("id, code, slot_number, share_amount, payment_status, occupant_name, occupant_whatsapp, verified_by_name, paid_at")
+      .eq("group_id", group.id)
+      .order("slot_number", { ascending: true }),
+    group.accommodation_id
+      ? supabase
+          .from("accommodations")
+          .select("id, name, location, type, landlord_whatsapp, image_url")
+          .eq("id", group.accommodation_id)
+          .maybeSingle()
+      : Promise.resolve({ data: null }),
+  ])
+
+  return (
+    <BookingStatusClient
+      initialGroup={group}
+      initialSlots={(slots as Slot[]) ?? []}
+      accommodation={accommodation as Accommodation | null}
+    />
+  )
+}

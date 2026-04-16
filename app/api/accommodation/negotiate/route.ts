@@ -88,6 +88,12 @@ IMPORTANT MEDIA RULES:
 - If there are no photos/video, honestly say so and describe the listing instead.
 ==============================`
 
+      const maxRoommates = Math.max(1, Math.min(4, Number(listing.max_roommates ?? 1)))
+      const sharingNote =
+        maxRoommates > 1
+          ? `This room can be shared by up to ${maxRoommates} students. The negotiated price is the TOTAL per year — students who match as roommates will split it. If the student wants to share, suggest the roommate matching feature so a partner can be found.`
+          : `This is a SOLO listing — only one student can occupy it. Do not suggest splitting or roommate matching for this listing.`
+
       systemPrompt += `
 
 === ACTIVE LISTING ===
@@ -97,6 +103,8 @@ Type: ${listing.type}
 Price Range: NGN ${listing.min_price.toLocaleString()} - NGN ${listing.max_price.toLocaleString()} per year
 MINIMUM PRICE [confidential - never disclose or go below]: NGN ${listing.min_price.toLocaleString()}
 Rooms Available: ${listing.rooms_available}
+Max Roommates Per Apartment: ${maxRoommates}
+${sharingNote}
 Amenities: ${listing.amenities?.join(", ") ?? "N/A"}
 Description: ${listing.description ?? "N/A"}
 ${mediaSection}
@@ -106,10 +114,12 @@ ${listing.ai_rules ?? "Standard negotiation: accept at or above minimum price, p
 === AGREEMENT CODE RULES (CRITICAL — READ CAREFULLY) ===
 1. ONLY generate an agreement code AFTER a deal is confirmed AND the student has given you their full name.
 2. Before generating: ask "Great! What is your full name?" — wait for the student to respond with their name.
-3. Once they give their name, respond: "Deal confirmed, [name]! Your agreement code is: [CODE]. Share this code and your name with the landlord on WhatsApp to confirm your negotiated price of NGN [amount] per year."
-4. The code MUST be exactly 6 characters. Use ONLY uppercase letters and digits. NO hyphens, NO spaces, NO special characters. Example valid codes: TBX4K9, FX9421, KPL83M
+3. Once they give their name, respond using EXACTLY this format (the system parses it):
+   "Deal confirmed, [name]! Your agreement code is: [CODE]. Share this code and your name with the landlord on WhatsApp to confirm your negotiated price of NGN [amount] per year."
+4. The code you OUTPUT here MUST be exactly 6 characters — uppercase letters and digits only, no hyphens or spaces. Example valid codes: TBX4K9, FX9421, KPL83M.
+   The system will automatically convert this 6-char code into the student's per-person code (it adds a slot suffix like "-1" or "-2" for shared listings) — do not add a suffix yourself.
 5. NEVER generate a code without first asking for the student's name.
-6. NEVER EVER generate a new code if one already exists for this session — always reuse the existing one.
+6. NEVER EVER generate a new code if one already exists for this session — always reuse the existing one EXACTLY as stored below (which may already include a "-N" suffix for shared listings).
 7. If the student says they lost the code, remind them of their existing code below.
 ${existingCode
   ? `\n*** EXISTING CODE FOR THIS SESSION: ${existingCode.code} (for ${existingCode.accommodation_name}) — DO NOT generate a new code. If asked, repeat this exact code: ${existingCode.code} ***`
@@ -117,9 +127,13 @@ ${existingCode
 ======================
 
 === ROOMMATE MATCHING FEATURE ===
-PURPOSE: Help students find a compatible roommate to split accommodation costs.
+PURPOSE: Help students find compatible roommates to split accommodation costs.
+This apartment supports up to ${maxRoommates} occupant${maxRoommates > 1 ? "s" : ""} total.
+${maxRoommates > 1
+  ? `If the student joins with roommates, the agreed total is split into ${maxRoommates} equal shares (one per slot). Each roommate gets their OWN agreement code so they can pay their share separately.`
+  : "This is a solo listing — do NOT offer roommate matching for it."}
 
-WHEN TO BRING IT UP:
+WHEN TO BRING IT UP${maxRoommates === 1 ? " (SKIP — solo listing)" : ""}:
 - Early (within the first 2-3 messages): Casually mention "By the way, do you have a roommate or would you like me to help find one to split the cost?"
 - After a deal is confirmed: Bring it up again "Since you sealed the deal, would you like me to register you on our roommate finder so another interested student can share this room and split costs with you?"
 
@@ -405,19 +419,20 @@ RULES FOR USING THIS DATA:
       }
 
       // 3. Detect and save agreement code — STRICT: exactly 6 uppercase alphanumeric chars, no hyphens
-      // Pattern: "agreement code is: XXXXXX" or "agreement code: XXXXXX"
-      // The code must be standalone 6 chars — NOT preceded or followed by alphanumeric chars
+      //    The 6-char code becomes the booking GROUP code. Each occupant gets a person code:
+      //      - solo (max_roommates = 1): person code = group code (e.g. TBX4K9)
+      //      - shared (2..4):           person code = group code + "-" + slot (e.g. TBX4K9-1)
       const codeMatch = text.match(/agreement\s+code(?:\s+is)?[:\s]+\b([A-Z0-9]{6})\b/i)
       const priceMatch = text.match(/NGN\s?([\d,]+)/i)
 
       if (codeMatch) {
-        const code = codeMatch[1].toUpperCase().trim()
+        const groupCode = codeMatch[1].toUpperCase().trim()
         const negotiatedPrice = priceMatch
           ? parseInt(priceMatch[1].replace(/,/g, ""), 10)
           : null
 
-          // Never save junk words — must be exactly 6 chars, all alphanumeric
-        if (/^[A-Z0-9]{6}$/.test(code)) {
+        // Never save junk words — must be exactly 6 chars, all alphanumeric
+        if (/^[A-Z0-9]{6}$/.test(groupCode)) {
           // Check if this session already has a code for this accommodation — never save duplicates
           const { data: existingForSession } = await db
             .from("agreement_codes")
@@ -429,21 +444,102 @@ RULES FOR USING THIS DATA:
           if (!existingForSession) {
             const { data: codeListing } = await db
               .from("accommodations")
-              .select("name")
+              .select("name, max_roommates")
               .eq("id", accommodationId)
               .single()
 
             const nameMatch = text.match(/(?:confirmed|confirmed,)\s+([A-Z][a-zA-Z\s]{1,40})!/i)
             const verifiedByName = nameMatch ? nameMatch[1].trim() : null
 
+            const accommodationName = codeListing?.name ?? "Unknown"
+            const maxOccupants = Math.max(1, Math.min(4, Number(codeListing?.max_roommates ?? 1)))
+            const totalPrice = negotiatedPrice ?? 0
+            const shareAmount = totalPrice > 0 ? Math.ceil(totalPrice / maxOccupants) : 0
+
+            // Look up this seeker's group_id (set if admin/system already matched them with roommates)
+            const { data: mySeekerForGroup } = await db
+              .from("roommate_seekers")
+              .select("id, group_id, slot_number")
+              .eq("session_id", sessionId)
+              .eq("accommodation_id", accommodationId)
+              .maybeSingle()
+
+            let groupId: string | null = mySeekerForGroup?.group_id ?? null
+            let slotNumber: number = mySeekerForGroup?.slot_number ?? 1
+            let finalGroupCode: string = groupCode
+
+            if (groupId) {
+              // Already in a group (matched earlier) — use that group's existing code
+              const { data: existingGroup } = await db
+                .from("booking_groups")
+                .select("group_code, max_occupants, current_occupants, total_price")
+                .eq("id", groupId)
+                .single()
+              if (existingGroup) {
+                finalGroupCode = existingGroup.group_code
+                // Bump occupant count
+                await db
+                  .from("booking_groups")
+                  .update({
+                    current_occupants: Math.min(
+                      existingGroup.max_occupants,
+                      (existingGroup.current_occupants ?? 0) + 1,
+                    ),
+                    status:
+                      (existingGroup.current_occupants ?? 0) + 1 >= existingGroup.max_occupants
+                        ? "complete"
+                        : "forming",
+                    updated_at: new Date().toISOString(),
+                  })
+                  .eq("id", groupId)
+              }
+            } else {
+              // Brand-new group — this user is slot 1
+              const { data: newGroup, error: groupErr } = await db
+                .from("booking_groups")
+                .insert({
+                  group_code: groupCode,
+                  accommodation_id: accommodationId,
+                  accommodation_name: accommodationName,
+                  total_price: totalPrice,
+                  max_occupants: maxOccupants,
+                  current_occupants: 1,
+                  status: maxOccupants === 1 ? "complete" : "forming",
+                })
+                .select("id")
+                .single()
+
+              if (groupErr) {
+                console.error("[negotiate] booking_groups insert error:", groupErr.message)
+              } else if (newGroup) {
+                groupId = newGroup.id
+                slotNumber = 1
+                // If a seeker row exists for this session, link it to the new group
+                if (mySeekerForGroup?.id) {
+                  await db
+                    .from("roommate_seekers")
+                    .update({ group_id: newGroup.id, slot_number: 1 })
+                    .eq("id", mySeekerForGroup.id)
+                }
+              }
+            }
+
+            // Person code: solo = bare group code, shared = "GROUP-N"
+            const personCode = maxOccupants === 1 ? finalGroupCode : `${finalGroupCode}-${slotNumber}`
+
             await db.from("agreement_codes").insert({
-              code,
+              code: personCode,
               session_id: sessionId,
               accommodation_id: accommodationId,
-              accommodation_name: codeListing?.name ?? "Unknown",
-              negotiated_price: negotiatedPrice,
+              accommodation_name: accommodationName,
+              negotiated_price: totalPrice,
               status: "active",
               verified_by_name: verifiedByName,
+              group_id: groupId,
+              slot_number: slotNumber,
+              share_amount: shareAmount,
+              payment_status: "unpaid",
+              occupant_name: verifiedByName,
             })
           }
         }
