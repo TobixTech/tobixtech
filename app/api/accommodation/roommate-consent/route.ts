@@ -1,0 +1,185 @@
+import { createClient } from "@/lib/supabase/server"
+import { NextResponse } from "next/server"
+
+export async function POST(req: Request) {
+  const { seekerId, partnerId, accommodationId, sessionId, decision } = await req.json()
+  // decision: "agreed" | "disagreed"
+
+  if (!seekerId || !partnerId || !accommodationId || !sessionId || !decision) {
+    return NextResponse.json({ error: "Missing required fields" }, { status: 400 })
+  }
+
+  if (decision !== "agreed" && decision !== "disagreed") {
+    return NextResponse.json({ error: "Invalid decision" }, { status: 400 })
+  }
+
+  const supabase = await createClient()
+
+  // Update the current user's consent on their own seeker row
+  const { error: updateError } = await supabase
+    .from("roommate_seekers")
+    .update({
+      user_consent: decision,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", seekerId)
+
+  if (updateError) {
+    return NextResponse.json({ error: updateError.message }, { status: 500 })
+  }
+
+  // Also update partner's row to reflect what this user decided (partner_consent from partner's POV)
+  await supabase
+    .from("roommate_seekers")
+    .update({
+      partner_consent: decision,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", partnerId)
+
+  // Fetch both rows to check full consent state
+  const { data: seeker } = await supabase
+    .from("roommate_seekers")
+    .select("id, session_id, user_consent, partner_consent, status, accommodation_id")
+    .eq("id", seekerId)
+    .single()
+
+  const { data: partner } = await supabase
+    .from("roommate_seekers")
+    .select("id, session_id, user_consent, partner_consent, status, accommodation_id")
+    .eq("id", partnerId)
+    .single()
+
+  let outcome: "waiting" | "both_agreed" | "disagreed" | "split" = "waiting"
+
+  if (decision === "disagreed") {
+    // One person disagreed — split them, set both back to seeking
+    await Promise.all([
+      supabase.from("roommate_seekers").update({
+        status: "seeking",
+        matched_with: null,
+        user_consent: "pending",
+        partner_consent: "pending",
+        updated_at: new Date().toISOString(),
+      }).eq("id", seekerId),
+      supabase.from("roommate_seekers").update({
+        status: "seeking",
+        matched_with: null,
+        user_consent: "pending",
+        partner_consent: "pending",
+        updated_at: new Date().toISOString(),
+      }).eq("id", partnerId),
+    ])
+    outcome = "split"
+
+    // Log the split notification for admin
+    await supabase.from("roommate_match_notifications").insert({
+      seeker_id: seekerId,
+      partner_id: partnerId,
+      session_id: sessionId,
+      accommodation_id: accommodationId,
+      notification_type: "split",
+    })
+
+    // Inject split notification into both chats
+    const splitMsg = (name: "you" | "your partner") => ({
+      role: "assistant",
+      id: crypto.randomUUID(),
+      parts: [{ type: "text", text: `[MATCH_SPLIT: {"reason":"${name === "you" ? "You chose" : "Your match partner chose"} to decline the match. You have been moved back to seeking status and may be matched with someone else."}]` }],
+    })
+
+    for (const [sId, acId, msgObj] of [
+      [seekerId, accommodationId, splitMsg("you")],
+      [partnerId, partner?.accommodation_id ?? accommodationId, splitMsg("your partner")],
+    ] as [string, string, object][]) {
+      const { data: row } = await supabase
+        .from("roommate_seekers").select("session_id").eq("id", sId).single()
+      if (row?.session_id) {
+        const { data: chatRow } = await supabase
+          .from("chat_histories")
+          .select("id, messages")
+          .eq("session_id", row.session_id)
+          .eq("accommodation_id", acId)
+          .maybeSingle()
+        if (chatRow) {
+          const msgs = Array.isArray(chatRow.messages) ? chatRow.messages : []
+          await supabase.from("chat_histories").update({
+            messages: [...msgs, msgObj],
+            updated_at: new Date().toISOString(),
+          }).eq("id", chatRow.id)
+        }
+      }
+    }
+  } else if (seeker && partner) {
+    // Check if both have now agreed
+    const seekerAgreed = seeker.user_consent === "agreed"
+    const partnerAgreed = partner.user_consent === "agreed"
+
+    if (seekerAgreed && partnerAgreed) {
+      outcome = "both_agreed"
+
+      // Log both_agreed notification for admin
+      await supabase.from("roommate_match_notifications").insert({
+        seeker_id: seekerId,
+        partner_id: partnerId,
+        session_id: sessionId,
+        accommodation_id: accommodationId,
+        notification_type: "both_agreed",
+      })
+
+      // Inject confirmation into partner's chat — they need to know the other person agreed too
+      const partnerConfirmMsg = {
+        role: "assistant",
+        id: crypto.randomUUID(),
+        parts: [{ type: "text", text: `[MATCH_CONFIRMED: {"message":"Great news! Your match partner has also agreed. Our team will reach out to both of you shortly with each other's contact details."}]` }],
+      }
+
+      const { data: partnerChatRow } = await supabase
+        .from("chat_histories")
+        .select("id, messages")
+        .eq("session_id", partner.session_id)
+        .eq("accommodation_id", partner.accommodation_id ?? accommodationId)
+        .maybeSingle()
+
+      if (partnerChatRow) {
+        const msgs = Array.isArray(partnerChatRow.messages) ? partnerChatRow.messages : []
+        await supabase.from("chat_histories").update({
+          messages: [...msgs, partnerConfirmMsg],
+          updated_at: new Date().toISOString(),
+        }).eq("id", partnerChatRow.id)
+      }
+    } else {
+      outcome = "waiting"
+
+      // Notify partner that this user agreed (proposal for partner to respond)
+      const partnerProposalMsg = {
+        role: "assistant",
+        id: crypto.randomUUID(),
+        parts: [{ type: "text", text: `[MATCH_PROPOSAL: {"partner_agreed":true,"message":"A potential roommate has agreed to match with you! Check the match notification below and let us know if you agree too."}]` }],
+      }
+
+      const { data: partnerChatRow } = await supabase
+        .from("chat_histories")
+        .select("id, messages")
+        .eq("session_id", partner.session_id)
+        .eq("accommodation_id", partner.accommodation_id ?? accommodationId)
+        .maybeSingle()
+
+      if (partnerChatRow) {
+        const msgs = Array.isArray(partnerChatRow.messages) ? partnerChatRow.messages : []
+        // Only inject if not already there
+        const alreadyNotified = msgs.some((m: Record<string, unknown>) =>
+          JSON.stringify(m).includes("MATCH_PROPOSAL")
+        )
+        if (!alreadyNotified) {
+          await supabase.from("chat_histories").update({
+            messages: [...msgs, partnerProposalMsg],
+            updated_at: new Date().toISOString(),
+          }).eq("id", partnerChatRow.id)
+        }
+      }
+    }
+  }
+
+  return NextResponse.json({ success: true, outcome })
+}

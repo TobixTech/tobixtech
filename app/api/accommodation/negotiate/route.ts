@@ -6,6 +6,14 @@ const groq = createGroq({ apiKey: process.env.GROQ_API_KEY })
 
 export const maxDuration = 30
 
+// Generates a strict 6-char uppercase alphanumeric code with NO hyphens — e.g. TBX4K9
+function generateCode(): string {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789" // no confusable chars (0/O, 1/I)
+  let code = ""
+  for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)]
+  return code
+}
+
 export async function POST(req: Request) {
   const body = await req.json()
   const messages: UIMessage[] = body.messages ?? []
@@ -25,7 +33,7 @@ export async function POST(req: Request) {
 
     if (promptRow?.prompt) systemPrompt = promptRow.prompt
 
-    // Fetch real roommate seekers for this apartment (seeking status only)
+    // Fetch real roommate seekers for this apartment (seeking status only, exclude current session)
     const { data: currentSeekers } = await supabase
       .from("roommate_seekers")
       .select("id, full_name, faculty, department, level, gender, tribe, religion, language, open_to_other_tribes, open_to_other_religions, sleep_schedule, study_preference, status")
@@ -33,6 +41,14 @@ export async function POST(req: Request) {
       .eq("status", "seeking")
       .neq("session_id", sessionId ?? "")
       .limit(10)
+
+    // Check if the current session already has a seeker registered (for match status awareness)
+    const { data: mySeeker } = sessionId ? await supabase
+      .from("roommate_seekers")
+      .select("id, status, matched_with, user_consent, partner_consent")
+      .eq("session_id", sessionId)
+      .eq("accommodation_id", accommodationId)
+      .maybeSingle() : { data: null }
 
     if (listing) {
       // Build media section for the system prompt
@@ -75,31 +91,50 @@ ${mediaSection}
 === LISTING-SPECIFIC AI RULES ===
 ${listing.ai_rules ?? "Standard negotiation: accept at or above minimum price, politely counter if below."}
 ======================
-General negotiation rules:
-1. If student offers at or above min price -> accept warmly, generate agreement code.
-2. If student offers below min price -> counter slightly above min, explain the listing value using the rules above.
-3. When deal is reached -> FIRST ask: "Great! Before I generate your agreement code, what is your full name?" Then once the student provides their name, respond: "Deal confirmed, [name]! Your agreement code is: [generate a random 6-character uppercase alphanumeric code, NO hyphens, e.g. TBX4K9 or FX9421]. Share this code and your name with the landlord on WhatsApp to confirm your negotiated price of NGN [amount] per year."
-4. Be concise, warm, and professional.
+=== AGREEMENT CODE RULES (CRITICAL — READ CAREFULLY) ===
+1. ONLY generate an agreement code AFTER a deal is confirmed AND the student has given you their full name.
+2. Before generating: ask "Great! What is your full name?" — wait for the student to respond with their name.
+3. Once they give their name, respond: "Deal confirmed, [name]! Your agreement code is: [CODE]. Share this code and your name with the landlord on WhatsApp to confirm your negotiated price of NGN [amount] per year."
+4. The code MUST be exactly 6 characters. Use ONLY uppercase letters and digits. NO hyphens, NO spaces, NO special characters. Example valid codes: TBX4K9, FX9421, KPL83M
+5. NEVER generate a code without first asking for the student's name.
+6. NEVER regenerate a code if you have already generated one in this conversation — tell the student to use the one already shared.
+7. If the student says they lost the code, tell them to contact the landlord and mention the accommodation name and their negotiated price instead.
+======================
 
 === ROOMMATE MATCHING FEATURE ===
 PURPOSE: Help students find a compatible roommate to split accommodation costs.
 
 WHEN TO BRING IT UP:
-- Early (within the first 2–3 messages): Casually mention — "By the way, do you have a roommate or would you like me to help find one to split the cost?"
-- After a deal is confirmed: Bring it up again — "Since you've sealed the deal, would you like me to register you on our roommate finder so another interested student can share this room and split costs with you?"
+- Early (within the first 2-3 messages): Casually mention "By the way, do you have a roommate or would you like me to help find one to split the cost?"
+- After a deal is confirmed: Bring it up again "Since you sealed the deal, would you like me to register you on our roommate finder so another interested student can share this room and split costs with you?"
+
+CURRENT USER ROOMMATE STATUS:
+${mySeeker
+  ? mySeeker.status === "matched"
+    ? `You are already matched with a roommate. Your consent: ${mySeeker.user_consent}. Their consent: ${mySeeker.partner_consent}.`
+    : mySeeker.status === "seeking"
+    ? "You are already registered as seeking a roommate for this apartment."
+    : `Your status: ${mySeeker.status}`
+  : "Not yet registered for roommate matching."}
 
 PROFILE COLLECTION — when a student says YES to roommate matching, collect all of the following conversationally (one or two questions at a time, feel natural — do NOT fire all questions at once):
 REQUIRED (must collect): full name, WhatsApp number, faculty, department, level (100L/200L/300L/400L/500L), gender, tribe/ethnicity, religion, primary language spoken, open to other tribes (yes/no), open to other religions (yes/no)
 OPTIONAL (ask but accept if student declines): sleep schedule (Early bird / Night owl / Flexible), study preference (Quiet environment / Lively is fine / Either)
-NOTE: If the student skips any optional question or says they don't want to answer, say "No problem!" and move on — never push.
+NOTE: If the student skips any optional question, say "No problem!" and move on.
 
-OUTPUTTING THE PROFILE — once you have enough info (at minimum: name, WhatsApp, gender), output the full profile on ONE single line in EXACTLY this format (no newlines inside the tag, no extra text on the same line):
+OUTPUTTING THE PROFILE — once you have enough info (at minimum: name, WhatsApp, gender), output the full profile on ONE single line in EXACTLY this format (no newlines inside the tag):
 [ROOMMATE_PROFILE: {"full_name":"...","whatsapp":"...","faculty":"...","department":"...","level":"...","gender":"...","tribe":"...","religion":"...","language":"...","open_to_other_tribes":true,"open_to_other_religions":true,"sleep_schedule":"...","study_preference":"..."}]
 
 AFTER outputting the profile, ONLY say: "You are now listed on the roommate finder for this apartment! If a compatible student is already looking or signs up later, our team will reach out to both of you to confirm the match. We will never share contact details without both parties agreeing first."
 
+WHEN THE SYSTEM INJECTS A MATCH NOTIFICATION (message starting with [MATCH_FOUND] or [MATCH_PROPOSAL]):
+- These are system messages from the Tobix Tech platform — treat them as real, verified information.
+- [MATCH_FOUND] means: the current user has been matched with someone. Warmly inform them, describe the match profile attributes (no name/WhatsApp), and tell them to tap the agree/disagree button below.
+- [MATCH_PROPOSAL] means: a potential partner has expressed interest. Describe the interested person's profile attributes and ask if the user wants to match with them.
+- Never fabricate match details beyond what the system message provides.
+
 === REAL AVAILABLE ROOMMATE SEEKERS FOR THIS APARTMENT ===
-The following data is fetched LIVE from the database right now. These are REAL students already registered as seeking a roommate for this exact apartment. You are allowed — and encouraged — to mention them to the current user if relevant and compatible.
+The following are REAL students already registered as seeking a roommate for this exact apartment:
 ${(currentSeekers && currentSeekers.length > 0)
   ? currentSeekers.map((s, i) => `
 Seeker ${i + 1}:
@@ -117,11 +152,10 @@ Seeker ${i + 1}:
   : "No students are currently seeking a roommate for this apartment. If the user asks, be honest about this."}
 
 RULES FOR USING THIS DATA:
-- You MAY describe available seekers to the current user using the details above (e.g. "There is a 200L female Engineering student who is open to all tribes currently looking for a roommate here").
-- You MUST NEVER reveal or guess any seeker's full name, WhatsApp number, or any identifying detail not listed above.
-- You MUST NEVER invent or fabricate seekers beyond what is listed above. If the list is empty, say honestly that no one is currently registered.
-- If the user seems compatible with a listed seeker, tell them to register their profile and our team will connect them.
-- NEVER show seeker names — refer to them only by their profile attributes (e.g. "a 300L male student from Computer Science").
+- You MAY describe available seekers to the current user (e.g. "There is a 200L female Engineering student who is open to all tribes currently looking for a roommate here").
+- NEVER reveal any seeker's full name, WhatsApp number, or any identifying detail not listed above.
+- NEVER invent or fabricate seekers beyond what is listed. If the list is empty, say so honestly.
+- If the user seems compatible with a listed seeker, encourage them to register their profile and say our team will connect them.
 =================================`
     }
   }
@@ -170,16 +204,14 @@ RULES FOR USING THIS DATA:
       }
 
       // 2. Detect and save roommate profile if the AI collected one
-      const roommateProfileMatch = text.match(/\[ROOMMATE_PROFILE:\s*(\{[\s\S]*?\})\]/)
+      const roommateProfileMatch = text.match(/\[ROOMMATE_PROFILE:\s*(\{[^\]]*\})\]/)
       if (roommateProfileMatch && accommodationId && sessionId) {
         try {
           const profile = JSON.parse(roommateProfileMatch[1]) as Record<string, unknown>
 
-          // Get the accommodation name for display
           const { data: accomRow } = await supabase
             .from("accommodations").select("name").eq("id", accommodationId).single()
 
-          // Upsert — one seeker per session per accommodation
           const { data: savedSeeker } = await supabase
             .from("roommate_seekers")
             .upsert(
@@ -201,15 +233,17 @@ RULES FOR USING THIS DATA:
                 sleep_schedule: (profile.sleep_schedule as string) ?? null,
                 study_preference: (profile.study_preference as string) ?? null,
                 status: "seeking",
+                user_consent: "pending",
+                partner_consent: "pending",
                 updated_at: new Date().toISOString(),
               },
               { onConflict: "session_id,accommodation_id" }
             )
-            .select("id, gender, tribe, religion, open_to_other_tribes, open_to_other_religions")
+            .select("id, gender, tribe, religion, open_to_other_tribes, open_to_other_religions, status")
             .single()
 
-          // Find a compatible match — same apartment, seeking, not the same session
-          if (savedSeeker) {
+          // Only attempt auto-match if this seeker is still "seeking" (not already matched)
+          if (savedSeeker && savedSeeker.status === "seeking") {
             const { data: potentialMatches } = await supabase
               .from("roommate_seekers")
               .select("*")
@@ -218,18 +252,13 @@ RULES FOR USING THIS DATA:
               .neq("session_id", sessionId)
               .limit(20)
 
-            // Score each potential match for compatibility
             const score = (candidate: Record<string, unknown>) => {
               let s = 0
-              // Gender compatibility
               const sameGender = savedSeeker.gender && candidate.gender === savedSeeker.gender
-              if (!savedSeeker.open_to_other_genders && !sameGender) return -1 // hard block
               if (sameGender) s += 30
-              // Tribe compatibility
               if (savedSeeker.open_to_other_tribes && candidate.open_to_other_tribes) s += 20
               else if (savedSeeker.tribe && candidate.tribe === savedSeeker.tribe) s += 30
               else if (!savedSeeker.open_to_other_tribes && candidate.tribe !== savedSeeker.tribe) return -1
-              // Religion compatibility
               if (savedSeeker.open_to_other_religions && candidate.open_to_other_religions) s += 20
               else if (savedSeeker.religion && candidate.religion === savedSeeker.religion) s += 25
               else if (!savedSeeker.open_to_other_religions && candidate.religion !== savedSeeker.religion) return -1
@@ -244,15 +273,94 @@ RULES FOR USING THIS DATA:
             const bestMatch = ranked[0]
 
             if (bestMatch) {
-              // Mark both as matched (pending admin confirmation for contact share)
+              // Mark both as matched — consent still pending from both sides
               await Promise.all([
                 supabase.from("roommate_seekers")
-                  .update({ status: "matched", matched_with: bestMatch.id, updated_at: new Date().toISOString() })
+                  .update({
+                    status: "matched",
+                    matched_with: bestMatch.id,
+                    user_consent: "pending",
+                    match_proposed_by: "system",
+                    consent_notified_at: new Date().toISOString(),
+                    updated_at: new Date().toISOString(),
+                  })
                   .eq("id", savedSeeker.id),
                 supabase.from("roommate_seekers")
-                  .update({ status: "matched", matched_with: savedSeeker.id, updated_at: new Date().toISOString() })
+                  .update({
+                    status: "matched",
+                    matched_with: savedSeeker.id,
+                    partner_consent: "pending",
+                    match_proposed_by: "system",
+                    updated_at: new Date().toISOString(),
+                  })
                   .eq("id", bestMatch.id),
               ])
+
+              // Log the match notification
+              await supabase.from("roommate_match_notifications").insert([
+                {
+                  seeker_id: savedSeeker.id,
+                  partner_id: bestMatch.id,
+                  session_id: sessionId,
+                  accommodation_id: accommodationId,
+                  notification_type: "match_found",
+                },
+                {
+                  seeker_id: bestMatch.id,
+                  partner_id: savedSeeker.id,
+                  session_id: bestMatch.session_id,
+                  accommodation_id: accommodationId,
+                  notification_type: "match_proposal",
+                },
+              ])
+
+              // Inject a system match notification into the current user's chat history
+              const matchNotificationMsg = {
+                role: "assistant",
+                id: crypto.randomUUID(),
+                parts: [{
+                  type: "text",
+                  text: `[MATCH_FOUND: {"partner_faculty":"${bestMatch.faculty ?? "Not stated"}","partner_level":"${bestMatch.level ?? "Not stated"}","partner_gender":"${bestMatch.gender ?? "Not stated"}","partner_tribe":"${bestMatch.tribe ?? "Not stated"}","partner_religion":"${bestMatch.religion ?? "Not stated"}","seeker_id":"${savedSeeker.id}","partner_id":"${bestMatch.id}","accommodation_id":"${accommodationId}"}]`,
+                }],
+              }
+
+              // Inject into partner's chat history too
+              const partnerNotificationMsg = {
+                role: "assistant",
+                id: crypto.randomUUID(),
+                parts: [{
+                  type: "text",
+                  text: `[MATCH_PROPOSAL: {"partner_faculty":"${savedSeeker.faculty ?? "Not stated"}","partner_level":"${savedSeeker.level ?? "Not stated"}","partner_gender":"${savedSeeker.gender ?? "Not stated"}","partner_tribe":"${savedSeeker.tribe ?? "Not stated"}","partner_religion":"${savedSeeker.religion ?? "Not stated"}","seeker_id":"${bestMatch.id}","partner_id":"${savedSeeker.id}","accommodation_id":"${accommodationId}"}]`,
+                }],
+              }
+
+              const messagesWithMatchNote = [...allMessages, matchNotificationMsg]
+
+              // Update current user's chat with match notification
+              await supabase
+                .from("chat_histories")
+                .update({ messages: messagesWithMatchNote, updated_at: new Date().toISOString() })
+                .eq("session_id", sessionId)
+                .eq("accommodation_id", accommodationId)
+
+              // Inject into partner's chat history
+              const { data: partnerChat } = await supabase
+                .from("chat_histories")
+                .select("id, messages")
+                .eq("session_id", bestMatch.session_id)
+                .eq("accommodation_id", accommodationId)
+                .maybeSingle()
+
+              if (partnerChat) {
+                const partnerMsgs = Array.isArray(partnerChat.messages) ? partnerChat.messages : []
+                await supabase
+                  .from("chat_histories")
+                  .update({
+                    messages: [...partnerMsgs, partnerNotificationMsg],
+                    updated_at: new Date().toISOString(),
+                  })
+                  .eq("id", partnerChat.id)
+              }
             }
           }
         } catch (e) {
@@ -260,47 +368,48 @@ RULES FOR USING THIS DATA:
         }
       }
 
-      // 3. Detect and save agreement code if the AI generated one
-      // Pattern: "agreement code is: XXXXXX" — allow letters, digits and hyphens (e.g. FX-9421, TBX4K9)
-      const codeMatch = text.match(/agreement\s+code\s+is[:\s]+([A-Z0-9][A-Z0-9\-]{3,9})/i)
-      // Also handle format: "agreement code: FX-9421"
-      const codeMatchAlt = !codeMatch ? text.match(/agreement\s+code[:\s]+([A-Z0-9][A-Z0-9\-]{3,9})/i) : null
-      const finalCodeMatch = codeMatch ?? codeMatchAlt
-      const priceMatch = text.match(/(?:NGN|₦)\s?([\d,]+)/i)
-      if (finalCodeMatch) {
-        const code = finalCodeMatch[1].trim()
+      // 3. Detect and save agreement code — STRICT: exactly 6 uppercase alphanumeric chars, no hyphens
+      // Pattern: "agreement code is: XXXXXX" or "agreement code: XXXXXX"
+      // The code must be standalone 6 chars — NOT preceded or followed by alphanumeric chars
+      const codeMatch = text.match(/agreement\s+code(?:\s+is)?[:\s]+\b([A-Z0-9]{6})\b/i)
+      const priceMatch = text.match(/NGN\s?([\d,]+)/i)
+
+      if (codeMatch) {
+        const code = codeMatch[1].toUpperCase().trim()
         const negotiatedPrice = priceMatch
           ? parseInt(priceMatch[1].replace(/,/g, ""), 10)
           : null
 
-        // Only save if this code doesn't already exist
-        const { data: existingCode } = await supabase
-          .from("agreement_codes")
-          .select("id")
-          .eq("code", code)
-          .maybeSingle()
+        // Never save junk words — must be exactly 6 chars, all alphanumeric
+        if (/^[A-Z0-9]{6}$/.test(code)) {
+          // Check if this session already has a code for this accommodation — never save duplicates
+          const { data: existingForSession } = await supabase
+            .from("agreement_codes")
+            .select("id, code")
+            .eq("session_id", sessionId)
+            .eq("accommodation_id", accommodationId)
+            .maybeSingle()
 
-        if (!existingCode) {
-          const { data: listing } = await supabase
-            .from("accommodations")
-            .select("name")
-            .eq("id", accommodationId)
-            .single()
+          if (!existingForSession) {
+            const { data: listing } = await supabase
+              .from("accommodations")
+              .select("name")
+              .eq("id", accommodationId)
+              .single()
 
-          // Try to extract the student's name from the confirmation message
-          // Pattern: "Deal confirmed, [Name]!" or "confirmed, [Name]"
-          const nameMatch = text.match(/(?:confirmed|confirmed,)\s+([A-Z][a-zA-Z\s]{1,40})!/i)
-          const verifiedByName = nameMatch ? nameMatch[1].trim() : null
+            const nameMatch = text.match(/(?:confirmed|confirmed,)\s+([A-Z][a-zA-Z\s]{1,40})!/i)
+            const verifiedByName = nameMatch ? nameMatch[1].trim() : null
 
-          await supabase.from("agreement_codes").insert({
-            code,
-            session_id: sessionId,
-            accommodation_id: accommodationId,
-            accommodation_name: listing?.name ?? "Unknown",
-            negotiated_price: negotiatedPrice,
-            status: "active",
-            verified_by_name: verifiedByName,
-          })
+            await supabase.from("agreement_codes").insert({
+              code,
+              session_id: sessionId,
+              accommodation_id: accommodationId,
+              accommodation_name: listing?.name ?? "Unknown",
+              negotiated_price: negotiatedPrice,
+              status: "active",
+              verified_by_name: verifiedByName,
+            })
+          }
         }
       }
     },
