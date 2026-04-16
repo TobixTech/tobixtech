@@ -183,11 +183,13 @@ function renderMessageContent(
   accommodationId: string
 ) {
   // Handle special system tags first — these replace entire lines
+  // These regexes use [\s\S]*? (lazy) to match the JSON payload between the tag name and the closing ]
+  // JSON.stringify output never contains a bare ] outside a string, so this is safe
   const specialTagPatterns = [
-    { regex: /\[MATCH_FOUND:\s*(\{[^\]]*\})\]/, type: "match_found" as const },
-    { regex: /\[MATCH_PROPOSAL:\s*(\{[^\]]*\})\]/, type: "match_proposal" as const },
-    { regex: /\[MATCH_CONFIRMED:\s*(\{[^\]]*\})\]/, type: "match_confirmed" as const },
-    { regex: /\[MATCH_SPLIT:\s*(\{[^\]]*\})\]/, type: "match_split" as const },
+    { regex: /\[MATCH_FOUND:\s*(\{[\s\S]*?\})\]/, type: "match_found" as const },
+    { regex: /\[MATCH_PROPOSAL:\s*(\{[\s\S]*?\})\]/, type: "match_proposal" as const },
+    { regex: /\[MATCH_CONFIRMED:\s*(\{[\s\S]*?\})\]/, type: "match_confirmed" as const },
+    { regex: /\[MATCH_SPLIT:\s*(\{[\s\S]*?\})\]/, type: "match_split" as const },
   ]
 
   for (const { regex, type } of specialTagPatterns) {
@@ -328,6 +330,46 @@ export default function AccommodationClient({
       supabase.removeChannel(channel)
     }
   }, [])
+
+  // Real-time subscription: pick up match notification messages injected into chat_histories by the server
+  // This fires for user B (match_proposal) who already has chat open when the server writes to their DB row.
+  // It also fires for user A to confirm the match card is visible immediately after onFinish.
+  const chatOpenRef = useRef(false)
+  chatOpenRef.current = chatOpen
+  const selectedListingIdRef = useRef<string | undefined>(undefined)
+  selectedListingIdRef.current = selectedListing?.id
+
+  useEffect(() => {
+    if (!sessionId) return
+    const supabase = createClient()
+    const channel = supabase
+      .channel(`chat-history-${sessionId}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "UPDATE",
+          schema: "public",
+          table: "chat_histories",
+          filter: `session_id=eq.${sessionId}`,
+        },
+        (payload) => {
+          const row = payload.new as { accommodation_id: string; messages: unknown[] }
+          // Only update messages if the user currently has this accommodation chat open
+          if (
+            chatOpenRef.current &&
+            selectedListingIdRef.current === row.accommodation_id &&
+            Array.isArray(row.messages)
+          ) {
+            setMessages(row.messages as Parameters<typeof setMessages>[0])
+          }
+        }
+      )
+      .subscribe()
+
+    return () => {
+      supabase.removeChannel(channel)
+    }
+  }, [sessionId, setMessages])
 
   // Keep a ref to selected listing so prepareSendMessagesRequest can access latest value
   const selectedListingRef = useRef<Accommodation | null>(null)
