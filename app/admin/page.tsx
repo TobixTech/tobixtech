@@ -45,7 +45,9 @@ import {
   AlertCircle,
   Phone,
   Search,
+  HandCoins,
 } from "lucide-react"
+import { EscrowStaffTab } from "./escrow-staff-tab"
 
 type Tab =
   | "accommodations"
@@ -983,6 +985,11 @@ export default function AdminPage() {
       label: "Booking Groups",
       icon: <Users2 size={14} />,
       count: bookingGroups.filter((g) => g.status === "forming" || g.status === "complete").length,
+    },
+    {
+      id: "escrow",
+      label: "Escrow & Staff",
+      icon: <HandCoins size={14} />,
     },
   ]
 
@@ -3836,6 +3843,16 @@ export default function AdminPage() {
             </div>
           )
         })()}
+
+        {/* =================================================================
+             ESCROW & STAFF TAB
+             Manage Tobix staff (inspection agents) and run escrow actions
+             (release funds / refund / assign staff / set inspection hours)
+             on booking groups that have one or more paid slots.
+             The whole tab lives in ./escrow-staff-tab.tsx to keep this
+             file manageable.
+           ================================================================= */}
+        {tab === "escrow" && <EscrowStaffTab />}
 
       </div>
     </div>
