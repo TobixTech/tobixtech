@@ -193,6 +193,28 @@ Example: "Conversions_Lookalike_VideoAd_Jan2024"
         },
       ],
     },
+    survey: [
+      {
+        question: "Which Snapchat ad format is a full-screen vertical video that can run 3–180 seconds?",
+        options: ["Story Ads", "Snap Ads", "Collection Ads", "AR Lenses"],
+        correct: 1,
+      },
+      {
+        question: "What is the recommended bid strategy for brand-new Snapchat campaigns with no performance data?",
+        options: ["Bid Cap", "Target Cost", "Auto Bid", "Lowest Cost with manual adjustments"],
+        correct: 2,
+      },
+      {
+        question: "Which naming convention is recommended for Snapchat campaigns?",
+        options: [
+          "Use random names so competitors can't reverse-engineer your strategy",
+          "[Objective]_[Audience]_[Creative]_[Date]",
+          "Just the product name",
+          "Campaign-1, Campaign-2, Campaign-3",
+        ],
+        correct: 1,
+      },
+    ],
   },
   {
     id: 2,
@@ -437,6 +459,23 @@ Rate each creative on:
         },
       ],
     },
+    survey: [
+      {
+        question: "What is the correct aspect ratio for a Snap Ad video?",
+        options: ["1:1 (square)", "16:9 (landscape)", "9:16 (vertical)", "4:5 (portrait)"],
+        correct: 2,
+      },
+      {
+        question: "Which free tool does Snapchat provide for building AR Lenses?",
+        options: ["Lens Studio", "Photoshop", "Spark AR", "Snap Publisher"],
+        correct: 0,
+      },
+      {
+        question: "How often should you rotate creatives to avoid ad fatigue on Snapchat?",
+        options: ["Every day", "Every 7–14 days", "Once a quarter", "Only after a campaign ends"],
+        correct: 1,
+      },
+    ],
   },
   {
     id: 3,
@@ -704,6 +743,28 @@ Exclude audiences to improve efficiency:
         },
       ],
     },
+    survey: [
+      {
+        question: "What is the recommended minimum source audience size for building a reliable Lookalike on Snapchat?",
+        options: ["100 users", "1,000 users", "50,000 users", "1 million users"],
+        correct: 1,
+      },
+      {
+        question: "Which Lookalike percentage gives the highest similarity but the smallest reach?",
+        options: ["10%", "5%", "1%", "25%"],
+        correct: 2,
+      },
+      {
+        question: "Which is a smart first optimization when your ads have low delivery?",
+        options: [
+          "Immediately pause the campaign",
+          "Increase bid amounts and expand audience size",
+          "Reduce daily budget by 90%",
+          "Switch every campaign to Bid Cap",
+        ],
+        correct: 1,
+      },
+    ],
   },
 ]
 
@@ -744,10 +805,17 @@ export default function SnapchatAdsAdvancedContent() {
     }
   }
 
-  const handleModuleComplete = (answers: any) => {
-    const newCompletedModules = [...completedModules, currentModule]
+  const handleModuleComplete = (passed: boolean) => {
+    if (!passed) {
+      // Let the learner retry by returning to the module content
+      setShowSurvey(false)
+      return
+    }
+
+    const newCompletedModules = completedModules.includes(currentModule)
+      ? completedModules
+      : [...completedModules, currentModule]
     setCompletedModules(newCompletedModules)
-    setSurveyAnswers({ ...surveyAnswers, [`module_${currentModule}`]: answers })
     setShowSurvey(false)
 
     if (currentModule < courseModules.length - 1) {
@@ -788,32 +856,15 @@ export default function SnapchatAdsAdvancedContent() {
   }
 
   if (showSurvey) {
-    const surveyQuestions = [
-      {
-        id: "understanding",
-        question: `How well do you understand the concepts covered in "${currentModuleData.title}"?`,
-        type: "rating" as const,
-        required: true,
-      },
-      {
-        id: "practical",
-        question: "Which aspect of this module do you find most practical for your advertising goals?",
-        type: "text" as const,
-        required: true,
-      },
-      {
-        id: "challenges",
-        question: "What challenges do you anticipate when implementing these Snapchat advertising strategies?",
-        type: "text" as const,
-        required: false,
-      },
-    ]
-
     return (
       <ModuleSurvey
-        moduleTitle={currentModuleData.title}
-        questions={surveyQuestions}
+        module={{
+          id: currentModuleData.id,
+          title: currentModuleData.title,
+          survey: currentModuleData.survey,
+        }}
         onComplete={handleModuleComplete}
+        onBack={() => setShowSurvey(false)}
       />
     )
   }

@@ -62,6 +62,16 @@ const modules = [
         options: ["useEffect", "useState", "useContext", "useReducer"],
         correct: 1,
       },
+      {
+        question: "Why should you prefer functional components over class components today?",
+        options: [
+          "They render faster in every case",
+          "They are the modern standard and support hooks",
+          "They are required by Next.js",
+          "They don't need to be imported",
+        ],
+        correct: 1,
+      },
     ],
   },
   {
@@ -119,6 +129,16 @@ const modules = [
           "Using square brackets in filename",
           "Using curly braces in filename",
           "Using a special routing function",
+        ],
+        correct: 1,
+      },
+      {
+        question: "In the Next.js App Router, where do you build backend API endpoints?",
+        options: [
+          "Inside pages/api/*",
+          "In app/*/route.ts files (Route Handlers)",
+          "Only in a separate Express server",
+          "Inside getServerSideProps",
         ],
         correct: 1,
       },
@@ -180,6 +200,16 @@ const modules = [
           "For API data fetching",
         ],
         correct: 1,
+      },
+      {
+        question: "What must a custom React hook's name start with?",
+        options: [
+          "hook",
+          "react",
+          "use",
+          "with",
+        ],
+        correct: 2,
       },
     ],
   },

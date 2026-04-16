@@ -57,6 +57,16 @@ const modules = [
         options: ["<header>", "<h6>", "<h1>", "<heading>"],
         correct: 2,
       },
+      {
+        question: "Why should you always pair a <label> with a form <input>?",
+        options: [
+          "It makes the form look prettier",
+          "It improves accessibility and screen reader support",
+          "Browsers won't submit the form otherwise",
+          "Labels make forms load faster",
+        ],
+        correct: 1,
+      },
     ],
   },
   {
@@ -111,6 +121,16 @@ const modules = [
         ],
         correct: 0,
       },
+      {
+        question: "Which CSS layout system is best suited for one-dimensional layouts like navigation bars?",
+        options: [
+          "CSS Grid",
+          "Flexbox",
+          "Float-based layout",
+          "Absolute positioning",
+        ],
+        correct: 1,
+      },
     ],
   },
   {
@@ -154,6 +174,16 @@ const modules = [
         question: "What method is used to select an element by its ID?",
         options: ["getElementById", "querySelector", "selectById", "getElement"],
         correct: 0,
+      },
+      {
+        question: "Which is the recommended modern way to attach an event handler to a DOM element?",
+        options: [
+          "Inline onclick attribute in HTML",
+          "element.addEventListener('click', handler)",
+          "element.onclick = 'handler()'",
+          "document.attach(event, element)",
+        ],
+        correct: 1,
       },
     ],
   },
