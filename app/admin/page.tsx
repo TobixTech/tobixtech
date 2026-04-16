@@ -479,11 +479,18 @@ export default function AdminPage() {
 
   async function toggleListings(open: boolean) {
     setTogglingListings(true)
-    await supabase
+    const { error } = await supabase
       .from("site_settings")
-      .upsert({ key: "listings_open", value: open ? "true" : "false", updated_at: new Date().toISOString() })
-    setListingsOpen(open)
-    flash(open ? "New listings are now OPEN." : "New listings are now CLOSED.")
+      .upsert(
+        { key: "listings_open", value: open ? "true" : "false", updated_at: new Date().toISOString() },
+        { onConflict: "key" }
+      )
+    if (!error) {
+      setListingsOpen(open)
+      flash(open ? "New listings are now OPEN." : "New listings are now CLOSED.")
+    } else {
+      flash("Failed to save — check Supabase RLS policies.")
+    }
     setTogglingListings(false)
   }
 
