@@ -2751,9 +2751,16 @@ export default function AdminPage() {
                         <div className="mt-4 space-y-2 border-t border-slate-800 pt-4 max-h-64 overflow-y-auto">
                           {(ch.messages as { role: string; content?: string; parts?: { type: string; text: string }[] }[]).map((m, i) => {
                             // Support both plain `content` string and AI SDK `parts` array format
-                            const text = m.parts
+                            const rawText = m.parts
                               ? m.parts.filter((p) => p.type === "text").map((p) => p.text).join("")
                               : (m.content ?? "")
+                            // Strip internal system tags like [ROOMMATE_PROFILE:{...}], [IMAGE:...], [VIDEO:...]
+                            // so they don't pollute the admin chat view
+                            const cleanText = rawText
+                              .replace(/\[ROOMMATE_PROFILE:\s*\{[\s\S]*?\}\]/g, "[Roommate profile registered]")
+                              .replace(/\[IMAGE:\s*https?:\/\/[^\]]+\]/g, "[Image]")
+                              .replace(/\[VIDEO:\s*https?:\/\/[^\]]+\]/g, "[Video]")
+                              .trim()
                             return (
                               <div
                                 key={i}
@@ -2764,7 +2771,7 @@ export default function AdminPage() {
                                 }`}
                               >
                                 <span className="font-semibold block mb-0.5 capitalize">{m.role}</span>
-                                {text}
+                                {cleanText}
                               </div>
                             )
                           })}
