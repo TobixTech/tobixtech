@@ -59,21 +59,160 @@ const SUGGESTIONS = [
   "Tell me about this place",
 ]
 
-// Detects image URLs, video URLs, and roommate profile tags in AI responses and renders them inline.
-function renderMessageContent(text: string) {
+// Match notification card — shown when the system injects a [MATCH_FOUND] or [MATCH_PROPOSAL] tag
+function MatchNotificationCard({
+  type,
+  data,
+  sessionId,
+  accommodationId,
+}: {
+  type: "match_found" | "match_proposal" | "match_confirmed" | "match_split"
+  data: Record<string, string>
+  sessionId: string
+  accommodationId: string
+}) {
+  const [loading, setLoading] = useState(false)
+  const [outcome, setOutcome] = useState<string | null>(null)
+
+  async function handleConsent(decision: "agreed" | "disagreed") {
+    if (!data.seeker_id || !data.partner_id) return
+    setLoading(true)
+    try {
+      const res = await fetch("/api/accommodation/roommate-consent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          seekerId: data.seeker_id,
+          partnerId: data.partner_id,
+          accommodationId,
+          sessionId,
+          decision,
+        }),
+      })
+      const json = await res.json()
+      setOutcome(json.outcome ?? decision)
+    } catch {
+      setOutcome("error")
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  if (type === "match_confirmed") {
+    return (
+      <div className="mt-3 mb-1 rounded-xl border border-green-500/30 bg-green-500/5 px-4 py-3 max-w-[300px]">
+        <div className="flex items-center gap-2 mb-1">
+          <Users size={14} className="text-green-400" />
+          <span className="text-green-400 font-semibold text-xs uppercase tracking-wide">Match Confirmed</span>
+        </div>
+        <p className="text-slate-300 text-xs leading-relaxed mt-1">
+          {data.message ?? "Both of you agreed! Our team will reach out with contact details shortly."}
+        </p>
+      </div>
+    )
+  }
+
+  if (type === "match_split") {
+    return (
+      <div className="mt-3 mb-1 rounded-xl border border-slate-600/30 bg-slate-800/40 px-4 py-3 max-w-[300px]">
+        <div className="flex items-center gap-2 mb-1">
+          <Users size={14} className="text-slate-400" />
+          <span className="text-slate-400 font-semibold text-xs uppercase tracking-wide">Match Declined</span>
+        </div>
+        <p className="text-slate-400 text-xs leading-relaxed mt-1">
+          {data.reason ?? "The match was declined. You are back in the pool and may be matched with someone else."}
+        </p>
+      </div>
+    )
+  }
+
+  const isProposal = type === "match_proposal"
+  const title = isProposal ? "Roommate Interested in You" : "Roommate Match Found"
+  const borderColor = isProposal ? "border-amber-500/30" : "border-cyan-500/30"
+  const bgColor = isProposal ? "bg-amber-500/5" : "bg-cyan-500/5"
+  const iconColor = isProposal ? "text-amber-400" : "text-cyan-400"
+  const labelColor = isProposal ? "text-amber-400" : "text-cyan-400"
+
+  return (
+    <div className={`mt-3 mb-1 rounded-xl border ${borderColor} ${bgColor} px-4 py-3 max-w-[300px]`}>
+      <div className="flex items-center gap-2 mb-2">
+        <Users size={14} className={iconColor} />
+        <span className={`${labelColor} font-semibold text-xs uppercase tracking-wide`}>{title}</span>
+      </div>
+      <div className="space-y-1 mb-3">
+        {data.partner_gender && <p className="text-slate-300 text-xs">Gender: <span className="text-slate-200 font-medium">{data.partner_gender}</span></p>}
+        {data.partner_level && <p className="text-slate-300 text-xs">Level: <span className="text-slate-200 font-medium">{data.partner_level}</span></p>}
+        {data.partner_faculty && <p className="text-slate-300 text-xs">Faculty: <span className="text-slate-200 font-medium">{data.partner_faculty}</span></p>}
+        {data.partner_tribe && <p className="text-slate-300 text-xs">Tribe: <span className="text-slate-200 font-medium">{data.partner_tribe}</span></p>}
+        {data.partner_religion && <p className="text-slate-300 text-xs">Religion: <span className="text-slate-200 font-medium">{data.partner_religion}</span></p>}
+      </div>
+      {outcome ? (
+        <p className={`text-xs font-medium ${outcome === "agreed" || outcome === "both_agreed" || outcome === "waiting" ? "text-green-400" : "text-slate-400"}`}>
+          {outcome === "both_agreed" ? "Both agreed! Team will contact you soon." :
+           outcome === "waiting" ? "Your agreement was sent. Waiting for their response." :
+           outcome === "split" ? "Match declined. You are back in the pool." :
+           outcome === "error" ? "Something went wrong. Please try again." :
+           `Response: ${outcome}`}
+        </p>
+      ) : (
+        <div className="flex gap-2">
+          <button
+            onClick={() => handleConsent("agreed")}
+            disabled={loading}
+            className="flex-1 bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-xs font-medium py-1.5 rounded-lg transition-colors disabled:opacity-50"
+          >
+            {loading ? "..." : "Agree"}
+          </button>
+          <button
+            onClick={() => handleConsent("disagreed")}
+            disabled={loading}
+            className="flex-1 bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 text-xs font-medium py-1.5 rounded-lg transition-colors disabled:opacity-50"
+          >
+            {loading ? "..." : "Disagree"}
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+// Detects image URLs, video URLs, roommate profile tags, and match notification tags in AI responses.
+function renderMessageContent(
+  text: string,
+  sessionId: string,
+  accommodationId: string
+) {
+  // Handle special system tags first — these replace entire lines
+  const specialTagPatterns = [
+    { regex: /\[MATCH_FOUND:\s*(\{[^\]]*\})\]/, type: "match_found" as const },
+    { regex: /\[MATCH_PROPOSAL:\s*(\{[^\]]*\})\]/, type: "match_proposal" as const },
+    { regex: /\[MATCH_CONFIRMED:\s*(\{[^\]]*\})\]/, type: "match_confirmed" as const },
+    { regex: /\[MATCH_SPLIT:\s*(\{[^\]]*\})\]/, type: "match_split" as const },
+  ]
+
+  for (const { regex, type } of specialTagPatterns) {
+    const match = text.match(regex)
+    if (match) {
+      let data: Record<string, string> = {}
+      try { data = JSON.parse(match[1]) } catch {}
+      const beforeText = text.slice(0, match.index ?? 0).trim()
+      const afterText = text.slice((match.index ?? 0) + match[0].length).trim()
+      return [
+        beforeText && <span key="before">{beforeText}</span>,
+        <MatchNotificationCard key="card" type={type} data={data} sessionId={sessionId} accommodationId={accommodationId} />,
+        afterText && <span key="after">{afterText}</span>,
+      ].filter(Boolean)
+    }
+  }
+
   // Strip the raw [ROOMMATE_PROFILE: {...}] tag and replace with a clean registration card
-  const roommateProfileRegex = /\[ROOMMATE_PROFILE:\s*(\{[\s\S]*?\})\]/
-  const profileMatch = text.match(roommateProfileRegex)
-
-  // Split text around the profile tag so surrounding prose still renders
+  const roommateProfileRegex = /\[ROOMMATE_PROFILE:\s*(\{[^\]]*\})\]/
   const parts = text.split(roommateProfileRegex)
-
   const elements: React.ReactNode[] = []
 
   parts.forEach((part, partIdx) => {
-    // Even indices are prose text; odd indices are the captured JSON group
+    // Odd indices are the captured JSON group
     if (partIdx % 2 === 1) {
-      // This is the captured JSON — render the registration card instead
       let name = "You"
       try {
         const p = JSON.parse(part)
@@ -126,8 +265,6 @@ function renderMessageContent(text: string) {
     })
   })
 
-  // Suppress unused variable warning — profileMatch used for presence check only
-  void profileMatch
   return elements
 }
 
@@ -638,7 +775,7 @@ export default function AccommodationClient({
                             : "bg-slate-800/80 text-slate-200 rounded-bl-sm border border-slate-700/50"
                         }`}
                       >
-                        {m.role === "assistant" ? renderMessageContent(text) : text}
+                        {m.role === "assistant" ? renderMessageContent(text, sessionId, selectedListing?.id ?? "") : text}
                       </div>
                     </div>
                   )

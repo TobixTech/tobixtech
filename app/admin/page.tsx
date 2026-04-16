@@ -132,6 +132,9 @@ interface RoommateSeeker {
   match_confirmed_by_user: boolean
   match_confirmed_by_partner: boolean
   admin_matched: boolean
+  user_consent: "pending" | "agreed" | "disagreed" | null
+  partner_consent: "pending" | "agreed" | "disagreed" | null
+  match_proposed_by: string | null
   created_at: string
 }
 
@@ -3474,31 +3477,57 @@ export default function AdminPage() {
                           </div>
                         </div>
 
-                        {/* Match details row */}
+                        {/* Match consent feedback row */}
                         {seeker.status === "matched" && matchedWith && (
-                          <div className="mt-3 pt-3 border-t border-slate-700 flex flex-wrap items-center gap-3">
-                            <Heart size={12} className="text-rose-400 shrink-0" />
-                            <span className="text-xs text-slate-400">Matched with:</span>
-                            <span className="text-xs font-semibold text-white">{matchedWith.full_name}</span>
-                            <span className="text-xs text-slate-400">({matchedWith.gender} · {matchedWith.department ?? matchedWith.faculty})</span>
-                            <div className="ml-auto flex flex-wrap gap-2">
-                              <span className={`text-xs px-2 py-0.5 rounded-full border ${seeker.match_confirmed_by_user ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" : "bg-slate-700 text-slate-500 border-slate-600"}`}>
-                                {seeker.match_confirmed_by_user ? "Confirmed (A)" : "Pending (A)"}
-                              </span>
-                              <span className={`text-xs px-2 py-0.5 rounded-full border ${seeker.match_confirmed_by_partner ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20" : "bg-slate-700 text-slate-500 border-slate-600"}`}>
-                                {seeker.match_confirmed_by_partner ? "Confirmed (B)" : "Pending (B)"}
-                              </span>
-                              {!seeker.match_confirmed_by_user && (
-                                <button onClick={() => void confirmRoommateMatch(seeker, "match_confirmed_by_user")}
-                                  className="text-xs bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-400 px-2 py-0.5 rounded-lg transition-colors">
-                                  Mark A Confirmed
-                                </button>
+                          <div className="mt-3 pt-3 border-t border-slate-700 space-y-2">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <Heart size={12} className="text-rose-400 shrink-0" />
+                              <span className="text-xs text-slate-400">Matched with</span>
+                              <span className="text-xs font-semibold text-white">{matchedWith.full_name}</span>
+                              <span className="text-xs text-slate-500">({matchedWith.gender} · {matchedWith.department ?? matchedWith.faculty})</span>
+                              {seeker.match_proposed_by === "system" && (
+                                <span className="text-xs bg-cyan-500/10 text-cyan-400 px-2 py-0.5 rounded-full border border-cyan-500/20">auto-matched</span>
                               )}
-                              {!seeker.match_confirmed_by_partner && (
-                                <button onClick={() => void confirmRoommateMatch(seeker, "match_confirmed_by_partner")}
-                                  className="text-xs bg-emerald-600/20 hover:bg-emerald-600/40 text-emerald-400 px-2 py-0.5 rounded-lg transition-colors">
-                                  Mark B Confirmed
-                                </button>
+                              {seeker.admin_matched && (
+                                <span className="text-xs bg-rose-500/10 text-rose-400 px-2 py-0.5 rounded-full border border-rose-500/20">admin match</span>
+                              )}
+                            </div>
+                            {/* Consent status feed */}
+                            <div className="flex flex-wrap gap-2 items-center">
+                              {/* User A consent */}
+                              {(() => {
+                                const consent = seeker.user_consent
+                                const colors = consent === "agreed"
+                                  ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                                  : consent === "disagreed"
+                                  ? "bg-red-500/10 text-red-400 border-red-500/20"
+                                  : "bg-slate-700 text-slate-400 border-slate-600"
+                                return (
+                                  <span className={`text-xs px-2 py-0.5 rounded-full border ${colors}`}>
+                                    {seeker.full_name.split(" ")[0]}: {consent ?? "pending"}
+                                  </span>
+                                )
+                              })()}
+                              {/* Partner consent */}
+                              {(() => {
+                                const consent = matchedWith.user_consent
+                                const colors = consent === "agreed"
+                                  ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                                  : consent === "disagreed"
+                                  ? "bg-red-500/10 text-red-400 border-red-500/20"
+                                  : "bg-slate-700 text-slate-400 border-slate-600"
+                                return (
+                                  <span className={`text-xs px-2 py-0.5 rounded-full border ${colors}`}>
+                                    {matchedWith.full_name.split(" ")[0]}: {consent ?? "pending"}
+                                  </span>
+                                )
+                              })()}
+                              {/* Overall outcome badge */}
+                              {seeker.user_consent === "agreed" && matchedWith.user_consent === "agreed" && (
+                                <span className="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-500/30 font-medium">Both agreed</span>
+                              )}
+                              {(seeker.user_consent === "disagreed" || matchedWith.user_consent === "disagreed") && (
+                                <span className="text-xs bg-red-500/20 text-red-300 px-2 py-0.5 rounded-full border border-red-500/30 font-medium">Declined</span>
                               )}
                             </div>
                           </div>
