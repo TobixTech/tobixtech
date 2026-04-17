@@ -9,13 +9,14 @@
 import { createClient as createServerSupabase } from "@/lib/supabase/server"
 import { sendText, sendPaymentLink, normaliseNgWhatsApp } from "@/lib/whatsapp"
 
-// Accept anything that looks like a booking code:
-//   - 4 to 16 chars, letters/digits/hyphens
-//   - must start and end alphanumeric
-//   - must contain at least one letter AND at least one digit
-// Matches: TBX4K9, TBX4K9-2, FX-2198K, HOSTEL-A1, 4K9-2025B, etc.
-// Does NOT match: HELLO, AGENT, 123456, STATUS.
-const CODE_TOKEN_REGEX = /[A-Z0-9][A-Z0-9-]{2,14}[A-Z0-9]/g
+// Strict code formats the bot will accept:
+//   - Modern "TBX-format": exactly 6 uppercase alphanumerics, with optional "-1".."-4" slot suffix
+//       e.g. TBX4K9, TBX4K9-1, KPL83M, KPL83M-2
+//   - Legacy "FX-format" (pre-migration bookings preserved in legacy_code column)
+//       e.g. FX-2198K, FX-4823X
+// Nothing else is treated as a code — prevents false positives on greetings, agent keywords, or phone numbers.
+const MODERN_CODE_REGEX  = /\b[A-Z0-9]{6}(?:-[1-4])?\b/g
+const LEGACY_FX_REGEX    = /\bFX-[A-Z0-9]{4,8}\b/g
 
 function extractCodeCandidates(text: string): string[] {
   if (!text) return []
@@ -23,18 +24,20 @@ function extractCodeCandidates(text: string): string[] {
 
   const all = new Set<string>()
 
-  // 1) If the whole message (minus leading/trailing punctuation) is a single token, prefer it.
-  const whole = upper.replace(/^[^A-Z0-9]+|[^A-Z0-9]+$/g, "")
-  if (/^[A-Z0-9][A-Z0-9-]*[A-Z0-9]$/.test(whole) && whole.length >= 4 && whole.length <= 16) {
-    all.add(whole)
+  // 1) Modern TBX-format tokens (must contain at least one letter AND one digit to avoid "123456")
+  for (const m of upper.matchAll(MODERN_CODE_REGEX)) {
+    const base = m[0].split("-")[0]
+    if (/[A-Z]/.test(base) && /[0-9]/.test(base)) {
+      all.add(m[0])
+    }
   }
 
-  // 2) Scan the message for any embedded code-like tokens.
-  const matches = upper.matchAll(CODE_TOKEN_REGEX)
-  for (const m of matches) all.add(m[0])
+  // 2) Legacy FX- tokens (always valid if they match, they are historical records)
+  for (const m of upper.matchAll(LEGACY_FX_REGEX)) {
+    all.add(m[0])
+  }
 
-  // 3) Keep only tokens that mix letters and digits (filters out plain words).
-  return Array.from(all).filter((t) => /[A-Z]/.test(t) && /[0-9]/.test(t))
+  return Array.from(all)
 }
 
 async function getSetting(key: string, fallback: string): Promise<string> {
@@ -59,13 +62,26 @@ async function resolveCode(
 ): Promise<{ ac: any; group: any } | null> {
   const db = await createServerSupabase()
 
-  const { data: ac } = await db
+  // First try the current code, then fall back to legacy_code (FX- codes migrated to TBX).
+  // This lets landlords / students who still have an old FX- code get the modern record.
+  let { data: ac } = await db
     .from("agreement_codes")
     .select(
       "id, code, group_id, slot_number, share_amount, payment_status, accommodation_id, accommodation_name, occupant_name, verified_by_name, negotiated_price, agreed_price",
     )
     .eq("code", code)
     .maybeSingle()
+
+  if (!ac) {
+    const { data: legacyAc } = await db
+      .from("agreement_codes")
+      .select(
+        "id, code, group_id, slot_number, share_amount, payment_status, accommodation_id, accommodation_name, occupant_name, verified_by_name, negotiated_price, agreed_price",
+      )
+      .eq("legacy_code", code)
+      .maybeSingle()
+    ac = legacyAc
+  }
 
   if (!ac) return null
 
@@ -85,11 +101,20 @@ async function resolveGroupOnly(
 ): Promise<{ groupCode: string; slots: number; name: string | null } | null> {
   try {
     const db = await createServerSupabase()
-    const { data: group } = await db
+    let { data: group } = await db
       .from("booking_groups")
       .select("group_code, max_occupants, accommodation_name")
       .eq("group_code", code)
       .maybeSingle()
+    if (!group) {
+      // Fallback to legacy FX- code
+      const { data: legacyGroup } = await db
+        .from("booking_groups")
+        .select("group_code, max_occupants, accommodation_name")
+        .eq("legacy_code", code)
+        .maybeSingle()
+      group = legacyGroup
+    }
     if (!group) return null
     return {
       groupCode: group.group_code,
