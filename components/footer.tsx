@@ -155,14 +155,16 @@ export function Footer() {
             </Link>{" "}
             — FUOYE Student & Developer.
           </p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <Link href="/privacy" className="text-xs text-gray-600 hover:text-cyan-400 transition-colors">
+              Privacy
+            </Link>
+            <Link href="/data-deletion" className="text-xs text-gray-600 hover:text-cyan-400 transition-colors">
+              Data Deletion
+            </Link>
             <Link href="/partner/dashboard" className="text-xs text-gray-600 hover:text-cyan-400 transition-colors">
               Partner Dashboard
             </Link>
-            <p className="text-xs text-gray-700">
-              Get familiar with Tobix Tech{" "}
-              <span className="text-cyan-400">💙</span>
-            </p>
           </div>
         </div>
       </div>
