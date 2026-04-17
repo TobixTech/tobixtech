@@ -3,15 +3,19 @@ import { createClient as createServerSupabase } from "@/lib/supabase/server"
 
 /**
  * Simple admin CRUD for Tobix staff (the humans who do post-payment inspections).
- * All mutations require the admin PIN header. GET is public-readable because
- * the admin UI already sits behind a PIN gate.
+ * All mutations require a logged-in Supabase user — the /admin surface itself
+ * is middleware-gated to the same requirement, so anyone reaching these endpoints
+ * from the admin UI is already authenticated.
  */
 
 export const runtime = "nodejs"
 
-function isAdmin(req: NextRequest): boolean {
-  // Admin surface uses a httpOnly cookie `admin-access=granted` set by /api/admin-auth
-  return req.cookies.get("admin-access")?.value === "granted"
+async function isAdmin(): Promise<boolean> {
+  const db = await createServerSupabase()
+  const {
+    data: { user },
+  } = await db.auth.getUser()
+  return !!user
 }
 
 export async function GET() {
@@ -26,7 +30,7 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  if (!isAdmin(req)) return NextResponse.json({ error: "forbidden" }, { status: 403 })
+  if (!(await isAdmin())) return NextResponse.json({ error: "forbidden" }, { status: 403 })
   const body = await req.json().catch(() => ({}))
   const name = (body?.name ?? "").toString().trim()
   const whatsapp = (body?.whatsapp ?? "").toString().trim()
@@ -52,7 +56,7 @@ export async function POST(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  if (!isAdmin(req)) return NextResponse.json({ error: "forbidden" }, { status: 403 })
+  if (!(await isAdmin())) return NextResponse.json({ error: "forbidden" }, { status: 403 })
   const body = await req.json().catch(() => ({}))
   const id = body?.id
   if (!id) return NextResponse.json({ error: "id required" }, { status: 400 })
@@ -68,7 +72,7 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  if (!isAdmin(req)) return NextResponse.json({ error: "forbidden" }, { status: 403 })
+  if (!(await isAdmin())) return NextResponse.json({ error: "forbidden" }, { status: 403 })
   const url = new URL(req.url)
   const id = url.searchParams.get("id")
   if (!id) return NextResponse.json({ error: "id required" }, { status: 400 })

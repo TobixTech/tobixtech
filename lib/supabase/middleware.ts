@@ -29,15 +29,14 @@ export async function updateSession(request: NextRequest) {
 
   const { pathname } = request.nextUrl
 
-  // /admin requires the 2-PIN gate (admin-access cookie), NOT a Supabase user.
-  // /admin-login is the gate itself, so it must stay reachable.
-  if (pathname.startsWith("/admin") && pathname !== "/admin-login") {
-    const hasAdminCookie = request.cookies.get("admin-access")?.value === "granted"
-    if (!hasAdminCookie) {
-      const url = request.nextUrl.clone()
-      url.pathname = "/admin-login"
-      return NextResponse.redirect(url)
-    }
+  // /admin is gated by a logged-in Supabase user — no separate PIN anymore.
+  // If they hit /admin without a session, bounce to the standard login page
+  // with a redirect back to where they were going.
+  if (pathname.startsWith("/admin") && !user) {
+    const url = request.nextUrl.clone()
+    url.pathname = "/auth/login"
+    url.searchParams.set("next", pathname)
+    return NextResponse.redirect(url)
   }
 
   return supabaseResponse

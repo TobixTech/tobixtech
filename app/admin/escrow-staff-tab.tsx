@@ -7,8 +7,8 @@
  *   1. Manage Tobix staff (add / edit / deactivate inspection agents)
  *   2. Per booking group: assign staff, set inspection hours, release or refund
  *
- * All actions call /api/admin/escrow or /api/admin/staff and rely on the
- * existing admin-access cookie for auth.
+ * All actions call /api/admin/escrow or /api/admin/staff and rely on a
+ * logged-in Supabase user (the same gate the /admin route itself uses).
  */
 
 import { useEffect, useMemo, useState, useCallback } from "react"
@@ -154,12 +154,12 @@ export function EscrowStaffTab() {
     setTimeout(() => setToast(null), 3500)
   }
 
-  // Shared 403 handler — the admin-access PIN cookie is 4h, so it expires.
-  // Instead of a cryptic "forbidden" toast, send the user back to the 2-PIN gate.
+  // Shared 403 handler — the Supabase session may have expired; send them
+  // back to the standard login page with a return path to /admin.
   const handleForbidden = () => {
-    showToast("err", "Admin session expired. Redirecting to re-authenticate…")
+    showToast("err", "Session expired. Redirecting to login…")
     setTimeout(() => {
-      window.location.href = "/admin-login"
+      window.location.href = "/auth/login?next=/admin"
     }, 1200)
   }
 
