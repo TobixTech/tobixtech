@@ -12,6 +12,15 @@ const protectedCourseRoutes = [
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
+  // Third-party webhooks must bypass all auth/session logic so Meta and
+  // Paystack get an instant response well under their verification timeouts.
+  if (
+    pathname.startsWith("/api/whatsapp/webhook") ||
+    pathname.startsWith("/api/paystack/webhook")
+  ) {
+    return NextResponse.next()
+  }
+
   // Course PIN protection (keep existing logic)
   if (protectedCourseRoutes.some((route) => pathname.startsWith(route))) {
     const hasValidAccess = request.cookies.get("course-access")?.value
@@ -27,6 +36,7 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    // Exclude static assets AND the webhook endpoints from middleware entirely
+    "/((?!_next/static|_next/image|favicon.ico|api/whatsapp/webhook|api/paystack/webhook|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 }
