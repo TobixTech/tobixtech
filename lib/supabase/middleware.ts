@@ -27,10 +27,15 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  // Protect all /admin routes
-  if (request.nextUrl.pathname.startsWith("/admin") && !user) {
+  const { pathname } = request.nextUrl
+
+  // /admin is gated by a logged-in Supabase user — no separate PIN anymore.
+  // If they hit /admin without a session, bounce to the standard login page
+  // with a redirect back to where they were going.
+  if (pathname.startsWith("/admin") && !user) {
     const url = request.nextUrl.clone()
     url.pathname = "/auth/login"
+    url.searchParams.set("next", pathname)
     return NextResponse.redirect(url)
   }
 

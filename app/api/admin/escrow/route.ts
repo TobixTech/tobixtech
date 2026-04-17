@@ -21,14 +21,19 @@ import { sendText } from "@/lib/whatsapp"
 
 export const runtime = "nodejs"
 
-async function requireAdmin(req: NextRequest): Promise<boolean> {
-  // Same pattern used everywhere else in the admin surface: a signed
-  // admin-access cookie set for 4h by /api/admin-auth.
-  return req.cookies.get("admin-access")?.value === "granted"
+async function requireAdmin(): Promise<boolean> {
+  // Admin surface is gated by a valid Supabase session — same rule as the
+  // /admin middleware. Anyone reaching this endpoint from the admin UI is
+  // already logged in.
+  const db = await createServerSupabase()
+  const {
+    data: { user },
+  } = await db.auth.getUser()
+  return !!user
 }
 
 export async function POST(req: NextRequest) {
-  if (!(await requireAdmin(req))) {
+  if (!(await requireAdmin())) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 })
   }
 

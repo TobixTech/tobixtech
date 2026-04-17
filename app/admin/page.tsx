@@ -46,6 +46,7 @@ import {
   Phone,
   Search,
   HandCoins,
+  Sparkles,
 } from "lucide-react"
 import { EscrowStaffTab } from "./escrow-staff-tab"
 
@@ -340,6 +341,31 @@ export default function AdminPage() {
   const [rmSelectedA, setRmSelectedA] = useState<RoommateSeeker | null>(null)
   const [rmSelectedB, setRmSelectedB] = useState<RoommateSeeker | null>(null)
   const [rmConfirmModal, setRmConfirmModal] = useState(false)
+  const [rmRunningMatcher, setRmRunningMatcher] = useState(false)
+
+  async function runMatcherNow() {
+    if (rmRunningMatcher) return
+    setRmRunningMatcher(true)
+    try {
+      const res = await fetch("/api/cron/roommate-automatch", { method: "POST" })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || data?.ok === false) {
+        alert(`Auto-matcher failed: ${data?.error ?? res.statusText}`)
+        return
+      }
+      const { matches = 0, scanned = 0 } = data
+      alert(
+        matches > 0
+          ? `Auto-matcher paired ${matches} new roommate${matches === 1 ? "" : "s"} across ${scanned} seekers. Both users will see a consent prompt in their chat.`
+          : `Auto-matcher scanned ${scanned} seeker${scanned === 1 ? "" : "s"} — no new compatible pairs right now.`,
+      )
+      await fetchAll()
+    } catch (err) {
+      alert(`Auto-matcher failed: ${err instanceof Error ? err.message : String(err)}`)
+    } finally {
+      setRmRunningMatcher(false)
+    }
+  }
   const [bookingGroups, setBookingGroups] = useState<BookingGroupSummary[]>([])
   const [bookingSlots, setBookingSlots] = useState<Record<string, AgreementSlot[]>>({})
   const [bgSearch, setBgSearch] = useState("")
@@ -3445,9 +3471,27 @@ export default function AdminPage() {
                   </h2>
                   <p className="text-slate-400 text-xs mt-1">View, match, and manage all students seeking roommates across all accommodations.</p>
                 </div>
-                <button onClick={fetchAll} className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-4 py-2 rounded-xl transition-colors">
-                  <RefreshCw size={13} /> Refresh
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => void runMatcherNow()}
+                    disabled={rmRunningMatcher}
+                    className="flex items-center gap-2 bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white text-xs px-4 py-2 rounded-xl transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                    title="Scans every seeker and proposes compatible matches. Safe to run anytime."
+                  >
+                    {rmRunningMatcher ? (
+                      <>
+                        <Loader2 size={13} className="animate-spin" /> Matching...
+                      </>
+                    ) : (
+                      <>
+                        <Sparkles size={13} /> Run matcher now
+                      </>
+                    )}
+                  </button>
+                  <button onClick={fetchAll} className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-4 py-2 rounded-xl transition-colors">
+                    <RefreshCw size={13} /> Refresh
+                  </button>
+                </div>
               </div>
 
               {/* Stats */}

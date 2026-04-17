@@ -7,8 +7,8 @@
  *   1. Manage Tobix staff (add / edit / deactivate inspection agents)
  *   2. Per booking group: assign staff, set inspection hours, release or refund
  *
- * All actions call /api/admin/escrow or /api/admin/staff and rely on the
- * existing admin-access cookie for auth.
+ * All actions call /api/admin/escrow or /api/admin/staff and rely on a
+ * logged-in Supabase user (the same gate the /admin route itself uses).
  */
 
 import { useEffect, useMemo, useState, useCallback } from "react"
@@ -154,6 +154,15 @@ export function EscrowStaffTab() {
     setTimeout(() => setToast(null), 3500)
   }
 
+  // Shared 403 handler — the Supabase session may have expired; send them
+  // back to the standard login page with a return path to /admin.
+  const handleForbidden = () => {
+    showToast("err", "Session expired. Redirecting to login…")
+    setTimeout(() => {
+      window.location.href = "/auth/login?next=/admin"
+    }, 1200)
+  }
+
   // ----- Staff CRUD -----
   const saveStaff = async () => {
     if (!editingStaff?.name?.trim() || !editingStaff?.whatsapp?.trim()) {
@@ -166,6 +175,10 @@ export function EscrowStaffTab() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(editingStaff),
     })
+    if (res.status === 403) {
+      handleForbidden()
+      return
+    }
     const data = await res.json()
     if (!res.ok) {
       showToast("err", data?.error ?? "Save failed")
@@ -180,6 +193,10 @@ export function EscrowStaffTab() {
   const deactivateStaff = async (id: string) => {
     if (!confirm("Deactivate this staff member? Past assignments stay on record.")) return
     const res = await fetch(`/api/admin/staff?id=${id}`, { method: "DELETE" })
+    if (res.status === 403) {
+      handleForbidden()
+      return
+    }
     if (res.ok) {
       showToast("ok", "Staff deactivated")
       loadAll()
@@ -198,6 +215,10 @@ export function EscrowStaffTab() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       })
+      if (res.status === 403) {
+        handleForbidden()
+        return false
+      }
       const data = await res.json()
       if (!res.ok) {
         showToast("err", data?.error ?? "Action failed")
