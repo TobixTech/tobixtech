@@ -27,11 +27,17 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  // Protect all /admin routes
-  if (request.nextUrl.pathname.startsWith("/admin") && !user) {
-    const url = request.nextUrl.clone()
-    url.pathname = "/auth/login"
-    return NextResponse.redirect(url)
+  const { pathname } = request.nextUrl
+
+  // /admin requires the 2-PIN gate (admin-access cookie), NOT a Supabase user.
+  // /admin-login is the gate itself, so it must stay reachable.
+  if (pathname.startsWith("/admin") && pathname !== "/admin-login") {
+    const hasAdminCookie = request.cookies.get("admin-access")?.value === "granted"
+    if (!hasAdminCookie) {
+      const url = request.nextUrl.clone()
+      url.pathname = "/admin-login"
+      return NextResponse.redirect(url)
+    }
   }
 
   return supabaseResponse

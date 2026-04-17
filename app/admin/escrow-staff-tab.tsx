@@ -154,6 +154,15 @@ export function EscrowStaffTab() {
     setTimeout(() => setToast(null), 3500)
   }
 
+  // Shared 403 handler — the admin-access PIN cookie is 4h, so it expires.
+  // Instead of a cryptic "forbidden" toast, send the user back to the 2-PIN gate.
+  const handleForbidden = () => {
+    showToast("err", "Admin session expired. Redirecting to re-authenticate…")
+    setTimeout(() => {
+      window.location.href = "/admin-login"
+    }, 1200)
+  }
+
   // ----- Staff CRUD -----
   const saveStaff = async () => {
     if (!editingStaff?.name?.trim() || !editingStaff?.whatsapp?.trim()) {
@@ -166,6 +175,10 @@ export function EscrowStaffTab() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(editingStaff),
     })
+    if (res.status === 403) {
+      handleForbidden()
+      return
+    }
     const data = await res.json()
     if (!res.ok) {
       showToast("err", data?.error ?? "Save failed")
@@ -180,6 +193,10 @@ export function EscrowStaffTab() {
   const deactivateStaff = async (id: string) => {
     if (!confirm("Deactivate this staff member? Past assignments stay on record.")) return
     const res = await fetch(`/api/admin/staff?id=${id}`, { method: "DELETE" })
+    if (res.status === 403) {
+      handleForbidden()
+      return
+    }
     if (res.ok) {
       showToast("ok", "Staff deactivated")
       loadAll()
@@ -198,6 +215,10 @@ export function EscrowStaffTab() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       })
+      if (res.status === 403) {
+        handleForbidden()
+        return false
+      }
       const data = await res.json()
       if (!res.ok) {
         showToast("err", data?.error ?? "Action failed")
