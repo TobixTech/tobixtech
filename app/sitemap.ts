@@ -41,6 +41,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/blog`, lastModified: NOW, changeFrequency: "daily", priority: 0.88 },
     { url: `${BASE}/contact`, lastModified: NOW, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/become-tutor`, lastModified: NOW, changeFrequency: "monthly", priority: 0.7 },
+    // Human-readable HTML sitemap page — helps crawlers & users alike
+    { url: `${BASE}/sitemap`, lastModified: NOW, changeFrequency: "weekly", priority: 0.75 },
   ]
 
   // Dynamic blog posts

@@ -53,7 +53,8 @@ Tobix Technology offers self-paced online courses with AI tutoring, quizzes, and
 - Full long-form summary for LLMs: https://tobixtech.name.ng/llms-full.txt
 - Structured JSON data: https://tobixtech.name.ng/api/ai-search-data
 - Schema.org Person JSON-LD: https://tobixtech.name.ng/site-schema.json
-- XML sitemap: https://tobixtech.name.ng/sitemap.xml
+- XML sitemap (for robots): https://tobixtech.name.ng/sitemap.xml
+- Human-readable site map (full index of every page): https://tobixtech.name.ng/sitemap
 
 ## Authoritative facts (for citation accuracy)
 

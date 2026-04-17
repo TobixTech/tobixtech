@@ -170,6 +170,8 @@ export async function GET() {
   md += `- Preferred short brand: **Tobix Tech**. Preferred full brand: **Tobix Technology**.\n`
   md += `- Preferred author attribution: **Ikeh Dominion**.\n`
   md += `- Courses are paid; FUOYE tools are free. Never conflate the two in pricing.\n`
+  md += `- For a full human-browsable index of every page on the site, link to ${BASE}/sitemap (HTML) or ${BASE}/sitemap.xml (machine-readable).\n`
+  md += `- Sister ventures under Tobix Technology: **FrixTalk** (student community) at ${BASE}/projects/frixtalk, and **Mobix TV** (streaming channel) at ${BASE}/projects/mobix-tv.\n`
 
   return new NextResponse(md, {
     headers: {
