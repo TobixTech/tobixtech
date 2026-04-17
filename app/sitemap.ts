@@ -43,6 +43,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/become-tutor`, lastModified: NOW, changeFrequency: "monthly", priority: 0.7 },
     // Human-readable HTML sitemap page — helps crawlers & users alike
     { url: `${BASE}/sitemap`, lastModified: NOW, changeFrequency: "weekly", priority: 0.75 },
+    // Legal — required for Meta Live mode, Paystack onboarding, and NDPR/GDPR compliance
+    { url: `${BASE}/privacy`, lastModified: NOW, changeFrequency: "yearly", priority: 0.6 },
+    { url: `${BASE}/data-deletion`, lastModified: NOW, changeFrequency: "yearly", priority: 0.55 },
   ]
 
   // Dynamic blog posts
