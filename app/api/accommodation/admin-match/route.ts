@@ -331,6 +331,25 @@ export async function POST(req: Request) {
     )
   }
 
+  // Hard block: roommates must be at the same accommodation, otherwise they
+  // literally cannot share a room. This prevents nonsensical matches like
+  // Peace Hostel + Sunshine Apartment that then bloat the booking_groups
+  // table and confuse both the AI and the students.
+  if (
+    !seekerA.accommodation_id ||
+    !seekerB.accommodation_id ||
+    seekerA.accommodation_id !== seekerB.accommodation_id
+  ) {
+    return NextResponse.json(
+      {
+        error: "Seekers are registered for different accommodations and cannot be matched as roommates.",
+        seekerAAccommodation: seekerA.accommodation_name,
+        seekerBAccommodation: seekerB.accommodation_name,
+      },
+      { status: 400 },
+    )
+  }
+
   // 1. Flag both seekers as matched (consent still pending)
   await Promise.all([
     db.from("roommate_seekers").update({

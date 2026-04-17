@@ -216,10 +216,77 @@ RULES FOR USING THIS DATA:
         .eq("accommodation_id", accommodationId)
         .maybeSingle()
 
+      // --- Soft code-hallucination guard ---
+      // If the AI mentions a 6-char code token but this session already has a
+      // different saved code, append an auto-correction assistant message so
+      // on the next turn both the user and the AI see the real code. We do NOT
+      // rewrite the streamed response (it's already been sent); we just add a
+      // clarification message that will render on reload and stop the AI from
+      // compounding the confusion next turn.
+      const correctionMessages: Array<{ role: string; id: string; parts: Array<{ type: string; text: string }> }> = []
+      const CODE_TOKEN_RE = /\b([A-Z0-9]{6})(?:-[1-4])?\b/g
+      const mentionedCodes = new Set<string>()
+      for (const m of text.matchAll(CODE_TOKEN_RE)) {
+        const base = m[1]
+        // mixed letters+digits rule (filter out "200000", "NAIRA0" etc)
+        if (/[A-Z]/.test(base) && /[0-9]/.test(base)) mentionedCodes.add(base)
+      }
+
+      if (mentionedCodes.size > 0) {
+        // Re-fetch the current saved code so we don't trust stale closure
+        const { data: currentCode } = await db
+          .from("agreement_codes")
+          .select("code, legacy_code")
+          .eq("session_id", sessionId)
+          .eq("accommodation_id", accommodationId)
+          .maybeSingle()
+
+        if (currentCode?.code) {
+          // The user's real code (without any -N slot suffix for comparison)
+          const realBase = currentCode.code.split("-")[0]
+          const realFull = currentCode.code
+          const legacy = currentCode.legacy_code ?? null
+
+          // Any mentioned code that isn't the real code or its legacy equivalent
+          // is considered a hallucination.
+          const hallucinated = Array.from(mentionedCodes).filter(
+            (c) => c !== realBase && c !== realFull.replace("-", "") && c !== legacy?.replace("-", ""),
+          )
+
+          if (hallucinated.length > 0) {
+            console.warn(
+              "[negotiate] code hallucination detected — session:",
+              sessionId,
+              "real:",
+              realFull,
+              "hallucinated:",
+              hallucinated,
+            )
+            correctionMessages.push({
+              role: "assistant",
+              id: crypto.randomUUID(),
+              parts: [
+                {
+                  type: "text",
+                  text:
+                    `Quick correction: I may have mentioned a different code just now, but your real agreement code for this session is **${realFull}**. ` +
+                    (legacy
+                      ? `(Your previous legacy code was ${legacy}.) `
+                      : "") +
+                    `That's the only valid code — please ignore any other code I may have said, and use **${realFull}** when messaging the Tobix WhatsApp bot.`,
+                },
+              ],
+            })
+          }
+        }
+      }
+
+      const finalMessages = correctionMessages.length > 0 ? [...allMessages, ...correctionMessages] : allMessages
+
       if (existing?.id) {
         await db
           .from("chat_histories")
-          .update({ messages: allMessages, updated_at: new Date().toISOString() })
+          .update({ messages: finalMessages, updated_at: new Date().toISOString() })
           .eq("id", existing.id)
       } else {
         const { data: nameLookup } = await db
@@ -231,7 +298,7 @@ RULES FOR USING THIS DATA:
           session_id: sessionId,
           accommodation_id: accommodationId,
           accommodation_name: nameLookup?.name ?? "Unknown",
-          messages: allMessages,
+          messages: finalMessages,
         })
       }
 

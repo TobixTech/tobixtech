@@ -342,6 +342,8 @@ export default function AdminPage() {
   const [rmSelectedB, setRmSelectedB] = useState<RoommateSeeker | null>(null)
   const [rmConfirmModal, setRmConfirmModal] = useState(false)
   const [rmRunningMatcher, setRmRunningMatcher] = useState(false)
+  const [rmUnmatchTarget, setRmUnmatchTarget] = useState<RoommateSeeker | null>(null)
+  const [rmUnmatchReason, setRmUnmatchReason] = useState("")
 
   async function runMatcherNow() {
     if (rmRunningMatcher) return
@@ -532,16 +534,48 @@ export default function AdminPage() {
     flash("Confirmation recorded.")
   }
 
-  async function unmatchRoommates(seeker: RoommateSeeker) {
+  async function unmatchRoommates(seeker: RoommateSeeker, reason?: string) {
     setSaving(true)
-    const updates = { status: "seeking" as const, matched_with: null, admin_matched: false, match_confirmed_by_user: false, match_confirmed_by_partner: false, updated_at: new Date().toISOString() }
-    await supabase.from("roommate_seekers").update(updates).eq("id", seeker.id)
-    if (seeker.matched_with) {
-      await supabase.from("roommate_seekers").update(updates).eq("id", seeker.matched_with)
+    try {
+      const res = await fetch("/api/accommodation/admin-unmatch", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ seekerId: seeker.id, reason: reason?.trim() ?? "" }),
+      })
+      const json = await res.json()
+      if (!res.ok) {
+        flash(`Unmatch failed: ${json.error ?? "Unknown error"}`)
+      } else {
+        const who = Array.isArray(json.unmatched) ? json.unmatched.filter(Boolean).join(" & ") : seeker.full_name
+        const note = json.groupAction === "dissolved"
+          ? " Shared booking group was dissolved."
+          : json.groupAction === "kept_due_to_payment"
+          ? " Booking group was kept (a slot is already paid)."
+          : ""
+        flash(`Unmatched ${who}. Both notified in their chats.${note}`)
+      }
+      await fetchAll()
+    } catch (err) {
+      console.error("[admin] unmatchRoommates error:", err)
+      flash("Unmatch failed — see console for details.")
     }
-    await fetchAll()
-    flash("Match undone — both seekers set back to seeking.")
     setSaving(false)
+  }
+
+  function openUnmatchModal(seeker: RoommateSeeker) {
+    setRmUnmatchTarget(seeker)
+    setRmUnmatchReason("")
+  }
+  function closeUnmatchModal() {
+    setRmUnmatchTarget(null)
+    setRmUnmatchReason("")
+  }
+  async function confirmUnmatch() {
+    if (!rmUnmatchTarget) return
+    const target = rmUnmatchTarget
+    const reason = rmUnmatchReason
+    closeUnmatchModal()
+    await unmatchRoommates(target, reason)
   }
 
   async function expireRoommateSeeker(id: string) {
@@ -3424,6 +3458,57 @@ export default function AdminPage() {
 
           return (
             <div className="space-y-6">
+              {/* Unmatch modal — optional reason, stays on after close for audit trail */}
+              {rmUnmatchTarget && (
+                <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+                  <div className="bg-slate-900 border border-slate-700 rounded-2xl p-6 w-full max-w-md space-y-5">
+                    <div className="flex items-center gap-3">
+                      <X size={18} className="text-amber-400" />
+                      <h3 className="font-bold text-white text-base">Unmatch Roommate</h3>
+                    </div>
+                    <div className="bg-slate-800 rounded-xl p-3 space-y-1">
+                      <p className="font-semibold text-white text-sm truncate">{rmUnmatchTarget.full_name}</p>
+                      <p className="text-slate-400 text-xs truncate">{rmUnmatchTarget.accommodation_name}</p>
+                      {rmUnmatchTarget.matched_with && (() => {
+                        const partner = allSeekers.find((s) => s.id === rmUnmatchTarget.matched_with)
+                        return partner ? (
+                          <p className="text-slate-500 text-xs">Currently matched with <span className="text-white">{partner.full_name}</span> ({partner.accommodation_name})</p>
+                        ) : null
+                      })()}
+                    </div>
+                    <div className="space-y-2">
+                      <label className="text-xs text-slate-400 font-medium">Reason (optional)</label>
+                      <textarea
+                        value={rmUnmatchReason}
+                        onChange={(e) => setRmUnmatchReason(e.target.value.slice(0, 500))}
+                        placeholder="e.g. Seekers are at different apartments, conflicting schedules, user request…"
+                        rows={3}
+                        className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-sm text-white placeholder:text-slate-600 resize-none focus:outline-none focus:border-amber-500/50"
+                      />
+                      <p className="text-xs text-slate-500">
+                        Both users will see this reason in their AI chat. Leave blank for a generic unmatch notice.
+                      </p>
+                    </div>
+                    <div className="flex gap-3">
+                      <button
+                        onClick={() => void confirmUnmatch()}
+                        disabled={saving}
+                        className="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-900 font-semibold text-sm py-2.5 rounded-xl transition-colors disabled:opacity-60"
+                      >
+                        {saving ? "Unmatching..." : "Confirm Unmatch"}
+                      </button>
+                      <button
+                        onClick={closeUnmatchModal}
+                        disabled={saving}
+                        className="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm py-2.5 rounded-xl transition-colors"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
               {/* Confirm match modal */}
               {rmConfirmModal && rmSelectedA && rmSelectedB && (
                 <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
@@ -3598,7 +3683,7 @@ export default function AdminPage() {
                               </button>
                             )}
                             {seeker.status === "matched" && (
-                              <button onClick={() => void unmatchRoommates(seeker)}
+                              <button onClick={() => openUnmatchModal(seeker)}
                                 className="flex items-center gap-1.5 text-xs bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 px-3 py-1.5 rounded-lg transition-colors">
                                 <X size={11} /> Unmatch
                               </button>
