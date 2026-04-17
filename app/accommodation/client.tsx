@@ -294,7 +294,15 @@ interface PendingMatch {
   partner_consent: string
   has_chat_message: boolean
   chat_id: string | null
-}
+  }
+
+  interface UnmatchNotice {
+    seeker_id: string
+    accommodation_id: string | null
+    accommodation_name: string | null
+    reason: string
+    unmatched_at: string
+  }
 
 export default function AccommodationClient({
   accommodations,
@@ -314,6 +322,7 @@ export default function AccommodationClient({
   const [pastSessions, setPastSessions] = useState<{ id: string; accommodation_id: string; accommodation_name: string; messages: unknown[]; updated_at: string }[]>([])
   const [pastSessionsLoading, setPastSessionsLoading] = useState(false)
   const [pendingMatch, setPendingMatch] = useState<PendingMatch | null>(null)
+  const [unmatchNotice, setUnmatchNotice] = useState<UnmatchNotice | null>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
   // Keep a ref to selected listing so prepareSendMessagesRequest can access latest value
@@ -411,21 +420,40 @@ export default function AccommodationClient({
     return () => { supabase.removeChannel(channel) }
   }, [sessionId, setMessages])
 
-  // Poll on mount for a pending match notification (covers admin-initiated matches
-  // that arrived while the user was offline or had no chat open)
+  // Poll on mount for a pending match notification AND any un-acked admin-unmatch
+  // notice (covers admin-initiated matches/unmatches that arrived while the user
+  // was offline or had no chat open).
   useEffect(() => {
     if (!sessionId) return
     const poll = () => {
       fetch(`/api/accommodation/pending-match?sessionId=${sessionId}`)
         .then((r) => r.json())
-        .then(({ match }) => { setPendingMatch(match ?? null) })
+        .then(({ match, notice }) => {
+          setPendingMatch(match ?? null)
+          setUnmatchNotice(notice ?? null)
+        })
         .catch(() => {})
     }
     poll()
-    // Re-poll every 30 seconds in case an admin matches while the page is open
+    // Re-poll every 30 seconds in case an admin matches/unmatches while the page is open
     const interval = setInterval(poll, 30_000)
     return () => clearInterval(interval)
   }, [sessionId])
+
+  async function dismissUnmatchNotice() {
+    if (!unmatchNotice) return
+    const seekerId = unmatchNotice.seeker_id
+    setUnmatchNotice(null) // optimistic
+    try {
+      await fetch("/api/accommodation/ack-notice", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ seekerId, sessionId }),
+      })
+    } catch (err) {
+      console.error("[accommodation] ack-notice error:", err)
+    }
+  }
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
@@ -516,6 +544,43 @@ export default function AccommodationClient({
           </p>
         </div>
       </section>
+
+      {/* Unmatch Notice — shown once when admin undoes a previous match (e.g. cross-hostel) */}
+      {unmatchNotice && (
+        <section className="max-w-5xl mx-auto px-4 mb-4">
+          <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 px-5 py-4">
+            <div className="flex items-start gap-3">
+              <Users size={18} className="text-amber-400 mt-0.5 shrink-0" />
+              <div className="flex-1 min-w-0">
+                <p className="text-amber-400 font-semibold text-sm mb-1">You&apos;ve been placed back in the roommate finder</p>
+                <p className="text-xs text-slate-300 leading-relaxed mb-2">
+                  {unmatchNotice.reason}
+                </p>
+                {unmatchNotice.accommodation_name && (
+                  <p className="text-xs text-slate-500">
+                    Your listing: <span className="text-slate-300 font-medium">{unmatchNotice.accommodation_name}</span>
+                  </p>
+                )}
+                <div className="mt-3">
+                  <button
+                    onClick={() => void dismissUnmatchNotice()}
+                    className="bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 text-xs font-medium px-4 py-1.5 rounded-lg transition-colors"
+                  >
+                    Got it, dismiss
+                  </button>
+                </div>
+              </div>
+              <button
+                onClick={() => void dismissUnmatchNotice()}
+                className="text-slate-500 hover:text-slate-300 shrink-0"
+                aria-label="Dismiss notice"
+              >
+                <X size={14} />
+              </button>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Pending Match Banner — shown when admin matches this session outside the chat */}
       {pendingMatch && pendingMatch.user_consent !== "agreed" && (

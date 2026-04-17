@@ -10,12 +10,49 @@ function getDb() {
 
 // Returns the latest pending match notification for a given session_id.
 // Used by the client to poll on mount and show match cards even when the chat isn't open.
+// Also returns any un-acknowledged admin-unmatch notice so the user can see why
+// their previous match was undone (e.g. cross-hostel pairing).
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url)
   const sessionId = searchParams.get("sessionId")
-  if (!sessionId) return NextResponse.json({ match: null })
+  if (!sessionId) return NextResponse.json({ match: null, notice: null })
 
   const db = getDb()
+
+  // --- Unmatch notice: show once for any seeking seeker whose last match was
+  // admin-undone and who hasn't dismissed the notice yet. Joined below with an
+  // accommodation name so the banner can say "Your listing was Sunshine Apartment".
+  const { data: noticeSeeker } = await db
+    .from("roommate_seekers")
+    .select("id, accommodation_id, accommodation_name, unmatch_reason, unmatched_at, notice_seen_at, full_name")
+    .eq("session_id", sessionId)
+    .not("unmatch_reason", "is", null)
+    .not("unmatched_at", "is", null)
+    .order("unmatched_at", { ascending: false })
+    .limit(1)
+    .maybeSingle()
+
+  let notice: {
+    seeker_id: string
+    accommodation_id: string | null
+    accommodation_name: string | null
+    reason: string
+    unmatched_at: string
+  } | null = null
+  if (
+    noticeSeeker?.unmatch_reason &&
+    noticeSeeker.unmatched_at &&
+    (!noticeSeeker.notice_seen_at ||
+      new Date(noticeSeeker.notice_seen_at).getTime() < new Date(noticeSeeker.unmatched_at).getTime())
+  ) {
+    notice = {
+      seeker_id: String(noticeSeeker.id),
+      accommodation_id: noticeSeeker.accommodation_id ? String(noticeSeeker.accommodation_id) : null,
+      accommodation_name: noticeSeeker.accommodation_name ?? null,
+      reason: noticeSeeker.unmatch_reason,
+      unmatched_at: noticeSeeker.unmatched_at,
+    }
+  }
 
   // Look up this session's seeker row
   const { data: seeker } = await db
@@ -27,7 +64,7 @@ export async function GET(req: Request) {
     .limit(1)
     .maybeSingle()
 
-  if (!seeker || !seeker.matched_with) return NextResponse.json({ match: null })
+  if (!seeker || !seeker.matched_with) return NextResponse.json({ match: null, notice })
 
   // Fetch partner details (only non-identifying attributes)
   const { data: partner } = await db
@@ -68,5 +105,6 @@ export async function GET(req: Request) {
       has_chat_message: hasMatchMsg,
       chat_id: chat?.id ?? null,
     },
+    notice,
   })
 }

@@ -123,11 +123,16 @@ export async function POST(req: NextRequest) {
       .eq("id", bp.agreement_code_id)
   }
 
-  // 3. Group-level rollup — if everyone paid, flip to 'paid' and start inspection
+  // 3. Group-level rollup — if everyone paid, flip to 'paid', start inspection,
+  //    AND decrement rooms_available on the accommodation (the card now shows "4 rooms left" etc.).
+  //    We only decrement when the WHOLE group has paid, so a half-paid shared
+  //    booking does not vanish from listings.
+  let groupFullyPaid = false
+  let accommodationIdToDecrement: string | null = null
   if (bp.group_id) {
     const { data: group } = await db
       .from("booking_groups")
-      .select("id, max_occupants, inspection_hours, inspection_status")
+      .select("id, max_occupants, inspection_hours, inspection_status, accommodation_id")
       .eq("id", bp.group_id)
       .maybeSingle()
 
@@ -138,6 +143,8 @@ export async function POST(req: NextRequest) {
       .eq("payment_status", "paid")
 
     if (group && paidCount !== null && paidCount >= group.max_occupants) {
+      groupFullyPaid = true
+      accommodationIdToDecrement = group.accommodation_id ?? null
       const inspectionEnabled = await getSettingBool("inspection_enabled", true)
       const defaultHours = await getSettingInt("inspection_hours_default", 72)
       const hours = group.inspection_hours ?? defaultHours
@@ -155,6 +162,35 @@ export async function POST(req: NextRequest) {
         updates.funds_released_at = new Date().toISOString()
       }
       await db.from("booking_groups").update(updates).eq("id", bp.group_id)
+    }
+  } else if (bp.agreement_code_id) {
+    // Legacy: solo code with no group — treat this single payment as "group fully paid"
+    groupFullyPaid = true
+    const { data: code } = await db
+      .from("agreement_codes")
+      .select("accommodation_id")
+      .eq("id", bp.agreement_code_id)
+      .maybeSingle()
+    accommodationIdToDecrement = code?.accommodation_id ?? null
+  }
+
+  // 3b. Decrement rooms_available when group is fully paid (idempotent via
+  //     payment_status check above — the webhook is marked paid before this).
+  if (groupFullyPaid && accommodationIdToDecrement) {
+    const { data: listing } = await db
+      .from("accommodations")
+      .select("rooms_available")
+      .eq("id", accommodationIdToDecrement)
+      .maybeSingle()
+    if (listing) {
+      const newRooms = Math.max(0, (listing.rooms_available ?? 1) - 1)
+      await db
+        .from("accommodations")
+        .update({
+          rooms_available: newRooms,
+          ...(newRooms === 0 ? { is_available: false } : {}),
+        })
+        .eq("id", accommodationIdToDecrement)
     }
   }
 

@@ -12,6 +12,8 @@ import {
   Bot,
   LogOut,
   Plus,
+  Minus,
+  BadgeCheck,
   Pencil,
   Trash2,
   Check,
@@ -558,6 +560,56 @@ export default function AdminPage() {
     } catch (err) {
       console.error("[admin] unmatchRoommates error:", err)
       flash("Unmatch failed — see console for details.")
+    }
+    setSaving(false)
+  }
+
+  async function adjustRooms(accommodationId: string, delta: number) {
+    setSaving(true)
+    try {
+      const res = await fetch("/api/admin/adjust-rooms", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ accommodationId, delta }),
+      })
+      const json = await res.json()
+      if (!res.ok) {
+        flash(`Rooms update failed: ${json.error ?? "Unknown error"}`)
+      } else {
+        flash(`Rooms available set to ${json.rooms_available}.`)
+      }
+      await fetchAll()
+    } catch (err) {
+      console.error("[admin] adjustRooms error:", err)
+      flash("Rooms update failed.")
+    }
+    setSaving(false)
+  }
+
+  async function markCodePaid(codeId: string, codeLabel: string) {
+    if (!confirm(`Mark code ${codeLabel} as PAID? This cannot be automatically undone — use it only when the roommate actually paid (cash, transfer, etc.).`)) return
+    setSaving(true)
+    try {
+      const res = await fetch("/api/admin/mark-code-paid", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ codeId }),
+      })
+      const json = await res.json()
+      if (!res.ok) {
+        flash(`Mark paid failed: ${json.error ?? "Unknown error"}`)
+      } else if (json.alreadyPaid) {
+        flash(`${codeLabel} was already paid.`)
+      } else {
+        const suffix = json.groupFullyPaid
+          ? ` Group fully paid — ${typeof json.newRoomsAvailable === "number" ? `rooms left: ${json.newRoomsAvailable}` : "rooms updated"}.`
+          : " Partial: group not fully paid yet."
+        flash(`${codeLabel} marked paid.${suffix}`)
+      }
+      await fetchAll()
+    } catch (err) {
+      console.error("[admin] markCodePaid error:", err)
+      flash("Mark paid failed.")
     }
     setSaving(false)
   }
@@ -1350,9 +1402,35 @@ export default function AdminPage() {
                       <p className="text-cyan-400 text-sm font-semibold mb-1">
                         ₦{a.min_price.toLocaleString()} – ₦{a.max_price.toLocaleString()}
                       </p>
-                      <p className="text-slate-500 text-xs mb-2">
-                        {a.rooms_available} room(s) · Max {a.max_roommates ?? 1} occupant(s) · {a.amenities?.join(", ")}
-                      </p>
+                      <div className="flex items-center gap-2 mb-2 flex-wrap">
+                        <div className="flex items-center gap-1 bg-slate-800/70 border border-slate-700 rounded-lg px-1 py-0.5">
+                          <button
+                            onClick={() => void adjustRooms(a.id, -1)}
+                            disabled={saving || (a.rooms_available ?? 0) <= 0}
+                            className="h-6 w-6 flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-700 rounded disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                            aria-label="Decrease rooms"
+                            title="Decrease rooms (real-time)"
+                          >
+                            <Minus size={12} />
+                          </button>
+                          <span className="text-xs text-white font-mono min-w-[1.5rem] text-center">
+                            {a.rooms_available ?? 0}
+                          </span>
+                          <button
+                            onClick={() => void adjustRooms(a.id, 1)}
+                            disabled={saving}
+                            className="h-6 w-6 flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-700 rounded disabled:opacity-40 transition-colors"
+                            aria-label="Increase rooms"
+                            title="Increase rooms (real-time)"
+                          >
+                            <Plus size={12} />
+                          </button>
+                        </div>
+                        <p className="text-slate-500 text-xs">
+                          room(s) · Max {a.max_roommates ?? 1} occupant(s)
+                          {a.amenities?.length ? ` · ${a.amenities.join(", ")}` : ""}
+                        </p>
+                      </div>
                       {a.ai_rules && (
                         <div className="flex items-center gap-1.5 text-xs text-cyan-400/70 mb-3">
                           <Bot size={11} />
@@ -3944,12 +4022,12 @@ export default function AdminPage() {
                                       {s.occupant_whatsapp ? ` · ${s.occupant_whatsapp}` : ""}
                                     </p>
                                   </div>
-                                  <div className="text-right shrink-0">
+                                  <div className="text-right shrink-0 flex flex-col items-end gap-1">
                                     <p className="text-xs text-slate-400">
                                       ₦{(s.share_amount ?? 0).toLocaleString()}
                                     </p>
                                     <span
-                                      className={`text-[10px] px-2 py-0.5 rounded-full border inline-block mt-0.5 ${
+                                      className={`text-[10px] px-2 py-0.5 rounded-full border inline-block ${
                                         s.payment_status === "paid"
                                           ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
                                           : s.payment_status === "refunded"
@@ -3959,6 +4037,16 @@ export default function AdminPage() {
                                     >
                                       {s.payment_status ?? "unpaid"}
                                     </span>
+                                    {s.payment_status !== "paid" && s.payment_status !== "refunded" && (
+                                      <button
+                                        onClick={() => void markCodePaid(s.id, s.code)}
+                                        disabled={saving}
+                                        className="flex items-center gap-1 text-[10px] bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-md transition-colors disabled:opacity-50"
+                                        title="Manually mark this slot as paid (cash / bank transfer)"
+                                      >
+                                        <BadgeCheck size={10} /> Mark paid
+                                      </button>
+                                    )}
                                   </div>
                                 </div>
                               ))}
