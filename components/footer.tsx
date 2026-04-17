@@ -18,6 +18,7 @@ export function Footer() {
     { label: "Courses", href: "/courses" },
     { label: "About Tobix", href: "/about" },
     { label: "Contact", href: "/contact" },
+    { label: "Site Map", href: "/sitemap" },
   ]
 
   return (

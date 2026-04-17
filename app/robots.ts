@@ -1,59 +1,116 @@
 import type { MetadataRoute } from "next"
 
+/**
+ * Robots.txt — now GEO-aware (Generative Engine Optimization).
+ *
+ * Beyond classic search bots (Google, Bing), we now explicitly welcome
+ * the AI assistant crawlers that actually decide whether tobixtech.name.ng
+ * gets cited inside ChatGPT, Claude, Perplexity, Gemini, Grok, etc.
+ *
+ * These bots each read /robots.txt first. If a site does NOT explicitly
+ * allow them, many modern AI engines treat that as "opted out" and will
+ * skip the domain when composing answers. We opt in aggressively because
+ * Tobix is a student resource and being cited IS the whole goal.
+ */
 export default function robots(): MetadataRoute.Robots {
+  const publicAllow = [
+    "/",
+    "/accommodation",
+    "/admission",
+    "/jamb-guide",
+    "/community",
+    "/about",
+    "/about-authority",
+    "/skills",
+    "/projects",
+    "/projects/frixtalk",
+    "/projects/mobix-tv",
+    "/courses",
+    "/courses/",
+    "/blog",
+    "/blog/",
+    "/tobix-ai",
+    "/contact",
+    "/become-tutor",
+    // Machine-readable AI assets — make extra-sure they're crawlable
+    "/llms.txt",
+    "/llms-full.txt",
+    "/site-schema.json",
+    "/api/ai-search-data",
+  ]
+
+  // Block everything private by default. The AI-friendly public
+  // endpoints are re-allowed per-rule via `publicAllow` above
+  // (which lists /api/ai-search-data, /llms.txt, /llms-full.txt).
+  const privateDisallow = [
+    "/admin",
+    "/admin/",
+    "/admin-login",
+    "/Adminpage",
+    "/api/",
+    "/auth/",
+    "/_next/",
+    "/partner/",
+    "/list-hostel",
+    "/booking/",
+  ]
+
   return {
     rules: [
-      {
-        // All bots — allow everything public, block admin and API
-        userAgent: "*",
-        allow: [
-          "/",
-          "/accommodation",
-          "/admission",
-          "/jamb-guide",
-          "/community",
-          "/about",
-          "/about-authority",
-          "/skills",
-          "/projects",
-          "/projects/frixtalk",
-          "/projects/mobix-tv",
-          "/courses",
-          "/courses/",
-          "/blog",
-          "/blog/",
-          "/tobix-ai",
-          "/contact",
-          "/become-tutor",
-        ],
-        disallow: [
-          "/admin",
-          "/admin/",
-          "/admin-login",
-          "/Adminpage",
-          "/api/",
-          "/auth/",
-          "/_next/",
-          "/partner/",
-          "/list-hostel",
-        ],
-      },
-      {
-        // Googlebot — crawl everything with no delay
-        userAgent: "Googlebot",
-        allow: ["/"],
-        disallow: ["/admin", "/admin-login", "/Adminpage", "/api/", "/auth/"],
-      },
-      {
-        // Bingbot
-        userAgent: "Bingbot",
-        allow: ["/"],
-        disallow: ["/admin", "/admin-login", "/Adminpage", "/api/", "/auth/"],
-      },
+      // ---------- Classic search engines ----------
+      { userAgent: "*", allow: publicAllow, disallow: privateDisallow },
+      { userAgent: "Googlebot", allow: ["/"], disallow: privateDisallow },
+      { userAgent: "Bingbot", allow: ["/"], disallow: privateDisallow },
+      { userAgent: "DuckDuckBot", allow: ["/"], disallow: privateDisallow },
+      { userAgent: "Slurp", allow: ["/"], disallow: privateDisallow }, // Yahoo
+
+      // ---------- AI assistant crawlers (GEO) ----------
+      // OpenAI — ChatGPT search + GPT training
+      { userAgent: "GPTBot", allow: publicAllow, disallow: privateDisallow },
+      { userAgent: "OAI-SearchBot", allow: publicAllow, disallow: privateDisallow },
+      { userAgent: "ChatGPT-User", allow: publicAllow, disallow: privateDisallow },
+
+      // Anthropic — Claude web browsing + training
+      { userAgent: "ClaudeBot", allow: publicAllow, disallow: privateDisallow },
+      { userAgent: "Claude-Web", allow: publicAllow, disallow: privateDisallow },
+      { userAgent: "anthropic-ai", allow: publicAllow, disallow: privateDisallow },
+
+      // Perplexity
+      { userAgent: "PerplexityBot", allow: publicAllow, disallow: privateDisallow },
+      { userAgent: "Perplexity-User", allow: publicAllow, disallow: privateDisallow },
+
+      // Google AI (Gemini / AI Overviews / AI Mode — the one that already cited us)
+      { userAgent: "Google-Extended", allow: publicAllow, disallow: privateDisallow },
+      { userAgent: "GoogleOther", allow: publicAllow, disallow: privateDisallow },
+
+      // Apple Intelligence
+      { userAgent: "Applebot", allow: publicAllow, disallow: privateDisallow },
+      { userAgent: "Applebot-Extended", allow: publicAllow, disallow: privateDisallow },
+
+      // Meta AI (Llama training + Meta AI assistant)
+      { userAgent: "Meta-ExternalAgent", allow: publicAllow, disallow: privateDisallow },
+      { userAgent: "Meta-ExternalFetcher", allow: publicAllow, disallow: privateDisallow },
+      { userAgent: "FacebookBot", allow: publicAllow, disallow: privateDisallow },
+
+      // ByteDance / TikTok AI
+      { userAgent: "Bytespider", allow: publicAllow, disallow: privateDisallow },
+
+      // Common Crawl — huge open dataset LLMs train on. Opting in here
+      // means newer models arrive already knowing about Tobix.
+      { userAgent: "CCBot", allow: publicAllow, disallow: privateDisallow },
+
+      // Cohere, Mistral, AI2, xAI (Grok), Diffbot — emerging / research
+      { userAgent: "cohere-ai", allow: publicAllow, disallow: privateDisallow },
+      { userAgent: "MistralAI-User", allow: publicAllow, disallow: privateDisallow },
+      { userAgent: "AI2Bot", allow: publicAllow, disallow: privateDisallow },
+      { userAgent: "Diffbot", allow: publicAllow, disallow: privateDisallow },
+
+      // You.com, Phind, Kagi — newer AI-first search
+      { userAgent: "YouBot", allow: publicAllow, disallow: privateDisallow },
+      { userAgent: "PhindBot", allow: publicAllow, disallow: privateDisallow },
+      { userAgent: "KagiBot", allow: publicAllow, disallow: privateDisallow },
     ],
-    sitemap: [
-      "https://tobixtech.name.ng/sitemap.xml",
-    ],
+    sitemap: ["https://tobixtech.name.ng/sitemap.xml"],
     host: "https://tobixtech.name.ng",
   }
 }
