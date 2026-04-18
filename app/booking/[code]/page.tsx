@@ -151,6 +151,7 @@ export default async function BookingStatusPage({
       accommodation={accommodation as Accommodation | null}
       enteredCode={enteredCode}
       personalSlotNumber={personalSlotNumber}
+      tobixBotWhatsapp={tobixBotWhatsapp}
     />
   )
 }
