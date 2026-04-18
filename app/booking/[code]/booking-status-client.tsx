@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/client"
 import {
+  AlertTriangle,
   BadgeCheck,
   CheckCircle2,
   Clock,
@@ -11,6 +12,7 @@ import {
   Download,
   FileText,
   Home,
+  Loader2,
   MapPin,
   MessageCircle,
   ShieldCheck,
@@ -88,24 +90,35 @@ export default function BookingStatusClient({
   const [copied, setCopied] = useState(false)
   const [generatingPdf, setGeneratingPdf] = useState<string | null>(null)
 
+  // Payment verify-on-return state. When the student is redirected back
+  // from Paystack with ?reference=TBX-... we hit /api/paystack/verify to
+  // confirm the payment immediately, regardless of webhook timing.
+  const [verifyState, setVerifyState] = useState<{
+    status: "idle" | "checking" | "paid" | "pending" | "failed"
+    message?: string
+  }>({ status: "idle" })
+
+  // Shared DB refresher — used by both the realtime channel and the
+  // verify-on-return flow below.
+  const refreshAll = async () => {
+    const supabase = createClient()
+    const [{ data: g }, { data: s }] = await Promise.all([
+      supabase.from("booking_groups").select("*").eq("id", group.id).maybeSingle(),
+      supabase
+        .from("agreement_codes")
+        .select(
+          "id, code, slot_number, share_amount, payment_status, occupant_name, occupant_whatsapp, verified_by_name, verification_image_url, paid_at",
+        )
+        .eq("group_id", group.id)
+        .order("slot_number", { ascending: true }),
+    ])
+    if (g) setGroup(g as BookingGroup)
+    if (s) setSlots(s as Slot[])
+  }
+
   // Live updates via Supabase realtime
   useEffect(() => {
     const supabase = createClient()
-
-    const refreshAll = async () => {
-      const [{ data: g }, { data: s }] = await Promise.all([
-        supabase.from("booking_groups").select("*").eq("id", group.id).maybeSingle(),
-        supabase
-          .from("agreement_codes")
-          .select(
-            "id, code, slot_number, share_amount, payment_status, occupant_name, occupant_whatsapp, verified_by_name, verification_image_url, paid_at",
-          )
-          .eq("group_id", group.id)
-          .order("slot_number", { ascending: true }),
-      ])
-      if (g) setGroup(g as BookingGroup)
-      if (s) setSlots(s as Slot[])
-    }
 
     const channel = supabase
       .channel(`booking_group_${group.id}`)
@@ -124,7 +137,86 @@ export default function BookingStatusClient({
     return () => {
       supabase.removeChannel(channel)
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [group.id])
+
+  // ---------------------------------------------------------------
+  // Paystack verify-on-return.
+  //
+  // Paystack redirects the student to /booking/<code>?reference=TBX-...
+  // after a checkout. We call our own /api/paystack/verify route, which
+  // hits Paystack's /transaction/verify endpoint and idempotently flips
+  // the DB to "paid" (mirrors the webhook). Then the realtime channel
+  // above pushes the updated state into this component automatically.
+  //
+  // We strip the reference from the URL after processing so a page
+  // refresh doesn't re-verify forever.
+  // ---------------------------------------------------------------
+  useEffect(() => {
+    if (typeof window === "undefined") return
+    const url = new URL(window.location.href)
+    const ref =
+      url.searchParams.get("reference") ??
+      url.searchParams.get("trxref") ??
+      url.searchParams.get("ref")
+    if (!ref) return
+
+    let cancelled = false
+    setVerifyState({ status: "checking" })
+
+    ;(async () => {
+      try {
+        const res = await fetch(`/api/paystack/verify/${encodeURIComponent(ref)}`, {
+          cache: "no-store",
+        })
+        const json = await res.json().catch(() => ({}))
+        if (cancelled) return
+
+        if (res.ok && (json?.status === "paid" || json?.status === "released")) {
+          setVerifyState({
+            status: "paid",
+            message: "Payment confirmed. Your booking is now fully paid and held in Tobix escrow.",
+          })
+          await refreshAll()
+        } else if (json?.status === "pending") {
+          setVerifyState({
+            status: "pending",
+            message:
+              "Paystack says your payment is still processing. This page will update automatically once it settles — you can safely leave and come back.",
+          })
+        } else {
+          setVerifyState({
+            status: "failed",
+            message:
+              json?.paystack_status === "abandoned"
+                ? "It looks like the checkout was closed before payment went through. You can retry from the Pay button below."
+                : "We couldn't confirm this payment. If funds left your account, WhatsApp Tobix with your reference and we'll resolve it within the hour.",
+          })
+        }
+      } catch {
+        if (!cancelled) {
+          setVerifyState({
+            status: "failed",
+            message:
+              "Network error while confirming your payment. Please refresh — if the problem persists, contact Tobix support on WhatsApp.",
+          })
+        }
+      } finally {
+        // Strip reference params from the URL so refreshes don't re-verify
+        if (!cancelled) {
+          url.searchParams.delete("reference")
+          url.searchParams.delete("trxref")
+          url.searchParams.delete("ref")
+          window.history.replaceState({}, "", url.pathname + (url.search ? `?${url.searchParams}` : ""))
+        }
+      }
+    })()
+
+    return () => {
+      cancelled = true
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const paidCount = slots.filter((s) => s.payment_status === "paid").length
   const totalSlots = group.max_occupants
@@ -495,6 +587,44 @@ export default function BookingStatusClient({
           <span>/</span>
           <span className="text-foreground">Booking</span>
         </div>
+
+        {/* Payment verify-on-return banner. Appears only when the student
+            just came back from Paystack (?reference in the URL). */}
+        {verifyState.status !== "idle" && (
+          <div
+            role="status"
+            aria-live="polite"
+            className={`mb-6 rounded-2xl border p-4 flex items-start gap-3 ${
+              verifyState.status === "paid"
+                ? "bg-emerald-500/5 border-emerald-500/30 text-emerald-200"
+                : verifyState.status === "pending"
+                  ? "bg-amber-400/5 border-amber-400/30 text-amber-200"
+                  : verifyState.status === "failed"
+                    ? "bg-rose-500/5 border-rose-500/30 text-rose-200"
+                    : "bg-primary/5 border-primary/30 text-foreground"
+            }`}
+          >
+            <div className="shrink-0 mt-0.5">
+              {verifyState.status === "checking" && (
+                <Loader2 size={18} className="animate-spin text-primary" />
+              )}
+              {verifyState.status === "paid" && <CheckCircle2 size={18} />}
+              {verifyState.status === "pending" && <Clock size={18} />}
+              {verifyState.status === "failed" && <AlertTriangle size={18} />}
+            </div>
+            <div className="flex-1 min-w-0 text-sm">
+              <p className="font-semibold mb-0.5">
+                {verifyState.status === "checking" && "Confirming your payment with Paystack…"}
+                {verifyState.status === "paid" && "Payment confirmed"}
+                {verifyState.status === "pending" && "Payment still processing"}
+                {verifyState.status === "failed" && "Could not confirm payment"}
+              </p>
+              {verifyState.message && (
+                <p className="text-foreground/80 leading-relaxed">{verifyState.message}</p>
+              )}
+            </div>
+          </div>
+        )}
 
         {/* Personal banner — only when the viewer used their own person code */}
         {personalSlot && (
