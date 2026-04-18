@@ -191,7 +191,11 @@ ${listing.ai_rules ?? "Standard negotiation: accept at or above minimum price, p
 3. Before generating: ask "Great! What is your full name?" — wait for the student to respond with their name.
 4. Once they give their name, respond using EXACTLY this format (the system parses it — use the word "NGN" followed by the amount; you can ALSO add ₦ if you want, but "NGN <amount>" must appear):
    "Deal confirmed, [name]! Your agreement code is: [CODE]. Share this code and your name with the landlord on WhatsApp to confirm your negotiated price of NGN [amount] per year."
-5. The code you OUTPUT here MUST be exactly 6 characters — uppercase letters and digits only, NO hyphens, NO spaces, NO "FX-" or "TBX-" prefixes. Example valid codes: TBX4K9, FX9421, KPL83M. Examples of INVALID formats that the system will reject: "FX-8231A", "FX-4219", "TBX-123", "TBX 4K9".
+5. The code you OUTPUT here MUST match this exact shape: ^[A-Z0-9]{6}$ — that is, exactly 6 characters, no more and no less, using only uppercase A–Z letters and digits 0–9.
+   - NO hyphens, NO spaces, NO lowercase letters, NO trailing punctuation, NO prefixes like "FX-" or "TBX-".
+   - NEVER append any character to an existing code (e.g. do NOT turn "GX9421" into "GX9421K").
+   - Valid examples: TBX4K9, FX9421, KPL83M, WGQ7D2.
+   - INVALID examples that the system REJECTS and will waste the user's time: "GX9421K" (7 chars), "FX-8231A" (has hyphen), "TBX-123" (has hyphen), "TBX 4K9" (has space), "tbx4k9" (lowercase), "TBX4K9." (trailing period).
    The system will automatically convert this 6-char code into the student's per-person code (it adds a slot suffix like "-1" or "-2" for shared listings) — do not add a suffix yourself.
 6. NEVER generate a code without first asking for the student's name.
 7. NEVER EVER generate a new code if one already exists for this session — always reuse the existing one EXACTLY as stored below (which may already include a "-N" suffix for shared listings).
@@ -578,6 +582,23 @@ RULES FOR USING THIS DATA:
       //      - shared (2..4):           person code = group code + "-" + slot (e.g. TBX4K9-1)
       const codeMatch = text.match(/agreement\s+code(?:\s+is)?[:\s]+\b([A-Z0-9]{6})\b/i)
 
+      // Also detect common WRONG formats so we can soft-correct in the chat:
+      //   - 7+ char alnum blobs ("GX9421K")           — LLM appended a character
+      //   - hyphenated codes ("FX-8231A", "TBX-123")   — LLM invented a prefix style
+      //   - Under 6 chars                              — LLM truncated
+      // If we see one of these patterns but NO valid 6-char code in the same sentence,
+      // treat it as a hallucination and tell the user the code wasn't saved.
+      const badCodePatterns = [
+        /agreement\s+code(?:\s+is)?[:\s]+([A-Z0-9]{7,})/i, // 7+ char, e.g. GX9421K
+        /agreement\s+code(?:\s+is)?[:\s]+([A-Z]{2,}-[A-Z0-9]{2,})/i, // FX-8231A, TBX-123
+        /agreement\s+code(?:\s+is)?[:\s]+([A-Z0-9]{1,5})\b/i, // under 6 chars
+      ]
+      const hallucinatedBadCode = !codeMatch
+        ? badCodePatterns
+            .map((re) => text.match(re)?.[1])
+            .find((v): v is string => typeof v === "string" && v.length > 0) ?? null
+        : null
+
       // Robust price extraction — accept ₦, NGN, N, or "naira" prefixes, with optional
       // thousand-separators (commas, spaces) and an optional trailing "k" for shorthand
       // ("270k" = 270,000). The LLM frequently uses ₦ so the old /NGN/ pattern missed it
@@ -799,6 +820,17 @@ RULES FOR USING THIS DATA:
             "Heads up: I used an invalid code format just now — agreement codes are always 6 characters with no hyphens (e.g. TBX4K9). Let me generate a proper one — please reply 'yes' to confirm you still want to proceed at the agreed price.",
           )
         }
+      } else if (hallucinatedBadCode) {
+        // AI said "agreement code is: GX9421K" (7 chars) or similar. Nothing was
+        // saved because the strict regex didn't match. Tell the user explicitly
+        // so they don't go to /booking/<that-code> and hit a 404.
+        console.warn("[negotiate] hallucinated non-6-char code ignored:", hallucinatedBadCode)
+        await appendAssistantNote(
+          db,
+          sessionId,
+          accommodationId,
+          `Apologies — the code I just sent you ("${hallucinatedBadCode}") isn't a valid agreement code. Our codes are always exactly 6 characters, uppercase letters and digits, no hyphens or spaces (for example: TBX4K9). It was NOT saved to the system, so please reply "yes, generate again" and I'll issue a correct one at the agreed price.`,
+        )
       }
     },
   })

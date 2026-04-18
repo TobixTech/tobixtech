@@ -117,13 +117,17 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  // Favicon — always serve the current Tobix icon from /public with a cache-busting
+  // version query so browsers drop their old cached copies. Bump the "v" number
+  // whenever you change the icon files.
   icons: {
     icon: [
-      { url: LOGO_URL, type: "image/jpeg" },
-      { url: "/icon-dark-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon.svg?v=3", type: "image/svg+xml" },
+      { url: "/icon-dark-32x32.png?v=3", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.ico?v=3", sizes: "any" },
     ],
-    shortcut: LOGO_URL,
-    apple: [{ url: LOGO_URL, sizes: "180x180", type: "image/jpeg" }],
+    shortcut: "/favicon.ico?v=3",
+    apple: [{ url: "/apple-icon.png?v=3", sizes: "180x180", type: "image/png" }],
   },
   manifest: "/site.webmanifest",
   verification: {
@@ -150,6 +154,13 @@ export default function RootLayout({
         <meta name="geo.placename" content="Oye-Ekiti, Ekiti State, Nigeria" />
         <meta name="geo.position" content="7.7756;5.2986" />
         <meta name="ICBM" content="7.7756, 5.2986" />
+        {/* Hard-override any previously cached favicon. The ?v=3 suffix forces
+            browsers to fetch the current Tobix icon instead of the old one some
+            users still see. If you update the icon again, bump to v=4, etc. */}
+        <link rel="icon" href="/icon.svg?v=3" type="image/svg+xml" />
+        <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+        <link rel="icon" href="/icon-dark-32x32.png?v=3" type="image/png" sizes="32x32" />
+        <link rel="apple-touch-icon" href="/apple-icon.png?v=3" sizes="180x180" />
         <script src="https://js.paystack.co/v1/inline.js" async></script>
 
         {/* Person Schema — Ikeh Dominion */}
