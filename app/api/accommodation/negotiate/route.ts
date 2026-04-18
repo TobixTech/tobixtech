@@ -414,8 +414,16 @@ RULES FOR USING THIS DATA:
     model: groq("llama-3.3-70b-versatile"),
     system: systemPrompt,
     messages: modelMessages,
-    maxTokens: 1200,
+    // AI SDK v5 renamed `maxTokens` → `maxOutputTokens`. Using the old name
+    // is silently ignored, which let runs go unbounded and sometimes hit
+    // Vercel's 30s function limit mid-stream → "typing shows then stops".
+    maxOutputTokens: 1200,
     abortSignal: req.signal,
+    // Surface Groq-side failures (rate limit, quota, deprecated model) in
+    // the server logs instead of letting the stream die silently.
+    onError: (err) => {
+      console.error("[v0] [negotiate] streamText error:", err)
+    },
     onFinish: async ({ text }) => {
       if (!sessionId || !accommodationId) return
 
@@ -1124,5 +1132,24 @@ RULES FOR USING THIS DATA:
     },
   })
 
-  return result.toUIMessageStreamResponse()
+  // IMPORTANT: by default AI SDK v5 masks stream errors as a generic
+  // "An error occurred" string so secrets don't leak. That produced the
+  // "typing indicator appears and then stops with nothing" symptom when
+  // Groq returned a 429 / model-deprecated / auth error. Passing an
+  // `onError` here surfaces the real message to the client so the user
+  // actually sees WHY it stopped (e.g. "rate_limit_exceeded") and we
+  // can react accordingly.
+  return result.toUIMessageStreamResponse({
+    onError: (error) => {
+      console.error("[v0] [negotiate] toUIMessageStreamResponse error:", error)
+      if (error == null) return "Something went wrong. Please try again."
+      if (typeof error === "string") return error
+      if (error instanceof Error) return error.message
+      try {
+        return JSON.stringify(error)
+      } catch {
+        return "Unknown error"
+      }
+    },
+  })
 }
