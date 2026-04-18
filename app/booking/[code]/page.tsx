@@ -134,7 +134,7 @@ export default async function BookingStatusPage({
   // All payment nudges on this page route to the Tobix WhatsApp Agent Bot,
   // NOT the landlord. The number is stored in site_settings so the admin
   // can change it without a code deploy.
-  const tobixBotWhatsapp: string = String(botSetting?.value ?? "2348077229855").replace(/[^\d]/g, "")
+  const tobixBotWhatsapp: string = String(botSetting?.value ?? "2347038352887").replace(/[^\d]/g, "")
 
   // Which slot (if any) belongs to the person who typed the URL?
   // If they entered a person code like "TBX4K9-2" we highlight slot 2.

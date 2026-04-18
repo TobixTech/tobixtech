@@ -97,7 +97,11 @@ export async function POST(req: Request) {
       }
     | null = null
   let pendingImageUrl: string | null = null
-  let tobixBotNumber = "2348077229855"
+  // Production WhatsApp Business number — used as the last-resort fallback if
+  // the site_settings.tobix_bot_whatsapp row is somehow missing. DB value
+  // always wins (see below); this is only here to keep TypeScript happy and
+  // the app still functional if the settings table is wiped.
+  let tobixBotNumber = "2347038352887"
 
   if (accommodationId) {
     // Pull the student's MOST RECENT still-valid code for this listing. Two
@@ -154,7 +158,7 @@ export async function POST(req: Request) {
     // block closes.
     existingCode = Array.isArray(existingCodeRows) ? (existingCodeRows[0] as typeof existingCode) ?? null : null
     pendingImageUrl = (pendingChat?.pending_verification_image_url as string | null) ?? null
-    tobixBotNumber = String(botSetting?.value ?? "2348077229855").replace(/[^\d]/g, "")
+    tobixBotNumber = String(botSetting?.value ?? "2347038352887").replace(/[^\d]/g, "")
 
     if (promptRow?.prompt) systemPrompt = promptRow.prompt
 
