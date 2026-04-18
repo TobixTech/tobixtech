@@ -77,6 +77,28 @@ export async function POST(req: Request) {
 
   const supabase = await createClient()
 
+  // Hoisted to OUTER scope so they're visible after the `if (accommodationId)`
+  // block closes. They are consumed ~100 lines below (inside the placeholder
+  // replacement for `__VERIFICATION_STATUS_PLACEHOLDER__` / `__TOBIX_BOT_PLACEHOLDER__`)
+  // and previously being block-scoped inside the `if` threw
+  // `ReferenceError: existingCode is not defined` at runtime whenever the
+  // replacement code actually ran — the exact 500 we were seeing on Vercel.
+  let existingCode:
+    | {
+        code: string
+        accommodation_name: string
+        share_amount: number | null
+        negotiated_price: number | null
+        group_id: string | null
+        slot_number: number | null
+        status: string | null
+        payment_status: string | null
+        verification_image_url: string | null
+      }
+    | null = null
+  let pendingImageUrl: string | null = null
+  let tobixBotNumber = "2348077229855"
+
   if (accommodationId) {
     // Pull the student's MOST RECENT still-valid code for this listing. Two
     // important filters:
@@ -127,9 +149,12 @@ export async function POST(req: Request) {
         .eq("key", "tobix_bot_whatsapp")
         .maybeSingle(),
     ])
-    const existingCode = Array.isArray(existingCodeRows) ? existingCodeRows[0] ?? null : null
-    const pendingImageUrl: string | null = (pendingChat?.pending_verification_image_url as string | null) ?? null
-    const tobixBotNumber: string = String(botSetting?.value ?? "2348077229855").replace(/[^\d]/g, "")
+    // Assign to the OUTER-scope variables (no `const` / `let` here) so the
+    // placeholder-replacement code below can still see them once this `if`
+    // block closes.
+    existingCode = Array.isArray(existingCodeRows) ? (existingCodeRows[0] as typeof existingCode) ?? null : null
+    pendingImageUrl = (pendingChat?.pending_verification_image_url as string | null) ?? null
+    tobixBotNumber = String(botSetting?.value ?? "2348077229855").replace(/[^\d]/g, "")
 
     if (promptRow?.prompt) systemPrompt = promptRow.prompt
 
