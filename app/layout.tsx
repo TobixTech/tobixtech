@@ -123,17 +123,15 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  // Favicon — always serve the current Tobix icon from /public with a cache-busting
-  // version query so browsers drop their old cached copies. Bump the "v" number
-  // whenever you change the icon files.
+  // Favicon — ONLY the official Tobix Tech logo (/tobix-logo.jpg). Per request,
+  // every browser tab, bookmark, home-screen and PWA shortcut should show this
+  // single image. The ?v=4 cache-bust forces browsers to discard any previously
+  // cached icon (icon.svg, favicon.ico, apple-icon.png, icon-dark-32x32.png).
+  // Bump the "v" number again if you replace the logo file.
   icons: {
-    icon: [
-      { url: "/icon.svg?v=3", type: "image/svg+xml" },
-      { url: "/icon-dark-32x32.png?v=3", sizes: "32x32", type: "image/png" },
-      { url: "/favicon.ico?v=3", sizes: "any" },
-    ],
-    shortcut: "/favicon.ico?v=3",
-    apple: [{ url: "/apple-icon.png?v=3", sizes: "180x180", type: "image/png" }],
+    icon: [{ url: "/tobix-logo.jpg?v=4", type: "image/jpeg" }],
+    shortcut: "/tobix-logo.jpg?v=4",
+    apple: [{ url: "/tobix-logo.jpg?v=4", type: "image/jpeg" }],
   },
   manifest: "/site.webmanifest",
   verification: {
@@ -160,13 +158,14 @@ export default function RootLayout({
         <meta name="geo.placename" content="Oye-Ekiti, Ekiti State, Nigeria" />
         <meta name="geo.position" content="7.7756;5.2986" />
         <meta name="ICBM" content="7.7756, 5.2986" />
-        {/* Hard-override any previously cached favicon. The ?v=3 suffix forces
-            browsers to fetch the current Tobix icon instead of the old one some
-            users still see. If you update the icon again, bump to v=4, etc. */}
-        <link rel="icon" href="/icon.svg?v=3" type="image/svg+xml" />
-        <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
-        <link rel="icon" href="/icon-dark-32x32.png?v=3" type="image/png" sizes="32x32" />
-        <link rel="apple-touch-icon" href="/apple-icon.png?v=3" sizes="180x180" />
+        {/* SINGLE-SOURCE favicon — only /tobix-logo.jpg. We deliberately do NOT
+            list icon.svg / favicon.ico / icon-dark-32x32.png / apple-icon.png
+            anymore so browsers can't fall back to the old cached icons that kept
+            reappearing. The ?v=4 query string is the cache-bust; bump it if you
+            ever replace the logo file. */}
+        <link rel="icon" href="/tobix-logo.jpg?v=4" type="image/jpeg" />
+        <link rel="shortcut icon" href="/tobix-logo.jpg?v=4" type="image/jpeg" />
+        <link rel="apple-touch-icon" href="/tobix-logo.jpg?v=4" />
         <script src="https://js.paystack.co/v1/inline.js" async></script>
 
         {/* Person Schema — Ikeh Dominion */}

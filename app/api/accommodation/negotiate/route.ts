@@ -5,6 +5,14 @@ import { createClient as createSupabaseClient } from "@supabase/supabase-js"
 
 const groq = createGroq({ apiKey: process.env.GROQ_API_KEY })
 
+// Canonical site origin used when we hand students a booking-status link.
+// Kept as a constant so the AI and the backend agree on the exact URL shape —
+// any student who visits /booking/<their-code> sees the live status page.
+const SITE_ORIGIN = "https://tobixtech.name.ng"
+function bookingUrl(personOrGroupCode: string) {
+  return `${SITE_ORIGIN}/booking/${personOrGroupCode}`
+}
+
 // Service-role client for writes inside onFinish (no cookie context needed)
 function getServiceClient() {
   return createSupabaseClient(
@@ -64,13 +72,25 @@ export async function POST(req: Request) {
   const supabase = await createClient()
 
   if (accommodationId) {
-    const [{ data: listing }, { data: promptRow }, { data: existingCode }] = await Promise.all([
+    // Use limit(1) + array-pick instead of maybeSingle() because maybeSingle
+    // returns null if the DB ever ends up with >1 row for this (session,
+    // accommodation) pair — which is exactly how the F4K239 / TBX4K9 duplicate
+    // slipped through. limit(1) is resilient to that: it always gives us the
+    // first existing code so the AI sees it and the save-guard below can abort.
+    const [{ data: listing }, { data: promptRow }, { data: existingCodeRows }] = await Promise.all([
       supabase.from("accommodations").select("*").eq("id", accommodationId).single(),
       supabase.from("ai_prompts").select("prompt").eq("name", "accommodation_ai").single(),
       sessionId
-        ? supabase.from("agreement_codes").select("code, accommodation_name").eq("session_id", sessionId).eq("accommodation_id", accommodationId).maybeSingle()
+        ? supabase
+            .from("agreement_codes")
+            .select("code, accommodation_name")
+            .eq("session_id", sessionId)
+            .eq("accommodation_id", accommodationId)
+            .order("created_at", { ascending: true })
+            .limit(1)
         : Promise.resolve({ data: null }),
     ])
+    const existingCode = Array.isArray(existingCodeRows) ? existingCodeRows[0] ?? null : null
 
     if (promptRow?.prompt) systemPrompt = promptRow.prompt
 
@@ -201,10 +221,13 @@ ${listing.ai_rules ?? "Standard negotiation: accept at or above minimum price, p
 7. NEVER EVER generate a new code if one already exists for this session — always reuse the existing one EXACTLY as stored below (which may already include a "-N" suffix for shared listings).
 8. If the student says they lost the code, remind them of their existing code below.
 ${existingCode
-  ? `\n*** EXISTING CODE FOR THIS SESSION: ${existingCode.code} (for ${existingCode.accommodation_name}) — DO NOT generate a new code. If asked, repeat this exact code: ${existingCode.code} ***`
+  ? `\n*** EXISTING CODE FOR THIS SESSION: ${existingCode.code} (for ${existingCode.accommodation_name}) — DO NOT generate a new code. If the student asks for it, or asks for their status, respond with this EXACT code and this EXACT booking-status URL:
+      Code: ${existingCode.code}
+      Status URL: ${bookingUrl(existingCode.code)}
+    Also tell them: "Come back to this chat any time for updates — if anything changes (payment confirmed, roommate matched, code updated) I'll tell you here." ***`
   : partnerExistingGroupCode
-  ? `\n*** YOUR MATCHED ROOMMATE ALREADY HAS A GROUP CODE: ${partnerExistingGroupCode} — when you finally generate a code for this student, you MUST use this exact group code: ${partnerExistingGroupCode}. The system will link this student to the same booking group automatically. ***`
-  : "No code has been issued for this session yet. You may generate one when all conditions above are met."}
+  ? `\n*** YOUR MATCHED ROOMMATE ALREADY HAS A GROUP CODE: ${partnerExistingGroupCode} — when you finally generate a code for this student, you MUST use this exact group code: ${partnerExistingGroupCode}. The system will add a slot suffix (e.g. ${partnerExistingGroupCode}-2) and link this student to the same booking group automatically. After the code is confirmed, tell the student to check their status at ${bookingUrl(partnerExistingGroupCode)} and to come back to this chat for any updates. ***`
+  : "No code has been issued for this session yet. You may generate one when all conditions above are met. When you do, ALWAYS include the booking-status URL (https://tobixtech.name.ng/booking/<code>) and remind the student to come back to this chat for updates."}
 ======================
 
 === ROOMMATE-FIRST FLOW (CRITICAL — applies ONLY when max_roommates > 1 and the student wants a roommate) ===
@@ -364,7 +387,8 @@ RULES FOR USING THIS DATA:
                     (legacy
                       ? `(Your previous legacy code was ${legacy}.) `
                       : "") +
-                    `That's the only valid code — please ignore any other code I may have said, and use **${realFull}** when messaging the Tobix WhatsApp bot.`,
+                    `That's the only valid code — please ignore any other code I may have said, and use **${realFull}** when messaging the Tobix WhatsApp bot.\n\n` +
+                    `You can check your booking status any time at ${bookingUrl(realFull)} and come back to this chat for updates whenever anything changes.`,
                 },
               ],
             })
@@ -625,13 +649,31 @@ RULES FOR USING THIS DATA:
 
         // Never save junk words — must be exactly 6 chars, all alphanumeric
         if (/^[A-Z0-9]{6}$/.test(groupCode)) {
-          // Check if this session already has a code for this accommodation — never save duplicates
-          const { data: existingForSession } = await db
+          // Check if this session already has a code for this accommodation —
+          // never save duplicates. We use .limit(1) instead of .maybeSingle()
+          // because maybeSingle returns null whenever multiple rows already
+          // exist, which is exactly the race that let F4K239 + TBX4K9 both
+          // persist for Tobi Boss. limit(1) returns the oldest existing code
+          // deterministically, so the guard below always trips when it should.
+          const { data: existingRows } = await db
             .from("agreement_codes")
             .select("id, code")
             .eq("session_id", sessionId)
             .eq("accommodation_id", accommodationId)
-            .maybeSingle()
+            .order("created_at", { ascending: true })
+            .limit(1)
+          const existingForSession = Array.isArray(existingRows) ? existingRows[0] ?? null : null
+
+          if (existingForSession) {
+            // Soft-nudge the AI next turn: remind it of the existing code AND
+            // give the student a clickable status URL so they don't wait.
+            await appendAssistantNote(
+              db,
+              sessionId,
+              accommodationId,
+              `Heads up — your existing code for this apartment is **${existingForSession.code}**. I won't create a new one. Check your live booking status any time at ${bookingUrl(existingForSession.code)} and come back here whenever you want an update.`,
+            )
+          }
 
           if (!existingForSession) {
             const { data: codeListing } = await db
@@ -807,6 +849,36 @@ RULES FOR USING THIS DATA:
               payment_status: "unpaid",
               occupant_name: verifiedByName,
             })
+
+            // Backend-guaranteed helper message — even if the LLM forgets to
+            // include the booking URL / "come back for updates" nudge in its
+            // own reply, we append this note so every successfully saved code
+            // is paired with its self-service status link. Uses the person
+            // code (with slot suffix) because that's what /booking/<code>
+            // resolves — the group code works too but person codes highlight
+            // the student's own slot on the status page.
+            const sharingLine =
+              maxOccupants > 1
+                ? `This is a shared booking, so your roommate will also be linked to group code **${finalGroupCode}**. When they confirm, you'll both see each other's progress on the status page.`
+                : ""
+            await appendAssistantNote(
+              db,
+              sessionId,
+              accommodationId,
+              [
+                `Your booking is now saved. Here is everything you need:`,
+                `- Your code: **${personCode}**`,
+                `- Status page: ${bookingUrl(personCode)}`,
+                `- Total agreed: NGN ${totalPrice.toLocaleString()} per year${
+                  maxOccupants > 1 ? ` (your share: NGN ${shareAmount.toLocaleString()})` : ""
+                }`,
+                sharingLine,
+                ``,
+                `Come back to this chat any time for updates — if your payment is confirmed, your roommate matches, or anything changes, I will let you know here. You can also open the status page to see the latest state yourself.`,
+              ]
+                .filter(Boolean)
+                .join("\n"),
+            )
           }
         } else {
           // The AI emitted a code-looking token but not in the strict 6-char format
