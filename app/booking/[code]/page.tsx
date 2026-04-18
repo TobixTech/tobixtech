@@ -123,11 +123,21 @@ export default async function BookingStatusPage({
       : Promise.resolve({ data: null }),
   ])
 
+  // Which slot (if any) belongs to the person who typed the URL?
+  // If they entered a person code like "TBX4K9-2" we highlight slot 2.
+  // If they entered the bare group code we treat it as a group-owner view.
+  const enteredCode = code.trim().toUpperCase()
+  const personalSlotNumber = enteredCode.includes("-")
+    ? Number.parseInt(enteredCode.split("-")[1] ?? "", 10) || null
+    : null
+
   return (
     <BookingStatusClient
       initialGroup={group}
       initialSlots={(slots as Slot[]) ?? []}
       accommodation={accommodation as Accommodation | null}
+      enteredCode={enteredCode}
+      personalSlotNumber={personalSlotNumber}
     />
   )
 }

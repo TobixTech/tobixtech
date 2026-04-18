@@ -5,7 +5,7 @@ import AdmissionClient from "./client"
 import { getSiteConfig } from "@/lib/site-config"
 
 const PAGE_URL = "https://tobixtech.name.ng/admission"
-const OG_IMAGE = "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg"
+const OG_IMAGE = "https://tobixtech.name.ng/ikeh-dominion.jpg"
 
 export const metadata: Metadata = {
   title: "FUOYE Cut-off Marks 2026/2027 | All Departments & Faculties | Tobix Technology",

@@ -5,8 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { X, ArrowRight, Sparkles, Code2 } from "lucide-react"
 
-const IKEH_PHOTO =
-  "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg"
+const IKEH_PHOTO = "/ikeh-dominion.jpg"
 
 interface DbAd {
   id: string

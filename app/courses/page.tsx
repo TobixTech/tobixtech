@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     siteName: "Tobix Technology",
     title: "Online Courses — Web Development & Digital Marketing | Tobix Technology",
     description: "Practical web development and digital marketing courses by Ikeh Dominion. Learn Google Ads, Facebook Ads, TikTok Ads, React, Next.js and more.",
-    images: [{ url: "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg", width: 1200, height: 630 }],
+    images: [{ url: "https://tobixtech.name.ng/ikeh-dominion.jpg", width: 1200, height: 1500 }],
   },
   twitter: { card: "summary_large_image", title: "Tobix Technology Courses", description: "Web development and digital marketing courses by Ikeh Dominion.", creator: "@tobixtechnology" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },

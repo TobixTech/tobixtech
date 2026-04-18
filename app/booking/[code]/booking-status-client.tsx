@@ -1,16 +1,20 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/client"
 import {
+  BadgeCheck,
   CheckCircle2,
   Clock,
   Copy,
+  Download,
+  FileText,
   Home,
   MapPin,
   MessageCircle,
   ShieldCheck,
+  User,
   Users,
   XCircle,
 } from "lucide-react"
@@ -53,6 +57,8 @@ interface Props {
   initialGroup: BookingGroup
   initialSlots: Slot[]
   accommodation: Accommodation
+  enteredCode: string
+  personalSlotNumber: number | null
 }
 
 const STATUS_LABEL: Record<BookingGroup["status"], string> = {
@@ -63,10 +69,17 @@ const STATUS_LABEL: Record<BookingGroup["status"], string> = {
   expired: "Expired",
 }
 
-export default function BookingStatusClient({ initialGroup, initialSlots, accommodation }: Props) {
+export default function BookingStatusClient({
+  initialGroup,
+  initialSlots,
+  accommodation,
+  enteredCode,
+  personalSlotNumber,
+}: Props) {
   const [group, setGroup] = useState<BookingGroup>(initialGroup)
   const [slots, setSlots] = useState<Slot[]>(initialSlots)
   const [copied, setCopied] = useState(false)
+  const [generatingPdf, setGeneratingPdf] = useState<string | null>(null)
 
   // Live updates via Supabase realtime
   useEffect(() => {
@@ -113,6 +126,12 @@ export default function BookingStatusClient({ initialGroup, initialSlots, accomm
     .reduce((sum, s) => sum + (s.share_amount ?? 0), 0)
   const percentPaid = totalSlots > 0 ? Math.round((paidCount / totalSlots) * 100) : 0
 
+  // Which slot (if any) is the current viewer's personal slot?
+  const personalSlot = useMemo<Slot | null>(() => {
+    if (personalSlotNumber == null) return null
+    return slots.find((s) => s.slot_number === personalSlotNumber) ?? null
+  }, [slots, personalSlotNumber])
+
   const copyCode = async (value: string) => {
     try {
       await navigator.clipboard.writeText(value)
@@ -120,6 +139,259 @@ export default function BookingStatusClient({ initialGroup, initialSlots, accomm
       setTimeout(() => setCopied(false), 1500)
     } catch {
       /* ignore */
+    }
+  }
+
+  // ---------------------------------------------------------------
+  // Receipt generator — client-side PDF using jsPDF. Produces either:
+  //   - a personal receipt (scope = "personal"): shows ONLY the viewer's slot
+  //   - a group receipt  (scope = "group"):    shows ALL paid slots
+  // The PDF is styled with the Tobix Technology logo, booking details,
+  // a verification reference, and a signature line.
+  // ---------------------------------------------------------------
+  async function downloadReceipt(scope: "personal" | "group") {
+    setGeneratingPdf(scope)
+    try {
+      const { jsPDF } = await import("jspdf")
+      const doc = new jsPDF({ unit: "pt", format: "a4" })
+      const pageWidth = doc.internal.pageSize.getWidth()
+      const pageHeight = doc.internal.pageSize.getHeight()
+      const margin = 40
+      let y = margin
+
+      // Brand colors
+      const PRIMARY: [number, number, number] = [10, 126, 164] // Tobix teal #0a7ea4
+      const EMERALD: [number, number, number] = [16, 185, 129]
+      const SLATE: [number, number, number] = [71, 85, 105]
+      const SLATE_LIGHT: [number, number, number] = [148, 163, 184]
+
+      // Try to load the Tobix logo as a data URL so it embeds in the PDF
+      let logoDataUrl: string | null = null
+      try {
+        const res = await fetch("/tobix-logo.jpg", { cache: "force-cache" })
+        if (res.ok) {
+          const blob = await res.blob()
+          logoDataUrl = await new Promise<string>((resolve, reject) => {
+            const r = new FileReader()
+            r.onload = () => resolve(r.result as string)
+            r.onerror = reject
+            r.readAsDataURL(blob)
+          })
+        }
+      } catch {
+        // non-fatal
+      }
+
+      // --- Header bar (brand color) ---
+      doc.setFillColor(...PRIMARY)
+      doc.rect(0, 0, pageWidth, 90, "F")
+
+      if (logoDataUrl) {
+        try {
+          doc.addImage(logoDataUrl, "JPEG", margin, 20, 50, 50)
+        } catch {
+          /* ignore — PDF still renders without logo */
+        }
+      }
+
+      doc.setTextColor(255, 255, 255)
+      doc.setFont("helvetica", "bold")
+      doc.setFontSize(18)
+      doc.text("Tobix Technology", margin + (logoDataUrl ? 65 : 0), 45)
+      doc.setFont("helvetica", "normal")
+      doc.setFontSize(10)
+      doc.text("FUOYE Accommodation — Payment Receipt", margin + (logoDataUrl ? 65 : 0), 62)
+
+      y = 120
+
+      // --- Title ---
+      doc.setTextColor(...PRIMARY)
+      doc.setFont("helvetica", "bold")
+      doc.setFontSize(22)
+      doc.text(
+        scope === "personal" ? "Personal Payment Receipt" : "Group Payment Receipt",
+        margin,
+        y,
+      )
+      y += 10
+
+      // Subtitle
+      doc.setFont("helvetica", "normal")
+      doc.setFontSize(10)
+      doc.setTextColor(...SLATE)
+      doc.text(
+        `Issued ${new Date().toLocaleDateString("en-NG", {
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        })}`,
+        margin,
+        y + 14,
+      )
+      y += 34
+
+      // Divider
+      doc.setDrawColor(...SLATE_LIGHT)
+      doc.setLineWidth(0.5)
+      doc.line(margin, y, pageWidth - margin, y)
+      y += 20
+
+      // --- Booking block ---
+      doc.setFont("helvetica", "bold")
+      doc.setFontSize(11)
+      doc.setTextColor(...SLATE)
+      doc.text("BOOKING CODE", margin, y)
+      doc.text("ACCOMMODATION", pageWidth / 2, y)
+      y += 16
+      doc.setFont("courier", "bold")
+      doc.setFontSize(16)
+      doc.setTextColor(...PRIMARY)
+      doc.text(group.group_code, margin, y)
+      doc.setFont("helvetica", "bold")
+      doc.setFontSize(13)
+      doc.setTextColor(15, 23, 42)
+      const accomName = group.accommodation_name ?? "Accommodation"
+      doc.text(
+        accomName.length > 32 ? `${accomName.slice(0, 32)}…` : accomName,
+        pageWidth / 2,
+        y,
+      )
+      y += 10
+      if (accommodation?.location) {
+        doc.setFont("helvetica", "normal")
+        doc.setFontSize(10)
+        doc.setTextColor(...SLATE)
+        doc.text(accommodation.location, pageWidth / 2, y + 8)
+      }
+      y += 28
+
+      // --- Amount summary box ---
+      doc.setFillColor(241, 245, 249)
+      doc.roundedRect(margin, y, pageWidth - margin * 2, 70, 6, 6, "F")
+
+      if (scope === "personal" && personalSlot) {
+        doc.setFont("helvetica", "normal")
+        doc.setFontSize(10)
+        doc.setTextColor(...SLATE)
+        doc.text("Your share paid", margin + 16, y + 22)
+        doc.setFont("helvetica", "bold")
+        doc.setFontSize(20)
+        doc.setTextColor(...EMERALD)
+        doc.text(
+          `NGN ${(personalSlot.share_amount ?? 0).toLocaleString()}`,
+          margin + 16,
+          y + 48,
+        )
+
+        doc.setFont("helvetica", "normal")
+        doc.setFontSize(10)
+        doc.setTextColor(...SLATE)
+        doc.text("Status", pageWidth - margin - 120, y + 22)
+        doc.setFont("helvetica", "bold")
+        doc.setFontSize(14)
+        doc.setTextColor(...EMERALD)
+        doc.text("PAID", pageWidth - margin - 120, y + 44)
+      } else {
+        doc.setFont("helvetica", "normal")
+        doc.setFontSize(10)
+        doc.setTextColor(...SLATE)
+        doc.text("Total collected", margin + 16, y + 22)
+        doc.setFont("helvetica", "bold")
+        doc.setFontSize(20)
+        doc.setTextColor(...EMERALD)
+        doc.text(`NGN ${amountCollected.toLocaleString()}`, margin + 16, y + 48)
+
+        doc.setFont("helvetica", "normal")
+        doc.setFontSize(10)
+        doc.setTextColor(...SLATE)
+        doc.text("Slots paid", pageWidth - margin - 120, y + 22)
+        doc.setFont("helvetica", "bold")
+        doc.setFontSize(14)
+        doc.setTextColor(...PRIMARY)
+        doc.text(`${paidCount} / ${totalSlots}`, pageWidth - margin - 120, y + 44)
+      }
+      y += 90
+
+      // --- Slots table ---
+      doc.setFont("helvetica", "bold")
+      doc.setFontSize(11)
+      doc.setTextColor(...SLATE)
+      doc.text("SLOT", margin, y)
+      doc.text("OCCUPANT", margin + 50, y)
+      doc.text("CODE", margin + 220, y)
+      doc.text("AMOUNT", margin + 310, y)
+      doc.text("STATUS", pageWidth - margin - 60, y)
+      y += 6
+      doc.setDrawColor(...SLATE_LIGHT)
+      doc.line(margin, y, pageWidth - margin, y)
+      y += 14
+
+      doc.setFont("helvetica", "normal")
+      doc.setFontSize(10)
+      const rowsToShow =
+        scope === "personal" && personalSlot
+          ? [personalSlot]
+          : slots.filter((s) => s.payment_status === "paid")
+
+      if (rowsToShow.length === 0) {
+        doc.setTextColor(...SLATE)
+        doc.text("No paid slots yet.", margin, y)
+        y += 20
+      } else {
+        rowsToShow.forEach((s) => {
+          doc.setTextColor(15, 23, 42)
+          doc.text(`#${s.slot_number ?? "-"}`, margin, y)
+          const name = s.occupant_name ?? s.verified_by_name ?? "—"
+          doc.text(name.length > 24 ? `${name.slice(0, 24)}…` : name, margin + 50, y)
+          doc.setFont("courier", "normal")
+          doc.text(s.code, margin + 220, y)
+          doc.setFont("helvetica", "normal")
+          doc.text(`NGN ${(s.share_amount ?? 0).toLocaleString()}`, margin + 310, y)
+          doc.setTextColor(...EMERALD)
+          doc.text("PAID", pageWidth - margin - 60, y)
+          y += 20
+        })
+      }
+
+      // --- Footer: verification + signature ---
+      y = Math.max(y + 20, pageHeight - 150)
+      doc.setDrawColor(...SLATE_LIGHT)
+      doc.setLineWidth(0.5)
+      doc.line(margin, y, pageWidth - margin, y)
+      y += 20
+      doc.setFont("helvetica", "normal")
+      doc.setFontSize(9)
+      doc.setTextColor(...SLATE)
+      doc.text(
+        `Verify this receipt at https://tobixtech.name.ng/booking/${group.group_code}`,
+        margin,
+        y,
+      )
+      y += 14
+      doc.text(
+        "Keep this receipt as proof of payment. Once all slots are paid the booking is final.",
+        margin,
+        y,
+      )
+
+      // Signature block
+      y = pageHeight - 70
+      doc.setDrawColor(15, 23, 42)
+      doc.line(pageWidth - margin - 150, y, pageWidth - margin, y)
+      doc.setTextColor(...SLATE)
+      doc.setFontSize(9)
+      doc.text("Tobix Technology — Authorised Signature", pageWidth - margin - 150, y + 14)
+
+      const filename =
+        scope === "personal"
+          ? `receipt-${personalSlot?.code ?? enteredCode}.pdf`
+          : `receipt-${group.group_code}-group.pdf`
+      doc.save(filename)
+    } catch (err) {
+      console.error("[v0] receipt pdf error:", err)
+      alert("Sorry, we couldn't generate the receipt. Please refresh and try again.")
+    } finally {
+      setGeneratingPdf(null)
     }
   }
 
@@ -158,7 +430,7 @@ export default function BookingStatusClient({ initialGroup, initialSlots, accomm
 
   const whatsappHref = accommodation?.landlord_whatsapp
     ? `https://wa.me/${accommodation.landlord_whatsapp.replace(/[^\d]/g, "")}?text=${encodeURIComponent(
-        `Hello, I'd like to finalize my booking. My code is ${group.group_code}.`,
+        `Hello, I'd like to finalize my booking. My code is ${enteredCode}.`,
       )}`
     : null
 
@@ -177,6 +449,58 @@ export default function BookingStatusClient({ initialGroup, initialSlots, accomm
           <span>/</span>
           <span className="text-foreground">Booking</span>
         </div>
+
+        {/* Personal banner — only when the viewer used their own person code */}
+        {personalSlot && (
+          <div
+            className={`mb-6 rounded-2xl border p-5 flex flex-col sm:flex-row sm:items-center gap-4 ${
+              personalSlot.payment_status === "paid"
+                ? "bg-emerald-500/5 border-emerald-500/30"
+                : "bg-primary/5 border-primary/30"
+            }`}
+          >
+            <div
+              className={`w-12 h-12 rounded-full flex items-center justify-center shrink-0 ${
+                personalSlot.payment_status === "paid"
+                  ? "bg-emerald-500 text-white"
+                  : "bg-primary/15 text-primary"
+              }`}
+            >
+              {personalSlot.payment_status === "paid" ? (
+                <BadgeCheck size={22} />
+              ) : (
+                <User size={22} />
+              )}
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-xs uppercase tracking-wider text-muted-foreground mb-1">
+                Your slot
+              </p>
+              <p className="text-base font-semibold truncate">
+                {personalSlot.occupant_name ?? personalSlot.verified_by_name ?? "You"} · slot{" "}
+                {personalSlot.slot_number}{" "}
+                <span className="font-mono text-sm font-normal text-primary ml-1">
+                  ({personalSlot.code})
+                </span>
+              </p>
+              <p className="text-sm text-muted-foreground mt-0.5">
+                {personalSlot.payment_status === "paid"
+                  ? `Your ₦${(personalSlot.share_amount ?? 0).toLocaleString()} payment is confirmed.`
+                  : `Your share: ₦${(personalSlot.share_amount ?? 0).toLocaleString()} — pending confirmation.`}
+              </p>
+            </div>
+            {personalSlot.payment_status === "paid" && (
+              <button
+                onClick={() => downloadReceipt("personal")}
+                disabled={generatingPdf !== null}
+                className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white font-medium text-sm px-4 py-2.5 rounded-xl transition-colors disabled:opacity-60 shrink-0"
+              >
+                <Download size={15} />
+                {generatingPdf === "personal" ? "Generating…" : "Download receipt"}
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Header */}
         <div className="bg-card border border-border rounded-2xl p-6 md:p-8 mb-6 shadow-sm">
@@ -247,8 +571,9 @@ export default function BookingStatusClient({ initialGroup, initialSlots, accomm
             </div>
           </div>
 
-          {whatsappHref && group.status !== "paid" && group.status !== "cancelled" && (
-            <div className="mt-6 pt-6 border-t border-border flex flex-col sm:flex-row items-start sm:items-center gap-3">
+          {/* Actions row — WhatsApp + group receipt */}
+          <div className="mt-6 pt-6 border-t border-border flex flex-col sm:flex-row items-start sm:items-center gap-3 flex-wrap">
+            {whatsappHref && group.status !== "paid" && group.status !== "cancelled" && (
               <a
                 href={whatsappHref}
                 target="_blank"
@@ -257,11 +582,23 @@ export default function BookingStatusClient({ initialGroup, initialSlots, accomm
               >
                 <MessageCircle size={15} /> Message landlord on WhatsApp
               </a>
-              <p className="text-xs text-muted-foreground">
-                Show your code and your name to finalize payment.
-              </p>
-            </div>
-          )}
+            )}
+            {paidCount > 0 && (
+              <button
+                onClick={() => downloadReceipt("group")}
+                disabled={generatingPdf !== null}
+                className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-medium text-sm px-5 py-2.5 rounded-xl transition-colors disabled:opacity-60"
+              >
+                <FileText size={15} />
+                {generatingPdf === "group" ? "Generating…" : "Download group receipt"}
+              </button>
+            )}
+            <p className="text-xs text-muted-foreground">
+              {group.status === "paid"
+                ? "This booking is fully paid. Keep your receipts as proof."
+                : "Show your code and your name to finalize payment."}
+            </p>
+          </div>
         </div>
 
         {/* Slots */}
@@ -279,16 +616,19 @@ export default function BookingStatusClient({ initialGroup, initialSlots, accomm
               const slot = slots.find((s) => s.slot_number === slotNumber)
               const isPaid = slot?.payment_status === "paid"
               const isEmpty = !slot
+              const isMine = personalSlotNumber === slotNumber
 
               return (
                 <div
                   key={slotNumber}
                   className={`flex items-center justify-between gap-3 rounded-xl border p-4 transition-colors ${
-                    isPaid
-                      ? "bg-emerald-500/5 border-emerald-500/30"
-                      : isEmpty
-                        ? "bg-secondary/30 border-dashed border-border"
-                        : "bg-secondary/50 border-border"
+                    isMine
+                      ? "bg-primary/5 border-primary/50 ring-2 ring-primary/20"
+                      : isPaid
+                        ? "bg-emerald-500/5 border-emerald-500/30"
+                        : isEmpty
+                          ? "bg-secondary/30 border-dashed border-border"
+                          : "bg-secondary/50 border-border"
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -315,9 +655,16 @@ export default function BookingStatusClient({ initialGroup, initialSlots, accomm
                         </>
                       ) : (
                         <>
-                          <p className="font-medium text-sm truncate">
-                            {slot!.occupant_name ?? slot!.verified_by_name ?? "Student"}
-                          </p>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <p className="font-medium text-sm truncate">
+                              {slot!.occupant_name ?? slot!.verified_by_name ?? "Student"}
+                            </p>
+                            {isMine && (
+                              <span className="text-[10px] font-semibold uppercase tracking-wider bg-primary text-primary-foreground px-1.5 py-0.5 rounded">
+                                You
+                              </span>
+                            )}
+                          </div>
                           <div className="flex items-center gap-2 flex-wrap mt-0.5">
                             <span className="font-mono text-xs text-primary">{slot!.code}</span>
                             {slot!.paid_at && (

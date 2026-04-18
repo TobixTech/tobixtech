@@ -7,7 +7,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Download, MapPin, Calendar, Award } from "lucide-react"
 
 const PAGE_URL = "https://tobixtech.name.ng/about"
-const OG_IMAGE = "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg"
+// Same-origin image so Google's image crawler indexes it reliably.
+const OG_IMAGE = "https://tobixtech.name.ng/ikeh-dominion.jpg"
 
 export const metadata: Metadata = {
   title: "About Ikeh Dominion — FUOYE Student, Full-Stack Developer & Founder of Tobix Technology",
@@ -47,12 +48,35 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
+      {/* ImageObject specifically for this page — makes the About page itself
+          a subjectOf the photo in Google's eyes, which is a separate indexing
+          signal from the global layout schema. The more pages mention the same
+          contentUrl with good context, the more likely the image surfaces
+          multiple times in search. */}
+      <Script id="schema-about-image" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "ImageObject",
+        "@id": `${PAGE_URL}#photo`,
+        contentUrl: OG_IMAGE,
+        url: OG_IMAGE,
+        name: "Ikeh Dominion — About page photo",
+        caption: "Ikeh Dominion, FUOYE Software Engineering student and founder of Tobix Technology",
+        description: "Profile photo of Ikeh Dominion on the About page of Tobix Technology.",
+        width: 1200,
+        height: 1500,
+        encodingFormat: "image/jpeg",
+        creditText: "Tobix Technology",
+        license: "https://tobixtech.name.ng/privacy",
+        acquireLicensePage: "https://tobixtech.name.ng/contact",
+        representativeOfPage: true,
+        about: { "@type": "Person", name: "Ikeh Dominion", url: PAGE_URL },
+      })}} />
       <Script id="schema-about-person" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "Person",
         name: "Ikeh Dominion",
         url: PAGE_URL,
-        image: OG_IMAGE,
+        image: { "@id": `${PAGE_URL}#photo` },
         description: "Ikeh Dominion is a Software Engineering student at Federal University Oye-Ekiti (FUOYE) and founder of Tobix Technology. He builds free AI-powered tools for FUOYE students including an accommodation finder, JAMB cut-off marks database, and step-by-step admission guide.",
         jobTitle: "Full-Stack Developer & Digital Marketing Expert",
         alumniOf: { "@type": "CollegeOrUniversity", name: "Federal University Oye-Ekiti", alternateName: "FUOYE", url: "https://fuoye.edu.ng" },
@@ -123,14 +147,23 @@ export default function AboutPage() {
 
           <div className="relative">
             <div className="relative w-full max-w-md mx-auto">
-              {/* Updated profile picture to new Vercel blob storage URL */}
+              {/* Hero photo of Ikeh Dominion — served from our own domain for
+                  reliable Google image indexing. priority + fetchPriority="high"
+                  tell both Next.js and the browser to fetch it on initial paint,
+                  which helps LCP and also signals importance to crawlers. */}
               <Image
-                src="https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg"
-                alt="Ikeh Dominion working at a modern workspace"
-                width={400}
-                height={500}
-                className="rounded-xl shadow-xl w-full"
+                src="/ikeh-dominion.jpg"
+                alt="Ikeh Dominion — Founder of Tobix Technology and FUOYE Software Engineering student"
+                width={1200}
+                height={1500}
+                sizes="(max-width: 768px) 90vw, 400px"
+                priority
+                fetchPriority="high"
+                className="rounded-xl shadow-xl w-full h-auto"
               />
+              <figcaption className="mt-3 text-sm text-gray-500 dark:text-gray-400 text-center">
+                Ikeh Dominion — Founder of Tobix Technology, FUOYE Software Engineering student
+              </figcaption>
             </div>
           </div>
         </div>

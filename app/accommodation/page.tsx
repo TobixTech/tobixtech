@@ -4,7 +4,7 @@ import Script from "next/script"
 import AccommodationClient from "./client"
 
 const PAGE_URL = "https://tobixtech.name.ng/accommodation"
-const OG_IMAGE = "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg"
+const OG_IMAGE = "https://tobixtech.name.ng/ikeh-dominion.jpg"
 
 export const metadata: Metadata = {
   title: "Student Accommodation Near FUOYE 2026/2027 | Verified Rooms Oye-Ekiti | Tobix Technology",

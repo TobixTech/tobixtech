@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     siteName: "Tobix Technology",
     title: "Blog — Tobix Technology | Web Dev, FUOYE Life & Digital Marketing",
     description: "Articles on web development, FUOYE student life, digital marketing and more by Ikeh Dominion.",
-    images: [{ url: "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg", width: 1200, height: 630 }],
+    images: [{ url: "https://tobixtech.name.ng/ikeh-dominion.jpg", width: 1200, height: 1500 }],
   },
   twitter: { card: "summary_large_image", title: "Tobix Technology Blog", description: "Articles on web development, FUOYE life, and digital marketing by Ikeh Dominion.", creator: "@tobixtechnology" },
   robots: { index: true, follow: true },
