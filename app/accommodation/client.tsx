@@ -22,6 +22,9 @@ import {
   Images,
   Video,
   Users,
+  Camera,
+  Loader2,
+  CheckCircle2,
 } from "lucide-react"
 import Link from "next/link"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
@@ -176,11 +179,182 @@ function MatchNotificationCard({
   )
 }
 
+// ID verification upload card — shown inline when the AI emits
+// [REQUEST_VERIFICATION_IMAGE] during the pre-code "ask for name" step.
+// The card handles the upload, calls onUploaded with the blob URL so the
+// parent can push a user-role [VERIFICATION_IMAGE_RECEIVED: url] message
+// into the chat. Once uploaded, the card flips into a "photo received"
+// confirmation state with a thumbnail.
+function VerificationUploadCard({
+  sessionId,
+  accommodationId,
+  onUploaded,
+}: {
+  sessionId: string
+  accommodationId: string
+  onUploaded: (url: string) => void
+}) {
+  const [uploading, setUploading] = useState(false)
+  const [uploadedUrl, setUploadedUrl] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
+  async function handleFile(file: File) {
+    if (!file.type.startsWith("image/")) {
+      setError("Please choose an image.")
+      return
+    }
+    if (file.size > 8 * 1024 * 1024) {
+      setError("Image must be under 8MB.")
+      return
+    }
+    setError(null)
+    setUploading(true)
+    try {
+      const form = new FormData()
+      form.append("file", file)
+      form.append("sessionId", sessionId)
+      form.append("accommodationId", accommodationId)
+      const res = await fetch("/api/accommodation/upload-verification", {
+        method: "POST",
+        body: form,
+      })
+      const json = await res.json()
+      if (!res.ok || !json.url) {
+        setError(json.error ?? "Upload failed. Please try again.")
+        return
+      }
+      setUploadedUrl(json.url)
+      onUploaded(json.url)
+    } catch {
+      setError("Upload failed. Please try again.")
+    } finally {
+      setUploading(false)
+    }
+  }
+
+  if (uploadedUrl) {
+    return (
+      <div className="mt-3 mb-1 rounded-xl border border-emerald-500/30 bg-emerald-500/5 px-4 py-3 max-w-[280px]">
+        <div className="flex items-center gap-2 mb-2">
+          <CheckCircle2 size={14} className="text-emerald-400" />
+          <span className="text-emerald-400 font-semibold text-xs uppercase tracking-wide">
+            Photo received
+          </span>
+        </div>
+        <img
+          src={uploadedUrl || "/placeholder.svg"}
+          alt="Your verification selfie"
+          className="rounded-lg w-full h-32 object-cover border border-emerald-500/20"
+        />
+        <p className="text-slate-400 text-[11px] mt-2 leading-relaxed">
+          Saved. TobixAI will use this to confirm your booking is really yours.
+        </p>
+      </div>
+    )
+  }
+
+  return (
+    <div className="mt-3 mb-1 rounded-xl border border-cyan-500/30 bg-cyan-500/5 px-4 py-3 max-w-[300px]">
+      <div className="flex items-center gap-2 mb-1.5">
+        <Camera size={14} className="text-cyan-400" />
+        <span className="text-cyan-400 font-semibold text-xs uppercase tracking-wide">
+          Upload your selfie
+        </span>
+      </div>
+      <p className="text-slate-300 text-xs leading-relaxed mb-2">
+        Attach a clear, recent photo of yourself. This locks the booking to
+        you so no one else can claim your code, and it will only be shared
+        with your verified roommate once they also upload theirs and pay.
+      </p>
+      <p className="text-slate-500 text-[11px] leading-relaxed mb-3">
+        Please upload a real photo — it cannot be edited or swapped later.
+      </p>
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="image/*"
+        capture="user"
+        className="hidden"
+        onChange={(e) => {
+          const f = e.target.files?.[0]
+          if (f) handleFile(f)
+        }}
+      />
+      <button
+        type="button"
+        onClick={() => fileInputRef.current?.click()}
+        disabled={uploading}
+        className="w-full bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-xs font-medium py-2 rounded-lg transition-colors disabled:opacity-60 flex items-center justify-center gap-1.5"
+      >
+        {uploading ? (
+          <>
+            <Loader2 size={12} className="animate-spin" />
+            Uploading…
+          </>
+        ) : (
+          <>
+            <Camera size={12} />
+            Choose photo
+          </>
+        )}
+      </button>
+      {error && <p className="text-rose-400 text-[11px] mt-2">{error}</p>}
+    </div>
+  )
+}
+
+// Tiny "photo received" chip for user-side [VERIFICATION_IMAGE_RECEIVED]
+// messages — renders inline in the user bubble with a thumbnail.
+function VerificationReceivedChip({ url }: { url: string }) {
+  return (
+    <span className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] font-medium px-2 py-1 rounded-lg">
+      <img
+        src={url || "/placeholder.svg"}
+        alt="Verification photo"
+        className="w-6 h-6 rounded-full object-cover border border-emerald-500/30"
+      />
+      Photo uploaded for verification
+    </span>
+  )
+}
+
+// Parses inline markdown `[label](url)` anchors and renders them as clean
+// clickable links. Non-link text is returned as-is. Used by the message
+// renderer so TobixAI can safely emit "Check your status [here](URL)" and
+// the UI turns it into a proper <a> tag instead of a raw string.
+function renderInlineWithLinks(text: string, keyPrefix: string): React.ReactNode[] {
+  const out: React.ReactNode[] = []
+  const linkRe = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g
+  let last = 0
+  let m: RegExpExecArray | null
+  let i = 0
+  while ((m = linkRe.exec(text)) !== null) {
+    if (m.index > last) out.push(<span key={`${keyPrefix}-t-${i}`}>{text.slice(last, m.index)}</span>)
+    out.push(
+      <a
+        key={`${keyPrefix}-a-${i}`}
+        href={m[2]}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-cyan-400 underline decoration-cyan-400/40 hover:decoration-cyan-400 font-medium"
+      >
+        {m[1]}
+      </a>,
+    )
+    last = m.index + m[0].length
+    i++
+  }
+  if (last < text.length) out.push(<span key={`${keyPrefix}-t-end`}>{text.slice(last)}</span>)
+  return out
+}
+
 // Detects image URLs, video URLs, roommate profile tags, and match notification tags in AI responses.
 function renderMessageContent(
   text: string,
   sessionId: string,
-  accommodationId: string
+  accommodationId: string,
+  onVerificationUploaded?: (url: string) => void,
 ) {
   // Handle special system tags first — these replace entire lines
   // These regexes use [\s\S]*? (lazy) to match the JSON payload between the tag name and the closing ]
@@ -236,16 +410,20 @@ function renderMessageContent(
       return
     }
 
-    // Normal prose — split by lines and handle IMAGE/VIDEO tags
+    // Normal prose — split by lines and handle IMAGE/VIDEO tags and the
+    // verification-image upload tag. Non-tag text is run through the
+    // markdown "[label](url)" parser so AI responses with [here](…) anchors
+    // render as clean clickable links.
     const lines = part.split("\n")
     lines.forEach((line, i) => {
       const imgMatch = line.match(/^\[IMAGE:\s*(https?:\/\/[^\]]+)\]$/)
       const vidMatch = line.match(/^\[VIDEO:\s*(https?:\/\/[^\]]+)\]$/)
+      const verifyRequest = line.trim() === "[REQUEST_VERIFICATION_IMAGE]"
       if (imgMatch) {
         elements.push(
           <img
             key={`img-${partIdx}-${i}`}
-            src={imgMatch[1]}
+            src={imgMatch[1] || "/placeholder.svg"}
             alt="Property photo"
             className="rounded-xl w-full max-w-[260px] object-cover mt-2 mb-1 border border-slate-700/50"
           />
@@ -259,9 +437,25 @@ function renderMessageContent(
             className="rounded-xl w-full max-w-[260px] mt-2 mb-1 border border-slate-700/50"
           />
         )
-      } else {
+      } else if (verifyRequest) {
         elements.push(
-          <span key={`ln-${partIdx}-${i}`}>{line}{i < lines.length - 1 ? "\n" : ""}</span>
+          <VerificationUploadCard
+            key={`vcard-${partIdx}-${i}`}
+            sessionId={sessionId}
+            accommodationId={accommodationId}
+            onUploaded={(url) => onVerificationUploaded?.(url)}
+          />,
+        )
+      } else {
+        // Inline markdown link parsing. Keep the trailing newline so the
+        // whitespace-pre-wrap container preserves line breaks between
+        // bullet-style notes.
+        const inline = renderInlineWithLinks(line, `ln-${partIdx}-${i}`)
+        elements.push(
+          <span key={`ln-${partIdx}-${i}`}>
+            {inline}
+            {i < lines.length - 1 ? "\n" : ""}
+          </span>,
         )
       }
     })
@@ -980,6 +1174,20 @@ export default function AccommodationClient({
                       .map((p) => p.text)
                       .join("") ?? ""
 
+                  // User-side [VERIFICATION_IMAGE_RECEIVED: url] → render as
+                  // a small thumbnail chip instead of the raw tag. Any text
+                  // the user typed alongside the tag is preserved.
+                  const verifyReceived = text.match(/\[VERIFICATION_IMAGE_RECEIVED:\s*(https?:\/\/[^\]]+)\]/)
+                  const userBubbleContent =
+                    m.role === "user" && verifyReceived ? (
+                      <div className="flex flex-col gap-1.5">
+                        {text.replace(verifyReceived[0], "").trim() && (
+                          <span>{text.replace(verifyReceived[0], "").trim()}</span>
+                        )}
+                        <VerificationReceivedChip url={verifyReceived[1]} />
+                      </div>
+                    ) : null
+
                   return (
                     <div
                       key={m.id}
@@ -997,7 +1205,14 @@ export default function AccommodationClient({
                             : "bg-slate-800/80 text-slate-200 rounded-bl-sm border border-slate-700/50"
                         }`}
                       >
-                        {m.role === "assistant" ? renderMessageContent(text, sessionId, selectedListing?.id ?? "") : text}
+                        {m.role === "assistant"
+                          ? renderMessageContent(
+                              text,
+                              sessionId,
+                              selectedListing?.id ?? "",
+                              (url) => sendMessage({ text: `[VERIFICATION_IMAGE_RECEIVED: ${url}]` }),
+                            )
+                          : userBubbleContent ?? text}
                       </div>
                     </div>
                   )

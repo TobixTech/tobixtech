@@ -53,34 +53,31 @@ export async function POST(req: NextRequest) {
       process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     )
 
+    // We only stash the URL. The client will push a user-role message
+    // `[VERIFICATION_IMAGE_RECEIVED: <url>]` through `useChat.sendMessage`
+    // so that:
+    //   - the in-memory messages array that the negotiate route sees on the
+    //     next turn actually contains the verification tag (otherwise the
+    //     onFinish save overwrites the chat and loses a server-injected note)
+    //   - the AI gets a real turn to respond ("Thanks, photo received")
+    // If a chat row doesn't exist yet, we create a skeleton so the pending
+    // URL has somewhere to live before the first AI reply.
     const { data: existingChat } = await db
       .from("chat_histories")
-      .select("id, messages")
+      .select("id")
       .eq("session_id", sessionId)
       .eq("accommodation_id", accommodationId)
       .maybeSingle()
 
     if (existingChat?.id) {
-      const msgs = Array.isArray(existingChat.messages) ? existingChat.messages : []
-      // Append the system-side acknowledgement so (a) the AI sees it on the
-      // next turn via convertToModelMessages and (b) the user sees a "photo
-      // uploaded" confirmation bubble on any reload.
-      const systemNote = {
-        role: "user" as const,
-        id: crypto.randomUUID(),
-        parts: [{ type: "text", text: `[VERIFICATION_IMAGE_RECEIVED: ${blob.url}]` }],
-      }
       await db
         .from("chat_histories")
         .update({
           pending_verification_image_url: blob.url,
-          messages: [...msgs, systemNote],
           updated_at: new Date().toISOString(),
         })
         .eq("id", existingChat.id)
     } else {
-      // Create a skeleton row so the image isn't lost. The negotiate route
-      // will fill in accommodation_name on the first AI reply.
       const { data: accom } = await db
         .from("accommodations")
         .select("name")
@@ -90,13 +87,7 @@ export async function POST(req: NextRequest) {
         session_id: sessionId,
         accommodation_id: accommodationId,
         accommodation_name: accom?.name ?? "Unknown",
-        messages: [
-          {
-            role: "user",
-            id: crypto.randomUUID(),
-            parts: [{ type: "text", text: `[VERIFICATION_IMAGE_RECEIVED: ${blob.url}]` }],
-          },
-        ],
+        messages: [],
         pending_verification_image_url: blob.url,
       })
     }
