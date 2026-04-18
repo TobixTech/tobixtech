@@ -11,8 +11,14 @@ import { Toaster } from "@/components/ui/toaster"
 const inter = Inter({ subsets: ["latin"] })
 
 const BASE_URL = "https://tobixtech.name.ng"
-const OG_IMAGE = "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg"
-const LOGO_URL = "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/1002834394-dmIxWDzCRXfYkPAI0aJxHDDrEtbN24.jpg"
+// Image of Ikeh Dominion — served from the SAME origin as the site. Google's
+// image crawler strongly prefers same-origin images; the previous Vercel Blob
+// URL was on a different domain which is why the photo kept dropping out of
+// image search results. Keep this relative path; NEVER point this back to
+// an external blob URL again.
+const IKEH_PHOTO_URL = `${BASE_URL}/ikeh-dominion.jpg`
+const OG_IMAGE = IKEH_PHOTO_URL
+const LOGO_URL = IKEH_PHOTO_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -215,6 +221,39 @@ export default function RootLayout({
           description: "FUOYE student tools — AI accommodation finder, cut-off marks, JAMB guide — plus web development and digital marketing courses by Ikeh Dominion.",
           inLanguage: "en-NG",
           potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: `${BASE_URL}/admission?q={search_term_string}` }, "query-input": "required name=search_term_string" },
+        })}} />
+
+        {/* ImageObject Schema — gives Google Image Search a clean, standalone
+            record of Ikeh Dominion's photo. Published separately from the Person
+            schema so the image itself can be indexed, crawled, and shown as its
+            own result in Google Images / AI Overviews image carousels. */}
+        <Script id="schema-ikeh-image" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "ImageObject",
+          "@id": `${BASE_URL}/#ikeh-dominion-photo`,
+          contentUrl: IKEH_PHOTO_URL,
+          url: IKEH_PHOTO_URL,
+          name: "Ikeh Dominion — Founder of Tobix Technology",
+          caption: "Ikeh Dominion, FUOYE Software Engineering student and founder of Tobix Technology",
+          description: "Official profile photo of Ikeh Dominion — Full-Stack Developer, Digital Marketing Expert, and Software Engineering student at Federal University Oye-Ekiti (FUOYE). Founder of Tobix Technology.",
+          creditText: "Tobix Technology",
+          creator: { "@type": "Person", name: "Ikeh Dominion", url: BASE_URL },
+          copyrightHolder: { "@type": "Organization", name: "Tobix Technology", url: BASE_URL },
+          copyrightNotice: "© Tobix Technology. All rights reserved.",
+          license: `${BASE_URL}/privacy`,
+          acquireLicensePage: `${BASE_URL}/contact`,
+          creditRecipient: "Ikeh Dominion",
+          representativeOfPage: true,
+          width: 1200,
+          height: 1500,
+          encodingFormat: "image/jpeg",
+          keywords: "Ikeh Dominion, Tobix Technology founder, FUOYE student, Nigerian developer, Ikeh Dominion photo",
+          about: { "@type": "Person", name: "Ikeh Dominion", url: `${BASE_URL}/about` },
+          subjectOf: [
+            { "@type": "WebPage", url: `${BASE_URL}/about`, name: "About Ikeh Dominion" },
+            { "@type": "WebPage", url: `${BASE_URL}/about-authority`, name: "Ikeh Dominion — Authority Profile" },
+            { "@type": "WebPage", url: `${BASE_URL}/tobix-ai`, name: "TobixAI by Ikeh Dominion" },
+          ],
         })}} />
 
         {/* BreadcrumbList Schema */}

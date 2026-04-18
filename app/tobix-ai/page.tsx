@@ -6,8 +6,7 @@ import { Send, Bot, User, Sparkles, Zap, Brain, Loader2, GraduationCap, Home, Ar
 import Link from "next/link"
 import Image from "next/image"
 
-const IKEH_IMAGE =
-  "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg"
+const IKEH_IMAGE = "/ikeh-dominion.jpg"
 
 const suggestedPrompts = [
   "What is the cut-off mark for Software Engineering at FUOYE?",

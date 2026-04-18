@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     url: "https://tobixtech.name.ng/about-authority",
     images: [
       {
-        url: "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg",
+        url: "https://tobixtech.name.ng/ikeh-dominion.jpg",
         width: 1200,
         height: 630,
         alt: "Ikeh Dominion — Tobix Technology",

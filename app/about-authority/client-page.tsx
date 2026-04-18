@@ -254,8 +254,15 @@ export default function AuthorityClientPage() {
               jobTitle: "Full-Stack Developer & Digital Marketing Expert",
               description:
                 "Founder of Tobix Technology with 5+ years of experience in web development and digital marketing",
-              image:
-                "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg",
+              image: {
+                "@type": "ImageObject",
+                contentUrl: "https://tobixtech.name.ng/ikeh-dominion.jpg",
+                url: "https://tobixtech.name.ng/ikeh-dominion.jpg",
+                caption: "Ikeh Dominion — Founder of Tobix Technology",
+                width: 1200,
+                height: 1500,
+                representativeOfPage: true,
+              },
               workLocation: {
                 "@type": "Place",
                 name: "Nigeria",
