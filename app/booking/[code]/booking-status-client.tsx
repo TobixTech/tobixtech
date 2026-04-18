@@ -41,6 +41,7 @@ type Slot = {
   occupant_name: string | null
   occupant_whatsapp: string | null
   verified_by_name: string | null
+  verification_image_url: string | null
   paid_at: string | null
 }
 
@@ -59,6 +60,11 @@ interface Props {
   accommodation: Accommodation
   enteredCode: string
   personalSlotNumber: number | null
+  /**
+   * Tobix WhatsApp Agent Bot number (digits only, E.164 minus +).
+   * All "finalise payment" CTAs route here instead of to the landlord.
+   */
+  tobixBotWhatsapp: string
 }
 
 const STATUS_LABEL: Record<BookingGroup["status"], string> = {
@@ -75,6 +81,7 @@ export default function BookingStatusClient({
   accommodation,
   enteredCode,
   personalSlotNumber,
+  tobixBotWhatsapp,
 }: Props) {
   const [group, setGroup] = useState<BookingGroup>(initialGroup)
   const [slots, setSlots] = useState<Slot[]>(initialSlots)
@@ -91,7 +98,7 @@ export default function BookingStatusClient({
         supabase
           .from("agreement_codes")
           .select(
-            "id, code, slot_number, share_amount, payment_status, occupant_name, occupant_whatsapp, verified_by_name, paid_at",
+            "id, code, slot_number, share_amount, payment_status, occupant_name, occupant_whatsapp, verified_by_name, verification_image_url, paid_at",
           )
           .eq("group_id", group.id)
           .order("slot_number", { ascending: true }),
@@ -374,13 +381,48 @@ export default function BookingStatusClient({
         y,
       )
 
-      // Signature block
-      y = pageHeight - 70
-      doc.setDrawColor(15, 23, 42)
-      doc.line(pageWidth - margin - 150, y, pageWidth - margin, y)
+      // ---------------------------------------------------------------
+      // Signature block — handwritten-style "ToBiX" with a curvy tail.
+      //
+      // The logo-word is drawn in jsPDF's italic font (closest handwriting
+      // substitute available with the built-in fonts) and the curvy line
+      // underneath it is drawn with two Bézier curves that start from the
+      // last letter, dip down, loop up and flow out past the right edge —
+      // producing the swooshy signature the user asked for.
+      // ---------------------------------------------------------------
+      y = pageHeight - 80
+      const sigX = pageWidth - margin - 160
+      const sigW = 140
+
+      // "ToBiX" in a script-like italic bold
+      doc.setFont("times", "bolditalic")
+      doc.setFontSize(26)
+      doc.setTextColor(...PRIMARY)
+      doc.text("ToBiX", sigX, y)
+
+      // Curvy underline — two cubic Béziers chained together so the line
+      // flows through the word like a real signature flourish.
+      doc.setDrawColor(10, 126, 164) // primary teal
+      doc.setLineWidth(1.4)
+      const curveY = y + 6
+      doc.lines(
+        [
+          // First curve: dips down, rises back up to mid-line
+          [sigW * 0.35, 14, sigW * 0.6, -14, sigW * 0.7, 0],
+          // Second curve: soft wave ending in a short upward tick
+          [sigW * 0.15, 10, sigW * 0.25, -12, sigW * 0.3, -4],
+        ],
+        sigX - 4,
+        curveY,
+        [1, 1],
+        "S",
+        false,
+      )
+
+      doc.setFont("helvetica", "normal")
       doc.setTextColor(...SLATE)
       doc.setFontSize(9)
-      doc.text("Tobix Technology — Authorised Signature", pageWidth - margin - 150, y + 14)
+      doc.text("Tobix Technology — Authorised Signature", sigX, y + 30)
 
       const filename =
         scope === "personal"
@@ -428,9 +470,13 @@ export default function BookingStatusClient({
     )
   }
 
-  const whatsappHref = accommodation?.landlord_whatsapp
-    ? `https://wa.me/${accommodation.landlord_whatsapp.replace(/[^\d]/g, "")}?text=${encodeURIComponent(
-        `Hello, I'd like to finalize my booking. My code is ${enteredCode}.`,
+  // All payment/booking nudges go to the Tobix WhatsApp Agent Bot — the
+  // landlord is NEVER contacted by the student directly (admin/escrow
+  // handles that side of the flow). We pre-fill the message with the
+  // student's code so the bot can route the conversation instantly.
+  const whatsappHref = tobixBotWhatsapp
+    ? `https://wa.me/${tobixBotWhatsapp}?text=${encodeURIComponent(
+        `Hi Tobix, I want to finalise my FUOYE accommodation booking. My code is ${enteredCode}.`,
       )}`
     : null
 
@@ -580,7 +626,7 @@ export default function BookingStatusClient({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white font-medium text-sm px-5 py-2.5 rounded-xl transition-colors"
               >
-                <MessageCircle size={15} /> Message landlord on WhatsApp
+                <MessageCircle size={15} /> Send code to Tobix WhatsApp Agent Bot
               </a>
             )}
             {paidCount > 0 && (
@@ -596,7 +642,7 @@ export default function BookingStatusClient({
             <p className="text-xs text-muted-foreground">
               {group.status === "paid"
                 ? "This booking is fully paid. Keep your receipts as proof."
-                : "Show your code and your name to finalize payment."}
+                : "Send your code to the Tobix Agent Bot to finalise payment."}
             </p>
           </div>
         </div>
@@ -632,17 +678,43 @@ export default function BookingStatusClient({
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div
-                      className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm shrink-0 ${
-                        isPaid
-                          ? "bg-emerald-500 text-white"
-                          : isEmpty
-                            ? "bg-secondary text-muted-foreground"
-                            : "bg-primary/10 text-primary"
-                      }`}
-                    >
-                      {slotNumber}
-                    </div>
+                    {/*
+                     * Slot avatar — the occupant's verification selfie is
+                     * shown once (a) it's the viewer's own slot OR (b) both
+                     * this slot AND the viewer's slot are PAID (so serious
+                     * roommates can recognise each other before exchanging
+                     * WhatsApp contacts). Otherwise we fall back to the
+                     * numbered avatar to respect privacy.
+                     */}
+                    {(() => {
+                      const viewerPaid =
+                        personalSlot?.payment_status === "paid" ? true : false
+                      const canSeePhoto =
+                        !isEmpty &&
+                        !!slot!.verification_image_url &&
+                        (isMine || (isPaid && viewerPaid))
+                      return canSeePhoto ? (
+                        <img
+                          src={slot!.verification_image_url || "/placeholder.svg"}
+                          alt={`${slot!.occupant_name ?? "Occupant"} verification photo`}
+                          className={`w-10 h-10 rounded-full object-cover shrink-0 border-2 ${
+                            isPaid ? "border-emerald-500" : "border-primary/30"
+                          }`}
+                        />
+                      ) : (
+                        <div
+                          className={`w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm shrink-0 ${
+                            isPaid
+                              ? "bg-emerald-500 text-white"
+                              : isEmpty
+                                ? "bg-secondary text-muted-foreground"
+                                : "bg-primary/10 text-primary"
+                          }`}
+                        >
+                          {slotNumber}
+                        </div>
+                      )
+                    })()}
                     <div className="min-w-0">
                       {isEmpty ? (
                         <>

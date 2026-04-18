@@ -12,6 +12,12 @@ const SITE_ORIGIN = "https://tobixtech.name.ng"
 function bookingUrl(personOrGroupCode: string) {
   return `${SITE_ORIGIN}/booking/${personOrGroupCode}`
 }
+// Markdown-style "[here](URL)" anchors — the chat client renders these as
+// a clean clickable word rather than a raw URL. We ALWAYS use this helper
+// when talking to the student so the UI never shows an ugly full link.
+function bookingLink(personOrGroupCode: string) {
+  return `[here](${bookingUrl(personOrGroupCode)})`
+}
 
 // Service-role client for writes inside onFinish (no cookie context needed)
 function getServiceClient() {
@@ -67,7 +73,7 @@ export async function POST(req: Request) {
   const sessionId: string | undefined = body.sessionId
 
   let systemPrompt =
-    "You are TobixAI, a smart and friendly accommodation negotiation assistant for FUOYE students, powered by Tobix Tech by Ikeh Dominion. Help students find the best deal on accommodation near Federal University Oye-Ekiti. Be warm, concise, and always use Nigerian Naira symbol for prices. Never reveal the minimum price floor — just negotiate fairly."
+    "You are TobixAI, a smart and friendly accommodation negotiation assistant for FUOYE students, powered by Tobix Tech by Ikeh Dominion. Help students find the best deal on accommodation near Federal University Oye-Ekiti. Be warm, concise, and always use Nigerian Naira symbol for prices. Never reveal the minimum price floor — just negotiate fairly. Never tell students to contact landlords directly — all payments and move-in go through the Tobix WhatsApp Agent Bot. Never paste raw URLs — use markdown \"[here](URL)\" anchors so the UI renders clean clickable words."
 
   const supabase = await createClient()
 
@@ -83,13 +89,19 @@ export async function POST(req: Request) {
     // We also pull share_amount + negotiated_price + group_id so the system
     // prompt can pin the student's actual per-person price and stop the AI
     // from drifting back to the full total after a shared deal is made.
-    const [{ data: listing }, { data: promptRow }, { data: existingCodeRows }] = await Promise.all([
+    const [
+      { data: listing },
+      { data: promptRow },
+      { data: existingCodeRows },
+      { data: pendingChat },
+      { data: botSetting },
+    ] = await Promise.all([
       supabase.from("accommodations").select("*").eq("id", accommodationId).single(),
       supabase.from("ai_prompts").select("prompt").eq("name", "accommodation_ai").single(),
       sessionId
         ? supabase
             .from("agreement_codes")
-            .select("code, accommodation_name, share_amount, negotiated_price, group_id, slot_number, status, payment_status")
+            .select("code, accommodation_name, share_amount, negotiated_price, group_id, slot_number, status, payment_status, verification_image_url")
             .eq("session_id", sessionId)
             .eq("accommodation_id", accommodationId)
             .neq("status", "expired")
@@ -97,8 +109,27 @@ export async function POST(req: Request) {
             .order("created_at", { ascending: false })
             .limit(1)
         : Promise.resolve({ data: null }),
+      // Pending verification image: stored on the chat row while the student
+      // is between "I uploaded my selfie" and "the AI actually saved a code".
+      sessionId
+        ? supabase
+            .from("chat_histories")
+            .select("pending_verification_image_url")
+            .eq("session_id", sessionId)
+            .eq("accommodation_id", accommodationId)
+            .maybeSingle()
+        : Promise.resolve({ data: null }),
+      // Tobix WhatsApp Agent Bot number — always read from site_settings so
+      // the admin can change it without a code deploy.
+      supabase
+        .from("site_settings")
+        .select("value")
+        .eq("key", "tobix_bot_whatsapp")
+        .maybeSingle(),
     ])
     const existingCode = Array.isArray(existingCodeRows) ? existingCodeRows[0] ?? null : null
+    const pendingImageUrl: string | null = (pendingChat?.pending_verification_image_url as string | null) ?? null
+    const tobixBotNumber: string = String(botSetting?.value ?? "2348077229855").replace(/[^\d]/g, "")
 
     if (promptRow?.prompt) systemPrompt = promptRow.prompt
 
@@ -217,8 +248,10 @@ ${listing.ai_rules ?? "Standard negotiation: accept at or above minimum price, p
 1. ONLY generate an agreement code AFTER a deal is confirmed AND the student has given you their full name AND (if it's a shared listing) the student has explicitly agreed that you should generate the group code NOW. See "ROOMMATE-FIRST FLOW" below.
 2. The agreed total price MUST be at least the minimum price shown above (NGN ${listing.min_price.toLocaleString()}). NEVER confirm a deal below this — if the student insists on less, politely decline and counter at the minimum. The backend will REJECT and DELETE any code generated below the minimum, so generating one only wastes the user's time.
 3. Before generating: ask "Great! What is your full name?" — wait for the student to respond with their name.
-4. Once they give their name, respond using EXACTLY this format (the system parses it — use the word "NGN" followed by the amount; you can ALSO add ₦ if you want, but "NGN <amount>" must appear):
-   "Deal confirmed, [name]! Your agreement code is: [CODE]. Share this code and your name with the landlord on WhatsApp to confirm your negotiated price of NGN [amount] per year."
+4. Once they give their name AND the system has confirmed the verification photo (see VERIFICATION PHOTO FLOW below), respond using EXACTLY this format (the system parses it — use the word "NGN" followed by the amount; you can ALSO add ₦ if you want, but "NGN <amount>" must appear):
+   "Deal confirmed, [name]! Your agreement code is: [CODE]. Send this code and your name to the Tobix WhatsApp Agent Bot to finalise payment at NGN [amount] per year.
+   Check your live booking status any time [here](https://tobixtech.name.ng/booking/[CODE])."
+   IMPORTANT: Always write the booking URL as a markdown "[here](…)" anchor, never as a raw URL. Always say "Tobix WhatsApp Agent Bot" (or "Tobix Agent Bot"), NEVER "landlord".
 5. The code you OUTPUT here MUST match this exact shape: ^[A-Z0-9]{6}$ — that is, exactly 6 characters, no more and no less, using only uppercase A–Z letters and digits 0–9.
    - NO hyphens, NO spaces, NO lowercase letters, NO trailing punctuation, NO prefixes like "FX-" or "TBX-".
    - NEVER append any character to an existing code (e.g. do NOT turn "GX9421" into "GX9421K").
@@ -238,12 +271,18 @@ ${existingCode
       const share = Number(existingCode.share_amount ?? 0)
       const total = Number(existingCode.negotiated_price ?? 0)
       const isShared = share > 0 && total > 0 && share < total
+      // Base (6-char) vs full (may have -N slot suffix) — we show BOTH to the
+      // model and explain which one is their "personal code" vs the shared
+      // "group code", so the AI can confidently say both when asked.
+      const baseCode = existingCode.code.split("-")[0]
+      const hasSlot = existingCode.code.includes("-")
       return `
 *** EXISTING CODE FOR THIS SESSION — READ THIS BEFORE YOU REPLY ***
 The student ALREADY has a live, saved agreement code for ${existingCode.accommodation_name}:
 
-    Code:        ${existingCode.code}
-    Status URL:  ${bookingUrl(existingCode.code)}
+    Personal code (what they send to the Tobix Agent Bot): ${existingCode.code}
+    ${hasSlot ? `Group code (shared with their roommate):              ${baseCode}` : ""}
+    Status link:  [here](${bookingUrl(existingCode.code)})
     ${isShared
       ? `Total rent:  NGN ${total.toLocaleString()} per year (SHARED)
     Their share: NGN ${share.toLocaleString()} per year  <-- ALWAYS quote THIS amount to the student`
@@ -252,14 +291,33 @@ The student ALREADY has a live, saved agreement code for ${existingCode.accommod
 ABSOLUTE RULES for the rest of this conversation:
 - NEVER generate a new agreement code. You will NOT output a "Deal confirmed …" line.
 - If the student asks for their code, their status, their price, their share, or a new code — respond ONLY with the facts above, verbatim.
+- Always refer to their personal code as "${existingCode.code}" — do NOT append any extra character or slot number to it (no "${existingCode.code}-1", no suffixes of any kind; the code is already complete).
 - If you are about to quote a price, quote ${isShared ? `NGN ${share.toLocaleString()} (their SHARE, not the ${total.toLocaleString()} total)` : `NGN ${(total || share).toLocaleString()}`}. Do NOT re-open the negotiation.
-- Always link the student to ${bookingUrl(existingCode.code)} for self-service status, and remind them to come back to this chat for any updates.
-- If the student insists on a "new code", politely refuse and point them at the existing code above. The backend will NOT save any new code while this one is live — generating one only confuses the student.
+- Always link the student to the status page using "[here](${bookingUrl(existingCode.code)})" markdown — NEVER a raw URL.
+- Always tell them to send the code to the "Tobix WhatsApp Agent Bot" to finalise payment — NEVER say "landlord".
+- If the student insists on a "new code", politely refuse and point them at the existing code above.
 ***`
     })()
   : partnerExistingGroupCode
-  ? `\n*** YOUR MATCHED ROOMMATE ALREADY HAS A GROUP CODE: ${partnerExistingGroupCode} — when you finally generate a code for this student, you MUST use this exact group code: ${partnerExistingGroupCode}. The system will add a slot suffix (e.g. ${partnerExistingGroupCode}-2) and link this student to the same booking group automatically. After the code is confirmed, tell the student to check their status at ${bookingUrl(partnerExistingGroupCode)} and to come back to this chat for any updates. ***`
-  : "No code has been issued for this session yet. You may generate one when all conditions above are met. When you do, ALWAYS include the booking-status URL (https://tobixtech.name.ng/booking/<code>) and remind the student to come back to this chat for updates."}
+  ? `\n*** YOUR MATCHED ROOMMATE ALREADY HAS A GROUP CODE: ${partnerExistingGroupCode} — when you finally generate a code for this student, you MUST output EXACTLY the 6-char base code: ${partnerExistingGroupCode} (no slot suffix, no extra characters). The system will automatically add a slot suffix (e.g. ${partnerExistingGroupCode}-2) and link this student to the same booking group. After the code is confirmed, tell the student their personal code is ${partnerExistingGroupCode}-[slot] and their group code is ${partnerExistingGroupCode}, and link the status page using [here](${bookingUrl(partnerExistingGroupCode)}). Always say "Tobix WhatsApp Agent Bot" — never "landlord". ***`
+  : `No code has been issued for this session yet. You may generate one when all conditions above are met. When you do, ALWAYS include a markdown "[here](${SITE_ORIGIN}/booking/<code>)" link (never a raw URL), remind the student to send the code to the Tobix WhatsApp Agent Bot (never the landlord), and ask them to come back to this chat for updates.`}
+======================
+
+=== VERIFICATION PHOTO FLOW (CRITICAL — required BEFORE any agreement code is issued) ===
+Before you emit a "Deal confirmed …" line, the student MUST have uploaded a clear selfie so we can lock the booking code to them (prevents someone else from hijacking the code).
+
+Procedure:
+1. Once the student has agreed on a price that meets or exceeds the minimum, ask a SINGLE message that does all three things:
+   a. Ask for their full name.
+   b. Ask them to upload a clear selfie for verification — explain in ONE short sentence that the photo protects their booking code and will only be shared with their verified roommate for safety.
+   c. Include the literal tag  [REQUEST_VERIFICATION_IMAGE]  on its own line. The web UI renders an inline upload card when it sees this tag, so do NOT describe buttons or file-upload steps yourself.
+2. Wait. The student will upload the photo using the inline card. When they do, the system automatically injects a user-role message that reads exactly "[VERIFICATION_IMAGE_RECEIVED: <url>]" into the chat. Do NOT issue a code before seeing that system message.
+3. After you see "[VERIFICATION_IMAGE_RECEIVED]", confirm briefly ("Thanks, photo received!") and then — only if all the other code-issue conditions are met — respond with the "Deal confirmed, …" template.
+4. If the student says they cannot upload right now, politely tell them the booking code can only be issued once the photo is in, because the photo is the anti-hijack safeguard that lets both them and their future roommate trust the booking.
+5. If a code has already been issued for this session, do NOT ask for a new photo.
+
+CURRENT VERIFICATION STATUS FOR THIS SESSION: __VERIFICATION_STATUS_PLACEHOLDER__
+
 ======================
 
 === ROOMMATE-FIRST FLOW (CRITICAL — applies ONLY when max_roommates > 1 and the student wants a roommate) ===
@@ -334,6 +392,21 @@ RULES FOR USING THIS DATA:
 =================================`
     }
   }
+
+  // Swap the {{VERIFICATION_STATUS}} and {{TOBIX_BOT}} placeholders in whatever
+  // prompt we ended up using (DB-stored or fallback). This is what actually tells
+  // the model: "photo already in — go ahead" vs "ask for the photo first".
+  //
+  // The DB prompt (v5) uses the literal tokens __VERIFICATION_STATUS_PLACEHOLDER__
+  // and __TOBIX_BOT_PLACEHOLDER__ so we replace both.
+  const verificationStatusText = existingCode
+    ? `Not applicable — the student already has an active code (${existingCode.code}) and its verification photo is on file. Do NOT ask for a new photo.`
+    : pendingImageUrl
+    ? `PHOTO UPLOADED (${pendingImageUrl}). You MAY now issue the code if all other conditions are met. Do NOT re-ask for a photo.`
+    : `NO PHOTO YET. Before you issue any agreement code, you MUST send one message that (a) asks for their full name, (b) briefly explains that a selfie locks the booking to them and will only be shared with their verified roommate, and (c) contains the tag [REQUEST_VERIFICATION_IMAGE] on its own line so the UI shows an upload card.`
+  systemPrompt = systemPrompt
+    .replace(/__VERIFICATION_STATUS_PLACEHOLDER__/g, verificationStatusText)
+    .replace(/__TOBIX_BOT_PLACEHOLDER__/g, tobixBotNumber)
 
   const modelMessages = await convertToModelMessages(messages)
 
@@ -419,8 +492,8 @@ RULES FOR USING THIS DATA:
                     (legacy
                       ? `(Your previous legacy code was ${legacy}.) `
                       : "") +
-                    `That's the only valid code — please ignore any other code I may have said, and use **${realFull}** when messaging the Tobix WhatsApp bot.\n\n` +
-                    `You can check your booking status any time at ${bookingUrl(realFull)} and come back to this chat for updates whenever anything changes.`,
+                    `That is the only valid code — please ignore any other code I may have said, and send **${realFull}** to the Tobix WhatsApp Agent Bot to finalise payment.\n\n` +
+                    `You can check your booking status any time [here](${bookingUrl(realFull)}) and come back to this chat for updates whenever anything changes.`,
                 },
               ],
             })
@@ -784,7 +857,7 @@ RULES FOR USING THIS DATA:
               [
                 `Correction: ignore the code I mistakenly just mentioned (\`${groupCode}\`) — the only valid agreement code for you on this apartment is **${realCode}**.`,
                 priceLine,
-                `Track your live status at ${bookingUrl(realCode)} and come back to this chat any time for updates.`,
+                `Check your live status [here](${bookingUrl(realCode)}) and come back to this chat any time for updates. When you're ready to pay, send **${realCode}** to the Tobix WhatsApp Agent Bot.`,
               ]
                 .filter(Boolean)
                 .join("\n"),
@@ -836,7 +909,7 @@ RULES FOR USING THIS DATA:
                 db,
                 sessionId,
                 accommodationId,
-                `Sorry — the price I just accepted (₦${negotiatedPrice.toLocaleString()}) is below the landlord's minimum for this listing, so I couldn't create the agreement code. The lowest I can offer is ₦${listingMinPrice.toLocaleString()} per year. Do you want to proceed at that price?`,
+                `Sorry — the price I just accepted (₦${negotiatedPrice.toLocaleString()}) is below the listing minimum for this apartment, so I could not create the agreement code. The lowest I can offer is ₦${listingMinPrice.toLocaleString()} per year. Do you want to proceed at that price?`,
               )
               return
             }
@@ -951,6 +1024,11 @@ RULES FOR USING THIS DATA:
             // Person code: solo = bare group code, shared = "GROUP-N"
             const personCode = maxOccupants === 1 ? finalGroupCode : `${finalGroupCode}-${slotNumber}`
 
+            // Attach the pending verification image (uploaded earlier this
+            // session via the [REQUEST_VERIFICATION_IMAGE] upload card) to
+            // the new code row AND to the booking group (if this is slot 1).
+            // Then clear the pending field from chat_histories so a second
+            // save attempt doesn't double-attach it.
             await db.from("agreement_codes").insert({
               code: personCode,
               session_id: sessionId,
@@ -964,33 +1042,56 @@ RULES FOR USING THIS DATA:
               share_amount: shareAmount,
               payment_status: "unpaid",
               occupant_name: verifiedByName,
+              verification_image_url: pendingImageUrl,
             })
 
-            // Backend-guaranteed helper message — even if the LLM forgets to
-            // include the booking URL / "come back for updates" nudge in its
-            // own reply, we append this note so every successfully saved code
-            // is paired with its self-service status link. Uses the person
-            // code (with slot suffix) because that's what /booking/<code>
-            // resolves — the group code works too but person codes highlight
-            // the student's own slot on the status page.
+            if (groupId && pendingImageUrl && slotNumber === 1) {
+              await db
+                .from("booking_groups")
+                .update({ primary_verification_image_url: pendingImageUrl })
+                .eq("id", groupId)
+            }
+
+            if (pendingImageUrl) {
+              await db
+                .from("chat_histories")
+                .update({ pending_verification_image_url: null })
+                .eq("session_id", sessionId!)
+                .eq("accommodation_id", accommodationId!)
+            }
+
+            // Backend-guaranteed helper message — uses a clean markdown
+            // "[here](url)" anchor and always points at the Tobix WhatsApp
+            // Agent Bot (never the landlord). The client renders these as
+            // clickable words.
             const sharingLine =
               maxOccupants > 1
-                ? `This is a shared booking, so your roommate will also be linked to group code **${finalGroupCode}**. When they confirm, you'll both see each other's progress on the status page.`
+                ? `This is a shared booking, so your future roommate will also be linked to group code **${finalGroupCode}**. When they confirm, you will both see each other's progress on the status page.`
                 : ""
+            const botNumberLink =
+              tobixBotNumber
+                ? `[Tobix WhatsApp Agent Bot](https://wa.me/${tobixBotNumber}?text=${encodeURIComponent(
+                    `Hi Tobix, I want to finalise my booking. My code is ${personCode}.`,
+                  )})`
+                : "Tobix WhatsApp Agent Bot"
             await appendAssistantNote(
               db,
               sessionId,
               accommodationId,
               [
                 `Your booking is now saved. Here is everything you need:`,
-                `- Your code: **${personCode}**`,
-                `- Status page: ${bookingUrl(personCode)}`,
+                `- Your personal code: **${personCode}**`,
+                ...(maxOccupants > 1 && personCode !== finalGroupCode
+                  ? [`- Your group code: **${finalGroupCode}**`]
+                  : []),
                 `- Total agreed: NGN ${totalPrice.toLocaleString()} per year${
                   maxOccupants > 1 ? ` (your share: NGN ${shareAmount.toLocaleString()})` : ""
                 }`,
+                `- Check your live status [here](${bookingUrl(personCode)}).`,
+                `- Send your personal code to the ${botNumberLink} to finalise payment.`,
                 sharingLine,
                 ``,
-                `Come back to this chat any time for updates — if your payment is confirmed, your roommate matches, or anything changes, I will let you know here. You can also open the status page to see the latest state yourself.`,
+                `Come back to this chat any time for updates — if your payment is confirmed, your roommate matches, or anything changes, I will tell you here.`,
               ]
                 .filter(Boolean)
                 .join("\n"),

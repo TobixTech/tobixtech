@@ -28,6 +28,7 @@ type Slot = {
   occupant_name: string | null
   occupant_whatsapp: string | null
   verified_by_name: string | null
+  verification_image_url: string | null
   paid_at: string | null
 }
 
@@ -108,10 +109,12 @@ export default async function BookingStatusPage({
 
   const supabase = await createClient()
 
-  const [{ data: slots }, { data: accommodation }] = await Promise.all([
+  const [{ data: slots }, { data: accommodation }, { data: botSetting }] = await Promise.all([
     supabase
       .from("agreement_codes")
-      .select("id, code, slot_number, share_amount, payment_status, occupant_name, occupant_whatsapp, verified_by_name, paid_at")
+      .select(
+        "id, code, slot_number, share_amount, payment_status, occupant_name, occupant_whatsapp, verified_by_name, verification_image_url, paid_at",
+      )
       .eq("group_id", group.id)
       .order("slot_number", { ascending: true }),
     group.accommodation_id
@@ -121,7 +124,17 @@ export default async function BookingStatusPage({
           .eq("id", group.accommodation_id)
           .maybeSingle()
       : Promise.resolve({ data: null }),
+    supabase
+      .from("site_settings")
+      .select("value")
+      .eq("key", "tobix_bot_whatsapp")
+      .maybeSingle(),
   ])
+
+  // All payment nudges on this page route to the Tobix WhatsApp Agent Bot,
+  // NOT the landlord. The number is stored in site_settings so the admin
+  // can change it without a code deploy.
+  const tobixBotWhatsapp: string = String(botSetting?.value ?? "2348077229855").replace(/[^\d]/g, "")
 
   // Which slot (if any) belongs to the person who typed the URL?
   // If they entered a person code like "TBX4K9-2" we highlight slot 2.
@@ -138,6 +151,7 @@ export default async function BookingStatusPage({
       accommodation={accommodation as Accommodation | null}
       enteredCode={enteredCode}
       personalSlotNumber={personalSlotNumber}
+      tobixBotWhatsapp={tobixBotWhatsapp}
     />
   )
 }
