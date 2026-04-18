@@ -92,10 +92,10 @@ export default function ContactPage() {
                   <div>
                     <h3 className="font-semibold">Phone</h3>
                     <a
-                      href="tel:+2348077229855"
+                      href="tel:+2347038352887"
                       className="text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors"
                     >
-                      +234 807 722 9855
+                      +234 703 835 2887
                     </a>
                   </div>
                 </div>
