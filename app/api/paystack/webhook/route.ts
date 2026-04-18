@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server"
-import { createClient as createServerSupabase } from "@/lib/supabase/server"
+import { createServiceClient } from "@/lib/supabase/service"
 import { sendText } from "@/lib/whatsapp"
 
 /**
@@ -32,7 +32,7 @@ async function verifyPaystackSignature(raw: string, signature: string | null): P
 
 async function getSettingInt(key: string, fallback: number): Promise<number> {
   try {
-    const db = await createServerSupabase()
+    const db = createServiceClient()
     const { data } = await db.from("site_settings").select("value").eq("key", key).maybeSingle()
     const n = Number(data?.value)
     return Number.isFinite(n) && n > 0 ? n : fallback
@@ -43,7 +43,7 @@ async function getSettingInt(key: string, fallback: number): Promise<number> {
 
 async function getSettingBool(key: string, fallback: boolean): Promise<boolean> {
   try {
-    const db = await createServerSupabase()
+    const db = createServiceClient()
     const { data } = await db.from("site_settings").select("value").eq("key", key).maybeSingle()
     if (!data) return fallback
     return data.value === "true"
@@ -78,7 +78,11 @@ export async function POST(req: NextRequest) {
   const channel: string = data?.channel ?? ""
   if (!reference) return NextResponse.json({ ok: true })
 
-  const db = await createServerSupabase()
+  // Use the SERVICE ROLE client so we can flip `agreement_codes.payment_status`
+  // (RLS on that table only allows `authenticated` users; a Paystack webhook
+  // has no auth cookies, so anon writes were being silently rejected — that's
+  // why codes stayed "unpaid" even after Paystack confirmed the charge).
+  const db = createServiceClient()
 
   // Lookup our pending booking_payment
   const { data: bp } = await db
