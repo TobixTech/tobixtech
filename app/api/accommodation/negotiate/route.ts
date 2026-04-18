@@ -72,21 +72,29 @@ export async function POST(req: Request) {
   const supabase = await createClient()
 
   if (accommodationId) {
-    // Use limit(1) + array-pick instead of maybeSingle() because maybeSingle
-    // returns null if the DB ever ends up with >1 row for this (session,
-    // accommodation) pair — which is exactly how the F4K239 / TBX4K9 duplicate
-    // slipped through. limit(1) is resilient to that: it always gives us the
-    // first existing code so the AI sees it and the save-guard below can abort.
+    // Pull the student's MOST RECENT still-valid code for this listing. Two
+    // important filters:
+    //   1. .neq("status", "expired")       — skips admin-expired codes
+    //   2. .neq("payment_status", "expired") — skips legacy expired rows
+    //   3. .order("created_at", desc)      — returns the most recent, not the
+    //      oldest. Previously we ordered ASC which returned 4-day-old dead
+    //      codes (e.g. MPVBC5) and confused the LLM into generating a fresh
+    //      code (QKX3XW) to avoid "reusing" what it read as stale context.
+    // We also pull share_amount + negotiated_price + group_id so the system
+    // prompt can pin the student's actual per-person price and stop the AI
+    // from drifting back to the full total after a shared deal is made.
     const [{ data: listing }, { data: promptRow }, { data: existingCodeRows }] = await Promise.all([
       supabase.from("accommodations").select("*").eq("id", accommodationId).single(),
       supabase.from("ai_prompts").select("prompt").eq("name", "accommodation_ai").single(),
       sessionId
         ? supabase
             .from("agreement_codes")
-            .select("code, accommodation_name")
+            .select("code, accommodation_name, share_amount, negotiated_price, group_id, slot_number, status, payment_status")
             .eq("session_id", sessionId)
             .eq("accommodation_id", accommodationId)
-            .order("created_at", { ascending: true })
+            .neq("status", "expired")
+            .neq("payment_status", "expired")
+            .order("created_at", { ascending: false })
             .limit(1)
         : Promise.resolve({ data: null }),
     ])
@@ -221,10 +229,34 @@ ${listing.ai_rules ?? "Standard negotiation: accept at or above minimum price, p
 7. NEVER EVER generate a new code if one already exists for this session — always reuse the existing one EXACTLY as stored below (which may already include a "-N" suffix for shared listings).
 8. If the student says they lost the code, remind them of their existing code below.
 ${existingCode
-  ? `\n*** EXISTING CODE FOR THIS SESSION: ${existingCode.code} (for ${existingCode.accommodation_name}) — DO NOT generate a new code. If the student asks for it, or asks for their status, respond with this EXACT code and this EXACT booking-status URL:
-      Code: ${existingCode.code}
-      Status URL: ${bookingUrl(existingCode.code)}
-    Also tell them: "Come back to this chat any time for updates — if anything changes (payment confirmed, roommate matched, code updated) I'll tell you here." ***`
+  ? (() => {
+      // The student already has a live code for this apartment. Inject EVERY
+      // fact the model needs so it can't drift: the per-person share price,
+      // the total, and the exact URL. We include both the total and the share
+      // because shared listings sometimes tempt the model to re-quote the
+      // total on the next turn (exactly the bug we saw at msg 61).
+      const share = Number(existingCode.share_amount ?? 0)
+      const total = Number(existingCode.negotiated_price ?? 0)
+      const isShared = share > 0 && total > 0 && share < total
+      return `
+*** EXISTING CODE FOR THIS SESSION — READ THIS BEFORE YOU REPLY ***
+The student ALREADY has a live, saved agreement code for ${existingCode.accommodation_name}:
+
+    Code:        ${existingCode.code}
+    Status URL:  ${bookingUrl(existingCode.code)}
+    ${isShared
+      ? `Total rent:  NGN ${total.toLocaleString()} per year (SHARED)
+    Their share: NGN ${share.toLocaleString()} per year  <-- ALWAYS quote THIS amount to the student`
+      : `Price:       NGN ${(total || share).toLocaleString()} per year`}
+
+ABSOLUTE RULES for the rest of this conversation:
+- NEVER generate a new agreement code. You will NOT output a "Deal confirmed …" line.
+- If the student asks for their code, their status, their price, their share, or a new code — respond ONLY with the facts above, verbatim.
+- If you are about to quote a price, quote ${isShared ? `NGN ${share.toLocaleString()} (their SHARE, not the ${total.toLocaleString()} total)` : `NGN ${(total || share).toLocaleString()}`}. Do NOT re-open the negotiation.
+- Always link the student to ${bookingUrl(existingCode.code)} for self-service status, and remind them to come back to this chat for any updates.
+- If the student insists on a "new code", politely refuse and point them at the existing code above. The backend will NOT save any new code while this one is live — generating one only confuses the student.
+***`
+    })()
   : partnerExistingGroupCode
   ? `\n*** YOUR MATCHED ROOMMATE ALREADY HAS A GROUP CODE: ${partnerExistingGroupCode} — when you finally generate a code for this student, you MUST use this exact group code: ${partnerExistingGroupCode}. The system will add a slot suffix (e.g. ${partnerExistingGroupCode}-2) and link this student to the same booking group automatically. After the code is confirmed, tell the student to check their status at ${bookingUrl(partnerExistingGroupCode)} and to come back to this chat for any updates. ***`
   : "No code has been issued for this session yet. You may generate one when all conditions above are met. When you do, ALWAYS include the booking-status URL (https://tobixtech.name.ng/booking/<code>) and remind the student to come back to this chat for updates."}
@@ -649,29 +681,113 @@ RULES FOR USING THIS DATA:
 
         // Never save junk words — must be exactly 6 chars, all alphanumeric
         if (/^[A-Z0-9]{6}$/.test(groupCode)) {
-          // Check if this session already has a code for this accommodation —
-          // never save duplicates. We use .limit(1) instead of .maybeSingle()
-          // because maybeSingle returns null whenever multiple rows already
-          // exist, which is exactly the race that let F4K239 + TBX4K9 both
-          // persist for Tobi Boss. limit(1) returns the oldest existing code
-          // deterministically, so the guard below always trips when it should.
+          // Match the same filters as the prompt-build query so we detect the
+          // SAME "live" code the system prompt showed the model. That means:
+          //   - order DESC (most recent wins)
+          //   - exclude status='expired' and payment_status='expired'
+          //   - pull share_amount + negotiated_price so we can rewrite the
+          //     just-streamed AI message with the CORRECT price (fixes the
+          //     msg 61 bug where the model flipped 135k back to 270k).
           const { data: existingRows } = await db
             .from("agreement_codes")
-            .select("id, code")
+            .select("id, code, share_amount, negotiated_price, status, payment_status")
             .eq("session_id", sessionId)
             .eq("accommodation_id", accommodationId)
-            .order("created_at", { ascending: true })
+            .neq("status", "expired")
+            .neq("payment_status", "expired")
+            .order("created_at", { ascending: false })
             .limit(1)
           const existingForSession = Array.isArray(existingRows) ? existingRows[0] ?? null : null
 
           if (existingForSession) {
-            // Soft-nudge the AI next turn: remind it of the existing code AND
-            // give the student a clickable status URL so they don't wait.
+            // The LLM ignored the "do not generate a new code" rule and
+            // emitted a fresh 6-char code anyway. The student's UI has
+            // already streamed this wrong code. Three things happen here:
+            //
+            //   1. We do NOT insert the new code into agreement_codes — the
+            //      student keeps ONLY their real existing code.
+            //   2. We REWRITE the just-persisted assistant message in
+            //      chat_histories, swapping the fake code for the real one
+            //      and fixing the NGN amount to the student's actual share.
+            //      On any reload (mobile nav back, realtime subscription,
+            //      refresh), the student now sees the correct code.
+            //   3. We append a visible assistant note that explicitly tells
+            //      the student "ignore the code above, your real one is X".
+            const realCode = existingForSession.code
+            const share = Number(existingForSession.share_amount ?? 0)
+            const total = Number(existingForSession.negotiated_price ?? 0)
+            const pricePerYear = share > 0 ? share : total
+
+            // Rewrite the streamed assistant message. `text` is the final
+            // assistant text we just saw in onFinish, so we know exactly
+            // which string to find in the DB row.
+            try {
+              const { data: histRow } = await db
+                .from("chat_histories")
+                .select("id, messages")
+                .eq("session_id", sessionId)
+                .eq("accommodation_id", accommodationId)
+                .maybeSingle()
+              if (histRow?.id && Array.isArray(histRow.messages)) {
+                const fixed = (histRow.messages as any[]).map((m) => {
+                  if (m?.role !== "assistant") return m
+                  // Replace the wrong 6-char code with the real one.
+                  const fixText = (s: string) => {
+                    let out = s.replace(new RegExp(`\\b${groupCode}\\b`, "g"), realCode)
+                    if (pricePerYear > 0) {
+                      // Also rewrite any NGN amount on the same line so the
+                      // student never sees the stale total price.
+                      out = out.replace(
+                        /NGN\s*[\d,]+/g,
+                        `NGN ${pricePerYear.toLocaleString()}`,
+                      )
+                      out = out.replace(
+                        /₦\s*[\d,]+/g,
+                        `₦${pricePerYear.toLocaleString()}`,
+                      )
+                    }
+                    return out
+                  }
+                  if (typeof m.content === "string") {
+                    return { ...m, content: fixText(m.content) }
+                  }
+                  if (Array.isArray(m.parts)) {
+                    return {
+                      ...m,
+                      parts: m.parts.map((p: any) =>
+                        p?.type === "text" && typeof p.text === "string"
+                          ? { ...p, text: fixText(p.text) }
+                          : p,
+                      ),
+                    }
+                  }
+                  return m
+                })
+                await db
+                  .from("chat_histories")
+                  .update({ messages: fixed, updated_at: new Date().toISOString() })
+                  .eq("id", histRow.id)
+              }
+            } catch (patchErr) {
+              console.error("[negotiate] failed to patch hallucinated code in chat:", patchErr)
+            }
+
+            // Visible correction so the student sees the fix in real time.
+            const priceLine =
+              pricePerYear > 0
+                ? `The correct price to pay is **NGN ${pricePerYear.toLocaleString()} per year**${share > 0 && total > share ? ` (your share of the NGN ${total.toLocaleString()} total)` : ""}.`
+                : ""
             await appendAssistantNote(
               db,
               sessionId,
               accommodationId,
-              `Heads up — your existing code for this apartment is **${existingForSession.code}**. I won't create a new one. Check your live booking status any time at ${bookingUrl(existingForSession.code)} and come back here whenever you want an update.`,
+              [
+                `Correction: ignore the code I mistakenly just mentioned (\`${groupCode}\`) — the only valid agreement code for you on this apartment is **${realCode}**.`,
+                priceLine,
+                `Track your live status at ${bookingUrl(realCode)} and come back to this chat any time for updates.`,
+              ]
+                .filter(Boolean)
+                .join("\n"),
             )
           }
 
