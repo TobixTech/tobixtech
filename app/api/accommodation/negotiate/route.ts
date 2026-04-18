@@ -23,6 +23,35 @@ function generateCode(): string {
   return code
 }
 
+// Appends a short assistant-role "system note" to the chat history so the user
+// sees why a code wasn't created (e.g. below min price, invalid code format, etc.)
+// even on reload. Safe to call with a missing session — it simply no-ops.
+async function appendAssistantNote(
+  db: ReturnType<typeof getServiceClient>,
+  sessionId: string | undefined,
+  accommodationId: string | undefined,
+  text: string,
+) {
+  if (!sessionId || !accommodationId) return
+  const { data: existing } = await db
+    .from("chat_histories")
+    .select("id, messages")
+    .eq("session_id", sessionId)
+    .eq("accommodation_id", accommodationId)
+    .maybeSingle()
+  if (!existing?.id) return
+  const msgs = Array.isArray(existing.messages) ? existing.messages : []
+  const note = {
+    role: "assistant",
+    id: crypto.randomUUID(),
+    parts: [{ type: "text", text }],
+  }
+  await db
+    .from("chat_histories")
+    .update({ messages: [...msgs, note], updated_at: new Date().toISOString() })
+    .eq("id", existing.id)
+}
+
 export async function POST(req: Request) {
   const body = await req.json()
   const messages: UIMessage[] = body.messages ?? []
@@ -94,6 +123,51 @@ IMPORTANT MEDIA RULES:
           ? `This room can be shared by up to ${maxRoommates} students. The negotiated price is the TOTAL per year — students who match as roommates will split it. If the student wants to share, suggest the roommate matching feature so a partner can be found.`
           : `This is a SOLO listing — only one student can occupy it. Do not suggest splitting or roommate matching for this listing.`
 
+      // Does this session already have a matched roommate partner with a code
+      // for the same listing? If yes, the AI should know not to issue a new
+      // independent code but to use the shared group code instead.
+      let partnerExistingGroupCode: string | null = null
+      if (sessionId) {
+        const { data: mine } = await supabase
+          .from("roommate_seekers")
+          .select("matched_with, group_id, status")
+          .eq("session_id", sessionId)
+          .eq("accommodation_id", accommodationId)
+          .maybeSingle()
+
+        // Source 1: direct group on my own seeker row (admin-matched case)
+        let foundGroupId = mine?.group_id ?? null
+
+        // Source 2: partner's group_id (partner negotiated first and already has a code)
+        if (!foundGroupId && mine?.matched_with) {
+          const { data: partnerSeeker } = await supabase
+            .from("roommate_seekers")
+            .select("group_id, session_id")
+            .eq("id", mine.matched_with)
+            .maybeSingle()
+          if (partnerSeeker?.group_id) {
+            foundGroupId = partnerSeeker.group_id
+          } else if (partnerSeeker?.session_id) {
+            const { data: partnerCode } = await supabase
+              .from("agreement_codes")
+              .select("group_id")
+              .eq("session_id", partnerSeeker.session_id)
+              .eq("accommodation_id", accommodationId)
+              .maybeSingle()
+            if (partnerCode?.group_id) foundGroupId = partnerCode.group_id
+          }
+        }
+
+        if (foundGroupId) {
+          const { data: g } = await supabase
+            .from("booking_groups")
+            .select("group_code")
+            .eq("id", foundGroupId)
+            .maybeSingle()
+          partnerExistingGroupCode = g?.group_code ?? null
+        }
+      }
+
       systemPrompt += `
 
 === ACTIVE LISTING ===
@@ -112,18 +186,31 @@ ${mediaSection}
 ${listing.ai_rules ?? "Standard negotiation: accept at or above minimum price, politely counter if below."}
 ======================
 === AGREEMENT CODE RULES (CRITICAL — READ CAREFULLY) ===
-1. ONLY generate an agreement code AFTER a deal is confirmed AND the student has given you their full name.
-2. Before generating: ask "Great! What is your full name?" — wait for the student to respond with their name.
-3. Once they give their name, respond using EXACTLY this format (the system parses it):
+1. ONLY generate an agreement code AFTER a deal is confirmed AND the student has given you their full name AND (if it's a shared listing) the student has explicitly agreed that you should generate the group code NOW. See "ROOMMATE-FIRST FLOW" below.
+2. The agreed total price MUST be at least the minimum price shown above (NGN ${listing.min_price.toLocaleString()}). NEVER confirm a deal below this — if the student insists on less, politely decline and counter at the minimum. The backend will REJECT and DELETE any code generated below the minimum, so generating one only wastes the user's time.
+3. Before generating: ask "Great! What is your full name?" — wait for the student to respond with their name.
+4. Once they give their name, respond using EXACTLY this format (the system parses it — use the word "NGN" followed by the amount; you can ALSO add ₦ if you want, but "NGN <amount>" must appear):
    "Deal confirmed, [name]! Your agreement code is: [CODE]. Share this code and your name with the landlord on WhatsApp to confirm your negotiated price of NGN [amount] per year."
-4. The code you OUTPUT here MUST be exactly 6 characters — uppercase letters and digits only, no hyphens or spaces. Example valid codes: TBX4K9, FX9421, KPL83M.
+5. The code you OUTPUT here MUST be exactly 6 characters — uppercase letters and digits only, NO hyphens, NO spaces, NO "FX-" or "TBX-" prefixes. Example valid codes: TBX4K9, FX9421, KPL83M. Examples of INVALID formats that the system will reject: "FX-8231A", "FX-4219", "TBX-123", "TBX 4K9".
    The system will automatically convert this 6-char code into the student's per-person code (it adds a slot suffix like "-1" or "-2" for shared listings) — do not add a suffix yourself.
-5. NEVER generate a code without first asking for the student's name.
-6. NEVER EVER generate a new code if one already exists for this session — always reuse the existing one EXACTLY as stored below (which may already include a "-N" suffix for shared listings).
-7. If the student says they lost the code, remind them of their existing code below.
+6. NEVER generate a code without first asking for the student's name.
+7. NEVER EVER generate a new code if one already exists for this session — always reuse the existing one EXACTLY as stored below (which may already include a "-N" suffix for shared listings).
+8. If the student says they lost the code, remind them of their existing code below.
 ${existingCode
   ? `\n*** EXISTING CODE FOR THIS SESSION: ${existingCode.code} (for ${existingCode.accommodation_name}) — DO NOT generate a new code. If asked, repeat this exact code: ${existingCode.code} ***`
+  : partnerExistingGroupCode
+  ? `\n*** YOUR MATCHED ROOMMATE ALREADY HAS A GROUP CODE: ${partnerExistingGroupCode} — when you finally generate a code for this student, you MUST use this exact group code: ${partnerExistingGroupCode}. The system will link this student to the same booking group automatically. ***`
   : "No code has been issued for this session yet. You may generate one when all conditions above are met."}
+======================
+
+=== ROOMMATE-FIRST FLOW (CRITICAL — applies ONLY when max_roommates > 1 and the student wants a roommate) ===
+If the student has told you they want to find a roommate (or already agreed to roommate matching), DO NOT immediately generate their agreement code after collecting the roommate profile.
+Instead:
+1. Collect their roommate profile (see ROOMMATE MATCHING FEATURE below) and output the [ROOMMATE_PROFILE: …] tag.
+2. Then explicitly ASK: "Since we're searching for a roommate to share this apartment with you, your code will be a GROUP code that your future roommate will also be linked to. Should I go ahead and generate your group code now, or would you rather wait until a roommate is confirmed?"
+3. Only if the student clearly says "yes, generate now" do you produce the "Deal confirmed, …" line with the code.
+4. If the student has already been matched with a partner (see "YOUR MATCHED ROOMMATE ALREADY HAS A GROUP CODE" above), you MUST reuse that group code — the system will merge both students into the same booking group automatically.
+5. If the student has NO match yet and chooses to generate, the code you output becomes the group code. When a roommate is later matched and agrees, their code will automatically be linked to the same group.
 ======================
 
 === ROOMMATE MATCHING FEATURE ===
@@ -490,13 +577,30 @@ RULES FOR USING THIS DATA:
       //      - solo (max_roommates = 1): person code = group code (e.g. TBX4K9)
       //      - shared (2..4):           person code = group code + "-" + slot (e.g. TBX4K9-1)
       const codeMatch = text.match(/agreement\s+code(?:\s+is)?[:\s]+\b([A-Z0-9]{6})\b/i)
-      const priceMatch = text.match(/NGN\s?([\d,]+)/i)
+
+      // Robust price extraction — accept ₦, NGN, N, or "naira" prefixes, with optional
+      // thousand-separators (commas, spaces) and an optional trailing "k" for shorthand
+      // ("270k" = 270,000). The LLM frequently uses ₦ so the old /NGN/ pattern missed it
+      // and caused the zero-naira bug. We scan ALL matches and pick the LARGEST valid
+      // amount, because the AI usually restates the final agreed price at the end.
+      function extractNgnAmount(src: string): number | null {
+        const re = /(?:₦|NGN|naira|\bN)\s?([\d][\d,\s.]{0,15})(k)?/gi
+        let best: number | null = null
+        for (const m of src.matchAll(re)) {
+          const raw = m[1].replace(/[,\s]/g, "")
+          let n = parseFloat(raw)
+          if (!Number.isFinite(n)) continue
+          if (m[2]) n *= 1000 // "270k" shorthand
+          // Ignore trivially small prices (likely escrow fees, percents, etc.)
+          if (n < 1000) continue
+          if (best === null || n > best) best = Math.round(n)
+        }
+        return best
+      }
+      const negotiatedPrice = extractNgnAmount(text)
 
       if (codeMatch) {
         const groupCode = codeMatch[1].toUpperCase().trim()
-        const negotiatedPrice = priceMatch
-          ? parseInt(priceMatch[1].replace(/,/g, ""), 10)
-          : null
 
         // Never save junk words — must be exactly 6 chars, all alphanumeric
         if (/^[A-Z0-9]{6}$/.test(groupCode)) {
@@ -511,32 +615,95 @@ RULES FOR USING THIS DATA:
           if (!existingForSession) {
             const { data: codeListing } = await db
               .from("accommodations")
-              .select("name, max_roommates")
+              .select("name, max_roommates, min_price")
               .eq("id", accommodationId)
               .single()
+
+            const accommodationName = codeListing?.name ?? "Unknown"
+            const maxOccupants = Math.max(1, Math.min(4, Number(codeListing?.max_roommates ?? 1)))
+            const listingMinPrice = Number(codeListing?.min_price ?? 0)
+
+            // --- Server-side guards. The LLM is unreliable; these checks
+            //     protect against the three bugs the user reported:
+            //       (a) zero-naira codes caused by failed price parsing
+            //       (b) absurdly low codes (e.g. ₦35,000 for a ₦250k min listing)
+            //       (c) hallucinated/retry codes after a real one exists
+            if (negotiatedPrice === null || negotiatedPrice <= 0) {
+              console.warn(
+                "[negotiate] skipping code save — no valid price extracted. session:",
+                sessionId,
+                "codeAttempt:",
+                groupCode,
+              )
+              // Soft-correct the chat so the user knows we did not save the code
+              await appendAssistantNote(
+                db,
+                sessionId,
+                accommodationId,
+                "Quick note: I wasn't able to extract a final agreed price from my last message, so I didn't create your agreement code yet. Please confirm the exact price in Naira (e.g. \"₦270,000\" or \"NGN 270000\") and I'll generate it again.",
+              )
+              return
+            }
+            if (listingMinPrice > 0 && negotiatedPrice < listingMinPrice) {
+              console.warn(
+                "[negotiate] skipping code save — price below minimum. session:",
+                sessionId,
+                "min:",
+                listingMinPrice,
+                "offered:",
+                negotiatedPrice,
+              )
+              await appendAssistantNote(
+                db,
+                sessionId,
+                accommodationId,
+                `Sorry — the price I just accepted (₦${negotiatedPrice.toLocaleString()}) is below the landlord's minimum for this listing, so I couldn't create the agreement code. The lowest I can offer is ₦${listingMinPrice.toLocaleString()} per year. Do you want to proceed at that price?`,
+              )
+              return
+            }
 
             const nameMatch = text.match(/(?:confirmed|confirmed,)\s+([A-Z][a-zA-Z\s]{1,40})!/i)
             const verifiedByName = nameMatch ? nameMatch[1].trim() : null
 
-            const accommodationName = codeListing?.name ?? "Unknown"
-            const maxOccupants = Math.max(1, Math.min(4, Number(codeListing?.max_roommates ?? 1)))
-            const totalPrice = negotiatedPrice ?? 0
-            const shareAmount = totalPrice > 0 ? Math.ceil(totalPrice / maxOccupants) : 0
+            const totalPrice = negotiatedPrice
+            const shareAmount = Math.ceil(totalPrice / maxOccupants)
 
-            // Look up this seeker's group_id (set if admin/system already matched them with roommates)
+            // Look up this seeker's group_id and ANY matched partner's group_id
             const { data: mySeekerForGroup } = await db
               .from("roommate_seekers")
-              .select("id, group_id, slot_number")
+              .select("id, group_id, slot_number, matched_with, status")
               .eq("session_id", sessionId)
               .eq("accommodation_id", accommodationId)
               .maybeSingle()
 
+            // If this seeker is matched with a partner but has no group_id yet,
+            // check if the partner already has a booking group — if so, join it.
             let groupId: string | null = mySeekerForGroup?.group_id ?? null
             let slotNumber: number = mySeekerForGroup?.slot_number ?? 1
             let finalGroupCode: string = groupCode
 
+            if (!groupId && mySeekerForGroup?.matched_with) {
+              // Find partner's group via their seeker row, OR via their agreement_code row
+              const { data: partnerSeeker } = await db
+                .from("roommate_seekers")
+                .select("id, session_id, group_id")
+                .eq("id", mySeekerForGroup.matched_with)
+                .maybeSingle()
+              if (partnerSeeker?.group_id) {
+                groupId = partnerSeeker.group_id
+              } else if (partnerSeeker?.session_id) {
+                const { data: partnerCode } = await db
+                  .from("agreement_codes")
+                  .select("group_id")
+                  .eq("session_id", partnerSeeker.session_id)
+                  .eq("accommodation_id", accommodationId)
+                  .maybeSingle()
+                if (partnerCode?.group_id) groupId = partnerCode.group_id
+              }
+            }
+
             if (groupId) {
-              // Already in a group (matched earlier) — use that group's existing code
+              // Already in a group (matched earlier) — use that group's existing code + next free slot
               const { data: existingGroup } = await db
                 .from("booking_groups")
                 .select("group_code, max_occupants, current_occupants, total_price")
@@ -544,21 +711,32 @@ RULES FOR USING THIS DATA:
                 .single()
               if (existingGroup) {
                 finalGroupCode = existingGroup.group_code
+                // Slot is the next free slot (current_occupants + 1), capped at max
+                slotNumber = Math.min(
+                  existingGroup.max_occupants,
+                  (existingGroup.current_occupants ?? 0) + 1,
+                )
                 // Bump occupant count
                 await db
                   .from("booking_groups")
                   .update({
-                    current_occupants: Math.min(
-                      existingGroup.max_occupants,
-                      (existingGroup.current_occupants ?? 0) + 1,
-                    ),
+                    current_occupants: slotNumber,
                     status:
-                      (existingGroup.current_occupants ?? 0) + 1 >= existingGroup.max_occupants
-                        ? "complete"
-                        : "forming",
+                      slotNumber >= existingGroup.max_occupants ? "complete" : "forming",
                     updated_at: new Date().toISOString(),
+                    // Keep group total_price in sync if the partner joined at ₦0 earlier
+                    ...(Number(existingGroup.total_price ?? 0) <= 0
+                      ? { total_price: totalPrice }
+                      : {}),
                   })
                   .eq("id", groupId)
+                // Link this seeker row to the shared group too
+                if (mySeekerForGroup?.id) {
+                  await db
+                    .from("roommate_seekers")
+                    .update({ group_id: groupId, slot_number: slotNumber })
+                    .eq("id", mySeekerForGroup.id)
+                }
               }
             } else {
               // Brand-new group — this user is slot 1
@@ -609,6 +787,17 @@ RULES FOR USING THIS DATA:
               occupant_name: verifiedByName,
             })
           }
+        } else {
+          // The AI emitted a code-looking token but not in the strict 6-char format
+          // (e.g. "FX-8231A", "TBX-123"). Soft-correct so the user isn't left holding
+          // a useless code.
+          console.warn("[negotiate] invalid code format ignored:", codeMatch[0])
+          await appendAssistantNote(
+            db,
+            sessionId,
+            accommodationId,
+            "Heads up: I used an invalid code format just now — agreement codes are always 6 characters with no hyphens (e.g. TBX4K9). Let me generate a proper one — please reply 'yes' to confirm you still want to proceed at the agreed price.",
+          )
         }
       }
     },
