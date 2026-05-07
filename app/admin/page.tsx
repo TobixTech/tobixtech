@@ -49,11 +49,14 @@ import {
   Search,
   HandCoins,
   Sparkles,
+  MapPin,
 } from "lucide-react"
 import { EscrowStaffTab } from "./escrow-staff-tab"
+import { AccommodationRequestsTab } from "./accommodation-requests-tab"
 
 type Tab =
   | "accommodations"
+  | "accommodation_requests"
   | "blog"
   | "courses"
   | "faculties"
@@ -66,6 +69,7 @@ type Tab =
   | "settings"
   | "roommate_matching"
   | "booking_groups"
+  | "escrow"
 
 interface HostelApplication {
   id: string
@@ -1102,6 +1106,11 @@ export default function AdminPage() {
       id: "escrow",
       label: "Escrow & Staff",
       icon: <HandCoins size={14} />,
+    },
+    {
+      id: "accommodation_requests",
+      label: "Room Requests",
+      icon: <MapPin size={14} />,
     },
   ]
 
@@ -4070,6 +4079,11 @@ export default function AdminPage() {
              file manageable.
            ================================================================= */}
         {tab === "escrow" && <EscrowStaffTab />}
+
+        {/* Room Requests — student demand-signal / vote system. Lives in
+            ./accommodation-requests-tab.tsx; reads from /api/accommodation/request/admin
+            and lets staff browse, filter and update request status. */}
+        {tab === "accommodation_requests" && <AccommodationRequestsTab />}
 
       </div>
     </div>

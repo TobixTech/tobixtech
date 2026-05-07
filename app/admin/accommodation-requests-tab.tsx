@@ -82,7 +82,7 @@ function formatRelative(iso: string): string {
   }
 }
 
-export default function AccommodationRequestsTab() {
+export function AccommodationRequestsTab() {
   const [requests, setRequests] = useState<AccommodationRequest[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
