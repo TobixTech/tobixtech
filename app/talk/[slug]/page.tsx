@@ -49,6 +49,9 @@ const CATEGORY_META: Record<string, { label: string; color: string; bg: string; 
 }
 
 export const revalidate = 30
+// Allow on-demand SSR for any slug (including ones not in
+// generateStaticParams). Unknown slugs cleanly return 404 below.
+export const dynamicParams = true
 
 // Build per-post metadata so each thread has its own crawlable title /
 // description / canonical URL — the foundation of long-tail SEO.
@@ -109,18 +112,37 @@ export default async function TalkPostPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const supabase = await createClient()
 
-  const { data: post } = await supabase
-    .from("talk_posts")
-    .select(
-      "id, slug, title, body, category, tags, cover_image_url, is_pinned, views, comment_count, like_count, created_at, updated_at",
-    )
-    .eq("slug", slug)
-    .eq("is_published", true)
-    .maybeSingle<TalkPostRow>()
+  // Wrap the post fetch defensively. Any DB / network / env issue here
+  // should surface as a clean 404 (with our branded not-found page) —
+  // NEVER as a 500. This was the cause of the
+  // /talk/cheapest-accommodation-near-fuoye-2026 → 500 incident: the
+  // slug didn't exist but a downstream throw turned 404 into 500.
+  let post: TalkPostRow | null = null
+  try {
+    const supabase = await createClient()
+    const { data, error } = await supabase
+      .from("talk_posts")
+      .select(
+        "id, slug, title, body, category, tags, cover_image_url, is_pinned, views, comment_count, like_count, created_at, updated_at",
+      )
+      .eq("slug", slug)
+      .eq("is_published", true)
+      .maybeSingle<TalkPostRow>()
+    if (error) {
+      console.log("[v0] talk slug fetch error:", error.message)
+    }
+    post = data ?? null
+  } catch (e) {
+    console.log("[v0] talk slug fetch threw:", (e as Error)?.message)
+    post = null
+  }
 
   if (!post) notFound()
+
+  // From here on we have a non-null post. Re-create the request-scoped
+  // supabase client for the remaining auth-aware reads.
+  const supabase = await createClient()
 
   // Bump view counter (fire-and-forget, never block render). Service role
   // bypass RLS — view-counting is a low-trust write that just increments.
@@ -131,34 +153,49 @@ export default async function TalkPostPage({
     // ignore — never block page render on a counter failure
   }
 
-  const { data: rawComments } = await supabase
-    .from("talk_comments")
-    .select(
-      "id, post_id, parent_comment_id, user_id, display_name, body, is_tobix_reply, like_count, created_at",
-    )
-    .eq("post_id", post.id)
-    .eq("is_hidden", false)
-    .order("created_at", { ascending: true })
-    .limit(500)
-
-  const comments = (rawComments ?? []) as TalkCommentRow[]
+  // Comments are non-critical — if they fail, we still render the post
+  // body. Empty array is the safe fallback.
+  let comments: TalkCommentRow[] = []
+  try {
+    const { data: rawComments } = await supabase
+      .from("talk_comments")
+      .select(
+        "id, post_id, parent_comment_id, user_id, display_name, body, is_tobix_reply, like_count, created_at",
+      )
+      .eq("post_id", post.id)
+      .eq("is_hidden", false)
+      .order("created_at", { ascending: true })
+      .limit(500)
+    comments = (rawComments ?? []) as TalkCommentRow[]
+  } catch (e) {
+    console.log("[v0] talk comments fetch threw:", (e as Error)?.message)
+  }
 
   // Get current user (anonymous read is allowed) so we can pre-mark
-  // their already-liked comments and post.
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  // their already-liked comments and post. Wrap in try/catch — auth
+  // failures should never break a public read.
+  let user: Awaited<ReturnType<typeof supabase.auth.getUser>>["data"]["user"] = null
+  try {
+    const { data } = await supabase.auth.getUser()
+    user = data.user
+  } catch {
+    user = null
+  }
 
   let likedPost = false
-  let likedComments: string[] = []
+  const likedComments: string[] = []
   if (user) {
-    const { data: likes } = await supabase
-      .from("talk_likes")
-      .select("post_id, comment_id")
-      .eq("user_id", user.id)
-    for (const l of likes ?? []) {
-      if (l.post_id === post.id) likedPost = true
-      if (l.comment_id) likedComments.push(l.comment_id)
+    try {
+      const { data: likes } = await supabase
+        .from("talk_likes")
+        .select("post_id, comment_id")
+        .eq("user_id", user.id)
+      for (const l of likes ?? []) {
+        if (l.post_id === post.id) likedPost = true
+        if (l.comment_id) likedComments.push(l.comment_id)
+      }
+    } catch {
+      // ignore — render without like state
     }
   }
 
