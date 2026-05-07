@@ -29,12 +29,70 @@ function getServiceClient() {
 
 export const maxDuration = 30
 
-// Generates a strict 6-char uppercase alphanumeric code with NO hyphens — e.g. TBX4K9
-function generateCode(): string {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789" // no confusable chars (0/O, 1/I)
-  let code = ""
-  for (let i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)]
-  return code
+// ============================================================================
+// CODE GENERATION (v9)
+// ============================================================================
+// The OLD format was 6 chars total (TBX + 3 random) -> 32^3 ≈ 32K combinations.
+// With the LLM picking codes itself it kept colliding and handing out the same
+// code (e.g. TBX7D2) to multiple students. We saw this in production: a student
+// got someone else's code, and the AI even apologised that the word "for" wasn't
+// a valid code because the LLM hallucinated it.
+//
+// NEW format: "TBX-XXXXX" (3 letter brand + dash + 5 random chars from a safe
+// alphabet) -> 32^5 ≈ 33 MILLION combinations. The dash visually distinguishes
+// it from the legacy codes and the larger keyspace makes accidental collisions
+// effectively impossible. Personal slot codes append the existing "-N" suffix,
+// e.g. TBX-2A4F9-1 / TBX-2A4F9-2.
+//
+// CRUCIALLY: the backend mints these codes, never the LLM. The AI emits a
+// `[GENERATE_CODE]` placeholder which the backend swaps in after collision-
+// checking the candidate against agreement_codes. This eliminates an entire
+// class of bugs (LLM picks an existing student's code, LLM outputs gibberish,
+// LLM appends a stray character, LLM repeats an example from the prompt).
+// ============================================================================
+
+const CODE_BASE_REGEX = /^TBX-[A-HJ-NP-Z2-9]{5}$/
+
+function mintCodeBase(): string {
+  // 32-char safe alphabet: drops 0/O, 1/I/L to avoid confusables on phones/whiteboards.
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+  let body = ""
+  for (let i = 0; i < 5; i++) body += chars[Math.floor(Math.random() * chars.length)]
+  return `TBX-${body}`
+}
+
+/**
+ * Mint a new TBX-XXXXX code base that is guaranteed unique against the existing
+ * agreement_codes table (matches against any code starting with this base, so
+ * shared bookings TBX-XXXXX-1 / TBX-XXXXX-2 are also accounted for).
+ *
+ * Tries up to `attempts` times. With 33M combinations and only thousands of
+ * codes a single attempt almost always succeeds, but we retry defensively.
+ */
+async function mintUniqueCodeBase(
+  db: ReturnType<typeof getServiceClient>,
+  attempts = 8,
+): Promise<string> {
+  for (let i = 0; i < attempts; i++) {
+    const candidate = mintCodeBase()
+    // Match candidate AND any candidate-N personal slot codes
+    const { data, error } = await db
+      .from("agreement_codes")
+      .select("code")
+      .or(`code.eq.${candidate},code.ilike.${candidate}-%`)
+      .limit(1)
+    if (error) {
+      console.error("[negotiate] collision-check error, retrying:", error.message)
+      continue
+    }
+    if (!data || data.length === 0) return candidate
+    console.warn("[negotiate] code collision on", candidate, "— retrying")
+  }
+  // Last-resort fallback: append a timestamp-derived suffix so we never block
+  // a legitimate booking on the (essentially impossible) collision-storm.
+  const fallback = `${mintCodeBase()}${Date.now().toString(36).toUpperCase().slice(-2)}`
+  console.error("[negotiate] all collision attempts failed, using fallback:", fallback)
+  return fallback
 }
 
 // Appends a short assistant-role "system note" to the chat history so the user
@@ -292,22 +350,32 @@ ${mediaSection}
 ${listing.ai_rules ?? "Standard negotiation: accept at or above minimum price, politely counter if below."}
 ======================
 === AGREEMENT CODE RULES (CRITICAL — READ CAREFULLY) ===
-1. ONLY generate an agreement code AFTER a deal is confirmed AND the student has given you their full name AND (if it's a shared listing) the student has explicitly agreed that you should generate the group code NOW. See "ROOMMATE-FIRST FLOW" below.
-2. The agreed total price MUST be at least the minimum price shown above (NGN ${listing.min_price.toLocaleString()}). NEVER confirm a deal below this — if the student insists on less, politely decline and counter at the minimum. The backend will REJECT and DELETE any code generated below the minimum, so generating one only wastes the user's time.
-3. Before generating: ask "Great! What is your full name?" — wait for the student to respond with their name.
-4. Once they give their name AND the system has confirmed the verification photo (see VERIFICATION PHOTO FLOW below), respond using EXACTLY this format (the system parses it — use the word "NGN" followed by the amount; you can ALSO add ₦ if you want, but "NGN <amount>" must appear):
-   "Deal confirmed, [name]! Your agreement code is: [CODE]. Send this code and your name to the Tobix WhatsApp Agent Bot to finalise payment at NGN [amount] per year.
-   Check your live booking status any time [here](https://tobixtech.name.ng/booking/[CODE])."
-   IMPORTANT: Always write the booking URL as a markdown "[here](…)" anchor, never as a raw URL. Always say "Tobix WhatsApp Agent Bot" (or "Tobix Agent Bot"), NEVER "landlord".
-5. The code you OUTPUT here MUST match this exact shape: ^[A-Z0-9]{6}$ — that is, exactly 6 characters, no more and no less, using only uppercase A–Z letters and digits 0–9.
-   - NO hyphens, NO spaces, NO lowercase letters, NO trailing punctuation, NO prefixes like "FX-" or "TBX-".
-   - NEVER append any character to an existing code (e.g. do NOT turn "GX9421" into "GX9421K").
-   - Valid examples: TBX4K9, FX9421, KPL83M, WGQ7D2.
-   - INVALID examples that the system REJECTS and will waste the user's time: "GX9421K" (7 chars), "FX-8231A" (has hyphen), "TBX-123" (has hyphen), "TBX 4K9" (has space), "tbx4k9" (lowercase), "TBX4K9." (trailing period).
-   The system will automatically convert this 6-char code into the student's per-person code (it adds a slot suffix like "-1" or "-2" for shared listings) — do not add a suffix yourself.
-6. NEVER generate a code without first asking for the student's name.
-7. NEVER EVER generate a new code if one already exists for this session — always reuse the existing one EXACTLY as stored below (which may already include a "-N" suffix for shared listings).
+
+DO NOT INVENT CODES. The backend mints them. Your job is to write the placeholder — the system swaps in a real, unique, collision-checked code automatically.
+
+1. ONLY trigger code generation AFTER all of these are true:
+   - a deal is confirmed at NGN ≥ ${listing.min_price.toLocaleString()} (minimum, never quote this number to the student)
+   - the student has given you their full name
+   - the student has explicitly chosen occupancy (alone / with N roommates) — see OCCUPANCY rules above
+   - a verification selfie has been received ([VERIFICATION_IMAGE_RECEIVED: …] is in the chat history)
+
+2. When all four are met, output the EXACT placeholder token \`[GENERATE_CODE]\` where the code should appear, and \`[GENERATE_CODE_URL]\` where the booking URL should appear. The backend replaces both with the real values before the student sees them.
+
+3. EXACT MESSAGE FORMAT — copy this template and only fill in the bracketed parts:
+   "Deal confirmed, [student first name]! Your agreement code is: [GENERATE_CODE]. Send this code to the Tobix WhatsApp Agent Bot to finalise payment at NGN [amount] per year.
+   Check your live booking status any time [here]([GENERATE_CODE_URL])."
+
+4. NEVER write a literal code like "TBX4K9", "TBX-2A4F9", "FX9421", or any uppercase letter-digit combination that LOOKS like a code. Always use the placeholder. If you accidentally invent one, the backend will overwrite your message and the student will see the corrected code.
+
+5. NEVER add a slot suffix yourself. The backend appends "-1" / "-2" automatically for shared bookings.
+
+6. NEVER generate a code without first asking for the student's name and selfie.
+
+7. NEVER EVER trigger another code if one already exists for this session — always reuse the existing one EXACTLY as stored below (which may already include a "-N" suffix for shared listings). Do NOT emit \`[GENERATE_CODE]\` again in that case.
+
 8. If the student says they lost the code, remind them of their existing code below.
+
+9. Always say "Tobix WhatsApp Agent Bot" (or "Tobix Agent Bot"), NEVER "landlord". Always use markdown \`[here](URL)\` anchors, never raw URLs.
 ${existingCode
   ? (() => {
       // The student already has a live code for this apartment. Inject EVERY
@@ -760,37 +828,32 @@ RULES FOR USING THIS DATA:
         }
       }
 
-      // 3. Detect and save agreement code — STRICT: exactly 6 uppercase alphanumeric chars, no hyphens
-      //    The 6-char code becomes the booking GROUP code. Each occupant gets a person code:
-      //      - solo (max_roommates = 1): person code = group code (e.g. TBX4K9)
-      //      - shared (2..4):           person code = group code + "-" + slot (e.g. TBX4K9-1)
-      const codeMatch = text.match(/agreement\s+code(?:\s+is)?[:\s]+\b([A-Z0-9]{6})\b/i)
-
-      // Also detect common WRONG formats so we can soft-correct in the chat:
-      //   - 7+ char alnum blobs ("GX9421K")           — LLM appended a character
-      //   - hyphenated codes that aren't TBX (e.g. "FX-8231A")
-      //   - Under 6 chars (truncated codes)
+      // ──────────────────────────────────────────────────────────────────
+      // CODE DETECTION (v9)
       //
-      // CRITICAL: these regexes are case-SENSITIVE on the captured group
-      // (no /i flag on the alphanumeric class) because with /i, a phrase
-      // like "agreement code for the apartment" would match "for" or "the"
-      // as a 3-letter "bad code" — that's how the AI started apologising
-      // for codes the user never typed. We allow the leading "agreement
-      // code" prefix to be case-insensitive but only look for genuine
-      // SHOUTED A–Z / 0–9 in the captured slot.
-      const badCodePatterns: RegExp[] = [
-        /agreement\s+code(?:\s+is)?[:\s]+([A-Z0-9]{7,})\b/, // 7+ char ALL-CAPS
-        /agreement\s+code(?:\s+is)?[:\s]+([A-Z]{2,}-[A-Z0-9]{2,})\b/, // FX-8231A, KX-AB12 (excluded TBX below)
-        /agreement\s+code(?:\s+is)?[:\s]+([A-Z0-9]{2,5})\b(?![A-Z0-9-])/, // 2–5 char ALL-CAPS, only if not a prefix to a longer token
+      // Two signals that the LLM wants to issue a code:
+      //   (a) The expected case — it followed v9 instructions and emitted
+      //       the literal token `[GENERATE_CODE]`.
+      //   (b) The defensive case — it ignored instructions and invented a
+      //       literal code (legacy 6-char "TBX4K9" or new-style "TBX-2A4F9").
+      //       We still mint a real one and rewrite the message, so the
+      //       student never sees the LLM's invention.
+      //
+      // We treat ANY of these signals as "the LLM wants a code". The backend
+      // ALWAYS mints the real code via mintUniqueCodeBase() — we never trust
+      // whatever the LLM picked.
+      // ──────────────────────────────────────────────────────────────────
+      const placeholderRequested = /\[GENERATE_CODE(?:_URL)?\]/.test(text)
+      const inventedLegacy = text.match(/\b(TBX[A-HJ-NP-Z2-9]{3})\b/)?.[1] ?? null
+      const inventedNew = text.match(/\b(TBX-[A-HJ-NP-Z2-9]{5})\b/)?.[1] ?? null
+      const codeRequested = placeholderRequested || !!inventedLegacy || !!inventedNew
+
+      // Track every literal "code-ish" token the LLM emitted so we can scrub
+      // them all from the chat when we rewrite with the real minted code.
+      const llmInventedTokens: string[] = [
+        ...(inventedLegacy ? [inventedLegacy] : []),
+        ...(inventedNew ? [inventedNew] : []),
       ]
-      const rawBad = !codeMatch
-        ? badCodePatterns
-            .map((re) => text.match(re)?.[1])
-            .find((v): v is string => typeof v === "string" && v.length > 0) ?? null
-        : null
-      // Don't false-alarm on legitimate brand prefix tokens
-      const hallucinatedBadCode =
-        rawBad && !/^TBX(-?[A-Z0-9]+)?$/.test(rawBad) ? rawBad : null
 
       // Robust price extraction — accept ₦, NGN, N, or "naira" prefixes, with optional
       // thousand-separators (commas, spaces) and an optional trailing "k" for shorthand
@@ -813,122 +876,113 @@ RULES FOR USING THIS DATA:
       }
       const negotiatedPrice = extractNgnAmount(text)
 
-      if (codeMatch) {
-        const groupCode = codeMatch[1].toUpperCase().trim()
+      if (codeRequested) {
+        // Look up an existing code for this session+listing first. Same filters
+        // as the prompt-build query so we detect the SAME "live" code the system
+        // prompt showed the model.
+        const { data: existingRows } = await db
+          .from("agreement_codes")
+          .select("id, code, share_amount, negotiated_price, status, payment_status")
+          .eq("session_id", sessionId)
+          .eq("accommodation_id", accommodationId)
+          .neq("status", "expired")
+          .neq("payment_status", "expired")
+          .order("created_at", { ascending: false })
+          .limit(1)
+        const existingForSession = Array.isArray(existingRows) ? existingRows[0] ?? null : null
 
-        // Never save junk words — must be exactly 6 chars, all alphanumeric
-        if (/^[A-Z0-9]{6}$/.test(groupCode)) {
-          // Match the same filters as the prompt-build query so we detect the
-          // SAME "live" code the system prompt showed the model. That means:
-          //   - order DESC (most recent wins)
-          //   - exclude status='expired' and payment_status='expired'
-          //   - pull share_amount + negotiated_price so we can rewrite the
-          //     just-streamed AI message with the CORRECT price (fixes the
-          //     msg 61 bug where the model flipped 135k back to 270k).
-          const { data: existingRows } = await db
-            .from("agreement_codes")
-            .select("id, code, share_amount, negotiated_price, status, payment_status")
-            .eq("session_id", sessionId)
-            .eq("accommodation_id", accommodationId)
-            .neq("status", "expired")
-            .neq("payment_status", "expired")
-            .order("created_at", { ascending: false })
-            .limit(1)
-          const existingForSession = Array.isArray(existingRows) ? existingRows[0] ?? null : null
-
-          if (existingForSession) {
-            // The LLM ignored the "do not generate a new code" rule and
-            // emitted a fresh 6-char code anyway. The student's UI has
-            // already streamed this wrong code. Three things happen here:
-            //
-            //   1. We do NOT insert the new code into agreement_codes — the
-            //      student keeps ONLY their real existing code.
-            //   2. We REWRITE the just-persisted assistant message in
-            //      chat_histories, swapping the fake code for the real one
-            //      and fixing the NGN amount to the student's actual share.
-            //      On any reload (mobile nav back, realtime subscription,
-            //      refresh), the student now sees the correct code.
-            //   3. We append a visible assistant note that explicitly tells
-            //      the student "ignore the code above, your real one is X".
-            const realCode = existingForSession.code
-            const share = Number(existingForSession.share_amount ?? 0)
-            const total = Number(existingForSession.negotiated_price ?? 0)
-            const pricePerYear = share > 0 ? share : total
-
-            // Rewrite the streamed assistant message. `text` is the final
-            // assistant text we just saw in onFinish, so we know exactly
-            // which string to find in the DB row.
-            try {
-              const { data: histRow } = await db
-                .from("chat_histories")
-                .select("id, messages")
-                .eq("session_id", sessionId)
-                .eq("accommodation_id", accommodationId)
-                .maybeSingle()
-              if (histRow?.id && Array.isArray(histRow.messages)) {
-                const fixed = (histRow.messages as any[]).map((m) => {
-                  if (m?.role !== "assistant") return m
-                  // Replace the wrong 6-char code with the real one.
-                  const fixText = (s: string) => {
-                    let out = s.replace(new RegExp(`\\b${groupCode}\\b`, "g"), realCode)
-                    if (pricePerYear > 0) {
-                      // Also rewrite any NGN amount on the same line so the
-                      // student never sees the stale total price.
-                      out = out.replace(
-                        /NGN\s*[\d,]+/g,
-                        `NGN ${pricePerYear.toLocaleString()}`,
-                      )
-                      out = out.replace(
-                        /₦\s*[\d,]+/g,
-                        `₦${pricePerYear.toLocaleString()}`,
-                      )
-                    }
-                    return out
-                  }
-                  if (typeof m.content === "string") {
-                    return { ...m, content: fixText(m.content) }
-                  }
-                  if (Array.isArray(m.parts)) {
-                    return {
-                      ...m,
-                      parts: m.parts.map((p: any) =>
-                        p?.type === "text" && typeof p.text === "string"
-                          ? { ...p, text: fixText(p.text) }
-                          : p,
-                      ),
-                    }
-                  }
-                  return m
-                })
-                await db
-                  .from("chat_histories")
-                  .update({ messages: fixed, updated_at: new Date().toISOString() })
-                  .eq("id", histRow.id)
+        // Helper that rewrites the just-persisted assistant message,
+        // swapping `[GENERATE_CODE]`, `[GENERATE_CODE_URL]` and any
+        // LLM-invented TBX-style tokens with the REAL code/url. Also
+        // optionally rewrites NGN amounts so the student never sees a stale
+        // total price. Used both for "we already have a code" rewrites and
+        // for fresh mints.
+        async function rewriteChatWithRealCode(
+          realCode: string,
+          opts: { fixedPrice?: number } = {},
+        ) {
+          try {
+            const { data: histRow } = await db
+              .from("chat_histories")
+              .select("id, messages")
+              .eq("session_id", sessionId)
+              .eq("accommodation_id", accommodationId)
+              .maybeSingle()
+            if (!histRow?.id || !Array.isArray(histRow.messages)) return
+            const url = bookingUrl(realCode)
+            const fixText = (s: string) => {
+              let out = s
+              // 1) Placeholder swaps
+              out = out.replace(/\[GENERATE_CODE_URL\]/g, url)
+              out = out.replace(/\[GENERATE_CODE\]/g, realCode)
+              // 2) Scrub any literal codes the LLM invented despite instructions
+              for (const tok of llmInventedTokens) {
+                out = out.replace(new RegExp(`\\b${tok}\\b`, "g"), realCode)
               }
-            } catch (patchErr) {
-              console.error("[negotiate] failed to patch hallucinated code in chat:", patchErr)
+              // 3) Fix NGN amounts to the canonical price (optional)
+              if (opts.fixedPrice && opts.fixedPrice > 0) {
+                out = out.replace(/NGN\s*[\d,]+/g, `NGN ${opts.fixedPrice.toLocaleString()}`)
+                out = out.replace(/₦\s*[\d,]+/g, `₦${opts.fixedPrice.toLocaleString()}`)
+              }
+              return out
             }
-
-            // Visible correction so the student sees the fix in real time.
-            const priceLine =
-              pricePerYear > 0
-                ? `The correct price to pay is **NGN ${pricePerYear.toLocaleString()} per year**${share > 0 && total > share ? ` (your share of the NGN ${total.toLocaleString()} total)` : ""}.`
-                : ""
-            await appendAssistantNote(
-              db,
-              sessionId,
-              accommodationId,
-              [
-                `Correction: ignore the code I mistakenly just mentioned (\`${groupCode}\`) — the only valid agreement code for you on this apartment is **${realCode}**.`,
-                priceLine,
-                `Check your live status [here](${bookingUrl(realCode)}) and come back to this chat any time for updates. When you're ready to pay, send **${realCode}** to the Tobix WhatsApp Agent Bot.`,
-              ]
-                .filter(Boolean)
-                .join("\n"),
-            )
+            const fixed = (histRow.messages as any[]).map((m) => {
+              if (m?.role !== "assistant") return m
+              if (typeof m.content === "string") {
+                return { ...m, content: fixText(m.content) }
+              }
+              if (Array.isArray(m.parts)) {
+                return {
+                  ...m,
+                  parts: m.parts.map((p: any) =>
+                    p?.type === "text" && typeof p.text === "string"
+                      ? { ...p, text: fixText(p.text) }
+                      : p,
+                  ),
+                }
+              }
+              return m
+            })
+            await db
+              .from("chat_histories")
+              .update({ messages: fixed, updated_at: new Date().toISOString() })
+              .eq("id", histRow.id)
+          } catch (patchErr) {
+            console.error("[negotiate] failed to patch chat with real code:", patchErr)
           }
+        }
 
-          if (!existingForSession) {
+        if (existingForSession) {
+          // Reuse path: the LLM tried to issue a code (placeholder or
+          // hallucinated literal) but one already exists for this session.
+          // Rewrite the streamed message so the student sees only their
+          // real existing code, and append a visible correction note.
+          const realCode = existingForSession.code
+          const share = Number(existingForSession.share_amount ?? 0)
+          const total = Number(existingForSession.negotiated_price ?? 0)
+          const pricePerYear = share > 0 ? share : total
+
+          await rewriteChatWithRealCode(realCode, { fixedPrice: pricePerYear })
+
+          const priceLine =
+            pricePerYear > 0
+              ? `The correct price to pay is **NGN ${pricePerYear.toLocaleString()} per year**${share > 0 && total > share ? ` (your share of the NGN ${total.toLocaleString()} total)` : ""}.`
+              : ""
+          await appendAssistantNote(
+            db,
+            sessionId,
+            accommodationId,
+            [
+              `Heads up — you already have an active agreement code for this apartment: **${realCode}**. I will not issue a new one.`,
+              priceLine,
+              `Check your live status [here](${bookingUrl(realCode)}) and come back to this chat any time for updates. When you're ready to pay, send **${realCode}** to the Tobix WhatsApp Agent Bot.`,
+            ]
+              .filter(Boolean)
+              .join("\n"),
+          )
+        }
+
+        if (!existingForSession) {
             const { data: codeListing } = await db
               .from("accommodations")
               .select("name, max_roommates, min_price, occupancy_mode")
@@ -1120,8 +1174,21 @@ RULES FOR USING THIS DATA:
                 if (histRow?.id && Array.isArray(histRow.messages)) {
                   const stripped = (histRow.messages as any[]).map((m) => {
                     if (m?.role !== "assistant") return m
-                    const fixText = (s: string) =>
-                      s.replace(new RegExp(`\\b${groupCode}(?:-\\d+)?\\b`, "g"), "[pending]")
+                    // Strip the LLM's invented code OR the placeholder so the
+                    // student doesn't see a half-baked code while the gates
+                    // are still missing prerequisites.
+                    const fixText = (s: string) => {
+                      let out = s
+                        .replace(/\[GENERATE_CODE_URL\]/g, "[pending]")
+                        .replace(/\[GENERATE_CODE\]/g, "[pending]")
+                      for (const tok of llmInventedTokens) {
+                        out = out.replace(
+                          new RegExp(`\\b${tok}(?:-\\d+)?\\b`, "g"),
+                          "[pending]",
+                        )
+                      }
+                      return out
+                    }
                     if (typeof m.content === "string") return { ...m, content: fixText(m.content) }
                     if (Array.isArray(m.parts)) {
                       return {
@@ -1194,8 +1261,10 @@ RULES FOR USING THIS DATA:
               console.warn(
                 "[negotiate] skipping code save — no valid price extracted. session:",
                 sessionId,
-                "codeAttempt:",
-                groupCode,
+                "llmTokens:",
+                llmInventedTokens,
+                "placeholder:",
+                placeholderRequested,
               )
               // Soft-correct the chat so the user knows we did not save the code
               await appendAssistantNote(
@@ -1247,7 +1316,13 @@ RULES FOR USING THIS DATA:
             // check if the partner already has a booking group — if so, join it.
             let groupId: string | null = mySeekerForGroup?.group_id ?? null
             let slotNumber: number = mySeekerForGroup?.slot_number ?? 1
-            let finalGroupCode: string = groupCode
+
+            // Backend mints the base code. The LLM is NEVER trusted to pick
+            // it — see CODE GENERATION (v9) at top of file. We only mint here
+            // if we're going to be slot 1 of a brand-new group; if we're
+            // joining an existing group below, that group's code is reused.
+            const mintedBase = await mintUniqueCodeBase(db)
+            let finalGroupCode: string = mintedBase
 
             if (!groupId && mySeekerForGroup?.matched_with) {
               // Find partner's group via their seeker row, OR via their agreement_code row
@@ -1306,11 +1381,12 @@ RULES FOR USING THIS DATA:
                 }
               }
             } else {
-              // Brand-new group — this user is slot 1
+              // Brand-new group — this user is slot 1, code is the freshly
+              // minted unique base from mintUniqueCodeBase() above.
               const { data: newGroup, error: groupErr } = await db
                 .from("booking_groups")
                 .insert({
-                  group_code: groupCode,
+                  group_code: mintedBase,
                   accommodation_id: accommodationId,
                   accommodation_name: accommodationName,
                   total_price: totalPrice,
@@ -1358,6 +1434,15 @@ RULES FOR USING THIS DATA:
               payment_status: "unpaid",
               occupant_name: verifiedByName,
               verification_image_url: pendingImageUrl,
+            })
+
+            // Rewrite the just-streamed assistant message in chat_histories,
+            // swapping `[GENERATE_CODE]` / `[GENERATE_CODE_URL]` (and any
+            // literal code the LLM tried to invent) with the real personCode
+            // and live booking URL. On reload, the student sees the correct
+            // code instead of the placeholder.
+            await rewriteChatWithRealCode(personCode, {
+              fixedPrice: maxOccupants > 1 ? shareAmount : totalPrice,
             })
 
             if (groupId && pendingImageUrl && slotNumber === 1) {
@@ -1411,30 +1496,7 @@ RULES FOR USING THIS DATA:
                 .filter(Boolean)
                 .join("\n"),
             )
-          }
-        } else {
-          // The AI emitted a code-looking token but not in the strict 6-char format
-          // (e.g. "FX-8231A", "TBX-123"). Soft-correct so the user isn't left holding
-          // a useless code.
-          console.warn("[negotiate] invalid code format ignored:", codeMatch[0])
-          await appendAssistantNote(
-            db,
-            sessionId,
-            accommodationId,
-            "Heads up: I used an invalid code format just now — agreement codes are always 6 characters with no hyphens (e.g. TBX4K9). Let me generate a proper one — please reply 'yes' to confirm you still want to proceed at the agreed price.",
-          )
         }
-      } else if (hallucinatedBadCode) {
-        // AI said "agreement code is: GX9421K" (7 chars) or similar. Nothing was
-        // saved because the strict regex didn't match. Tell the user explicitly
-        // so they don't go to /booking/<that-code> and hit a 404.
-        console.warn("[negotiate] hallucinated non-6-char code ignored:", hallucinatedBadCode)
-        await appendAssistantNote(
-          db,
-          sessionId,
-          accommodationId,
-          `Apologies — the code I just sent you ("${hallucinatedBadCode}") isn't a valid agreement code. Our codes are always exactly 6 characters, uppercase letters and digits, no hyphens or spaces (for example: TBX4K9). It was NOT saved to the system, so please reply "yes, generate again" and I'll issue a correct one at the agreed price.`,
-        )
       }
     },
   })

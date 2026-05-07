@@ -25,6 +25,8 @@ import {
   Camera,
   Loader2,
   CheckCircle2,
+  Megaphone,
+  ArrowRight,
 } from "lucide-react"
 import Link from "next/link"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
@@ -737,6 +739,48 @@ export default function AccommodationClient({
             <span className="text-cyan-400 font-medium">TobixAI</span> — powered by Tobix Tech.
           </p>
         </div>
+      </section>
+
+      {/*
+        Request-a-Hostel CTA
+        --------------------
+        This is the demand-signal entry point. The /accommodation/request
+        form posts into the `accommodation_requests` table; the admin
+        dashboard's "Room Requests" tab aggregates it so we know which
+        hostels to onboard next. Placed BEFORE the conditional banners
+        so it's always visible at the top of the page, not only when no
+        match/notice is shown.
+
+        Visual balance: the rest of the page uses cyan as the primary
+        accent. We use amber here so the CTA has its own identity and
+        doesn't fight the cyan listing cards below — but stays inside
+        the existing 4-color budget (cyan, amber, slate-neutrals, white).
+      */}
+      <section className="max-w-5xl mx-auto px-4 mb-5">
+        <Link
+          href="/accommodation/request"
+          className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent px-5 py-4 transition-all hover:border-amber-400/50 hover:from-amber-500/20"
+          aria-label="Can&apos;t find what you want? Vote / request a hostel"
+        >
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-amber-300 ring-1 ring-amber-500/30">
+            <Megaphone size={20} />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-2 mb-0.5">
+              <span className="text-amber-400 font-semibold text-sm">Can&apos;t find what you want?</span>
+              <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-amber-300">
+                Vote
+              </span>
+            </div>
+            <p className="text-slate-300 text-xs leading-relaxed">
+              Tell us what hostel, budget and area you need. We onboard the most-requested ones first.
+            </p>
+          </div>
+          <div className="flex items-center gap-1.5 rounded-lg bg-amber-500/20 px-3 py-2 text-amber-200 text-xs font-semibold ring-1 ring-amber-500/30 transition-colors group-hover:bg-amber-500/30 group-hover:text-amber-100">
+            <span className="hidden sm:inline">Request</span>
+            <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
+          </div>
+        </Link>
       </section>
 
       {/* Unmatch Notice — shown once when admin undoes a previous match (e.g. cross-hostel) */}
