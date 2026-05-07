@@ -957,12 +957,55 @@ export default function AccommodationClient({
         <IkehAdBanner variant="card" adIndex={0} dismissKey="accom-card-ad" />
       </section>
 
+      {/* Pinned "Tell us what you need" CTA — sits above the listings on
+          every load so it converts students whose budget/area isn't met
+          by the current set, without forcing them to scroll to the empty
+          state. The dedicated /accommodation/request page collects all
+          the demand-signal fields. */}
+      <section className="max-w-5xl mx-auto px-4 mb-5">
+        <Link
+          href="/accommodation/request"
+          className="group flex items-center gap-3 rounded-2xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/5 to-slate-900/60 px-4 py-3.5 hover:border-cyan-400/50 transition-colors"
+        >
+          <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-300 shrink-0">
+            <MapPin size={16} />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-semibold text-white leading-tight">
+              Don&apos;t see what you need?
+            </p>
+            <p className="text-xs text-slate-400 leading-relaxed mt-0.5">
+              Tell us your budget &amp; area — we&apos;ll match you when something fits.
+            </p>
+          </div>
+          <span className="text-xs font-medium text-cyan-300 group-hover:text-cyan-200 hidden sm:inline">
+            Request a room →
+          </span>
+          <span className="text-cyan-300 sm:hidden">→</span>
+        </Link>
+      </section>
+
       {/* Listings */}
       <section className="max-w-5xl mx-auto px-4 pb-24">
         {filtered.length === 0 ? (
-          <div className="text-center py-20 text-slate-500">
-            <Home size={40} className="mx-auto mb-3 opacity-30" />
-            <p>No listings found. Check back soon.</p>
+          <div className="text-center py-16 text-slate-400">
+            <Home size={40} className="mx-auto mb-3 opacity-30 text-slate-500" />
+            <p className="text-sm mb-1 text-slate-300 font-medium">
+              {liveListings.length === 0
+                ? "No listings available yet."
+                : "No listings match your filters."}
+            </p>
+            <p className="text-xs mb-6 text-slate-500 max-w-sm mx-auto leading-relaxed">
+              Tell us what you&apos;re looking for and Tobix will hunt down a hostel
+              that matches your budget and area.
+            </p>
+            <Link
+              href="/accommodation/request"
+              className="inline-flex items-center gap-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-200 text-xs font-semibold px-4 py-2.5 transition-colors"
+            >
+              <MapPin size={13} />
+              Request a room
+            </Link>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server"
-import { createClient as createServerSupabase } from "@/lib/supabase/server"
+import { createServiceClient } from "@/lib/supabase/service"
 import { sendText } from "@/lib/whatsapp"
 
 /**
@@ -29,7 +29,7 @@ export const dynamic = "force-dynamic"
 
 async function getSettingInt(key: string, fallback: number): Promise<number> {
   try {
-    const db = await createServerSupabase()
+    const db = createServiceClient()
     const { data } = await db.from("site_settings").select("value").eq("key", key).maybeSingle()
     const n = Number(data?.value)
     return Number.isFinite(n) && n > 0 ? n : fallback
@@ -40,7 +40,7 @@ async function getSettingInt(key: string, fallback: number): Promise<number> {
 
 async function getSettingBool(key: string, fallback: boolean): Promise<boolean> {
   try {
-    const db = await createServerSupabase()
+    const db = createServiceClient()
     const { data } = await db.from("site_settings").select("value").eq("key", key).maybeSingle()
     if (!data) return fallback
     return data.value === "true"
@@ -64,7 +64,10 @@ export async function GET(
     return NextResponse.json({ error: "Paystack not configured" }, { status: 500 })
   }
 
-  const db = await createServerSupabase()
+  // Service-role client — same RLS reasoning as the webhook: agreement_codes
+  // updates are gated on auth.role()='authenticated', and a verify call from
+  // an anonymous browser tab can't satisfy that without bypassing RLS.
+  const db = createServiceClient()
 
   // Fast-path — if our own booking_payments row is already marked paid or
   // released we skip the Paystack call entirely and return that state.
