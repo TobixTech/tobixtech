@@ -1,0 +1,660 @@
+// ============================================================================
+// AGREEMENT CODE — shared library
+// ============================================================================
+// This module is the SINGLE SOURCE OF TRUTH for minting and resolving TobixAI
+// agreement codes. It is consumed by:
+//
+//   - /api/accommodation/code-status   (the sticker fetches this; it mints
+//                                       on demand from saved chat history)
+//   - /api/accommodation/negotiate     (no longer mints, but uses helpers
+//                                       to scrub LLM-invented codes from
+//                                       the chat context before LLM calls)
+//
+// Format: `TBX-XXXXX` (3-letter brand + dash + 5 chars from a confusable-free
+// 32-char alphabet → ~33 million combinations). Personal slot codes append a
+// `-N` suffix (e.g. TBX-2A4F9-1, TBX-2A4F9-2) when a booking is shared.
+//
+// CRITICAL: the LLM never picks codes. Its messages contain only the literal
+// placeholder `[GENERATE_CODE]`, which the UI resolves at render time by
+// hitting /api/accommodation/code-status. That endpoint validates that all
+// prerequisites (name, occupancy, verification image, agreed price) are met
+// against the saved chat history, then mints (or returns) the unique code.
+// ============================================================================
+
+import { createClient as createSupabaseClient, type SupabaseClient } from "@supabase/supabase-js"
+
+// ─────────────────────────────────────────────────────────────────────────
+// Constants
+// ─────────────────────────────────────────────────────────────────────────
+
+export const SITE_ORIGIN = "https://tobixtech.name.ng"
+
+/** Strict regex for the canonical bare code base (no personal slot suffix). */
+export const CODE_BASE_REGEX = /^TBX-[A-HJ-NP-Z2-9]{5}$/
+
+/** Matches both the bare base and any -N personal slot suffix. */
+export const CODE_ANY_REGEX = /\bTBX(?:-[A-HJ-NP-Z2-9]{5}|[A-HJ-NP-Z2-9]{3})(?:-\d+)?\b/g
+
+/** 32 confusable-free chars (no 0/O, no 1/I/L). */
+const SAFE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+
+export type DB = SupabaseClient
+
+/** Build a service-role client for server-side writes. */
+export function getAgreementServiceClient(): DB {
+  return createSupabaseClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+  )
+}
+
+/** /booking/<code> URL the student can use to track their booking. */
+export function bookingUrl(personOrGroupCode: string): string {
+  return `${SITE_ORIGIN}/booking/${personOrGroupCode}`
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// Code minting
+// ─────────────────────────────────────────────────────────────────────────
+
+/** Generate a candidate `TBX-XXXXX` base. */
+function mintCodeBase(): string {
+  let body = ""
+  for (let i = 0; i < 5; i++) body += SAFE_ALPHABET[Math.floor(Math.random() * SAFE_ALPHABET.length)]
+  return `TBX-${body}`
+}
+
+/**
+ * Mint a `TBX-XXXXX` base that's guaranteed unique against `agreement_codes`
+ * (matches against any code starting with the candidate, so personal slot
+ * codes `TBX-XXXXX-1` / `TBX-XXXXX-2` are also accounted for).
+ */
+export async function mintUniqueCodeBase(db: DB, attempts = 8): Promise<string> {
+  for (let i = 0; i < attempts; i++) {
+    const candidate = mintCodeBase()
+    const { data, error } = await db
+      .from("agreement_codes")
+      .select("code")
+      .or(`code.eq.${candidate},code.ilike.${candidate}-%`)
+      .limit(1)
+    if (error) {
+      console.error("[agreement-code] collision-check error, retrying:", error.message)
+      continue
+    }
+    if (!data || data.length === 0) return candidate
+    console.warn("[agreement-code] code collision on", candidate, "— retrying")
+  }
+  // Last-resort fallback: append a timestamp tail so we never block a
+  // booking on the (essentially impossible) all-attempts-collide case.
+  const fallback = `${mintCodeBase()}${Date.now().toString(36).toUpperCase().slice(-2)}`
+  console.error("[agreement-code] all collision attempts failed, using fallback:", fallback)
+  return fallback
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// Prerequisite extraction (from saved chat history)
+// ─────────────────────────────────────────────────────────────────────────
+
+type StoredMessage = {
+  role?: string
+  content?: unknown
+  parts?: Array<{ type?: string; text?: string }>
+}
+
+/** Flatten a stored chat message into a plain text blob. */
+function flatten(m: StoredMessage): string {
+  if (Array.isArray(m?.parts)) {
+    return m.parts
+      .filter((p) => p?.type === "text")
+      .map((p) => p?.text ?? "")
+      .join(" ")
+  }
+  if (typeof m?.content === "string") return m.content
+  return ""
+}
+
+const NAME_INTRO_REGEXES: RegExp[] = [
+  /\bmy\s+name\s+is\s+([a-z][a-z' .-]{1,60})/i,
+  /\bi\s*am\s+([a-z][a-z' .-]{1,60})/i,
+  /\bi'?m\s+([a-z][a-z' .-]{1,60})/i,
+  /\bthis\s+is\s+([a-z][a-z' .-]{1,60})/i,
+  /\bname[:\s]+([a-z][a-z' .-]{1,60})/i,
+  /\bcall\s+me\s+([a-z][a-z' .-]{1,60})/i,
+  /\b(?:am|na)\s+([a-z][a-z' .-]{1,60})/i, // pidgin: "am Tobi" / "na Tobi"
+]
+
+const NAME_ASK_RE =
+  /\b(your\s+(full\s+)?name|tell\s+me\s+your\s+name|what(?:'?s|\s+is)\s+your\s+name|may\s+i\s+have\s+your\s+name|can\s+i\s+(have|get)\s+your\s+name)\b/i
+
+function cleanName(raw: string): string | null {
+  const stripped = raw
+    .replace(/\b(and|with|but|so|please|thanks?|sir|ma'?am)\b.*$/i, "")
+    .trim()
+  if (stripped.length < 2) return null
+  return stripped
+    .split(/\s+/)
+    .slice(0, 3)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ")
+}
+
+/** Detect the student's name from explicit intros OR bare-name replies to a name-ask. */
+function detectName(messages: StoredMessage[]): string | null {
+  const userText = messages
+    .filter((m) => m.role === "user")
+    .map(flatten)
+    .join("\n")
+    .toLowerCase()
+
+  for (const re of NAME_INTRO_REGEXES) {
+    const m = userText.match(re)
+    const cleaned = m?.[1] ? cleanName(m[1]) : null
+    if (cleaned) return cleaned
+  }
+
+  // Fallback: assistant asked for a name → next user reply is the name.
+  for (let i = 0; i < messages.length - 1; i++) {
+    if (messages[i].role !== "assistant") continue
+    if (!NAME_ASK_RE.test(flatten(messages[i]))) continue
+    for (let j = i + 1; j < messages.length; j++) {
+      if (messages[j].role !== "user") continue
+      const reply = flatten(messages[j]).trim()
+      if (
+        reply.length >= 2 &&
+        reply.length <= 60 &&
+        !/\d/.test(reply) &&
+        !/[?@/]/.test(reply) &&
+        !/\[verification_image_received/i.test(reply) &&
+        /^[a-zA-Z][a-zA-Z' .-]*$/.test(reply)
+      ) {
+        const cleaned = cleanName(reply)
+        if (cleaned) return cleaned
+      }
+      break // first user reply consumed either way
+    }
+  }
+  return null
+}
+
+/** Extract the verification image URL from a `[VERIFICATION_IMAGE_RECEIVED: …]` tag. */
+function detectVerificationImage(messages: StoredMessage[]): string | null {
+  const blob = messages.map(flatten).join("\n")
+  const m = blob.match(/\[verification_image_received:\s*(https?:\/\/[^\]]+)\]/i)
+  return m?.[1] ?? null
+}
+
+/** Detect explicit occupancy intent ("alone" / "with N roommates" / "N of us"). */
+function detectOccupancy(
+  messages: StoredMessage[],
+  listingMode: "solo" | "shared" | "both",
+  listingMaxRoommates: number,
+): number | null {
+  if (listingMode === "solo" || listingMaxRoommates <= 1) return 1
+
+  const userText = messages
+    .filter((m) => m.role === "user")
+    .map(flatten)
+    .join("\n")
+    .toLowerCase()
+
+  const explicitSolo =
+    /\b(?:i|i'?m)?\s*(?:want|going|prefer|hope|like|will|would|wanna)?\s*(?:to\s+)?(?:stay|live|be|move\s+in)?\s*alone\b/.test(
+      userText,
+    ) ||
+    /\bjust\s+me\b/.test(userText) ||
+    /\bby\s+my\s*self\b/.test(userText) ||
+    /\bonly\s+me\b/.test(userText) ||
+    /\bsolo\b/.test(userText) ||
+    /\bno\s+roomm?ates?\b/.test(userText)
+
+  if (explicitSolo) {
+    // Shared-only listings reject solo intent.
+    if (listingMode === "shared") return null
+    return 1
+  }
+
+  const roommateMatch = userText.match(
+    /\b(?:with\s+)?(one|two|three|1|2|3)\s+(?:roomm?ates?|partners?|housemates?|other)\b/,
+  )
+  if (roommateMatch) {
+    const word = roommateMatch[1]
+    const n = word === "one" ? 1 : word === "two" ? 2 : word === "three" ? 3 : Number(word)
+    return Math.min(4, n + 1) // "with N roommates" → N+1 occupants
+  }
+
+  const groupMatch = userText.match(
+    /\b(?:we\s+are|there\s+(?:are|will\s+be)|(?:total\s+of\s+)?)(2|3|4|two|three|four)\s+of\s+us\b/,
+  )
+  if (groupMatch) {
+    const w = groupMatch[1]
+    return w === "two" ? 2 : w === "three" ? 3 : w === "four" ? 4 : Number(w)
+  }
+
+  return null
+}
+
+/** Extract the LARGEST NGN amount mentioned anywhere in chat. */
+function detectAgreedPrice(messages: StoredMessage[]): number | null {
+  // Only look at assistant messages — those are where final agreed prices
+  // are restated. User offers shouldn't drive the agreed price by themselves.
+  const text = messages
+    .filter((m) => m.role === "assistant")
+    .map(flatten)
+    .join("\n")
+
+  const re = /(?:₦|NGN|naira|\bN)\s?([\d][\d,\s.]{0,15})(k)?/gi
+  let best: number | null = null
+  for (const m of text.matchAll(re)) {
+    const raw = m[1].replace(/[,\s]/g, "")
+    let n = parseFloat(raw)
+    if (!Number.isFinite(n)) continue
+    if (m[2]) n *= 1000
+    if (n < 1000) continue
+    if (best === null || n > best) best = Math.round(n)
+  }
+  return best
+}
+
+export type Prereqs = {
+  name: string | null
+  occupancy: number | null
+  imageUrl: string | null
+  agreedPrice: number | null
+  missing: string[]
+}
+
+export function extractPrereqs(
+  messages: StoredMessage[],
+  listingMode: "solo" | "shared" | "both",
+  listingMaxRoommates: number,
+  pendingImageUrlFromColumn: string | null,
+): Prereqs {
+  const name = detectName(messages)
+  const occupancy = detectOccupancy(messages, listingMode, listingMaxRoommates)
+  const imageUrl = pendingImageUrlFromColumn ?? detectVerificationImage(messages)
+  const agreedPrice = detectAgreedPrice(messages)
+
+  const missing: string[] = []
+  if (!name) missing.push("your full name")
+  if (!occupancy) {
+    missing.push(
+      listingMode === "shared"
+        ? `how many roommates you will share with (this apartment requires sharing — pick 1, 2 or up to ${Math.max(1, listingMaxRoommates - 1)})`
+        : "how many people will stay (alone, or with 1, 2 or 3 roommates)",
+    )
+  }
+  if (!imageUrl) missing.push("a verification selfie")
+  if (!agreedPrice || agreedPrice <= 0) missing.push("a final agreed price in Naira")
+
+  return { name, occupancy, imageUrl, agreedPrice, missing }
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// Main orchestrator
+// ─────────────────────────────────────────────────────────────────────────
+
+export type CodeStatus =
+  | {
+      status: "ready"
+      code: string
+      groupCode: string
+      url: string
+      sharePrice: number
+      totalPrice: number
+      maxOccupants: number
+      verifiedByName: string
+      bookingId: string
+      paymentStatus: "unpaid" | "paid" | "expired"
+    }
+  | {
+      status: "expired"
+      code: string
+    }
+  | {
+      status: "pending"
+      missing: string[]
+    }
+  | {
+      status: "error"
+      error: string
+    }
+
+/**
+ * Look up an existing code for this session+accommodation, or mint a new one
+ * if all prerequisites are present in the saved chat history.
+ *
+ * This is invoked by the UI sticker on render. It is idempotent: repeated
+ * calls for the same session/accommodation always return the same code (no
+ * "anyhow" generation — exactly one code per booking).
+ */
+export async function getOrMintCodeForSession(
+  db: DB,
+  sessionId: string,
+  accommodationId: string,
+): Promise<CodeStatus> {
+  // 1) Already minted? Return it. We DO NOT filter out expired rows — we
+  // surface them as "expired" status so the sticker can show a clear notice
+  // instead of silently re-minting a fresh code on top of a killed booking.
+  const { data: existingRows, error: existingErr } = await db
+    .from("agreement_codes")
+    .select(
+      "id, code, share_amount, negotiated_price, status, payment_status, group_id, slot_number, occupant_name",
+    )
+    .eq("session_id", sessionId)
+    .eq("accommodation_id", accommodationId)
+    .order("created_at", { ascending: false })
+    .limit(1)
+
+  if (existingErr) {
+    console.error("[agreement-code] existing lookup error:", existingErr.message)
+    return { status: "error", error: "Database lookup failed" }
+  }
+
+  if (existingRows && existingRows.length > 0) {
+    const row = existingRows[0]
+    if (row.status === "expired" || row.payment_status === "expired") {
+      return { status: "expired", code: row.code }
+    }
+    const total = Number(row.negotiated_price ?? 0)
+    const share = Number(row.share_amount ?? 0)
+    // Resolve group code from booking_groups when we have a group_id.
+    let groupCode = row.code
+    let maxOccupants = 1
+    if (row.group_id) {
+      const { data: grp } = await db
+        .from("booking_groups")
+        .select("group_code, max_occupants")
+        .eq("id", row.group_id)
+        .single()
+      if (grp) {
+        groupCode = grp.group_code
+        maxOccupants = Math.max(1, Math.min(4, Number(grp.max_occupants ?? 1)))
+      }
+    }
+    return {
+      status: "ready",
+      code: row.code,
+      groupCode,
+      url: bookingUrl(row.code),
+      sharePrice: share > 0 ? share : total,
+      totalPrice: total,
+      maxOccupants,
+      verifiedByName: row.occupant_name ?? "",
+      bookingId: row.id,
+      paymentStatus: (row.payment_status as "unpaid" | "paid" | "expired") ?? "unpaid",
+    }
+  }
+
+  // 2) Load listing rules + chat history for prereq extraction.
+  const { data: listing, error: listErr } = await db
+    .from("accommodations")
+    .select("id, name, max_roommates, occupancy_mode, min_price")
+    .eq("id", accommodationId)
+    .single()
+
+  if (listErr || !listing) {
+    return { status: "error", error: "Listing not found" }
+  }
+
+  const listingMode = (listing.occupancy_mode ?? "both") as "solo" | "shared" | "both"
+  const listingMaxRoommates = Math.max(1, Math.min(4, Number(listing.max_roommates ?? 1)))
+  const listingMinPrice = Number(listing.min_price ?? 0)
+
+  const { data: chat, error: chatErr } = await db
+    .from("chat_histories")
+    .select("id, messages, pending_verification_image_url")
+    .eq("session_id", sessionId)
+    .eq("accommodation_id", accommodationId)
+    .maybeSingle()
+
+  if (chatErr) {
+    console.error("[agreement-code] chat lookup error:", chatErr.message)
+    return { status: "error", error: "Chat history lookup failed" }
+  }
+
+  if (!chat) {
+    // No chat yet → no booking to mint.
+    return { status: "pending", missing: ["a conversation to start the booking"] }
+  }
+
+  const msgs = Array.isArray(chat.messages) ? (chat.messages as StoredMessage[]) : []
+  const prereqs = extractPrereqs(
+    msgs,
+    listingMode,
+    listingMaxRoommates,
+    chat.pending_verification_image_url ?? null,
+  )
+
+  if (prereqs.missing.length > 0) {
+    return { status: "pending", missing: prereqs.missing }
+  }
+
+  // Reject prices below the listing's secret minimum — keeps the AI honest
+  // even if it agreed to a number it shouldn't have.
+  if (listingMinPrice > 0 && (prereqs.agreedPrice ?? 0) < listingMinPrice) {
+    return {
+      status: "pending",
+      missing: [
+        `a higher agreed price (the secret minimum for this apartment is ₦${listingMinPrice.toLocaleString()} per year)`,
+      ],
+    }
+  }
+
+  // 3) All prereqs met — mint the code, mirroring the negotiate-route logic
+  // for solo vs shared bookings.
+  const totalPrice = prereqs.agreedPrice!
+  const verifiedByName = prereqs.name!
+  const occupancy = prereqs.occupancy!
+  const maxOccupants = Math.min(listingMaxRoommates, occupancy)
+  const shareAmount = Math.ceil(totalPrice / maxOccupants)
+
+  // Look up this seeker's group_id and any matched partner's group_id, so
+  // shared bookings join the partner's existing group instead of creating
+  // a duplicate.
+  const { data: mySeeker } = await db
+    .from("roommate_seekers")
+    .select("id, group_id, slot_number, matched_with")
+    .eq("session_id", sessionId)
+    .eq("accommodation_id", accommodationId)
+    .maybeSingle()
+
+  let groupId: string | null = mySeeker?.group_id ?? null
+  let slotNumber = mySeeker?.slot_number ?? 1
+  const mintedBase = await mintUniqueCodeBase(db)
+  let finalGroupCode: string = mintedBase
+
+  if (!groupId && mySeeker?.matched_with) {
+    const { data: partnerSeeker } = await db
+      .from("roommate_seekers")
+      .select("id, session_id, group_id")
+      .eq("id", mySeeker.matched_with)
+      .maybeSingle()
+    if (partnerSeeker?.group_id) {
+      groupId = partnerSeeker.group_id
+    } else if (partnerSeeker?.session_id) {
+      const { data: partnerCode } = await db
+        .from("agreement_codes")
+        .select("group_id")
+        .eq("session_id", partnerSeeker.session_id)
+        .eq("accommodation_id", accommodationId)
+        .maybeSingle()
+      if (partnerCode?.group_id) groupId = partnerCode.group_id
+    }
+  }
+
+  if (groupId) {
+    const { data: existingGroup } = await db
+      .from("booking_groups")
+      .select("group_code, max_occupants, current_occupants, total_price")
+      .eq("id", groupId)
+      .single()
+    if (existingGroup) {
+      finalGroupCode = existingGroup.group_code
+      slotNumber = Math.min(existingGroup.max_occupants, (existingGroup.current_occupants ?? 0) + 1)
+      await db
+        .from("booking_groups")
+        .update({
+          current_occupants: slotNumber,
+          status: slotNumber >= existingGroup.max_occupants ? "complete" : "forming",
+          updated_at: new Date().toISOString(),
+          ...(Number(existingGroup.total_price ?? 0) <= 0 ? { total_price: totalPrice } : {}),
+        })
+        .eq("id", groupId)
+      if (mySeeker?.id) {
+        await db
+          .from("roommate_seekers")
+          .update({ group_id: groupId, slot_number: slotNumber })
+          .eq("id", mySeeker.id)
+      }
+    }
+  } else {
+    const { data: newGroup, error: groupErr } = await db
+      .from("booking_groups")
+      .insert({
+        group_code: mintedBase,
+        accommodation_id: accommodationId,
+        accommodation_name: listing.name,
+        total_price: totalPrice,
+        max_occupants: maxOccupants,
+        current_occupants: 1,
+        status: maxOccupants === 1 ? "complete" : "forming",
+      })
+      .select("id")
+      .single()
+    if (groupErr || !newGroup) {
+      console.error("[agreement-code] booking_groups insert error:", groupErr?.message)
+      return { status: "error", error: "Failed to create booking group" }
+    }
+    groupId = newGroup.id
+    slotNumber = 1
+    if (mySeeker?.id) {
+      await db
+        .from("roommate_seekers")
+        .update({ group_id: newGroup.id, slot_number: 1 })
+        .eq("id", mySeeker.id)
+    }
+  }
+
+  const personCode = maxOccupants === 1 ? finalGroupCode : `${finalGroupCode}-${slotNumber}`
+
+  const { data: insertedCode, error: codeErr } = await db
+    .from("agreement_codes")
+    .insert({
+      code: personCode,
+      session_id: sessionId,
+      accommodation_id: accommodationId,
+      accommodation_name: listing.name,
+      negotiated_price: totalPrice,
+      status: "active",
+      verified_by_name: verifiedByName,
+      group_id: groupId,
+      slot_number: slotNumber,
+      share_amount: shareAmount,
+      payment_status: "unpaid",
+      occupant_name: verifiedByName,
+      verification_image_url: prereqs.imageUrl,
+    })
+    .select("id")
+    .single()
+
+  if (codeErr || !insertedCode) {
+    // Race recovery: another concurrent request already minted the code for
+    // this (session, accommodation). Postgres unique constraint code 23505.
+    // Re-read the row that won the race and return THAT instead of erroring.
+    const isUniqueViolation =
+      codeErr?.code === "23505" ||
+      (codeErr?.message ?? "").toLowerCase().includes("uniq_agreement_codes_session_accommodation_active") ||
+      (codeErr?.message ?? "").toLowerCase().includes("duplicate key")
+    if (isUniqueViolation) {
+      console.log(
+        "[agreement-code] unique-violation race detected, re-fetching winner for session:",
+        sessionId,
+      )
+      const { data: winner } = await db
+        .from("agreement_codes")
+        .select(
+          "id, code, share_amount, negotiated_price, status, payment_status, group_id, occupant_name",
+        )
+        .eq("session_id", sessionId)
+        .eq("accommodation_id", accommodationId)
+        .neq("status", "expired")
+        .neq("payment_status", "expired")
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle()
+      if (winner) {
+        let winnerGroupCode = winner.code
+        let winnerMaxOccupants = 1
+        if (winner.group_id) {
+          const { data: grp } = await db
+            .from("booking_groups")
+            .select("group_code, max_occupants")
+            .eq("id", winner.group_id)
+            .single()
+          if (grp) {
+            winnerGroupCode = grp.group_code
+            winnerMaxOccupants = Math.max(1, Math.min(4, Number(grp.max_occupants ?? 1)))
+          }
+        }
+        const winnerTotal = Number(winner.negotiated_price ?? 0)
+        const winnerShare = Number(winner.share_amount ?? 0)
+        return {
+          status: "ready",
+          code: winner.code,
+          groupCode: winnerGroupCode,
+          url: bookingUrl(winner.code),
+          sharePrice: winnerShare > 0 ? winnerShare : winnerTotal,
+          totalPrice: winnerTotal,
+          maxOccupants: winnerMaxOccupants,
+          verifiedByName: winner.occupant_name ?? "",
+          bookingId: winner.id,
+          paymentStatus: (winner.payment_status as "unpaid" | "paid" | "expired") ?? "unpaid",
+        }
+      }
+    }
+    console.error("[agreement-code] agreement_codes insert error:", codeErr?.message)
+    return { status: "error", error: "Failed to save agreement code" }
+  }
+
+  // First slot of a shared booking carries the verification image to the group.
+  if (groupId && prereqs.imageUrl && slotNumber === 1) {
+    await db
+      .from("booking_groups")
+      .update({ primary_verification_image_url: prereqs.imageUrl })
+      .eq("id", groupId)
+  }
+
+  // Clear pending image so future fetches don't double-attach.
+  if (prereqs.imageUrl) {
+    await db
+      .from("chat_histories")
+      .update({ pending_verification_image_url: null })
+      .eq("session_id", sessionId)
+      .eq("accommodation_id", accommodationId)
+  }
+
+  // Sync the chat_histories pointer columns so the booking page + admin tab
+  // light up immediately without waiting for a re-fetch.
+  await db
+    .from("chat_histories")
+    .update({
+      agreement_code: personCode,
+      agreed_price: totalPrice,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("session_id", sessionId)
+    .eq("accommodation_id", accommodationId)
+
+  return {
+    status: "ready",
+    code: personCode,
+    groupCode: finalGroupCode,
+    url: bookingUrl(personCode),
+    sharePrice: maxOccupants > 1 ? shareAmount : totalPrice,
+    totalPrice,
+    maxOccupants,
+    verifiedByName,
+    bookingId: insertedCode.id,
+    paymentStatus: "unpaid",
+  }
+}

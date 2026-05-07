@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef, useEffect, useCallback } from "react"
 import { useChat } from "@ai-sdk/react"
 import { DefaultChatTransport } from "ai"
 import React from "react"
@@ -27,6 +27,10 @@ import {
   CheckCircle2,
   Megaphone,
   ArrowRight,
+  Ticket,
+  AlertTriangle,
+  Copy,
+  ExternalLink,
 } from "lucide-react"
 import Link from "next/link"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
@@ -351,6 +355,225 @@ function renderInlineWithLinks(text: string, keyPrefix: string): React.ReactNode
   return out
 }
 
+// ────────────────────────────────────────────────────────────────────────
+// AGREEMENT CODE STICKER
+//
+// Replaces the literal `[GENERATE_CODE]` placeholder that the LLM emits in
+// chat with a real-time card backed by `/api/accommodation/code-status`.
+// The placeholder lives forever in the saved chat message; this component
+// resolves it on every render by fetching the authoritative state from the
+// database.
+//
+// States:
+//   pending  — prerequisites not yet met (name / occupancy / verification
+//              photo / agreed price). Shows a friendly checklist.
+//   ready    — code minted (or already existed). Shows the TBX code with
+//              a copy button and a link to the booking page.
+//   expired  — admin marked the code expired. Shows clear expiry notice.
+//   error    — fetch failed. Shows retry hint.
+//
+// A tiny in-memory cache keyed by `${sessionId}:${accommodationId}` keeps
+// duplicate stickers in the same message (e.g. someone references the code
+// twice) from each issuing their own fetch.
+// ────────────────────────────────────────────────────────────────────────
+type CodeStatus =
+  | { status: "pending"; missing: string[] }
+  | {
+      status: "ready"
+      code: string
+      groupCode: string
+      url: string
+      sharePrice: number
+      totalPrice: number
+      maxOccupants: number
+      verifiedByName: string
+      paymentStatus: "unpaid" | "paid" | "expired"
+    }
+  | { status: "expired"; code: string }
+  | { status: "error"; error: string }
+
+const codeStatusCache = new Map<string, { ts: number; data: CodeStatus }>()
+
+function fetchCodeStatus(sessionId: string, accommodationId: string): Promise<CodeStatus> {
+  const key = `${sessionId}:${accommodationId}`
+  return fetch("/api/accommodation/code-status", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ sessionId, accommodationId }),
+  })
+    .then(async (res) => {
+      const json = (await res.json().catch(() => ({}))) as Partial<CodeStatus> & { error?: string }
+      if (!res.ok || json.status === undefined) {
+        return { status: "error", error: json.error || "Could not load code" } as CodeStatus
+      }
+      const data = json as CodeStatus
+      codeStatusCache.set(key, { ts: Date.now(), data })
+      return data
+    })
+    .catch(() => ({ status: "error", error: "Network error" }) as CodeStatus)
+}
+
+function AgreementCodeSticker({
+  sessionId,
+  accommodationId,
+}: {
+  sessionId: string
+  accommodationId: string
+}) {
+  const [data, setData] = useState<CodeStatus | null>(() => {
+    const cached = codeStatusCache.get(`${sessionId}:${accommodationId}`)
+    return cached && Date.now() - cached.ts < 4000 ? cached.data : null
+  })
+  const [copied, setCopied] = useState(false)
+
+  const refresh = useCallback(() => {
+    fetchCodeStatus(sessionId, accommodationId).then(setData)
+  }, [sessionId, accommodationId])
+
+  useEffect(() => {
+    refresh()
+  }, [refresh])
+
+  // While pending, retry every 6s — a streaming user might still be answering
+  // questions (name, occupancy, verification photo). Once ready/expired we
+  // stop polling.
+  useEffect(() => {
+    if (data?.status !== "pending") return
+    const id = setInterval(refresh, 6000)
+    return () => clearInterval(id)
+  }, [data?.status, refresh])
+
+  if (!data) {
+    return (
+      <span className="my-2 inline-flex items-center gap-2 rounded-xl border border-slate-700/60 bg-slate-800/60 px-3 py-2 text-xs text-slate-400">
+        <Loader2 size={14} className="animate-spin text-cyan-400" />
+        Resolving your agreement code…
+      </span>
+    )
+  }
+
+  if (data.status === "error") {
+    return (
+      <span className="my-2 inline-flex items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
+        <AlertTriangle size={14} />
+        {data.error}
+        <button
+          type="button"
+          onClick={refresh}
+          className="ml-1 underline decoration-dotted hover:text-rose-200"
+        >
+          Retry
+        </button>
+      </span>
+    )
+  }
+
+  if (data.status === "pending") {
+    return (
+      <div className="my-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2.5 max-w-[320px]">
+        <div className="flex items-center gap-2 mb-1">
+          <Ticket size={14} className="text-amber-300" />
+          <span className="text-amber-300 text-[11px] font-semibold uppercase tracking-wide">
+            Code pending
+          </span>
+        </div>
+        <p className="text-amber-100/90 text-xs leading-relaxed">
+          I&apos;ll lock in your agreement code once I have:
+        </p>
+        <ul className="mt-1.5 space-y-1">
+          {data.missing.map((m) => (
+            <li key={m} className="flex items-start gap-1.5 text-[11px] text-amber-100/80">
+              <span className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400" />
+              <span>{m}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  if (data.status === "expired") {
+    return (
+      <div className="my-2 rounded-xl border border-slate-600/60 bg-slate-800/60 px-3 py-2.5 max-w-[320px]">
+        <div className="flex items-center gap-2 mb-1">
+          <Ticket size={14} className="text-slate-400" />
+          <span className="text-slate-400 text-[11px] font-semibold uppercase tracking-wide">
+            Code expired
+          </span>
+        </div>
+        <p className="text-slate-300 text-xs">
+          Your previous code <span className="font-mono text-slate-200">{data.code}</span> is no
+          longer active. Start a new conversation to get a fresh one.
+        </p>
+      </div>
+    )
+  }
+
+  // ready
+  const onCopy = () => {
+    navigator.clipboard.writeText(data.code).then(() => {
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1600)
+    })
+  }
+
+  return (
+    <div className="my-2 rounded-xl border border-cyan-500/40 bg-gradient-to-br from-cyan-500/10 to-cyan-500/5 px-3 py-2.5 max-w-[320px]">
+      <div className="flex items-center gap-2 mb-1.5">
+        <Ticket size={14} className="text-cyan-400" />
+        <span className="text-cyan-400 text-[11px] font-semibold uppercase tracking-wide">
+          Agreement code
+        </span>
+        {data.paymentStatus === "paid" && (
+          <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">
+            <CheckCircle2 size={10} />
+            Paid
+          </span>
+        )}
+      </div>
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-base font-bold text-slate-100 tracking-wider">
+          {data.code}
+        </span>
+        <button
+          type="button"
+          onClick={onCopy}
+          className="inline-flex items-center gap-1 rounded-lg border border-slate-600/60 bg-slate-800/60 px-2 py-1 text-[11px] font-medium text-slate-300 hover:bg-slate-700/60 hover:text-slate-100 transition-colors"
+          aria-label="Copy code"
+        >
+          {copied ? <CheckCircle2 size={11} className="text-emerald-400" /> : <Copy size={11} />}
+          {copied ? "Copied" : "Copy"}
+        </button>
+      </div>
+      {data.sharePrice > 0 && (
+        <p className="mt-1 text-[11px] text-slate-400">
+          {data.maxOccupants > 1 ? "Your share" : "Agreed"}:{" "}
+          <span className="text-slate-200 font-semibold">
+            ₦{data.sharePrice.toLocaleString()}
+          </span>
+          {data.maxOccupants > 1 && data.totalPrice > 0 && (
+            <>
+              {" "}
+              <span className="text-slate-500">
+                · total ₦{data.totalPrice.toLocaleString()}
+              </span>
+            </>
+          )}
+        </p>
+      )}
+      <a
+        href={data.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 px-2.5 py-1.5 text-[11px] font-semibold text-cyan-300 transition-colors"
+      >
+        Open booking page
+        <ExternalLink size={11} />
+      </a>
+    </div>
+  )
+}
+
 // Detects image URLs, video URLs, roommate profile tags, and match notification tags in AI responses.
 function renderMessageContent(
   text: string,
@@ -448,6 +671,38 @@ function renderMessageContent(
             onUploaded={(url) => onVerificationUploaded?.(url)}
           />,
         )
+      } else if (/\[GENERATE_CODE(?:_URL)?\]/.test(line)) {
+        // The LLM emitted the agreement-code placeholder. Strip BOTH the
+        // [GENERATE_CODE] and [GENERATE_CODE_URL] tokens from the line and
+        // render a single AgreementCodeSticker — the sticker fetches the
+        // real code from /api/accommodation/code-status. We keep any
+        // surrounding text the LLM wrote ("Your code is …") so the message
+        // still reads naturally.
+        const stripped = line
+          .replace(/\s*[—-]\s*\[GENERATE_CODE_URL\]/g, "")
+          .replace(/\[GENERATE_CODE_URL\]/g, "")
+          .replace(/\[GENERATE_CODE\]/g, "")
+          .replace(/\s{2,}/g, " ")
+          .replace(/[:;,]\s*$/g, "")
+          .trim()
+        if (stripped) {
+          elements.push(
+            <span key={`ln-${partIdx}-${i}-text`}>
+              {renderInlineWithLinks(stripped, `ln-${partIdx}-${i}`)}
+              {"\n"}
+            </span>,
+          )
+        }
+        elements.push(
+          <AgreementCodeSticker
+            key={`code-${partIdx}-${i}`}
+            sessionId={sessionId}
+            accommodationId={accommodationId}
+          />,
+        )
+        if (i < lines.length - 1) {
+          elements.push(<span key={`ln-${partIdx}-${i}-br`}>{"\n"}</span>)
+        }
       } else {
         // Inline markdown link parsing. Keep the trailing newline so the
         // whitespace-pre-wrap container preserves line breaks between
