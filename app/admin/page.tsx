@@ -112,6 +112,12 @@ interface Accommodation {
   max_price: number
   rooms_available: number
   max_roommates: number
+  /**
+   * 'solo'   — apartment is for one person only. AI must reject merge requests.
+   * 'shared' — apartment is for groups only (2–4). AI must require a roommate count.
+   * 'both'   — student can choose; AI asks for clarity before generating a code.
+   */
+  occupancy_mode: "solo" | "shared" | "both"
   amenities: string[]
   description: string
   image_url: string
@@ -1217,6 +1223,7 @@ export default function AdminPage() {
                         amenities: [],
                         rooms_available: 1,
                         max_roommates: 1,
+                        occupancy_mode: "both",
                         min_price: 10000,
                         max_price: 30000,
                         ai_rules: "",
@@ -1271,13 +1278,35 @@ export default function AdminPage() {
                           className={inputCls}
                         />
                       </Field>
-                      <Field label="Max Roommates per Apartment (1–4)">
+                      <Field label="Occupancy Mode — who can book this apartment">
+                        <select
+                          value={editingAccom.occupancy_mode ?? "both"}
+                          onChange={(e) => {
+                            const mode = e.target.value as "solo" | "shared" | "both"
+                            // Auto-clamp max_roommates to make the modes consistent:
+                            //   solo   -> always 1
+                            //   shared -> at least 2 (default 2)
+                            //   both   -> keep current, but at least 2 (default 4)
+                            const currentMax = editingAccom.max_roommates ?? 1
+                            const nextMax =
+                              mode === "solo" ? 1 : mode === "shared" ? Math.max(2, currentMax) : Math.max(2, currentMax)
+                            setEditingAccom({ ...editingAccom, occupancy_mode: mode, max_roommates: nextMax })
+                          }}
+                          className={inputCls}
+                        >
+                          <option value="solo">Solo only — one person, no roommates allowed</option>
+                          <option value="shared">Shared only — must have 2+ roommates</option>
+                          <option value="both">Flexible — student can choose solo or shared</option>
+                        </select>
+                      </Field>
+                      <Field label="Max Roommates per Apartment (cap for shared / flexible)">
                         <select
                           value={editingAccom.max_roommates ?? 1}
                           onChange={(e) =>
                             setEditingAccom({ ...editingAccom, max_roommates: Number(e.target.value) })
                           }
-                          className={inputCls}
+                          disabled={editingAccom.occupancy_mode === "solo"}
+                          className={`${inputCls} ${editingAccom.occupancy_mode === "solo" ? "opacity-50 cursor-not-allowed" : ""}`}
                         >
                           <option value={1}>1 — Solo only</option>
                           <option value={2}>2 — Up to 2 roommates</option>

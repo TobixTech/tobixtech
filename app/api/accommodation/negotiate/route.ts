@@ -206,10 +206,28 @@ IMPORTANT MEDIA RULES:
 ==============================`
 
       const maxRoommates = Math.max(1, Math.min(4, Number(listing.max_roommates ?? 1)))
-      const sharingNote =
-        maxRoommates > 1
-          ? `This room can be shared by up to ${maxRoommates} students. The negotiated price is the TOTAL per year — students who match as roommates will split it. If the student wants to share, suggest the roommate matching feature so a partner can be found.`
-          : `This is a SOLO listing — only one student can occupy it. Do not suggest splitting or roommate matching for this listing.`
+      // Admin-controlled flag — 'solo' | 'shared' | 'both'. Defaults to 'both'
+      // for legacy rows. The AI must obey this strictly. The previous behavior
+      // (infer from max_roommates only) caused students on flexible listings
+      // to get auto-shared and on shared-only listings to be quoted solo prices.
+      const occupancyMode: "solo" | "shared" | "both" =
+        (listing as { occupancy_mode?: string })?.occupancy_mode === "solo"
+          ? "solo"
+          : (listing as { occupancy_mode?: string })?.occupancy_mode === "shared"
+            ? "shared"
+            : "both"
+
+      let sharingNote: string
+      if (occupancyMode === "solo" || maxRoommates <= 1) {
+        sharingNote = `OCCUPANCY MODE: SOLO ONLY.
+This apartment is for ONE person. Do NOT offer splitting, roommates, or merging. If the student asks for a roommate, politely explain this listing is solo only and offer to show other listings that allow sharing. Do NOT proceed to code generation if the student insists on sharing — instead, end the negotiation gracefully.`
+      } else if (occupancyMode === "shared") {
+        sharingNote = `OCCUPANCY MODE: SHARED ONLY (up to ${maxRoommates} students).
+This apartment must be booked with roommates — solo bookings are not allowed. The negotiated price is the TOTAL per year, split equally between roommates. ALWAYS ask the student how many roommates they will share with (1, 2, or up to ${maxRoommates - 1}). If the student wants to stay alone, kindly tell them this listing requires sharing and offer to show solo-friendly listings instead.`
+      } else {
+        sharingNote = `OCCUPANCY MODE: FLEXIBLE — student chooses (up to ${maxRoommates} total).
+This apartment can be booked solo OR shared. The student MUST clearly tell you their preference before you generate a code. Ask EXPLICITLY: "Will you be staying alone, or with 1, 2 or 3 roommates?" Do not assume. If they say "alone" / "just me" / "solo": treat as solo, code has NO suffix, full price is theirs. If they say "with N roommates": code gets a -1 slot suffix, price splits ${maxRoommates}-ways or based on their choice. NEVER auto-default — always confirm.`
+      }
 
       // Does this session already have a matched roommate partner with a code
       // for the same listing? If yes, the AI should know not to issue a new
@@ -913,7 +931,7 @@ RULES FOR USING THIS DATA:
           if (!existingForSession) {
             const { data: codeListing } = await db
               .from("accommodations")
-              .select("name, max_roommates, min_price")
+              .select("name, max_roommates, min_price, occupancy_mode")
               .eq("id", accommodationId)
               .single()
 
@@ -923,6 +941,12 @@ RULES FOR USING THIS DATA:
               Math.min(4, Number(codeListing?.max_roommates ?? 1)),
             )
             const listingMinPrice = Number(codeListing?.min_price ?? 0)
+            const listingOccupancyMode: "solo" | "shared" | "both" =
+              (codeListing as { occupancy_mode?: string } | null)?.occupancy_mode === "solo"
+                ? "solo"
+                : (codeListing as { occupancy_mode?: string } | null)?.occupancy_mode === "shared"
+                  ? "shared"
+                  : "both"
 
             // ──────────────────────────────────────────────────────────────
             // PRE-FLIGHT GATES (v7 — name + occupancy + image required)
@@ -1002,10 +1026,14 @@ RULES FOR USING THIS DATA:
               !!pendingImageUrl ||
               /\[verification_image_received:\s*https?:\/\/[^\]]+\]/.test(allChatTextLower)
 
-            // 3) OCCUPANCY — explicit number (alone | 1 | 2 | 3 roommates)
+            // 3) OCCUPANCY — explicit number (alone | 1 | 2 | 3 roommates).
+            //    Honors the listing's admin-set occupancy_mode:
+            //      solo   -> always 1, ignore any roommate phrases
+            //      shared -> must be >=2, reject "alone" intent
+            //      both   -> student must explicitly pick (no default)
             let occupancyChoice: number | null = null
-            if (listingMaxOccupants === 1) {
-              // Solo-only listing — implicit
+            if (listingMaxOccupants === 1 || listingOccupancyMode === "solo") {
+              // Solo-only listing — implicit, regardless of student phrasing
               occupancyChoice = 1
             } else {
               const explicitSolo =
@@ -1044,11 +1072,31 @@ RULES FOR USING THIS DATA:
               }
             }
 
+            // Mode-aware validation. For 'shared' listings, an "alone"
+            // intent (occupancyChoice === 1) is invalid — we override
+            // occupancyChoice back to null so the student is asked to pick
+            // a real roommate count.
+            if (listingOccupancyMode === "shared" && occupancyChoice === 1) {
+              console.log(
+                "[negotiate] shared-only listing rejected solo intent, asking for roommate count, session:",
+                sessionId,
+              )
+              occupancyChoice = null
+            }
+
             // Combine into a single "missing prerequisites" list so we
             // can produce a single friendly nudge instead of three.
             const missing: string[] = []
             if (!detectedName) missing.push("your full name")
-            if (!occupancyChoice) missing.push("how many people will stay (alone, or with 1-3 roommates)")
+            if (!occupancyChoice) {
+              missing.push(
+                listingOccupancyMode === "shared"
+                  ? `how many roommates you will share with (1, 2 or up to ${listingMaxOccupants - 1}) — this apartment requires sharing`
+                  : listingOccupancyMode === "solo"
+                    ? "" // solo listings auto-resolve to 1; this branch should never trigger
+                    : "how many people will stay (alone, or with 1, 2 or 3 roommates)",
+              )
+            }
             if (!imageReceived) missing.push("a verification selfie")
 
             if (missing.length > 0) {
