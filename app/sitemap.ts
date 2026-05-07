@@ -57,6 +57,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Talk to Tobix — community board index page. Individual threads are
     // appended below as dynamic entries.
     { url: `${BASE}/talk`, lastModified: NOW, changeFrequency: "hourly", priority: 0.95 },
+    // Talk-to-Tobix category landing pages — each one is its own indexable
+    // hub for the long-tail query "FUOYE <topic>" (e.g. "FUOYE admission",
+    // "FUOYE accommodation"). Keeping them at high priority so Google
+    // indexes them ahead of individual threads.
+    { url: `${BASE}/talk/category/admission`, lastModified: NOW, changeFrequency: "daily", priority: 0.9 },
+    { url: `${BASE}/talk/category/accommodation`, lastModified: NOW, changeFrequency: "daily", priority: 0.9 },
+    { url: `${BASE}/talk/category/jamb`, lastModified: NOW, changeFrequency: "daily", priority: 0.9 },
+    { url: `${BASE}/talk/category/courses`, lastModified: NOW, changeFrequency: "daily", priority: 0.88 },
+    { url: `${BASE}/talk/category/student-life`, lastModified: NOW, changeFrequency: "daily", priority: 0.88 },
+    { url: `${BASE}/talk/category/general`, lastModified: NOW, changeFrequency: "daily", priority: 0.85 },
     // FAQ — high-leverage rich-result page for long-tail student queries.
     { url: `${BASE}/faq`, lastModified: NOW, changeFrequency: "weekly", priority: 0.92 },
     { url: `${BASE}/tobix-ai`, lastModified: NOW, changeFrequency: "monthly", priority: 0.8, images: [IKEH_PHOTO, TOBIX_LOGO] },
