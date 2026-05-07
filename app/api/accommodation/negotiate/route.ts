@@ -875,20 +875,29 @@ RULES FOR USING THIS DATA:
       }
 
       // ──────────────────────────────────────────────────────────────────
-      // CODE DETECTION (v9)
+      // CODE MINTING — moved to /api/accommodation/code-status (v10).
       //
-      // Two signals that the LLM wants to issue a code:
-      //   (a) The expected case — it followed v9 instructions and emitted
-      //       the literal token `[GENERATE_CODE]`.
-      //   (b) The defensive case — it ignored instructions and invented a
-      //       literal code (legacy 6-char "TBX4K9" or new-style "TBX-2A4F9").
-      //       We still mint a real one and rewrite the message, so the
-      //       student never sees the LLM's invention.
+      // The streamed assistant message has already been saved to
+      // chat_histories above. It contains the literal placeholders
+      // `[GENERATE_CODE]` and `[GENERATE_CODE_URL]` whenever the LLM
+      // wanted to issue a code. The UI's <AgreementCodeSticker /> resolves
+      // those placeholders at render time by POSTing to
+      //   /api/accommodation/code-status
+      // which validates all prerequisites (name, occupancy, verification
+      // image, agreed price) against the saved history and mints the
+      // unique code idempotently. This guarantees:
+      //   * exactly ONE code per session+listing (no "anyhow" generation)
+      //   * codes are derived from real data, not from anything the LLM
+      //     hallucinated mid-stream
+      //   * the placeholder lives forever in chat history; refreshing the
+      //     page re-fetches the same code on render.
       //
-      // We treat ANY of these signals as "the LLM wants a code". The backend
-      // ALWAYS mints the real code via mintUniqueCodeBase() — we never trust
-      // whatever the LLM picked.
+      // The legacy detection / mint block below is intentionally left as
+      // unreachable code for reference and is no longer exercised.
       // ──────────────────────────────────────────────────────────────────
+      return
+
+      // eslint-disable-next-line no-unreachable
       const placeholderRequested = /\[GENERATE_CODE(?:_URL)?\]/.test(text)
       const inventedLegacy = text.match(/\b(TBX[A-HJ-NP-Z2-9]{3})\b/)?.[1] ?? null
       const inventedNew = text.match(/\b(TBX-[A-HJ-NP-Z2-9]{5})\b/)?.[1] ?? null
