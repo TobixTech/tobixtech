@@ -1,5 +1,6 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
+import { ScreeningCalculatorInline } from "@/components/screening-calculator"
 
 /**
  * Lightweight Markdown renderer for Talk thread bodies.
@@ -39,9 +40,19 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
   let remaining = text
   let i = 0
 
-  // Combined regex: links | inline code | bold | italic
+  // Combined regex (in priority order):
+  //   1. $Cal$  — custom Tobix shortcode that renders a clickable
+  //      "Calculate your screening points" trigger. Authors can drop
+  //      $Cal$ anywhere in a post body and it becomes a live button.
+  //      Optional label form: $Cal: My label$ overrides the default
+  //      link text. Matched FIRST so it doesn't get swallowed by the
+  //      bold/italic asterisk patterns.
+  //   2. [text](href)
+  //   3. `inline code`
+  //   4. **bold**
+  //   5. *italic*
   const pattern =
-    /\[([^\]]+)\]\(([^)\s]+)\)|`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*/
+    /\$Cal(?::\s*([^$]+))?\$|\[([^\]]+)\]\(([^)\s]+)\)|`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*/
 
   while (remaining.length > 0) {
     const match = pattern.exec(remaining)
@@ -54,10 +65,18 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
       nodes.push(remaining.slice(0, match.index))
     }
 
-    const [whole, linkText, linkHref, codeText, boldText, italicText] = match
+    const [whole, calLabel, linkText, linkHref, codeText, boldText, italicText] = match
     const k = `${keyPrefix}-${i++}`
 
-    if (linkText && linkHref) {
+    // The $Cal$ shortcode — capture group 1 = optional label.
+    // We test on `whole` so an empty $Cal$ (no label) still matches.
+    if (whole.startsWith("$Cal")) {
+      nodes.push(
+        <ScreeningCalculatorInline key={k}>
+          {calLabel ? calLabel.trim() : undefined}
+        </ScreeningCalculatorInline>,
+      )
+    } else if (linkText && linkHref) {
       const isInternal = linkHref.startsWith("/")
       if (isInternal) {
         nodes.push(

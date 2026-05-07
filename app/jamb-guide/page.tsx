@@ -17,6 +17,7 @@ import Link from "next/link"
 import Script from "next/script"
 import type { Metadata } from "next"
 import { getSiteConfig } from "@/lib/site-config"
+import { ScreeningCalculatorButton } from "@/components/screening-calculator"
 
 const PAGE_URL = "https://tobixtech.name.ng/jamb-guide"
 const OG_IMAGE = "https://tobixtech.name.ng/ikeh-dominion.jpg"
@@ -168,18 +169,22 @@ const steps = [
   },
   {
     phase: "Phase 3",
-    title: "FUOYE Post-UTME & Screening",
+    title: "FUOYE Screening (UTME + O'Level + Sittings)",
     icon: CheckCircle,
     color: "text-teal-400",
     bg: "bg-teal-400/10",
     border: "border-teal-400/20",
     items: [
-      "Monitor the FUOYE official website (fuoye.edu.ng) for Post-UTME announcements",
-      "Register for FUOYE Post-UTME when applications open (usually June–August)",
-      "Pay the Post-UTME screening fee and fill in the application form online",
-      "Take the Post-UTME screening exam on the scheduled date on campus",
-      "Check your combined aggregate score on the FUOYE admission portal",
-      "Check admission status on CAPS (JAMB's Central Admission Processing System)",
+      // FUOYE does NOT run a traditional Post-UTME exam. They screen
+      // using a fixed formula: UTME (60 pts) + O'Level (30 pts) +
+      // Sittings (10 pts) = 100. Worded carefully here to stay accurate.
+      "Monitor the FUOYE official website (fuoye.edu.ng) for screening announcements",
+      "Register for FUOYE screening when applications open (usually June–August)",
+      "Pay the screening fee and complete the online application form",
+      "Upload your O'Level result(s) — best 5 credits in relevant subjects",
+      "Indicate whether you used 1 sitting (10 pts) or 2 sittings (6 pts) for O'Level",
+      "FUOYE computes your aggregate: UTME ÷ 400 × 60, plus O'Level credits, plus sittings = score out of 100",
+      "Check your aggregate on the FUOYE admission portal — and on CAPS",
       "Accept your admission on the JAMB CAPS portal when offered",
     ],
   },
@@ -204,7 +209,7 @@ const steps = [
 
 const mistakes = [
   "Not checking FUOYE's specific course requirements before selecting subjects",
-  "Missing Post-UTME registration deadlines — FUOYE lists close fast",
+  "Missing FUOYE screening registration deadlines — lists close fast",
   "Forgetting to accept admission on the JAMB CAPS portal",
   "Coming for clearance without original documents — photocopies alone won't work",
   "Not bringing enough passport photographs (bring at least 10)",
@@ -217,7 +222,7 @@ const timeline = [
   { month: "Feb–Mar", event: "JAMB registration opens" },
   { month: "Apr–May", event: "JAMB CBT exam period" },
   { month: "May–Jun", event: "JAMB results released" },
-  { month: "Jun–Aug", event: "FUOYE Post-UTME registration & exam" },
+  { month: "Jun–Aug", event: "FUOYE screening registration (UTME + O'Level + sittings)" },
   { month: "Aug–Sep", event: "Admission offers on JAMB CAPS" },
   { month: "Sep–Oct", event: "FUOYE clearance and registration" },
   { month: "Oct", event: "Orientation week for fresh students" },
@@ -266,6 +271,17 @@ export default async function JambGuidePage() {
             <Badge className="bg-cyan-400/10 text-cyan-400 border border-cyan-400/30 text-xs">{academicYear} Session</Badge>
             <Badge className="bg-green-400/10 text-green-400 border border-green-400/20 text-xs">Free Guide</Badge>
             <Badge className="bg-white/5 text-gray-400 border border-white/10 text-xs">Updated Regularly</Badge>
+          </div>
+          {/* Primary CTA: pop the screening calculator. Most aspirants
+              landing here are checking whether they will make a specific
+              FUOYE department's bar — let them compute their aggregate
+              in one tap before they read the rest of the guide. */}
+          <div className="pt-2">
+            <ScreeningCalculatorButton
+              size="lg"
+              label="Calculate My FUOYE Screening Points"
+              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-900 shadow-lg shadow-cyan-500/20 transition-colors"
+            />
           </div>
         </div>
       </section>
