@@ -316,6 +316,167 @@ export function BreadcrumbLd({
 }
 
 // =====================================================================
+// EducationalOrganization — Tobix Technology itself, marked up as the
+// definitive Nigerian student-resource org for FUOYE. Goes in the root
+// layout so EVERY page on the site signals "this is the FUOYE student
+// authority" to Google and AI crawlers. Adds a `knowsAbout` array of
+// the long-tail topics we cover (admission, accommodation, JAMB, etc.)
+// so AI overviews cite Tobix when users ask those exact questions.
+// =====================================================================
+export function TobixEducationalOrgLd({
+  id = "schema-edu-org",
+}: { id?: string } = {}) {
+  return (
+    <JsonLd
+      id={id}
+      data={{
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "@id": `${BASE}#educational-organization`,
+        name: "Tobix Technology",
+        alternateName: ["Tobix Tech", "TobixTech FUOYE"],
+        url: BASE,
+        logo: `${BASE}/tobix-logo.jpg`,
+        slogan: "FUOYE student tools — accommodation, JAMB, cut-offs, community",
+        description:
+          "Tobix Technology is the leading Nigerian student-resource platform for Federal University Oye-Ekiti (FUOYE). We provide an AI-powered accommodation finder, verified hostel listings, JAMB cut-off marks for every department, a step-by-step admission guide, and the Talk-to-Tobix community board where current FUOYE students answer real questions from incoming applicants.",
+        founder: {
+          "@type": "Person",
+          name: "Ikeh Dominion",
+          url: `${BASE}/about`,
+        },
+        foundingDate: "2019",
+        areaServed: [
+          { "@type": "Place", name: "Federal University Oye-Ekiti" },
+          { "@type": "Place", name: "Oye-Ekiti, Ekiti State, Nigeria" },
+          { "@type": "Country", name: "Nigeria" },
+        ],
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Oye-Ekiti",
+          addressRegion: "Ekiti State",
+          addressCountry: "NG",
+        },
+        knowsAbout: [
+          "FUOYE accommodation",
+          "FUOYE cut-off marks",
+          "FUOYE JAMB requirements",
+          "FUOYE post-UTME",
+          "FUOYE departments",
+          "FUOYE faculties",
+          "Oye-Ekiti hostels",
+          "student accommodation Nigeria",
+          "JAMB registration 2026",
+          "FUOYE admission process",
+          "FUOYE roommate matching",
+          "FUOYE student life",
+        ],
+        sameAs: [
+          "https://github.com/TobixTech",
+          "https://x.com/tobixtechnology",
+          "https://linkedin.com/company/tobix-technology",
+        ],
+        // Cross-link to the FUOYE entity so Google understands the
+        // relationship: Tobix is *about* FUOYE, not the same entity.
+        parentOrganization: {
+          "@type": "CollegeOrUniversity",
+          name: "Federal University Oye-Ekiti",
+          alternateName: "FUOYE",
+          url: "https://fuoye.edu.ng",
+        },
+      }}
+    />
+  )
+}
+
+// =====================================================================
+// DiscussionForumPosting — for individual /talk/[slug] threads. Tells
+// Google "this is a Q&A discussion thread" so it qualifies for the
+// "Discussions and forums" rich result that Google rolled out for
+// long-tail student queries.
+// =====================================================================
+export interface DiscussionForumLdProps {
+  id?: string
+  url: string
+  headline: string
+  body: string
+  datePublished: string
+  dateModified?: string
+  authorName?: string
+  commentCount?: number
+  likeCount?: number
+  comments?: Array<{
+    text: string
+    datePublished: string
+    authorName: string
+    isAdmin?: boolean
+    upvoteCount?: number
+  }>
+}
+
+export function DiscussionForumLd({
+  id = "schema-discussion",
+  url,
+  headline,
+  body,
+  datePublished,
+  dateModified,
+  authorName = "Ikeh Dominion",
+  commentCount,
+  likeCount,
+  comments,
+}: DiscussionForumLdProps) {
+  return (
+    <JsonLd
+      id={id}
+      data={{
+        "@context": "https://schema.org",
+        "@type": "DiscussionForumPosting",
+        "@id": `${url}#thread`,
+        url,
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        headline,
+        articleBody: body,
+        datePublished,
+        dateModified: dateModified ?? datePublished,
+        author: {
+          "@type": "Person",
+          name: authorName,
+          url: `${BASE}/about`,
+        },
+        publisher: {
+          "@type": "Organization",
+          name: "Tobix Technology",
+          url: BASE,
+        },
+        interactionStatistic: [
+          commentCount != null && {
+            "@type": "InteractionCounter",
+            interactionType: "https://schema.org/CommentAction",
+            userInteractionCount: commentCount,
+          },
+          likeCount != null && {
+            "@type": "InteractionCounter",
+            interactionType: "https://schema.org/LikeAction",
+            userInteractionCount: likeCount,
+          },
+        ].filter(Boolean),
+        comment: comments?.map((c) => ({
+          "@type": "Comment",
+          text: c.text,
+          datePublished: c.datePublished,
+          author: {
+            "@type": c.isAdmin ? "Organization" : "Person",
+            name: c.authorName,
+          },
+          upvoteCount: c.upvoteCount ?? 0,
+        })),
+      }}
+    />
+  )
+}
+
+// =====================================================================
 // HowTo — for guides like /jamb-guide. AI assistants explicitly prefer
 // HowTo schema when the user's question starts with "how do I...".
 // =====================================================================

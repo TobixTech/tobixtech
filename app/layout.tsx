@@ -7,6 +7,7 @@ import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
+import { TobixEducationalOrgLd } from "@/components/seo/json-ld"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -270,6 +271,12 @@ export default function RootLayout({
         })}} />
       </head>
       <body className={inter.className}>
+        {/* Sitewide EducationalOrganization schema — tells Google / AI
+            crawlers on every single page that Tobix Technology is the
+            authoritative FUOYE student-resource org. Helps brand searches
+            and qualifies the whole domain for Discussions/Forums rich
+            results when individual /talk threads are indexed. */}
+        <TobixEducationalOrgLd />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <div className="relative min-h-screen flex flex-col bg-background text-foreground">
             <Navigation />

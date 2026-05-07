@@ -54,6 +54,7 @@ import {
 import { EscrowStaffTab } from "./escrow-staff-tab"
 import { AccommodationRequestsTab } from "./accommodation-requests-tab"
 import { MergesTab } from "./merges-tab"
+import { TalkTab } from "./talk-tab"
 
 type Tab =
   | "accommodations"
@@ -72,6 +73,7 @@ type Tab =
   | "booking_groups"
   | "merges"
   | "escrow"
+  | "talk"
 
 interface HostelApplication {
   id: string
@@ -1124,6 +1126,11 @@ export default function AdminPage() {
       id: "merges",
       label: "Merges",
       icon: <Users2 size={14} />,
+    },
+    {
+      id: "talk",
+      label: "Talk to Tobix",
+      icon: <MessageCircle size={14} />,
     },
   ]
 
@@ -4125,6 +4132,11 @@ export default function AdminPage() {
             tool. Reads/writes /api/admin/merge. Use to combine two bookings on
             the same listing into one shared group when students agree off-AI. */}
         {tab === "merges" && <MergesTab />}
+
+        {/* Talk to Tobix — community discussion board. Create posts that
+            Google can index, reply to student comments as Tobix, moderate
+            (hide / delete) abusive content. Lives in ./talk-tab.tsx. */}
+        {tab === "talk" && <TalkTab />}
 
       </div>
     </div>
