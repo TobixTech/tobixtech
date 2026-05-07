@@ -19,6 +19,7 @@ import { CommentSection } from "@/components/talk/comment-section"
 import { MarkThreadNotificationsRead } from "@/components/talk/mark-notifications-read"
 import { ShareButton } from "@/components/talk/share-button"
 import { RelatedPosts } from "@/components/talk/related-posts"
+import { PostBody } from "@/components/talk/post-body"
 
 const BASE_URL = "https://tobixtech.name.ng"
 
@@ -59,10 +60,15 @@ const CATEGORY_META: Record<string, { label: string; color: string; bg: string; 
   general:       { label: "General",       color: "text-slate-300", bg: "bg-slate-500/10", border: "border-slate-500/20" },
 }
 
-export const revalidate = 30
-// Allow on-demand SSR for any slug (including ones not in
-// generateStaticParams). Unknown slugs cleanly return 404 below.
-export const dynamicParams = true
+// Render this page on every request. We MUST be dynamic because we
+// read auth cookies via createClient() to personalize comments and
+// like-state. Mixing `revalidate` (which signals "static + ISR") with
+// `cookies()` was the cause of the DYNAMIC_SERVER_USAGE crash that
+// 500'd every Talk thread (e.g.
+// /talk/fuoye-cut-off-mark-2026-2027-departments). Forcing dynamic
+// also means new comments / likes appear instantly with no 30s stale
+// window — the right tradeoff for a live forum.
+export const dynamic = "force-dynamic"
 
 // Build per-post metadata so each thread has its own crawlable title /
 // description / canonical URL — the foundation of long-tail SEO.
@@ -372,13 +378,15 @@ export default async function TalkPostPage({
             </figure>
           )}
 
-          {/* Body */}
-          <div className="prose prose-invert prose-sm md:prose-base max-w-none mb-10">
-            {post.body.split("\n\n").map((para, i) => (
-              <p key={i} className="text-gray-300 leading-relaxed whitespace-pre-wrap mb-4">
-                {para}
-              </p>
-            ))}
+          {/* Body — rendered through PostBody so editorial Markdown
+              (headings, bold, lists, internal links, blockquotes) gets
+              real semantic HTML. This is critical for SEO: Google needs
+              proper H2/H3 structure to surface featured snippets, and
+              for accessibility (screen readers announce list/heading
+              landmarks correctly). XSS-safe — never uses
+              dangerouslySetInnerHTML. */}
+          <div className="max-w-none mb-10 text-[15px] md:text-base">
+            <PostBody body={post.body} />
           </div>
 
           {/* Tags */}

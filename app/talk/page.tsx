@@ -41,8 +41,12 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 }
 
-// Force dynamic rendering so freshly-pinned/published posts always show.
-export const revalidate = 60
+// Force fully dynamic rendering. We MUST be dynamic because we read
+// auth cookies via createClient() (for the notifications bell + future
+// per-user states). Mixing `revalidate` with `cookies()` was crashing
+// every Talk page with DYNAMIC_SERVER_USAGE. SSR on every request is
+// the right tradeoff for a forum index — newest posts always visible.
+export const dynamic = "force-dynamic"
 
 interface TalkPostRow {
   id: string
@@ -87,6 +91,12 @@ function timeAgo(iso: string) {
 export default async function TalkIndexPage() {
   const supabase = await createClient()
 
+  // No artificial limit: the user explicitly asked that the Talk index
+  // surface every published post. We still cap at 200 as a hard safety
+  // ceiling so a malicious actor flooding posts cannot ever blow the
+  // page up — but we are nowhere near that threshold today, so in
+  // practice every post renders. Pinned posts float to the top, then
+  // newest first.
   const { data: posts } = await supabase
     .from("talk_posts")
     .select(
@@ -95,7 +105,7 @@ export default async function TalkIndexPage() {
     .eq("is_published", true)
     .order("is_pinned", { ascending: false })
     .order("created_at", { ascending: false })
-    .limit(60)
+    .limit(200)
 
   const list = (posts ?? []) as TalkPostRow[]
 

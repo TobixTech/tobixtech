@@ -162,7 +162,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 }
 
-export const revalidate = 60
+// Force fully dynamic rendering — same reason as /talk and
+// /talk/[slug]. The cookie-based supabase client makes ISR impossible
+// here, and trying to mix the two was 500'ing every category page.
+export const dynamic = "force-dynamic"
 
 function timeAgo(iso: string) {
   const diff = Date.now() - new Date(iso).getTime()
