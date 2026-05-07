@@ -204,13 +204,15 @@ export default function AdmissionClient({ faculties, departments, academicYear }
                     </div>
                   </div>
                 </div>
-                {/* Per-card calculator link — lets aspirants instantly
-                    check whether they meet THIS specific dept's bar. */}
+                {/* Per-card calculator link — opens the shared calc
+                    dialog with THIS dept already selected so the
+                    candidate gets dept-specific advice immediately. */}
                 <div className="mt-3 pt-3 border-t border-slate-800 flex items-center justify-end">
                   <ScreeningCalculatorButton
                     size="sm"
-                    label="Calculate for this dept"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-cyan-400/10 hover:bg-cyan-400/20 border border-cyan-400/20 text-cyan-300 transition-colors"
+                    targetDeptId={dept.id}
+                    label={`Calculate for ${dept.name.length > 22 ? "this dept" : dept.name}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-cyan-400/10 hover:bg-cyan-400/20 border border-cyan-400/20 text-cyan-300 transition-colors max-w-full truncate"
                   />
                 </div>
               </div>
@@ -282,12 +284,15 @@ export default function AdmissionClient({ faculties, departments, academicYear }
                             </div>
                           </div>
                         </div>
-                        {/* Calculator link per dept — same shared modal. */}
+                        {/* Per-card calculator — pre-selects this dept
+                            so Tobix's advice is dept-specific the
+                            moment the dialog opens. */}
                         <div className="mt-3 pt-3 border-t border-slate-800 flex items-center justify-end">
                           <ScreeningCalculatorButton
                             size="sm"
-                            label="Calculate for this dept"
-                            className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-cyan-400/10 hover:bg-cyan-400/20 border border-cyan-400/20 text-cyan-300 transition-colors"
+                            targetDeptId={dept.id}
+                            label={`Calculate for ${dept.name.length > 22 ? "this dept" : dept.name}`}
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-cyan-400/10 hover:bg-cyan-400/20 border border-cyan-400/20 text-cyan-300 transition-colors max-w-full truncate"
                           />
                         </div>
                       </div>
