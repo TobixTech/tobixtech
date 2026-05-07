@@ -14,10 +14,16 @@ const TOBIX_LOGO = `${BASE}/icon.svg?v=3`
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const supabase = await createClient()
 
-  // Fetch published blog posts and courses for dynamic entries
-  const [{ data: posts }, { data: courses }] = await Promise.all([
+  // Fetch published blog posts, courses, AND Talk-to-Tobix threads.
+  // Every published Talk post becomes its own indexable URL, so we want
+  // Googlebot to discover them within hours of publishing.
+  const [{ data: posts }, { data: courses }, { data: talkPosts }] = await Promise.all([
     supabase.from("blog_posts").select("id, created_at, updated_at").eq("published", true),
     supabase.from("courses").select("slug, created_at, updated_at").eq("is_published", true),
+    supabase
+      .from("talk_posts")
+      .select("slug, created_at, updated_at")
+      .eq("is_published", true),
   ])
 
   const NOW = new Date()
@@ -48,6 +54,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/courses/web-development-fundamentals`, lastModified: NOW, changeFrequency: "monthly", priority: 0.85 },
     // Community / FUOYE tools
     { url: `${BASE}/community`, lastModified: NOW, changeFrequency: "weekly", priority: 0.85 },
+    // Talk to Tobix — community board index page. Individual threads are
+    // appended below as dynamic entries.
+    { url: `${BASE}/talk`, lastModified: NOW, changeFrequency: "hourly", priority: 0.95 },
+    // FAQ — high-leverage rich-result page for long-tail student queries.
+    { url: `${BASE}/faq`, lastModified: NOW, changeFrequency: "weekly", priority: 0.92 },
     { url: `${BASE}/tobix-ai`, lastModified: NOW, changeFrequency: "monthly", priority: 0.8, images: [IKEH_PHOTO, TOBIX_LOGO] },
     { url: `${BASE}/blog`, lastModified: NOW, changeFrequency: "daily", priority: 0.88 },
     { url: `${BASE}/contact`, lastModified: NOW, changeFrequency: "monthly", priority: 0.7 },
@@ -77,5 +88,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }))
 
-  return [...staticRoutes, ...blogRoutes, ...courseRoutes]
+  // Dynamic Talk-to-Tobix threads. High `changeFrequency` because every
+  // new comment updates the thread and we want Google to recrawl daily.
+  const talkRoutes: MetadataRoute.Sitemap = (talkPosts ?? [])
+    .filter((p) => p.slug)
+    .map((post) => ({
+      url: `${BASE}/talk/${post.slug}`,
+      lastModified: new Date(post.updated_at ?? post.created_at),
+      changeFrequency: "daily" as const,
+      priority: 0.86,
+    }))
+
+  return [...staticRoutes, ...blogRoutes, ...courseRoutes, ...talkRoutes]
 }

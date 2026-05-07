@@ -12,9 +12,13 @@ const navItems = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
   { name: "Courses", href: "/courses" },
-  { name: "Projects", href: "/projects" },
   { name: "FUOYE Guide", href: "/admission" },
   { name: "Accommodation", href: "/accommodation" },
+  // Talk to Tobix — community Q&A board. Highest-leverage SEO surface
+  // because each thread becomes a crawlable, comment-rich page that
+  // matches long-tail student queries.
+  { name: "Talk to Tobix", href: "/talk" },
+  { name: "FAQ", href: "/faq" },
   { name: "Blog", href: "/blog" },
   { name: "Contact", href: "/contact" },
 ]

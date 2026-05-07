@@ -1,6 +1,8 @@
 import { createClient } from "@/lib/supabase/server"
 import type { Metadata } from "next"
 import Script from "next/script"
+import Link from "next/link"
+import { MessageCircle, ArrowRight } from "lucide-react"
 import AccommodationClient from "./client"
 
 const PAGE_URL = "https://tobixtech.name.ng/accommodation"
@@ -123,6 +125,31 @@ export default async function AccommodationPage() {
     <>
       <Script id="schema-accommodation-list" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }} />
       <Script id="schema-accommodation-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+
+      {/* Talk-to-Tobix banner — server-rendered CTA so the link is in the
+          initial HTML and Googlebot can follow it from this high-priority
+          page into community threads. Also gives users a path to ask
+          accommodation questions when no AI chat is open. */}
+      <div className="bg-gradient-to-r from-cyan-500/10 via-cyan-400/5 to-transparent border-b border-cyan-400/20">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-3 justify-between">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-8 h-8 rounded-lg bg-cyan-400/15 flex items-center justify-center flex-shrink-0">
+              <MessageCircle className="h-4 w-4 text-cyan-400" />
+            </div>
+            <p className="text-sm text-foreground leading-snug">
+              <span className="font-semibold text-cyan-400">Have questions about FUOYE accommodation?</span>{" "}
+              <span className="text-muted-foreground">Ask Tobix and other students directly.</span>
+            </p>
+          </div>
+          <Link
+            href="/talk"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#080d17] bg-cyan-400 hover:bg-cyan-300 px-3 py-1.5 rounded-lg transition-colors"
+          >
+            Talk to Tobix <ArrowRight className="h-3 w-3" />
+          </Link>
+        </div>
+      </div>
+
       <AccommodationClient accommodations={listings} />
     </>
   )

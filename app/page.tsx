@@ -11,6 +11,8 @@ import {
   Briefcase,
   ExternalLink,
   MapPin,
+  MessageCircle,
+  HelpCircle,
 } from "lucide-react"
 import type { Metadata } from "next"
 
@@ -109,6 +111,24 @@ const fuoyeTools = [
     color: "text-sky-300",
     bg: "bg-sky-300/8",
     border: "border-sky-300/20",
+  },
+  {
+    icon: MessageCircle,
+    label: "Talk to Tobix",
+    desc: "Ask Tobix anything — JAMB scores, courses, accommodation, FUOYE life. Real answers from a current FUOYE student.",
+    href: "/talk",
+    color: "text-cyan-300",
+    bg: "bg-cyan-300/8",
+    border: "border-cyan-300/20",
+  },
+  {
+    icon: HelpCircle,
+    label: "Frequently Asked Questions",
+    desc: "Quick answers to the questions every incoming FUOYE student asks — cut-offs, accommodation, fees, and more.",
+    href: "/faq",
+    color: "text-teal-300",
+    bg: "bg-teal-300/8",
+    border: "border-teal-300/20",
   },
 ]
 
