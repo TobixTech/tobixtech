@@ -60,10 +60,15 @@ const CATEGORY_META: Record<string, { label: string; color: string; bg: string; 
   general:       { label: "General",       color: "text-slate-300", bg: "bg-slate-500/10", border: "border-slate-500/20" },
 }
 
-export const revalidate = 30
-// Allow on-demand SSR for any slug (including ones not in
-// generateStaticParams). Unknown slugs cleanly return 404 below.
-export const dynamicParams = true
+// Render this page on every request. We MUST be dynamic because we
+// read auth cookies via createClient() to personalize comments and
+// like-state. Mixing `revalidate` (which signals "static + ISR") with
+// `cookies()` was the cause of the DYNAMIC_SERVER_USAGE crash that
+// 500'd every Talk thread (e.g.
+// /talk/fuoye-cut-off-mark-2026-2027-departments). Forcing dynamic
+// also means new comments / likes appear instantly with no 30s stale
+// window — the right tradeoff for a live forum.
+export const dynamic = "force-dynamic"
 
 // Build per-post metadata so each thread has its own crawlable title /
 // description / canonical URL — the foundation of long-tail SEO.

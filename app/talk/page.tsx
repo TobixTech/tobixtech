@@ -41,8 +41,12 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 }
 
-// Force dynamic rendering so freshly-pinned/published posts always show.
-export const revalidate = 60
+// Force fully dynamic rendering. We MUST be dynamic because we read
+// auth cookies via createClient() (for the notifications bell + future
+// per-user states). Mixing `revalidate` with `cookies()` was crashing
+// every Talk page with DYNAMIC_SERVER_USAGE. SSR on every request is
+// the right tradeoff for a forum index — newest posts always visible.
+export const dynamic = "force-dynamic"
 
 interface TalkPostRow {
   id: string
