@@ -1168,8 +1168,6 @@ RULES FOR USING THIS DATA:
                 if (detectedName) break
               }
             }
-              }
-            }
 
             // 2) IMAGE — has a [VERIFICATION_IMAGE_RECEIVED: …] arrived?
             //    pendingImageUrl is the canonical source (set by the
