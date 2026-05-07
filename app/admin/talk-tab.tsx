@@ -173,6 +173,16 @@ export function TalkTab() {
       showFlash(`Error: ${error.message}`)
       return
     }
+    // Fire-and-forget IndexNow ping so search engines pick up the new
+    // /talk/[slug] URL within minutes instead of days. We don't await
+    // so the UI stays snappy if the ping is slow.
+    if (payload.is_published) {
+      void fetch("/api/admin/talk/indexnow", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug }),
+      }).catch(() => {})
+    }
     setEditing(null)
     await loadAll()
     showFlash("Saved.")

@@ -7,6 +7,7 @@ import { ArrowLeft, MessageCircle, Heart, Eye, Pin, Calendar } from "lucide-reac
 import { BreadcrumbLd } from "@/components/seo/json-ld"
 import Script from "next/script"
 import { CommentSection } from "@/components/talk/comment-section"
+import { MarkThreadNotificationsRead } from "@/components/talk/mark-notifications-read"
 
 const BASE_URL = "https://tobixtech.name.ng"
 
@@ -309,6 +310,10 @@ export default async function TalkPostPage({
               ))}
             </div>
           )}
+
+          {/* Mark any "Tobix replied" notifications for this thread
+              as read in the background (no-op for signed-out users). */}
+          <MarkThreadNotificationsRead postId={post.id} />
 
           {/* Comments + likes (client) */}
           <CommentSection
