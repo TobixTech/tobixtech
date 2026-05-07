@@ -1,12 +1,24 @@
 import Link from "next/link"
+import Image from "next/image"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
-import { ArrowLeft, MessageCircle, Heart, Eye, Pin, Calendar } from "lucide-react"
+import {
+  ArrowLeft,
+  MessageCircle,
+  Heart,
+  Eye,
+  Pin,
+  Calendar,
+  Clock,
+} from "lucide-react"
 import { BreadcrumbLd } from "@/components/seo/json-ld"
 import Script from "next/script"
 import { CommentSection } from "@/components/talk/comment-section"
+import { MarkThreadNotificationsRead } from "@/components/talk/mark-notifications-read"
+import { ShareButton } from "@/components/talk/share-button"
+import { RelatedPosts } from "@/components/talk/related-posts"
 
 const BASE_URL = "https://tobixtech.name.ng"
 
@@ -48,6 +60,9 @@ const CATEGORY_META: Record<string, { label: string; color: string; bg: string; 
 }
 
 export const revalidate = 30
+// Allow on-demand SSR for any slug (including ones not in
+// generateStaticParams). Unknown slugs cleanly return 404 below.
+export const dynamicParams = true
 
 // Build per-post metadata so each thread has its own crawlable title /
 // description / canonical URL — the foundation of long-tail SEO.
@@ -108,18 +123,37 @@ export default async function TalkPostPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const supabase = await createClient()
 
-  const { data: post } = await supabase
-    .from("talk_posts")
-    .select(
-      "id, slug, title, body, category, tags, cover_image_url, is_pinned, views, comment_count, like_count, created_at, updated_at",
-    )
-    .eq("slug", slug)
-    .eq("is_published", true)
-    .maybeSingle<TalkPostRow>()
+  // Wrap the post fetch defensively. Any DB / network / env issue here
+  // should surface as a clean 404 (with our branded not-found page) —
+  // NEVER as a 500. This was the cause of the
+  // /talk/cheapest-accommodation-near-fuoye-2026 → 500 incident: the
+  // slug didn't exist but a downstream throw turned 404 into 500.
+  let post: TalkPostRow | null = null
+  try {
+    const supabase = await createClient()
+    const { data, error } = await supabase
+      .from("talk_posts")
+      .select(
+        "id, slug, title, body, category, tags, cover_image_url, is_pinned, views, comment_count, like_count, created_at, updated_at",
+      )
+      .eq("slug", slug)
+      .eq("is_published", true)
+      .maybeSingle<TalkPostRow>()
+    if (error) {
+      console.log("[v0] talk slug fetch error:", error.message)
+    }
+    post = data ?? null
+  } catch (e) {
+    console.log("[v0] talk slug fetch threw:", (e as Error)?.message)
+    post = null
+  }
 
   if (!post) notFound()
+
+  // From here on we have a non-null post. Re-create the request-scoped
+  // supabase client for the remaining auth-aware reads.
+  const supabase = await createClient()
 
   // Bump view counter (fire-and-forget, never block render). Service role
   // bypass RLS — view-counting is a low-trust write that just increments.
@@ -130,34 +164,49 @@ export default async function TalkPostPage({
     // ignore — never block page render on a counter failure
   }
 
-  const { data: rawComments } = await supabase
-    .from("talk_comments")
-    .select(
-      "id, post_id, parent_comment_id, user_id, display_name, body, is_tobix_reply, like_count, created_at",
-    )
-    .eq("post_id", post.id)
-    .eq("is_hidden", false)
-    .order("created_at", { ascending: true })
-    .limit(500)
-
-  const comments = (rawComments ?? []) as TalkCommentRow[]
+  // Comments are non-critical — if they fail, we still render the post
+  // body. Empty array is the safe fallback.
+  let comments: TalkCommentRow[] = []
+  try {
+    const { data: rawComments } = await supabase
+      .from("talk_comments")
+      .select(
+        "id, post_id, parent_comment_id, user_id, display_name, body, is_tobix_reply, like_count, created_at",
+      )
+      .eq("post_id", post.id)
+      .eq("is_hidden", false)
+      .order("created_at", { ascending: true })
+      .limit(500)
+    comments = (rawComments ?? []) as TalkCommentRow[]
+  } catch (e) {
+    console.log("[v0] talk comments fetch threw:", (e as Error)?.message)
+  }
 
   // Get current user (anonymous read is allowed) so we can pre-mark
-  // their already-liked comments and post.
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  // their already-liked comments and post. Wrap in try/catch — auth
+  // failures should never break a public read.
+  let user: Awaited<ReturnType<typeof supabase.auth.getUser>>["data"]["user"] = null
+  try {
+    const { data } = await supabase.auth.getUser()
+    user = data.user
+  } catch {
+    user = null
+  }
 
   let likedPost = false
-  let likedComments: string[] = []
+  const likedComments: string[] = []
   if (user) {
-    const { data: likes } = await supabase
-      .from("talk_likes")
-      .select("post_id, comment_id")
-      .eq("user_id", user.id)
-    for (const l of likes ?? []) {
-      if (l.post_id === post.id) likedPost = true
-      if (l.comment_id) likedComments.push(l.comment_id)
+    try {
+      const { data: likes } = await supabase
+        .from("talk_likes")
+        .select("post_id, comment_id")
+        .eq("user_id", user.id)
+      for (const l of likes ?? []) {
+        if (l.post_id === post.id) likedPost = true
+        if (l.comment_id) likedComments.push(l.comment_id)
+      }
+    } catch {
+      // ignore — render without like state
     }
   }
 
@@ -167,6 +216,11 @@ export default async function TalkPostPage({
     month: "long",
     year: "numeric",
   })
+  // Reading time: avg adult reads ~225 wpm; we round up to give an
+  // honest "you'll spend ~3 min here" cue without underselling.
+  const wordCount = post.body.trim().split(/\s+/).filter(Boolean).length
+  const readingMinutes = Math.max(1, Math.ceil(wordCount / 225))
+  const shareUrl = `${BASE_URL}/talk/${post.slug}`
 
   return (
     <>
@@ -246,25 +300,30 @@ export default async function TalkPostPage({
                   <Pin className="h-2.5 w-2.5" /> Pinned
                 </span>
               )}
-              <span
-                className={`${meta.bg} ${meta.color} border ${meta.border} text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full`}
+              <Link
+                href={`/talk/category/${post.category}`}
+                className={`${meta.bg} ${meta.color} border ${meta.border} text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full hover:brightness-125 transition-all`}
               >
                 {meta.label}
-              </span>
+              </Link>
             </div>
 
             <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight text-pretty">
               {post.title}
             </h1>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs text-gray-500">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-gray-500">
               <span className="flex items-center gap-1.5">
                 <Calendar className="h-3.5 w-3.5" />
                 {publishedDate}
               </span>
               <span className="flex items-center gap-1.5">
+                <Clock className="h-3.5 w-3.5" />
+                {readingMinutes} min read
+              </span>
+              <span className="flex items-center gap-1.5">
                 <Eye className="h-3.5 w-3.5" />
-                {post.views + 1} views
+                {(post.views + 1).toLocaleString()} views
               </span>
               <span className="flex items-center gap-1.5">
                 <MessageCircle className="h-3.5 w-3.5" />
@@ -276,16 +335,42 @@ export default async function TalkPostPage({
               </span>
             </div>
 
-            <div className="flex items-center gap-3 pt-2 border-t border-white/5">
-              <div className="w-9 h-9 rounded-full bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center">
-                <span className="text-cyan-400 font-bold text-sm">T</span>
+            <div className="flex items-center justify-between gap-3 pt-3 border-t border-white/5">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-9 h-9 rounded-full bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center shrink-0">
+                  <span className="text-cyan-400 font-bold text-sm">T</span>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-white text-sm font-semibold truncate">Ikeh Dominion (Tobix)</p>
+                  <p className="text-gray-500 text-xs truncate">
+                    FUOYE Software Engineering · Founder, Tobix Tech
+                  </p>
+                </div>
               </div>
-              <div className="flex-1">
-                <p className="text-white text-sm font-semibold">Ikeh Dominion (Tobix)</p>
-                <p className="text-gray-500 text-xs">FUOYE Software Engineering · Founder, Tobix Tech</p>
-              </div>
+              {/* Share button — Web Share API on mobile, clipboard on desktop. */}
+              <ShareButton title={post.title} url={shareUrl} />
             </div>
           </header>
+
+          {/* Cover image hero — only when the post has one. We use a
+              wide aspect ratio that crops nicely on every device and
+              add a soft cyan glow so it feels like part of the page,
+              not a generic stock-photo block. */}
+          {post.cover_image_url && (
+            <figure className="relative -mx-4 md:mx-0 mb-8 md:rounded-3xl overflow-hidden bg-[#0f1929] border-y md:border border-white/8">
+              <div className="relative aspect-[16/9]">
+                <Image
+                  src={post.cover_image_url}
+                  alt={post.title}
+                  fill
+                  sizes="(min-width: 768px) 768px, 100vw"
+                  priority
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#080d17]/60 via-transparent to-transparent" />
+              </div>
+            </figure>
+          )}
 
           {/* Body */}
           <div className="prose prose-invert prose-sm md:prose-base max-w-none mb-10">
@@ -310,6 +395,10 @@ export default async function TalkPostPage({
             </div>
           )}
 
+          {/* Mark any "Tobix replied" notifications for this thread
+              as read in the background (no-op for signed-out users). */}
+          <MarkThreadNotificationsRead postId={post.id} />
+
           {/* Comments + likes (client) */}
           <CommentSection
             postId={post.id}
@@ -325,6 +414,15 @@ export default async function TalkPostPage({
               user?.email?.split("@")[0] ??
               null
             }
+          />
+
+          {/* Related threads — same category, excluding this one.
+              Massive SEO win: internal linking between topically related
+              pages tells Google we're an authority on FUOYE topics. */}
+          <RelatedPosts
+            currentPostId={post.id}
+            category={post.category}
+            categoryLabel={meta.label}
           />
         </article>
       </div>

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { pingIndexNow } from "@/lib/indexnow"
 
 /**
  * POST /api/admin/talk/reply
@@ -53,5 +54,46 @@ export async function POST(req: Request) {
   if (error || !inserted) {
     return NextResponse.json({ error: error?.message ?? "Insert failed" }, { status: 500 })
   }
-  return NextResponse.json({ comment: inserted })
+
+  // ── Notifications ──
+  // Find every other student who has commented on this thread and drop
+  // an unread notification into their inbox so the bell on /talk lights
+  // up next time they visit. Excludes Tobix's own comments to avoid
+  // self-notifications.
+  const { data: priorCommenters } = await svc
+    .from("talk_comments")
+    .select("user_id")
+    .eq("post_id", post_id)
+    .eq("is_tobix_reply", false)
+    .neq("user_id", user.id)
+
+  const uniqueUserIds = Array.from(
+    new Set((priorCommenters ?? []).map((c) => c.user_id).filter(Boolean)),
+  )
+
+  if (uniqueUserIds.length > 0) {
+    await svc.from("talk_notifications").insert(
+      uniqueUserIds.map((uid) => ({
+        user_id: uid,
+        post_id,
+        comment_id: inserted.id,
+        reason: "tobix_reply",
+      })),
+    )
+  }
+
+  // ── IndexNow ──
+  // Look up the slug so we can ping the canonical URL. New Tobix replies
+  // are the highest-value crawl signal — students searching for that
+  // exact question land here.
+  const { data: postRow } = await svc
+    .from("talk_posts")
+    .select("slug")
+    .eq("id", post_id)
+    .maybeSingle()
+  if (postRow?.slug) {
+    void pingIndexNow(`/talk/${postRow.slug}`)
+  }
+
+  return NextResponse.json({ comment: inserted, notified: uniqueUserIds.length })
 }

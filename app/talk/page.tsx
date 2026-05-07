@@ -1,9 +1,10 @@
 import Link from "next/link"
 import type { Metadata } from "next"
 import { createClient } from "@/lib/supabase/server"
-import { MessageCircle, Heart, Eye, Pin, ArrowRight, Sparkles } from "lucide-react"
+import { MessageCircle, Heart, Eye, Pin, ArrowRight, Sparkles, Flame } from "lucide-react"
 import { FaqLd, BreadcrumbLd } from "@/components/seo/json-ld"
 import Script from "next/script"
+import { TalkNotificationsBell } from "@/components/talk/notifications-bell"
 
 const BASE_URL = "https://tobixtech.name.ng"
 
@@ -98,6 +99,26 @@ export default async function TalkIndexPage() {
 
   const list = (posts ?? []) as TalkPostRow[]
 
+  // ── Trending ──
+  // Mark the top 3 most-engaged posts from the last 7 days. We score
+  // by (comments × 2) + likes — comments cost more so they weigh more.
+  // Pinned posts can still trend; they're not artificially boosted.
+  const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000
+  const cutoff = Date.now() - SEVEN_DAYS_MS
+  const trendingScores = new Map<string, number>()
+  for (const p of list) {
+    const created = new Date(p.created_at).getTime()
+    if (Number.isNaN(created) || created < cutoff) continue
+    const score = (p.comment_count ?? 0) * 2 + (p.like_count ?? 0)
+    if (score >= 2) trendingScores.set(p.id, score)
+  }
+  const trendingIds = new Set(
+    Array.from(trendingScores.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([id]) => id),
+  )
+
   // Build FAQ schema from the actual posts so every question Tobix
   // answers becomes an indexable FAQPage entry. This is the single
   // biggest reason Google starts surfacing the site for student queries.
@@ -162,15 +183,19 @@ export default async function TalkIndexPage() {
               Engineering student) answers personally, and other students can chime in too.
             </p>
 
-            <div className="flex flex-wrap gap-2">
-              {Object.entries(CATEGORY_META).map(([key, meta]) => (
-                <span
-                  key={key}
-                  className={`${meta.bg} ${meta.color} border ${meta.border} text-xs font-medium px-3 py-1.5 rounded-full`}
-                >
-                  {meta.label}
-                </span>
-              ))}
+            <div className="flex items-start justify-between gap-4 flex-wrap">
+              <div className="flex flex-wrap gap-2">
+                {Object.entries(CATEGORY_META).map(([key, meta]) => (
+                  <Link
+                    key={key}
+                    href={`/talk/category/${key}`}
+                    className={`${meta.bg} ${meta.color} border ${meta.border} text-xs font-medium px-3 py-1.5 rounded-full hover:brightness-125 transition-all`}
+                  >
+                    {meta.label}
+                  </Link>
+                ))}
+              </div>
+              <TalkNotificationsBell />
             </div>
           </div>
         </section>
@@ -213,6 +238,11 @@ export default async function TalkIndexPage() {
                               {p.is_pinned && (
                                 <span className="inline-flex items-center gap-1 text-amber-400 bg-amber-400/10 border border-amber-400/20 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
                                   <Pin className="h-2.5 w-2.5" /> Pinned
+                                </span>
+                              )}
+                              {trendingIds.has(p.id) && (
+                                <span className="inline-flex items-center gap-1 text-orange-400 bg-orange-500/10 border border-orange-500/30 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
+                                  <Flame className="h-2.5 w-2.5" /> Trending
                                 </span>
                               )}
                               <span

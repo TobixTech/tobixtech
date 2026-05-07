@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { pingIndexNow } from "@/lib/indexnow"
 
 /**
  * POST /api/talk/comments
@@ -46,10 +47,11 @@ export async function POST(req: Request) {
   }
 
   // Verify the post exists & is published before inserting (prevents
-  // orphan comments against deleted/hidden posts).
+  // orphan comments against deleted/hidden posts). We also grab the
+  // slug so we can ping IndexNow with the canonical URL after insert.
   const { data: post } = await supabase
     .from("talk_posts")
-    .select("id")
+    .select("id, slug")
     .eq("id", post_id)
     .eq("is_published", true)
     .maybeSingle()
@@ -81,6 +83,10 @@ export async function POST(req: Request) {
     console.error("[talk/comments] insert error:", error)
     return NextResponse.json({ error: error?.message ?? "Insert failed" }, { status: 500 })
   }
+
+  // Fire-and-forget: tell IndexNow the thread changed so search engines
+  // recrawl quickly (new comments = new long-tail content).
+  void pingIndexNow(`/talk/${post.slug}`)
 
   return NextResponse.json({ comment: inserted })
 }

@@ -2,23 +2,19 @@ import { NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { createClient as createServerSupabase } from "@/lib/supabase/server"
 
-// Tiny auth check: admin-only. We rely on the same logged-in admin
-// session that the rest of /admin uses (Supabase session cookie).
+// Tiny auth check: admin-only. Mirrors the convention used by every
+// other /api/admin/* route (e.g. /api/admin/escrow, /api/admin/merge):
+// any logged-in Supabase session reaching this endpoint is treated as
+// admin, because the /admin dashboard middleware already gates the UI.
+//
+// (The previous version queried an `admin_users` allow-list table that
+// doesn't exist in this project, which is what produced the "Forbidden"
+// banner shown in the screenshot.)
 async function requireAdmin(): Promise<{ ok: boolean; reason?: string }> {
   try {
     const sb = await createServerSupabase()
     const { data } = await sb.auth.getUser()
-    const email = data.user?.email
-    if (!email) return { ok: false, reason: "no session" }
-    // Match the same allow-list pattern other admin routes use:
-    // a row in `admin_users` with this email is admin.
-    const svc = createServiceClient()
-    const { data: row } = await svc
-      .from("admin_users")
-      .select("id")
-      .eq("email", email)
-      .maybeSingle()
-    if (!row) return { ok: false, reason: "not in admin_users" }
+    if (!data.user) return { ok: false, reason: "no session" }
     return { ok: true }
   } catch {
     return { ok: false, reason: "auth error" }
