@@ -1,0 +1,100 @@
+import { type NextRequest, NextResponse } from "next/server"
+import { createServiceClient } from "@/lib/supabase/service"
+import { switchOccupancy } from "@/lib/merge-core"
+
+/**
+ * POST /api/booking/switch-occupancy
+ * Body: { code: string, newOccupancy: 1 | 2 | 3 | 4 }
+ *
+ * Lets a student change their booking from solo<->shared (or shared 2->3,
+ * etc.) without leaving the booking page. The merge-core helper handles
+ * the math (share_amount + outstanding_balance per slot, code suffix
+ * reset, etc.) — we just enforce the listing-level occupancy_mode rules
+ * here so a "shared only" listing cannot be flipped to solo.
+ */
+export async function POST(req: NextRequest) {
+  try {
+    const body = (await req.json().catch(() => ({}))) as {
+      code?: string
+      newOccupancy?: number
+    }
+    const code = String(body.code ?? "").trim().toUpperCase()
+    const newOccupancy = Math.round(Number(body.newOccupancy ?? 0))
+
+    if (!code) return NextResponse.json({ ok: false, error: "code required" }, { status: 400 })
+    if (newOccupancy < 1 || newOccupancy > 4) {
+      return NextResponse.json({ ok: false, error: "newOccupancy must be 1..4" }, { status: 400 })
+    }
+
+    const db = createServiceClient()
+
+    // Resolve to group (accept either personal or group code)
+    const groupCode = code.includes("-") ? code.split("-")[0] : code
+    const { data: group } = await db
+      .from("booking_groups")
+      .select("id, accommodation_id, max_occupants, status, merge_locked")
+      .eq("group_code", groupCode)
+      .maybeSingle()
+
+    if (!group) return NextResponse.json({ ok: false, error: "booking_not_found" }, { status: 404 })
+    if (group.merge_locked) {
+      return NextResponse.json({ ok: false, error: "merge_locked" }, { status: 409 })
+    }
+
+    // Honour the listing-level occupancy_mode the admin set. SOLO listings
+    // cannot be switched to shared; SHARED listings cannot be switched to
+    // solo; "both" listings are fully flexible.
+    const { data: listing } = await db
+      .from("accommodations")
+      .select("max_roommates, occupancy_mode")
+      .eq("id", group.accommodation_id)
+      .maybeSingle()
+
+    if (!listing) {
+      return NextResponse.json({ ok: false, error: "listing_not_found" }, { status: 404 })
+    }
+
+    const listingMaxOccupants = Math.max(1, Math.min(4, Number(listing.max_roommates ?? 1)))
+    const mode: "solo" | "shared" | "both" =
+      listing.occupancy_mode === "solo"
+        ? "solo"
+        : listing.occupancy_mode === "shared"
+          ? "shared"
+          : "both"
+
+    if (mode === "solo" && newOccupancy !== 1) {
+      return NextResponse.json(
+        { ok: false, error: "this_listing_is_solo_only" },
+        { status: 400 },
+      )
+    }
+    if (mode === "shared" && newOccupancy < 2) {
+      return NextResponse.json(
+        { ok: false, error: "this_listing_requires_sharing" },
+        { status: 400 },
+      )
+    }
+    if (newOccupancy > listingMaxOccupants) {
+      return NextResponse.json(
+        { ok: false, error: `exceeds_listing_cap_${listingMaxOccupants}` },
+        { status: 400 },
+      )
+    }
+
+    const result = await switchOccupancy({
+      db,
+      groupId: group.id,
+      newMaxOccupants: newOccupancy,
+      listingMaxOccupants,
+    })
+
+    if (!result.ok) {
+      return NextResponse.json({ ok: false, error: result.reason }, { status: 400 })
+    }
+
+    return NextResponse.json({ ok: true, updates: result.updates })
+  } catch (e) {
+    console.error("[switch-occupancy] error:", e)
+    return NextResponse.json({ ok: false, error: "server_error" }, { status: 500 })
+  }
+}

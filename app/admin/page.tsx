@@ -53,6 +53,7 @@ import {
 } from "lucide-react"
 import { EscrowStaffTab } from "./escrow-staff-tab"
 import { AccommodationRequestsTab } from "./accommodation-requests-tab"
+import { MergesTab } from "./merges-tab"
 
 type Tab =
   | "accommodations"
@@ -69,6 +70,7 @@ type Tab =
   | "settings"
   | "roommate_matching"
   | "booking_groups"
+  | "merges"
   | "escrow"
 
 interface HostelApplication {
@@ -1117,6 +1119,11 @@ export default function AdminPage() {
       id: "accommodation_requests",
       label: "Room Requests",
       icon: <MapPin size={14} />,
+    },
+    {
+      id: "merges",
+      label: "Merges",
+      icon: <Users2 size={14} />,
     },
   ]
 
@@ -4113,6 +4120,11 @@ export default function AdminPage() {
             ./accommodation-requests-tab.tsx; reads from /api/accommodation/request/admin
             and lets staff browse, filter and update request status. */}
         {tab === "accommodation_requests" && <AccommodationRequestsTab />}
+
+        {/* Merges — pending booking-group merge proposals + admin force-merge
+            tool. Reads/writes /api/admin/merge. Use to combine two bookings on
+            the same listing into one shared group when students agree off-AI. */}
+        {tab === "merges" && <MergesTab />}
 
       </div>
     </div>
