@@ -1496,7 +1496,6 @@ RULES FOR USING THIS DATA:
                 .filter(Boolean)
                 .join("\n"),
             )
-          }
         }
       }
     },
