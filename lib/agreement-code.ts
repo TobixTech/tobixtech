@@ -558,6 +558,60 @@ export async function getOrMintCodeForSession(
     .single()
 
   if (codeErr || !insertedCode) {
+    // Race recovery: another concurrent request already minted the code for
+    // this (session, accommodation). Postgres unique constraint code 23505.
+    // Re-read the row that won the race and return THAT instead of erroring.
+    const isUniqueViolation =
+      codeErr?.code === "23505" ||
+      (codeErr?.message ?? "").toLowerCase().includes("uniq_agreement_codes_session_accommodation_active") ||
+      (codeErr?.message ?? "").toLowerCase().includes("duplicate key")
+    if (isUniqueViolation) {
+      console.log(
+        "[agreement-code] unique-violation race detected, re-fetching winner for session:",
+        sessionId,
+      )
+      const { data: winner } = await db
+        .from("agreement_codes")
+        .select(
+          "id, code, share_amount, negotiated_price, status, payment_status, group_id, occupant_name",
+        )
+        .eq("session_id", sessionId)
+        .eq("accommodation_id", accommodationId)
+        .neq("status", "expired")
+        .neq("payment_status", "expired")
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle()
+      if (winner) {
+        let winnerGroupCode = winner.code
+        let winnerMaxOccupants = 1
+        if (winner.group_id) {
+          const { data: grp } = await db
+            .from("booking_groups")
+            .select("group_code, max_occupants")
+            .eq("id", winner.group_id)
+            .single()
+          if (grp) {
+            winnerGroupCode = grp.group_code
+            winnerMaxOccupants = Math.max(1, Math.min(4, Number(grp.max_occupants ?? 1)))
+          }
+        }
+        const winnerTotal = Number(winner.negotiated_price ?? 0)
+        const winnerShare = Number(winner.share_amount ?? 0)
+        return {
+          status: "ready",
+          code: winner.code,
+          groupCode: winnerGroupCode,
+          url: bookingUrl(winner.code),
+          sharePrice: winnerShare > 0 ? winnerShare : winnerTotal,
+          totalPrice: winnerTotal,
+          maxOccupants: winnerMaxOccupants,
+          verifiedByName: winner.occupant_name ?? "",
+          bookingId: winner.id,
+          paymentStatus: (winner.payment_status as "unpaid" | "paid" | "expired") ?? "unpaid",
+        }
+      }
+    }
     console.error("[agreement-code] agreement_codes insert error:", codeErr?.message)
     return { status: "error", error: "Failed to save agreement code" }
   }
