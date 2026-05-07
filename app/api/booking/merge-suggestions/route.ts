@@ -1,0 +1,101 @@
+import { type NextRequest, NextResponse } from "next/server"
+import { createServiceClient } from "@/lib/supabase/service"
+import { scoreMergeCompatibility, type BookingGroup } from "@/lib/merge-core"
+
+/**
+ * GET /api/booking/merge-suggestions?code=TBX4K6
+ *
+ * Returns AI-style merge suggestions for the given booking group:
+ * other groups on the same listing whose combined occupancy fits and
+ * whose price/status are compatible. Sorted by score desc.
+ *
+ * Used by:
+ *   - the booking page ("Find a roommate" panel)
+ *   - the admin Pending Merges view (with admin=true to bypass the score
+ *     threshold and surface every candidate)
+ */
+export async function GET(req: NextRequest) {
+  try {
+    const url = new URL(req.url)
+    const rawCode = String(url.searchParams.get("code") ?? "").trim().toUpperCase()
+    const adminMode = url.searchParams.get("admin") === "1"
+    if (!rawCode) {
+      return NextResponse.json({ ok: false, error: "code required" }, { status: 400 })
+    }
+
+    const groupCode = rawCode.includes("-") ? rawCode.split("-")[0] : rawCode
+    const db = createServiceClient()
+
+    const { data: source } = await db
+      .from("booking_groups")
+      .select(
+        "id, group_code, accommodation_id, total_price, max_occupants, current_occupants, status, merge_locked",
+      )
+      .eq("group_code", groupCode)
+      .maybeSingle()
+
+    if (!source) {
+      return NextResponse.json({ ok: false, error: "not_found" }, { status: 404 })
+    }
+    if (!source.accommodation_id) {
+      return NextResponse.json({ ok: true, suggestions: [] })
+    }
+
+    const { data: listing } = await db
+      .from("accommodations")
+      .select("name, max_roommates, occupancy_mode")
+      .eq("id", source.accommodation_id)
+      .maybeSingle()
+
+    // Solo-only listings can never merge — short-circuit here.
+    if (!listing || listing.occupancy_mode === "solo") {
+      return NextResponse.json({ ok: true, suggestions: [] })
+    }
+
+    const listingMaxOccupants = Math.max(1, Math.min(4, Number(listing.max_roommates ?? 2)))
+
+    const { data: candidates } = await db
+      .from("booking_groups")
+      .select(
+        "id, group_code, accommodation_id, total_price, max_occupants, current_occupants, status, merge_locked",
+      )
+      .eq("accommodation_id", source.accommodation_id)
+      .neq("id", source.id)
+      .in("status", ["forming", "complete", "paid"])
+
+    const suggestions = (candidates ?? [])
+      .map((target) => {
+        const scoring = scoreMergeCompatibility({
+          source: source as BookingGroup,
+          target: target as BookingGroup,
+          listingMaxOccupants,
+        })
+        return {
+          target_group_id: target.id,
+          target_group_code: target.group_code,
+          target_status: target.status,
+          target_total_price: target.total_price,
+          target_occupants: target.current_occupants,
+          combined_occupants: source.current_occupants + target.current_occupants,
+          score: scoring.score,
+          reasons: scoring.reasons,
+        }
+      })
+      .filter((s) => (adminMode ? true : s.score >= 40))
+      .sort((a, b) => b.score - a.score)
+
+    return NextResponse.json({
+      ok: true,
+      source: {
+        group_code: source.group_code,
+        total_price: source.total_price,
+        current_occupants: source.current_occupants,
+      },
+      listing: { name: listing.name, max_roommates: listingMaxOccupants },
+      suggestions,
+    })
+  } catch (e) {
+    console.error("[merge-suggestions] error:", e)
+    return NextResponse.json({ ok: false, error: "server_error" }, { status: 500 })
+  }
+}

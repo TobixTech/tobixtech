@@ -206,10 +206,28 @@ IMPORTANT MEDIA RULES:
 ==============================`
 
       const maxRoommates = Math.max(1, Math.min(4, Number(listing.max_roommates ?? 1)))
-      const sharingNote =
-        maxRoommates > 1
-          ? `This room can be shared by up to ${maxRoommates} students. The negotiated price is the TOTAL per year — students who match as roommates will split it. If the student wants to share, suggest the roommate matching feature so a partner can be found.`
-          : `This is a SOLO listing — only one student can occupy it. Do not suggest splitting or roommate matching for this listing.`
+      // Admin-controlled flag — 'solo' | 'shared' | 'both'. Defaults to 'both'
+      // for legacy rows. The AI must obey this strictly. The previous behavior
+      // (infer from max_roommates only) caused students on flexible listings
+      // to get auto-shared and on shared-only listings to be quoted solo prices.
+      const occupancyMode: "solo" | "shared" | "both" =
+        (listing as { occupancy_mode?: string })?.occupancy_mode === "solo"
+          ? "solo"
+          : (listing as { occupancy_mode?: string })?.occupancy_mode === "shared"
+            ? "shared"
+            : "both"
+
+      let sharingNote: string
+      if (occupancyMode === "solo" || maxRoommates <= 1) {
+        sharingNote = `OCCUPANCY MODE: SOLO ONLY.
+This apartment is for ONE person. Do NOT offer splitting, roommates, or merging. If the student asks for a roommate, politely explain this listing is solo only and offer to show other listings that allow sharing. Do NOT proceed to code generation if the student insists on sharing — instead, end the negotiation gracefully.`
+      } else if (occupancyMode === "shared") {
+        sharingNote = `OCCUPANCY MODE: SHARED ONLY (up to ${maxRoommates} students).
+This apartment must be booked with roommates — solo bookings are not allowed. The negotiated price is the TOTAL per year, split equally between roommates. ALWAYS ask the student how many roommates they will share with (1, 2, or up to ${maxRoommates - 1}). If the student wants to stay alone, kindly tell them this listing requires sharing and offer to show solo-friendly listings instead.`
+      } else {
+        sharingNote = `OCCUPANCY MODE: FLEXIBLE — student chooses (up to ${maxRoommates} total).
+This apartment can be booked solo OR shared. The student MUST clearly tell you their preference before you generate a code. Ask EXPLICITLY: "Will you be staying alone, or with 1, 2 or 3 roommates?" Do not assume. If they say "alone" / "just me" / "solo": treat as solo, code has NO suffix, full price is theirs. If they say "with N roommates": code gets a -1 slot suffix, price splits ${maxRoommates}-ways or based on their choice. NEVER auto-default — always confirm.`
+      }
 
       // Does this session already have a matched roommate partner with a code
       // for the same listing? If yes, the AI should know not to issue a new
@@ -750,20 +768,29 @@ RULES FOR USING THIS DATA:
 
       // Also detect common WRONG formats so we can soft-correct in the chat:
       //   - 7+ char alnum blobs ("GX9421K")           — LLM appended a character
-      //   - hyphenated codes ("FX-8231A", "TBX-123")   — LLM invented a prefix style
-      //   - Under 6 chars                              — LLM truncated
-      // If we see one of these patterns but NO valid 6-char code in the same sentence,
-      // treat it as a hallucination and tell the user the code wasn't saved.
-      const badCodePatterns = [
-        /agreement\s+code(?:\s+is)?[:\s]+([A-Z0-9]{7,})/i, // 7+ char, e.g. GX9421K
-        /agreement\s+code(?:\s+is)?[:\s]+([A-Z]{2,}-[A-Z0-9]{2,})/i, // FX-8231A, TBX-123
-        /agreement\s+code(?:\s+is)?[:\s]+([A-Z0-9]{1,5})\b/i, // under 6 chars
+      //   - hyphenated codes that aren't TBX (e.g. "FX-8231A")
+      //   - Under 6 chars (truncated codes)
+      //
+      // CRITICAL: these regexes are case-SENSITIVE on the captured group
+      // (no /i flag on the alphanumeric class) because with /i, a phrase
+      // like "agreement code for the apartment" would match "for" or "the"
+      // as a 3-letter "bad code" — that's how the AI started apologising
+      // for codes the user never typed. We allow the leading "agreement
+      // code" prefix to be case-insensitive but only look for genuine
+      // SHOUTED A–Z / 0–9 in the captured slot.
+      const badCodePatterns: RegExp[] = [
+        /agreement\s+code(?:\s+is)?[:\s]+([A-Z0-9]{7,})\b/, // 7+ char ALL-CAPS
+        /agreement\s+code(?:\s+is)?[:\s]+([A-Z]{2,}-[A-Z0-9]{2,})\b/, // FX-8231A, KX-AB12 (excluded TBX below)
+        /agreement\s+code(?:\s+is)?[:\s]+([A-Z0-9]{2,5})\b(?![A-Z0-9-])/, // 2–5 char ALL-CAPS, only if not a prefix to a longer token
       ]
-      const hallucinatedBadCode = !codeMatch
+      const rawBad = !codeMatch
         ? badCodePatterns
             .map((re) => text.match(re)?.[1])
             .find((v): v is string => typeof v === "string" && v.length > 0) ?? null
         : null
+      // Don't false-alarm on legitimate brand prefix tokens
+      const hallucinatedBadCode =
+        rawBad && !/^TBX(-?[A-Z0-9]+)?$/.test(rawBad) ? rawBad : null
 
       // Robust price extraction — accept ₦, NGN, N, or "naira" prefixes, with optional
       // thousand-separators (commas, spaces) and an optional trailing "k" for shorthand
@@ -904,13 +931,259 @@ RULES FOR USING THIS DATA:
           if (!existingForSession) {
             const { data: codeListing } = await db
               .from("accommodations")
-              .select("name, max_roommates, min_price")
+              .select("name, max_roommates, min_price, occupancy_mode")
               .eq("id", accommodationId)
               .single()
 
             const accommodationName = codeListing?.name ?? "Unknown"
-            const maxOccupants = Math.max(1, Math.min(4, Number(codeListing?.max_roommates ?? 1)))
+            const listingMaxOccupants = Math.max(
+              1,
+              Math.min(4, Number(codeListing?.max_roommates ?? 1)),
+            )
             const listingMinPrice = Number(codeListing?.min_price ?? 0)
+            const listingOccupancyMode: "solo" | "shared" | "both" =
+              (codeListing as { occupancy_mode?: string } | null)?.occupancy_mode === "solo"
+                ? "solo"
+                : (codeListing as { occupancy_mode?: string } | null)?.occupancy_mode === "shared"
+                  ? "shared"
+                  : "both"
+
+            // ──────────────────────────────────────────────────────────────
+            // PRE-FLIGHT GATES (v7 — name + occupancy + image required)
+            //
+            // The v7 prompt instructs the LLM to ask for name, occupancy,
+            // and selfie BEFORE producing a code. Models still make
+            // mistakes, so we double-check server-side. If any of the
+            // three prerequisites is missing, we DROP the LLM-emitted
+            // code, rewrite the just-saved assistant message to remove
+            // the fake code, and append a friendly nudge telling the
+            // student exactly what we still need.
+            // ──────────────────────────────────────────────────────────────
+
+            // Helper: collapse a UIMessage into a flat text blob (handles
+            // both AI SDK v6 `parts:[{type,text}]` and legacy `content`).
+            function flattenMessage(m: UIMessage): string {
+              const parts = (m as { parts?: Array<{ type: string; text?: string }> }).parts
+              if (Array.isArray(parts)) {
+                return parts
+                  .filter((p) => p?.type === "text")
+                  .map((p) => p?.text ?? "")
+                  .join(" ")
+              }
+              const legacy = (m as { content?: unknown }).content
+              return typeof legacy === "string" ? legacy : ""
+            }
+
+            const userTextLower = messages
+              .filter((t) => t.role === "user")
+              .map(flattenMessage)
+              .join("\n")
+              .toLowerCase()
+
+            const allChatTextLower = messages
+              .map(flattenMessage)
+              .join("\n")
+              .toLowerCase()
+
+            // 1) NAME — has the student told us their name?
+            //    We accept ANY plausible introduction phrase; fallback to
+            //    "this is X" / "i am X" / "my name is X" / "name: X".
+            const nameRegexes: RegExp[] = [
+              /\bmy\s+name\s+is\s+([a-z][a-z' .-]{1,60})/i,
+              /\bi\s*am\s+([a-z][a-z' .-]{1,60})/i,
+              /\bi'?m\s+([a-z][a-z' .-]{1,60})/i,
+              /\bthis\s+is\s+([a-z][a-z' .-]{1,60})/i,
+              /\bname[:\s]+([a-z][a-z' .-]{1,60})/i,
+              /\bcall\s+me\s+([a-z][a-z' .-]{1,60})/i,
+            ]
+            let detectedName: string | null = null
+            for (const re of nameRegexes) {
+              const m = userTextLower.match(re)
+              if (m?.[1]) {
+                // Strip trailing common-stop words ("and", "with", etc.) and
+                // re-capitalise nicely. Two words max gives us "Tobi Adeyemi"
+                // without dragging in "tobi adeyemi and i need").
+                const raw = m[1]
+                  .replace(/\b(and|with|but|so|please|thanks?|sir|ma'?am)\b.*$/i, "")
+                  .trim()
+                if (raw.length >= 2) {
+                  detectedName = raw
+                    .split(/\s+/)
+                    .slice(0, 3)
+                    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+                    .join(" ")
+                  break
+                }
+              }
+            }
+
+            // 2) IMAGE — has a [VERIFICATION_IMAGE_RECEIVED: …] arrived?
+            //    pendingImageUrl is the canonical source (set by the
+            //    /api/accommodation/upload-verification route on success).
+            //    We also fall back to scanning the chat in case the row
+            //    on chat_histories was wiped.
+            const imageReceived =
+              !!pendingImageUrl ||
+              /\[verification_image_received:\s*https?:\/\/[^\]]+\]/.test(allChatTextLower)
+
+            // 3) OCCUPANCY — explicit number (alone | 1 | 2 | 3 roommates).
+            //    Honors the listing's admin-set occupancy_mode:
+            //      solo   -> always 1, ignore any roommate phrases
+            //      shared -> must be >=2, reject "alone" intent
+            //      both   -> student must explicitly pick (no default)
+            let occupancyChoice: number | null = null
+            if (listingMaxOccupants === 1 || listingOccupancyMode === "solo") {
+              // Solo-only listing — implicit, regardless of student phrasing
+              occupancyChoice = 1
+            } else {
+              const explicitSolo =
+                /\b(?:i|i'?m)?\s*(?:want|going|prefer|hope|like|will|would|wanna)?\s*(?:to\s+)?(?:stay|live|be|move\s+in)?\s*alone\b/.test(
+                  userTextLower,
+                ) ||
+                /\bjust\s+me\b/.test(userTextLower) ||
+                /\bby\s+my\s*self\b/.test(userTextLower) ||
+                /\bonly\s+me\b/.test(userTextLower) ||
+                /\bsolo\b/.test(userTextLower) ||
+                /\bno\s+roomm?ates?\b/.test(userTextLower)
+
+              if (explicitSolo) {
+                occupancyChoice = 1
+              } else {
+                // "with N roommates" / "N roommates" / "N of us"
+                const roommateMatch = userTextLower.match(
+                  /\b(?:with\s+)?(one|two|three|1|2|3)\s+(?:roomm?ates?|partners?|housemates?|other)\b/,
+                )
+                if (roommateMatch) {
+                  const word = roommateMatch[1]
+                  const n =
+                    word === "one" ? 1 : word === "two" ? 2 : word === "three" ? 3 : Number(word)
+                  occupancyChoice = Math.min(4, n + 1) // +1 because "with N roommates" means N+1 occupants
+                } else {
+                  // "N of us" / "we are N"
+                  const groupMatch = userTextLower.match(
+                    /\b(?:we\s+are|there\s+(?:are|will\s+be)|(?:total\s+of\s+)?)(2|3|4|two|three|four)\s+of\s+us\b/,
+                  )
+                  if (groupMatch) {
+                    const w = groupMatch[1]
+                    occupancyChoice =
+                      w === "two" ? 2 : w === "three" ? 3 : w === "four" ? 4 : Number(w)
+                  }
+                }
+              }
+            }
+
+            // Mode-aware validation. For 'shared' listings, an "alone"
+            // intent (occupancyChoice === 1) is invalid — we override
+            // occupancyChoice back to null so the student is asked to pick
+            // a real roommate count.
+            if (listingOccupancyMode === "shared" && occupancyChoice === 1) {
+              console.log(
+                "[negotiate] shared-only listing rejected solo intent, asking for roommate count, session:",
+                sessionId,
+              )
+              occupancyChoice = null
+            }
+
+            // Combine into a single "missing prerequisites" list so we
+            // can produce a single friendly nudge instead of three.
+            const missing: string[] = []
+            if (!detectedName) missing.push("your full name")
+            if (!occupancyChoice) {
+              missing.push(
+                listingOccupancyMode === "shared"
+                  ? `how many roommates you will share with (1, 2 or up to ${listingMaxOccupants - 1}) — this apartment requires sharing`
+                  : listingOccupancyMode === "solo"
+                    ? "" // solo listings auto-resolve to 1; this branch should never trigger
+                    : "how many people will stay (alone, or with 1, 2 or 3 roommates)",
+              )
+            }
+            if (!imageReceived) missing.push("a verification selfie")
+
+            if (missing.length > 0) {
+              console.log(
+                "[negotiate] BLOCKED code generation — missing prereqs:",
+                missing,
+                "session:",
+                sessionId,
+              )
+
+              // Strip the fake code out of the assistant's just-streamed
+              // message so the student does not see a code that the DB
+              // never saved.
+              try {
+                const { data: histRow } = await db
+                  .from("chat_histories")
+                  .select("id, messages")
+                  .eq("session_id", sessionId)
+                  .eq("accommodation_id", accommodationId)
+                  .maybeSingle()
+                if (histRow?.id && Array.isArray(histRow.messages)) {
+                  const stripped = (histRow.messages as any[]).map((m) => {
+                    if (m?.role !== "assistant") return m
+                    const fixText = (s: string) =>
+                      s.replace(new RegExp(`\\b${groupCode}(?:-\\d+)?\\b`, "g"), "[pending]")
+                    if (typeof m.content === "string") return { ...m, content: fixText(m.content) }
+                    if (Array.isArray(m.parts)) {
+                      return {
+                        ...m,
+                        parts: m.parts.map((p: any) =>
+                          p?.type === "text" && typeof p.text === "string"
+                            ? { ...p, text: fixText(p.text) }
+                            : p,
+                        ),
+                      }
+                    }
+                    return m
+                  })
+                  await db
+                    .from("chat_histories")
+                    .update({ messages: stripped, updated_at: new Date().toISOString() })
+                    .eq("id", histRow.id)
+                }
+              } catch (e) {
+                console.error("[negotiate] failed to strip premature code:", e)
+              }
+
+              await appendAssistantNote(
+                db,
+                sessionId,
+                accommodationId,
+                `Hold on — before I lock in your code, I still need ${missing.length === 1
+                  ? missing[0]
+                  : `${missing.slice(0, -1).join(", ")} and ${missing[missing.length - 1]}`}. Could you share that with me?`,
+              )
+
+              // Bail out — no agreement_codes / booking_groups insert.
+              return
+            }
+
+            // ──────────────────────────────────────────────────────────────
+            // OCCUPANCY — comes from the strict pre-flight gate above.
+            //
+            // `occupancyChoice` is the EXPLICIT number the student typed
+            // ("alone" -> 1, "with 1 roommate" -> 2, "with 2 roommates" -> 3,
+            // "with 3 roommates" -> 4). It has already been validated and
+            // we know it is in [1..4] because the gate would have bailed
+            // out otherwise. We still clamp it to the listing's allowed
+            // max_roommates so a student cannot request 4 occupants on a
+            // 2-occupant listing.
+            //
+            // For solo (1) we DO NOT split the price and DO NOT add a -1
+            // slot suffix. Code stays bare: TBX4K6. For 2-4 occupants we
+            // split the price and the backend appends -1 to this student's
+            // personal code below.
+            // ──────────────────────────────────────────────────────────────
+            const maxOccupants = Math.min(listingMaxOccupants, occupancyChoice ?? 1)
+            console.log(
+              "[negotiate] occupancy chosen:",
+              occupancyChoice,
+              "listing max:",
+              listingMaxOccupants,
+              "-> using max_occupants =",
+              maxOccupants,
+              "session:",
+              sessionId,
+            )
 
             // --- Server-side guards. The LLM is unreliable; these checks
             //     protect against the three bugs the user reported:
@@ -951,8 +1224,13 @@ RULES FOR USING THIS DATA:
               return
             }
 
+            // Prefer the name we already detected from the user's own
+            // turns during the pre-flight gate above (`detectedName`),
+            // falling back to a "Deal confirmed, X!" pattern in the
+            // assistant's final message for older flows.
             const nameMatch = text.match(/(?:confirmed|confirmed,)\s+([A-Z][a-zA-Z\s]{1,40})!/i)
-            const verifiedByName = nameMatch ? nameMatch[1].trim() : null
+            const verifiedByName =
+              detectedName ?? (nameMatch ? nameMatch[1].trim() : null)
 
             const totalPrice = negotiatedPrice
             const shareAmount = Math.ceil(totalPrice / maxOccupants)
