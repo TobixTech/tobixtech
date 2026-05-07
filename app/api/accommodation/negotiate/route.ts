@@ -523,7 +523,53 @@ RULES FOR USING THIS DATA:
     .replace(/__VERIFICATION_STATUS_PLACEHOLDER__/g, verificationStatusText)
     .replace(/__TOBIX_BOT_PLACEHOLDER__/g, tobixBotNumber)
 
-  const modelMessages = await convertToModelMessages(messages)
+  // ──────────────────────────────────────────────────────────────────
+  // GHOST-CODE SCRUB
+  //
+  // The chat client persists message history in the browser. After a
+  // platform-wide wipe (or after admin-expires a code), the user's
+  // browser may replay old assistant messages that mention codes which
+  // no longer exist in `agreement_codes`. Without sanitisation, the
+  // LLM sees those phantom codes in conversation context and parrots
+  // them back ("you already have TBX5G8") — which then trips defensive
+  // logic into thinking a duplicate code attempt is happening.
+  //
+  // Strategy: build a set of LIVE codes that legitimately apply to this
+  // session/listing right now (existingCode + partner group code), and
+  // replace every other TBX-style token in the message history with a
+  // neutral phrase. This is non-destructive — we don't touch the saved
+  // chat_histories row, only the copy we feed into the model for THIS
+  // turn. So the user's UI remains unchanged.
+  // ──────────────────────────────────────────────────────────────────
+  const liveCodes = new Set<string>(
+    [existingCode?.code, partnerExistingGroupCode].filter(Boolean) as string[],
+  )
+  const TBX_TOKEN_RE = /\bTBX(?:-[A-HJ-NP-Z2-9]{5}|[A-HJ-NP-Z2-9]{3})(?:-\d+)?\b/g
+  function scrubGhostCodes(s: string): string {
+    return s.replace(TBX_TOKEN_RE, (match) =>
+      liveCodes.has(match) ? match : "(previous code, no longer active)",
+    )
+  }
+  const sanitizedMessages: UIMessage[] = messages.map((m) => {
+    const parts = (m as { parts?: Array<{ type: string; text?: string }> }).parts
+    if (Array.isArray(parts)) {
+      return {
+        ...m,
+        parts: parts.map((p) =>
+          p?.type === "text" && typeof p.text === "string"
+            ? { ...p, text: scrubGhostCodes(p.text) }
+            : p,
+        ),
+      } as UIMessage
+    }
+    const legacy = (m as { content?: unknown }).content
+    if (typeof legacy === "string") {
+      return { ...m, content: scrubGhostCodes(legacy) } as unknown as UIMessage
+    }
+    return m
+  })
+
+  const modelMessages = await convertToModelMessages(sanitizedMessages)
 
   const result = streamText({
     model: groq("llama-3.3-70b-versatile"),
@@ -1040,8 +1086,11 @@ RULES FOR USING THIS DATA:
               .toLowerCase()
 
             // 1) NAME — has the student told us their name?
-            //    We accept ANY plausible introduction phrase; fallback to
-            //    "this is X" / "i am X" / "my name is X" / "name: X".
+            //    Pattern A: explicit introduction phrases anywhere in chat.
+            //    Pattern B: bare-name replies — if the assistant's previous
+            //    turn ASKED for the name, treat the next user turn as a
+            //    name candidate even without a prefix ("Tobi" / "Adeyemi
+            //    Tobi" / "i'm Tobi").
             const nameRegexes: RegExp[] = [
               /\bmy\s+name\s+is\s+([a-z][a-z' .-]{1,60})/i,
               /\bi\s*am\s+([a-z][a-z' .-]{1,60})/i,
@@ -1049,25 +1098,67 @@ RULES FOR USING THIS DATA:
               /\bthis\s+is\s+([a-z][a-z' .-]{1,60})/i,
               /\bname[:\s]+([a-z][a-z' .-]{1,60})/i,
               /\bcall\s+me\s+([a-z][a-z' .-]{1,60})/i,
+              /\b(?:am|na)\s+([a-z][a-z' .-]{1,60})/i, // pidgin: "am Tobi" / "na Tobi"
             ]
+            const cleanName = (raw: string): string | null => {
+              const stripped = raw
+                .replace(/\b(and|with|but|so|please|thanks?|sir|ma'?am)\b.*$/i, "")
+                .trim()
+              if (stripped.length < 2) return null
+              return stripped
+                .split(/\s+/)
+                .slice(0, 3)
+                .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+                .join(" ")
+            }
             let detectedName: string | null = null
             for (const re of nameRegexes) {
               const m = userTextLower.match(re)
-              if (m?.[1]) {
-                // Strip trailing common-stop words ("and", "with", etc.) and
-                // re-capitalise nicely. Two words max gives us "Tobi Adeyemi"
-                // without dragging in "tobi adeyemi and i need").
-                const raw = m[1]
-                  .replace(/\b(and|with|but|so|please|thanks?|sir|ma'?am)\b.*$/i, "")
-                  .trim()
-                if (raw.length >= 2) {
-                  detectedName = raw
-                    .split(/\s+/)
-                    .slice(0, 3)
-                    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-                    .join(" ")
-                  break
+              const cleaned = m?.[1] ? cleanName(m[1]) : null
+              if (cleaned) {
+                detectedName = cleaned
+                break
+              }
+            }
+
+            // Fallback B — bare-name reply. Look for an assistant turn that
+            // explicitly asked for the name; if the very next user turn is
+            // a short, mostly-alphabetic message (no digits, no questions,
+            // no greetings), accept it as the name. This rescues users who
+            // just type "Tobi" or "Adeyemi Tobi" in answer.
+            if (!detectedName) {
+              const NAME_ASK_RE =
+                /\b(your\s+(full\s+)?name|tell\s+me\s+your\s+name|what(?:'?s|\s+is)\s+your\s+name|may\s+i\s+have\s+your\s+name|can\s+i\s+(have|get)\s+your\s+name)\b/i
+              for (let i = 0; i < messages.length - 1; i++) {
+                if (messages[i].role !== "assistant") continue
+                const askText = flattenMessage(messages[i])
+                if (!NAME_ASK_RE.test(askText)) continue
+                // Find the next user turn after this ask
+                for (let j = i + 1; j < messages.length; j++) {
+                  if (messages[j].role !== "user") continue
+                  const reply = flattenMessage(messages[j]).trim()
+                  // Accept short, alphabetic answers only.
+                  // Reject anything containing digits, question marks, URLs,
+                  // verification markers, or long sentences (>60 chars).
+                  if (
+                    reply.length >= 2 &&
+                    reply.length <= 60 &&
+                    !/\d/.test(reply) &&
+                    !/[?@/]/.test(reply) &&
+                    !/\[verification_image_received/i.test(reply) &&
+                    /^[a-zA-Z][a-zA-Z' .-]*$/.test(reply)
+                  ) {
+                    const cleaned = cleanName(reply)
+                    if (cleaned) {
+                      detectedName = cleaned
+                      break
+                    }
+                  }
+                  break // first user reply consumed either way
                 }
+                if (detectedName) break
+              }
+            }
               }
             }
 
@@ -1161,9 +1252,16 @@ RULES FOR USING THIS DATA:
                 sessionId,
               )
 
-              // Strip the fake code out of the assistant's just-streamed
-              // message so the student does not see a code that the DB
-              // never saved.
+              // Compose the single, clean nudge that will REPLACE the
+              // malformed assistant message. We do NOT leave behind any
+              // "[pending]" placeholders — the user only sees this one
+              // friendly message.
+              const nudge = `Hold on — before I lock in your code, I still need ${
+                missing.length === 1
+                  ? missing[0]
+                  : `${missing.slice(0, -1).join(", ")} and ${missing[missing.length - 1]}`
+              }. Could you share that with me?`
+
               try {
                 const { data: histRow } = await db
                   .from("chat_histories")
@@ -1171,54 +1269,82 @@ RULES FOR USING THIS DATA:
                   .eq("session_id", sessionId)
                   .eq("accommodation_id", accommodationId)
                   .maybeSingle()
+
                 if (histRow?.id && Array.isArray(histRow.messages)) {
-                  const stripped = (histRow.messages as any[]).map((m) => {
-                    if (m?.role !== "assistant") return m
-                    // Strip the LLM's invented code OR the placeholder so the
-                    // student doesn't see a half-baked code while the gates
-                    // are still missing prerequisites.
-                    const fixText = (s: string) => {
-                      let out = s
-                        .replace(/\[GENERATE_CODE_URL\]/g, "[pending]")
-                        .replace(/\[GENERATE_CODE\]/g, "[pending]")
-                      for (const tok of llmInventedTokens) {
-                        out = out.replace(
-                          new RegExp(`\\b${tok}(?:-\\d+)?\\b`, "g"),
-                          "[pending]",
-                        )
-                      }
-                      return out
+                  const msgs = histRow.messages as any[]
+
+                  // Find the LATEST assistant message that contains the
+                  // failed code attempt — either a placeholder OR an
+                  // LLM-invented TBX-style token. That is the ONLY message
+                  // we rewrite. Older assistant turns (which may legitimately
+                  // mention older codes in conversational context) stay as-is.
+                  const isOffendingText = (s: string): boolean => {
+                    if (/\[GENERATE_CODE(?:_URL)?\]/.test(s)) return true
+                    for (const tok of llmInventedTokens) {
+                      if (new RegExp(`\\b${tok}\\b`).test(s)) return true
                     }
-                    if (typeof m.content === "string") return { ...m, content: fixText(m.content) }
-                    if (Array.isArray(m.parts)) {
+                    return false
+                  }
+                  const flatten = (m: any): string => {
+                    if (typeof m?.content === "string") return m.content
+                    if (Array.isArray(m?.parts)) {
+                      return m.parts
+                        .filter((p: any) => p?.type === "text")
+                        .map((p: any) => p?.text ?? "")
+                        .join(" ")
+                    }
+                    return ""
+                  }
+
+                  let targetIdx = -1
+                  for (let i = msgs.length - 1; i >= 0; i--) {
+                    const m = msgs[i]
+                    if (m?.role !== "assistant") continue
+                    if (isOffendingText(flatten(m))) {
+                      targetIdx = i
+                      break
+                    }
+                  }
+
+                  // Build the rewritten message keeping the same shape (parts vs content)
+                  // so the AI SDK client renders it correctly.
+                  const rewriteAssistant = (m: any): any => {
+                    if (Array.isArray(m?.parts)) {
                       return {
                         ...m,
-                        parts: m.parts.map((p: any) =>
-                          p?.type === "text" && typeof p.text === "string"
-                            ? { ...p, text: fixText(p.text) }
-                            : p,
-                        ),
+                        parts: [{ type: "text", text: nudge }],
                       }
                     }
-                    return m
-                  })
+                    return { ...m, content: nudge }
+                  }
+
+                  let next: any[]
+                  if (targetIdx >= 0) {
+                    // In-place replace the malformed assistant turn with the nudge
+                    next = msgs.map((m, i) => (i === targetIdx ? rewriteAssistant(m) : m))
+                  } else {
+                    // No offending message found (e.g. invented token didn't match
+                    // our regex bucket). Fall back to appending the nudge as a
+                    // brand-new assistant turn so the user still sees guidance.
+                    next = [
+                      ...msgs,
+                      { id: `nudge-${Date.now()}`, role: "assistant", content: nudge },
+                    ]
+                  }
+
                   await db
                     .from("chat_histories")
-                    .update({ messages: stripped, updated_at: new Date().toISOString() })
+                    .update({ messages: next, updated_at: new Date().toISOString() })
                     .eq("id", histRow.id)
+                } else {
+                  // No history row yet — just persist the nudge.
+                  await appendAssistantNote(db, sessionId, accommodationId, nudge)
                 }
               } catch (e) {
-                console.error("[negotiate] failed to strip premature code:", e)
+                console.error("[negotiate] failed to rewrite premature code message:", e)
+                // Last-resort fallback: at least give the user the nudge.
+                await appendAssistantNote(db, sessionId, accommodationId, nudge)
               }
-
-              await appendAssistantNote(
-                db,
-                sessionId,
-                accommodationId,
-                `Hold on — before I lock in your code, I still need ${missing.length === 1
-                  ? missing[0]
-                  : `${missing.slice(0, -1).join(", ")} and ${missing[missing.length - 1]}`}. Could you share that with me?`,
-              )
 
               // Bail out — no agreement_codes / booking_groups insert.
               return
