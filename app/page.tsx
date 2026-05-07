@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
+import { ScreeningCalculatorButton } from "@/components/screening-calculator"
 import {
   ArrowRight,
   Home,
@@ -88,7 +89,11 @@ const fuoyeTools = [
   {
     icon: GraduationCap,
     label: "Cut-off Marks & Courses",
-    desc: "JAMB and Post-UTME cut-off marks for every FUOYE faculty and department.",
+    // FUOYE doesn't run a Post-UTME exam — they use a screening
+    // formula (UTME + O'Level + sittings = 100). Wording fixed to
+    // match how the school actually operates so we stop misleading
+    // aspirants who land on the homepage.
+    desc: "JAMB cut-offs and screening points for every FUOYE faculty and department.",
     href: "/admission",
     color: "text-sky-400",
     bg: "bg-sky-400/8",
@@ -328,6 +333,36 @@ export default function HomePage() {
       {/* ── FUOYE Student Tools ── */}
       <section className="py-20 px-4 md:px-12 lg:px-24 bg-[#0a1018]">
         <div className="max-w-7xl mx-auto space-y-10">
+          {/* Prominent calculator CTA banner — placed at the top of the
+              FUOYE tools section because aspirants browsing this page
+              are almost always trying to figure out whether their JAMB
+              score gets them into FUOYE. One tap and they get an
+              answer with personalised advice, without ever leaving
+              the homepage. The banner uses the section's existing
+              cyan/sky palette and a flexbox split so the headline
+              breathes on desktop while stacking cleanly on mobile. */}
+          <div className="rounded-2xl border border-cyan-400/25 bg-gradient-to-br from-cyan-400/[0.07] via-cyan-400/[0.03] to-transparent p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-6">
+            <div className="flex-1 min-w-0 space-y-2">
+              <div className="inline-flex items-center gap-2 text-[11px] font-bold tracking-widest uppercase text-cyan-300 bg-cyan-400/10 border border-cyan-400/20 rounded-full px-3 py-1">
+                New · Built for 2026/2027
+              </div>
+              <h3 className="text-lg sm:text-xl font-bold text-white text-pretty">
+                Will your score get you into FUOYE?
+              </h3>
+              <p className="text-sm text-gray-400 leading-relaxed max-w-xl">
+                Enter your UTME, O&apos;Level grades and sittings — pick a target department from the live FUOYE
+                database — and get personalised advice from Tobix on your real chance of admission.
+              </p>
+            </div>
+            <div className="shrink-0">
+              <ScreeningCalculatorButton
+                size="lg"
+                label="Calculate Your Screening Points"
+                className="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold rounded-xl bg-cyan-400 hover:bg-cyan-300 text-[#080d17] shadow-lg shadow-cyan-400/20 transition-all hover:-translate-y-0.5"
+              />
+            </div>
+          </div>
+
           <div className="space-y-3 max-w-2xl">
             <div className="flex items-center gap-3">
               <div className="h-px w-8 bg-cyan-400" />
