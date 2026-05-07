@@ -19,6 +19,7 @@ import { CommentSection } from "@/components/talk/comment-section"
 import { MarkThreadNotificationsRead } from "@/components/talk/mark-notifications-read"
 import { ShareButton } from "@/components/talk/share-button"
 import { RelatedPosts } from "@/components/talk/related-posts"
+import { PostBody } from "@/components/talk/post-body"
 
 const BASE_URL = "https://tobixtech.name.ng"
 
@@ -372,13 +373,15 @@ export default async function TalkPostPage({
             </figure>
           )}
 
-          {/* Body */}
-          <div className="prose prose-invert prose-sm md:prose-base max-w-none mb-10">
-            {post.body.split("\n\n").map((para, i) => (
-              <p key={i} className="text-gray-300 leading-relaxed whitespace-pre-wrap mb-4">
-                {para}
-              </p>
-            ))}
+          {/* Body — rendered through PostBody so editorial Markdown
+              (headings, bold, lists, internal links, blockquotes) gets
+              real semantic HTML. This is critical for SEO: Google needs
+              proper H2/H3 structure to surface featured snippets, and
+              for accessibility (screen readers announce list/heading
+              landmarks correctly). XSS-safe — never uses
+              dangerouslySetInnerHTML. */}
+          <div className="max-w-none mb-10 text-[15px] md:text-base">
+            <PostBody body={post.body} />
           </div>
 
           {/* Tags */}
