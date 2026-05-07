@@ -304,6 +304,11 @@ export type CodeStatus =
       maxOccupants: number
       verifiedByName: string
       bookingId: string
+      paymentStatus: "unpaid" | "paid" | "expired"
+    }
+  | {
+      status: "expired"
+      code: string
     }
   | {
       status: "pending"
@@ -327,7 +332,9 @@ export async function getOrMintCodeForSession(
   sessionId: string,
   accommodationId: string,
 ): Promise<CodeStatus> {
-  // 1) Already minted? Return it.
+  // 1) Already minted? Return it. We DO NOT filter out expired rows — we
+  // surface them as "expired" status so the sticker can show a clear notice
+  // instead of silently re-minting a fresh code on top of a killed booking.
   const { data: existingRows, error: existingErr } = await db
     .from("agreement_codes")
     .select(
@@ -335,8 +342,6 @@ export async function getOrMintCodeForSession(
     )
     .eq("session_id", sessionId)
     .eq("accommodation_id", accommodationId)
-    .neq("status", "expired")
-    .neq("payment_status", "expired")
     .order("created_at", { ascending: false })
     .limit(1)
 
@@ -347,6 +352,9 @@ export async function getOrMintCodeForSession(
 
   if (existingRows && existingRows.length > 0) {
     const row = existingRows[0]
+    if (row.status === "expired" || row.payment_status === "expired") {
+      return { status: "expired", code: row.code }
+    }
     const total = Number(row.negotiated_price ?? 0)
     const share = Number(row.share_amount ?? 0)
     // Resolve group code from booking_groups when we have a group_id.
@@ -373,6 +381,7 @@ export async function getOrMintCodeForSession(
       maxOccupants,
       verifiedByName: row.occupant_name ?? "",
       bookingId: row.id,
+      paymentStatus: (row.payment_status as "unpaid" | "paid" | "expired") ?? "unpaid",
     }
   }
 
@@ -592,5 +601,6 @@ export async function getOrMintCodeForSession(
     maxOccupants,
     verifiedByName,
     bookingId: insertedCode.id,
+    paymentStatus: "unpaid",
   }
 }
