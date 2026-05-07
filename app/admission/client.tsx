@@ -5,6 +5,7 @@ import Image from "next/image"
 import { GraduationCap, Search, ChevronDown, ChevronUp, Clock, Briefcase, ExternalLink, BookOpen, Star } from "lucide-react"
 import Link from "next/link"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
+import { ScreeningCalculatorButton } from "@/components/screening-calculator"
 
 const FUOYE_LOGO = "/fuoye-logo.png"
 
@@ -84,10 +85,22 @@ export default function AdmissionClient({ faculties, departments, academicYear }
             FUOYE Cut-off Marks &amp; <span className="text-cyan-400">Departments</span>
           </h1>
           <p className="text-slate-400 max-w-xl mx-auto text-sm leading-relaxed">
-            JAMB cut-off marks and Post-UTME requirements for all faculties at{" "}
+            JAMB cut-off marks and screening requirements for all faculties at{" "}
             <strong className="text-white">Federal University Oye-Ekiti (FUOYE)</strong> — updated for {academicYear} by{" "}
             <span className="text-cyan-400">Ikeh Dominion</span>, Software Engineering student at FUOYE.
           </p>
+          {/* Hero CTA — primary call to action on the page is the
+              screening calculator. FUOYE doesn't run a Post-UTME exam;
+              their screening formula is UTME + O'Level + sittings = 100,
+              and aspirants almost always want to know their aggregate
+              before they even look at the dept table. */}
+          <div className="mt-5 flex justify-center">
+            <ScreeningCalculatorButton
+              size="lg"
+              className="inline-flex items-center gap-2 px-5 py-3 text-sm font-bold rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-900 shadow-lg shadow-cyan-500/20 transition-colors"
+              label="Calculate My Screening Points"
+            />
+          </div>
         </div>
       </section>
 
@@ -97,7 +110,9 @@ export default function AdmissionClient({ faculties, departments, academicYear }
           {[
             { label: "General Cut-off", value: "160", sub: "JAMB minimum" },
             { label: "Eng / Law / Computing", value: "200+", sub: "JAMB minimum" },
-            { label: "Post-UTME", value: "40+", sub: "Varies by dept" },
+            // FUOYE uses a screening formula (UTME + O'Level + sittings),
+            // NOT a separate Post-UTME exam. Total max = 100.
+            { label: "Screening", value: "/100", sub: "UTME + O'Level + sittings" },
             { label: "Faculties", value: `${faculties.length}`, sub: "All listed below" },
           ].map((s) => (
             <div key={s.label} className="bg-slate-900/60 border border-slate-700/50 rounded-2xl p-4 text-center">
@@ -185,9 +200,18 @@ export default function AdmissionClient({ faculties, departments, academicYear }
                     </div>
                     <div className="text-center bg-slate-800/80 rounded-xl px-3 py-2">
                       <p className="text-base font-bold text-sky-400">{dept.post_utme}</p>
-                      <p className="text-slate-500 text-xs">Post-UTME</p>
+                      <p className="text-slate-500 text-xs">Screening</p>
                     </div>
                   </div>
+                </div>
+                {/* Per-card calculator link — lets aspirants instantly
+                    check whether they meet THIS specific dept's bar. */}
+                <div className="mt-3 pt-3 border-t border-slate-800 flex items-center justify-end">
+                  <ScreeningCalculatorButton
+                    size="sm"
+                    label="Calculate for this dept"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-cyan-400/10 hover:bg-cyan-400/20 border border-cyan-400/20 text-cyan-300 transition-colors"
+                  />
                 </div>
               </div>
             ))}
@@ -254,9 +278,17 @@ export default function AdmissionClient({ faculties, departments, academicYear }
                             </div>
                             <div className="text-center bg-slate-800/80 rounded-xl px-3.5 py-2.5">
                               <p className="text-lg font-bold text-sky-400">{dept.post_utme}</p>
-                              <p className="text-slate-500 text-xs">Post-UTME</p>
+                              <p className="text-slate-500 text-xs">Screening</p>
                             </div>
                           </div>
+                        </div>
+                        {/* Calculator link per dept — same shared modal. */}
+                        <div className="mt-3 pt-3 border-t border-slate-800 flex items-center justify-end">
+                          <ScreeningCalculatorButton
+                            size="sm"
+                            label="Calculate for this dept"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-cyan-400/10 hover:bg-cyan-400/20 border border-cyan-400/20 text-cyan-300 transition-colors"
+                          />
                         </div>
                       </div>
                     ))

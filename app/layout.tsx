@@ -8,6 +8,7 @@ import { Footer } from "@/components/footer"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
 import { TobixEducationalOrgLd } from "@/components/seo/json-ld"
+import { ScreeningCalculatorProvider } from "@/components/screening-calculator"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -278,11 +279,17 @@ export default function RootLayout({
             results when individual /talk threads are indexed. */}
         <TobixEducationalOrgLd />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-          <div className="relative min-h-screen flex flex-col bg-background text-foreground">
-            <Navigation />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
+          {/* Screening calculator provider — mounts ONE shared dialog at
+              the document root so any page, any post-body $Cal$ link,
+              any department card, and any future trigger can pop the
+              same modal without each route bundling its own copy. */}
+          <ScreeningCalculatorProvider>
+            <div className="relative min-h-screen flex flex-col bg-background text-foreground">
+              <Navigation />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </div>
+          </ScreeningCalculatorProvider>
           <Toaster />
         </ThemeProvider>
       </body>
