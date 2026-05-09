@@ -14,7 +14,7 @@ import Script from "next/script"
  * Naming convention: <XxxLd /> — suffix makes the intent obvious.
  */
 
-const BASE = "https://tobixtech.name.ng"
+const BASE = "https://tobixfuoye.com.ng"
 
 // ---------- tiny base wrapper ----------
 function JsonLd({ id, data }: { id: string; data: Record<string, unknown> }) {

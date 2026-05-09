@@ -3,13 +3,13 @@ import Link from "next/link"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Shield, Database, MessageCircle, CreditCard, UserCheck, Mail } from "lucide-react"
 
-const PAGE_URL = "https://tobixtech.name.ng/privacy"
+const PAGE_URL = "https://tobixfuoye.com.ng/privacy"
 const LAST_UPDATED = "April 17, 2026"
 
 export const metadata: Metadata = {
   title: "Privacy Policy — Tobix Technology",
   description:
-    "How Tobix Technology collects, uses, and protects your data across tobixtech.name.ng, our FUOYE accommodation finder, WhatsApp bot, paid courses, and Paystack-powered escrow system. Full GDPR- and NDPR-aligned disclosure.",
+    "How Tobix Technology collects, uses, and protects your data across tobixfuoye.com.ng, our FUOYE accommodation finder, WhatsApp bot, paid courses, and Paystack-powered escrow system. Full GDPR- and NDPR-aligned disclosure.",
   alternates: { canonical: PAGE_URL },
   openGraph: {
     type: "website",
@@ -81,7 +81,7 @@ export default function PrivacyPage() {
               founded by Ikeh Dominion, including:
             </p>
             <ul className="list-disc pl-5 space-y-1 text-gray-500">
-              <li>The website at <span className="text-gray-300">tobixtech.name.ng</span></li>
+              <li>The website at <span className="text-gray-300">tobixfuoye.com.ng</span></li>
               <li>The FUOYE Accommodation Finder and its landlord/roommate matching system</li>
               <li>The Tobix WhatsApp bot for hostel listings and escrow payments</li>
               <li>Paid courses on Google Ads, Meta Ads, TikTok Ads, React/Next.js, and related topics</li>
@@ -154,7 +154,7 @@ export default function PrivacyPage() {
               provided by Meta Platforms, Inc. When you message our bot:
             </p>
             <ul className="list-disc pl-5 space-y-1">
-              <li>Meta receives and routes your message to our server at <span className="text-gray-300">tobixtech.name.ng/api/whatsapp/webhook</span>.</li>
+              <li>Meta receives and routes your message to our server at <span className="text-gray-300">tobixfuoye.com.ng/api/whatsapp/webhook</span>.</li>
               <li>Meta&apos;s handling of your message is governed by{" "}
                 <Link href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">WhatsApp&apos;s Privacy Policy</Link>.
               </li>

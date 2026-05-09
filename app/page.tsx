@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     title: "Ikeh Dominion | Full-Stack Developer & Founder of Tobix Technology",
     description:
       "Software Engineering student at FUOYE. Building Tobix Tech, FrixTalk, moBix TV, and tools that help students navigate university life.",
-    url: "https://tobixtech.name.ng",
+    url: "https://tobixfuoye.com.ng",
     siteName: "Ikeh Dominion — Tobix Technology",
     type: "website",
   },

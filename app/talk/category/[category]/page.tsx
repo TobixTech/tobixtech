@@ -6,7 +6,7 @@ import { MessageCircle, Heart, Eye, ArrowRight, ChevronLeft, Sparkles, Pin } fro
 import { BreadcrumbLd, FaqLd } from "@/components/seo/json-ld"
 import Script from "next/script"
 
-const BASE_URL = "https://tobixtech.name.ng"
+const BASE_URL = "https://tobixfuoye.com.ng"
 
 // =====================================================================
 // Per-category landing pages — one URL per major topic so each becomes

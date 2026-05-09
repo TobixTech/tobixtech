@@ -247,7 +247,7 @@ export default function AuthorityClientPage() {
             "@context": "https://schema.org",
             "@type": "ProfilePage",
             name: "Ikeh Dominion - Digital Authority",
-            url: "https://tobixtech.name.ng/about-authority",
+            url: "https://tobixfuoye.com.ng/about-authority",
             mainEntity: {
               "@type": "Person",
               name: "Ikeh Dominion",
@@ -256,8 +256,8 @@ export default function AuthorityClientPage() {
                 "Founder of Tobix Technology with 5+ years of experience in web development and digital marketing",
               image: {
                 "@type": "ImageObject",
-                contentUrl: "https://tobixtech.name.ng/ikeh-dominion.jpg",
-                url: "https://tobixtech.name.ng/ikeh-dominion.jpg",
+                contentUrl: "https://tobixfuoye.com.ng/ikeh-dominion.jpg",
+                url: "https://tobixfuoye.com.ng/ikeh-dominion.jpg",
                 caption: "Ikeh Dominion — Founder of Tobix Technology",
                 width: 1200,
                 height: 1500,
@@ -267,7 +267,7 @@ export default function AuthorityClientPage() {
                 "@type": "Place",
                 name: "Nigeria",
               },
-              url: "https://tobixtech.name.ng",
+              url: "https://tobixfuoye.com.ng",
             },
           }),
         }}

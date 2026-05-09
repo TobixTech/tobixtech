@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next"
 import { createClient } from "@/lib/supabase/server"
 
-const BASE = "https://tobixtech.name.ng"
+const BASE = "https://tobixfuoye.com.ng"
 
 // Photo of Ikeh Dominion — same-origin asset that we want indexed as an
 // image in Google. Listing it on the three pages it actually appears on

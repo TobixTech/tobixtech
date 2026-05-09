@@ -2,14 +2,14 @@
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Ikeh Dominion",
-  "url": "https://tobixtech.name.ng",
-  "image": "https://tobixtech.name.ng/ikeh-dominion.jpg",
+  "url": "https://tobixfuoye.com.ng",
+  "image": "https://tobixfuoye.com.ng/ikeh-dominion.jpg",
   "description": "Full-Stack Web Developer and Digital Marketing Expert. Founder of Tobix Technology.",
   "jobTitle": "Web Developer & Digital Marketing Expert",
   "worksFor": {
     "@type": "Organization",
     "name": "Tobix Technology",
-    "url": "https://tobixtech.name.ng"
+    "url": "https://tobixfuoye.com.ng"
   },
   "knowsAbout": [
     "Web Development",

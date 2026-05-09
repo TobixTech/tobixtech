@@ -139,7 +139,7 @@ export default function AdmissionClient({ faculties, departments, academicYear }
             I&apos;m <span className="text-cyan-400 font-semibold">Ikeh Dominion</span>, studying{" "}
             <span className="text-white font-medium">Software Engineering</span> under the{" "}
             <span className="text-white font-medium">Faculty of Computing</span> at FUOYE — and founder of{" "}
-            <Link href="https://tobixtech.name.ng" className="text-cyan-400 hover:underline">Tobix Tech</Link>.
+            <Link href="https://tobixfuoye.com.ng" className="text-cyan-400 hover:underline">Tobix Tech</Link>.
             This guide is kept accurate and updated from real admission experience. Software Engineering is one of the
             most competitive and rewarding programmes at FUOYE.
           </p>

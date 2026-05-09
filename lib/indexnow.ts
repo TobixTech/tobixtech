@@ -19,7 +19,7 @@
  */
 
 const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://tobixtech.name.ng"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://tobixfuoye.com.ng"
 ).replace(/\/+$/, "")
 
 /**

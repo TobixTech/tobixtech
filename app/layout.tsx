@@ -12,7 +12,7 @@ import { ScreeningCalculatorProvider } from "@/components/screening-calculator"
 
 const inter = Inter({ subsets: ["latin"] })
 
-const BASE_URL = "https://tobixtech.name.ng"
+const BASE_URL = "https://tobixfuoye.com.ng"
 // Image of Ikeh Dominion — served from the SAME origin as the site. Google's
 // image crawler strongly prefers same-origin images; the previous Vercel Blob
 // URL was on a different domain which is why the photo kept dropping out of
@@ -177,7 +177,7 @@ export default function RootLayout({
           name: "Ikeh Dominion",
           url: BASE_URL,
           image: OG_IMAGE,
-          description: "Ikeh Dominion is a Full-Stack Web Developer, Digital Marketing Expert, and Software Engineering student at Federal University Oye-Ekiti (FUOYE). He is the founder of Tobix Technology — a Nigerian EdTech platform he built specifically to make life easier for incoming FUOYE students. He built an AI-powered accommodation finder (tobixtech.name.ng/accommodation) to help students find and negotiate verified rooms near FUOYE campus, a JAMB cut-off marks database covering all departments and faculties (tobixtech.name.ng/admission), a step-by-step JAMB admission guide (tobixtech.name.ng/jamb-guide), and a student community platform — all free tools designed to solve real problems he experienced as a FUOYE student himself.",
+          description: "Ikeh Dominion is a Full-Stack Web Developer, Digital Marketing Expert, and Software Engineering student at Federal University Oye-Ekiti (FUOYE). He is the founder of Tobix Technology — a Nigerian EdTech platform he built specifically to make life easier for incoming FUOYE students. He built an AI-powered accommodation finder (tobixfuoye.com.ng/accommodation) to help students find and negotiate verified rooms near FUOYE campus, a JAMB cut-off marks database covering all departments and faculties (tobixfuoye.com.ng/admission), a step-by-step JAMB admission guide (tobixfuoye.com.ng/jamb-guide), and a student community platform — all free tools designed to solve real problems he experienced as a FUOYE student himself.",
           jobTitle: "Full-Stack Developer & Digital Marketing Expert",
           alumniOf: { "@type": "CollegeOrUniversity", name: "Federal University Oye-Ekiti", alternateName: "FUOYE", url: "https://fuoye.edu.ng" },
           worksFor: { "@type": "Organization", name: "Tobix Technology", url: BASE_URL },

@@ -6,9 +6,9 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Download, MapPin, Calendar, Award } from "lucide-react"
 
-const PAGE_URL = "https://tobixtech.name.ng/about"
+const PAGE_URL = "https://tobixfuoye.com.ng/about"
 // Same-origin image so Google's image crawler indexes it reliably.
-const OG_IMAGE = "https://tobixtech.name.ng/ikeh-dominion.jpg"
+const OG_IMAGE = "https://tobixfuoye.com.ng/ikeh-dominion.jpg"
 
 export const metadata: Metadata = {
   title: "About Ikeh Dominion — FUOYE Student, Full-Stack Developer & Founder of Tobix Technology",
@@ -66,8 +66,8 @@ export default function AboutPage() {
         height: 1500,
         encodingFormat: "image/jpeg",
         creditText: "Tobix Technology",
-        license: "https://tobixtech.name.ng/privacy",
-        acquireLicensePage: "https://tobixtech.name.ng/contact",
+        license: "https://tobixfuoye.com.ng/privacy",
+        acquireLicensePage: "https://tobixfuoye.com.ng/contact",
         representativeOfPage: true,
         about: { "@type": "Person", name: "Ikeh Dominion", url: PAGE_URL },
       })}} />
@@ -80,7 +80,7 @@ export default function AboutPage() {
         description: "Ikeh Dominion is a Software Engineering student at Federal University Oye-Ekiti (FUOYE) and founder of Tobix Technology. He builds free AI-powered tools for FUOYE students including an accommodation finder, JAMB cut-off marks database, and step-by-step admission guide.",
         jobTitle: "Full-Stack Developer & Digital Marketing Expert",
         alumniOf: { "@type": "CollegeOrUniversity", name: "Federal University Oye-Ekiti", alternateName: "FUOYE", url: "https://fuoye.edu.ng" },
-        worksFor: { "@type": "Organization", name: "Tobix Technology", url: "https://tobixtech.name.ng" },
+        worksFor: { "@type": "Organization", name: "Tobix Technology", url: "https://tobixfuoye.com.ng" },
         knowsAbout: ["Web Development", "React.js", "Next.js", "Digital Marketing", "Google Ads", "Facebook Ads", "TikTok Ads", "FUOYE student resources", "JAMB admissions Nigeria"],
         sameAs: ["https://linkedin.com/in/ikeh-dominion", "https://github.com/TobixTech", "https://x.com/tobixtechnology"],
       })}} />

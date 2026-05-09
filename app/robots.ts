@@ -4,7 +4,7 @@ import type { MetadataRoute } from "next"
  * Robots.txt — now GEO-aware (Generative Engine Optimization).
  *
  * Beyond classic search bots (Google, Bing), we now explicitly welcome
- * the AI assistant crawlers that actually decide whether tobixtech.name.ng
+ * the AI assistant crawlers that actually decide whether tobixfuoye.com.ng
  * gets cited inside ChatGPT, Claude, Perplexity, Gemini, Grok, etc.
  *
  * These bots each read /robots.txt first. If a site does NOT explicitly
@@ -110,7 +110,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "PhindBot", allow: publicAllow, disallow: privateDisallow },
       { userAgent: "KagiBot", allow: publicAllow, disallow: privateDisallow },
     ],
-    sitemap: ["https://tobixtech.name.ng/sitemap.xml"],
-    host: "https://tobixtech.name.ng",
+    sitemap: ["https://tobixfuoye.com.ng/sitemap.xml"],
+    host: "https://tobixfuoye.com.ng",
   }
 }
