@@ -2470,7 +2470,7 @@ export default function AdminPage() {
                         priority: 5,
                         page_target: "all",
                         cta_text: "Learn More",
-                        cta_link: "https://tobixtech.name.ng/courses",
+                        cta_link: "https://tobixfuoye.com.ng/courses",
                         image_url:
                           "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg",
                       })
@@ -2528,7 +2528,7 @@ export default function AdminPage() {
                           value={editingAd.cta_link ?? ""}
                           onChange={(e) => setEditingAd({ ...editingAd, cta_link: e.target.value })}
                           className={inputCls}
-                          placeholder="https://tobixtech.name.ng/courses"
+                          placeholder="https://tobixfuoye.com.ng/courses"
                         />
                       </Field>
                       <Field label="Image / Photo URL">

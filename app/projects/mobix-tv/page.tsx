@@ -23,11 +23,11 @@ export const metadata: Metadata = {
     "dominion",
     "ikeh",
   ],
-  authors: [{ name: "Ikeh Dominion", url: "https://tobixtech.name.ng" }],
+  authors: [{ name: "Ikeh Dominion", url: "https://tobixfuoye.com.ng" }],
   openGraph: {
     title: "moBix TV - Strategic Streaming Partnership",
     description: "Experience moBix TV, a cutting-edge streaming platform built by Tobix Tech and Ikeh Dominion.",
-    url: "https://tobixtech.name.ng/projects/mobix-tv",
+    url: "https://tobixfuoye.com.ng/projects/mobix-tv",
     siteName: "Tobix Tech",
     images: [
       {

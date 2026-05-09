@@ -243,7 +243,7 @@ async function handleCode(from: string, code: string, statusOnly = false) {
 
   // Need to pay — create a Paystack link and send it
   const initRes = await fetch(
-    `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://tobixtech.name.ng"}/api/paystack/accommodation/initialize`,
+    `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://tobixfuoye.com.ng"}/api/paystack/accommodation/initialize`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },

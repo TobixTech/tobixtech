@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Trash2, Mail, MessageCircle, ShieldCheck } from "lucide-react"
 
-const PAGE_URL = "https://tobixtech.name.ng/data-deletion"
+const PAGE_URL = "https://tobixfuoye.com.ng/data-deletion"
 
 export const metadata: Metadata = {
   title: "Data Deletion Instructions — Tobix Technology",

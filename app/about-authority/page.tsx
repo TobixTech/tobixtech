@@ -23,15 +23,15 @@ export const metadata: Metadata = {
     "FUOYE student platform",
     "Nigerian tech entrepreneur",
   ],
-  alternates: { canonical: "https://tobixtech.name.ng/about-authority" },
+  alternates: { canonical: "https://tobixfuoye.com.ng/about-authority" },
   openGraph: {
     title: "Ikeh Dominion — FUOYE Student, Developer & Founder of Tobix Technology",
     description: "Software Engineering student at FUOYE, full-stack developer, digital marketing expert. Founder of Tobix Technology — Nigeria's FUOYE student platform.",
     type: "profile",
-    url: "https://tobixtech.name.ng/about-authority",
+    url: "https://tobixfuoye.com.ng/about-authority",
     images: [
       {
-        url: "https://tobixtech.name.ng/ikeh-dominion.jpg",
+        url: "https://tobixfuoye.com.ng/ikeh-dominion.jpg",
         width: 1200,
         height: 630,
         alt: "Ikeh Dominion — Tobix Technology",

@@ -23,7 +23,7 @@ const nextConfig = {
         permanent: true,
       },
       // Redirect old subdomain paths that Google might have cached
-      // (myfrix.tobixtech.name.ng is now just tobixtech.name.ng)
+      // (myfrix.tobixfuoye.com.ng is now just tobixfuoye.com.ng)
       // Note: Subdomain redirects are handled at DNS/Vercel level, not here
 
       // Redirect old/variant course URLs Google may have crawled

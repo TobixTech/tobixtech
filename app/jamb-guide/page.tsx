@@ -19,8 +19,8 @@ import type { Metadata } from "next"
 import { getSiteConfig } from "@/lib/site-config"
 import { ScreeningCalculatorButton } from "@/components/screening-calculator"
 
-const PAGE_URL = "https://tobixtech.name.ng/jamb-guide"
-const OG_IMAGE = "https://tobixtech.name.ng/ikeh-dominion.jpg"
+const PAGE_URL = "https://tobixfuoye.com.ng/jamb-guide"
+const OG_IMAGE = "https://tobixfuoye.com.ng/ikeh-dominion.jpg"
 
 export const metadata: Metadata = {
   title: "Complete JAMB Guide for FUOYE Admission 2026/2027 — Step-by-Step | Tobix Technology",
@@ -71,7 +71,7 @@ const howToSchema = {
   description: "Complete step-by-step guide to getting FUOYE admission through JAMB registration, CBT exam, Post-UTME screening, and clearance.",
   url: PAGE_URL,
   image: OG_IMAGE,
-  author: { "@type": "Person", name: "Ikeh Dominion", url: "https://tobixtech.name.ng" },
+  author: { "@type": "Person", name: "Ikeh Dominion", url: "https://tobixfuoye.com.ng" },
   totalTime: "PT6M",
   estimatedCost: { "@type": "MonetaryAmount", currency: "NGN", value: "15000", unitText: "approximate total fees" },
   step: [
@@ -124,7 +124,7 @@ const jambFaqSchema = {
       name: "How much is accommodation near FUOYE campus?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Accommodation near FUOYE in Oye-Ekiti ranges depending on room type. Self-contained rooms (private bathroom and kitchen) typically cost between NGN 250,000 and NGN 350,000 per year based on location. Shared rooms are cheaper at NGN 80,000 to NGN 150,000 per year. Use the Tobix Technology accommodation finder at tobixtech.name.ng/accommodation to browse verified listings.",
+        text: "Accommodation near FUOYE in Oye-Ekiti ranges depending on room type. Self-contained rooms (private bathroom and kitchen) typically cost between NGN 250,000 and NGN 350,000 per year based on location. Shared rooms are cheaper at NGN 80,000 to NGN 150,000 per year. Use the Tobix Technology accommodation finder at tobixfuoye.com.ng/accommodation to browse verified listings.",
       },
     },
   ],

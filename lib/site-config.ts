@@ -1,5 +1,9 @@
 import { createClient } from "@/lib/supabase/server"
 
+// Central site URL - used across the entire application
+export const SITE_URL = "https://tobixfuoye.com.ng"
+export const SITE_NAME = "TobixTech"
+
 export interface SiteConfig {
   academicYear: string
 }

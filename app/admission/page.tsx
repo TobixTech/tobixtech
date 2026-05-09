@@ -4,8 +4,8 @@ import Script from "next/script"
 import AdmissionClient from "./client"
 import { getSiteConfig } from "@/lib/site-config"
 
-const PAGE_URL = "https://tobixtech.name.ng/admission"
-const OG_IMAGE = "https://tobixtech.name.ng/ikeh-dominion.jpg"
+const PAGE_URL = "https://tobixfuoye.com.ng/admission"
+const OG_IMAGE = "https://tobixfuoye.com.ng/ikeh-dominion.jpg"
 
 export const metadata: Metadata = {
   title: "FUOYE Cut-off Marks 2026/2027 | All Departments & Faculties | Tobix Technology",
@@ -69,8 +69,8 @@ export default async function AdmissionPage() {
     name: `FUOYE JAMB Cut-off Marks ${academicYear}`,
     description: `JAMB cut-off marks and Post-UTME scores for all faculties and departments at Federal University Oye-Ekiti (FUOYE) for the ${academicYear} academic session.`,
     url: PAGE_URL,
-    creator: { "@type": "Person", name: "Ikeh Dominion", url: "https://tobixtech.name.ng" },
-    publisher: { "@type": "Organization", name: "Tobix Technology", url: "https://tobixtech.name.ng" },
+    creator: { "@type": "Person", name: "Ikeh Dominion", url: "https://tobixfuoye.com.ng" },
+    publisher: { "@type": "Organization", name: "Tobix Technology", url: "https://tobixfuoye.com.ng" },
     license: "https://creativecommons.org/licenses/by/4.0/",
     keywords: ["FUOYE", "JAMB", "cut-off marks", "Post-UTME", "Federal University Oye-Ekiti", "Nigeria university admission"],
     temporalCoverage: academicYear,
@@ -86,7 +86,7 @@ export default async function AdmissionPage() {
         name: `What is FUOYE cut-off mark for ${academicYear.split("/")[0]}?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `The FUOYE general JAMB cut-off mark for ${academicYear} is 160. Competitive courses such as Software Engineering, Law, and Medicine typically require scores of 200 and above. Use the search tool at tobixtech.name.ng/admission to check your specific department's requirement.`,
+          text: `The FUOYE general JAMB cut-off mark for ${academicYear} is 160. Competitive courses such as Software Engineering, Law, and Medicine typically require scores of 200 and above. Use the search tool at tobixfuoye.com.ng/admission to check your specific department's requirement.`,
         },
       },
       {
@@ -94,7 +94,7 @@ export default async function AdmissionPage() {
         name: `What is the cut-off mark for FUOYE Software Engineering?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `The FUOYE Software Engineering JAMB cut-off mark is typically between 200 and 220 for the ${academicYear} session. Post-UTME performance also significantly affects final admission. Check the latest figure at tobixtech.name.ng/admission.`,
+          text: `The FUOYE Software Engineering JAMB cut-off mark is typically between 200 and 220 for the ${academicYear} session. Post-UTME performance also significantly affects final admission. Check the latest figure at tobixfuoye.com.ng/admission.`,
         },
       },
       {
@@ -118,7 +118,7 @@ export default async function AdmissionPage() {
         name: `When is FUOYE Post-UTME ${academicYear.split("/")[0]}?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: `FUOYE Post-UTME ${academicYear.split("/")[0]} typically takes place between June and August after JAMB results are released. Monitor fuoye.edu.ng and tobixtech.name.ng/jamb-guide for the latest dates and registration details.`,
+          text: `FUOYE Post-UTME ${academicYear.split("/")[0]} typically takes place between June and August after JAMB results are released. Monitor fuoye.edu.ng and tobixfuoye.com.ng/jamb-guide for the latest dates and registration details.`,
         },
       },
     ],

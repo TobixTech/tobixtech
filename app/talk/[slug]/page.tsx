@@ -21,7 +21,7 @@ import { ShareButton } from "@/components/talk/share-button"
 import { RelatedPosts } from "@/components/talk/related-posts"
 import { PostBody } from "@/components/talk/post-body"
 
-const BASE_URL = "https://tobixtech.name.ng"
+const BASE_URL = "https://tobixfuoye.com.ng"
 
 interface TalkPostRow {
   id: string

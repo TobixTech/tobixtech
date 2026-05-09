@@ -23,11 +23,11 @@ export const metadata: Metadata = {
     "emotional expression",
     "frixtalk.space",
   ],
-  authors: [{ name: "Ikeh Dominion", url: "https://tobixtech.name.ng" }],
+  authors: [{ name: "Ikeh Dominion", url: "https://tobixfuoye.com.ng" }],
   openGraph: {
     title: "FrixTalk - Mental Wellness Communication Platform",
     description: "A safe space to pour your heart out, be heard, and feel lighter with FrixTalk at frixtalk.space.",
-    url: "https://tobixtech.name.ng/projects/frixtalk",
+    url: "https://tobixfuoye.com.ng/projects/frixtalk",
     siteName: "Tobix Tech",
     images: [
       {

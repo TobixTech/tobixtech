@@ -5,8 +5,8 @@ import Link from "next/link"
 import { MessageCircle, ArrowRight } from "lucide-react"
 import AccommodationClient from "./client"
 
-const PAGE_URL = "https://tobixtech.name.ng/accommodation"
-const OG_IMAGE = "https://tobixtech.name.ng/ikeh-dominion.jpg"
+const PAGE_URL = "https://tobixfuoye.com.ng/accommodation"
+const OG_IMAGE = "https://tobixfuoye.com.ng/ikeh-dominion.jpg"
 
 export const metadata: Metadata = {
   title: "Student Accommodation Near FUOYE 2026/2027 | Verified Rooms Oye-Ekiti | Tobix Technology",
@@ -91,7 +91,7 @@ export default async function AccommodationPage() {
         name: "How much does accommodation near FUOYE cost?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Student accommodation near FUOYE in Oye-Ekiti varies by room type and location. Self-contained rooms (single room with private bathroom and kitchen) typically cost between NGN 250,000 and NGN 350,000 per year. Shared rooms and face-me-I-face-you flats are cheaper, ranging from NGN 80,000 to NGN 150,000 per year. Browse current verified listings and negotiate prices at tobixtech.name.ng/accommodation.",
+          text: "Student accommodation near FUOYE in Oye-Ekiti varies by room type and location. Self-contained rooms (single room with private bathroom and kitchen) typically cost between NGN 250,000 and NGN 350,000 per year. Shared rooms and face-me-I-face-you flats are cheaper, ranging from NGN 80,000 to NGN 150,000 per year. Browse current verified listings and negotiate prices at tobixfuoye.com.ng/accommodation.",
         },
       },
       {
@@ -99,7 +99,7 @@ export default async function AccommodationPage() {
         name: "Where can I find verified rooms near FUOYE?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Tobix Technology (built by FUOYE student Ikeh Dominion) has a verified accommodation listing page at tobixtech.name.ng/accommodation where you can browse self-contained rooms and shared flats near FUOYE campus in Oye-Ekiti. You can also use TobixAI on the page to negotiate the best price with landlords.",
+          text: "Tobix Technology (built by FUOYE student Ikeh Dominion) has a verified accommodation listing page at tobixfuoye.com.ng/accommodation where you can browse self-contained rooms and shared flats near FUOYE campus in Oye-Ekiti. You can also use TobixAI on the page to negotiate the best price with landlords.",
         },
       },
       {

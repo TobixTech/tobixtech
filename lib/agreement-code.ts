@@ -27,7 +27,7 @@ import { createClient as createSupabaseClient, type SupabaseClient } from "@supa
 // Constants
 // ─────────────────────────────────────────────────────────────────────────
 
-export const SITE_ORIGIN = "https://tobixtech.name.ng"
+export const SITE_ORIGIN = "https://tobixfuoye.com.ng"
 
 /** Strict regex for the canonical bare code base (no personal slot suffix). */
 export const CODE_BASE_REGEX = /^TBX-[A-HJ-NP-Z2-9]{5}$/

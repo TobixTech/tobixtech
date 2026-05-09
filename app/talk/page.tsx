@@ -6,7 +6,7 @@ import { FaqLd, BreadcrumbLd } from "@/components/seo/json-ld"
 import Script from "next/script"
 import { TalkNotificationsBell } from "@/components/talk/notifications-bell"
 
-const BASE_URL = "https://tobixtech.name.ng"
+const BASE_URL = "https://tobixfuoye.com.ng"
 
 // =====================================================================
 // SEO — this page is the entry point for thousands of long-tail queries

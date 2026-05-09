@@ -30,7 +30,7 @@ export async function GET() {
       founder: "Ikeh Dominion",
       established: "2019",
       services: ["Web Development", "Digital Marketing", "Online Courses", "Consulting", "UI/UX Design"],
-      website: "https://tobixtech.name.ng",
+      website: "https://tobixfuoye.com.ng",
     },
     projects: [
       {
@@ -42,7 +42,7 @@ export async function GET() {
       {
         name: "Tobix Technology Platform",
         description: "Comprehensive online learning platform with courses, payments, and student management",
-        url: "https://tobixtech.name.ng/courses",
+        url: "https://tobixfuoye.com.ng/courses",
         technologies: ["Next.js", "Paystack", "AI SDK", "PostgreSQL"],
       },
     ],

@@ -257,7 +257,7 @@ export async function POST(req: Request) {
                           ? ` (your half of the NGN ${totalPrice.toLocaleString()} total)`
                           : ""
                       }`,
-                      `- Check your live status [here](https://tobixtech.name.ng/booking/${personalCode}).`,
+                      `- Check your live status [here](https://tobixfuoye.com.ng/booking/${personalCode}).`,
                       `- Send your personal code (**${personalCode}**) to the Tobix WhatsApp Agent Bot to finalise payment.`,
                       ``,
                       `Come back to this chat any time for updates — once your roommate pays, I'll let you know here.`,

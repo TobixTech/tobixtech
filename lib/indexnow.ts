@@ -19,7 +19,7 @@
  */
 
 const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://tobixtech.name.ng"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://tobixfuoye.com.ng"
 ).replace(/\/+$/, "")
 
 /**
@@ -42,7 +42,7 @@ export function getIndexNowKeyLocation(): string {
  * We never block the user request on this — failures are logged and
  * swallowed so a flaky network or API outage can't break commenting.
  *
- * @param urls Absolute URLs (e.g. https://tobixtech.name.ng/talk/abc).
+ * @param urls Absolute URLs (e.g. https://tobixfuoye.com.ng/talk/abc).
  *             Relative paths are auto-prefixed with SITE_URL.
  */
 export async function pingIndexNow(urls: string | string[]): Promise<void> {

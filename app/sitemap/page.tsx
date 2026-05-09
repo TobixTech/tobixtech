@@ -33,7 +33,7 @@ import {
 export const metadata: Metadata = {
   title: "Site Map | Tobix Tech — Every Page, Tool & Resource",
   description:
-    "Complete index of Tobix Tech — Ikeh Dominion's platform for FUOYE students. Find admission tools, cut-off marks, accommodation, courses, blog posts, FrixTalk, Mobix TV, and every other resource on tobixtech.name.ng.",
+    "Complete index of Tobix Tech — Ikeh Dominion's platform for FUOYE students. Find admission tools, cut-off marks, accommodation, courses, blog posts, FrixTalk, Mobix TV, and every other resource on tobixfuoye.com.ng.",
   keywords: [
     "Tobix Tech sitemap",
     "Ikeh Dominion",
@@ -41,14 +41,14 @@ export const metadata: Metadata = {
     "FrixTalk",
     "Mobix TV",
     "FUOYE tools",
-    "tobixtech.name.ng site map",
+    "tobixfuoye.com.ng site map",
   ],
-  alternates: { canonical: "https://tobixtech.name.ng/sitemap" },
+  alternates: { canonical: "https://tobixfuoye.com.ng/sitemap" },
   openGraph: {
     title: "Tobix Tech — Full Site Map",
     description:
       "Every FUOYE tool, course, blog post, and resource Ikeh Dominion has built under Tobix Technology.",
-    url: "https://tobixtech.name.ng/sitemap",
+    url: "https://tobixfuoye.com.ng/sitemap",
     type: "website",
   },
 }
@@ -217,7 +217,7 @@ export default async function SiteMapPage() {
           </h1>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto text-pretty leading-relaxed">
             A complete index of every tool, course, and resource on{" "}
-            <span className="text-foreground font-medium">tobixtech.name.ng</span> — built by{" "}
+            <span className="text-foreground font-medium">tobixfuoye.com.ng</span> — built by{" "}
             <Link href="/about-authority" className="text-cyan-400 hover:underline">
               Ikeh Dominion
             </Link>{" "}
