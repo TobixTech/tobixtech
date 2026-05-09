@@ -160,6 +160,12 @@ export async function POST(req: Request) {
   // always wins (see below); this is only here to keep TypeScript happy and
   // the app still functional if the settings table is wiped.
   let tobixBotNumber = "2347038352887"
+  // Hoisted alongside `existingCode` for the same reason: it's read inside the
+  // placeholder-replacement block AND inside the onFinish handler far below
+  // the `if (listing)` block where it's computed. Previously block-scoped,
+  // which threw `ReferenceError: partnerExistingGroupCode is not defined` at
+  // runtime whenever the placeholder replacement actually executed.
+  let partnerExistingGroupCode: string | null = null
 
   if (accommodationId) {
     // Pull the student's MOST RECENT still-valid code for this listing. Two
@@ -290,7 +296,7 @@ This apartment can be booked solo OR shared. The student MUST clearly tell you t
       // Does this session already have a matched roommate partner with a code
       // for the same listing? If yes, the AI should know not to issue a new
       // independent code but to use the shared group code instead.
-      let partnerExistingGroupCode: string | null = null
+      // (Declaration hoisted to outer scope above — assign only here.)
       if (sessionId) {
         const { data: mine } = await supabase
           .from("roommate_seekers")
