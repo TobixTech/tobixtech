@@ -61,10 +61,10 @@ export async function POST(req: NextRequest) {
   const reference = `TBX-${personCode}-${Date.now().toString(36).toUpperCase()}`
   const emailForPaystack = (payerEmail && payerEmail.includes("@"))
     ? payerEmail
-    : `${personCode.toLowerCase()}@booking.tobixtech.name.ng`
+    : `${personCode.toLowerCase()}@booking.tobixfuoye.com.ng`
 
   const callbackUrl =
-    `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://tobixtech.name.ng"}/booking/${personCode}?ref=${encodeURIComponent(reference)}`
+    `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://tobixfuoye.com.ng"}/booking/${personCode}?ref=${encodeURIComponent(reference)}`
 
   // Call Paystack
   const psRes = await fetch("https://api.paystack.co/transaction/initialize", {

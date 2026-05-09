@@ -11,7 +11,7 @@ Your favicon displays correctly in the browser but not in Google Search Console 
 ### 1. Verify Your Website in Google Search Console
 
 1. Go to **Google Search Console**: https://search.google.com/search-console
-2. Add your property: **https://tobixtech.name.ng**
+2. Add your property: **https://tobixfuoye.com.ng**
 3. Choose "URL prefix" option
 4. Verify ownership using the meta tag already in your site:
    - Meta tag: `KsHLVKImP75WO9cPCvAMo6LNrIctfONwIOWxvzYiUEI`
@@ -20,7 +20,7 @@ Your favicon displays correctly in the browser but not in Google Search Console 
 ### 2. Submit Your Sitemap
 
 1. In Google Search Console, go to **Sitemaps** (left menu)
-2. Enter: `https://tobixtech.name.ng/sitemap.xml`
+2. Enter: `https://tobixfuoye.com.ng/sitemap.xml`
 3. Click **Submit**
 4. Wait for Google to process (usually 24-48 hours)
 
@@ -28,10 +28,10 @@ Your favicon displays correctly in the browser but not in Google Search Console 
 
 1. Go to **URL Inspection** tool
 2. Enter these URLs one by one and click "Request indexing":
-   - `https://tobixtech.name.ng`
-   - `https://tobixtech.name.ng/about-authority`
-   - `https://tobixtech.name.ng/projects/mobix-tv`
-   - `https://tobixtech.name.ng/about`
+   - `https://tobixfuoye.com.ng`
+   - `https://tobixfuoye.com.ng/about-authority`
+   - `https://tobixfuoye.com.ng/projects/mobix-tv`
+   - `https://tobixfuoye.com.ng/about`
 
 ### 4. Check Favicon Status
 
@@ -39,12 +39,12 @@ Your favicon displays correctly in the browser but not in Google Search Console 
 2. Verify favicon displays correctly
 3. If favicon still doesn't show:
    - Wait 24-48 hours for Google to reindex
-   - Check your favicon file at: `https://tobixtech.name.ng/favicon.ico`
+   - Check your favicon file at: `https://tobixfuoye.com.ng/favicon.ico`
 
 ### 5. Clear Google Cache
 
 1. Visit: `https://www.google.com/cse/tools/metatagsverifier`
-2. Enter: `https://tobixtech.name.ng`
+2. Enter: `https://tobixfuoye.com.ng`
 3. Click "Preview" - this refreshes Google's understanding of your meta tags
 
 ---

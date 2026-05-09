@@ -8,7 +8,7 @@ const groq = createGroq({ apiKey: process.env.GROQ_API_KEY })
 // Canonical site origin used when we hand students a booking-status link.
 // Kept as a constant so the AI and the backend agree on the exact URL shape —
 // any student who visits /booking/<their-code> sees the live status page.
-const SITE_ORIGIN = "https://tobixtech.name.ng"
+const SITE_ORIGIN = "https://tobixfuoye.com.ng"
 function bookingUrl(personOrGroupCode: string) {
   return `${SITE_ORIGIN}/booking/${personOrGroupCode}`
 }

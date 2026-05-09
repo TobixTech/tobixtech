@@ -462,7 +462,7 @@ export default function BookingStatusClient({
       doc.setFontSize(9)
       doc.setTextColor(...SLATE)
       doc.text(
-        `Verify this receipt at https://tobixtech.name.ng/booking/${group.group_code}`,
+        `Verify this receipt at https://tobixfuoye.com.ng/booking/${group.group_code}`,
         margin,
         y,
       )

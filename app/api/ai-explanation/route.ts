@@ -4,7 +4,7 @@ import { NextResponse } from "next/server"
 
 const groq = createGroq({ apiKey: process.env.GROQ_API_KEY })
 
-const systemPrompt = `You are TOBIX AI, the official AI assistant for Tobix Technology (tobixtech.name.ng).
+const systemPrompt = `You are TOBIX AI, the official AI assistant for Tobix Technology (tobixfuoye.com.ng).
 
   ABOUT TOBIX TECHNOLOGY:
   - Founded by Ikeh Dominion, a full-stack developer and digital marketing expert
