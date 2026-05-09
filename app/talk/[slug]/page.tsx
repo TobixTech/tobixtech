@@ -188,34 +188,6 @@ export default async function TalkPostPage({
     console.log("[v0] talk comments fetch threw:", (e as Error)?.message)
   }
 
-  // Get current user (anonymous read is allowed) so we can pre-mark
-  // their already-liked comments and post. Wrap in try/catch — auth
-  // failures should never break a public read.
-  let user: Awaited<ReturnType<typeof supabase.auth.getUser>>["data"]["user"] = null
-  try {
-    const { data } = await supabase.auth.getUser()
-    user = data.user
-  } catch {
-    user = null
-  }
-
-  let likedPost = false
-  const likedComments: string[] = []
-  if (user) {
-    try {
-      const { data: likes } = await supabase
-        .from("talk_likes")
-        .select("post_id, comment_id")
-        .eq("user_id", user.id)
-      for (const l of likes ?? []) {
-        if (l.post_id === post.id) likedPost = true
-        if (l.comment_id) likedComments.push(l.comment_id)
-      }
-    } catch {
-      // ignore — render without like state
-    }
-  }
-
   const meta = CATEGORY_META[post.category] ?? CATEGORY_META.general
   const publishedDate = new Date(post.created_at).toLocaleDateString("en-NG", {
     day: "numeric",
@@ -407,21 +379,14 @@ export default async function TalkPostPage({
               as read in the background (no-op for signed-out users). */}
           <MarkThreadNotificationsRead postId={post.id} />
 
-          {/* Comments + likes (client) */}
+          {/* Comments + likes (client) - Anonymous, no auth required */}
           <CommentSection
             postId={post.id}
             postSlug={post.slug}
             initialComments={comments}
-            initialLikedPost={likedPost}
-            initialLikedComments={likedComments}
+            initialLikedPost={false}
+            initialLikedComments={[]}
             initialPostLikeCount={post.like_count}
-            currentUserId={user?.id ?? null}
-            currentUserDisplayName={
-              user?.user_metadata?.display_name ??
-              user?.user_metadata?.full_name ??
-              user?.email?.split("@")[0] ??
-              null
-            }
           />
 
           {/* Related threads — same category, excluding this one.

@@ -4,13 +4,24 @@ import { NextRequest, NextResponse } from "next/server"
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl
   const code = searchParams.get("code")
-  const next = searchParams.get("next") ?? "/admin"
+  // Default redirect is home, not admin - admin access is protected by middleware
+  const next = searchParams.get("next") ?? "/"
 
   if (code) {
     const supabase = await createClient()
     const { error } = await supabase.auth.exchangeCodeForSession(code)
     if (!error) {
-      return NextResponse.redirect(`${origin}${next}`)
+      // Check if user is admin and next param is /admin
+      const { data: { user } } = await supabase.auth.getUser()
+      if (next.startsWith("/admin") && user?.user_metadata?.is_admin === true) {
+        return NextResponse.redirect(`${origin}${next}`)
+      }
+      // For non-admin or if next isn't /admin, redirect to the specified next or home
+      if (!next.startsWith("/admin")) {
+        return NextResponse.redirect(`${origin}${next}`)
+      }
+      // Admin route requested but user is not admin - go home
+      return NextResponse.redirect(`${origin}/`)
     }
   }
 
