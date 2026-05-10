@@ -29,14 +29,23 @@ export async function updateSession(request: NextRequest) {
 
   const { pathname } = request.nextUrl
 
-  // /admin is gated by a logged-in Supabase user — no separate PIN anymore.
-  // If they hit /admin without a session, bounce to the standard login page
-  // with a redirect back to where they were going.
-  if (pathname.startsWith("/admin") && !user) {
-    const url = request.nextUrl.clone()
-    url.pathname = "/auth/login"
-    url.searchParams.set("next", pathname)
-    return NextResponse.redirect(url)
+  // /admin is protected - requires logged-in user with is_admin flag
+  if (pathname.startsWith("/admin")) {
+    if (!user) {
+      // Not logged in - bounce to home (don't expose /auth/login)
+      const url = request.nextUrl.clone()
+      url.pathname = "/"
+      return NextResponse.redirect(url)
+    }
+    
+    // Check if user is admin
+    const isAdmin = user.user_metadata?.is_admin === true
+    if (!isAdmin) {
+      // Logged in but not admin - bounce to home
+      const url = request.nextUrl.clone()
+      url.pathname = "/"
+      return NextResponse.redirect(url)
+    }
   }
 
   return supabaseResponse

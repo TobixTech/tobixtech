@@ -4,32 +4,39 @@
  * Talk-to-Tobix comment thread.
  *
  * - Reads are SSR'd into `initialComments` so Google sees every word.
- * - Writes (post comment, reply, like, delete) require a logged-in
- *   Supabase auth user. Unauthenticated users see a "Sign in to reply"
- *   CTA that routes through /auth/login → /auth/sign-up.
+ * - Writes (post comment, reply, like) are ANONYMOUS - no auth required.
+ *   Uses a visitor_id stored in localStorage for tracking.
  * - All counters update optimistically; server is the source of truth.
  *
  * Replies are one level deep (parent_comment_id). Anything more nested
  * looks broken on mobile and adds complexity for marginal value.
  */
 
-import { useState, useTransition, useMemo } from "react"
-import Link from "next/link"
+import { useState, useTransition, useMemo, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import {
   MessageCircle,
   Heart,
   Send,
-  Trash2,
   Reply,
   Loader2,
   ShieldCheck,
-  LogIn,
   X,
   ChevronDown,
   Flame,
   Clock,
 } from "lucide-react"
+
+// Generate a unique visitor ID for anonymous tracking
+function getVisitorId(): string {
+  if (typeof window === "undefined") return ""
+  let id = localStorage.getItem("tobix_visitor_id")
+  if (!id) {
+    id = `v_${Date.now()}_${Math.random().toString(36).slice(2, 11)}`
+    localStorage.setItem("tobix_visitor_id", id)
+  }
+  return id
+}
 
 // How many top-level comments to render before showing "Load more".
 // Mobile-first: 12 fits roughly two screen heights, enough to feel
@@ -47,7 +54,7 @@ interface TalkCommentRow {
   id: string
   post_id: string
   parent_comment_id: string | null
-  user_id: string
+  visitor_id?: string
   display_name: string
   body: string
   is_tobix_reply: boolean
@@ -62,8 +69,6 @@ interface CommentSectionProps {
   initialLikedPost: boolean
   initialLikedComments: string[]
   initialPostLikeCount: number
-  currentUserId: string | null
-  currentUserDisplayName: string | null
 }
 
 function timeAgo(iso: string) {
@@ -85,10 +90,9 @@ export function CommentSection({
   initialLikedPost,
   initialLikedComments,
   initialPostLikeCount,
-  currentUserId,
-  currentUserDisplayName,
 }: CommentSectionProps) {
   const router = useRouter()
+  const [visitorId, setVisitorId] = useState("")
   const [comments, setComments] = useState<TalkCommentRow[]>(initialComments)
   const [likedPost, setLikedPost] = useState(initialLikedPost)
   const [postLikeCount, setPostLikeCount] = useState(initialPostLikeCount)
@@ -96,16 +100,24 @@ export function CommentSection({
     new Set(initialLikedComments),
   )
   const [body, setBody] = useState("")
-  const [displayName, setDisplayName] = useState(currentUserDisplayName ?? "")
+  const [displayName, setDisplayName] = useState("")
   const [replyTo, setReplyTo] = useState<TalkCommentRow | null>(null)
   const [error, setError] = useState("")
   const [isPending, startTransition] = useTransition()
-  const [authPromptOpen, setAuthPromptOpen] = useState(false)
   // Sorting + pagination state.
   const [sort, setSort] = useState<"top" | "newest">("top")
   const [visibleCount, setVisibleCount] = useState(INITIAL_TOP_LEVEL)
   // Set of top-level comment IDs whose full reply list is expanded.
   const [expandedReplies, setExpandedReplies] = useState<Set<string>>(new Set())
+
+  // Initialize visitor ID and saved display name on mount
+  useEffect(() => {
+    const id = getVisitorId()
+    setVisitorId(id)
+    // Restore saved display name
+    const savedName = localStorage.getItem("tobix_display_name")
+    if (savedName) setDisplayName(savedName)
+  }, [])
 
   // Group comments: top-level + replies-by-parent.
   // Pinned Tobix replies always float to the top (they're the
@@ -155,20 +167,15 @@ export function CommentSection({
     })
   }
 
-  function requireAuth(): boolean {
-    if (!currentUserId) {
-      setAuthPromptOpen(true)
-      return false
-    }
-    return true
-  }
-
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setError("")
-    if (!requireAuth()) return
     if (!body.trim()) return setError("Write something first.")
     if (!displayName.trim()) return setError("Add a display name.")
+    if (!visitorId) return setError("Please refresh and try again.")
+
+    // Save display name for next time
+    localStorage.setItem("tobix_display_name", displayName.trim())
 
     startTransition(async () => {
       try {
@@ -180,6 +187,7 @@ export function CommentSection({
             parent_comment_id: replyTo?.id ?? null,
             display_name: displayName.trim().slice(0, 60),
             body: body.trim().slice(0, 2000),
+            visitor_id: visitorId,
           }),
         })
         const json = await res.json()
@@ -207,7 +215,7 @@ export function CommentSection({
   }
 
   async function togglePostLike() {
-    if (!requireAuth()) return
+    if (!visitorId) return
     const wasLiked = likedPost
     // optimistic
     setLikedPost(!wasLiked)
@@ -216,7 +224,7 @@ export function CommentSection({
       const res = await fetch("/api/talk/likes", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ post_id: postId }),
+        body: JSON.stringify({ post_id: postId, visitor_id: visitorId }),
       })
       if (!res.ok) throw new Error()
     } catch {
@@ -227,7 +235,7 @@ export function CommentSection({
   }
 
   async function toggleCommentLike(commentId: string) {
-    if (!requireAuth()) return
+    if (!visitorId) return
     const wasLiked = likedComments.has(commentId)
     setLikedComments((prev) => {
       const next = new Set(prev)
@@ -246,7 +254,7 @@ export function CommentSection({
       const res = await fetch("/api/talk/likes", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ comment_id: commentId }),
+        body: JSON.stringify({ comment_id: commentId, visitor_id: visitorId }),
       })
       if (!res.ok) throw new Error()
     } catch {
@@ -264,17 +272,6 @@ export function CommentSection({
             : c,
         ),
       )
-    }
-  }
-
-  async function deleteComment(commentId: string) {
-    if (!confirm("Delete this comment?")) return
-    try {
-      const res = await fetch(`/api/talk/comments/${commentId}`, { method: "DELETE" })
-      if (!res.ok) throw new Error()
-      setComments((prev) => prev.filter((c) => c.id !== commentId && c.parent_comment_id !== commentId))
-    } catch {
-      alert("Could not delete comment.")
     }
   }
 
@@ -335,8 +332,7 @@ export function CommentSection({
             onChange={(e) => setDisplayName(e.target.value)}
             placeholder="e.g. Tunde A. — JAMB candidate"
             maxLength={60}
-            disabled={!currentUserId}
-            className="w-full bg-slate-800/60 border border-white/8 text-white placeholder-slate-500 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-cyan-400/60 disabled:opacity-60"
+            className="w-full bg-slate-800/60 border border-white/8 text-white placeholder-slate-500 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-cyan-400/60"
           />
         </div>
 
@@ -367,11 +363,7 @@ export function CommentSection({
 
         <div className="flex items-center justify-between gap-3">
           <p className="text-[11px] text-gray-600 leading-relaxed">
-            {currentUserId ? (
-              <>Replies are public and indexed. Be respectful.</>
-            ) : (
-              <>You can read freely — sign in to reply.</>
-            )}
+            Replies are public and indexed. Be respectful.
           </p>
           <button
             type="submit"
@@ -384,58 +376,12 @@ export function CommentSection({
               </>
             ) : (
               <>
-                <Send className="h-3.5 w-3.5" /> {currentUserId ? "Post reply" : "Sign in to reply"}
+                <Send className="h-3.5 w-3.5" /> Post reply
               </>
             )}
           </button>
         </div>
       </form>
-
-      {/* ── Auth prompt modal ── */}
-      {authPromptOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm px-4"
-          onClick={() => setAuthPromptOpen(false)}
-        >
-          <div
-            className="bg-[#0f1929] border border-cyan-400/20 rounded-2xl p-6 max-w-sm w-full space-y-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="w-10 h-10 rounded-xl bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center">
-              <LogIn className="h-5 w-5 text-cyan-400" />
-            </div>
-            <div className="space-y-1.5">
-              <h3 className="text-white font-bold text-base">Sign in to join the conversation</h3>
-              <p className="text-gray-400 text-xs leading-relaxed">
-                Reading is free for everyone — but to comment or like, we need a quick account so
-                Tobix can reply to you and other students can vouch for your advice.
-              </p>
-            </div>
-            <div className="flex flex-col gap-2">
-              <Link
-                href={`/auth/sign-up?next=/talk/${postSlug}`}
-                className="bg-cyan-400 hover:bg-cyan-300 text-[#080d17] font-bold text-sm px-4 py-2.5 rounded-xl text-center transition-colors"
-              >
-                Create free account
-              </Link>
-              <Link
-                href={`/auth/login?next=/talk/${postSlug}`}
-                className="border border-white/15 hover:bg-white/5 text-white text-sm px-4 py-2.5 rounded-xl text-center transition-colors"
-              >
-                I already have one
-              </Link>
-              <button
-                onClick={() => setAuthPromptOpen(false)}
-                className="text-gray-500 hover:text-white text-xs mt-1"
-              >
-                Maybe later
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* ── Sort + count bar ── */}
       {topLevel.length > 0 && (
@@ -499,7 +445,6 @@ export function CommentSection({
               replies={allReplies}
               isExpanded={expandedReplies.has(c.id)}
               onToggleExpanded={() => toggleRepliesExpanded(c.id)}
-              currentUserId={currentUserId}
               isLiked={likedComments.has(c.id)}
               likedComments={likedComments}
               onLike={toggleCommentLike}
@@ -511,7 +456,6 @@ export function CommentSection({
                     ?.scrollIntoView({ behavior: "smooth", block: "center" })
                 }, 50)
               }}
-              onDelete={deleteComment}
             />
           )
         })}
@@ -546,25 +490,20 @@ function CommentItem({
   replies,
   isExpanded,
   onToggleExpanded,
-  currentUserId,
   isLiked,
   likedComments,
   onLike,
   onReply,
-  onDelete,
 }: {
   comment: TalkCommentRow
   replies: TalkCommentRow[]
   isExpanded: boolean
   onToggleExpanded: () => void
-  currentUserId: string | null
   isLiked: boolean
   likedComments: Set<string>
   onLike: (id: string) => void
   onReply: (target: TalkCommentRow) => void
-  onDelete: (id: string) => void
 }) {
-  const isOwner = currentUserId === comment.user_id
   // Collapsed view: show only the first INITIAL_REPLIES, hide the rest
   // behind a disclosure button. Long threads (e.g. 30+ replies) stay
   // navigable on mobile this way.
@@ -625,15 +564,6 @@ function CommentItem({
               >
                 <Reply className="h-3.5 w-3.5" /> Reply
               </button>
-              {isOwner && (
-                <button
-                  onClick={() => onDelete(comment.id)}
-                  className="flex items-center gap-1 text-xs text-gray-500 hover:text-rose-400 transition-colors ml-auto"
-                  aria-label="Delete comment"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
-              )}
             </div>
           </div>
         </div>
@@ -689,15 +619,6 @@ function CommentItem({
                         />
                         {r.like_count}
                       </button>
-                      {currentUserId === r.user_id && (
-                        <button
-                          onClick={() => onDelete(r.id)}
-                          className="text-[10px] text-gray-500 hover:text-rose-400 ml-auto"
-                          aria-label="Delete reply"
-                        >
-                          <Trash2 className="h-3 w-3" />
-                        </button>
-                      )}
                     </div>
                   </div>
                 </div>
