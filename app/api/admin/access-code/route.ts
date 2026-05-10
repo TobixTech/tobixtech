@@ -5,37 +5,22 @@ import { headers } from "next/headers"
 const MAX_ATTEMPTS = 5
 const LOCKOUT_MINUTES = 15
 
-// GET: Check if access code is set up (first-time setup check)
-export async function GET() {
-  const svc = createServiceClient()
-  
-  const { data } = await svc
-    .from("site_settings")
-    .select("value")
-    .eq("key", "admin_access_code")
-    .single()
-  
-  const isSetup = Boolean(data?.value && data.value.length > 0)
-  
-  return NextResponse.json({ isSetup })
-}
-
-// POST: Verify or set access code
+// POST: Verify access code only (no setup allowed)
 export async function POST(req: Request) {
   const headersList = await headers()
   const ip = headersList.get("x-forwarded-for")?.split(",")[0] || "unknown"
   
-  let payload: { code: string; action?: "verify" | "setup" }
+  let payload: { code: string }
   try {
     payload = await req.json()
   } catch {
     return NextResponse.json({ error: "Invalid JSON" }, { status: 400 })
   }
   
-  const { code, action = "verify" } = payload
+  const { code } = payload
   
-  if (!code || code.length < 6) {
-    return NextResponse.json({ error: "Code must be at least 6 characters" }, { status: 400 })
+  if (!code) {
+    return NextResponse.json({ error: "Code is required" }, { status: 400 })
   }
   
   const svc = createServiceClient()
@@ -65,23 +50,6 @@ export async function POST(req: Request) {
     .single()
   
   const currentCode = setting?.value || ""
-  
-  // First-time setup
-  if (action === "setup" && !currentCode) {
-    await svc
-      .from("site_settings")
-      .update({ value: code })
-      .eq("key", "admin_access_code")
-    
-    // Log successful setup
-    await svc.from("admin_access_attempts").insert({
-      ip_address: ip,
-      attempt_type: "access_code",
-      success: true,
-    })
-    
-    return NextResponse.json({ success: true, message: "Access code set successfully" })
-  }
   
   // Verify code
   if (code === currentCode) {
