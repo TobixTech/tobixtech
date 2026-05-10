@@ -55,6 +55,7 @@ import { EscrowStaffTab } from "./escrow-staff-tab"
 import { AccommodationRequestsTab } from "./accommodation-requests-tab"
 import { MergesTab } from "./merges-tab"
 import { TalkTab } from "./talk-tab"
+import { SecurityTab } from "./security-tab"
 
 type Tab =
   | "accommodations"
@@ -74,6 +75,7 @@ type Tab =
   | "merges"
   | "escrow"
   | "talk"
+  | "security"
 
 interface HostelApplication {
   id: string
@@ -1131,6 +1133,11 @@ export default function AdminPage() {
       id: "talk",
       label: "Talk to Tobix",
       icon: <MessageCircle size={14} />,
+    },
+    {
+      id: "security",
+      label: "Security",
+      icon: <ShieldCheck size={14} />,
     },
   ]
 
@@ -4134,11 +4141,15 @@ export default function AdminPage() {
         {tab === "merges" && <MergesTab />}
 
         {/* Talk to Tobix — community discussion board. Create posts that
-            Google can index, reply to student comments as Tobix, moderate
-            (hide / delete) abusive content. Lives in ./talk-tab.tsx. */}
+          Google can index, reply to student comments as Tobix, moderate
+          (hide / delete) abusive content. Lives in ./talk-tab.tsx. */}
         {tab === "talk" && <TalkTab />}
 
-      </div>
-    </div>
-  )
+        {/* Security — Manage access code and settings PIN. Protected by
+          settings PIN verification before any changes can be made. */}
+        {tab === "security" && <SecurityTab />}
+
+        </div>
+        </div>
+        )
 }
