@@ -18,15 +18,25 @@ export default function AdminLoginPage() {
     setError("")
 
     const supabase = createClient()
-    const { error } = await supabase.auth.signInWithPassword({ email, password })
+    const { data, error: authError } = await supabase.auth.signInWithPassword({ email, password })
 
-    if (error) {
-      setError(error.message)
+    if (authError) {
+      setError(authError.message)
       setLoading(false)
-    } else {
-      router.push("/admin")
-      router.refresh()
+      return
     }
+
+    // Check if user is admin
+    const isAdmin = data.user?.user_metadata?.is_admin === true
+    if (!isAdmin) {
+      await supabase.auth.signOut()
+      setError("Access denied. Admin credentials required.")
+      setLoading(false)
+      return
+    }
+
+    router.push("/admin")
+    router.refresh()
   }
 
   return (
