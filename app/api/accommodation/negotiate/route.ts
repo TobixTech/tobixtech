@@ -603,7 +603,7 @@ RULES FOR USING THIS DATA:
       const fallback = createAIModel(true)
       model = fallback.model
       provider = fallback.provider
-      console.warn("[negotiate] Groq quota hit — retrying with AI Gateway")
+      console.warn("[negotiate] Groq 70b quota hit — retrying with llama-3.1-8b-instant")
     }
     return streamText({
       model,

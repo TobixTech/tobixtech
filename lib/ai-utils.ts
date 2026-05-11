@@ -15,7 +15,6 @@
  */
 
 import { createGroq } from "@ai-sdk/groq"
-import { createOpenAI } from "@ai-sdk/openai"
 import { createClient } from "@/lib/supabase/server"
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -35,18 +34,22 @@ import { createClient } from "@/lib/supabase/server"
  * Pass `forceGateway = true` when you already know Groq is down (e.g. after a
  * 429 error was caught) so we skip the Groq attempt entirely.
  */
-export function createAIModel(forceGateway = false) {
-  if (!forceGateway && process.env.GROQ_API_KEY) {
-    const groq = createGroq({ apiKey: process.env.GROQ_API_KEY })
-    return { model: groq("llama-3.3-70b-versatile"), provider: "groq" as const }
+/**
+ * Model selection strategy:
+ *
+ * PRIMARY  — llama-3.3-70b-versatile  (best quality, used first)
+ * FALLBACK — llama-3.1-8b-instant     (smaller model, separate rate-limit bucket on Groq)
+ *
+ * Both use the same GROQ_API_KEY but have independent free-tier quotas, so
+ * when the 70b model hits its daily limit the 8b model can still respond.
+ * This avoids adding any new SDK dependency and keeps webpack happy.
+ */
+export function createAIModel(useFallback = false) {
+  const groq = createGroq({ apiKey: process.env.GROQ_API_KEY ?? "" })
+  if (useFallback) {
+    return { model: groq("llama-3.1-8b-instant"), provider: "groq-fallback" as const }
   }
-  // AI Gateway: zero-config on Vercel when AI_GATEWAY_API_KEY is set,
-  // falls back to GROQ_API_KEY as a last resort.
-  const gateway = createOpenAI({
-    baseURL: "https://gateway.ai.vercel.app/v1",
-    apiKey: process.env.AI_GATEWAY_API_KEY ?? process.env.GROQ_API_KEY ?? "",
-  })
-  return { model: gateway("openai/gpt-4o-mini"), provider: "gateway" as const }
+  return { model: groq("llama-3.3-70b-versatile"), provider: "groq" as const }
 }
 
 /**
@@ -58,8 +61,8 @@ export function createAIModel(forceGateway = false) {
  *   return result.toDataStreamResponse()
  */
 export async function getModelWithFallback(): Promise<ReturnType<typeof createAIModel>> {
-  // We always try Groq first. If the caller sees a 429 mid-stream they should
-  // catch it and call getModelWithFallback(true) to get the gateway model.
+  // Always start with the primary model. Callers catch quota errors and retry
+  // with createAIModel(true) to get the smaller fallback model.
   return createAIModel(false)
 }
 
