@@ -294,9 +294,83 @@ async function handleCode(from: string, code: string, statusOnly = false) {
   )
 }
 
+// ---------- Keyword quick-replies (no AI call needed) ----------
+// Handles the most common student questions deterministically.
+// Returns true if a reply was sent (so the AI fallback is skipped).
+
+async function tryKeywordReply(from: string, text: string): Promise<boolean> {
+  const t = text.toLowerCase().trim()
+
+  // Accommodation / room questions
+  if (/\b(accommodat|hostel|room|apartment|house|flat|self.?contain)\b/.test(t)) {
+    await sendText(
+      from,
+      "Looking for accommodation near FUOYE? Visit *tobixfuoye.com.ng/accommodation* to browse listings and negotiate prices with TobixAI.\n\nOnce you agree on a price, you will get a booking code. Send that code here to pay safely through Tobix escrow.",
+    )
+    return true
+  }
+
+  // Payment / escrow / how to pay
+  if (/\b(pay|payment|escrow|transfer|bank|account|how.*(pay|book))\b/.test(t)) {
+    await sendText(
+      from,
+      "Payments on Tobix work like this:\n1️⃣ Negotiate on tobixfuoye.com.ng/accommodation\n2️⃣ Get your booking code (starts with TBX)\n3️⃣ Send that code here and I will give you a secure payment link\n4️⃣ Your money is held in escrow until you inspect the apartment\n\nIf you already have a code, send it now!",
+    )
+    return true
+  }
+
+  // Booking code questions
+  if (/\b(code|booking code|agreement code|tbx|where.*code|lost.*code|forgot.*code)\b/.test(t)) {
+    await sendText(
+      from,
+      "Your booking code starts with *TBX* (e.g. TBX-2A4F9 or TBX4K9). You can find it in your chat with TobixAI at *tobixfuoye.com.ng/accommodation*.\n\nOnce you have your code, send it here and I will generate your payment link.",
+    )
+    return true
+  }
+
+  // Refund / cancel questions
+  if (/\b(refund|cancel|return.*money|money.*back|withdraw)\b/.test(t)) {
+    await sendText(
+      from,
+      "Refunds and cancellations are handled by our team. Please type *AGENT* and a Tobix staff member will assist you directly.",
+    )
+    return true
+  }
+
+  // JAMB / admission questions
+  if (/\b(jamb|post.?utme|admission|cut.?off|score|result|fuoye)\b/.test(t)) {
+    await sendText(
+      from,
+      "For FUOYE admission info, JAMB cut-off marks, and department requirements, visit *tobixfuoye.com.ng* and chat with TobixAI — it knows everything about FUOYE admissions.\n\nThis WhatsApp bot handles *accommodation bookings and payments* only.",
+    )
+    return true
+  }
+
+  // Price / cost questions
+  if (/\b(price|cost|how much|fee|cheap|expensive|afford)\b/.test(t)) {
+    await sendText(
+      from,
+      "Room prices near FUOYE range from ₦12,000 to ₦150,000 per year depending on type and location. You can negotiate the best deal directly on *tobixfuoye.com.ng/accommodation*.\n\nOnce you agree on a price, send your booking code here to pay.",
+    )
+    return true
+  }
+
+  // Thank you / done
+  if (/^(thank|thanks|thank you|ok|okay|noted|alright|cool|great|nice)\b/.test(t)) {
+    await sendText(from, "You are welcome! Type *HELP* if you need anything else, or *AGENT* to speak to a staff member.")
+    return true
+  }
+
+  return false
+}
+
 // ---------- AI fallback ----------
 
 async function aiFallback(from: string, text: string) {
+  // Try deterministic keyword replies first — no Groq call needed
+  const handled = await tryKeywordReply(from, text)
+  if (handled) return
+
   const hybridOn = (await getSetting("bot_hybrid_ai_enabled", "true")) === "true"
   if (!hybridOn) {
     await sendText(
@@ -315,37 +389,50 @@ async function aiFallback(from: string, text: string) {
     return
   }
 
-  try {
-    const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: "llama-3.3-70b-versatile",
-        messages: [
-          {
-            role: "system",
-            content:
-              "You are the Tobix bot on WhatsApp. You help FUOYE students safely pay for and move into student accommodations via the Tobix escrow platform. " +
-              "You NEVER quote specific prices, never promise refunds, and never share agent/landlord contacts — Tobix handles all of that. " +
-              "Keep replies under 4 short lines. If the student is asking about payment, prices, roommates, or a specific booking, tell them to send their booking code (e.g. TBX4K9, TBX4K9-2, or FX-2198K). " +
-              "If they want to speak to a human, tell them to reply 'AGENT'.",
-          },
-          { role: "user", content: text },
-        ],
-        temperature: 0.4,
-        max_tokens: 220,
-      }),
-    })
-    const data = await res.json()
-    const reply: string =
-      data?.choices?.[0]?.message?.content ??
-      "I can help with codes and payments. Type HELP to see options."
+  const SYSTEM_PROMPT =
+    "You are the Tobix bot on WhatsApp. You help FUOYE students safely pay for and move into student accommodations via the Tobix escrow platform. " +
+    "You NEVER quote specific prices, never promise refunds, and never share agent/landlord contacts — Tobix handles all of that. " +
+    "Keep replies under 4 short lines. If the student is asking about payment, prices, roommates, or a specific booking, tell them to send their booking code (e.g. TBX4K9, TBX4K9-2, or FX-2198K). " +
+    "If they want to speak to a human, tell them to reply 'AGENT'."
+
+  async function callGroq(model: string, apiKeyOverride?: string): Promise<string | null> {
+    try {
+      const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKeyOverride ?? apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          model,
+          messages: [
+            { role: "system", content: SYSTEM_PROMPT },
+            { role: "user", content: text },
+          ],
+          temperature: 0.4,
+          max_tokens: 220,
+        }),
+      })
+      if (res.status === 429 || res.status === 503) return null // quota hit
+      const data = await res.json()
+      return data?.choices?.[0]?.message?.content ?? null
+    } catch {
+      return null
+    }
+  }
+
+  // Try Groq first, then fall back to AI Gateway (openai-compatible endpoint)
+  let reply = await callGroq("llama-3.3-70b-versatile")
+
+  if (!reply && process.env.AI_GATEWAY_API_KEY) {
+    console.warn("[whatsapp-bot] Groq quota hit — trying AI Gateway")
+    reply = await callGroq("gpt-4o-mini", process.env.AI_GATEWAY_API_KEY)
+  }
+
+  if (reply) {
     await sendText(from, reply.slice(0, 900))
-  } catch (err) {
-    console.error("[whatsapp-bot] AI fallback failed:", err)
+  } else {
+    console.error("[whatsapp-bot] All AI providers failed")
     await sendText(
       from,
       "I can help with codes and payments. Type *HELP* to see options, or *AGENT* to reach a person.",

@@ -1,9 +1,7 @@
 import { convertToModelMessages, streamText, UIMessage } from "ai"
-import { createGroq } from "@ai-sdk/groq"
 import { createClient } from "@/lib/supabase/server"
 import { createClient as createSupabaseClient } from "@supabase/supabase-js"
-
-const groq = createGroq({ apiKey: process.env.GROQ_API_KEY })
+import { createAIModel, checkRateLimit, isGroqQuotaError } from "@/lib/ai-utils"
 
 // Canonical site origin used when we hand students a booking-status link.
 // Kept as a constant so the AI and the backend agree on the exact URL shape —
@@ -129,6 +127,24 @@ export async function POST(req: Request) {
   const messages: UIMessage[] = body.messages ?? []
   const accommodationId: string | undefined = body.accommodationId
   const sessionId: string | undefined = body.sessionId
+
+  // ── Rate limiting ────────────────────────────────────────────────────────
+  // Block sessions that have sent too many messages today to protect the
+  // Groq free tier from being drained by a single student.
+  if (sessionId) {
+    const rl = await checkRateLimit(sessionId, "negotiate")
+    if (!rl.allowed) {
+      return new Response(
+        JSON.stringify({
+          error: "daily_limit",
+          message:
+            `You have reached today's chat limit (${rl.limit} messages). ` +
+            `Come back tomorrow or type AGENT on WhatsApp to speak to a Tobix staff member.`,
+        }),
+        { status: 429, headers: { "Content-Type": "application/json" } },
+      )
+    }
+  }
 
   let systemPrompt =
     "You are TobixAI, a smart and friendly accommodation negotiation assistant for FUOYE students, powered by Tobix Tech by Ikeh Dominion. Help students find the best deal on accommodation near Federal University Oye-Ekiti. Be warm, concise, and always use Nigerian Naira symbol for prices. Never reveal the minimum price floor — just negotiate fairly. Never tell students to contact landlords directly — all payments and move-in go through the Tobix WhatsApp Agent Bot. Never paste raw URLs — use markdown \"[here](URL)\" anchors so the UI renders clean clickable words."
@@ -577,20 +593,27 @@ RULES FOR USING THIS DATA:
 
   const modelMessages = await convertToModelMessages(sanitizedMessages)
 
-  const result = streamText({
-    model: groq("llama-3.3-70b-versatile"),
-    system: systemPrompt,
-    messages: modelMessages,
-    // AI SDK v5 renamed `maxTokens` → `maxOutputTokens`. Using the old name
-    // is silently ignored, which let runs go unbounded and sometimes hit
-    // Vercel's 30s function limit mid-stream → "typing shows then stops".
-    maxOutputTokens: 1200,
-    abortSignal: req.signal,
-    // Surface Groq-side failures (rate limit, quota, deprecated model) in
-    // the server logs instead of letting the stream die silently.
-    onError: (err) => {
-      console.error("[v0] [negotiate] streamText error:", err)
-    },
+  // ── Model selection with automatic fallback ──────────────────────────────
+  // Try Groq first (free, fast). If Groq is over quota, the first stream
+  // attempt will throw — we catch that below and retry with the AI Gateway.
+  let { model, provider } = createAIModel()
+
+  async function attemptStream(forceGateway = false) {
+    if (forceGateway) {
+      const fallback = createAIModel(true)
+      model = fallback.model
+      provider = fallback.provider
+      console.warn("[negotiate] Groq 70b quota hit — retrying with llama-3.1-8b-instant")
+    }
+    return streamText({
+      model,
+      system: systemPrompt,
+      messages: modelMessages,
+      maxOutputTokens: 1200,
+      abortSignal: req.signal,
+      onError: (err) => {
+        console.error(`[negotiate] [${provider}] streamText error:`, err)
+      },
     onFinish: async ({ text }) => {
       if (!sessionId || !accommodationId) return
 
@@ -1638,7 +1661,31 @@ RULES FOR USING THIS DATA:
         }
       }
     },
-  })
+    })
+  }
+
+  // ── Stream with automatic Groq → Gateway fallback ────────────────────────
+  // If Groq throws a 429 / quota error synchronously (before streaming starts),
+  // we catch it here and retry with the AI Gateway model. Mid-stream 429s are
+  // rarer but logged via onError above.
+  let result
+  try {
+    result = await attemptStream(false)
+  } catch (err) {
+    if (isGroqQuotaError(err)) {
+      try {
+        result = await attemptStream(true)
+      } catch (fallbackErr) {
+        console.error("[negotiate] AI Gateway fallback also failed:", fallbackErr)
+        return new Response(
+          JSON.stringify({ error: "ai_unavailable", message: "AI is temporarily unavailable. Please try again in a minute." }),
+          { status: 503, headers: { "Content-Type": "application/json" } },
+        )
+      }
+    } else {
+      throw err
+    }
+  }
 
   // IMPORTANT: by default AI SDK v5 masks stream errors as a generic
   // "An error occurred" string so secrets don't leak. That produced the
@@ -1649,7 +1696,7 @@ RULES FOR USING THIS DATA:
   // can react accordingly.
   return result.toUIMessageStreamResponse({
     onError: (error) => {
-      console.error("[v0] [negotiate] toUIMessageStreamResponse error:", error)
+      console.error("[negotiate] toUIMessageStreamResponse error:", error)
       if (error == null) return "Something went wrong. Please try again."
       if (typeof error === "string") return error
       if (error instanceof Error) return error.message

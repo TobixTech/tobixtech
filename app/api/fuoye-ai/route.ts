@@ -1,8 +1,12 @@
 import { streamText } from "ai"
-import { createGroq } from "@ai-sdk/groq"
 import { createClient } from "@/lib/supabase/server"
-
-const groq = createGroq({ apiKey: process.env.GROQ_API_KEY })
+import {
+  createAIModel,
+  checkRateLimit,
+  getCachedResponse,
+  setCachedResponse,
+  isGroqQuotaError,
+} from "@/lib/ai-utils"
 
 const FALLBACK_SYSTEM_PROMPT = `You are TobixAI — the official AI assistant for Federal University Oye-Ekiti (FUOYE), built and maintained by Tobix Tech, founded by Ikeh Dominion, a Software Engineering student at FUOYE.
 
@@ -27,9 +31,9 @@ const FALLBACK_SYSTEM_PROMPT = `You are TobixAI — the official AI assistant fo
 - Location: Oye-Ekiti, Ekiti State, Nigeria
 - Website: fuoye.edu.ng
 - Vice Chancellor: Prof. Abayomi Sunday Fasina
-- General JAMB Cut-off Mark: 160 (minimum for any course)
-- Competitive courses (Engineering, Law, Computing): 200+ JAMB
-- Post-UTME: Minimum 40 marks; combined with JAMB for aggregate
+- General JAMB Cut-off Mark: 160 (minimum for any course, 2026 policy meeting)
+- Competitive courses (Engineering, Law, Computing): 200+ JAMB recommended
+- FUOYE does NOT run a Post-UTME exam. Admission uses a Screening Points formula: UTME (max 60pts) + O'Level grades (max 30pts) + Sitting bonus (1 sitting=10pts, 2 sittings=6pts) = 100 total
 
 === FUOYE FACULTIES & DEPARTMENTS ===
 
@@ -118,15 +122,15 @@ const FALLBACK_SYSTEM_PROMPT = `You are TobixAI — the official AI assistant fo
     - Law (LLB) (JAMB: 200, Post-UTME: 50) — 5 years LLB
 
 === FUOYE ADMISSION PROCESS ===
-1. Score 160+ in JAMB (200+ for competitive courses)
-2. Apply to FUOYE on JAMB portal (change of institution if needed)
-3. Wait for FUOYE to release Post-UTME screening details on fuoye.edu.ng
-4. Register and pay for Post-UTME screening
-5. Attend screening (CBT-based at FUOYE campus)
+1. Score 160+ in JAMB (200+ recommended for competitive courses)
+2. Apply to FUOYE on JAMB portal (use Change of Institution if needed — costs ~N2,500)
+3. Wait for FUOYE to open the screening portal on fuoye.edu.ng — register and upload O'Level results
+4. FUOYE calculates your Screening Points: UTME (60%) + O'Level grades (30%) + Sittings bonus (10%)
+5. No exam is written — admission is based purely on your Screening Points aggregate out of 100
 6. Check admission list on JAMB portal (CAPS) and fuoye.edu.ng
-7. Accept admission on JAMB CAPS
-8. Pay acceptance fee on FUOYE portal
-9. Pay school fees and complete registration
+7. Accept admission on JAMB CAPS within the deadline
+8. Pay FUOYE acceptance fee on their portal
+9. Pay school fees and complete departmental registration
 
 === FUOYE ACCOMMODATION ===
 - Off-campus rooms: ₦12,000 – ₦150,000/year depending on type
@@ -152,7 +156,46 @@ const FALLBACK_SYSTEM_PROMPT = `You are TobixAI — the official AI assistant fo
 - Max 3-4 short paragraphs per response`
 
 export async function POST(req: Request) {
-  const { messages } = await req.json()
+  const body = await req.json()
+  const { messages, sessionId } = body as { messages: Array<{ role: string; content: string }>; sessionId?: string }
+
+  // ── Rate limiting ────────────────────────────────────────────────────────
+  if (sessionId) {
+    const rl = await checkRateLimit(sessionId, "fuoye_ai")
+    if (!rl.allowed) {
+      return new Response(
+        JSON.stringify({
+          error: "daily_limit",
+          message: `You have reached today's limit (${rl.limit} messages). Come back tomorrow!`,
+        }),
+        { status: 429, headers: { "Content-Type": "application/json" } },
+      )
+    }
+  }
+
+  // ── Response cache ───────────────────────────────────────────────────────
+  // For the FUOYE general AI, most questions are informational and repeatable
+  // (JAMB scores, cut-off marks, school fees, accommodation prices). Serve
+  // those from cache to avoid a Groq call entirely.
+  const lastUserMsg = [...messages].reverse().find((m) => m.role === "user")
+  const question = typeof lastUserMsg?.content === "string" ? lastUserMsg.content : ""
+  if (question && messages.length <= 3) {
+    // Only cache early single-turn questions — not mid-conversation turns
+    const cached = await getCachedResponse("fuoye_ai", question)
+    if (cached) {
+      // Return a fake stream that immediately closes with the cached text
+      const encoder = new TextEncoder()
+      const stream = new ReadableStream({
+        start(controller) {
+          controller.enqueue(encoder.encode(`0:${JSON.stringify(cached)}\n`))
+          controller.close()
+        },
+      })
+      return new Response(stream, {
+        headers: { "Content-Type": "text/event-stream", "X-Cache": "HIT" },
+      })
+    }
+  }
 
   const supabase = await createClient()
   const { data: promptRow } = await supabase
@@ -163,12 +206,41 @@ export async function POST(req: Request) {
 
   const systemPrompt = promptRow?.prompt ?? FALLBACK_SYSTEM_PROMPT
 
-  const result = streamText({
-    model: groq("llama-3.3-70b-versatile"),
-    system: systemPrompt,
-    messages,
-    maxTokens: 1000,
-  })
+  const { model, provider } = createAIModel()
 
-  return result.toDataStreamResponse()
+  async function attemptStream(forceGateway = false) {
+    const { model: m } = forceGateway ? createAIModel(true) : { model }
+    if (forceGateway) console.warn("[fuoye-ai] Groq 70b quota hit — switching to llama-3.1-8b-instant")
+    return streamText({
+      model: m,
+      system: systemPrompt,
+      messages,
+      maxOutputTokens: 1000,
+      onFinish: async ({ text }) => {
+        // Cache the response for future repeated questions
+        if (question && messages.length <= 3 && text.length > 20) {
+          await setCachedResponse("fuoye_ai", question, text, 7)
+        }
+      },
+      onError: (err) => console.error(`[fuoye-ai] [${provider}] error:`, err),
+    })
+  }
+
+  try {
+    const result = await attemptStream(false)
+    return result.toDataStreamResponse()
+  } catch (err) {
+    if (isGroqQuotaError(err)) {
+      try {
+        const result = await attemptStream(true)
+        return result.toDataStreamResponse()
+      } catch (fallbackErr) {
+        console.error("[fuoye-ai] 8b fallback also failed:", fallbackErr)
+      }
+    }
+    return new Response(
+      JSON.stringify({ error: "ai_unavailable", message: "AI is temporarily unavailable. Please try again shortly." }),
+      { status: 503, headers: { "Content-Type": "application/json" } },
+    )
+  }
 }

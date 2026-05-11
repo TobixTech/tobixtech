@@ -774,6 +774,7 @@ export default function AccommodationClient({
   const [pastSessionsLoading, setPastSessionsLoading] = useState(false)
   const [pendingMatch, setPendingMatch] = useState<PendingMatch | null>(null)
   const [unmatchNotice, setUnmatchNotice] = useState<UnmatchNotice | null>(null)
+  const [rateLimitError, setRateLimitError] = useState<string | null>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
   // Keep a ref to selected listing so prepareSendMessagesRequest can access latest value
@@ -781,7 +782,7 @@ export default function AccommodationClient({
   selectedListingRef.current = selectedListing
 
   // useChat MUST be declared before any useEffect that references setMessages
-  const { messages, sendMessage, setMessages, status } = useChat({
+  const { messages, sendMessage, setMessages, status, error: chatError } = useChat({
     transport: new DefaultChatTransport({
       api: "/api/accommodation/negotiate",
       // prepareSendMessagesRequest is the ONLY correct way to pass dynamic data with DefaultChatTransport
@@ -796,6 +797,17 @@ export default function AccommodationClient({
   })
 
   const isStreaming = status === "streaming" || status === "submitted"
+
+  // Surface rate limit errors from useChat's error state
+  useEffect(() => {
+    if (!chatError) return
+    const msg = String((chatError as { message?: string })?.message ?? chatError)
+    if (msg.includes("429") || msg.toLowerCase().includes("limit")) {
+      setRateLimitError(
+        "You have reached today's chat limit (30 messages). Come back tomorrow or message the Tobix WhatsApp Agent Bot for help.",
+      )
+    }
+  }, [chatError])
 
   // Real-time: patch rooms_available and is_available live when any accommodation row changes
   useEffect(() => {
@@ -962,6 +974,7 @@ export default function AccommodationClient({
 
   function handleSend(text: string) {
     if (!text.trim() || isStreaming || !selectedListing) return
+    setRateLimitError(null)
     sendMessage({ text })
     setInputText("")
   }
@@ -1577,6 +1590,14 @@ export default function AccommodationClient({
               )}
               <div ref={messagesEndRef} />
             </div>
+
+            {/* Rate limit banner */}
+            {rateLimitError && (
+              <div className="mx-4 mb-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2.5 flex items-start gap-2">
+                <AlertTriangle size={14} className="text-amber-400 shrink-0 mt-0.5" />
+                <p className="text-amber-200 text-xs leading-relaxed">{rateLimitError}</p>
+              </div>
+            )}
 
             {/* Input */}
             <form
