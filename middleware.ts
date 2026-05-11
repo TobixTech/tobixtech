@@ -9,6 +9,18 @@ const protectedCourseRoutes = [
   "/courses/react-nextjs-bootcamp/content",
 ]
 
+// Routes that genuinely need the Supabase session to be refreshed/checked.
+// Public marketing pages must NOT trigger Supabase here, otherwise the
+// response gets `cache-control: private, no-store` which kills SEO and
+// causes Googlebot to report "Redirect error" on cached / redirected URLs.
+function needsSupabaseSession(pathname: string): boolean {
+  return (
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/auth") ||
+    pathname.startsWith("/api/admin")
+  )
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
@@ -30,8 +42,14 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  // Supabase session refresh + /admin route protection
-  return await updateSession(request)
+  // Only run Supabase session refresh + /admin protection on routes that
+  // actually need it. All public/marketing/blog/talk pages skip Supabase so
+  // they stay cacheable and SEO-friendly.
+  if (needsSupabaseSession(pathname)) {
+    return await updateSession(request)
+  }
+
+  return NextResponse.next()
 }
 
 export const config = {
