@@ -214,7 +214,7 @@ export async function POST(req: Request) {
 
   async function attemptStream(forceGateway = false) {
     const { model: m } = forceGateway ? createAIModel(true) : { model }
-    if (forceGateway) console.warn("[fuoye-ai] Groq 70b quota hit — switching to llama-3.1-8b-instant")
+    if (forceGateway) console.warn("[fuoye-ai] Groq quota hit — switching to AI Gateway (gpt-4o-mini)")
     return streamText({
       model: m,
       system: systemPrompt,
@@ -239,7 +239,7 @@ export async function POST(req: Request) {
         const result = await attemptStream(true)
         return result.toDataStreamResponse()
       } catch (fallbackErr) {
-        console.error("[fuoye-ai] 8b fallback also failed:", fallbackErr)
+        console.error("[fuoye-ai] AI Gateway fallback also failed:", fallbackErr)
       }
     }
     return new Response(

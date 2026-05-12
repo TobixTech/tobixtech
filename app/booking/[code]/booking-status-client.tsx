@@ -29,7 +29,7 @@ type BookingGroup = {
   total_price: number
   max_occupants: number
   current_occupants: number
-  status: "forming" | "complete" | "paid" | "cancelled" | "expired"
+  status: "forming" | "complete" | "paid" | "cancelled" | "expired" | "merged"
   created_at: string
   expires_at: string
 }
@@ -75,12 +75,13 @@ interface Props {
   mergedFromCode?: string
 }
 
-const STATUS_LABEL: Record<BookingGroup["status"], string> = {
+const STATUS_LABEL: Record<string, string> = {
   forming: "Finding roommates",
   complete: "Awaiting payment",
   paid: "Fully paid",
   cancelled: "Cancelled",
   expired: "Expired",
+  merged: "Merged",
 }
 
 export default function BookingStatusClient({
@@ -537,7 +538,7 @@ export default function BookingStatusClient({
   }
 
   const statusBadge = (status: BookingGroup["status"]) => {
-    const map: Record<BookingGroup["status"], { cls: string; icon: React.ReactNode }> = {
+    const map: Record<string, { cls: string; icon: React.ReactNode }> = {
       forming: {
         cls: "bg-amber-400/10 text-amber-300 border-amber-400/30",
         icon: <Users size={14} />,
@@ -558,13 +559,20 @@ export default function BookingStatusClient({
         cls: "bg-rose-500/10 text-rose-300 border-rose-500/30",
         icon: <XCircle size={14} />,
       },
+      merged: {
+        cls: "bg-violet-400/10 text-violet-300 border-violet-400/30",
+        icon: <Users size={14} />,
+      },
     }
-    const entry = map[status]
+    const entry = map[status] ?? {
+      cls: "bg-slate-700 text-slate-300 border-slate-600",
+      icon: <AlertTriangle size={14} />,
+    }
     return (
       <span
         className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-full border font-medium ${entry.cls}`}
       >
-        {entry.icon} {STATUS_LABEL[status]}
+        {entry.icon} {STATUS_LABEL[status] ?? status}
       </span>
     )
   }

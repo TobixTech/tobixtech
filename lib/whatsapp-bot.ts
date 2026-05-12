@@ -102,6 +102,25 @@ async function resolveCode(
     .eq("id", ac.group_id ?? "")
     .maybeSingle()
 
+  // If the group has status 'merged', try to find the new merged group
+  if (group?.status === "merged") {
+    // Look for another group with same accommodation and different ID that this might have merged into
+    const { data: mergedGroup } = await db
+      .from("booking_groups")
+      .select(
+        "id, group_code, accommodation_name, total_price, max_occupants, current_occupants, status, inspection_status, inspection_deadline",
+      )
+      .neq("id", group.id)
+      .neq("status", "merged")
+      .neq("status", "cancelled")
+      .limit(1)
+      .maybeSingle()
+    
+    if (mergedGroup) {
+      return { ac, group: { ...group, merged_into: mergedGroup.group_code, new_group: mergedGroup } }
+    }
+  }
+
   return { ac, group }
 }
 
@@ -201,6 +220,21 @@ async function handleCode(from: string, code: string, statusOnly = false) {
   }
 
   const { ac, group } = resolved
+
+  // Handle merged bookings - direct user to the new group
+  if (group?.status === "merged") {
+    const newGroup = group.new_group ?? group.merged_into
+    if (newGroup) {
+      await sendText(
+        from,
+        `Your booking *${ac.code}* was merged with another booking. ` +
+          `Please use the new booking code *${typeof newGroup === 'object' ? newGroup.group_code : newGroup}* instead.\n\n` +
+          `Send that code here to check status or pay.`,
+        { relatedCode: ac.code },
+      )
+      return
+    }
+  }
 
   // Link this WhatsApp number to this slot for future auto-routing
   try {
@@ -430,12 +464,12 @@ async function aiFallback(from: string, text: string) {
     }
   }
 
-  // Try Groq first, then fall back to AI Gateway (openai-compatible endpoint)
+  // Try Groq first, then fall back to smaller Groq model
   let reply = await callGroq("llama-3.3-70b-versatile")
 
-  if (!reply && process.env.AI_GATEWAY_API_KEY) {
-    console.warn("[whatsapp-bot] Groq quota hit — trying AI Gateway")
-    reply = await callGroq("gpt-4o-mini", process.env.AI_GATEWAY_API_KEY)
+  if (!reply) {
+    console.warn("[whatsapp-bot] Groq 70b quota hit — trying 8b-instant")
+    reply = await callGroq("llama-3.1-8b-instant")
   }
 
   if (reply) {
