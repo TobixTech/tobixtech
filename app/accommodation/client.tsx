@@ -31,6 +31,9 @@ import {
   AlertTriangle,
   Copy,
   ExternalLink,
+  SlidersHorizontal,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react"
 import Link from "next/link"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
@@ -766,6 +769,10 @@ export default function AccommodationClient({
   const [chatOpen, setChatOpen] = useState(false)
   const [search, setSearch] = useState("")
   const [typeFilter, setTypeFilter] = useState("All")
+  const [priceRange, setPriceRange] = useState<[number, number]>([0, 500000])
+  const [selectedAmenities, setSelectedAmenities] = useState<string[]>([])
+  const [distanceFilter, setDistanceFilter] = useState("All")
+  const [showAdvancedFilters, setShowAdvancedFilters] = useState(false)
   const [inputText, setInputText] = useState("")
   const [sessionId] = useState<string>(() => getOrCreateSessionId())
   const [historyLoading, setHistoryLoading] = useState(false)
@@ -980,13 +987,36 @@ export default function AccommodationClient({
   }
 
   const types = ["All", ...Array.from(new Set(liveListings.map((a) => a.type)))]
+  const allAmenities = Array.from(new Set(liveListings.flatMap((a) => a.amenities ?? [])))
+  const distanceOptions = ["All", "5 min walk", "10 min walk", "15 min walk", "20+ min walk"]
+
+  // Calculate min/max prices for slider
+  const allPrices = liveListings.flatMap((a) => [a.min_price, a.max_price]).filter(Boolean)
+  const minAvailablePrice = Math.min(...allPrices, 0)
+  const maxAvailablePrice = Math.max(...allPrices, 500000)
 
   const filtered = liveListings.filter((a) => {
     const matchSearch =
       a.name.toLowerCase().includes(search.toLowerCase()) ||
       a.location.toLowerCase().includes(search.toLowerCase())
     const matchType = typeFilter === "All" || a.type === typeFilter
-    return matchSearch && matchType
+    
+    // Price filter - check if accommodation price range overlaps with selected range
+    const matchPrice = 
+      (a.min_price >= priceRange[0] && a.min_price <= priceRange[1]) ||
+      (a.max_price >= priceRange[0] && a.max_price <= priceRange[1]) ||
+      (a.min_price <= priceRange[0] && a.max_price >= priceRange[1])
+    
+    // Amenities filter - must have all selected amenities
+    const matchAmenities = 
+      selectedAmenities.length === 0 ||
+      selectedAmenities.every((amenity) => a.amenities?.includes(amenity))
+    
+    // Distance filter (using distance_from_campus field if available)
+    const matchDistance = distanceFilter === "All" || 
+      (a as Accommodation & { distance_from_campus?: string }).distance_from_campus === distanceFilter
+    
+    return matchSearch && matchType && matchPrice && matchAmenities && matchDistance
   })
 
   return (
@@ -1195,6 +1225,23 @@ export default function AccommodationClient({
             </select>
           </div>
           <button
+            onClick={() => setShowAdvancedFilters((o) => !o)}
+            className={`flex items-center gap-2 border rounded-xl px-4 py-2.5 text-sm transition-colors shrink-0 ${
+              showAdvancedFilters || selectedAmenities.length > 0 || priceRange[0] > 0 || priceRange[1] < maxAvailablePrice || distanceFilter !== "All"
+                ? "bg-cyan-500/10 border-cyan-400/40 text-cyan-400"
+                : "bg-slate-900/60 border-slate-700/60 text-slate-300 hover:border-cyan-400/40"
+            }`}
+          >
+            <SlidersHorizontal size={15} />
+            Filters
+            {(selectedAmenities.length > 0 || priceRange[0] > 0 || priceRange[1] < maxAvailablePrice || distanceFilter !== "All") && (
+              <span className="bg-cyan-400 text-[#080d17] text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                {selectedAmenities.length + (priceRange[0] > 0 || priceRange[1] < maxAvailablePrice ? 1 : 0) + (distanceFilter !== "All" ? 1 : 0)}
+              </span>
+            )}
+            {showAdvancedFilters ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+          </button>
+          <button
             onClick={() => {
               setHistoryPanelOpen((o) => !o)
               if (!historyPanelOpen) loadPastSessions()
@@ -1205,6 +1252,116 @@ export default function AccommodationClient({
             My Chats
           </button>
         </div>
+
+        {/* Advanced Filters Panel */}
+        {showAdvancedFilters && (
+          <div className="mt-4 bg-slate-900/60 border border-slate-700/50 rounded-2xl p-5 space-y-5">
+            {/* Price Range */}
+            <div>
+              <div className="flex items-center justify-between mb-3">
+                <label className="text-white font-medium text-sm">Price Range</label>
+                <span className="text-cyan-400 text-xs font-medium">
+                  ₦{priceRange[0].toLocaleString()} — ₦{priceRange[1].toLocaleString()}
+                </span>
+              </div>
+              <div className="space-y-3">
+                <div className="flex items-center gap-4">
+                  <div className="flex-1">
+                    <label className="text-slate-500 text-[10px] uppercase tracking-wide mb-1 block">Min</label>
+                    <input
+                      type="range"
+                      min={minAvailablePrice}
+                      max={maxAvailablePrice}
+                      step={10000}
+                      value={priceRange[0]}
+                      onChange={(e) => setPriceRange([Number(e.target.value), priceRange[1]])}
+                      className="w-full h-1.5 bg-slate-700 rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-cyan-400 [&::-webkit-slider-thumb]:cursor-pointer"
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <label className="text-slate-500 text-[10px] uppercase tracking-wide mb-1 block">Max</label>
+                    <input
+                      type="range"
+                      min={minAvailablePrice}
+                      max={maxAvailablePrice}
+                      step={10000}
+                      value={priceRange[1]}
+                      onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
+                      className="w-full h-1.5 bg-slate-700 rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-cyan-400 [&::-webkit-slider-thumb]:cursor-pointer"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Amenities */}
+            {allAmenities.length > 0 && (
+              <div>
+                <label className="text-white font-medium text-sm mb-3 block">Amenities</label>
+                <div className="flex flex-wrap gap-2">
+                  {allAmenities.map((amenity) => {
+                    const isSelected = selectedAmenities.includes(amenity)
+                    return (
+                      <button
+                        key={amenity}
+                        onClick={() => {
+                          setSelectedAmenities((prev) =>
+                            isSelected
+                              ? prev.filter((a) => a !== amenity)
+                              : [...prev, amenity]
+                          )
+                        }}
+                        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                          isSelected
+                            ? "bg-cyan-500/20 border border-cyan-400/40 text-cyan-300"
+                            : "bg-white/5 border border-white/10 text-slate-400 hover:border-white/20"
+                        }`}
+                      >
+                        {amenityIcons[amenity] || null}
+                        {amenity}
+                        {isSelected && <CheckCircle2 size={12} />}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Distance from Campus */}
+            <div>
+              <label className="text-white font-medium text-sm mb-3 block">Distance from Campus</label>
+              <div className="flex flex-wrap gap-2">
+                {distanceOptions.map((option) => (
+                  <button
+                    key={option}
+                    onClick={() => setDistanceFilter(option)}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                      distanceFilter === option
+                        ? "bg-cyan-500/20 border border-cyan-400/40 text-cyan-300"
+                        : "bg-white/5 border border-white/10 text-slate-400 hover:border-white/20"
+                    }`}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Clear Filters */}
+            {(selectedAmenities.length > 0 || priceRange[0] > 0 || priceRange[1] < maxAvailablePrice || distanceFilter !== "All") && (
+              <button
+                onClick={() => {
+                  setPriceRange([0, maxAvailablePrice])
+                  setSelectedAmenities([])
+                  setDistanceFilter("All")
+                }}
+                className="text-xs text-slate-400 hover:text-white underline underline-offset-2 transition-colors"
+              >
+                Clear all filters
+              </button>
+            )}
+          </div>
+        )}
 
         {/* Past sessions panel — shows last 7 days of chats for this device */}
         {historyPanelOpen && (

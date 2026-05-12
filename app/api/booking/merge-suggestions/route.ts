@@ -2,6 +2,28 @@ import { type NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { scoreMergeCompatibility, type BookingGroup } from "@/lib/merge-core"
 
+// In-memory rate limiter: max 10 requests per code per 10 minutes
+const rateLimitMap = new Map<string, { count: number; resetAt: number }>()
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000 // 10 minutes
+const RATE_LIMIT_MAX = 10
+
+function checkRateLimit(code: string): boolean {
+  const now = Date.now()
+  const entry = rateLimitMap.get(code)
+  
+  if (!entry || now > entry.resetAt) {
+    rateLimitMap.set(code, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS })
+    return true
+  }
+  
+  if (entry.count >= RATE_LIMIT_MAX) {
+    return false
+  }
+  
+  entry.count++
+  return true
+}
+
 /**
  * GET /api/booking/merge-suggestions?code=TBX4K6
  *
@@ -13,6 +35,10 @@ import { scoreMergeCompatibility, type BookingGroup } from "@/lib/merge-core"
  *   - the booking page ("Find a roommate" panel)
  *   - the admin Pending Merges view (with admin=true to bypass the score
  *     threshold and surface every candidate)
+ * 
+ * Security:
+ * - Rate limited to 10 requests per code per 10 minutes
+ * - Admin mode bypasses rate limit
  */
 export async function GET(req: NextRequest) {
   try {
@@ -21,6 +47,14 @@ export async function GET(req: NextRequest) {
     const adminMode = url.searchParams.get("admin") === "1"
     if (!rawCode) {
       return NextResponse.json({ ok: false, error: "code required" }, { status: 400 })
+    }
+    
+    // Rate limit check (skip for admin mode)
+    if (!adminMode && !checkRateLimit(rawCode)) {
+      return NextResponse.json(
+        { ok: false, error: "rate_limited" },
+        { status: 429 }
+      )
     }
 
     // Strip only a trailing "-N" slot suffix (e.g. "TBX-EWFDB-1" → "TBX-EWFDB").

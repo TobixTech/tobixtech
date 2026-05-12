@@ -375,6 +375,12 @@ function prettyError(code: string | undefined): string {
     case "group_not_found":
     case "booking_not_found":
       return "We couldn't find that booking."
+    case "rate_limited":
+      return "Too many requests. Please wait a few minutes before trying again."
+    case "payment_required":
+      return "Complete your payment first before making changes to your booking."
+    case "proposal_cooldown":
+      return "Your last proposal was rejected. Please wait 24 hours before trying again."
     default:
       if (code && code.startsWith("exceeds_listing_cap_")) {
         return `That number exceeds this apartment's cap.`
