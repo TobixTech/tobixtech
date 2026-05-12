@@ -613,6 +613,7 @@ function renderMessageContent(
   const roommateProfileRegex = /\[ROOMMATE_PROFILE:\s*(\{[^\]]*\})\]/
   const parts = text.split(roommateProfileRegex)
   const elements: React.ReactNode[] = []
+  let codeStickersRendered = 0 // Track to avoid duplicate CODE stickers
 
   parts.forEach((part, partIdx) => {
     // Odd indices are the captured JSON group
@@ -681,7 +682,11 @@ function renderMessageContent(
         // real code from /api/accommodation/code-status. We keep any
         // surrounding text the LLM wrote ("Your code is …") so the message
         // still reads naturally.
+        //
+        // Handle markdown link syntax like [here]([GENERATE_CODE_URL]) by
+        // removing the entire broken link structure.
         const stripped = line
+          .replace(/\[([^\]]+)\]\(\[GENERATE_CODE_URL\]\)/g, "") // Remove [text]([GENERATE_CODE_URL])
           .replace(/\s*[—-]\s*\[GENERATE_CODE_URL\]/g, "")
           .replace(/\[GENERATE_CODE_URL\]/g, "")
           .replace(/\[GENERATE_CODE\]/g, "")
@@ -696,13 +701,19 @@ function renderMessageContent(
             </span>,
           )
         }
-        elements.push(
-          <AgreementCodeSticker
-            key={`code-${partIdx}-${i}`}
-            sessionId={sessionId}
-            accommodationId={accommodationId}
-          />,
-        )
+        // Only render ONE AgreementCodeSticker per message — the AI sometimes
+        // outputs the placeholder multiple times (once with the code, once with
+        // the URL link). We only need one sticker.
+        if (codeStickersRendered === 0) {
+          elements.push(
+            <AgreementCodeSticker
+              key={`code-${partIdx}-${i}`}
+              sessionId={sessionId}
+              accommodationId={accommodationId}
+            />,
+          )
+          codeStickersRendered++
+        }
         if (i < lines.length - 1) {
           elements.push(<span key={`ln-${partIdx}-${i}-br`}>{"\n"}</span>)
         }
