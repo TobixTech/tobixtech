@@ -1,7 +1,8 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { ArrowRightLeft, Users, Wallet, AlertTriangle, CheckCircle2, Loader2, X } from "lucide-react"
+import { useEffect, useState, useRef, useCallback } from "react"
+import { ArrowRightLeft, Users, Wallet, AlertTriangle, CheckCircle2, Loader2, X, MessageCircle, Send, UserCircle } from "lucide-react"
+import { createClient } from "@/lib/supabase/client"
 
 /**
  * BookingExtrasPanel
@@ -23,6 +24,27 @@ type Slot = {
   total_paid: number
   outstanding_balance: number
   payment_status: "unpaid" | "paid" | "refunded" | null
+  occupant_name?: string | null
+  occupant_whatsapp?: string | null
+}
+
+type RoommateSeeker = {
+  id: string
+  full_name: string
+  whatsapp?: string
+  gender?: string
+  level?: string
+  faculty?: string
+  photo_url?: string
+  bio?: string
+  status: string
+}
+
+type RoommateMessage = {
+  id: string
+  sender_id: string
+  message: string
+  created_at: string
 }
 
 type Suggestion = {
@@ -37,6 +59,7 @@ type Suggestion = {
 }
 
 export function BookingExtrasPanel(props: {
+  groupId: string
   groupCode: string
   groupMaxOccupants: number
   groupCurrentOccupants: number
@@ -44,16 +67,21 @@ export function BookingExtrasPanel(props: {
   listingMaxRoommates: number
   occupancyMode: "solo" | "shared" | "both"
   personalSlot: Slot | null
+  allSlots: Slot[]
   tobixBotWhatsapp: string
+  accommodationId: string
 }) {
   const {
+    groupId,
     groupCode,
     groupMaxOccupants,
     groupCurrentOccupants,
     listingMaxRoommates,
     occupancyMode,
     personalSlot,
+    allSlots,
     tobixBotWhatsapp,
+    accommodationId,
   } = props
 
   // ── Switch occupancy ─────────────────────────────────────────────
@@ -352,6 +380,24 @@ export function BookingExtrasPanel(props: {
           )}
         </div>
       )}
+
+      {/* Occupant Chat — when there are multiple paid occupants */}
+      {groupMaxOccupants >= 2 && allSlots.filter(s => s.payment_status === "paid" && s.occupant_name).length >= 2 && personalSlot && (
+        <OccupantChatPanel
+          groupId={groupId}
+          currentSlot={personalSlot}
+          allSlots={allSlots.filter(s => s.payment_status === "paid")}
+        />
+      )}
+
+      {/* Roommate Profile Completion — when searching for roommates but profile incomplete */}
+      {groupMaxOccupants >= 2 && groupCurrentOccupants < groupMaxOccupants && personalSlot && (
+        <RoommateProfilePanel
+          groupId={groupId}
+          accommodationId={accommodationId}
+          personalSlot={personalSlot}
+        />
+      )}
     </section>
   )
 }
@@ -387,4 +433,368 @@ function prettyError(code: string | undefined): string {
       }
       return code ?? "Something went wrong."
   }
+}
+
+// ── Occupant Chat Panel ─────────────────────────────────────────────────────
+function OccupantChatPanel({ groupId, currentSlot, allSlots }: {
+  groupId: string
+  currentSlot: Slot
+  allSlots: Slot[]
+}) {
+  const [messages, setMessages] = useState<RoommateMessage[]>([])
+  const [newMessage, setNewMessage] = useState("")
+  const [sending, setSending] = useState(false)
+  const [loading, setLoading] = useState(true)
+  const messagesEndRef = useRef<HTMLDivElement>(null)
+  const supabase = createClient()
+
+  // Get other occupants (not the current user)
+  const otherOccupants = allSlots.filter(s => s.id !== currentSlot.id && s.occupant_name)
+
+  const loadMessages = useCallback(async () => {
+    const { data } = await supabase
+      .from("roommate_messages")
+      .select("*")
+      .or(`seeker_id.eq.${currentSlot.id},partner_id.eq.${currentSlot.id}`)
+      .order("created_at", { ascending: true })
+      .limit(100)
+    
+    if (data) setMessages(data)
+    setLoading(false)
+  }, [supabase, currentSlot.id])
+
+  useEffect(() => {
+    loadMessages()
+
+    // Subscribe to new messages
+    const channel = supabase
+      .channel(`booking-chat-${groupId}`)
+      .on(
+        "postgres_changes",
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "roommate_messages",
+          filter: `seeker_id=eq.${currentSlot.id}`,
+        },
+        (payload) => {
+          setMessages((prev) => [...prev, payload.new as RoommateMessage])
+        }
+      )
+      .on(
+        "postgres_changes",
+        {
+          event: "INSERT",
+          schema: "public",
+          table: "roommate_messages",
+          filter: `partner_id=eq.${currentSlot.id}`,
+        },
+        (payload) => {
+          setMessages((prev) => [...prev, payload.new as RoommateMessage])
+        }
+      )
+      .subscribe()
+
+    return () => {
+      supabase.removeChannel(channel)
+    }
+  }, [supabase, groupId, currentSlot.id, loadMessages])
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
+  }, [messages])
+
+  const sendMessage = async () => {
+    if (!newMessage.trim() || sending || otherOccupants.length === 0) return
+    setSending(true)
+
+    // Send to first other occupant (in a multi-occupant scenario, we'd need a different approach)
+    const partnerId = otherOccupants[0].id
+
+    await supabase.from("roommate_messages").insert({
+      seeker_id: currentSlot.id,
+      partner_id: partnerId,
+      sender_id: currentSlot.id,
+      message: newMessage.trim(),
+    })
+
+    setNewMessage("")
+    setSending(false)
+  }
+
+  if (otherOccupants.length === 0) return null
+
+  return (
+    <div className="rounded-2xl border border-slate-800/80 bg-slate-900/60 p-5">
+      <div className="flex items-center gap-2 mb-3">
+        <MessageCircle size={16} className="text-cyan-300" />
+        <h3 className="text-sm font-semibold text-white">Chat with roommates</h3>
+      </div>
+      <p className="text-xs text-slate-400 mb-4">
+        Message your fellow occupants to coordinate move-in, share details, or just say hi.
+      </p>
+
+      {/* Other occupants */}
+      <div className="flex gap-2 mb-3">
+        {otherOccupants.map((o) => (
+          <div key={o.id} className="flex items-center gap-2 px-2 py-1 rounded-lg bg-slate-800/60">
+            <UserCircle size={14} className="text-slate-400" />
+            <span className="text-xs text-slate-300">{o.occupant_name ?? "Roommate"}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* Messages */}
+      <div className="h-48 overflow-y-auto border border-slate-800 rounded-xl bg-slate-950/60 p-3 space-y-2 mb-3">
+        {loading ? (
+          <div className="flex items-center justify-center h-full">
+            <Loader2 size={16} className="animate-spin text-slate-500" />
+          </div>
+        ) : messages.length === 0 ? (
+          <p className="text-xs text-slate-500 text-center py-8">
+            No messages yet. Say hello to your roommate!
+          </p>
+        ) : (
+          messages.map((m) => {
+            const isMe = m.sender_id === currentSlot.id
+            return (
+              <div
+                key={m.id}
+                className={`flex ${isMe ? "justify-end" : "justify-start"}`}
+              >
+                <div
+                  className={`max-w-[80%] rounded-xl px-3 py-2 text-xs ${
+                    isMe
+                      ? "bg-cyan-500/20 text-cyan-100 border border-cyan-500/30"
+                      : "bg-slate-800 text-slate-200 border border-slate-700"
+                  }`}
+                >
+                  {m.message}
+                </div>
+              </div>
+            )
+          })
+        )}
+        <div ref={messagesEndRef} />
+      </div>
+
+      {/* Input */}
+      <div className="flex gap-2">
+        <input
+          type="text"
+          value={newMessage}
+          onChange={(e) => setNewMessage(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && sendMessage()}
+          placeholder="Type a message..."
+          className="flex-1 bg-slate-950/60 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50"
+        />
+        <button
+          onClick={sendMessage}
+          disabled={!newMessage.trim() || sending}
+          className="px-3 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 disabled:opacity-40 border border-cyan-500/40 text-cyan-100"
+        >
+          {sending ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+// ── Roommate Profile Panel ──────────────────────────────────────────────────
+function RoommateProfilePanel({ groupId, accommodationId, personalSlot }: {
+  groupId: string
+  accommodationId: string
+  personalSlot: Slot
+}) {
+  const [seeker, setSeeker] = useState<RoommateSeeker | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
+  const [showForm, setShowForm] = useState(false)
+  const [form, setForm] = useState({
+    gender: "",
+    level: "",
+    faculty: "",
+    bio: "",
+  })
+  const supabase = createClient()
+
+  useEffect(() => {
+    async function load() {
+      // Check if user already has a roommate seeker profile for this booking
+      const { data } = await supabase
+        .from("roommate_seekers")
+        .select("*")
+        .eq("group_id", groupId)
+        .maybeSingle()
+      
+      if (data) {
+        setSeeker(data)
+        setForm({
+          gender: data.gender ?? "",
+          level: data.level ?? "",
+          faculty: data.faculty ?? "",
+          bio: data.bio ?? "",
+        })
+      }
+      setLoading(false)
+    }
+    load()
+  }, [supabase, groupId])
+
+  const handleSave = async () => {
+    if (!form.gender || !form.level) return
+    setSaving(true)
+
+    if (seeker) {
+      // Update existing
+      await supabase
+        .from("roommate_seekers")
+        .update({
+          gender: form.gender,
+          level: form.level,
+          faculty: form.faculty,
+          bio: form.bio,
+          status: "seeking",
+        })
+        .eq("id", seeker.id)
+    } else {
+      // Create new
+      await supabase.from("roommate_seekers").insert({
+        session_id: `booking-${groupId}`,
+        group_id: groupId,
+        slot_number: personalSlot.slot_number,
+        accommodation_id: accommodationId,
+        full_name: personalSlot.occupant_name ?? "Student",
+        whatsapp: personalSlot.occupant_whatsapp ?? "",
+        gender: form.gender,
+        level: form.level,
+        faculty: form.faculty,
+        bio: form.bio,
+        status: "seeking",
+      })
+    }
+
+    // Reload
+    const { data } = await supabase
+      .from("roommate_seekers")
+      .select("*")
+      .eq("group_id", groupId)
+      .maybeSingle()
+    
+    if (data) setSeeker(data)
+    setSaving(false)
+    setShowForm(false)
+  }
+
+  if (loading) return null
+
+  const profileComplete = seeker && seeker.gender && seeker.level
+
+  return (
+    <div className="rounded-2xl border border-violet-500/30 bg-violet-500/5 p-5">
+      <div className="flex items-center gap-2 mb-3">
+        <Users size={16} className="text-violet-300" />
+        <h3 className="text-sm font-semibold text-white">Roommate Search Profile</h3>
+      </div>
+
+      {profileComplete && !showForm ? (
+        <div>
+          <p className="text-xs text-violet-200/80 mb-3">
+            You&apos;re listed in roommate search. Other students looking for roommates on this
+            apartment can find and message you.
+          </p>
+          <div className="flex items-center gap-4 text-xs text-slate-400 mb-3">
+            <span>{seeker.gender}</span>
+            <span>{seeker.level}</span>
+            {seeker.faculty && <span>{seeker.faculty}</span>}
+          </div>
+          <button
+            onClick={() => setShowForm(true)}
+            className="text-xs text-violet-300 underline underline-offset-2"
+          >
+            Edit profile
+          </button>
+        </div>
+      ) : (
+        <div className="space-y-3">
+          <p className="text-xs text-violet-200/80">
+            Complete your profile so other students can find you as a potential roommate.
+          </p>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs text-slate-400 mb-1">Gender</label>
+              <select
+                value={form.gender}
+                onChange={(e) => setForm((f) => ({ ...f, gender: e.target.value }))}
+                className="w-full bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-violet-500/50"
+              >
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs text-slate-400 mb-1">Level</label>
+              <select
+                value={form.level}
+                onChange={(e) => setForm((f) => ({ ...f, level: e.target.value }))}
+                className="w-full bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-violet-500/50"
+              >
+                <option value="">Select</option>
+                <option value="100L">100 Level</option>
+                <option value="200L">200 Level</option>
+                <option value="300L">300 Level</option>
+                <option value="400L">400 Level</option>
+                <option value="500L">500 Level</option>
+                <option value="Postgrad">Postgraduate</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label className="block text-xs text-slate-400 mb-1">Faculty (optional)</label>
+            <input
+              type="text"
+              value={form.faculty}
+              onChange={(e) => setForm((f) => ({ ...f, faculty: e.target.value }))}
+              placeholder="e.g. Engineering"
+              className="w-full bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-violet-500/50"
+            />
+          </div>
+          <div>
+            <label className="block text-xs text-slate-400 mb-1">Short bio (optional)</label>
+            <textarea
+              value={form.bio}
+              onChange={(e) => setForm((f) => ({ ...f, bio: e.target.value }))}
+              placeholder="Tell potential roommates about yourself..."
+              rows={2}
+              className="w-full bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-violet-500/50 resize-none"
+            />
+          </div>
+          <div className="flex gap-2">
+            {profileComplete && (
+              <button
+                onClick={() => setShowForm(false)}
+                className="px-4 py-2 text-xs text-slate-400 hover:text-white"
+              >
+                Cancel
+              </button>
+            )}
+            <button
+              onClick={handleSave}
+              disabled={!form.gender || !form.level || saving}
+              className="flex-1 px-4 py-2 rounded-lg bg-violet-500/20 hover:bg-violet-500/30 disabled:opacity-40 border border-violet-500/40 text-violet-100 text-xs font-medium"
+            >
+              {saving ? (
+                <Loader2 size={12} className="animate-spin mx-auto" />
+              ) : profileComplete ? (
+                "Save changes"
+              ) : (
+                "List me for roommate search"
+              )}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
 }

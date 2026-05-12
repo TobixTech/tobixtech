@@ -145,7 +145,62 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: false, error: result.reason }, { status: 400 })
     }
 
-    return NextResponse.json({ ok: true, updates: result.updates })
+    // ── Auto-list for roommate search when switching to shared ──────────────
+    // When a user switches from solo (1) to shared (2+), we check if they have
+    // an existing roommate_seekers entry linked to this booking. If not, we
+    // create a placeholder entry so they appear in roommate search for this
+    // accommodation. They can complete their profile later.
+    if (newOccupancy >= 2 && group.max_occupants === 1) {
+      // Get the first paid slot's info to pre-fill the seeker record
+      const { data: paidSlot } = await db
+        .from("agreement_codes")
+        .select("id, slot_number, occupant_name, occupant_whatsapp, session_id")
+        .eq("group_id", group.id)
+        .eq("payment_status", "paid")
+        .order("slot_number", { ascending: true })
+        .limit(1)
+        .maybeSingle()
+
+      if (paidSlot) {
+        // Check if already registered
+        const { data: existingSeeker } = await db
+          .from("roommate_seekers")
+          .select("id")
+          .eq("group_id", group.id)
+          .maybeSingle()
+
+        if (!existingSeeker) {
+          // Get accommodation details
+          const { data: accom } = await db
+            .from("accommodations")
+            .select("name")
+            .eq("id", group.accommodation_id)
+            .maybeSingle()
+
+          // Create a seeker entry linked to this booking
+          await db.from("roommate_seekers").insert({
+            session_id: paidSlot.session_id ?? `booking-${group.id}`,
+            group_id: group.id,
+            slot_number: paidSlot.slot_number,
+            accommodation_id: group.accommodation_id,
+            accommodation_name: accom?.name ?? "Accommodation",
+            full_name: paidSlot.occupant_name ?? "Student",
+            whatsapp: paidSlot.occupant_whatsapp ?? "",
+            status: "seeking",
+            // These will be filled when user completes profile
+            gender: "",
+            level: "",
+            faculty: "",
+          })
+        }
+      }
+    }
+
+    return NextResponse.json({ 
+      ok: true, 
+      updates: result.updates,
+      roommate_search_enabled: newOccupancy >= 2,
+    })
   } catch (e) {
     console.error("[switch-occupancy] error:", e)
     return NextResponse.json({ ok: false, error: "server_error" }, { status: 500 })
