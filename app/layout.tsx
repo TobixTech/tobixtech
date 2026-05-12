@@ -9,6 +9,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/toaster"
 import { TobixEducationalOrgLd } from "@/components/seo/json-ld"
 import { ScreeningCalculatorProvider } from "@/components/screening-calculator"
+import { UserTrackingProvider } from "@/components/user-tracking-provider"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -279,6 +280,7 @@ export default function RootLayout({
             results when individual /talk threads are indexed. */}
         <TobixEducationalOrgLd />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+          <UserTrackingProvider>
           {/* Screening calculator provider — mounts ONE shared dialog at
               the document root so any page, any post-body $Cal$ link,
               any department card, and any future trigger can pop the
@@ -290,6 +292,7 @@ export default function RootLayout({
               <Footer />
             </div>
           </ScreeningCalculatorProvider>
+          </UserTrackingProvider>
           <Toaster />
         </ThemeProvider>
       </body>

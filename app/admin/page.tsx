@@ -1177,12 +1177,20 @@ export default function AdminPage() {
               <p className="text-slate-500 text-xs">Dashboard — Ikeh Dominion</p>
             </div>
           </div>
-          <button
-            onClick={signOut}
-            className="flex items-center gap-2 text-slate-400 hover:text-rose-400 text-sm transition-colors"
-          >
-            <LogOut size={15} /> Sign Out
-          </button>
+          <div className="flex items-center gap-4">
+            <a
+              href="/admin/profiles"
+              className="flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-sm transition-colors"
+            >
+              <Users size={15} /> User Profiles
+            </a>
+            <button
+              onClick={signOut}
+              className="flex items-center gap-2 text-slate-400 hover:text-rose-400 text-sm transition-colors"
+            >
+              <LogOut size={15} /> Sign Out
+            </button>
+          </div>
         </div>
       </header>
 
