@@ -1,0 +1,794 @@
+"use client"
+
+import { useState, useEffect, useCallback, useRef } from "react"
+import { createClient } from "@/lib/supabase/client"
+import Link from "next/link"
+import {
+  Users,
+  Camera,
+  Upload,
+  CheckCircle2,
+  Heart,
+  X,
+  MessageCircle,
+  Send,
+  ArrowLeft,
+  Loader2,
+  Sparkles,
+  User,
+  GraduationCap,
+  BookOpen,
+  Moon,
+  Sun,
+  Globe,
+  Church,
+  Home,
+  Percent,
+} from "lucide-react"
+
+// ── Types ──
+interface RoommateSeeker {
+  id: string
+  session_id: string
+  full_name: string
+  whatsapp: string
+  gender: string
+  level: string
+  faculty: string
+  department: string
+  tribe: string
+  religion: string
+  language: string
+  sleep_schedule: string
+  study_preference: string
+  open_to_other_genders: boolean
+  open_to_other_tribes: boolean
+  open_to_other_religions: boolean
+  photo_url: string | null
+  bio: string | null
+  compatibility_score: number | null
+  status: string
+  matched_with: string | null
+  accommodation_id: string | null
+  accommodation_name: string | null
+  created_at: string
+}
+
+interface RoommateMessage {
+  id: string
+  seeker_id: string
+  partner_id: string
+  sender_id: string
+  message: string
+  is_read: boolean
+  created_at: string
+}
+
+// ── Compatibility Calculator ──
+function calculateCompatibility(seeker: RoommateSeeker, partner: RoommateSeeker): number {
+  let score = 0
+  let total = 0
+
+  // Same gender preference (weight: 20)
+  total += 20
+  if (seeker.gender === partner.gender) score += 20
+  else if (seeker.open_to_other_genders && partner.open_to_other_genders) score += 10
+
+  // Same level (weight: 15)
+  total += 15
+  if (seeker.level === partner.level) score += 15
+
+  // Same faculty (weight: 15)
+  total += 15
+  if (seeker.faculty === partner.faculty) score += 15
+  else if (seeker.department === partner.department) score += 10
+
+  // Same sleep schedule (weight: 20)
+  total += 20
+  if (seeker.sleep_schedule === partner.sleep_schedule) score += 20
+
+  // Same study preference (weight: 15)
+  total += 15
+  if (seeker.study_preference === partner.study_preference) score += 15
+
+  // Same tribe (weight: 10)
+  total += 10
+  if (seeker.tribe === partner.tribe) score += 10
+  else if (seeker.open_to_other_tribes && partner.open_to_other_tribes) score += 5
+
+  // Same religion (weight: 5)
+  total += 5
+  if (seeker.religion === partner.religion) score += 5
+  else if (seeker.open_to_other_religions && partner.open_to_other_religions) score += 2
+
+  return Math.round((score / total) * 100)
+}
+
+// ── Profile Card ──
+function ProfileCard({
+  seeker,
+  currentUser,
+  onChat,
+  onMatch,
+}: {
+  seeker: RoommateSeeker
+  currentUser: RoommateSeeker | null
+  onChat: () => void
+  onMatch: () => void
+}) {
+  const compatibility = currentUser ? calculateCompatibility(currentUser, seeker) : null
+
+  return (
+    <div className="bg-[#0f1929] border border-white/8 rounded-2xl p-5 hover:border-cyan-400/30 transition-all">
+      {/* Header with photo */}
+      <div className="flex items-start gap-4 mb-4">
+        <div className="relative">
+          {seeker.photo_url ? (
+            <img
+              src={seeker.photo_url}
+              alt={seeker.full_name}
+              className="w-16 h-16 rounded-xl object-cover border-2 border-cyan-400/30"
+            />
+          ) : (
+            <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-cyan-500/20 to-teal-500/20 border border-cyan-400/30 flex items-center justify-center">
+              <User className="w-6 h-6 text-cyan-400" />
+            </div>
+          )}
+          {compatibility !== null && (
+            <div className="absolute -bottom-2 -right-2 bg-gradient-to-br from-cyan-500 to-teal-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full flex items-center gap-0.5">
+              <Percent className="w-2.5 h-2.5" />
+              {compatibility}
+            </div>
+          )}
+        </div>
+        <div className="flex-1 min-w-0">
+          <h3 className="text-white font-semibold text-sm truncate">{seeker.full_name}</h3>
+          <p className="text-slate-400 text-xs">{seeker.level} · {seeker.faculty}</p>
+          {seeker.department && (
+            <p className="text-slate-500 text-[11px] truncate">{seeker.department}</p>
+          )}
+        </div>
+      </div>
+
+      {/* Bio */}
+      {seeker.bio && (
+        <p className="text-slate-400 text-xs leading-relaxed mb-4 line-clamp-2">{seeker.bio}</p>
+      )}
+
+      {/* Quick info chips */}
+      <div className="flex flex-wrap gap-1.5 mb-4">
+        <span className="inline-flex items-center gap-1 text-[10px] text-slate-400 bg-white/5 border border-white/8 px-2 py-1 rounded-full">
+          <User className="w-2.5 h-2.5" />
+          {seeker.gender}
+        </span>
+        <span className="inline-flex items-center gap-1 text-[10px] text-slate-400 bg-white/5 border border-white/8 px-2 py-1 rounded-full">
+          {seeker.sleep_schedule === "early" ? <Sun className="w-2.5 h-2.5" /> : <Moon className="w-2.5 h-2.5" />}
+          {seeker.sleep_schedule === "early" ? "Early bird" : seeker.sleep_schedule === "late" ? "Night owl" : "Flexible"}
+        </span>
+        <span className="inline-flex items-center gap-1 text-[10px] text-slate-400 bg-white/5 border border-white/8 px-2 py-1 rounded-full">
+          <Globe className="w-2.5 h-2.5" />
+          {seeker.tribe || "Any tribe"}
+        </span>
+      </div>
+
+      {/* Actions */}
+      <div className="flex gap-2">
+        <button
+          onClick={onChat}
+          className="flex-1 flex items-center justify-center gap-1.5 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-xs font-medium py-2.5 rounded-xl transition-colors"
+        >
+          <MessageCircle className="w-3.5 h-3.5" />
+          Chat
+        </button>
+        <button
+          onClick={onMatch}
+          className="flex-1 flex items-center justify-center gap-1.5 bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-white text-xs font-bold py-2.5 rounded-xl transition-all shadow-lg shadow-cyan-500/20"
+        >
+          <Heart className="w-3.5 h-3.5" />
+          Match
+        </button>
+      </div>
+    </div>
+  )
+}
+
+// ── Chat Modal ──
+function ChatModal({
+  seeker,
+  partner,
+  onClose,
+}: {
+  seeker: RoommateSeeker
+  partner: RoommateSeeker
+  onClose: () => void
+}) {
+  const [messages, setMessages] = useState<RoommateMessage[]>([])
+  const [input, setInput] = useState("")
+  const [sending, setSending] = useState(false)
+  const messagesEndRef = useRef<HTMLDivElement>(null)
+  const supabase = createClient()
+
+  const loadMessages = useCallback(async () => {
+    const { data } = await supabase
+      .from("roommate_messages")
+      .select("*")
+      .or(`and(seeker_id.eq.${seeker.id},partner_id.eq.${partner.id}),and(seeker_id.eq.${partner.id},partner_id.eq.${seeker.id})`)
+      .order("created_at", { ascending: true })
+    if (data) setMessages(data)
+  }, [seeker.id, partner.id, supabase])
+
+  useEffect(() => {
+    loadMessages()
+    const interval = setInterval(loadMessages, 3000)
+    return () => clearInterval(interval)
+  }, [loadMessages])
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
+  }, [messages])
+
+  const sendMessage = async () => {
+    if (!input.trim() || sending) return
+    setSending(true)
+    const { error } = await supabase.from("roommate_messages").insert({
+      seeker_id: seeker.id,
+      partner_id: partner.id,
+      sender_id: seeker.id,
+      message: input.trim(),
+    })
+    if (!error) {
+      setInput("")
+      loadMessages()
+    }
+    setSending(false)
+  }
+
+  return (
+    <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+      <div className="bg-[#0a1628] border border-white/10 rounded-3xl w-full max-w-md max-h-[80vh] flex flex-col overflow-hidden">
+        {/* Header */}
+        <div className="flex items-center gap-3 p-4 border-b border-white/8">
+          <button onClick={onClose} className="text-slate-400 hover:text-white transition-colors">
+            <ArrowLeft className="w-5 h-5" />
+          </button>
+          {partner.photo_url ? (
+            <img src={partner.photo_url} alt={partner.full_name} className="w-10 h-10 rounded-full object-cover" />
+          ) : (
+            <div className="w-10 h-10 rounded-full bg-cyan-500/20 flex items-center justify-center">
+              <User className="w-5 h-5 text-cyan-400" />
+            </div>
+          )}
+          <div className="flex-1 min-w-0">
+            <p className="text-white font-semibold text-sm truncate">{partner.full_name}</p>
+            <p className="text-slate-500 text-xs">{partner.level} · {partner.faculty}</p>
+          </div>
+        </div>
+
+        {/* Messages */}
+        <div className="flex-1 overflow-y-auto p-4 space-y-3">
+          {messages.length === 0 ? (
+            <div className="text-center py-8">
+              <MessageCircle className="w-8 h-8 text-slate-600 mx-auto mb-2" />
+              <p className="text-slate-500 text-sm">Start the conversation</p>
+              <p className="text-slate-600 text-xs mt-1">Say hello to {partner.full_name.split(" ")[0]}!</p>
+            </div>
+          ) : (
+            messages.map((msg) => {
+              const isMine = msg.sender_id === seeker.id
+              return (
+                <div key={msg.id} className={`flex ${isMine ? "justify-end" : "justify-start"}`}>
+                  <div
+                    className={`max-w-[80%] px-3 py-2 rounded-2xl text-sm ${
+                      isMine
+                        ? "bg-gradient-to-br from-cyan-500 to-teal-500 text-white rounded-br-sm"
+                        : "bg-white/8 text-slate-200 rounded-bl-sm"
+                    }`}
+                  >
+                    {msg.message}
+                  </div>
+                </div>
+              )
+            })
+          )}
+          <div ref={messagesEndRef} />
+        </div>
+
+        {/* Input */}
+        <div className="p-4 border-t border-white/8">
+          <div className="flex items-center gap-2 bg-white/5 border border-white/10 rounded-xl px-3 py-2">
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => e.key === "Enter" && sendMessage()}
+              placeholder="Type a message..."
+              className="flex-1 bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none"
+            />
+            <button
+              onClick={sendMessage}
+              disabled={!input.trim() || sending}
+              className="w-8 h-8 rounded-lg bg-cyan-500 hover:bg-cyan-400 disabled:bg-white/10 disabled:text-slate-500 text-white flex items-center justify-center transition-colors"
+            >
+              {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ── Profile Setup Form ──
+function ProfileSetupForm({
+  onComplete,
+  sessionId,
+}: {
+  onComplete: (seeker: RoommateSeeker) => void
+  sessionId: string
+}) {
+  const [step, setStep] = useState(1)
+  const [uploading, setUploading] = useState(false)
+  const [saving, setSaving] = useState(false)
+  const [form, setForm] = useState({
+    full_name: "",
+    whatsapp: "",
+    gender: "",
+    level: "",
+    faculty: "",
+    department: "",
+    tribe: "",
+    religion: "",
+    sleep_schedule: "",
+    study_preference: "",
+    open_to_other_genders: false,
+    open_to_other_tribes: true,
+    open_to_other_religions: true,
+    photo_url: "",
+    bio: "",
+  })
+  const fileInputRef = useRef<HTMLInputElement>(null)
+
+  const handlePhotoUpload = async (file: File) => {
+    if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) return
+    setUploading(true)
+    try {
+      const formData = new FormData()
+      formData.append("file", file)
+      const res = await fetch("/api/upload", { method: "POST", body: formData })
+      const data = await res.json()
+      if (data.url) setForm((f) => ({ ...f, photo_url: data.url }))
+    } catch {
+      // ignore
+    }
+    setUploading(false)
+  }
+
+  const handleSubmit = async () => {
+    setSaving(true)
+    try {
+      const supabase = createClient()
+      const { data, error } = await supabase
+        .from("roommate_seekers")
+        .insert({
+          ...form,
+          session_id: sessionId,
+          status: "seeking",
+        })
+        .select()
+        .single()
+      if (!error && data) onComplete(data)
+    } catch {
+      // ignore
+    }
+    setSaving(false)
+  }
+
+  return (
+    <div className="bg-[#0f1929] border border-white/8 rounded-3xl p-6 max-w-md mx-auto">
+      <div className="text-center mb-6">
+        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-teal-500/20 border border-cyan-400/30 flex items-center justify-center mx-auto mb-3">
+          <Users className="w-6 h-6 text-cyan-400" />
+        </div>
+        <h2 className="text-xl font-bold text-white mb-1">Find Your Roommate</h2>
+        <p className="text-slate-400 text-sm">Complete your profile to match with compatible roommates</p>
+      </div>
+
+      {/* Progress */}
+      <div className="flex items-center gap-2 mb-6">
+        {[1, 2, 3].map((s) => (
+          <div
+            key={s}
+            className={`flex-1 h-1.5 rounded-full transition-colors ${
+              s <= step ? "bg-cyan-400" : "bg-white/10"
+            }`}
+          />
+        ))}
+      </div>
+
+      {step === 1 && (
+        <div className="space-y-4">
+          <div>
+            <label className="block text-xs font-medium text-slate-400 mb-1.5">Full Name</label>
+            <input
+              type="text"
+              value={form.full_name}
+              onChange={(e) => setForm((f) => ({ ...f, full_name: e.target.value }))}
+              placeholder="Enter your full name"
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400/50"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-slate-400 mb-1.5">WhatsApp Number</label>
+            <input
+              type="tel"
+              value={form.whatsapp}
+              onChange={(e) => setForm((f) => ({ ...f, whatsapp: e.target.value }))}
+              placeholder="08012345678"
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400/50"
+            />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-medium text-slate-400 mb-1.5">Gender</label>
+              <select
+                value={form.gender}
+                onChange={(e) => setForm((f) => ({ ...f, gender: e.target.value }))}
+                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400/50"
+              >
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-slate-400 mb-1.5">Level</label>
+              <select
+                value={form.level}
+                onChange={(e) => setForm((f) => ({ ...f, level: e.target.value }))}
+                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400/50"
+              >
+                <option value="">Select</option>
+                <option value="100">100 Level</option>
+                <option value="200">200 Level</option>
+                <option value="300">300 Level</option>
+                <option value="400">400 Level</option>
+                <option value="500">500 Level</option>
+              </select>
+            </div>
+          </div>
+          <button
+            onClick={() => setStep(2)}
+            disabled={!form.full_name || !form.whatsapp || !form.gender || !form.level}
+            className="w-full bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 disabled:from-white/10 disabled:to-white/10 disabled:text-slate-500 text-white font-bold py-3 rounded-xl transition-all"
+          >
+            Continue
+          </button>
+        </div>
+      )}
+
+      {step === 2 && (
+        <div className="space-y-4">
+          <div>
+            <label className="block text-xs font-medium text-slate-400 mb-1.5">Faculty</label>
+            <input
+              type="text"
+              value={form.faculty}
+              onChange={(e) => setForm((f) => ({ ...f, faculty: e.target.value }))}
+              placeholder="e.g. Computing, Engineering"
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400/50"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-slate-400 mb-1.5">Department</label>
+            <input
+              type="text"
+              value={form.department}
+              onChange={(e) => setForm((f) => ({ ...f, department: e.target.value }))}
+              placeholder="e.g. Software Engineering"
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400/50"
+            />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className="block text-xs font-medium text-slate-400 mb-1.5">Sleep Schedule</label>
+              <select
+                value={form.sleep_schedule}
+                onChange={(e) => setForm((f) => ({ ...f, sleep_schedule: e.target.value }))}
+                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400/50"
+              >
+                <option value="">Select</option>
+                <option value="early">Early bird</option>
+                <option value="late">Night owl</option>
+                <option value="flexible">Flexible</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-slate-400 mb-1.5">Study Style</label>
+              <select
+                value={form.study_preference}
+                onChange={(e) => setForm((f) => ({ ...f, study_preference: e.target.value }))}
+                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400/50"
+              >
+                <option value="">Select</option>
+                <option value="quiet">Quiet</option>
+                <option value="social">Social</option>
+                <option value="flexible">Flexible</option>
+              </select>
+            </div>
+          </div>
+          <div className="flex gap-2">
+            <button
+              onClick={() => setStep(1)}
+              className="flex-1 bg-white/5 border border-white/10 text-slate-300 font-medium py-3 rounded-xl"
+            >
+              Back
+            </button>
+            <button
+              onClick={() => setStep(3)}
+              disabled={!form.faculty || !form.sleep_schedule}
+              className="flex-1 bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 disabled:from-white/10 disabled:to-white/10 disabled:text-slate-500 text-white font-bold py-3 rounded-xl transition-all"
+            >
+              Continue
+            </button>
+          </div>
+        </div>
+      )}
+
+      {step === 3 && (
+        <div className="space-y-4">
+          {/* Photo upload */}
+          <div>
+            <label className="block text-xs font-medium text-slate-400 mb-1.5">Profile Photo</label>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={(e) => e.target.files?.[0] && handlePhotoUpload(e.target.files[0])}
+            />
+            <button
+              onClick={() => fileInputRef.current?.click()}
+              disabled={uploading}
+              className="w-full bg-white/5 border border-dashed border-white/20 hover:border-cyan-400/50 rounded-xl py-8 flex flex-col items-center gap-2 transition-colors"
+            >
+              {form.photo_url ? (
+                <img src={form.photo_url} alt="Profile" className="w-20 h-20 rounded-xl object-cover" />
+              ) : uploading ? (
+                <Loader2 className="w-8 h-8 text-cyan-400 animate-spin" />
+              ) : (
+                <Camera className="w-8 h-8 text-slate-500" />
+              )}
+              <span className="text-xs text-slate-500">
+                {uploading ? "Uploading..." : form.photo_url ? "Change photo" : "Add a profile photo"}
+              </span>
+            </button>
+          </div>
+
+          {/* Bio */}
+          <div>
+            <label className="block text-xs font-medium text-slate-400 mb-1.5">Short Bio (optional)</label>
+            <textarea
+              value={form.bio}
+              onChange={(e) => setForm((f) => ({ ...f, bio: e.target.value }))}
+              placeholder="Tell potential roommates about yourself..."
+              rows={3}
+              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400/50 resize-none"
+            />
+          </div>
+
+          {/* Preferences */}
+          <div className="space-y-2">
+            <label className="flex items-center gap-3 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={form.open_to_other_tribes}
+                onChange={(e) => setForm((f) => ({ ...f, open_to_other_tribes: e.target.checked }))}
+                className="w-4 h-4 rounded bg-white/10 border-white/20 text-cyan-400 focus:ring-cyan-400/50"
+              />
+              <span className="text-sm text-slate-300">Open to roommates from other tribes</span>
+            </label>
+            <label className="flex items-center gap-3 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={form.open_to_other_religions}
+                onChange={(e) => setForm((f) => ({ ...f, open_to_other_religions: e.target.checked }))}
+                className="w-4 h-4 rounded bg-white/10 border-white/20 text-cyan-400 focus:ring-cyan-400/50"
+              />
+              <span className="text-sm text-slate-300">Open to roommates of other religions</span>
+            </label>
+          </div>
+
+          <div className="flex gap-2">
+            <button
+              onClick={() => setStep(2)}
+              className="flex-1 bg-white/5 border border-white/10 text-slate-300 font-medium py-3 rounded-xl"
+            >
+              Back
+            </button>
+            <button
+              onClick={handleSubmit}
+              disabled={saving}
+              className="flex-1 bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-white font-bold py-3 rounded-xl transition-all flex items-center justify-center gap-2"
+            >
+              {saving ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  Saving...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="w-4 h-4" />
+                  Find Roommates
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+// ── Main Page ──
+export default function RoommateFinderPage() {
+  const [sessionId, setSessionId] = useState<string | null>(null)
+  const [currentUser, setCurrentUser] = useState<RoommateSeeker | null>(null)
+  const [seekers, setSeekers] = useState<RoommateSeeker[]>([])
+  const [loading, setLoading] = useState(true)
+  const [chatPartner, setChatPartner] = useState<RoommateSeeker | null>(null)
+
+  useEffect(() => {
+    let sid = localStorage.getItem("tobix_session_id")
+    if (!sid) {
+      sid = crypto.randomUUID()
+      localStorage.setItem("tobix_session_id", sid)
+    }
+    setSessionId(sid)
+  }, [])
+
+  const loadData = useCallback(async () => {
+    if (!sessionId) return
+    const supabase = createClient()
+
+    // Check if user has a profile
+    const { data: myProfile } = await supabase
+      .from("roommate_seekers")
+      .select("*")
+      .eq("session_id", sessionId)
+      .eq("status", "seeking")
+      .single()
+
+    if (myProfile) {
+      setCurrentUser(myProfile)
+
+      // Load other seekers
+      const { data: others } = await supabase
+        .from("roommate_seekers")
+        .select("*")
+        .eq("status", "seeking")
+        .neq("session_id", sessionId)
+        .order("created_at", { ascending: false })
+        .limit(50)
+
+      if (others) {
+        // Sort by compatibility
+        const sorted = others
+          .map((s) => ({ ...s, compatibility_score: calculateCompatibility(myProfile, s) }))
+          .sort((a, b) => (b.compatibility_score ?? 0) - (a.compatibility_score ?? 0))
+        setSeekers(sorted)
+      }
+    }
+
+    setLoading(false)
+  }, [sessionId])
+
+  useEffect(() => {
+    loadData()
+  }, [loadData])
+
+  const handleMatch = async (partner: RoommateSeeker) => {
+    if (!currentUser) return
+    const supabase = createClient()
+    
+    // Create a match proposal
+    await supabase.from("roommate_seekers").update({
+      matched_with: partner.id,
+      status: "pending_match",
+    }).eq("id", currentUser.id)
+
+    // Refresh
+    loadData()
+  }
+
+  if (loading || !sessionId) {
+    return (
+      <div className="min-h-screen bg-[#080d17] flex items-center justify-center">
+        <Loader2 className="w-8 h-8 text-cyan-400 animate-spin" />
+      </div>
+    )
+  }
+
+  return (
+    <div className="min-h-screen bg-[#080d17] text-white pt-20">
+      {/* Header */}
+      <section className="px-4 md:px-12 lg:px-24 py-10 border-b border-white/5">
+        <div className="max-w-5xl mx-auto">
+          <Link
+            href="/accommodation"
+            className="inline-flex items-center gap-2 text-slate-400 hover:text-white text-sm mb-6 transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Accommodation
+          </Link>
+
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-teal-500/20 border border-cyan-400/30 flex items-center justify-center">
+              <Users className="w-5 h-5 text-cyan-400" />
+            </div>
+            <div>
+              <h1 className="text-2xl md:text-3xl font-bold">Roommate Finder</h1>
+              <p className="text-slate-400 text-sm">Find compatible roommates for FUOYE accommodation</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Content */}
+      <section className="px-4 md:px-12 lg:px-24 py-10">
+        <div className="max-w-5xl mx-auto">
+          {!currentUser ? (
+            <ProfileSetupForm sessionId={sessionId} onComplete={setCurrentUser} />
+          ) : (
+            <>
+              {/* Your profile summary */}
+              <div className="bg-gradient-to-r from-cyan-500/10 to-teal-500/10 border border-cyan-400/20 rounded-2xl p-4 mb-8 flex items-center gap-4">
+                {currentUser.photo_url ? (
+                  <img src={currentUser.photo_url} alt="" className="w-12 h-12 rounded-xl object-cover" />
+                ) : (
+                  <div className="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center">
+                    <User className="w-5 h-5 text-cyan-400" />
+                  </div>
+                )}
+                <div className="flex-1">
+                  <p className="text-white font-semibold">{currentUser.full_name}</p>
+                  <p className="text-cyan-400/80 text-xs">Your profile is live — browse compatible roommates below</p>
+                </div>
+                <CheckCircle2 className="w-5 h-5 text-cyan-400" />
+              </div>
+
+              {/* Seekers grid */}
+              {seekers.length === 0 ? (
+                <div className="text-center py-16">
+                  <Users className="w-12 h-12 text-slate-600 mx-auto mb-4" />
+                  <h3 className="text-lg font-semibold text-slate-300 mb-2">No roommates found yet</h3>
+                  <p className="text-slate-500 text-sm">Check back soon — more students join every day!</p>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {seekers.map((seeker) => (
+                    <ProfileCard
+                      key={seeker.id}
+                      seeker={seeker}
+                      currentUser={currentUser}
+                      onChat={() => setChatPartner(seeker)}
+                      onMatch={() => handleMatch(seeker)}
+                    />
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </section>
+
+      {/* Chat modal */}
+      {chatPartner && currentUser && (
+        <ChatModal
+          seeker={currentUser}
+          partner={chatPartner}
+          onClose={() => setChatPartner(null)}
+        />
+      )}
+    </div>
+  )
+}

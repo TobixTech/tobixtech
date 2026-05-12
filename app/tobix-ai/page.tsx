@@ -19,6 +19,9 @@ import {
   ArrowUp,
   Bot,
   User,
+  Mic,
+  MicOff,
+  Loader2,
 } from "lucide-react"
 import Link from "next/link"
 
@@ -156,6 +159,10 @@ export default function TTXFPage() {
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const [inputValue, setInputValue] = useState("")
+  const [isRecording, setIsRecording] = useState(false)
+  const [isTranscribing, setIsTranscribing] = useState(false)
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null)
+  const audioChunksRef = useRef<Blob[]>([])
 
   const { messages, sendMessage, status } = useChat({
     transport: new DefaultChatTransport({ api: "/api/chat" }),
@@ -198,12 +205,77 @@ export default function TTXFPage() {
     }
   }
 
+  const startRecording = useCallback(async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+      const mediaRecorder = new MediaRecorder(stream, { mimeType: "audio/webm" })
+      mediaRecorderRef.current = mediaRecorder
+      audioChunksRef.current = []
+
+      mediaRecorder.ondataavailable = (event) => {
+        if (event.data.size > 0) {
+          audioChunksRef.current.push(event.data)
+        }
+      }
+
+      mediaRecorder.onstop = async () => {
+        stream.getTracks().forEach((track) => track.stop())
+        const audioBlob = new Blob(audioChunksRef.current, { type: "audio/webm" })
+        await transcribeAudio(audioBlob)
+      }
+
+      mediaRecorder.start()
+      setIsRecording(true)
+    } catch (error) {
+      console.error("[v0] Microphone access denied:", error)
+    }
+  }, [])
+
+  const stopRecording = useCallback(() => {
+    if (mediaRecorderRef.current && isRecording) {
+      mediaRecorderRef.current.stop()
+      setIsRecording(false)
+    }
+  }, [isRecording])
+
+  const transcribeAudio = async (audioBlob: Blob) => {
+    setIsTranscribing(true)
+    try {
+      const formData = new FormData()
+      formData.append("audio", audioBlob, "recording.webm")
+
+      const response = await fetch("/api/transcribe", {
+        method: "POST",
+        body: formData,
+      })
+
+      if (response.ok) {
+        const { text } = await response.json()
+        if (text) {
+          setInputValue(text)
+          textareaRef.current?.focus()
+        }
+      }
+    } catch (error) {
+      console.error("[v0] Transcription error:", error)
+    }
+    setIsTranscribing(false)
+  }
+
+  const handleVoiceButton = useCallback(() => {
+    if (isRecording) {
+      stopRecording()
+    } else {
+      startRecording()
+    }
+  }, [isRecording, startRecording, stopRecording])
+
   const showQuickActions = messages.length <= 1
 
   return (
     <div className="min-h-screen bg-[#060c18] text-white flex flex-col">
 
-      {/* ── Hero header ──────────────────────────────────────────────────── */}
+      {/* ── Hero header ───────────────────────────────────────────────��──── */}
       <div className="pt-20 pb-0">
         <div className="max-w-2xl mx-auto px-4 text-center">
 
@@ -288,12 +360,35 @@ export default function TTXFPage() {
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Ask me anything — FUOYE, accommodation, courses, or just talk..."
+                placeholder={isTranscribing ? "Transcribing..." : isRecording ? "Listening..." : "Ask me anything — FUOYE, accommodation, courses, or just talk..."}
                 rows={1}
-                disabled={isStreaming}
+                disabled={isStreaming || isTranscribing}
                 className="flex-1 resize-none bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none leading-relaxed disabled:opacity-50"
                 style={{ minHeight: "24px", maxHeight: "100px" }}
               />
+              {/* Voice input button */}
+              <button
+                type="button"
+                onClick={handleVoiceButton}
+                disabled={isStreaming || isTranscribing}
+                aria-label={isRecording ? "Stop recording" : "Start voice input"}
+                className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all cursor-pointer ${
+                  isRecording
+                    ? "bg-red-500 hover:bg-red-400 text-white animate-pulse shadow-[0_0_20px_rgba(239,68,68,0.4)]"
+                    : isTranscribing
+                    ? "bg-white/10 text-slate-400"
+                    : "bg-white/5 hover:bg-white/10 border border-white/10 text-slate-400 hover:text-white"
+                }`}
+              >
+                {isTranscribing ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : isRecording ? (
+                  <MicOff className="w-4 h-4" />
+                ) : (
+                  <Mic className="w-4 h-4" />
+                )}
+              </button>
+              {/* Send button */}
               <button
                 type="button"
                 onClick={handleSend}
@@ -309,7 +404,7 @@ export default function TTXFPage() {
               </button>
             </div>
             <p className="text-[11px] text-slate-600 mt-2 text-center">
-              Enter to send &middot; Shift + Enter for new line &middot; TTXF may make mistakes
+              Enter to send &middot; Shift + Enter for new line &middot; Tap mic to speak &middot; TTXF may make mistakes
             </p>
           </div>
         </div>

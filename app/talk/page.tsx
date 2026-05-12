@@ -218,12 +218,20 @@ export default async function TalkIndexPage() {
                 <Sparkles className="h-4 w-4 text-cyan-400" />
                 {list.length} {list.length === 1 ? "discussion" : "discussions"}
               </h2>
-              <Link
-                href="/faq"
-                className="text-cyan-400 text-xs font-medium hover:text-cyan-300 flex items-center gap-1"
-              >
-                Quick FAQ <ArrowRight className="h-3 w-3" />
-              </Link>
+              <div className="flex items-center gap-4">
+                <Link
+                  href="/talk/community-questions"
+                  className="text-amber-400 text-xs font-medium hover:text-amber-300 flex items-center gap-1"
+                >
+                  Community Questions <ArrowRight className="h-3 w-3" />
+                </Link>
+                <Link
+                  href="/faq"
+                  className="text-cyan-400 text-xs font-medium hover:text-cyan-300 flex items-center gap-1"
+                >
+                  Quick FAQ <ArrowRight className="h-3 w-3" />
+                </Link>
+              </div>
             </div>
 
             {list.length === 0 ? (
