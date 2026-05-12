@@ -38,6 +38,8 @@ import {
 import Link from "next/link"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
 import { createClient } from "@/lib/supabase/client"
+import { EmailGateModal, useEmailGate } from "@/components/email-gate-modal"
+import { hasStoredEmail, getLocalUserInfo, linkSessionToProfile, trackAIConversation } from "@/lib/user-profile"
 
 interface Accommodation {
   id: string
@@ -613,6 +615,7 @@ function renderMessageContent(
   const roommateProfileRegex = /\[ROOMMATE_PROFILE:\s*(\{[^\]]*\})\]/
   const parts = text.split(roommateProfileRegex)
   const elements: React.ReactNode[] = []
+  let codeStickersRendered = 0 // Track to avoid duplicate CODE stickers
 
   parts.forEach((part, partIdx) => {
     // Odd indices are the captured JSON group
@@ -681,7 +684,11 @@ function renderMessageContent(
         // real code from /api/accommodation/code-status. We keep any
         // surrounding text the LLM wrote ("Your code is …") so the message
         // still reads naturally.
+        //
+        // Handle markdown link syntax like [here]([GENERATE_CODE_URL]) by
+        // removing the entire broken link structure.
         const stripped = line
+          .replace(/\[([^\]]+)\]\(\[GENERATE_CODE_URL\]\)/g, "") // Remove [text]([GENERATE_CODE_URL])
           .replace(/\s*[—-]\s*\[GENERATE_CODE_URL\]/g, "")
           .replace(/\[GENERATE_CODE_URL\]/g, "")
           .replace(/\[GENERATE_CODE\]/g, "")
@@ -696,13 +703,19 @@ function renderMessageContent(
             </span>,
           )
         }
-        elements.push(
-          <AgreementCodeSticker
-            key={`code-${partIdx}-${i}`}
-            sessionId={sessionId}
-            accommodationId={accommodationId}
-          />,
-        )
+        // Only render ONE AgreementCodeSticker per message — the AI sometimes
+        // outputs the placeholder multiple times (once with the code, once with
+        // the URL link). We only need one sticker.
+        if (codeStickersRendered === 0) {
+          elements.push(
+            <AgreementCodeSticker
+              key={`code-${partIdx}-${i}`}
+              sessionId={sessionId}
+              accommodationId={accommodationId}
+            />,
+          )
+          codeStickersRendered++
+        }
         if (i < lines.length - 1) {
           elements.push(<span key={`ln-${partIdx}-${i}-br`}>{"\n"}</span>)
         }
@@ -782,6 +795,8 @@ export default function AccommodationClient({
   const [pendingMatch, setPendingMatch] = useState<PendingMatch | null>(null)
   const [unmatchNotice, setUnmatchNotice] = useState<UnmatchNotice | null>(null)
   const [rateLimitError, setRateLimitError] = useState<string | null>(null)
+  const [showEmailGate, setShowEmailGate] = useState(false)
+  const [pendingChatListing, setPendingChatListing] = useState<Accommodation | null>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
   // Keep a ref to selected listing so prepareSendMessagesRequest can access latest value
@@ -966,10 +981,36 @@ export default function AccommodationClient({
   }
 
   async function openChat(listing: Accommodation) {
+    // Check if user has provided email - if not, show the gate first
+    if (!hasStoredEmail()) {
+      setPendingChatListing(listing)
+      setShowEmailGate(true)
+      return
+    }
+    
+    // User has email, proceed with chat
     setSelectedListing(listing)
     setInputText("")
     setChatOpen(true)
     await loadChatHistory(listing)
+    
+    // Link this session to the user's profile and track AI conversation
+    linkSessionToProfile(sessionId)
+    trackAIConversation()
+  }
+
+  // Called when user completes email gate
+  async function handleEmailGateComplete() {
+    setShowEmailGate(false)
+    if (pendingChatListing) {
+      setSelectedListing(pendingChatListing)
+      setInputText("")
+      setChatOpen(true)
+      await loadChatHistory(pendingChatListing)
+      linkSessionToProfile(sessionId)
+      trackAIConversation()
+      setPendingChatListing(null)
+    }
   }
 
   function closeChat() {
@@ -1021,6 +1062,19 @@ export default function AccommodationClient({
 
   return (
     <div className="min-h-screen bg-[#080d17] text-white">
+      {/* Email Gate Modal - shows when user tries to chat without email */}
+      {showEmailGate && (
+        <EmailGateModal
+          context="ai_chat"
+          accommodationName={pendingChatListing?.name}
+          onComplete={handleEmailGateComplete}
+          onSkip={() => {
+            setShowEmailGate(false)
+            setPendingChatListing(null)
+          }}
+        />
+      )}
+
       {/* Hero */}
       <section className="relative pt-24 pb-12 px-4 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-cyan-950/20 to-transparent pointer-events-none" />

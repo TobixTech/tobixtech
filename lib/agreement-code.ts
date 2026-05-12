@@ -352,7 +352,9 @@ export async function getOrMintCodeForSession(
 
   if (existingRows && existingRows.length > 0) {
     const row = existingRows[0]
-    if (row.status === "expired" || row.payment_status === "expired") {
+    // Treat expired OR refunded codes as "expired" — the student needs to
+    // start fresh. A refunded booking is effectively cancelled.
+    if (row.status === "expired" || row.payment_status === "expired" || row.payment_status === "refunded") {
       return { status: "expired", code: row.code }
     }
     const total = Number(row.negotiated_price ?? 0)

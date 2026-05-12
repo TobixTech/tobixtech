@@ -184,11 +184,12 @@ export async function POST(req: Request) {
   let partnerExistingGroupCode: string | null = null
 
   if (accommodationId) {
-    // Pull the student's MOST RECENT still-valid code for this listing. Two
+    // Pull the student's MOST RECENT still-valid code for this listing. Three
     // important filters:
     //   1. .neq("status", "expired")       — skips admin-expired codes
     //   2. .neq("payment_status", "expired") — skips legacy expired rows
-    //   3. .order("created_at", desc)      — returns the most recent, not the
+    //   3. .neq("payment_status", "refunded") — skips refunded bookings (cancelled)
+    //   4. .order("created_at", desc)      — returns the most recent, not the
     //      oldest. Previously we ordered ASC which returned 4-day-old dead
     //      codes (e.g. MPVBC5) and confused the LLM into generating a fresh
     //      code (QKX3XW) to avoid "reusing" what it read as stale context.
@@ -212,6 +213,7 @@ export async function POST(req: Request) {
             .eq("accommodation_id", accommodationId)
             .neq("status", "expired")
             .neq("payment_status", "expired")
+            .neq("payment_status", "refunded")
             .order("created_at", { ascending: false })
             .limit(1)
         : Promise.resolve({ data: null }),
@@ -971,6 +973,7 @@ RULES FOR USING THIS DATA:
           .eq("accommodation_id", accommodationId)
           .neq("status", "expired")
           .neq("payment_status", "expired")
+          .neq("payment_status", "refunded")
           .order("created_at", { ascending: false })
           .limit(1)
         const existingForSession = Array.isArray(existingRows) ? existingRows[0] ?? null : null
