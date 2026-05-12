@@ -268,6 +268,13 @@ async function handleCode(from: string, code: string, statusOnly = false) {
   const url: string | undefined = initData?.authorization_url
 
   if (!url) {
+    // Log the failure details for debugging
+    console.error("[whatsapp-bot] Payment link generation failed:", {
+      code: ac.code,
+      httpStatus: initRes?.status ?? "no_response",
+      error: initData?.error ?? initData?.message ?? "unknown",
+      details: initData?.details ?? null,
+    })
     await sendText(
       from,
       `I had trouble generating your payment link right now. Please try again in a minute or type *AGENT* for help.`,
