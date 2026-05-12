@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState, useRef, useCallback } from "react"
-import { ArrowRightLeft, Users, Wallet, AlertTriangle, CheckCircle2, Loader2, X, MessageCircle, Send, UserCircle } from "lucide-react"
+import { ArrowRightLeft, Users, Wallet, AlertTriangle, CheckCircle2, Loader2, X, MessageCircle, Send, UserCircle, Sparkles, GraduationCap, Clock, Heart, Volume2, Moon, Sun } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 
 /**
@@ -88,6 +88,7 @@ export function BookingExtrasPanel(props: {
   const [target, setTarget] = useState<number>(groupMaxOccupants)
   const [switching, setSwitching] = useState(false)
   const [switchMsg, setSwitchMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null)
+  const [showMatchingModal, setShowMatchingModal] = useState(false)
 
   // Build the legal occupancy options for THIS listing's mode:
   const occupancyOptions: number[] = (() => {
@@ -104,6 +105,15 @@ export function BookingExtrasPanel(props: {
 
   async function handleSwitch() {
     if (target === groupMaxOccupants) return
+    // If switching TO shared (target >= 2), show the matching profile modal first
+    if (target >= 2 && groupMaxOccupants === 1) {
+      setShowMatchingModal(true)
+      return
+    }
+    await executeSwitch()
+  }
+
+  async function executeSwitch() {
     setSwitching(true)
     setSwitchMsg(null)
     try {
@@ -311,6 +321,22 @@ export function BookingExtrasPanel(props: {
               {switchMsg.text}
             </p>
           )}
+
+          {/* Roommate Matching Modal */}
+          {showMatchingModal && personalSlot && (
+            <RoommateMatchingModal
+              groupId={groupId}
+              groupCode={groupCode}
+              accommodationId={accommodationId}
+              personalSlot={personalSlot}
+              targetOccupancy={target}
+              onClose={() => setShowMatchingModal(false)}
+              onComplete={async () => {
+                setShowMatchingModal(false)
+                await executeSwitch()
+              }}
+            />
+          )}
         </div>
       )}
 
@@ -434,6 +460,591 @@ function prettyError(code: string | undefined): string {
       }
       return code ?? "Something went wrong."
   }
+}
+
+// ── Roommate Matching Modal ─────────────────────────────────────────────────
+// Comprehensive form that collects all details AI would typically gather
+// through conversation, enabling better roommate matching
+function RoommateMatchingModal({ 
+  groupId, 
+  groupCode, 
+  accommodationId, 
+  personalSlot, 
+  targetOccupancy,
+  onClose, 
+  onComplete 
+}: {
+  groupId: string
+  groupCode: string
+  accommodationId: string
+  personalSlot: Slot
+  targetOccupancy: number
+  onClose: () => void
+  onComplete: () => void
+}) {
+  const [step, setStep] = useState(1)
+  const [saving, setSaving] = useState(false)
+  const supabase = createClient()
+
+  // Form state - comprehensive details for AI matching
+  const [form, setForm] = useState({
+    // Basic info
+    fullName: personalSlot.occupant_name ?? "",
+    whatsapp: personalSlot.occupant_whatsapp ?? "",
+    email: "",
+    gender: "",
+    
+    // Academic info
+    level: "",
+    faculty: "",
+    department: "",
+    
+    // Lifestyle preferences (for AI matching)
+    sleepSchedule: "", // early_bird, night_owl, flexible
+    noisePreference: "", // quiet, moderate, lively
+    cleanlinessLevel: "", // very_clean, moderate, relaxed
+    studyHabits: "", // library, room, both
+    guestPolicy: "", // no_guests, occasional, frequent
+    
+    // Roommate preferences
+    preferredGender: "", // same, any
+    preferredLevel: "", // same_level, any_level, higher_level
+    dealbreakers: [] as string[],
+    
+    // Additional info
+    bio: "",
+    hobbies: "",
+    moveInDate: "",
+  })
+
+  const updateForm = (field: string, value: string | string[]) => {
+    setForm(f => ({ ...f, [field]: value }))
+  }
+
+  const toggleDealbreaker = (item: string) => {
+    setForm(f => ({
+      ...f,
+      dealbreakers: f.dealbreakers.includes(item)
+        ? f.dealbreakers.filter(d => d !== item)
+        : [...f.dealbreakers, item]
+    }))
+  }
+
+  const handleSubmit = async () => {
+    if (!form.fullName || !form.gender || !form.level) {
+      alert("Please fill in all required fields (name, gender, level)")
+      return
+    }
+    
+    setSaving(true)
+    try {
+      // Update agreement_codes with the name/whatsapp
+      await supabase
+        .from("agreement_codes")
+        .update({
+          occupant_name: form.fullName,
+          occupant_whatsapp: form.whatsapp || null,
+          occupant_email: form.email || null,
+        })
+        .eq("id", personalSlot.id)
+
+      // Create or update roommate_seekers profile with all the matching data
+      const { data: existing } = await supabase
+        .from("roommate_seekers")
+        .select("id")
+        .eq("group_id", groupId)
+        .maybeSingle()
+
+      const profileData = {
+        session_id: `booking-${groupId}`,
+        group_id: groupId,
+        slot_number: personalSlot.slot_number,
+        accommodation_id: accommodationId,
+        full_name: form.fullName,
+        whatsapp: form.whatsapp,
+        gender: form.gender,
+        level: form.level,
+        faculty: form.faculty,
+        bio: form.bio,
+        status: "seeking",
+        // Store extended matching data in a preferences JSON column
+        preferences: {
+          department: form.department,
+          sleepSchedule: form.sleepSchedule,
+          noisePreference: form.noisePreference,
+          cleanlinessLevel: form.cleanlinessLevel,
+          studyHabits: form.studyHabits,
+          guestPolicy: form.guestPolicy,
+          preferredGender: form.preferredGender,
+          preferredLevel: form.preferredLevel,
+          dealbreakers: form.dealbreakers,
+          hobbies: form.hobbies,
+          moveInDate: form.moveInDate,
+        },
+      }
+
+      if (existing) {
+        await supabase
+          .from("roommate_seekers")
+          .update(profileData)
+          .eq("id", existing.id)
+      } else {
+        await supabase.from("roommate_seekers").insert(profileData)
+      }
+
+      onComplete()
+    } catch {
+      alert("Something went wrong. Please try again.")
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+      <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl">
+        {/* Header */}
+        <div className="sticky top-0 z-10 bg-slate-900 border-b border-slate-800 px-6 py-4">
+          <button
+            onClick={onClose}
+            className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors"
+          >
+            <X size={20} />
+          </button>
+          <div className="flex items-center gap-3">
+            <div className="p-2 rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-500/20 border border-cyan-500/30">
+              <Sparkles size={20} className="text-cyan-300" />
+            </div>
+            <div>
+              <h2 className="font-semibold text-white">Details for AI Matching</h2>
+              <p className="text-xs text-slate-400">Help us find your perfect roommate</p>
+            </div>
+          </div>
+          {/* Progress */}
+          <div className="flex gap-1 mt-4">
+            {[1, 2, 3].map(s => (
+              <div
+                key={s}
+                className={`flex-1 h-1 rounded-full transition-colors ${
+                  s <= step ? "bg-cyan-500" : "bg-slate-700"
+                }`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Step Content */}
+        <div className="p-6 space-y-5">
+          {step === 1 && (
+            <>
+              <div className="text-center mb-6">
+                <h3 className="font-medium text-white mb-1">Basic Information</h3>
+                <p className="text-xs text-slate-400">Tell us about yourself so potential roommates can know you better</p>
+              </div>
+
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-xs font-medium text-slate-300 mb-1.5">Full Name *</label>
+                  <input
+                    type="text"
+                    value={form.fullName}
+                    onChange={e => updateForm("fullName", e.target.value)}
+                    placeholder="Your full name"
+                    className="w-full bg-slate-950/60 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 transition-colors"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">WhatsApp</label>
+                    <input
+                      type="tel"
+                      value={form.whatsapp}
+                      onChange={e => updateForm("whatsapp", e.target.value)}
+                      placeholder="08012345678"
+                      className="w-full bg-slate-950/60 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 transition-colors"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">Email</label>
+                    <input
+                      type="email"
+                      value={form.email}
+                      onChange={e => updateForm("email", e.target.value)}
+                      placeholder="you@email.com"
+                      className="w-full bg-slate-950/60 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-slate-300 mb-1.5">Gender *</label>
+                  <div className="grid grid-cols-2 gap-2">
+                    {["Male", "Female"].map(g => (
+                      <button
+                        key={g}
+                        type="button"
+                        onClick={() => updateForm("gender", g)}
+                        className={`px-4 py-3 rounded-xl text-sm font-medium border transition-all ${
+                          form.gender === g
+                            ? "bg-cyan-500/20 border-cyan-500/50 text-cyan-100"
+                            : "bg-slate-950/60 border-slate-700 text-slate-300 hover:border-slate-600"
+                        }`}
+                      >
+                        {g}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">Level *</label>
+                    <select
+                      value={form.level}
+                      onChange={e => updateForm("level", e.target.value)}
+                      className="w-full bg-slate-950/60 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500/50 transition-colors"
+                    >
+                      <option value="">Select level</option>
+                      <option value="100L">100 Level</option>
+                      <option value="200L">200 Level</option>
+                      <option value="300L">300 Level</option>
+                      <option value="400L">400 Level</option>
+                      <option value="500L">500 Level</option>
+                      <option value="Postgrad">Postgraduate</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-slate-300 mb-1.5">Faculty</label>
+                    <input
+                      type="text"
+                      value={form.faculty}
+                      onChange={e => updateForm("faculty", e.target.value)}
+                      placeholder="e.g. Engineering"
+                      className="w-full bg-slate-950/60 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 transition-colors"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-slate-300 mb-1.5">Department</label>
+                  <input
+                    type="text"
+                    value={form.department}
+                    onChange={e => updateForm("department", e.target.value)}
+                    placeholder="e.g. Computer Science"
+                    className="w-full bg-slate-950/60 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 transition-colors"
+                  />
+                </div>
+              </div>
+            </>
+          )}
+
+          {step === 2 && (
+            <>
+              <div className="text-center mb-6">
+                <h3 className="font-medium text-white mb-1">Lifestyle & Habits</h3>
+                <p className="text-xs text-slate-400">This helps our AI match you with compatible roommates</p>
+              </div>
+
+              <div className="space-y-5">
+                <div>
+                  <label className="flex items-center gap-2 text-xs font-medium text-slate-300 mb-2">
+                    <Clock size={14} className="text-cyan-400" /> Sleep Schedule
+                  </label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[
+                      { value: "early_bird", label: "Early Bird", icon: Sun },
+                      { value: "night_owl", label: "Night Owl", icon: Moon },
+                      { value: "flexible", label: "Flexible", icon: Clock },
+                    ].map(opt => {
+                      const Icon = opt.icon
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          onClick={() => updateForm("sleepSchedule", opt.value)}
+                          className={`px-3 py-3 rounded-xl text-xs font-medium border transition-all flex flex-col items-center gap-1.5 ${
+                            form.sleepSchedule === opt.value
+                              ? "bg-cyan-500/20 border-cyan-500/50 text-cyan-100"
+                              : "bg-slate-950/60 border-slate-700 text-slate-300 hover:border-slate-600"
+                          }`}
+                        >
+                          <Icon size={16} />
+                          {opt.label}
+                        </button>
+                      )
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="flex items-center gap-2 text-xs font-medium text-slate-300 mb-2">
+                    <Volume2 size={14} className="text-cyan-400" /> Noise Preference
+                  </label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[
+                      { value: "quiet", label: "Quiet Space" },
+                      { value: "moderate", label: "Moderate" },
+                      { value: "lively", label: "Lively" },
+                    ].map(opt => (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => updateForm("noisePreference", opt.value)}
+                        className={`px-3 py-3 rounded-xl text-xs font-medium border transition-all ${
+                          form.noisePreference === opt.value
+                            ? "bg-cyan-500/20 border-cyan-500/50 text-cyan-100"
+                            : "bg-slate-950/60 border-slate-700 text-slate-300 hover:border-slate-600"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="flex items-center gap-2 text-xs font-medium text-slate-300 mb-2">
+                    <CheckCircle2 size={14} className="text-cyan-400" /> Cleanliness Level
+                  </label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[
+                      { value: "very_clean", label: "Very Clean" },
+                      { value: "moderate", label: "Moderate" },
+                      { value: "relaxed", label: "Relaxed" },
+                    ].map(opt => (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => updateForm("cleanlinessLevel", opt.value)}
+                        className={`px-3 py-3 rounded-xl text-xs font-medium border transition-all ${
+                          form.cleanlinessLevel === opt.value
+                            ? "bg-cyan-500/20 border-cyan-500/50 text-cyan-100"
+                            : "bg-slate-950/60 border-slate-700 text-slate-300 hover:border-slate-600"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="flex items-center gap-2 text-xs font-medium text-slate-300 mb-2">
+                    <GraduationCap size={14} className="text-cyan-400" /> Study Habits
+                  </label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[
+                      { value: "library", label: "Library" },
+                      { value: "room", label: "In Room" },
+                      { value: "both", label: "Both" },
+                    ].map(opt => (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => updateForm("studyHabits", opt.value)}
+                        className={`px-3 py-3 rounded-xl text-xs font-medium border transition-all ${
+                          form.studyHabits === opt.value
+                            ? "bg-cyan-500/20 border-cyan-500/50 text-cyan-100"
+                            : "bg-slate-950/60 border-slate-700 text-slate-300 hover:border-slate-600"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="flex items-center gap-2 text-xs font-medium text-slate-300 mb-2">
+                    <Users size={14} className="text-cyan-400" /> Guest Policy
+                  </label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[
+                      { value: "no_guests", label: "No Guests" },
+                      { value: "occasional", label: "Occasional" },
+                      { value: "frequent", label: "Welcome" },
+                    ].map(opt => (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => updateForm("guestPolicy", opt.value)}
+                        className={`px-3 py-3 rounded-xl text-xs font-medium border transition-all ${
+                          form.guestPolicy === opt.value
+                            ? "bg-cyan-500/20 border-cyan-500/50 text-cyan-100"
+                            : "bg-slate-950/60 border-slate-700 text-slate-300 hover:border-slate-600"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
+
+          {step === 3 && (
+            <>
+              <div className="text-center mb-6">
+                <h3 className="font-medium text-white mb-1">Roommate Preferences</h3>
+                <p className="text-xs text-slate-400">Tell us what you&apos;re looking for in a roommate</p>
+              </div>
+
+              <div className="space-y-5">
+                <div>
+                  <label className="flex items-center gap-2 text-xs font-medium text-slate-300 mb-2">
+                    <Heart size={14} className="text-violet-400" /> Preferred Roommate Gender
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    {[
+                      { value: "same", label: "Same Gender Only" },
+                      { value: "any", label: "Any Gender" },
+                    ].map(opt => (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => updateForm("preferredGender", opt.value)}
+                        className={`px-4 py-3 rounded-xl text-sm font-medium border transition-all ${
+                          form.preferredGender === opt.value
+                            ? "bg-violet-500/20 border-violet-500/50 text-violet-100"
+                            : "bg-slate-950/60 border-slate-700 text-slate-300 hover:border-slate-600"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="flex items-center gap-2 text-xs font-medium text-slate-300 mb-2">
+                    <GraduationCap size={14} className="text-violet-400" /> Preferred Level
+                  </label>
+                  <div className="grid grid-cols-3 gap-2">
+                    {[
+                      { value: "same_level", label: "Same Level" },
+                      { value: "higher_level", label: "Higher Level" },
+                      { value: "any_level", label: "Any Level" },
+                    ].map(opt => (
+                      <button
+                        key={opt.value}
+                        type="button"
+                        onClick={() => updateForm("preferredLevel", opt.value)}
+                        className={`px-3 py-3 rounded-xl text-xs font-medium border transition-all ${
+                          form.preferredLevel === opt.value
+                            ? "bg-violet-500/20 border-violet-500/50 text-violet-100"
+                            : "bg-slate-950/60 border-slate-700 text-slate-300 hover:border-slate-600"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="flex items-center gap-2 text-xs font-medium text-slate-300 mb-2">
+                    <AlertTriangle size={14} className="text-amber-400" /> Dealbreakers (select any that apply)
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {["Smoking", "Loud music", "Late night guests", "Pets", "Messy habits", "No cooking"].map(item => (
+                      <button
+                        key={item}
+                        type="button"
+                        onClick={() => toggleDealbreaker(item)}
+                        className={`px-3 py-2 rounded-lg text-xs font-medium border transition-all ${
+                          form.dealbreakers.includes(item)
+                            ? "bg-amber-500/20 border-amber-500/50 text-amber-100"
+                            : "bg-slate-950/60 border-slate-700 text-slate-400 hover:border-slate-600"
+                        }`}
+                      >
+                        {item}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-slate-300 mb-1.5">Hobbies & Interests</label>
+                  <input
+                    type="text"
+                    value={form.hobbies}
+                    onChange={e => updateForm("hobbies", e.target.value)}
+                    placeholder="e.g. Football, Music, Reading, Gaming..."
+                    className="w-full bg-slate-950/60 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-slate-300 mb-1.5">Short Bio</label>
+                  <textarea
+                    value={form.bio}
+                    onChange={e => updateForm("bio", e.target.value)}
+                    placeholder="Tell potential roommates a bit about yourself..."
+                    rows={3}
+                    className="w-full bg-slate-950/60 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 transition-colors resize-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-slate-300 mb-1.5">Expected Move-in Date</label>
+                  <input
+                    type="date"
+                    value={form.moveInDate}
+                    onChange={e => updateForm("moveInDate", e.target.value)}
+                    className="w-full bg-slate-950/60 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-500/50 transition-colors"
+                  />
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+
+        {/* Footer */}
+        <div className="sticky bottom-0 bg-slate-900 border-t border-slate-800 px-6 py-4 flex items-center justify-between gap-3">
+          {step > 1 ? (
+            <button
+              onClick={() => setStep(s => s - 1)}
+              className="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white transition-colors"
+            >
+              Back
+            </button>
+          ) : (
+            <button
+              onClick={onClose}
+              className="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white transition-colors"
+            >
+              Cancel
+            </button>
+          )}
+
+          {step < 3 ? (
+            <button
+              onClick={() => setStep(s => s + 1)}
+              disabled={step === 1 && (!form.fullName || !form.gender || !form.level)}
+              className="flex-1 px-4 py-2.5 rounded-xl bg-cyan-500/30 hover:bg-cyan-500/40 disabled:opacity-40 disabled:cursor-not-allowed border border-cyan-500/50 text-cyan-50 text-sm font-semibold transition-colors"
+            >
+              Continue
+            </button>
+          ) : (
+            <button
+              onClick={handleSubmit}
+              disabled={saving}
+              className="flex-1 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500/40 to-violet-500/40 hover:from-cyan-500/50 hover:to-violet-500/50 disabled:opacity-40 border border-cyan-500/50 text-white text-sm font-semibold transition-all flex items-center justify-center gap-2"
+            >
+              {saving ? (
+                <><Loader2 size={16} className="animate-spin" /> Saving...</>
+              ) : (
+                <><Sparkles size={16} /> Complete & Find Roommates</>
+              )}
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  )
 }
 
 // ── Occupant Chat Panel ─────────────────────────────────────────────────────
