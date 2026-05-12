@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { sendRoommateMatch } from "@/lib/email"
 
 // In-memory rate limiter: max 5 proposals per source code per hour
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>()
@@ -134,6 +135,41 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ ok: false, error: "proposal_already_exists" }, { status: 409 })
       }
       throw error
+    }
+
+    // Send email notification to target booking occupants
+    const { data: targetSlots } = await db
+      .from("agreement_codes")
+      .select("occupant_email, occupant_name, code")
+      .eq("group_id", target.id)
+      .eq("payment_status", "paid")
+
+    const { data: sourceSlot } = await db
+      .from("agreement_codes")
+      .select("occupant_name")
+      .eq("group_id", source.id)
+      .eq("payment_status", "paid")
+      .limit(1)
+      .maybeSingle()
+
+    const { data: accom } = await db
+      .from("accommodations")
+      .select("name")
+      .eq("id", source.accommodation_id)
+      .maybeSingle()
+
+    // Send email to each target occupant with email
+    if (targetSlots && sourceSlot) {
+      for (const slot of targetSlots) {
+        if (slot.occupant_email) {
+          await sendRoommateMatch(slot.occupant_email, {
+            name: slot.occupant_name ?? "Student",
+            matchName: sourceSlot.occupant_name ?? "A student",
+            accommodationName: accom?.name ?? "your accommodation",
+            bookingUrl: `https://tobixfuoye.com.ng/booking/${slot.code}`,
+          })
+        }
+      }
     }
 
     return NextResponse.json({ ok: true, proposalId: data?.id })
