@@ -204,10 +204,14 @@ export default function AdmissionClient({ faculties, departments, academicYear }
                     </div>
                   </div>
                 </div>
-                {/* Per-card calculator link — opens the shared calc
-                    dialog with THIS dept already selected so the
-                    candidate gets dept-specific advice immediately. */}
-                <div className="mt-3 pt-3 border-t border-slate-800 flex items-center justify-end">
+                {/* Per-card actions */}
+                <div className="mt-3 pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+                  <Link
+                    href={`/admission/department/${dept.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "")}`}
+                    className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-cyan-400 transition-colors"
+                  >
+                    View full details <ExternalLink size={11} />
+                  </Link>
                   <ScreeningCalculatorButton
                     size="sm"
                     targetDeptId={dept.id}
@@ -284,10 +288,14 @@ export default function AdmissionClient({ faculties, departments, academicYear }
                             </div>
                           </div>
                         </div>
-                        {/* Per-card calculator — pre-selects this dept
-                            so Tobix's advice is dept-specific the
-                            moment the dialog opens. */}
-                        <div className="mt-3 pt-3 border-t border-slate-800 flex items-center justify-end">
+                        {/* Per-card actions */}
+                        <div className="mt-3 pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+                          <Link
+                            href={`/admission/department/${dept.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, "")}`}
+                            className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-cyan-400 transition-colors"
+                          >
+                            View full details <ExternalLink size={11} />
+                          </Link>
                           <ScreeningCalculatorButton
                             size="sm"
                             targetDeptId={dept.id}

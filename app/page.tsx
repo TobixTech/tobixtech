@@ -13,6 +13,7 @@ import {
   MapPin,
   MessageCircle,
   HelpCircle,
+  UserPlus,
 } from "lucide-react"
 import type { Metadata } from "next"
 
@@ -102,6 +103,15 @@ const fuoyeTools = [
     color: "text-teal-400",
     bg: "bg-teal-400/8",
     border: "border-teal-400/20",
+  },
+  {
+    icon: UserPlus,
+    label: "Find a Roommate",
+    desc: "Match with compatible FUOYE students to share accommodation and split costs.",
+    href: "/accommodation/roommate",
+    color: "text-violet-400",
+    bg: "bg-violet-400/8",
+    border: "border-violet-400/20",
   },
   {
     icon: Users,
