@@ -15,6 +15,7 @@
  */
 
 import { createGroq } from "@ai-sdk/groq"
+import { gateway } from "@ai-sdk/gateway"
 import { createClient } from "@/lib/supabase/server"
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -26,29 +27,20 @@ import { createClient } from "@/lib/supabase/server"
  *
  * Priority:
  *   1. Groq llama-3.3-70b-versatile  (fastest, free tier)
- *   2. AI Gateway openai/gpt-4o-mini  (fallback, zero-config on Vercel)
+ *   2. Vercel AI Gateway openai/gpt-4o-mini  (fallback, zero-config on Vercel)
  *
  * The caller does NOT need to know which provider is active — it just gets a
  * model object it can pass directly to streamText / generateText.
  *
- * Pass `forceGateway = true` when you already know Groq is down (e.g. after a
+ * Pass `useFallback = true` when you already know Groq is down (e.g. after a
  * 429 error was caught) so we skip the Groq attempt entirely.
  */
-/**
- * Model selection strategy:
- *
- * PRIMARY  — llama-3.3-70b-versatile  (best quality, used first)
- * FALLBACK — llama-3.1-8b-instant     (smaller model, separate rate-limit bucket on Groq)
- *
- * Both use the same GROQ_API_KEY but have independent free-tier quotas, so
- * when the 70b model hits its daily limit the 8b model can still respond.
- * This avoids adding any new SDK dependency and keeps webpack happy.
- */
 export function createAIModel(useFallback = false) {
-  const groq = createGroq({ apiKey: process.env.GROQ_API_KEY ?? "" })
   if (useFallback) {
-    return { model: groq("llama-3.1-8b-instant"), provider: "groq-fallback" as const }
+    // Use Vercel AI Gateway as fallback - truly separate quota from Groq
+    return { model: gateway("openai/gpt-4o-mini"), provider: "ai-gateway" as const }
   }
+  const groq = createGroq({ apiKey: process.env.GROQ_API_KEY ?? "" })
   return { model: groq("llama-3.3-70b-versatile"), provider: "groq" as const }
 }
 

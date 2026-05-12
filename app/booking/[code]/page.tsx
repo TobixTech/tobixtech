@@ -15,7 +15,7 @@ type BookingGroup = {
   total_price: number
   max_occupants: number
   current_occupants: number
-  status: "forming" | "complete" | "paid" | "cancelled" | "expired"
+  status: "forming" | "complete" | "paid" | "cancelled" | "expired" | "merged"
   created_at: string
   expires_at: string
 }

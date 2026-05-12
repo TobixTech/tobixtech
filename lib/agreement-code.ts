@@ -189,6 +189,7 @@ function detectOccupancy(
   listingMode: "solo" | "shared" | "both",
   listingMaxRoommates: number,
 ): number | null {
+  // Solo-only listings always return 1
   if (listingMode === "solo" || listingMaxRoommates <= 1) return 1
 
   const userText = messages
@@ -228,6 +229,20 @@ function detectOccupancy(
   if (groupMatch) {
     const w = groupMatch[1]
     return w === "two" ? 2 : w === "three" ? 3 : w === "four" ? 4 : Number(w)
+  }
+
+  // Check for explicit sharing intent without specific number
+  const wantsToShare =
+    /\b(?:want|looking|need|prefer|find|get|search)(?:ing)?\s*(?:a|to)?\s*(?:roomm?ate|partner|share|someone)\b/.test(userText) ||
+    /\bshare\s*(?:with|the)?\s*(?:someone|a\s+roomm?ate)?\b/.test(userText) ||
+    /\blooking\s+for\s+(?:a\s+)?(?:roomm?ate|partner|someone)\b/.test(userText) ||
+    /\bfind\s+(?:me\s+)?(?:a\s+)?roomm?ate\b/.test(userText) ||
+    /\bneed\s+(?:a\s+)?roomm?ate\b/.test(userText) ||
+    /\bwith\s+(?:a\s+)?roomm?ate\b/.test(userText)
+
+  if (wantsToShare) {
+    // User wants to share but didn't specify a number - default to 2 occupants
+    return 2
   }
 
   return null
