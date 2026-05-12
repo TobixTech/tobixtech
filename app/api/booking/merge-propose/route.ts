@@ -24,8 +24,11 @@ export async function POST(req: NextRequest) {
     }
     const proposedBy = body.proposedBy === "admin" ? "admin" : body.proposedBy === "ai" ? "ai" : "student"
 
-    const sourceGroupCode = sourceRaw.includes("-") ? sourceRaw.split("-")[0] : sourceRaw
-    const targetGroupCode = targetRaw.includes("-") ? targetRaw.split("-")[0] : targetRaw
+    // Group codes are "TBX-XXXXX"; personal codes add a slot suffix "TBX-XXXXX-1".
+    // Only strip the trailing "-N" digit — never the first dash segment.
+    const stripSlot = (c: string) => (/^(.+)-(\d+)$/.test(c) ? c.replace(/-\d+$/, "") : c)
+    const sourceGroupCode = stripSlot(sourceRaw)
+    const targetGroupCode = stripSlot(targetRaw)
     if (sourceGroupCode === targetGroupCode) {
       return NextResponse.json({ ok: false, error: "same_group" }, { status: 400 })
     }

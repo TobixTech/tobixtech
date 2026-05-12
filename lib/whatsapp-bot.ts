@@ -338,10 +338,10 @@ async function tryKeywordReply(from: string, text: string): Promise<boolean> {
   }
 
   // JAMB / admission questions
-  if (/\b(jamb|post.?utme|admission|cut.?off|score|result|fuoye)\b/.test(t)) {
+  if (/\b(jamb|post.?utme|admission|cut.?off|cutoff|score|result|fuoye|screening)\b/.test(t)) {
     await sendText(
       from,
-      "For FUOYE admission info, JAMB cut-off marks, and department requirements, visit *tobixfuoye.com.ng* and chat with TobixAI — it knows everything about FUOYE admissions.\n\nThis WhatsApp bot handles *accommodation bookings and payments* only.",
+      "Quick JAMB update: FUOYE's cut-off mark of 160 is the *minimum tolerable score* — not an admission guarantee. Scoring above it means you are eligible, but admission depends on slots and how you rank against other applicants.\n\nFUOYE uses a *Screening Points* formula (no Post-UTME exam): UTME (60pts) + O'Level grades (30pts) + Sitting bonus (10pts) = 100 total.\n\nFor your exact screening score, department requirements, and admission chances, visit *tobixfuoye.com.ng* and chat with TobixAI.\n\nThis WhatsApp bot handles accommodation bookings only.",
     )
     return true
   }

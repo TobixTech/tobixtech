@@ -1,6 +1,7 @@
 import { streamText } from "ai"
 import { createGroq } from "@ai-sdk/groq"
 import { type NextRequest, NextResponse } from "next/server"
+import { isGroqQuotaError } from "@/lib/ai-utils"
 
 const groq = createGroq({ apiKey: process.env.GROQ_API_KEY })
 
@@ -214,21 +215,36 @@ export async function POST(request: NextRequest) {
     const { messages } = await request.json()
 
     if (!messages || messages.length === 0) {
-      return NextResponse.json({ content: "Hi! I'm TobixAI, built by Tobix Tech. Ask me anything about web development, digital marketing, or FUOYE." })
+      return NextResponse.json({ error: "no_messages" }, { status: 400 })
     }
 
-    const result = streamText({
-      model: groq("llama-3.3-70b-versatile"),
-      system: TOBIX_SYSTEM_PROMPT,
-      messages,
-      maxTokens: 800,
-    })
+    async function attemptStream(model: ReturnType<typeof groq>) {
+      return streamText({
+        model,
+        system: TOBIX_SYSTEM_PROMPT,
+        messages,
+        // AI SDK v5 renamed maxTokens → maxOutputTokens
+        maxOutputTokens: 800,
+        onError: (err) => console.error("[tobix-ai chat] stream error:", err),
+      })
+    }
 
-    return result.toDataStreamResponse()
+    try {
+      const result = await attemptStream(groq("llama-3.3-70b-versatile"))
+      return result.toDataStreamResponse()
+    } catch (err) {
+      if (isGroqQuotaError(err)) {
+        console.warn("[tobix-ai chat] Groq 70b quota — falling back to 8b")
+        const result = await attemptStream(groq("llama-3.1-8b-instant"))
+        return result.toDataStreamResponse()
+      }
+      throw err
+    }
   } catch (error) {
-    console.error("Chat API error:", error)
-    return NextResponse.json({
-      content: "Hi! I'm TobixAI, built by Tobix Tech. Ask me anything about web development, digital marketing, or FUOYE student resources.",
-    })
+    console.error("[tobix-ai chat] unhandled error:", error)
+    return NextResponse.json(
+      { error: "ai_unavailable", message: "TobixAI is temporarily unavailable. Please try again shortly." },
+      { status: 503 },
+    )
   }
 }

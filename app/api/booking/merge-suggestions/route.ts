@@ -23,7 +23,10 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ ok: false, error: "code required" }, { status: 400 })
     }
 
-    const groupCode = rawCode.includes("-") ? rawCode.split("-")[0] : rawCode
+    // Strip only a trailing "-N" slot suffix (e.g. "TBX-EWFDB-1" → "TBX-EWFDB").
+    // Group codes themselves contain a dash ("TBX-EWFDB") so we must NOT split
+    // on the first "-" — only remove the trailing digit segment if present.
+    const groupCode = /^(.+)-(\d+)$/.test(rawCode) ? rawCode.replace(/-\d+$/, "") : rawCode
     const db = createServiceClient()
 
     const { data: source } = await db

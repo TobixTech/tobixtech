@@ -239,7 +239,7 @@ export async function POST(req: Request) {
             // Build a personalised "your personal code + group code" message
             // for BOTH students. Each student sees THEIR OWN personal code
             // highlighted, so the AI doesn't have to re-derive this later.
-            const groupCode = keeperGroup?.group_code ?? keeper.code.split("-")[0]
+            const groupCode = keeperGroup?.group_code ?? keeper.code.replace(/-\d+$/, "")
             const buildNote = (personalCode: string) =>
               ({
                 role: "assistant",

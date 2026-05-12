@@ -1,6 +1,13 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
-import { executeMerge } from "@/lib/merge-core"
+import { executeMerge, pickSurvivor } from "@/lib/merge-core"
+
+// Strip only a trailing "-N" slot suffix ("TBX-EWFDB-1" → "TBX-EWFDB").
+// Never split on the first dash — group codes already contain one.
+function toGroupCode(raw: string): string {
+  const up = raw.trim().toUpperCase()
+  return /^(.+)-(\d{1,2})$/.test(up) ? up.replace(/-\d{1,2}$/, "") : up
+}
 
 /**
  * GET  /api/admin/merge — list every pending/recent merge proposal
@@ -47,19 +54,30 @@ export async function POST(req: NextRequest) {
 
     const db = createServiceClient()
 
-    // Accept either ids or codes — codes are easier from the UI.
-    let survivorId = body.survivorGroupId ?? body.sourceGroupId ?? null
+    // Accept either ids or codes — codes are easier from the admin UI.
+    // When survivorGroupId is not explicitly provided, auto-pick via pickSurvivor().
+    let survivorId = body.survivorGroupId ?? null
     let loserId = body.loserGroupId ?? null
+    const autoPickSurvivor = !survivorId
 
     if ((!survivorId || !loserId) && body.sourceCode && body.targetCode) {
-      const survivorCode = body.sourceCode.includes("-") ? body.sourceCode.split("-")[0] : body.sourceCode
-      const loserCode = body.targetCode.includes("-") ? body.targetCode.split("-")[0] : body.targetCode
-      const [{ data: s }, { data: l }] = await Promise.all([
-        db.from("booking_groups").select("id").eq("group_code", survivorCode.toUpperCase()).maybeSingle(),
-        db.from("booking_groups").select("id").eq("group_code", loserCode.toUpperCase()).maybeSingle(),
+      const codeA = toGroupCode(body.sourceCode)
+      const codeB = toGroupCode(body.targetCode)
+      const [{ data: gA }, { data: gB }] = await Promise.all([
+        db.from("booking_groups").select("id, group_code, status, current_occupants, created_at").eq("group_code", codeA).maybeSingle(),
+        db.from("booking_groups").select("id, group_code, status, current_occupants, created_at").eq("group_code", codeB).maybeSingle(),
       ])
-      survivorId = s?.id ?? null
-      loserId = l?.id ?? null
+      if (!gA || !gB) {
+        return NextResponse.json({ ok: false, error: "group_not_found" }, { status: 404 })
+      }
+      const picked = pickSurvivor(
+        gA as Parameters<typeof pickSurvivor>[0],
+        gB as Parameters<typeof pickSurvivor>[0],
+      )
+      survivorId = picked.survivor.id
+      loserId = picked.loser.id
+    } else if (survivorId && !loserId && body.sourceGroupId) {
+      loserId = body.sourceGroupId
     }
 
     if (!survivorId || !loserId) {
@@ -68,7 +86,7 @@ export async function POST(req: NextRequest) {
 
     const { data: survivor } = await db
       .from("booking_groups")
-      .select("accommodation_id")
+      .select("accommodation_id, group_code")
       .eq("id", survivorId)
       .maybeSingle()
 
@@ -95,7 +113,11 @@ export async function POST(req: NextRequest) {
     })
 
     if (!result.ok) return NextResponse.json({ ok: false, error: result.reason }, { status: 400 })
-    return NextResponse.json({ ok: true })
+    return NextResponse.json({
+      ok: true,
+      survivorCode: result.survivorCode,
+      autoPickedSurvivor: autoPickSurvivor,
+    })
   } catch (e) {
     console.error("[admin/merge POST] error:", e)
     return NextResponse.json({ ok: false, error: "server_error" }, { status: 500 })

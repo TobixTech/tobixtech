@@ -2,6 +2,7 @@
 
 import { useRef, useEffect, useState, useCallback } from "react"
 import { useChat } from "@ai-sdk/react"
+import type { UIMessage } from "ai"
 import { Send, Bot, User, Sparkles, Zap, Brain, Loader2, GraduationCap, Home, ArrowUp } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
@@ -23,17 +24,20 @@ export default function TobixAI() {
   // Fully controlled input — bypasses useChat's handleInputChange which breaks on mobile
   const [inputValue, setInputValue] = useState("")
 
-  const { messages, isLoading, append } = useChat({
+  const { messages, status, append } = useChat({
     api: "/api/chat",
+    // AI SDK v5 UIMessage format — content must be a parts array
     initialMessages: [
       {
         id: "welcome",
         role: "assistant",
-        content:
-          "Hello! I'm TobixAI — the official AI for Tobix Technology, built by Ikeh Dominion. I can help with web development, digital marketing, FUOYE admissions, campus life, and Tobix Tech courses. What would you like to know?",
-      },
+        content: "Hello! I'm TobixAI — the official AI for Tobix Technology, built by Ikeh Dominion. I can help with web development, digital marketing, FUOYE admissions, campus life, and Tobix Tech courses. What would you like to know?",
+        parts: [{ type: "text", text: "Hello! I'm TobixAI — the official AI for Tobix Technology, built by Ikeh Dominion. I can help with web development, digital marketing, FUOYE admissions, campus life, and Tobix Tech courses. What would you like to know?" }],
+      } as UIMessage,
     ],
   })
+
+  const isLoading = status === "streaming" || status === "submitted"
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
@@ -113,15 +117,17 @@ export default function TobixAI() {
           {/* Messages scroll area */}
           <div className="h-[420px] overflow-y-auto p-4 flex flex-col gap-4">
             {messages.map((message) => {
-              const text =
-                typeof message.content === "string"
-                  ? message.content
-                  : Array.isArray(message.content)
-                  ? (message.content as { type: string; text?: string }[])
-                      .filter((p) => p.type === "text")
-                      .map((p) => p.text ?? "")
-                      .join("")
-                  : ""
+              // AI SDK v5: text lives in `parts` array. Fall back to legacy `content` string.
+              const text = (() => {
+                const parts = (message as UIMessage).parts
+                if (Array.isArray(parts) && parts.length > 0) {
+                  return parts
+                    .filter((p): p is { type: "text"; text: string } => p.type === "text")
+                    .map((p) => p.text)
+                    .join("")
+                }
+                return typeof message.content === "string" ? message.content : ""
+              })()
 
               return (
                 <div
