@@ -28,8 +28,11 @@ export async function POST(req: NextRequest) {
 
     const db = createServiceClient()
 
-    // Resolve to group (accept either personal or group code)
-    const groupCode = code.includes("-") ? code.split("-")[0] : code
+    // Resolve to group code. Personal codes have the format "TBX-XXXXX-1"
+    // (group code + "-" + single digit slot number). Group codes themselves
+    // also contain a dash: "TBX-XXXXX". So only strip the trailing "-N" slot
+    // suffix — never strip the first segment.
+    const groupCode = /^(.+)-(\d+)$/.test(code) ? code.replace(/-\d+$/, "") : code
     const { data: group } = await db
       .from("booking_groups")
       .select("id, accommodation_id, max_occupants, status, merge_locked")

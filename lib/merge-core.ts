@@ -305,11 +305,13 @@ export async function switchOccupancy(args: {
   }
 
   // If switching solo (1 occupant) and the only remaining slot has
-  // a -1 suffix, drop the suffix so the code becomes the bare base.
+  // a trailing "-N" digit suffix, drop that suffix so the personal code
+  // becomes the bare group code. Group codes contain a dash themselves
+  // ("TBX-EWFDB") so only strip the trailing digit segment, not the first one.
   if (newMaxOccupants === 1 && existing.length === 1) {
     const only = existing[0]
-    if (only.code.includes("-")) {
-      const baseCode = only.code.split("-")[0]
+    if (/^(.+)-(\d+)$/.test(only.code)) {
+      const baseCode = only.code.replace(/-\d+$/, "")
       await db.from("agreement_codes").update({ code: baseCode, slot_number: 1 }).eq("id", only.id)
     }
   }
