@@ -10,13 +10,16 @@ import { createClient as createServerSupabase } from "@/lib/supabase/server"
 import { sendText, sendPaymentLink, normaliseNgWhatsApp } from "@/lib/whatsapp"
 
 // Strict code formats the bot will accept:
-//   - Modern "TBX-format": exactly 6 uppercase alphanumerics, with optional "-1".."-4" slot suffix
-//       e.g. TBX4K9, TBX4K9-1, KPL83M, KPL83M-2
-//   - Legacy "FX-format" (pre-migration bookings preserved in legacy_code column)
+//   - New TBX-XXXXX format: "TBX-" followed by 4-6 uppercase letters/digits, optional "-1".."-9" slot suffix
+//       e.g. TBX-EWFDB, TBX-EWFDB-1, TBX-2A4F9, TBX-2A4F9-2
+//   - Legacy 6-char format: exactly 6 uppercase alphanumerics (must have letter+digit), optional slot suffix
+//       e.g. TBX4K9, TBX4K9-1, KPL83M
+//   - Legacy FX-format (pre-migration bookings)
 //       e.g. FX-2198K, FX-4823X
 // Nothing else is treated as a code — prevents false positives on greetings, agent keywords, or phone numbers.
-const MODERN_CODE_REGEX  = /\b[A-Z0-9]{6}(?:-[1-4])?\b/g
-const LEGACY_FX_REGEX    = /\bFX-[A-Z0-9]{4,8}\b/g
+const TBX_DASH_REGEX     = /\bTBX-[A-Z0-9]{4,6}(?:-[1-9])?\b/g   // TBX-EWFDB, TBX-EWFDB-2
+const LEGACY_6CHAR_REGEX = /\b[A-Z0-9]{6}(?:-[1-4])?\b/g          // TBX4K9, TBX4K9-1
+const LEGACY_FX_REGEX    = /\bFX-[A-Z0-9]{4,8}\b/g                // FX-2198K
 
 function extractCodeCandidates(text: string): string[] {
   if (!text) return []
@@ -24,15 +27,20 @@ function extractCodeCandidates(text: string): string[] {
 
   const all = new Set<string>()
 
-  // 1) Modern TBX-format tokens (must contain at least one letter AND one digit to avoid "123456")
-  for (const m of upper.matchAll(MODERN_CODE_REGEX)) {
+  // 1) New TBX-XXXXX format (always valid if it matches the pattern)
+  for (const m of upper.matchAll(TBX_DASH_REGEX)) {
+    all.add(m[0])
+  }
+
+  // 2) Legacy 6-char format (must contain at least one letter AND one digit to avoid "123456")
+  for (const m of upper.matchAll(LEGACY_6CHAR_REGEX)) {
     const base = m[0].split("-")[0]
     if (/[A-Z]/.test(base) && /[0-9]/.test(base)) {
       all.add(m[0])
     }
   }
 
-  // 2) Legacy FX- tokens (always valid if they match, they are historical records)
+  // 3) Legacy FX- tokens (always valid if they match, they are historical records)
   for (const m of upper.matchAll(LEGACY_FX_REGEX)) {
     all.add(m[0])
   }
@@ -136,7 +144,7 @@ async function handleHelp(from: string) {
   await sendText(
     from,
     `${welcome}\n\nWhat you can send me:\n` +
-      `• Your booking code (e.g. *TBX4K9*, *TBX4K9-2*, or *FX-2198K*)\n` +
+      `• Your booking code (e.g. *TBX-EWFDB*, *TBX-EWFDB-2*, or *TBX4K9*)\n` +
       `• *STATUS <code>* — check payment status\n` +
       `• *HELP* — show this menu\n` +
       `• *AGENT* — request a Tobix staff member\n\n` +
@@ -323,7 +331,7 @@ async function tryKeywordReply(from: string, text: string): Promise<boolean> {
   if (/\b(code|booking code|agreement code|tbx|where.*code|lost.*code|forgot.*code)\b/.test(t)) {
     await sendText(
       from,
-      "Your booking code starts with *TBX* (e.g. TBX-2A4F9 or TBX4K9). You can find it in your chat with TobixAI at *tobixfuoye.com.ng/accommodation*.\n\nOnce you have your code, send it here and I will generate your payment link.",
+      "Your booking code starts with *TBX-* (e.g. TBX-EWFDB or TBX-2A4F9). You can find it in your chat with TobixAI at *tobixfuoye.com.ng/accommodation*.\n\nOnce you have your code, send it here and I will generate your payment link.",
     )
     return true
   }
@@ -481,7 +489,7 @@ export async function routeInbound(opts: { from: string; text: string; waMessage
     if (candidates.length === 0) {
       await sendText(
         from,
-        "Please send STATUS followed by your code, e.g. *STATUS TBX4K9-1* or *STATUS FX-2198K*.",
+        "Please send STATUS followed by your code, e.g. *STATUS TBX-EWFDB* or *STATUS TBX-EWFDB-1*.",
       )
       return
     }
