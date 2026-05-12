@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { sendText } from "@/lib/whatsapp"
+import { sendPaymentConfirmation } from "@/lib/email"
 
 /**
  * Paystack webhook — handles `charge.success` for accommodation escrow payments.
@@ -207,6 +208,36 @@ export async function POST(req: NextRequest) {
       ).toLocaleString("en-NG")}) and held by Tobix escrow. A staff member will reach out shortly to schedule your apartment inspection.`,
       { relatedGroupId: bp.group_id, relatedCode: bp.person_code },
     )
+  }
+
+  // 5. Email confirmation to the payer (if we have their email)
+  if (bp.agreement_code_id) {
+    const { data: codeData } = await db
+      .from("agreement_codes")
+      .select("occupant_email, occupant_name, code, group_id")
+      .eq("id", bp.agreement_code_id)
+      .maybeSingle()
+
+    if (codeData?.occupant_email) {
+      // Get accommodation name
+      let accommodationName = "Accommodation"
+      if (bp.group_id) {
+        const { data: groupData } = await db
+          .from("booking_groups")
+          .select("accommodation_name")
+          .eq("id", bp.group_id)
+          .maybeSingle()
+        if (groupData?.accommodation_name) accommodationName = groupData.accommodation_name
+      }
+
+      await sendPaymentConfirmation(codeData.occupant_email, {
+        name: codeData.occupant_name ?? "Student",
+        amount: Number(bp.amount),
+        bookingCode: codeData.code,
+        accommodationName,
+        receiptUrl: `https://tobixfuoye.com.ng/booking/${bp.group_id ? codeData.code : codeData.code}`,
+      })
+    }
   }
 
   return NextResponse.json({ ok: true })

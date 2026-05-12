@@ -385,6 +385,7 @@ export function BookingExtrasPanel(props: {
       {groupMaxOccupants >= 2 && allSlots.filter(s => s.payment_status === "paid" && s.occupant_name).length >= 2 && personalSlot && (
         <OccupantChatPanel
           groupId={groupId}
+          groupCode={groupCode}
           currentSlot={personalSlot}
           allSlots={allSlots.filter(s => s.payment_status === "paid")}
         />
@@ -436,8 +437,9 @@ function prettyError(code: string | undefined): string {
 }
 
 // ── Occupant Chat Panel ─────────────────────────────────────────────────────
-function OccupantChatPanel({ groupId, currentSlot, allSlots }: {
+function OccupantChatPanel({ groupId, groupCode, currentSlot, allSlots }: {
   groupId: string
+  groupCode: string
   currentSlot: Slot
   allSlots: Slot[]
 }) {
@@ -517,6 +519,18 @@ function OccupantChatPanel({ groupId, currentSlot, allSlots }: {
       sender_id: currentSlot.id,
       message: newMessage.trim(),
     })
+
+    // Send email notification to the recipient (fire and forget)
+    fetch("/api/notifications/roommate-message", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        senderId: currentSlot.id,
+        recipientId: partnerId,
+        message: newMessage.trim(),
+        bookingCode: groupCode,
+      }),
+    }).catch(() => {}) // Ignore errors - email is best-effort
 
     setNewMessage("")
     setSending(false)

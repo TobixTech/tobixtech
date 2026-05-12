@@ -129,6 +129,14 @@ export async function initializePaystackPayment(
     source,
   })
 
+  // Save the email to agreement_codes for future notifications
+  if (payerEmail) {
+    await db
+      .from("agreement_codes")
+      .update({ occupant_email: payerEmail })
+      .eq("id", ac.id)
+  }
+
   return {
     ok: true,
     authorization_url: paystackData.data.authorization_url,
