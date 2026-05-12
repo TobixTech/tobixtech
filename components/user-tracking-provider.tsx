@@ -1,8 +1,7 @@
 "use client"
 
 import { createContext, useContext, useEffect, useState, useCallback, type ReactNode } from "react"
-import { EmailCollectionModal } from "./email-collection-modal"
-import { getOrCreateProfile, trackInterest, shouldShowEmailModal } from "@/lib/user-profile"
+import { ensureProfile, trackInterest, needsEmailCollection, hasStoredEmail } from "@/lib/user-profile"
 
 type Profile = {
   id: string
@@ -19,7 +18,6 @@ type UserTrackingContextType = {
   trackAccommodationView: (id: string) => void
   trackDepartmentView: (name: string) => void
   trackSearch: (query: string) => void
-  triggerEmailModal: (variant?: "default" | "accommodation" | "admission" | "ai", accomName?: string) => void
 }
 
 const UserTrackingContext = createContext<UserTrackingContextType | null>(null)
@@ -32,29 +30,13 @@ export function useUserTracking() {
 
 export function UserTrackingProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<Profile | null>(null)
-  const [showModal, setShowModal] = useState(false)
-  const [modalVariant, setModalVariant] = useState<"default" | "accommodation" | "admission" | "ai">("default")
-  const [modalAccomName, setModalAccomName] = useState<string>()
 
-  // Initialize profile on mount
+  // Initialize profile on mount - creates ONE stable ID per device
   useEffect(() => {
     const init = async () => {
       try {
-        const p = await getOrCreateProfile()
+        const p = await ensureProfile()
         setProfile(p)
-
-        // Check if we should show engagement-based modal
-        // Wait a bit before showing to not be too aggressive
-        if (shouldShowEmailModal(p)) {
-          const lastShown = localStorage.getItem("tbx_email_modal_shown")
-          if (!lastShown || Date.now() - Number(lastShown) > 24 * 60 * 60 * 1000) {
-            setTimeout(() => {
-              setModalVariant("default")
-              setShowModal(true)
-              localStorage.setItem("tbx_email_modal_shown", String(Date.now()))
-            }, 5000) // 5 second delay
-          }
-        }
       } catch {
         // Silent fail - tracking is non-critical
       }
@@ -74,48 +56,17 @@ export function UserTrackingProvider({ children }: { children: ReactNode }) {
     trackInterest("search", query)
   }, [])
 
-  const triggerEmailModal = useCallback((
-    variant: "default" | "accommodation" | "admission" | "ai" = "default",
-    accomName?: string
-  ) => {
-    // Don't show if already have email
-    if (profile?.email) return
-    
-    setModalVariant(variant)
-    setModalAccomName(accomName)
-    setShowModal(true)
-  }, [profile?.email])
-
-  const handleModalClose = () => {
-    setShowModal(false)
-    setModalAccomName(undefined)
-  }
-
-  const handleEmailSuccess = (email: string) => {
-    setProfile((p) => (p ? { ...p, email } : null))
-  }
-
   return (
     <UserTrackingContext.Provider
       value={{
         profile,
-        hasEmail: !!profile?.email,
+        hasEmail: hasStoredEmail(),
         trackAccommodationView,
         trackDepartmentView,
         trackSearch,
-        triggerEmailModal,
       }}
     >
       {children}
-      {showModal && (
-        <EmailCollectionModal
-          variant={modalVariant}
-          accommodationName={modalAccomName}
-          forceShow
-          onClose={handleModalClose}
-          onSuccess={handleEmailSuccess}
-        />
-      )}
     </UserTrackingContext.Provider>
   )
 }

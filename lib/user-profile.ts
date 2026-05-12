@@ -1,83 +1,231 @@
 /**
- * Shadow Profile System
+ * User Profile System
  * 
- * Tracks users anonymously using device fingerprinting.
- * Collects emails naturally at key engagement points.
- * Builds interest profiles based on user activity.
+ * Creates ONE stable ID per device/browser using localStorage.
+ * Collects emails early (via AI chat or modal) and links to all activities.
+ * Once email is collected, user never gets asked again.
  */
 
 import { createClient } from "@/lib/supabase/client"
 
-// Generate a stable device fingerprint
-export function generateFingerprint(): string {
+const DEVICE_ID_KEY = "tbx_device_id"
+const USER_EMAIL_KEY = "tbx_user_email"
+const USER_INFO_KEY = "tbx_user_info"
+
+// Get or create a stable device ID - ONE per browser, persisted forever
+export function getDeviceId(): string {
   if (typeof window === "undefined") return "server"
   
-  // Check for existing fingerprint
-  const stored = localStorage.getItem("tbx_fp")
-  if (stored) return stored
+  // Check localStorage first - this is the source of truth
+  let deviceId = localStorage.getItem(DEVICE_ID_KEY)
   
-  // Generate new fingerprint from browser characteristics
-  const canvas = document.createElement("canvas")
-  const ctx = canvas.getContext("2d")
-  ctx?.fillText("Tobix", 10, 10)
-  const canvasHash = canvas.toDataURL().slice(-50)
+  if (!deviceId) {
+    // Generate a new stable UUID-like ID
+    deviceId = "tbx-" + crypto.randomUUID()
+    localStorage.setItem(DEVICE_ID_KEY, deviceId)
+  }
   
-  const components = [
-    navigator.userAgent,
-    navigator.language,
-    screen.width + "x" + screen.height,
-    new Date().getTimezoneOffset(),
-    canvasHash,
-    Math.random().toString(36).slice(2, 8), // Add some randomness for uniqueness
-  ]
-  
-  // Simple hash function
-  const fingerprint = btoa(components.join("|")).slice(0, 32)
-  localStorage.setItem("tbx_fp", fingerprint)
-  
-  return fingerprint
+  return deviceId
 }
 
-// Get or create user profile
-export async function getOrCreateProfile() {
+// Check if user has already provided email (stored locally)
+export function hasStoredEmail(): boolean {
+  if (typeof window === "undefined") return false
+  return !!localStorage.getItem(USER_EMAIL_KEY)
+}
+
+// Get stored email from localStorage
+export function getLocalEmail(): string | null {
+  if (typeof window === "undefined") return null
+  return localStorage.getItem(USER_EMAIL_KEY)
+}
+
+// Get stored user info from localStorage
+export function getLocalUserInfo(): {
+  email?: string
+  name?: string
+  whatsapp?: string
+  gender?: string
+  level?: string
+  faculty?: string
+} | null {
+  if (typeof window === "undefined") return null
+  const stored = localStorage.getItem(USER_INFO_KEY)
+  if (!stored) return null
+  try {
+    return JSON.parse(stored)
+  } catch {
+    return null
+  }
+}
+
+// Save user info locally and to database
+export async function saveUserInfo(info: {
+  email: string
+  name?: string
+  whatsapp?: string
+  gender?: string
+  level?: string
+  faculty?: string
+}, source: "ai_chat" | "modal" | "booking" | "notify_me" | "admission" | "other" = "other") {
+  if (typeof window === "undefined") return { success: false }
+  
   const supabase = createClient()
-  const fingerprint = generateFingerprint()
+  const deviceId = getDeviceId()
+  
+  // Save to localStorage immediately
+  localStorage.setItem(USER_EMAIL_KEY, info.email)
+  localStorage.setItem(USER_INFO_KEY, JSON.stringify(info))
+  
+  // Check if profile exists
+  const { data: existing } = await supabase
+    .from("user_profiles")
+    .select("id, email")
+    .eq("device_fingerprint", deviceId)
+    .maybeSingle()
+  
+  const profileData = {
+    device_fingerprint: deviceId,
+    email: info.email,
+    name: info.name || null,
+    whatsapp: info.whatsapp || null,
+    gender: info.gender || null,
+    level: info.level || null,
+    faculty: info.faculty || null,
+    email_collected_at: new Date().toISOString(),
+    email_source: source,
+    last_seen_at: new Date().toISOString(),
+    metadata: {
+      device: /Mobile|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop",
+      browser: navigator.userAgent.includes("Chrome") ? "chrome" 
+        : navigator.userAgent.includes("Firefox") ? "firefox"
+        : navigator.userAgent.includes("Safari") ? "safari" : "other",
+      screen: `${screen.width}x${screen.height}`,
+    },
+  }
+  
+  if (existing) {
+    // Update existing profile
+    await supabase
+      .from("user_profiles")
+      .update({
+        ...profileData,
+        page_views: undefined, // Don't reset
+      })
+      .eq("id", existing.id)
+    
+    // Log the collection event if email is new
+    if (!existing.email || existing.email !== info.email) {
+      await supabase.from("email_collection_events").insert({
+        profile_id: existing.id,
+        email: info.email,
+        source,
+        trigger: "user_provided",
+        page_url: window.location.href,
+      })
+    }
+    
+    return { success: true, isNew: false, profileId: existing.id }
+  }
+  
+  // Create new profile
+  const { data: newProfile } = await supabase
+    .from("user_profiles")
+    .insert({
+      ...profileData,
+      page_views: 1,
+      engagement_score: 0,
+      ai_conversations: 0,
+    })
+    .select("id")
+    .single()
+  
+  if (newProfile) {
+    await supabase.from("email_collection_events").insert({
+      profile_id: newProfile.id,
+      email: info.email,
+      source,
+      trigger: "first_collection",
+      page_url: window.location.href,
+    })
+  }
+  
+  return { success: true, isNew: true, profileId: newProfile?.id }
+}
+
+// Get or create profile (for tracking page views etc)
+export async function ensureProfile() {
+  if (typeof window === "undefined") return null
+  
+  const supabase = createClient()
+  const deviceId = getDeviceId()
+  const localEmail = getLocalEmail()
+  const localInfo = getLocalUserInfo()
   
   // Try to find existing profile
   const { data: existing } = await supabase
     .from("user_profiles")
     .select("*")
-    .eq("device_fingerprint", fingerprint)
+    .eq("device_fingerprint", deviceId)
     .maybeSingle()
   
   if (existing) {
-    // Update last seen
+    // Update last seen and page views
     await supabase
       .from("user_profiles")
       .update({ 
         last_seen_at: new Date().toISOString(),
         page_views: (existing.page_views || 0) + 1,
+        // Sync local email if DB doesn't have it but local does
+        email: existing.email || localEmail || undefined,
+        name: existing.name || localInfo?.name || undefined,
       })
       .eq("id", existing.id)
+    
+    // Sync back to localStorage if DB has info we don't have locally
+    if (existing.email && !localEmail) {
+      localStorage.setItem(USER_EMAIL_KEY, existing.email)
+    }
+    if (existing.email || existing.name) {
+      const info = {
+        email: existing.email,
+        name: existing.name,
+        whatsapp: existing.whatsapp,
+        gender: existing.gender,
+        level: existing.level,
+        faculty: existing.faculty,
+      }
+      localStorage.setItem(USER_INFO_KEY, JSON.stringify(info))
+    }
     
     return existing
   }
   
   // Create new profile
-  const metadata = typeof window !== "undefined" ? {
+  const metadata = {
     device: /Mobile|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop",
     browser: navigator.userAgent.includes("Chrome") ? "chrome" 
       : navigator.userAgent.includes("Firefox") ? "firefox"
       : navigator.userAgent.includes("Safari") ? "safari" : "other",
-    referrer: document.referrer || null,
     screen: `${screen.width}x${screen.height}`,
-  } : {}
+  }
   
   const { data: newProfile } = await supabase
     .from("user_profiles")
     .insert({
-      device_fingerprint: fingerprint,
+      device_fingerprint: deviceId,
+      email: localEmail || null,
+      name: localInfo?.name || null,
+      whatsapp: localInfo?.whatsapp || null,
+      gender: localInfo?.gender || null,
+      level: localInfo?.level || null,
+      faculty: localInfo?.faculty || null,
+      email_source: localEmail ? "synced" : null,
+      email_collected_at: localEmail ? new Date().toISOString() : null,
       metadata,
+      page_views: 1,
+      engagement_score: 0,
+      ai_conversations: 0,
     })
     .select()
     .single()
@@ -85,111 +233,20 @@ export async function getOrCreateProfile() {
   return newProfile
 }
 
-// Collect email for a profile
-export async function collectEmail(
-  email: string,
-  source: "ai_chat" | "modal" | "booking" | "notify_me" | "admission" | "other",
-  options?: {
-    name?: string
-    whatsapp?: string
-    trigger?: string
-    pageUrl?: string
-  }
-) {
-  const supabase = createClient()
-  const fingerprint = generateFingerprint()
-  
-  // Get current profile
-  const { data: profile } = await supabase
-    .from("user_profiles")
-    .select("id, email")
-    .eq("device_fingerprint", fingerprint)
-    .maybeSingle()
-  
-  if (!profile) {
-    // Create profile with email
-    const { data: newProfile } = await supabase
-      .from("user_profiles")
-      .insert({
-        device_fingerprint: fingerprint,
-        email,
-        email_collected_at: new Date().toISOString(),
-        email_source: source,
-        name: options?.name,
-        whatsapp: options?.whatsapp,
-      })
-      .select()
-      .single()
-    
-    // Log the collection event
-    if (newProfile) {
-      await supabase.from("email_collection_events").insert({
-        profile_id: newProfile.id,
-        email,
-        source,
-        trigger: options?.trigger,
-        page_url: options?.pageUrl || (typeof window !== "undefined" ? window.location.href : null),
-      })
-    }
-    
-    return { success: true, isNew: true, profile: newProfile }
-  }
-  
-  // Update existing profile if no email yet
-  if (!profile.email) {
-    await supabase
-      .from("user_profiles")
-      .update({
-        email,
-        email_collected_at: new Date().toISOString(),
-        email_source: source,
-        name: options?.name || undefined,
-        whatsapp: options?.whatsapp || undefined,
-      })
-      .eq("id", profile.id)
-    
-    // Log the collection event
-    await supabase.from("email_collection_events").insert({
-      profile_id: profile.id,
-      email,
-      source,
-      trigger: options?.trigger,
-      page_url: options?.pageUrl || (typeof window !== "undefined" ? window.location.href : null),
-    })
-    
-    return { success: true, isNew: false, profile }
-  }
-  
-  // Email already exists - check if same
-  if (profile.email === email) {
-    return { success: true, isNew: false, alreadyHad: true, profile }
-  }
-  
-  // Different email - might be a different user or updated email
-  // Just log the event but don't overwrite
-  await supabase.from("email_collection_events").insert({
-    profile_id: profile.id,
-    email,
-    source,
-    trigger: options?.trigger || "email_update_attempt",
-    page_url: options?.pageUrl || (typeof window !== "undefined" ? window.location.href : null),
-  })
-  
-  return { success: true, isNew: false, alreadyHad: true, profile }
-}
-
 // Track user interest
 export async function trackInterest(
   type: "accommodation" | "department" | "search" | "page",
   value: string
 ) {
+  if (typeof window === "undefined") return
+  
   const supabase = createClient()
-  const fingerprint = generateFingerprint()
+  const deviceId = getDeviceId()
   
   const { data: profile } = await supabase
     .from("user_profiles")
     .select("id, interests, engagement_score")
-    .eq("device_fingerprint", fingerprint)
+    .eq("device_fingerprint", deviceId)
     .maybeSingle()
   
   if (!profile) return
@@ -200,11 +257,9 @@ export async function trackInterest(
   if (!interests[key]) interests[key] = []
   if (!interests[key].includes(value)) {
     interests[key].push(value)
-    // Keep only last 20 items per category
     if (interests[key].length > 20) interests[key].shift()
   }
   
-  // Increase engagement score based on activity
   const scoreIncrease = type === "accommodation" ? 5 : type === "department" ? 3 : 1
   
   await supabase
@@ -219,95 +274,71 @@ export async function trackInterest(
 
 // Increment AI conversation count
 export async function trackAIConversation() {
-  const supabase = createClient()
-  const fingerprint = generateFingerprint()
+  if (typeof window === "undefined") return
   
-  await supabase
+  const supabase = createClient()
+  const deviceId = getDeviceId()
+  
+  const { data: profile } = await supabase
     .from("user_profiles")
+    .select("id, ai_conversations")
+    .eq("device_fingerprint", deviceId)
+    .maybeSingle()
+  
+  if (profile) {
+    await supabase
+      .from("user_profiles")
+      .update({ 
+        ai_conversations: (profile.ai_conversations || 0) + 1,
+        updated_at: new Date().toISOString(),
+      })
+      .eq("id", profile.id)
+  }
+}
+
+// Link chat session to user profile
+export async function linkSessionToProfile(sessionId: string) {
+  if (typeof window === "undefined") return
+  
+  const deviceId = getDeviceId()
+  const localEmail = getLocalEmail()
+  
+  // Store in localStorage for quick access
+  const sessions = JSON.parse(localStorage.getItem("tbx_sessions") || "[]")
+  if (!sessions.includes(sessionId)) {
+    sessions.push(sessionId)
+    localStorage.setItem("tbx_sessions", JSON.stringify(sessions.slice(-50))) // Keep last 50
+  }
+  
+  // Also update chat_histories to link to device
+  const supabase = createClient()
+  await supabase
+    .from("chat_histories")
     .update({ 
-      ai_conversations: supabase.rpc ? undefined : 1, // Will be incremented below
+      device_id: deviceId,
+      user_email: localEmail || undefined,
     })
-    .eq("device_fingerprint", fingerprint)
-  
-  // Use raw SQL increment
-  await supabase.rpc("increment_ai_conversations", { fp: fingerprint }).catch(() => {
-    // Fallback if RPC doesn't exist
-  })
+    .eq("session_id", sessionId)
 }
 
-// Check if we should show email collection modal
-export function shouldShowEmailModal(profile: { 
-  email?: string | null
-  page_views?: number
-  ai_conversations?: number
-  engagement_score?: number
-} | null): boolean {
-  if (!profile) return false
-  if (profile.email) return false // Already have email
-  
-  // Show modal after engagement threshold
-  const pageViews = profile.page_views || 0
-  const aiChats = profile.ai_conversations || 0
-  const score = profile.engagement_score || 0
-  
-  // Trigger conditions:
-  // - 3+ page views, OR
-  // - 1+ AI conversation, OR
-  // - Engagement score 10+
-  return pageViews >= 3 || aiChats >= 1 || score >= 10
+// Check if email collection is needed
+export function needsEmailCollection(): boolean {
+  if (typeof window === "undefined") return false
+  return !hasStoredEmail()
 }
 
-// Get user's stored email (for pre-filling forms)
-export async function getStoredEmail(): Promise<string | null> {
-  const supabase = createClient()
-  const fingerprint = generateFingerprint()
-  
-  const { data } = await supabase
-    .from("user_profiles")
-    .select("email")
-    .eq("device_fingerprint", fingerprint)
-    .maybeSingle()
-  
-  return data?.email || null
+// Legacy function names for backward compatibility
+export const generateFingerprint = getDeviceId
+export const getStoredEmail = getLocalEmail
+export const getStoredUserInfo = getLocalUserInfo
+export async function collectEmail(
+  email: string,
+  source: "ai_chat" | "modal" | "booking" | "notify_me" | "admission" | "other",
+  options?: { name?: string; whatsapp?: string }
+) {
+  return saveUserInfo({ email, ...options }, source)
 }
-
-// Get user's stored info (for pre-filling forms)
-export async function getStoredUserInfo(): Promise<{
-  email?: string
-  name?: string
-  whatsapp?: string
-  gender?: string
-  level?: string
-  faculty?: string
-} | null> {
-  const supabase = createClient()
-  const fingerprint = generateFingerprint()
-  
-  const { data } = await supabase
-    .from("user_profiles")
-    .select("email, name, whatsapp, gender, level, faculty")
-    .eq("device_fingerprint", fingerprint)
-    .maybeSingle()
-  
-  return data
-}
-
-// Update profile info
-export async function updateProfileInfo(info: {
-  name?: string
-  whatsapp?: string
-  gender?: string
-  level?: string
-  faculty?: string
-}) {
-  const supabase = createClient()
-  const fingerprint = generateFingerprint()
-  
-  await supabase
-    .from("user_profiles")
-    .update({
-      ...info,
-      updated_at: new Date().toISOString(),
-    })
-    .eq("device_fingerprint", fingerprint)
+export const getOrCreateProfile = ensureProfile
+export function shouldShowEmailModal(): boolean {
+  return needsEmailCollection()
 }
