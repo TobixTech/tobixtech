@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server"
+import { createServiceClient } from "@/lib/supabase/service"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Link from "next/link"
@@ -27,9 +28,9 @@ interface Faculty {
   border_class: string
 }
 
-// Generate static slugs
+// Generate static slugs - use service client (no cookies needed at build time)
 export async function generateStaticParams() {
-  const supabase = await createClient()
+  const supabase = createServiceClient()
   const { data: departments } = await supabase.from("departments").select("name")
   
   return (departments ?? []).map((d) => ({
