@@ -225,6 +225,7 @@ export default async function BookingStatusPage({
         mergedFromCode={wasMerged ? parsedGroupCode : undefined}
       />
       <BookingExtrasPanel
+        groupId={group.id}
         groupCode={group.group_code}
         groupMaxOccupants={group.max_occupants}
         groupCurrentOccupants={group.current_occupants}
@@ -232,7 +233,9 @@ export default async function BookingStatusPage({
         listingMaxRoommates={listingMaxRoommates}
         occupancyMode={occupancyMode}
         personalSlot={personalSlot}
+        allSlots={slotList}
         tobixBotWhatsapp={tobixBotWhatsapp}
+        accommodationId={group.accommodation_id ?? ""}
       />
     </>
   )
