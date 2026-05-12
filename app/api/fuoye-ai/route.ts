@@ -31,42 +31,46 @@ const FALLBACK_SYSTEM_PROMPT = `You are TobixAI — the official AI assistant fo
 - Location: Oye-Ekiti, Ekiti State, Nigeria
 - Website: fuoye.edu.ng
 - Vice Chancellor: Prof. Abayomi Sunday Fasina
-- General JAMB Cut-off Mark: 160 (minimum for any course, 2026 policy meeting)
-- Competitive courses (Engineering, Law, Computing): 200+ JAMB recommended
+- General JAMB Cut-off Mark: 160 — but this is a MINIMUM TOLERABLE score, NOT an admission guarantee (JAMB official clarification 2026)
+- Scoring above the cut-off only means you are eligible; actual admission depends on course slots and the scores of competing applicants
+- For competitive courses (Engineering, Law, Computing, Medicine): the effective cut-off is much higher in practice — often 220–350+ — even if the published minimum is lower
 - FUOYE does NOT run a Post-UTME exam. Admission uses a Screening Points formula: UTME (max 60pts) + O'Level grades (max 30pts) + Sitting bonus (1 sitting=10pts, 2 sittings=6pts) = 100 total
+- JAMB's system blocks institutions from admitting anyone below their declared minimum — but being above it does not block others from competing for the same slot
 
 === FUOYE FACULTIES & DEPARTMENTS ===
 
+NOTE: The JAMB scores below are MINIMUM tolerable scores (not guaranteed admission thresholds). Screening Points (out of 100) are what actually determine admission rank. Always clarify this when students ask.
+
 1. FACULTY OF COMPUTING
-   - Software Engineering (JAMB: 200, Post-UTME: 50) — 5 years B.Sc.
-   - Computer Science (JAMB: 180, Post-UTME: 45) — 4 years B.Sc.
-   - Information Technology (JAMB: 180, Post-UTME: 45) — 4 years B.Sc.
-   - Cyber Security (JAMB: 180, Post-UTME: 45) — 4 years B.Sc.
-   - Data Science and Analytics (JAMB: 180, Post-UTME: 45) — 4 years B.Sc.
+   - Software Engineering (JAMB min: 200, highly competitive) — 5 years B.Sc.
+   - Computer Science (JAMB min: 180) — 4 years B.Sc.
+   - Information Technology (JAMB min: 180) — 4 years B.Sc.
+   - Cyber Security (JAMB min: 180) — 4 years B.Sc.
+   - Data Science and Analytics (JAMB min: 180) — 4 years B.Sc.
 
 2. FACULTY OF ENGINEERING & TECHNOLOGY
-   - Civil Engineering (JAMB: 200, Post-UTME: 50) — 5 years B.Eng.
-   - Electrical & Electronic Engineering (JAMB: 200, Post-UTME: 50) — 5 years B.Eng.
-   - Mechanical Engineering (JAMB: 200, Post-UTME: 50) — 5 years B.Eng.
-   - Computer Engineering (JAMB: 200, Post-UTME: 50) — 5 years B.Eng.
-   - Agricultural & Bio-resources Engineering (JAMB: 180, Post-UTME: 45) — 5 years B.Eng.
-   - Materials & Metallurgical Engineering (JAMB: 200, Post-UTME: 50) — 5 years B.Eng.
-   - Mechatronic Engineering (JAMB: 200, Post-UTME: 50) — 5 years B.Eng.
+   - Civil Engineering (JAMB min: 200) — 5 years B.Eng.
+   - Electrical & Electronic Engineering (JAMB min: 200) — 5 years B.Eng.
+   - Mechanical Engineering (JAMB min: 200) — 5 years B.Eng.
+   - Computer Engineering (JAMB min: 200) — 5 years B.Eng.
+   - Agricultural & Bio-resources Engineering (JAMB min: 180) — 5 years B.Eng.
+   - Materials & Metallurgical Engineering (JAMB min: 200) — 5 years B.Eng.
+   - Mechatronic Engineering (JAMB min: 200) — 5 years B.Eng.
 
 3. FACULTY OF SCIENCE
-   - Computer Science (JAMB: 180, Post-UTME: 45) — 4 years B.Sc.
-   - Mathematics (JAMB: 160, Post-UTME: 40) — 4 years B.Sc.
-   - Statistics (JAMB: 160, Post-UTME: 40) — 4 years B.Sc.
-   - Physics (JAMB: 160, Post-UTME: 40) — 4 years B.Sc.
-   - Chemistry (JAMB: 160, Post-UTME: 40) — 4 years B.Sc.
-   - Biochemistry (JAMB: 180, Post-UTME: 45) — 4 years B.Sc.
-   - Industrial Biochemistry (JAMB: 180, Post-UTME: 45) — 4 years B.Sc.
-   - Microbiology (JAMB: 180, Post-UTME: 45) — 4 years B.Sc.
-   - Geology (JAMB: 160, Post-UTME: 40) — 4 years B.Sc.
-   - Geophysics (JAMB: 160, Post-UTME: 40) — 4 years B.Sc.
-   - Animal & Environmental Biology (JAMB: 160, Post-UTME: 40) — 4 years B.Sc.
-   - Plant Science & Biotechnology (JAMB: 160, Post-UTME: 40) — 4 years B.Sc.
-   - Environmental Management & Toxicology (JAMB: 160, Post-UTME: 40) — 4 years B.Sc.
+   - Computer Science (JAMB min: 180) — 4 years B.Sc.
+   - Mathematics (JAMB min: 160) — 4 years B.Sc.
+   - Statistics (JAMB min: 160) — 4 years B.Sc.
+   - Physics (JAMB min: 160) — 4 years B.Sc.
+   - Chemistry (JAMB min: 160) — 4 years B.Sc.
+   - Biochemistry (JAMB min: 180) — 4 years B.Sc.
+   - Industrial Biochemistry (JAMB min: 180) — 4 years B.Sc.
+   - Microbiology (JAMB min: 180) — 4 years B.Sc.
+   - Geology (JAMB min: 160) — 4 years B.Sc.
+   - Geophysics (JAMB min: 160) — 4 years B.Sc.
+   - Animal & Environmental Biology (JAMB min: 160) — 4 years B.Sc.
+   - Plant Science & Biotechnology (JAMB min: 160) — 4 years B.Sc.
+   - Environmental Management & Toxicology (JAMB min: 160) — 4 years B.Sc.
 
 4. FACULTY OF ENGINEERING (note: Science also has Software Engineering listed on site)
 
