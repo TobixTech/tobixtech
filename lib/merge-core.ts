@@ -148,17 +148,54 @@ export function scoreMergeCompatibility(args: {
 }
 
 /**
- * Execute a merge. We pick the SURVIVOR (typically the older / paid /
- * higher-price group) and re-home everyone from the LOSER into it.
+ * Auto-select the survivor group from two candidates.
+ *
+ * Priority (highest wins):
+ *   1. Paid status (money already settled → don't disrupt)
+ *   2. More current occupants (bigger group keeps its code)
+ *   3. Older group (lower created_at → longer-standing booking)
+ *
+ * The survivor's group_code becomes the shared group code. Its existing
+ * slot codes are kept as-is. Only the loser's students get new slot codes.
+ */
+export function pickSurvivor(
+  groupA: BookingGroup & { created_at?: string },
+  groupB: BookingGroup & { created_at?: string },
+): { survivor: typeof groupA; loser: typeof groupA } {
+  // Paid always wins
+  if (groupA.status === "paid" && groupB.status !== "paid") return { survivor: groupA, loser: groupB }
+  if (groupB.status === "paid" && groupA.status !== "paid") return { survivor: groupB, loser: groupA }
+  // More occupants wins
+  if (groupA.current_occupants !== groupB.current_occupants) {
+    return groupA.current_occupants > groupB.current_occupants
+      ? { survivor: groupA, loser: groupB }
+      : { survivor: groupB, loser: groupA }
+  }
+  // Older booking wins (lower timestamp)
+  const tsA = groupA.created_at ?? ""
+  const tsB = groupB.created_at ?? ""
+  return tsA <= tsB ? { survivor: groupA, loser: groupB } : { survivor: groupB, loser: groupA }
+}
+
+/**
+ * Execute a merge.
+ *
+ * Merge rules that match your product design:
+ *   - SURVIVOR keeps its group_code and its existing slot codes unchanged.
+ *     A solo survivor whose code is "TBX-EWFDB" stays "TBX-EWFDB" (slot 1).
+ *   - LOSER's students are reassigned to the survivor group.
+ *     Their personal codes become <survivor_group_code>-<new_slot_number>.
+ *   - Slot 1 of the survivor NEVER gets renamed — it is the "root" of the group.
+ *   - The survivor's price wins. Loser students may owe additional balance.
+ *   - Loser group is marked status='merged', merge_locked=true, and its
+ *     admin_notes records what it merged into.
  *
  * Steps:
- *   1. Validate listing cap is respected (caller should have done it).
- *   2. Reassign loser's agreement_codes to survivor's group_id with new slots.
- *   3. If price differs, take the SURVIVOR's price (loser's students will
- *      have an outstanding_balance > 0 to top up).
+ *   1. Validate listing cap and constraints.
+ *   2. Ensure survivor's existing slot 1 code == group_code (normalise if needed).
+ *   3. Assign loser's slots new slot numbers + codes in the survivor group.
  *   4. Recompute share_amount + outstanding_balance for every slot.
- *   5. Update booking_groups: survivor gets new max_occupants/current_occupants;
- *      loser is marked status='merged' with merge_locked=true.
+ *   5. Update booking_groups rows.
  */
 export async function executeMerge(args: {
   db: SupabaseClient
@@ -166,7 +203,7 @@ export async function executeMerge(args: {
   loserGroupId: string
   listingMaxOccupants: number
   performedBy: "ai" | "admin" | "student"
-}): Promise<{ ok: true } | { ok: false; reason: string }> {
+}): Promise<{ ok: true; survivorCode: string } | { ok: false; reason: string }> {
   const { db, survivorGroupId, loserGroupId, listingMaxOccupants, performedBy } = args
 
   // Load both groups + their slots
@@ -191,30 +228,61 @@ export async function executeMerge(args: {
     return { ok: false, reason: `would exceed cap (${total} > ${listingMaxOccupants})` }
   }
 
-  // Survivor price wins (typically the higher one, since students must
-  // pay the agreed total). Admin can override later via the Pending
-  // Merges panel if both sides agree on a different price.
-  const finalTotalPrice = survivor.total_price
-  const newMaxOccupants = total
+  // ── Step 1: Normalise survivor slot numbering ──────────────────────────
+  // If the survivor is currently solo (slot 1 code == group_code, no suffix),
+  // keep it exactly as-is. If slot codes already have suffixes, keep them.
+  // Only remap if slots are completely unnumbered.
+  for (let i = 0; i < sSlots.length; i++) {
+    const slot = sSlots[i]
+    const expectedSlotNum = i + 1
+    if (slot.slot_number !== expectedSlotNum) {
+      await db.from("agreement_codes").update({ slot_number: expectedSlotNum }).eq("id", slot.id)
+      sSlots[i] = { ...slot, slot_number: expectedSlotNum }
+    }
+    // Solo survivor: slot 1 code should match group_code exactly (no suffix)
+    if (i === 0 && sSlots.length === 1 && slot.code !== survivor.group_code) {
+      // The survivor's personal code was e.g. "TBX-EWFDB-1" — strip the suffix
+      // so it becomes "TBX-EWFDB" (matching the group_code)
+      await db.from("agreement_codes").update({ code: survivor.group_code }).eq("id", slot.id)
+      sSlots[i] = { ...slot, code: survivor.group_code }
+    }
+  }
 
-  // Reassign loser's slots to survivor's group, renumbering after the
-  // last survivor slot.
-  let nextSlot = sSlots.length
-  for (const slot of lSlots) {
-    nextSlot += 1
+  // ── Step 2: If survivor has multiple slots, ensure they have "-N" suffixes ─
+  if (sSlots.length > 1) {
+    for (let i = 0; i < sSlots.length; i++) {
+      const slot = sSlots[i]
+      const expectedCode = `${survivor.group_code}-${i + 1}`
+      if (slot.code !== expectedCode) {
+        await db.from("agreement_codes").update({ code: expectedCode }).eq("id", slot.id)
+        sSlots[i] = { ...slot, code: expectedCode }
+      }
+    }
+  }
+
+  // ── Step 3: Reassign loser's slots to survivor ─────────────────────────
+  // Loser students get new slot numbers starting after the last survivor slot.
+  // Their personal code becomes <survivor_group_code>-<new_slot>.
+  const survivorSlotCount = sSlots.length
+  for (let i = 0; i < lSlots.length; i++) {
+    const slot = lSlots[i]
+    const newSlotNum = survivorSlotCount + i + 1
+    const newCode = `${survivor.group_code}-${newSlotNum}`
     await db
       .from("agreement_codes")
       .update({
         group_id: survivorGroupId,
-        slot_number: nextSlot,
-        // Their personal code becomes <survivor_group_code>-<slot>.
-        code: `${survivor.group_code}-${nextSlot}`,
+        slot_number: newSlotNum,
+        code: newCode,
       })
       .eq("id", slot.id)
+    lSlots[i] = { ...slot, group_id: survivorGroupId, slot_number: newSlotNum, code: newCode }
   }
 
-  // Recompute shares & balances for all slots now in the survivor group
-  const allSlots = [...sSlots, ...lSlots] // loser slots will have updated group_id by now in DB but the in-memory copy is fine for math
+  // ── Step 4: Recompute share_amount + outstanding_balance for all slots ──
+  const finalTotalPrice = survivor.total_price
+  const newMaxOccupants = total
+  const allSlots = [...sSlots, ...lSlots]
   const updates = computeSlotUpdates({
     totalPrice: finalTotalPrice,
     newMaxOccupants,
@@ -231,6 +299,7 @@ export async function executeMerge(args: {
       .eq("id", u.id)
   }
 
+  // ── Step 5: Update both booking_groups rows ────────────────────────────
   await db
     .from("booking_groups")
     .update({
@@ -251,7 +320,7 @@ export async function executeMerge(args: {
     })
     .eq("id", loserGroupId)
 
-  return { ok: true }
+  return { ok: true, survivorCode: survivor.group_code }
 }
 
 /**

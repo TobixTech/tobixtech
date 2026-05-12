@@ -67,6 +67,12 @@ interface Props {
    * All "finalise payment" CTAs route here instead of to the landlord.
    */
   tobixBotWhatsapp: string
+  /**
+   * Set when the student visited using their OLD personal code that has
+   * since been absorbed into a different group (mergedFromCode → group.group_code).
+   * We show a clear banner explaining this.
+   */
+  mergedFromCode?: string
 }
 
 const STATUS_LABEL: Record<BookingGroup["status"], string> = {
@@ -84,6 +90,7 @@ export default function BookingStatusClient({
   enteredCode,
   personalSlotNumber,
   tobixBotWhatsapp,
+  mergedFromCode,
 }: Props) {
   const [group, setGroup] = useState<BookingGroup>(initialGroup)
   const [slots, setSlots] = useState<Slot[]>(initialSlots)
@@ -587,6 +594,28 @@ export default function BookingStatusClient({
           <span>/</span>
           <span className="text-foreground">Booking</span>
         </div>
+
+        {/* Merge notification — shown when a student arrives via their old code */}
+        {mergedFromCode && (
+          <div
+            role="status"
+            className="mb-6 rounded-2xl border border-cyan-500/30 bg-cyan-500/5 p-4 flex items-start gap-3 text-cyan-200 text-sm"
+          >
+            <Users size={18} className="shrink-0 mt-0.5 text-cyan-400" />
+            <div>
+              <p className="font-semibold text-cyan-100">Your booking has been merged</p>
+              <p className="mt-1 leading-relaxed text-xs text-cyan-300/80">
+                Your old code <span className="font-mono font-semibold">{mergedFromCode}</span> has been
+                combined with another booking. Your new shared group code is{" "}
+                <span className="font-mono font-semibold text-white">
+                  {initialGroup.group_code}
+                </span>
+                {" "}and your rent is now split between all occupants. Save this page URL — it is
+                your permanent booking reference.
+              </p>
+            </div>
+          </div>
+        )}
 
         {/* Payment verify-on-return banner. Appears only when the student
             just came back from Paystack (?reference in the URL). */}

@@ -49,35 +49,62 @@ type Accommodation = {
 }
 
 /**
+ * Determine if a code is a personal slot code vs a group code.
+ *
+ * Group codes:  TBX-XXXXX        (e.g. "TBX-EWFDB")
+ * Slot codes:   TBX-XXXXX-N      (e.g. "TBX-EWFDB-2")
+ *
+ * The rule: if the last segment (after the final dash) is a small integer
+ * (1-9 with nothing else), it's a slot suffix. We cannot just split on "-"
+ * because group codes already contain a dash.
+ */
+function parseCode(input: string): { groupCode: string; slotNumber: number | null } {
+  const normalized = input.trim().toUpperCase()
+  // Match trailing "-N" where N is 1-9 digits only (slot suffix)
+  const match = normalized.match(/^(.+)-(\d{1,2})$/)
+  if (match) {
+    // Confirm the base part looks like a valid group code (TBX-XXXXX pattern)
+    // before treating the trailing number as a slot suffix.
+    const base = match[1]
+    const slot = parseInt(match[2], 10)
+    if (/^TBX-[A-Z0-9]{4,6}$/.test(base) && slot >= 1 && slot <= 9) {
+      return { groupCode: base, slotNumber: slot }
+    }
+  }
+  return { groupCode: normalized, slotNumber: null }
+}
+
+/**
  * Look up a booking group by either:
- *   - a group code ("TBX4K9")
- *   - a person code ("TBX4K9-1") — normalized to the group code
+ *   - a group code  ("TBX-EWFDB")
+ *   - a slot code   ("TBX-EWFDB-2") — normalised to the group code
+ *   - a legacy bare agreement_code that has no group_id yet
  */
 async function lookupGroup(input: string): Promise<BookingGroup | null> {
   const supabase = await createClient()
-  const normalized = input.trim().toUpperCase()
-  const groupCode = normalized.includes("-") ? normalized.split("-")[0] : normalized
+  const { groupCode, slotNumber: _slot } = parseCode(input)
 
+  // 1. Try group_code direct match
   const { data } = await supabase
     .from("booking_groups")
     .select("*")
     .eq("group_code", groupCode)
     .maybeSingle()
-
   if (data) return data as BookingGroup
 
-  // Fallback: maybe a legacy agreement_code that never got its group_id backfilled
-  const { data: legacy } = await supabase
+  // 2. Try the raw input as a personal agreement_code (covers merged students
+  //    whose old code now lives as a slot code like "TBX-CGELW" in a merged group)
+  const normalized = input.trim().toUpperCase()
+  const { data: slot } = await supabase
     .from("agreement_codes")
     .select("group_id")
     .eq("code", normalized)
     .maybeSingle()
-
-  if (legacy?.group_id) {
+  if (slot?.group_id) {
     const { data: g } = await supabase
       .from("booking_groups")
       .select("*")
-      .eq("id", legacy.group_id)
+      .eq("id", slot.group_id)
       .maybeSingle()
     return (g as BookingGroup) ?? null
   }
@@ -144,20 +171,29 @@ export default async function BookingStatusPage({
   const tobixBotWhatsapp: string = String(botSetting?.value ?? "2347038352887").replace(/[^\d]/g, "")
 
   // Which slot (if any) belongs to the person who typed the URL?
-  // If they entered a person code like "TBX4K9-2" we highlight slot 2.
-  // If they entered the bare group code we treat it as a group-owner view.
+  // Use parseCode() so "TBX-EWFDB" is correctly treated as a group code
+  // (no personal slot — group owner view) and "TBX-EWFDB-2" maps to slot 2.
   const enteredCode = code.trim().toUpperCase()
-  const personalSlotNumber = enteredCode.includes("-")
-    ? Number.parseInt(enteredCode.split("-")[1] ?? "", 10) || null
-    : null
+  const { slotNumber: personalSlotNumber } = parseCode(enteredCode)
 
-  // Pick the personal slot (if any) so the extras panel can show
-  // the right balance card for the current visitor.
   const slotList = ((slots as Slot[]) ?? [])
-  const personalSlot =
-    personalSlotNumber != null
-      ? slotList.find((s) => s.slot_number === personalSlotNumber) ?? null
-      : null
+
+  // Pick the personal slot so the extras panel shows the right balance card.
+  // If they entered the bare group code, check if that exact code matches a
+  // personal agreement_code (e.g. solo student whose code IS the group code).
+  const personalSlot: Slot | null = (() => {
+    if (personalSlotNumber != null) {
+      return slotList.find((s) => s.slot_number === personalSlotNumber) ?? null
+    }
+    // Bare group code entered — find the slot whose code exactly matches (solo)
+    // or slot 1 if this is a solo/first-occupant booking.
+    const exactMatch = slotList.find((s) => s.code === enteredCode)
+    if (exactMatch) return exactMatch
+    // If the visitor entered a legacy code that is now a merged slot code,
+    // find by code match (the slot code may differ from group code after merge).
+    const legacyMatch = slotList.find((s) => s.code === enteredCode)
+    return legacyMatch ?? null
+  })()
 
   // Effective listing constraints. Legacy listings without occupancy_mode
   // default to 'both' so existing bookings keep working.
@@ -172,6 +208,11 @@ export default async function BookingStatusPage({
         ? "shared"
         : "both"
 
+  // If the student entered their old personal code and the group code is
+  // different, they were absorbed into a merge — show them a clear notice.
+  const { groupCode: parsedGroupCode } = parseCode(enteredCode)
+  const wasMerged = parsedGroupCode !== group.group_code
+
   return (
     <>
       <BookingStatusClient
@@ -181,6 +222,7 @@ export default async function BookingStatusPage({
         enteredCode={enteredCode}
         personalSlotNumber={personalSlotNumber}
         tobixBotWhatsapp={tobixBotWhatsapp}
+        mergedFromCode={wasMerged ? parsedGroupCode : undefined}
       />
       <BookingExtrasPanel
         groupCode={group.group_code}

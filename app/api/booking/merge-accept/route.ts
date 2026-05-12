@@ -1,6 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
-import { executeMerge } from "@/lib/merge-core"
+import { executeMerge, pickSurvivor } from "@/lib/merge-core"
 
 /**
  * POST /api/booking/merge-accept
@@ -65,12 +65,27 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ ok: false, error: "listing_not_mergeable" }, { status: 400 })
       }
 
+      // Load both groups so pickSurvivor can decide who keeps their code
+      const [{ data: sourceGroup }, { data: targetGroup }] = await Promise.all([
+        db.from("booking_groups").select("id, group_code, status, current_occupants, created_at").eq("id", proposal.source_group_id).maybeSingle(),
+        db.from("booking_groups").select("id, group_code, status, current_occupants, created_at").eq("id", proposal.target_group_id).maybeSingle(),
+      ])
+      if (!sourceGroup || !targetGroup) {
+        return NextResponse.json({ ok: false, error: "group_not_found" }, { status: 404 })
+      }
+
+      // Auto-select the survivor (paid > more occupants > older)
+      const { survivor, loser } = pickSurvivor(
+        sourceGroup as Parameters<typeof pickSurvivor>[0],
+        targetGroup as Parameters<typeof pickSurvivor>[0],
+      )
+
+      const listingMaxOccupants = Math.max(1, Math.min(4, Number(listing.max_roommates ?? 2)))
       const result = await executeMerge({
         db,
-        // Survivor = the one with the higher slot count (or fall back to source).
-        survivorGroupId: proposal.source_group_id,
-        loserGroupId: proposal.target_group_id,
-        listingMaxOccupants: Math.max(1, Math.min(4, Number(listing.max_roommates ?? 2))),
+        survivorGroupId: survivor.id,
+        loserGroupId: loser.id,
+        listingMaxOccupants,
         performedBy: "student",
       })
 
@@ -83,7 +98,13 @@ export async function POST(req: NextRequest) {
         .update({ status: "executed", executed_at: new Date().toISOString() })
         .eq("id", proposalId)
 
-      return NextResponse.json({ ok: true, executed: true })
+      return NextResponse.json({
+        ok: true,
+        executed: true,
+        survivorCode: result.survivorCode,
+        loserCode: loser.group_code,
+        message: `Your booking has been merged into group ${result.survivorCode}.`,
+      })
     }
 
     return NextResponse.json({ ok: true, executed: false, status: newStatus })
