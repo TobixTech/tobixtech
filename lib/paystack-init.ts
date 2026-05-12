@@ -8,7 +8,7 @@ export interface PaystackInitParams {
   source?: string
 }
 
-export interface PaystackInitResult {
+export type PaystackInitResult = {
   ok: true
   authorization_url: string
   access_code: string
