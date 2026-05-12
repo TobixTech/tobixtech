@@ -2,6 +2,28 @@ import { type NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { switchOccupancy } from "@/lib/merge-core"
 
+// In-memory rate limiter: max 3 requests per booking code per 5 minutes
+const rateLimitMap = new Map<string, { count: number; resetAt: number }>()
+const RATE_LIMIT_WINDOW_MS = 5 * 60 * 1000 // 5 minutes
+const RATE_LIMIT_MAX = 3
+
+function checkRateLimit(code: string): boolean {
+  const now = Date.now()
+  const entry = rateLimitMap.get(code)
+  
+  if (!entry || now > entry.resetAt) {
+    rateLimitMap.set(code, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS })
+    return true
+  }
+  
+  if (entry.count >= RATE_LIMIT_MAX) {
+    return false
+  }
+  
+  entry.count++
+  return true
+}
+
 /**
  * POST /api/booking/switch-occupancy
  * Body: { code: string, newOccupancy: 1 | 2 | 3 | 4 }
@@ -11,6 +33,10 @@ import { switchOccupancy } from "@/lib/merge-core"
  * the math (share_amount + outstanding_balance per slot, code suffix
  * reset, etc.) — we just enforce the listing-level occupancy_mode rules
  * here so a "shared only" listing cannot be flipped to solo.
+ * 
+ * Security:
+ * - Rate limited to 3 requests per code per 5 minutes
+ * - Validates that at least one slot in the booking has made a payment
  */
 export async function POST(req: NextRequest) {
   try {
@@ -22,6 +48,14 @@ export async function POST(req: NextRequest) {
     const newOccupancy = Math.round(Number(body.newOccupancy ?? 0))
 
     if (!code) return NextResponse.json({ ok: false, error: "code required" }, { status: 400 })
+    
+    // Rate limit check
+    if (!checkRateLimit(code)) {
+      return NextResponse.json(
+        { ok: false, error: "rate_limited", message: "Too many requests. Please wait 5 minutes before trying again." },
+        { status: 429 }
+      )
+    }
     if (newOccupancy < 1 || newOccupancy > 4) {
       return NextResponse.json({ ok: false, error: "newOccupancy must be 1..4" }, { status: 400 })
     }
@@ -42,6 +76,22 @@ export async function POST(req: NextRequest) {
     if (!group) return NextResponse.json({ ok: false, error: "booking_not_found" }, { status: 404 })
     if (group.merge_locked) {
       return NextResponse.json({ ok: false, error: "merge_locked" }, { status: 409 })
+    }
+    
+    // Security: Verify that at least one slot in this booking has made a payment
+    // This prevents random users from manipulating bookings they don't own
+    const { data: paidSlots } = await db
+      .from("agreement_codes")
+      .select("id")
+      .eq("group_id", group.id)
+      .eq("payment_status", "paid")
+      .limit(1)
+    
+    if (!paidSlots || paidSlots.length === 0) {
+      return NextResponse.json(
+        { ok: false, error: "payment_required", message: "You must complete at least one payment before changing occupancy." },
+        { status: 403 }
+      )
     }
 
     // Honour the listing-level occupancy_mode the admin set. SOLO listings

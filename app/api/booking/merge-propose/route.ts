@@ -1,6 +1,28 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
 
+// In-memory rate limiter: max 5 proposals per source code per hour
+const rateLimitMap = new Map<string, { count: number; resetAt: number }>()
+const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000 // 1 hour
+const RATE_LIMIT_MAX = 5
+
+function checkRateLimit(code: string): boolean {
+  const now = Date.now()
+  const entry = rateLimitMap.get(code)
+  
+  if (!entry || now > entry.resetAt) {
+    rateLimitMap.set(code, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS })
+    return true
+  }
+  
+  if (entry.count >= RATE_LIMIT_MAX) {
+    return false
+  }
+  
+  entry.count++
+  return true
+}
+
 /**
  * POST /api/booking/merge-propose
  * Body: { sourceCode: "TBX4K6", targetCode: "TBX9PQ", proposedBy?: "ai"|"student" }
@@ -9,6 +31,11 @@ import { createServiceClient } from "@/lib/supabase/service"
  * sees it on their booking page and must accept before the merge runs.
  * Same pair can only have one open proposal thanks to the unique
  * partial index on (LEAST, GREATEST) where status IN pending/half-accepted.
+ * 
+ * Security:
+ * - Rate limited to 5 proposals per source code per hour
+ * - Requires at least one paid slot in the source booking
+ * - Cooldown of 24 hours after a rejected proposal to same target
  */
 export async function POST(req: NextRequest) {
   try {
@@ -23,6 +50,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: false, error: "codes required" }, { status: 400 })
     }
     const proposedBy = body.proposedBy === "admin" ? "admin" : body.proposedBy === "ai" ? "ai" : "student"
+    
+    // Rate limit check (skip for admin)
+    if (proposedBy !== "admin" && !checkRateLimit(sourceRaw)) {
+      return NextResponse.json(
+        { ok: false, error: "rate_limited", message: "Too many proposals. Please wait before trying again." },
+        { status: 429 }
+      )
+    }
 
     // Group codes are "TBX-XXXXX"; personal codes add a slot suffix "TBX-XXXXX-1".
     // Only strip the trailing "-N" digit — never the first dash segment.
@@ -44,6 +79,41 @@ export async function POST(req: NextRequest) {
     }
     if (source.merge_locked || target.merge_locked) {
       return NextResponse.json({ ok: false, error: "merge_locked" }, { status: 409 })
+    }
+    
+    // Security: Verify source booking has at least one paid slot (skip for admin/ai)
+    if (proposedBy === "student") {
+      const { data: paidSlots } = await db
+        .from("agreement_codes")
+        .select("id")
+        .eq("group_id", source.id)
+        .eq("payment_status", "paid")
+        .limit(1)
+      
+      if (!paidSlots || paidSlots.length === 0) {
+        return NextResponse.json(
+          { ok: false, error: "payment_required", message: "Complete a payment before proposing a merge." },
+          { status: 403 }
+        )
+      }
+      
+      // Check for recent rejected proposals to this same target (24hr cooldown)
+      const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+      const { data: recentRejected } = await db
+        .from("merge_proposals")
+        .select("id")
+        .eq("source_group_id", source.id)
+        .eq("target_group_id", target.id)
+        .eq("status", "rejected")
+        .gte("updated_at", oneDayAgo)
+        .limit(1)
+      
+      if (recentRejected && recentRejected.length > 0) {
+        return NextResponse.json(
+          { ok: false, error: "proposal_cooldown", message: "Your last proposal to this booking was rejected. Please wait 24 hours." },
+          { status: 429 }
+        )
+      }
     }
 
     const { data, error } = await db
