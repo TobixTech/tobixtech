@@ -8,6 +8,7 @@
 
 import { createClient as createServerSupabase } from "@/lib/supabase/server"
 import { sendText, sendPaymentLink, normaliseNgWhatsApp } from "@/lib/whatsapp"
+import { initializePaystackPayment } from "@/lib/paystack-init"
 
 // Strict code formats the bot will accept:
 //   - New TBX-XXXXX format: "TBX-" followed by 4-6 uppercase letters/digits, optional "-1".."-9" slot suffix
@@ -249,31 +250,22 @@ async function handleCode(from: string, code: string, statusOnly = false) {
     return
   }
 
-  // Need to pay — create a Paystack link and send it
-  const initRes = await fetch(
-    `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://tobixfuoye.com.ng"}/api/paystack/accommodation/initialize`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        personCode: ac.code,
-        payerWhatsapp: from,
-        payerName: ac.occupant_name ?? ac.verified_by_name ?? "",
-        source: "whatsapp_bot",
-      }),
-    },
-  ).catch(() => null)
+  // Need to pay — create a Paystack link directly (no HTTP self-call to avoid serverless issues)
+  console.log("[whatsapp-bot] Initializing Paystack payment for:", ac.code)
+  
+  const initResult = await initializePaystackPayment({
+    personCode: ac.code,
+    payerWhatsapp: from,
+    payerName: ac.occupant_name ?? ac.verified_by_name ?? "",
+    source: "whatsapp_bot",
+  })
 
-  const initData = initRes ? await initRes.json().catch(() => null) : null
-  const url: string | undefined = initData?.authorization_url
-
-  if (!url) {
-    // Log the failure details for debugging
+  if (!initResult.ok) {
     console.error("[whatsapp-bot] Payment link generation failed:", {
       code: ac.code,
-      httpStatus: initRes?.status ?? "no_response",
-      error: initData?.error ?? initData?.message ?? "unknown",
-      details: initData?.details ?? null,
+      error: initResult.error,
+      status: initResult.status,
+      details: initResult.details ?? null,
     })
     await sendText(
       from,
@@ -282,6 +274,8 @@ async function handleCode(from: string, code: string, statusOnly = false) {
     )
     return
   }
+
+  const url = initResult.authorization_url
 
   const bodyLines = [
     `Apartment: ${apartment}`,
