@@ -554,38 +554,6 @@ export async function getOrMintCodeForSession(
 
   const personCode = maxOccupants === 1 ? finalGroupCode : `${finalGroupCode}-${slotNumber}`
 
-  // Pull user email from chat_histories to link to this agreement code
-  // This enables payment confirmation emails and admin broadcasts
-  let occupantEmail: string | null = null
-  let occupantWhatsapp: string | null = null
-  const { data: chatHistory } = await db
-    .from("chat_histories")
-    .select("user_email")
-    .eq("session_id", sessionId)
-    .eq("accommodation_id", accommodationId)
-    .not("user_email", "is", null)
-    .maybeSingle()
-  if (chatHistory?.user_email) {
-    occupantEmail = chatHistory.user_email
-  }
-
-  // Also try to get whatsapp from user_profiles via the chat's device_id
-  const { data: chatWithDevice } = await db
-    .from("chat_histories")
-    .select("device_id")
-    .eq("session_id", sessionId)
-    .eq("accommodation_id", accommodationId)
-    .not("device_id", "is", null)
-    .maybeSingle()
-  if (chatWithDevice?.device_id) {
-    const { data: profile } = await db
-      .from("user_profiles")
-      .select("whatsapp")
-      .eq("device_fingerprint", chatWithDevice.device_id)
-      .maybeSingle()
-    if (profile?.whatsapp) occupantWhatsapp = profile.whatsapp
-  }
-
   const { data: insertedCode, error: codeErr } = await db
     .from("agreement_codes")
     .insert({
@@ -601,8 +569,6 @@ export async function getOrMintCodeForSession(
       share_amount: shareAmount,
       payment_status: "unpaid",
       occupant_name: verifiedByName,
-      occupant_email: occupantEmail,
-      occupant_whatsapp: occupantWhatsapp,
       verification_image_url: prereqs.imageUrl,
     })
     .select("id")

@@ -34,6 +34,7 @@ import {
   X,
   ExternalLink,
   Filter,
+  Mail,
 } from "lucide-react"
 
 interface TalkPost {
@@ -110,6 +111,7 @@ export function TalkTab() {
   const [replyTarget, setReplyTarget] = useState<TalkComment | null>(null)
   const [replyBody, setReplyBody] = useState("")
   const [flash, setFlash] = useState("")
+  const [emailingPostId, setEmailingPostId] = useState<string | null>(null)
 
   function showFlash(msg: string) {
     setFlash(msg)
@@ -255,6 +257,41 @@ export function TalkTab() {
     setReplyBody("")
     await loadAll()
     showFlash("Reply posted as Tobix.")
+  }
+
+  async function sendPostEmail(post: TalkPost) {
+    if (!post.is_published) {
+      showFlash("Cannot email about unpublished posts.")
+      return
+    }
+    if (!confirm(`Send email notification about "${post.title}" to all users with emails?`)) return
+    
+    setEmailingPostId(post.id)
+    try {
+      const res = await fetch("/api/admin/talk/email-post", {
+        method: "POST",
+        headers: { 
+          "Content-Type": "application/json",
+          "x-admin-password": localStorage.getItem("admin_password") ?? "",
+        },
+        body: JSON.stringify({ 
+          postId: post.id,
+          recipients: "all",
+        }),
+      })
+      const json = await res.json().catch(() => ({}))
+      
+      if (!res.ok) {
+        showFlash(`Error: ${json.error ?? "Failed to send emails"}`)
+        return
+      }
+      
+      showFlash(`Email sent to ${json.sent} users! (${json.failed} failed)`)
+    } catch (err) {
+      showFlash(`Error: ${err instanceof Error ? err.message : "Failed to send"}`)
+    } finally {
+      setEmailingPostId(null)
+    }
   }
 
   // ── derived ──────────────────────────────────────────────────────
@@ -443,6 +480,20 @@ export function TalkTab() {
                     className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-400"
                   >
                     <Pencil size={13} />
+                  </button>
+                  <button
+                    onClick={() => sendPostEmail(p)}
+                    disabled={emailingPostId === p.id || !p.is_published}
+                    className={`p-1.5 rounded-lg bg-slate-800 hover:bg-emerald-500/20 ${
+                      p.is_published ? "text-emerald-400" : "text-slate-600 cursor-not-allowed"
+                    }`}
+                    title={p.is_published ? "Email to all users" : "Publish first to email"}
+                  >
+                    {emailingPostId === p.id ? (
+                      <Loader2 size={13} className="animate-spin" />
+                    ) : (
+                      <Mail size={13} />
+                    )}
                   </button>
                   <button
                     onClick={() => deletePost(p)}
