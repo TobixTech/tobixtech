@@ -71,6 +71,8 @@ export async function GET(
 
   // Fast-path — if our own booking_payments row is already marked paid or
   // released we skip the Paystack call entirely and return that state.
+  // Also check the agreement_codes table in case the webhook updated it
+  // but the booking_payments wasn't updated properly.
   const { data: bpExisting } = await db
     .from("booking_payments")
     .select("id, status, person_code, agreement_code_id, group_id, amount, payer_whatsapp")
@@ -82,6 +84,32 @@ export async function GET(
       { error: "Unknown reference", status: "unknown" },
       { status: 404 },
     )
+  }
+
+  // Check if agreement_code is already paid (webhook may have processed it)
+  if (bpExisting.agreement_code_id) {
+    const { data: acCheck } = await db
+      .from("agreement_codes")
+      .select("payment_status")
+      .eq("id", bpExisting.agreement_code_id)
+      .maybeSingle()
+    
+    if (acCheck?.payment_status === "paid") {
+      // Agreement code is paid, ensure booking_payments is also updated
+      if (bpExisting.status !== "paid" && bpExisting.status !== "released") {
+        await db
+          .from("booking_payments")
+          .update({ status: "paid", paid_at: new Date().toISOString() })
+          .eq("id", bpExisting.id)
+      }
+      return NextResponse.json({
+        ok: true,
+        status: "paid",
+        person_code: bpExisting.person_code,
+        amount: bpExisting.amount,
+        source: "cache",
+      })
+    }
   }
 
   if (bpExisting.status === "paid" || bpExisting.status === "released") {
