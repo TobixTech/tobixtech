@@ -12,7 +12,10 @@ import { sendAdminBroadcast, sendBookingUpdate } from "@/lib/email"
  * - subject: string
  * - htmlContent: string (for broadcast)
  * - message: string (for booking_update)
- * - recipients: "all" | "paid" | "unpaid" | string[] (booking codes)
+ * - title: string (for booking_update)
+ * - recipients: "all" | "paid" | "unpaid" | "all_profiles" | string[] (booking codes)
+ *   - "all" / "paid" / "unpaid" = filter agreement_codes by payment status
+ *   - "all_profiles" = ALL user_profiles with email (for general broadcasts)
  */
 
 export async function POST(req: NextRequest) {
@@ -29,7 +32,7 @@ export async function POST(req: NextRequest) {
     htmlContent?: string
     message?: string
     title?: string
-    recipients?: "all" | "paid" | "unpaid" | string[]
+    recipients?: "all" | "paid" | "unpaid" | "all_profiles" | string[]
   }
 
   if (!type || !subject) {
@@ -41,7 +44,20 @@ export async function POST(req: NextRequest) {
   // Build recipient list based on selection
   let recipientList: { email: string; name: string; bookingCode?: string }[] = []
 
-  if (Array.isArray(recipients)) {
+  if (recipients === "all_profiles") {
+    // Get ALL user_profiles with email - for general broadcasts
+    const { data: profiles } = await db
+      .from("user_profiles")
+      .select("email, name")
+      .not("email", "is", null)
+
+    recipientList = (profiles ?? [])
+      .filter((p) => p.email)
+      .map((p) => ({
+        email: p.email!,
+        name: p.name ?? "Student",
+      }))
+  } else if (Array.isArray(recipients)) {
     // Specific booking codes
     const { data: codes } = await db
       .from("agreement_codes")
@@ -57,7 +73,7 @@ export async function POST(req: NextRequest) {
         bookingCode: c.code,
       }))
   } else {
-    // Filter by payment status
+    // Filter by payment status from agreement_codes
     let query = db
       .from("agreement_codes")
       .select("code, occupant_email, occupant_name, payment_status")
@@ -80,6 +96,15 @@ export async function POST(req: NextRequest) {
         bookingCode: c.code,
       }))
   }
+
+  // Deduplicate by email
+  const seen = new Set<string>()
+  recipientList = recipientList.filter((r) => {
+    const lower = r.email.toLowerCase()
+    if (seen.has(lower)) return false
+    seen.add(lower)
+    return true
+  })
 
   if (recipientList.length === 0) {
     return NextResponse.json({ ok: false, error: "No recipients with email addresses found" }, { status: 400 })
