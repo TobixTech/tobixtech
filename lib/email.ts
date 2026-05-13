@@ -309,6 +309,68 @@ export function bookingUpdateEmail(data: {
   return baseTemplate(content, data.message.slice(0, 100))
 }
 
+// ── New Post Notification Email ─────────────────────────────────────────────
+
+export function newPostNotificationEmail(data: {
+  recipientName: string
+  postTitle: string
+  postExcerpt: string
+  postCategory: string
+  postUrl: string
+  coverImageUrl?: string | null
+}) {
+  const categoryColors: Record<string, string> = {
+    admission: "#10b981",
+    accommodation: "#06b6d4",
+    jamb: "#f59e0b",
+    career: "#8b5cf6",
+    campus: "#ec4899",
+    general: "#64748b",
+  }
+  const categoryColor = categoryColors[data.postCategory] ?? "#64748b"
+  
+  const content = `
+    <p style="margin:0 0 16px;color:#94a3b8;font-size:14px;">Hi ${data.recipientName},</p>
+    
+    <p style="margin:0 0 20px;color:#fff;font-size:15px;line-height:1.5;">
+      We just published a new post on Talk to Tobix that we think you will find useful:
+    </p>
+    
+    ${data.coverImageUrl ? `
+    <div style="margin:0 0 20px;border-radius:12px;overflow:hidden;">
+      <img src="${data.coverImageUrl}" alt="${data.postTitle}" style="width:100%;height:auto;display:block;" />
+    </div>
+    ` : ""}
+    
+    <div style="background-color:#0f172a;border-radius:12px;padding:20px;margin-bottom:24px;border-left:4px solid ${categoryColor};">
+      <span style="display:inline-block;background-color:${categoryColor}22;color:${categoryColor};padding:4px 10px;border-radius:4px;font-size:11px;font-weight:600;text-transform:uppercase;margin-bottom:12px;">
+        ${data.postCategory}
+      </span>
+      <h2 style="margin:0 0 12px;color:#fff;font-size:20px;font-weight:600;line-height:1.3;">
+        ${data.postTitle}
+      </h2>
+      <p style="margin:0;color:#94a3b8;font-size:14px;line-height:1.6;">
+        ${data.postExcerpt}
+      </p>
+    </div>
+    
+    <table role="presentation" width="100%" style="margin-top:24px;">
+      <tr>
+        <td align="center">
+          <a href="${data.postUrl}" style="display:inline-block;background-color:#06b6d4;color:#fff;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;">
+            Read Full Post
+          </a>
+        </td>
+      </tr>
+    </table>
+    
+    <p style="margin:24px 0 0;color:#64748b;font-size:12px;text-align:center;">
+      Stay informed with the latest FUOYE news, admission tips, and student resources.
+    </p>
+  `
+  return baseTemplate(content, data.postExcerpt.slice(0, 100))
+}
+
 // ── Admin Broadcast Email ───────────────────────────────────────────────────
 
 export function adminBroadcastEmail(data: {
@@ -413,6 +475,17 @@ export async function sendBookingUpdate(
     to: email,
     subject: data.title,
     html: bookingUpdateEmail(data),
+  })
+}
+
+export async function sendPostNotification(
+  email: string,
+  data: Parameters<typeof newPostNotificationEmail>[0]
+) {
+  return sendEmail({
+    to: email,
+    subject: `New Post: ${data.postTitle}`,
+    html: newPostNotificationEmail(data),
   })
 }
 

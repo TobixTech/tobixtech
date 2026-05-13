@@ -154,6 +154,8 @@ export async function saveUserInfo(info: {
 }
 
 // Get or create profile (for tracking page views etc)
+// IMPORTANT: Only creates profile if user has provided email
+// Without email, we just track locally via device ID but don't create DB records
 export async function ensureProfile() {
   if (typeof window === "undefined") return null
   
@@ -162,12 +164,40 @@ export async function ensureProfile() {
   const localEmail = getLocalEmail()
   const localInfo = getLocalUserInfo()
   
-  // Try to find existing profile
-  const { data: existing } = await supabase
+  // If no email, don't create a profile - just return null
+  // Profile creation happens via saveUserInfo() when user provides email
+  if (!localEmail) {
+    return null
+  }
+  
+  // Try to find existing profile by device OR email
+  let existing = null
+  
+  const { data: byDevice } = await supabase
     .from("user_profiles")
     .select("*")
     .eq("device_fingerprint", deviceId)
     .maybeSingle()
+  
+  if (byDevice) {
+    existing = byDevice
+  } else {
+    // Check by email in case user is on new device
+    const { data: byEmail } = await supabase
+      .from("user_profiles")
+      .select("*")
+      .eq("email", localEmail)
+      .maybeSingle()
+    
+    if (byEmail) {
+      existing = byEmail
+      // Update device fingerprint to new device
+      await supabase
+        .from("user_profiles")
+        .update({ device_fingerprint: deviceId })
+        .eq("id", byEmail.id)
+    }
+  }
   
   if (existing) {
     // Update last seen and page views
@@ -176,16 +206,13 @@ export async function ensureProfile() {
       .update({ 
         last_seen_at: new Date().toISOString(),
         page_views: (existing.page_views || 0) + 1,
-        // Sync local email if DB doesn't have it but local does
-        email: existing.email || localEmail || undefined,
+        // Sync local info if DB doesn't have it
         name: existing.name || localInfo?.name || undefined,
+        whatsapp: existing.whatsapp || localInfo?.whatsapp || undefined,
       })
       .eq("id", existing.id)
     
     // Sync back to localStorage if DB has info we don't have locally
-    if (existing.email && !localEmail) {
-      localStorage.setItem(USER_EMAIL_KEY, existing.email)
-    }
     if (existing.email || existing.name) {
       const info = {
         email: existing.email,
@@ -201,7 +228,7 @@ export async function ensureProfile() {
     return existing
   }
   
-  // Create new profile
+  // Create new profile (only if we have email)
   const metadata = {
     device: /Mobile|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop",
     browser: navigator.userAgent.includes("Chrome") ? "chrome" 
@@ -214,14 +241,14 @@ export async function ensureProfile() {
     .from("user_profiles")
     .insert({
       device_fingerprint: deviceId,
-      email: localEmail || null,
+      email: localEmail,
       name: localInfo?.name || null,
       whatsapp: localInfo?.whatsapp || null,
       gender: localInfo?.gender || null,
       level: localInfo?.level || null,
       faculty: localInfo?.faculty || null,
-      email_source: localEmail ? "synced" : null,
-      email_collected_at: localEmail ? new Date().toISOString() : null,
+      email_source: "synced",
+      email_collected_at: new Date().toISOString(),
       metadata,
       page_views: 1,
       engagement_score: 0,
@@ -233,12 +260,13 @@ export async function ensureProfile() {
   return newProfile
 }
 
-// Track user interest
+// Track user interest (only if they have a profile with email)
 export async function trackInterest(
   type: "accommodation" | "department" | "search" | "page",
   value: string
 ) {
   if (typeof window === "undefined") return
+  if (!hasStoredEmail()) return // Only track for users with email
   
   const supabase = createClient()
   const deviceId = getDeviceId()
@@ -272,9 +300,10 @@ export async function trackInterest(
     .eq("id", profile.id)
 }
 
-// Increment AI conversation count
+// Increment AI conversation count (only if they have a profile with email)
 export async function trackAIConversation() {
   if (typeof window === "undefined") return
+  if (!hasStoredEmail()) return // Only track for users with email
   
   const supabase = createClient()
   const deviceId = getDeviceId()
