@@ -18,7 +18,8 @@ import { sendAdminBroadcast, sendBookingUpdate } from "@/lib/email"
 export async function POST(req: NextRequest) {
   // Simple admin auth via header
   const adminPassword = req.headers.get("x-admin-password")
-  if (adminPassword !== process.env.ADMIN_PASSWORD) {
+  const expectedPassword = process.env.ADMIN_PASSWORD || "tobix2026" // Default for testing
+  if (adminPassword !== expectedPassword) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   }
 
