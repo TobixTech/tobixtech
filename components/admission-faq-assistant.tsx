@@ -24,9 +24,8 @@ function getMsgText(message: UIMessage): string {
       .map((p) => p.text)
       .join("")
   }
-  return typeof (message as { content?: unknown }).content === "string"
-    ? (message as { content: string }).content
-    : ""
+  const maybeContent = (message as unknown as { content?: unknown }).content
+  return typeof maybeContent === "string" ? maybeContent : ""
 }
 
 const QUICK_QUESTIONS = [
