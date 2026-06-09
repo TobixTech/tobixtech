@@ -56,6 +56,7 @@ import { AccommodationRequestsTab } from "./accommodation-requests-tab"
 import { MergesTab } from "./merges-tab"
 import { TalkTab } from "./talk-tab"
 import { SecurityTab } from "./security-tab"
+import { CutoffMarksTab } from "./cutoff-marks-tab"
 
 type Tab =
   | "accommodations"
@@ -76,6 +77,7 @@ type Tab =
   | "escrow"
   | "talk"
   | "security"
+  | "cutoff_marks"
 
 interface HostelApplication {
   id: string
@@ -1133,6 +1135,11 @@ export default function AdminPage() {
       id: "talk",
       label: "Talk to Tobix",
       icon: <MessageCircle size={14} />,
+    },
+    {
+      id: "cutoff_marks",
+      label: "Cutoff Marks",
+      icon: <GraduationCap size={14} />,
     },
     {
       id: "security",
@@ -4152,6 +4159,10 @@ export default function AdminPage() {
           Google can index, reply to student comments as Tobix, moderate
           (hide / delete) abusive content. Lives in ./talk-tab.tsx. */}
         {tab === "talk" && <TalkTab />}
+
+        {/* Cutoff Marks — Manage JAMB cut-off marks for all departments in real-time.
+          Updates are reflected immediately across the site. */}
+        {tab === "cutoff_marks" && <CutoffMarksTab />}
 
         {/* Security — Manage access code and settings PIN. Protected by
           settings PIN verification before any changes can be made. */}

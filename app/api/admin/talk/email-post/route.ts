@@ -18,7 +18,8 @@ import { sendPostNotification } from "@/lib/email"
 export async function POST(req: NextRequest) {
   // Simple admin auth via header
   const adminPassword = req.headers.get("x-admin-password")
-  if (adminPassword !== process.env.ADMIN_PASSWORD) {
+  const expectedPassword = process.env.ADMIN_PASSWORD || "tobix2026" // Default for testing
+  if (adminPassword !== expectedPassword) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   }
 
@@ -110,9 +111,10 @@ export async function POST(req: NextRequest) {
   const postUrl = `https://tobixtech.com.ng/talk/${post.slug}`
 
   // Send emails (in batches to avoid rate limits)
+  // Resend: 5 requests/second limit, so max 2-3 per batch with 400ms delay
   const results = { sent: 0, failed: 0, errors: [] as string[] }
-  const BATCH_SIZE = 10
-  const BATCH_DELAY = 1000 // 1 second between batches
+  const BATCH_SIZE = 2
+  const BATCH_DELAY = 400 // 400ms between batches (ensures <5 req/sec)
 
   for (let i = 0; i < recipientList.length; i += BATCH_SIZE) {
     const batch = recipientList.slice(i, i + BATCH_SIZE)

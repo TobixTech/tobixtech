@@ -430,6 +430,7 @@ function AgreementCodeSticker({
     return cached && Date.now() - cached.ts < 4000 ? cached.data : null
   })
   const [copied, setCopied] = useState(false)
+  const errorRetries = useRef(0)
 
   const refresh = useCallback(() => {
     fetchCodeStatus(sessionId, accommodationId).then(setData)
@@ -448,6 +449,23 @@ function AgreementCodeSticker({
     return () => clearInterval(id)
   }, [data?.status, refresh])
 
+  // Self-heal transient failures: if code-status returns an error (network
+  // blip, cold start, brief 500), automatically retry a few times with
+  // backoff before falling back to the manual "Retry" button. This stops a
+  // momentary glitch from leaving the student stuck on an error card.
+  useEffect(() => {
+    if (data?.status !== "error") {
+      errorRetries.current = 0
+      return
+    }
+    if (errorRetries.current >= 4) return
+    const attempt = errorRetries.current + 1
+    errorRetries.current = attempt
+    const delay = Math.min(1000 * 2 ** (attempt - 1), 8000) // 1s,2s,4s,8s
+    const id = setTimeout(refresh, delay)
+    return () => clearTimeout(id)
+  }, [data?.status, refresh])
+
   if (!data) {
     return (
       <span className="my-2 inline-flex items-center gap-2 rounded-xl border border-slate-700/60 bg-slate-800/60 px-3 py-2 text-xs text-slate-400">
@@ -458,13 +476,21 @@ function AgreementCodeSticker({
   }
 
   if (data.status === "error") {
+    const stillAutoRetrying = errorRetries.current < 4
     return (
       <span className="my-2 inline-flex items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-300">
-        <AlertTriangle size={14} />
-        {data.error}
+        {stillAutoRetrying ? (
+          <Loader2 size={14} className="animate-spin" />
+        ) : (
+          <AlertTriangle size={14} />
+        )}
+        {stillAutoRetrying ? "Resolving your agreement code…" : data.error}
         <button
           type="button"
-          onClick={refresh}
+          onClick={() => {
+            errorRetries.current = 0
+            refresh()
+          }}
           className="ml-1 underline decoration-dotted hover:text-rose-200"
         >
           Retry

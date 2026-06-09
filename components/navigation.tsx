@@ -13,6 +13,7 @@ const navItems = [
   { name: "About", href: "/about" },
   { name: "Courses", href: "/courses" },
   { name: "FUOYE Guide", href: "/admission" },
+  { name: "News", href: "/news" },
   { name: "Accommodation", href: "/accommodation" },
   // Talk to Tobix — community Q&A board. Highest-leverage SEO surface
   // because each thread becomes a crawlable, comment-rich page that
