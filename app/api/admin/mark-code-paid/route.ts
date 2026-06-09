@@ -75,18 +75,21 @@ export async function POST(req: NextRequest) {
     .eq("id", codeId)
   if (upErr) return NextResponse.json({ error: upErr.message }, { status: 500 })
 
-  // 3. Write an audit row to booking_payments (best-effort — schema may or may not enforce)
+  // 3. Write an audit row to booking_payments (best-effort). Column names
+  //    must match the schema: person_code (required), paystack_reference,
+  //    amount in naira, and channel for the payment method.
   try {
     await db.from("booking_payments").insert({
+      person_code: code.code,
       agreement_code_id: codeId,
       group_id: code.group_id,
       amount: code.share_amount ?? 0,
       currency: "NGN",
       status: "paid",
-      payment_method: "admin_manual",
-      reference: `admin-manual-${codeId}-${Date.now()}`,
+      channel: "admin_manual",
+      paystack_reference: `admin-manual-${codeId}-${Date.now()}`,
       paid_at: paidAt,
-      note: note ?? "Manually marked paid by admin",
+      metadata: { note: note ?? "Manually marked paid by admin" },
     })
   } catch {
     /* audit is best-effort; not blocking */

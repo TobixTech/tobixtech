@@ -79,7 +79,9 @@ export async function initializePaystackPayment(
   // Determine email for Paystack (required field)
   const email = payerEmail || `${code.toLowerCase().replace(/[^a-z0-9]/g, "")}@tobixfuoye.com.ng`
   const amountKobo = shareAmount * 100
-  const reference = `TBX-${ac.id}-${Date.now().toString(36).toUpperCase()}`
+  // Reference embeds the person code so it's human-readable in Paystack's
+  // dashboard and matches the format of historical rows (TBX-<code>-<ts>).
+  const reference = `TBX-${code}-${Date.now().toString(36).toUpperCase()}`
 
   // Create Paystack transaction
   const paystackRes = await fetch("https://api.paystack.co/transaction/initialize", {
@@ -116,18 +118,38 @@ export async function initializePaystackPayment(
     }
   }
 
-  // Record the pending payment
-  await db.from("booking_payments").insert({
-    reference,
+  // Record the pending payment.
+  //
+  // IMPORTANT: column names must match the booking_payments schema exactly,
+  // otherwise the insert fails and the verify-on-return route can't find the
+  // reference (the student then sees "Could not confirm payment" even after a
+  // successful charge). The table stores `amount` in NAIRA (not kobo) and
+  // requires a non-null `person_code`.
+  const { error: bpErr } = await db.from("booking_payments").insert({
+    person_code: code,
+    paystack_reference: reference,
+    paystack_access_code: paystackData.data.access_code ?? null,
+    authorization_url: paystackData.data.authorization_url ?? null,
     agreement_code_id: ac.id,
     group_id: ac.group_id,
-    amount_kobo: amountKobo,
+    amount: shareAmount,
     status: "pending",
     payer_email: email,
     payer_name: payerName || ac.occupant_name || ac.verified_by_name || null,
     payer_whatsapp: payerWhatsapp || null,
-    source,
+    metadata: { source },
   })
+
+  if (bpErr) {
+    // Surface the failure instead of silently continuing — a missing pending
+    // row is exactly what breaks verify-on-return.
+    return {
+      ok: false,
+      error: "payment_record_failed",
+      status: 500,
+      details: bpErr.message,
+    }
+  }
 
   // Save the email to agreement_codes for future notifications
   if (payerEmail) {
