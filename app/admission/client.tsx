@@ -2,10 +2,11 @@
 
 import { useState } from "react"
 import Image from "next/image"
-import { GraduationCap, Search, ChevronDown, ChevronUp, Clock, Briefcase, ExternalLink, BookOpen, Star } from "lucide-react"
+import { GraduationCap, Search, ChevronDown, ChevronUp, Clock, Briefcase, ExternalLink, BookOpen, Star, Target, Banknote, Newspaper, ArrowRight } from "lucide-react"
 import Link from "next/link"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
 import { ScreeningCalculatorButton } from "@/components/screening-calculator"
+import { AdmissionFaqAssistant } from "@/components/admission-faq-assistant"
 
 const FUOYE_LOGO = "/fuoye-logo.png"
 
@@ -144,6 +145,64 @@ export default function AdmissionClient({ faculties, departments, academicYear }
             most competitive and rewarding programmes at FUOYE.
           </p>
         </div>
+      </section>
+
+      {/* Admission tools */}
+      <section className="max-w-4xl mx-auto px-4 mb-8">
+        <div className="grid gap-3 sm:grid-cols-3">
+          <Link
+            href="/admission/eligibility"
+            className="group bg-slate-900/60 border border-emerald-400/20 hover:border-emerald-400/50 rounded-2xl p-4 transition-all"
+          >
+            <div className="w-9 h-9 rounded-xl bg-emerald-400/10 border border-emerald-400/20 flex items-center justify-center mb-3">
+              <Target size={16} className="text-emerald-400" />
+            </div>
+            <p className="text-white font-semibold text-sm flex items-center gap-1">
+              Eligibility Checker
+              <ArrowRight size={13} className="text-emerald-400 group-hover:translate-x-0.5 transition-transform" />
+            </p>
+            <p className="text-slate-500 text-xs mt-1 leading-snug">
+              Enter your UTME score, see qualifying departments
+            </p>
+          </Link>
+
+          <Link
+            href="/admission/fees"
+            className="group bg-slate-900/60 border border-cyan-400/20 hover:border-cyan-400/50 rounded-2xl p-4 transition-all"
+          >
+            <div className="w-9 h-9 rounded-xl bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center mb-3">
+              <Banknote size={16} className="text-cyan-400" />
+            </div>
+            <p className="text-white font-semibold text-sm flex items-center gap-1">
+              Fees Calculator
+              <ArrowRight size={13} className="text-cyan-400 group-hover:translate-x-0.5 transition-transform" />
+            </p>
+            <p className="text-slate-500 text-xs mt-1 leading-snug">
+              Estimate your full first-year cost
+            </p>
+          </Link>
+
+          <Link
+            href="/news"
+            className="group bg-slate-900/60 border border-sky-400/20 hover:border-sky-400/50 rounded-2xl p-4 transition-all"
+          >
+            <div className="w-9 h-9 rounded-xl bg-sky-400/10 border border-sky-400/20 flex items-center justify-center mb-3">
+              <Newspaper size={16} className="text-sky-400" />
+            </div>
+            <p className="text-white font-semibold text-sm flex items-center gap-1">
+              News &amp; Deadlines
+              <ArrowRight size={13} className="text-sky-400 group-hover:translate-x-0.5 transition-transform" />
+            </p>
+            <p className="text-slate-500 text-xs mt-1 leading-snug">
+              Post-UTME deadline, CAPS dates, fees
+            </p>
+          </Link>
+        </div>
+      </section>
+
+      {/* AI FAQ assistant */}
+      <section className="max-w-4xl mx-auto px-4 mb-8">
+        <AdmissionFaqAssistant />
       </section>
 
       {/* Search */}
