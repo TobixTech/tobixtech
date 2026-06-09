@@ -34,12 +34,14 @@ import {
   SlidersHorizontal,
   ChevronDown,
   ChevronUp,
+  Bus,
 } from "lucide-react"
 import Link from "next/link"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
 import { createClient } from "@/lib/supabase/client"
 import { EmailGateModal, useEmailGate } from "@/components/email-gate-modal"
 import { hasStoredEmail, getLocalUserInfo, linkSessionToProfile, trackAIConversation } from "@/lib/user-profile"
+import { CAMPUSES, getCampus, type CampusId } from "@/lib/fuoye-data"
 
 interface Accommodation {
   id: string
@@ -57,6 +59,9 @@ interface Accommodation {
   landlord_whatsapp: string
   is_available: boolean
   ai_rules: string | null
+  campus: string | null
+  area: string | null
+  high_transport: boolean | null
 }
 
 const amenityIcons: Record<string, React.ReactNode> = {
@@ -808,6 +813,8 @@ export default function AccommodationClient({
   const [chatOpen, setChatOpen] = useState(false)
   const [search, setSearch] = useState("")
   const [typeFilter, setTypeFilter] = useState("All")
+  const [campusFilter, setCampusFilter] = useState<CampusId>("oye")
+  const [areaFilter, setAreaFilter] = useState("All")
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 500000])
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([])
   const [distanceFilter, setDistanceFilter] = useState("All")
@@ -1057,6 +1064,19 @@ export default function AccommodationClient({
   const allAmenities = Array.from(new Set(liveListings.flatMap((a) => a.amenities ?? [])))
   const distanceOptions = ["All", "5 min walk", "10 min walk", "15 min walk", "20+ min walk"]
 
+  // Listing counts per campus (drives the tab badges). Treat a missing
+  // campus as "oye" so legacy rows still appear under the default tab.
+  const campusCounts = CAMPUSES.reduce<Record<CampusId, number>>(
+    (acc, c) => {
+      acc[c.id] = liveListings.filter((a) => (a.campus ?? "oye") === c.id).length
+      return acc
+    },
+    { oye: 0, ikole: 0 },
+  )
+
+  // Area chips for the currently selected campus.
+  const areaOptions = ["All", ...(getCampus(campusFilter)?.areas ?? [])]
+
   // Calculate min/max prices for slider
   const allPrices = liveListings.flatMap((a) => [a.min_price, a.max_price]).filter(Boolean)
   const minAvailablePrice = Math.min(...allPrices, 0)
@@ -1065,7 +1085,10 @@ export default function AccommodationClient({
   const filtered = liveListings.filter((a) => {
     const matchSearch =
       a.name.toLowerCase().includes(search.toLowerCase()) ||
-      a.location.toLowerCase().includes(search.toLowerCase())
+      a.location.toLowerCase().includes(search.toLowerCase()) ||
+      (a.area ?? "").toLowerCase().includes(search.toLowerCase())
+    const matchCampus = (a.campus ?? "oye") === campusFilter
+    const matchArea = areaFilter === "All" || a.area === areaFilter
     const matchType = typeFilter === "All" || a.type === typeFilter
     
     // Price filter - check if accommodation price range overlaps with selected range
@@ -1083,7 +1106,7 @@ export default function AccommodationClient({
     const matchDistance = distanceFilter === "All" || 
       (a as Accommodation & { distance_from_campus?: string }).distance_from_campus === distanceFilter
     
-    return matchSearch && matchType && matchPrice && matchAmenities && matchDistance
+    return matchSearch && matchCampus && matchArea && matchType && matchPrice && matchAmenities && matchDistance
   })
 
   return (
@@ -1277,6 +1300,78 @@ export default function AccommodationClient({
         </section>
       )}
 
+      {/* Campus tabs + area chips */}
+      <section className="max-w-5xl mx-auto px-4 mb-5">
+        {/* Campus tabs */}
+        <div
+          role="tablist"
+          aria-label="Choose FUOYE campus"
+          className="inline-flex w-full sm:w-auto rounded-xl border border-slate-700/60 bg-slate-900/60 p-1"
+        >
+          {CAMPUSES.map((c) => {
+            const active = campusFilter === c.id
+            return (
+              <button
+                key={c.id}
+                role="tab"
+                aria-selected={active}
+                onClick={() => {
+                  setCampusFilter(c.id)
+                  setAreaFilter("All")
+                }}
+                className={`flex-1 sm:flex-none flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${
+                  active
+                    ? "bg-cyan-400 text-[#080d17]"
+                    : "text-slate-400 hover:text-white"
+                }`}
+              >
+                {c.label}
+                <span
+                  className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                    active ? "bg-[#080d17]/20 text-[#080d17]" : "bg-slate-700/60 text-slate-300"
+                  }`}
+                >
+                  {campusCounts[c.id]}
+                </span>
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Area chips for the selected campus */}
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1 text-xs text-slate-500">
+            <MapPin size={12} /> Area:
+          </span>
+          {areaOptions.map((area) => {
+            const active = areaFilter === area
+            return (
+              <button
+                key={area}
+                onClick={() => setAreaFilter(area)}
+                className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                  active
+                    ? "border-cyan-400/50 bg-cyan-400/15 text-cyan-300"
+                    : "border-slate-700/60 bg-slate-900/40 text-slate-400 hover:text-white hover:border-slate-600"
+                }`}
+              >
+                {area}
+              </button>
+            )
+          })}
+        </div>
+
+        {campusCounts[campusFilter] === 0 && (
+          <p className="mt-3 text-xs text-slate-500 leading-relaxed">
+            No listings on {getCampus(campusFilter)?.label} yet — check the other campus, or{" "}
+            <Link href="/accommodation/request" className="text-cyan-400 underline decoration-dotted">
+              request a hostel here
+            </Link>
+            .
+          </p>
+        )}
+      </section>
+
       {/* Search & Filter */}
       <section className="max-w-5xl mx-auto px-4 mb-8">
         <div className="flex flex-col sm:flex-row gap-3">
@@ -1286,7 +1381,7 @@ export default function AccommodationClient({
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search by name or location..."
+              placeholder="Search by name, area or location..."
               className="w-full bg-slate-900/60 border border-slate-700/60 text-white placeholder-slate-500 rounded-xl pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-cyan-400/50"
             />
           </div>
@@ -1612,10 +1707,24 @@ export default function AccommodationClient({
 
                 <div className="p-5">
                   <h2 className="font-bold text-white text-base mb-1">{listing.name}</h2>
-                  <div className="flex items-center gap-1.5 text-slate-400 text-xs mb-3">
+                  <div className="flex items-center flex-wrap gap-1.5 text-slate-400 text-xs mb-3">
                     <MapPin size={12} />
                     {listing.location}
+                    {listing.area && (
+                      <span className="rounded-full bg-cyan-400/10 text-cyan-300 px-2 py-0.5 text-[10px] font-medium">
+                        {listing.area}
+                      </span>
+                    )}
                   </div>
+
+                  {listing.high_transport && (
+                    <div className="flex items-start gap-1.5 mb-3 rounded-lg border border-amber-500/30 bg-amber-500/5 px-2.5 py-1.5">
+                      <Bus size={13} className="text-amber-400 mt-0.5 shrink-0" />
+                      <p className="text-amber-300/90 text-[11px] leading-snug">
+                        Cheaper rent, but further out — budget extra for daily transport to campus.
+                      </p>
+                    </div>
+                  )}
 
                   <div className="flex items-baseline gap-1 mb-3">
                     <span className="text-cyan-400 font-bold text-lg">

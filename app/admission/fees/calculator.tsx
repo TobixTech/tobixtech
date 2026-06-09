@@ -14,7 +14,8 @@
  */
 
 import { useMemo, useState } from "react"
-import { Banknote, Home, Utensils, Bus, BookOpen, Wifi, RotateCcw } from "lucide-react"
+import { Banknote, Home, Utensils, Bus, BookOpen, Wifi, RotateCcw, GraduationCap } from "lucide-react"
+import { FEE_BANDS, getFeeBand } from "@/lib/fuoye-data"
 
 type StudentType = "new" | "returning"
 
@@ -47,13 +48,21 @@ export function FeesCalculator({
   acceptanceFee: number
 }) {
   const [type, setType] = useState<StudentType>("new")
+  const [facultyId, setFacultyId] = useState<string>(FEE_BANDS[0].id)
   const [accommodation, setAccommodation] = useState<(typeof ACCOMMODATION_TIERS)[number]["id"]>("single")
   const [feeding, setFeeding] = useState<(typeof FEEDING_TIERS)[number]["id"]>("mid")
   const [includeTransport, setIncludeTransport] = useState(true)
   const [includeBooks, setIncludeBooks] = useState(true)
   const [includeData, setIncludeData] = useState(true)
 
-  const schoolFee = type === "new" ? schoolFeeNew : schoolFeeReturning
+  // School fees now come from the selected faculty band (these vary widely
+  // at FUOYE — Arts/Sciences are far cheaper than Engineering/Medicine).
+  // The flat schoolFeeNew/schoolFeeReturning props are kept only as a
+  // fallback floor so an admin-set minimum is never undercut.
+  const band = getFeeBand(facultyId)
+  const bandFee = type === "new" ? band.fresh : band.returning
+  const fallbackFee = type === "new" ? schoolFeeNew : schoolFeeReturning
+  const schoolFee = Math.max(bandFee, fallbackFee || 0)
   const acceptance = type === "new" ? acceptanceFee : 0
 
   const accAmount = ACCOMMODATION_TIERS.find((a) => a.id === accommodation)!.amount
@@ -66,20 +75,21 @@ export function FeesCalculator({
   const lineItems = useMemo(
     () => [
       { label: type === "new" ? "Acceptance fee" : "Acceptance fee (returning: none)", amount: acceptance, always: true },
-      { label: "School fees", amount: schoolFee, always: true },
+      { label: `School fees (${band.label})`, amount: schoolFee, always: true },
       { label: "Accommodation (per session)", amount: accAmount, always: true },
       { label: `Feeding (${MONTHS_PER_SESSION} months)`, amount: feedingTotal, always: true },
       { label: "Transport", amount: transport, always: includeTransport },
       { label: "Books / handouts", amount: books, always: includeBooks },
       { label: "Data / internet", amount: data, always: includeData },
     ],
-    [type, acceptance, schoolFee, accAmount, feedingTotal, transport, books, data, includeTransport, includeBooks, includeData],
+    [type, acceptance, schoolFee, band, accAmount, feedingTotal, transport, books, data, includeTransport, includeBooks, includeData],
   )
 
   const total = lineItems.reduce((sum, li) => sum + li.amount, 0)
 
   const reset = () => {
     setType("new")
+    setFacultyId(FEE_BANDS[0].id)
     setAccommodation("single")
     setFeeding("mid")
     setIncludeTransport(true)
@@ -109,6 +119,41 @@ export function FeesCalculator({
                 {t === "new" ? "New student" : "Returning student"}
               </button>
             ))}
+          </div>
+        </div>
+
+        {/* Faculty / programme — drives the school-fee figure */}
+        <div className="bg-[#0f1929] border border-white/10 rounded-2xl p-5">
+          <p className="text-white text-sm font-semibold mb-1 flex items-center gap-2">
+            <GraduationCap className="h-4 w-4 text-cyan-400" /> Faculty / programme
+          </p>
+          <p className="text-slate-500 text-[11px] mb-3 leading-relaxed">
+            FUOYE school fees vary a lot by programme. Pick the closest match — the estimate updates.
+          </p>
+          <div className="space-y-2">
+            {FEE_BANDS.map((b) => {
+              const amount = type === "new" ? b.fresh : b.returning
+              return (
+                <button
+                  key={b.id}
+                  type="button"
+                  onClick={() => setFacultyId(b.id)}
+                  className={`w-full px-3 py-2.5 rounded-xl border text-left transition-colors ${
+                    facultyId === b.id
+                      ? "bg-cyan-400/15 border-cyan-400 text-cyan-300"
+                      : "bg-slate-900 border-slate-700 text-slate-400 hover:border-slate-600"
+                  }`}
+                >
+                  <span className="flex items-center justify-between gap-3">
+                    <span className="text-xs font-semibold">{b.label}</span>
+                    <span className="text-[11px] font-bold tabular-nums whitespace-nowrap">
+                      {naira(amount)}
+                    </span>
+                  </span>
+                  <span className="block text-[10px] opacity-60 mt-0.5 leading-snug">{b.examples}</span>
+                </button>
+              )
+            })}
           </div>
         </div>
 
