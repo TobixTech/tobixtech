@@ -59,7 +59,7 @@ const ADMISSION_DEFAULT: AdmissionConfig = {
   minUtmeScore: 150,
   schoolFeeNew: 102000,
   schoolFeeReturning: 48000,
-  acceptanceFee: 20000,
+  acceptanceFee: 90000,
   putmePortal: "https://ecampus.fuoye.edu.ng/putme",
 }
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { createClient } from "@/lib/supabase/client"
+import { CAMPUSES, getCampus, type CampusId } from "@/lib/fuoye-data"
 import { useRouter } from "next/navigation"
 import Image from "next/image"
 import {
@@ -132,6 +133,9 @@ interface Accommodation {
   landlord_whatsapp: string
   is_available: boolean
   ai_rules: string | null
+  campus: string | null
+  area: string | null
+  high_transport: boolean | null
 }
 
 interface BookingGroupSummary {
@@ -1295,6 +1299,38 @@ export default function AdminPage() {
                           placeholder="e.g. Off-campus, Oye-Ekiti"
                         />
                       </Field>
+                      <Field label="Campus">
+                        <select
+                          value={editingAccom.campus ?? "oye"}
+                          onChange={(e) => {
+                            const campus = e.target.value as CampusId
+                            // Reset area to the first valid area for the new campus
+                            const firstArea = getCampus(campus)?.areas[0] ?? ""
+                            setEditingAccom({ ...editingAccom, campus, area: firstArea })
+                          }}
+                          className={inputCls}
+                        >
+                          {CAMPUSES.map((c) => (
+                            <option key={c.id} value={c.id}>
+                              {c.label}
+                            </option>
+                          ))}
+                        </select>
+                      </Field>
+                      <Field label="Area / Town">
+                        <select
+                          value={editingAccom.area ?? ""}
+                          onChange={(e) => setEditingAccom({ ...editingAccom, area: e.target.value })}
+                          className={inputCls}
+                        >
+                          <option value="">Select an area…</option>
+                          {(getCampus(editingAccom.campus ?? "oye")?.areas ?? []).map((a) => (
+                            <option key={a} value={a}>
+                              {a}
+                            </option>
+                          ))}
+                        </select>
+                      </Field>
                       <Field label="Type">
                         <input
                           type="text"
@@ -1417,6 +1453,27 @@ export default function AdminPage() {
                           </button>
                           <span className="text-sm text-slate-300">
                             {editingAccom.is_available ? "Available" : "Unavailable"}
+                          </span>
+                        </div>
+                      </Field>
+                      <Field label="Cheap rent but far — high transport cost">
+                        <div className="flex items-center gap-3 h-9">
+                          <button
+                            onClick={() =>
+                              setEditingAccom({ ...editingAccom, high_transport: !editingAccom.high_transport })
+                            }
+                            className={`w-10 h-5 rounded-full transition-colors relative ${
+                              editingAccom.high_transport ? "bg-amber-500" : "bg-slate-600"
+                            }`}
+                          >
+                            <span
+                              className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-all ${
+                                editingAccom.high_transport ? "left-5" : "left-0.5"
+                              }`}
+                            />
+                          </button>
+                          <span className="text-sm text-slate-300">
+                            {editingAccom.high_transport ? "Shows transport warning" : "Normal"}
                           </span>
                         </div>
                       </Field>
