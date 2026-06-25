@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef, Suspense, useCallback } from "react"
 import { useSearchParams } from "next/navigation"
 import Link from "next/link"
+import { ListerInbox } from "./lister-inbox"
+import { ListerLogin } from "./lister-login"
 import {
   Building2, ArrowLeft, Send, Clock, CheckCircle, XCircle,
   Image as ImageIcon, FileText, Video, Loader2, RefreshCw, MessageCircle,
@@ -438,8 +440,6 @@ function PartnerDashboardInner() {
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
   const [selectedApp, setSelectedApp] = useState<Application | null>(null)
-  const [manualToken, setManualToken] = useState("")
-  const [inputToken, setInputToken] = useState("")
 
   // Resolve token: URL param > localStorage > null
   useEffect(() => {
@@ -504,47 +504,15 @@ function PartnerDashboardInner() {
     )
   }
 
-  // No token at all — show entry screen
+  // No token at all — show the email + PIN login gate.
   if (!token && !loading) {
     return (
-      <main className="min-h-screen bg-[#060b14] flex items-center justify-center px-4">
-        <div className="max-w-md w-full">
-          <div className="text-center mb-8">
-            <Building2 size={40} className="text-cyan-400 mx-auto mb-3" />
-            <h1 className="text-white font-bold text-xl mb-2">Partner Dashboard</h1>
-            <p className="text-slate-400 text-sm">Open this page from the same browser/device you used to list your hostel. Or enter your partner token manually.</p>
-          </div>
-          {notFound && (
-            <div className="bg-red-500/10 border border-red-400/20 rounded-xl p-3 mb-4 text-red-400 text-sm text-center">
-              No profile found for this token.
-            </div>
-          )}
-          <div className="bg-slate-900/60 border border-slate-700/50 rounded-2xl p-6 space-y-4">
-            <div>
-              <label className="text-slate-400 text-xs mb-1.5 block">Partner Token</label>
-              <input
-                value={inputToken}
-                onChange={(e) => setInputToken(e.target.value.trim())}
-                placeholder="Paste your partner token (UUID format)"
-                className="w-full bg-slate-800/60 border border-slate-700/60 text-white placeholder-slate-600 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-400/60 font-mono"
-              />
-            </div>
-            <button
-              onClick={() => { setManualToken(inputToken); setToken(inputToken) }}
-              disabled={!inputToken || loading}
-              className="w-full bg-cyan-500 hover:bg-cyan-400 disabled:opacity-60 text-slate-900 font-semibold py-3 rounded-xl text-sm transition-colors flex items-center justify-center gap-2"
-            >
-              {loading ? <Loader2 size={15} className="animate-spin" /> : null}
-              {loading ? "Loading..." : "View My Dashboard"}
-            </button>
-            <div className="text-center">
-              <Link href="/list-hostel" className="text-slate-500 hover:text-cyan-400 text-xs transition-colors">
-                New here? List your hostel
-              </Link>
-            </div>
-          </div>
-        </div>
-      </main>
+      <ListerLogin
+        onAuthed={(t) => {
+          try { localStorage.setItem("tobix_partner_token", t) } catch {}
+          setToken(t)
+        }}
+      />
     )
   }
 
@@ -660,6 +628,9 @@ function PartnerDashboardInner() {
               </div>
               <ChevronRight size={16} className="text-slate-500" />
             </Link>
+
+            {/* Student chats (Phase 2) — only relevant once a listing is live */}
+            {approvedCount > 0 && token && <ListerInbox token={token} />}
 
             {/* Listings list */}
             <div>

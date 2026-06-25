@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { sendText } from "@/lib/whatsapp"
+import { postPaymentSticker } from "@/lib/chat-phase"
 
 /**
  * Paystack verify-on-return.
@@ -200,6 +201,16 @@ export async function GET(
       .from("agreement_codes")
       .update({ payment_status: "paid", paid_at: new Date().toISOString() })
       .eq("id", bp.agreement_code_id)
+  }
+
+  // Drop a "payment received" sticker into the student↔lister chat so the
+  // agent instantly sees the student has paid (escrow). Best-effort.
+  if (bp.person_code) {
+    try {
+      await postPaymentSticker({ personCode: bp.person_code, amount: Number(bp.amount) })
+    } catch (err) {
+      console.error("[verify] postPaymentSticker failed:", err)
+    }
   }
 
   // Group-level rollup — when every slot is paid, flip the group to "paid",

@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { sendText } from "@/lib/whatsapp"
 import { sendPaymentConfirmation } from "@/lib/email"
+import { postPaymentSticker } from "@/lib/chat-phase"
 
 /**
  * Paystack webhook — handles `charge.success` for accommodation escrow payments.
@@ -126,6 +127,15 @@ export async function POST(req: NextRequest) {
       .from("agreement_codes")
       .update({ payment_status: "paid", paid_at: new Date().toISOString() })
       .eq("id", bp.agreement_code_id)
+  }
+
+  // 2b. Sticker into the student↔lister chat so the agent sees payment. Best-effort.
+  if (bp.person_code) {
+    try {
+      await postPaymentSticker({ personCode: bp.person_code, amount: Number(bp.amount) })
+    } catch (err) {
+      console.error("[webhook] postPaymentSticker failed:", err)
+    }
   }
 
   // 3. Group-level rollup — if everyone paid, flip to 'paid', start inspection,

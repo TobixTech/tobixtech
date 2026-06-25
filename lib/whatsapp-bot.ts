@@ -264,7 +264,8 @@ async function handleCode(from: string, code: string, statusOnly = false) {
     await sendText(
       from,
       `*${apartment}* — code *${ac.code}*\n` +
-        `Your share (${formatNaira(share)}) is already *PAID* and held by Tobix escrow.${inspection}`,
+        `Your share (${formatNaira(share)}) is already *PAID* and held by Tobix escrow.${inspection}` +
+        `\n\nNeed to discuss move-in or a roommate? Your agent is in your chat at *tobixfuoye.com.ng/accommodation* — reopen the same listing to continue.`,
       { relatedGroupId: group?.id ?? null, relatedCode: ac.code },
     )
     return
@@ -367,6 +368,15 @@ async function tryKeywordReply(from: string, text: string): Promise<boolean> {
     await sendText(
       from,
       "Your booking code starts with *TBX-* (e.g. TBX-EWFDB or TBX-2A4F9). You can find it in your chat with TobixAI at *tobixfuoye.com.ng/accommodation*.\n\nOnce you have your code, send it here and I will generate your payment link.",
+    )
+    return true
+  }
+
+  // Roommate / merge questions — route to the in-platform agent chat
+  if (/\b(roommate|room.?mate|share.*room|merge|join.*room|partner.*room|another.*person)\b/.test(t)) {
+    await sendText(
+      from,
+      "Roommates are arranged with the lister directly inside your chat. Once you agree a price with TobixAI at *tobixfuoye.com.ng/accommodation*, the agent joins that same chat and can pair you with someone who needs a roommate.\n\nKeep all arrangements and payments on Tobix so your escrow protection applies.",
     )
     return true
   }
