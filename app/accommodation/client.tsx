@@ -42,6 +42,7 @@ import { createClient } from "@/lib/supabase/client"
 import { EmailGateModal, useEmailGate } from "@/components/email-gate-modal"
 import { hasStoredEmail, getLocalUserInfo, linkSessionToProfile, trackAIConversation } from "@/lib/user-profile"
 import { CAMPUSES, getCampus, type CampusId } from "@/lib/fuoye-data"
+import { ListerChatView } from "./lister-chat-view"
 
 interface Accommodation {
   id: string
@@ -830,6 +831,8 @@ export default function AccommodationClient({
   const [rateLimitError, setRateLimitError] = useState<string | null>(null)
   const [showEmailGate, setShowEmailGate] = useState(false)
   const [pendingChatListing, setPendingChatListing] = useState<Accommodation | null>(null)
+  // Phase 2: true once a price is agreed and the human lister (agent) has joined this chat.
+  const [agentPhase, setAgentPhase] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
   // Keep a ref to selected listing so prepareSendMessagesRequest can access latest value
