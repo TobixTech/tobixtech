@@ -7,7 +7,6 @@ import {
   BookOpen,
   Users,
   GraduationCap,
-  Code2,
   Briefcase,
   ExternalLink,
   MapPin,
@@ -18,28 +17,28 @@ import {
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Ikeh Dominion | Full-Stack Developer & Founder of Tobix Technology",
+  title: "Tobix Technology | FUOYE Accommodation, Cut-off Marks, JAMB Guide & Student Tools",
   description:
-    "Ikeh Dominion is a Full-Stack Developer, Digital Marketing Expert, and Software Engineering student at Federal University Oye-Ekiti (FUOYE). Founder of Tobix Technology — building web apps, teaching digital skills, and creating tools that help FUOYE students thrive.",
+    "The all-in-one platform for Federal University Oye-Ekiti (FUOYE) students. Find verified accommodation and negotiate with TobixAI, check JAMB and Post-UTME cut-off marks, follow the admission guide, match with roommates, and learn web development & digital marketing — all in one place.",
   keywords: [
-    "Ikeh Dominion",
-    "Tobix Technology",
-    "Full-Stack Developer Nigeria",
-    "Software Engineering FUOYE",
-    "FUOYE student developer",
-    "web development courses Nigeria",
     "FUOYE accommodation finder",
-    "digital marketing expert Nigeria",
-    "React Next.js developer",
-    "FrixTalk",
-    "moBix TV",
+    "FUOYE hostels",
+    "FUOYE cut-off marks",
+    "FUOYE Post-UTME",
+    "JAMB guide FUOYE",
+    "FUOYE roommate finder",
+    "Federal University Oye-Ekiti",
+    "Tobix Technology",
+    "web development courses Nigeria",
+    "digital marketing courses Nigeria",
+    "Ikeh Dominion",
   ],
   openGraph: {
-    title: "Ikeh Dominion | Full-Stack Developer & Founder of Tobix Technology",
+    title: "Tobix Technology | Everything FUOYE Students Need in One Platform",
     description:
-      "Software Engineering student at FUOYE. Building Tobix Tech, FrixTalk, moBix TV, and tools that help students navigate university life.",
+      "Verified accommodation with AI price negotiation, cut-off marks, JAMB admission guide, roommate matching, a student community, and skill courses — built for FUOYE students.",
     url: "https://tobixfuoye.com.ng",
-    siteName: "Ikeh Dominion — Tobix Technology",
+    siteName: "Tobix Technology",
     type: "website",
   },
   robots: { index: true, follow: true },
@@ -160,32 +159,31 @@ export default function HomePage() {
         <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-sky-500/6 rounded-full blur-[100px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          {/* Left — identity */}
+          {/* Left — platform pitch */}
           <div className="space-y-8">
             <div className="flex items-center gap-3">
               <div className="h-px w-10 bg-cyan-400" />
               <span className="text-cyan-400 text-xs font-semibold tracking-widest uppercase">
-                Full-Stack Developer · FUOYE Software Engineering Student
+                The FUOYE Student Platform · by Tobix Technology
               </span>
             </div>
 
             <div className="space-y-4">
-              <h1 className="text-4xl md:text-5xl lg:text-[3.4rem] font-bold leading-[1.1] tracking-tight text-pretty">
-                Hi, I&apos;m{" "}
+              <h1 className="text-4xl md:text-5xl lg:text-[3.4rem] font-bold leading-[1.1] tracking-tight text-balance">
+                Everything you need to{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-sky-400">
-                  Ikeh Dominion
-                </span>
+                  start and survive school
+                </span>{" "}
+                at FUOYE
               </h1>
               <p className="text-base md:text-lg text-gray-400 leading-relaxed max-w-xl">
-                I build fast, real-world web applications and teach digital marketing. Founder of{" "}
-                <span className="text-cyan-400 font-semibold">Tobix Technology</span> — and a Software
-                Engineering student at{" "}
-                <span className="text-cyan-400 font-semibold">Federal University Oye-Ekiti (FUOYE)</span>.
+                Find verified accommodation and negotiate the price with TobixAI, check cut-off marks,
+                follow the JAMB admission guide, match with a roommate, and pick up real digital skills —
+                all in one trusted platform built for Federal University Oye-Ekiti students.
               </p>
               <p className="text-sm text-gray-500 leading-relaxed max-w-lg">
-                Because I study at FUOYE, I built tools that make life easier for incoming and current
-                students — from finding accommodation to navigating JAMB admission. Get familiar with what
-                I&apos;m building.
+                Payments stay protected in escrow until you inspect your room, so you never get scammed
+                searching for a place to stay.
               </p>
             </div>
 
@@ -195,8 +193,8 @@ export default function HomePage() {
                 size="lg"
                 className="bg-cyan-400 hover:bg-cyan-300 text-[#080d17] font-bold px-8 rounded-xl shadow-lg shadow-cyan-400/20 transition-all duration-200 hover:-translate-y-0.5"
               >
-                <Link href="/courses">
-                  Explore Courses <ArrowRight className="ml-2 h-4 w-4" />
+                <Link href="/accommodation">
+                  Find Accommodation <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
               <Button
@@ -205,58 +203,63 @@ export default function HomePage() {
                 variant="outline"
                 className="border-white/15 text-white hover:bg-white/5 rounded-xl bg-transparent transition-all duration-200 hover:-translate-y-0.5"
               >
-                <Link href="/about">About Me</Link>
+                <Link href="/admission">Check Cut-off Marks</Link>
               </Button>
             </div>
 
-            {/* Tags */}
+            {/* Trust signals */}
             <div className="flex items-center gap-3 flex-wrap pt-2">
               <div className="flex items-center gap-1.5 text-xs text-gray-500">
                 <MapPin className="h-3.5 w-3.5 text-cyan-400" />
-                <span>Oye-Ekiti, Nigeria</span>
+                <span>Verified rooms near campus</span>
               </div>
               <span className="text-white/20">·</span>
               <div className="flex items-center gap-1.5 text-xs text-gray-500">
-                <Code2 className="h-3.5 w-3.5 text-cyan-400" />
-                <span>Software Engineering, FUOYE</span>
+                <MessageCircle className="h-3.5 w-3.5 text-cyan-400" />
+                <span>TobixAI negotiates for you</span>
               </div>
               <span className="text-white/20">·</span>
               <div className="flex items-center gap-1.5 text-xs text-gray-500">
                 <Briefcase className="h-3.5 w-3.5 text-cyan-400" />
-                <span>Founder, Tobix Tech</span>
+                <span>Escrow-protected payments</span>
               </div>
             </div>
           </div>
 
-          {/* Right — stats card */}
+          {/* Right — what's on the platform */}
           <div className="hidden lg:block">
             <div className="bg-[#0c1525] border border-white/8 rounded-2xl p-7 space-y-5">
               <div className="flex items-center justify-between border-b border-white/8 pb-4">
                 <div>
-                  <p className="text-xs text-gray-500 uppercase tracking-widest">Building</p>
-                  <p className="text-white font-bold text-lg mt-1">Tobix Technology</p>
+                  <p className="text-xs text-gray-500 uppercase tracking-widest">On the platform</p>
+                  <p className="text-white font-bold text-lg mt-1">Built for FUOYE students</p>
                 </div>
                 <div className="w-10 h-10 rounded-xl bg-cyan-400/10 border border-cyan-400/20 flex items-center justify-center">
-                  <Code2 className="h-5 w-5 text-cyan-400" />
+                  <GraduationCap className="h-5 w-5 text-cyan-400" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { label: "Projects Live", value: "3+" },
-                  { label: "Courses Offered", value: "6+" },
-                  { label: "Skills", value: "12+" },
-                  { label: "University", value: "FUOYE" },
+                  { icon: Home, label: "Accommodation", desc: "Verified rooms" },
+                  { icon: GraduationCap, label: "Admission", desc: "Cut-offs & JAMB" },
+                  { icon: UserPlus, label: "Roommates", desc: "Find a match" },
+                  { icon: BookOpen, label: "Skill Courses", desc: "Web & ads" },
                 ].map((s) => (
-                  <div key={s.label} className="bg-white/3 rounded-xl p-4">
-                    <p className="text-cyan-400 font-bold text-xl">{s.value}</p>
-                    <p className="text-gray-500 text-xs mt-1">{s.label}</p>
+                  <div key={s.label} className="bg-white/3 rounded-xl p-4 space-y-2">
+                    <s.icon className="h-4 w-4 text-cyan-400" />
+                    <div>
+                      <p className="text-white font-semibold text-sm">{s.label}</p>
+                      <p className="text-gray-500 text-xs mt-0.5">{s.desc}</p>
+                    </div>
                   </div>
                 ))}
               </div>
               <div className="bg-cyan-400/5 border border-cyan-400/15 rounded-xl p-4">
-                <p className="text-xs text-gray-500 mb-2">Currently studying</p>
-                <p className="text-white text-sm font-semibold">B.Sc. Software Engineering</p>
-                <p className="text-cyan-400 text-xs mt-0.5">Faculty of Computing — FUOYE</p>
+                <p className="text-xs text-gray-500 mb-2">Need answers fast?</p>
+                <p className="text-white text-sm font-semibold">Talk to Tobix — a real FUOYE student</p>
+                <Link href="/talk" className="text-cyan-400 text-xs mt-1 inline-flex items-center gap-1 hover:text-cyan-300">
+                  Ask anything <ArrowRight className="h-3 w-3" />
+                </Link>
               </div>
             </div>
           </div>
