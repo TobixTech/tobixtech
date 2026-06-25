@@ -1054,7 +1054,27 @@ export default function AccommodationClient({
     setSelectedListing(null)
     setMessages([])
     setInputText("")
+    setAgentPhase(false)
   }
+
+  // Detect Phase 2: once a code is minted (price agreed), the human lister has
+  // joined and the student can chat with the agent directly. We reuse the
+  // authoritative code-status endpoint and poll gently while the chat is open.
+  useEffect(() => {
+    if (!chatOpen || !selectedListing) return
+    let cancelled = false
+    const check = () => {
+      fetchCodeStatus(sessionId, selectedListing.id).then((s) => {
+        if (!cancelled) setAgentPhase(s.status === "ready")
+      })
+    }
+    check()
+    const id = setInterval(check, 8000)
+    return () => {
+      cancelled = true
+      clearInterval(id)
+    }
+  }, [chatOpen, selectedListing, sessionId])
 
   function handleSend(text: string) {
     if (!text.trim() || isStreaming || !selectedListing) return
@@ -1827,16 +1847,28 @@ export default function AccommodationClient({
               </span>
               <span className="text-slate-600 text-xs">|</span>
               <span className="text-xs text-slate-400">{selectedListing.type}</span>
-              {messages.length > 0 && (
-                <span className="ml-auto flex items-center gap-1 text-slate-500 text-xs">
-                  <History size={11} />
-                  History loaded
+              {agentPhase ? (
+                <span className="ml-auto flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  Agent joined
                 </span>
+              ) : (
+                messages.length > 0 && (
+                  <span className="ml-auto flex items-center gap-1 text-slate-500 text-xs">
+                    <History size={11} />
+                    History loaded
+                  </span>
+                )
               )}
             </div>
 
-            {/* Messages */}
-            <div className="flex-1 overflow-y-auto px-5 py-4 space-y-3">
+            {/* Phase 2: agent has joined — direct student↔lister chat with /ai command */}
+            {agentPhase && selectedListing && (
+              <ListerChatView sessionId={sessionId} accommodationId={selectedListing.id} />
+            )}
+
+            {/* Messages (AI negotiation — Phase 1) */}
+            <div className={`flex-1 overflow-y-auto px-5 py-4 space-y-3 ${agentPhase ? "hidden" : ""}`}>
               {historyLoading ? (
                 <div className="flex items-center justify-center h-full">
                   <div className="flex gap-1">
@@ -1941,20 +1973,20 @@ export default function AccommodationClient({
             </div>
 
             {/* Rate limit banner */}
-            {rateLimitError && (
+            {rateLimitError && !agentPhase && (
               <div className="mx-4 mb-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2.5 flex items-start gap-2">
                 <AlertTriangle size={14} className="text-amber-400 shrink-0 mt-0.5" />
                 <p className="text-amber-200 text-xs leading-relaxed">{rateLimitError}</p>
               </div>
             )}
 
-            {/* Input */}
+            {/* Input (Phase 1 — hidden once the agent joins; Phase 2 has its own input) */}
             <form
               onSubmit={(e) => {
                 e.preventDefault()
                 handleSend(inputText)
               }}
-              className="px-4 py-3 border-t border-slate-700/50 flex gap-2"
+              className={`px-4 py-3 border-t border-slate-700/50 flex gap-2 ${agentPhase ? "hidden" : ""}`}
             >
               <input
                 value={inputText}

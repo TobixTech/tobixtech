@@ -22,6 +22,7 @@
 // ============================================================================
 
 import { createClient as createSupabaseClient, type SupabaseClient } from "@supabase/supabase-js"
+import { activateAgentPhase } from "@/lib/chat-phase"
 
 // ─────────────────────────────────────────────────────────────────────────
 // Constants
@@ -661,6 +662,20 @@ export async function getOrMintCodeForSession(
     })
     .eq("session_id", sessionId)
     .eq("accommodation_id", accommodationId)
+
+  // Lock the price and bring the human lister (agent) into the chat (Phase 2).
+  // Best-effort: never block code minting on notification/phase failures.
+  try {
+    await activateAgentPhase({
+      sessionId,
+      accommodationId,
+      personCode,
+      agreedPrice: totalPrice,
+      studentName: verifiedByName,
+    })
+  } catch (err) {
+    console.error("[agreement-code] activateAgentPhase failed:", err)
+  }
 
   return {
     status: "ready",
