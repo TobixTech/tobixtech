@@ -182,7 +182,7 @@ export default function HomePage() {
                 all in one trusted platform built for Federal University Oye-Ekiti students.
               </p>
               <p className="text-sm text-gray-500 leading-relaxed max-w-lg">
-                Payments stay protected in escrow until you inspect your room, so you never get scammed
+                Payments stay protected in escrow until you or the Tobix staff inspect your room, so you never get scammed
                 searching for a place to stay.
               </p>
             </div>
