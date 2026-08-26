@@ -12,8 +12,18 @@ function getResend(): Resend {
   return _resend
 }
 
-const FROM_EMAIL = "Tobix Technology <noreply@tobixfuoye.com.ng>"
-const SUPPORT_EMAIL = "support@tobixfuoye.com.ng"
+// Resend requires the sender domain to be verified. Keep the current domain as
+// the safe fallback, but allow production to select the exact verified address.
+const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "Tobix Technology <noreply@tobixfuoye.com.ng>"
+const SUPPORT_EMAIL = process.env.RESEND_REPLY_TO || "support@tobixfuoye.com.ng"
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+function normalizeRecipients(to: string | string[]) {
+  const values = (Array.isArray(to) ? to : [to])
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean)
+  return [...new Set(values)]
+}
 
 // ── Email Types ─────────────────────────────────────────────────────────────
 
@@ -183,7 +193,7 @@ export function paymentReminderEmail(data: {
   return baseTemplate(content, `₦${data.outstanding.toLocaleString()} outstanding on your booking`)
 }
 
-// ── Roommate Match Email ────────────────────────────────────────────────────
+// ── Roommate Match Email ──────────────────────────────���─────────────────────
 
 export function roommateMatchEmail(data: {
   name: string
@@ -400,13 +410,27 @@ export async function sendEmail(params: {
     return { ok: false, error: "Email not configured" }
   }
 
+  const recipients = normalizeRecipients(params.to)
+  if (recipients.length === 0 || recipients.some((email) => !EMAIL_RE.test(email))) {
+    console.error("[email] Invalid recipient list", { count: recipients.length })
+    return { ok: false, error: "Invalid recipient email address" }
+  }
+  const replyTo = params.replyTo?.trim() || SUPPORT_EMAIL
+  if (!EMAIL_RE.test(replyTo)) {
+    console.error("[email] Invalid reply-to address")
+    return { ok: false, error: "Invalid reply-to email address" }
+  }
+  if (!params.subject.trim() || !params.html.trim()) {
+    return { ok: false, error: "Email subject and content are required" }
+  }
+
   try {
     const { data, error } = await getResend().emails.send({
       from: FROM_EMAIL,
-      to: Array.isArray(params.to) ? params.to : [params.to],
-      subject: params.subject,
+      to: recipients,
+      subject: params.subject.trim(),
       html: params.html,
-      replyTo: params.replyTo ?? SUPPORT_EMAIL,
+      replyTo,
     })
 
     if (error) {
