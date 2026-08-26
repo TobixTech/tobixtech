@@ -236,17 +236,19 @@ function VerificationUploadCard({
         method: "POST",
         body: form,
       })
-      const json = await res.json()
+      const json = await res.json().catch(() => ({}))
       if (!res.ok || !json.url) {
-        setError(json.error ?? "Upload failed. Please try again.")
+        setError(json.error ?? `Upload failed (${res.status || "network"}). Please try again.`)
         return
       }
       setUploadedUrl(json.url)
       onUploaded(json.url)
     } catch {
-      setError("Upload failed. Please try again.")
+      setError("Could not reach the upload service. Check your connection and try again.")
     } finally {
       setUploading(false)
+      // Allow mobile users to select the same photo again after a failure.
+      if (fileInputRef.current) fileInputRef.current.value = ""
     }
   }
 
