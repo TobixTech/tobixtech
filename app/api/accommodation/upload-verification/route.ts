@@ -26,12 +26,25 @@ export async function POST(req: NextRequest) {
   try {
     const form = await req.formData()
     const file = form.get("file") as File | null
-    const sessionId = (form.get("sessionId") as string | null)?.trim()
-    const accommodationId = (form.get("accommodationId") as string | null)?.trim()
+    const sessionId = (
+      (form.get("sessionId") as string | null) ??
+      (form.get("session_id") as string | null)
+    )?.trim()
+    const accommodationId = (
+      (form.get("accommodationId") as string | null) ??
+      (form.get("accommodation_id") as string | null)
+    )?.trim()
 
     if (!file) return NextResponse.json({ error: "No file provided" }, { status: 400 })
     if (!sessionId || !accommodationId) {
       return NextResponse.json({ error: "Missing sessionId or accommodationId" }, { status: 400 })
+    }
+
+    // Reject malformed IDs before uploading a file. This prevents orphaned
+    // blobs when a mobile browser submits stale or incomplete chat state.
+    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+    if (!uuidPattern.test(sessionId) || !uuidPattern.test(accommodationId)) {
+      return NextResponse.json({ error: "Invalid chat or accommodation ID" }, { status: 400 })
     }
     if (!file.type.startsWith("image/")) {
       return NextResponse.json({ error: "File must be an image" }, { status: 400 })
@@ -62,34 +75,64 @@ export async function POST(req: NextRequest) {
     //   - the AI gets a real turn to respond ("Thanks, photo received")
     // If a chat row doesn't exist yet, we create a skeleton so the pending
     // URL has somewhere to live before the first AI reply.
-    const { data: existingChat } = await db
-      .from("chat_histories")
-      .select("id")
-      .eq("session_id", sessionId)
-      .eq("accommodation_id", accommodationId)
+    const { data: accom } = await db
+      .from("accommodations")
+      .select("name")
+      .eq("id", accommodationId)
       .maybeSingle()
 
-    if (existingChat?.id) {
-      await db
-        .from("chat_histories")
-        .update({
-          pending_verification_image_url: blob.url,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("id", existingChat.id)
-    } else {
-      const { data: accom } = await db
-        .from("accommodations")
-        .select("name")
-        .eq("id", accommodationId)
-        .maybeSingle()
-      await db.from("chat_histories").insert({
+    // Update existing chats without touching their message history. If this
+    // is the first request, insert a skeleton; a concurrent insert is handled
+    // by retrying the safe update instead of returning the old 409 failure.
+    const pendingUpdate = {
+      pending_verification_image_url: blob.url,
+      updated_at: new Date().toISOString(),
+    }
+    const { data: updatedChat, error: updateError } = await db
+      .from("chat_histories")
+      .update(pendingUpdate)
+      .eq("session_id", sessionId)
+      .eq("accommodation_id", accommodationId)
+      .select("id")
+      .maybeSingle()
+
+    if (updateError) {
+      console.error("[upload-verification] chat update failed:", {
+        code: updateError.code,
+        message: updateError.message,
+      })
+      return NextResponse.json({ error: "Could not save this photo. Please retry." }, { status: 503 })
+    }
+
+    if (!updatedChat) {
+      const { error: insertError } = await db.from("chat_histories").insert({
         session_id: sessionId,
         accommodation_id: accommodationId,
         accommodation_name: accom?.name ?? "Unknown",
         messages: [],
         pending_verification_image_url: blob.url,
       })
+
+      if (insertError && insertError.code !== "23505") {
+        console.error("[upload-verification] chat insert failed:", {
+          code: insertError.code,
+          message: insertError.message,
+        })
+        return NextResponse.json({ error: "Could not save this photo. Please retry." }, { status: 503 })
+      }
+
+      // Another request created the row between update and insert.
+      if (insertError?.code === "23505") {
+        const { error: retryError } = await db
+          .from("chat_histories")
+          .update(pendingUpdate)
+          .eq("session_id", sessionId)
+          .eq("accommodation_id", accommodationId)
+        if (retryError) {
+          console.error("[upload-verification] concurrent chat update failed:", retryError.message)
+          return NextResponse.json({ error: "Could not save this photo. Please retry." }, { status: 503 })
+        }
+      }
     }
 
     // 3. If a code ALREADY exists for this session, stamp it live so the
