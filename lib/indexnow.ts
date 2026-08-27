@@ -27,10 +27,10 @@ const SITE_URL = (
  * a unique value via the INDEXNOW_KEY env var in production. The key
  * is public — its only role is anti-spam, not authentication.
  */
-const DEFAULT_KEY = "tobixtech-fuoye-indexnow-2026"
+const INDEXNOW_KEY = process.env.INDEXNOW_KEY?.trim()
 
 export function getIndexNowKey(): string {
-  return process.env.INDEXNOW_KEY ?? DEFAULT_KEY
+  return INDEXNOW_KEY ?? ""
 }
 
 export function getIndexNowKeyLocation(): string {
@@ -50,10 +50,12 @@ export async function pingIndexNow(urls: string | string[]): Promise<void> {
     .map((u) => (u.startsWith("http") ? u : `${SITE_URL}${u.startsWith("/") ? u : `/${u}`}`))
     .filter(Boolean)
 
-  if (list.length === 0) return
+  // IndexNow is optional. Never call the external endpoint with a fallback or
+  // missing key; this avoids noisy timeouts and invalid submissions.
+  const key = getIndexNowKey()
+  if (list.length === 0 || !key) return
 
   const host = new URL(SITE_URL).host
-  const key = getIndexNowKey()
 
   const payload = {
     host,

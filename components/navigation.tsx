@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu, X, Home, BookOpen, User, Phone, Briefcase, GraduationCap, MessageSquare, Users, Map } from "lucide-react"
+import { Menu, X, ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
 import Image from "next/image"
@@ -67,25 +67,27 @@ export function Navigation() {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-1">
-            {navItems.map((item) => {
+            {navItems.slice(0, 4).map((item) => {
               const isActive = pathname === item.href
               return (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className={`relative px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 ${
-                    isActive
-                      ? "text-cyan-400 bg-cyan-400/10"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                  }`}
-                >
+                <Link key={item.name} href={item.href} className={`px-3 py-2 rounded-md text-xs font-medium transition-colors ${isActive ? "text-foreground bg-foreground/8" : "text-muted-foreground hover:text-foreground hover:bg-foreground/5"}`}>
                   {item.name}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3 h-0.5 bg-cyan-400 rounded-full" />
-                  )}
                 </Link>
               )
             })}
+            <details className="relative group">
+              <summary className="flex cursor-pointer list-none items-center gap-1 rounded-md px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground">
+                Explore <ChevronDown className="h-3 w-3 transition-transform group-open:rotate-180" />
+              </summary>
+              <div className="absolute right-0 top-full mt-2 w-72 rounded-xl border border-border/70 bg-background/90 p-2 shadow-2xl shadow-black/20 backdrop-blur-xl">
+                <div className="px-3 pb-2 pt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Student tools</div>
+                {navItems.slice(4).map((item) => (
+                  <Link key={item.name} href={item.href} className="flex items-center rounded-lg px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground">
+                    {item.name}
+                  </Link>
+                ))}
+              </div>
+            </details>
           </div>
 
           {/* Right CTA */}

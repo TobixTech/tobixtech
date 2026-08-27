@@ -108,7 +108,7 @@ export async function POST(req: NextRequest) {
     .trim()
     .slice(0, 200) + (post.body.length > 200 ? "..." : "")
 
-  const postUrl = `https://tobixtech.com.ng/talk/${post.slug}`
+  const postUrl = `${process.env.NEXT_PUBLIC_SITE_URL || "https://tobixfuoye.com.ng"}/talk/${post.slug}`
 
   // Send emails (in batches to avoid rate limits)
   // Resend: 5 requests/second limit, so max 2-3 per batch with 400ms delay

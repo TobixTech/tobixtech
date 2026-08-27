@@ -136,6 +136,7 @@ interface Accommodation {
   campus: string | null
   area: string | null
   high_transport: boolean | null
+  lister_commission: number | null
 }
 
 interface BookingGroupSummary {
@@ -356,6 +357,10 @@ export default function AdminPage() {
   const [academicYearInput, setAcademicYearInput] = useState("2026/2027")
   const [listingsOpen, setListingsOpen] = useState(true)
   const [togglingListings, setTogglingListings] = useState(false)
+  const [platformFee, setPlatformFee] = useState("")
+  const [vatFee, setVatFee] = useState("")
+  const [korapayFee, setKorapayFee] = useState("")
+  const [feeSaving, setFeeSaving] = useState(false)
   const [roommateSeekersMap, setRoommateSeekersMap] = useState<Record<string, RoommateSeeker[]>>({})
   const [roommateSeekersAll, setRoommateSeekersAll] = useState<RoommateSeeker[]>([])
   const [expandedRoommateAccom, setExpandedRoommateAccom] = useState<string | null>(null)
@@ -450,10 +455,11 @@ export default function AdminPage() {
           .select("id, code, group_id, slot_number, share_amount, payment_status, occupant_name, occupant_whatsapp, verified_by_name, paid_at, created_at")
           .not("group_id", "is", null)
           .order("slot_number", { ascending: true }),
+        supabase.from("payment_fee_settings").select("platform_fee_amount, vat_rate_basis_points, processing_fee_amount, currency").eq("is_active", true).maybeSingle(),
       ])
 
-      const val = <T,>(r: PromiseSettledResult<T>, fallback: T): T =>
-        r.status === "fulfilled" ? r.value : fallback
+      const val = <T,>(r: PromiseSettledResult<T>, fallback: unknown): T =>
+        r.status === "fulfilled" ? r.value : fallback as T
 
       const accoms    = val(results[0], { data: [] }) as { data: Accommodation[] | null }
       const posts     = val(results[1], { data: [] }) as { data: BlogPost[] | null }
@@ -471,6 +477,7 @@ export default function AdminPage() {
       const roommateRows = val(results[13], { data: [] }) as { data: RoommateSeeker[] | null }
       const bookingGroupsRows = val(results[14], { data: [] }) as { data: BookingGroupSummary[] | null }
       const bookingSlotsRows = val(results[15], { data: [] }) as { data: AgreementSlot[] | null }
+      const feeSettings = val(results[16], { data: null } as never) as { data: { platform_fee_amount: number; vat_rate_basis_points: number; processing_fee_amount: number } | null }
 
       setAccommodations(accoms.data || [])
       setBlogPosts(posts.data || [])
@@ -488,8 +495,11 @@ export default function AdminPage() {
       const yr = settingsMap["academic_year"] ?? "2026/2027"
       setAcademicYear(yr)
       setAcademicYearInput(yr)
-      setListingsOpen(settingsMap["listings_open"] !== "false")
-      // Flat list for the dedicated Roommate Matching tab
+  setListingsOpen(settingsMap["listings_open"] !== "false")
+  setPlatformFee(feeSettings.data ? String(feeSettings.data.platform_fee_amount) : "")
+  setVatFee(feeSettings.data ? String(feeSettings.data.vat_rate_basis_points / 100) : "")
+  setKorapayFee(feeSettings.data ? String(feeSettings.data.processing_fee_amount) : "")
+  // Flat list for the dedicated Roommate Matching tab
       setRoommateSeekersAll(roommateRows.data || [])
       // Group by accommodation_id for the inline accommodation view
       const rmMap: Record<string, RoommateSeeker[]> = {}
@@ -681,6 +691,22 @@ export default function AdminPage() {
     setAcademicYear(academicYearInput.trim())
     flash(`Academic year updated to ${academicYearInput.trim()}`)
     setSaving(false)
+  }
+
+  async function saveFeeSettings() {
+  setFeeSaving(true)
+  const platform = Math.max(0, Math.floor(Number(platformFee || 0)))
+  const vatRate = Math.max(0, Math.min(100, Number(vatFee || 0)))
+  const processing = Math.max(0, Math.floor(Number(korapayFee || 0)))
+  const { error } = await supabase.from("payment_fee_settings").update({
+  platform_fee_amount: platform,
+  vat_rate_basis_points: Math.round(vatRate * 100),
+  processing_fee_amount: processing,
+  currency: "NGN",
+  updated_at: new Date().toISOString(),
+  }).eq("is_active", true)
+  flash(error ? "Could not save fee settings." : "Payment fees updated.")
+  setFeeSaving(false)
   }
 
   async function toggleListings(open: boolean) {
@@ -1394,15 +1420,24 @@ export default function AdminPage() {
                           className={inputCls}
                         />
                       </Field>
-                      <Field label="Max Price (₦) — Starting listed price">
-                        <input
-                          type="number"
-                          value={editingAccom.max_price ?? 0}
-                          onChange={(e) => setEditingAccom({ ...editingAccom, max_price: Number(e.target.value) })}
-                          className={inputCls}
-                        />
-                      </Field>
-                      <Field label="Landlord WhatsApp">
+                  <Field label="Max Price (₦) — Starting listed price">
+                    <input
+                      type="number"
+                      value={editingAccom.max_price ?? 0}
+                      onChange={(e) => setEditingAccom({ ...editingAccom, max_price: Number(e.target.value) })}
+                      className={inputCls}
+                    />
+                  </Field>
+                  <Field label="Lister Commission (₦) per booking">
+                    <input
+                      type="number"
+                      min="0"
+                      value={editingAccom.lister_commission ?? 0}
+                      onChange={(e) => setEditingAccom({ ...editingAccom, lister_commission: Number(e.target.value) })}
+                      className={inputCls}
+                    />
+                  </Field>
+                  <Field label="Landlord WhatsApp">
                         <input
                           type="text"
                           value={editingAccom.landlord_whatsapp ?? ""}
@@ -3054,11 +3089,11 @@ export default function AdminPage() {
                           <span className="text-slate-600 text-xs font-mono">{a.code}</span>
                         </div>
                         <p className="text-white text-sm font-medium">
-                          {(a as Record<string, unknown>).accommodation_name as string || "—"}
+                          {a.accommodation_name || "—"}
                         </p>
                         <p className="text-slate-400 text-xs">
                           {a.student_name ? `${a.student_name} · ${a.student_contact} · ` : ""}
-                          ₦{((a as Record<string, unknown>).negotiated_price as number | undefined ?? a.agreed_price)?.toLocaleString() ?? "—"}
+                          ₦{(a.negotiated_price ?? a.agreed_price)?.toLocaleString() ?? "—"}
                         </p>
                         <p className="text-slate-600 text-xs mt-0.5">
                           {new Date(a.created_at).toLocaleDateString()}
@@ -3324,17 +3359,29 @@ export default function AdminPage() {
                       </div>
 
                       {/* Existing media preview */}
-                      {(mediaImgUrls || mediaVideoUrl) && (
-                        <div className="space-y-2">
+                      {(mediaImgUrls || mediaVideoUrl || mediaExtraFiles) && (
+                        <div className="space-y-3 rounded-xl border border-slate-700/50 bg-slate-950/40 p-3">
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Uploaded by this user</p>
                           {mediaImgUrls && (
-                            <div className="grid grid-cols-4 gap-1.5">
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                               {mediaImgUrls.split(",").map((u, i) => u.trim() && (
-                                <img key={i} src={u.trim()} alt="" className="w-full h-14 object-cover rounded-lg border border-slate-700/50" />
+                                <a key={i} href={u.trim()} target="_blank" rel="noreferrer" className="group overflow-hidden rounded-lg border border-slate-700/50">
+                                  <img src={u.trim()} alt={`Uploaded accommodation photo ${i + 1}`} className="h-20 w-full object-cover transition-transform group-hover:scale-105" />
+                                </a>
                               ))}
                             </div>
                           )}
                           {mediaVideoUrl && (
-                            <video src={mediaVideoUrl} controls className="w-full rounded-lg border border-slate-700/50 max-h-32" />
+                            <video src={mediaVideoUrl} controls className="w-full rounded-lg border border-slate-700/50 max-h-48" />
+                          )}
+                          {mediaExtraFiles && (
+                            <div className="flex flex-col gap-1">
+                              {mediaExtraFiles.split(",").map((u, i) => u.trim() && (
+                                <a key={i} href={u.trim()} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-xs text-cyan-400 hover:text-cyan-300">
+                                  <FileText size={13} /> Uploaded file {i + 1}
+                                </a>
+                              ))}
+                            </div>
                           )}
                         </div>
                       )}
@@ -3576,6 +3623,35 @@ export default function AdminPage() {
                       ))}
                     </div>
                   </div>
+                </div>
+
+                {/* Payment Fee Controls */}
+                <div className="bg-slate-900 border border-cyan-500/20 rounded-2xl p-6 space-y-5">
+                  <div>
+                    <h3 className="text-white font-semibold text-sm">Accommodation Payment Fees</h3>
+                    <p className="text-slate-500 text-xs mt-1 leading-relaxed">Set fixed NGN charges used by the Korapay checkout. Leave a field blank or 0 to disable that charge.</p>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {[
+                      ["Platform fee", platformFee, setPlatformFee, "platform fee"],
+                      ["VAT rate (%)", vatFee, setVatFee, "e.g. 7.5"],
+                      ["Korapay processing fee", korapayFee, setKorapayFee, "processing fee"],
+                    ].map(([label, value, setter, placeholder]) => (
+                      <label key={label as string} className="space-y-1.5">
+                        <span className="text-slate-400 text-xs">{label as string}</span>
+                        <input
+                          type="number"
+                          min="0"
+                          inputMode="numeric"
+                          value={value as string}
+                          onChange={(e) => (setter as (value: string) => void)(e.target.value)}
+                          placeholder={placeholder as string}
+                          className={inputCls}
+                        />
+                      </label>
+                    ))}
+                  </div>
+                  <button onClick={saveFeeSettings} disabled={feeSaving} className="bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-slate-900 font-semibold text-sm px-5 py-2.5 rounded-xl">{feeSaving ? "Saving..." : "Save payment fees"}</button>
                 </div>
 
                 {/* New Listings Toggle Card */}

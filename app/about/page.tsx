@@ -4,7 +4,13 @@ import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Download, MapPin, Calendar, Award } from "lucide-react"
+import { Download, MapPin, Calendar, Award, ArrowRight, ExternalLink } from "lucide-react"
+
+const projects = [
+  { name: "FrixTalk", desc: "Mental wellness communication platform — pour your heart out and feel lighter.", url: "https://frixtalk.space", tag: "Live", accent: "blue" },
+  { name: "moBix TV", desc: "Premium streaming entertainment platform for African audiences.", url: "https://mobixtv.online", tag: "Live", accent: "indigo" },
+  { name: "FUOYE Student Hub", desc: "Accommodation finder, cut-off marks, JAMB guide, and campus resources for FUOYE students.", url: "/admission", tag: "Ongoing", accent: "green", internal: true },
+]
 
 const PAGE_URL = "https://tobixfuoye.com.ng/about"
 // Same-origin image so Google's image crawler indexes it reliably.
@@ -254,6 +260,45 @@ export default function AboutPage() {
             </div>
           </CardContent>
         </Card>
+
+        {/* What I've Built */}
+        <section className="mb-16" aria-labelledby="projects-heading">
+          <div className="mb-6">
+            <p className="text-sm font-semibold uppercase tracking-widest text-blue-500 mb-2">What I&apos;ve Built</p>
+            <div className="flex items-end justify-between gap-4">
+              <h2 id="projects-heading" className="text-2xl font-bold">Projects</h2>
+              <Link href="/projects" className="text-sm text-blue-500 hover:text-blue-600 inline-flex items-center gap-1">
+                View all <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {projects.map((project) => (
+              <Card key={project.name} className="h-full transition-shadow hover:shadow-md">
+                <CardHeader className="pb-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <CardTitle className="text-lg">{project.name}</CardTitle>
+                    <span className="text-xs rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-300 px-2 py-1">
+                      {project.tag}
+                    </span>
+                  </div>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-4">
+                  <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-300">{project.desc}</p>
+                  {project.internal ? (
+                    <Link href={project.url} className="text-sm font-semibold text-blue-500 hover:text-blue-600 inline-flex items-center gap-1">
+                      Visit <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  ) : (
+                    <a href={project.url} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-blue-500 hover:text-blue-600 inline-flex items-center gap-1">
+                      Visit <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
 
         {/* Fun Facts */}
         <Card>

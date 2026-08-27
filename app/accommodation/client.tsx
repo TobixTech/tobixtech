@@ -38,6 +38,7 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
+import { KorapayAccommodationPayment } from "@/components/korapay-accommodation-payment"
 import { createClient } from "@/lib/supabase/client"
 import { EmailGateModal, useEmailGate } from "@/components/email-gate-modal"
 import { hasStoredEmail, getLocalUserInfo, linkSessionToProfile, trackAIConversation } from "@/lib/user-profile"
@@ -605,11 +606,18 @@ function AgreementCodeSticker({
         target="_blank"
         rel="noopener noreferrer"
         className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 px-2.5 py-1.5 text-[11px] font-semibold text-cyan-300 transition-colors"
-      >
-        Open booking page
-        <ExternalLink size={11} />
-      </a>
-    </div>
+  >
+  Open booking page
+  <ExternalLink size={11} />
+  </a>
+  <div className="mt-3 border-t border-cyan-500/20 pt-3">
+  <KorapayAccommodationPayment
+  personCode={data.code}
+  payerName={data.verifiedByName}
+  source="web_chat"
+  />
+  </div>
+  </div>
   )
 }
 
@@ -925,9 +933,13 @@ export default function AccommodationClient({
               setMessages(row.messages as Parameters<typeof setMessages>[0])
             } else {
               // Chat is closed or on a different listing — check if there's a new match message
-              const hasMatch = row.messages.some((m: { parts?: { text?: string }[] }) =>
-                m?.parts?.some((p) => p?.text?.includes("[MATCH_FOUND") || p?.text?.includes("[MATCH_PROPOSAL"))
-              )
+              const hasMatch = row.messages.some((m) => {
+                if (!m || typeof m !== "object") return false
+                const parts = (m as { parts?: unknown }).parts
+                return Array.isArray(parts) && parts.some((p) =>
+                  Boolean(p && typeof p === "object" && "text" in p && typeof p.text === "string" && (p.text.includes("[MATCH_FOUND") || p.text.includes("[MATCH_PROPOSAL")))
+                )
+              })
               if (hasMatch) {
                 // Re-poll the pending-match endpoint to show the banner
                 fetch(`/api/accommodation/pending-match?sessionId=${sessionId}`)
