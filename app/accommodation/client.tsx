@@ -933,9 +933,13 @@ export default function AccommodationClient({
               setMessages(row.messages as Parameters<typeof setMessages>[0])
             } else {
               // Chat is closed or on a different listing — check if there's a new match message
-              const hasMatch = row.messages.some((m: { parts?: { text?: string }[] }) =>
-                m?.parts?.some((p) => p?.text?.includes("[MATCH_FOUND") || p?.text?.includes("[MATCH_PROPOSAL"))
-              )
+              const hasMatch = row.messages.some((m) => {
+                if (!m || typeof m !== "object") return false
+                const parts = (m as { parts?: unknown }).parts
+                return Array.isArray(parts) && parts.some((p) =>
+                  Boolean(p && typeof p === "object" && "text" in p && typeof p.text === "string" && (p.text.includes("[MATCH_FOUND") || p.text.includes("[MATCH_PROPOSAL")))
+                )
+              })
               if (hasMatch) {
                 // Re-poll the pending-match endpoint to show the banner
                 fetch(`/api/accommodation/pending-match?sessionId=${sessionId}`)

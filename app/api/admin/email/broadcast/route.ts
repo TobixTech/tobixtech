@@ -58,28 +58,46 @@ export async function POST(req: NextRequest) {
         bookingCode: c.code,
       }))
   } else {
-    // Filter by payment status
+    // Broadcast to both registered profiles and booking occupants. Keep the
+    // payment filters limited to booking recipients, then deduplicate below.
+    if (recipients === "all" || !recipients) {
+      const { data: profiles } = await db
+        .from("user_profiles")
+        .select("email, name")
+        .not("email", "is", null)
+      recipientList.push(
+        ...(profiles ?? [])
+          .filter((p) => p.email)
+          .map((p) => ({ email: p.email!, name: p.name ?? "Student" }))
+      )
+    }
+
     let query = db
       .from("agreement_codes")
       .select("code, occupant_email, occupant_name, payment_status")
       .not("occupant_email", "is", null)
 
-    if (recipients === "paid") {
-      query = query.eq("payment_status", "paid")
-    } else if (recipients === "unpaid") {
-      query = query.eq("payment_status", "unpaid")
-    }
-    // "all" = no filter
+    if (recipients === "paid") query = query.eq("payment_status", "paid")
+    if (recipients === "unpaid") query = query.eq("payment_status", "unpaid")
 
     const { data: codes } = await query
+    recipientList.push(
+      ...(codes ?? [])
+        .filter((c) => c.occupant_email)
+        .map((c) => ({
+          email: c.occupant_email!,
+          name: c.occupant_name ?? "Student",
+          bookingCode: c.code,
+        }))
+    )
 
-    recipientList = (codes ?? [])
-      .filter((c) => c.occupant_email)
-      .map((c) => ({
-        email: c.occupant_email!,
-        name: c.occupant_name ?? "Student",
-        bookingCode: c.code,
-      }))
+    const seen = new Set<string>()
+    recipientList = recipientList.filter((r) => {
+      const email = r.email.trim().toLowerCase()
+      if (seen.has(email)) return false
+      seen.add(email)
+      return true
+    })
   }
 
   if (recipientList.length === 0) {

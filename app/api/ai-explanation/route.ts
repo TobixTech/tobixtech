@@ -39,7 +39,7 @@ export async function POST(request: Request) {
       model: groq("llama-3.3-70b-versatile"),
       system: systemPrompt,
       prompt: `Explain the following text clearly and concisely:\n${selectedText}`,
-      maxTokens: 500,
+      maxOutputTokens: 500,
     })
 
     return NextResponse.json({ explanation: text })

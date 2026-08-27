@@ -3089,11 +3089,11 @@ export default function AdminPage() {
                           <span className="text-slate-600 text-xs font-mono">{a.code}</span>
                         </div>
                         <p className="text-white text-sm font-medium">
-                          {(a as Record<string, unknown>).accommodation_name as string || "—"}
+                          {a.accommodation_name || "—"}
                         </p>
                         <p className="text-slate-400 text-xs">
                           {a.student_name ? `${a.student_name} · ${a.student_contact} · ` : ""}
-                          ₦{((a as Record<string, unknown>).negotiated_price as number | undefined ?? a.agreed_price)?.toLocaleString() ?? "—"}
+                          ₦{(a.negotiated_price ?? a.agreed_price)?.toLocaleString() ?? "—"}
                         </p>
                         <p className="text-slate-600 text-xs mt-0.5">
                           {new Date(a.created_at).toLocaleDateString()}
@@ -3359,17 +3359,29 @@ export default function AdminPage() {
                       </div>
 
                       {/* Existing media preview */}
-                      {(mediaImgUrls || mediaVideoUrl) && (
-                        <div className="space-y-2">
+                      {(mediaImgUrls || mediaVideoUrl || mediaExtraFiles) && (
+                        <div className="space-y-3 rounded-xl border border-slate-700/50 bg-slate-950/40 p-3">
+                          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Uploaded by this user</p>
                           {mediaImgUrls && (
-                            <div className="grid grid-cols-4 gap-1.5">
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                               {mediaImgUrls.split(",").map((u, i) => u.trim() && (
-                                <img key={i} src={u.trim()} alt="" className="w-full h-14 object-cover rounded-lg border border-slate-700/50" />
+                                <a key={i} href={u.trim()} target="_blank" rel="noreferrer" className="group overflow-hidden rounded-lg border border-slate-700/50">
+                                  <img src={u.trim()} alt={`Uploaded accommodation photo ${i + 1}`} className="h-20 w-full object-cover transition-transform group-hover:scale-105" />
+                                </a>
                               ))}
                             </div>
                           )}
                           {mediaVideoUrl && (
-                            <video src={mediaVideoUrl} controls className="w-full rounded-lg border border-slate-700/50 max-h-32" />
+                            <video src={mediaVideoUrl} controls className="w-full rounded-lg border border-slate-700/50 max-h-48" />
+                          )}
+                          {mediaExtraFiles && (
+                            <div className="flex flex-col gap-1">
+                              {mediaExtraFiles.split(",").map((u, i) => u.trim() && (
+                                <a key={i} href={u.trim()} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-xs text-cyan-400 hover:text-cyan-300">
+                                  <FileText size={13} /> Uploaded file {i + 1}
+                                </a>
+                              ))}
+                            </div>
                           )}
                         </div>
                       )}
