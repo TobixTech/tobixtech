@@ -1,0 +1,65 @@
+import { createServiceClient } from "@/lib/supabase/service"
+
+export type PricingInput = {
+  rentAmount: number
+  listerCommissionAmount?: number | null
+  settings?: FeeSettings
+}
+
+export type FeeSettings = {
+  platform_fee_amount: number
+  vat_rate_basis_points: number
+  processing_fee_amount: number
+  currency: string
+}
+
+export type PricingBreakdown = {
+  currency: string
+  rentAmount: number
+  platformFee: number
+  vat: number
+  processingFee: number
+  totalAmount: number
+  listerCommission: number
+  listerPayout: number
+  vatRateBasisPoints: number
+  snapshot: Record<string, number | string>
+}
+
+function integerAmount(value: unknown, label: string) {
+  const amount = Number(value)
+  if (!Number.isSafeInteger(amount) || amount < 0) throw new Error(`${label} must be a non-negative integer`)
+  return amount
+}
+
+export async function getActiveFeeSettings(): Promise<FeeSettings> {
+  const db = createServiceClient()
+  const { data, error } = await db.from("payment_fee_settings").select("platform_fee_amount, vat_rate_basis_points, processing_fee_amount, currency").eq("is_active", true).maybeSingle()
+  if (error) throw new Error(`Unable to load payment fee settings: ${error.message}`)
+  if (!data) throw new Error("Payment fees are not configured")
+  return data as FeeSettings
+}
+
+export function calculatePricing(input: PricingInput): PricingBreakdown {
+  const rentAmount = integerAmount(input.rentAmount, "Rent amount")
+  if (rentAmount <= 0) throw new Error("Rent amount must be greater than zero")
+  const settings = input.settings
+  if (!settings) throw new Error("Payment fees are not configured")
+  const platformFee = integerAmount(settings.platform_fee_amount, "Platform fee")
+  const processingFee = integerAmount(settings.processing_fee_amount, "Processing fee")
+  const vatRate = integerAmount(settings.vat_rate_basis_points, "VAT rate")
+  const vat = Math.floor(((rentAmount + platformFee + processingFee) * vatRate) / 10000)
+  const listerCommission = Math.min(rentAmount, integerAmount(input.listerCommissionAmount ?? 0, "Lister commission"))
+  const totalAmount = rentAmount + platformFee + processingFee + vat
+  const listerPayout = rentAmount - listerCommission
+  return {
+    currency: settings.currency || "NGN",
+    rentAmount, platformFee, vat, processingFee, totalAmount,
+    listerCommission, listerPayout, vatRateBasisPoints: vatRate,
+    snapshot: { currency: settings.currency || "NGN", rentAmount, platformFee, vat, processingFee, totalAmount, listerCommission, listerPayout, vatRateBasisPoints: vatRate },
+  }
+}
+
+export function formatNaira(amount: number) {
+  return new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(amount)
+}
