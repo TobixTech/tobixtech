@@ -136,6 +136,7 @@ interface Accommodation {
   campus: string | null
   area: string | null
   high_transport: boolean | null
+  lister_commission: number | null
 }
 
 interface BookingGroupSummary {
@@ -356,6 +357,10 @@ export default function AdminPage() {
   const [academicYearInput, setAcademicYearInput] = useState("2026/2027")
   const [listingsOpen, setListingsOpen] = useState(true)
   const [togglingListings, setTogglingListings] = useState(false)
+  const [platformFee, setPlatformFee] = useState("")
+  const [vatFee, setVatFee] = useState("")
+  const [korapayFee, setKorapayFee] = useState("")
+  const [feeSaving, setFeeSaving] = useState(false)
   const [roommateSeekersMap, setRoommateSeekersMap] = useState<Record<string, RoommateSeeker[]>>({})
   const [roommateSeekersAll, setRoommateSeekersAll] = useState<RoommateSeeker[]>([])
   const [expandedRoommateAccom, setExpandedRoommateAccom] = useState<string | null>(null)
@@ -488,8 +493,11 @@ export default function AdminPage() {
       const yr = settingsMap["academic_year"] ?? "2026/2027"
       setAcademicYear(yr)
       setAcademicYearInput(yr)
-      setListingsOpen(settingsMap["listings_open"] !== "false")
-      // Flat list for the dedicated Roommate Matching tab
+  setListingsOpen(settingsMap["listings_open"] !== "false")
+  setPlatformFee(settingsMap["platform_fee_amount"] ?? "")
+  setVatFee(settingsMap["vat_fee_amount"] ?? "")
+  setKorapayFee(settingsMap["korapay_processing_fee"] ?? "")
+  // Flat list for the dedicated Roommate Matching tab
       setRoommateSeekersAll(roommateRows.data || [])
       // Group by accommodation_id for the inline accommodation view
       const rmMap: Record<string, RoommateSeeker[]> = {}
@@ -681,6 +689,21 @@ export default function AdminPage() {
     setAcademicYear(academicYearInput.trim())
     flash(`Academic year updated to ${academicYearInput.trim()}`)
     setSaving(false)
+  }
+
+  async function saveFeeSettings() {
+    setFeeSaving(true)
+    const rows = [
+      { key: "platform_fee_amount", value: platformFee.trim() },
+      { key: "vat_fee_amount", value: vatFee.trim() },
+      { key: "korapay_processing_fee", value: korapayFee.trim() },
+    ]
+    const { error } = await supabase.from("site_settings").upsert(
+      rows.map((row) => ({ ...row, updated_at: new Date().toISOString() })),
+      { onConflict: "key" },
+    )
+    flash(error ? "Could not save fee settings." : "Payment fees updated.")
+    setFeeSaving(false)
   }
 
   async function toggleListings(open: boolean) {
@@ -1394,15 +1417,24 @@ export default function AdminPage() {
                           className={inputCls}
                         />
                       </Field>
-                      <Field label="Max Price (₦) — Starting listed price">
-                        <input
-                          type="number"
-                          value={editingAccom.max_price ?? 0}
-                          onChange={(e) => setEditingAccom({ ...editingAccom, max_price: Number(e.target.value) })}
-                          className={inputCls}
-                        />
-                      </Field>
-                      <Field label="Landlord WhatsApp">
+                  <Field label="Max Price (₦) — Starting listed price">
+                    <input
+                      type="number"
+                      value={editingAccom.max_price ?? 0}
+                      onChange={(e) => setEditingAccom({ ...editingAccom, max_price: Number(e.target.value) })}
+                      className={inputCls}
+                    />
+                  </Field>
+                  <Field label="Lister Commission (₦) per booking">
+                    <input
+                      type="number"
+                      min="0"
+                      value={editingAccom.lister_commission ?? 0}
+                      onChange={(e) => setEditingAccom({ ...editingAccom, lister_commission: Number(e.target.value) })}
+                      className={inputCls}
+                    />
+                  </Field>
+                  <Field label="Landlord WhatsApp">
                         <input
                           type="text"
                           value={editingAccom.landlord_whatsapp ?? ""}
@@ -3576,6 +3608,35 @@ export default function AdminPage() {
                       ))}
                     </div>
                   </div>
+                </div>
+
+                {/* Payment Fee Controls */}
+                <div className="bg-slate-900 border border-cyan-500/20 rounded-2xl p-6 space-y-5">
+                  <div>
+                    <h3 className="text-white font-semibold text-sm">Accommodation Payment Fees</h3>
+                    <p className="text-slate-500 text-xs mt-1 leading-relaxed">Set fixed NGN charges used by the Korapay checkout. Leave a field blank or 0 to disable that charge.</p>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {[
+                      ["Platform fee", platformFee, setPlatformFee, "platform fee"],
+                      ["VAT fee", vatFee, setVatFee, "VAT"],
+                      ["Korapay processing fee", korapayFee, setKorapayFee, "processing fee"],
+                    ].map(([label, value, setter, placeholder]) => (
+                      <label key={label as string} className="space-y-1.5">
+                        <span className="text-slate-400 text-xs">{label as string}</span>
+                        <input
+                          type="number"
+                          min="0"
+                          inputMode="numeric"
+                          value={value as string}
+                          onChange={(e) => (setter as (value: string) => void)(e.target.value)}
+                          placeholder={placeholder as string}
+                          className={inputCls}
+                        />
+                      </label>
+                    ))}
+                  </div>
+                  <button onClick={saveFeeSettings} disabled={feeSaving} className="bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-slate-900 font-semibold text-sm px-5 py-2.5 rounded-xl">{feeSaving ? "Saving..." : "Save payment fees"}</button>
                 </div>
 
                 {/* New Listings Toggle Card */}

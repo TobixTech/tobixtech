@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { formatNaira, type PricingBreakdown } from "@/lib/payment-pricing"
 
-type Props = { personCode: string; payerEmail: string; payerName?: string; source?: string }
+type Props = { personCode: string; payerEmail?: string; payerName?: string; source?: string }
 
 export function KorapayAccommodationPayment({ personCode, payerEmail, payerName, source = "web" }: Props) {
   const [pricing, setPricing] = useState<PricingBreakdown | null>(null)
@@ -14,7 +14,7 @@ export function KorapayAccommodationPayment({ personCode, payerEmail, payerName,
   async function startPayment() {
     setBusy(true); setError("")
     try {
-      const response = await fetch("/api/korapay/accommodation/initialize", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ personCode, payerEmail, payerName, source }) })
+      const response = await fetch("/api/korapay/accommodation/initialize", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ personCode, ...(payerEmail ? { payerEmail } : {}), payerName, source }) })
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || "Unable to start payment")
       setPricing(data.pricing)
