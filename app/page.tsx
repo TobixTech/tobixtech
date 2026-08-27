@@ -8,7 +8,6 @@ import {
   Users,
   GraduationCap,
   Briefcase,
-  ExternalLink,
   MapPin,
   MessageCircle,
   HelpCircle,
@@ -43,37 +42,6 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
 }
-
-const projects = [
-  {
-    name: "FrixTalk",
-    desc: "Mental wellness communication platform — pour your heart out, feel lighter.",
-    url: "https://frixtalk.space",
-    tag: "Live",
-    color: "text-cyan-400",
-    border: "border-cyan-400/20",
-    bg: "bg-cyan-400/5",
-  },
-  {
-    name: "moBix TV",
-    desc: "Premium streaming entertainment platform for African audiences.",
-    url: "https://mobixtv.online",
-    tag: "Live",
-    color: "text-sky-400",
-    border: "border-sky-400/20",
-    bg: "bg-sky-400/5",
-  },
-  {
-    name: "FUOYE Student Hub",
-    desc: "Accommodation finder, cut-off marks, JAMB guide and campus resources for FUOYE students.",
-    url: "/admission",
-    tag: "Ongoing",
-    color: "text-teal-400",
-    border: "border-teal-400/20",
-    bg: "bg-teal-400/5",
-    internal: true,
-  },
-]
 
 const fuoyeTools = [
   {
@@ -278,61 +246,6 @@ export default function HomePage() {
               >
                 {s}
               </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Projects ── */}
-      <section className="py-20 px-4 md:px-12 lg:px-24">
-        <div className="max-w-7xl mx-auto space-y-10">
-          <div className="flex items-end justify-between gap-4">
-            <div className="space-y-2">
-              <div className="flex items-center gap-3">
-                <div className="h-px w-8 bg-cyan-400" />
-                <span className="text-cyan-400 text-xs font-semibold tracking-widest uppercase">What I&apos;ve Built</span>
-              </div>
-              <h2 className="text-2xl md:text-3xl font-bold">Projects</h2>
-            </div>
-            <Link
-              href="/projects"
-              className="text-cyan-400 text-xs font-medium hover:text-cyan-300 flex items-center gap-1 shrink-0"
-            >
-              View all <ArrowRight className="h-3 w-3" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {projects.map((p) => (
-              <div
-                key={p.name}
-                className={`${p.bg} border ${p.border} rounded-2xl p-6 flex flex-col gap-4 hover:scale-[1.01] transition-transform duration-200`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className={`text-base font-bold ${p.color}`}>{p.name}</span>
-                  <span className="text-xs bg-white/5 border border-white/10 text-gray-400 px-2 py-0.5 rounded-full">
-                    {p.tag}
-                  </span>
-                </div>
-                <p className="text-gray-400 text-sm leading-relaxed flex-1">{p.desc}</p>
-                {p.internal ? (
-                  <Link
-                    href={p.url}
-                    className={`flex items-center gap-1.5 text-xs font-semibold ${p.color} hover:underline`}
-                  >
-                    Visit <ArrowRight className="h-3 w-3" />
-                  </Link>
-                ) : (
-                  <a
-                    href={p.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`flex items-center gap-1.5 text-xs font-semibold ${p.color} hover:underline`}
-                  >
-                    Visit <ExternalLink className="h-3 w-3" />
-                  </a>
-                )}
-              </div>
             ))}
           </div>
         </div>
