@@ -16,14 +16,19 @@ export function KorapayAccommodationPayment({ personCode, payerEmail, payerName,
     try {
       const response = await fetch("/api/korapay/accommodation/initialize", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ personCode, ...(payerEmail ? { payerEmail } : {}), payerName, source }) })
       const data = await response.json()
-      if (!response.ok) throw new Error(data.error || "Unable to start payment")
-      setPricing(data.pricing)
-      if (!data.authorization_url) throw new Error("Korapay did not return a checkout link")
-      window.location.assign(data.authorization_url)
+      if (!response.ok) throw new Error(data.error || "Unable to prepare payment")
+      if (!data.authorization_url || !data.pricing) throw new Error("Korapay did not return a complete payment summary")
+      setPricing({ ...data.pricing, authorizationUrl: data.authorization_url } as PricingBreakdown & { authorizationUrl: string })
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Payment could not be started")
+      setError(err instanceof Error ? err.message : "Payment could not be prepared")
+    } finally {
       setBusy(false)
     }
+  }
+
+  function continueToCheckout() {
+    const url = (pricing as PricingBreakdown & { authorizationUrl?: string } | null)?.authorizationUrl
+    if (url) window.location.assign(url)
   }
 
   return <div className="space-y-3">
@@ -35,6 +40,8 @@ export function KorapayAccommodationPayment({ personCode, payerEmail, payerName,
       <div className="flex justify-between border-t pt-2 font-semibold"><span>Total</span><span>{formatNaira(pricing.totalAmount)}</span></div>
     </div>}
     {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
-    <Button onClick={startPayment} disabled={busy || !payerEmail || !personCode}>{busy ? "Opening secure checkout..." : "Pay with Korapay"}</Button>
+    <Button onClick={pricing ? continueToCheckout : startPayment} disabled={busy || !personCode}>
+      {busy ? "Preparing payment summary..." : pricing ? "Continue to secure checkout" : "Review payment total"}
+    </Button>
   </div>
 }

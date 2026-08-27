@@ -455,10 +455,11 @@ export default function AdminPage() {
           .select("id, code, group_id, slot_number, share_amount, payment_status, occupant_name, occupant_whatsapp, verified_by_name, paid_at, created_at")
           .not("group_id", "is", null)
           .order("slot_number", { ascending: true }),
+        supabase.from("payment_fee_settings").select("platform_fee_amount, vat_rate_basis_points, processing_fee_amount, currency").eq("is_active", true).maybeSingle(),
       ])
 
-      const val = <T,>(r: PromiseSettledResult<T>, fallback: T): T =>
-        r.status === "fulfilled" ? r.value : fallback
+      const val = <T,>(r: PromiseSettledResult<T>, fallback: unknown): T =>
+        r.status === "fulfilled" ? r.value : fallback as T
 
       const accoms    = val(results[0], { data: [] }) as { data: Accommodation[] | null }
       const posts     = val(results[1], { data: [] }) as { data: BlogPost[] | null }
@@ -476,6 +477,7 @@ export default function AdminPage() {
       const roommateRows = val(results[13], { data: [] }) as { data: RoommateSeeker[] | null }
       const bookingGroupsRows = val(results[14], { data: [] }) as { data: BookingGroupSummary[] | null }
       const bookingSlotsRows = val(results[15], { data: [] }) as { data: AgreementSlot[] | null }
+      const feeSettings = val(results[16], { data: null } as never) as { data: { platform_fee_amount: number; vat_rate_basis_points: number; processing_fee_amount: number } | null }
 
       setAccommodations(accoms.data || [])
       setBlogPosts(posts.data || [])
@@ -494,9 +496,9 @@ export default function AdminPage() {
       setAcademicYear(yr)
       setAcademicYearInput(yr)
   setListingsOpen(settingsMap["listings_open"] !== "false")
-  setPlatformFee(settingsMap["platform_fee_amount"] ?? "")
-  setVatFee(settingsMap["vat_fee_amount"] ?? "")
-  setKorapayFee(settingsMap["korapay_processing_fee"] ?? "")
+  setPlatformFee(feeSettings.data ? String(feeSettings.data.platform_fee_amount) : "")
+  setVatFee(feeSettings.data ? String(feeSettings.data.vat_rate_basis_points / 100) : "")
+  setKorapayFee(feeSettings.data ? String(feeSettings.data.processing_fee_amount) : "")
   // Flat list for the dedicated Roommate Matching tab
       setRoommateSeekersAll(roommateRows.data || [])
       // Group by accommodation_id for the inline accommodation view
@@ -692,18 +694,19 @@ export default function AdminPage() {
   }
 
   async function saveFeeSettings() {
-    setFeeSaving(true)
-    const rows = [
-      { key: "platform_fee_amount", value: platformFee.trim() },
-      { key: "vat_fee_amount", value: vatFee.trim() },
-      { key: "korapay_processing_fee", value: korapayFee.trim() },
-    ]
-    const { error } = await supabase.from("site_settings").upsert(
-      rows.map((row) => ({ ...row, updated_at: new Date().toISOString() })),
-      { onConflict: "key" },
-    )
-    flash(error ? "Could not save fee settings." : "Payment fees updated.")
-    setFeeSaving(false)
+  setFeeSaving(true)
+  const platform = Math.max(0, Math.floor(Number(platformFee || 0)))
+  const vatRate = Math.max(0, Math.min(100, Number(vatFee || 0)))
+  const processing = Math.max(0, Math.floor(Number(korapayFee || 0)))
+  const { error } = await supabase.from("payment_fee_settings").update({
+  platform_fee_amount: platform,
+  vat_rate_basis_points: Math.round(vatRate * 100),
+  processing_fee_amount: processing,
+  currency: "NGN",
+  updated_at: new Date().toISOString(),
+  }).eq("is_active", true)
+  flash(error ? "Could not save fee settings." : "Payment fees updated.")
+  setFeeSaving(false)
   }
 
   async function toggleListings(open: boolean) {
@@ -3619,7 +3622,7 @@ export default function AdminPage() {
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {[
                       ["Platform fee", platformFee, setPlatformFee, "platform fee"],
-                      ["VAT fee", vatFee, setVatFee, "VAT"],
+                      ["VAT rate (%)", vatFee, setVatFee, "e.g. 7.5"],
                       ["Korapay processing fee", korapayFee, setKorapayFee, "processing fee"],
                     ].map(([label, value, setter, placeholder]) => (
                       <label key={label as string} className="space-y-1.5">

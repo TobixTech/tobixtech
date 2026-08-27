@@ -56,6 +56,20 @@ type Accommodation = {
   image_url: string | null
 } | null
 
+type PaymentReceipt = {
+  reference: string | null
+  amount: number
+  currency: string
+  status: string
+  paid_at: string | null
+  rent_amount: number | null
+  platform_fee_amount: number | null
+  vat_amount: number | null
+  processing_fee_amount: number | null
+  lister_commission_amount: number | null
+  lister_payout_amount: number | null
+}
+
 interface Props {
   initialGroup: BookingGroup
   initialSlots: Slot[]
@@ -73,7 +87,11 @@ interface Props {
    * We show a clear banner explaining this.
    */
   mergedFromCode?: string
+  paymentReceipt: PaymentReceipt | null
 }
+
+const formatReceiptAmount = (amount: number | null | undefined) =>
+  `₦${Math.max(0, Number(amount ?? 0)).toLocaleString("en-NG")}`
 
 const STATUS_LABEL: Record<string, string> = {
   forming: "Finding roommates",
@@ -92,6 +110,7 @@ export default function BookingStatusClient({
   personalSlotNumber,
   tobixBotWhatsapp,
   mergedFromCode,
+  paymentReceipt,
 }: Props) {
   const [group, setGroup] = useState<BookingGroup>(initialGroup)
   const [slots, setSlots] = useState<Slot[]>(initialSlots)
@@ -713,6 +732,26 @@ export default function BookingStatusClient({
               </button>
             )}
           </div>
+        )}
+
+        {paymentReceipt && (
+          <section className="mb-6 rounded-2xl border border-border bg-card p-5" aria-label="Payment receipt summary">
+            <div className="flex items-center justify-between gap-3 mb-4">
+              <div>
+                <p className="text-xs uppercase tracking-wider text-muted-foreground">Payment receipt</p>
+                <h2 className="text-lg font-semibold">Itemized booking total</h2>
+              </div>
+              <FileText size={20} className="text-primary" aria-hidden="true" />
+            </div>
+            <div className="space-y-2 text-sm">
+              <div className="flex justify-between gap-4"><span className="text-muted-foreground">Rent amount</span><span>{formatReceiptAmount(paymentReceipt.rent_amount)}</span></div>
+              <div className="flex justify-between gap-4"><span className="text-muted-foreground">Platform fee</span><span>{formatReceiptAmount(paymentReceipt.platform_fee_amount)}</span></div>
+              <div className="flex justify-between gap-4"><span className="text-muted-foreground">VAT</span><span>{formatReceiptAmount(paymentReceipt.vat_amount)}</span></div>
+              <div className="flex justify-between gap-4"><span className="text-muted-foreground">Processing fee</span><span>{formatReceiptAmount(paymentReceipt.processing_fee_amount)}</span></div>
+              <div className="flex justify-between gap-4 border-t border-border pt-3 mt-3 font-semibold"><span>Total paid</span><span className="text-primary">{formatReceiptAmount(paymentReceipt.amount)}</span></div>
+            </div>
+            {paymentReceipt.reference && <p className="mt-4 text-xs text-muted-foreground">Reference: <span className="font-mono">{paymentReceipt.reference}</span></p>}
+          </section>
         )}
 
         {/* Header */}
