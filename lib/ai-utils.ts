@@ -2,16 +2,17 @@
  * ai-utils.ts
  *
  * Shared utilities for all Tobix AI routes:
- *   - createAIModel()      — Groq first, AI Gateway fallback when quota is hit
+ *   - createAIModel()      — Groq first, AI Gateway fallback when quota/service errors occur
  *   - checkRateLimit()     — per-session daily message cap
  *   - getCachedResponse()  — read a cached response for common questions
  *   - setCachedResponse()  — store a new response in cache
  *   - buildCacheKey()      — deterministic key from route + normalised question
  *
  * Goals:
- *   1. Keep Groq free tier alive as long as possible
- *   2. Never let a rate-limit 429 silently kill the stream
- *   3. Serve common repeated questions from cache (no AI call at all)
+ *   1. Use Groq as the primary AI provider
+ *   2. Fall back to Vercel AI Gateway when Groq is unavailable
+ *   3. Never let a Groq rate-limit/service error silently kill the stream
+ *   4. Serve common repeated questions from cache (no AI call at all)
  */
 
 import { createGroq } from "@ai-sdk/groq"
@@ -26,35 +27,53 @@ import { createClient } from "@/lib/supabase/server"
  * Returns the best available model at call time.
  *
  * Priority:
- *   1. Groq llama-3.3-70b-versatile  (fastest, free tier)
- *   2. Vercel AI Gateway openai/gpt-4o-mini  (fallback, zero-config on Vercel)
+ *   1. Groq openai/gpt-oss-120b
+ *      - Current Groq production model
+ *      - Fast inference
+ *      - 131K context window
+ *      - Supports tool use, JSON mode and streaming
  *
- * The caller does NOT need to know which provider is active — it just gets a
- * model object it can pass directly to streamText / generateText.
+ *   2. Vercel AI Gateway openai/gpt-4o-mini
+ *      - Used as fallback when Groq is unavailable
  *
- * Pass `useFallback = true` when you already know Groq is down (e.g. after a
- * 429 error was caught) so we skip the Groq attempt entirely.
+ * The caller does NOT need to know which provider is active.
+ * It receives a model object that can be passed directly to
+ * streamText() / generateText().
+ *
+ * Pass useFallback = true when Groq is already known to be unavailable.
  */
 export function createAIModel(useFallback = false) {
   if (useFallback) {
-    // Use Vercel AI Gateway as fallback - truly separate quota from Groq
-    return { model: gateway("openai/gpt-4o-mini"), provider: "ai-gateway" as const }
+    // Vercel AI Gateway fallback.
+    // This uses a separate provider from Groq.
+    return {
+      model: gateway("openai/gpt-4o-mini"),
+      provider: "ai-gateway" as const,
+    }
   }
-  const groq = createGroq({ apiKey: process.env.GROQ_API_KEY ?? "" })
-  return { model: groq("llama-3.3-70b-versatile"), provider: "groq" as const }
+
+  const groq = createGroq({
+    apiKey: process.env.GROQ_API_KEY ?? "",
+  })
+
+  return {
+    model: groq("openai/gpt-oss-120b"),
+    provider: "groq" as const,
+  }
 }
 
 /**
- * Wraps streamText so that if Groq returns a 429 (rate limit) or 503
- * (service unavailable), we automatically retry once with the AI Gateway.
+ * Returns the primary Groq model.
  *
- * Usage:
- *   const result = await streamWithFallback({ system, messages, maxOutputTokens })
- *   return result.toDataStreamResponse()
+ * Callers can catch Groq errors and retry using:
+ *
+ *   createAIModel(true)
+ *
+ * when a fallback is required.
  */
-export async function getModelWithFallback(): Promise<ReturnType<typeof createAIModel>> {
-  // Always start with the primary model. Callers catch quota errors and retry
-  // with createAIModel(true) to get the smaller fallback model.
+export async function getModelWithFallback(): Promise<
+  ReturnType<typeof createAIModel>
+> {
   return createAIModel(false)
 }
 
@@ -63,9 +82,9 @@ export async function getModelWithFallback(): Promise<ReturnType<typeof createAI
 // ─────────────────────────────────────────────────────────────────────────────
 
 const DAILY_LIMITS: Record<string, number> = {
-  negotiate: 30,   // accommodation chat — generous, each turn matters
-  fuoye_ai:  20,   // general FUOYE info chat
-  whatsapp:  50,   // WhatsApp bot (higher — it's async, no UI)
+  negotiate: 30, // accommodation chat — generous, each turn matters
+  fuoye_ai: 20, // general FUOYE info chat
+  whatsapp: 50, // WhatsApp bot — higher because it is async
 }
 
 export interface RateLimitResult {
@@ -77,20 +96,19 @@ export interface RateLimitResult {
 
 /**
  * Increments the daily message counter for a session + route.
- * Returns whether the request is allowed and how many remain.
  *
  * Uses an upsert so the first call creates the row automatically.
- * Resets automatically each calendar day (UTC) — the row's date column
- * ensures the counter restarts at midnight without any cron job.
+ * Resets automatically each calendar day (UTC).
  */
 export async function checkRateLimit(
   sessionId: string,
   route: string,
 ): Promise<RateLimitResult> {
   const limit = DAILY_LIMITS[route] ?? 25
+
   try {
     const db = await createClient()
-    const today = new Date().toISOString().slice(0, 10) // YYYY-MM-DD
+    const today = new Date().toISOString().slice(0, 10)
 
     // Upsert: insert on first call, increment on subsequent calls
     const { data, error } = await db
@@ -112,7 +130,7 @@ export async function checkRateLimit(
       .single()
 
     if (error) {
-      // If upsert fails, do a plain increment instead
+      // If upsert fails, attempt a normal read + increment.
       const { data: existing } = await db
         .from("ai_rate_limits")
         .select("count")
@@ -123,12 +141,17 @@ export async function checkRateLimit(
 
       if (existing) {
         const newCount = (existing.count ?? 0) + 1
+
         await db
           .from("ai_rate_limits")
-          .update({ count: newCount, updated_at: new Date().toISOString() })
+          .update({
+            count: newCount,
+            updated_at: new Date().toISOString(),
+          })
           .eq("session_id", sessionId)
           .eq("route", route)
           .eq("message_date", today)
+
         return {
           allowed: newCount <= limit,
           count: newCount,
@@ -136,11 +159,18 @@ export async function checkRateLimit(
           remaining: Math.max(0, limit - newCount),
         }
       }
-      // Fallback: allow if we can't read the counter (don't block user on DB error)
-      return { allowed: true, count: 0, limit, remaining: limit }
+
+      // Never block a user because of a database error.
+      return {
+        allowed: true,
+        count: 0,
+        limit,
+        remaining: limit,
+      }
     }
 
     const count = data?.count ?? 1
+
     return {
       allowed: count <= limit,
       count,
@@ -148,8 +178,13 @@ export async function checkRateLimit(
       remaining: Math.max(0, limit - count),
     }
   } catch {
-    // Never block a legitimate user because of a DB error
-    return { allowed: true, count: 0, limit, remaining: limit }
+    // Never block a legitimate user because of a DB error.
+    return {
+      allowed: true,
+      count: 0,
+      limit,
+      remaining: limit,
+    }
   }
 }
 
@@ -161,8 +196,13 @@ export async function checkRateLimit(
  * Normalise a question for cache key generation:
  *   - lowercase
  *   - collapse whitespace
- *   - strip leading/trailing punctuation
- * Two questions that are semantically the same should produce the same key.
+ *   - strip punctuation
+ *
+ * Example:
+ *   "What is FUOYE?"
+ *   "what is fuoye"
+ *
+ * Both produce the same cache key.
  */
 function normaliseQuestion(text: string): string {
   return text
@@ -173,32 +213,47 @@ function normaliseQuestion(text: string): string {
 }
 
 /**
- * Build a deterministic cache key from the route and the last user message.
- * We only cache single-turn questions (not multi-turn conversations).
+ * Build a deterministic cache key from:
+ *   route + normalised question
+ *
+ * We only cache single-turn questions.
  */
-export function buildCacheKey(route: string, question: string): string {
+export function buildCacheKey(
+  route: string,
+  question: string,
+): string {
   const normalised = normaliseQuestion(question)
-  // Simple djb2-style hash — fast, no crypto overhead
+
+  // Simple djb2-style hash.
   let hash = 5381
+
   for (let i = 0; i < normalised.length; i++) {
-    hash = ((hash << 5) + hash + normalised.charCodeAt(i)) >>> 0
+    hash =
+      ((hash << 5) +
+        hash +
+        normalised.charCodeAt(i)) >>>
+      0
   }
+
   return `${route}:${hash.toString(36)}`
 }
 
 /**
- * Returns a cached response if one exists and hasn't expired.
- * Also increments the hit_count so you can see what's popular in the DB.
+ * Returns a cached response if one exists and has not expired.
+ *
+ * Also increments hit_count without blocking the response.
  */
 export async function getCachedResponse(
   route: string,
   question: string,
 ): Promise<string | null> {
-  // Only cache short, single-sentence questions (not full conversations)
+  // Only cache short, single-sentence questions.
   if (question.length > 300) return null
+
   try {
     const db = await createClient()
     const key = buildCacheKey(route, question)
+
     const { data } = await db
       .from("ai_response_cache")
       .select("id, response, expires_at")
@@ -208,8 +263,10 @@ export async function getCachedResponse(
 
     if (!data?.response) return null
 
-    // Increment hit count fire-and-forget — don't block the response
-    db.rpc("increment_cache_hits", { row_id: data.id }).catch(() => {})
+    // Increment cache hit count without blocking.
+    db.rpc("increment_cache_hits", {
+      row_id: data.id,
+    }).catch(() => {})
 
     return data.response
   } catch {
@@ -219,9 +276,10 @@ export async function getCachedResponse(
 
 /**
  * Store a response in cache.
- * Only caches responses to short questions (not mid-negotiation turns).
- * TTL: 7 days by default (questions about JAMB cut-offs, accommodation prices etc
- * don't change that often, and admission season is ~3 months).
+ *
+ * Only caches short questions.
+ *
+ * Default TTL: 7 days.
  */
 export async function setCachedResponse(
   route: string,
@@ -231,10 +289,16 @@ export async function setCachedResponse(
 ): Promise<void> {
   if (question.length > 300) return
   if (response.length < 10) return
+
   try {
     const db = await createClient()
     const key = buildCacheKey(route, question)
-    const expiresAt = new Date(Date.now() + ttlDays * 24 * 60 * 60 * 1000).toISOString()
+
+    const expiresAt = new Date(
+      Date.now() +
+        ttlDays * 24 * 60 * 60 * 1000,
+    ).toISOString()
+
     await db
       .from("ai_response_cache")
       .upsert(
@@ -246,10 +310,13 @@ export async function setCachedResponse(
           expires_at: expiresAt,
           hit_count: 0,
         },
-        { onConflict: "cache_key", ignoreDuplicates: false },
+        {
+          onConflict: "cache_key",
+          ignoreDuplicates: false,
+        },
       )
   } catch {
-    // Cache write failure is non-fatal
+    // Cache write failure is non-fatal.
   }
 }
 
@@ -258,18 +325,49 @@ export async function setCachedResponse(
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * Returns true if the error is a Groq quota/rate-limit error.
- * Used to decide whether to retry with the AI Gateway.
+ * Returns true when an error indicates that Groq is temporarily
+ * unavailable or the configured Groq model cannot be used.
+ *
+ * These errors should allow the caller to retry using the
+ * Vercel AI Gateway fallback.
  */
 export function isGroqQuotaError(err: unknown): boolean {
   if (!err) return false
-  const msg = String((err as { message?: string })?.message ?? err)
+
+  const error = err as {
+    message?: string
+    statusCode?: number
+    status?: number
+    code?: string
+  }
+
+  const msg = String(error.message ?? err).toLowerCase()
+
+  const statusCode =
+    error.statusCode ??
+    error.status ??
+    0
+
   return (
+    // Rate limiting
+    statusCode === 429 ||
     msg.includes("429") ||
     msg.includes("rate limit") ||
+    msg.includes("rate_limit") ||
     msg.includes("quota") ||
-    msg.includes("Rate limit") ||
+
+    // Temporary Groq availability problems
+    statusCode === 503 ||
+    msg.includes("503") ||
     msg.includes("overloaded") ||
-    msg.includes("503")
+    msg.includes("service unavailable") ||
+
+    // Model unavailable / inaccessible
+    statusCode === 404 ||
+    msg.includes("404") ||
+    msg.includes("model_not_found") ||
+    msg.includes("model not found") ||
+    msg.includes("does not exist") ||
+    msg.includes("do not have access to it")
   )
 }
