@@ -424,6 +424,7 @@ export default function AdminPage() {
   const [editingModule, setEditingModule] = useState<Partial<CourseModule> | null>(null)
   const [editingQuiz, setEditingQuiz] = useState<Partial<Quiz> | null>(null)
   const [editingAd, setEditingAd] = useState<Partial<Ad> | null>(null)
+  const [uploadingAdImage, setUploadingAdImage] = useState(false)
   const [editingFaculty, setEditingFaculty] = useState<Partial<Faculty> | null>(null)
   const [editingDept, setEditingDept] = useState<Partial<Department> | null>(null)
   const [editingPrompt, setEditingPrompt] = useState<Partial<AiPrompt> | null>(null)
@@ -1003,6 +1004,27 @@ export default function AdminPage() {
   }
 
   // --- ADS (all mutations go through /api/ads which uses service-role key) ---
+  async function uploadAdImage(file: File) {
+    if (!editingAd || uploadingAdImage) return
+    setUploadingAdImage(true)
+    try {
+      const formData = new FormData()
+      formData.append("files", file)
+      const res = await fetch("/api/upload/media", { method: "POST", body: formData })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.uploads?.[0]?.url) {
+        flash(`Ad image upload failed: ${data.error ?? "Please try again."}`)
+        return
+      }
+      setEditingAd((current) => current ? { ...current, image_url: data.uploads[0].url } : current)
+      flash("Ad image uploaded.")
+    } catch {
+      flash("Ad image upload failed. Please try again.")
+    } finally {
+      setUploadingAdImage(false)
+    }
+  }
+
   async function saveAd() {
     if (!editingAd) return
     setSaving(true)
@@ -2646,14 +2668,32 @@ export default function AdminPage() {
                           placeholder="https://tobixfuoye.com.ng/courses"
                         />
                       </Field>
-                      <Field label="Image / Photo URL">
-                        <input
-                          type="text"
-                          value={editingAd.image_url ?? ""}
-                          onChange={(e) => setEditingAd({ ...editingAd, image_url: e.target.value })}
-                          className={inputCls}
-                          placeholder="https://..."
-                        />
+                      <Field label="Ad image">
+                        <div className="space-y-3">
+                          <input
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp,image/gif"
+                            disabled={uploadingAdImage}
+                            onChange={(e) => {
+                              const file = e.target.files?.[0]
+                              if (file) void uploadAdImage(file)
+                              e.currentTarget.value = ""
+                            }}
+                            className="block w-full text-sm text-slate-400 file:mr-3 file:rounded-lg file:border-0 file:bg-cyan-500 file:px-3 file:py-2 file:font-semibold file:text-slate-900 hover:file:bg-cyan-400 disabled:opacity-60"
+                          />
+                          {uploadingAdImage && (
+                            <p className="flex items-center gap-2 text-xs text-cyan-400">
+                              <Loader2 size={14} className="animate-spin" /> Uploading to Blob...
+                            </p>
+                          )}
+                          {editingAd.image_url && (
+                            <div className="flex items-center gap-3 rounded-xl border border-slate-700 bg-slate-800/60 p-2">
+                              <Image src={editingAd.image_url} alt="Selected ad image" width={56} height={40} className="h-10 w-14 rounded-lg object-cover" unoptimized />
+                              <span className="min-w-0 truncate text-xs text-slate-400">Uploaded image ready</span>
+                            </div>
+                          )}
+                          <p className="text-xs text-slate-500">Upload an image from your device. It will be stored in Vercel Blob and attached to this ad.</p>
+                        </div>
                       </Field>
                       <Field label="Variant (display style)">
                         <select
