@@ -2,39 +2,111 @@ import crypto from "node:crypto"
 
 const BASE_URL = "https://api.korapay.com/merchant/api/v1"
 
-export type KorapayChargeInput = {
-  reference: string
-  amount: number
-  email: string
-  name?: string
-  notificationUrl?: string
-  redirectUrl?: string
-  metadata?: Record<string, string | number | boolean>
-}
-
-export type KorapayChargeData = {
-  reference: string
-  checkout_url: string
-  authorization_url?: string
-  access_code?: string
-  amount?: number
-  currency?: string
-}
-
 export function korapayConfigured() {
   return Boolean(process.env.KORAPAY_SECRET_KEY)
 }
 
+export async function initializeKorapayCharge(input: {
+  reference: string
+  amount: number
+  email: string
+  name?: string
+  notificationUrl: string
+  metadata: Record<string, unknown>
+}) {
+  const secret = process.env.KORAPAY_SECRET_KEY
+
+  if (!secret) {
+    throw new Error("Korapay is not configured")
+  }
+
+  // Korapay expects the charge amount as a whole currency amount,
+  // e.g. NGN 25,000 => 25000, NOT 2500000.
+  const amount = Number(input.amount)
+
+  if (!Number.isSafeInteger(amount) || amount <= 0) {
+    throw new Error(`Invalid Korapay amount: ${input.amount}`)
+  }
+
+  const response = await fetch(`${BASE_URL}/charges/initialize`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${secret}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      reference: input.reference,
+      amount,
+      currency: "NGN",
+
+      customer: {
+        email: input.email,
+        name: input.name || "Tobix customer",
+      },
+
+      notification_url: input.notificationUrl,
+
+      metadata: input.metadata,
+    }),
+    cache: "no-store",
+  })
+
+  const payload = await response.json().catch(() => ({}))
+
+  if (!response.ok || !payload?.status) {
+    throw new Error(
+      payload?.message ||
+        payload?.error ||
+        `Korapay initialization failed (${response.status})`,
+    )
+  }
+
+  if (!payload?.data) {
+    throw new Error("Korapay returned no charge data")
+  }
+
+  return payload.data
+}
+
 /**
- * Initialize a Korapay Checkout Redirect charge.
+ * Verify Korapay webhook signature.
  *
- * Korapay expects:
- * - amount as an integer in the currency's normal unit
- *   e.g. NGN 50,000 => 50000
- * - customer.email as a valid email
- * - metadata with max 5 keys
- * - metadata keys max 20 chars
- * - metadata keys may only contain A-Z, a-z, 0-9 and -
+ * Korapay signs ONLY the `data` object:
+ *
+ * HMAC-SHA256(JSON.stringify(payload.data), secret)
+ */
+export function verifyKorapaySignature(
+  data: unknown,
+  signature: string | null,
+) {
+  const secret =
+    process.env.KORAPAY_WEBHOOK_SECRET ||
+    process.env.KORAPAY_SECRET_KEY
+
+  if (!secret || !signature || data == null) {
+    return false
+  }
+
+  const expected = crypto
+    .createHmac("sha256", secret)
+    .update(JSON.stringify(data))
+    .digest("hex")
+
+  const received = signature.trim().toLowerCase()
+
+  if (received.length !== expected.length) {
+    return false
+  }
+
+  try {
+    return crypto.timingSafeEqual(
+      Buffer.from(expected, "utf8"),
+      Buffer.from(received, "utf8"),
+    )
+  } catch {
+    return false
+  }
+    } * - metadata keys may only contain A-Z, a-z, 0-9 and -
  */
 export async function initializeKorapayCharge(
   input: KorapayChargeInput,
