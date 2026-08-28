@@ -32,7 +32,7 @@ export function Navigation() {
       hideTimer.current = setTimeout(() => {
         setIsVisible(false)
         setIsOpen(false)
-      }, 2200)
+      }, 8000)
     }
 
     window.addEventListener("scroll", handleScroll, { passive: true })
@@ -48,15 +48,23 @@ export function Navigation() {
     <>
       <nav className="fixed left-0 right-0 top-0 z-50 pointer-events-none" aria-label="Primary navigation">
         <div className="mx-auto flex max-w-7xl items-start justify-between px-5 py-5 sm:px-8">
-          <Link href="/" className="pointer-events-auto group" aria-label="Tobix Technology home">
+          <Link
+            href="/"
+            className="pointer-events-auto group flex items-center gap-3"
+            aria-label="TobixFuoye Hub by Ikeh Dominion home"
+          >
             <Image
               src="/tobix-logo.jpg"
-              alt="Tobix Technology logo"
+              alt="TobixFuoye Hub logo"
               width={42}
               height={42}
               priority
               className="rounded-xl object-cover shadow-lg shadow-black/20 transition-transform duration-300 group-hover:scale-105"
             />
+            <span className="flex flex-col leading-none">
+              <span className="text-sm font-semibold tracking-tight text-foreground">TobixFuoye Hub</span>
+              <span className="mt-1 text-[10px] font-medium tracking-[0.12em] text-muted-foreground">By Ikeh Dominion</span>
+            </span>
           </Link>
         </div>
       </nav>
