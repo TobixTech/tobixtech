@@ -5,7 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { X, ArrowRight, Sparkles, Code2 } from "lucide-react"
 
-const IKEH_PHOTO = "/ikeh-dominion.jpg"
+const FALLBACK_AD_IMAGE = "/placeholder.svg"
 
 interface DbAd {
   id: string
@@ -76,7 +76,10 @@ export default function IkehAdBanner({ variant = "banner", adIndex = 0, dismissK
   if (dismissed || !ad) return null
 
   const colors = ACCENTS[ad.priority % ACCENTS.length] ?? ACCENTS[0]
-  const photo = ad.image_url || IKEH_PHOTO
+  // Ads must use the creative uploaded for that ad. Never substitute the site owner's photo.
+  const photo = typeof ad.image_url === "string" && ad.image_url.trim().length > 0
+    ? ad.image_url.trim()
+    : FALLBACK_AD_IMAGE
 
   // ── FLOATING variant ──────────────────────────────────────────────
   if (variant === "floating") {
