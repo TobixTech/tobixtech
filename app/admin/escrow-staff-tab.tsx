@@ -113,15 +113,27 @@ export function EscrowStaffTab() {
   const loadAll = useCallback(async () => {
     setLoading(true)
     try {
-      const [staffRes, rowsRes] = await Promise.all([
-        fetch("/api/admin/staff", { cache: "no-store" }).then((r) => r.json()),
+      const [staffResponse, rowsRes] = await Promise.all([
+        fetch("/api/admin/staff", { cache: "no-store" }),
         supabase
           .from("booking_escrow_summary")
           .select("*")
           .order("created_at", { ascending: false }),
       ])
-      setStaff(staffRes?.staff ?? [])
-      setRows((rowsRes.data ?? []) as EscrowRow[])
+      const staffRes = await staffResponse.json().catch(() => null)
+      if (!staffResponse.ok) {
+        throw new Error(staffRes?.error ?? "Unable to load staff")
+      }
+      if (rowsRes.error) {
+        throw new Error(rowsRes.error.message)
+      }
+      setStaff(Array.isArray(staffRes?.staff) ? staffRes.staff : [])
+      setRows(Array.isArray(rowsRes.data) ? (rowsRes.data as EscrowRow[]) : [])
+    } catch (error) {
+      console.error("[v0] Escrow tab load failed:", error)
+      setStaff([])
+      setRows([])
+      showToast("err", "Escrow data could not be loaded. Try Refresh.")
     } finally {
       setLoading(false)
     }
@@ -263,9 +275,9 @@ export function EscrowStaffTab() {
     if (!search.trim()) return true
     const q = search.toLowerCase()
     return (
-      r.group_code.toLowerCase().includes(q) ||
-      (r.accommodation_name ?? "").toLowerCase().includes(q) ||
-      (r.assigned_staff_name ?? "").toLowerCase().includes(q)
+      String(r.group_code ?? "").toLowerCase().includes(q) ||
+      String(r.accommodation_name ?? "").toLowerCase().includes(q) ||
+      String(r.assigned_staff_name ?? "").toLowerCase().includes(q)
     )
   })
 
@@ -401,7 +413,7 @@ export function EscrowStaffTab() {
                   <p className="font-semibold text-sm truncate">{s.name}</p>
                   <p className="text-xs text-slate-400 truncate">{s.whatsapp}</p>
                   <p className="text-[10px] uppercase tracking-wider text-slate-500 mt-1">
-                    {s.role.replace("_", " ")}
+                    {(s.role ?? "staff").replaceAll("_", " ")}
                     {s.coverage_area ? ` · ${s.coverage_area}` : ""}
                   </p>
                 </div>
@@ -509,7 +521,7 @@ export function EscrowStaffTab() {
                         <span
                           className={`text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full border ${inspectionBadge(r.inspection_status)}`}
                         >
-                          {r.inspection_status.replace("_", " ")}
+                          {String(r.inspection_status ?? "not_started").replaceAll("_", " ")}
                         </span>
                       </div>
                       <p className="text-sm text-white truncate">
