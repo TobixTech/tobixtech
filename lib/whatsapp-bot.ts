@@ -8,7 +8,7 @@
 
 import { createClient as createServerSupabase } from "@/lib/supabase/server"
 import { sendText, sendPaymentLink, normaliseNgWhatsApp } from "@/lib/whatsapp"
-import { initializePaystackPayment } from "@/lib/paystack-init"
+import { initializeKorapayPayment } from "@/lib/paystack-init" // legacy module path; implementation is Korapay-only
 
 // Strict code formats the bot will accept:
 //   - New TBX-XXXXX format: "TBX-" followed by 4-6 uppercase letters/digits, optional "-1".."-9" slot suffix
@@ -285,10 +285,10 @@ async function handleCode(from: string, code: string, statusOnly = false) {
     return
   }
 
-  // Need to pay — create a Paystack link directly (no HTTP self-call to avoid serverless issues)
-  console.log("[whatsapp-bot] Initializing Paystack payment for:", ac.code)
+  // Need to pay — create a Korapay link directly (no HTTP self-call to avoid serverless issues)
+  console.log("[whatsapp-bot] Initializing Korapay payment for:", ac.code)
   
-  const initResult = await initializePaystackPayment({
+  const initResult = await initializeKorapayPayment({
     personCode: ac.code,
     payerWhatsapp: from,
     payerName: ac.occupant_name ?? ac.verified_by_name ?? "",

@@ -296,6 +296,7 @@ interface AgreementCode {
   code: string
   accommodation_name: string
   agreed_price: number
+  negotiated_price?: number | null
   student_name: string
   student_contact: string
   is_verified: boolean

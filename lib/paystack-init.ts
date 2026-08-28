@@ -1,4 +1,7 @@
 import { createServiceClient } from "@/lib/supabase/service"
+import { calculatePricing, getActiveFeeSettings } from "@/lib/payment-pricing"
+import { initializeKorapayCharge } from "@/lib/korapay"
+import crypto from "node:crypto"
 
 export interface PaystackInitParams {
   personCode: string
@@ -16,156 +19,35 @@ export type PaystackInitResult = {
   amount: number
   share_amount: number
   person_code: string
-} | {
-  ok: false
-  error: string
-  status: number
-  details?: string
-}
+  pricing: ReturnType<typeof calculatePricing>
+} | { ok: false; error: string; status: number; details?: string }
 
-/**
- * Initialize a Paystack payment for an accommodation booking slot.
- * This is the core logic shared by both the API route and the WhatsApp bot.
- */
-export async function initializePaystackPayment(
-  params: PaystackInitParams
-): Promise<PaystackInitResult> {
-  const { personCode, payerEmail, payerName, payerWhatsapp, source = "web" } = params
-  const code = String(personCode ?? "").trim().toUpperCase()
-
-  if (!code) {
-    return { ok: false, error: "person_code_required", status: 400 }
-  }
-
+/** Compatibility-named adapter retained for old route imports; all charges now use Korapay. */
+export async function initializePaystackPayment(params: PaystackInitParams): Promise<PaystackInitResult> {
+  const code = String(params.personCode ?? "").trim().toUpperCase()
+  if (!code) return { ok: false, error: "person_code_required", status: 400 }
   const db = createServiceClient()
-
-  // Look up the agreement_code
-  const { data: ac, error: acErr } = await db
-    .from("agreement_codes")
-    .select(`
-      id,
-      code,
-      share_amount,
-      payment_status,
-      group_id,
-      occupant_name,
-      verified_by_name,
-      booking_groups!inner (
-        id,
-        group_code,
-        accommodation_id,
-        status,
-        accommodations!inner (
-          name
-        )
-      )
-    `)
-    .eq("code", code)
-    .maybeSingle()
-
-  if (acErr || !ac) {
-    return { ok: false, error: "code_not_found", status: 404, details: acErr?.message }
+  const { data: ac, error } = await db.from("agreement_codes").select("id, code, group_id, share_amount, payment_status, occupant_name, occupant_email, verified_by_name, accommodation_id").eq("code", code).maybeSingle()
+  if (error || !ac) return { ok: false, error: "code_not_found", status: 404, details: error?.message }
+  if (ac.payment_status === "paid") return { ok: false, error: "already_paid", status: 400 }
+  const rent = Number(ac.share_amount ?? 0)
+  if (!Number.isFinite(rent) || rent <= 0) return { ok: false, error: "invalid_amount", status: 400 }
+  const email = String(params.payerEmail || ac.occupant_email || `${code.toLowerCase().replace(/[^a-z0-9]/g, "")}@tobixfuoye.com.ng`).trim().toLowerCase()
+  const { data: accommodation } = await db.from("accommodations").select("name, lister_commission_amount").eq("id", ac.accommodation_id).maybeSingle()
+  const pricing = calculatePricing({ rentAmount: rent, listerCommissionAmount: accommodation?.lister_commission_amount, settings: await getActiveFeeSettings() })
+  const reference = `TBX-KORA-${crypto.randomUUID()}`
+  const origin = process.env.NEXT_PUBLIC_SITE_URL || "https://tobixfuoye.com.ng"
+  let charge: any
+  try {
+    charge = await initializeKorapayCharge({ reference, amount: pricing.totalAmount, email, name: params.payerName || ac.occupant_name || ac.verified_by_name || "Tobix customer", notificationUrl: `${origin}/api/korapay/webhook`, metadata: { person_code: code, agreement_code_id: ac.id, group_id: ac.group_id, source: params.source || "web", pricing: pricing.snapshot } })
+  } catch (err) {
+    return { ok: false, error: "korapay_error", status: 502, details: err instanceof Error ? err.message : "Korapay initialization failed" }
   }
-
-  if (ac.payment_status === "paid") {
-    return { ok: false, error: "already_paid", status: 400 }
-  }
-
-  const shareAmount = ac.share_amount ?? 0
-  if (shareAmount <= 0) {
-    return { ok: false, error: "invalid_amount", status: 400 }
-  }
-
-  // Determine email for Paystack (required field)
-  const email = payerEmail || `${code.toLowerCase().replace(/[^a-z0-9]/g, "")}@tobixfuoye.com.ng`
-  const amountKobo = shareAmount * 100
-  // Reference embeds the person code so it's human-readable in Paystack's
-  // dashboard and matches the format of historical rows (TBX-<code>-<ts>).
-  const reference = `TBX-${code}-${Date.now().toString(36).toUpperCase()}`
-
-  // Create Paystack transaction
-  const paystackRes = await fetch("https://api.paystack.co/transaction/initialize", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      email,
-      amount: amountKobo,
-      reference,
-      callback_url: `${process.env.NEXT_PUBLIC_SITE_URL ?? "https://tobixfuoye.com.ng"}/booking/${(ac.booking_groups as any)?.group_code ?? code}?ref=${reference}`,
-      metadata: {
-        person_code: code,
-        agreement_code_id: ac.id,
-        group_id: ac.group_id,
-        payer_name: payerName || ac.occupant_name || ac.verified_by_name || "",
-        payer_whatsapp: payerWhatsapp || "",
-        source,
-        accommodation_name: (ac.booking_groups as any)?.accommodations?.name ?? "",
-      },
-    }),
-  })
-
-  const paystackData = await paystackRes.json()
-
-  if (!paystackRes.ok || !paystackData.status) {
-    return {
-      ok: false,
-      error: "paystack_error",
-      status: 502,
-      details: paystackData.message ?? "Failed to initialize payment",
-    }
-  }
-
-  // Record the pending payment.
-  //
-  // IMPORTANT: column names must match the booking_payments schema exactly,
-  // otherwise the insert fails and the verify-on-return route can't find the
-  // reference (the student then sees "Could not confirm payment" even after a
-  // successful charge). The table stores `amount` in NAIRA (not kobo) and
-  // requires a non-null `person_code`.
-  const { error: bpErr } = await db.from("booking_payments").insert({
-    person_code: code,
-    paystack_reference: reference,
-    paystack_access_code: paystackData.data.access_code ?? null,
-    authorization_url: paystackData.data.authorization_url ?? null,
-    agreement_code_id: ac.id,
-    group_id: ac.group_id,
-    amount: shareAmount,
-    status: "pending",
-    payer_email: email,
-    payer_name: payerName || ac.occupant_name || ac.verified_by_name || null,
-    payer_whatsapp: payerWhatsapp || null,
-    metadata: { source },
-  })
-
-  if (bpErr) {
-    // Surface the failure instead of silently continuing — a missing pending
-    // row is exactly what breaks verify-on-return.
-    return {
-      ok: false,
-      error: "payment_record_failed",
-      status: 500,
-      details: bpErr.message,
-    }
-  }
-
-  // Save the email to agreement_codes for future notifications
-  if (payerEmail) {
-    await db
-      .from("agreement_codes")
-      .update({ occupant_email: payerEmail })
-      .eq("id", ac.id)
-  }
-
-  return {
-    ok: true,
-    authorization_url: paystackData.data.authorization_url,
-    access_code: paystackData.data.access_code,
-    reference,
-    amount: amountKobo,
-    share_amount: shareAmount,
-    person_code: code,
-  }
+  const authorizationUrl = charge.checkout_url || charge.authorization_url
+  const { error: insertError } = await db.from("booking_payments").insert({ person_code: code, paystack_reference: reference, authorization_url: authorizationUrl, agreement_code_id: ac.id, group_id: ac.group_id, amount: pricing.totalAmount, rent_amount: pricing.rentAmount, platform_fee: pricing.platformFee, vat_amount: pricing.vat, processing_fee: pricing.processingFee, lister_commission: pricing.listerCommission, lister_payout: pricing.listerPayout, currency: pricing.currency, provider: "korapay", status: "pending", payer_email: email, payer_name: params.payerName || ac.occupant_name || ac.verified_by_name || null, payer_whatsapp: params.payerWhatsapp || null, pricing_snapshot: pricing.snapshot, metadata: { source: params.source || "web" } })
+  if (insertError) return { ok: false, error: "payment_record_failed", status: 500, details: insertError.message }
+  if (params.payerEmail) await db.from("agreement_codes").update({ occupant_email: email }).eq("id", ac.id)
+  return { ok: true, authorization_url: authorizationUrl, access_code: charge.access_code || "", reference, amount: pricing.totalAmount * 100, share_amount: rent, person_code: code, pricing }
 }
+
+export const initializeKorapayPayment = initializePaystackPayment
