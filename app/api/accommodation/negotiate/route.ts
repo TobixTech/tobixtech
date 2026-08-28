@@ -127,6 +127,7 @@ export async function POST(req: Request) {
   const messages: UIMessage[] = body.messages ?? []
   const accommodationId: string | undefined = body.accommodationId
   const sessionId: string | undefined = body.sessionId
+  const profileName = typeof body.profileName === "string" ? body.profileName.trim().slice(0, 120) : ""
 
   // ── Rate limiting ────────────────────────────────────────────────────────
   // Block sessions that have sent too many messages today to protect the
@@ -601,15 +602,18 @@ RULES FOR USING THIS DATA:
   let { model, provider } = createAIModel()
 
   async function attemptStream(forceGateway = false) {
-    if (forceGateway) {
-      const fallback = createAIModel(true)
-      model = fallback.model
-      provider = fallback.provider
-      console.warn("[negotiate] Groq quota hit — retrying with AI Gateway (gpt-4o-mini)")
-    }
-    return streamText({
-      model,
-      system: systemPrompt,
+  if (forceGateway) {
+  const fallback = createAIModel(true)
+  model = fallback.model
+  provider = fallback.provider
+  console.warn("[negotiate] Groq quota hit — retrying with AI Gateway (gpt-4o-mini)")
+  }
+  const finalSystemPrompt = profileName
+    ? `${systemPrompt}\n\nThe user has an existing Tobix profile. Their locked display name is "${profileName}". Address them by this name when natural, and never ask them to provide their full name again.`
+    : systemPrompt
+  return streamText({
+  model,
+  system: finalSystemPrompt,
       messages: modelMessages,
       maxOutputTokens: 1200,
       // Slightly higher temperature + presence/frequency penalties make the

@@ -268,7 +268,8 @@ When a student asks about deadlines, fees, eligibility, or what to study, point 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
-    const uiMessages: UIMessage[] = body.messages ?? []
+    const uiMessages: UIMessage[] = Array.isArray(body.messages) ? body.messages : []
+    const profileName = typeof body.profileName === "string" ? body.profileName.trim().slice(0, 120) : ""
 
     if (!uiMessages.length) {
       return NextResponse.json({ error: "no_messages" }, { status: 400 })
@@ -281,7 +282,9 @@ export async function POST(request: NextRequest) {
     async function attemptStream(model: ReturnType<typeof groq>) {
       return streamText({
         model,
-        system: TOBIX_SYSTEM_PROMPT,
+        system: profileName
+          ? `${TOBIX_SYSTEM_PROMPT}\n\nThe user has an existing Tobix profile. Their locked display name is "${profileName}". Address them by this name when natural, and never ask them to provide their full name again.`
+          : TOBIX_SYSTEM_PROMPT,
         messages: modelMessages,
         maxOutputTokens: 1000,
         onError: (err) => console.error("[ttxf chat] stream error:", err),

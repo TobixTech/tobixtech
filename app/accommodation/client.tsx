@@ -832,7 +832,13 @@ export default function AccommodationClient({
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false)
   const [inputText, setInputText] = useState("")
   const [sessionId] = useState<string>(() => getOrCreateSessionId())
+  const [profileName, setProfileName] = useState(() => getLocalUserInfo()?.name?.trim() ?? "")
   const [historyLoading, setHistoryLoading] = useState(false)
+
+  useEffect(() => {
+    const name = getLocalUserInfo()?.name?.trim() ?? ""
+    if (name) setProfileName(name)
+  }, [])
   const [historyPanelOpen, setHistoryPanelOpen] = useState(false)
   const [pastSessions, setPastSessions] = useState<{ id: string; accommodation_id: string; accommodation_name: string; messages: unknown[]; updated_at: string }[]>([])
   const [pastSessionsLoading, setPastSessionsLoading] = useState(false)
@@ -859,6 +865,7 @@ export default function AccommodationClient({
           messages,
           accommodationId: selectedListingRef.current?.id,
           sessionId,
+          profileName,
         },
       }),
     }),
