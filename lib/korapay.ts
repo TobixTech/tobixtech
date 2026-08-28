@@ -24,5 +24,7 @@ export function verifyKorapaySignature(rawBody: string, signature: string | null
   const secret = process.env.KORAPAY_WEBHOOK_SECRET || process.env.KORAPAY_SECRET_KEY
   if (!secret || !signature) return false
   const expected = crypto.createHmac("sha256", secret).update(rawBody).digest("hex")
-  return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(signature))
+  const received = signature.trim().toLowerCase()
+  if (received.length !== expected.length) return false
+  return crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(received))
 }
