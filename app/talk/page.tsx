@@ -251,6 +251,7 @@ export default async function TalkIndexPage() {
                     <li>
                       <Link
                         href={`/talk/${p.slug}`}
+                        data-ad-trigger={index % 3 === 2 ? "true" : undefined}
                         className="group block bg-[#0f1929] hover:bg-[#121e30] border border-white/8 hover:border-cyan-400/30 rounded-2xl p-5 md:p-6 transition-all"
                       >
                         <div className="flex items-start gap-4">

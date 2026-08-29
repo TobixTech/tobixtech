@@ -10,6 +10,7 @@ import { Toaster } from "@/components/ui/toaster"
 import { TobixEducationalOrgLd } from "@/components/seo/json-ld"
 import { ScreeningCalculatorProvider } from "@/components/screening-calculator"
 import { UserTrackingProvider } from "@/components/user-tracking-provider"
+import { InterstitialAdManager } from "@/components/interstitial-ad-manager"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -293,8 +294,9 @@ export default function RootLayout({
             </div>
           </ScreeningCalculatorProvider>
           </UserTrackingProvider>
-          <Toaster />
-        </ThemeProvider>
+  <Toaster />
+  <InterstitialAdManager />
+  </ThemeProvider>
       </body>
     </html>
   )

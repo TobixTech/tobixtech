@@ -2752,6 +2752,12 @@ export default function AdminPage() {
                       <Field label="Frequency (0 = every eligible slot)">
                         <input type="number" min="0" value={editingAd.frequency ?? 0} onChange={(e) => setEditingAd({ ...editingAd, frequency: Math.max(0, Number(e.target.value)) })} className={inputCls} />
                       </Field>
+                      <Field label="Interstitial delay (seconds)">
+                        <input type="number" min="0" value={editingAd.interstitial_delay_seconds ?? 0} onChange={(e) => setEditingAd({ ...editingAd, interstitial_delay_seconds: Math.max(0, Number(e.target.value)) })} className={inputCls} />
+                      </Field>
+                      <Field label="Max impressions per session (0 = unlimited)">
+                        <input type="number" min="0" value={editingAd.max_impressions_per_session ?? 0} onChange={(e) => setEditingAd({ ...editingAd, max_impressions_per_session: Math.max(0, Number(e.target.value)) })} className={inputCls} />
+                      </Field>
                       <Field label="Page Target">
                         <select value={editingAd.page_target ?? "all"} onChange={(e) => setEditingAd({ ...editingAd, page_target: e.target.value })} className={inputCls}>
                           <option value="all">All Pages</option><option value="home">Home</option><option value="accommodation">Accommodation</option><option value="talk">Talk to Tobix</option><option value="talk_post">Talk post pages</option><option value="courses">Courses</option><option value="admission">Admission</option><option value="jamb">JAMB Guide</option>
