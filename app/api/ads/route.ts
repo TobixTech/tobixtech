@@ -19,7 +19,8 @@ export async function GET(req: NextRequest) {
     .select("*")
     .eq("is_active", true)
     .or(`page_target.eq.all,page_target.eq.${target}`)
-    .or(`placement.eq.all,placement.eq.${target},placement.eq.inline,placement.eq.interstitial`)
+    // Placement is an admin display rule, not an eligibility filter. A card,
+    // banner, or interstitial must still be returned for its selected page.
     .or(`starts_at.is.null,starts_at.lte.${now}`)
     .or(`ends_at.is.null,ends_at.gte.${now}`)
     .order("priority", { ascending: false })
@@ -36,7 +37,15 @@ export async function POST(req: NextRequest) {
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
 
   const body = await req.json()
-  const { id: _id, created_at: _ca, ...payload } = body
+  const { id: _id, created_at: _ca, ...rawPayload } = body
+  const payload = {
+    ...rawPayload,
+    placement: rawPayload.placement || "inline",
+    page_target: rawPayload.page_target || "all",
+    frequency: Math.max(0, Number(rawPayload.frequency ?? 0)),
+    interstitial_delay_seconds: Math.max(0, Number(rawPayload.interstitial_delay_seconds ?? 0)),
+    max_impressions_per_session: Math.max(0, Number(rawPayload.max_impressions_per_session ?? 0)),
+  }
 
   const { data, error } = await supabase.from("ads").insert(payload).select().single()
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
@@ -49,9 +58,18 @@ export async function PATCH(req: NextRequest) {
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
 
   const body = await req.json()
-  const { id, created_at: _ca, ...payload } = body
+  const { id, created_at: _ca, ...rawPayload } = body
 
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 })
+
+  const payload = {
+    ...rawPayload,
+    ...(rawPayload.placement !== undefined ? { placement: rawPayload.placement || "inline" } : {}),
+    ...(rawPayload.page_target !== undefined ? { page_target: rawPayload.page_target || "all" } : {}),
+    ...(rawPayload.frequency !== undefined ? { frequency: Math.max(0, Number(rawPayload.frequency)) } : {}),
+    ...(rawPayload.interstitial_delay_seconds !== undefined ? { interstitial_delay_seconds: Math.max(0, Number(rawPayload.interstitial_delay_seconds)) } : {}),
+    ...(rawPayload.max_impressions_per_session !== undefined ? { max_impressions_per_session: Math.max(0, Number(rawPayload.max_impressions_per_session)) } : {}),
+  }
 
   const { data, error } = await supabase.from("ads").update(payload).eq("id", id).select().single()
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
