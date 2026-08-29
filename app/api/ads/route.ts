@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
     .select("*")
     .eq("is_active", true)
     .or(`page_target.eq.all,page_target.eq.${target}`)
-    .or(`placement.eq.all,placement.eq.${target},placement.eq.inline`)
+    .or(`placement.eq.all,placement.eq.${target},placement.eq.inline,placement.eq.interstitial`)
     .or(`starts_at.is.null,starts_at.lte.${now}`)
     .or(`ends_at.is.null,ends_at.gte.${now}`)
     .order("priority", { ascending: false })

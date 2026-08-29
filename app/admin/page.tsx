@@ -2603,7 +2603,7 @@ export default function AdminPage() {
                   <div>
                     <h2 className="text-lg font-bold">In-App Ads</h2>
                     <p className="text-slate-500 text-xs mt-0.5">
-                      Create and manage promotional banners shown across the site. Active ads rotate on pages automatically.
+                      Create and manage promotional banners shown across the site.                       Choose the format, page target, placement, and frequency for every ad. Interstitial ads can appear on page entry and selected navigation clicks.
                     </p>
                   </div>
                   <button

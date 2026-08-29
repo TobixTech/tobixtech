@@ -57,7 +57,7 @@ export default function IkehAdBanner({ variant = "banner", target = "all", adInd
       return
     }
 
-    fetch(`/api/ads?target=${encodeURIComponent(target)}`)
+    fetch(`/api/ads?target=${encodeURIComponent(target)}&variant=${encodeURIComponent(variant)}`)
       .then((r) => r.json())
       .then(({ ads: data }: { ads: DbAd[] }) => {
         if (!data || data.length === 0) return
@@ -65,6 +65,11 @@ export default function IkehAdBanner({ variant = "banner", target = "all", adInd
         const exactMatch = data.filter((d) => d.variant === variant)
         const pool = exactMatch.length > 0 ? exactMatch : data
         const picked = pool[adIndex % pool.length]
+        // A frequency of 1 means every trigger; 3 means every third trigger.
+        if (picked.frequency > 0 && adIndex % picked.frequency !== 0) {
+          setDismissed(true)
+          return
+        }
         const shown = Number(sessionStorage.getItem(impressionKey) ?? "0")
         if (picked.max_impressions_per_session > 0 && shown >= picked.max_impressions_per_session) {
           setDismissed(true)
