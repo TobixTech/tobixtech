@@ -161,7 +161,7 @@ export default async function CoursesPage() {
   return (
     <div className="min-h-screen bg-[#080d17] text-white">
       {/* Top banner ad */}
-      <IkehAdBanner variant="banner" adIndex={2} dismissKey="courses-banner-ad" />
+      <IkehAdBanner variant="banner" target="courses" adIndex={2} dismissKey="courses-banner-ad" />
 
       {/* Hero */}
       <section className="relative pt-24 pb-12 px-4 overflow-hidden">

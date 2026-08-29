@@ -1,6 +1,7 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
 import { ScreeningCalculatorInline } from "@/components/screening-calculator"
+import IkehAdBanner from "@/components/ikeh-ad-banner"
 
 /**
  * Lightweight Markdown renderer for Talk thread bodies.
@@ -200,6 +201,15 @@ export function PostBody({ body }: { body: string }) {
     const raw = lines[idx]
     const line = raw.trimEnd()
     const trimmed = line.trim()
+
+    // Authors can place /ADS\\ in a post to request an inline sponsored slot.
+    if (/^\/ADS\\?$/i.test(trimmed)) {
+      flushAll(`b-${idx}`)
+      blocks.push(
+        <IkehAdBanner key={`ad-${idx}`} variant="card" target="talk_post" dismissKey={`talk-post-ad-${idx}`} />,
+      )
+      continue
+    }
 
     // Blank line → close all open blocks
     if (trimmed === "") {

@@ -20,6 +20,7 @@ import { MarkThreadNotificationsRead } from "@/components/talk/mark-notification
 import { ShareButton } from "@/components/talk/share-button"
 import { RelatedPosts } from "@/components/talk/related-posts"
 import { PostBody } from "@/components/talk/post-body"
+import IkehAdBanner from "@/components/ikeh-ad-banner"
 
 const BASE_URL = "https://tobixfuoye.com.ng"
 
@@ -349,6 +350,8 @@ export default async function TalkPostPage({
               </div>
             </figure>
           )}
+
+          <IkehAdBanner variant="banner" target="talk_post" adIndex={0} dismissKey={`talk-post-top-${post.id}`} />
 
           {/* Body — rendered through PostBody so editorial Markdown
               (headings, bold, lists, internal links, blockquotes) gets

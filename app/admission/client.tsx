@@ -127,7 +127,7 @@ export default function AdmissionClient({ faculties, departments, academicYear }
 
       {/* In-App Ad */}
       <section className="max-w-4xl mx-auto px-4 mb-6">
-        <IkehAdBanner variant="card" adIndex={0} dismissKey="admission-card-ad" />
+        <IkehAdBanner variant="card" target="admission" adIndex={0} dismissKey="admission-card-ad" />
       </section>
 
       {/* Founder spotlight */}

@@ -9,13 +9,22 @@ async function getAuthedClient() {
 }
 
 // GET /api/ads — public: returns only active ads (no auth required)
-export async function GET() {
+export async function GET(req: NextRequest) {
   const supabase = await createClient()
-  const { data, error } = await supabase
+  const target = req.nextUrl.searchParams.get("target")?.trim() || "all"
+  const variant = req.nextUrl.searchParams.get("variant")?.trim()
+  const now = new Date().toISOString()
+  let query = supabase
     .from("ads")
     .select("*")
     .eq("is_active", true)
+    .or(`page_target.eq.all,page_target.eq.${target}`)
+    .or(`placement.eq.all,placement.eq.${target},placement.eq.inline`)
+    .or(`starts_at.is.null,starts_at.lte.${now}`)
+    .or(`ends_at.is.null,ends_at.gte.${now}`)
     .order("priority", { ascending: false })
+  if (variant) query = query.eq("variant", variant)
+  const { data, error } = await query
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
   return NextResponse.json({ ads: data ?? [] })

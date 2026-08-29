@@ -68,7 +68,7 @@ export default async function CommunityQuestionsPage() {
     .order("featured_at", { ascending: false })
     .limit(50)
 
-  const comments = (featuredComments ?? []) as FeaturedComment[]
+  const comments = (featuredComments ?? []) as unknown as FeaturedComment[]
 
   return (
     <div className="min-h-screen bg-[#080d17] text-white pt-20">

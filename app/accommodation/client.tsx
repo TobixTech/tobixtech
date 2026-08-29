@@ -1642,10 +1642,12 @@ export default function AccommodationClient({
 
       {/* In-App Ad */}
       <section className="max-w-5xl mx-auto px-4 mb-6">
-        <IkehAdBanner variant="card" adIndex={0} dismissKey="accom-card-ad" />
+        <IkehAdBanner variant="card" target="accommodation" adIndex={0} dismissKey="accom-card-ad" />
       </section>
 
-      {/* Pinned "Tell us what you need" CTA — sits above the listings on
+      <section className="mx-auto mb-6 max-w-5xl px-4"><IkehAdBanner variant="short" target="accommodation" adIndex={1} dismissKey="accom-short-ad" /></section>
+
+  {/* Pinned "Tell us what you need" CTA — sits above the listings on
           every load so it converts students whose budget/area isn't met
           by the current set, without forcing them to scroll to the empty
           state. The dedicated /accommodation/request page collects all
