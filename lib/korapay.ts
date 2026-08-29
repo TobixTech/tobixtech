@@ -2,6 +2,25 @@ import crypto from "node:crypto"
 
 const BASE_URL = "https://api.korapay.com/merchant/api/v1"
 
+type KorapayChargeInput = {
+  reference: string
+  amount: number
+  email: string
+  name?: string
+  notificationUrl?: string
+  redirectUrl?: string
+  metadata?: Record<string, unknown>
+}
+
+type KorapayChargeData = {
+  reference: string
+  checkout_url: string
+  authorization_url?: string
+  access_code?: string
+  amount?: number
+  currency: string
+}
+
 export function korapayConfigured() {
   return Boolean(process.env.KORAPAY_SECRET_KEY)
 }
