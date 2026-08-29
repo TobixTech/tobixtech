@@ -1,10 +1,12 @@
 import Link from "next/link"
 import type { Metadata } from "next"
+import { Fragment } from "react"
 import { createClient } from "@/lib/supabase/server"
 import { MessageCircle, Heart, Eye, Pin, ArrowRight, Sparkles, Flame } from "lucide-react"
 import { FaqLd, BreadcrumbLd } from "@/components/seo/json-ld"
 import Script from "next/script"
 import { TalkNotificationsBell } from "@/components/talk/notifications-bell"
+import IkehAdBanner from "@/components/ikeh-ad-banner"
 
 const BASE_URL = "https://tobixfuoye.com.ng"
 
@@ -242,10 +244,11 @@ export default async function TalkIndexPage() {
               </div>
             ) : (
               <ul className="space-y-3">
-                {list.map((p) => {
+                {list.map((p, index) => {
                   const meta = CATEGORY_META[p.category] ?? CATEGORY_META.general
                   return (
-                    <li key={p.id}>
+                    <Fragment key={p.id}>
+                    <li>
                       <Link
                         href={`/talk/${p.slug}`}
                         className="group block bg-[#0f1929] hover:bg-[#121e30] border border-white/8 hover:border-cyan-400/30 rounded-2xl p-5 md:p-6 transition-all"
@@ -311,6 +314,10 @@ export default async function TalkIndexPage() {
                         </div>
                       </Link>
                     </li>
+                    {(index + 1) % 2 === 0 && (
+                      <li><IkehAdBanner variant="short" target="talk" dismissKey={`talk-list-ad-${index}`} /></li>
+                    )}
+                    </Fragment>
                   )
                 })}
               </ul>

@@ -15,7 +15,11 @@ interface DbAd {
   cta_link: string
   image_url: string
   badge_text: string
-  variant: "card" | "banner" | "floating"
+  variant: "card" | "banner" | "short" | "large" | "interstitial" | "floating"
+  placement: string
+  frequency: number
+  interstitial_delay_seconds: number
+  max_impressions_per_session: number
   is_active: boolean
   priority: number
   page_target: string
@@ -29,19 +33,22 @@ const ACCENTS = [
 ]
 
 interface Props {
-  /** Which variant to render. Only ads matching this variant (or "all") will show. */
-  variant?: "banner" | "card" | "floating"
+  /** Which format to render. */
+  variant?: "banner" | "card" | "short" | "large" | "interstitial" | "floating"
+  /** Page/placement target used by the admin controls. */
+  target?: string
   /** Fallback index when no DB ad is found (0-based). */
   adIndex?: number
   /** Unique key for session-dismiss storage. */
   dismissKey?: string
 }
 
-export default function IkehAdBanner({ variant = "banner", adIndex = 0, dismissKey }: Props) {
+export default function IkehAdBanner({ variant = "banner", target = "all", adIndex = 0, dismissKey }: Props) {
   const [ad, setAd] = useState<DbAd | null>(null)
   const [dismissed, setDismissed] = useState(false)
   const [visible, setVisible] = useState(false)
-  const storageKey = dismissKey ?? `ad-dismissed-${variant}-${adIndex}`
+  const storageKey = dismissKey ?? `ad-dismissed-${target}-${variant}-${adIndex}`
+  const impressionKey = `ad-impressions-${target}-${variant}`
 
   useEffect(() => {
     // Don't fetch if already dismissed this session
@@ -50,7 +57,7 @@ export default function IkehAdBanner({ variant = "banner", adIndex = 0, dismissK
       return
     }
 
-    fetch("/api/ads")
+    fetch(`/api/ads?target=${encodeURIComponent(target)}`)
       .then((r) => r.json())
       .then(({ ads: data }: { ads: DbAd[] }) => {
         if (!data || data.length === 0) return
@@ -58,12 +65,19 @@ export default function IkehAdBanner({ variant = "banner", adIndex = 0, dismissK
         const exactMatch = data.filter((d) => d.variant === variant)
         const pool = exactMatch.length > 0 ? exactMatch : data
         const picked = pool[adIndex % pool.length]
+        const shown = Number(sessionStorage.getItem(impressionKey) ?? "0")
+        if (picked.max_impressions_per_session > 0 && shown >= picked.max_impressions_per_session) {
+          setDismissed(true)
+          return
+        }
+        sessionStorage.setItem(impressionKey, String(shown + 1))
         setAd(picked)
-        const t = setTimeout(() => setVisible(true), 400)
+        const delay = variant === "interstitial" ? Math.max(0, picked.interstitial_delay_seconds ?? 0) * 1000 : 400
+        const t = setTimeout(() => setVisible(true), delay)
         return () => clearTimeout(t)
       })
       .catch(() => {/* no ads — stay hidden */})
-  }, [variant, adIndex, storageKey])
+  }, [variant, target, adIndex, storageKey])
 
   function dismiss() {
     setVisible(false)
@@ -80,6 +94,26 @@ export default function IkehAdBanner({ variant = "banner", adIndex = 0, dismissK
   const photo = typeof ad.image_url === "string" && ad.image_url.trim().length > 0
     ? ad.image_url.trim()
     : FALLBACK_AD_IMAGE
+
+  // ── INTERSTITIAL variant ──────────────────────────────────────────
+  if (variant === "interstitial") {
+    return (
+      <div className={`fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm transition-opacity duration-500 ${visible ? "opacity-100" : "pointer-events-none opacity-0"}`} role="dialog" aria-label="Sponsored message">
+        <div className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-cyan-400/20 bg-slate-950 shadow-2xl shadow-black/60">
+          <button onClick={dismiss} aria-label="Close ad" className="absolute right-3 top-3 z-10 rounded-full bg-black/50 p-2 text-slate-400 hover:text-white"><X size={16} /></button>
+          <div className="relative h-40 w-full sm:h-56">
+            <Image src={photo} alt={ad.title} fill className="object-cover" sizes="(max-width: 640px) 100vw, 512px" unoptimized />
+          </div>
+          <div className="space-y-3 p-5">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-400">Sponsored</span>
+            <h2 className="text-xl font-bold text-white text-balance">{ad.title}</h2>
+            <p className="text-sm leading-relaxed text-slate-400">{ad.subtitle}</p>
+            <Link href={ad.cta_link} className={`flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r ${colors.accent} py-3 text-sm font-bold text-slate-950`}>{ad.cta_text} <ArrowRight size={14} /></Link>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   // ── FLOATING variant ──────────────────────────────────────────────
   if (variant === "floating") {

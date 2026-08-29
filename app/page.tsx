@@ -293,7 +293,7 @@ export default function HomePage() {
       </section>
 
       {/* ── In-App Ad — Courses ── */}
-      <IkehAdBanner variant="floating" adIndex={0} dismissKey="home-floating-ad" />
+      <IkehAdBanner variant="floating" target="home" adIndex={0} dismissKey="home-floating-ad" />
 
       {/* ── Get Familiar with Tobix Tech ── */}
       <section className="py-20 px-4 md:px-12 lg:px-24">

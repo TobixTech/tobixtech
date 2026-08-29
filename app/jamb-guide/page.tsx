@@ -236,7 +236,7 @@ export default async function JambGuidePage() {
     <>
       <Script id="schema-jamb-howto" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />
       <Script id="schema-jamb-faq" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jambFaqSchema) }} />
-      <IkehAdBanner variant="floating" adIndex={0} dismissKey="jamb-guide-floating-ad" />
+      <IkehAdBanner variant="floating" target="jamb" adIndex={0} dismissKey="jamb-guide-floating-ad" />
     <div className="min-h-screen bg-[#080d17] text-white pt-20">
       {/* Header */}
       <section className="py-16 px-4 md:px-12 lg:px-24 bg-[#0c1220]">

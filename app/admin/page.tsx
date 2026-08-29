@@ -258,7 +258,13 @@ interface Ad {
   cta_link: string
   image_url: string
   badge_text: string
-  variant: "card" | "banner" | "floating"
+  variant: "card" | "banner" | "short" | "large" | "interstitial" | "floating"
+  placement: string
+  frequency: number
+  interstitial_delay_seconds: number
+  max_impressions_per_session: number
+  starts_at: string | null
+  ends_at: string | null
   is_active: boolean
   priority: number
   page_target: string
@@ -2603,6 +2609,10 @@ export default function AdminPage() {
                     onClick={() =>
                       setEditingAd({
                         variant: "card",
+                        placement: "inline",
+                        frequency: 0,
+                        interstitial_delay_seconds: 0,
+                        max_impressions_per_session: 0,
                         is_active: true,
                         priority: 5,
                         page_target: "all",
@@ -2701,29 +2711,33 @@ export default function AdminPage() {
                           onChange={(e) =>
                             setEditingAd({
                               ...editingAd,
-                              variant: e.target.value as "card" | "banner" | "floating",
+                              variant: e.target.value as Ad["variant"],
                             })
                           }
                           className={inputCls}
                         >
                           <option value="card">Card (inline content block)</option>
+                          <option value="short">Short (compact inline)</option>
+                          <option value="large">Large (full-width feature)</option>
                           <option value="banner">Banner (slim top strip)</option>
+                          <option value="interstitial">Interstitial (full-screen interruption)</option>
                           <option value="floating">Floating (bottom-right popup)</option>
                         </select>
                       </Field>
+                      <Field label="Placement">
+                        <select value={editingAd.placement ?? "inline"} onChange={(e) => setEditingAd({ ...editingAd, placement: e.target.value })} className={inputCls}>
+                          <option value="inline">Inline content</option>
+                          <option value="after_card">After each card</option>
+                          <option value="after_two_cards">After every two cards</option>
+                          <option value="interstitial">Interstitial slot</option>
+                        </select>
+                      </Field>
+                      <Field label="Frequency (0 = every eligible slot)">
+                        <input type="number" min="0" value={editingAd.frequency ?? 0} onChange={(e) => setEditingAd({ ...editingAd, frequency: Math.max(0, Number(e.target.value)) })} className={inputCls} />
+                      </Field>
                       <Field label="Page Target">
-                        <select
-                          value={editingAd.page_target ?? "all"}
-                          onChange={(e) => setEditingAd({ ...editingAd, page_target: e.target.value })}
-                          className={inputCls}
-                        >
-                          <option value="all">All Pages</option>
-                          <option value="home">Home</option>
-                          <option value="courses">Courses Page</option>
-                          <option value="admission">Admission Page</option>
-                          <option value="accommodation">Accommodation Page</option>
-                          <option value="blog">Blog</option>
-                          <option value="jamb">JAMB Guide</option>
+                        <select value={editingAd.page_target ?? "all"} onChange={(e) => setEditingAd({ ...editingAd, page_target: e.target.value })} className={inputCls}>
+                          <option value="all">All Pages</option><option value="home">Home</option><option value="accommodation">Accommodation</option><option value="talk">Talk to Tobix</option><option value="talk_post">Talk post pages</option><option value="courses">Courses</option><option value="admission">Admission</option><option value="jamb">JAMB Guide</option>
                         </select>
                       </Field>
                       <Field label="Priority (higher = shown first)">
@@ -2826,6 +2840,7 @@ export default function AdminPage() {
                             <span className="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">
                               {ad.page_target === "all" ? "All pages" : ad.page_target}
                             </span>
+                            <span className="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">{ad.placement ?? "inline"}</span>
                             <span className="text-xs text-slate-600">Priority: {ad.priority}</span>
                           </div>
                           <p className="text-white text-sm font-semibold">{ad.title}</p>
