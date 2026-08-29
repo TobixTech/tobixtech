@@ -40,6 +40,7 @@ import {
   ImageIcon,
   Loader2,
   Settings,
+  Settings2,
   Users,
   UserCheck,
   Link2,
@@ -2626,6 +2627,22 @@ export default function AdminPage() {
                   >
                     <Plus size={15} /> Create Ad
                   </button>
+                </div>
+
+                <div className="rounded-2xl border border-cyan-400/20 bg-cyan-400/5 p-4 space-y-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <h3 className="text-sm font-semibold text-cyan-300">Placement rules</h3>
+                      <p className="mt-1 text-xs leading-relaxed text-slate-400">Choose where each ad appears, how often it repeats, and which pages can receive it. These controls are saved with each ad.</p>
+                    </div>
+                    <Settings2 size={18} className="shrink-0 text-cyan-400" />
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
+                    <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3"><span className="block font-medium text-slate-200">Inline</span><span className="mt-1 block text-slate-500">Inside content</span></div>
+                    <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3"><span className="block font-medium text-slate-200">After cards</span><span className="mt-1 block text-slate-500">Every 1 or 2</span></div>
+                    <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3"><span className="block font-medium text-slate-200">Interstitial</span><span className="mt-1 block text-slate-500">Delayed popup</span></div>
+                    <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3"><span className="block font-medium text-slate-200">Targeting</span><span className="mt-1 block text-slate-500">Page-specific</span></div>
+                  </div>
                 </div>
 
                 {editingAd && (
