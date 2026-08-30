@@ -1,26 +1,38 @@
 import { put } from "@vercel/blob"
 import { type NextRequest, NextResponse } from "next/server"
 
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024
+const MAX_VIDEO_BYTES = 100 * 1024 * 1024
+const MAX_FILES = 8
+const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"])
+const VIDEO_TYPES = new Set(["video/mp4", "video/webm", "video/quicktime"])
+
 export async function POST(request: NextRequest) {
   try {
     const formData = await request.formData()
-    const files = formData.getAll("files") as File[]
+    const files = formData.getAll("files").filter((value): value is File => value instanceof File && value.size > 0)
+    if (!files.length) return NextResponse.json({ error: "No files provided" }, { status: 400 })
+    if (files.length > MAX_FILES) return NextResponse.json({ error: `Upload up to ${MAX_FILES} files at a time` }, { status: 400 })
 
-    if (!files || files.length === 0) {
-      return NextResponse.json({ error: "No files provided" }, { status: 400 })
+    for (const file of files) {
+      const isImage = IMAGE_TYPES.has(file.type)
+      const isVideo = VIDEO_TYPES.has(file.type)
+      if (!isImage && !isVideo) return NextResponse.json({ error: `${file.name}: unsupported file type` }, { status: 415 })
+      const maxBytes = isVideo ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES
+      if (file.size > maxBytes) return NextResponse.json({ error: `${file.name}: file is larger than ${isVideo ? "100MB" : "10MB"}` }, { status: 413 })
     }
 
-    const uploads = await Promise.all(
-      files.map(async (file) => {
-        const safeName = `hostel-media/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`
-        const blob = await put(safeName, file, { access: "public" })
-        return { url: blob.url, type: file.type, name: file.name }
-      })
-    )
-
+    const uploads = await Promise.all(files.map(async (file) => {
+      const safeName = `hostel-media/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`
+      const blob = await put(safeName, file, { access: "public", contentType: file.type })
+      return { url: blob.url, type: file.type, name: file.name, size: file.size }
+    }))
     return NextResponse.json({ uploads })
   } catch (error) {
     console.error("Media upload error:", error)
-    return NextResponse.json({ error: "Upload failed" }, { status: 500 })
+    return NextResponse.json({ error: "Upload failed. Please try again." }, { status: 500 })
   }
 }
+
+export const runtime = "nodejs"
+export const maxDuration = 60

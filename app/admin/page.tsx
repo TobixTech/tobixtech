@@ -27,6 +27,7 @@ import {
   EyeOff,
   Star,
   Megaphone,
+  Mail,
   Layers,
   HelpCircle,
   ChevronDown,
@@ -341,6 +342,7 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [msg, setMsg] = useState("")
+  const [emailingAccommodationId, setEmailingAccommodationId] = useState<string | null>(null)
 
   // Data
   const [accommodations, setAccommodations] = useState<Accommodation[]>([])
@@ -885,11 +887,35 @@ export default function AdminPage() {
   }
 
   async function deleteAccom(id: string) {
-    if (!confirm("Delete this accommodation?")) return
-    await supabase.from("accommodations").delete().eq("id", id)
-    await fetchAll()
-    flash("Deleted.")
+  if (!confirm("Delete this accommodation?")) return
+  await supabase.from("accommodations").delete().eq("id", id)
+  await fetchAll()
+  flash("Deleted.")
   }
+
+  async function emailAccommodation(a: Accommodation) {
+  if (!a.is_available || emailingAccommodationId) return
+  if (!confirm(`Send a new accommodation announcement for ${a.name} to all users with emails?`)) return
+  setEmailingAccommodationId(a.id)
+  try {
+    const res = await fetch("/api/admin/accommodation/email-notification", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-admin-password": localStorage.getItem("tbx_admin_pw") || localStorage.getItem("admin_password") || "",
+      },
+      body: JSON.stringify({ accommodationId: a.id }),
+    })
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok) throw new Error(data.error || "Failed to send announcement")
+    flash(`Accommodation email sent to ${data.sent} users${data.failed ? ` (${data.failed} failed)` : ""}.`)
+  } catch (error) {
+    flash(error instanceof Error ? error.message : "Failed to send announcement")
+  } finally {
+    setEmailingAccommodationId(null)
+  }
+  }
+
 
   // --- BLOG ---
   async function saveBlog() {
@@ -1639,6 +1665,14 @@ export default function AdminPage() {
                           className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition-colors"
                         >
                           <Pencil size={12} /> Edit
+                        </button>
+                        <button
+                          onClick={() => void emailAccommodation(a)}
+                          disabled={!a.is_available || emailingAccommodationId === a.id}
+                          className="flex items-center gap-1.5 text-xs bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 px-3 py-1.5 rounded-lg transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                          title={a.is_available ? "Email this accommodation to all users" : "Make this listing available first"}
+                        >
+                          {emailingAccommodationId === a.id ? <Loader2 size={12} className="animate-spin" /> : <Mail size={12} />} Notify users
                         </button>
                         <button
                           onClick={() => deleteAccom(a.id)}
