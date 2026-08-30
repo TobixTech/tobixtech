@@ -381,6 +381,41 @@ export function newPostNotificationEmail(data: {
   return baseTemplate(content, data.postExcerpt.slice(0, 100))
 }
 
+// ── New Accommodation Notification Email ─────────────────────────────────────
+
+export function newAccommodationNotificationEmail(data: {
+  recipientName: string
+  accommodationName: string
+  location: string
+  accommodationType: string
+  minPrice: number
+  maxPrice: number
+  roomsAvailable: number
+  amenities: string[]
+  description?: string | null
+  imageUrl?: string | null
+  accommodationUrl: string
+}) {
+  const price = data.minPrice === data.maxPrice
+    ? `₦${data.minPrice.toLocaleString()}`
+    : `₦${data.minPrice.toLocaleString()} – ₦${data.maxPrice.toLocaleString()}`
+  const content = `
+    <p style="margin:0 0 16px;color:#94a3b8;font-size:14px;">Hi ${data.recipientName},</p>
+    <p style="margin:0 0 20px;color:#fff;font-size:15px;line-height:1.5;">A new student accommodation is now available on Tobix Tech.</p>
+    ${data.imageUrl ? `<div style="margin:0 0 20px;border-radius:12px;overflow:hidden;"><img src="${data.imageUrl}" alt="${data.accommodationName}" style="width:100%;height:220px;object-fit:cover;display:block;" /></div>` : ""}
+    <div style="background:#0f172a;border-radius:12px;padding:20px;margin-bottom:24px;border-top:3px solid #06b6d4;">
+      <p style="margin:0 0 8px;color:#06b6d4;font-size:11px;font-weight:700;text-transform:uppercase;">New hostel listing</p>
+      <h2 style="margin:0 0 12px;color:#fff;font-size:21px;line-height:1.3;">${data.accommodationName}</h2>
+      <p style="margin:0 0 8px;color:#cbd5e1;font-size:14px;">${data.location} · ${data.accommodationType}</p>
+      <p style="margin:0 0 12px;color:#22d3ee;font-size:22px;font-weight:700;">${price}<span style="color:#64748b;font-size:12px;font-weight:400;"> / session</span></p>
+      <p style="margin:0 0 12px;color:#94a3b8;font-size:13px;">${data.roomsAvailable} room${data.roomsAvailable === 1 ? "" : "s"} available${data.amenities.length ? ` · ${data.amenities.slice(0, 4).join(" · ")}` : ""}</p>
+      ${data.description ? `<p style="margin:0;color:#94a3b8;font-size:13px;line-height:1.6;">${data.description.slice(0, 220)}</p>` : ""}
+    </div>
+    <table role="presentation" width="100%"><tr><td align="center"><a href="${data.accommodationUrl}" style="display:inline-block;background:#06b6d4;color:#082f49;padding:14px 28px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">View Accommodation</a></td></tr></table>
+  `
+  return baseTemplate(content, `New hostel available: ${data.accommodationName} in ${data.location}`)
+}
+
 // ── Admin Broadcast Email ───────────────────────────────────────────────────
 
 export function adminBroadcastEmail(data: {
@@ -510,6 +545,17 @@ export async function sendPostNotification(
     to: email,
     subject: `New Post: ${data.postTitle}`,
     html: newPostNotificationEmail(data),
+  })
+}
+
+export async function sendAccommodationNotification(
+  email: string,
+  data: Parameters<typeof newAccommodationNotificationEmail>[0]
+) {
+  return sendEmail({
+    to: email,
+    subject: `New hostel available: ${data.accommodationName}`,
+    html: newAccommodationNotificationEmail(data),
   })
 }
 
