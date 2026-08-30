@@ -900,10 +900,7 @@ export default function AdminPage() {
   try {
     const res = await fetch("/api/admin/accommodation/email-notification", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-admin-password": localStorage.getItem("tbx_admin_pw") || localStorage.getItem("admin_password") || "",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ accommodationId: a.id }),
     })
     const data = await res.json().catch(() => ({}))

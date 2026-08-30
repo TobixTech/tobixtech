@@ -1,10 +1,35 @@
+import { createServerClient } from "@supabase/ssr"
 import { type NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { sendAccommodationNotification } from "@/lib/email"
 
 export async function POST(req: NextRequest) {
+  // The admin page is protected by the Supabase session. Requiring a separate
+  // localStorage password here made valid admins fail with Unauthorized.
+  let response = NextResponse.next({ request: req })
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll: () => req.cookies.getAll(),
+        setAll: (cookiesToSet) => {
+          cookiesToSet.forEach(({ name, value }) => req.cookies.set(name, value))
+          response = NextResponse.next({ request: req })
+          cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options))
+        },
+      },
+    },
+  )
+  const { data: { user } } = await supabase.auth.getUser()
+  if (!user || user.user_metadata?.is_admin !== true) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+  }
+
+  // Keep compatibility with server-side admin password setups, but never make
+  // the browser send or store that secret.
   const adminPassword = req.headers.get("x-admin-password")
-  if (adminPassword !== (process.env.ADMIN_PASSWORD || "tobix2026")) {
+  if (process.env.ADMIN_PASSWORD && adminPassword && adminPassword !== process.env.ADMIN_PASSWORD) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   }
 
