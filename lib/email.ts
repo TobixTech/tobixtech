@@ -18,6 +18,21 @@ const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "Tobix Technology <noreply@t
 const SUPPORT_EMAIL = process.env.RESEND_REPLY_TO || "support@tobixfuoye.com.ng"
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+// Brand constants shared by every transactional and campaign email.
+const LOGO_URL = "https://opfcp7tgdi3reslt.public.blob.vercel-storage.com/hostel-media/1787923981711-1002834394-dmIxWDzCRXfYkPAI0aJxHDDrEtbN24.jpg"
+const WHATSAPP_BOT = "2347038352887"
+const WHATSAPP_CS = "2349046464184"
+
+// Escape dynamic values before inserting them into email HTML.
+function esc(value: string | number): string {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+}
+
 function normalizeRecipients(to: string | string[]) {
   const values = (Array.isArray(to) ? to : [to])
     .map((email) => email.trim().toLowerCase())
@@ -45,7 +60,7 @@ function baseTemplate(content: string, preheader?: string) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tobix Technology</title>
-  ${preheader ? `<span style="display:none;font-size:1px;color:#fff;max-height:0;overflow:hidden;">${preheader}</span>` : ""}
+  ${preheader ? `<span style="display:none;font-size:1px;color:#fff;max-height:0;overflow:hidden;">${esc(preheader)}</span>` : ""}
 </head>
 <body style="margin:0;padding:0;background-color:#0f172a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#0f172a;padding:32px 16px;">
@@ -58,8 +73,11 @@ function baseTemplate(content: string, preheader?: string) {
               <table role="presentation" width="100%">
                 <tr>
                   <td>
-                    <h1 style="margin:0;color:#fff;font-size:20px;font-weight:700;">Tobix Technology</h1>
-                    <p style="margin:4px 0 0;color:rgba(255,255,255,0.8);font-size:12px;">FUOYE Student Accommodation</p>
+                          <img src="${LOGO_URL}" width="52" height="52" alt="Tobix Technology" style="display:block;width:52px;height:52px;border-radius:14px;object-fit:cover;border:2px solid rgba(255,255,255,0.35);" />
+                        </td>
+                        <td valign="middle">
+                          <h1 style="margin:0;color:#fff;font-size:20px;font-weight:700;">Tobix Technology</h1>
+                          <p style="margin:4px 0 0;color:rgba(255,255,255,0.85);font-size:12px;">FUOYE Student Accommodation</p>
                   </td>
                 </tr>
               </table>
@@ -78,9 +96,12 @@ function baseTemplate(content: string, preheader?: string) {
                 This email was sent by Tobix Technology.<br>
                 Visit us at <a href="https://tobixfuoye.com.ng" style="color:#06b6d4;text-decoration:none;">tobixfuoye.com.ng</a>
               </p>
-              <p style="margin:16px 0 0;color:#475569;font-size:11px;text-align:center;">
-                Questions? Contact us on <a href="https://wa.me/2349027240180" style="color:#06b6d4;text-decoration:none;">WhatsApp</a>
-              </p>
+              <table role="presentation" align="center" style="margin:16px auto 0;">
+                <tr>
+                  <td style="padding:0 6px;"><a href="https://wa.me/${WHATSAPP_BOT}" style="display:inline-block;background-color:#0f172a;color:#e2e8f0;border:1px solid #334155;padding:9px 14px;border-radius:999px;text-decoration:none;font-size:11px;font-weight:600;">Chat Bot: +${WHATSAPP_BOT}</a></td>
+                  <td style="padding:0 6px;"><a href="https://wa.me/${WHATSAPP_CS}" style="display:inline-block;background-color:#0f172a;color:#e2e8f0;border:1px solid #334155;padding:9px 14px;border-radius:999px;text-decoration:none;font-size:11px;font-weight:600;">Live Support: +${WHATSAPP_CS}</a></td>
+                </tr>
+              </table>
             </td>
           </tr>
         </table>
@@ -424,7 +445,7 @@ export function adminBroadcastEmail(data: {
   htmlContent: string
 }) {
   const content = `
-    <p style="margin:0 0 16px;color:#94a3b8;font-size:14px;">Hi ${data.recipientName},</p>
+    <p style="margin:0 0 16px;color:#94a3b8;font-size:14px;">Hi ${esc(data.recipientName)},</p>
     <div style="color:#fff;font-size:14px;line-height:1.6;">
       ${data.htmlContent}
     </div>
