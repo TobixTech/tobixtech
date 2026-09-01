@@ -60,6 +60,7 @@ import { MergesTab } from "./merges-tab"
 import { TalkTab } from "./talk-tab"
 import { SecurityTab } from "./security-tab"
 import { CutoffMarksTab } from "./cutoff-marks-tab"
+import { EmailCampaignsTab } from "./email-campaigns"
 
 type Tab =
   | "accommodations"
@@ -81,6 +82,7 @@ type Tab =
   | "talk"
   | "security"
   | "cutoff_marks"
+  | "email_campaigns"
 
 interface HostelApplication {
   id: string
@@ -1170,6 +1172,7 @@ export default function AdminPage() {
     { id: "blog", label: "Blog", icon: <Newspaper size={14} />, count: blogPosts.length },
     { id: "courses", label: "Courses", icon: <MonitorPlay size={14} />, count: courses.length },
     { id: "ads", label: "Ads", icon: <Megaphone size={14} />, count: ads.filter((a) => a.is_active).length },
+  { id: "email_campaigns", label: "Email campaigns", icon: <Mail size={14} /> },
     { id: "faculties", label: "Faculties", icon: <Home size={14} />, count: faculties.length },
     { id: "departments", label: "Departments", icon: <GraduationCap size={14} />, count: departments.length },
     { id: "ai_prompts", label: "AI Prompts", icon: <Bot size={14} />, count: aiPrompts.length },
@@ -1619,7 +1622,7 @@ export default function AdminPage() {
                         </span>
                       </div>
                       <p className="text-cyan-400 text-sm font-semibold mb-1">
-                        ₦{a.min_price.toLocaleString()} – ₦{a.max_price.toLocaleString()}
+                        ₦{a.min_price.toLocaleString()} – ���{a.max_price.toLocaleString()}
                       </p>
                       <div className="flex items-center gap-2 mb-2 flex-wrap">
                         <div className="flex items-center gap-1 bg-slate-800/70 border border-slate-700 rounded-lg px-1 py-0.5">
@@ -2939,6 +2942,9 @@ export default function AdminPage() {
                 </div>
               </div>
             )}
+
+            {/* ===== EMAIL CAMPAIGNS ===== */}
+            {tab === "email_campaigns" && <EmailCampaignsTab />}
 
             {/* ===== FACULTIES ===== */}
             {tab === "faculties" && (

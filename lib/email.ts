@@ -136,16 +136,8 @@ function baseTemplate(content: string, preheader?: string) {
               </p>
               <table role="presentation" align="center" style="margin:0 auto;">
                 <tr>
-                  <td style="padding:0 6px;">
-                    <a href="https://wa.me/${WHATSAPP_BOT}" style="display:inline-block;background-color:#0f172a;color:#e2e8f0;border:1px solid #334155;padding:9px 14px;border-radius:999px;text-decoration:none;font-size:11px;font-weight:600;">
-                      💬 Chat Bot: +${WHATSAPP_BOT.replace(/^234/, "234 ")}
-                    </a>
-                  </td>
-                  <td style="padding:0 6px;">
-                    <a href="https://wa.me/${WHATSAPP_CS}" style="display:inline-block;background-color:#0f172a;color:#e2e8f0;border:1px solid #334155;padding:9px 14px;border-radius:999px;text-decoration:none;font-size:11px;font-weight:600;">
-                      🧑‍💻 Live Support: +${WHATSAPP_CS.replace(/^234/, "234 ")}
-                    </a>
-                  </td>
+                  <td style="padding:0 6px;"><a href="https://wa.me/${WHATSAPP_BOT}" style="display:inline-block;background-color:#0f172a;color:#e2e8f0;border:1px solid #334155;padding:9px 14px;border-radius:999px;text-decoration:none;font-size:11px;font-weight:600;">Chat Bot: +${WHATSAPP_BOT.replace(/^234/, "234 ")}</a></td>
+                  <td style="padding:0 6px;"><a href="https://wa.me/${WHATSAPP_CS}" style="display:inline-block;background-color:#0f172a;color:#e2e8f0;border:1px solid #334155;padding:9px 14px;border-radius:999px;text-decoration:none;font-size:11px;font-weight:600;">Live Support: +${WHATSAPP_CS.replace(/^234/, "234 ")}</a></td>
                 </tr>
               </table>
             </td>
