@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { calculatePricing, getActiveFeeSettings } from "@/lib/payment-pricing"
 import { initializeKorapayCharge } from "@/lib/korapay"
+import { resolvePaymentRoute } from "@/lib/payment-routing"
 import crypto from "node:crypto"
 
 export const runtime = "nodejs"
@@ -18,7 +19,9 @@ export async function POST(req: NextRequest) {
   if (error || !code) return NextResponse.json({ error: "Booking code not found" }, { status: 404 })
   if (code.payment_status === "paid") return NextResponse.json({ error: "This booking is already paid" }, { status: 409 })
   const { data: accommodation } = await db.from("accommodations").select("id, name, lister_commission_amount").eq("id", code.accommodation_id).maybeSingle()
-  const pricing = calculatePricing({ rentAmount: Number(code.share_amount || code.agreed_price || code.negotiated_price || 0), listerCommissionAmount: accommodation?.lister_commission_amount, settings: await getActiveFeeSettings() })
+  const route = await resolvePaymentRoute({ accommodationId: code.accommodation_id, rentAmount: Number(code.share_amount || code.agreed_price || code.negotiated_price || 0), isShared: Boolean(code.group_id), listerCommissionAmount: accommodation?.lister_commission_amount })
+  if (route.provider !== "korapay") return NextResponse.json({ provider: route.provider, reason: route.reason, pricing: route.pricing, bankAccount: route.bankAccount, requiresReceipt: true }, { status: 200 })
+  const pricing = route.pricing
   const reference = `TBX-KORA-${crypto.randomUUID()}`
   const origin = process.env.NEXT_PUBLIC_SITE_URL || req.nextUrl.origin
   const charge = await initializeKorapayCharge({ reference, amount: pricing.totalAmount, email, name: body.payerName, notificationUrl: `${origin}/api/korapay/webhook`, metadata: { person_code: personCode, agreement_code_id: code.id, group_id: code.group_id, pricing: pricing.snapshot } })

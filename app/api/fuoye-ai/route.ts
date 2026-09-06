@@ -7,6 +7,7 @@ import {
   setCachedResponse,
   isGroqQuotaError,
 } from "@/lib/ai-utils"
+import { getAgreementPaymentBreakdown, formatAgreementPaymentBreakdown } from "@/lib/agreement-payment-breakdown"
 
 const FALLBACK_SYSTEM_PROMPT = `You are TobixAI — the official AI assistant for Federal University Oye-Ekiti (FUOYE), built and maintained by Tobix Tech, founded by Ikeh Dominion, a Software Engineering student at FUOYE.
 
@@ -208,7 +209,13 @@ export async function POST(req: Request) {
     .eq("name", "fuoye_general_ai")
     .single()
 
-  const systemPrompt = promptRow?.prompt ?? FALLBACK_SYSTEM_PROMPT
+  const baseSystemPrompt = promptRow?.prompt ?? FALLBACK_SYSTEM_PROMPT
+  const agreementCode = question.match(/\bTBX-[A-Z0-9]{4,6}(?:-[1-9])?\b/i)?.[0]?.toUpperCase()
+  const breakdown = agreementCode ? await getAgreementPaymentBreakdown(agreementCode).catch(() => null) : null
+  const paymentContext = breakdown
+    ? `\n\nAUTHORITATIVE PAYMENT BREAKDOWN for ${breakdown.code}:\n${formatAgreementPaymentBreakdown(breakdown)}\nPayment status: ${breakdown.paymentStatus}. Explain these exact values; never recalculate or invent different amounts.`
+    : ""
+  const systemPrompt = `${baseSystemPrompt}${paymentContext}`
 
   const { model, provider } = createAIModel()
 
@@ -216,9 +223,9 @@ export async function POST(req: Request) {
     const { model: m } = forceGateway ? createAIModel(true) : { model }
     if (forceGateway) console.warn("[fuoye-ai] Groq quota hit — switching to AI Gateway (gpt-4o-mini)")
     return streamText({
-      model: m,
+      model: m as any,
       system: systemPrompt,
-      messages,
+      messages: messages as any,
       maxOutputTokens: 1000,
       onFinish: async ({ text }) => {
         // Cache the response for future repeated questions
@@ -232,12 +239,12 @@ export async function POST(req: Request) {
 
   try {
     const result = await attemptStream(false)
-    return result.toDataStreamResponse()
+    return result.toTextStreamResponse()
   } catch (err) {
     if (isGroqQuotaError(err)) {
       try {
         const result = await attemptStream(true)
-        return result.toDataStreamResponse()
+        return result.toTextStreamResponse()
       } catch (fallbackErr) {
         console.error("[fuoye-ai] AI Gateway fallback also failed:", fallbackErr)
       }

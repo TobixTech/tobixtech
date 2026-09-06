@@ -141,7 +141,9 @@ interface Accommodation {
   area: string | null
   high_transport: boolean | null
   lister_commission: number | null
-}
+  payment_provider_override?: "auto" | "korapay" | "bank"
+  payment_bank_account_id?: string | null
+  }
 
 interface BookingGroupSummary {
   id: string
@@ -373,6 +375,9 @@ export default function AdminPage() {
   const [vatFee, setVatFee] = useState("")
   const [korapayFee, setKorapayFee] = useState("")
   const [feeSaving, setFeeSaving] = useState(false)
+  const [bankAccounts, setBankAccounts] = useState<Array<{ id: string; label: string; bank_name: string; account_name: string; account_number: string; is_active: boolean }>>([])
+  const [bankAccountForm, setBankAccountForm] = useState({ label: "", bankName: "", accountName: "", accountNumber: "" })
+  const [bankSaving, setBankSaving] = useState(false)
   const [roommateSeekersMap, setRoommateSeekersMap] = useState<Record<string, RoommateSeeker[]>>({})
   const [roommateSeekersAll, setRoommateSeekersAll] = useState<RoommateSeeker[]>([])
   const [expandedRoommateAccom, setExpandedRoommateAccom] = useState<string | null>(null)
@@ -441,7 +446,8 @@ export default function AdminPage() {
   const [editingPrompt, setEditingPrompt] = useState<Partial<AiPrompt> | null>(null)
 
   useEffect(() => {
-    fetchAll()
+  fetchAll()
+  loadBankAccounts()
   }, [])
 
   async function fetchAll() {
@@ -704,6 +710,20 @@ export default function AdminPage() {
     setAcademicYear(academicYearInput.trim())
     flash(`Academic year updated to ${academicYearInput.trim()}`)
     setSaving(false)
+  }
+
+  async function loadBankAccounts() {
+    const response = await fetch("/api/admin/payments")
+    if (response.ok) setBankAccounts((await response.json()).accounts || [])
+  }
+
+  async function saveBankAccount() {
+    setBankSaving(true)
+    const response = await fetch("/api/admin/payments", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "account", ...bankAccountForm }) })
+    const data = await response.json().catch(() => ({}))
+    flash(response.ok ? "Bank account saved." : data.error || "Could not save bank account.")
+    if (response.ok) { setBankAccountForm({ label: "", bankName: "", accountName: "", accountNumber: "" }); await loadBankAccounts() }
+    setBankSaving(false)
   }
 
   async function saveFeeSettings() {
@@ -1422,7 +1442,29 @@ export default function AdminPage() {
                           placeholder="e.g. Self-contain, Room & Parlour"
                         />
                       </Field>
-                      <Field label="Rooms Available">
+                      <Field label="Payment routing">
+  <select
+  value={editingAccom.payment_provider_override ?? "auto"}
+  onChange={(e) => setEditingAccom({ ...editingAccom, payment_provider_override: e.target.value as "auto" | "korapay" | "bank" })}
+  className={inputCls}
+  >
+  <option value="auto">Automatic: Korapay ≤ ₦200k / shared rooms</option>
+  <option value="korapay">Always Korapay</option>
+  <option value="bank">Always bank transfer</option>
+  </select>
+  </Field>
+  <Field label="Assigned bank account">
+  <select
+  value={editingAccom.payment_bank_account_id ?? ""}
+  onChange={(e) => setEditingAccom({ ...editingAccom, payment_bank_account_id: e.target.value || null })}
+  className={inputCls}
+  disabled={editingAccom.payment_provider_override === "korapay"}
+  >
+  <option value="">Use first active account</option>
+  {bankAccounts.map((account) => <option key={account.id} value={account.id}>{account.label} · {account.bank_name}</option>)}
+  </select>
+  </Field>
+  <Field label="Rooms Available">
                         <input
                           type="number"
                           value={editingAccom.rooms_available ?? 1}
@@ -3770,7 +3812,16 @@ export default function AdminPage() {
                   <button onClick={saveFeeSettings} disabled={feeSaving} className="bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-slate-900 font-semibold text-sm px-5 py-2.5 rounded-xl">{feeSaving ? "Saving..." : "Save payment fees"}</button>
                 </div>
 
-                {/* New Listings Toggle Card */}
+                <div className="bg-slate-900 border border-cyan-500/20 rounded-2xl p-6 space-y-5">
+  <div><h3 className="text-white font-semibold text-sm">Bank transfer accounts</h3><p className="text-slate-500 text-xs mt-1">Configure up to three accounts. Bank receipts remain private and require admin approval.</p></div>
+  <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+  {([["label", "Label"], ["bankName", "Bank name"], ["accountName", "Account name"], ["accountNumber", "10-digit account number"]] as const).map(([key, label]) => <input key={key} value={bankAccountForm[key]} onChange={(e) => setBankAccountForm({ ...bankAccountForm, [key]: e.target.value })} placeholder={label} className={inputCls} inputMode={key === "accountNumber" ? "numeric" : undefined} />)}
+  </div>
+  <button onClick={saveBankAccount} disabled={bankSaving || bankAccounts.length >= 3} className="bg-cyan-500 hover:bg-cyan-400 disabled:opacity-50 text-slate-900 font-semibold text-sm px-5 py-2.5 rounded-xl">{bankSaving ? "Saving..." : bankAccounts.length >= 3 ? "Three accounts configured" : "Add bank account"}</button>
+  {bankAccounts.length > 0 && <div className="space-y-2">{bankAccounts.map((account) => <div key={account.id} className="flex items-center justify-between border border-slate-800 rounded-xl px-3 py-2 text-xs"><span className="text-slate-300">{account.label} · {account.bank_name} · {account.account_number}</span><span className={account.is_active ? "text-emerald-400" : "text-slate-500"}>{account.is_active ? "Active" : "Inactive"}</span></div>)}</div>}
+  </div>
+
+  {/* New Listings Toggle Card */}
                 <div className="bg-slate-900 border border-slate-700 rounded-2xl p-6 space-y-5">
                   <div className="flex items-start gap-3">
                     <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${listingsOpen ? "bg-emerald-500/10" : "bg-red-500/10"}`}>

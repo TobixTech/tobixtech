@@ -2,6 +2,7 @@ import { convertToModelMessages, streamText, UIMessage } from "ai"
 import { createClient } from "@/lib/supabase/server"
 import { createClient as createSupabaseClient } from "@supabase/supabase-js"
 import { createAIModel, checkRateLimit, isGroqQuotaError } from "@/lib/ai-utils"
+import { calculatePricing, getActiveFeeSettings } from "@/lib/payment-pricing"
 
 // Canonical site origin used when we hand students a booking-status link.
 // Kept as a constant so the AI and the backend agree on the exact URL shape —
@@ -154,23 +155,19 @@ export async function POST(req: Request) {
 
   // Hoisted to OUTER scope so they're visible after the `if (accommodationId)`
   // block closes. They are consumed ~100 lines below (inside the placeholder
-  // replacement for `__VERIFICATION_STATUS_PLACEHOLDER__` / `__TOBIX_BOT_PLACEHOLDER__`)
-  // and previously being block-scoped inside the `if` threw
-  // `ReferenceError: existingCode is not defined` at runtime whenever the
-  // replacement code actually ran — the exact 500 we were seeing on Vercel.
-  let existingCode:
-    | {
-        code: string
-        accommodation_name: string
-        share_amount: number | null
-        negotiated_price: number | null
-        group_id: string | null
-        slot_number: number | null
-        status: string | null
-        payment_status: string | null
-        verification_image_url: string | null
-      }
-    | null = null
+  // replacement for `__VERIFICATION_STATUS_PLACEHOLDER__` / `__TOBIX_BOT_PLACEHOLDER__`).
+  type ExistingAgreement = {
+    code: string
+    accommodation_name: string
+    share_amount: number | null
+    negotiated_price: number | null
+    group_id: string | null
+    slot_number: number | null
+    status: string | null
+    payment_status: string | null
+    verification_image_url: string | null
+  }
+  let existingCode: ExistingAgreement | null = null
   let pendingImageUrl: string | null = null
   // Production WhatsApp Business number — used as the last-resort fallback if
   // the site_settings.tobix_bot_whatsapp row is somehow missing. DB value
@@ -239,7 +236,7 @@ export async function POST(req: Request) {
     // Assign to the OUTER-scope variables (no `const` / `let` here) so the
     // placeholder-replacement code below can still see them once this `if`
     // block closes.
-    existingCode = Array.isArray(existingCodeRows) ? (existingCodeRows[0] as typeof existingCode) ?? null : null
+    existingCode = Array.isArray(existingCodeRows) ? (existingCodeRows[0] as ExistingAgreement | undefined) ?? null : null
     pendingImageUrl = (pendingChat?.pending_verification_image_url as string | null) ?? null
     tobixBotNumber = String(botSetting?.value ?? "2347038352887").replace(/[^\d]/g, "")
 
@@ -272,6 +269,21 @@ export async function POST(req: Request) {
       }
       const hasImages = imageList.length > 0
       const hasVideo = !!listing.video_url
+
+      const feeSettings = await getActiveFeeSettings()
+      const pricingExample = calculatePricing({ rentAmount: Number(listing.min_price ?? 0), settings: feeSettings })
+      const pricingRules = `
+=== PAYMENT BREAKDOWN RULES (SHOW CLEARLY DURING NEGOTIATION) ===
+When discussing or confirming a rent price, always explain the complete amount in a labeled breakdown:
+- Rent: the agreed accommodation rent.
+- Platform fee: the Tobix service/platform fee.
+- Processing fee: the payment processing charge, if applicable.
+- VAT: the applicable VAT amount, if applicable.
+- Total payable: rent plus every applicable fee.
+For shared rooms, state both the full apartment rent and this student's exact share of rent and fees. Never call rent alone the total payable. Use the server-calculated breakdown supplied below; never invent or estimate fees.
+Example calculation at the listing minimum (for format only, not a quote): Rent NGN ${pricingExample.rentAmount.toLocaleString()} + Platform fee NGN ${pricingExample.platformFee.toLocaleString()} + Processing fee NGN ${pricingExample.processingFee.toLocaleString()} + VAT NGN ${pricingExample.vat.toLocaleString()} = Total payable NGN ${pricingExample.totalAmount.toLocaleString()}.
+When a student asks "how much", answer with the labeled breakdown first, then continue the negotiation.
+==============================`
 
       const mediaSection = `
 === MEDIA (photos & video) ===
@@ -371,6 +383,7 @@ ${sharingNote}
 Amenities: ${listing.amenities?.join(", ") ?? "N/A"}
 Description: ${listing.description ?? "N/A"}
 ${mediaSection}
+${pricingRules}
 === LISTING-SPECIFIC AI RULES ===
 ${listing.ai_rules ?? "Standard negotiation: accept at or above minimum price, politely counter if below."}
 ======================
@@ -390,7 +403,9 @@ DO NOT INVENT CODES. The backend mints them. Your job is to write the placeholde
    "Deal confirmed, [student first name]! Your agreement code is: [GENERATE_CODE]. Send this code to the Tobix WhatsApp Agent Bot to finalise payment at NGN [amount] per year.
    Check your live booking status any time [here]([GENERATE_CODE_URL])."
 
-4. NEVER write a literal code like "TBX4K9", "TBX-2A4F9", "FX9421", or any uppercase letter-digit combination that LOOKS like a code. Always use the placeholder. If you accidentally invent one, the backend will overwrite your message and the student will see the corrected code.
+  PAYMENT EXPLANATION RULE: Before confirming any deal or issuing a code, show a clear labeled breakdown using the exact negotiated rent: Rent, Platform fee, Processing fee, VAT, Total payable, and—if shared—the student's personal share. Never describe rent alone as the total.
+
+  4. NEVER write a literal code like "TBX4K9", "TBX-2A4F9", "FX9421", or any uppercase letter-digit combination that LOOKS like a code. Always use the placeholder. If you accidentally invent one, the backend will overwrite your message and the student will see the corrected code.
 
 5. NEVER add a slot suffix yourself. The backend appends "-1" / "-2" automatically for shared bookings.
 
@@ -411,6 +426,7 @@ ${existingCode
       const share = Number(existingCode.share_amount ?? 0)
       const total = Number(existingCode.negotiated_price ?? 0)
       const isShared = share > 0 && total > 0 && share < total
+      const feeBreakdown = `Rent: NGN ${total.toLocaleString()} | Platform fee, processing fee, VAT, and Total payable will be shown from the verified payment quote when the agreement is finalized.`
       // Base (6-char) vs full (may have -N slot suffix) — we show BOTH to the
       // model and explain which one is their "personal code" vs the shared
       // "group code", so the AI can confidently say both when asked.
@@ -427,12 +443,13 @@ The student ALREADY has a live, saved agreement code for ${existingCode.accommod
       ? `Total rent:  NGN ${total.toLocaleString()} per year (SHARED)
     Their share: NGN ${share.toLocaleString()} per year  <-- ALWAYS quote THIS amount to the student`
       : `Price:       NGN ${(total || share).toLocaleString()} per year`}
+    Payment breakdown: ${feeBreakdown}
 
 ABSOLUTE RULES for the rest of this conversation:
 - NEVER generate a new agreement code. You will NOT output a "Deal confirmed …" line.
 - If the student asks for their code, their status, their price, their share, or a new code — respond ONLY with the facts above, verbatim.
 - Always refer to their personal code as "${existingCode.code}" — do NOT append any extra character or slot number to it (no "${existingCode.code}-1", no suffixes of any kind; the code is already complete).
-- If you are about to quote a price, quote ${isShared ? `NGN ${share.toLocaleString()} (their SHARE, not the ${total.toLocaleString()} total)` : `NGN ${(total || share).toLocaleString()}`}. Do NOT re-open the negotiation.
+  - If you are about to quote a price, quote the exact labeled Payment breakdown above. For shared deals, emphasize ${isShared ? `NGN ${share.toLocaleString()} as their rent share; the final personal total includes their proportional platform and payment fees` : `NGN ${(total || share).toLocaleString()} as the rent amount, followed by the verified platform, processing, VAT, and total payable values`}. Do NOT re-open the negotiation.
 - Always link the student to the status page using "[here](${bookingUrl(existingCode.code)})" markdown — NEVER a raw URL.
 - Always tell them to send the code to the "Tobix WhatsApp Agent Bot" to finalise payment — NEVER say "landlord".
 - If the student insists on a "new code", politely refuse and point them at the existing code above.
@@ -612,7 +629,7 @@ RULES FOR USING THIS DATA:
     ? `${systemPrompt}\n\nThe user has an existing Tobix profile. Their locked display name is "${profileName}". Address them by this name when natural, and never ask them to provide their full name again.`
     : systemPrompt
   return streamText({
-  model,
+  model: model as any,
   system: finalSystemPrompt,
       messages: modelMessages,
       maxOutputTokens: 1200,
@@ -769,7 +786,7 @@ RULES FOR USING THIS DATA:
               },
               { onConflict: "session_id,accommodation_id" }
             )
-            .select("id, gender, tribe, religion, open_to_other_tribes, open_to_other_religions, status")
+            .select("id, faculty, level, gender, tribe, religion, open_to_other_tribes, open_to_other_religions, status")
             .single()
 
           // Only attempt auto-match if this seeker is still "seeking" (not already matched)
