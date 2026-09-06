@@ -155,23 +155,19 @@ export async function POST(req: Request) {
 
   // Hoisted to OUTER scope so they're visible after the `if (accommodationId)`
   // block closes. They are consumed ~100 lines below (inside the placeholder
-  // replacement for `__VERIFICATION_STATUS_PLACEHOLDER__` / `__TOBIX_BOT_PLACEHOLDER__`)
-  // and previously being block-scoped inside the `if` threw
-  // `ReferenceError: existingCode is not defined` at runtime whenever the
-  // replacement code actually ran — the exact 500 we were seeing on Vercel.
-  let existingCode:
-    | {
-        code: string
-        accommodation_name: string
-        share_amount: number | null
-        negotiated_price: number | null
-        group_id: string | null
-        slot_number: number | null
-        status: string | null
-        payment_status: string | null
-        verification_image_url: string | null
-      }
-    | null = null
+  // replacement for `__VERIFICATION_STATUS_PLACEHOLDER__` / `__TOBIX_BOT_PLACEHOLDER__`).
+  type ExistingAgreement = {
+    code: string
+    accommodation_name: string
+    share_amount: number | null
+    negotiated_price: number | null
+    group_id: string | null
+    slot_number: number | null
+    status: string | null
+    payment_status: string | null
+    verification_image_url: string | null
+  }
+  let existingCode: ExistingAgreement | null = null
   let pendingImageUrl: string | null = null
   // Production WhatsApp Business number — used as the last-resort fallback if
   // the site_settings.tobix_bot_whatsapp row is somehow missing. DB value
@@ -240,7 +236,7 @@ export async function POST(req: Request) {
     // Assign to the OUTER-scope variables (no `const` / `let` here) so the
     // placeholder-replacement code below can still see them once this `if`
     // block closes.
-    existingCode = Array.isArray(existingCodeRows) ? (existingCodeRows[0] as typeof existingCode) ?? null : null
+    existingCode = Array.isArray(existingCodeRows) ? (existingCodeRows[0] as ExistingAgreement | undefined) ?? null : null
     pendingImageUrl = (pendingChat?.pending_verification_image_url as string | null) ?? null
     tobixBotNumber = String(botSetting?.value ?? "2347038352887").replace(/[^\d]/g, "")
 
@@ -633,7 +629,7 @@ RULES FOR USING THIS DATA:
     ? `${systemPrompt}\n\nThe user has an existing Tobix profile. Their locked display name is "${profileName}". Address them by this name when natural, and never ask them to provide their full name again.`
     : systemPrompt
   return streamText({
-  model,
+  model: model as any,
   system: finalSystemPrompt,
       messages: modelMessages,
       maxOutputTokens: 1200,
@@ -790,7 +786,7 @@ RULES FOR USING THIS DATA:
               },
               { onConflict: "session_id,accommodation_id" }
             )
-            .select("id, gender, tribe, religion, open_to_other_tribes, open_to_other_religions, status")
+            .select("id, faculty, level, gender, tribe, religion, open_to_other_tribes, open_to_other_religions, status")
             .single()
 
           // Only attempt auto-match if this seeker is still "seeking" (not already matched)

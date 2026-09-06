@@ -223,9 +223,9 @@ export async function POST(req: Request) {
     const { model: m } = forceGateway ? createAIModel(true) : { model }
     if (forceGateway) console.warn("[fuoye-ai] Groq quota hit — switching to AI Gateway (gpt-4o-mini)")
     return streamText({
-      model: m,
+      model: m as any,
       system: systemPrompt,
-      messages,
+      messages: messages as any,
       maxOutputTokens: 1000,
       onFinish: async ({ text }) => {
         // Cache the response for future repeated questions
@@ -239,12 +239,12 @@ export async function POST(req: Request) {
 
   try {
     const result = await attemptStream(false)
-    return result.toDataStreamResponse()
+    return result.toTextStreamResponse()
   } catch (err) {
     if (isGroqQuotaError(err)) {
       try {
         const result = await attemptStream(true)
-        return result.toDataStreamResponse()
+        return result.toTextStreamResponse()
       } catch (fallbackErr) {
         console.error("[fuoye-ai] AI Gateway fallback also failed:", fallbackErr)
       }
