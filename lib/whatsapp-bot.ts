@@ -9,6 +9,7 @@
 import { createClient as createServerSupabase } from "@/lib/supabase/server"
 import { sendText, sendPaymentLink, normaliseNgWhatsApp } from "@/lib/whatsapp"
 import { initializeKorapayPayment } from "@/lib/paystack-init" // legacy module path; implementation is Korapay-only
+import { formatAgreementPaymentBreakdown, getAgreementPaymentBreakdown } from "@/lib/agreement-payment-breakdown"
 
 // Strict code formats the bot will accept:
 //   - New TBX-XXXXX format: "TBX-" followed by 4-6 uppercase letters/digits, optional "-1".."-9" slot suffix
@@ -250,6 +251,8 @@ async function handleCode(from: string, code: string, statusOnly = false) {
   const share = ac.share_amount ?? total
   const isShared = (group?.max_occupants ?? 1) > 1
   const paid = ac.payment_status === "paid"
+  const breakdown = await getAgreementPaymentBreakdown(ac.code).catch(() => null)
+  const breakdownText = breakdown ? `\n\nPayment breakdown:\n${formatAgreementPaymentBreakdown(breakdown)}` : `\n\nYour share: ${formatNaira(share)}`
 
   // Payment already done
   if (paid) {
@@ -264,7 +267,7 @@ async function handleCode(from: string, code: string, statusOnly = false) {
     await sendText(
       from,
       `*${apartment}* — code *${ac.code}*\n` +
-        `Your share (${formatNaira(share)}) is already *PAID* and held by Tobix escrow.${inspection}` +
+        `Your share is already *PAID* and held by Tobix escrow.${breakdownText}${inspection}` +
         `\n\nNeed to discuss move-in or a roommate? Your agent is in your chat at *tobixfuoye.com.ng/accommodation* — reopen the same listing to continue.`,
       { relatedGroupId: group?.id ?? null, relatedCode: ac.code },
     )
@@ -275,7 +278,7 @@ async function handleCode(from: string, code: string, statusOnly = false) {
     await sendText(
       from,
       `*${apartment}* — code *${ac.code}*\n` +
-        `Status: *UNPAID*\nYour share: ${formatNaira(share)}\n` +
+        `Status: *UNPAID*\n${breakdownText}\n` +
         (isShared
           ? `Group: ${group?.current_occupants ?? 1}/${group?.max_occupants ?? 1} occupants\n`
           : "") +
@@ -315,7 +318,7 @@ async function handleCode(from: string, code: string, statusOnly = false) {
   const bodyLines = [
     `Apartment: ${apartment}`,
     `Your code: ${ac.code}`,
-    `Your share: ${formatNaira(share)}`,
+    ...(breakdown ? ["", "Payment breakdown:", formatAgreementPaymentBreakdown(breakdown)] : [`Your share: ${formatNaira(share)}`]),
   ]
   if (isShared) {
     bodyLines.push(`Group: ${group?.current_occupants ?? 1}/${group?.max_occupants ?? 1} occupants`)
