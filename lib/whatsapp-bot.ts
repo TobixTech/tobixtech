@@ -6,7 +6,7 @@
  * payment amounts or release decisions.
  */
 
-import { createClient as createServerSupabase } from "@/lib/supabase/server"
+import { createServiceClient } from "@/lib/supabase/service"
 import { sendText, sendPaymentLink, normaliseNgWhatsApp } from "@/lib/whatsapp"
 import { initializeKorapayPayment } from "@/lib/paystack-init" // legacy module path; implementation is Korapay-only
 import { formatAgreementPaymentBreakdown, getAgreementPaymentBreakdown } from "@/lib/agreement-payment-breakdown"
@@ -52,7 +52,7 @@ function extractCodeCandidates(text: string): string[] {
 
 async function getSetting(key: string, fallback: string): Promise<string> {
   try {
-    const db = await createServerSupabase()
+    const db = await createServiceClient()
     const { data } = await db.from("site_settings").select("value").eq("key", key).maybeSingle()
     return data?.value ?? fallback
   } catch {
@@ -70,7 +70,7 @@ function formatNaira(amount: number | null | undefined): string {
 async function resolveCode(
   code: string,
 ): Promise<{ ac: any; group: any } | null> {
-  const db = await createServerSupabase()
+  const db = await createServiceClient()
 
   // First try the current code, then fall back to legacy_code (FX- codes migrated to TBX).
   // This lets landlords / students who still have an old FX- code get the modern record.
@@ -129,7 +129,7 @@ async function resolveGroupOnly(
   code: string,
 ): Promise<{ groupCode: string; slots: number; name: string | null } | null> {
   try {
-    const db = await createServerSupabase()
+    const db = await createServiceClient()
     let { data: group } = await db
       .from("booking_groups")
       .select("group_code, max_occupants, accommodation_name")
@@ -180,7 +180,7 @@ async function handleAgentRequest(from: string) {
       "If this is about a booking, please also share your code so we can pull up your details.",
   )
   try {
-    const db = await createServerSupabase()
+    const db = await createServiceClient()
     await db.from("whatsapp_messages").insert({
       direction: "inbound",
       from_number: from,
@@ -239,7 +239,7 @@ async function handleCode(from: string, code: string, statusOnly = false) {
 
   // Link this WhatsApp number to this slot for future auto-routing
   try {
-    const db = await createServerSupabase()
+    const db = await createServiceClient()
     await db.from("agreement_codes").update({ occupant_whatsapp: from }).eq("id", ac.id)
   } catch {
     // non-fatal
@@ -506,7 +506,7 @@ export async function routeInbound(opts: { from: string; text: string; waMessage
 
   // Log inbound first so every message has an audit row
   try {
-    const db = await createServerSupabase()
+    const db = await createServiceClient()
     await db.from("whatsapp_messages").insert({
       direction: "inbound",
       wa_message_id: opts.waMessageId ?? null,

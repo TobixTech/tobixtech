@@ -36,15 +36,32 @@ async function requireAdmin(): Promise<boolean> {
 export async function GET() {
   if (!(await requireAdmin())) return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 })
   const db = createServiceClient()
-  const [{ data: rows, error: rowsError }, { data: staff, error: staffError }] = await Promise.all([
-    db.from("booking_escrow_summary").select("*").order("created_at", { ascending: false }),
+  const [{ data: groups, error: groupsError }, { data: staff, error: staffError }, { data: payments, error: paymentsError }] = await Promise.all([
+    db.from("booking_groups").select("*").order("created_at", { ascending: false }),
     db.from("staff").select("*").order("is_active", { ascending: false }).order("created_at", { ascending: false }),
+    db.from("booking_payments").select("group_id, amount, status"),
   ])
-  if (rowsError || staffError) {
-    console.error("[v0] Admin escrow load failed", rowsError ?? staffError)
+  if (groupsError || staffError || paymentsError) {
+    console.error("[v0] Admin escrow load failed", groupsError ?? staffError ?? paymentsError)
     return NextResponse.json({ ok: false, error: "escrow_unavailable" }, { status: 500 })
   }
-  return NextResponse.json({ ok: true, rows: rows ?? [], staff: staff ?? [] })
+  const staffById = new Map((staff ?? []).map((person) => [person.id, person]))
+  const rows = (groups ?? []).map((group) => {
+    const groupPayments = (payments ?? []).filter((payment) => payment.group_id === group.id)
+    const paid = groupPayments.filter((payment) => payment.status === "paid" || payment.status === "released")
+    return {
+      ...group,
+      group_id: group.id,
+      group_status: group.status,
+      assigned_staff_name: group.assigned_staff_id ? staffById.get(group.assigned_staff_id)?.name ?? null : null,
+      assigned_staff_whatsapp: group.assigned_staff_id ? staffById.get(group.assigned_staff_id)?.whatsapp ?? null : null,
+      amount_collected: paid.reduce((sum, payment) => sum + Number(payment.amount ?? 0), 0),
+      paid_count: paid.length,
+      released_count: groupPayments.filter((payment) => payment.status === "released").length,
+      refunded_count: groupPayments.filter((payment) => payment.status === "refunded").length,
+    }
+  })
+  return NextResponse.json({ ok: true, rows, staff: staff ?? [] })
 }
 
 export async function POST(req: NextRequest) {
