@@ -113,22 +113,13 @@ export function EscrowStaffTab() {
   const loadAll = useCallback(async () => {
     setLoading(true)
     try {
-      const [staffResponse, rowsRes] = await Promise.all([
-        fetch("/api/admin/staff", { cache: "no-store" }),
-        supabase
-          .from("booking_escrow_summary")
-          .select("*")
-          .order("created_at", { ascending: false }),
-      ])
-      const staffRes = await staffResponse.json().catch(() => null)
-      if (!staffResponse.ok) {
-        throw new Error(staffRes?.error ?? "Unable to load staff")
+      const response = await fetch("/api/admin/escrow", { cache: "no-store" })
+      const payload = await response.json().catch(() => null)
+      if (!response.ok || !payload?.ok) {
+        throw new Error(payload?.error ?? "Unable to load escrow data")
       }
-      if (rowsRes.error) {
-        throw new Error(rowsRes.error.message)
-      }
-      setStaff(Array.isArray(staffRes?.staff) ? staffRes.staff : [])
-      setRows(Array.isArray(rowsRes.data) ? (rowsRes.data as EscrowRow[]) : [])
+      setStaff(Array.isArray(payload.staff) ? payload.staff : [])
+      setRows(Array.isArray(payload.rows) ? (payload.rows as EscrowRow[]) : [])
     } catch (error) {
       console.error("[v0] Escrow tab load failed:", error)
       setStaff([])

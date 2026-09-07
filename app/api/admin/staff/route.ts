@@ -19,6 +19,7 @@ async function isAdmin(): Promise<boolean> {
 }
 
 export async function GET() {
+  if (!(await isAdmin())) return NextResponse.json({ error: "forbidden" }, { status: 403 })
   const db = await createServerSupabase()
   const { data, error } = await db
     .from("staff")
