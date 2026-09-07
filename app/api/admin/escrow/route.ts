@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { createClient as createServerSupabase } from "@/lib/supabase/server"
+import { createServiceClient } from "@/lib/supabase/service"
 import { sendText } from "@/lib/whatsapp"
 
 /**
@@ -30,6 +31,20 @@ async function requireAdmin(): Promise<boolean> {
     data: { user },
   } = await db.auth.getUser()
   return !!user
+}
+
+export async function GET() {
+  if (!(await requireAdmin())) return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 })
+  const db = createServiceClient()
+  const [{ data: rows, error: rowsError }, { data: staff, error: staffError }] = await Promise.all([
+    db.from("booking_escrow_summary").select("*").order("created_at", { ascending: false }),
+    db.from("staff").select("*").order("is_active", { ascending: false }).order("created_at", { ascending: false }),
+  ])
+  if (rowsError || staffError) {
+    console.error("[v0] Admin escrow load failed", rowsError ?? staffError)
+    return NextResponse.json({ ok: false, error: "escrow_unavailable" }, { status: 500 })
+  }
+  return NextResponse.json({ ok: true, rows: rows ?? [], staff: staff ?? [] })
 }
 
 export async function POST(req: NextRequest) {

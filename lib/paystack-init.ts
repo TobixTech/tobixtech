@@ -5,6 +5,7 @@ import {
 } from "@/lib/payment-pricing"
 import { initializeKorapayCharge } from "@/lib/korapay"
 import crypto from "node:crypto"
+import { resolvePaymentRoute } from "@/lib/payment-routing"
 
 export interface PaystackInitParams {
   personCode: string
@@ -63,7 +64,7 @@ export async function initializePaystackPayment(
   const db = createServiceClient()
 
   const {
-    data: ac,
+    data: rawAgreement,
     error: agreementError,
   } = await db
     .from("agreement_codes")
@@ -82,6 +83,7 @@ export async function initializePaystackPayment(
     )
     .eq("code", code)
     .maybeSingle()
+  const ac = rawAgreement as any
 
   if (agreementError) {
     console.error("[korapay-init] Agreement lookup failed:", {
@@ -214,6 +216,59 @@ export async function initializePaystackPayment(
    */
   const amount = pricing.totalAmount
 
+  const paymentRoute = await resolvePaymentRoute({
+    accommodationId: String(ac.accommodation_id ?? ""),
+    rentAmount: rent,
+    isShared: Boolean(ac.group_id),
+    listerCommissionAmount: accommodation?.lister_commission_amount,
+  })
+  if (paymentRoute.provider === "bank_transfer") {
+    const { data: existingBankPayment } = await db
+      .from("booking_payments")
+      .select("id")
+      .eq("agreement_code_id", ac.id)
+      .eq("payment_method", "bank_transfer")
+      .in("status", ["pending", "awaiting_receipt"])
+      .maybeSingle()
+    let paymentId = existingBankPayment?.id
+    if (!paymentId) {
+      const { data: created, error: createError } = await db
+        .from("booking_payments")
+        .insert({
+          agreement_code_id: ac.id,
+          group_id: ac.group_id,
+          person_code: code,
+          amount: paymentRoute.pricing.totalAmount,
+          rent_amount: paymentRoute.pricing.rentAmount,
+          platform_fee: paymentRoute.pricing.platformFee,
+          processing_fee: paymentRoute.pricing.processingFee,
+          vat_amount: paymentRoute.pricing.vat,
+          currency: paymentRoute.pricing.currency,
+          payment_method: "bank_transfer",
+          provider: "bank_transfer",
+          payer_name: params.payerName ?? ac.occupant_name ?? null,
+          payer_whatsapp: params.payerWhatsapp ?? null,
+          status: "awaiting_receipt",
+          receipt_status: "not_submitted",
+          metadata: { bank_account_id: paymentRoute.bankAccount?.id, pricing_snapshot: paymentRoute.pricing.snapshot },
+        })
+        .select("id")
+        .single()
+      if (createError || !created) return { ok: false, error: "bank_payment_create_failed", status: 500, details: createError?.message }
+      paymentId = created.id
+    }
+    return {
+      ok: true,
+      authorization_url: `${getOrigin()}/payment/bank/${paymentId}`,
+      access_code: "",
+      reference: paymentId,
+      amount: paymentRoute.pricing.totalAmount,
+      share_amount: rent,
+      person_code: code,
+      pricing: paymentRoute.pricing,
+    }
+  }
+
   if (!Number.isSafeInteger(amount) || amount <= 0) {
     return {
       ok: false,
@@ -268,7 +323,6 @@ export async function initializePaystackPayment(
         "Tobix customer",
       notificationUrl,
       redirectUrl: `${origin}/payment/success`,
-      narration: `Tobix accommodation payment ${code}`,
       metadata,
     })
   } catch (err) {

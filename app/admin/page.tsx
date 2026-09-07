@@ -468,12 +468,11 @@ export default function AdminPage() {
         supabase.from("hostel_applications").select("*").order("created_at", { ascending: false }),
         supabase.from("site_settings").select("key, value"),
         supabase.from("roommate_seekers").select("*").order("created_at", { ascending: false }),
-        supabase.from("booking_group_summary").select("*").order("created_at", { ascending: false }),
-        supabase
-          .from("agreement_codes")
-          .select("id, code, group_id, slot_number, share_amount, payment_status, occupant_name, occupant_whatsapp, verified_by_name, paid_at, created_at")
-          .not("group_id", "is", null)
-          .order("slot_number", { ascending: true }),
+        fetch("/api/admin/booking-groups", { cache: "no-store" }).then(async (response) => {
+          const payload = await response.json()
+          if (!response.ok || !payload.ok) throw new Error(payload.error ?? "Booking groups unavailable")
+          return { data: payload.groups ?? [], slots: payload.slots ?? [] }
+        }),
         supabase.from("payment_fee_settings").select("platform_fee_amount, vat_rate_basis_points, processing_fee_amount, currency").eq("is_active", true).maybeSingle(),
       ])
 
@@ -494,9 +493,10 @@ export default function AdminPage() {
       const partnerApps = val(results[11], { data: [] }) as { data: HostelApplication[] | null }
       const siteSettings = val(results[12], { data: [] }) as { data: { key: string; value: string }[] | null }
       const roommateRows = val(results[13], { data: [] }) as { data: RoommateSeeker[] | null }
-      const bookingGroupsRows = val(results[14], { data: [] }) as { data: BookingGroupSummary[] | null }
-      const bookingSlotsRows = val(results[15], { data: [] }) as { data: AgreementSlot[] | null }
-      const feeSettings = val(results[16], { data: null } as never) as { data: { platform_fee_amount: number; vat_rate_basis_points: number; processing_fee_amount: number } | null }
+      const bookingGroupsResponse = val(results[14], { data: [], slots: [] }) as { data: BookingGroupSummary[]; slots: AgreementSlot[] }
+      const bookingGroupsRows = { data: bookingGroupsResponse.data }
+      const bookingSlotsRows = { data: bookingGroupsResponse.slots }
+      const feeSettings = val(results[15], { data: null } as never) as { data: { platform_fee_amount: number; vat_rate_basis_points: number; processing_fee_amount: number } | null }
 
       setAccommodations(accoms.data || [])
       setBlogPosts(posts.data || [])

@@ -61,6 +61,7 @@ export function MergesTab() {
   const [loading, setLoading] = useState(true)
   const [statusFilter, setStatusFilter] = useState<string>("active")
   const [refreshKey, setRefreshKey] = useState(0)
+  const [loadError, setLoadError] = useState<string | null>(null)
 
   // Force-merge form state
   const [survivorCode, setSurvivorCode] = useState("")
@@ -75,8 +76,14 @@ export function MergesTab() {
       .then((r) => r.json())
       .then((j) => {
         if (cancelled) return
-        if (j.ok) setProposals(j.proposals as Proposal[])
+        if (j.ok) {
+          setLoadError(null)
+          setProposals(Array.isArray(j.proposals) ? (j.proposals as Proposal[]) : [])
+        } else {
+          setLoadError(j.error ?? "Merge proposals could not be loaded")
+        }
       })
+      .catch(() => !cancelled && setLoadError("Merge proposals could not be loaded"))
       .finally(() => !cancelled && setLoading(false))
     return () => {
       cancelled = true
@@ -197,7 +204,9 @@ export function MergesTab() {
       </div>
 
       {/* Proposals list */}
-      {loading ? (
+      {loadError ? (
+        <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200">{loadError}. Try Refresh.</div>
+      ) : loading ? (
         <p className="text-xs text-slate-500 flex items-center gap-2">
           <Loader2 size={12} className="animate-spin" /> Loading proposals…
         </p>
