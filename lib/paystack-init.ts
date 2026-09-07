@@ -261,7 +261,7 @@ export async function initializePaystackPayment(
           payer_name: params.payerName ?? ac.occupant_name ?? null,
           payer_whatsapp: params.payerWhatsapp ?? null,
           status: "awaiting_receipt",
-          receipt_status: "not_submitted",
+          receipt_status: "pending",
           metadata: { bank_account_id: paymentRoute.bankAccount?.id, pricing_snapshot: paymentRoute.pricing.snapshot },
         })
         .select("id")
