@@ -116,6 +116,10 @@ export default function BookingStatusClient({
   const [slots, setSlots] = useState<Slot[]>(initialSlots)
   const [copied, setCopied] = useState(false)
   const [generatingPdf, setGeneratingPdf] = useState<string | null>(null)
+  const [paymentLink, setPaymentLink] = useState<string | null>(null)
+  const [paymentReference, setPaymentReference] = useState<string | null>(null)
+  const [paymentLoading, setPaymentLoading] = useState(false)
+  const [paymentError, setPaymentError] = useState<string | null>(null)
 
   // Payment verify-on-return state. When the student is redirected back
   // from Paystack with ?reference=TBX-... we hit /api/paystack/verify to
@@ -257,6 +261,47 @@ export default function BookingStatusClient({
     if (personalSlotNumber == null) return null
     return slots.find((s) => s.slot_number === personalSlotNumber) ?? null
   }, [slots, personalSlotNumber])
+
+  useEffect(() => {
+    const code = personalSlot?.code ?? enteredCode
+    if (!code || personalSlot?.payment_status === "paid") return
+    fetch(`/api/payments/agreement-link?code=${encodeURIComponent(code)}`, { cache: "no-store" })
+      .then((response) => response.json())
+      .then((payload) => {
+        if (payload?.paymentUrl) {
+          setPaymentLink(payload.paymentUrl)
+          setPaymentReference(payload.reference ?? null)
+        }
+      })
+      .catch(() => undefined)
+  }, [enteredCode, personalSlot?.code, personalSlot?.payment_status])
+
+  const generatePaymentLink = async () => {
+    const code = personalSlot?.code ?? enteredCode
+    setPaymentLoading(true)
+    setPaymentError(null)
+    try {
+      const response = await fetch("/api/payments/agreement-link", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          personCode: code,
+          payerName: personalSlot?.occupant_name ?? undefined,
+          payerWhatsapp: personalSlot?.occupant_whatsapp ?? undefined,
+        }),
+      })
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok || !payload.paymentUrl) {
+        throw new Error(payload.details || payload.error || "Unable to generate payment link")
+      }
+      setPaymentLink(payload.paymentUrl)
+      setPaymentReference(payload.reference ?? null)
+    } catch (error) {
+      setPaymentError(error instanceof Error ? error.message : "Unable to generate payment link")
+    } finally {
+      setPaymentLoading(false)
+    }
+  }
 
   const copyCode = async (value: string) => {
     try {
@@ -823,18 +868,42 @@ export default function BookingStatusClient({
             </div>
           </div>
 
-          {/* Actions row — WhatsApp + group receipt */}
+          {/* Actions row — direct payment link + WhatsApp fallback + group receipt */}
           <div className="mt-6 pt-6 border-t border-border flex flex-col sm:flex-row items-start sm:items-center gap-3 flex-wrap">
+            {group.status !== "paid" && group.status !== "cancelled" && (
+              paymentLink ? (
+                <a
+                  href={paymentLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm px-5 py-2.5 rounded-xl transition-colors"
+                >
+                  <ShieldCheck size={15} /> Check payment
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={generatePaymentLink}
+                  disabled={paymentLoading}
+                  className="inline-flex items-center gap-2 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm px-5 py-2.5 rounded-xl transition-colors disabled:opacity-60"
+                >
+                  {paymentLoading ? <Loader2 size={15} className="animate-spin" /> : <ShieldCheck size={15} />}
+                  {paymentLoading ? "Generating link…" : "Generate payment link"}
+                </button>
+              )
+            )}
             {whatsappHref && group.status !== "paid" && group.status !== "cancelled" && (
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white font-medium text-sm px-5 py-2.5 rounded-xl transition-colors"
+                className="inline-flex items-center gap-2 border border-border bg-secondary hover:bg-secondary/80 text-secondary-foreground font-medium text-sm px-5 py-2.5 rounded-xl transition-colors"
               >
-                <MessageCircle size={15} /> Send code to Tobix WhatsApp Agent Bot
+                <MessageCircle size={15} /> Use WhatsApp instead
               </a>
             )}
+            {paymentError && <p role="alert" className="basis-full text-sm text-destructive">{paymentError}</p>}
+            {paymentReference && <p className="basis-full text-xs text-muted-foreground">Payment reference: <span className="font-mono">{paymentReference}</span></p>}
             {paidCount > 0 && (
               <button
                 onClick={() => downloadReceipt("group")}
