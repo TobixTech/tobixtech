@@ -79,6 +79,8 @@ export async function initializePaystackPayment(
         "occupant_email",
         "verified_by_name",
         "accommodation_id",
+        "agreed_price",
+        "negotiated_price",
       ].join(", "),
     )
     .eq("code", code)
@@ -115,7 +117,7 @@ export async function initializePaystackPayment(
     }
   }
 
-  const rent = Number(ac.share_amount ?? 0)
+  const rent = Number(ac.share_amount ?? ac.agreed_price ?? ac.negotiated_price ?? 0)
 
   if (!Number.isSafeInteger(rent) || rent <= 0) {
     return {
@@ -216,12 +218,22 @@ export async function initializePaystackPayment(
    */
   const amount = pricing.totalAmount
 
-  const paymentRoute = await resolvePaymentRoute({
-    accommodationId: String(ac.accommodation_id ?? ""),
-    rentAmount: rent,
-    isShared: Boolean(ac.group_id),
-    listerCommissionAmount: accommodation?.lister_commission_amount,
-  })
+  let paymentRoute: Awaited<ReturnType<typeof resolvePaymentRoute>> | null = null
+  try {
+    paymentRoute = await resolvePaymentRoute({
+      accommodationId: String(ac.accommodation_id ?? ""),
+      rentAmount: rent,
+      isShared: Boolean(ac.group_id),
+      listerCommissionAmount: accommodation?.lister_commission_amount,
+    })
+  } catch (err) {
+    const details = err instanceof Error ? err.message : String(err)
+    console.error("[korapay-init] Payment routing failed:", { code, details })
+    if (pricing.totalAmount > 200_000 && !ac.group_id) {
+      return { ok: false, error: "bank_payment_unavailable", status: 503, details }
+    }
+    paymentRoute = { provider: "korapay", reason: "Safe Korapay fallback", pricing, bankAccount: null }
+  }
   if (paymentRoute.provider === "bank_transfer") {
     const { data: existingBankPayment } = await db
       .from("booking_payments")

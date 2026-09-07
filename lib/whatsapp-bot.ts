@@ -307,7 +307,9 @@ async function handleCode(from: string, code: string, statusOnly = false) {
     })
     await sendText(
       from,
-      `I had trouble generating your payment link right now. Please try again in a minute or type *AGENT* for help.`,
+      initResult.error === "bank_payment_unavailable"
+        ? `This agreement is routed to bank transfer, but the assigned bank account is not available yet. Please type *AGENT* so Tobix staff can complete your payment setup.`
+        : `I had trouble generating your payment link right now. Please try again in a minute or type *AGENT* for help.`,
       { relatedGroupId: group?.id ?? null, relatedCode: ac.code },
     )
     return
