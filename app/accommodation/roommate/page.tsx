@@ -651,6 +651,8 @@ export default function RoommateFinderPage() {
   const [seekers, setSeekers] = useState<RoommateSeeker[]>([])
   const [loading, setLoading] = useState(true)
   const [chatPartner, setChatPartner] = useState<RoommateSeeker | null>(null)
+  const [matchState, setMatchState] = useState<string | null>(null)
+  const [matchError, setMatchError] = useState<string | null>(null)
 
   useEffect(() => {
     let sid = localStorage.getItem("tobix_session_id")
@@ -670,8 +672,10 @@ export default function RoommateFinderPage() {
       .from("roommate_seekers")
       .select("*")
       .eq("session_id", sessionId)
-      .eq("status", "seeking")
-      .single()
+      .in("status", ["seeking", "pending_match", "matched"])
+      .order("updated_at", { ascending: false })
+      .limit(1)
+      .maybeSingle()
 
     if (myProfile) {
       setCurrentUser(myProfile)
@@ -702,17 +706,24 @@ export default function RoommateFinderPage() {
   }, [loadData])
 
   const handleMatch = async (partner: RoommateSeeker) => {
-    if (!currentUser) return
-    const supabase = createClient()
-    
-    // Create a match proposal
-    await supabase.from("roommate_seekers").update({
-      matched_with: partner.id,
-      status: "pending_match",
-    }).eq("id", currentUser.id)
-
-    // Refresh
-    loadData()
+    if (!currentUser || matchState === "pending_match") return
+    setMatchError(null)
+    setMatchState("sending")
+    try {
+      const response = await fetch("/api/accommodation/roommate/match", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session_id: sessionId, partner_id: partner.id }),
+      })
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(payload.error ?? "We could not send the match request.")
+      setCurrentUser((user) => user ? { ...user, matched_with: partner.id, status: "pending_match" } : user)
+      setMatchState("pending_match")
+      await loadData()
+    } catch (error) {
+      setMatchState(null)
+      setMatchError(error instanceof Error ? error.message : "We could not send the match request.")
+    }
   }
 
   if (loading || !sessionId) {
@@ -770,6 +781,13 @@ export default function RoommateFinderPage() {
                 </div>
                 <CheckCircle2 className="w-5 h-5 text-cyan-400" />
               </div>
+
+              {matchState === "pending_match" && (
+                <div role="status" className="mb-6 rounded-2xl border border-cyan-400/25 bg-cyan-400/10 px-4 py-3 text-sm text-cyan-200">
+                  Match request sent. Your profile will stay here while the other student responds.
+                </div>
+              )}
+              {matchError && <p role="alert" className="mb-6 text-sm text-rose-300">{matchError}</p>}
 
               {/* Seekers grid */}
               {seekers.length === 0 ? (
