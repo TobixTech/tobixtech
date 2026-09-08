@@ -60,6 +60,36 @@ export function calculatePricing(input: PricingInput): PricingBreakdown {
   }
 }
 
+export function applyAuthoritativeTotal(pricing: PricingBreakdown, agreedTotal: number | null | undefined): PricingBreakdown {
+  const total = Number(agreedTotal ?? pricing.totalAmount)
+  if (!Number.isSafeInteger(total) || total <= 0) return pricing
+
+  let low = 1
+  let high = total
+  let inferredRent = pricing.rentAmount
+  while (low <= high) {
+    const midpoint = Math.floor((low + high) / 2)
+    const candidate = midpoint + pricing.platformFee + pricing.processingFee + Math.floor(((midpoint + pricing.platformFee + pricing.processingFee) * pricing.vatRateBasisPoints) / 10000)
+    if (candidate <= total) {
+      inferredRent = midpoint
+      low = midpoint + 1
+    } else {
+      high = midpoint - 1
+    }
+  }
+  const otherCharges = total - inferredRent
+  return {
+    ...pricing,
+    rentAmount: inferredRent,
+    platformFee: otherCharges,
+    processingFee: 0,
+    vat: 0,
+    totalAmount: total,
+    listerPayout: inferredRent - pricing.listerCommission,
+    snapshot: { ...pricing.snapshot, rentAmount: inferredRent, platformFee: otherCharges, processingFee: 0, vat: 0, totalAmount: total, listerPayout: inferredRent - pricing.listerCommission, pricingSource: "agreement_code" },
+  }
+}
+
 export function formatNaira(amount: number) {
   return new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(amount)
 }
