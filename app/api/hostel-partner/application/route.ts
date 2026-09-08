@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server"
+import { createServiceClient } from "@/lib/supabase/service"
 import { NextRequest } from "next/server"
 
 export async function GET(req: NextRequest) {
@@ -24,7 +25,7 @@ export async function PATCH(req: NextRequest) {
   const { id, image_urls, video_url } = body
   if (!id) return Response.json({ error: "Missing id" }, { status: 400 })
 
-  const supabase = await createClient()
+  const supabase = createServiceClient()
 
   const updates: Record<string, unknown> = {}
   if (image_urls !== undefined) updates.image_urls = image_urls
@@ -52,9 +53,10 @@ export async function PATCH(req: NextRequest) {
     }
     if (video_url !== undefined) accomUpdate.video_url = video_url
     if (Object.keys(accomUpdate).length > 0) {
-      await supabase.from("accommodations").update(accomUpdate).eq("id", app.accommodation_id)
+      const { error: accommodationError } = await supabase.from("accommodations").update(accomUpdate).eq("id", app.accommodation_id)
+      if (accommodationError) return Response.json({ error: `Media saved, but accommodation sync failed: ${accommodationError.message}` }, { status: 500 })
     }
   }
 
-  return Response.json({ success: true })
+  return Response.json({ success: true, image_urls: image_urls ?? null, video_url: video_url ?? null })
 }

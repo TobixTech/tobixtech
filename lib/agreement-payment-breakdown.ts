@@ -33,7 +33,9 @@ export async function getAgreementPaymentBreakdown(code: string): Promise<Agreem
 export function formatAgreementPaymentBreakdown(breakdown: AgreementPaymentBreakdown): string {
   const lines = [
     `Rent: ${formatNaira(breakdown.rentAmount)}`,
-    `Other charges: ${formatNaira(breakdown.totalAmount - breakdown.rentAmount)}`,
+    `Platform fee: ${formatNaira(breakdown.platformFee)}`,
+    `VAT: ${formatNaira(breakdown.vat)}`,
+    `Processing fee: ${formatNaira(breakdown.processingFee)}`,
     `Total payable: *${formatNaira(breakdown.totalAmount)}*`,
   ]
   if (breakdown.isShared) lines.push(`Your roommate share: *${formatNaira(breakdown.roommateShare)}* (${breakdown.occupants}/${breakdown.maxOccupants} occupants)`)
