@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic"
 export default async function BankPaymentPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
   const db = createServiceClient()
-  const { data: payment } = await db.from("booking_payments").select("id, person_code, amount, rent_amount, platform_fee, processing_fee, vat_amount, payment_status, status, receipt_status, agreement_code_id, group_id, metadata").eq("id", id).eq("payment_method", "bank_transfer").maybeSingle()
+  const { data: payment } = await db.from("booking_payments").select("id, person_code, amount, rent_amount, platform_fee, processing_fee, vat_amount, status, receipt_status, agreement_code_id, group_id, metadata").eq("id", id).eq("payment_method", "bank_transfer").maybeSingle()
   if (!payment) notFound()
 
   const { data: code } = await db.from("agreement_codes").select("code, accommodation_name, occupant_name, share_amount").eq("id", payment.agreement_code_id).maybeSingle()
