@@ -19,7 +19,7 @@ export default async function BankPaymentPage({ params }: { params: Promise<{ id
   if (!account) notFound()
 
   return (
-    <main className="min-h-screen bg-background px-4 py-10 text-foreground">
+    <main className="min-h-screen bg-background px-4 py-8 text-foreground">
       <section className="mx-auto max-w-xl space-y-6">
         <header><p className="text-sm text-muted-foreground">Tobix accommodation payment</p><h1 className="mt-2 text-3xl font-semibold">Bank transfer payment</h1></header>
         <div className="rounded-2xl border border-border bg-card p-5 space-y-3">

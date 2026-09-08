@@ -44,6 +44,8 @@ export function Navigation() {
 
   const closeMenu = () => setIsOpen(false)
 
+  if (pathname.startsWith("/payment/")) return null
+
   return (
     <>
       <nav className="fixed left-0 right-0 top-0 z-50 pointer-events-none" aria-label="Primary navigation">
