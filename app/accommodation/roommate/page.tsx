@@ -328,6 +328,7 @@ function ProfileSetupForm({
 }) {
   const [step, setStep] = useState(1)
   const [uploading, setUploading] = useState(false)
+  const [uploadError, setUploadError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   const [form, setForm] = useState({
     full_name: "",
@@ -349,18 +350,30 @@ function ProfileSetupForm({
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const handlePhotoUpload = async (file: File) => {
-    if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) return
+    if (!file.type.startsWith("image/")) {
+      setUploadError("Please choose an image file.")
+      return
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      setUploadError("Profile photo must be smaller than 10MB.")
+      return
+    }
+    setUploadError(null)
     setUploading(true)
     try {
       const formData = new FormData()
-      formData.append("file", file)
-      const res = await fetch("/api/upload", { method: "POST", body: formData })
-      const data = await res.json()
-      if (data.url) setForm((f) => ({ ...f, photo_url: data.url }))
-    } catch {
-      // ignore
+      formData.append("files", file)
+      const res = await fetch("/api/upload/media", { method: "POST", body: formData })
+      const data = await res.json().catch(() => ({}))
+      const url = data.uploads?.[0]?.url
+      if (!res.ok || !url) throw new Error(data.error ?? "Upload failed. Please try again.")
+      setForm((f) => ({ ...f, photo_url: url }))
+    } catch (error) {
+      setUploadError(error instanceof Error ? error.message : "Upload failed. Please try again.")
+    } finally {
+      setUploading(false)
+      if (fileInputRef.current) fileInputRef.current.value = ""
     }
-    setUploading(false)
   }
 
   const handleSubmit = async () => {
@@ -562,6 +575,8 @@ function ProfileSetupForm({
                 {uploading ? "Uploading..." : form.photo_url ? "Change photo" : "Add a profile photo"}
               </span>
             </button>
+            {uploadError && <p role="alert" className="mt-2 text-xs text-rose-400">{uploadError}</p>}
+            {form.photo_url && <p className="mt-2 flex items-center gap-1.5 text-xs text-emerald-400"><CheckCircle2 className="h-3.5 w-3.5" />Photo uploaded and ready to show matches</p>}
           </div>
 
           {/* Bio */}
