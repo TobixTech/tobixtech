@@ -1,5 +1,5 @@
 import { createServiceClient } from "@/lib/supabase/service"
-import { calculatePricing, getActiveFeeSettings, type PricingBreakdown } from "@/lib/payment-pricing"
+import { applyAuthoritativeTotal, calculatePricing, getActiveFeeSettings, type PricingBreakdown } from "@/lib/payment-pricing"
 
 export const KORAPAY_AUTO_LIMIT = 200_000
 export type PaymentProvider = "korapay" | "bank_transfer"
@@ -16,6 +16,7 @@ export async function resolvePaymentRoute(input: {
   rentAmount: number
   isShared: boolean
   listerCommissionAmount?: number | null
+  agreedTotal?: number | null
 }): Promise<PaymentRoute> {
   const db = createServiceClient()
   const [{ data: accommodation }, settings] = await Promise.all([
@@ -23,7 +24,10 @@ export async function resolvePaymentRoute(input: {
     getActiveFeeSettings(),
   ])
 
-  const pricing = calculatePricing({ rentAmount: input.rentAmount, listerCommissionAmount: input.listerCommissionAmount, settings })
+  const pricing = applyAuthoritativeTotal(
+    calculatePricing({ rentAmount: input.rentAmount, listerCommissionAmount: input.listerCommissionAmount, settings }),
+    input.agreedTotal,
+  )
   const override = String(accommodation?.payment_provider_override ?? "auto").toLowerCase().replace(/[-_ ]/g, "")
   const isHighValue = pricing.totalAmount > KORAPAY_AUTO_LIMIT
   const provider: PaymentProvider = override === "korapay"

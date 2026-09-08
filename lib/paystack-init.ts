@@ -1,5 +1,6 @@
 import { createServiceClient } from "@/lib/supabase/service"
 import {
+  applyAuthoritativeTotal,
   calculatePricing,
   getActiveFeeSettings,
 } from "@/lib/payment-pricing"
@@ -184,12 +185,14 @@ export async function initializePaystackPayment(
   try {
     const settings = await getActiveFeeSettings()
 
-    pricing = calculatePricing({
-      rentAmount: rent,
-      listerCommissionAmount:
-        accommodation?.lister_commission_amount,
-      settings,
-    })
+    pricing = applyAuthoritativeTotal(
+      calculatePricing({
+        rentAmount: rent,
+        listerCommissionAmount: accommodation?.lister_commission_amount,
+        settings,
+      }),
+      ac.agreed_price ?? ac.negotiated_price ?? ac.share_amount,
+    )
   } catch (err) {
     console.error("[korapay-init] Pricing calculation failed:", {
       code,
@@ -225,6 +228,7 @@ export async function initializePaystackPayment(
       rentAmount: rent,
       isShared: Boolean(ac.group_id),
       listerCommissionAmount: accommodation?.lister_commission_amount,
+      agreedTotal: ac.agreed_price ?? ac.negotiated_price ?? ac.share_amount,
     })
   } catch (err) {
     const details = err instanceof Error ? err.message : String(err)

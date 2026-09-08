@@ -1,4 +1,4 @@
-import { calculatePricing, formatNaira, getActiveFeeSettings, type PricingBreakdown } from "@/lib/payment-pricing"
+import { applyAuthoritativeTotal, calculatePricing, formatNaira, getActiveFeeSettings, type PricingBreakdown } from "@/lib/payment-pricing"
 import { createServiceClient } from "@/lib/supabase/service"
 
 export type AgreementPaymentBreakdown = PricingBreakdown & {
@@ -21,7 +21,10 @@ export async function getAgreementPaymentBreakdown(code: string): Promise<Agreem
     : { data: null }
   const rentAmount = Number(agreement.share_amount ?? agreement.agreed_price ?? agreement.negotiated_price ?? group?.total_price ?? 0)
   if (!rentAmount) return null
-  const pricing = calculatePricing({ rentAmount, settings: await getActiveFeeSettings() })
+  const pricing = applyAuthoritativeTotal(
+    calculatePricing({ rentAmount, settings: await getActiveFeeSettings() }),
+    agreement.agreed_price ?? agreement.negotiated_price ?? agreement.share_amount,
+  )
   const maxOccupants = Number(group?.max_occupants ?? 1)
   const isShared = maxOccupants > 1
   return { ...pricing, code: agreement.code, accommodation: group?.accommodation_name ?? agreement.accommodation_name ?? "Your accommodation", paymentStatus: agreement.payment_status ?? "unpaid", isShared, occupants: Number(group?.current_occupants ?? 1), maxOccupants, roommateShare: pricing.totalAmount }
@@ -30,9 +33,7 @@ export async function getAgreementPaymentBreakdown(code: string): Promise<Agreem
 export function formatAgreementPaymentBreakdown(breakdown: AgreementPaymentBreakdown): string {
   const lines = [
     `Rent: ${formatNaira(breakdown.rentAmount)}`,
-    `Platform fee: ${formatNaira(breakdown.platformFee)}`,
-    `Processing fee: ${formatNaira(breakdown.processingFee)}`,
-    `VAT: ${formatNaira(breakdown.vat)}`,
+    `Other charges: ${formatNaira(breakdown.totalAmount - breakdown.rentAmount)}`,
     `Total payable: *${formatNaira(breakdown.totalAmount)}*`,
   ]
   if (breakdown.isShared) lines.push(`Your roommate share: *${formatNaira(breakdown.roommateShare)}* (${breakdown.occupants}/${breakdown.maxOccupants} occupants)`)
