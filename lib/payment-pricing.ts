@@ -63,6 +63,7 @@ export function calculatePricing(input: PricingInput): PricingBreakdown {
 export function applyAuthoritativeTotal(pricing: PricingBreakdown, agreedTotal: number | null | undefined): PricingBreakdown {
   const total = Number(agreedTotal ?? pricing.totalAmount)
   if (!Number.isSafeInteger(total) || total <= 0) return pricing
+  if (total === pricing.totalAmount) return pricing
 
   let low = 1
   let high = total

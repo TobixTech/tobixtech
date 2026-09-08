@@ -131,11 +131,13 @@ function ListingDetail({
       const allImgs = [...(app.image_urls ?? []), ...uploadedImgs]
       const body: Record<string, unknown> = { id: app.id, image_urls: allImgs }
       if (uploadedVideo) body.video_url = uploadedVideo
-      await fetch("/api/hostel-partner/application", {
+      const response = await fetch("/api/hostel-partner/application", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
       })
+      const result = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(result.error ?? "Could not save media")
       setUploadSaved(true)
       setUploadedImgs([])
       setUploadedVideo(null)
