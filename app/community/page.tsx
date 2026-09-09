@@ -14,6 +14,7 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import type { Metadata } from "next"
+import { createClient } from "@/lib/supabase/server"
 
 export const metadata: Metadata = {
   title: "FUOYE Student Community | Connect, Learn & Grow | Tobix Tech",
@@ -120,8 +121,13 @@ const whatToBring = [
   "Enough cash for first 2 months (accommodation + feeding)",
 ]
 
-export default function CommunityPage() {
-  const waUrl = process.env.NEXT_PUBLIC_WHATSAPP_GROUP_URL || "https://wa.me"
+export default async function CommunityPage() {
+  const supabase = await createClient()
+  const { data: setting } = await supabase.from("site_settings").select("value").eq("key", "community_config").maybeSingle()
+  let config: { whatsappUrl?: string; topics?: Array<{ title: string; desc: string; posts: number; whatsappUrl?: string }> } = {}
+  try { config = setting?.value ? JSON.parse(setting.value) : {} } catch { config = {} }
+  const waUrl = config.whatsappUrl || process.env.NEXT_PUBLIC_WHATSAPP_GROUP_URL || "https://wa.me"
+  const managedTopics = config.topics?.length ? config.topics.map((topic, index) => ({ ...topics[index % topics.length], ...topic })) : topics
 
   return (
     <div className="min-h-screen bg-[#080d17] text-white pt-20">
@@ -193,10 +199,11 @@ export default function CommunityPage() {
             </a>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {topics.map((topic) => {
+            {managedTopics.map((topic, index) => {
               const Icon = topic.icon
+              const topicUrl = (topic as typeof topic & { whatsappUrl?: string }).whatsappUrl || waUrl
               return (
-                <a key={topic.title} href={waUrl} target="_blank" rel="noopener noreferrer">
+                <a key={`${topic.title}-${index}`} href={topicUrl} target="_blank" rel="noopener noreferrer">
                   <Card
                     className={`bg-[#0f1929] border ${topic.border} hover:scale-[1.02] transition-all duration-200 cursor-pointer group h-full`}
                   >

@@ -61,6 +61,7 @@ import { TalkTab } from "./talk-tab"
 import { SecurityTab } from "./security-tab"
 import { CutoffMarksTab } from "./cutoff-marks-tab"
 import { EmailCampaignsTab } from "./email-campaigns"
+import { CommunityTab, type CommunityConfig } from "./community-tab"
 
 type Tab =
   | "accommodations"
@@ -83,6 +84,7 @@ type Tab =
   | "security"
   | "cutoff_marks"
   | "email_campaigns"
+  | "community"
 
 interface HostelApplication {
   id: string
@@ -370,6 +372,8 @@ export default function AdminPage() {
   const [academicYear, setAcademicYear] = useState("2026/2027")
   const [academicYearInput, setAcademicYearInput] = useState("2026/2027")
   const [listingsOpen, setListingsOpen] = useState(true)
+  const defaultCommunityConfig: CommunityConfig = { whatsappUrl: "https://wa.me", topics: [] }
+  const [communityConfig, setCommunityConfig] = useState<CommunityConfig>(defaultCommunityConfig)
   const [togglingListings, setTogglingListings] = useState(false)
   const [platformFee, setPlatformFee] = useState("")
   const [vatFee, setVatFee] = useState("")
@@ -498,6 +502,10 @@ export default function AdminPage() {
       const bookingSlotsRows = { data: bookingGroupsResponse.slots }
       const feeSettings = val(results[15], { data: null } as never) as { data: { platform_fee_amount: number; vat_rate_basis_points: number; processing_fee_amount: number } | null }
 
+      const communitySetting = (siteSettings.data || []).find((setting) => setting.key === "community_config")
+      if (communitySetting?.value) {
+        try { setCommunityConfig({ ...defaultCommunityConfig, ...JSON.parse(communitySetting.value) }) } catch { setCommunityConfig(defaultCommunityConfig) }
+      }
       setAccommodations(accoms.data || [])
       setBlogPosts(posts.data || [])
       setCourses(courseData.data || [])
@@ -1210,6 +1218,7 @@ export default function AdminPage() {
       count: partnerApplications.filter((a) => a.status === "pending").length,
     },
     { id: "settings", label: "Site Settings", icon: <Settings size={14} /> },
+  { id: "community", label: "Community Page", icon: <MessageCircle size={14} /> },
     {
       id: "roommate_matching",
       label: "Roommate Matching",
@@ -3715,8 +3724,10 @@ export default function AdminPage() {
                 )}
               </div>
             )}
-            {/* ===== SITE SETTINGS ===== */}
-            {tab === "settings" && (
+  {tab === "community" && <CommunityTab initialConfig={communityConfig} />}
+
+  {/* ===== SITE SETTINGS ===== */}
+  {tab === "settings" && (
               <div className="space-y-8 max-w-2xl">
                 <div>
                   <h2 className="text-lg font-bold">Site Settings</h2>
