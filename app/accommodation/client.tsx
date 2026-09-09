@@ -1154,7 +1154,7 @@ export default function AccommodationClient({
   })
 
   return (
-    <div className="min-h-screen bg-[#080d17] text-white">
+    <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
       {/* Email Gate Modal - shows when user tries to chat without email */}
       {showEmailGate && (
         <EmailGateModal
@@ -1176,13 +1176,17 @@ export default function AccommodationClient({
             <Home size={12} />
             FUOYE Student Accommodation
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-white mb-3 text-balance">
-            Find Your Room Near <span className="text-cyan-400">FUOYE</span>
+          <h1 className="text-4xl font-bold tracking-tight text-foreground md:text-6xl text-balance">
+            Find your home near <span className="text-primary">FUOYE</span>
           </h1>
-          <p className="text-slate-400 max-w-lg mx-auto text-sm leading-relaxed">
-            Browse verified listings in Oye-Ekiti. Negotiate prices directly with{" "}
-            <span className="text-cyan-400 font-medium">TobixAI</span> — powered by Tobix Tech.
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground md:text-base">
+            Browse verified rooms and hostels across Oye-Ekiti. Find the right place, at the right price, with zero stress.
           </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-2 text-xs text-muted-foreground">
+            {['Verified listings', 'Direct landlord contact', 'Safe booking', 'Built for FUOYE students'].map((item) => (
+              <span key={item} className="rounded-full border border-border bg-card px-3 py-2 shadow-sm">{item}</span>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -1702,7 +1706,7 @@ export default function AccommodationClient({
             {filtered.map((listing) => (
               <div
                 key={listing.id}
-                className="bg-slate-900/60 border border-slate-700/50 hover:border-cyan-400/30 rounded-2xl overflow-hidden transition-all duration-300"
+                className="bg-card border border-border hover:border-primary/40 rounded-2xl overflow-hidden shadow-sm transition-all duration-300"
               >
                 <div className="h-40 bg-gradient-to-br from-slate-800 to-slate-900 relative overflow-hidden">
                   {listing.image_url ? (
@@ -1752,7 +1756,7 @@ export default function AccommodationClient({
                 </div>
 
                 <div className="p-5">
-                  <h2 className="font-bold text-white text-base mb-1">{listing.name}</h2>
+                  <h2 className="font-bold text-card-foreground text-base mb-1">{listing.name}</h2>
                   <div className="flex items-center flex-wrap gap-1.5 text-slate-400 text-xs mb-3">
                     <MapPin size={12} />
                     {listing.location}
