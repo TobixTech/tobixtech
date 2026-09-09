@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ChevronDown, Home, Menu, Sparkles, X, Search, LogIn, UserPlus } from "lucide-react"
+import { ChevronDown, Home, Menu, Sparkles, X, Search } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 const navItems = [
@@ -44,6 +44,14 @@ export function Navigation() {
   }, [])
 
   const closeMenu = () => setIsOpen(false)
+  const focusAccommodationSearch = () => {
+    closeMenu()
+    if (pathname !== "/accommodation") {
+      window.location.href = "/accommodation#accommodation-search"
+      return
+    }
+    document.getElementById("accommodation-search")?.focus()
+  }
 
   if (pathname.startsWith("/payment/")) return null
 
@@ -73,9 +81,9 @@ export function Navigation() {
             {[
               { name: "Home", href: "/" },
               { name: "Accommodation", href: "/accommodation" },
-              { name: "Roommates", href: "/accommodation/roommate" },
               { name: "Admission", href: "/admission" },
-              { name: "More", href: "/more" },
+              { name: "Roommates", href: "/accommodation/roommate" },
+              { name: "Request a Room", href: "/accommodation/request" },
             ].map((item) => (
               <Link key={item.name} href={item.href} className={`rounded-full px-3 py-2 text-xs font-medium transition-colors ${pathname === item.href || (item.href === "/accommodation" && pathname.startsWith("/accommodation")) ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
                 {item.name}
@@ -83,10 +91,9 @@ export function Navigation() {
             ))}
           </div>
           <div className="pointer-events-auto hidden items-center gap-2 lg:flex">
-            <button type="button" aria-label="Search" className="rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground"><Search className="h-4 w-4" /></button>
+            <button type="button" onClick={focusAccommodationSearch} aria-label="Search accommodations" className="rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground"><Search className="h-4 w-4" /></button>
             <ThemeToggle />
-            <Link href="/auth/login" className="inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted"><LogIn className="h-3.5 w-3.5" /> Login</Link>
-            <Link href="/auth/signup" className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90"><UserPlus className="h-3.5 w-3.5" /> Sign Up</Link>
+            <Link href="/accommodation/request" className="rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90">Request a Room</Link>
           </div>
         </div>
       </nav>
