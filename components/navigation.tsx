@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ChevronDown, Home, Menu, Sparkles, X } from "lucide-react"
+import { ChevronDown, Home, Menu, Sparkles, X, Search } from "lucide-react"
+import { ThemeToggle } from "@/components/theme-toggle"
 
 const navItems = [
   { name: "Home", href: "/" },
@@ -43,16 +44,24 @@ export function Navigation() {
   }, [])
 
   const closeMenu = () => setIsOpen(false)
+  const focusAccommodationSearch = () => {
+    closeMenu()
+    if (pathname !== "/accommodation") {
+      window.location.href = "/accommodation#accommodation-search"
+      return
+    }
+    document.getElementById("accommodation-search")?.focus()
+  }
 
   if (pathname.startsWith("/payment/")) return null
 
   return (
     <>
       <nav className="fixed left-0 right-0 top-0 z-50 pointer-events-none" aria-label="Primary navigation">
-        <div className="mx-auto flex max-w-7xl items-start justify-between px-5 py-5 sm:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between rounded-b-3xl border-x border-b border-border/60 bg-background/90 px-5 py-3 shadow-lg shadow-black/5 backdrop-blur-xl sm:px-8">
           <Link
             href="/"
-            className="pointer-events-auto group flex items-center gap-3"
+            className="pointer-events-auto group flex shrink-0 items-center gap-3"
             aria-label="TobixFuoye Hub by Ikeh Dominion home"
           >
             <Image
@@ -68,6 +77,24 @@ export function Navigation() {
               <span className="mt-1 text-[10px] font-medium tracking-[0.12em] text-muted-foreground">By Ikeh Dominion</span>
             </span>
           </Link>
+          <div className="pointer-events-auto hidden items-center gap-1 lg:flex">
+            {[
+              { name: "Home", href: "/" },
+              { name: "Accommodation", href: "/accommodation" },
+              { name: "Admission", href: "/admission" },
+              { name: "Roommates", href: "/accommodation/roommate" },
+              { name: "Request a Room", href: "/accommodation/request" },
+            ].map((item) => (
+              <Link key={item.name} href={item.href} className={`rounded-full px-3 py-2 text-xs font-medium transition-colors ${pathname === item.href || (item.href === "/accommodation" && pathname.startsWith("/accommodation")) ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
+                {item.name}
+              </Link>
+            ))}
+          </div>
+          <div className="pointer-events-auto hidden items-center gap-2 lg:flex">
+            <button type="button" onClick={focusAccommodationSearch} aria-label="Search accommodations" className="rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground"><Search className="h-4 w-4" /></button>
+            <ThemeToggle />
+            <Link href="/accommodation/request" className="rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90">Request a Room</Link>
+          </div>
         </div>
       </nav>
 
