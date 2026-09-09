@@ -372,7 +372,17 @@ export default function AdminPage() {
   const [academicYear, setAcademicYear] = useState("2026/2027")
   const [academicYearInput, setAcademicYearInput] = useState("2026/2027")
   const [listingsOpen, setListingsOpen] = useState(true)
-  const defaultCommunityConfig: CommunityConfig = { whatsappUrl: "https://wa.me", topics: [] }
+  const defaultCommunityConfig: CommunityConfig = {
+    whatsappUrl: "https://wa.me",
+    topics: [
+      { title: "Accommodation Tips", desc: "Real reviews of hostels near FUOYE, pricing info, and advice from students already on campus", posts: 48, whatsappUrl: "https://wa.me" },
+      { title: "Admission & JAMB", desc: "Questions and answers about JAMB, post-UTME, clearance, and the admission process", posts: 73, whatsappUrl: "https://wa.me" },
+      { title: "Academics & Courses", desc: "Study tips, course reviews, textbook recommendations, and department-specific advice", posts: 61, whatsappUrl: "https://wa.me" },
+      { title: "Tech & Development", desc: "Web development, programming resources, tech clubs at FUOYE, and Tobix Tech opportunities", posts: 34, whatsappUrl: "https://wa.me" },
+      { title: "Campus Life", desc: "Events, social activities, clubs, food spots, and everything about life at FUOYE", posts: 92, whatsappUrl: "https://wa.me" },
+      { title: "Student Opportunities", desc: "Internships, scholarships, freelancing tips, and ways to earn while studying at FUOYE", posts: 27, whatsappUrl: "https://wa.me" },
+    ],
+  }
   const [communityConfig, setCommunityConfig] = useState<CommunityConfig>(defaultCommunityConfig)
   const [togglingListings, setTogglingListings] = useState(false)
   const [platformFee, setPlatformFee] = useState("")
@@ -504,7 +514,13 @@ export default function AdminPage() {
 
       const communitySetting = (siteSettings.data || []).find((setting) => setting.key === "community_config")
       if (communitySetting?.value) {
-        try { setCommunityConfig({ ...defaultCommunityConfig, ...JSON.parse(communitySetting.value) }) } catch { setCommunityConfig(defaultCommunityConfig) }
+        try {
+          const saved = JSON.parse(communitySetting.value) as Partial<CommunityConfig>
+          setCommunityConfig({
+            whatsappUrl: saved.whatsappUrl || defaultCommunityConfig.whatsappUrl,
+            topics: saved.topics?.length ? saved.topics.map((topic, index) => ({ ...defaultCommunityConfig.topics[index % defaultCommunityConfig.topics.length], ...topic })) : defaultCommunityConfig.topics,
+          })
+        } catch { setCommunityConfig(defaultCommunityConfig) }
       }
       setAccommodations(accoms.data || [])
       setBlogPosts(posts.data || [])
@@ -1322,35 +1338,17 @@ export default function AdminPage() {
         </div>
       )}
 
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        {/* Tabs */}
-        <div className="flex flex-wrap gap-2 mb-8">
-          {tabs.map((t) => (
-            <button
-              key={t.id}
-              onClick={() => setTab(t.id)}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-medium transition-colors ${
-                tab === t.id
-                  ? "bg-cyan-500 text-slate-900"
-                  : "bg-slate-800/60 text-slate-300 hover:bg-slate-700/60"
-              }`}
-            >
-              {t.icon}
-              {t.label}
-              {t.count !== undefined && (
-                <span
-                  className={`text-xs px-1.5 py-0.5 rounded-full font-bold ${
-                    tab === t.id ? "bg-slate-900/30" : "bg-slate-700"
-                  }`}
-                >
-                  {t.count}
-                </span>
-              )}
-            </button>
-          ))}
-        </div>
+  <div className="mx-auto flex max-w-[1500px] gap-6 px-4 py-6 lg:px-6">
+  <aside className="hidden h-[calc(100vh-10rem)] w-64 shrink-0 flex-col rounded-2xl border border-slate-800 bg-slate-900/70 p-3 lg:flex">
+    <div className="border-b border-slate-800 px-3 pb-4"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-400">Control centre</p><p className="mt-1 text-sm text-slate-400">Manage TobixFuoye</p></div>
+    <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto pt-3" aria-label="Admin sections">
+      {tabs.map((t) => <button key={t.id} onClick={() => setTab(t.id)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-medium transition-colors ${tab === t.id ? "bg-cyan-500 font-semibold text-slate-950" : "text-slate-400 hover:bg-slate-800 hover:text-white"}`}>{t.icon}<span className="min-w-0 flex-1 truncate">{t.label}</span>{t.count !== undefined && <span className={`rounded-full px-1.5 py-0.5 text-[10px] ${tab === t.id ? "bg-slate-950/20" : "bg-slate-800"}`}>{t.count}</span>}</button>)}
+    </nav>
+  </aside>
+  <main className="min-w-0 flex-1">
+  <div className="mb-5 lg:hidden"><label htmlFor="admin-section" className="sr-only">Admin section</label><select id="admin-section" value={tab} onChange={(event) => setTab(event.target.value as Tab)} className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-3 text-sm text-white">{tabs.map((t) => <option key={t.id} value={t.id}>{t.label}{t.count !== undefined ? ` (${t.count})` : ""}</option>)}</select></div>
 
-        {loading ? (
+  {loading ? (
           <div className="flex items-center gap-3 text-slate-400 text-sm py-20 justify-center">
             <div className="w-5 h-5 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
             Loading...
@@ -4479,6 +4477,7 @@ export default function AdminPage() {
           settings PIN verification before any changes can be made. */}
         {tab === "security" && <SecurityTab />}
 
+        </main>
         </div>
         </div>
         )
