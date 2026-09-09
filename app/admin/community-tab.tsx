@@ -7,9 +7,18 @@ import { Check, Plus, Trash2 } from "lucide-react"
 type CommunityTopic = { title: string; desc: string; posts: number; whatsappUrl: string }
 export type CommunityConfig = { whatsappUrl: string; topics: CommunityTopic[] }
 
+const DEFAULT_TOPICS: CommunityTopic[] = [
+  { title: "Accommodation Tips", desc: "Real reviews of hostels near FUOYE, pricing info, and advice from students already on campus", posts: 48, whatsappUrl: "https://wa.me" },
+  { title: "Admission & JAMB", desc: "Questions and answers about JAMB, post-UTME, clearance, and the admission process", posts: 73, whatsappUrl: "https://wa.me" },
+  { title: "Academics & Courses", desc: "Study tips, course reviews, textbook recommendations, and department-specific advice", posts: 61, whatsappUrl: "https://wa.me" },
+  { title: "Tech & Development", desc: "Web development, programming resources, tech clubs at FUOYE, and Tobix Tech opportunities", posts: 34, whatsappUrl: "https://wa.me" },
+  { title: "Campus Life", desc: "Events, social activities, clubs, food spots, and everything about life at FUOYE", posts: 92, whatsappUrl: "https://wa.me" },
+  { title: "Student Opportunities", desc: "Internships, scholarships, freelancing tips, and ways to earn while studying at FUOYE", posts: 27, whatsappUrl: "https://wa.me" },
+]
+
 export function CommunityTab({ initialConfig }: { initialConfig: CommunityConfig }) {
   const supabase = createClient()
-  const [config, setConfig] = useState(initialConfig)
+  const [config, setConfig] = useState({ whatsappUrl: initialConfig.whatsappUrl || "https://wa.me", topics: initialConfig.topics.length ? initialConfig.topics : DEFAULT_TOPICS })
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
 
