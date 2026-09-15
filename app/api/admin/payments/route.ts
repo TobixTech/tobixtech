@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { verifyAdminSession } from "@/lib/admin-auth"
+import { sendPaymentConfirmation } from "@/lib/email"
 
 export const runtime = "nodejs"
 
@@ -33,9 +34,35 @@ export async function PATCH(req: NextRequest) {
     const status = body.status === "approved" ? "approved" : body.status === "rejected" ? "rejected" : null
     if (!status || !body.paymentId) return NextResponse.json({ error: "A valid review status is required" }, { status: 400 })
     const update = { receipt_status: status, receipt_note: String(body.note || "").slice(0, 1000), verified_at: new Date().toISOString(), verified_by: auth.user.id, ...(status === "approved" ? { status: "success" } : {}) }
-    const { error } = await db.from("booking_payments").update(update).eq("id", body.paymentId).eq("payment_method", "bank_transfer").eq("receipt_status", "pending")
+    const { data: payment, error } = await db.from("booking_payments").update(update).eq("id", body.paymentId).eq("payment_method", "bank_transfer").eq("receipt_status", "pending").select("id, person_code, payer_name, payer_email, amount, receipt_url").maybeSingle()
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-    return NextResponse.json({ ok: true })
+    if (!payment) return NextResponse.json({ error: "Payment was already reviewed or could not be found" }, { status: 409 })
+
+    if (status === "approved") {
+      const { data: booking } = await db.from("chat_histories").select("session_id, accommodation_id, accommodation_name, agreement_code").eq("agreement_code", payment.person_code).maybeSingle()
+      if (booking) {
+        await db.from("student_lister_messages").insert({
+          session_id: booking.session_id,
+          accommodation_id: booking.accommodation_id,
+          sender: "system",
+          kind: "payment_confirmed",
+          body: "Payment confirmed by Tobix Tech. Your booking is now marked as paid.",
+          metadata: { payment_id: payment.id, amount: payment.amount, booking_code: payment.person_code },
+        })
+        await db.from("chat_histories").update({ updated_at: new Date().toISOString(), student_unread: 1, lister_unread: 1 }).eq("session_id", booking.session_id).eq("accommodation_id", booking.accommodation_id)
+      }
+
+      if (payment.payer_email && payment.receipt_url) {
+        await sendPaymentConfirmation(payment.payer_email, {
+          name: payment.payer_name || "Student",
+          amount: Number(payment.amount || 0),
+          bookingCode: payment.person_code,
+          accommodationName: booking?.accommodation_name || "FUOYE accommodation",
+          receiptUrl: payment.receipt_url,
+        })
+      }
+    }
+    return NextResponse.json({ ok: true, notified: status === "approved" })
   }
   return NextResponse.json({ error: "Unknown payment action" }, { status: 400 })
 }

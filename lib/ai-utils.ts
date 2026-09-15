@@ -18,6 +18,7 @@
 import { createGroq } from "@ai-sdk/groq"
 import { gateway } from "@ai-sdk/gateway"
 import { createClient } from "@/lib/supabase/server"
+import { createServiceClient } from "@/lib/supabase/service"
 
 // ─────────────────────────────────────────────────────────────────────────────
 // MODEL FACTORY
@@ -251,11 +252,11 @@ export async function getCachedResponse(
   if (question.length > 300) return null
 
   try {
-    const db = await createClient()
-    const key = buildCacheKey(route, question)
+  const db = createServiceClient()
+  const key = buildCacheKey(route, question)
 
-    const { data } = await db
-      .from("ai_response_cache")
+  const { data } = await db
+  .from("ai_response_cache")
       .select("id, response, expires_at")
       .eq("cache_key", key)
       .gt("expires_at", new Date().toISOString())
@@ -264,9 +265,9 @@ export async function getCachedResponse(
     if (!data?.response) return null
 
     // Increment cache hit count without blocking.
-    db.rpc("increment_cache_hits", {
-      row_id: data.id,
-    }).catch(() => {})
+  void db.rpc("increment_cache_hits", {
+  row_id: data.id,
+  })
 
     return data.response
   } catch {
@@ -291,10 +292,10 @@ export async function setCachedResponse(
   if (response.length < 10) return
 
   try {
-    const db = await createClient()
-    const key = buildCacheKey(route, question)
+  const db = createServiceClient()
+  const key = buildCacheKey(route, question)
 
-    const expiresAt = new Date(
+  const expiresAt = new Date(
       Date.now() +
         ttlDays * 24 * 60 * 60 * 1000,
     ).toISOString()
