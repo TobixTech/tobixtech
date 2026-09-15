@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
-import { Bot, Send, ShieldCheck, User, BadgeCheck, Sparkles, AlertTriangle } from "lucide-react"
+import { Bot, Send, ShieldCheck, User, BadgeCheck, Sparkles, AlertTriangle, ExternalLink } from "lucide-react"
 
 type Msg = {
   id: string
@@ -131,6 +131,7 @@ export function ListerChatView({
           <>
             <span className="text-slate-600 text-xs">|</span>
             <span className="text-xs text-cyan-300 font-mono">{agreementCode}</span>
+            <a href={`/booking/${encodeURIComponent(agreementCode)}`} className="ml-1 inline-flex items-center gap-1 rounded-lg bg-cyan-500/15 px-2 py-1 text-[11px] font-semibold text-cyan-300 hover:bg-cyan-500/25"><ExternalLink size={11} /> Open booking</a>
           </>
         )}
         <span className="ml-auto text-[11px] text-slate-500">Type /ai to ask TobixAI</span>

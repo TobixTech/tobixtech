@@ -689,27 +689,18 @@ function renderMessageContent(
     // render as clean clickable links.
     const lines = part.split("\n")
     lines.forEach((line, i) => {
-      const imgMatch = line.match(/^\[IMAGE:\s*(https?:\/\/[^\]]+)\]$/)
-      const vidMatch = line.match(/^\[VIDEO:\s*(https?:\/\/[^\]]+)\]$/)
+      const mediaMatch = line.match(/\[(IMAGE|VIDEO):\s*(https?:\/\/[^\]]+)\]/i)
       const verifyRequest = line.trim() === "[REQUEST_VERIFICATION_IMAGE]"
-      if (imgMatch) {
-        elements.push(
-          <img
-            key={`img-${partIdx}-${i}`}
-            src={imgMatch[1] || "/placeholder.svg"}
-            alt="Property photo"
-            className="rounded-xl w-full max-w-[260px] object-cover mt-2 mb-1 border border-slate-700/50"
-          />
-        )
-      } else if (vidMatch) {
-        elements.push(
-          <video
-            key={`vid-${partIdx}-${i}`}
-            src={vidMatch[1]}
-            controls
-            className="rounded-xl w-full max-w-[260px] mt-2 mb-1 border border-slate-700/50"
-          />
-        )
+      if (mediaMatch) {
+        const before = line.slice(0, mediaMatch.index).trim()
+        const after = line.slice((mediaMatch.index ?? 0) + mediaMatch[0].length).trim()
+        if (before) elements.push(<span key={`media-before-${partIdx}-${i}`}>{renderInlineWithLinks(before, `media-before-${partIdx}-${i}`)}{" "}</span>)
+        if (mediaMatch[1].toUpperCase() === "IMAGE") {
+          elements.push(<img key={`img-${partIdx}-${i}`} src={mediaMatch[2]} alt="Property photo" className="mt-2 mb-1 w-full max-w-[260px] rounded-xl border border-slate-700/50 object-cover" />)
+        } else {
+          elements.push(<video key={`vid-${partIdx}-${i}`} src={mediaMatch[2]} controls playsInline preload="metadata" className="mt-2 mb-1 w-full max-w-[260px] rounded-xl border border-slate-700/50" />)
+        }
+        if (after) elements.push(<span key={`media-after-${partIdx}-${i}`}>{" "}{renderInlineWithLinks(after, `media-after-${partIdx}-${i}`)}</span>)
       } else if (verifyRequest) {
         elements.push(
           <VerificationUploadCard

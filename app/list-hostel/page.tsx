@@ -39,6 +39,7 @@ export default function ListHostelPage() {
   const [partnerToken, setPartnerToken] = useState<string | null>(null)
   const [hasExistingProfile, setHasExistingProfile] = useState(false)
   const [checkingProfile, setCheckingProfile] = useState(true)
+  const [profileNotice, setProfileNotice] = useState(false)
   const [listingsOpen, setListingsOpen] = useState<boolean | null>(null)
 
   const [form, setForm] = useState({
@@ -64,10 +65,21 @@ export default function ListHostelPage() {
     // Check listings open status AND existing profile in parallel
     Promise.all([
       fetch("/api/site-settings/listings-open").then((r) => r.json()).catch(() => ({ open: true })),
-      fetch(`/api/hostel-partner/profile?token=${token}`).then((r) => r.ok).catch(() => false),
-    ]).then(([settings, hasProfile]) => {
+      fetch(`/api/hostel-partner/profile?token=${token}`).then(async (r) => r.ok ? r.json() : null).catch(() => null),
+    ]).then(([settings, profile]) => {
       setListingsOpen(settings.open !== false)
-      setHasExistingProfile(hasProfile as boolean)
+      if (profile?.partner) {
+        setForm((current) => ({
+          ...current,
+          applicant_name: profile.partner.name || "",
+          applicant_email: profile.partner.email || "",
+          applicant_phone: profile.partner.phone || "",
+          lister_type: profile.partner.lister_type || current.lister_type,
+        }))
+        setHasExistingProfile(true)
+        setProfileNotice(true)
+        setStep(2)
+      }
     }).finally(() => setCheckingProfile(false))
   }, [])
 
@@ -168,38 +180,6 @@ export default function ListHostelPage() {
     )
   }
 
-  // Device already has a profile — redirect them to dashboard
-  if (hasExistingProfile && !submitted) {
-    return (
-      <main className="min-h-screen bg-[#060b14] flex items-center justify-center px-4">
-        <div className="max-w-md w-full bg-slate-900/60 border border-slate-700/50 rounded-2xl p-8 text-center">
-          <div className="w-16 h-16 bg-cyan-500/10 border border-cyan-400/30 rounded-full flex items-center justify-center mx-auto mb-5">
-            <Building2 size={32} className="text-cyan-400" />
-          </div>
-          <h1 className="text-white font-bold text-xl mb-2">You already have a profile</h1>
-          <p className="text-slate-400 text-sm leading-relaxed mb-6">
-            This device is linked to an existing partner profile. Go to your dashboard to check status,
-            add more listings, or chat with admin.
-          </p>
-          <div className="flex flex-col gap-2">
-            <Link
-              href={`/partner/dashboard?token=${partnerToken}`}
-              className="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold py-3 rounded-xl text-sm transition-colors text-center"
-            >
-              Go to My Dashboard
-            </Link>
-            <button
-              onClick={() => setHasExistingProfile(false)}
-              className="w-full bg-slate-800 hover:bg-slate-700 text-slate-400 py-3 rounded-xl text-sm transition-colors"
-            >
-              List another hostel anyway
-            </button>
-          </div>
-        </div>
-      </main>
-    )
-  }
-
   if (submitted) {
     return (
       <main className="min-h-screen bg-[#060b14] flex items-center justify-center px-4">
@@ -284,7 +264,13 @@ export default function ListHostelPage() {
         )}
 
         {/* Step 1: Contact Info + Lister Type */}
-        {step === 1 && (
+        {profileNotice && step === 2 && (
+          <div className="mb-5 rounded-xl border border-cyan-400/30 bg-cyan-400/10 px-4 py-3 text-sm text-cyan-200">
+            We found your saved partner profile. Your name, email, phone, and lister type are already filled in. Continue with the new hostel details below.
+          </div>
+        )}
+
+        {step === 1 && !hasExistingProfile && (
           <div className="space-y-4">
             <h2 className="text-white font-semibold text-base">Who are you?</h2>
             <div className="grid grid-cols-3 gap-2">
@@ -439,12 +425,12 @@ export default function ListHostelPage() {
               </div>
             </div>
             <div className="flex gap-3 mt-2">
-              <button
-                onClick={() => setStep(1)}
-                className="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 py-3 rounded-xl text-sm transition-colors"
-              >
-                Back
-              </button>
+  {!hasExistingProfile && <button
+  onClick={() => setStep(1)}
+  className="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-300 py-3 rounded-xl text-sm transition-colors"
+  >
+  Back
+  </button>}
               <button
                 onClick={() => { if (validateStep2()) setStep(3) }}
                 className="flex-1 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold py-3 rounded-xl text-sm transition-colors flex items-center justify-center gap-2"

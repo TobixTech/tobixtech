@@ -53,6 +53,7 @@ import {
   HandCoins,
   Sparkles,
   MapPin,
+  CreditCard,
 } from "lucide-react"
 import { EscrowStaffTab } from "./escrow-staff-tab"
 import { AccommodationRequestsTab } from "./accommodation-requests-tab"
@@ -61,7 +62,9 @@ import { TalkTab } from "./talk-tab"
 import { SecurityTab } from "./security-tab"
 import { CutoffMarksTab } from "./cutoff-marks-tab"
 import { EmailCampaignsTab } from "./email-campaigns"
-import { CommunityTab, type CommunityConfig } from "./community-tab"
+  import { CommunityTab, type CommunityConfig } from "./community-tab"
+  import { PaymentReceiptsTab } from "./payment-receipts-tab"
+
 
 type Tab =
   | "accommodations"
@@ -85,6 +88,7 @@ type Tab =
   | "cutoff_marks"
   | "email_campaigns"
   | "community"
+  | "payment_receipts"
 
 interface HostelApplication {
   id: string
@@ -1235,6 +1239,7 @@ export default function AdminPage() {
     },
     { id: "settings", label: "Site Settings", icon: <Settings size={14} /> },
   { id: "community", label: "Community Page", icon: <MessageCircle size={14} /> },
+  { id: "payment_receipts", label: "Payment Receipts", icon: <CreditCard size={14} /> },
     {
       id: "roommate_matching",
       label: "Roommate Matching",
@@ -3723,6 +3728,7 @@ export default function AdminPage() {
               </div>
             )}
   {tab === "community" && <CommunityTab initialConfig={communityConfig} />}
+  {tab === "payment_receipts" && <PaymentReceiptsTab />}
 
   {/* ===== SITE SETTINGS ===== */}
   {tab === "settings" && (
