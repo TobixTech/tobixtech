@@ -87,6 +87,7 @@ function ListingDetail({
   const [uploadedImgs, setUploadedImgs] = useState<string[]>([])
   const [uploadedVideo, setUploadedVideo] = useState<string | null>(null)
   const [uploadSaved, setUploadSaved] = useState(false)
+  const [uploadError, setUploadError] = useState<string | null>(null)
   const imgInputRef = useRef<HTMLInputElement>(null)
   const videoInputRef = useRef<HTMLInputElement>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
@@ -103,12 +104,16 @@ function ListingDetail({
     if (!files || files.length === 0) return
     setUploading(true)
     setUploadSaved(false)
+    setUploadError(null)
     try {
       const fd = new FormData()
       Array.from(files).forEach((f) => fd.append("files", f))
       const res = await fetch("/api/upload/media", { method: "POST", body: fd })
-      const data = await res.json()
-      if (res.ok) setUploadedImgs((prev) => [...prev, ...data.uploads.map((u: { url: string }) => u.url)])
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error ?? "Image upload failed")
+      setUploadedImgs((prev) => [...prev, ...data.uploads.map((u: { url: string }) => u.url)])
+    } catch (error) {
+      setUploadError(error instanceof Error ? error.message : "Image upload failed")
     } finally { setUploading(false) }
   }
 
@@ -116,18 +121,23 @@ function ListingDetail({
     if (!files || files.length === 0) return
     setUploading(true)
     setUploadSaved(false)
+    setUploadError(null)
     try {
       const fd = new FormData()
       fd.append("files", files[0])
       const res = await fetch("/api/upload/media", { method: "POST", body: fd })
-      const data = await res.json()
-      if (res.ok) setUploadedVideo(data.uploads[0]?.url ?? null)
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(data.error ?? "Video upload failed")
+      setUploadedVideo(data.uploads[0]?.url ?? null)
+    } catch (error) {
+      setUploadError(error instanceof Error ? error.message : "Video upload failed")
     } finally { setUploading(false) }
   }
 
   async function saveUploadedMedia() {
-    setUploading(true)
-    try {
+  setUploading(true)
+  setUploadError(null)
+  try {
       const allImgs = [...(app.image_urls ?? []), ...uploadedImgs]
       const body: Record<string, unknown> = { id: app.id, image_urls: allImgs }
       if (uploadedVideo) body.video_url = uploadedVideo
@@ -142,6 +152,8 @@ function ListingDetail({
       setUploadedImgs([])
       setUploadedVideo(null)
       onRefresh()
+    } catch (error) {
+      setUploadError(error instanceof Error ? error.message : "Could not save media")
     } finally { setUploading(false) }
   }
 
@@ -344,8 +356,15 @@ function ListingDetail({
               )}
             </div>
 
-            {(uploadedImgs.length > 0 || uploadedVideo) && (
-              <button
+  {uploadError && (
+  <div role="alert" className="mb-3 flex items-start gap-2 rounded-xl border border-red-400/30 bg-red-400/10 px-3 py-2 text-xs text-red-300">
+    <AlertCircle size={14} className="mt-0.5 shrink-0" />
+    <span>{uploadError}</span>
+  </div>
+  )}
+  {uploadSaved && <p className="mb-3 text-xs text-green-300">Media saved successfully.</p>}
+  {(uploadedImgs.length > 0 || uploadedVideo) && (
+  <button
                 onClick={saveUploadedMedia}
                 disabled={uploading}
                 className="w-full bg-cyan-500 hover:bg-cyan-400 disabled:opacity-60 text-slate-900 font-semibold py-3 rounded-xl text-sm transition-colors flex items-center justify-center gap-2"
