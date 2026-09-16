@@ -1,4 +1,5 @@
 import { put } from "@vercel/blob"
+import { handleUpload } from "@vercel/blob/client"
 import { type NextRequest, NextResponse } from "next/server"
 
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024
@@ -15,6 +16,27 @@ const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif
 const VIDEO_TYPES = new Set(["video/mp4", "video/webm", "video/quicktime"])
 
 export async function POST(request: NextRequest) {
+  if (request.headers.get("x-vercel-blob-client-upload") === "1") {
+    try {
+      const body = await request.json()
+      const jsonResponse = await handleUpload({
+        body,
+        request,
+        onBeforeGenerateToken: async () => ({
+          allowedContentTypes: [...IMAGE_TYPES, ...VIDEO_TYPES],
+          maximumSizeInBytes: MAX_VIDEO_BYTES,
+          addRandomSuffix: true,
+          tokenPayload: JSON.stringify({ purpose: "hostel-media" }),
+        }),
+        onUploadCompleted: async () => undefined,
+      })
+      return NextResponse.json(jsonResponse)
+    } catch (error) {
+      console.error("Blob client upload token error:", error)
+      return NextResponse.json({ error: "Could not prepare the upload" }, { status: 500 })
+    }
+  }
+
   try {
     const formData = await request.formData()
     const files = formData.getAll("files").filter((value): value is File => value instanceof File && value.size > 0)

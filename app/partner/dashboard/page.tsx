@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect, useRef, Suspense, useCallback } from "react"
+import { upload } from "@vercel/blob/client"
 import { useSearchParams } from "next/navigation"
 import Link from "next/link"
 import { ListerInbox } from "./lister-inbox"
@@ -106,12 +107,8 @@ function ListingDetail({
     setUploadSaved(false)
     setUploadError(null)
     try {
-      const fd = new FormData()
-      Array.from(files).forEach((f) => fd.append("files", f))
-      const res = await fetch("/api/upload/media", { method: "POST", body: fd })
-      const data = await res.json().catch(() => ({}))
-      if (!res.ok) throw new Error(data.error ?? "Image upload failed")
-      setUploadedImgs((prev) => [...prev, ...data.uploads.map((u: { url: string }) => u.url)])
+  const uploads = await Promise.all(Array.from(files).map((file) => upload(`hostel-media/${crypto.randomUUID()}-${file.name}`, file, { access: "public", handleUploadUrl: "/api/upload/media" })))
+  setUploadedImgs((prev) => [...prev, ...uploads.map((item) => item.url)])
     } catch (error) {
       setUploadError(error instanceof Error ? error.message : "Image upload failed")
     } finally { setUploading(false) }
@@ -123,12 +120,10 @@ function ListingDetail({
     setUploadSaved(false)
     setUploadError(null)
     try {
-      const fd = new FormData()
-      fd.append("files", files[0])
-      const res = await fetch("/api/upload/media", { method: "POST", body: fd })
-      const data = await res.json().catch(() => ({}))
-      if (!res.ok) throw new Error(data.error ?? "Video upload failed")
-      setUploadedVideo(data.uploads[0]?.url ?? null)
+  const file = files[0]
+  if (!file) return
+  const uploaded = await upload(`hostel-media/${crypto.randomUUID()}-${file.name}`, file, { access: "public", handleUploadUrl: "/api/upload/media" })
+  setUploadedVideo(uploaded.url)
     } catch (error) {
       setUploadError(error instanceof Error ? error.message : "Video upload failed")
     } finally { setUploading(false) }
