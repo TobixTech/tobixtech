@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { getLocalEmail, getLocalUserInfo, saveUserInfo } from "@/lib/user-profile"
 import {
   Loader2,
   CheckCircle2,
@@ -79,6 +80,13 @@ export default function RequestForm({ variant = "page" }: RequestFormProps) {
   const [mustHaves, setMustHaves] = useState<string[]>([])
   const [notes, setNotes] = useState("")
 
+  useEffect(() => {
+    const profile = getLocalUserInfo()
+    if (!profile) return
+    if (profile.name) setFullName(profile.name)
+    if (profile.whatsapp) setWhatsapp(profile.whatsapp)
+  }, [])
+
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState(false)
@@ -127,6 +135,8 @@ export default function RequestForm({ variant = "page" }: RequestFormProps) {
         setError(json.error ?? "Something went wrong. Please try again.")
         return
       }
+      const email = getLocalEmail()
+      if (email) await saveUserInfo({ email, name: fullName.trim(), whatsapp: whatsapp.trim() }, "other")
       setSuccess(true)
     } catch {
       setError("Network error. Please try again.")

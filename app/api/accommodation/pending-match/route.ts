@@ -59,7 +59,7 @@ export async function GET(req: Request) {
     .from("roommate_seekers")
     .select("id, status, matched_with, accommodation_id, user_consent, partner_consent, match_proposed_by, admin_matched, full_name, faculty, level, gender, tribe, religion")
     .eq("session_id", sessionId)
-    .eq("status", "matched")
+    .in("status", ["matched", "pending_match"])
     .order("updated_at", { ascending: false })
     .limit(1)
     .maybeSingle()
@@ -69,7 +69,7 @@ export async function GET(req: Request) {
   // Fetch partner details (only non-identifying attributes)
   const { data: partner } = await db
     .from("roommate_seekers")
-    .select("id, faculty, level, gender, tribe, religion, accommodation_id")
+    .select("id, full_name, photo_url, faculty, department, level, gender, tribe, religion, accommodation_id, accommodation_name, budget_negotiated, notes")
     .eq("id", seeker.matched_with)
     .maybeSingle()
 
@@ -95,6 +95,11 @@ export async function GET(req: Request) {
       partner_id: String(partner.id),
       accommodation_id: String(seeker.accommodation_id),
       type: seeker.match_proposed_by === "admin" || seeker.admin_matched ? "match_found" : "match_found",
+      partner_name: partner.full_name ?? "Your proposed roommate",
+      partner_photo_url: partner.photo_url ?? null,
+      partner_notes: partner.notes ?? null,
+      partner_budget: partner.budget_negotiated ?? null,
+      partner_department: partner.department ?? "Not stated",
       partner_faculty: partner.faculty ?? "Not stated",
       partner_level: partner.level ?? "Not stated",
       partner_gender: partner.gender ?? "Not stated",
