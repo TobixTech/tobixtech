@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react"
 import { createClient } from "@/lib/supabase/client"
+import { getLocalUserInfo } from "@/lib/user-profile"
 import Link from "next/link"
 import {
   Users,
@@ -356,6 +357,12 @@ function ProfileSetupForm({
     budget: "",
   })
   const fileInputRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    const profile = getLocalUserInfo()
+    if (!profile) return
+    setForm((current) => ({ ...current, full_name: current.full_name || profile.name || "", whatsapp: current.whatsapp || profile.whatsapp || "", gender: current.gender || profile.gender || "", level: current.level || profile.level || "", faculty: current.faculty || profile.faculty || "" }))
+  }, [])
 
   const handlePhotoUpload = async (file: File) => {
     if (!file.type.startsWith("image/")) {
