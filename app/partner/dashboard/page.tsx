@@ -89,6 +89,7 @@ function ListingDetail({
   const [uploadedVideo, setUploadedVideo] = useState<string | null>(null)
   const [uploadSaved, setUploadSaved] = useState(false)
   const [uploadError, setUploadError] = useState<string | null>(null)
+  const [uploadProgress, setUploadProgress] = useState(0)
   const imgInputRef = useRef<HTMLInputElement>(null)
   const videoInputRef = useRef<HTMLInputElement>(null)
   const messagesEndRef = useRef<HTMLDivElement>(null)
@@ -106,12 +107,13 @@ function ListingDetail({
     setUploading(true)
     setUploadSaved(false)
     setUploadError(null)
+    setUploadProgress(0)
     try {
   const uploads = await Promise.all(Array.from(files).map((file) => upload(`hostel-media/${crypto.randomUUID()}-${file.name}`, file, { access: "public", handleUploadUrl: "/api/upload/media" })))
   setUploadedImgs((prev) => [...prev, ...uploads.map((item) => item.url)])
     } catch (error) {
       setUploadError(error instanceof Error ? error.message : "Image upload failed")
-    } finally { setUploading(false) }
+    } finally { setUploading(false); setUploadProgress(100) }
   }
 
   async function handleVideoFile(files: FileList | null) {
@@ -119,11 +121,13 @@ function ListingDetail({
     setUploading(true)
     setUploadSaved(false)
     setUploadError(null)
+    setUploadProgress(0)
     try {
   const file = files[0]
   if (!file) return
   const uploaded = await upload(`hostel-media/${crypto.randomUUID()}-${file.name}`, file, { access: "public", handleUploadUrl: "/api/upload/media" })
   setUploadedVideo(uploaded.url)
+  setUploadProgress(100)
     } catch (error) {
       setUploadError(error instanceof Error ? error.message : "Video upload failed")
     } finally { setUploading(false) }
@@ -351,6 +355,11 @@ function ListingDetail({
               )}
             </div>
 
+  {uploading && uploadProgress < 100 && (
+  <div className="mb-3 rounded-xl border border-cyan-400/20 bg-cyan-400/5 px-3 py-2 text-xs text-cyan-200">
+    Uploading media{uploadProgress > 0 ? ` (${uploadProgress}%)` : ""}. Keep this page open until it finishes.
+  </div>
+  )}
   {uploadError && (
   <div role="alert" className="mb-3 flex items-start gap-2 rounded-xl border border-red-400/30 bg-red-400/10 px-3 py-2 text-xs text-red-300">
     <AlertCircle size={14} className="mt-0.5 shrink-0" />
