@@ -16,7 +16,8 @@ const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif
 const VIDEO_TYPES = new Set(["video/mp4", "video/webm", "video/quicktime"])
 
 export async function POST(request: NextRequest) {
-  if (request.headers.get("x-vercel-blob-client-upload") === "1") {
+  const contentType = request.headers.get("content-type") ?? ""
+  if (contentType.includes("application/json")) {
     try {
       const body = await request.json()
       const jsonResponse = await handleUpload({
@@ -33,7 +34,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(jsonResponse)
     } catch (error) {
       console.error("Blob client upload token error:", error)
-      return NextResponse.json({ error: "Could not prepare the upload" }, { status: 500 })
+      const message = error instanceof Error ? error.message : "Could not prepare the upload"
+      return NextResponse.json({ error: message }, { status: 500 })
     }
   }
 
