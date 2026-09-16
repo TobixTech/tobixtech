@@ -1,5 +1,6 @@
 import { createClient as createSupabaseClient } from "@supabase/supabase-js"
 import { NextResponse } from "next/server"
+import { roommateMatchEmail, sendEmail } from "@/lib/email"
 
 function getDb() {
   return createSupabaseClient(
@@ -12,8 +13,8 @@ export async function POST(req: Request) {
   const { seekerId, partnerId, accommodationId, sessionId, decision } = await req.json()
   // decision: "agreed" | "disagreed"
 
-  if (!seekerId || !partnerId || !accommodationId || !sessionId || !decision) {
-    return NextResponse.json({ error: "Missing required fields" }, { status: 400 })
+  if (!seekerId || !partnerId || !sessionId || !decision) {
+    return NextResponse.json({ error: "Missing match response details" }, { status: 400 })
   }
 
   if (decision !== "agreed" && decision !== "disagreed") {
@@ -21,6 +22,14 @@ export async function POST(req: Request) {
   }
 
   const supabase = getDb()
+  const { data: requestedSeeker } = await supabase.from("roommate_seekers").select("id, session_id, accommodation_id").eq("id", seekerId).maybeSingle()
+  if (!requestedSeeker || requestedSeeker.session_id !== sessionId) {
+    return NextResponse.json({ error: "This match is no longer available" }, { status: 403 })
+  }
+  const resolvedAccommodationId = accommodationId || requestedSeeker.accommodation_id
+  if (!resolvedAccommodationId) {
+    return NextResponse.json({ error: "This match has no accommodation attached" }, { status: 400 })
+  }
 
   // Update the current user's consent on their own seeker row
   const { error: updateError } = await supabase
@@ -84,7 +93,7 @@ export async function POST(req: Request) {
       seeker_id: seekerId,
       partner_id: partnerId,
       session_id: sessionId,
-      accommodation_id: accommodationId,
+      accommodation_id: resolvedAccommodationId,
       notification_type: "split",
     })
 
@@ -130,7 +139,7 @@ export async function POST(req: Request) {
         seeker_id: seekerId,
         partner_id: partnerId,
         session_id: sessionId,
-        accommodation_id: accommodationId,
+        accommodation_id: resolvedAccommodationId,
         notification_type: "both_agreed",
       })
 
@@ -353,5 +362,17 @@ export async function POST(req: Request) {
     }
   }
 
+  const { data: emailRows } = await supabase.from("roommate_seekers").select("id, email, full_name, accommodation_name, level, faculty").in("id", [seekerId, partnerId])
+  for (const recipient of emailRows ?? []) {
+    if (!recipient.email) continue
+    const other = (emailRows ?? []).find((row) => row.id !== recipient.id)
+    const status = outcome === "both_agreed" ? "Both students accepted the roommate match" : outcome === "split" ? "The roommate match was declined" : "Your roommate match response was recorded"
+    await sendEmail({
+      to: recipient.email,
+      subject: `${status} — TobixFuoye Hub`,
+      html: roommateMatchEmail({ name: recipient.full_name || "Student", matchName: other?.full_name || "your proposed roommate", matchLevel: other?.level || undefined, matchFaculty: other?.faculty || undefined, accommodationName: recipient.accommodation_name || "FUOYE accommodation", bookingUrl: `${process.env.NEXT_PUBLIC_SITE_URL || "https://tobixfuoye.com.ng"}/accommodation/roommate` }),
+    })
+  }
+
   return NextResponse.json({ success: true, outcome })
-}
+  }

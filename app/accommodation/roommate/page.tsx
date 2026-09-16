@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react"
 import { createClient } from "@/lib/supabase/client"
-import { getLocalUserInfo } from "@/lib/user-profile"
+import { getLocalEmail, getLocalUserInfo } from "@/lib/user-profile"
 import Link from "next/link"
 import {
   Users,
@@ -400,6 +400,7 @@ function ProfileSetupForm({
         .from("roommate_seekers")
         .insert({
           ...profileFields,
+          email: getLocalEmail(),
           session_id: sessionId,
           budget_negotiated: budget ? Number(budget) : null,
           notes: [housing_plan ? `Housing plan: ${housing_plan}` : "", bio].filter(Boolean).join("\n"),
@@ -729,9 +730,9 @@ export default function RoommateFinderPage() {
           department: pendingPayload.match.partner_department || "",
           tribe: pendingPayload.match.partner_tribe || "",
           religion: pendingPayload.match.partner_religion || "",
-          language: "",
-          sleep_schedule: "",
-          study_preference: "",
+          language: pendingPayload.match.partner_language || "",
+          sleep_schedule: pendingPayload.match.partner_sleep_schedule || "",
+          study_preference: pendingPayload.match.partner_study_preference || "",
           open_to_other_genders: true,
           open_to_other_tribes: true,
           open_to_other_religions: true,
@@ -781,7 +782,7 @@ export default function RoommateFinderPage() {
       const response = await fetch("/api/accommodation/roommate-consent", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ seekerId: currentUser.id, partnerId: proposedMatch.id, accommodationId: currentUser.accommodation_id, sessionId, decision }),
+        body: JSON.stringify({ seekerId: currentUser.id, partnerId: proposedMatch.id, sessionId, decision }),
       })
       const payload = await response.json().catch(() => ({}))
       if (!response.ok) throw new Error(payload.error || "Could not update your match response")
@@ -880,8 +881,19 @@ export default function RoommateFinderPage() {
                 <div className="mb-6 rounded-2xl border border-cyan-400/25 bg-cyan-400/10 p-5">
                   <div className="flex items-start gap-3">
                     {proposedMatch.photo_url ? <img src={proposedMatch.photo_url} alt="" className="h-12 w-12 rounded-xl object-cover" /> : <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-400/15"><Users className="h-5 w-5 text-cyan-300" /></div>}
-                    <div className="min-w-0 flex-1"><p className="text-xs font-semibold uppercase tracking-wide text-cyan-300">Admin proposed a roommate match</p><h2 className="mt-1 font-bold text-white">{proposedMatch.full_name}</h2><p className="text-xs text-slate-300">{proposedMatch.level} · {proposedMatch.faculty}</p><p className="mt-2 text-sm text-slate-300">Review the match, accept to start chatting, or decline to return to the finder.</p></div>
+                    <div className="min-w-0 flex-1"><p className="text-xs font-semibold uppercase tracking-wide text-cyan-300">Admin proposed a roommate match</p><h2 className="mt-1 font-bold text-white">{proposedMatch.full_name}</h2><p className="text-xs text-slate-300">{proposedMatch.level} · {proposedMatch.faculty}</p><p className="mt-2 text-sm text-slate-300">Review all shared profile details before deciding. Contact details stay private until both students agree.</p></div>
                   </div>
+                  <div className="mt-4 grid grid-cols-2 gap-2 text-sm text-slate-200">
+                    <div><span className="text-slate-500">Department</span><p>{proposedMatch.department || "Not stated"}</p></div>
+                    <div><span className="text-slate-500">Gender</span><p>{proposedMatch.gender || "Not stated"}</p></div>
+                    <div><span className="text-slate-500">Tribe</span><p>{proposedMatch.tribe || "Not stated"}</p></div>
+                    <div><span className="text-slate-500">Religion</span><p>{proposedMatch.religion || "Not stated"}</p></div>
+                    <div><span className="text-slate-500">Budget</span><p>{proposedMatch.budget_negotiated ? `₦${Number(proposedMatch.budget_negotiated).toLocaleString()}` : "Not stated"}</p></div>
+                    <div><span className="text-slate-500">Accommodation</span><p>{proposedMatch.accommodation_name || "Not stated"}</p></div>
+                    <div><span className="text-slate-500">Sleep schedule</span><p>{proposedMatch.sleep_schedule || "Not stated"}</p></div>
+                    <div><span className="text-slate-500">Study preference</span><p>{proposedMatch.study_preference || "Not stated"}</p></div>
+                  </div>
+                  {proposedMatch.bio && <p className="mt-3 rounded-xl bg-black/15 p-3 text-sm text-slate-300"><span className="text-slate-500">About: </span>{proposedMatch.bio}</p>}
                   <div className="mt-4 flex flex-wrap gap-2">
                     <button onClick={() => respondToMatch("agreed")} disabled={consentSaving || currentUser.user_consent === "agreed"} className="rounded-xl bg-cyan-400 px-4 py-2 text-sm font-bold text-slate-950 disabled:opacity-50">{currentUser.user_consent === "agreed" ? "Accepted" : "Accept match"}</button>
                     <button onClick={() => respondToMatch("disagreed")} disabled={consentSaving} className="rounded-xl border border-white/15 px-4 py-2 text-sm text-slate-200 disabled:opacity-50">Decline</button>
