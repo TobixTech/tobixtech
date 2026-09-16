@@ -93,7 +93,7 @@ export async function GET(req: Request) {
     match: {
       seeker_id: String(seeker.id),
       partner_id: String(partner.id),
-      accommodation_id: String(seeker.accommodation_id),
+      accommodation_id: seeker.accommodation_id ? String(seeker.accommodation_id) : null,
       type: seeker.match_proposed_by === "admin" || seeker.admin_matched ? "match_found" : "match_found",
       partner_name: partner.full_name ?? "Your proposed roommate",
       partner_photo_url: partner.photo_url ?? null,

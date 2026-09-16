@@ -26,10 +26,7 @@ export async function POST(req: Request) {
   if (!requestedSeeker || requestedSeeker.session_id !== sessionId) {
     return NextResponse.json({ error: "This match is no longer available" }, { status: 403 })
   }
-  const resolvedAccommodationId = accommodationId || requestedSeeker.accommodation_id
-  if (!resolvedAccommodationId) {
-    return NextResponse.json({ error: "This match has no accommodation attached" }, { status: 400 })
-  }
+  const resolvedAccommodationId = accommodationId || requestedSeeker.accommodation_id || null
 
   // Update the current user's consent on their own seeker row
   const { error: updateError } = await supabase
