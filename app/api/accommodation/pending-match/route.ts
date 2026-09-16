@@ -69,7 +69,7 @@ export async function GET(req: Request) {
   // Fetch partner details (only non-identifying attributes)
   const { data: partner } = await db
     .from("roommate_seekers")
-    .select("id, full_name, photo_url, faculty, department, level, gender, tribe, religion, accommodation_id, accommodation_name, budget_negotiated, notes")
+    .select("id, full_name, photo_url, faculty, department, level, gender, tribe, religion, language, sleep_schedule, study_preference, accommodation_id, accommodation_name, budget_negotiated, notes")
     .eq("id", seeker.matched_with)
     .maybeSingle()
 
@@ -98,6 +98,9 @@ export async function GET(req: Request) {
       partner_name: partner.full_name ?? "Your proposed roommate",
       partner_photo_url: partner.photo_url ?? null,
       partner_notes: partner.notes ?? null,
+      partner_sleep_schedule: partner.sleep_schedule ?? null,
+      partner_study_preference: partner.study_preference ?? null,
+      partner_language: partner.language ?? null,
       partner_budget: partner.budget_negotiated ?? null,
       partner_department: partner.department ?? "Not stated",
       partner_faculty: partner.faculty ?? "Not stated",
