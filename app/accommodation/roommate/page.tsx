@@ -51,6 +51,12 @@ interface RoommateSeeker {
   matched_with: string | null
   accommodation_id: string | null
   accommodation_name: string | null
+  budget_negotiated?: number | null
+  notes?: string | null
+  user_consent?: string | null
+  partner_consent?: string | null
+  admin_matched?: boolean
+  match_proposed_by?: string | null
   created_at: string
 }
 
@@ -346,6 +352,8 @@ function ProfileSetupForm({
     open_to_other_religions: true,
     photo_url: "",
     bio: "",
+    housing_plan: "",
+    budget: "",
   })
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -380,11 +388,14 @@ function ProfileSetupForm({
     setSaving(true)
     try {
       const supabase = createClient()
+      const { housing_plan, budget, bio, ...profileFields } = form
       const { data, error } = await supabase
         .from("roommate_seekers")
         .insert({
-          ...form,
+          ...profileFields,
           session_id: sessionId,
+          budget_negotiated: budget ? Number(budget) : null,
+          notes: [housing_plan ? `Housing plan: ${housing_plan}` : "", bio].filter(Boolean).join("\n"),
           status: "seeking",
         })
         .select()
@@ -579,6 +590,21 @@ function ProfileSetupForm({
             {form.photo_url && <p className="mt-2 flex items-center gap-1.5 text-xs text-emerald-400"><CheckCircle2 className="h-3.5 w-3.5" />Photo uploaded and ready to show matches</p>}
           </div>
 
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label className="block text-xs font-medium text-slate-400 mb-1.5">Housing plan</label>
+              <select value={form.housing_plan} onChange={(e) => setForm((f) => ({ ...f, housing_plan: e.target.value }))} className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400/50">
+                <option value="">Select</option>
+                <option value="already_has_room">I already have a room</option>
+                <option value="need_accommodation">I need accommodation and a roommate</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-slate-400 mb-1.5">Yearly budget (NGN)</label>
+              <input type="number" min="0" value={form.budget} onChange={(e) => setForm((f) => ({ ...f, budget: e.target.value }))} placeholder="e.g. 180000" className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400/50" />
+            </div>
+          </div>
+
           {/* Bio */}
           <div>
             <label className="block text-xs font-medium text-slate-400 mb-1.5">Short Bio (optional)</label>
@@ -653,6 +679,8 @@ export default function RoommateFinderPage() {
   const [chatPartner, setChatPartner] = useState<RoommateSeeker | null>(null)
   const [matchState, setMatchState] = useState<string | null>(null)
   const [matchError, setMatchError] = useState<string | null>(null)
+  const [proposedMatch, setProposedMatch] = useState<RoommateSeeker | null>(null)
+  const [consentSaving, setConsentSaving] = useState(false)
 
   useEffect(() => {
     let sid = localStorage.getItem("tobix_session_id")
@@ -679,6 +707,39 @@ export default function RoommateFinderPage() {
 
     if (myProfile) {
       setCurrentUser(myProfile)
+      setMatchState(myProfile.status === "matched" ? "matched" : myProfile.status)
+      const pendingResponse = await fetch(`/api/accommodation/pending-match?sessionId=${encodeURIComponent(sessionId)}`)
+      const pendingPayload = await pendingResponse.json().catch(() => ({}))
+      if (pendingPayload.match?.partner_id) {
+        setProposedMatch({
+          id: pendingPayload.match.partner_id,
+          session_id: "",
+          full_name: pendingPayload.match.partner_name || "Your proposed roommate",
+          whatsapp: "",
+          gender: pendingPayload.match.partner_gender || "",
+          level: pendingPayload.match.partner_level || "",
+          faculty: pendingPayload.match.partner_faculty || "",
+          department: pendingPayload.match.partner_department || "",
+          tribe: pendingPayload.match.partner_tribe || "",
+          religion: pendingPayload.match.partner_religion || "",
+          language: "",
+          sleep_schedule: "",
+          study_preference: "",
+          open_to_other_genders: true,
+          open_to_other_tribes: true,
+          open_to_other_religions: true,
+          photo_url: pendingPayload.match.partner_photo_url || null,
+          bio: pendingPayload.match.partner_notes || null,
+          status: "matched",
+          matched_with: myProfile.id,
+          accommodation_id: pendingPayload.match.accommodation_id,
+          accommodation_name: myProfile.accommodation_name,
+          budget_negotiated: pendingPayload.match.partner_budget || null,
+          compatibility_score: null,
+          created_at: new Date().toISOString(),
+        })
+        setMatchState("matched")
+      }
 
       // Load other seekers
       const { data: others } = await supabase
@@ -704,6 +765,32 @@ export default function RoommateFinderPage() {
   useEffect(() => {
     loadData()
   }, [loadData])
+
+  const respondToMatch = async (decision: "agreed" | "disagreed") => {
+    if (!currentUser || !proposedMatch || consentSaving) return
+    setConsentSaving(true)
+    setMatchError(null)
+    try {
+      const response = await fetch("/api/accommodation/roommate-consent", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ seekerId: currentUser.id, partnerId: proposedMatch.id, accommodationId: currentUser.accommodation_id, sessionId, decision }),
+      })
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(payload.error || "Could not update your match response")
+      if (decision === "disagreed") {
+        setProposedMatch(null)
+        setMatchState("seeking")
+      } else {
+        setMatchState("matched")
+      }
+      await loadData()
+    } catch (error) {
+      setMatchError(error instanceof Error ? error.message : "Could not update your match response")
+    } finally {
+      setConsentSaving(false)
+    }
+  }
 
   const handleMatch = async (partner: RoommateSeeker) => {
     if (!currentUser || matchState === "pending_match") return
@@ -782,7 +869,20 @@ export default function RoommateFinderPage() {
                 <CheckCircle2 className="w-5 h-5 text-cyan-400" />
               </div>
 
-              {matchState === "pending_match" && (
+              {proposedMatch && (
+                <div className="mb-6 rounded-2xl border border-cyan-400/25 bg-cyan-400/10 p-5">
+                  <div className="flex items-start gap-3">
+                    {proposedMatch.photo_url ? <img src={proposedMatch.photo_url} alt="" className="h-12 w-12 rounded-xl object-cover" /> : <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-400/15"><Users className="h-5 w-5 text-cyan-300" /></div>}
+                    <div className="min-w-0 flex-1"><p className="text-xs font-semibold uppercase tracking-wide text-cyan-300">Admin proposed a roommate match</p><h2 className="mt-1 font-bold text-white">{proposedMatch.full_name}</h2><p className="text-xs text-slate-300">{proposedMatch.level} · {proposedMatch.faculty}</p><p className="mt-2 text-sm text-slate-300">Review the match, accept to start chatting, or decline to return to the finder.</p></div>
+                  </div>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <button onClick={() => respondToMatch("agreed")} disabled={consentSaving || currentUser.user_consent === "agreed"} className="rounded-xl bg-cyan-400 px-4 py-2 text-sm font-bold text-slate-950 disabled:opacity-50">{currentUser.user_consent === "agreed" ? "Accepted" : "Accept match"}</button>
+                    <button onClick={() => respondToMatch("disagreed")} disabled={consentSaving} className="rounded-xl border border-white/15 px-4 py-2 text-sm text-slate-200 disabled:opacity-50">Decline</button>
+                    {currentUser.user_consent === "agreed" && <button onClick={() => setChatPartner(proposedMatch)} className="inline-flex items-center gap-2 rounded-xl border border-cyan-300/30 px-4 py-2 text-sm font-semibold text-cyan-200"><MessageCircle className="h-4 w-4" /> Chat with roommate</button>}
+                  </div>
+                </div>
+              )}
+              {matchState === "pending_match" && !proposedMatch && (
                 <div role="status" className="mb-6 rounded-2xl border border-cyan-400/25 bg-cyan-400/10 px-4 py-3 text-sm text-cyan-200">
                   Match request sent. Your profile will stay here while the other student responds.
                 </div>

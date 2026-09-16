@@ -2,7 +2,7 @@ import { createClient } from "@/lib/supabase/server"
 import type { Metadata } from "next"
 import Script from "next/script"
 import Link from "next/link"
-import { MessageCircle, ArrowRight } from "lucide-react"
+import { MessageCircle, ArrowRight, Users } from "lucide-react"
 import AccommodationClient from "./client"
 
 const PAGE_URL = "https://tobixfuoye.com.ng/accommodation"
@@ -150,6 +150,15 @@ export default async function AccommodationPage() {
         </div>
       </div>
 
+      <div className="mx-auto max-w-6xl px-4 pt-6">
+        <Link href="/accommodation/roommate" className="group flex items-center justify-between gap-4 rounded-2xl border border-cyan-400/25 bg-gradient-to-r from-cyan-500/10 to-teal-500/10 p-5 transition-colors hover:border-cyan-300/50">
+          <div className="flex items-center gap-4">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-400/15 text-cyan-300"><Users className="h-5 w-5" /></div>
+            <div><h2 className="font-bold text-foreground">Find a Roommate</h2><p className="text-sm text-muted-foreground">Tell us your room status and budget, then connect with a compatible student.</p></div>
+          </div>
+          <ArrowRight className="h-5 w-5 shrink-0 text-cyan-300 transition-transform group-hover:translate-x-1" />
+        </Link>
+      </div>
       <AccommodationClient accommodations={listings} />
     </>
   )
