@@ -740,7 +740,7 @@ export default function RoommateFinderPage() {
           bio: pendingPayload.match.partner_notes || null,
           status: "matched",
           matched_with: myProfile.id,
-          accommodation_id: pendingPayload.match.accommodation_id,
+          accommodation_id: pendingPayload.match.accommodation_id || null,
           accommodation_name: myProfile.accommodation_name,
           budget_negotiated: pendingPayload.match.partner_budget || null,
           compatibility_score: null,
@@ -889,7 +889,7 @@ export default function RoommateFinderPage() {
                     <div><span className="text-slate-500">Tribe</span><p>{proposedMatch.tribe || "Not stated"}</p></div>
                     <div><span className="text-slate-500">Religion</span><p>{proposedMatch.religion || "Not stated"}</p></div>
                     <div><span className="text-slate-500">Budget</span><p>{proposedMatch.budget_negotiated ? `₦${Number(proposedMatch.budget_negotiated).toLocaleString()}` : "Not stated"}</p></div>
-                    <div><span className="text-slate-500">Accommodation</span><p>{proposedMatch.accommodation_name || "Not stated"}</p></div>
+                    <div><span className="text-slate-500">Accommodation</span><p>{proposedMatch.accommodation_name || "Not selected yet"}</p></div>
                     <div><span className="text-slate-500">Sleep schedule</span><p>{proposedMatch.sleep_schedule || "Not stated"}</p></div>
                     <div><span className="text-slate-500">Study preference</span><p>{proposedMatch.study_preference || "Not stated"}</p></div>
                   </div>
