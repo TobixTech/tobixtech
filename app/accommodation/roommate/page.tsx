@@ -337,6 +337,7 @@ function ProfileSetupForm({
   const [uploading, setUploading] = useState(false)
   const [uploadError, setUploadError] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
+  const [saveError, setSaveError] = useState<string | null>(null)
   const [form, setForm] = useState({
     full_name: "",
     whatsapp: "",
@@ -393,6 +394,7 @@ function ProfileSetupForm({
 
   const handleSubmit = async () => {
     setSaving(true)
+    setSaveError(null)
     try {
       const supabase = createClient()
       const { housing_plan, budget, bio, ...profileFields } = form
@@ -400,8 +402,8 @@ function ProfileSetupForm({
         .from("roommate_seekers")
         .insert({
           ...profileFields,
-          email: getLocalEmail(),
           session_id: sessionId,
+          preferences: { email: getLocalEmail() || null },
           budget_negotiated: budget ? Number(budget) : null,
           notes: [housing_plan ? `Housing plan: ${housing_plan}` : "", bio].filter(Boolean).join("\n"),
           status: "seeking",
@@ -409,8 +411,8 @@ function ProfileSetupForm({
         .select()
         .single()
       if (!error && data) onComplete(data)
-    } catch {
-      // ignore
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : "We could not create your roommate profile. Please try again.")
     }
     setSaving(false)
   }
@@ -647,6 +649,7 @@ function ProfileSetupForm({
             </label>
           </div>
 
+          {saveError && <p role="alert" className="mb-3 rounded-xl border border-red-400/30 bg-red-400/10 px-3 py-2 text-sm text-red-200">{saveError}</p>}
           <div className="flex gap-2">
             <button
               onClick={() => setStep(2)}

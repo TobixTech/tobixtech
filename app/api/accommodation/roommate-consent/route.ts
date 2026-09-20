@@ -359,13 +359,14 @@ export async function POST(req: Request) {
     }
   }
 
-  const { data: emailRows } = await supabase.from("roommate_seekers").select("id, email, full_name, accommodation_name, level, faculty").in("id", [seekerId, partnerId])
+  const { data: emailRows } = await supabase.from("roommate_seekers").select("id, preferences, full_name, accommodation_name, level, faculty").in("id", [seekerId, partnerId])
   for (const recipient of emailRows ?? []) {
-    if (!recipient.email) continue
+    const recipientEmail = typeof recipient.preferences === "object" && recipient.preferences && "email" in recipient.preferences && typeof recipient.preferences.email === "string" ? recipient.preferences.email : null
+    if (!recipientEmail) continue
     const other = (emailRows ?? []).find((row) => row.id !== recipient.id)
     const status = outcome === "both_agreed" ? "Both students accepted the roommate match" : outcome === "split" ? "The roommate match was declined" : "Your roommate match response was recorded"
     await sendEmail({
-      to: recipient.email,
+      to: recipientEmail,
       subject: `${status} — TobixFuoye Hub`,
       html: roommateMatchEmail({ name: recipient.full_name || "Student", matchName: other?.full_name || "your proposed roommate", matchLevel: other?.level || undefined, matchFaculty: other?.faculty || undefined, accommodationName: recipient.accommodation_name || "FUOYE accommodation", bookingUrl: `${process.env.NEXT_PUBLIC_SITE_URL || "https://tobixfuoye.com.ng"}/accommodation/roommate` }),
     })
