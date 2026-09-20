@@ -187,6 +187,10 @@ interface RoommateSeeker {
   session_id: string
   accommodation_id: string
   accommodation_name: string
+  photo_url: string | null
+  budget_negotiated: number | null
+  bio: string | null
+  preferences: Record<string, unknown> | null
   full_name: string
   whatsapp: string
   faculty: string | null
@@ -4108,9 +4112,9 @@ export default function AdminPage() {
                         <div className="flex flex-col sm:flex-row sm:items-start gap-4">
                           {/* Avatar + name */}
                           <div className="flex items-center gap-3 flex-1 min-w-0">
-                            <div className="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center shrink-0 text-slate-300 font-bold text-sm uppercase">
+                            {seeker.photo_url ? <img src={seeker.photo_url} alt="" className="w-10 h-10 rounded-full object-cover shrink-0" /> : <div className="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center shrink-0 text-slate-300 font-bold text-sm uppercase">
                               {seeker.full_name?.[0] ?? "?"}
-                            </div>
+                            </div>}
                             <div className="min-w-0">
                               <div className="flex items-center gap-2 flex-wrap">
                                 <p className="font-semibold text-white text-sm truncate">{seeker.full_name}</p>
@@ -4129,7 +4133,9 @@ export default function AdminPage() {
                             ))}
                             {seeker.open_to_other_tribes && <span className="text-xs bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full">Open tribe</span>}
                             {seeker.open_to_other_religions && <span className="text-xs bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full">Open religion</span>}
+                            {seeker.budget_negotiated != null && <span className="text-xs bg-amber-500/10 text-amber-300 px-2 py-0.5 rounded-full">Budget ₦{Number(seeker.budget_negotiated).toLocaleString()}</span>}
                           </div>
+                          {seeker.bio && <p className="mt-2 text-xs text-slate-400 sm:col-span-2">About: {seeker.bio}</p>}
 
                           {/* Action buttons */}
                           <div className="flex flex-wrap sm:flex-col gap-1.5 shrink-0">
