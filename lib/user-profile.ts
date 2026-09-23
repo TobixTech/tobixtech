@@ -163,13 +163,23 @@ export async function ensureProfile() {
   const deviceId = getDeviceId()
   const localEmail = getLocalEmail()
   const localInfo = getLocalUserInfo()
-  
-  // If no email, don't create a profile - just return null
-  // Profile creation happens via saveUserInfo() when user provides email
-  if (!localEmail) {
-    return null
+
+  try {
+    const response = await fetch("/api/profile/track", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ deviceId, email: localEmail, name: localInfo?.name }),
+    })
+    if (response.ok) {
+      const tracked = await response.json()
+      return { id: tracked.profileId, page_views: 1, name: localInfo?.name || null, email: localEmail || null }
+    }
+  } catch {
+    // Fall back to the direct client path when the tracking endpoint is unavailable.
   }
   
+  // Anonymous AI visitors still get a shadow profile so the admin dashboard
+  // can count and update them. Email is added later by saveUserInfo().
   // Try to find existing profile by device OR email
   let existing = null
   
@@ -228,7 +238,7 @@ export async function ensureProfile() {
     return existing
   }
   
-  // Create new profile (only if we have email)
+  // Create a shadow profile for new visitors, even before email collection.
   const metadata = {
     device: /Mobile|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop",
     browser: navigator.userAgent.includes("Chrome") ? "chrome" 
@@ -241,7 +251,7 @@ export async function ensureProfile() {
     .from("user_profiles")
     .insert({
       device_fingerprint: deviceId,
-      email: localEmail,
+      email: localEmail || null,
       name: localInfo?.name || null,
       whatsapp: localInfo?.whatsapp || null,
       gender: localInfo?.gender || null,

@@ -1,0 +1,60 @@
+import { NextResponse } from "next/server"
+import { createClient as createSupabaseClient } from "@supabase/supabase-js"
+
+function getAdminClient() {
+  return createSupabaseClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+    { auth: { autoRefreshToken: false, persistSession: false } },
+  )
+}
+
+export async function POST(request: Request) {
+  try {
+    const body = await request.json()
+    const deviceId = typeof body.deviceId === "string" ? body.deviceId.trim().slice(0, 160) : ""
+    const email = typeof body.email === "string" && body.email.includes("@") ? body.email.trim().toLowerCase().slice(0, 254) : null
+    const name = typeof body.name === "string" ? body.name.trim().slice(0, 120) : null
+    if (!deviceId || !/^tbx-[a-z0-9-]+$/i.test(deviceId)) {
+      return NextResponse.json({ error: "Invalid device id" }, { status: 400 })
+    }
+
+    const supabase = getAdminClient()
+    const now = new Date().toISOString()
+    const { data: existing } = await supabase
+      .from("user_profiles")
+      .select("id, page_views, ai_conversations")
+      .or(`device_fingerprint.eq.${deviceId}${email ? `,email.eq.${email}` : ""}`)
+      .maybeSingle()
+
+    if (existing) {
+      await supabase
+        .from("user_profiles")
+        .update({ last_seen_at: now, page_views: (existing.page_views || 0) + 1, updated_at: now, device_fingerprint: deviceId, email: email || undefined, name: name || undefined })
+        .eq("id", existing.id)
+      return NextResponse.json({ profileId: existing.id, created: false })
+    }
+
+    const { data: created, error } = await supabase
+      .from("user_profiles")
+      .insert({
+        device_fingerprint: deviceId,
+        email,
+        name,
+        first_seen_at: now,
+        last_seen_at: now,
+        email_source: "ai_chat",
+        page_views: 1,
+        ai_conversations: 0,
+        engagement_score: 0,
+        metadata: { source: "ai_chat_modal" },
+      })
+      .select("id")
+      .single()
+
+    if (error) return NextResponse.json({ error: "Could not save profile" }, { status: 500 })
+    return NextResponse.json({ profileId: created.id, created: true })
+  } catch {
+    return NextResponse.json({ error: "Invalid tracking request" }, { status: 400 })
+  }
+}

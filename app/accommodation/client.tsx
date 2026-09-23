@@ -835,6 +835,7 @@ export default function AccommodationClient({
   const [pastSessions, setPastSessions] = useState<{ id: string; accommodation_id: string; accommodation_name: string; messages: unknown[]; updated_at: string }[]>([])
   const [pastSessionsLoading, setPastSessionsLoading] = useState(false)
   const [pendingMatch, setPendingMatch] = useState<PendingMatch | null>(null)
+  const [hasAiNotification, setHasAiNotification] = useState(false)
   const [unmatchNotice, setUnmatchNotice] = useState<UnmatchNotice | null>(null)
   const [rateLimitError, setRateLimitError] = useState<string | null>(null)
   const [showEmailGate, setShowEmailGate] = useState(false)
@@ -940,6 +941,7 @@ export default function AccommodationClient({
                 )
               })
               if (hasMatch) {
+                setHasAiNotification(true)
                 // Re-poll the pending-match endpoint to show the banner
                 fetch(`/api/accommodation/pending-match?sessionId=${sessionId}`)
                   .then((r) => r.json())
@@ -1030,6 +1032,9 @@ export default function AccommodationClient({
   }
 
   async function openChat(listing: Accommodation) {
+    setHasAiNotification(false)
+    // Create/update the admin-visible profile before the email gate or history load.
+    await ensureProfile()
     // Check if user has provided email - if not, show the gate first
     if (!hasStoredEmail()) {
       setPendingChatListing(listing)
@@ -1050,7 +1055,10 @@ export default function AccommodationClient({
 
   // Called when user completes email gate
   async function handleEmailGateComplete() {
-    setShowEmailGate(false)
+  await ensureProfile()
+  const savedName = getLocalUserInfo()?.name?.trim()
+  if (savedName) setProfileName(savedName)
+  setShowEmailGate(false)
     if (pendingChatListing) {
       setSelectedListing(pendingChatListing)
       setInputText("")
@@ -1801,8 +1809,8 @@ export default function AccommodationClient({
                     onClick={() => openChat(listing)}
                     className="w-full flex items-center justify-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold text-sm py-2.5 rounded-xl transition-colors"
                   >
-                    <MessageCircle size={15} />
-                    Negotiate with TobixAI
+  <span className="relative"><MessageCircle size={15} />{hasAiNotification && <span className="absolute -right-2 -top-2 h-2.5 w-2.5 rounded-full bg-rose-400 ring-2 ring-cyan-500 animate-pulse" aria-label="New TobixAI message" />}</span>
+  Negotiate with TobixAI
                   </button>
 
                   {/* Media hint */}
