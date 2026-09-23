@@ -41,7 +41,7 @@ import IkehAdBanner from "@/components/ikeh-ad-banner"
 import { KorapayAccommodationPayment } from "@/components/korapay-accommodation-payment"
 import { createClient } from "@/lib/supabase/client"
 import { EmailGateModal, useEmailGate } from "@/components/email-gate-modal"
-import { hasStoredEmail, getLocalUserInfo, linkSessionToProfile, trackAIConversation } from "@/lib/user-profile"
+import { ensureProfile, hasStoredEmail, getLocalUserInfo, linkSessionToProfile, trackAIConversation } from "@/lib/user-profile"
 import { CAMPUSES, getCampus, type CampusId } from "@/lib/fuoye-data"
 import { ListerChatView } from "./lister-chat-view"
 
@@ -827,8 +827,9 @@ export default function AccommodationClient({
   const [historyLoading, setHistoryLoading] = useState(false)
 
   useEffect(() => {
-    const name = getLocalUserInfo()?.name?.trim() ?? ""
-    if (name) setProfileName(name)
+  const name = getLocalUserInfo()?.name?.trim() ?? ""
+  if (name) setProfileName(name)
+  void ensureProfile()
   }, [])
   const [historyPanelOpen, setHistoryPanelOpen] = useState(false)
   const [pastSessions, setPastSessions] = useState<{ id: string; accommodation_id: string; accommodation_name: string; messages: unknown[]; updated_at: string }[]>([])
