@@ -1030,6 +1030,8 @@ export default function AccommodationClient({
   }
 
   async function openChat(listing: Accommodation) {
+    // Create/update the admin-visible profile before the email gate or history load.
+    await ensureProfile()
     // Check if user has provided email - if not, show the gate first
     if (!hasStoredEmail()) {
       setPendingChatListing(listing)
@@ -1050,7 +1052,10 @@ export default function AccommodationClient({
 
   // Called when user completes email gate
   async function handleEmailGateComplete() {
-    setShowEmailGate(false)
+  await ensureProfile()
+  const savedName = getLocalUserInfo()?.name?.trim()
+  if (savedName) setProfileName(savedName)
+  setShowEmailGate(false)
     if (pendingChatListing) {
       setSelectedListing(pendingChatListing)
       setInputText("")

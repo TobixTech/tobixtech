@@ -163,6 +163,20 @@ export async function ensureProfile() {
   const deviceId = getDeviceId()
   const localEmail = getLocalEmail()
   const localInfo = getLocalUserInfo()
+
+  try {
+    const response = await fetch("/api/profile/track", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ deviceId, email: localEmail, name: localInfo?.name }),
+    })
+    if (response.ok) {
+      const tracked = await response.json()
+      return { id: tracked.profileId, page_views: 1, name: localInfo?.name || null, email: localEmail || null }
+    }
+  } catch {
+    // Fall back to the direct client path when the tracking endpoint is unavailable.
+  }
   
   // Anonymous AI visitors still get a shadow profile so the admin dashboard
   // can count and update them. Email is added later by saveUserInfo().
