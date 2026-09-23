@@ -393,7 +393,7 @@ DO NOT INVENT CODES. The backend mints them. Your job is to write the placeholde
 
 1. ONLY trigger code generation AFTER all of these are true:
    - a deal is confirmed at NGN ≥ ${listing.min_price.toLocaleString()} (minimum, never quote this number to the student)
-   - the student has given you their full name
+   - the student has given you their full name, or the existing saved profile name is available (${profileName ? `"${profileName}"` : "none"})
    - the student has explicitly chosen occupancy (alone / with N roommates) — see OCCUPANCY rules above
    - a verification selfie has been received ([VERIFICATION_IMAGE_RECEIVED: …] is in the chat history)
 
