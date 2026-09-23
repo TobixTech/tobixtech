@@ -58,6 +58,7 @@ interface RoommateSeeker {
   partner_consent?: string | null
   admin_matched?: boolean
   match_proposed_by?: string | null
+  has_chat_message?: boolean
   created_at: string
 }
 
@@ -69,6 +70,13 @@ interface RoommateMessage {
   message: string
   is_read: boolean
   created_at: string
+}
+
+type HostelProposal = { accommodation_id: string | null; accommodation_name: string; price: number | null; message: string; status: string }
+function parseHostelProposal(message: string): HostelProposal | null {
+  const match = message.match(/^\[HOSTEL_PROPOSAL:(\{[\s\S]*\})\]$/)
+  if (!match) return null
+  try { return JSON.parse(match[1]) as HostelProposal } catch { return null }
 }
 
 // ── Compatibility Calculator ──
@@ -184,7 +192,7 @@ function ProfileCard({
           onClick={onChat}
           className="flex-1 flex items-center justify-center gap-1.5 bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 text-xs font-medium py-2.5 rounded-xl transition-colors"
         >
-          <MessageCircle className="w-3.5 h-3.5" />
+          <span className="relative"><MessageCircle className="w-3.5 h-3.5" />{seeker.has_chat_message && <span className="absolute -right-2 -top-2 h-2 w-2 rounded-full bg-rose-400 ring-2 ring-[#0a1628] animate-pulse" aria-label="Unread roommate message" />}</span>
           Chat
         </button>
         <button
@@ -282,16 +290,31 @@ function ChatModal({
           ) : (
             messages.map((msg) => {
               const isMine = msg.sender_id === seeker.id
+              const proposal = parseHostelProposal(msg.message)
               return (
                 <div key={msg.id} className={`flex ${isMine ? "justify-end" : "justify-start"}`}>
                   <div
-                    className={`max-w-[80%] px-3 py-2 rounded-2xl text-sm ${
+                    className={`max-w-[85%] px-3 py-2 rounded-2xl text-sm ${
                       isMine
                         ? "bg-gradient-to-br from-cyan-500 to-teal-500 text-white rounded-br-sm"
                         : "bg-white/8 text-slate-200 rounded-bl-sm"
                     }`}
                   >
-                    {msg.message}
+                    {proposal ? (
+                      <div className="space-y-2">
+                        <p className="text-[10px] font-bold uppercase tracking-wider text-cyan-300">Hostel proposal</p>
+                        <p className="font-semibold">{proposal.accommodation_name}</p>
+                        {proposal.price != null && <p className="text-xs opacity-80">₦{proposal.price.toLocaleString()}</p>}
+                        <p className="text-xs opacity-80">{proposal.message}</p>
+                        {!isMine && proposal.status === "pending" && (
+                          <div className="flex gap-2 pt-1">
+                            {(["accept", "decline"] as const).map((action) => (
+                              <button key={action} onClick={async () => { await fetch("/api/accommodation/roommate-proposal", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sessionId: seeker.session_id, action, accommodationId: proposal.accommodation_id, accommodationName: proposal.accommodation_name, price: proposal.price, message: `${action === "accept" ? "I agree" : "I do not agree"} to ${proposal.accommodation_name}.` }) }); loadMessages() }} className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold ${action === "accept" ? "bg-emerald-500 text-white" : "bg-white/10 text-slate-300"}`}>{action === "accept" ? "Agree" : "Decline"}</button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ) : msg.message}
                   </div>
                 </div>
               )
