@@ -4,7 +4,7 @@ import { useRef, useEffect, useState, useCallback } from "react"
 import { useChat } from "@ai-sdk/react"
 import { DefaultChatTransport } from "ai"
 import type { UIMessage } from "ai"
-import { getLocalUserInfo } from "@/lib/user-profile"
+import { ensureProfile, getLocalUserInfo } from "@/lib/user-profile"
 import {
   Send,
   MapPin,
@@ -166,6 +166,7 @@ export default function TTXFPage() {
   useEffect(() => {
     const name = getLocalUserInfo()?.name?.trim() ?? ""
     if (name) setProfileName(name)
+  void ensureProfile()
   }, [])
   const [isTranscribing, setIsTranscribing] = useState(false)
   const mediaRecorderRef = useRef<MediaRecorder | null>(null)
