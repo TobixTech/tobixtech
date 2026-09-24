@@ -73,14 +73,13 @@ export async function GET(req: Request) {
     .eq("id", seeker.matched_with)
     .maybeSingle()
 
-  if (!partner) return NextResponse.json({ match: null })
+  if (!partner) return NextResponse.json({ match: null, notice })
 
   // Check if the chat history already contains a match message for this accommodation
   const { data: chat } = await db
     .from("chat_histories")
     .select("id, messages, accommodation_id")
     .eq("session_id", sessionId)
-    .eq("accommodation_id", seeker.accommodation_id)
     .order("updated_at", { ascending: false })
     .limit(1)
     .maybeSingle()

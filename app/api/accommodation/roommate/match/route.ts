@@ -28,20 +28,21 @@ export async function POST(request: Request) {
 
     const { data: partner } = await db
       .from("roommate_seekers")
-      .select("id, status")
+      .select("id, status, matched_with")
       .eq("id", partnerId)
       .eq("status", "seeking")
       .maybeSingle()
 
     if (!partner) return NextResponse.json({ error: "That roommate is no longer available." }, { status: 409 })
 
-    const { error } = await db
-      .from("roommate_seekers")
-      .update({ matched_with: partnerId, status: "pending_match", updated_at: new Date().toISOString() })
-      .eq("id", current.id)
+    const now = new Date().toISOString()
+    const [{ error: currentErrorUpdate }, { error: partnerErrorUpdate }] = await Promise.all([
+      db.from("roommate_seekers").update({ matched_with: partnerId, status: "pending_match", user_consent: "pending", partner_consent: "pending", match_proposed_by: "user", updated_at: now }).eq("id", current.id),
+      db.from("roommate_seekers").update({ matched_with: current.id, status: "pending_match", user_consent: "pending", partner_consent: "pending", match_proposed_by: "user", updated_at: now }).eq("id", partnerId).eq("status", "seeking"),
+    ])
 
-    if (error) return NextResponse.json({ error: "We could not send the match request. Please try again." }, { status: 500 })
-    return NextResponse.json({ ok: true, status: "pending_match" })
+    if (currentErrorUpdate || partnerErrorUpdate) return NextResponse.json({ error: "We could not send the match request. Please try again." }, { status: 500 })
+    return NextResponse.json({ ok: true, status: "pending_match", recipientNotified: true })
   } catch {
     return NextResponse.json({ error: "We could not send the match request. Please try again." }, { status: 500 })
   }
