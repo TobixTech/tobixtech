@@ -309,7 +309,7 @@ function ChatModal({
                         {!isMine && proposal.status === "pending" && (
                           <div className="flex gap-2 pt-1">
                             {(["accept", "decline"] as const).map((action) => (
-                              <button key={action} onClick={async () => { await fetch("/api/accommodation/roommate-proposal", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sessionId: seeker.session_id, action, accommodationId: proposal.accommodation_id, accommodationName: proposal.accommodation_name, price: proposal.price, message: `${action === "accept" ? "I agree" : "I do not agree"} to ${proposal.accommodation_name}.` }) }); loadMessages() }} className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold ${action === "accept" ? "bg-emerald-500 text-white" : "bg-white/10 text-slate-300"}`}>{action === "accept" ? "Agree" : "Decline"}</button>
+                              <button key={action} onClick={async () => { await fetch("/api/accommodation/roommate-proposal", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sessionId: seeker.session_id, messageId: msg.id, action, accommodationId: proposal.accommodation_id, accommodationName: proposal.accommodation_name, price: proposal.price, message: `${action === "accept" ? "I agree" : "I do not agree"} to ${proposal.accommodation_name}.` }) }); loadMessages() }} className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold ${action === "accept" ? "bg-emerald-500 text-white" : "bg-white/10 text-slate-300"}`}>{action === "accept" ? "Agree" : "Decline"}</button>
                             ))}
                           </div>
                         )}
