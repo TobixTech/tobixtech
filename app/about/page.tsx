@@ -10,11 +10,12 @@ const projects = [
   { name: "FrixTalk", desc: "Mental wellness communication platform — pour your heart out and feel lighter.", url: "https://frixtalk.space", tag: "Live", accent: "blue" },
   { name: "moBix TV", desc: "Premium streaming entertainment platform for African audiences.", url: "https://mobixtv.online", tag: "Live", accent: "indigo" },
   { name: "FUOYE Student Hub", desc: "Accommodation finder, cut-off marks, JAMB guide, and campus resources for FUOYE students.", url: "/admission", tag: "Ongoing", accent: "green", internal: true },
+  { name: "Digital Courses", desc: "Web development and digital marketing courses built for Nigerian students and professionals.", url: "/courses", tag: "New", accent: "purple", internal: true },
 ]
 
 const PAGE_URL = "https://tobixfuoye.com.ng/about"
 // Same-origin image so Google's image crawler indexes it reliably.
-const OG_IMAGE = "https://tobixfuoye.com.ng/ikeh-dominion.jpg"
+const OG_IMAGE = "https://tobixfuoye.com.ng/tbxfuoye.png"
 
 export const metadata: Metadata = {
   title: "About Ikeh Dominion — FUOYE Student, Full-Stack Developer & Founder of Tobix Technology",
