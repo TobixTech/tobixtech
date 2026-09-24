@@ -1160,11 +1160,7 @@ export default function AccommodationClient({
         <EmailGateModal
           context="ai_chat"
           accommodationName={pendingChatListing?.name}
-          onComplete={handleEmailGateComplete}
-          onSkip={() => {
-            setShowEmailGate(false)
-            setPendingChatListing(null)
-          }}
+  onComplete={handleEmailGateComplete}
         />
       )}
 

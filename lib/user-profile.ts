@@ -70,87 +70,17 @@ export async function saveUserInfo(info: {
 }, source: "ai_chat" | "modal" | "booking" | "notify_me" | "admission" | "other" = "other") {
   if (typeof window === "undefined") return { success: false }
   
-  const supabase = createClient()
   const deviceId = getDeviceId()
+
+  // Save locally first, then persist through the server because user_profiles
+  // intentionally has no public RLS policy.
+  localStorage.setItem(USER_EMAIL_KEY, info.email.trim().toLowerCase())
+  localStorage.setItem(USER_INFO_KEY, JSON.stringify({ ...info, email: info.email.trim().toLowerCase() }))
+  const response = await fetch("/api/profile/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...info, deviceId, source }) })
+  const result = await response.json().catch(() => null)
+  if (!response.ok || !result?.success) throw new Error(result?.error || "Could not save your profile")
+  return result
   
-  // Save to localStorage immediately
-  localStorage.setItem(USER_EMAIL_KEY, info.email)
-  localStorage.setItem(USER_INFO_KEY, JSON.stringify(info))
-  
-  // Check if profile exists
-  const { data: existing } = await supabase
-    .from("user_profiles")
-    .select("id, email")
-    .eq("device_fingerprint", deviceId)
-    .maybeSingle()
-  
-  const profileData = {
-    device_fingerprint: deviceId,
-    email: info.email,
-    name: info.name || null,
-    whatsapp: info.whatsapp || null,
-    gender: info.gender || null,
-    level: info.level || null,
-    faculty: info.faculty || null,
-    email_collected_at: new Date().toISOString(),
-    email_source: source,
-    last_seen_at: new Date().toISOString(),
-    metadata: {
-      device: /Mobile|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop",
-      browser: navigator.userAgent.includes("Chrome") ? "chrome" 
-        : navigator.userAgent.includes("Firefox") ? "firefox"
-        : navigator.userAgent.includes("Safari") ? "safari" : "other",
-      screen: `${screen.width}x${screen.height}`,
-    },
-  }
-  
-  if (existing) {
-    // Update existing profile
-    await supabase
-      .from("user_profiles")
-      .update({
-        ...profileData,
-        page_views: undefined, // Don't reset
-      })
-      .eq("id", existing.id)
-    
-    // Log the collection event if email is new
-    if (!existing.email || existing.email !== info.email) {
-      await supabase.from("email_collection_events").insert({
-        profile_id: existing.id,
-        email: info.email,
-        source,
-        trigger: "user_provided",
-        page_url: window.location.href,
-      })
-    }
-    
-    return { success: true, isNew: false, profileId: existing.id }
-  }
-  
-  // Create new profile
-  const { data: newProfile } = await supabase
-    .from("user_profiles")
-    .insert({
-      ...profileData,
-      page_views: 1,
-      engagement_score: 0,
-      ai_conversations: 0,
-    })
-    .select("id")
-    .single()
-  
-  if (newProfile) {
-    await supabase.from("email_collection_events").insert({
-      profile_id: newProfile.id,
-      email: info.email,
-      source,
-      trigger: "first_collection",
-      page_url: window.location.href,
-    })
-  }
-  
-  return { success: true, isNew: true, profileId: newProfile?.id }
 }
 
 // Get or create profile (for tracking page views etc)
