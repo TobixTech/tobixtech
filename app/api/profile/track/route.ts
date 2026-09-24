@@ -15,6 +15,7 @@ export async function POST(request: Request) {
     const deviceId = typeof body.deviceId === "string" ? body.deviceId.trim().slice(0, 160) : ""
     const email = typeof body.email === "string" && body.email.includes("@") ? body.email.trim().toLowerCase().slice(0, 254) : null
     const name = typeof body.name === "string" ? body.name.trim().slice(0, 120) : null
+    if (!email) return NextResponse.json({ error: "Email is required before tracking a profile" }, { status: 400 })
     if (!deviceId || !/^tbx-[a-z0-9-]+$/i.test(deviceId)) {
       return NextResponse.json({ error: "Invalid device id" }, { status: 400 })
     }
@@ -32,7 +33,7 @@ export async function POST(request: Request) {
         .from("user_profiles")
         .update({ last_seen_at: now, page_views: (existing.page_views || 0) + 1, updated_at: now, device_fingerprint: deviceId, email: email || undefined, name: name || undefined })
         .eq("id", existing.id)
-      return NextResponse.json({ profileId: existing.id, created: false })
+      return NextResponse.json({ profileId: existing.id, pageViews: (existing.page_views || 0) + 1, created: false })
     }
 
     const { data: created, error } = await supabase

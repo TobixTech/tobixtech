@@ -83,121 +83,24 @@ export async function saveUserInfo(info: {
   
 }
 
-// Get or create profile (for tracking page views etc)
-// IMPORTANT: Only creates profile if user has provided email
-// Without email, we just track locally via device ID but don't create DB records
+// Track only an identifiable profile. Anonymous visitors stay out of user_profiles.
 export async function ensureProfile() {
   if (typeof window === "undefined") return null
-  
-  const supabase = createClient()
-  const deviceId = getDeviceId()
-  const localEmail = getLocalEmail()
-  const localInfo = getLocalUserInfo()
-
+  const email = getLocalEmail()
+  if (!email) return null
+  const info = getLocalUserInfo()
   try {
     const response = await fetch("/api/profile/track", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ deviceId, email: localEmail, name: localInfo?.name }),
+      body: JSON.stringify({ deviceId: getDeviceId(), email, name: info?.name }),
     })
-    if (response.ok) {
-      const tracked = await response.json()
-      return { id: tracked.profileId, page_views: 1, name: localInfo?.name || null, email: localEmail || null }
-    }
+    if (!response.ok) return null
+    const tracked = await response.json()
+    return { id: tracked.profileId, page_views: tracked.pageViews, name: info?.name || null, email }
   } catch {
-    // Fall back to the direct client path when the tracking endpoint is unavailable.
+    return null
   }
-  
-  // Anonymous AI visitors still get a shadow profile so the admin dashboard
-  // can count and update them. Email is added later by saveUserInfo().
-  // Try to find existing profile by device OR email
-  let existing = null
-  
-  const { data: byDevice } = await supabase
-    .from("user_profiles")
-    .select("*")
-    .eq("device_fingerprint", deviceId)
-    .maybeSingle()
-  
-  if (byDevice) {
-    existing = byDevice
-  } else {
-    // Check by email in case user is on new device
-    const { data: byEmail } = await supabase
-      .from("user_profiles")
-      .select("*")
-      .eq("email", localEmail)
-      .maybeSingle()
-    
-    if (byEmail) {
-      existing = byEmail
-      // Update device fingerprint to new device
-      await supabase
-        .from("user_profiles")
-        .update({ device_fingerprint: deviceId })
-        .eq("id", byEmail.id)
-    }
-  }
-  
-  if (existing) {
-    // Update last seen and page views
-    await supabase
-      .from("user_profiles")
-      .update({ 
-        last_seen_at: new Date().toISOString(),
-        page_views: (existing.page_views || 0) + 1,
-        // Sync local info if DB doesn't have it
-        name: existing.name || localInfo?.name || undefined,
-        whatsapp: existing.whatsapp || localInfo?.whatsapp || undefined,
-      })
-      .eq("id", existing.id)
-    
-    // Sync back to localStorage if DB has info we don't have locally
-    if (existing.email || existing.name) {
-      const info = {
-        email: existing.email,
-        name: existing.name,
-        whatsapp: existing.whatsapp,
-        gender: existing.gender,
-        level: existing.level,
-        faculty: existing.faculty,
-      }
-      localStorage.setItem(USER_INFO_KEY, JSON.stringify(info))
-    }
-    
-    return existing
-  }
-  
-  // Create a shadow profile for new visitors, even before email collection.
-  const metadata = {
-    device: /Mobile|Android|iPhone/i.test(navigator.userAgent) ? "mobile" : "desktop",
-    browser: navigator.userAgent.includes("Chrome") ? "chrome" 
-      : navigator.userAgent.includes("Firefox") ? "firefox"
-      : navigator.userAgent.includes("Safari") ? "safari" : "other",
-    screen: `${screen.width}x${screen.height}`,
-  }
-  
-  const { data: newProfile } = await supabase
-    .from("user_profiles")
-    .insert({
-      device_fingerprint: deviceId,
-      email: localEmail || null,
-      name: localInfo?.name || null,
-      whatsapp: localInfo?.whatsapp || null,
-      gender: localInfo?.gender || null,
-      level: localInfo?.level || null,
-      faculty: localInfo?.faculty || null,
-      email_source: "synced",
-      email_collected_at: new Date().toISOString(),
-      metadata,
-      page_views: 1,
-      engagement_score: 0,
-      ai_conversations: 0,
-    })
-    .select()
-    .single()
-  
-  return newProfile
 }
 
 // Track user interest (only if they have a profile with email)
