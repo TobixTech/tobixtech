@@ -6,7 +6,7 @@ import { MessageCircle, ArrowRight, Users } from "lucide-react"
 import AccommodationClient from "./client"
 
 const PAGE_URL = "https://tobixfuoye.com.ng/accommodation"
-const OG_IMAGE = "https://tobixfuoye.com.ng/ikeh-dominion.jpg"
+const OG_IMAGE = "https://tobixfuoye.com.ng/tbxfuoye.png"
 
 export const metadata: Metadata = {
   title: "Student Accommodation Near FUOYE 2026/2027 | Verified Rooms Oye-Ekiti | Tobix Technology",
