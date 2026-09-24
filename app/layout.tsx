@@ -20,8 +20,8 @@ const BASE_URL = "https://tobixfuoye.com.ng"
 // URL was on a different domain which is why the photo kept dropping out of
 // image search results. Keep this relative path; NEVER point this back to
 // an external blob URL again.
+const OG_IMAGE = `${BASE_URL}/tbxfuoye.png`
 const IKEH_PHOTO_URL = `${BASE_URL}/ikeh-dominion.jpg`
-const OG_IMAGE = IKEH_PHOTO_URL
 const LOGO_URL = IKEH_PHOTO_URL
 
 export const metadata: Metadata = {
