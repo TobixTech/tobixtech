@@ -31,6 +31,8 @@ export function ListerChatView({
   const [sending, setSending] = useState(false)
   const [blockNotice, setBlockNotice] = useState<string | null>(null)
   const [proposalSent, setProposalSent] = useState(false)
+  const [proposalSending, setProposalSending] = useState(false)
+  const [proposalError, setProposalError] = useState<string | null>(null)
   const [loaded, setLoaded] = useState(false)
   const endRef = useRef<HTMLDivElement>(null)
 
@@ -138,11 +140,25 @@ export function ListerChatView({
         <button
           type="button"
           onClick={async () => {
-            const res = await fetch("/api/accommodation/roommate-proposal", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sessionId, accommodationId, accommodationName: agreementCode ? `Accommodation ${agreementCode}` : "This accommodation", price: agreedPrice, message: "I found this accommodation while negotiating. Please review it and let me know if you agree." }) })
-            setProposalSent(res.ok)
+            if (proposalSending || proposalSent) return
+            setProposalSending(true)
+            setProposalError(null)
+            try {
+              const res = await fetch("/api/accommodation/roommate-proposal", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sessionId, accommodationId, accommodationName: agreementCode ? `Accommodation ${agreementCode}` : "This accommodation", price: agreedPrice, message: "I found this accommodation while negotiating. Please review it and let me know if you agree." }) })
+              const data = await res.json().catch(() => ({}))
+              if (!res.ok) throw new Error(data.error || "The proposal could not be sent")
+              setProposalSent(true)
+              await load()
+            } catch (error) {
+              setProposalError(error instanceof Error ? error.message : "The proposal could not be sent")
+            } finally {
+              setProposalSending(false)
+            }
           }}
+          disabled={proposalSending || proposalSent}
           className="ml-auto rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-1.5 text-[11px] font-semibold text-cyan-300 hover:bg-cyan-400/20"
-        >{proposalSent ? "Sent to roommate" : "Share with roommate"}</button>
+        >{proposalSending ? "Sending…" : proposalSent ? "Sent to roommate" : "Share with roommate"}</button>
+        {proposalError && <span role="alert" className="basis-full text-[11px] font-medium text-rose-300">{proposalError}</span>}
         <span className="text-[11px] text-slate-500">Type /ai to ask TobixAI</span>
       </div>
 

@@ -14,7 +14,11 @@ export async function POST(request: NextRequest) {
     if (!sessionId) return NextResponse.json({ error: "Missing session" }, { status: 400 })
     const supabase = db()
     const { data: seeker } = await supabase.from("roommate_seekers").select("id, matched_with, full_name, user_consent, partner_consent").eq("session_id", sessionId).maybeSingle()
-    if (!seeker?.matched_with || seeker.user_consent !== "agreed" || seeker.partner_consent !== "agreed") return NextResponse.json({ error: "Both roommates must accept the match before sharing accommodation proposals" }, { status: 409 })
+    const { data: partner } = seeker?.matched_with
+      ? await supabase.from("roommate_seekers").select("id, user_consent, status").eq("id", seeker.matched_with).maybeSingle()
+      : { data: null }
+    const bothAccepted = seeker?.user_consent === "agreed" && (partner?.user_consent === "agreed" || seeker?.partner_consent === "agreed")
+    if (!seeker?.matched_with || !partner || !bothAccepted) return NextResponse.json({ error: "Both roommates must accept the match before sharing accommodation proposals" }, { status: 409 })
 
     const proposal = {
       accommodation_id: typeof body.accommodationId === "string" ? body.accommodationId : null,
