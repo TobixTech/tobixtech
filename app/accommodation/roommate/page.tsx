@@ -717,11 +717,13 @@ export default function RoommateFinderPage() {
   const [consentSaving, setConsentSaving] = useState(false)
 
   useEffect(() => {
-    let sid = localStorage.getItem("tobix_session_id")
-    if (!sid) {
-      sid = crypto.randomUUID()
-      localStorage.setItem("tobix_session_id", sid)
-    }
+  // Roommate and accommodation AI must share one browser session identity.
+  // Older builds used tobix_session_id while AI used tobixai_session, which
+  // made the same person look like two unrelated users.
+  let sid = localStorage.getItem("tobixai_session") || localStorage.getItem("tobix_session_id")
+  if (!sid) sid = crypto.randomUUID()
+  localStorage.setItem("tobixai_session", sid)
+  localStorage.setItem("tobix_session_id", sid)
     setSessionId(sid)
   }, [])
 
@@ -875,6 +877,7 @@ export default function RoommateFinderPage() {
             <div>
               <h1 className="text-2xl md:text-3xl font-bold">Roommate Finder</h1>
               <p className="text-slate-400 text-sm">Find compatible roommates for FUOYE accommodation</p>
+              <p className="mt-2 max-w-2xl text-xs leading-relaxed text-slate-500">Flow: create your profile → accept a match → chat privately → either roommate sends a hostel proposal from the accommodation chat. The proposal appears here for the other roommate to accept or decline; accommodation is only shared after both agree.</p>
             </div>
           </div>
         </div>
