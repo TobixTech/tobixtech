@@ -295,40 +295,6 @@ export default function HomePage() {
       {/* ── In-App Ad — Courses ── */}
       <IkehAdBanner variant="floating" target="home" adIndex={0} dismissKey="home-floating-ad" />
 
-      {/* ── Get Familiar with Tobix Tech ── */}
-      <section className="py-20 px-4 md:px-12 lg:px-24">
-        <div className="max-w-7xl mx-auto">
-          <div className="bg-gradient-to-br from-cyan-950/40 to-sky-950/20 border border-cyan-400/15 rounded-2xl p-10 md:p-14 text-center space-y-6">
-            <div className="inline-flex items-center gap-2 bg-cyan-400/10 border border-cyan-400/20 text-cyan-400 text-xs font-semibold px-3 py-1.5 rounded-full">
-              Get Familiar with Tobix Tech
-            </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-pretty max-w-xl mx-auto">
-              Learn to build real things and run profitable ad campaigns
-            </h2>
-            <p className="text-gray-400 text-sm max-w-lg mx-auto leading-relaxed">
-              Tobix Tech offers hands-on courses in web development and digital advertising. Whether
-              you&apos;re a student or professional, these skills will set you apart.
-            </p>
-            <div className="flex flex-wrap gap-4 justify-center">
-              <Button
-                asChild
-                size="lg"
-                className="bg-cyan-400 hover:bg-cyan-300 text-[#080d17] font-bold px-8 rounded-xl"
-              >
-                <Link href="/courses">Browse Courses</Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="border-white/15 text-white hover:bg-white/5 bg-transparent rounded-xl"
-              >
-                <Link href="/contact">Get in Touch</Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
 
     </div>
   )
