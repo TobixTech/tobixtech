@@ -1,0 +1,4 @@
+import type { Metadata } from "next"
+import { ComingSoon } from "@/components/coming-soon"
+export const metadata: Metadata = { title: "Exam Practice", description: "Practice FUOYE exams with timed CBT-style tests and instant review.", robots: { index: false, follow: true } }
+export default function Page() { return <ComingSoon title="Exam Practice" tagline={"Practise like it's the real exam."} feature="exam-practice" features={[{ icon: "file", title: "Past questions by department and level", description: "Practice with questions relevant to your academic path." }, { icon: "timer", title: "Timed CBT-style tests", description: "Build speed and confidence in a realistic format." }, { icon: "sparkles", title: "Instant scoring with answer review", description: "Learn from every attempt with clear explanations." }]} /> }
