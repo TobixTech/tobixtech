@@ -26,6 +26,21 @@ export async function POST(req: NextRequest) {
 
   const db = createServiceClient()
 
+  // Confirm the conversation exists before writing messages or calling the model.
+  const { data: existingChat, error: chatLookupError } = await db
+    .from("chat_histories")
+    .select("id, agreed_price, lister_application_id")
+    .eq("session_id", sessionId)
+    .eq("accommodation_id", accommodationId)
+    .maybeSingle()
+  if (chatLookupError) {
+    console.error("[accommodation/ask-ai] chat lookup failed", chatLookupError.message)
+    return Response.json({ error: "We could not load this accommodation chat." }, { status: 500 })
+  }
+  if (!existingChat) {
+    return Response.json({ error: "This accommodation chat could not be found. Please reopen the listing and try again." }, { status: 404 })
+  }
+
   // Pull listing context for a grounded answer.
   const { data: accom } = await db
     .from("accommodations")
@@ -33,23 +48,22 @@ export async function POST(req: NextRequest) {
     .eq("id", accommodationId)
     .maybeSingle()
 
-  const { data: chat } = await db
-    .from("chat_histories")
-    .select("agreed_price, lister_application_id")
-    .eq("session_id", sessionId)
-    .eq("accommodation_id", accommodationId)
-    .maybeSingle()
+  const chat = existingChat
 
   // Store the student's /ai question (kind drives the special UI rendering).
-  await db.from("student_lister_messages").insert({
+  const { error: questionInsertError } = await db.from("student_lister_messages").insert({
     session_id: sessionId,
     accommodation_id: accommodationId,
-    application_id: chat?.lister_application_id ?? null,
+    application_id: chat.lister_application_id ?? null,
     sender: "student",
     kind: "ai_question",
     body: `/ai ${question}`,
     metadata: { ai_query: true },
   })
+  if (questionInsertError) {
+    console.error("[accommodation/ask-ai] question insert failed", questionInsertError.message)
+    return Response.json({ error: "Your question could not be saved. Please try again." }, { status: 500 })
+  }
 
   const system = `You are TobixAI, the assistant for Tobix, a FUOYE student accommodation platform.
 A price has ALREADY been agreed for this hostel and the student is now chatting with the human agent.
@@ -84,7 +98,7 @@ Keep answers under 90 words.`
     }
   }
 
-  const { data: aiMsg } = await db
+  const { data: aiMsg, error: aiInsertError } = await db
     .from("student_lister_messages")
     .insert({
       session_id: sessionId,
@@ -97,6 +111,11 @@ Keep answers under 90 words.`
     })
     .select("id, sender, body, kind, created_at")
     .single()
+
+  if (aiInsertError || !aiMsg) {
+    console.error("[accommodation/ask-ai] answer insert failed", aiInsertError?.message ?? "missing inserted message")
+    return Response.json({ error: "The answer was generated but could not be saved. Please try again." }, { status: 500 })
+  }
 
   return Response.json({ ok: true, answer, message: aiMsg })
 }
