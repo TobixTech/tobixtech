@@ -1,7 +1,7 @@
 import { convertToModelMessages, streamText, UIMessage } from "ai"
 import { createClient } from "@/lib/supabase/server"
 import { createClient as createSupabaseClient } from "@supabase/supabase-js"
-import { createAIModel, checkRateLimit, isGroqQuotaError } from "@/lib/ai-utils"
+import { createAIModel, checkRateLimit } from "@/lib/ai-utils"
 import { calculatePricing, getActiveFeeSettings } from "@/lib/payment-pricing"
 
 // Canonical site origin used when we hand students a booking-status link.
@@ -956,25 +956,24 @@ RULES FOR USING THIS DATA:
   }
 
   // ── Stream with automatic Groq → Gateway fallback ────────────────────────
-  // If Groq throws a 429 / quota error synchronously (before streaming starts),
-  // we catch it here and retry with the AI Gateway model. Mid-stream 429s are
-  // rarer but logged via onError above.
+  // Groq can fail before streaming for more than quota exhaustion: invalid or
+  // rotated keys, model availability, and provider errors all previously escaped
+  // this handler and appeared to the student as an empty chat response. Treat
+  // every first-provider failure as retryable, then return a clear 503 only if
+  // the independent Gateway attempt also fails.
   let result
   try {
     result = await attemptStream(false)
-  } catch (err) {
-    if (isGroqQuotaError(err)) {
-      try {
-        result = await attemptStream(true)
-      } catch (fallbackErr) {
-        console.error("[negotiate] AI Gateway fallback also failed:", fallbackErr)
-        return new Response(
-          JSON.stringify({ error: "ai_unavailable", message: "AI is temporarily unavailable. Please try again in a minute." }),
-          { status: 503, headers: { "Content-Type": "application/json" } },
-        )
-      }
-    } else {
-      throw err
+  } catch (groqError) {
+    console.error("[negotiate] Groq request failed; retrying with AI Gateway:", groqError)
+    try {
+      result = await attemptStream(true)
+    } catch (fallbackErr) {
+      console.error("[negotiate] AI Gateway fallback also failed:", fallbackErr)
+      return new Response(
+        JSON.stringify({ error: "ai_unavailable", message: "AI is temporarily unavailable. Please try again in a minute." }),
+        { status: 503, headers: { "Content-Type": "application/json" } },
+      )
     }
   }
 

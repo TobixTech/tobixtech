@@ -92,7 +92,8 @@ export function ListerChatView({
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ session_id: sessionId, accommodation_id: accommodationId, question }),
         })
-        const data = await res.json()
+        const data = await res.json().catch(() => ({}))
+        if (!res.ok) throw new Error(data.error || "TobixAI could not answer right now")
         if (data.message) setMessages((prev) => [...prev, data.message])
       } else {
         const res = await fetch("/api/accommodation/lister-chat", {
