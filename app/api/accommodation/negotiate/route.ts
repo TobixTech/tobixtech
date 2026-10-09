@@ -2,6 +2,7 @@ import { convertToModelMessages, streamText, UIMessage } from "ai"
 import { createClient } from "@/lib/supabase/server"
 import { createClient as createSupabaseClient } from "@supabase/supabase-js"
 import { createAIModel, checkRateLimit } from "@/lib/ai-utils"
+import { getAgreementServiceClient, getOrMintCodeForSession } from "@/lib/agreement-code"
 import { calculatePricing, getActiveFeeSettings } from "@/lib/payment-pricing"
 
 // Canonical site origin used when we hand students a booking-status link.
@@ -930,6 +931,25 @@ RULES FOR USING THIS DATA:
           }
         } catch (e) {
           console.error("[negotiate] roommate profile parse error:", e)
+        }
+      }
+
+      // Mint immediately after persistence when the assistant issued the
+      // placeholder. The UI still resolves the same idempotent endpoint on
+      // render, but generation no longer depends on the student keeping the
+      // chat page open long enough for the sticker to mount.
+      if (/\[GENERATE_CODE(?:_URL)?\]/.test(text)) {
+        try {
+          const codeStatus = await getOrMintCodeForSession(
+            getAgreementServiceClient(),
+            sessionId,
+            accommodationId,
+          )
+          if (codeStatus.status === "error") {
+            console.error("[negotiate] durable agreement code generation failed:", codeStatus.error)
+          }
+        } catch (error) {
+          console.error("[negotiate] durable agreement code generation threw:", error)
         }
       }
 
