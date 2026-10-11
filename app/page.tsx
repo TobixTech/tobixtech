@@ -1,8 +1,8 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
-import { ChatDemo } from "@/components/home/chat-demo"
-import { Reveal } from "@/components/home/reveal"
+import { ChatDemo } from "@/components/chat-demo"
+import { Reveal } from "@/components/reveal"
 import {
   ArrowRight,
   Home,
