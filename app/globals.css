@@ -8,6 +8,7 @@
    Clean white with cyan accent, navy text
    ============================================ */
 :root {
+  color-scheme: light;
   --background: oklch(0.98 0 0);
   --foreground: oklch(0.12 0.02 240);
   --card: oklch(1 0 0);
@@ -53,6 +54,7 @@
    Deep navy #080d17 with cyan accent
    ============================================ */
 .dark {
+  color-scheme: dark;
   --background: oklch(0.115 0.02 240);
   --foreground: oklch(0.96 0.005 210);
   --card: oklch(0.14 0.02 240);
@@ -137,11 +139,9 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
   }
 }
-
-/* Remove animated background - handled per-page */
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
@@ -160,51 +160,27 @@
   @apply bg-primary/80;
 }
 
-/* Animations */
+/* ============================================
+   ANIMATIONS
+   ============================================ */
 @keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
 }
 
 @keyframes shimmer {
-  0% {
-    background-position: -1000px 0;
-  }
-  100% {
-    background-position: 1000px 0;
-  }
-}
-
-.animate-fadeInUp {
-  animation: fadeInUp 0.6s ease-out forwards;
+  0%   { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
 }
 
 /* TTXF chat bubble entrance */
@@ -213,18 +189,21 @@
   to   { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.animate-slideInLeft {
-  animation: slideInLeft 0.4s ease-out forwards;
+/* NEW: used by the upgraded homepage (components/home/*, app/page.tsx) */
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.96); }
 }
+@keyframes blink { 50% { opacity: 0.25; transform: translateY(-3px); } }
 
-.animate-scaleIn {
-  animation: scaleIn 0.4s ease-out forwards;
-}
+.animate-fadeInUp   { animation: fadeInUp 0.6s ease-out forwards; }
+.animate-slideInLeft { animation: slideInLeft 0.4s ease-out forwards; }
+.animate-scaleIn    { animation: scaleIn 0.4s ease-out forwards; }
 
-/* Skeleton loader */
+/* Skeleton loader
+   FIX: colors are oklch, so they must NOT be wrapped in hsl() */
 .skeleton {
-  @apply bg-muted;
-  background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--accent)) 50%, hsl(var(--muted)) 75%);
+  background: linear-gradient(90deg, var(--muted) 25%, var(--accent) 50%, var(--muted) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 0.5rem;
@@ -293,9 +272,15 @@
   width: 100%;
 }
 
-/* Smooth scrolling */
+/* Smooth scrolling (respect users who prefer less motion) */
 html {
   scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Gradient text */
@@ -306,23 +291,7 @@ html {
   background-clip: text;
 }
 
-/* Ensure all text is visible in dark mode */
-.dark h1,
-.dark h2,
-.dark h3,
-.dark h4,
-.dark h5,
-.dark h6,
-.dark p,
-.dark span,
-.dark div,
-.dark label,
-.dark a {
-  color: hsl(var(--foreground));
-}
-
-/* Ensure cards are visible in dark mode */
-.dark .bg-card {
-  background-color: hsl(var(--card));
-  color: hsl(var(--card-foreground));
-}
+/* REMOVED: the ".dark h1, .dark p, .dark span, .dark div, .dark a" and
+   ".dark .bg-card" blocks. They used hsl(var(--foreground)) on oklch values
+   (invalid CSS) and overrode every Tailwind text color in dark mode. The
+   body rule above (text-foreground) already handles default text colour. */
