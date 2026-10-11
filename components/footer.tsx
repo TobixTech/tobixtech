@@ -75,7 +75,7 @@ export function Footer() {
             </div>
             <div className="space-y-2">
               <a href="mailto:tobixtech@gmail.com" className="flex items-center gap-3 text-sm text-[#a9b8ca] hover:text-cyan-300"><Mail size={18} />tobixtech@gmail.com</a>
-              <a href="x.com/ikedomi" className="flex items-center gap-3 text-sm text-[#a9b8ca] hover:text-cyan-300"><Twitter size={18} />@ikehdomi</a>
+              <a href="https://x.com/ikedomi" className="flex items-center gap-3 text-sm text-[#a9b8ca] hover:text-cyan-300"><Twitter size={18} />@ikehdomi</a>
             </div>
           </div>
 
