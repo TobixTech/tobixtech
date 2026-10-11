@@ -16,7 +16,7 @@ const groups = [
 
 const socials = [
   { label: "WhatsApp", icon: MessageCircle, href: "https://chat.whatsapp.com/CHn10zRvQLYEDJG7QJXuTC?s=cl&p=a&mlu=4&ilr=4" },
-  { label: "Instagram", icon: Instagram, href: "https://instagram.com/Ydominionikeh" },
+  { label: "Instagram", icon: Instagram, href: "https://instagram.com/dominionikeh" },
   { label: "X", icon: Twitter, href: "https://x.com/ikehdomi" },
   { label: "LinkedIn", icon: Linkedin, href: "https://ng.linkedin.com/in/ikehdominion-oluwa-0b9802262" },
 ]
