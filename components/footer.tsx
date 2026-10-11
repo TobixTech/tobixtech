@@ -15,10 +15,10 @@ const groups = [
 ]
 
 const socials = [
-  { label: "WhatsApp", icon: MessageCircle },
-  { label: "Instagram", icon: Instagram },
-  { label: "X", icon: Twitter },
-  { label: "LinkedIn", icon: Linkedin },
+  { label: "WhatsApp", icon: MessageCircle, href: "https://chat.whatsapp.com/CHn10zRvQLYEDJG7QJXuTC?s=cl&p=a&mlu=4&ilr=4" },
+  { label: "Instagram", icon: Instagram, href: "https://instagram.com/Ydominionikeh" },
+  { label: "X", icon: Twitter, href: "https://x.com/ikehdomi" },
+  { label: "LinkedIn", icon: Linkedin, href: "https://ng.linkedin.com/in/ikehdominion-oluwa-0b9802262" },
 ]
 
 const heading = "flex min-h-11 w-full items-center justify-between py-3 text-left text-base font-semibold lg:pointer-events-none lg:min-h-0 lg:pb-4 lg:pt-0 lg:text-xs lg:font-semibold lg:uppercase lg:tracking-[0.18em] lg:text-cyan-300"
@@ -69,9 +69,11 @@ export function Footer() {
             </Link>
             <p className="max-w-sm text-sm leading-6 text-[#a9b8ca]">More than accommodation. Everything FUOYE students need, in one place.</p>
             <div className="flex gap-3">
-              {socials.map(({ label, icon: Icon }) => (
-                <a key={label} href="#" aria-label={label} className="flex h-11 w-11 items-center justify-center rounded-full border border-[#1b2738] text-[#a9b8ca] transition-all hover:-translate-y-0.5 hover:border-cyan-400/40 hover:text-cyan-300"><Icon size={19} /></a>
-              ))}
+            {socials.map(({ label, icon: Icon, href }) => (
+                  <a key={label} href={href} aria-label={label} className="flex h-11 w-11 items-center justify-center rounded-full border border-[#1b2738] text-[#a9b8ca] transition-all hover:-translate-y-1 hover:border-cyan-400/50 hover:text-cyan-300">
+                <Icon size={18} />
+                  </a>
+                  ))}
             </div>
             <div className="space-y-2">
               <a href="mailto:tobixtech@gmail.com" className="flex items-center gap-3 text-sm text-[#a9b8ca] hover:text-cyan-300"><Mail size={18} />tobixtech@gmail.com</a>
