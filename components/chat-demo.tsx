@@ -9,7 +9,10 @@ const script: M[] = [
   { w: "a", t: "Checking lister rules… they allow a discount for full-year payment." },
   { w: "a", t: "Offer sent: ₦160,000, paid in full 🤝" },
   { w: "l", t: "Lister accepted ₦160,000." },
-  { w: "a", t: "upload and image verification."},
+  { w: "a", t: "upload your image for verification."},
+  { w: "u", t: "image sent" },
+  { w: "a", t: "image verified" },
+  { w: "a", t: "Your booking code is TBX-ABCDD3" },
   { w: "a", t: "You saved ₦20,000. Funds go to escrow until the room is inspected." },
 ]
 const style: Record<M["w"], string> = {
