@@ -2,7 +2,6 @@
 
 import { useState, useRef, useEffect, useCallback, useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
-import { DefaultChatTransport } from "ai"
 import React from "react"
 import {
   MapPin,
@@ -785,17 +784,12 @@ export default function AccommodationClient({
   selectedListingRef.current = selectedListing
 
   const { messages, sendMessage, setMessages, status, error: chatError } = useChat({
-    transport: new DefaultChatTransport({
-      api: "/api/accommodation/negotiate",
-      prepareSendMessagesRequest: ({ messages }) => ({
-        body: {
-          messages,
-          accommodationId: selectedListingRef.current?.id,
-          sessionId,
-          profileName,
-        },
-      }),
-    }),
+    api: "/api/accommodation/negotiate",
+    body: {
+      accommodationId: selectedListingRef.current?.id,
+      sessionId,
+      profileName,
+    },
   })
 
   const isStreaming = status === "streaming" || status === "submitted"
@@ -1728,202 +1722,206 @@ export default function AccommodationClient({
       </section>
 
       {chatOpen && selectedListing && (
-  <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/65 p-3 backdrop-blur-md sm:items-center sm:p-6">
-    <div className="flex h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] border border-slate-700/70 bg-[#0b1220]/95 shadow-[0_20px_80px_rgba(0,0,0,0.45)]">
-      <header className="flex items-center justify-between border-b border-slate-800/80 bg-gradient-to-r from-slate-900 via-slate-900 to-cyan-950/30 px-4 py-3 sm:px-5">
-        <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-cyan-400/30 bg-cyan-500/10 text-cyan-300 shadow-inner shadow-cyan-500/10">
-            <Bot size={18} />
-          </div>
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/65 p-3 backdrop-blur-md sm:items-center sm:p-6">
+          <div className="flex h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] border border-slate-700/70 bg-[#0b1220]/95 shadow-[0_20px_80px_rgba(0,0,0,0.45)]">
+            <header className="flex items-center justify-between border-b border-slate-800/80 bg-gradient-to-r from-slate-900 via-slate-900 to-cyan-950/30 px-4 py-3 sm:px-5">
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-cyan-400/30 bg-cyan-500/10 text-cyan-300 shadow-inner shadow-cyan-500/10">
+                  <Bot size={18} />
+                </div>
 
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <p className="truncate text-sm font-semibold text-white">TobixAI</p>
-              <span className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-300">
-                Live
-              </span>
-            </div>
-            <p className="truncate text-[11px] text-slate-400">
-              {selectedListing.name} • ₦{selectedListing.min_price.toLocaleString()} - ₦{selectedListing.max_price.toLocaleString()}
-            </p>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={closeChat}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 bg-slate-900/70 text-slate-300 transition hover:border-slate-500 hover:text-white"
-          aria-label="Close chat"
-        >
-          <X size={16} />
-        </button>
-      </header>
-
-      <div className="flex items-center gap-2 border-b border-slate-800 bg-slate-900/30 px-4 py-2 text-[11px] text-slate-300">
-        <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)]" />
-          <span>{selectedListing.type}</span>
-        </div>
-
-        <span className="text-slate-600">•</span>
-
-        <span className="truncate text-slate-400">
-          {selectedListing.rooms_available} room{selectedListing.rooms_available !== 1 ? "s" : ""} left
-        </span>
-
-        {agentPhase && (
-          <>
-            <span className="text-slate-600">•</span>
-            <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
-              Agent joined
-            </span>
-          </>
-        )}
-      </div>
-
-      {!agentPhase && (
-        <div className="border-b border-slate-800 bg-slate-950/60 px-4 py-3">
-          <div className="flex flex-wrap gap-2">
-            {SUGGESTIONS.map((item) => (
-              <button
-                key={item}
-                type="button"
-                onClick={() => handleSend(item)}
-                className="rounded-full border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-[11px] text-slate-300 transition hover:border-cyan-500/40 hover:bg-cyan-500/5 hover:text-cyan-200"
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <div className={`flex-1 overflow-y-auto px-3 py-4 sm:px-4 ${agentPhase ? "hidden" : ""}`}>
-        {historyLoading ? (
-          <div className="flex h-full items-center justify-center">
-            <div className="flex gap-2">
-              <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-cyan-400 [animation-delay:0ms]" />
-              <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-cyan-400 [animation-delay:150ms]" />
-              <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-cyan-400 [animation-delay:300ms]" />
-            </div>
-          </div>
-        ) : messages.length === 0 ? (
-          <div className="flex h-full flex-col items-center justify-center px-8 text-center">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-400/30 bg-cyan-500/10 text-cyan-300">
-              <Bot size={28} />
-            </div>
-
-            <h3 className="text-lg font-semibold text-white">Hi, I’m TobixAI</h3>
-            <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-400">
-              I can help you negotiate the best price for {selectedListing.name}, ask about amenities, and help you move faster.
-            </p>
-          </div>
-        ) : (
-          <div className="space-y-4">
-            {messages.map((m) => {
-              const text =
-                m.parts
-                  ?.filter((p): p is { type: "text"; text: string } => p.type === "text")
-                  .map((p) => p.text)
-                  .join("") ?? ""
-
-              const verifyReceived = text.match(/\[VERIFICATION_IMAGE_RECEIVED:\s*(https?:\/\/[^\]]+)\]/)
-              const userBubbleContent =
-                m.role === "user" && verifyReceived ? (
-                  <div className="flex flex-col gap-2">
-                    {text.replace(verifyReceived[0], "").trim() && (
-                      <span>{text.replace(verifyReceived[0], "").trim()}</span>
-                    )}
-                    <VerificationReceivedChip url={verifyReceived[1]} />
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <p className="truncate text-sm font-semibold text-white">TobixAI</p>
+                    <span className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-300">
+                      Live
+                    </span>
                   </div>
-                ) : null
+                  <p className="truncate text-[11px] text-slate-400">
+                    {selectedListing.name} • ₦{selectedListing.min_price.toLocaleString()} - ₦{selectedListing.max_price.toLocaleString()}
+                  </p>
+                </div>
+              </div>
 
-              return (
-                <div
-                  key={m.id}
-                  className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
-                >
-                  {m.role === "assistant" && (
-                    <div className="mr-2 mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 bg-cyan-500/10 text-cyan-300">
-                      <Bot size={12} />
-                    </div>
-                  )}
+              <button
+                type="button"
+                onClick={closeChat}
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 bg-slate-900/70 text-slate-300 transition hover:border-slate-500 hover:text-white"
+                aria-label="Close chat"
+              >
+                <X size={16} />
+              </button>
+            </header>
 
-                  <div
-                    className={`max-w-[84%] rounded-[22px] px-4 py-3 text-sm leading-relaxed shadow-sm ${
-                      m.role === "user"
-                        ? "rounded-br-md bg-gradient-to-br from-cyan-400 to-cyan-300 text-slate-950"
-                        : "rounded-bl-md border border-slate-700/80 bg-slate-800/80 text-slate-100"
-                    }`}
-                  >
-                    {m.role === "assistant"
-                      ? renderMessageContent(
-                          text,
-                          sessionId,
-                          selectedListing?.id ?? "",
-                          (url) => sendMessage({ text: `[VERIFICATION_IMAGE_RECEIVED: ${url}]` }),
-                        )
-                      : userBubbleContent ?? text}
+            <div className="flex items-center gap-2 border-b border-slate-800 bg-slate-900/30 px-4 py-2 text-[11px] text-slate-300">
+              <div className="flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)]" />
+                <span>{selectedListing.type}</span>
+              </div>
+
+              <span className="text-slate-600">•</span>
+
+              <span className="truncate text-slate-400">
+                {selectedListing.rooms_available} room{selectedListing.rooms_available !== 1 ? "s" : ""} left
+              </span>
+
+              {agentPhase && (
+                <>
+                  <span className="text-slate-600">•</span>
+                  <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
+                    Agent joined
+                  </span>
+                </>
+              )}
+            </div>
+
+            {!agentPhase && (
+              <div className="border-b border-slate-800 bg-slate-950/60 px-4 py-3">
+                <div className="flex flex-wrap gap-2">
+                  {SUGGESTIONS.map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      onClick={() => handleSend(item)}
+                      className="rounded-full border border-slate-700 bg-slate-900/80 px-3 py-1.5 text-[11px] text-slate-300 transition hover:border-cyan-500/40 hover:bg-cyan-500/5 hover:text-cyan-200"
+                    >
+                      {item}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className={`flex-1 overflow-y-auto px-3 py-4 sm:px-4 ${agentPhase ? "hidden" : ""}`}>
+              {historyLoading ? (
+                <div className="flex h-full items-center justify-center">
+                  <div className="flex gap-2">
+                    <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-cyan-400 [animation-delay:0ms]" />
+                    <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-cyan-400 [animation-delay:150ms]" />
+                    <span className="h-2.5 w-2.5 animate-bounce rounded-full bg-cyan-400 [animation-delay:300ms]" />
                   </div>
                 </div>
-              )
-            })}
-          </div>
-        )}
+              ) : messages.length === 0 ? (
+                <div className="flex h-full flex-col items-center justify-center px-8 text-center">
+                  <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-400/30 bg-cyan-500/10 text-cyan-300">
+                    <Bot size={28} />
+                  </div>
 
-        {isStreaming && (
-          <div className="mt-4 flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full border border-cyan-400/30 bg-cyan-500/10 text-cyan-300">
-              <Bot size={12} />
+                  <h3 className="text-lg font-semibold text-white">Hi, I’m TobixAI</h3>
+                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-slate-400">
+                    I can help you negotiate the best price for {selectedListing.name}, ask about amenities, and help you move faster.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {messages.map((m) => {
+                    const text = typeof m.content === "string"
+                      ? m.content
+                      : m.parts
+                          ?.filter((p): p is { type: "text"; text: string } => p.type === "text")
+                          .map((p) => p.text)
+                          .join("") ?? ""
+
+                    const verifyReceived = text.match(/\[VERIFICATION_IMAGE_RECEIVED:\s*(https?:\/\/[^\]]+)\]/)
+                    const userBubbleContent =
+                      m.role === "user" && verifyReceived ? (
+                        <div className="flex flex-col gap-2">
+                          {text.replace(verifyReceived[0], "").trim() && (
+                            <span>{text.replace(verifyReceived[0], "").trim()}</span>
+                          )}
+                          <VerificationReceivedChip url={verifyReceived[1]} />
+                        </div>
+                      ) : null
+
+                    return (
+                      <div
+                        key={m.id}
+                        className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}
+                      >
+                        {m.role === "assistant" && (
+                          <div className="mr-2 mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-cyan-400/30 bg-cyan-500/10 text-cyan-300">
+                            <Bot size={12} />
+                          </div>
+                        )}
+
+                        <div
+                          className={`max-w-[84%] rounded-[22px] px-4 py-3 text-sm leading-relaxed shadow-sm ${
+                            m.role === "user"
+                              ? "rounded-br-md bg-gradient-to-br from-cyan-400 to-cyan-300 text-slate-950"
+                              : "rounded-bl-md border border-slate-700/80 bg-slate-800/80 text-slate-100"
+                          }`}
+                        >
+                          {m.role === "assistant"
+                            ? renderMessageContent(
+                                text,
+                                sessionId,
+                                selectedListing?.id ?? "",
+                                (url) => sendMessage({ text: `[VERIFICATION_IMAGE_RECEIVED: ${url}]` }),
+                              )
+                            : userBubbleContent ?? text}
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
+
+              {isStreaming && (
+                <div className="mt-4 flex items-center gap-2">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-full border border-cyan-400/30 bg-cyan-500/10 text-cyan-300">
+                    <Bot size={12} />
+                  </div>
+
+                  <div className="rounded-[22px] rounded-bl-md border border-slate-700/80 bg-slate-800/80 px-4 py-3">
+                    <div className="flex gap-1.5">
+                      <span className="h-2 w-2 animate-bounce rounded-full bg-cyan-400 [animation-delay:0ms]" />
+                      <span className="h-2 w-2 animate-bounce rounded-full bg-cyan-400 [animation-delay:120ms]" />
+                      <span className="h-2 w-2 animate-bounce rounded-full bg-cyan-400 [animation-delay:240ms]" />
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <div ref={messagesEndRef} />
             </div>
 
-            <div className="rounded-[22px] rounded-bl-md border border-slate-700/80 bg-slate-800/80 px-4 py-3">
-              <div className="flex gap-1.5">
-                <span className="h-2 w-2 animate-bounce rounded-full bg-cyan-400 [animation-delay:0ms]" />
-                <span className="h-2 w-2 animate-bounce rounded-full bg-cyan-400 [animation-delay:120ms]" />
-                <span className="h-2 w-2 animate-bounce rounded-full bg-cyan-400 [animation-delay:240ms]" />
+            {rateLimitError && !agentPhase && (
+              <div className="mx-4 mb-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+                <div className="flex items-start gap-2">
+                  <AlertTriangle size={14} className="mt-0.5 shrink-0" />
+                  <span>{rateLimitError}</span>
+                </div>
               </div>
-            </div>
-          </div>
-        )}
+            )}
 
-        <div ref={messagesEndRef} />
-      </div>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault()
+                handleSend(inputText)
+              }}
+              className={`border-t border-slate-800 bg-slate-950/80 px-3 py-3 sm:px-4 ${agentPhase ? "hidden" : ""}`}
+            >
+              <div className="flex items-center gap-2 rounded-2xl border border-slate-700/80 bg-slate-900/80 p-2 shadow-inner shadow-slate-950/30">
+                <input
+                  value={inputText}
+                  onChange={(e) => setInputText(e.target.value)}
+                  placeholder="Ask about price, amenities, or availability..."
+                  disabled={isStreaming || historyLoading}
+                  className="h-11 flex-1 border-0 bg-transparent px-2 text-sm text-white placeholder:text-slate-500 focus:outline-none disabled:opacity-50"
+                />
 
-      {rateLimitError && !agentPhase && (
-        <div className="mx-4 mb-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
-          <div className="flex items-start gap-2">
-            <AlertTriangle size={14} className="mt-0.5 shrink-0" />
-            <span>{rateLimitError}</span>
+                <button
+                  type="submit"
+                  disabled={isStreaming || !inputText.trim() || historyLoading}
+                  className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-cyan-300 text-slate-950 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <Send size={16} />
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}
-
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          handleSend(inputText)
-        }}
-        className={`border-t border-slate-800 bg-slate-950/80 px-3 py-3 sm:px-4 ${agentPhase ? "hidden" : ""}`}
-      >
-        <div className="flex items-center gap-2 rounded-2xl border border-slate-700/80 bg-slate-900/80 p-2 shadow-inner shadow-slate-950/30">
-          <input
-            value={inputText}
-            onChange={(e) => setInputText(e.target.value)}
-            placeholder="Ask about price, amenities, or availability..."
-            disabled={isStreaming || historyLoading}
-            className="h-11 flex-1 border-0 bg-transparent px-2 text-sm text-white placeholder:text-slate-500 focus:outline-none disabled:opacity-50"
-          />
-
-          <button
-            type="submit"
-            disabled={isStreaming || !inputText.trim() || historyLoading}
-            className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-cyan-300 text-slate-950 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <Send size={16} />
-          </button>
-        </div>
-      </form>
     </div>
-  </div>
-)}
+  )
+}
