@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useRef, useEffect, useCallback } from "react"
+import { useState, useRef, useEffect, useCallback, useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
 import { DefaultChatTransport } from "ai"
 import React from "react"
@@ -40,7 +40,7 @@ import Link from "next/link"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
 import { KorapayAccommodationPayment } from "@/components/korapay-accommodation-payment"
 import { createClient } from "@/lib/supabase/client"
-import { EmailGateModal, useEmailGate } from "@/components/email-gate-modal"
+import { EmailGateModal } from "@/components/email-gate-modal"
 import { ensureProfile, hasStoredEmail, getLocalUserInfo, linkSessionToProfile, trackAIConversation } from "@/lib/user-profile"
 import { CAMPUSES, getCampus, type CampusId } from "@/lib/fuoye-data"
 import { ListerChatView } from "./lister-chat-view"
@@ -64,6 +64,7 @@ interface Accommodation {
   campus: string | null
   area: string | null
   high_transport: boolean | null
+  distance_from_campus?: string
 }
 
 const amenityIcons: Record<string, React.ReactNode> = {
@@ -80,7 +81,6 @@ const SUGGESTIONS = [
   "Tell me about this place",
 ]
 
-// Match notification card — shown when the system injects a [MATCH_FOUND] or [MATCH_PROPOSAL] tag
 function MatchNotificationCard({
   type,
   data,
@@ -197,12 +197,6 @@ function MatchNotificationCard({
   )
 }
 
-// ID verification upload card — shown inline when the AI emits
-// [REQUEST_VERIFICATION_IMAGE] during the pre-code "ask for name" step.
-// The card handles the upload, calls onUploaded with the blob URL so the
-// parent can push a user-role [VERIFICATION_IMAGE_RECEIVED: url] message
-// into the chat. Once uploaded, the card flips into a "photo received"
-// confirmation state with a thumbnail.
 function VerificationUploadCard({
   sessionId,
   accommodationId,
@@ -248,7 +242,6 @@ function VerificationUploadCard({
       setError("Could not reach the upload service. Check your connection and try again.")
     } finally {
       setUploading(false)
-      // Allow mobile users to select the same photo again after a failure.
       if (fileInputRef.current) fileInputRef.current.value = ""
     }
   }
@@ -305,7 +298,7 @@ function VerificationUploadCard({
         type="button"
         onClick={() => fileInputRef.current?.click()}
         disabled={uploading}
-        className="w-full bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-xs font-medium py-2 rounded-lg transition-colors disabled:opacity-60 flex items-center justify-center gap-1.5"
+        className="w-full bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 text-xs font-medium py-2 rounded-lg transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
       >
         {uploading ? (
           <>
@@ -324,8 +317,6 @@ function VerificationUploadCard({
   )
 }
 
-// Tiny "photo received" chip for user-side [VERIFICATION_IMAGE_RECEIVED]
-// messages — renders inline in the user bubble with a thumbnail.
 function VerificationReceivedChip({ url }: { url: string }) {
   return (
     <span className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] font-medium px-2 py-1 rounded-lg">
@@ -339,10 +330,6 @@ function VerificationReceivedChip({ url }: { url: string }) {
   )
 }
 
-// Parses inline markdown `[label](url)` anchors and renders them as clean
-// clickable links. Non-link text is returned as-is. Used by the message
-// renderer so TobixAI can safely emit "Check your status [here](URL)" and
-// the UI turns it into a proper <a> tag instead of a raw string.
 function renderInlineWithLinks(text: string, keyPrefix: string): React.ReactNode[] {
   const out: React.ReactNode[] = []
   const linkRe = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g
@@ -369,27 +356,6 @@ function renderInlineWithLinks(text: string, keyPrefix: string): React.ReactNode
   return out
 }
 
-// ────────────────────────────────────────────────────────────────────────
-// AGREEMENT CODE STICKER
-//
-// Replaces the literal `[GENERATE_CODE]` placeholder that the LLM emits in
-// chat with a real-time card backed by `/api/accommodation/code-status`.
-// The placeholder lives forever in the saved chat message; this component
-// resolves it on every render by fetching the authoritative state from the
-// database.
-//
-// States:
-//   pending  — prerequisites not yet met (name / occupancy / verification
-//              photo / agreed price). Shows a friendly checklist.
-//   ready    — code minted (or already existed). Shows the TBX code with
-//              a copy button and a link to the booking page.
-//   expired  — admin marked the code expired. Shows clear expiry notice.
-//   error    — fetch failed. Shows retry hint.
-//
-// A tiny in-memory cache keyed by `${sessionId}:${accommodationId}` keeps
-// duplicate stickers in the same message (e.g. someone references the code
-// twice) from each issuing their own fetch.
-// ────────────────────────────────────────────────────────────────────────
 type CodeStatus =
   | { status: "pending"; missing: string[] }
   | {
@@ -449,19 +415,12 @@ function AgreementCodeSticker({
     refresh()
   }, [refresh])
 
-  // While pending, retry every 6s — a streaming user might still be answering
-  // questions (name, occupancy, verification photo). Once ready/expired we
-  // stop polling.
   useEffect(() => {
     if (data?.status !== "pending") return
     const id = setInterval(refresh, 6000)
     return () => clearInterval(id)
   }, [data?.status, refresh])
 
-  // Self-heal transient failures: if code-status returns an error (network
-  // blip, cold start, brief 500), automatically retry a few times with
-  // backoff before falling back to the manual "Retry" button. This stops a
-  // momentary glitch from leaving the student stuck on an error card.
   useEffect(() => {
     if (data?.status !== "error") {
       errorRetries.current = 0
@@ -470,7 +429,7 @@ function AgreementCodeSticker({
     if (errorRetries.current >= 4) return
     const attempt = errorRetries.current + 1
     errorRetries.current = attempt
-    const delay = Math.min(1000 * 2 ** (attempt - 1), 8000) // 1s,2s,4s,8s
+    const delay = Math.min(1000 * 2 ** (attempt - 1), 8000)
     const id = setTimeout(refresh, delay)
     return () => clearTimeout(id)
   }, [data?.status, refresh])
@@ -549,7 +508,6 @@ function AgreementCodeSticker({
     )
   }
 
-  // ready
   const onCopy = () => {
     navigator.clipboard.writeText(data.code).then(() => {
       setCopied(true)
@@ -606,31 +564,27 @@ function AgreementCodeSticker({
         target="_blank"
         rel="noopener noreferrer"
         className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 px-2.5 py-1.5 text-[11px] font-semibold text-cyan-300 transition-colors"
-  >
-  Open booking page
-  <ExternalLink size={11} />
-  </a>
-  <div className="mt-3 border-t border-cyan-500/20 pt-3">
-  <KorapayAccommodationPayment
-  personCode={data.code}
-  payerName={data.verifiedByName}
-  source="web_chat"
-  />
-  </div>
-  </div>
+      >
+        Open booking page
+        <ExternalLink size={11} />
+      </a>
+      <div className="mt-3 border-t border-cyan-500/20 pt-3">
+        <KorapayAccommodationPayment
+          personCode={data.code}
+          payerName={data.verifiedByName}
+          source="web_chat"
+        />
+      </div>
+    </div>
   )
 }
 
-// Detects image URLs, video URLs, roommate profile tags, and match notification tags in AI responses.
 function renderMessageContent(
   text: string,
   sessionId: string,
   accommodationId: string,
   onVerificationUploaded?: (url: string) => void,
 ) {
-  // Handle special system tags first — these replace entire lines
-  // These regexes use [\s\S]*? (lazy) to match the JSON payload between the tag name and the closing ]
-  // JSON.stringify output never contains a bare ] outside a string, so this is safe
   const specialTagPatterns = [
     { regex: /\[MATCH_FOUND:\s*(\{[\s\S]*?\})\]/, type: "match_found" as const },
     { regex: /\[MATCH_PROPOSAL:\s*(\{[\s\S]*?\})\]/, type: "match_proposal" as const },
@@ -653,14 +607,12 @@ function renderMessageContent(
     }
   }
 
-  // Strip the raw [ROOMMATE_PROFILE: {...}] tag and replace with a clean registration card
   const roommateProfileRegex = /\[ROOMMATE_PROFILE:\s*(\{[^\]]*\})\]/
   const parts = text.split(roommateProfileRegex)
   const elements: React.ReactNode[] = []
-  let codeStickersRendered = 0 // Track to avoid duplicate CODE stickers
+  let codeStickersRendered = 0
 
   parts.forEach((part, partIdx) => {
-    // Odd indices are the captured JSON group
     if (partIdx % 2 === 1) {
       let name = "You"
       try {
@@ -683,10 +635,6 @@ function renderMessageContent(
       return
     }
 
-    // Normal prose — split by lines and handle IMAGE/VIDEO tags and the
-    // verification-image upload tag. Non-tag text is run through the
-    // markdown "[label](url)" parser so AI responses with [here](…) anchors
-    // render as clean clickable links.
     const lines = part.split("\n")
     lines.forEach((line, i) => {
       const mediaMatch = line.match(/\[(IMAGE|VIDEO):\s*(https?:\/\/[^\]]+)\]/i)
@@ -711,17 +659,8 @@ function renderMessageContent(
           />,
         )
       } else if (/\[GENERATE_CODE(?:_URL)?\]/.test(line)) {
-        // The LLM emitted the agreement-code placeholder. Strip BOTH the
-        // [GENERATE_CODE] and [GENERATE_CODE_URL] tokens from the line and
-        // render a single AgreementCodeSticker — the sticker fetches the
-        // real code from /api/accommodation/code-status. We keep any
-        // surrounding text the LLM wrote ("Your code is …") so the message
-        // still reads naturally.
-        //
-        // Handle markdown link syntax like [here]([GENERATE_CODE_URL]) by
-        // removing the entire broken link structure.
         const stripped = line
-          .replace(/\[([^\]]+)\]\(\[GENERATE_CODE_URL\]\)/g, "") // Remove [text]([GENERATE_CODE_URL])
+          .replace(/\[([^\]]+)\]\(\[GENERATE_CODE_URL\]\)/g, "")
           .replace(/\s*[—-]\s*\[GENERATE_CODE_URL\]/g, "")
           .replace(/\[GENERATE_CODE_URL\]/g, "")
           .replace(/\[GENERATE_CODE\]/g, "")
@@ -736,9 +675,6 @@ function renderMessageContent(
             </span>,
           )
         }
-        // Only render ONE AgreementCodeSticker per message — the AI sometimes
-        // outputs the placeholder multiple times (once with the code, once with
-        // the URL link). We only need one sticker.
         if (codeStickersRendered === 0) {
           elements.push(
             <AgreementCodeSticker
@@ -753,9 +689,6 @@ function renderMessageContent(
           elements.push(<span key={`ln-${partIdx}-${i}-br`}>{"\n"}</span>)
         }
       } else {
-        // Inline markdown link parsing. Keep the trailing newline so the
-        // whitespace-pre-wrap container preserves line breaks between
-        // bullet-style notes.
         const inline = renderInlineWithLinks(line, `ln-${partIdx}-${i}`)
         elements.push(
           <span key={`ln-${partIdx}-${i}`}>
@@ -772,12 +705,17 @@ function renderMessageContent(
 
 function getOrCreateSessionId(): string {
   if (typeof window === "undefined") return crypto.randomUUID()
-  let id = localStorage.getItem("tobixai_session")
-  if (!id) {
-    id = crypto.randomUUID()
-    localStorage.setItem("tobixai_session", id)
+  try {
+    const storage = window.localStorage
+    let id = storage.getItem("tobixai_session")
+    if (!id) {
+      id = crypto.randomUUID()
+      storage.setItem("tobixai_session", id)
+    }
+    return id
+  } catch {
+    return crypto.randomUUID()
   }
-  return id
 }
 
 interface PendingMatch {
@@ -794,22 +732,21 @@ interface PendingMatch {
   partner_consent: string
   has_chat_message: boolean
   chat_id: string | null
-  }
+}
 
-  interface UnmatchNotice {
-    seeker_id: string
-    accommodation_id: string | null
-    accommodation_name: string | null
-    reason: string
-    unmatched_at: string
-  }
+interface UnmatchNotice {
+  seeker_id: string
+  accommodation_id: string | null
+  accommodation_name: string | null
+  reason: string
+  unmatched_at: string
+}
 
 export default function AccommodationClient({
   accommodations,
 }: {
   accommodations: Accommodation[]
 }) {
-  // liveListings mirrors the SSR snapshot but gets patched in real-time via Supabase subscription
   const [liveListings, setLiveListings] = useState<Accommodation[]>(accommodations)
   const [selectedListing, setSelectedListing] = useState<Accommodation | null>(null)
   const [chatOpen, setChatOpen] = useState(false)
@@ -827,10 +764,11 @@ export default function AccommodationClient({
   const [historyLoading, setHistoryLoading] = useState(false)
 
   useEffect(() => {
-  const name = getLocalUserInfo()?.name?.trim() ?? ""
-  if (name) setProfileName(name)
-  void ensureProfile()
+    const name = getLocalUserInfo()?.name?.trim() ?? ""
+    if (name) setProfileName(name)
+    void ensureProfile()
   }, [])
+
   const [historyPanelOpen, setHistoryPanelOpen] = useState(false)
   const [pastSessions, setPastSessions] = useState<{ id: string; accommodation_id: string; accommodation_name: string; messages: unknown[]; updated_at: string }[]>([])
   const [pastSessionsLoading, setPastSessionsLoading] = useState(false)
@@ -840,19 +778,15 @@ export default function AccommodationClient({
   const [rateLimitError, setRateLimitError] = useState<string | null>(null)
   const [showEmailGate, setShowEmailGate] = useState(false)
   const [pendingChatListing, setPendingChatListing] = useState<Accommodation | null>(null)
-  // Phase 2: true once a price is agreed and the human lister (agent) has joined this chat.
   const [agentPhase, setAgentPhase] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
-  // Keep a ref to selected listing so prepareSendMessagesRequest can access latest value
   const selectedListingRef = useRef<Accommodation | null>(null)
   selectedListingRef.current = selectedListing
 
-  // useChat MUST be declared before any useEffect that references setMessages
   const { messages, sendMessage, setMessages, status, error: chatError } = useChat({
     transport: new DefaultChatTransport({
       api: "/api/accommodation/negotiate",
-      // prepareSendMessagesRequest is the ONLY correct way to pass dynamic data with DefaultChatTransport
       prepareSendMessagesRequest: ({ messages }) => ({
         body: {
           messages,
@@ -866,7 +800,68 @@ export default function AccommodationClient({
 
   const isStreaming = status === "streaming" || status === "submitted"
 
-  // Surface rate limit errors from useChat's error state
+  const types = useMemo(
+    () => ["All", ...Array.from(new Set(liveListings.map((a) => a.type)))],
+    [liveListings],
+  )
+
+  const allAmenities = useMemo(
+    () => Array.from(new Set(liveListings.flatMap((a) => a.amenities ?? []))),
+    [liveListings],
+  )
+
+  const campusCounts = useMemo(
+    () =>
+      CAMPUSES.reduce<Record<CampusId, number>>(
+        (acc, c) => {
+          acc[c.id] = liveListings.filter((a) => (a.campus ?? "oye") === c.id).length
+          return acc
+        },
+        { oye: 0, ikole: 0 },
+      ),
+    [liveListings],
+  )
+
+  const areaOptions = useMemo(
+    () => ["All", ...(getCampus(campusFilter)?.areas ?? [])],
+    [campusFilter],
+  )
+
+  const allPrices = useMemo(
+    () => liveListings.flatMap((a) => [a.min_price, a.max_price]).filter(Boolean),
+    [liveListings],
+  )
+
+  const minAvailablePrice = Math.min(...allPrices, 0)
+  const maxAvailablePrice = Math.max(...allPrices, 500000)
+
+  const filtered = useMemo(() => {
+    return liveListings.filter((a) => {
+      const matchSearch =
+        a.name.toLowerCase().includes(search.toLowerCase()) ||
+        a.location.toLowerCase().includes(search.toLowerCase()) ||
+        (a.area ?? "").toLowerCase().includes(search.toLowerCase())
+      const matchCampus = (a.campus ?? "oye") === campusFilter
+      const matchArea = areaFilter === "All" || a.area === areaFilter
+      const matchType = typeFilter === "All" || a.type === typeFilter
+
+      const matchPrice =
+        (a.min_price >= priceRange[0] && a.min_price <= priceRange[1]) ||
+        (a.max_price >= priceRange[0] && a.max_price <= priceRange[1]) ||
+        (a.min_price <= priceRange[0] && a.max_price >= priceRange[1])
+
+      const matchAmenities =
+        selectedAmenities.length === 0 ||
+        selectedAmenities.every((amenity) => a.amenities?.includes(amenity))
+
+      const matchDistance =
+        distanceFilter === "All" ||
+        (a.distance_from_campus ?? "") === distanceFilter
+
+      return matchSearch && matchCampus && matchArea && matchType && matchPrice && matchAmenities && matchDistance
+    })
+  }, [areaFilter, campusFilter, distanceFilter, liveListings, priceRange, search, selectedAmenities, typeFilter])
+
   useEffect(() => {
     if (!chatError) return
     const msg = String((chatError as { message?: string })?.message ?? chatError)
@@ -877,7 +872,6 @@ export default function AccommodationClient({
     }
   }, [chatError])
 
-  // Real-time: patch rooms_available and is_available live when any accommodation row changes
   useEffect(() => {
     const supabase = createClient()
     const channel = supabase
@@ -891,22 +885,20 @@ export default function AccommodationClient({
             prev.map((a) =>
               a.id === updated.id
                 ? { ...a, rooms_available: updated.rooms_available, is_available: updated.is_available }
-                : a
-            )
+                : a,
+            ),
           )
           setSelectedListing((prev) =>
             prev && prev.id === updated.id
               ? { ...prev, rooms_available: updated.rooms_available, is_available: updated.is_available }
-              : prev
+              : prev,
           )
-        }
+        },
       )
       .subscribe()
     return () => { supabase.removeChannel(channel) }
   }, [])
 
-  // Real-time: receive match notification messages injected into chat_histories by the server
-  // Fires for user B (MATCH_PROPOSAL) who has chat open, and confirms for user A immediately after onFinish
   const chatOpenRef = useRef(false)
   chatOpenRef.current = chatOpen
   const selectedListingIdRef = useRef<string | undefined>(undefined)
@@ -929,20 +921,17 @@ export default function AccommodationClient({
           const row = payload.new as { accommodation_id: string; messages: unknown[] }
           if (Array.isArray(row.messages)) {
             if (chatOpenRef.current && selectedListingIdRef.current === row.accommodation_id) {
-              // Chat is open on this listing — patch messages live
               setMessages(row.messages as Parameters<typeof setMessages>[0])
             } else {
-              // Chat is closed or on a different listing — check if there's a new match message
               const hasMatch = row.messages.some((m) => {
                 if (!m || typeof m !== "object") return false
                 const parts = (m as { parts?: unknown }).parts
                 return Array.isArray(parts) && parts.some((p) =>
-                  Boolean(p && typeof p === "object" && "text" in p && typeof p.text === "string" && (p.text.includes("[MATCH_FOUND") || p.text.includes("[MATCH_PROPOSAL")))
+                  Boolean(p && typeof p === "object" && "text" in p && typeof p.text === "string" && (p.text.includes("[MATCH_FOUND") || p.text.includes("[MATCH_PROPOSAL"))),
                 )
               })
               if (hasMatch) {
                 setHasAiNotification(true)
-                // Re-poll the pending-match endpoint to show the banner
                 fetch(`/api/accommodation/pending-match?sessionId=${sessionId}`)
                   .then((r) => r.json())
                   .then(({ match }) => { if (match) setPendingMatch(match) })
@@ -950,15 +939,12 @@ export default function AccommodationClient({
               }
             }
           }
-        }
+        },
       )
       .subscribe()
     return () => { supabase.removeChannel(channel) }
   }, [sessionId, setMessages])
 
-  // Poll on mount for a pending match notification AND any un-acked admin-unmatch
-  // notice (covers admin-initiated matches/unmatches that arrived while the user
-  // was offline or had no chat open).
   useEffect(() => {
     if (!sessionId) return
     const poll = () => {
@@ -971,7 +957,6 @@ export default function AccommodationClient({
         .catch(() => {})
     }
     poll()
-    // Re-poll every 30 seconds in case an admin matches/unmatches while the page is open
     const interval = setInterval(poll, 30_000)
     return () => clearInterval(interval)
   }, [sessionId])
@@ -979,7 +964,7 @@ export default function AccommodationClient({
   async function dismissUnmatchNotice() {
     if (!unmatchNotice) return
     const seekerId = unmatchNotice.seeker_id
-    setUnmatchNotice(null) // optimistic
+    setUnmatchNotice(null)
     try {
       await fetch("/api/accommodation/ack-notice", {
         method: "POST",
@@ -1014,7 +999,7 @@ export default function AccommodationClient({
     setHistoryLoading(true)
     try {
       const res = await fetch(
-        `/api/accommodation/history?sessionId=${sessionId}&accommodationId=${listing.id}`
+        `/api/accommodation/history?sessionId=${sessionId}&accommodationId=${listing.id}`,
       )
       if (res.ok) {
         const { messages: stored } = await res.json()
@@ -1033,32 +1018,27 @@ export default function AccommodationClient({
 
   async function openChat(listing: Accommodation) {
     setHasAiNotification(false)
-    // Create/update the admin-visible profile before the email gate or history load.
     await ensureProfile()
-    // Check if user has provided email - if not, show the gate first
     if (!hasStoredEmail()) {
       setPendingChatListing(listing)
       setShowEmailGate(true)
       return
     }
-    
-    // User has email, proceed with chat
+
     setSelectedListing(listing)
     setInputText("")
     setChatOpen(true)
     await loadChatHistory(listing)
-    
-    // Link this session to the user's profile and track AI conversation
+
     linkSessionToProfile(sessionId)
     trackAIConversation()
   }
 
-  // Called when user completes email gate
   async function handleEmailGateComplete() {
-  await ensureProfile()
-  const savedName = getLocalUserInfo()?.name?.trim()
-  if (savedName) setProfileName(savedName)
-  setShowEmailGate(false)
+    await ensureProfile()
+    const savedName = getLocalUserInfo()?.name?.trim()
+    if (savedName) setProfileName(savedName)
+    setShowEmailGate(false)
     if (pendingChatListing) {
       setSelectedListing(pendingChatListing)
       setInputText("")
@@ -1076,11 +1056,9 @@ export default function AccommodationClient({
     setMessages([])
     setInputText("")
     setAgentPhase(false)
+    setPendingChatListing(null)
   }
 
-  // Detect Phase 2: once a code is minted (price agreed), the human lister has
-  // joined and the student can chat with the agent directly. We reuse the
-  // authoritative code-status endpoint and poll gently while the chat is open.
   useEffect(() => {
     if (!chatOpen || !selectedListing) return
     let cancelled = false
@@ -1104,67 +1082,16 @@ export default function AccommodationClient({
     setInputText("")
   }
 
-  const types = ["All", ...Array.from(new Set(liveListings.map((a) => a.type)))]
-  const allAmenities = Array.from(new Set(liveListings.flatMap((a) => a.amenities ?? [])))
-  const distanceOptions = ["All", "5 min walk", "10 min walk", "15 min walk", "20+ min walk"]
-
-  // Listing counts per campus (drives the tab badges). Treat a missing
-  // campus as "oye" so legacy rows still appear under the default tab.
-  const campusCounts = CAMPUSES.reduce<Record<CampusId, number>>(
-    (acc, c) => {
-      acc[c.id] = liveListings.filter((a) => (a.campus ?? "oye") === c.id).length
-      return acc
-    },
-    { oye: 0, ikole: 0 },
-  )
-
-  // Area chips for the currently selected campus.
-  const areaOptions = ["All", ...(getCampus(campusFilter)?.areas ?? [])]
-
-  // Calculate min/max prices for slider
-  const allPrices = liveListings.flatMap((a) => [a.min_price, a.max_price]).filter(Boolean)
-  const minAvailablePrice = Math.min(...allPrices, 0)
-  const maxAvailablePrice = Math.max(...allPrices, 500000)
-
-  const filtered = liveListings.filter((a) => {
-    const matchSearch =
-      a.name.toLowerCase().includes(search.toLowerCase()) ||
-      a.location.toLowerCase().includes(search.toLowerCase()) ||
-      (a.area ?? "").toLowerCase().includes(search.toLowerCase())
-    const matchCampus = (a.campus ?? "oye") === campusFilter
-    const matchArea = areaFilter === "All" || a.area === areaFilter
-    const matchType = typeFilter === "All" || a.type === typeFilter
-    
-    // Price filter - check if accommodation price range overlaps with selected range
-    const matchPrice = 
-      (a.min_price >= priceRange[0] && a.min_price <= priceRange[1]) ||
-      (a.max_price >= priceRange[0] && a.max_price <= priceRange[1]) ||
-      (a.min_price <= priceRange[0] && a.max_price >= priceRange[1])
-    
-    // Amenities filter - must have all selected amenities
-    const matchAmenities = 
-      selectedAmenities.length === 0 ||
-      selectedAmenities.every((amenity) => a.amenities?.includes(amenity))
-    
-    // Distance filter (using distance_from_campus field if available)
-    const matchDistance = distanceFilter === "All" || 
-      (a as Accommodation & { distance_from_campus?: string }).distance_from_campus === distanceFilter
-    
-    return matchSearch && matchCampus && matchArea && matchType && matchPrice && matchAmenities && matchDistance
-  })
-
   return (
     <div className="min-h-screen bg-background text-foreground transition-colors duration-300">
-      {/* Email Gate Modal - shows when user tries to chat without email */}
       {showEmailGate && (
         <EmailGateModal
           context="ai_chat"
           accommodationName={pendingChatListing?.name}
-  onComplete={handleEmailGateComplete}
+          onComplete={handleEmailGateComplete}
         />
       )}
 
-      {/* Hero */}
       <section className="relative pt-24 pb-12 px-4 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-cyan-950/20 to-transparent pointer-events-none" />
         <div className="max-w-4xl mx-auto relative text-center">
@@ -1186,25 +1113,10 @@ export default function AccommodationClient({
         </div>
       </section>
 
-      {/*
-        Request-a-Hostel CTA
-        --------------------
-        This is the demand-signal entry point. The /accommodation/request
-        form posts into the `accommodation_requests` table; the admin
-        dashboard's "Room Requests" tab aggregates it so we know which
-        hostels to onboard next. Placed BEFORE the conditional banners
-        so it's always visible at the top of the page, not only when no
-        match/notice is shown.
-
-        Visual balance: the rest of the page uses cyan as the primary
-        accent. We use amber here so the CTA has its own identity and
-        doesn't fight the cyan listing cards below — but stays inside
-        the existing 4-color budget (cyan, amber, slate-neutrals, white).
-      */}
       <section className="max-w-5xl mx-auto px-4 mb-5">
         <Link
           href="/accommodation/request"
-          className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent px-5 py-4 transition-all hover:border-amber-400/50 hover:from-amber-500/20"
+          className="group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent px-5 py-4 transition-colors hover:border-amber-400/50"
           aria-label="Can&apos;t find what you want? Vote / request a hostel"
         >
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-500/20 text-amber-300 ring-1 ring-amber-500/30">
@@ -1221,14 +1133,13 @@ export default function AccommodationClient({
               Tell us what hostel, budget and area you need. We onboard the most-requested ones first.
             </p>
           </div>
-          <div className="flex items-center gap-1.5 rounded-lg bg-amber-500/20 px-3 py-2 text-amber-200 text-xs font-semibold ring-1 ring-amber-500/30 transition-colors group-hover:bg-amber-500/30 group-hover:text-amber-100">
+          <div className="flex items-center gap-1.5 rounded-lg bg-amber-500/20 px-3 py-2 text-amber-200 text-xs font-semibold ring-1 ring-amber-500/30 transition-colors group-hover:bg-amber-500/30">
             <span className="hidden sm:inline">Request</span>
             <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
           </div>
         </Link>
       </section>
 
-      {/* Unmatch Notice — shown once when admin undoes a previous match (e.g. cross-hostel) */}
       {unmatchNotice && (
         <section className="max-w-5xl mx-auto px-4 mb-4">
           <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 px-5 py-4">
@@ -1265,7 +1176,6 @@ export default function AccommodationClient({
         </section>
       )}
 
-      {/* Pending Match Banner — shown when admin matches this session outside the chat */}
       {pendingMatch && pendingMatch.user_consent !== "agreed" && (
         <section className="max-w-5xl mx-auto px-4 mb-4">
           <div className="rounded-2xl border border-cyan-500/30 bg-cyan-500/5 px-5 py-4">
@@ -1324,7 +1234,6 @@ export default function AccommodationClient({
                   </button>
                   <button
                     onClick={async () => {
-                      // Open the chat for the matched accommodation and load history
                       const listing = liveListings.find((l) => l.id === pendingMatch.accommodation_id)
                       if (listing) {
                         await openChat(listing)
@@ -1344,9 +1253,7 @@ export default function AccommodationClient({
         </section>
       )}
 
-      {/* Campus tabs + area chips */}
       <section className="max-w-5xl mx-auto px-4 mb-5">
-        {/* Campus tabs */}
         <div
           role="tablist"
           aria-label="Choose FUOYE campus"
@@ -1382,7 +1289,6 @@ export default function AccommodationClient({
           })}
         </div>
 
-        {/* Area chips for the selected campus */}
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1 text-xs text-slate-500">
             <MapPin size={12} /> Area:
@@ -1416,18 +1322,17 @@ export default function AccommodationClient({
         )}
       </section>
 
-      {/* Search & Filter */}
       <section className="max-w-5xl mx-auto px-4 mb-8">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
-  <input
-  id="accommodation-search"
-  type="text"
-  value={search}
+            <input
+              id="accommodation-search"
+              type="text"
+              value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by name, area or location..."
-              className="w-full rounded-xl border border-border bg-card px-4 py-2.5 pl-10 text-sm text-card-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+              className="w-full rounded-xl border border-border bg-card px-4 py-2.5 pl-10 text-sm text-card-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
             />
           </div>
           <div className="relative">
@@ -1473,10 +1378,8 @@ export default function AccommodationClient({
           </button>
         </div>
 
-        {/* Advanced Filters Panel */}
         {showAdvancedFilters && (
           <div className="mt-4 bg-slate-900/60 border border-slate-700/50 rounded-2xl p-5 space-y-5">
-            {/* Price Range */}
             <div>
               <div className="flex items-center justify-between mb-3">
                 <label className="text-white font-medium text-sm">Price Range</label>
@@ -1495,7 +1398,7 @@ export default function AccommodationClient({
                       step={10000}
                       value={priceRange[0]}
                       onChange={(e) => setPriceRange([Number(e.target.value), priceRange[1]])}
-                      className="w-full h-1.5 bg-slate-700 rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-cyan-400 [&::-webkit-slider-thumb]:cursor-pointer"
+                      className="w-full h-1.5 bg-slate-700 rounded-full appearance-none cursor-pointer"
                     />
                   </div>
                   <div className="flex-1">
@@ -1507,14 +1410,13 @@ export default function AccommodationClient({
                       step={10000}
                       value={priceRange[1]}
                       onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])}
-                      className="w-full h-1.5 bg-slate-700 rounded-full appearance-none cursor-pointer [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-4 [&::-webkit-slider-thumb]:h-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-cyan-400 [&::-webkit-slider-thumb]:cursor-pointer"
+                      className="w-full h-1.5 bg-slate-700 rounded-full appearance-none cursor-pointer"
                     />
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Amenities */}
             {allAmenities.length > 0 && (
               <div>
                 <label className="text-white font-medium text-sm mb-3 block">Amenities</label>
@@ -1528,7 +1430,7 @@ export default function AccommodationClient({
                           setSelectedAmenities((prev) =>
                             isSelected
                               ? prev.filter((a) => a !== amenity)
-                              : [...prev, amenity]
+                              : [...prev, amenity],
                           )
                         }}
                         className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
@@ -1547,11 +1449,10 @@ export default function AccommodationClient({
               </div>
             )}
 
-            {/* Distance from Campus */}
             <div>
               <label className="text-white font-medium text-sm mb-3 block">Distance from Campus</label>
               <div className="flex flex-wrap gap-2">
-                {distanceOptions.map((option) => (
+                {['All', '5 min walk', '10 min walk', '15 min walk', '20+ min walk'].map((option) => (
                   <button
                     key={option}
                     onClick={() => setDistanceFilter(option)}
@@ -1567,7 +1468,6 @@ export default function AccommodationClient({
               </div>
             </div>
 
-            {/* Clear Filters */}
             {(selectedAmenities.length > 0 || priceRange[0] > 0 || priceRange[1] < maxAvailablePrice || distanceFilter !== "All") && (
               <button
                 onClick={() => {
@@ -1583,7 +1483,6 @@ export default function AccommodationClient({
           </div>
         )}
 
-        {/* Past sessions panel — shows last 7 days of chats for this device */}
         {historyPanelOpen && (
           <div className="mt-4 bg-slate-900/60 border border-slate-700/50 rounded-2xl p-5">
             <div className="flex items-center justify-between mb-4">
@@ -1616,8 +1515,7 @@ export default function AccommodationClient({
                       <div className="flex-1 min-w-0">
                         <p className="text-white text-sm font-medium truncate">{s.accommodation_name}</p>
                         <p className="text-slate-500 text-xs">
-                          {msgCount} message{msgCount !== 1 ? "s" : ""} ·{" "}
-                          {new Date(s.updated_at).toLocaleDateString()}
+                          {msgCount} message{msgCount !== 1 ? "s" : ""} · {new Date(s.updated_at).toLocaleDateString()}
                         </p>
                       </div>
                       {listing && (
@@ -1641,18 +1539,12 @@ export default function AccommodationClient({
         )}
       </section>
 
-      {/* In-App Ad */}
       <section className="max-w-5xl mx-auto px-4 mb-6">
         <IkehAdBanner variant="card" target="accommodation" adIndex={0} dismissKey="accom-card-ad" />
       </section>
 
       <section className="mx-auto mb-6 max-w-5xl px-4"><IkehAdBanner variant="short" target="accommodation" adIndex={1} dismissKey="accom-short-ad" /></section>
 
-  {/* Pinned "Tell us what you need" CTA — sits above the listings on
-          every load so it converts students whose budget/area isn't met
-          by the current set, without forcing them to scroll to the empty
-          state. The dedicated /accommodation/request page collects all
-          the demand-signal fields. */}
       <section className="max-w-5xl mx-auto px-4 mb-5">
         <Link
           href="/accommodation/request"
@@ -1676,7 +1568,6 @@ export default function AccommodationClient({
         </Link>
       </section>
 
-      {/* Listings */}
       <section className="max-w-5xl mx-auto px-4 pb-24">
         {filtered.length === 0 ? (
           <div className="text-center py-16 text-slate-400">
@@ -1733,7 +1624,6 @@ export default function AccommodationClient({
                       </span>
                     )}
                   </div>
-                  {/* Media count indicator bottom-right of image */}
                   {((listing.image_urls && listing.image_urls.length > 0) || listing.video_url) && (
                     <div className="absolute bottom-3 right-3 flex items-center gap-1.5">
                       {listing.image_urls && listing.image_urls.length > 0 && (
@@ -1778,8 +1668,7 @@ export default function AccommodationClient({
                       &#8358;{listing.min_price.toLocaleString()}
                     </span>
                     <span className="text-slate-500 text-xs">
-                      {" "}
-                      – &#8358;{listing.max_price.toLocaleString()} / year
+                      {" "}– &#8358;{listing.max_price.toLocaleString()} / year
                     </span>
                   </div>
 
@@ -1805,11 +1694,15 @@ export default function AccommodationClient({
                     onClick={() => openChat(listing)}
                     className="w-full flex items-center justify-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-bold text-sm py-2.5 rounded-xl transition-colors"
                   >
-  <span className="relative"><MessageCircle size={15} />{hasAiNotification && <span className="absolute -right-2 -top-2 h-2.5 w-2.5 rounded-full bg-rose-400 ring-2 ring-cyan-500 animate-pulse" aria-label="New TobixAI message" />}</span>
-  Negotiate with TobixAI
+                    <span className="relative">
+                      <MessageCircle size={15} />
+                      {hasAiNotification && (
+                        <span className="absolute -right-2 -top-2 h-2.5 w-2.5 rounded-full bg-rose-400 ring-2 ring-cyan-500 animate-pulse" aria-label="New notification" />
+                      )}
+                    </span>
+                    Negotiate with TobixAI
                   </button>
 
-                  {/* Media hint */}
                   {((listing.image_urls && listing.image_urls.length > 0) || listing.video_url) && (
                     <p className="flex items-center justify-center gap-1.5 text-slate-500 text-xs mt-2.5">
                       {listing.image_urls && listing.image_urls.length > 0 && <Images size={11} className="text-cyan-500/70" />}
@@ -1834,14 +1727,12 @@ export default function AccommodationClient({
         </p>
       </section>
 
-      {/* AI Chat Modal */}
       {chatOpen && selectedListing && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
           <div
             className="w-full max-w-lg bg-[#0e1420] border border-slate-700/60 rounded-2xl overflow-hidden flex flex-col shadow-2xl"
             style={{ height: "580px" }}
           >
-            {/* Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-700/50 bg-slate-900/60">
               <div className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-full bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center">
@@ -1860,14 +1751,12 @@ export default function AccommodationClient({
               </button>
             </div>
 
-            {/* Listing tag */}
             <div className="px-5 py-2.5 bg-cyan-400/5 border-b border-cyan-400/10 flex items-center gap-2 flex-wrap">
               <div className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0 animate-pulse" />
               <span className="text-xs text-cyan-300 font-medium">{selectedListing.name}</span>
               <span className="text-slate-600 text-xs">|</span>
               <span className="text-xs text-slate-400">
-                &#8358;{selectedListing.min_price.toLocaleString()} – &#8358;
-                {selectedListing.max_price.toLocaleString()}
+                &#8358;{selectedListing.min_price.toLocaleString()} – &#8358;{selectedListing.max_price.toLocaleString()}
               </span>
               <span className="text-slate-600 text-xs">|</span>
               <span className="text-xs text-slate-400">{selectedListing.type}</span>
@@ -1886,12 +1775,10 @@ export default function AccommodationClient({
               )}
             </div>
 
-            {/* Phase 2: agent has joined — direct student↔lister chat with /ai command */}
             {agentPhase && selectedListing && (
               <ListerChatView sessionId={sessionId} accommodationId={selectedListing.id} />
             )}
 
-            {/* Messages (AI negotiation — Phase 1) */}
             <div className={`flex-1 overflow-y-auto px-5 py-4 space-y-3 ${agentPhase ? "hidden" : ""}`}>
               {historyLoading ? (
                 <div className="flex items-center justify-center h-full">
@@ -1934,9 +1821,6 @@ export default function AccommodationClient({
                       .map((p) => p.text)
                       .join("") ?? ""
 
-                  // User-side [VERIFICATION_IMAGE_RECEIVED: url] → render as
-                  // a small thumbnail chip instead of the raw tag. Any text
-                  // the user typed alongside the tag is preserved.
                   const verifyReceived = text.match(/\[VERIFICATION_IMAGE_RECEIVED:\s*(https?:\/\/[^\]]+)\]/)
                   const userBubbleContent =
                     m.role === "user" && verifyReceived ? (
@@ -1996,7 +1880,6 @@ export default function AccommodationClient({
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Rate limit banner */}
             {rateLimitError && !agentPhase && (
               <div className="mx-4 mb-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2.5 flex items-start gap-2">
                 <AlertTriangle size={14} className="text-amber-400 shrink-0 mt-0.5" />
@@ -2004,7 +1887,6 @@ export default function AccommodationClient({
               </div>
             )}
 
-            {/* Input (Phase 1 — hidden once the agent joins; Phase 2 has its own input) */}
             <form
               onSubmit={(e) => {
                 e.preventDefault()
