@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback, useMemo } from "react"
 import { useChat } from "@ai-sdk/react"
+import { DefaultChatTransport } from "ai"
 import React from "react"
 import {
   MapPin,
@@ -42,6 +43,7 @@ import { createClient } from "@/lib/supabase/client"
 import { EmailGateModal } from "@/components/email-gate-modal"
 import { ensureProfile, hasStoredEmail, getLocalUserInfo, linkSessionToProfile, trackAIConversation } from "@/lib/user-profile"
 import { CAMPUSES, getCampus, type CampusId } from "@/lib/fuoye-data"
+import { ListerChatView } from "./lister-chat-view"
 
 interface Accommodation {
   id: string
@@ -703,22 +705,19 @@ export default function AccommodationClient({
   const selectedListingRef = useRef<Accommodation | null>(null)
   selectedListingRef.current = selectedListing
 
-  // FIXED: Properly passing body parameters to useChat request options
+  // FIXED: Using DefaultChatTransport with prepareSendMessagesRequest to pass dynamic session/accommodation context
   const { messages, sendMessage, setMessages, status, error: chatError } = useChat({
-    api: "/api/accommodation/negotiate",
-    fetch: async (url, options) => {
-      const parsedBody = options?.body ? JSON.parse(options.body as string) : {}
-      const enhancedBody = {
-        ...parsedBody,
-        accommodationId: selectedListingRef.current?.id,
-        sessionId,
-        profileName,
-      }
-      return fetch(url, {
-        ...options,
-        body: JSON.stringify(enhancedBody),
-      })
-    },
+    transport: new DefaultChatTransport({
+      api: "/api/accommodation/negotiate",
+      prepareSendMessagesRequest: ({ messages }) => ({
+        body: {
+          messages,
+          accommodationId: selectedListingRef.current?.id,
+          sessionId,
+          profileName,
+        },
+      }),
+    }),
   })
 
   const isStreaming = status === "streaming" || status === "submitted"
