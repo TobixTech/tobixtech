@@ -78,6 +78,9 @@ export function ListerChatView({
     setMessages((prev) => [
       ...prev,
       { id: tempId, sender: "student", body: isAi ? `/ai ${question}` : text, kind: isAi ? "ai_question" : "text" },
+      ...(isAi
+        ? [{ id: `pending-${tempId}`, sender: "ai" as const, body: "TobixAI is thinking…", kind: "ai_pending" }]
+        : []),
     ])
     setInput("")
 
@@ -94,7 +97,12 @@ export function ListerChatView({
         })
         const data = await res.json().catch(() => ({}))
         if (!res.ok) throw new Error(data.error || "TobixAI could not answer right now")
-        if (data.message) setMessages((prev) => [...prev, data.message])
+        if (data.message) {
+          setMessages((prev) => [
+            ...prev.filter((message) => message.id !== `pending-${tempId}`),
+            data.message,
+          ])
+        }
       } else {
         const res = await fetch("/api/accommodation/lister-chat", {
           method: "POST",
@@ -109,8 +117,8 @@ export function ListerChatView({
         }
       }
     } catch {
-      setBlockNotice("Could not send. Check your connection and try again.")
-      setMessages((prev) => prev.filter((m) => m.id !== tempId))
+      setBlockNotice("TobixAI could not respond right now. Please try again.")
+      setMessages((prev) => prev.filter((m) => m.id !== tempId && m.id !== `pending-${tempId}`))
     } finally {
       setSending(false)
       load()
@@ -196,6 +204,7 @@ export function ListerChatView({
             }
             const isStudent = m.sender === "student"
             const isAi = m.sender === "ai"
+            const isAiPending = m.kind === "ai_pending"
             return (
               <div key={m.id} className={`flex ${isStudent ? "justify-end" : "justify-start"}`}>
                 {!isStudent && (
@@ -226,6 +235,13 @@ export function ListerChatView({
                       <span className="flex items-center gap-1.5">
                         <Sparkles size={12} className="shrink-0" />
                         {m.body.replace(/^\/ai\s*/i, "")}
+                      </span>
+                    ) : isAiPending ? (
+                      <span className="flex items-center gap-1.5 text-slate-400" aria-live="polite">
+                        <span>TobixAI is thinking</span>
+                        <span className="inline-flex gap-0.5" aria-hidden="true">
+                          <span className="animate-bounce">.</span><span className="animate-bounce [animation-delay:150ms]">.</span><span className="animate-bounce [animation-delay:300ms]">.</span>
+                        </span>
                       </span>
                     ) : (
                       m.body
