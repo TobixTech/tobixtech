@@ -703,12 +703,21 @@ export default function AccommodationClient({
   const selectedListingRef = useRef<Accommodation | null>(null)
   selectedListingRef.current = selectedListing
 
+  // FIXED: Properly passing body parameters to useChat request options
   const { messages, sendMessage, setMessages, status, error: chatError } = useChat({
     api: "/api/accommodation/negotiate",
-    body: {
-      accommodationId: selectedListingRef.current?.id,
-      sessionId,
-      profileName,
+    fetch: async (url, options) => {
+      const parsedBody = options?.body ? JSON.parse(options.body as string) : {}
+      const enhancedBody = {
+        ...parsedBody,
+        accommodationId: selectedListingRef.current?.id,
+        sessionId,
+        profileName,
+      }
+      return fetch(url, {
+        ...options,
+        body: JSON.stringify(enhancedBody),
+      })
     },
   })
 
