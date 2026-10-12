@@ -81,19 +81,72 @@ const SUGGESTIONS = [
   "Tell me about this place",
 ]
 
-// Strips out any accidental internal AI reasoning / state-machine notes before rendering
+/**
+ * Robust stream sanitizer: filters out any internal reasoning, chain-of-thought, 
+ * or planning text lines (e.g. "We need to...", "Let's craft...", "The listing price...") 
+ * while letting the actual user-facing response stream through smoothly.
+ */
 function cleanAssistantText(rawText: string): string {
   if (!rawText) return ""
-  if (
-    rawText.includes("We need to") ||
-    rawText.includes("Let's craft") ||
-    rawText.includes("According to") ||
-    rawText.includes("Phase")
-  ) {
-    const match = rawText.match(/(Hey\s+[\s\S]+|Hello\s+[\s\S]+|Hi\s+[\s\S]+)/i)
-    if (match) return match[1]
+
+  const lines = rawText.split("\n")
+  const filteredLines: string[] = []
+  let isThinkingBlock = false
+
+  for (const line of lines) {
+    const trimmed = line.trim()
+
+    // Detect indicators of internal AI planning/monologue lines
+    if (
+      trimmed.startsWith("We need to") ||
+      trimmed.startsWith("The user") ||
+      trimmed.startsWith("This listing") ||
+      trimmed.startsWith("The listing") ||
+      trimmed.startsWith("We must") ||
+      trimmed.startsWith("So best price") ||
+      trimmed.startsWith("Need to") ||
+      trimmed.startsWith("Also need") ||
+      trimmed.startsWith("The name") ||
+      trimmed.startsWith("Let's craft") ||
+      trimmed.startsWith("Let's do") ||
+      trimmed.startsWith("Probably ask") ||
+      trimmed.startsWith("However we") ||
+      trimmed.startsWith("Provide breakdown") ||
+      trimmed.startsWith("Include tag") ||
+      trimmed.startsWith("Ensure 2-4") ||
+      trimmed.startsWith("We have maybe") ||
+      trimmed.startsWith("According to") ||
+      trimmed.startsWith("Phase")
+    ) {
+      isThinkingBlock = true
+      continue
+    }
+
+    // If inside a thinking block, check if we've reached the start of the real user-facing response
+    if (isThinkingBlock) {
+      if (
+        trimmed.startsWith("The best") ||
+        trimmed.startsWith("Hey") ||
+        trimmed.startsWith("Hello") ||
+        trimmed.startsWith("Hi") ||
+        trimmed.startsWith("₦") ||
+        trimmed.startsWith("NGN") ||
+        trimmed.startsWith("Deal confirmed")
+      ) {
+        isThinkingBlock = false
+      } else {
+        continue
+      }
+    }
+
+    if (!isThinkingBlock) {
+      filteredLines.push(line)
+    }
   }
-  return rawText
+
+  const result = filteredLines.join("\n").trim()
+  // If the model output was entirely a thinking block, return empty string until it starts streaming real text
+  return result.includes("We need to") ? "" : result
 }
 
 function MatchNotificationCard({
