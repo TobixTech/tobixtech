@@ -12,18 +12,16 @@ export function KorapayAccommodationPayment({ personCode, payerEmail, payerName,
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
   const [email, setEmail] = useState(payerEmail ?? "")
+  const [provider, setProvider] = useState<"korapay" | "bank_transfer" | null>(null)
 
   async function startPayment() {
-    if (!email.trim() || !/^\S+@\S+\.\S+$/.test(email.trim())) {
-      setError("Enter a valid email address for Korapay checkout")
-      return
-    }
     setBusy(true); setError("")
     try {
       const response = await fetch("/api/korapay/accommodation/initialize", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ personCode, payerEmail: email.trim().toLowerCase(), payerName, source }) })
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || "Unable to prepare payment")
-      if (!data.authorization_url || !data.pricing) throw new Error("Korapay did not return a complete payment summary")
+      if (!data.authorization_url || !data.pricing) throw new Error("Payment provider did not return a complete payment summary")
+      setProvider(data.provider === "bank_transfer" ? "bank_transfer" : "korapay")
       setPricing({ ...data.pricing, authorizationUrl: data.authorization_url } as PricingBreakdown & { authorizationUrl: string })
     } catch (err) {
       setError(err instanceof Error ? err.message : "Payment could not be prepared")
@@ -47,13 +45,13 @@ export function KorapayAccommodationPayment({ personCode, payerEmail, payerName,
     </div>}
     {!pricing && (
       <label className="block space-y-1 text-sm">
-        <span className="text-slate-300">Payer email for checkout</span>
+        <span className="text-slate-300">Payer email for online checkout (optional for bank transfer)</span>
         <Input type="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" autoComplete="email" />
       </label>
     )}
     {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
     <Button onClick={pricing ? continueToCheckout : startPayment} disabled={busy || !personCode}>
-      {busy ? "Preparing payment summary..." : pricing ? "Continue to secure checkout" : "Review payment total"}
+      {busy ? "Checking payment options..." : pricing ? provider === "bank_transfer" ? "Open bank transfer instructions" : "Continue to Korapay" : "Review payment options"}
     </Button>
   </div>
 }
