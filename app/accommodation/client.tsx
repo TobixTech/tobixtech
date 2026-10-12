@@ -430,8 +430,9 @@ type CodeStatus =
       sharePrice: number
       totalPrice: number
       maxOccupants: number
-      verifiedByName: string
-      paymentStatus: "unpaid" | "paid" | "expired"
+  verifiedByName: string
+  payerEmail: string
+  paymentStatus: "unpaid" | "paid" | "expired"
     }
   | { status: "expired"; code: string }
   | { status: "error"; error: string }
@@ -576,7 +577,7 @@ function AgreementCodeSticker({
         Open booking page <ExternalLink size={11} />
       </a>
       <div className="mt-3 border-t border-cyan-500/20 pt-3">
-        <KorapayAccommodationPayment personCode={data.code} payerName={data.verifiedByName} source="web_chat" />
+        <KorapayAccommodationPayment personCode={data.code} payerEmail={data.payerEmail} payerName={data.verifiedByName} source="web_chat" />
       </div>
     </div>
   )

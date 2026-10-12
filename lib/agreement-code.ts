@@ -319,6 +319,7 @@ export type CodeStatus =
       totalPrice: number
       maxOccupants: number
       verifiedByName: string
+      payerEmail: string
       bookingId: string
       paymentStatus: "unpaid" | "paid" | "expired"
     }
@@ -354,7 +355,7 @@ export async function getOrMintCodeForSession(
   const { data: existingRows, error: existingErr } = await db
     .from("agreement_codes")
     .select(
-      "id, code, share_amount, negotiated_price, status, payment_status, group_id, slot_number, occupant_name",
+      "id, code, share_amount, negotiated_price, status, payment_status, group_id, slot_number, occupant_name, occupant_email",
     )
     .eq("session_id", sessionId)
     .eq("accommodation_id", accommodationId)
@@ -398,6 +399,7 @@ export async function getOrMintCodeForSession(
       totalPrice: total,
       maxOccupants,
       verifiedByName: row.occupant_name ?? "",
+      payerEmail: row.occupant_email ?? "",
       bookingId: row.id,
       paymentStatus: (row.payment_status as "unpaid" | "paid" | "expired") ?? "unpaid",
     }
@@ -591,7 +593,7 @@ export async function getOrMintCodeForSession(
       const { data: winner } = await db
         .from("agreement_codes")
         .select(
-          "id, code, share_amount, negotiated_price, status, payment_status, group_id, occupant_name",
+          "id, code, share_amount, negotiated_price, status, payment_status, group_id, occupant_name, occupant_email",
         )
         .eq("session_id", sessionId)
         .eq("accommodation_id", accommodationId)
@@ -625,6 +627,7 @@ export async function getOrMintCodeForSession(
           totalPrice: winnerTotal,
           maxOccupants: winnerMaxOccupants,
           verifiedByName: winner.occupant_name ?? "",
+          payerEmail: winner.occupant_email ?? "",
           bookingId: winner.id,
           paymentStatus: (winner.payment_status as "unpaid" | "paid" | "expired") ?? "unpaid",
         }
@@ -686,6 +689,7 @@ export async function getOrMintCodeForSession(
     totalPrice,
     maxOccupants,
     verifiedByName,
+    payerEmail: "",
     bookingId: insertedCode.id,
     paymentStatus: "unpaid",
   }
