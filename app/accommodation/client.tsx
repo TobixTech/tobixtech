@@ -81,6 +81,21 @@ const SUGGESTIONS = [
   "Tell me about this place",
 ]
 
+// Strips out any accidental internal AI reasoning / state-machine notes before rendering
+function cleanAssistantText(rawText: string): string {
+  if (!rawText) return ""
+  if (
+    rawText.includes("We need to") ||
+    rawText.includes("Let's craft") ||
+    rawText.includes("According to") ||
+    rawText.includes("Phase")
+  ) {
+    const match = rawText.match(/(Hey\s+[\s\S]+|Hello\s+[\s\S]+|Hi\s+[\s\S]+)/i)
+    if (match) return match[1]
+  }
+  return rawText
+}
+
 function MatchNotificationCard({
   type,
   data,
@@ -705,7 +720,6 @@ export default function AccommodationClient({
   const selectedListingRef = useRef<Accommodation | null>(null)
   selectedListingRef.current = selectedListing
 
-  // FIXED: Using DefaultChatTransport with prepareSendMessagesRequest
   const { messages, sendMessage, setMessages, status, error: chatError } = useChat({
     transport: new DefaultChatTransport({
       api: "/api/accommodation/negotiate",
@@ -1208,7 +1222,7 @@ export default function AccommodationClient({
           )}
         </div>
 
-        {/* Advanced Filters Drawer with thick draggable thumbs */}
+        {/* Advanced Filters Drawer */}
         {showAdvancedFilters && (
           <div className="mt-3 bg-slate-900/90 border border-slate-700/60 rounded-2xl p-5 space-y-5 backdrop-blur-md shadow-xl">
             <div>
@@ -1397,7 +1411,7 @@ export default function AccommodationClient({
         )}
       </section>
 
-      {/* Chat Window & Agent Redesign Modal */}
+      {/* Chat Window */}
       {chatOpen && selectedListing && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/70 p-2 backdrop-blur-md sm:items-center sm:p-6">
           <div className="flex h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] border border-slate-700/80 bg-[#0b1220]/95 shadow-2xl">
@@ -1457,13 +1471,17 @@ export default function AccommodationClient({
               ) : (
                 <div className="space-y-4">
                   {messages.map((m) => {
-                    const text = typeof m.content === "string" ? m.content : m.parts?.map((p: any) => p.text).join("") ?? ""
+                    const rawText = typeof m.content === "string" ? m.content : m.parts?.map((p: any) => p.text).join("") ?? ""
+                    const text = m.role === "assistant" ? cleanAssistantText(rawText) : rawText
+
                     return (
                       <div key={m.id} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
                         <div className={`max-w-[84%] rounded-[22px] px-4 py-3 text-sm leading-relaxed shadow-sm ${
                           m.role === "user" ? "rounded-br-md bg-cyan-400 text-slate-950 font-medium" : "rounded-bl-md border border-slate-700 bg-slate-800 text-slate-100"
                         }`}>
-                          {m.role === "assistant" ? renderMessageContent(text, sessionId, selectedListing.id, (url) => sendMessage({ text: `[VERIFICATION_IMAGE_RECEIVED: ${url}]` })) : text}
+                          {m.role === "assistant"
+                            ? renderMessageContent(text, sessionId, selectedListing.id, (url) => sendMessage({ text: `[VERIFICATION_IMAGE_RECEIVED: ${url}]` }))
+                            : text}
                         </div>
                       </div>
                     )
