@@ -705,17 +705,14 @@ export default function AccommodationClient({
   const selectedListingRef = useRef<Accommodation | null>(null)
   selectedListingRef.current = selectedListing
 
-  // FIXED: Using DefaultChatTransport with prepareSendMessagesRequest to pass dynamic session/accommodation context
+  // FIXED: Using DefaultChatTransport with body option so context params always send correctly
   const { messages, sendMessage, setMessages, status, error: chatError } = useChat({
     transport: new DefaultChatTransport({
       api: "/api/accommodation/negotiate",
-      prepareSendMessagesRequest: ({ messages }) => ({
-        body: {
-          messages,
-          accommodationId: selectedListingRef.current?.id,
-          sessionId,
-          profileName,
-        },
+      body: () => ({
+        accommodationId: selectedListingRef.current?.id,
+        sessionId,
+        profileName,
       }),
     }),
   })
