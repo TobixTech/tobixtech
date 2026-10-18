@@ -11,7 +11,7 @@ type StudentProfile = {
   whatsapp: string | null
 }
 
-export function StudentProfileControl({ pageKey }: { pageKey: "exam-practice" | "study-resources" }) {
+export function StudentProfileControl() {
   const [profile, setProfile] = useState<StudentProfile | null>(null)
   const [profileId, setProfileId] = useState<string | null>(null)
   const [modalOpen, setModalOpen] = useState(false)
@@ -35,15 +35,7 @@ export function StudentProfileControl({ pageKey }: { pageKey: "exam-practice" | 
           if (active) setError(profileError instanceof Error ? profileError.message : "Unable to load your saved profile.")
         }
       } else {
-        try {
-          const key = `tbx-profile-prompted-${pageKey}`
-          if (!window.sessionStorage.getItem(key)) {
-            window.sessionStorage.setItem(key, "1")
-            setModalOpen(true)
-          }
-        } catch {
-          setModalOpen(true)
-        }
+        setModalOpen(true)
       }
       try {
         getDeviceId()
@@ -54,7 +46,7 @@ export function StudentProfileControl({ pageKey }: { pageKey: "exam-practice" | 
     }
     void initialize()
     return () => { active = false }
-  }, [pageKey])
+  }, [])
 
   useEffect(() => {
     if (!menuOpen) return
