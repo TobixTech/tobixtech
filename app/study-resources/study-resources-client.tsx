@@ -193,7 +193,7 @@ export default function StudyResourcesClient({
     <main className="min-h-screen bg-[#f5f7f4] px-4 pb-24 pt-28 text-slate-900 dark:bg-[#080e16] dark:text-slate-100 sm:px-6 sm:pt-32">
       <div className="mx-auto max-w-7xl">
         <div className="relative z-20 mb-4 flex justify-end">
-          <StudentProfileControl pageKey="study-resources" />
+          <StudentProfileControl />
         </div>
         <header className="relative overflow-hidden border-b border-slate-200 pb-10 dark:border-slate-800 sm:pb-14">
           <div aria-hidden="true" className="pointer-events-none absolute -right-4 -top-12 hidden select-none font-serif text-[19rem] leading-none text-cyan-500/[0.045] dark:text-cyan-300/[0.055] lg:block">R</div>
