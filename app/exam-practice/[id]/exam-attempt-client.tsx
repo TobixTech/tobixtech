@@ -56,6 +56,64 @@ type Result = {
   }>
 }
 
+function normalizeResult(value: unknown, questions: Question[]): Result | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null
+  const raw = value as Record<string, unknown>
+  const numeric = (key: string, fallback = 0) => typeof raw[key] === "number" && Number.isFinite(raw[key]) ? raw[key] as number : fallback
+  const answers = Array.isArray(raw.answers)
+    ? raw.answers.filter((answer): answer is Result["answers"][number] => {
+      if (!answer || typeof answer !== "object" || Array.isArray(answer)) return false
+      const item = answer as Record<string, unknown>
+      return typeof item.question_id === "string"
+        && (item.selected_option === null || item.selected_option === undefined || ["a", "b", "c", "d"].includes(String(item.selected_option)))
+        && ["a", "b", "c", "d"].includes(String(item.correct_option))
+        && typeof item.is_correct === "boolean"
+    }).map(answer => ({
+      ...answer,
+      selected_option: answer.selected_option ?? null,
+      explanation: typeof answer.explanation === "string" ? answer.explanation : null,
+    }))
+    : []
+  const answerByQuestion = new Map(answers.map(answer => [answer.question_id, answer]))
+  const derivedTopics = new Map<string, { topic: string; total: number; correct: number; percentage: number }>()
+  for (const question of questions) {
+    const topicName = question.topic?.trim() || "General understanding"
+    const topic = derivedTopics.get(topicName) ?? { topic: topicName, total: 0, correct: 0, percentage: 0 }
+    topic.total += 1
+    if (answerByQuestion.get(question.id)?.is_correct) topic.correct += 1
+    derivedTopics.set(topicName, topic)
+  }
+  const topics = Array.isArray(raw.topics)
+    ? raw.topics.filter((topic): topic is Result["topics"][number] => {
+      if (!topic || typeof topic !== "object" || Array.isArray(topic)) return false
+      const item = topic as Record<string, unknown>
+      return typeof item.topic === "string"
+        && typeof item.total === "number"
+        && typeof item.correct === "number"
+        && typeof item.percentage === "number"
+    })
+    : []
+  const resolvedTopics = topics.length ? topics : [...derivedTopics.values()].map(topic => ({
+    ...topic,
+    percentage: topic.total ? Number(((topic.correct / topic.total) * 100).toFixed(2)) : 0,
+  }))
+  const percentage = numeric("percentage")
+  const timedOut = raw.timed_out === true
+  return {
+    correct_answers: numeric("correct_answers"),
+    wrong_answers: numeric("wrong_answers"),
+    unanswered_questions: numeric("unanswered_questions"),
+    total_questions: numeric("total_questions", questions.length),
+    percentage,
+    passed: typeof raw.passed === "boolean" ? raw.passed : percentage >= numeric("pass_mark", 50) && !timedOut,
+    timed_out: timedOut,
+    pass_mark: numeric("pass_mark", 50),
+    time_used_seconds: numeric("time_used_seconds"),
+    topics: resolvedTopics,
+    answers,
+  }
+}
+
 export default function ExamAttemptClient({
   exam,
   questions,
@@ -87,13 +145,15 @@ export default function ExamAttemptClient({
       })
       const body = await response.json()
       if (!response.ok) throw new Error(body.error || "Unable to submit exam")
-      setResult(body.result as Result)
+      const normalizedResult = normalizeResult(body.result, questions)
+      if (!normalizedResult) throw new Error("The server response did not contain an exam result. Your attempt may have been recorded; contact an administrator before starting another attempt.")
+      setResult(normalizedResult)
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : "Unable to submit exam")
     } finally {
       setSubmitting(false)
     }
-  }, [exam.id, result, submitting])
+  }, [exam.id, questions, result, submitting])
 
   useEffect(() => {
     if (!attemptId || result || submitting) return
@@ -176,7 +236,7 @@ export default function ExamAttemptClient({
               <h3 id="topic-feedback-title" className="text-base font-semibold">Your revision map</h3>
               <p className="mt-1 text-sm text-slate-400">Start with the topics where you missed the most questions.</p>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                {[...result.topics].sort((a, b) => a.percentage - b.percentage).map(topic => (
+                {result.topics.length ? [...result.topics].sort((a, b) => a.percentage - b.percentage).map(topic => (
                   <div key={topic.topic} className="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
                     <div className="flex items-center justify-between gap-3">
                       <p className="text-sm font-semibold text-slate-200">{topic.topic}</p>
@@ -185,7 +245,7 @@ export default function ExamAttemptClient({
                     <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-800"><div className={`h-full rounded-full ${topic.percentage >= 75 ? "bg-emerald-400" : "bg-amber-400"}`} style={{ width: `${topic.percentage}%` }} /></div>
                     <p className="mt-3 text-xs leading-5 text-slate-400">{topic.percentage >= 75 ? "Good progress—keep this topic fresh with a quick review." : `Revision focus: review your ${topic.topic} notes, then explain each missed answer in your own words.`}</p>
                   </div>
-                ))}
+                )) : <p className="rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-sm text-slate-400">There is no topic information for this exam yet. Review the answer explanations below to guide your revision.</p>}
               </div>
             </section>
             <h3 className="mb-3 mt-8 text-lg font-semibold">Review your answers</h3>
