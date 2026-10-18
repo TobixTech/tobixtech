@@ -1,335 +1,211 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import {
-  ArrowLeft,
-  ArrowRight,
-  Bookmark,
-  CheckCircle2,
-  Clock,
-  LayoutGrid,
-  RotateCcw,
-} from "lucide-react"
+import { useMemo, useState } from "react"
+import Link from "next/link"
+import useSWR from "swr"
+import { ArrowUpRight, BookOpen, Clock3, FileQuestion, GraduationCap, ListChecks, RotateCw, Search, X } from "lucide-react"
+import type { PracticeExam } from "@/lib/exam-practice"
 
-interface Question {
-  id: number
-  question: string
-  options: { key: string; text: string }[]
-  subject?: string
+const DEPARTMENTS = ["Computer Science", "Accounting", "Mass Communication"]
+const LEVELS = ["100 Level", "200 Level", "300 Level", "400 Level"]
+
+const fetcher = async (url: string) => {
+  const response = await fetch(url)
+  const body = await response.json()
+  if (!response.ok) throw new Error(body.error || "Unable to load exams")
+  return body.exams as PracticeExam[]
 }
 
-const SAMPLE_QUESTIONS: Question[] = [
-  {
-    id: 1,
-    subject: "Data Structures & Algorithms",
-    question:
-      "What is the worst-case time complexity of searching for an element in a balanced Binary Search Tree (AVL tree) with n nodes?",
-    options: [
-      { key: "A", text: "O(1)" },
-      { key: "B", text: "O(log n)" },
-      { key: "C", text: "O(n)" },
-      { key: "D", text: "O(n log n)" },
-    ],
-  },
-  {
-    id: 2,
-    subject: "Data Structures & Algorithms",
-    question:
-      "Which of the following sorting algorithms is NOT an in-place sorting algorithm by default?",
-    options: [
-      { key: "A", text: "Merge Sort" },
-      { key: "B", text: "Quick Sort" },
-      { key: "C", text: "Insertion Sort" },
-      { key: "D", text: "Heap Sort" },
-    ],
-  },
-]
-
 export default function ExamPracticeClient() {
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [answers, setAnswers] = useState<Record<number, string>>({})
-  const [flagged, setFlagged] = useState<Set<number>>(new Set())
-  const [timeLeft, setTimeLeft] = useState(1800) // 30 minutes in seconds
-  const [showMatrix, setShowMatrix] = useState(false)
+  const [department, setDepartment] = useState("")
+  const [level, setLevel] = useState("")
+  const [search, setSearch] = useState("")
 
-  const currentQ = SAMPLE_QUESTIONS[currentIndex]
-  const totalQuestions = SAMPLE_QUESTIONS.length
-  const answeredCount = Object.keys(answers).length
-  const progressPercent = totalQuestions > 0 ? Math.round((answeredCount / totalQuestions) * 100) : 0
+  const params = new URLSearchParams()
+  if (department) params.set("department", department)
+  if (level) params.set("level", level)
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => (prev > 0 ? prev - 1 : 0))
-    }, 1000)
-    return () => clearInterval(timer)
-  }, [])
+  const { data: exams = [], error, isLoading: loading, mutate } = useSWR<PracticeExam[]>(`/api/exam-practice?${params}`, fetcher)
 
-  const formatTime = (secs: number) => {
-    const m = Math.floor(secs / 60)
-    const s = secs % 60
-    return `${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`
-  }
+  const filteredExams = useMemo(
+    () => exams.filter(exam => `${exam.title} ${exam.subject} ${exam.department}`.toLowerCase().includes(search.toLowerCase())),
+    [exams, search]
+  )
 
-  const handleSelectOption = (key: string) => {
-    setAnswers((prev) => ({ ...prev, [currentIndex]: key }))
-  }
-
-  const toggleFlag = () => {
-    setFlagged((prev) => {
-      const next = new Set(prev)
-      if (next.has(currentIndex)) next.delete(currentIndex)
-      else next.add(currentIndex)
-      return next
-    })
-  }
-
-  const clearAnswer = () => {
-    setAnswers((prev) => {
-      const next = { ...prev }
-      delete next[currentIndex]
-      return next
-    })
-  }
-
-  // Prevent SWC JSX parser confusion
-  const isLowTime = Boolean(timeLeft <= 300)
+  const totalQuestions = filteredExams.reduce((sum, exam) => sum + (exam.total_questions || 0), 0)
+  const hasFilters = Boolean(department || level || search)
+  const clearFilters = () => { setDepartment(""); setLevel(""); setSearch("") }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#070d17] text-[#e6edf5]">
-      {/* 1. TOP STICKY TEST BAR */}
-      <header className="sticky top-0 z-30 border-b border-[#1b2738] bg-[#0c1626]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-400/20 bg-cyan-400/10 text-xs font-bold text-cyan-300">
-              CBT
-            </span>
-            <div>
-              <h2 className="text-sm font-semibold text-white">COS 201 Practice Exam</h2>
-              <p className="hidden text-[11px] text-[#718198] sm:block">200 Level • {totalQuestions} Questions</p>
+    <main className="min-h-screen bg-[#070d17] px-4 pb-24 pt-14 text-[#e6edf5] sm:px-6 lg:pt-20">
+      <section className="mx-auto max-w-6xl">
+        {/* Header */}
+        <header className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div className="max-w-2xl">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-400 text-[#070d17]">
+              <GraduationCap size={26} strokeWidth={2.25} />
             </div>
+            <h1 className="mt-6 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+              Practise like it&apos;s the real exam.
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-7 text-[#a9b8ca] sm:text-lg">
+              Timed questions for your department and level. Finish a test, then go through every answer to see where you lost marks.
+            </p>
           </div>
 
-          <div className="flex items-center gap-3 sm:gap-4">
-            <div
-              className={`flex items-center gap-2 rounded-xl border px-3 py-1.5 font-mono text-sm font-bold tracking-wider ${
-                isLowTime
-                  ? "animate-pulse border-rose-500/40 bg-rose-500/10 text-rose-300"
-                  : "border-[#26374d] bg-[#070d17] text-cyan-300"
-              }`}
-            >
-              <Clock size={16} />
-              <span>{formatTime(timeLeft)}</span>
-            </div>
+          {!loading && !error && (
+            <dl className="grid grid-cols-2 divide-x divide-[#1b2738] self-end rounded-2xl border border-[#1b2738] bg-[#0c1626] text-left">
+              <div className="px-6 py-4">
+                <dd className="text-3xl font-semibold tabular-nums text-cyan-300">{filteredExams.length}</dd>
+                <dt className="mt-1 text-xs text-[#a9b8ca]">{filteredExams.length === 1 ? "exam" : "exams"}</dt>
+              </div>
+              <div className="px-6 py-4">
+                <dd className="text-3xl font-semibold tabular-nums text-cyan-300">{totalQuestions}</dd>
+                <dt className="mt-1 text-xs text-[#a9b8ca]">questions</dt>
+              </div>
+            </dl>
+          )}
+        </header>
 
-            <button
-              type="button"
-              onClick={() => setShowMatrix(!showMatrix)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#26374d] bg-[#121f33] px-3 py-1.5 text-xs font-medium text-[#a9b8ca] transition hover:border-cyan-400/40 hover:text-white"
-            >
-              <LayoutGrid size={15} />
-              <span className="hidden sm:inline">Palette</span>
-            </button>
-
-            <button
-              type="button"
-              className="rounded-xl bg-cyan-400 px-4 py-1.5 text-xs font-semibold text-[#070d17] transition hover:bg-cyan-300"
-            >
-              Submit
-            </button>
+        {/* Filters */}
+        <div className="sticky top-0 z-10 -mx-4 mt-10 border-y border-[#1b2738] bg-[#070d17]/90 px-4 py-4 backdrop-blur sm:-mx-6 sm:px-6">
+          <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_14rem]">
+            <label className="relative block">
+              <span className="sr-only">Search exams</span>
+              <Search className="pointer-events-none absolute left-3.5 top-3.5 text-[#718198]" size={18} />
+              <input
+                value={search}
+                onChange={event => setSearch(event.target.value)}
+                placeholder="Search by subject or exam title"
+                className="h-12 w-full rounded-xl border border-[#26374d] bg-[#0c1626] pl-11 pr-10 text-sm placeholder:text-[#718198] outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+              />
+              {search && (
+                <button type="button" onClick={() => setSearch("")} aria-label="Clear search" className="absolute right-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-lg text-[#a9b8ca] hover:bg-[#17263a] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">
+                  <X size={16} />
+                </button>
+              )}
+            </label>
+            <label>
+              <span className="sr-only">Department</span>
+              <select
+                value={department}
+                onChange={event => setDepartment(event.target.value)}
+                className="h-12 w-full rounded-xl border border-[#26374d] bg-[#0c1626] px-3.5 text-sm outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/20"
+              >
+                <option value="">All departments</option>
+                {DEPARTMENTS.map(item => <option key={item} value={item}>{item}</option>)}
+              </select>
+            </label>
           </div>
-        </div>
 
-        <div className="h-1 w-full bg-[#1b2738]">
-          <div
-            className="h-full bg-cyan-400 transition-all duration-300"
-            style={{ width: `${progressPercent}%` }}
-          />
-        </div>
-      </header>
-
-      {/* 2. MAIN BODY */}
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-8 sm:px-6">
-        <div className="grid gap-8 lg:grid-cols-[1fr_280px]">
-          <section className="flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between border-b border-[#1b2738] pb-4">
-                <div className="flex items-center gap-2">
-                  <span className="rounded-md border border-cyan-400/20 bg-cyan-400/10 px-2.5 py-1 text-xs font-bold text-cyan-300">
-                    Question {currentIndex + 1} of {totalQuestions}
-                  </span>
-                  {currentQ?.subject && (
-                    <span className="hidden text-xs text-[#718198] sm:inline">• {currentQ.subject}</span>
-                  )}
-                </div>
-
+          <div role="group" aria-label="Filter by level" className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1">
+            {["", ...LEVELS].map(item => {
+              const active = level === item
+              return (
                 <button
+                  key={item || "all"}
                   type="button"
-                  onClick={toggleFlag}
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
-                    flagged.has(currentIndex)
-                      ? "border-amber-400/40 bg-amber-400/10 text-amber-300"
-                      : "border-[#26374d] text-[#718198] hover:text-white"
+                  aria-pressed={active}
+                  onClick={() => setLevel(item)}
+                  className={`h-9 shrink-0 rounded-full border px-4 text-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 ${
+                    active
+                      ? "border-cyan-400 bg-cyan-400 font-semibold text-[#070d17]"
+                      : "border-[#26374d] bg-[#0c1626] text-[#a9b8ca] hover:border-cyan-400/50 hover:text-white"
                   }`}
                 >
-                  <Bookmark size={14} className={flagged.has(currentIndex) ? "fill-amber-300" : ""} />
-                  <span>{flagged.has(currentIndex) ? "Flagged" : "Flag"}</span>
+                  {item || "All levels"}
                 </button>
-              </div>
-
-              <div className="mt-6">
-                <h3 className="text-lg font-medium leading-relaxed text-[#e6edf5] sm:text-xl">
-                  {currentQ?.question}
-                </h3>
-              </div>
-
-              {/* Options */}
-              <fieldset className="mt-8 space-y-3.5">
-                <legend className="sr-only">Choose an answer</legend>
-                {currentQ?.options.map((option) => {
-                  const isSelected = answers[currentIndex] === option.key
-                  return (
-                    <button
-                      key={option.key}
-                      type="button"
-                      onClick={() => handleSelectOption(option.key)}
-                      className={`group relative flex w-full items-center gap-4 rounded-2xl border p-4 text-left transition-all duration-150 ${
-                        isSelected
-                          ? "border-cyan-400 bg-cyan-400/[0.08] ring-1 ring-cyan-400"
-                          : "border-[#1b2738] bg-[#0c1626] hover:border-[#26374d] hover:bg-[#101c2e]"
-                      }`}
-                    >
-                      <span
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border text-sm font-bold transition-all ${
-                          isSelected
-                            ? "border-cyan-400 bg-cyan-400 text-[#070d17]"
-                            : "border-[#26374d] bg-[#070d17] text-[#a9b8ca] group-hover:border-cyan-400/50 group-hover:text-white"
-                        }`}
-                      >
-                        {option.key}
-                      </span>
-
-                      <span
-                        className={`text-sm sm:text-base font-normal leading-relaxed ${
-                          isSelected ? "font-medium text-white" : "text-[#a9b8ca] group-hover:text-white"
-                        }`}
-                      >
-                        {option.text}
-                      </span>
-
-                      {isSelected && (
-                        <CheckCircle2 className="ml-auto shrink-0 text-cyan-400" size={18} />
-                      )}
-                    </button>
-                  )
-                })}
-              </fieldset>
-
-              {answers[currentIndex] && (
-                <div className="mt-4 flex justify-end">
-                  <button
-                    type="button"
-                    onClick={clearAnswer}
-                    className="inline-flex items-center gap-1 text-xs text-[#718198] transition hover:text-cyan-300"
-                  >
-                    <RotateCcw size={12} /> Clear answer
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {/* Navigation buttons */}
-            <nav aria-label="Question Navigation" className="mt-12 flex items-center justify-between border-t border-[#1b2738] pt-6">
-              <button
-                type="button"
-                disabled={currentIndex === 0}
-                onClick={() => setCurrentIndex((prev) => prev - 1)}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#26374d] bg-[#0c1626] px-4 py-2.5 text-xs font-semibold text-[#a9b8ca] transition hover:border-cyan-400/40 hover:text-white disabled:pointer-events-none disabled:opacity-30"
-              >
-                <ArrowLeft size={16} /> Previous
+              )
+            })}
+            {hasFilters && (
+              <button type="button" onClick={clearFilters} className="ml-auto h-9 shrink-0 rounded-full px-3 text-sm text-cyan-300 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">
+                Clear filters
               </button>
+            )}
+          </div>
+        </div>
 
-              <span className="hidden text-xs text-[#718198] sm:block">
-                Press <kbd className="rounded border border-[#26374d] bg-[#070d17] px-1.5 py-0.5 text-[10px]">A-D</kbd> to select
-              </span>
+        {/* Error */}
+        {error && (
+          <div role="alert" className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-400/30 bg-rose-400/10 p-4 text-sm text-rose-200">
+            <span>{error.message}</span>
+            <button type="button" onClick={() => mutate()} className="inline-flex items-center gap-2 rounded-lg border border-rose-300/30 px-3 py-1.5 font-medium hover:bg-rose-400/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-rose-300">
+              <RotateCw size={14} /> Try again
+            </button>
+          </div>
+        )}
 
-              {currentIndex < totalQuestions - 1 ? (
-                <button
-                  type="button"
-                  onClick={() => setCurrentIndex((prev) => prev + 1)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-2.5 text-xs font-semibold text-[#070d17] transition hover:bg-cyan-300"
-                >
-                  Next <ArrowRight size={16} />
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className="inline-flex items-center gap-2 rounded-xl bg-emerald-400 px-5 py-2.5 text-xs font-semibold text-[#070d17] transition hover:bg-emerald-300"
-                >
-                  Review & Submit
+        {/* Results */}
+        <div aria-live="polite" className="mt-8">
+          {loading ? (
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3" aria-busy="true">
+              {Array.from({ length: 6 }).map((_, index) => (
+                <div key={index} className="h-60 rounded-2xl border border-[#1b2738] bg-[#0c1626] p-5 motion-safe:animate-pulse">
+                  <div className="h-5 w-24 rounded-full bg-[#17263a]" />
+                  <div className="mt-8 h-5 w-3/4 rounded bg-[#17263a]" />
+                  <div className="mt-3 h-4 w-full rounded bg-[#122033]" />
+                  <div className="mt-2 h-4 w-2/3 rounded bg-[#122033]" />
+                </div>
+              ))}
+            </div>
+          ) : !error && filteredExams.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-[#26374d] bg-[#0c1626] px-6 py-16 text-center">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-300"><FileQuestion size={28} /></div>
+              <h2 className="mt-5 text-xl font-semibold">{hasFilters ? "No exams match your filters" : "No exams published yet"}</h2>
+              <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#a9b8ca]">
+                {hasFilters ? "Try a different department or level, or search with fewer words." : "We're preparing questions for each department. Check back soon."}
+              </p>
+              {hasFilters && (
+                <button type="button" onClick={clearFilters} className="mt-6 h-10 rounded-xl bg-cyan-400 px-5 text-sm font-semibold text-[#070d17] hover:bg-cyan-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400">
+                  Clear filters
                 </button>
               )}
-            </nav>
-          </section>
-
-          {/* Question overview drawer */}
-          <aside
-            className={`rounded-2xl border border-[#1b2738] bg-[#0c1626] p-5 lg:block ${
-              showMatrix ? "block" : "hidden"
-            }`}
-          >
-            <div className="flex items-center justify-between border-b border-[#1b2738] pb-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#a9b8ca]">Question Overview</h4>
-              <span className="text-xs font-semibold text-cyan-300">{answeredCount}/{totalQuestions}</span>
             </div>
-
-            <div className="my-4 grid grid-cols-2 gap-2 text-[11px] text-[#718198]">
-              <span className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-cyan-400" /> Answered
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-amber-400" /> Flagged
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-[#1b2738]" /> Unanswered
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full border border-cyan-400" /> Current
-              </span>
-            </div>
-
-            <div className="grid max-h-[340px] grid-cols-5 gap-2 overflow-y-auto pr-1 pt-2">
-              {SAMPLE_QUESTIONS.map((_, idx) => {
-                const isCurrent = idx === currentIndex
-                const isAnswered = answers[idx] !== undefined
-                const isFlagged = flagged.has(idx)
-
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => {
-                      setCurrentIndex(idx)
-                      setShowMatrix(false)
-                    }}
-                    className={`relative flex h-9 w-full items-center justify-center rounded-lg text-xs font-semibold transition ${
-                      isCurrent
-                        ? "bg-cyan-400/20 text-white ring-2 ring-cyan-400"
-                        : isAnswered
-                        ? "bg-cyan-400 text-[#070d17]"
-                        : "border border-[#26374d] bg-[#070d17] text-[#a9b8ca] hover:border-cyan-400/40"
-                    }`}
+          ) : (
+            <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {filteredExams.map(exam => (
+                <li key={exam.id}>
+                  {/* Update this href to match your exam route */}
+                  <Link
+                    href={`/exam-practice/${exam.id}`}
+                    className="group flex h-full flex-col rounded-2xl border border-[#1b2738] bg-[#0c1626] p-5 transition-colors hover:border-cyan-400/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400"
                   >
-                    {idx + 1}
-                    {isFlagged && (
-                      <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-[#0c1626]" />
-                    )}
-                  </button>
-                )
-              })}
-            </div>
-          </aside>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="inline-flex items-center gap-2 text-sm text-[#a9b8ca]">
+                        <BookOpen size={16} className="text-cyan-300" />
+                        <span className="line-clamp-1">{exam.subject}</span>
+                      </span>
+                      <span className="shrink-0 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-1 text-xs font-medium text-cyan-300">{exam.level}</span>
+                    </div>
+
+                    <h2 className="mt-5 text-xl font-semibold leading-snug tracking-tight">{exam.title}</h2>
+                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-[#a9b8ca]">
+                      {exam.description || `${exam.subject} practice questions for ${exam.department}.`}
+                    </p>
+
+                    <div className="mt-auto pt-6">
+                      <div className="grid grid-cols-2 divide-x divide-[#1b2738] rounded-xl bg-[#070d17] text-sm">
+                        <div className="flex items-center gap-2 px-4 py-3">
+                          <ListChecks size={16} className="text-cyan-300" />
+                          <span><b className="font-semibold tabular-nums">{exam.total_questions}</b> <span className="text-[#a9b8ca]">questions</span></span>
+                        </div>
+                        <div className="flex items-center gap-2 px-4 py-3">
+                          <Clock3 size={16} className="text-cyan-300" />
+                          <span><b className="font-semibold tabular-nums">{exam.duration_minutes}</b> <span className="text-[#a9b8ca]">mins</span></span>
+                        </div>
+                      </div>
+                      <div className="mt-4 flex items-center justify-between text-sm font-semibold text-cyan-300">
+                        <span>Start practice</span>
+                        <ArrowUpRight size={18} className="motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
+                      </div>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   )
 }
