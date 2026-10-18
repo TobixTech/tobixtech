@@ -4,15 +4,18 @@ import { useCallback, useEffect, useState } from "react"
 import {
   BookOpen,
   Check,
+  Download,
   Eye,
   EyeOff,
   FileQuestion,
+  FileSpreadsheet,
   FileText,
   Loader2,
   Pencil,
   Plus,
   RefreshCw,
   Trash2,
+  Upload,
   X,
 } from "lucide-react"
 
@@ -23,6 +26,7 @@ type Exam = {
   department: string
   level: string
   subject: string
+  course_code: string | null
   duration_minutes: number
   total_questions: number
   published: boolean
@@ -66,6 +70,7 @@ const blankExam: ExamForm = {
   department: "",
   level: "",
   subject: "",
+  course_code: "",
   duration_minutes: 30,
   published: false,
 }
@@ -104,6 +109,191 @@ async function requestLibrary(url: string, init?: RequestInit) {
   if (!response.ok) throw new Error(body?.error || `Request failed (${response.status})`)
   if (!body) throw new Error("The server returned an unexpected response")
   return body
+}
+
+type ImportQuestion = {
+  subject: string
+  course_code: string
+  question_text: string
+  option_a: string
+  option_b: string
+  option_c: string
+  option_d: string
+  correct_option: string
+  explanation: string
+  topic: string
+  difficulty: string
+}
+
+function parseCsv(text: string) {
+  const rows: string[][] = []
+  let row: string[] = []
+  let field = ""
+  let quoted = false
+  for (let index = 0; index < text.length; index += 1) {
+    const character = text[index]
+    if (quoted) {
+      if (character === '"' && text[index + 1] === '"') {
+        field += '"'
+        index += 1
+      } else if (character === '"') {
+        quoted = false
+      } else {
+        field += character
+      }
+    } else if (character === '"' && field.length === 0) {
+      quoted = true
+    } else if (character === ",") {
+      row.push(field)
+      field = ""
+    } else if (character === "\n" || character === "\r") {
+      row.push(field)
+      if (row.some(cell => cell.trim())) rows.push(row)
+      row = []
+      field = ""
+      if (character === "\r" && text[index + 1] === "\n") index += 1
+    } else {
+      field += character
+    }
+  }
+  if (quoted) throw new Error("The CSV has an unclosed quoted cell.")
+  row.push(field)
+  if (row.some(cell => cell.trim())) rows.push(row)
+  return rows
+}
+
+const csvHeaders = ["subject", "course_code", "question_text", "option_a", "option_b", "option_c", "option_d", "correct_option", "explanation", "topic", "difficulty"]
+const csvTemplate = `${csvHeaders.join(",")}\n"Introduction to Computing",CSC101,"Which component processes instructions?","CPU","Monitor","Keyboard","Mouse",a,"The CPU executes program instructions.","Computer hardware",easy\n`
+
+function downloadQuestionTemplate() {
+  const blob = new Blob([csvTemplate], { type: "text/csv;charset=utf-8" })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement("a")
+  link.href = url
+  link.download = "exam-questions-template.csv"
+  link.click()
+  URL.revokeObjectURL(url)
+}
+
+function QuestionFileImporter({ exam, onImported }: { exam: Exam; onImported: () => void }) {
+  const [questions, setQuestions] = useState<ImportQuestion[]>([])
+  const [fileName, setFileName] = useState("")
+  const [error, setError] = useState("")
+  const [message, setMessage] = useState("")
+  const [importing, setImporting] = useState(false)
+
+  async function readFile(file?: File) {
+    setError("")
+    setMessage("")
+    setQuestions([])
+    setFileName("")
+    if (!file) return
+    if (exam.published) {
+      setError("Unpublish this exam before importing. Review the questions, then publish the exam again.")
+      return
+    }
+    if (!file.name.toLowerCase().endsWith(".csv")) {
+      setError("For this importer, upload a CSV file. Download the template to use the required format.")
+      return
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      setError("CSV files must be 2 MB or smaller.")
+      return
+    }
+    try {
+      const rows = parseCsv(await file.text())
+      const headers = rows.shift()?.map(header => header.trim().toLowerCase()) ?? []
+      const indexes = new Map(headers.map((header, index) => [header, index]))
+      const missingHeaders = csvHeaders.slice(0, 8).filter(header => !indexes.has(header))
+      if (missingHeaders.length) throw new Error(`Missing required columns: ${missingHeaders.join(", ")}.`)
+      const parsed = rows.map((row, index) => {
+        const cell = (header: string) => row[indexes.get(header) ?? -1]?.trim() ?? ""
+        const correctOption = cell("correct_option").toLowerCase()
+        if (!cell("subject") || !cell("course_code")) throw new Error(`Row ${index + 2} needs a subject and course_code.`)
+        if (!cell("question_text") || ["option_a", "option_b", "option_c", "option_d"].some(key => !cell(key))) {
+          throw new Error(`Row ${index + 2} needs a question and all four options.`)
+        }
+        if (!["a", "b", "c", "d"].includes(correctOption)) throw new Error(`Row ${index + 2} correct_option must be a, b, c, or d.`)
+        const difficulty = cell("difficulty").toLowerCase() || "medium"
+        if (!["easy", "medium", "hard"].includes(difficulty)) throw new Error(`Row ${index + 2} difficulty must be easy, medium, or hard.`)
+        return {
+          subject: cell("subject"),
+          course_code: cell("course_code").replace(/\s+/g, "").toUpperCase(),
+          question_text: cell("question_text"),
+          option_a: cell("option_a"),
+          option_b: cell("option_b"),
+          option_c: cell("option_c"),
+          option_d: cell("option_d"),
+          correct_option: correctOption,
+          explanation: cell("explanation"),
+          topic: cell("topic"),
+          difficulty,
+        }
+      })
+      if (!parsed.length) throw new Error("The CSV has no question rows.")
+      if (parsed.length > 500) throw new Error("Import up to 500 questions at a time.")
+      const courseCode = (exam.course_code ?? "").replace(/\s+/g, "").toUpperCase()
+      if (!courseCode) throw new Error("Add a course code to this exam before importing questions.")
+      const mismatch = parsed.find(row => row.subject.toLocaleLowerCase() !== exam.subject.trim().toLocaleLowerCase() || row.course_code !== courseCode)
+      if (mismatch) throw new Error(`File subject/course_code must match this exam: ${exam.subject} / ${exam.course_code}.`)
+      setQuestions(parsed)
+      setFileName(file.name)
+    } catch (parseError) {
+      setError(parseError instanceof Error ? parseError.message : "Unable to read this CSV file.")
+    }
+  }
+
+  async function importQuestions() {
+    if (!questions.length) return
+    setImporting(true)
+    setError("")
+    setMessage("")
+    try {
+      const result = await requestLibrary("/api/admin/learning-library", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "import_questions", exam_id: exam.id, questions }),
+      })
+      setMessage(`${result.imported} questions imported into ${exam.course_code}.`)
+      setQuestions([])
+      setFileName("")
+      onImported()
+    } catch (importError) {
+      setError(importError instanceof Error ? importError.message : "Unable to import questions.")
+    } finally {
+      setImporting(false)
+    }
+  }
+
+  return (
+    <div className="space-y-3 rounded-xl border border-cyan-900/60 bg-cyan-950/10 p-4">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h4 className="flex items-center gap-2 text-sm font-semibold text-white"><FileSpreadsheet size={16} className="text-cyan-300" /> Import question CSV</h4>
+          <p className="mt-1 text-xs leading-5 text-slate-400">Every row includes its subject and course code. Import into a draft exam, review the questions, then publish when ready.</p>
+        </div>
+        <button type="button" onClick={downloadQuestionTemplate} className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 hover:text-cyan-200"><Download size={14} /> Download template</button>
+      </div>
+      {exam.published && <p className="rounded-lg border border-amber-500/25 bg-amber-500/10 p-3 text-xs text-amber-200">Unpublish this exam before importing so students do not see unreviewed questions.</p>}
+      <label className={`flex items-center justify-center gap-2 rounded-lg border border-dashed border-slate-700 bg-slate-950/50 px-4 py-4 text-sm text-slate-300 transition ${exam.published ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:border-cyan-500"}`}>
+        <Upload size={16} className="text-cyan-300" />
+        {fileName || (exam.published ? "Unpublish exam to import" : "Choose a .csv question file")}
+        <input type="file" accept=".csv,text/csv" disabled={exam.published} className="sr-only" onChange={event => { void readFile(event.target.files?.[0]); event.currentTarget.value = "" }} />
+      </label>
+      {questions.length > 0 && (
+        <div className="rounded-lg border border-slate-800 bg-slate-950/60 p-3">
+          <p className="text-xs font-semibold text-emerald-300">{questions.length} questions ready for {exam.course_code} · {exam.subject}</p>
+          <ul className="mt-2 space-y-1.5 text-xs text-slate-400">
+            {questions.slice(0, 3).map((question, index) => <li key={`${index}-${question.question_text}`} className="truncate">{index + 1}. {question.question_text}</li>)}
+            {questions.length > 3 && <li>…and {questions.length - 3} more</li>}
+          </ul>
+        </div>
+      )}
+      {error && <p role="alert" className="text-xs text-rose-300">{error}</p>}
+      {message && <p role="status" className="text-xs text-emerald-300">{message}</p>}
+      {questions.length > 0 && <button type="button" onClick={() => void importQuestions()} disabled={importing || exam.published} className="inline-flex h-9 items-center gap-2 rounded-lg bg-cyan-400 px-3 text-xs font-bold text-slate-950 hover:bg-cyan-300 disabled:opacity-50"><Check size={14} />{importing ? "Importing…" : `Import ${questions.length} questions`}</button>}
+    </div>
+  )
 }
 
 export function LearningLibraryTab() {
@@ -217,6 +407,7 @@ export function LearningLibraryTab() {
                   <label><span className={labelClass}>Subject</span><input required value={examForm.subject} onChange={event => setExamForm({ ...examForm, subject: event.target.value })} className={inputClass} /></label>
                   <label><span className={labelClass}>Duration (minutes)</span><input required type="number" min={1} max={1440} value={examForm.duration_minutes} onChange={event => setExamForm({ ...examForm, duration_minutes: Number(event.target.value) })} className={inputClass} /></label>
                 </div>
+                <label className="block"><span className={labelClass}>Course code (required for file imports)</span><input value={examForm.course_code ?? ""} onChange={event => setExamForm({ ...examForm, course_code: event.target.value.toUpperCase() })} maxLength={40} placeholder="e.g. CSC 101" className={inputClass} /></label>
                 <label className="block"><span className={labelClass}>Description</span><textarea rows={2} value={examForm.description ?? ""} onChange={event => setExamForm({ ...examForm, description: event.target.value })} className={inputClass} /></label>
                 <label className="flex items-center gap-2 text-sm text-slate-300"><input type="checkbox" checked={examForm.published} onChange={event => setExamForm({ ...examForm, published: event.target.checked })} className="accent-cyan-400" />Published on exam practice page</label>
                 <button disabled={saving} className="inline-flex h-10 items-center gap-2 rounded-lg bg-cyan-400 px-4 text-sm font-bold text-slate-950 hover:bg-cyan-300 disabled:opacity-50"><Check size={15} />{saving ? "Saving…" : "Save exam"}</button>
@@ -226,7 +417,7 @@ export function LearningLibraryTab() {
               <article key={exam.id} className={`rounded-xl border p-3.5 transition ${selectedExam === exam.id ? "border-cyan-700 bg-cyan-950/20" : "border-slate-800 bg-slate-900/70"}`}>
                 <button type="button" onClick={() => setSelectedExam(exam.id)} className="w-full text-left">
                   <div className="flex items-start justify-between gap-3"><h4 className="font-medium text-white">{exam.title}</h4><span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-semibold ${exam.published ? "bg-emerald-950 text-emerald-300" : "bg-slate-800 text-slate-400"}`}>{exam.published ? "Published" : "Draft"}</span></div>
-                  <p className="mt-1 text-xs text-slate-400">{exam.department} · {exam.level} · {exam.subject}</p>
+                  <p className="mt-1 text-xs text-slate-400">{exam.department} · {exam.level} · {exam.course_code ? `${exam.course_code} · ` : ""}{exam.subject}</p>
                   <p className="mt-2 text-[11px] text-slate-500">{exam.total_questions} questions · {exam.duration_minutes} min</p>
                 </button>
                 <div className="mt-3 flex gap-2 border-t border-slate-800 pt-2.5">
@@ -262,6 +453,16 @@ export function LearningLibraryTab() {
                 <label className="block"><span className={labelClass}>Explanation (optional)</span><textarea rows={2} value={questionForm.explanation ?? ""} onChange={event => setQuestionForm({ ...questionForm, explanation: event.target.value })} className={inputClass} /></label>
                 <button disabled={saving} className="inline-flex h-10 items-center gap-2 rounded-lg bg-cyan-400 px-4 text-sm font-bold text-slate-950 hover:bg-cyan-300 disabled:opacity-50"><Check size={15} />{saving ? "Saving…" : "Save question"}</button>
               </form>
+            )}
+            {currentExam && (
+              <QuestionFileImporter
+                exam={currentExam}
+                onImported={() => {
+                  setError("")
+                  setMessage("Question file imported and exam question count updated.")
+                  void load()
+                }}
+              />
             )}
             {currentQuestions.map((question, index) => (
               <article key={question.id} className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
