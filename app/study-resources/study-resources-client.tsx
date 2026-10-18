@@ -1,11 +1,13 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import {
   ArrowUpRight,
   BookOpen,
   BookOpenCheck,
+  Check,
+  ChevronDown,
   FileQuestion,
   FileText,
   GraduationCap,
@@ -16,6 +18,119 @@ import {
   SearchX,
 } from "lucide-react"
 import type { StudentResource } from "@/lib/student-resources"
+
+function FilterDropdown({
+  label,
+  value,
+  onChange,
+  options,
+  allLabel,
+}: {
+  label: string
+  value: string
+  onChange: (value: string) => void
+  options: string[]
+  allLabel: string
+}) {
+  const [open, setOpen] = useState(false)
+  const [active, setActive] = useState(0)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const buttonRef = useRef<HTMLButtonElement>(null)
+  const id = `resource-filter-${label.toLowerCase().replace(/\s+/g, "-")}`
+  const items = [{ value: allLabel, text: allLabel }, ...options.map(option => ({ value: option, text: option }))]
+  const selected = items.find(item => item.value === value) ?? items[0]
+
+  useEffect(() => {
+    if (!open) return
+    const onPointerDown = (event: PointerEvent) => {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false)
+    }
+    document.addEventListener("pointerdown", onPointerDown)
+    return () => document.removeEventListener("pointerdown", onPointerDown)
+  }, [open])
+
+  const toggle = () => {
+    setActive(Math.max(0, items.findIndex(item => item.value === value)))
+    setOpen(current => !current)
+  }
+  const choose = (next: string) => {
+    onChange(next)
+    setOpen(false)
+    buttonRef.current?.focus()
+  }
+  const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape" && open) {
+      event.preventDefault()
+      setOpen(false)
+      buttonRef.current?.focus()
+      return
+    }
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault()
+      if (!open) {
+        setActive(Math.max(0, items.findIndex(item => item.value === value)))
+        setOpen(true)
+        return
+      }
+      setActive(current => (current + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length)
+    }
+    if (event.key === "Enter" && open) {
+      event.preventDefault()
+      choose(items[active].value)
+    }
+  }
+
+  return (
+    <div ref={rootRef} className="relative" onKeyDown={onKeyDown}>
+      <span className="mb-2 block text-xs font-medium text-slate-600 dark:text-slate-400">{label}</span>
+      <button
+        ref={buttonRef}
+        id={`${id}-button`}
+        type="button"
+        role="combobox"
+        aria-label={label}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={`${id}-listbox`}
+        aria-activedescendant={open ? `${id}-option-${active}` : undefined}
+        onClick={toggle}
+        className={`flex h-11 w-full items-center justify-between rounded-lg border bg-white px-3 text-left text-sm outline-none transition hover:border-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/20 dark:bg-slate-900 ${open ? "border-cyan-500 ring-2 ring-cyan-500/15 dark:border-cyan-400" : "border-slate-200 dark:border-slate-700"}`}
+      >
+        <span className={`truncate ${value !== allLabel ? "font-medium text-slate-800 dark:text-slate-100" : "text-slate-500 dark:text-slate-400"}`}>{selected.text}</span>
+        <ChevronDown size={16} className={`ml-2 shrink-0 transition-transform duration-300 ${open ? "rotate-180 text-cyan-500 dark:text-cyan-300" : "text-slate-400"}`} />
+      </button>
+      <div
+        id={`${id}-listbox`}
+        role="listbox"
+        aria-label={label}
+        aria-hidden={!open}
+        className={`absolute left-0 top-full z-30 mt-3 w-full min-w-[220px] origin-top-left rounded-xl border border-cyan-400/25 bg-white p-1.5 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.28),0_0_24px_-8px_rgba(34,211,238,0.3)] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] dark:bg-slate-900 dark:shadow-[0_20px_42px_-14px_rgba(0,0,0,0.72),0_0_26px_-8px_rgba(34,211,238,0.3)] ${open ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none -translate-y-3 scale-75 opacity-0"}`}
+      >
+        <span aria-hidden="true" className="absolute -top-[7px] left-5 h-3.5 w-3.5 rotate-45 rounded-sm border-l border-t border-cyan-400/25 bg-white dark:bg-slate-900" />
+        {items.map((item, index) => {
+          const isSelected = item.value === value
+          return (
+            <button
+              key={item.value}
+              id={`${id}-option-${index}`}
+              type="button"
+              role="option"
+              aria-selected={isSelected}
+              tabIndex={-1}
+              onClick={() => choose(item.value)}
+              onMouseEnter={() => setActive(index)}
+              style={{ transitionDelay: open ? `${index * 35 + 60}ms` : "0ms" }}
+              className={`relative flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm transition-[opacity,transform,background-color,color] duration-300 ${open ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"} ${index === active ? "bg-cyan-50 text-cyan-800 dark:bg-cyan-400/10 dark:text-cyan-200" : "text-slate-600 dark:text-slate-300"} ${isSelected ? "font-semibold text-cyan-700 dark:text-cyan-300" : ""}`}
+            >
+              <span className="truncate">{item.text}</span>
+              {isSelected && <Check size={15} className="ml-2 shrink-0 text-cyan-600 dark:text-cyan-300" />}
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
 
 function ResourceIcon({ fileType }: { fileType: string }) {
   if (fileType === "video") return <PlayCircle size={19} />
@@ -114,21 +229,13 @@ export default function StudyResourcesClient({
               </span>
             </label>
 
-            <label className="mt-4 block">
-              <span className="mb-2 block text-xs font-medium text-slate-600 dark:text-slate-400">Department</span>
-              <select value={department} onChange={event => setDepartment(event.target.value)} className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none transition focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
-                <option>All departments</option>
-                {departments.map(value => <option key={value}>{value}</option>)}
-              </select>
-            </label>
+            <div className="mt-4">
+              <FilterDropdown label="Department" value={department} onChange={setDepartment} options={departments} allLabel="All departments" />
+            </div>
 
-            <label className="mt-4 block">
-              <span className="mb-2 block text-xs font-medium text-slate-600 dark:text-slate-400">Level</span>
-              <select value={level} onChange={event => setLevel(event.target.value)} className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none transition focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
-                <option>All levels</option>
-                {levels.map(value => <option key={value}>{value}</option>)}
-              </select>
-            </label>
+            <div className="mt-4">
+              <FilterDropdown label="Level" value={level} onChange={setLevel} options={levels} allLabel="All levels" />
+            </div>
 
             <div className="mt-6 border-t border-slate-200 pt-5 dark:border-slate-800">
               <p className="mb-3 text-xs font-medium text-slate-600 dark:text-slate-400">Resource type</p>
