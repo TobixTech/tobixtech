@@ -11,33 +11,72 @@ import { createClient } from "@/lib/supabase/client"
 const DEVICE_ID_KEY = "tbx_device_id"
 const USER_EMAIL_KEY = "tbx_user_email"
 const USER_INFO_KEY = "tbx_user_info"
+const DEVICE_ID_COOKIE = "tbx_device_id"
+let memoryDeviceId: string | null = null
+let memoryEmail: string | null = null
+let memoryUserInfo: ReturnType<typeof getLocalUserInfo> = null
 
 // Get or create a stable device ID - ONE per browser, persisted forever
 export function getDeviceId(): string {
   if (typeof window === "undefined") return "server"
-  
-  // Check localStorage first - this is the source of truth
-  let deviceId = localStorage.getItem(DEVICE_ID_KEY)
-  
-  if (!deviceId) {
-    // Generate a new stable UUID-like ID
-    deviceId = "tbx-" + crypto.randomUUID()
-    localStorage.setItem(DEVICE_ID_KEY, deviceId)
+
+  try {
+    const storedId = window.localStorage.getItem(DEVICE_ID_KEY)
+    if (storedId && /^tbx-[a-z0-9-]+$/i.test(storedId)) {
+      memoryDeviceId = storedId
+      return storedId
+    }
+  } catch {
+    // Some browser privacy modes block local storage; use the first-party cookie below.
   }
-  
+
+  const cookieId = document.cookie
+    .split("; ")
+    .find(cookie => cookie.startsWith(`${DEVICE_ID_COOKIE}=`))
+    ?.slice(DEVICE_ID_COOKIE.length + 1)
+  if (cookieId && /^tbx-[a-z0-9-]+$/i.test(cookieId)) {
+    memoryDeviceId = cookieId
+    try {
+      window.localStorage.setItem(DEVICE_ID_KEY, cookieId)
+    } catch {
+      // The cookie remains the persistent fallback.
+    }
+    return cookieId
+  }
+
+  if (memoryDeviceId) return memoryDeviceId
+  const randomId = typeof crypto.randomUUID === "function"
+    ? crypto.randomUUID()
+    : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`
+  const deviceId = `tbx-${randomId}`
+  memoryDeviceId = deviceId
+  try {
+    window.localStorage.setItem(DEVICE_ID_KEY, deviceId)
+  } catch {
+    // Continue with a first-party cookie and in-memory fallback.
+  }
+  try {
+    document.cookie = `${DEVICE_ID_COOKIE}=${deviceId}; Path=/; Max-Age=31536000; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""}`
+  } catch {
+    // Keep the stable ID in memory if browser cookie storage is also blocked.
+  }
   return deviceId
 }
 
 // Check if user has already provided email (stored locally)
 export function hasStoredEmail(): boolean {
   if (typeof window === "undefined") return false
-  return !!localStorage.getItem(USER_EMAIL_KEY)
+  return Boolean(getLocalEmail())
 }
 
 // Get stored email from localStorage
 export function getLocalEmail(): string | null {
   if (typeof window === "undefined") return null
-  return localStorage.getItem(USER_EMAIL_KEY)
+  try {
+    return window.localStorage.getItem(USER_EMAIL_KEY) || memoryEmail
+  } catch {
+    return memoryEmail
+  }
 }
 
 // Get stored user info from localStorage
@@ -50,13 +89,13 @@ export function getLocalUserInfo(): {
   faculty?: string
 } | null {
   if (typeof window === "undefined") return null
-  const stored = localStorage.getItem(USER_INFO_KEY)
-  if (!stored) return null
   try {
-    return JSON.parse(stored)
+    const stored = window.localStorage.getItem(USER_INFO_KEY)
+    if (stored) return JSON.parse(stored)
   } catch {
-    return null
+    // Use the in-memory copy for the current page when storage is blocked.
   }
+  return memoryUserInfo
 }
 
 // Save user info locally and to database
@@ -72,13 +111,18 @@ export async function saveUserInfo(info: {
   
   const deviceId = getDeviceId()
 
-  // Save locally first, then persist through the server because user_profiles
-  // intentionally has no public RLS policy.
-  localStorage.setItem(USER_EMAIL_KEY, info.email.trim().toLowerCase())
-  localStorage.setItem(USER_INFO_KEY, JSON.stringify({ ...info, email: info.email.trim().toLowerCase() }))
-  const response = await fetch("/api/profile/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...info, deviceId, source }) })
+  const normalizedInfo = { ...info, email: info.email.trim().toLowerCase() }
+  const response = await fetch("/api/profile/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...normalizedInfo, deviceId, source }) })
   const result = await response.json().catch(() => null)
   if (!response.ok || !result?.success) throw new Error(result?.error || "Could not save your profile")
+  memoryEmail = normalizedInfo.email
+  memoryUserInfo = normalizedInfo
+  try {
+    window.localStorage.setItem(USER_EMAIL_KEY, normalizedInfo.email)
+    window.localStorage.setItem(USER_INFO_KEY, JSON.stringify(normalizedInfo))
+  } catch {
+    // The profile is already safely saved on the server and this tab keeps an in-memory copy.
+  }
   return result
   
 }
