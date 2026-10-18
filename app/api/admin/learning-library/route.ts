@@ -48,7 +48,15 @@ export async function POST(request: Request) {
 
   let body: Record<string, unknown>
   try {
-    body = await request.json()
+    const contentLength = Number(request.headers.get("content-length") ?? 0)
+    if (contentLength > 5 * 1024 * 1024) {
+      return NextResponse.json({ error: "The request payload is too large." }, { status: 413 })
+    }
+    const rawBody = await request.text()
+    if (new TextEncoder().encode(rawBody).byteLength > 5 * 1024 * 1024) {
+      return NextResponse.json({ error: "The request payload is too large." }, { status: 413 })
+    }
+    body = JSON.parse(rawBody) as Record<string, unknown>
   } catch {
     return NextResponse.json({ error: "Request body must be valid JSON" }, { status: 400 })
   }
@@ -63,6 +71,7 @@ export async function POST(request: Request) {
       const department = text(body.department, 120)
       const level = text(body.level, 60)
       const subject = text(body.subject, 120)
+      const course_code = text(body.course_code, 40).toUpperCase()
       if (!title || !department || !level || !subject) {
         return NextResponse.json({ error: "Exam title, department, level, and subject are required" }, { status: 400 })
       }
@@ -73,6 +82,7 @@ export async function POST(request: Request) {
         department,
         level,
         subject,
+        course_code: course_code || null,
         duration_minutes,
         published: body.published === true,
         ...(id ? {} : { created_by: admin.id }),
@@ -83,6 +93,85 @@ export async function POST(request: Request) {
       const { data, error } = await query.select().single()
       if (error) throw error
       return NextResponse.json({ exam: data })
+    }
+
+    if (action === "import_questions") {
+      const examId = text(body.exam_id, 80)
+      const rows = body.questions
+      if (!examId || !Array.isArray(rows) || rows.length < 1 || rows.length > 500) {
+        return NextResponse.json({ error: "Choose an exam and provide between 1 and 500 question rows." }, { status: 400 })
+      }
+
+      const { data: exam, error: examError } = await db
+        .from("practice_exams")
+        .select("id, subject, course_code, published")
+        .eq("id", examId)
+        .maybeSingle()
+      if (examError) throw examError
+      if (!exam) return NextResponse.json({ error: "The selected exam was not found." }, { status: 404 })
+      if (!exam.course_code) {
+        return NextResponse.json({ error: "Add a course code to this exam before importing a question file." }, { status: 409 })
+      }
+      if (exam.published) {
+        return NextResponse.json({ error: "Unpublish this exam before importing. Review the questions, then publish the exam again." }, { status: 409 })
+      }
+
+      const normalizedSubject = exam.subject.trim().toLocaleLowerCase()
+      const normalizedCode = exam.course_code.trim().replace(/\s+/g, "").toLocaleUpperCase()
+      const validOptions = ["a", "b", "c", "d"] as const
+      const questions = rows.map((row: unknown, index: number) => {
+        if (!row || typeof row !== "object" || Array.isArray(row)) {
+          throw new ValidationError(`Question row ${index + 1} is invalid.`)
+        }
+        const item = row as Record<string, unknown>
+        const subject = text(item.subject, 120)
+        const courseCode = text(item.course_code, 40).replace(/\s+/g, "").toLocaleUpperCase()
+        const question_text = text(item.question_text, 5000)
+        const option_a = text(item.option_a, 1000)
+        const option_b = text(item.option_b, 1000)
+        const option_c = text(item.option_c, 1000)
+        const option_d = text(item.option_d, 1000)
+        const correct_option = text(item.correct_option, 1).toLowerCase()
+        if (subject.toLocaleLowerCase() !== normalizedSubject || courseCode !== normalizedCode) {
+          throw new ValidationError(`Question row ${index + 1} has a subject or course code that does not match the selected exam.`)
+        }
+        if (!question_text || !option_a || !option_b || !option_c || !option_d || !validOptions.includes(correct_option as typeof validOptions[number])) {
+          throw new ValidationError(`Question row ${index + 1} must include the question, four options, and a correct option (a–d).`)
+        }
+        const difficulty = text(item.difficulty, 20).toLowerCase() || "medium"
+        if (!["easy", "medium", "hard"].includes(difficulty)) {
+          throw new ValidationError(`Question row ${index + 1} has an invalid difficulty.`)
+        }
+        return {
+          exam_id: examId,
+          question_text,
+          option_a,
+          option_b,
+          option_c,
+          option_d,
+          correct_option,
+          explanation: text(item.explanation, 3000) || null,
+          topic: text(item.topic, 120) || null,
+          difficulty,
+        }
+      })
+
+      const { data: inserted, error: insertError } = await db
+        .from("practice_questions")
+        .insert(questions)
+        .select("id")
+      if (insertError) throw insertError
+      const { count, error: countError } = await db
+        .from("practice_questions")
+        .select("id", { count: "exact", head: true })
+        .eq("exam_id", examId)
+      if (countError) throw countError
+      const { error: updateExamError } = await db
+        .from("practice_exams")
+        .update({ total_questions: count ?? 0 })
+        .eq("id", examId)
+      if (updateExamError) throw updateExamError
+      return NextResponse.json({ imported: inserted?.length ?? 0 })
     }
 
     if (action === "question") {
