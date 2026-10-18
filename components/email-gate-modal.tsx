@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { Mail, User, Phone, Sparkles, ArrowRight } from "lucide-react"
-import { hasStoredEmail, saveUserInfo, getLocalUserInfo } from "@/lib/user-profile"
+import { getDeviceId, getLocalUserInfo, hasStoredEmail, restoreUserProfile, saveUserInfo } from "@/lib/user-profile"
 
 interface EmailGateModalProps {
   onComplete: (info: { email: string; name?: string; whatsapp?: string }) => void
@@ -14,9 +14,12 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
   const [email, setEmail] = useState("")
   const [name, setName] = useState("")
   const [whatsapp, setWhatsapp] = useState("")
-  const [step, setStep] = useState<"email" | "details">("email")
+  const [step, setStep] = useState<"email" | "verify" | "details">("email")
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
+  const [verifiedEmail, setVerifiedEmail] = useState("")
+  const [surname, setSurname] = useState("")
+  const [canVerifyExisting, setCanVerifyExisting] = useState(true)
 
   // Pre-fill from any existing local data
   useEffect(() => {
@@ -32,21 +35,82 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)
   }
 
-  const handleEmailSubmit = () => {
-    if (!validateEmail(email)) {
+  const handleEmailSubmit = async () => {
+    const normalizedEmail = email.trim().toLowerCase()
+    if (!validateEmail(normalizedEmail)) {
       setError("Please enter a valid email address")
       return
     }
+    setSaving(true)
     setError("")
-    setStep("details")
+    try {
+      const response = await fetch("/api/profile/lookup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "check", email: normalizedEmail }),
+      })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.error || "Unable to check for an existing profile.")
+      setEmail(normalizedEmail)
+      if (result.exists) {
+        setVerifiedEmail(normalizedEmail)
+        setCanVerifyExisting(result.canVerifyByName === true)
+        setStep("verify")
+      } else {
+        setStep("details")
+      }
+    } catch (lookupError) {
+      setError(lookupError instanceof Error ? lookupError.message : "Unable to check for an existing profile.")
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const handleExistingProfileVerify = async () => {
+    if (!surname.trim()) {
+      setError("Enter the surname saved on your profile.")
+      return
+    }
+    setSaving(true)
+    setError("")
+    try {
+      const response = await fetch("/api/profile/lookup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "verify",
+          email: verifiedEmail,
+          surname: surname.trim(),
+          deviceId: getDeviceId(),
+        }),
+      })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.error || "The profile details could not be verified.")
+      const existingProfile = result.profile as { id: string; email: string; name: string | null; whatsapp: string | null; gender?: string | null; level?: string | null; faculty?: string | null }
+      restoreUserProfile(existingProfile)
+      onComplete({
+        email: existingProfile.email,
+        name: existingProfile.name ?? undefined,
+        whatsapp: existingProfile.whatsapp ?? undefined,
+      })
+    } catch (verificationError) {
+      setError(verificationError instanceof Error ? verificationError.message : "The profile details could not be verified.")
+    } finally {
+      setSaving(false)
+    }
   }
 
   const handleComplete = async () => {
+    const fullName = name.trim()
+    if (!fullName) {
+      setError("Enter your name so you can verify this profile next time.")
+      return
+    }
     setSaving(true)
     try {
       const source = context === "ai_chat" ? "ai_chat" : context === "booking" ? "booking" : "modal"
-      await saveUserInfo({ email, name: name || undefined, whatsapp: whatsapp || undefined }, source)
-      onComplete({ email, name: name || undefined, whatsapp: whatsapp || undefined })
+      await saveUserInfo({ email, name: fullName, whatsapp: whatsapp || undefined }, source)
+      onComplete({ email, name: fullName, whatsapp: whatsapp || undefined })
     } catch {
       setError("Something went wrong. Please try again.")
     } finally {
@@ -126,7 +190,7 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
                     type="email"
                     value={email}
                     onChange={(e) => { setEmail(e.target.value); setError("") }}
-                    onKeyDown={(e) => e.key === "Enter" && handleEmailSubmit()}
+                    onKeyDown={(e) => { if (e.key === "Enter") void handleEmailSubmit() }}
                     placeholder="you@email.com"
                     autoFocus
                     className="w-full bg-slate-950/60 border border-slate-700 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 transition-colors"
@@ -149,23 +213,58 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
               </div>
 
               <button
-                onClick={handleEmailSubmit}
-                className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500/30 to-violet-500/30 hover:from-cyan-500/40 hover:to-violet-500/40 border border-cyan-500/50 text-white text-sm font-semibold transition-all flex items-center justify-center gap-2"
+                onClick={() => void handleEmailSubmit()}
+                disabled={saving}
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500/30 to-violet-500/30 hover:from-cyan-500/40 hover:to-violet-500/40 border border-cyan-500/50 text-white text-sm font-semibold transition-all flex items-center justify-center gap-2 disabled:opacity-50"
               >
-                Continue <ArrowRight size={16} />
+                {saving ? "Checking profile…" : "Continue"} {!saving && <ArrowRight size={16} />}
               </button>
 
+            </div>
+          ) : step === "verify" ? (
+            <div className="space-y-4">
+              <p className="text-sm leading-6 text-slate-300 text-center">
+                A profile already uses <span className="font-semibold text-white">{verifiedEmail}</span>. Enter the surname saved on that profile to load your existing details.
+              </p>
+              {!canVerifyExisting && (
+                <p role="alert" className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-5 text-amber-200">
+                  This profile has no saved name to verify against. Please contact support to recover it; a duplicate profile won’t be created.
+                </p>
+              )}
+              <div>
+                <label className="block text-xs font-medium text-slate-300 mb-1.5">Surname / last name</label>
+                <div className="relative">
+                  <User size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
+                  <input
+                    type="text"
+                    value={surname}
+                    onChange={event => { setSurname(event.target.value); setError("") }}
+                    onKeyDown={event => event.key === "Enter" && void handleExistingProfileVerify()}
+                    placeholder="Enter your saved surname"
+                    autoFocus
+                    autoComplete="family-name"
+                    className="w-full bg-slate-950/60 border border-slate-700 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/50 transition-colors"
+                  />
+                </div>
+                {error && <p role="alert" className="text-xs text-red-400 mt-1">{error}</p>}
+              </div>
+              <button type="button" onClick={() => void handleExistingProfileVerify()} disabled={saving || !canVerifyExisting} className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500/30 to-violet-500/30 hover:from-cyan-500/40 hover:to-violet-500/40 border border-cyan-500/50 text-white text-sm font-semibold transition-all flex items-center justify-center gap-2 disabled:opacity-50">
+                {saving ? "Verifying profile…" : "Verify and load profile"} {!saving && <ArrowRight size={16} />}
+              </button>
+              <button type="button" onClick={() => { setStep("email"); setSurname(""); setError("") }} disabled={saving} className="w-full text-xs text-slate-400 hover:text-white transition-colors disabled:opacity-50">
+                Use a different email
+              </button>
             </div>
           ) : (
             <div className="space-y-4">
               <p className="text-xs text-slate-400 text-center">
-                A few more details help us serve you better (optional)
+                Create your student profile. Your name is needed to verify it if you return on another device.
               </p>
 
               {/* Name */}
               <div>
                 <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                  Your name
+                  Your full name
                 </label>
                 <div className="relative">
                   <User size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
@@ -173,7 +272,8 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="How should we call you?"
+                    placeholder="First and last name"
+                    autoComplete="name"
                     autoFocus
                     className="w-full bg-slate-950/60 border border-slate-700 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 transition-colors"
                   />
@@ -215,15 +315,6 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
                 </button>
               </div>
 
-              <button
-                onClick={() => {
-                  // Skip details but still save email
-                  handleComplete()
-                }}
-                className="w-full text-xs text-slate-500 hover:text-slate-300 transition-colors"
-              >
-                Skip details, just use my email
-              </button>
             </div>
           )}
 
