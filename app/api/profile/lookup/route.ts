@@ -16,13 +16,17 @@ function normalizeNamePart(value: string) {
   return value.normalize("NFKC").toLocaleLowerCase().replace(/[^\p{L}\p{N}]/gu, "")
 }
 
-function getSurname(name: string) {
+function getNameParts(name: string) {
   const nameParts = name.trim().split(/\s+/).filter(Boolean)
-  return nameParts.length ? normalizeNamePart(nameParts[nameParts.length - 1]) : ""
+  if (!nameParts.length) return { firstName: "", surname: "" }
+  return {
+    firstName: normalizeNamePart(nameParts[0]),
+    surname: normalizeNamePart(nameParts[nameParts.length - 1]),
+  }
 }
 
 export async function POST(request: Request) {
-  let body: { action?: unknown; email?: unknown; surname?: unknown; deviceId?: unknown }
+  let body: { action?: unknown; email?: unknown; name?: unknown; deviceId?: unknown }
   try {
     body = await request.json()
   } catch {
@@ -58,13 +62,13 @@ export async function POST(request: Request) {
     })
   }
   if (!profile) {
-    return NextResponse.json({ error: "The email or surname could not be verified." }, { status: 401 })
+    return NextResponse.json({ error: "The email or name could not be verified." }, { status: 401 })
   }
 
-  const typedSurname = typeof body.surname === "string" ? normalizeNamePart(body.surname.trim()) : ""
-  const savedSurname = profile.name ? getSurname(profile.name) : ""
-  if (!typedSurname || !savedSurname || typedSurname !== savedSurname) {
-    return NextResponse.json({ error: "The email or surname could not be verified." }, { status: 401 })
+  const typedName = typeof body.name === "string" ? normalizeNamePart(body.name.trim()) : ""
+  const savedNameParts = profile.name ? getNameParts(profile.name) : { firstName: "", surname: "" }
+  if (!typedName || (typedName !== savedNameParts.firstName && typedName !== savedNameParts.surname)) {
+    return NextResponse.json({ error: "The email or name could not be verified." }, { status: 401 })
   }
 
   const deviceId = typeof body.deviceId === "string" ? body.deviceId.trim().slice(0, 160) : ""
