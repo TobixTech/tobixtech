@@ -62,8 +62,9 @@ import { TalkTab } from "./talk-tab"
 import { SecurityTab } from "./security-tab"
 import { CutoffMarksTab } from "./cutoff-marks-tab"
 import { EmailCampaignsTab } from "./email-campaigns"
-  import { CommunityTab, type CommunityConfig } from "./community-tab"
-  import { PaymentReceiptsTab } from "./payment-receipts-tab"
+import { CommunityTab, type CommunityConfig } from "./community-tab"
+import { PaymentReceiptsTab } from "./payment-receipts-tab"
+import { LearningLibraryTab } from "./learning-library-tab"
 
 
 type Tab =
@@ -89,6 +90,7 @@ type Tab =
   | "email_campaigns"
   | "community"
   | "payment_receipts"
+  | "learning_library"
 
 interface HostelApplication {
   id: string
@@ -1244,6 +1246,7 @@ export default function AdminPage() {
     { id: "settings", label: "Site Settings", icon: <Settings size={14} /> },
   { id: "community", label: "Community Page", icon: <MessageCircle size={14} /> },
   { id: "payment_receipts", label: "Payment Receipts", icon: <CreditCard size={14} /> },
+  { id: "learning_library", label: "Learning Library", icon: <BookOpen size={14} /> },
     {
       id: "roommate_matching",
       label: "Roommate Matching",
@@ -4481,6 +4484,8 @@ export default function AdminPage() {
           (hide / delete) abusive content. Lives in ./talk-tab.tsx. */}
         {tab === "talk" && <TalkTab />}
 
+        {tab === "learning_library" && <LearningLibraryTab />}
+
         {/* Cutoff Marks — Manage JAMB cut-off marks for all departments in real-time.
           Updates are reflected immediately across the site. */}
         {tab === "cutoff_marks" && <CutoffMarksTab />}
@@ -4494,3 +4499,5 @@ export default function AdminPage() {
         </div>
         )
 }
+
+      
