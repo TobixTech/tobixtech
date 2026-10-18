@@ -1,0 +1,255 @@
+"use client"
+
+import Link from "next/link"
+import { useCallback, useEffect, useRef, useState } from "react"
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  CheckCircle2,
+  Clock3,
+  FileQuestion,
+  Loader2,
+  LogIn,
+  RotateCcw,
+} from "lucide-react"
+
+type Exam = {
+  id: string
+  title: string
+  description: string | null
+  department: string
+  level: string
+  subject: string
+  duration_minutes: number
+  total_questions: number
+}
+
+type Question = {
+  id: string
+  question_text: string
+  option_a: string
+  option_b: string
+  option_c: string
+  option_d: string
+  topic: string | null
+}
+
+type Result = {
+  correct_answers: number
+  wrong_answers: number
+  unanswered_questions: number
+  total_questions: number
+  percentage: number
+  answers: Array<{
+    question_id: string
+    selected_option: string | null
+    correct_option: string
+    is_correct: boolean
+    explanation: string | null
+  }>
+}
+
+export default function ExamAttemptClient({
+  exam,
+  questions,
+  isAuthenticated,
+}: {
+  exam: Exam
+  questions: Question[]
+  isAuthenticated: boolean
+}) {
+  const [attemptId, setAttemptId] = useState("")
+  const [answers, setAnswers] = useState<Record<string, "a" | "b" | "c" | "d">>({})
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [secondsLeft, setSecondsLeft] = useState(exam.duration_minutes * 60)
+  const [starting, setStarting] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState("")
+  const [result, setResult] = useState<Result | null>(null)
+  const autoSubmitted = useRef(false)
+
+  const submitAttempt = useCallback(async (id: string, submittedAnswers: Record<string, "a" | "b" | "c" | "d">) => {
+    if (submitting || result) return
+    setSubmitting(true)
+    setError("")
+    try {
+      const response = await fetch(`/api/exam-practice/${exam.id}/attempt`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ attemptId: id, answers: submittedAnswers }),
+      })
+      const body = await response.json()
+      if (!response.ok) throw new Error(body.error || "Unable to submit exam")
+      setResult(body.result as Result)
+    } catch (submitError) {
+      setError(submitError instanceof Error ? submitError.message : "Unable to submit exam")
+    } finally {
+      setSubmitting(false)
+    }
+  }, [exam.id, result, submitting])
+
+  useEffect(() => {
+    if (!attemptId || result || submitting) return
+    const timer = window.setInterval(() => {
+      setSecondsLeft(current => Math.max(0, current - 1))
+    }, 1000)
+    return () => window.clearInterval(timer)
+  }, [attemptId, result, submitting])
+
+  useEffect(() => {
+    if (attemptId && secondsLeft === 0 && !result && !submitting && !autoSubmitted.current) {
+      autoSubmitted.current = true
+      void submitAttempt(attemptId, answers)
+    }
+  }, [attemptId, secondsLeft, answers, result, submitting, submitAttempt])
+
+  async function startAttempt() {
+    setStarting(true)
+    setError("")
+    try {
+      const response = await fetch(`/api/exam-practice/${exam.id}/attempt`, { method: "POST" })
+      const body = await response.json()
+      if (!response.ok) throw new Error(body.error || "Unable to start exam")
+      setAttemptId(body.attempt.id as string)
+      setSecondsLeft(exam.duration_minutes * 60)
+      autoSubmitted.current = false
+    } catch (startError) {
+      setError(startError instanceof Error ? startError.message : "Unable to start exam")
+    } finally {
+      setStarting(false)
+    }
+  }
+
+  const formattedTime = `${Math.floor(secondsLeft / 60).toString().padStart(2, "0")}:${(secondsLeft % 60).toString().padStart(2, "0")}`
+  const currentQuestion = questions[activeIndex]
+  const resultByQuestion = new Map(result?.answers.map(answer => [answer.question_id, answer]) ?? [])
+
+  return (
+    <main className="min-h-screen bg-[#080d17] px-4 pb-20 pt-28 text-slate-100 sm:px-6 sm:pt-32">
+      <div className="mx-auto max-w-5xl">
+        <Link href="/exam-practice" className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-cyan-300"><ArrowLeft size={16} /> All practice exams</Link>
+
+        <header className="mt-7 rounded-2xl border border-slate-800 bg-slate-900/80 p-5 sm:p-7">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300">{exam.department} · {exam.level}</p>
+              <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{exam.title}</h1>
+              <p className="mt-2 text-sm text-slate-400">{exam.subject}{exam.description ? ` · ${exam.description}` : ""}</p>
+            </div>
+            {attemptId && !result && (
+              <div className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 font-mono text-lg font-bold tabular-nums ${secondsLeft <= 60 ? "border-rose-500/40 bg-rose-500/10 text-rose-300" : "border-cyan-500/25 bg-cyan-500/10 text-cyan-200"}`} aria-live="polite">
+                <Clock3 size={18} /> {formattedTime}
+              </div>
+            )}
+          </div>
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-slate-800 pt-4 text-xs text-slate-400">
+            <span className="inline-flex items-center gap-1.5"><FileQuestion size={14} className="text-cyan-300" />{questions.length} questions</span>
+            <span className="inline-flex items-center gap-1.5"><Clock3 size={14} className="text-cyan-300" />{exam.duration_minutes} minutes</span>
+          </div>
+        </header>
+
+        {error && <p role="alert" className="mt-5 rounded-xl border border-rose-900 bg-rose-950/50 px-4 py-3 text-sm text-rose-200">{error}</p>}
+
+        {result ? (
+          <section className="mt-6">
+            <div className="rounded-2xl border border-cyan-500/20 bg-slate-900 p-6 text-center sm:p-9">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-300"><CheckCircle2 size={28} /></span>
+              <p className="mt-5 text-xs font-bold uppercase tracking-[0.16em] text-cyan-300">Exam complete</p>
+              <h2 className="mt-2 text-4xl font-bold tabular-nums">{result.percentage}%</h2>
+              <p className="mt-2 text-sm text-slate-400">{result.correct_answers} correct · {result.wrong_answers} incorrect · {result.unanswered_questions} unanswered</p>
+            </div>
+            <h3 className="mb-3 mt-8 text-lg font-semibold">Review your answers</h3>
+            <div className="space-y-3">
+              {questions.map((question, index) => {
+                const reviewed = resultByQuestion.get(question.id)
+                const selected = reviewed?.selected_option
+                const options = { a: question.option_a, b: question.option_b, c: question.option_c, d: question.option_d }
+                return (
+                  <article key={question.id} className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+                    <p className="text-xs font-semibold text-cyan-300">QUESTION {index + 1}</p>
+                    <h4 className="mt-2 font-medium leading-6">{question.question_text}</h4>
+                    <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                      {(Object.keys(options) as Array<keyof typeof options>).map(option => (
+                        <p key={option} className={`rounded-lg border px-3 py-2.5 text-sm ${option === reviewed?.correct_option ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-200" : option === selected ? "border-rose-500/40 bg-rose-500/10 text-rose-200" : "border-slate-800 text-slate-400"}`}>
+                          <span className="mr-2 font-semibold uppercase">{option}.</span>{options[option]}
+                        </p>
+                      ))}
+                    </div>
+                    {reviewed?.explanation && <p className="mt-3 text-sm leading-6 text-slate-400"><span className="font-semibold text-slate-200">Explanation: </span>{reviewed.explanation}</p>}
+                  </article>
+                )
+              })}
+            </div>
+            <Link href="/exam-practice" className="mt-6 inline-flex h-11 items-center gap-2 rounded-xl bg-cyan-400 px-4 text-sm font-bold text-slate-950 transition hover:bg-cyan-300">Return to exam library <ArrowRight size={16} /></Link>
+          </section>
+        ) : !isAuthenticated ? (
+          <section className="mt-6 rounded-2xl border border-slate-800 bg-slate-900 px-5 py-12 text-center">
+            <LogIn size={28} className="mx-auto text-cyan-300" />
+            <h2 className="mt-4 text-lg font-semibold">Sign in to take this exam</h2>
+            <p className="mt-2 text-sm text-slate-400">Your results will be saved to your student account.</p>
+            <Link href="/auth/login" className="mt-5 inline-flex h-11 items-center gap-2 rounded-xl bg-cyan-400 px-4 text-sm font-bold text-slate-950 hover:bg-cyan-300">Sign in to continue <ArrowRight size={16} /></Link>
+          </section>
+        ) : !attemptId ? (
+          <section className="mt-6 rounded-2xl border border-slate-800 bg-slate-900 px-5 py-12 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-300"><FileQuestion size={26} /></div>
+            <h2 className="mt-4 text-lg font-semibold">Ready when you are</h2>
+            <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-slate-400">You have {questions.length} questions and {exam.duration_minutes} minutes. Your timer begins when you start. You can review your answers after submission.</p>
+            {questions.length === 0 ? (
+              <p className="mt-5 text-sm text-amber-300">This exam doesn’t have any questions yet.</p>
+            ) : (
+              <button type="button" onClick={() => void startAttempt()} disabled={starting} className="mt-6 inline-flex h-11 items-center gap-2 rounded-xl bg-cyan-400 px-5 text-sm font-bold text-slate-950 transition hover:bg-cyan-300 disabled:opacity-60">
+                {starting ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />}
+                {starting ? "Starting…" : "Start exam"}
+              </button>
+            )}
+          </section>
+        ) : currentQuestion ? (
+          <section className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_220px]">
+            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5 sm:p-7">
+              <div className="flex items-center justify-between text-xs text-slate-400"><span>Question {activeIndex + 1} of {questions.length}</span><span>{Object.keys(answers).length} answered</span></div>
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-800"><div className="h-full rounded-full bg-cyan-400 transition-all" style={{ width: `${((activeIndex + 1) / questions.length) * 100}%` }} /></div>
+              <h2 className="mt-7 whitespace-pre-wrap text-lg font-semibold leading-7 sm:text-xl">{currentQuestion.question_text}</h2>
+              {currentQuestion.topic && <p className="mt-2 text-xs text-slate-500">{currentQuestion.topic}</p>}
+              <div className="mt-6 space-y-3">
+                {([
+                  ["a", currentQuestion.option_a],
+                  ["b", currentQuestion.option_b],
+                  ["c", currentQuestion.option_c],
+                  ["d", currentQuestion.option_d],
+                ] as const).map(([option, text]) => {
+                  const selected = answers[currentQuestion.id] === option
+                  return (
+                    <button key={option} type="button" aria-pressed={selected} onClick={() => setAnswers(current => ({ ...current, [currentQuestion.id]: option }))} className={`flex w-full items-start gap-3 rounded-xl border p-4 text-left text-sm leading-6 transition ${selected ? "border-cyan-400 bg-cyan-400/10 text-white" : "border-slate-800 bg-slate-950/50 text-slate-300 hover:border-slate-600"}`}>
+                      <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-bold uppercase ${selected ? "border-cyan-400 bg-cyan-400 text-slate-950" : "border-slate-700 text-slate-400"}`}>{option}</span>
+                      {text}
+                    </button>
+                  )
+                })}
+              </div>
+              <div className="mt-7 flex flex-wrap justify-between gap-3 border-t border-slate-800 pt-5">
+                <button type="button" disabled={activeIndex === 0} onClick={() => setActiveIndex(index => index - 1)} className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-700 px-3 text-sm text-slate-300 hover:border-slate-500 disabled:opacity-40"><ArrowLeft size={15} /> Previous</button>
+                {activeIndex < questions.length - 1 ? (
+                  <button type="button" onClick={() => setActiveIndex(index => index + 1)} className="inline-flex h-10 items-center gap-2 rounded-lg bg-cyan-400 px-4 text-sm font-bold text-slate-950 hover:bg-cyan-300">Next <ArrowRight size={15} /></button>
+                ) : (
+                  <button type="button" onClick={() => void submitAttempt(attemptId, answers)} disabled={submitting} className="inline-flex h-10 items-center gap-2 rounded-lg bg-cyan-400 px-4 text-sm font-bold text-slate-950 hover:bg-cyan-300 disabled:opacity-60">{submitting && <Loader2 size={15} className="animate-spin" />}{submitting ? "Submitting…" : "Submit exam"} <Check size={15} /></button>
+                )}
+              </div>
+              {activeIndex < questions.length - 1 && (
+                <button type="button" onClick={() => void submitAttempt(attemptId, answers)} disabled={submitting} className="mt-5 w-full text-center text-xs font-medium text-slate-500 underline underline-offset-4 hover:text-cyan-300 disabled:opacity-50">Submit exam now</button>
+              )}
+            </div>
+            <aside className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Question navigator</p>
+              <div className="mt-4 grid grid-cols-5 gap-2 lg:grid-cols-4">
+                {questions.map((question, index) => <button key={question.id} type="button" aria-label={`Go to question ${index + 1}${answers[question.id] ? ", answered" : ", unanswered"}`} onClick={() => setActiveIndex(index)} className={`flex aspect-square items-center justify-center rounded-lg border text-xs font-semibold transition ${activeIndex === index ? "border-cyan-400 bg-cyan-400 text-slate-950" : answers[question.id] ? "border-cyan-500/30 bg-cyan-500/10 text-cyan-200" : "border-slate-700 text-slate-400 hover:border-slate-500"}`}>{index + 1}</button>)}
+              </div>
+              <div className="mt-5 border-t border-slate-800 pt-4 text-xs text-slate-400"><p>{Object.keys(answers).length} answered</p><p className="mt-1">{questions.length - Object.keys(answers).length} unanswered</p></div>
+              <button type="button" onClick={() => { if (window.confirm("Clear all selected answers?")) setAnswers({}) }} className="mt-4 inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-rose-300"><RotateCcw size={13} /> Clear answers</button>
+            </aside>
+          </section>
+        ) : null}
+      </div>
+    </main>
+  )
+}
