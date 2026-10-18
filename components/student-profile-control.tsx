@@ -143,7 +143,6 @@ export function StudentProfileControl({ pageKey }: { pageKey: "exam-practice" | 
               setMenuOpen(true)
             })
           }}
-          onSkip={() => setModalOpen(false)}
         />
       )}
     </div>
