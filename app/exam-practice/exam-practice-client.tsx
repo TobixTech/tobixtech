@@ -180,7 +180,7 @@ export default function ExamPracticeClient() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[680px] bg-[radial-gradient(ellipse_65%_58%_at_4%_0%,rgba(6,182,212,0.12),transparent_70%)] dark:bg-[radial-gradient(ellipse_65%_58%_at_4%_0%,rgba(34,211,238,0.11),transparent_70%)]" />
       <section className="relative mx-auto max-w-7xl">
         <div className="relative z-20 mb-4 flex justify-end">
-          <StudentProfileControl pageKey="exam-practice" />
+          <StudentProfileControl  />
         </div>
         <div className="relative isolate overflow-hidden rounded-[2rem] bg-[#071b2b] px-6 py-9 text-white shadow-[0_28px_80px_-38px_rgba(6,45,65,0.7)] sm:px-10 sm:py-12 lg:px-14 lg:py-14">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_82%_15%,rgba(34,211,238,0.24),transparent_31%),radial-gradient(circle_at_100%_100%,rgba(56,189,248,0.12),transparent_35%)]" />
