@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server"
 import { generateText, type LanguageModel } from "ai"
 import { createServiceClient } from "@/lib/supabase/service"
-import { createAIModel, isGroqQuotaError } from "@/lib/ai-utils"
+import { createAIModel } from "@/lib/ai-utils"
 
 /**
  * The `/ai` command inside Phase 2.
@@ -86,15 +86,16 @@ Keep answers under 90 words.`
     const res = await generateText({ model: createAIModel().model as LanguageModel, system, prompt: question })
     answer = res.text
   } catch (err) {
-    if (isGroqQuotaError(err)) {
-      try {
-        const res = await generateText({ model: createAIModel(true).model as LanguageModel, system, prompt: question })
-        answer = res.text
-      } catch {
-        answer = "TobixAI is busy right now. Please ask the agent directly, or try again shortly."
-      }
-    } else {
-      answer = "TobixAI couldn't answer that right now. Please ask the agent directly."
+    // Provider errors are not limited to quota errors. Retry every initial
+    // failure with the independent Gateway model so the chat does not appear
+    // stuck when a provider key, model, or upstream service has a problem.
+    console.error("[accommodation/ask-ai] primary model failed; retrying fallback", err)
+    try {
+      const res = await generateText({ model: createAIModel(true).model as LanguageModel, system, prompt: question })
+      answer = res.text
+    } catch (fallbackError) {
+      console.error("[accommodation/ask-ai] fallback model failed", fallbackError)
+      answer = "TobixAI is temporarily unavailable. Please ask the agent directly, or try again shortly."
     }
   }
 
