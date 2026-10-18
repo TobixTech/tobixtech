@@ -22,17 +22,45 @@ export async function POST(request: Request) {
 
     const supabase = getAdminClient()
     const now = new Date().toISOString()
-    const { data: existing } = await supabase
+    let { data: existing, error: lookupError } = await supabase
       .from("user_profiles")
       .select("id, page_views, ai_conversations")
-      .or(`device_fingerprint.eq.${deviceId}${email ? `,email.eq.${email}` : ""}`)
+      .eq("device_fingerprint", deviceId)
+      .eq("email", email)
       .maybeSingle()
+    if (lookupError) {
+      console.error("[profile/track] failed to look up device profile", lookupError)
+      return NextResponse.json({ error: "Could not load profile" }, { status: 500 })
+    }
+    if (!existing) {
+      const emailLookup = await supabase
+        .from("user_profiles")
+        .select("id, page_views, ai_conversations")
+        .eq("email", email)
+        .maybeSingle()
+      existing = emailLookup.data
+      lookupError = emailLookup.error
+      if (lookupError) {
+        console.error("[profile/track] failed to look up email profile", lookupError)
+        return NextResponse.json({ error: "Could not load profile" }, { status: 500 })
+      }
+    }
 
     if (existing) {
-      await supabase
+      const { error: updateError } = await supabase
         .from("user_profiles")
-        .update({ last_seen_at: now, page_views: (existing.page_views || 0) + 1, updated_at: now, device_fingerprint: deviceId, email: email || undefined, name: name || undefined })
+        .update({
+          last_seen_at: now,
+          page_views: (existing.page_views || 0) + 1,
+          updated_at: now,
+          device_fingerprint: deviceId,
+          ...(name ? { name } : {}),
+        })
         .eq("id", existing.id)
+      if (updateError) {
+        console.error("[profile/track] failed to update profile", updateError)
+        return NextResponse.json({ error: "Could not update profile" }, { status: 500 })
+      }
       return NextResponse.json({ profileId: existing.id, pageViews: (existing.page_views || 0) + 1, created: false })
     }
 
