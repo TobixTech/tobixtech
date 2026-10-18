@@ -1,4 +1,12 @@
 import type { Metadata } from "next"
-import { ComingSoon } from "@/components/coming-soon"
-export const metadata: Metadata = { title: "Study Resources", description: "Study notes, summaries and past materials for FUOYE students.", robots: { index: false, follow: true } }
-export default function Page() { return <ComingSoon title="Study Resources" tagline="Everything you need to study smarter." feature="study-resources" features={[{ icon: "file", title: "Notes and summaries by course", description: "Clear, focused material for the courses you are taking." }, { icon: "file", title: "Past materials in one place", description: "Spend less time searching and more time preparing." }, { icon: "search", title: "Search by department and level", description: "Find the right resource for your programme quickly." }]} /> }
+import StudyResourcesClient from "./study-resources-client"
+
+export const metadata: Metadata = {
+  title: "FUOYE Study Resources",
+  description: "Browse FUOYE course notes, past questions, study guides, and other learning materials.",
+  robots: { index: false, follow: true },
+}
+
+export default function Page() {
+  return <StudyResourcesClient />
+}
