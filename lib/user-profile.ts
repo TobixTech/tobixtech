@@ -127,6 +127,33 @@ export async function saveUserInfo(info: {
   
 }
 
+export function restoreUserProfile(info: {
+  email: string
+  name?: string | null
+  whatsapp?: string | null
+  gender?: string | null
+  level?: string | null
+  faculty?: string | null
+}) {
+  const normalizedInfo = {
+    ...info,
+    email: info.email.trim().toLowerCase(),
+    name: info.name ?? undefined,
+    whatsapp: info.whatsapp ?? undefined,
+    gender: info.gender ?? undefined,
+    level: info.level ?? undefined,
+    faculty: info.faculty ?? undefined,
+  }
+  memoryEmail = normalizedInfo.email
+  memoryUserInfo = normalizedInfo
+  try {
+    window.localStorage.setItem(USER_EMAIL_KEY, normalizedInfo.email)
+    window.localStorage.setItem(USER_INFO_KEY, JSON.stringify(normalizedInfo))
+  } catch {
+    // The verified profile remains available in memory for this page session.
+  }
+}
+
 // Track only an identifiable profile. Anonymous visitors stay out of user_profiles.
 export async function ensureProfile() {
   if (typeof window === "undefined") return null
@@ -258,3 +285,4 @@ export const getOrCreateProfile = ensureProfile
 export function shouldShowEmailModal(): boolean {
   return needsEmailCollection()
 }
+
