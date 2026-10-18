@@ -165,14 +165,6 @@ export function EmailGateModal({ onComplete, onSkip, context = "general", accomm
                 Continue <ArrowRight size={16} />
               </button>
 
-              {onSkip && (
-                <button
-                  onClick={onSkip}
-                  className="w-full text-xs text-slate-500 hover:text-slate-300 transition-colors"
-                >
-                  Skip for now
-                </button>
-              )}
             </div>
           ) : (
             <div className="space-y-4">
