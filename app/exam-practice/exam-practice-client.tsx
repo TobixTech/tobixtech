@@ -19,7 +19,7 @@ import {
   X,
 } from "lucide-react"
 import type { PracticeExam } from "@/lib/exam-practice"
-import IkehAdBanner from "@/components/ikeh-ad-banner"
+import { StudentProfileControl } from "@/components/student-profile-control"
 
 const departments = ["Computer Science", "Accounting", "Mass Communication"]
 const levels = ["100 Level", "200 Level", "300 Level", "400 Level"]
@@ -179,6 +179,9 @@ export default function ExamPracticeClient() {
     <main className="relative min-h-screen overflow-hidden bg-[#f5f7f4] px-4 pb-24 pt-28 text-slate-900 transition-colors dark:bg-[#080e16] dark:text-slate-100 sm:px-6 sm:pt-32">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[680px] bg-[radial-gradient(ellipse_65%_58%_at_4%_0%,rgba(6,182,212,0.12),transparent_70%)] dark:bg-[radial-gradient(ellipse_65%_58%_at_4%_0%,rgba(34,211,238,0.11),transparent_70%)]" />
       <section className="relative mx-auto max-w-7xl">
+        <div className="relative z-20 mb-4 flex justify-end">
+          <StudentProfileControl pageKey="exam-practice" />
+        </div>
         <div className="relative isolate overflow-hidden rounded-[2rem] bg-[#071b2b] px-6 py-9 text-white shadow-[0_28px_80px_-38px_rgba(6,45,65,0.7)] sm:px-10 sm:py-12 lg:px-14 lg:py-14">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_82%_15%,rgba(34,211,238,0.24),transparent_31%),radial-gradient(circle_at_100%_100%,rgba(56,189,248,0.12),transparent_35%)]" />
           <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 -z-10 h-80 w-80 rounded-full border border-white/10 sm:right-[22%] sm:top-[-16rem] sm:h-[34rem] sm:w-[34rem]" />
@@ -367,5 +370,3 @@ export default function ExamPracticeClient() {
     </main>
   )
 }
-
-
