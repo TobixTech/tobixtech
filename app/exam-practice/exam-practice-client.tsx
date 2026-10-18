@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react"
 import type { PracticeExam } from "@/lib/exam-practice"
+import IkehAdBanner from "@/components/ikeh-ad-banner"
 
 const departments = ["Computer Science", "Accounting", "Mass Communication"]
 const levels = ["100 Level", "200 Level", "300 Level", "400 Level"]
