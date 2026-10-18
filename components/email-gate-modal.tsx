@@ -1,17 +1,16 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { X, Mail, User, Phone, Sparkles, ArrowRight } from "lucide-react"
+import { Mail, User, Phone, Sparkles, ArrowRight } from "lucide-react"
 import { hasStoredEmail, saveUserInfo, getLocalUserInfo } from "@/lib/user-profile"
 
 interface EmailGateModalProps {
   onComplete: (info: { email: string; name?: string; whatsapp?: string }) => void
-  onSkip?: () => void
   context?: "ai_chat" | "booking" | "general"
   accommodationName?: string
 }
 
-export function EmailGateModal({ onComplete, onSkip, context = "general", accommodationName }: EmailGateModalProps) {
+export function EmailGateModal({ onComplete, context = "general", accommodationName }: EmailGateModalProps) {
   const [email, setEmail] = useState("")
   const [name, setName] = useState("")
   const [whatsapp, setWhatsapp] = useState("")
@@ -98,15 +97,6 @@ export function EmailGateModal({ onComplete, onSkip, context = "general", accomm
         {/* Header gradient */}
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-cyan-500/10 to-transparent pointer-events-none" />
         
-        {onSkip && (
-          <button
-            onClick={onSkip}
-            className="absolute top-4 right-4 p-2 text-slate-400 hover:text-white transition-colors z-10"
-          >
-            <X size={20} />
-          </button>
-        )}
-
         <div className="relative p-6 pt-8">
           {/* Icon */}
           <div className="flex justify-center mb-4">
