@@ -31,11 +31,71 @@ export default async function AdminUserProfilesPage() {
     .gte("engagement_score", 10)
 
   // Get recent profiles
-  const { data: profiles } = await db
+  const { data: profiles, error: profilesError } = await db
     .from("user_profiles")
     .select("*")
     .order("last_seen_at", { ascending: false })
     .limit(100)
+  if (profilesError) {
+    console.error("[admin/profiles] failed to load profiles", profilesError)
+    throw new Error("Unable to load student profiles")
+  }
+
+  const profileIds = (profiles ?? []).map(profile => profile.id)
+  let profilesWithActivity = (profiles ?? []).map(profile => ({
+    ...profile,
+    learningActivity: { examAttempts: 0, passed: 0, failed: 0, averageScore: null as number | null, resourceViews: 0 },
+  }))
+  if (profileIds.length) {
+    const [attemptsResult, resourceViewsResult] = await Promise.all([
+      db.from("exam_attempts").select("profile_id, status, percentage").in("profile_id", profileIds).limit(10000),
+      db.from("student_resource_views").select("profile_id").in("profile_id", profileIds).limit(10000),
+    ])
+    if (attemptsResult.error || resourceViewsResult.error) {
+      console.error("[admin/profiles] failed to load learning activity", attemptsResult.error ?? resourceViewsResult.error)
+      throw new Error("Unable to load student learning activity. Apply the learning profile migration and try again.")
+    }
+
+    const activityByProfile = new Map(profileIds.map(id => [id, {
+      examAttempts: 0,
+      passed: 0,
+      failed: 0,
+      scoreTotal: 0,
+      scoredAttempts: 0,
+      resourceViews: 0,
+    }]))
+    for (const attempt of attemptsResult.data ?? []) {
+      if (!attempt.profile_id) continue
+      const activity = activityByProfile.get(attempt.profile_id)
+      if (!activity) continue
+      activity.examAttempts += 1
+      if (attempt.status === "failed") activity.failed += 1
+      if (attempt.status === "submitted") activity.passed += 1
+      if (typeof attempt.percentage === "number") {
+        activity.scoreTotal += attempt.percentage
+        activity.scoredAttempts += 1
+      }
+    }
+    for (const view of resourceViewsResult.data ?? []) {
+      if (view.profile_id) {
+        const activity = activityByProfile.get(view.profile_id)
+        if (activity) activity.resourceViews += 1
+      }
+    }
+    profilesWithActivity = profilesWithActivity.map(profile => {
+      const activity = activityByProfile.get(profile.id)
+      return {
+        ...profile,
+        learningActivity: {
+          examAttempts: activity?.examAttempts ?? 0,
+          passed: activity?.passed ?? 0,
+          failed: activity?.failed ?? 0,
+          averageScore: activity?.scoredAttempts ? Math.round(activity.scoreTotal / activity.scoredAttempts) : null,
+          resourceViews: activity?.resourceViews ?? 0,
+        },
+      }
+    })
+  }
 
   // Get email collection sources breakdown
   const { data: sourceBreakdown } = await db
@@ -113,7 +173,7 @@ export default async function AdminUserProfilesPage() {
         </div>
 
         {/* Profiles list */}
-        <UserProfilesAdmin initialProfiles={profiles ?? []} />
+        <UserProfilesAdmin initialProfiles={profilesWithActivity} />
       </div>
     </div>
   )
