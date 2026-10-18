@@ -18,6 +18,8 @@ import {
   SearchX,
 } from "lucide-react"
 import type { StudentResource } from "@/lib/student-resources"
+import { getDeviceId, getLocalEmail } from "@/lib/user-profile"
+import { StudentProfileControl } from "@/components/student-profile-control"
 
 function FilterDropdown({
   label,
@@ -173,10 +175,26 @@ export default function StudyResourcesClient({
     setDepartment("All departments")
     setLevel("All levels")
   }
+  const trackResourceView = async (resourceId: string) => {
+    const email = getLocalEmail()
+    if (!email) return
+    const response = await fetch(`/api/student-resources/${resourceId}/view`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ deviceId: getDeviceId(), email }),
+    })
+    if (!response.ok) {
+      const result = await response.json().catch(() => null)
+      console.error("[study-resources] failed to record resource activity", result?.error ?? response.statusText)
+    }
+  }
 
   return (
     <main className="min-h-screen bg-[#f5f7f4] px-4 pb-24 pt-28 text-slate-900 dark:bg-[#080e16] dark:text-slate-100 sm:px-6 sm:pt-32">
       <div className="mx-auto max-w-7xl">
+        <div className="relative z-20 mb-4 flex justify-end">
+          <StudentProfileControl pageKey="study-resources" />
+        </div>
         <header className="relative overflow-hidden border-b border-slate-200 pb-10 dark:border-slate-800 sm:pb-14">
           <div aria-hidden="true" className="pointer-events-none absolute -right-4 -top-12 hidden select-none font-serif text-[19rem] leading-none text-cyan-500/[0.045] dark:text-cyan-300/[0.055] lg:block">R</div>
           <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
@@ -292,7 +310,7 @@ export default function StudyResourcesClient({
                       {resource.description && <p className="mt-1 line-clamp-2 text-sm leading-6 text-slate-600 dark:text-slate-400">{resource.description}</p>}
                       <p className="mt-2 text-xs text-slate-500 dark:text-slate-500">{resource.department} <span className="mx-1.5 text-slate-300 dark:text-slate-700">/</span> {resource.level}</p>
                     </div>
-                    <a href={resource.resource_url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${resource.title}`} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-700 transition hover:border-cyan-500 hover:bg-cyan-50 hover:text-cyan-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500 dark:border-slate-700 dark:text-slate-300 dark:hover:border-cyan-500 dark:hover:bg-cyan-400/10 dark:hover:text-cyan-200">
+                    <a href={resource.resource_url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${resource.title}`} onClick={() => { void trackResourceView(resource.id).catch(error => console.error("[study-resources] failed to record resource activity", error)) }} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-700 transition hover:border-cyan-500 hover:bg-cyan-50 hover:text-cyan-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500 dark:border-slate-700 dark:text-slate-300 dark:hover:border-cyan-500 dark:hover:bg-cyan-400/10 dark:hover:text-cyan-200">
                       Open resource
                       <ArrowUpRight size={14} />
                     </a>
