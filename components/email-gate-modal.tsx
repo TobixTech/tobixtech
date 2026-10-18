@@ -18,7 +18,7 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
   const [verifiedEmail, setVerifiedEmail] = useState("")
-  const [surname, setSurname] = useState("")
+  const [nameMatch, setNameMatch] = useState("")
   const [canVerifyExisting, setCanVerifyExisting] = useState(true)
 
   // Pre-fill from any existing local data
@@ -67,8 +67,8 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
   }
 
   const handleExistingProfileVerify = async () => {
-    if (!surname.trim()) {
-      setError("Enter the surname saved on your profile.")
+    if (!nameMatch.trim()) {
+      setError("Enter the first or last name saved on your profile.")
       return
     }
     setSaving(true)
@@ -80,7 +80,7 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
         body: JSON.stringify({
           action: "verify",
           email: verifiedEmail,
-          surname: surname.trim(),
+          name: nameMatch.trim(),
           deviceId: getDeviceId(),
         }),
       })
@@ -224,7 +224,7 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
           ) : step === "verify" ? (
             <div className="space-y-4">
               <p className="text-sm leading-6 text-slate-300 text-center">
-                A profile already uses <span className="font-semibold text-white">{verifiedEmail}</span>. Enter the surname saved on that profile to load your existing details.
+                A profile already uses <span className="font-semibold text-white">{verifiedEmail}</span>. Enter either the first name or last name saved on that profile to load your existing details.
               </p>
               {!canVerifyExisting && (
                 <p role="alert" className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-5 text-amber-200">
@@ -232,15 +232,15 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
                 </p>
               )}
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">Surname / last name</label>
+                <label className="block text-xs font-medium text-slate-300 mb-1.5">First or last name</label>
                 <div className="relative">
                   <User size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                   <input
                     type="text"
-                    value={surname}
-                    onChange={event => { setSurname(event.target.value); setError("") }}
+                    value={nameMatch}
+                    onChange={event => { setNameMatch(event.target.value); setError("") }}
                     onKeyDown={event => event.key === "Enter" && void handleExistingProfileVerify()}
-                    placeholder="Enter your saved surname"
+                    placeholder="Enter your saved first or last name"
                     autoFocus
                     autoComplete="family-name"
                     className="w-full bg-slate-950/60 border border-slate-700 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-500/50 transition-colors"
@@ -251,7 +251,7 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
               <button type="button" onClick={() => void handleExistingProfileVerify()} disabled={saving || !canVerifyExisting} className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500/30 to-violet-500/30 hover:from-cyan-500/40 hover:to-violet-500/40 border border-cyan-500/50 text-white text-sm font-semibold transition-all flex items-center justify-center gap-2 disabled:opacity-50">
                 {saving ? "Verifying profile…" : "Verify and load profile"} {!saving && <ArrowRight size={16} />}
               </button>
-              <button type="button" onClick={() => { setStep("email"); setSurname(""); setError("") }} disabled={saving} className="w-full text-xs text-slate-400 hover:text-white transition-colors disabled:opacity-50">
+              <button type="button" onClick={() => { setStep("email"); setNameMatch(""); setError("") }} disabled={saving} className="w-full text-xs text-slate-400 hover:text-white transition-colors disabled:opacity-50">
                 Use a different email
               </button>
             </div>
