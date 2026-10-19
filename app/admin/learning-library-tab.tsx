@@ -163,10 +163,12 @@ function parseCsv(text: string) {
 }
 
 const csvHeaders = ["subject", "course_code", "question_text", "option_a", "option_b", "option_c", "option_d", "correct_option", "explanation", "topic", "difficulty"]
-const csvTemplate = `${csvHeaders.join(",")}\n"Introduction to Computing",CSC101,"Which component processes instructions?","CPU","Monitor","Keyboard","Mouse",a,"The CPU executes program instructions.","Computer hardware",easy\n`
 
-function downloadQuestionTemplate() {
-  const blob = new Blob([csvTemplate], { type: "text/csv;charset=utf-8" })
+function downloadQuestionTemplate(exam: Exam) {
+  const starterRow = [exam.subject, exam.course_code ?? "", ...Array(csvHeaders.length - 2).fill("")]
+    .map(value => `"${String(value).replace(/"/g, '""')}"`)
+    .join(",")
+  const blob = new Blob(["\uFEFF", csvHeaders.join(","), "\r\n", starterRow, "\r\n"], { type: "text/csv;charset=utf-8" })
   const url = URL.createObjectURL(blob)
   const link = document.createElement("a")
   link.href = url
@@ -202,12 +204,13 @@ function QuestionFileImporter({ exam, onImported }: { exam: Exam; onImported: ()
     }
     try {
       const rows = parseCsv(await file.text())
-      const headers = rows.shift()?.map(header => header.trim().toLowerCase()) ?? []
+      const headers = rows.shift()?.map(header => header.replace(/^\uFEFF/, "").trim().toLowerCase()) ?? []
       const indexes = new Map(headers.map((header, index) => [header, index]))
       const missingHeaders = csvHeaders.slice(0, 8).filter(header => !indexes.has(header))
       if (missingHeaders.length) throw new Error(`Missing required columns: ${missingHeaders.join(", ")}.`)
       const parsed = rows.map((row, index) => {
         const cell = (header: string) => row[indexes.get(header) ?? -1]?.trim() ?? ""
+        if (csvHeaders.slice(2).every(header => !cell(header))) return null
         const correctOption = cell("correct_option").toLowerCase()
         if (!cell("subject") || !cell("course_code")) throw new Error(`Row ${index + 2} needs a subject and course_code.`)
         if (!cell("question_text") || ["option_a", "option_b", "option_c", "option_d"].some(key => !cell(key))) {
@@ -229,7 +232,7 @@ function QuestionFileImporter({ exam, onImported }: { exam: Exam; onImported: ()
           topic: cell("topic"),
           difficulty,
         }
-      })
+      }).filter((row): row is ImportQuestion => row !== null)
       if (!parsed.length) throw new Error("The CSV has no question rows.")
       if (parsed.length > 500) throw new Error("Import up to 500 questions at a time.")
       const courseCode = (exam.course_code ?? "").replace(/\s+/g, "").toUpperCase()
@@ -270,9 +273,9 @@ function QuestionFileImporter({ exam, onImported }: { exam: Exam; onImported: ()
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h4 className="flex items-center gap-2 text-sm font-semibold text-white"><FileSpreadsheet size={16} className="text-cyan-300" /> Import question CSV</h4>
-          <p className="mt-1 text-xs leading-5 text-slate-400">Every row includes its subject and course code. Import into a draft exam, review the questions, then publish when ready.</p>
+          <p className="mt-1 text-xs leading-5 text-slate-400">The template starts with this exam’s subject and course code. Fill that row or add one question per row. Use a, b, c, or d for the correct option; explanation, topic, and difficulty are optional.</p>
         </div>
-        <button type="button" onClick={downloadQuestionTemplate} className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 hover:text-cyan-200"><Download size={14} /> Download template</button>
+        <button type="button" onClick={() => downloadQuestionTemplate(exam)} className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 hover:text-cyan-200"><Download size={14} /> Download template</button>
       </div>
       {exam.published && <p className="rounded-lg border border-amber-500/25 bg-amber-500/10 p-3 text-xs text-amber-200">Unpublish this exam before importing so students do not see unreviewed questions.</p>}
       <label className={`flex items-center justify-center gap-2 rounded-lg border border-dashed border-slate-700 bg-slate-950/50 px-4 py-4 text-sm text-slate-300 transition ${exam.published ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:border-cyan-500"}`}>
