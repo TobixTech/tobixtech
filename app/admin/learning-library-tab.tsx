@@ -233,7 +233,9 @@ function QuestionFileImporter({ exam, onImported }: { exam: Exam; onImported: ()
           difficulty,
         }
       }).filter((row): row is ImportQuestion => row !== null)
-      if (!parsed.length) throw new Error("The CSV has no question rows.")
+      if (!parsed.length) {
+        throw new Error("This template has no question data yet. Fill in row 2 (the first row below the headers) with a question, options A–D, and the correct option (a, b, c, or d), then upload it again.")
+      }
       if (parsed.length > 500) throw new Error("Import up to 500 questions at a time.")
       const courseCode = (exam.course_code ?? "").replace(/\s+/g, "").toUpperCase()
       if (!courseCode) throw new Error("Add a course code to this exam before importing questions.")
@@ -273,7 +275,7 @@ function QuestionFileImporter({ exam, onImported }: { exam: Exam; onImported: ()
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h4 className="flex items-center gap-2 text-sm font-semibold text-white"><FileSpreadsheet size={16} className="text-cyan-300" /> Import question CSV</h4>
-          <p className="mt-1 text-xs leading-5 text-slate-400">The template starts with this exam’s subject and course code. Fill that row or add one question per row. Use a, b, c, or d for the correct option; explanation, topic, and difficulty are optional.</p>
+          <p className="mt-1 text-xs leading-5 text-slate-400">Download the blank template, then fill row 2 beneath the headers with your first question. Add one question per row. Keep the provided subject and course code unchanged; use a, b, c, or d for the correct option. Explanation, topic, and difficulty are optional.</p>
         </div>
         <button type="button" onClick={() => downloadQuestionTemplate(exam)} className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 hover:text-cyan-200"><Download size={14} /> Download template</button>
       </div>
