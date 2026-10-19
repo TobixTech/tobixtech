@@ -10,13 +10,13 @@ import { ThemeToggle } from "@/components/theme-toggle"
 const navItems = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
-  { name: "Courses", href: "/courses" },
+  { name: "Study Resources", href: "/study-resources" },
+  { name: "Exam Practice", href: "/exam-practice" },
   { name: "FUOYE Guide", href: "/admission" },
-  { name: "News", href: "/news" },
   { name: "Accommodation", href: "/accommodation" },
   { name: "Talk to Tobix", href: "/talk" },
+  { name: "Student Tools", href: "/student-tools", badge: "Coming soon" },
   { name: "FAQ", href: "/faq" },
-  { name: "Blog", href: "/blog" },
   { name: "Contact", href: "/contact" },
 ]
 
@@ -148,7 +148,10 @@ export function Navigation() {
                   tabIndex={menuOpen ? 0 : -1}
                   className={`rounded-2xl px-4 py-3.5 text-sm font-medium transition-colors ${pathname === item.href ? "bg-primary/10 text-primary" : "text-foreground/80 hover:bg-muted hover:text-foreground"}`}
                 >
-                  {item.name}
+                  <span className="flex items-center justify-between gap-2">
+                    {item.name}
+                    {"badge" in item && <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{item.badge}</span>}
+                  </span>
                 </Link>
               ))}
             </div>
@@ -219,7 +222,10 @@ export function Navigation() {
                     : "text-muted-foreground hover:bg-foreground/8 hover:text-foreground"
                 }`}
               >
-                {item.name}
+                <span className="flex items-center justify-between gap-2">
+                  {item.name}
+                  {"badge" in item && <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{item.badge}</span>}
+                </span>
               </Link>
             ))}
           </div>
