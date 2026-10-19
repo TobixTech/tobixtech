@@ -238,9 +238,18 @@ function QuestionFileImporter({ exam, onImported }: { exam: Exam; onImported: ()
       }
       if (parsed.length > 500) throw new Error("Import up to 500 questions at a time.")
       const courseCode = (exam.course_code ?? "").replace(/\s+/g, "").toUpperCase()
-      if (!courseCode) throw new Error("Add a course code to this exam before importing questions.")
-      const mismatch = parsed.find(row => row.subject.toLocaleLowerCase() !== exam.subject.trim().toLocaleLowerCase() || row.course_code !== courseCode)
-      if (mismatch) throw new Error(`File subject/course_code must match this exam: ${exam.subject} / ${exam.course_code}.`)
+      const fileCourseCode = parsed[0].course_code
+      const inconsistentCode = parsed.some(row => row.course_code !== fileCourseCode)
+      if (inconsistentCode) throw new Error("Every question row in one import must use the same course_code.")
+      const mismatch = parsed.find(row =>
+        row.subject.toLocaleLowerCase() !== exam.subject.trim().toLocaleLowerCase()
+        || (courseCode && row.course_code !== courseCode)
+      )
+      if (mismatch) {
+        throw new Error(courseCode
+          ? `File subject/course_code must match this exam: ${exam.subject} / ${exam.course_code}.`
+          : `The file subject must match this exam (${exam.subject}). Its course code ${fileCourseCode} will be saved to the exam when imported.`)
+      }
       setQuestions(parsed)
       setFileName(file.name)
     } catch (parseError) {
@@ -259,7 +268,7 @@ function QuestionFileImporter({ exam, onImported }: { exam: Exam; onImported: ()
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action: "import_questions", exam_id: exam.id, questions }),
       })
-      setMessage(`${result.imported} questions imported into ${exam.course_code}.`)
+      setMessage(`${result.imported} questions imported into ${result.course_code || exam.course_code || "the selected exam"}.`)
       setQuestions([])
       setFileName("")
       onImported()
@@ -275,7 +284,7 @@ function QuestionFileImporter({ exam, onImported }: { exam: Exam; onImported: ()
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h4 className="flex items-center gap-2 text-sm font-semibold text-white"><FileSpreadsheet size={16} className="text-cyan-300" /> Import question CSV</h4>
-          <p className="mt-1 text-xs leading-5 text-slate-400">Download the blank template, then fill row 2 beneath the headers with your first question. Add one question per row. Keep the provided subject and course code unchanged; use a, b, c, or d for the correct option. Explanation, topic, and difficulty are optional.</p>
+          <p className="mt-1 text-xs leading-5 text-slate-400">Download the blank template, then fill row 2 beneath the headers with your first question. Add one question per row. Keep the subject unchanged{exam.course_code ? " and use the exam’s course code" : "; the first import will set the exam’s course code"}; use a, b, c, or d for the correct option. Explanation, topic, and difficulty are optional.</p>
         </div>
         <button type="button" onClick={() => downloadQuestionTemplate(exam)} className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 hover:text-cyan-200"><Download size={14} /> Download template</button>
       </div>
@@ -530,3 +539,5 @@ export function LearningLibraryTab() {
     </div>
   )
 }
+
+
