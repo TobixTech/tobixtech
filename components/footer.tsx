@@ -9,7 +9,7 @@ import {
 
 // Same links as before
 const groups = [
-  { title: "What's inside", links: [["School updates","/news"],["Accommodation","/accommodation"],["Roommates","/accommodation/roommate"],["Study resources","/study-resources","Soon"],["Exam practice","/exam-practice","Soon"],["Student tools","/student-tools","Soon"]] },
+  { title: "What's inside", links: [["School updates","/news"],["Accommodation","/accommodation"],["Roommates","/accommodation/roommate"],["Study resources","/study-resources"],["Exam practice","/exam-practice"],["Student tools","/student-tools","Coming soon"]] },
   { title: "Guides and help", links: [["Cut-off marks","/admission"],["JAMB guide","/jamb-guide"],["Courses","/courses"],["Blog","/blog"],["FAQ","/faq"],["Talk to Tobix","/talk"]] },
   { title: "Company", links: [["About Tobix","/about"],["Contact","/contact"],["List your hostel","/list-hostel"],["Site map","/sitemap"]] },
 ]
