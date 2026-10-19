@@ -109,16 +109,14 @@ export async function POST(request: Request) {
         .maybeSingle()
       if (examError) throw examError
       if (!exam) return NextResponse.json({ error: "The selected exam was not found." }, { status: 404 })
-      if (!exam.course_code) {
-        return NextResponse.json({ error: "Add a course code to this exam before importing a question file." }, { status: 409 })
-      }
       if (exam.published) {
         return NextResponse.json({ error: "Unpublish this exam before importing. Review the questions, then publish the exam again." }, { status: 409 })
       }
 
       const normalizedSubject = exam.subject.trim().toLocaleLowerCase()
-      const normalizedCode = exam.course_code.trim().replace(/\s+/g, "").toLocaleUpperCase()
+      const normalizedCode = exam.course_code?.trim().replace(/\s+/g, "").toLocaleUpperCase() ?? ""
       const validOptions = ["a", "b", "c", "d"] as const
+      let fileCourseCode = ""
       const questions = rows.map((row: unknown, index: number) => {
         if (!row || typeof row !== "object" || Array.isArray(row)) {
           throw new ValidationError(`Question row ${index + 1} is invalid.`)
@@ -132,8 +130,16 @@ export async function POST(request: Request) {
         const option_c = text(item.option_c, 1000)
         const option_d = text(item.option_d, 1000)
         const correct_option = text(item.correct_option, 1).toLowerCase()
-        if (subject.toLocaleLowerCase() !== normalizedSubject || courseCode !== normalizedCode) {
-          throw new ValidationError(`Question row ${index + 1} has a subject or course code that does not match the selected exam.`)
+        if (!courseCode) throw new ValidationError(`Question row ${index + 1} needs a course_code.`)
+        if (!fileCourseCode) fileCourseCode = courseCode
+        if (
+          subject.toLocaleLowerCase() !== normalizedSubject
+          || (normalizedCode && courseCode !== normalizedCode)
+          || (!normalizedCode && courseCode !== fileCourseCode)
+        ) {
+          throw new ValidationError(normalizedCode
+            ? `Question row ${index + 1} has a subject or course code that does not match the selected exam.`
+            : `Question row ${index + 1} must match the exam subject and use the same course code as the other rows.`)
         }
         if (!question_text || !option_a || !option_b || !option_c || !option_d || !validOptions.includes(correct_option as typeof validOptions[number])) {
           throw new ValidationError(`Question row ${index + 1} must include the question, four options, and a correct option (a–d).`)
@@ -156,6 +162,20 @@ export async function POST(request: Request) {
         }
       })
 
+      if (!normalizedCode) {
+        const { data: updatedExam, error: courseCodeError } = await db
+          .from("practice_exams")
+          .update({ course_code: fileCourseCode })
+          .eq("id", examId)
+          .is("course_code", null)
+          .select("id")
+          .maybeSingle()
+        if (courseCodeError) throw courseCodeError
+        if (!updatedExam) {
+          return NextResponse.json({ error: "The exam course code changed during import. Refresh the page and try again." }, { status: 409 })
+        }
+      }
+
       const { data: inserted, error: insertError } = await db
         .from("practice_questions")
         .insert(questions)
@@ -171,7 +191,7 @@ export async function POST(request: Request) {
         .update({ total_questions: count ?? 0 })
         .eq("id", examId)
       if (updateExamError) throw updateExamError
-      return NextResponse.json({ imported: inserted?.length ?? 0 })
+      return NextResponse.json({ imported: inserted?.length ?? 0, course_code: fileCourseCode })
     }
 
     if (action === "question") {
