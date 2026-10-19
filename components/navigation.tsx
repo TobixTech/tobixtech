@@ -9,13 +9,13 @@ import { ThemeToggle } from "@/components/theme-toggle"
 
 const navItems = [
   { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  { name: "Study Resources", href: "/study-resources" },
-  { name: "Exam Practice", href: "/exam-practice" },
-  { name: "FUOYE Guide", href: "/admission" },
   { name: "Accommodation", href: "/accommodation" },
+  { name: "Exam Practice", href: "/exam-practice" },
+  { name: "Study Resources", href: "/study-resources" },
   { name: "Talk to Tobix", href: "/talk" },
+  { name: "FUOYE Guide", href: "/admission" },
   { name: "Student Tools", href: "/student-tools", badge: "Coming soon" },
+  { name: "About", href: "/about" },
   { name: "FAQ", href: "/faq" },
   { name: "Contact", href: "/contact" },
 ]
