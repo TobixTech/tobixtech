@@ -17,6 +17,7 @@ export async function resolvePaymentRoute(input: {
   isShared: boolean
   listerCommissionAmount?: number | null
   agreedTotal?: number | null
+  pricingOverride?: PricingBreakdown
 }): Promise<PaymentRoute> {
   const db = createServiceClient()
   const [{ data: accommodation }, settings] = await Promise.all([
@@ -24,7 +25,7 @@ export async function resolvePaymentRoute(input: {
     getActiveFeeSettings(),
   ])
 
-  const pricing = applyAuthoritativeTotal(
+  const pricing = input.pricingOverride ?? applyAuthoritativeTotal(
     calculatePricing({ rentAmount: input.rentAmount, listerCommissionAmount: input.listerCommissionAmount, settings }),
     input.agreedTotal,
   )
