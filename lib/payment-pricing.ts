@@ -60,6 +60,56 @@ export function calculatePricing(input: PricingInput): PricingBreakdown {
   }
 }
 
+export function calculateSharedPricing(input: PricingInput & {
+  occupantCount: number
+  slotNumber: number
+}): PricingBreakdown {
+  const settings = input.settings
+  if (!settings) throw new Error("Payment fees are not configured")
+  const occupantCount = integerAmount(input.occupantCount, "Occupant count")
+  const slotNumber = integerAmount(input.slotNumber, "Booking slot")
+  if (occupantCount < 2 || occupantCount > 4 || slotNumber < 1 || slotNumber > occupantCount) {
+    throw new Error("Invalid shared booking allocation")
+  }
+
+  const fullBooking = calculatePricing(input)
+  const allocate = (amount: number) => Math.floor(amount / occupantCount) + (slotNumber <= amount % occupantCount ? 1 : 0)
+  const rentAmount = allocate(fullBooking.rentAmount)
+  const platformFee = allocate(fullBooking.platformFee)
+  const vat = allocate(fullBooking.vat)
+  const processingFee = allocate(fullBooking.processingFee)
+  const listerCommission = allocate(fullBooking.listerCommission)
+  const totalAmount = rentAmount + platformFee + vat + processingFee
+  const listerPayout = rentAmount - listerCommission
+
+  return {
+    currency: fullBooking.currency,
+    rentAmount,
+    platformFee,
+    vat,
+    processingFee,
+    totalAmount,
+    listerCommission,
+    listerPayout,
+    vatRateBasisPoints: fullBooking.vatRateBasisPoints,
+    snapshot: {
+      currency: fullBooking.currency,
+      rentAmount,
+      platformFee,
+      vat,
+      processingFee,
+      totalAmount,
+      listerCommission,
+      listerPayout,
+      vatRateBasisPoints: fullBooking.vatRateBasisPoints,
+      sharedBookingTotal: fullBooking.totalAmount,
+      sharedOccupants: occupantCount,
+      bookingSlot: slotNumber,
+      pricingSource: "shared_booking_split",
+    },
+  }
+}
+
 export function applyAuthoritativeTotal(pricing: PricingBreakdown, agreedTotal: number | null | undefined): PricingBreakdown {
   const total = Number(agreedTotal ?? pricing.totalAmount)
   if (!Number.isSafeInteger(total) || total <= 0) return pricing
