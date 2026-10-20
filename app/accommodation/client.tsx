@@ -48,6 +48,7 @@ import { ensureProfile, hasStoredEmail, getLocalUserInfo, linkSessionToProfile, 
 import { CAMPUSES, getCampus, type CampusId } from "@/lib/fuoye-data"
 import { getAccommodationPreferences, saveAccommodationPreferences, type AccommodationPreferences } from "@/lib/accommodation-preferences"
 import { ListerChatView } from "./lister-chat-view"
+import { AccommodationManualBookingDialog } from "@/components/accommodation-manual-booking-dialog"
 
 interface Accommodation {
   id: string
@@ -70,6 +71,8 @@ interface Accommodation {
   high_transport: boolean | null
   distance_from_campus?: string
   is_verified?: boolean
+  max_roommates?: number | null
+  occupancy_mode?: string | null
 }
 
 const amenityIcons: Record<string, React.ReactNode> = {
@@ -788,6 +791,7 @@ function getOrCreateSessionId(): string {
 interface PendingMatch {
   seeker_id: string
   partner_id: string
+  partner_name: string
   accommodation_id: string
   type: "match_found" | "match_proposal"
   partner_faculty: string
@@ -817,6 +821,7 @@ export default function AccommodationClient({
   const [liveListings, setLiveListings] = useState<Accommodation[]>(accommodations)
   const [selectedListing, setSelectedListing] = useState<Accommodation | null>(null)
   const [detailsListing, setDetailsListing] = useState<Accommodation | null>(null)
+  const [manualBookingListing, setManualBookingListing] = useState<Accommodation | null>(null)
   const [detailsMediaIndex, setDetailsMediaIndex] = useState(0)
   const [recommendationPreferences, setRecommendationPreferences] = useState<AccommodationPreferences | null>(null)
   const [showSmartPicks, setShowSmartPicks] = useState(false)
@@ -1291,31 +1296,26 @@ export default function AccommodationClient({
             Browse on your own, get picks based on what matters to you, or ask TobixAI to help compare and negotiate. Choose the path that works for you.
           </p>
 
-          <div className="mx-auto mt-7 grid max-w-5xl gap-3 text-left sm:grid-cols-2 lg:grid-cols-5">
-            <a href="#listings" className="group flex min-h-[118px] flex-col rounded-2xl border border-slate-700/70 bg-slate-900/65 p-4 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-400/40 hover:bg-slate-900 motion-reduce:transform-none motion-reduce:transition-none">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-300"><Search size={17} /></span>
-              <span className="mt-3 text-sm font-semibold text-white">Browse places</span>
-              <span className="mt-1 text-xs leading-5 text-slate-400">Explore and compare yourself</span>
+          <div className="mx-auto mt-6 grid max-w-5xl gap-2 text-left sm:grid-cols-2 lg:grid-cols-5">
+            <a href="#listings" className="group flex min-h-[72px] items-center gap-3 rounded-xl border border-slate-700/70 bg-slate-900/65 p-3 transition duration-200 hover:border-cyan-400/40 hover:bg-slate-900 motion-reduce:transition-none">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan-400/10 text-cyan-300"><Search size={15} /></span>
+              <span><span className="block text-xs font-semibold text-white">Browse places</span><span className="mt-0.5 block text-[10px] leading-4 text-slate-400">Explore and compare</span></span>
             </a>
-            <button type="button" onClick={() => { setShowSmartPicks(value => !value); if (!recommendationPreferences) setRecommendationPreferences(getAccommodationPreferences()) }} className="group flex min-h-[118px] flex-col rounded-2xl border border-cyan-400/30 bg-cyan-400/[0.07] p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/55 hover:bg-cyan-400/[0.11] motion-reduce:transform-none motion-reduce:transition-none">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-400/15 text-cyan-200"><Sparkles size={17} /></span>
-              <span className="mt-3 text-sm font-semibold text-white">Smart picks</span>
-              <span className="mt-1 text-xs leading-5 text-slate-300">Fast, explainable preference matching</span>
+            <button type="button" onClick={() => { setShowSmartPicks(value => !value); if (!recommendationPreferences) setRecommendationPreferences(getAccommodationPreferences()) }} className="group flex min-h-[72px] items-center gap-3 rounded-xl border border-cyan-400/30 bg-cyan-400/[0.07] p-3 text-left transition duration-200 hover:border-cyan-300/55 hover:bg-cyan-400/[0.11] motion-reduce:transition-none">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan-400/15 text-cyan-200"><Sparkles size={15} /></span>
+              <span><span className="block text-xs font-semibold text-white">Smart picks</span><span className="mt-0.5 block text-[10px] leading-4 text-slate-300">Preference matching</span></span>
             </button>
-            <button type="button" onClick={() => { setShowSmartPicks(true); void requestAiRecommendations() }} className="group flex min-h-[118px] flex-col rounded-2xl border border-fuchsia-400/20 bg-fuchsia-400/[0.04] p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-fuchsia-300/45 hover:bg-fuchsia-400/[0.08] motion-reduce:transform-none motion-reduce:transition-none">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-fuchsia-400/10 text-fuchsia-200"><Bot size={17} /></span>
-              <span className="mt-3 text-sm font-semibold text-white">AI shortlist</span>
-              <span className="mt-1 text-xs leading-5 text-slate-400">Ask TobixAI to compare available places</span>
+            <button type="button" onClick={() => { setShowSmartPicks(true); void requestAiRecommendations() }} className="group flex min-h-[72px] items-center gap-3 rounded-xl border border-fuchsia-400/20 bg-fuchsia-400/[0.04] p-3 text-left transition duration-200 hover:border-fuchsia-300/45 hover:bg-fuchsia-400/[0.08] motion-reduce:transition-none">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-fuchsia-400/10 text-fuchsia-200"><Bot size={15} /></span>
+              <span><span className="block text-xs font-semibold text-white">AI shortlist</span><span className="mt-0.5 block text-[10px] leading-4 text-slate-400">Optional TobixAI suggestions</span></span>
             </button>
-            <button type="button" onClick={surpriseMe} className="group flex min-h-[118px] flex-col rounded-2xl border border-violet-400/20 bg-violet-400/[0.04] p-4 text-left transition duration-200 hover:-translate-y-0.5 hover:border-violet-300/45 hover:bg-violet-400/[0.08] motion-reduce:transform-none motion-reduce:transition-none">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-400/10 text-violet-200"><Star size={17} /></span>
-              <span className="mt-3 text-sm font-semibold text-white">Surprise me</span>
-              <span className="mt-1 text-xs leading-5 text-slate-400">Get a random available place</span>
+            <button type="button" onClick={surpriseMe} className="group flex min-h-[72px] items-center gap-3 rounded-xl border border-violet-400/20 bg-violet-400/[0.04] p-3 text-left transition duration-200 hover:border-violet-300/45 hover:bg-violet-400/[0.08] motion-reduce:transition-none">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-400/10 text-violet-200"><Star size={15} /></span>
+              <span><span className="block text-xs font-semibold text-white">Surprise me</span><span className="mt-0.5 block text-[10px] leading-4 text-slate-400">Random available place</span></span>
             </button>
-            <Link href="/accommodation/request" className="group flex min-h-[118px] flex-col rounded-2xl border border-emerald-400/20 bg-emerald-400/[0.04] p-4 transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300/45 hover:bg-emerald-400/[0.08] motion-reduce:transform-none motion-reduce:transition-none">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-200"><Megaphone size={17} /></span>
-              <span className="mt-3 text-sm font-semibold text-white">Request a place</span>
-              <span className="mt-1 text-xs leading-5 text-slate-400">Tell us what you need</span>
+            <Link href="/accommodation/request" className="group flex min-h-[72px] items-center gap-3 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.04] p-3 transition duration-200 hover:border-emerald-300/45 hover:bg-emerald-400/[0.08] motion-reduce:transition-none">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-400/10 text-emerald-200"><Megaphone size={15} /></span>
+              <span><span className="block text-xs font-semibold text-white">Request a place</span><span className="mt-0.5 block text-[10px] leading-4 text-slate-400">Tell us what you need</span></span>
             </Link>
           </div>
 
@@ -1791,12 +1791,15 @@ export default function AccommodationClient({
                     ))}
                     {(listing.amenities?.length ?? 0) > 5 && <span className="rounded-lg border border-slate-700/60 px-2.5 py-1.5 text-[10px] text-slate-400">+{listing.amenities.length - 5} more</span>}
                   </div>
-                  <div className="mt-5 grid grid-cols-2 gap-2 border-t border-slate-800 pt-4">
+                  <div className="mt-5 grid gap-2 border-t border-slate-800 pt-4 sm:grid-cols-3">
                     <button type="button" onClick={() => { setDetailsListing(listing); setDetailsMediaIndex(0) }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-3 text-xs font-semibold text-slate-200 transition hover:border-cyan-300/35 hover:text-cyan-100">
                       <Images size={15} /> View details
                     </button>
                     <button type="button" onClick={() => openChat(listing)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-3 text-xs font-bold text-slate-950 transition hover:bg-cyan-300">
                       <MessageCircle size={15} /> Negotiate with AI
+                    </button>
+                    <button type="button" onClick={() => setManualBookingListing(listing)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-300/[0.08] px-3 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-300/[0.14]">
+                      <CheckCircle2 size={15} /> Book at listed price
                     </button>
                   </div>
                 </div>
@@ -1863,7 +1866,8 @@ export default function AccommodationClient({
                   <h3 className="text-sm font-semibold text-white">Amenities</h3>
                   {detailsListing.amenities?.length ? <div className="mt-3 flex flex-wrap gap-2">{detailsListing.amenities.map(amenity => <span key={amenity} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-slate-300">{amenityIcons[amenity] ?? null}{amenity}</span>)}</div> : <p className="mt-2 text-xs text-slate-500">No amenities listed yet.</p>}
                 </div>
-                <div className="mt-auto grid gap-2 pt-6 sm:grid-cols-2">
+                <div className="mt-auto grid gap-2 pt-6 sm:grid-cols-3">
+                  <button type="button" onClick={() => { setManualBookingListing(detailsListing); setDetailsListing(null) }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-300/[0.08] px-4 text-sm font-semibold text-emerald-100 transition hover:bg-emerald-300/[0.14]"><CheckCircle2 size={16} /> Book at listed price</button>
                   <button type="button" onClick={() => { const listing = detailsListing; setDetailsListing(null); openChat(listing) }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 text-sm font-bold text-slate-950 transition hover:bg-cyan-300"><MessageCircle size={16} /> Ask TobixAI</button>
                   <Link href="/accommodation/request" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-700 px-4 text-sm font-semibold text-slate-200 transition hover:border-cyan-300/35 hover:text-cyan-100"><Megaphone size={16} /> Request a place</Link>
                 </div>
@@ -1979,6 +1983,20 @@ export default function AccommodationClient({
             </form>
           </div>
         </div>
+      )}
+
+      {manualBookingListing && (
+        <AccommodationManualBookingDialog
+          listing={manualBookingListing}
+          roommateSessionId={sessionId}
+          matchedRoommate={pendingMatch ? {
+            partner_id: pendingMatch.partner_id,
+            partner_name: pendingMatch.partner_name,
+            user_consent: pendingMatch.user_consent,
+            partner_consent: pendingMatch.partner_consent,
+          } : null}
+          onClose={() => setManualBookingListing(null)}
+        />
       )}
     </div>
   )
