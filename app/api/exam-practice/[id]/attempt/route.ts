@@ -1,29 +1,41 @@
 import { NextResponse } from "next/server"
-import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
 
 type RouteContext = { params: Promise<{ id: string }> }
 type Choice = "a" | "b" | "c" | "d"
+const PASS_MARK = 50
 
-async function getUser() {
-  const session = await createClient()
-  const { data: { user }, error } = await session.auth.getUser()
-  if (error) throw error
-  return user
+async function getStudentProfile(db: ReturnType<typeof createServiceClient>, deviceId: string, email: string) {
+  if (!/^tbx-[a-z0-9-]+$/i.test(deviceId) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { profile: null, error: null }
+  }
+  const { data: profile, error } = await db
+    .from("user_profiles")
+    .select("id")
+    .eq("device_fingerprint", deviceId)
+    .eq("email", email.trim().toLowerCase())
+    .maybeSingle()
+  return { profile, error }
 }
 
-export async function POST(_request: Request, context: RouteContext) {
-  let user
+export async function POST(request: Request, context: RouteContext) {
+  let body: { deviceId?: unknown; email?: unknown } = {}
   try {
-    user = await getUser()
-  } catch (error) {
-    console.error("[exam-practice] failed to verify student session", error)
-    return NextResponse.json({ error: "Unable to verify your sign-in. Please try again." }, { status: 500 })
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ error: "Invalid request body." }, { status: 400 })
   }
-  if (!user) return NextResponse.json({ error: "Sign in to start a practice exam." }, { status: 401 })
+  const deviceId = typeof body.deviceId === "string" ? body.deviceId.trim().slice(0, 160) : ""
+  const email = typeof body.email === "string" ? body.email.trim().toLowerCase().slice(0, 254) : ""
+  const db = createServiceClient()
+  const { profile, error: profileError } = await getStudentProfile(db, deviceId, email)
+  if (profileError) {
+    console.error("[exam-practice] failed to link student profile", profileError)
+    return NextResponse.json({ error: "Unable to connect your student profile. Please try again." }, { status: 500 })
+  }
+  if (!profile) return NextResponse.json({ error: "Create or connect your student profile before starting this exam." }, { status: 401 })
 
   const { id: examId } = await context.params
-  const db = createServiceClient()
   const { data: exam, error: examError } = await db
     .from("practice_exams")
     .select("id, duration_minutes, published")
@@ -47,7 +59,8 @@ export async function POST(_request: Request, context: RouteContext) {
   if (!count) return NextResponse.json({ error: "This exam does not have any questions yet." }, { status: 409 })
 
   const { data: attempt, error } = await db.from("exam_attempts").insert({
-    user_id: user.id,
+    user_id: null,
+    profile_id: profile.id,
     exam_id: examId,
     total_questions: count,
     status: "in_progress",
@@ -60,24 +73,17 @@ export async function POST(_request: Request, context: RouteContext) {
 }
 
 export async function PATCH(request: Request, context: RouteContext) {
-  let user
-  try {
-    user = await getUser()
-  } catch (error) {
-    console.error("[exam-practice] failed to verify student session", error)
-    return NextResponse.json({ error: "Unable to verify your sign-in. Please try again." }, { status: 500 })
-  }
-  if (!user) return NextResponse.json({ error: "Sign in to submit this exam." }, { status: 401 })
-
-  let body: { attemptId?: unknown; answers?: unknown }
+  let body: { attemptId?: unknown; answers?: unknown; deviceId?: unknown; email?: unknown }
   try {
     body = await request.json()
   } catch {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 })
   }
   const attemptId = typeof body.attemptId === "string" ? body.attemptId : ""
+  const deviceId = typeof body.deviceId === "string" ? body.deviceId.trim().slice(0, 160) : ""
+  const email = typeof body.email === "string" ? body.email.trim().toLowerCase().slice(0, 254) : ""
   if (!attemptId || !body.answers || typeof body.answers !== "object" || Array.isArray(body.answers)) {
-    return NextResponse.json({ error: "A valid attempt and answer set are required." }, { status: 400 })
+    return NextResponse.json({ error: "A valid attempt, student profile, and answer set are required." }, { status: 400 })
   }
 
   const submittedAnswers = body.answers as Record<string, unknown>
@@ -87,12 +93,18 @@ export async function PATCH(request: Request, context: RouteContext) {
 
   const { id: examId } = await context.params
   const db = createServiceClient()
+  const { profile, error: profileError } = await getStudentProfile(db, deviceId, email)
+  if (profileError) {
+    console.error("[exam-practice] failed to verify student profile", profileError)
+    return NextResponse.json({ error: "Unable to verify your student profile. Please try again." }, { status: 500 })
+  }
+  if (!profile) return NextResponse.json({ error: "Your saved student profile could not be found on this device." }, { status: 401 })
   const { data: attempt, error: attemptError } = await db
     .from("exam_attempts")
-    .select("id, user_id, exam_id, started_at, total_questions, status")
+    .select("id, user_id, exam_id, profile_id, started_at, total_questions, status")
     .eq("id", attemptId)
     .eq("exam_id", examId)
-    .eq("user_id", user.id)
+    .eq("profile_id", profile.id)
     .maybeSingle()
   if (attemptError) {
     console.error("[exam-practice] failed to load attempt", attemptError)
@@ -101,9 +113,19 @@ export async function PATCH(request: Request, context: RouteContext) {
   if (!attempt) return NextResponse.json({ error: "Exam attempt not found." }, { status: 404 })
   if (attempt.status !== "in_progress") return NextResponse.json({ error: "This exam has already been submitted." }, { status: 409 })
 
+  const { data: exam, error: examError } = await db
+    .from("practice_exams")
+    .select("duration_minutes")
+    .eq("id", examId)
+    .maybeSingle()
+  if (examError || !exam) {
+    console.error("[exam-practice] failed to verify exam duration", examError)
+    return NextResponse.json({ error: "Unable to verify this exam's time limit." }, { status: 500 })
+  }
+
   const { data: questions, error: questionError } = await db
     .from("practice_questions")
-    .select("id, correct_option, explanation")
+    .select("id, correct_option, explanation, topic")
     .eq("exam_id", examId)
   if (questionError) {
     console.error("[exam-practice] failed to score attempt", questionError)
@@ -122,7 +144,11 @@ export async function PATCH(request: Request, context: RouteContext) {
   const wrongAnswers = answeredCount - correctAnswers
   const unansweredQuestions = totalQuestions - answeredCount
   const percentage = totalQuestions ? Number(((correctAnswers / totalQuestions) * 100).toFixed(2)) : 0
-
+  const startedAt = new Date(attempt.started_at).getTime()
+  if (!Number.isFinite(startedAt)) {
+    console.error("[exam-practice] invalid attempt start time", attempt.id)
+    return NextResponse.json({ error: "Unable to verify when this exam attempt started." }, { status: 500 })
+  }
   if (selected.length) {
     const { error: answerError } = await db.from("exam_answers").upsert(selected.map(([questionId, choice]) => ({
       attempt_id: attempt.id,
@@ -137,9 +163,11 @@ export async function PATCH(request: Request, context: RouteContext) {
   }
 
   const submittedAt = new Date()
-  const startedAt = new Date(attempt.started_at).getTime()
-  const timeUsedSeconds = Number.isFinite(startedAt) ? Math.max(0, Math.floor((submittedAt.getTime() - startedAt) / 1000)) : 0
-  const { error: updateError } = await db.from("exam_attempts").update({
+  const elapsedSeconds = Math.max(0, Math.floor((submittedAt.getTime() - startedAt) / 1000))
+  const timedOut = elapsedSeconds > exam.duration_minutes * 60 + 10
+  const passed = percentage >= PASS_MARK && !timedOut
+  const timeUsedSeconds = elapsedSeconds
+  const { data: finalizedAttempt, error: updateError } = await db.from("exam_attempts").update({
     submitted_at: submittedAt.toISOString(),
     score: correctAnswers,
     correct_answers: correctAnswers,
@@ -148,11 +176,42 @@ export async function PATCH(request: Request, context: RouteContext) {
     total_questions: totalQuestions,
     percentage,
     time_used_seconds: timeUsedSeconds,
-    status: "submitted",
-  }).eq("id", attempt.id).eq("status", "in_progress")
+    status: passed ? "submitted" : "failed",
+  }).eq("id", attempt.id).eq("status", "in_progress").select("id").maybeSingle()
   if (updateError) {
     console.error("[exam-practice] failed to finalize attempt", updateError)
     return NextResponse.json({ error: "Your answers were saved, but the attempt could not be finalized." }, { status: 500 })
+  }
+  if (!finalizedAttempt) return NextResponse.json({ error: "This exam has already been submitted." }, { status: 409 })
+
+  if (attempt.profile_id) {
+    const { data: profile, error: profileError } = await db
+      .from("user_profiles")
+      .select("engagement_score")
+      .eq("id", attempt.profile_id)
+      .maybeSingle()
+    if (profileError) {
+      console.error("[exam-practice] failed to load linked profile metrics", profileError)
+    } else if (profile) {
+      const { error: profileUpdateError } = await db
+        .from("user_profiles")
+        .update({
+          engagement_score: (profile.engagement_score ?? 0) + 3,
+          last_seen_at: submittedAt.toISOString(),
+          updated_at: submittedAt.toISOString(),
+        })
+        .eq("id", attempt.profile_id)
+      if (profileUpdateError) console.error("[exam-practice] failed to update linked profile activity", profileUpdateError)
+    }
+  }
+
+  const topicResults = new Map<string, { topic: string; total: number; correct: number }>()
+  for (const question of questions ?? []) {
+    const topic = question.topic?.trim() || "General understanding"
+    const topicResult = topicResults.get(topic) ?? { topic, total: 0, correct: 0 }
+    topicResult.total += 1
+    if (submittedAnswers[question.id] === question.correct_option) topicResult.correct += 1
+    topicResults.set(topic, topicResult)
   }
 
   return NextResponse.json({
@@ -162,6 +221,15 @@ export async function PATCH(request: Request, context: RouteContext) {
       unanswered_questions: unansweredQuestions,
       total_questions: totalQuestions,
       percentage,
+      passed,
+      timed_out: timedOut,
+      pass_mark: PASS_MARK,
+      status: passed ? "submitted" : "failed",
+      time_used_seconds: elapsedSeconds,
+      topics: Array.from(topicResults.values()).map(topic => ({
+        ...topic,
+        percentage: topic.total ? Number(((topic.correct / topic.total) * 100).toFixed(2)) : 0,
+      })),
       answers: (questions ?? []).map(question => {
         const selectedOption = submittedAnswers[question.id] as Choice | undefined
         return {
