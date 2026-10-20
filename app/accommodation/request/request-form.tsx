@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { getLocalEmail, getLocalUserInfo, saveUserInfo } from "@/lib/user-profile"
+import { saveAccommodationPreferences } from "@/lib/accommodation-preferences"
 import {
   Loader2,
   CheckCircle2,
@@ -135,6 +136,14 @@ export default function RequestForm({ variant = "page" }: RequestFormProps) {
         setError(json.error ?? "Something went wrong. Please try again.")
         return
       }
+      saveAccommodationPreferences({
+        budgetMin: min,
+        budgetMax: max,
+        roomType,
+        area,
+        campus: /ikole/i.test(area) ? "ikole" : "oye",
+        amenities: mustHaves,
+      })
       const email = getLocalEmail()
       if (email) await saveUserInfo({ email, name: fullName.trim(), whatsapp: whatsapp.trim() }, "other")
       setSuccess(true)
