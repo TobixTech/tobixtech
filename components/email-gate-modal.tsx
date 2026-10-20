@@ -6,7 +6,7 @@ import { getDeviceId, getLocalUserInfo, hasStoredEmail, restoreUserProfile, save
 
 interface EmailGateModalProps {
   onComplete: (info: { email: string; name?: string; whatsapp?: string }) => void
-  context?: "ai_chat" | "booking" | "general"
+  context?: "ai_chat" | "booking" | "exam" | "general"
   accommodationName?: string
 }
 
@@ -139,6 +139,16 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
         "Payment receipts",
         "Booking confirmations",
         "Important updates",
+      ],
+    },
+    exam: {
+      title: "Save your exam progress",
+      subtitle: "Connect your student profile to start this practice exam",
+      emailLabel: "Your profile helps us:",
+      benefits: [
+        "Save your exam results",
+        "Keep your learning progress together",
+        "Show your review and topic breakdown",
       ],
     },
     general: {
