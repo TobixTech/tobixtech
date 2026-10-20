@@ -867,6 +867,10 @@ export default function AccommodationClient({
 
   const selectedListingRef = useRef<Accommodation | null>(null)
   selectedListingRef.current = selectedListing
+  const chatOpenRef = useRef(false)
+  chatOpenRef.current = chatOpen
+  const selectedListingIdRef = useRef<string | undefined>(undefined)
+  selectedListingIdRef.current = selectedListing?.id
 
   const { messages, sendMessage, setMessages, status, error: chatError } = useChat({
     transport: new DefaultChatTransport({
@@ -880,6 +884,43 @@ export default function AccommodationClient({
         },
       }),
     }),
+    onFinish: ({ messages: finishedMessages, isError, isAbort }) => {
+      if (isError || isAbort) return
+      setMessages(finishedMessages)
+
+      const listingId = selectedListingIdRef.current
+      if (!listingId) return
+
+      void (async () => {
+        for (let attempt = 0; attempt < 4; attempt++) {
+          if (!chatOpenRef.current || selectedListingIdRef.current !== listingId) return
+
+          try {
+            const response = await fetch(
+              `/api/accommodation/history?sessionId=${encodeURIComponent(sessionId)}&accommodationId=${encodeURIComponent(listingId)}`,
+              { cache: "no-store" },
+            )
+            if (response.ok) {
+              const result: unknown = await response.json()
+              if (
+                result &&
+                typeof result === "object" &&
+                "messages" in result &&
+                Array.isArray(result.messages) &&
+                result.messages.length >= finishedMessages.length
+              ) {
+                setMessages(result.messages as typeof finishedMessages)
+                return
+              }
+            }
+          } catch (syncError) {
+            console.error("[accommodation/chat] failed to sync the completed reply", syncError)
+          }
+
+          await new Promise(resolve => window.setTimeout(resolve, attempt === 0 ? 250 : 500))
+        }
+      })()
+    },
   })
 
   const isStreaming = status === "streaming" || status === "submitted"
@@ -1126,11 +1167,6 @@ export default function AccommodationClient({
       .subscribe()
     return () => { supabase.removeChannel(channel) }
   }, [])
-
-  const chatOpenRef = useRef(false)
-  chatOpenRef.current = chatOpen
-  const selectedListingIdRef = useRef<string | undefined>(undefined)
-  selectedListingIdRef.current = selectedListing?.id
 
   useEffect(() => {
     if (!sessionId) return
