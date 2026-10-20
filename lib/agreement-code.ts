@@ -348,7 +348,9 @@ export async function getOrMintCodeForSession(
   db: DB,
   sessionId: string,
   accommodationId: string,
+  options: { roommateSessionId?: string } = {},
 ): Promise<CodeStatus> {
+  const roommateSessionId = options.roommateSessionId ?? sessionId
   // 1) Already minted? Return it. We DO NOT filter out expired rows — we
   // surface them as "expired" status so the sticker can show a clear notice
   // instead of silently re-minting a fresh code on top of a killed booking.
@@ -465,8 +467,7 @@ export async function getOrMintCodeForSession(
   const totalPrice = prereqs.agreedPrice!
   const verifiedByName = prereqs.name!
   const occupancy = prereqs.occupancy!
-  const maxOccupants = Math.min(listingMaxRoommates, occupancy)
-  const shareAmount = Math.ceil(totalPrice / maxOccupants)
+  let maxOccupants = Math.min(listingMaxRoommates, occupancy)
 
   // Look up this seeker's group_id and any matched partner's group_id, so
   // shared bookings join the partner's existing group instead of creating
@@ -474,7 +475,7 @@ export async function getOrMintCodeForSession(
   const { data: mySeeker } = await db
     .from("roommate_seekers")
     .select("id, group_id, slot_number, matched_with")
-    .eq("session_id", sessionId)
+    .eq("session_id", roommateSessionId)
     .eq("accommodation_id", accommodationId)
     .maybeSingle()
 
@@ -503,31 +504,58 @@ export async function getOrMintCodeForSession(
   }
 
   if (groupId) {
-    const { data: existingGroup } = await db
+    const { data: existingGroup, error: groupLookupError } = await db
       .from("booking_groups")
       .select("group_code, max_occupants, current_occupants, total_price")
       .eq("id", groupId)
-      .single()
-    if (existingGroup) {
-      finalGroupCode = existingGroup.group_code
-      slotNumber = Math.min(existingGroup.max_occupants, (existingGroup.current_occupants ?? 0) + 1)
-      await db
-        .from("booking_groups")
-        .update({
-          current_occupants: slotNumber,
-          status: slotNumber >= existingGroup.max_occupants ? "complete" : "forming",
-          updated_at: new Date().toISOString(),
-          ...(Number(existingGroup.total_price ?? 0) <= 0 ? { total_price: totalPrice } : {}),
-        })
-        .eq("id", groupId)
-      if (mySeeker?.id) {
-        await db
-          .from("roommate_seekers")
-          .update({ group_id: groupId, slot_number: slotNumber })
-          .eq("id", mySeeker.id)
-      }
+      .maybeSingle()
+    if (groupLookupError) {
+      console.error("[agreement-code] booking group lookup error:", groupLookupError.message)
+      return { status: "error", error: "Failed to load booking group" }
     }
-  } else {
+    if (existingGroup) {
+      const groupMaxOccupants = Math.max(1, Math.min(4, Number(existingGroup.max_occupants ?? 1)))
+      const currentOccupants = Number(existingGroup.current_occupants ?? 0)
+      const groupPrice = Number(existingGroup.total_price ?? 0)
+      if (groupMaxOccupants !== maxOccupants || (groupPrice > 0 && groupPrice !== totalPrice)) {
+        groupId = null
+      } else {
+        if (currentOccupants >= groupMaxOccupants) {
+          return { status: "pending", missing: ["an available booking slot for this roommate match"] }
+        }
+        maxOccupants = groupMaxOccupants
+        finalGroupCode = existingGroup.group_code
+        slotNumber = currentOccupants + 1
+        const { error: groupUpdateError } = await db
+          .from("booking_groups")
+          .update({
+            current_occupants: slotNumber,
+            status: slotNumber >= groupMaxOccupants ? "complete" : "forming",
+            updated_at: new Date().toISOString(),
+            ...(groupPrice <= 0 ? { total_price: totalPrice } : {}),
+          })
+          .eq("id", groupId)
+        if (groupUpdateError) {
+          console.error("[agreement-code] booking group update error:", groupUpdateError.message)
+          return { status: "error", error: "Failed to update booking group" }
+        }
+        if (mySeeker?.id) {
+          const { error: seekerUpdateError } = await db
+            .from("roommate_seekers")
+            .update({ group_id: groupId, slot_number: slotNumber })
+            .eq("id", mySeeker.id)
+          if (seekerUpdateError) {
+            console.error("[agreement-code] roommate seeker update error:", seekerUpdateError.message)
+            return { status: "error", error: "Failed to update roommate booking" }
+          }
+        }
+      }
+    } else {
+      groupId = null
+    }
+  }
+
+  if (!groupId) {
     const { data: newGroup, error: groupErr } = await db
       .from("booking_groups")
       .insert({
@@ -548,13 +576,19 @@ export async function getOrMintCodeForSession(
     groupId = newGroup.id
     slotNumber = 1
     if (mySeeker?.id) {
-      await db
+      const { error: seekerUpdateError } = await db
         .from("roommate_seekers")
         .update({ group_id: newGroup.id, slot_number: 1 })
         .eq("id", mySeeker.id)
+      if (seekerUpdateError) {
+        console.error("[agreement-code] roommate seeker update error:", seekerUpdateError.message)
+        return { status: "error", error: "Failed to update roommate booking" }
+      }
     }
   }
 
+  const shareAmount = Math.floor(totalPrice / maxOccupants) +
+    (slotNumber <= totalPrice % maxOccupants ? 1 : 0)
   const personCode = maxOccupants === 1 ? finalGroupCode : `${finalGroupCode}-${slotNumber}`
 
   const { data: insertedCode, error: codeErr } = await db
