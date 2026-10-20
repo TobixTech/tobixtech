@@ -1835,7 +1835,7 @@ export default function AccommodationClient({
                       <MessageCircle size={15} /> Negotiate with AI
                     </button>
                     <button type="button" onClick={() => setManualBookingListing(listing)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-300/[0.08] px-3 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-300/[0.14]">
-                      <CheckCircle2 size={15} /> Book at listed price
+                      <CheckCircle2 size={15} /> Rent This...
                     </button>
                   </div>
                 </div>
