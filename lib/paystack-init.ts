@@ -1,6 +1,6 @@
 import { createServiceClient } from "@/lib/supabase/service"
 import {
-  applyAuthoritativeTotal,
+  calculateSharedPricing,
   calculatePricing,
   getActiveFeeSettings,
 } from "@/lib/payment-pricing"
@@ -74,6 +74,7 @@ export async function initializePaystackPayment(
         "id",
         "code",
         "group_id",
+        "slot_number",
         "share_amount",
         "payment_status",
         "occupant_name",
@@ -184,15 +185,37 @@ export async function initializePaystackPayment(
 
   try {
     const settings = await getActiveFeeSettings()
+    if (ac.group_id) {
+      const { data: group, error: groupError } = await db
+        .from("booking_groups")
+        .select("total_price, max_occupants")
+        .eq("id", ac.group_id)
+        .maybeSingle()
+      if (groupError) throw new Error(`Unable to load shared booking details: ${groupError.message}`)
 
-    pricing = applyAuthoritativeTotal(
-      calculatePricing({
+      const occupantCount = Number(group?.max_occupants ?? 1)
+      if (occupantCount > 1) {
+        pricing = calculateSharedPricing({
+          rentAmount: Number(group?.total_price ?? ac.negotiated_price ?? rent),
+          listerCommissionAmount: accommodation?.lister_commission_amount,
+          settings,
+          occupantCount,
+          slotNumber: Number(ac.slot_number ?? 1),
+        })
+      } else {
+        pricing = calculatePricing({
+          rentAmount: rent,
+          listerCommissionAmount: accommodation?.lister_commission_amount,
+          settings,
+        })
+      }
+    } else {
+      pricing = calculatePricing({
         rentAmount: rent,
         listerCommissionAmount: accommodation?.lister_commission_amount,
         settings,
-      }),
-      ac.agreed_price ?? ac.negotiated_price ?? ac.share_amount,
-    )
+      })
+    }
   } catch (err) {
     console.error("[korapay-init] Pricing calculation failed:", {
       code,
@@ -228,7 +251,7 @@ export async function initializePaystackPayment(
       rentAmount: rent,
       isShared: Boolean(ac.group_id),
       listerCommissionAmount: accommodation?.lister_commission_amount,
-      agreedTotal: ac.agreed_price ?? ac.negotiated_price ?? ac.share_amount,
+      pricingOverride: pricing,
     })
   } catch (err) {
     const details = err instanceof Error ? err.message : String(err)
