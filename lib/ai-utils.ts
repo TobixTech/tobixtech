@@ -84,6 +84,7 @@ export async function getModelWithFallback(): Promise<
 
 const DAILY_LIMITS: Record<string, number> = {
   negotiate: 30, // accommodation chat — generous, each turn matters
+  accommodation_recommendations: 5, // generated accommodation shortlist
   fuoye_ai: 20, // general FUOYE info chat
   whatsapp: 50, // WhatsApp bot — higher because it is async
 }
