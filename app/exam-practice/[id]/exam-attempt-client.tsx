@@ -10,10 +10,12 @@ import {
   Clock3,
   FileQuestion,
   Loader2,
-  LogIn,
   RotateCcw,
 } from "lucide-react"
-import { getDeviceId } from "@/lib/user-profile"
+import { EmailGateModal } from "@/components/email-gate-modal"
+import { ensureProfile, getDeviceId, getLocalEmail } from "@/lib/user-profile"
+
+type ProfileIdentity = { deviceId: string; email: string }
 
 type Exam = {
   id: string
@@ -117,12 +119,14 @@ function normalizeResult(value: unknown, questions: Question[]): Result | null {
 export default function ExamAttemptClient({
   exam,
   questions,
-  isAuthenticated,
 }: {
   exam: Exam
   questions: Question[]
-  isAuthenticated: boolean
 }) {
+  const [profileIdentity, setProfileIdentity] = useState<ProfileIdentity | null>(null)
+  const [profileLoading, setProfileLoading] = useState(true)
+  const [profileError, setProfileError] = useState("")
+  const [showProfileModal, setShowProfileModal] = useState(false)
   const [attemptId, setAttemptId] = useState("")
   const [answers, setAnswers] = useState<Record<string, "a" | "b" | "c" | "d">>({})
   const [activeIndex, setActiveIndex] = useState(0)
@@ -133,6 +137,31 @@ export default function ExamAttemptClient({
   const [result, setResult] = useState<Result | null>(null)
   const autoSubmitted = useRef(false)
 
+  const connectProfile = useCallback(async () => {
+    setProfileLoading(true)
+    setProfileError("")
+    try {
+      const email = getLocalEmail()
+      if (!email) {
+        setProfileIdentity(null)
+        setShowProfileModal(true)
+        return
+      }
+      const profile = await ensureProfile()
+      if (!profile) throw new Error("Your student profile could not be connected. Please try again.")
+      setProfileIdentity({ deviceId: getDeviceId(), email: email.trim().toLowerCase() })
+      setShowProfileModal(false)
+    } catch (error) {
+      setProfileError(error instanceof Error ? error.message : "Unable to connect your student profile.")
+    } finally {
+      setProfileLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    void connectProfile()
+  }, [connectProfile])
+
   const submitAttempt = useCallback(async (id: string, submittedAnswers: Record<string, "a" | "b" | "c" | "d">) => {
     if (submitting || result) return
     setSubmitting(true)
@@ -141,7 +170,7 @@ export default function ExamAttemptClient({
       const response = await fetch(`/api/exam-practice/${exam.id}/attempt`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ attemptId: id, answers: submittedAnswers }),
+        body: JSON.stringify({ attemptId: id, answers: submittedAnswers, ...profileIdentity }),
       })
       const body = await response.json()
       if (!response.ok) throw new Error(body.error || "Unable to submit exam")
@@ -153,7 +182,7 @@ export default function ExamAttemptClient({
     } finally {
       setSubmitting(false)
     }
-  }, [exam.id, questions, result, submitting])
+  }, [exam.id, profileIdentity, questions, result, submitting])
 
   useEffect(() => {
     if (!attemptId || result || submitting) return
@@ -171,13 +200,17 @@ export default function ExamAttemptClient({
   }, [attemptId, secondsLeft, answers, result, submitting, submitAttempt])
 
   async function startAttempt() {
+    if (!profileIdentity) {
+      setShowProfileModal(true)
+      return
+    }
     setStarting(true)
     setError("")
     try {
       const response = await fetch(`/api/exam-practice/${exam.id}/attempt`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ deviceId: getDeviceId() }),
+        body: JSON.stringify(profileIdentity),
       })
       const body = await response.json()
       if (!response.ok) throw new Error(body.error || "Unable to start exam")
@@ -281,12 +314,17 @@ export default function ExamAttemptClient({
             </div>
             <p className="mt-4 text-xs text-slate-500">This attempt outcome is saved to your student record.</p>
           </section>
-        ) : !isAuthenticated ? (
+        ) : !profileIdentity ? (
           <section className="mt-6 rounded-2xl border border-slate-800 bg-slate-900 px-5 py-12 text-center">
-            <LogIn size={28} className="mx-auto text-cyan-300" />
-            <h2 className="mt-4 text-lg font-semibold">Sign in to take this exam</h2>
-            <p className="mt-2 text-sm text-slate-400">Your results will be saved to your student account.</p>
-            <Link href="/auth/login" className="mt-5 inline-flex h-11 items-center gap-2 rounded-xl bg-cyan-400 px-4 text-sm font-bold text-slate-950 hover:bg-cyan-300">Sign in to continue <ArrowRight size={16} /></Link>
+            {profileLoading ? <Loader2 size={28} className="mx-auto animate-spin text-cyan-300" /> : <FileQuestion size={28} className="mx-auto text-cyan-300" />}
+            <h2 className="mt-4 text-lg font-semibold">{profileLoading ? "Connecting your student profile…" : "Student profile required"}</h2>
+            <p className="mt-2 text-sm text-slate-400">Create or connect your student profile to take this exam and save your result.</p>
+            {profileError && <p role="alert" className="mx-auto mt-4 max-w-lg text-sm text-rose-300">{profileError}</p>}
+            {!profileLoading && (
+              <button type="button" onClick={() => profileError ? void connectProfile() : setShowProfileModal(true)} className="mt-5 inline-flex h-11 items-center gap-2 rounded-xl bg-cyan-400 px-4 text-sm font-bold text-slate-950 hover:bg-cyan-300">
+                {profileError ? "Retry profile connection" : "Create or connect profile"} <ArrowRight size={16} />
+              </button>
+            )}
           </section>
         ) : !attemptId ? (
           <section className="mt-6 rounded-2xl border border-slate-800 bg-slate-900 px-5 py-12 text-center">
@@ -348,6 +386,12 @@ export default function ExamAttemptClient({
           </section>
         ) : null}
       </div>
+      {showProfileModal && (
+        <EmailGateModal
+          context="exam"
+          onComplete={() => { void connectProfile() }}
+        />
+      )}
     </main>
   )
 }
