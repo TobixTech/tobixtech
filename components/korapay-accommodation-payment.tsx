@@ -19,7 +19,7 @@ export function KorapayAccommodationPayment({ personCode, payerEmail, payerName,
     try {
       const response = await fetch("/api/korapay/accommodation/initialize", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ personCode, payerEmail: email.trim().toLowerCase(), payerName, source }) })
       const data = await response.json()
-      if (!response.ok) throw new Error(data.error || "Unable to prepare payment")
+      if (!response.ok) throw new Error(data.details || data.error || "Unable to prepare payment")
       if (!data.authorization_url || !data.pricing) throw new Error("Payment provider did not return a complete payment summary")
       setProvider(data.provider === "bank_transfer" ? "bank_transfer" : "korapay")
       setPricing({ ...data.pricing, authorizationUrl: data.authorization_url } as PricingBreakdown & { authorizationUrl: string })
