@@ -7,6 +7,7 @@ import {
 import { initializeKorapayCharge } from "@/lib/korapay"
 import crypto from "node:crypto"
 import { resolvePaymentRoute } from "@/lib/payment-routing"
+import { detectAgreedRent } from "@/lib/agreement-code"
 
 export interface PaystackInitParams {
   personCode: string
@@ -73,6 +74,7 @@ export async function initializePaystackPayment(
       [
         "id",
         "code",
+        "session_id",
         "group_id",
         "slot_number",
         "share_amount",
@@ -119,7 +121,7 @@ export async function initializePaystackPayment(
     }
   }
 
-  const rent = Number(ac.share_amount ?? ac.agreed_price ?? ac.negotiated_price ?? 0)
+  let rent = Number(ac.share_amount ?? ac.agreed_price ?? ac.negotiated_price ?? 0)
 
   if (!Number.isSafeInteger(rent) || rent <= 0) {
     return {
@@ -185,18 +187,132 @@ export async function initializePaystackPayment(
 
   try {
     const settings = await getActiveFeeSettings()
+    let group: { total_price: number | null; max_occupants: number | null } | null = null
     if (ac.group_id) {
-      const { data: group, error: groupError } = await db
+      const { data: groupData, error: groupError } = await db
         .from("booking_groups")
         .select("total_price, max_occupants")
         .eq("id", ac.group_id)
         .maybeSingle()
       if (groupError) throw new Error(`Unable to load shared booking details: ${groupError.message}`)
+      group = groupData
+    }
 
-      const occupantCount = Number(group?.max_occupants ?? 1)
+    if (ac.session_id && Number(group?.max_occupants ?? 1) === 1) {
+      const { data: chat, error: chatError } = await db
+        .from("chat_histories")
+        .select("messages")
+        .eq("session_id", ac.session_id)
+        .eq("accommodation_id", ac.accommodation_id)
+        .maybeSingle()
+      if (chatError) throw new Error(`Unable to verify the agreed rent: ${chatError.message}`)
+
+      const agreedRent = detectAgreedRent(Array.isArray(chat?.messages) ? chat.messages : [])
+      const storedRent = Number(ac.negotiated_price ?? ac.agreed_price ?? rent)
+      if (agreedRent && agreedRent !== storedRent) {
+        const expectedInclusiveTotal = calculatePricing({
+          rentAmount: agreedRent,
+          listerCommissionAmount: accommodation?.lister_commission_amount,
+          settings,
+        }).totalAmount
+        if (storedRent === expectedInclusiveTotal) {
+          const { data: attempts, error: attemptsError } = await db
+            .from("booking_payments")
+            .select("id, provider, payment_method, status, receipt_status, receipt_url, metadata")
+            .eq("agreement_code_id", ac.id)
+          if (attemptsError) throw new Error(`Unable to verify previous payment attempts: ${attemptsError.message}`)
+
+          const bankTransferAttempts = (attempts ?? []).filter((attempt) =>
+            attempt.payment_method === "bank_transfer" &&
+            attempt.status === "awaiting_receipt" &&
+            attempt.receipt_status === "pending" &&
+            !attempt.receipt_url,
+          )
+          if ((attempts ?? []).some(attempt => !bankTransferAttempts.includes(attempt))) {
+            return {
+              ok: false,
+              error: "booking_amount_needs_review",
+              status: 409,
+              details: "A payment attempt already exists for the previous total. Do not pay that amount; contact Tobix support to confirm the corrected rent.",
+            }
+          }
+
+          for (const attempt of bankTransferAttempts) {
+            const repairedPricing = calculatePricing({
+              rentAmount: agreedRent,
+              listerCommissionAmount: accommodation?.lister_commission_amount,
+              settings,
+            })
+            const { data: repairedPayment, error: paymentRepairError } = await db
+              .from("booking_payments")
+              .update({
+                amount: repairedPricing.totalAmount,
+                rent_amount: repairedPricing.rentAmount,
+                platform_fee: repairedPricing.platformFee,
+                vat_amount: repairedPricing.vat,
+                processing_fee: repairedPricing.processingFee,
+                metadata: {
+                  ...((attempt.metadata && typeof attempt.metadata === "object") ? attempt.metadata : {}),
+                  pricing_snapshot: repairedPricing.snapshot,
+                },
+              })
+              .eq("id", attempt.id)
+              .eq("status", "awaiting_receipt")
+              .eq("receipt_status", "pending")
+              .is("receipt_url", null)
+              .select("id")
+              .maybeSingle()
+            if (paymentRepairError) throw new Error(`Unable to correct the bank-transfer amount: ${paymentRepairError.message}`)
+            if (!repairedPayment) {
+              return {
+                ok: false,
+                error: "booking_amount_needs_review",
+                status: 409,
+                details: "The payment or receipt changed while the booking was being corrected. Reload the booking or contact Tobix support before paying.",
+              }
+            }
+          }
+
+          const { data: repairedAgreement, error: agreementRepairError } = await db
+            .from("agreement_codes")
+            .update({ negotiated_price: agreedRent, share_amount: agreedRent })
+            .eq("id", ac.id)
+            .eq("payment_status", "unpaid")
+            .select("id")
+            .maybeSingle()
+          if (agreementRepairError) throw new Error(`Unable to correct the saved booking rent: ${agreementRepairError.message}`)
+          if (!repairedAgreement) {
+            return {
+              ok: false,
+              error: "booking_amount_needs_review",
+              status: 409,
+              details: "The booking status changed while its amount was being corrected. Contact Tobix support before paying.",
+            }
+          }
+
+          if (ac.group_id) {
+            const { data: repairedGroup, error: groupRepairError } = await db
+              .from("booking_groups")
+              .update({ total_price: agreedRent, updated_at: new Date().toISOString() })
+              .eq("id", ac.group_id)
+              .eq("max_occupants", 1)
+              .select("id")
+              .maybeSingle()
+            if (groupRepairError) throw new Error(`Unable to correct the booking total: ${groupRepairError.message}`)
+            if (!repairedGroup) throw new Error("Unable to verify the corrected booking total")
+          }
+          rent = agreedRent
+          console.info("[korapay-init] corrected a fee-inclusive legacy rent amount", { code, agreedRent })
+        }
+      }
+    }
+
+    if (group) {
+
+      const occupantCount = Number(group.max_occupants ?? 1)
       if (occupantCount > 1) {
         pricing = calculateSharedPricing({
-          rentAmount: Number(group?.total_price ?? ac.negotiated_price ?? rent),
+          rentAmount: Number(group.total_price ?? ac.negotiated_price ?? rent),
           listerCommissionAmount: accommodation?.lister_commission_amount,
           settings,
           occupantCount,
@@ -261,46 +377,85 @@ export async function initializePaystackPayment(
     }
     paymentRoute = { provider: "korapay", reason: "Safe Korapay fallback", pricing, bankAccount: null }
   }
-  if (paymentRoute.provider === "bank_transfer") {
-    const { data: existingBankPayment } = await db
-      .from("booking_payments")
-      .select("id")
-      .eq("agreement_code_id", ac.id)
-      .eq("payment_method", "bank_transfer")
-      .in("status", ["pending", "awaiting_receipt"])
-      .maybeSingle()
-    let paymentId = existingBankPayment?.id
-    if (!paymentId) {
-      const { data: created, error: createError } = await db
-        .from("booking_payments")
-        .insert({
-          agreement_code_id: ac.id,
-          group_id: ac.group_id,
-          person_code: code,
-          amount: paymentRoute.pricing.totalAmount,
-          rent_amount: paymentRoute.pricing.rentAmount,
-          platform_fee: paymentRoute.pricing.platformFee,
-          processing_fee: paymentRoute.pricing.processingFee,
-          vat_amount: paymentRoute.pricing.vat,
-          currency: paymentRoute.pricing.currency,
-          payment_method: "bank_transfer",
-          provider: "bank_transfer",
-          payer_name: params.payerName ?? ac.occupant_name ?? null,
-          payer_whatsapp: params.payerWhatsapp ?? null,
-          status: "awaiting_receipt",
-          receipt_status: "pending",
-          metadata: { bank_account_id: paymentRoute.bankAccount?.id, pricing_snapshot: paymentRoute.pricing.snapshot },
-        })
-        .select("id")
-        .single()
-      if (createError || !created) return { ok: false, error: "bank_payment_create_failed", status: 500, details: createError?.message }
-      paymentId = created.id
+
+  const { data: activeAttempts, error: activeAttemptsError } = await db
+    .from("booking_payments")
+    .select("id, provider, payment_method, paystack_reference, authorization_url, amount, status")
+    .eq("agreement_code_id", ac.id)
+    .in("status", ["pending", "awaiting_receipt"])
+    .order("created_at", { ascending: false })
+    .limit(1)
+  if (activeAttemptsError) {
+    console.error("[korapay-init] Active payment lookup failed:", { code, error: activeAttemptsError.message })
+    return { ok: false, error: "payment_attempt_lookup_failed", status: 500, details: activeAttemptsError.message }
+  }
+
+  const activeAttempt = activeAttempts?.[0]
+  if (activeAttempt) {
+    if (Number(activeAttempt.amount) !== pricing.totalAmount) {
+      return {
+        ok: false,
+        error: "existing_payment_amount_mismatch",
+        status: 409,
+        details: "A payment page already exists for a different amount. Do not pay it; reopen the booking payment or contact Tobix support.",
+      }
     }
+
+    if (activeAttempt.payment_method === "bank_transfer" && activeAttempt.status === "awaiting_receipt") {
+      return {
+        ok: true,
+        authorization_url: `${getOrigin()}/payment/bank/${activeAttempt.id}`,
+        access_code: "",
+        reference: activeAttempt.id,
+        amount: pricing.totalAmount,
+        share_amount: rent,
+        person_code: code,
+        pricing,
+      }
+    }
+    if (activeAttempt.provider === "korapay" && activeAttempt.authorization_url) {
+      return {
+        ok: true,
+        authorization_url: activeAttempt.authorization_url,
+        access_code: "",
+        reference: activeAttempt.paystack_reference ?? "",
+        amount: pricing.totalAmount,
+        share_amount: rent,
+        person_code: code,
+        pricing,
+      }
+    }
+  }
+
+  if (paymentRoute.provider === "bank_transfer") {
+    const { data: created, error: createError } = await db
+      .from("booking_payments")
+      .insert({
+        agreement_code_id: ac.id,
+        group_id: ac.group_id,
+        person_code: code,
+        amount: paymentRoute.pricing.totalAmount,
+        rent_amount: paymentRoute.pricing.rentAmount,
+        platform_fee: paymentRoute.pricing.platformFee,
+        processing_fee: paymentRoute.pricing.processingFee,
+        vat_amount: paymentRoute.pricing.vat,
+        currency: paymentRoute.pricing.currency,
+        payment_method: "bank_transfer",
+        provider: "bank_transfer",
+        payer_name: params.payerName ?? ac.occupant_name ?? null,
+        payer_whatsapp: params.payerWhatsapp ?? null,
+        status: "awaiting_receipt",
+        receipt_status: "pending",
+        metadata: { bank_account_id: paymentRoute.bankAccount?.id, pricing_snapshot: paymentRoute.pricing.snapshot },
+      })
+      .select("id")
+      .single()
+    if (createError || !created) return { ok: false, error: "bank_payment_create_failed", status: 500, details: createError?.message }
     return {
       ok: true,
-      authorization_url: `${getOrigin()}/payment/bank/${paymentId}`,
+      authorization_url: `${getOrigin()}/payment/bank/${created.id}`,
       access_code: "",
-      reference: paymentId,
+      reference: created.id,
       amount: paymentRoute.pricing.totalAmount,
       share_amount: rent,
       person_code: code,
