@@ -249,26 +249,57 @@ function detectOccupancy(
   return null
 }
 
-/** Extract the LARGEST NGN amount mentioned anywhere in chat. */
-function detectAgreedPrice(messages: StoredMessage[]): number | null {
-  // Only look at assistant messages — those are where final agreed prices
-  // are restated. User offers shouldn't drive the agreed price by themselves.
-  const text = messages
-    .filter((m) => m.role === "assistant")
-    .map(flatten)
-    .join("\n")
+function parseNairaAmount(text: string): number | null {
+  const match = text.match(/(?:₦|NGN|naira|\bN)\s?([\d][\d,\s.]{0,15})(k)?/i)
+  if (!match) return null
+  const amount = Number.parseFloat(match[1].replace(/[,\s]/g, "")) * (match[2] ? 1000 : 1)
+  return Number.isSafeInteger(Math.round(amount)) && amount >= 1000 ? Math.round(amount) : null
+}
 
-  const re = /(?:₦|NGN|naira|\bN)\s?([\d][\d,\s.]{0,15})(k)?/gi
-  let best: number | null = null
-  for (const m of text.matchAll(re)) {
-    const raw = m[1].replace(/[,\s]/g, "")
-    let n = parseFloat(raw)
-    if (!Number.isFinite(n)) continue
-    if (m[2]) n *= 1000
-    if (n < 1000) continue
-    if (best === null || n > best) best = Math.round(n)
+/** Get the agreed rent from assistant messages, never a fee-inclusive total. */
+export function detectAgreedRent(messages: unknown[]): number | null {
+  const assistantMessages = messages
+    .filter((message): message is StoredMessage =>
+      typeof message === "object" && message !== null &&
+      "role" in message && (message as { role?: unknown }).role === "assistant",
+    )
+    .map(flatten)
+    .reverse()
+
+  for (const text of assistantMessages) {
+    const lines = text.split(/\r?\n/)
+    const explicitRent = lines
+      .map(line => line.trim())
+      .find(line => /(?:^|[\s*_-])rent\s*[:\-]/i.test(line))
+    if (explicitRent) {
+      const amount = parseNairaAmount(explicitRent)
+      if (amount !== null) return amount
+    }
+
+    const annualRent = lines
+      .map(line => line.trim())
+      .find(line => /\bannual\s+rent\b/i.test(line))
+    if (annualRent) {
+      const amount = parseNairaAmount(annualRent)
+      if (amount !== null) return amount
+    }
   }
-  return best
+
+  for (const text of assistantMessages) {
+    const lines = text.split(/\r?\n/)
+    const rentContext = lines
+      .map(line => line.trim())
+      .find(line =>
+        /\bper\s+(?:year|annum)\b/i.test(line) &&
+        !/\b(?:platform|processing|vat|total payable|fees?)\b/i.test(line),
+      )
+    if (rentContext) {
+      const amount = parseNairaAmount(rentContext)
+      if (amount !== null) return amount
+    }
+  }
+
+  return null
 }
 
 export type Prereqs = {
@@ -289,7 +320,7 @@ export function extractPrereqs(
   const name = profileName ? cleanName(profileName) : detectName(messages)
   const occupancy = detectOccupancy(messages, listingMode, listingMaxRoommates)
   const imageUrl = pendingImageUrlFromColumn ?? detectVerificationImage(messages)
-  const agreedPrice = detectAgreedPrice(messages)
+  const agreedPrice = detectAgreedRent(messages)
 
   const missing: string[] = []
   if (!name) missing.push("your full name")
