@@ -44,7 +44,7 @@ import IkehAdBanner from "@/components/ikeh-ad-banner"
 import { KorapayAccommodationPayment } from "@/components/korapay-accommodation-payment"
 import { createClient } from "@/lib/supabase/client"
 import { EmailGateModal } from "@/components/email-gate-modal"
-import { ensureProfile, hasStoredEmail, getLocalUserInfo, linkSessionToProfile, trackAIConversation } from "@/lib/user-profile"
+import { ensureProfile, getDeviceId, getLocalEmail, getLocalUserInfo, hasStoredEmail, linkSessionToProfile, trackAIConversation } from "@/lib/user-profile"
 import { CAMPUSES, getCampus, type CampusId } from "@/lib/fuoye-data"
 import { getAccommodationPreferences, saveAccommodationPreferences, type AccommodationPreferences } from "@/lib/accommodation-preferences"
 import { ListerChatView } from "./lister-chat-view"
@@ -161,72 +161,8 @@ function getVideoEmbedUrl(url: string) {
   return null
 }
 
-/**
- * Robust stream sanitizer: filters out any internal reasoning, chain-of-thought, 
- * or planning text lines (e.g. "We need to...", "Let's craft...", "The listing price...") 
- * while letting the actual user-facing response stream through smoothly.
- */
 function cleanAssistantText(rawText: string): string {
-  if (!rawText) return ""
-
-  const lines = rawText.split("\n")
-  const filteredLines: string[] = []
-  let isThinkingBlock = false
-
-  for (const line of lines) {
-    const trimmed = line.trim()
-
-    // Detect indicators of internal AI planning/monologue lines
-    if (
-      trimmed.startsWith("We need to") ||
-      trimmed.startsWith("The user") ||
-      trimmed.startsWith("This listing") ||
-      trimmed.startsWith("The listing") ||
-      trimmed.startsWith("We must") ||
-      trimmed.startsWith("So best price") ||
-      trimmed.startsWith("Need to") ||
-      trimmed.startsWith("Also need") ||
-      trimmed.startsWith("The name") ||
-      trimmed.startsWith("Let's craft") ||
-      trimmed.startsWith("Let's do") ||
-      trimmed.startsWith("Probably ask") ||
-      trimmed.startsWith("However we") ||
-      trimmed.startsWith("Provide breakdown") ||
-      trimmed.startsWith("Include tag") ||
-      trimmed.startsWith("Ensure 2-4") ||
-      trimmed.startsWith("We have maybe") ||
-      trimmed.startsWith("According to") ||
-      trimmed.startsWith("Phase")
-    ) {
-      isThinkingBlock = true
-      continue
-    }
-
-    // If inside a thinking block, check if we've reached the start of the real user-facing response
-    if (isThinkingBlock) {
-      if (
-        trimmed.startsWith("The best") ||
-        trimmed.startsWith("Hey") ||
-        trimmed.startsWith("Hello") ||
-        trimmed.startsWith("Hi") ||
-        trimmed.startsWith("₦") ||
-        trimmed.startsWith("NGN") ||
-        trimmed.startsWith("Deal confirmed")
-      ) {
-        isThinkingBlock = false
-      } else {
-        continue
-      }
-    }
-
-    if (!isThinkingBlock) {
-      filteredLines.push(line)
-    }
-  }
-
-  const result = filteredLines.join("\n").trim()
-  // If the model output was entirely a thinking block, return empty string until it starts streaming real text
-  return result.includes("We need to") ? "" : result
+  return rawText.replace(/<\/?think>/gi, "").trim()
 }
 
 function MatchNotificationCard({
@@ -463,36 +399,85 @@ function VerificationUploadCard({
 
 function VerificationReceivedChip({ url }: { url: string }) {
   return (
-    <span className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] font-medium px-2 py-1 rounded-lg">
+    <span className="my-2 inline-flex w-fit items-center gap-3 rounded-xl border border-emerald-300/20 bg-emerald-300/[0.08] p-2 text-xs font-medium text-emerald-100">
       <img
-        src={url || "/placeholder.svg"}
+        src={url}
         alt="Verification photo"
-        className="w-6 h-6 rounded-full object-cover border border-emerald-500/30"
+        className="h-14 w-14 rounded-lg border border-emerald-300/20 object-cover"
       />
-      Photo uploaded for verification
+      <span className="pr-2">
+        <span className="block">Photo attached</span>
+        <span className="mt-0.5 block text-[10px] font-normal text-emerald-100/70">Verification image uploaded</span>
+      </span>
     </span>
   )
 }
 
+function renderStudentMessage(text: string, messageId: string): React.ReactNode[] {
+  const imageTag = /\[VERIFICATION_IMAGE_RECEIVED:\s*(https?:\/\/[^\]\s]+)\]/gi
+  const elements: React.ReactNode[] = []
+  let lastIndex = 0
+  let match: RegExpExecArray | null
+  let index = 0
+
+  while ((match = imageTag.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      elements.push(
+        <span key={`${messageId}-text-${index}`}>
+          {text.slice(lastIndex, match.index)}
+        </span>,
+      )
+    }
+
+    let imageUrl: string | null = null
+    try {
+      const parsedUrl = new URL(match[1])
+      if (parsedUrl.protocol === "https:" && parsedUrl.hostname.endsWith(".blob.vercel-storage.com")) {
+        imageUrl = parsedUrl.toString()
+      }
+    } catch {
+      imageUrl = null
+    }
+    elements.push(
+      imageUrl
+        ? <VerificationReceivedChip key={`${messageId}-photo-${index}`} url={imageUrl} />
+        : <span key={`${messageId}-photo-${index}`} className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs">Verification photo attached</span>,
+    )
+    lastIndex = match.index + match[0].length
+    index++
+  }
+
+  if (lastIndex < text.length) {
+    elements.push(<span key={`${messageId}-text-end`}>{text.slice(lastIndex)}</span>)
+  }
+  return elements.length ? elements : [text]
+}
+
 function renderInlineWithLinks(text: string, keyPrefix: string): React.ReactNode[] {
   const out: React.ReactNode[] = []
-  const linkRe = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g
+  const inlineRe = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|\*\*([^*]+)\*\*|\*([^*\n]+)\*/g
   let last = 0
   let m: RegExpExecArray | null
   let i = 0
-  while ((m = linkRe.exec(text)) !== null) {
+  while ((m = inlineRe.exec(text)) !== null) {
     if (m.index > last) out.push(<span key={`${keyPrefix}-t-${i}`}>{text.slice(last, m.index)}</span>)
-    out.push(
-      <a
-        key={`${keyPrefix}-a-${i}`}
-        href={m[2]}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-cyan-400 underline decoration-cyan-400/40 hover:decoration-cyan-400 font-medium"
-      >
-        {m[1]}
-      </a>,
-    )
+    if (m[1] && m[2]) {
+      out.push(
+        <a
+          key={`${keyPrefix}-a-${i}`}
+          href={m[2]}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-cyan-300 underline decoration-cyan-300/40 underline-offset-4 hover:decoration-cyan-300"
+        >
+          {m[1]}
+        </a>,
+      )
+    } else if (m[3]) {
+      out.push(<strong key={`${keyPrefix}-b-${i}`} className="font-semibold text-white">{m[3]}</strong>)
+    } else if (m[4]) {
+      out.push(<em key={`${keyPrefix}-i-${i}`} className="italic text-slate-100">{m[4]}</em>)
+    }
     last = m.index + m[0].length
     i++
   }
@@ -524,7 +509,12 @@ function fetchCodeStatus(sessionId: string, accommodationId: string): Promise<Co
   return fetch("/api/accommodation/code-status", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ sessionId, accommodationId }),
+    body: JSON.stringify({
+      sessionId,
+      accommodationId,
+      deviceId: getDeviceId(),
+      email: getLocalEmail(),
+    }),
   })
     .then(async (res) => {
       const json = (await res.json().catch(() => ({}))) as Partial<CodeStatus> & { error?: string }
@@ -871,6 +861,7 @@ export default function AccommodationClient({
   chatOpenRef.current = chatOpen
   const selectedListingIdRef = useRef<string | undefined>(undefined)
   selectedListingIdRef.current = selectedListing?.id
+  const chatRequestListingIdRef = useRef<string | undefined>(undefined)
 
   const { messages, sendMessage, setMessages, status, error: chatError } = useChat({
     transport: new DefaultChatTransport({
@@ -886,10 +877,9 @@ export default function AccommodationClient({
     }),
     onFinish: ({ messages: finishedMessages, isError, isAbort }) => {
       if (isError || isAbort) return
+      const listingId = chatRequestListingIdRef.current
+      if (!listingId || !chatOpenRef.current || selectedListingIdRef.current !== listingId) return
       setMessages(finishedMessages)
-
-      const listingId = selectedListingIdRef.current
-      if (!listingId) return
 
       void (async () => {
         for (let attempt = 0; attempt < 4; attempt++) {
@@ -924,6 +914,10 @@ export default function AccommodationClient({
   })
 
   const isStreaming = status === "streaming" || status === "submitted"
+  const chatStreamingRef = useRef(false)
+  const currentMessagesRef = useRef(messages)
+  chatStreamingRef.current = isStreaming
+  currentMessagesRef.current = messages
   const availableListings = useMemo(
     () => liveListings.filter(listing => listing.is_available && listing.rooms_available > 0),
     [liveListings],
@@ -1184,7 +1178,12 @@ export default function AccommodationClient({
         (payload) => {
           const row = payload.new as { accommodation_id: string; messages: unknown[] }
           if (Array.isArray(row.messages)) {
-            if (chatOpenRef.current && selectedListingIdRef.current === row.accommodation_id) {
+            if (
+              chatOpenRef.current &&
+              selectedListingIdRef.current === row.accommodation_id &&
+              !chatStreamingRef.current &&
+              row.messages.length > currentMessagesRef.current.length
+            ) {
               setMessages(row.messages as Parameters<typeof setMessages>[0])
             }
           }
@@ -1224,8 +1223,8 @@ export default function AccommodationClient({
   }
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
-  }, [messages])
+    messagesEndRef.current?.scrollIntoView({ behavior: isStreaming ? "auto" : "smooth" })
+  }, [isStreaming, messages])
 
   async function loadPastSessions() {
     setPastSessionsLoading(true)
@@ -1303,8 +1302,15 @@ export default function AccommodationClient({
   function handleSend(text: string) {
     if (!text.trim() || isStreaming || !selectedListing) return
     setRateLimitError(null)
+    chatRequestListingIdRef.current = selectedListing.id
     sendMessage({ text })
     setInputText("")
+  }
+
+  function sendVerificationReceived(url: string) {
+    if (!selectedListing) return
+    chatRequestListingIdRef.current = selectedListing.id
+    sendMessage({ text: `[VERIFICATION_IMAGE_RECEIVED: ${url}]` })
   }
 
   return (
@@ -1835,7 +1841,7 @@ export default function AccommodationClient({
                       <MessageCircle size={15} /> Negotiate with AI
                     </button>
                     <button type="button" onClick={() => setManualBookingListing(listing)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-300/[0.08] px-3 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-300/[0.14]">
-                      <CheckCircle2 size={15} /> Rent This...
+                      <CheckCircle2 size={15} /> Book at listed price
                     </button>
                   </div>
                 </div>
@@ -1915,40 +1921,42 @@ export default function AccommodationClient({
 
       {/* Chat Window */}
       {chatOpen && selectedListing && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/70 p-2 backdrop-blur-md sm:items-center sm:p-6">
-          <div className="flex h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-[28px] border border-slate-700/80 bg-[#0b1220]/95 shadow-2xl">
-            <header className="flex items-center justify-between border-b border-slate-800 bg-slate-900/90 px-4 py-3 sm:px-5">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/75 p-0 backdrop-blur-md sm:items-center sm:p-6">
+          <div className="flex h-dvh w-full max-w-3xl flex-col overflow-hidden bg-[#080f1c] shadow-2xl sm:h-[min(88dvh,840px)] sm:rounded-[28px] sm:border sm:border-white/10 sm:bg-[#0b1220]">
+            <header className="flex items-center justify-between border-b border-white/[0.07] bg-[#0d1728]/95 px-4 py-3.5 sm:px-6">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-cyan-400/30 bg-cyan-500/10 text-cyan-300">
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-300 to-sky-500 text-slate-950 shadow-lg shadow-cyan-950/40">
                   <Bot size={18} />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <p className="truncate text-sm font-semibold text-white">TobixAI Negotiation Assistant</p>
-                    <span className="rounded-full border border-emerald-400/30 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-300">Live</span>
+                    <p className="truncate text-sm font-semibold tracking-tight text-white">TobixAI</p>
+                    <span className="rounded-full bg-emerald-400/10 px-2 py-0.5 text-[10px] font-medium text-emerald-300">Accommodation assistant</span>
                   </div>
-                  <p className="truncate text-[11px] text-slate-400">{selectedListing.name}</p>
+                  <p className="truncate text-xs text-slate-400">{selectedListing.name}</p>
                 </div>
               </div>
 
               <button
                 type="button"
                 onClick={closeChat}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-700 bg-slate-800 text-slate-300 hover:text-white transition"
+                aria-label="Close chat"
+                className="flex h-9 w-9 items-center justify-center rounded-full text-slate-400 transition hover:bg-white/[0.07] hover:text-white"
               >
                 <X size={16} />
               </button>
             </header>
 
             {!agentPhase && (
-              <div className="border-b border-slate-800 bg-slate-950/60 px-4 py-3">
+              <div className="border-b border-white/[0.06] bg-[#0a1321] px-4 py-3 sm:px-6">
                 <div className="flex flex-wrap gap-2">
                   {SUGGESTIONS.map((item) => (
                     <button
                       key={item}
                       type="button"
                       onClick={() => handleSend(item)}
-                      className="rounded-full border border-slate-700 bg-slate-900 px-3 py-1.5 text-[11px] text-slate-300 hover:border-cyan-500/40 hover:text-cyan-200 transition"
+                      className="rounded-full border border-white/[0.09] bg-white/[0.035] px-3 py-1.5 text-[11px] text-slate-300 transition hover:border-cyan-300/30 hover:bg-cyan-300/[0.07] hover:text-cyan-100 disabled:opacity-50"
+                      disabled={isStreaming}
                     >
                       {item}
                     </button>
@@ -1957,7 +1965,7 @@ export default function AccommodationClient({
               </div>
             )}
 
-            <div className={`flex-1 overflow-y-auto px-3 py-4 sm:px-4 ${agentPhase ? "hidden" : ""}`}>
+            <div className={`flex-1 overflow-y-auto px-4 py-5 sm:px-8 sm:py-7 ${agentPhase ? "hidden" : ""}`}>
               {historyLoading ? (
                 <div className="flex h-full items-center justify-center">
                   <Loader2 size={24} className="animate-spin text-cyan-400" />
@@ -1967,28 +1975,60 @@ export default function AccommodationClient({
                   <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-400/30 bg-cyan-500/10 text-cyan-300">
                     <Bot size={28} />
                   </div>
-                  <h3 className="text-lg font-semibold text-white">Let&apos;s negotiate!</h3>
-                  <p className="mt-2 max-w-sm text-sm text-slate-400">Ask about pricing, roommate matching, or request photos/videos for {selectedListing.name}.</p>
+                  <h3 className="text-lg font-semibold tracking-tight text-white">What would you like to know?</h3>
+                  <p className="mt-2 max-w-sm text-sm leading-6 text-slate-400">Ask about rent, amenities, photos, or sharing options for {selectedListing.name}.</p>
                 </div>
               ) : (
-                <div className="space-y-4">
+                <div className="mx-auto max-w-2xl space-y-7">
                   {messages.map((m) => {
-                    const rawText = typeof m.content === "string" ? m.content : m.parts?.map((p: any) => p.text).join("") ?? ""
+                    const rawText = m.parts?.filter(part => part.type === "text").map(part => part.text).join("") ?? ""
                     const text = m.role === "assistant" ? cleanAssistantText(rawText) : rawText
+                    const isLatestAssistant = m.role === "assistant" && m.id === messages[messages.length - 1]?.id
+                    const isEmptyStreamingReply = isLatestAssistant && isStreaming && !text
 
                     return (
-                      <div key={m.id} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
-                        <div className={`max-w-[84%] rounded-[22px] px-4 py-3 text-sm leading-relaxed shadow-sm ${
-                          m.role === "user" ? "rounded-br-md bg-cyan-400 text-slate-950 font-medium" : "rounded-bl-md border border-slate-700 bg-slate-800 text-slate-100"
-                        }`}>
+                      <div key={m.id} className={`flex animate-in fade-in slide-in-from-bottom-2 duration-300 ${m.role === "user" ? "justify-end" : "justify-start gap-3"}`}>
+                        {m.role === "assistant" && (
+                          <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-300 to-sky-500 text-slate-950">
+                            <Bot size={15} />
+                          </div>
+                        )}
+                        <div className={m.role === "user"
+                          ? "max-w-[88%] whitespace-pre-wrap rounded-[22px] rounded-br-md bg-gradient-to-br from-cyan-300 to-sky-400 px-4 py-3 text-sm font-medium leading-6 text-slate-950 shadow-lg shadow-cyan-950/20"
+                          : "max-w-[88%] min-w-0 pt-1 text-[15px] leading-7 text-slate-200"}
+                        >
                           {m.role === "assistant"
-                            ? renderMessageContent(text, sessionId, selectedListing.id, (url) => sendMessage({ text: `[VERIFICATION_IMAGE_RECEIVED: ${url}]` }))
-                            : text}
+                            ? isEmptyStreamingReply
+                              ? <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.04] px-3 py-2" aria-label="TobixAI is responding">
+                                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-300 [animation-delay:-0.3s]" />
+                                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-300 [animation-delay:-0.15s]" />
+                                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-300" />
+                                </span>
+                              : <>
+                                  {renderMessageContent(text, sessionId, selectedListing.id, sendVerificationReceived)}
+                                  {isLatestAssistant && isStreaming && <span className="ml-1 inline-block h-4 w-0.5 animate-pulse rounded-full bg-cyan-300 align-middle" aria-hidden="true" />}
+                                </>
+                            : renderStudentMessage(text, m.id)}
                         </div>
                       </div>
                     )
                   })}
+                  {isStreaming && messages[messages.length - 1]?.role === "user" && (
+                    <div className="flex animate-in fade-in gap-3 duration-200" role="status" aria-label="TobixAI is responding">
+                      <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-300 to-sky-500 text-slate-950"><Bot size={15} /></div>
+                      <span className="inline-flex items-center gap-1.5 self-start rounded-full bg-white/[0.04] px-3 py-3">
+                        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-300 [animation-delay:-0.3s]" />
+                        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-300 [animation-delay:-0.15s]" />
+                        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-300" />
+                      </span>
+                    </div>
+                  )}
                 </div>
+              )}
+              {chatError && !rateLimitError && (
+                <p role="alert" className="mx-auto mt-5 max-w-2xl rounded-xl border border-rose-400/20 bg-rose-400/[0.06] px-4 py-3 text-sm text-rose-200">
+                  {String((chatError as { message?: string }).message ?? "The reply was interrupted. Please try sending your message again.")}
+                </p>
               )}
               <div ref={messagesEndRef} />
             </div>
@@ -1998,20 +2038,21 @@ export default function AccommodationClient({
                 e.preventDefault()
                 handleSend(inputText)
               }}
-              className="border-t border-slate-800 bg-slate-950 px-3 py-3 sm:px-4"
+              className="border-t border-white/[0.07] bg-[#0a1321] px-4 py-4 sm:px-6"
             >
-              <div className="flex items-center gap-2 rounded-2xl border border-slate-700 bg-slate-900 p-2">
+              <div className="mx-auto flex max-w-2xl items-end gap-2 rounded-[24px] border border-white/[0.1] bg-[#111d2e] p-2 shadow-[0_12px_40px_rgba(0,0,0,0.18)] transition focus-within:border-cyan-300/40 focus-within:ring-2 focus-within:ring-cyan-300/10">
                 <input
                   value={inputText}
                   onChange={(e) => setInputText(e.target.value)}
-                  placeholder="Type your message..."
+                  placeholder={isStreaming ? "TobixAI is replying…" : "Message TobixAI"}
                   disabled={isStreaming}
-                  className="h-11 flex-1 border-0 bg-transparent px-2 text-sm text-white placeholder:text-slate-500 focus:outline-none"
+                  className="h-11 min-w-0 flex-1 border-0 bg-transparent px-3 text-sm text-white placeholder:text-slate-500 focus:outline-none disabled:opacity-60"
                 />
                 <button
                   type="submit"
                   disabled={isStreaming || !inputText.trim()}
-                  className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-400 text-slate-950 transition hover:bg-cyan-300 disabled:opacity-50"
+                  aria-label="Send message"
+                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-cyan-300 text-slate-950 transition hover:bg-cyan-200 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400"
                 >
                   <Send size={16} />
                 </button>
