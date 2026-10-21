@@ -165,6 +165,24 @@ function cleanAssistantText(rawText: string): string {
   return rawText.replace(/<\/?think>/gi, "").trim()
 }
 
+function getChatMessageText(message: unknown): string {
+  if (!message || typeof message !== "object") return ""
+  const value = message as Record<string, unknown>
+
+  if (Array.isArray(value.parts)) {
+    const text = value.parts
+      .flatMap(part => {
+        if (!part || typeof part !== "object") return []
+        const item = part as Record<string, unknown>
+        return item.type === "text" && typeof item.text === "string" ? [item.text] : []
+      })
+      .join("")
+    if (text) return text
+  }
+
+  return typeof value.content === "string" ? value.content : ""
+}
+
 function MatchNotificationCard({
   type,
   data,
@@ -863,7 +881,7 @@ export default function AccommodationClient({
   selectedListingIdRef.current = selectedListing?.id
   const chatRequestListingIdRef = useRef<string | undefined>(undefined)
 
-  const { messages, sendMessage, setMessages, status, error: chatError } = useChat({
+  const { messages, sendMessage, regenerate, setMessages, status, error: chatError } = useChat({
     transport: new DefaultChatTransport({
       api: "/api/accommodation/negotiate",
       prepareSendMessagesRequest: ({ messages }) => ({
@@ -1922,8 +1940,9 @@ export default function AccommodationClient({
       {/* Chat Window */}
       {chatOpen && selectedListing && (
         <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/75 p-0 backdrop-blur-md sm:items-center sm:p-6">
-          <div className="flex h-dvh w-full max-w-3xl flex-col overflow-hidden bg-[#080f1c] shadow-2xl sm:h-[min(88dvh,840px)] sm:rounded-[28px] sm:border sm:border-white/10 sm:bg-[#0b1220]">
-            <header className="flex items-center justify-between border-b border-white/[0.07] bg-[#0d1728]/95 px-4 py-3.5 sm:px-6">
+          <div className="relative flex h-dvh w-full max-w-3xl flex-col overflow-hidden bg-[#080f1c] shadow-2xl sm:h-[min(88dvh,840px)] sm:rounded-[28px] sm:border sm:border-white/10 sm:bg-[#0b1220]">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(34,211,238,0.09),transparent_42%),radial-gradient(ellipse_at_bottom_left,rgba(59,130,246,0.06),transparent_40%)]" />
+            <header className="relative z-10 flex items-center justify-between gap-3 border-b border-white/[0.07] bg-[#0d1728]/95 px-4 py-3.5 sm:px-6">
               <div className="flex items-center gap-3">
                 <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-300 to-sky-500 text-slate-950 shadow-lg shadow-cyan-950/40">
                   <Bot size={18} />
@@ -1931,12 +1950,16 @@ export default function AccommodationClient({
                 <div>
                   <div className="flex items-center gap-2">
                     <p className="truncate text-sm font-semibold tracking-tight text-white">TobixAI</p>
-                    <span className="rounded-full bg-emerald-400/10 px-2 py-0.5 text-[10px] font-medium text-emerald-300">Accommodation assistant</span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/15 bg-emerald-300/[0.07] px-2 py-0.5 text-[10px] font-medium text-emerald-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_8px_rgba(110,231,183,0.7)]" />Ready to help</span>
                   </div>
-                  <p className="truncate text-xs text-slate-400">{selectedListing.name}</p>
+                  <p className="truncate text-xs text-slate-400">{selectedListing.name}{selectedListing.location ? ` · ${selectedListing.location}` : ""}</p>
                 </div>
               </div>
 
+              <div className="hidden shrink-0 rounded-xl border border-white/[0.08] bg-white/[0.035] px-3 py-2 text-right sm:block">
+                <p className="text-[9px] font-medium uppercase tracking-[0.14em] text-slate-500">Annual rent</p>
+                <p className="mt-0.5 text-xs font-semibold tabular-nums text-cyan-100">₦{selectedListing.min_price.toLocaleString()} – ₦{selectedListing.max_price.toLocaleString()}</p>
+              </div>
               <button
                 type="button"
                 onClick={closeChat}
@@ -1948,7 +1971,7 @@ export default function AccommodationClient({
             </header>
 
             {!agentPhase && (
-              <div className="border-b border-white/[0.06] bg-[#0a1321] px-4 py-3 sm:px-6">
+              <div className="relative z-10 border-b border-white/[0.06] bg-[#0a1321]/90 px-4 py-3 sm:px-6">
                 <div className="flex flex-wrap gap-2">
                   {SUGGESTIONS.map((item) => (
                     <button
@@ -1965,26 +1988,42 @@ export default function AccommodationClient({
               </div>
             )}
 
-            <div className={`flex-1 overflow-y-auto px-4 py-5 sm:px-8 sm:py-7 ${agentPhase ? "hidden" : ""}`}>
+            <div className={`relative z-[1] flex-1 overflow-y-auto px-4 py-5 sm:px-8 sm:py-7 ${agentPhase ? "hidden" : ""}`}>
               {historyLoading ? (
                 <div className="flex h-full items-center justify-center">
                   <Loader2 size={24} className="animate-spin text-cyan-400" />
                 </div>
               ) : messages.length === 0 ? (
-                <div className="flex h-full flex-col items-center justify-center px-8 text-center">
-                  <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-cyan-400/30 bg-cyan-500/10 text-cyan-300">
-                    <Bot size={28} />
+                <div className="mx-auto flex h-full max-w-lg flex-col items-center justify-center px-4 text-center">
+                  <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-[20px] border border-cyan-200/15 bg-gradient-to-br from-cyan-300/15 to-blue-400/[0.04] text-cyan-200 shadow-[0_0_50px_rgba(34,211,238,0.08)]">
+                    <Sparkles size={24} />
                   </div>
-                  <h3 className="text-lg font-semibold tracking-tight text-white">What would you like to know?</h3>
-                  <p className="mt-2 max-w-sm text-sm leading-6 text-slate-400">Ask about rent, amenities, photos, or sharing options for {selectedListing.name}.</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-cyan-200/70">Your accommodation concierge</p>
+                  <h3 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">Let&apos;s find your fit.</h3>
+                  <p className="mt-3 max-w-sm text-sm leading-6 text-slate-400">Ask anything about <span className="font-medium text-slate-200">{selectedListing.name}</span> — price, facilities, photos, or roommate options. I&apos;ll help you work through it.</p>
+                  <div className="mt-6 flex w-full max-w-sm items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.035] p-3 text-left">
+                    {listingCover(selectedListing) ? <img src={listingCover(selectedListing)} alt="" className="h-14 w-16 shrink-0 rounded-xl object-cover" /> : <div className="flex h-14 w-16 shrink-0 items-center justify-center rounded-xl bg-slate-800 text-cyan-200"><Home size={20} /></div>}
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium text-white">{selectedListing.name}</p>
+                      <p className="mt-0.5 truncate text-xs text-slate-400">{selectedListing.location}</p>
+                      <p className="mt-1 text-xs font-semibold tabular-nums text-cyan-200">₦{selectedListing.min_price.toLocaleString()} – ₦{selectedListing.max_price.toLocaleString()} <span className="font-normal text-slate-500">/ year</span></p>
+                    </div>
+                  </div>
+                  <div className="mt-5 flex flex-wrap justify-center gap-2">
+                    {SUGGESTIONS.map(item => (
+                      <button key={item} type="button" onClick={() => handleSend(item)} className="rounded-full border border-white/10 bg-white/[0.035] px-3 py-2 text-[11px] text-slate-300 transition hover:border-cyan-200/30 hover:bg-cyan-200/[0.07] hover:text-white">
+                        {item}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               ) : (
                 <div className="mx-auto max-w-2xl space-y-7">
                   {messages.map((m) => {
-                    const rawText = m.parts?.filter(part => part.type === "text").map(part => part.text).join("") ?? ""
+                    const rawText = getChatMessageText(m)
                     const text = m.role === "assistant" ? cleanAssistantText(rawText) : rawText
                     const isLatestAssistant = m.role === "assistant" && m.id === messages[messages.length - 1]?.id
-                    const isEmptyStreamingReply = isLatestAssistant && isStreaming && !text
+                    const isEmptyAssistantReply = isLatestAssistant && !text
 
                     return (
                       <div key={m.id} className={`flex animate-in fade-in slide-in-from-bottom-2 duration-300 ${m.role === "user" ? "justify-end" : "justify-start gap-3"}`}>
@@ -1995,17 +2034,23 @@ export default function AccommodationClient({
                         )}
                         <div className={m.role === "user"
                           ? "max-w-[88%] whitespace-pre-wrap rounded-[22px] rounded-br-md bg-gradient-to-br from-cyan-300 to-sky-400 px-4 py-3 text-sm font-medium leading-6 text-slate-950 shadow-lg shadow-cyan-950/20"
-                          : "max-w-[88%] min-w-0 pt-1 text-[15px] leading-7 text-slate-200"}
+                          : "max-w-[90%] min-w-0 rounded-2xl rounded-tl-md border border-white/[0.07] bg-slate-800/55 px-4 py-3.5 text-[15px] leading-7 text-slate-200 shadow-[0_8px_28px_rgba(0,0,0,0.12)] sm:px-5 sm:py-4"}
                         >
                           {m.role === "assistant"
-                            ? isEmptyStreamingReply
+                            ? isEmptyAssistantReply
                               ? <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.04] px-3 py-2" aria-label="TobixAI is responding">
-                                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-300 [animation-delay:-0.3s]" />
-                                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-300 [animation-delay:-0.15s]" />
-                                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-300" />
+                                  {isStreaming ? <>
+                                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-300 [animation-delay:-0.3s]" />
+                                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-300 [animation-delay:-0.15s]" />
+                                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-cyan-300" />
+                                  </> : <>
+                                    <span className="text-xs text-slate-400">This reply did not load.</span>
+                                    <button type="button" onClick={() => regenerate()} className="ml-1 text-xs font-medium text-cyan-200 underline underline-offset-4 hover:text-cyan-100">Try again</button>
+                                  </>}
                                 </span>
                               : <>
-                                  {renderMessageContent(text, sessionId, selectedListing.id, sendVerificationReceived)}
+                                  <span className="mb-2 block text-[9px] font-semibold uppercase tracking-[0.18em] text-cyan-200/65">TobixAI</span>
+                                  <span className="whitespace-pre-wrap">{renderMessageContent(text, sessionId, selectedListing.id, sendVerificationReceived)}</span>
                                   {isLatestAssistant && isStreaming && <span className="ml-1 inline-block h-4 w-0.5 animate-pulse rounded-full bg-cyan-300 align-middle" aria-hidden="true" />}
                                 </>
                             : renderStudentMessage(text, m.id)}
@@ -2038,7 +2083,7 @@ export default function AccommodationClient({
                 e.preventDefault()
                 handleSend(inputText)
               }}
-              className="border-t border-white/[0.07] bg-[#0a1321] px-4 py-4 sm:px-6"
+              className="relative z-10 border-t border-white/[0.07] bg-[#0a1321]/95 px-4 py-4 sm:px-6"
             >
               <div className="mx-auto flex max-w-2xl items-end gap-2 rounded-[24px] border border-white/[0.1] bg-[#111d2e] p-2 shadow-[0_12px_40px_rgba(0,0,0,0.18)] transition focus-within:border-cyan-300/40 focus-within:ring-2 focus-within:ring-cyan-300/10">
                 <input
