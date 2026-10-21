@@ -284,8 +284,9 @@ export function extractPrereqs(
   listingMode: "solo" | "shared" | "both",
   listingMaxRoommates: number,
   pendingImageUrlFromColumn: string | null,
+  profileName?: string | null,
 ): Prereqs {
-  const name = detectName(messages)
+  const name = profileName ? cleanName(profileName) : detectName(messages)
   const occupancy = detectOccupancy(messages, listingMode, listingMaxRoommates)
   const imageUrl = pendingImageUrlFromColumn ?? detectVerificationImage(messages)
   const agreedPrice = detectAgreedPrice(messages)
@@ -348,7 +349,7 @@ export async function getOrMintCodeForSession(
   db: DB,
   sessionId: string,
   accommodationId: string,
-  options: { roommateSessionId?: string } = {},
+  options: { roommateSessionId?: string; profileName?: string | null } = {},
 ): Promise<CodeStatus> {
   const roommateSessionId = options.roommateSessionId ?? sessionId
   // 1) Already minted? Return it. We DO NOT filter out expired rows — we
@@ -445,6 +446,7 @@ export async function getOrMintCodeForSession(
     listingMode,
     listingMaxRoommates,
     chat.pending_verification_image_url ?? null,
+    options.profileName,
   )
 
   if (prereqs.missing.length > 0) {
