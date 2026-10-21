@@ -29,6 +29,8 @@ export const maxDuration = 15
 type RequestBody = {
   sessionId?: string
   accommodationId?: string
+  deviceId?: string
+  email?: string
 }
 
 export async function POST(req: Request) {
@@ -44,17 +46,31 @@ export async function POST(req: Request) {
 
   const sessionId = (body.sessionId ?? "").trim()
   const accommodationId = (body.accommodationId ?? "").trim()
+  const deviceId = (body.deviceId ?? "").trim()
+  const email = (body.email ?? "").trim().toLowerCase()
 
-  if (!sessionId || !accommodationId) {
+  if (!sessionId || !accommodationId || !/^tbx-[a-z0-9-]+$/i.test(deviceId) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return Response.json(
-      { status: "error", error: "Missing sessionId or accommodationId" },
+      { status: "error", error: "Your saved profile is needed to check the booking code." },
       { status: 400 },
     )
   }
 
   try {
     const db = getAgreementServiceClient()
-    const result = await getOrMintCodeForSession(db, sessionId, accommodationId)
+    const { data: profile, error: profileError } = await db
+      .from("user_profiles")
+      .select("name")
+      .eq("device_fingerprint", deviceId)
+      .eq("email", email)
+      .maybeSingle()
+    if (profileError) {
+      console.error("[code-status] profile lookup failed:", profileError)
+      return Response.json({ status: "error", error: "Could not verify your saved profile." }, { status: 500 })
+    }
+    const result = await getOrMintCodeForSession(db, sessionId, accommodationId, {
+      profileName: profile?.name,
+    })
     return Response.json(result)
   } catch (err) {
     console.error("[code-status] unexpected error:", err)
