@@ -1859,7 +1859,7 @@ export default function AccommodationClient({
                       <MessageCircle size={15} /> Negotiate with AI
                     </button>
                     <button type="button" onClick={() => setManualBookingListing(listing)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-300/[0.08] px-3 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-300/[0.14]">
-                      <CheckCircle2 size={15} /> Book at listed price
+                      <CheckCircle2 size={15} /> Rent this
                     </button>
                   </div>
                 </div>
@@ -1927,7 +1927,7 @@ export default function AccommodationClient({
                   {detailsListing.amenities?.length ? <div className="mt-3 flex flex-wrap gap-2">{detailsListing.amenities.map(amenity => <span key={amenity} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-slate-300">{amenityIcons[amenity] ?? null}{amenity}</span>)}</div> : <p className="mt-2 text-xs text-slate-500">No amenities listed yet.</p>}
                 </div>
                 <div className="mt-auto grid gap-2 pt-6 sm:grid-cols-3">
-                  <button type="button" onClick={() => { setManualBookingListing(detailsListing); setDetailsListing(null) }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-300/[0.08] px-4 text-sm font-semibold text-emerald-100 transition hover:bg-emerald-300/[0.14]"><CheckCircle2 size={16} /> Book at listed price</button>
+                  <button type="button" onClick={() => { setManualBookingListing(detailsListing); setDetailsListing(null) }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-300/[0.08] px-4 text-sm font-semibold text-emerald-100 transition hover:bg-emerald-300/[0.14]"><CheckCircle2 size={16} /> Rent this</button>
                   <button type="button" onClick={() => { const listing = detailsListing; setDetailsListing(null); openChat(listing) }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 text-sm font-bold text-slate-950 transition hover:bg-cyan-300"><MessageCircle size={16} /> Ask TobixAI</button>
                   <Link href="/accommodation/request" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-700 px-4 text-sm font-semibold text-slate-200 transition hover:border-cyan-300/35 hover:text-cyan-100"><Megaphone size={16} /> Request a place</Link>
                 </div>
