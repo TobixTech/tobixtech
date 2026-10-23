@@ -54,6 +54,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/courses/web-development-fundamentals`, lastModified: NOW, changeFrequency: "monthly", priority: 0.85 },
     // Community / FUOYE tools
     { url: `${BASE}/community`, lastModified: NOW, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${BASE}/exam-practice`, lastModified: NOW, changeFrequency: "daily", priority: 0.9 },
+    { url: `${BASE}/study-resources`, lastModified: NOW, changeFrequency: "daily", priority: 0.9 },
+    { url: `${BASE}/student-tools`, lastModified: NOW, changeFrequency: "monthly", priority: 0.75 },
     // Talk to Tobix — community board index page. Individual threads are
     // appended below as dynamic entries.
     { url: `${BASE}/talk`, lastModified: NOW, changeFrequency: "hourly", priority: 0.95 },
