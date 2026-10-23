@@ -33,21 +33,21 @@ import {
 export const metadata: Metadata = {
   title: "Site Map | Tobix Tech — Every Page, Tool & Resource",
   description:
-    "Complete index of Tobix Tech — Ikeh Dominion's platform for FUOYE students. Find admission tools, cut-off marks, accommodation, courses, blog posts, FrixTalk, Mobix TV, and every other resource on tobixfuoye.com.ng.",
+    "Explore Tobix Tech's student tools, exam practice, study resources, FUOYE admission and accommodation guides, courses, and community.",
   keywords: [
     "Tobix Tech sitemap",
     "Ikeh Dominion",
-    "FUOYE sitemap",
+    "Student resources sitemap",
     "FrixTalk",
     "Mobix TV",
-    "FUOYE tools",
+    "University student tools",
     "tobixfuoye.com.ng site map",
   ],
   alternates: { canonical: "https://tobixfuoye.com.ng/sitemap" },
   openGraph: {
     title: "Tobix Tech — Full Site Map",
     description:
-      "Every FUOYE tool, course, blog post, and resource Ikeh Dominion has built under Tobix Technology.",
+      "Find student learning resources, exam practice, FUOYE services, courses, blog posts, and community pages.",
     url: "https://tobixfuoye.com.ng/sitemap",
     type: "website",
   },
@@ -399,11 +399,11 @@ export default async function SiteMapPage() {
             />
           </Section>
 
-          {/* FUOYE Student Tools */}
+          {/* Student Tools */}
           <Section
             icon={School}
-            title="FUOYE Student Tools"
-            description="Everything a FUOYE student needs — from JAMB to graduation."
+            title="Student Tools & Learning"
+            description="Study support for students across schools, alongside FUOYE-specific services."
             count={`${facultyCount} faculties · ${departmentCount} departments`}
           >
             <LinkList
@@ -413,6 +413,9 @@ export default async function SiteMapPage() {
                 { label: "Accommodation Finder", href: "/accommodation", note: "Verified hostels with escrow" },
                 { label: "Community", href: "/community", note: "Student discussion & matching" },
                 { label: "Tobix AI Assistant", href: "/tobix-ai", note: "FUOYE-trained chatbot" },
+                { label: "Exam Practice", href: "/exam-practice", note: "Timed practice sets, filterable by school" },
+                { label: "Study Resources", href: "/study-resources", note: "Notes and past questions from participating schools" },
+                { label: "Student Tools", href: "/student-tools", note: "GPA, timetable, and study tools — coming soon" },
                 { label: "Become a Tutor", href: "/become-tutor", note: "Earn by teaching" },
               ]}
             />
