@@ -19,6 +19,9 @@ export default function robots(): MetadataRoute.Robots {
     "/admission",
     "/jamb-guide",
     "/community",
+    "/exam-practice",
+    "/study-resources",
+    "/student-tools",
     "/about",
     "/about-authority",
     "/skills",
@@ -53,16 +56,18 @@ export default function robots(): MetadataRoute.Robots {
     "/partner/",
     "/list-hostel",
     "/booking/",
+    // Exam attempt pages are interactive sessions, not searchable landing pages.
+    "/exam-practice/",
   ]
 
   return {
     rules: [
       // ---------- Classic search engines ----------
       { userAgent: "*", allow: publicAllow, disallow: privateDisallow },
-      { userAgent: "Googlebot", allow: ["/"], disallow: privateDisallow },
-      { userAgent: "Bingbot", allow: ["/"], disallow: privateDisallow },
-      { userAgent: "DuckDuckBot", allow: ["/"], disallow: privateDisallow },
-      { userAgent: "Slurp", allow: ["/"], disallow: privateDisallow }, // Yahoo
+      { userAgent: "Googlebot", allow: publicAllow, disallow: privateDisallow },
+      { userAgent: "Bingbot", allow: publicAllow, disallow: privateDisallow },
+      { userAgent: "DuckDuckBot", allow: publicAllow, disallow: privateDisallow },
+      { userAgent: "Slurp", allow: publicAllow, disallow: privateDisallow }, // Yahoo
 
       // ---------- AI assistant crawlers (GEO) ----------
       // OpenAI — ChatGPT search + GPT training
@@ -114,3 +119,4 @@ export default function robots(): MetadataRoute.Robots {
     host: "https://tobixfuoye.com.ng",
   }
 }
+
