@@ -4,6 +4,7 @@ export type StudentResource = {
   id: string
   title: string
   description: string | null
+  school: string
   category: string
   department: string
   level: string
@@ -17,10 +18,11 @@ export async function listPublishedStudentResources() {
   const db = createServiceClient()
   const { data, error } = await db
     .from("student_resources")
-    .select("id, title, description, category, department, level, course_code, file_type, resource_url, created_at")
+    .select("id, title, description, school, category, department, level, course_code, file_type, resource_url, created_at")
     .eq("is_published", true)
     .order("created_at", { ascending: false })
 
   if (error) throw new Error(error.message)
   return (data ?? []) as StudentResource[]
 }
+
