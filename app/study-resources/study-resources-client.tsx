@@ -150,28 +150,37 @@ export default function StudyResourcesClient({
 }) {
   const router = useRouter()
   const [search, setSearch] = useState("")
+  const [school, setSchool] = useState("All schools")
   const [category, setCategory] = useState("All resources")
   const [department, setDepartment] = useState("All departments")
   const [level, setLevel] = useState("All levels")
 
   const categories = useMemo(() => [...new Set(resources.map(resource => resource.category))].sort(), [resources])
+  const schools = useMemo(() => [...new Set(resources.map(resource => resource.school).filter(Boolean))].sort(), [resources])
   const departments = useMemo(() => [...new Set(resources.map(resource => resource.department).filter(value => value !== "General"))].sort(), [resources])
   const levels = useMemo(() => [...new Set(resources.map(resource => resource.level).filter(value => value !== "All levels"))].sort(), [resources])
   const filteredResources = useMemo(() => {
     const query = search.trim().toLowerCase()
     return resources.filter(resource => {
+      const matchesSchool = school === "All schools" || resource.school === school
       const matchesCategory = category === "All resources" || resource.category === category
       const matchesDepartment = department === "All departments" || resource.department === department || resource.department === "General"
       const matchesLevel = level === "All levels" || resource.level === level || resource.level === "All levels"
-      const searchable = `${resource.title} ${resource.description ?? ""} ${resource.course_code ?? ""} ${resource.category} ${resource.department} ${resource.level}`.toLowerCase()
-      return matchesCategory && matchesDepartment && matchesLevel && searchable.includes(query)
+      const searchable = `${resource.title} ${resource.description ?? ""} ${resource.school} ${resource.course_code ?? ""} ${resource.category} ${resource.department} ${resource.level}`.toLowerCase()
+      return matchesSchool && matchesCategory && matchesDepartment && matchesLevel && searchable.includes(query)
     })
-  }, [resources, search, category, department, level])
+  }, [resources, search, school, category, department, level])
 
-  const hasFilters = Boolean(search.trim() || category !== "All resources" || department !== "All departments" || level !== "All levels")
+  const hasFilters = Boolean(search.trim() || school !== "All schools" || category !== "All resources" || department !== "All departments" || level !== "All levels")
   const resetFilters = () => {
     setSearch("")
+    setSchool("All schools")
     setCategory("All resources")
+    setDepartment("All departments")
+    setLevel("All levels")
+  }
+  const changeSchool = (value: string) => {
+    setSchool(value)
     setDepartment("All departments")
     setLevel("All levels")
   }
@@ -201,13 +210,13 @@ export default function StudyResourcesClient({
             <div className="max-w-3xl">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-300">
                 <LibraryBig size={15} />
-                FUOYE · LEARNING ARCHIVE
+                STUDENT LEARNING ARCHIVE
               </div>
               <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
                 A good study day starts <span className="font-serif italic text-cyan-700 dark:text-cyan-300">right here.</span>
               </h1>
               <p className="mt-5 max-w-xl text-base leading-7 text-slate-600 dark:text-slate-400">
-                Find the notes, past questions, and guides you need—sorted by course, department, and level.
+                Find notes, past questions, and guides for your school—sorted by course, department, and level.
               </p>
             </div>
             <div className="flex items-center gap-3 lg:mb-1 lg:justify-self-end">
@@ -219,7 +228,7 @@ export default function StudyResourcesClient({
             </div>
           </div>
           <div className="relative mt-9 flex flex-wrap items-center gap-x-7 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
-            <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-cyan-500" />Made for FUOYE students</span>
+            <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-cyan-500" />Resources for students across schools</span>
             <span>Notes · Past questions · Study guides</span>
           </div>
         </header>
@@ -246,6 +255,10 @@ export default function StudyResourcesClient({
                 <input value={search} onChange={event => setSearch(event.target.value)} placeholder="e.g. CSC 201" className="h-11 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-cyan-500 focus:ring-4 focus:ring-cyan-500/10 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500" />
               </span>
             </label>
+
+            <div className="mt-4">
+              <FilterDropdown label="School" value={school} onChange={changeSchool} options={schools} allLabel="All schools" />
+            </div>
 
             <div className="mt-4">
               <FilterDropdown label="Department" value={department} onChange={setDepartment} options={departments} allLabel="All departments" />
@@ -308,7 +321,7 @@ export default function StudyResourcesClient({
                       </div>
                       <h3 className="mt-1.5 text-base font-semibold leading-snug text-slate-900 transition-colors group-hover:text-cyan-800 dark:text-slate-100 dark:group-hover:text-cyan-300">{resource.title}</h3>
                       {resource.description && <p className="mt-1 line-clamp-2 text-sm leading-6 text-slate-600 dark:text-slate-400">{resource.description}</p>}
-                      <p className="mt-2 text-xs text-slate-500 dark:text-slate-500">{resource.department} <span className="mx-1.5 text-slate-300 dark:text-slate-700">/</span> {resource.level}</p>
+                      <p className="mt-2 text-xs text-slate-500 dark:text-slate-500">{resource.school} <span className="mx-1.5 text-slate-300 dark:text-slate-700">/</span> {resource.department} <span className="mx-1.5 text-slate-300 dark:text-slate-700">/</span> {resource.level}</p>
                     </div>
                     <a href={resource.resource_url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${resource.title}`} onClick={() => { void trackResourceView(resource.id).catch(error => console.error("[study-resources] failed to record resource activity", error)) }} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-700 transition hover:border-cyan-500 hover:bg-cyan-50 hover:text-cyan-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500 dark:border-slate-700 dark:text-slate-300 dark:hover:border-cyan-500 dark:hover:bg-cyan-400/10 dark:hover:text-cyan-200">
                       Open resource
