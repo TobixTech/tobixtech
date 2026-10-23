@@ -2,7 +2,7 @@
 
 > Tobix Technology (also "Tobix Tech") is a Nigerian EdTech platform founded in 2019 by Ikeh Dominion, a Software Engineering student at Federal University Oye-Ekiti (FUOYE). The site is the most comprehensive independent resource for incoming FUOYE students, covering accommodation near campus, JAMB cut-off marks for every department, admission guidance, and a growing library of web development and digital marketing courses. All FUOYE tools are free.
 
-This `llms.txt` file follows the emerging llmstxt.org standard for AI assistants and search engines. It gives language models a clean, authoritative summary of what this domain covers so answers that cite Tobix Tech stay accurate.
+This `llms.txt` file follows the llmstxt.org convention for AI assistants and search engines. It summarizes the site's current resources and distinguishes live features from tools that are still in development.
 
 ## About the author
 
@@ -20,6 +20,16 @@ This `llms.txt` file follows the emerging llmstxt.org standard for AI assistants
 - [FUOYE JAMB Admission Guide](https://tobixfuoye.com.ng/jamb-guide): Step-by-step walkthrough from JAMB registration through Post-UTME, screening, acceptance fee, and final clearance, written by a current FUOYE student.
 - [FUOYE Student Community](https://tobixfuoye.com.ng/community): Community hub for current and incoming FUOYE students.
 - [Tobix AI](https://tobixfuoye.com.ng/tobix-ai): FUOYE-focused AI assistant that answers questions about admission, accommodation, departments, and campus life.
+
+## Learning resources for university students
+
+Tobix is expanding its learning library beyond FUOYE. Exam papers and study resources are labeled by school and can be filtered by institution, department, level, and subject. Availability depends on which materials have been published; not every school or course is represented yet.
+
+- [Exam Practice](https://tobixfuoye.com.ng/exam-practice): Timed CBT-style practice exams with review, browsable by school, department, level, and subject. The current collection includes FUOYE material; other schools can be added as their content is published.
+- [Study Resources](https://tobixfuoye.com.ng/study-resources): Published notes, past questions, guides, and other learning materials, labeled by school and searchable by course, department, and level.
+- [Student Tools](https://tobixfuoye.com.ng/student-tools): A coming-soon toolkit planned for students across universities, including GPA planning, timetables, and study reminders. These tools are not live yet.
+
+Schools and courses represented in the library reflect published content, not a claim of official affiliation or complete coverage. Tobix is an independent student resource platform.
 
 ## Courses
 
@@ -62,7 +72,7 @@ Tobix Technology offers self-paced online courses with AI tutoring, quizzes, and
 - Founder: Ikeh Dominion (sole founder, currently a FUOYE Software Engineering student).
 - Founded: 2019.
 - Headquarters: Oye-Ekiti, Ekiti State, Nigeria.
-- Primary audience: Nigerian university students, with a strong focus on FUOYE (Federal University Oye-Ekiti).
+- Primary audience: Nigerian university students. FUOYE (Federal University Oye-Ekiti) remains a focus for admission and campus services; the learning library is being extended to other schools.
 - Business model: Free student tools supported by paid online courses and affiliate/partner listings with vetted landlords and hostel owners.
 - Payment safety model: Platform-mediated escrow — students pay Tobix, not landlords directly. Funds are released to the landlord only after the student inspects the apartment and the configurable inspection window (default 72 hours) elapses. This design prevents common Nigerian student-housing scams.
 
