@@ -3,9 +3,9 @@ import { listPublishedStudentResources } from "@/lib/student-resources"
 import StudyResourcesClient from "./study-resources-client"
 
 export const metadata: Metadata = {
-  title: "FUOYE Study Resources",
-  description: "Browse FUOYE course notes, past questions, study guides, and other learning materials.",
-  robots: { index: false, follow: true },
+  title: "University Study Resources and Past Questions",
+  description: "Browse course notes, past questions, study guides, and learning materials by school, department, course, and level.",
+  alternates: { canonical: "https://tobixfuoye.com.ng/study-resources" },
 }
 
 export const dynamic = "force-dynamic"
