@@ -21,9 +21,6 @@ import {
 import type { PracticeExam } from "@/lib/exam-practice"
 import { StudentProfileControl } from "@/components/student-profile-control"
 
-const departments = ["Computer Science", "Accounting", "Mass Communication"]
-const levels = ["100 Level", "200 Level", "300 Level", "400 Level"]
-
 async function fetchExams(url: string): Promise<PracticeExam[]> {
   const response = await fetch(url)
   const body = await response.json()
@@ -153,24 +150,32 @@ const cardAccents = [
   { border: "group-hover:border-sky-300 dark:group-hover:border-sky-500/60", icon: "bg-sky-50 text-sky-700 dark:bg-sky-400/10 dark:text-sky-300", bar: "from-sky-400 to-cyan-300" },
 ]
 
-export default function ExamPracticeClient() {
+export default function ExamPracticeClient({ initialExams }: { initialExams: PracticeExam[] }) {
+  const [school, setSchool] = useState("")
   const [department, setDepartment] = useState("")
   const [level, setLevel] = useState("")
   const [search, setSearch] = useState("")
+  const schools = useMemo(() => [...new Set(initialExams.map(exam => exam.school).filter(Boolean))].sort(), [initialExams])
   const params = new URLSearchParams()
+  if (school) params.set("school", school)
   if (department) params.set("department", department)
   if (level) params.set("level", level)
-  const { data: exams = [], error, isLoading: loading, mutate } = useSWR<PracticeExam[]>(`/api/exam-practice?${params}`, fetchExams)
+  const { data: exams = [], error, isLoading: loading, mutate } = useSWR<PracticeExam[]>(`/api/exam-practice?${params}`, fetchExams, {
+    fallbackData: school || department || level ? undefined : initialExams,
+  })
+  const departments = useMemo(() => [...new Set(exams.map(exam => exam.department).filter(Boolean))].sort(), [exams])
+  const levels = useMemo(() => [...new Set(exams.map(exam => exam.level).filter(Boolean))].sort(), [exams])
 
   const filteredExams = useMemo(() => {
     const query = search.trim().toLowerCase()
     return exams.filter(exam =>
-      `${exam.title} ${exam.subject} ${exam.department}`.toLowerCase().includes(query)
+      `${exam.title} ${exam.school} ${exam.subject} ${exam.department}`.toLowerCase().includes(query)
     )
   }, [exams, search])
 
-  const hasFilters = Boolean(department || level || search)
-  const resetFilters = () => { setDepartment(""); setLevel(""); setSearch("") }
+  const hasFilters = Boolean(school || department || level || search)
+  const resetFilters = () => { setSchool(""); setDepartment(""); setLevel(""); setSearch("") }
+  const changeSchool = (value: string) => { setSchool(value); setDepartment(""); setLevel("") }
   const subjectCount = new Set(exams.map(exam => exam.subject)).size
   const departmentCount = new Set(exams.map(exam => exam.department)).size
   const totalQuestions = exams.reduce((total, exam) => total + exam.total_questions, 0)
@@ -180,7 +185,7 @@ export default function ExamPracticeClient() {
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[680px] bg-[radial-gradient(ellipse_65%_58%_at_4%_0%,rgba(6,182,212,0.12),transparent_70%)] dark:bg-[radial-gradient(ellipse_65%_58%_at_4%_0%,rgba(34,211,238,0.11),transparent_70%)]" />
       <section className="relative mx-auto max-w-7xl">
         <div className="relative z-20 mb-4 flex justify-end">
-          <StudentProfileControl  />
+          <StudentProfileControl />
         </div>
         <div className="relative isolate overflow-hidden rounded-[2rem] bg-[#071b2b] px-6 py-9 text-white shadow-[0_28px_80px_-38px_rgba(6,45,65,0.7)] sm:px-10 sm:py-12 lg:px-14 lg:py-14">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_82%_15%,rgba(34,211,238,0.24),transparent_31%),radial-gradient(circle_at_100%_100%,rgba(56,189,248,0.12),transparent_35%)]" />
@@ -189,7 +194,7 @@ export default function ExamPracticeClient() {
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-cyan-200/20 bg-cyan-100/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-cyan-100">
                 <Sparkles size={14} />
-                FUOYE STUDY TOOLKIT
+                STUDENT STUDY TOOLKIT
               </div>
               <h1 className="mt-6 max-w-xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.6rem]">
                 Make every study session <span className="text-cyan-300">count.</span>
@@ -256,7 +261,7 @@ export default function ExamPracticeClient() {
           </div>
 
           <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_12px_40px_-28px_rgba(15,23,42,0.25)] dark:border-slate-800 dark:bg-slate-900/80 sm:p-5">
-            <div className="grid gap-4 md:grid-cols-[1.4fr_1fr_1fr]">
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               <label className="block min-w-0">
                 <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">Search the library</span>
                 <span className="relative block">
@@ -274,6 +279,7 @@ export default function ExamPracticeClient() {
                   )}
                 </span>
               </label>
+              <FilterSelect label="School" value={school} onChange={changeSchool} allLabel="All schools" options={schools} />
               <FilterSelect label="Department" value={department} onChange={setDepartment} allLabel="All departments" options={departments} />
               <FilterSelect label="Level" value={level} onChange={setLevel} allLabel="All levels" options={levels} />
             </div>
@@ -341,6 +347,7 @@ export default function ExamPracticeClient() {
                       </span>
                     </div>
                     <p className="mt-5 truncate text-xs font-bold uppercase tracking-[0.13em] text-cyan-700 dark:text-cyan-300">{exam.subject}</p>
+                    <p className="mt-1 truncate text-xs font-medium text-slate-500 dark:text-slate-400">{exam.school}</p>
                     <h3 className="mt-2 line-clamp-2 text-lg font-semibold leading-snug tracking-tight text-slate-900 dark:text-white">{exam.title}</h3>
                     <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
                       {exam.description || `${exam.subject} practice questions for ${exam.department}.`}
