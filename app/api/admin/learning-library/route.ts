@@ -68,17 +68,19 @@ export async function POST(request: Request) {
     if (action === "exam") {
       const id = text(body.id, 80)
       const title = text(body.title, 180)
+      const school = text(body.school, 180)
       const department = text(body.department, 120)
       const level = text(body.level, 60)
       const subject = text(body.subject, 120)
       const course_code = text(body.course_code, 40).toUpperCase()
-      if (!title || !department || !level || !subject) {
-        return NextResponse.json({ error: "Exam title, department, level, and subject are required" }, { status: 400 })
+      if (!title || !school || !department || !level || !subject) {
+        return NextResponse.json({ error: "Exam title, school, department, level, and subject are required" }, { status: 400 })
       }
       const duration_minutes = positiveInteger(body.duration_minutes, "Duration", 1440)
       const payload = {
         title,
         description: text(body.description, 2000) || null,
+        school,
         department,
         level,
         subject,
@@ -246,13 +248,14 @@ export async function POST(request: Request) {
     if (action === "resource") {
       const id = text(body.id, 80)
       const title = text(body.title, 180)
+      const school = text(body.school, 180)
       const category = text(body.category, 80)
       const department = text(body.department, 120)
       const level = text(body.level, 60)
       const resource_url = text(body.resource_url, 2000)
       const file_type = text(body.file_type, 40)
-      if (!title || !category || !department || !level || !/^https?:\/\/\S+$/i.test(resource_url)) {
-        return NextResponse.json({ error: "Title, category, department, level, and a valid HTTP(S) resource URL are required" }, { status: 400 })
+      if (!title || !school || !category || !department || !level || !/^https?:\/\/\S+$/i.test(resource_url)) {
+        return NextResponse.json({ error: "Title, school, category, department, level, and a valid HTTP(S) resource URL are required" }, { status: 400 })
       }
       if (!["pdf", "document", "past_question", "study_guide", "video", "link", "other"].includes(file_type)) {
         return NextResponse.json({ error: "Invalid resource type" }, { status: 400 })
@@ -260,6 +263,7 @@ export async function POST(request: Request) {
       const payload = {
         title,
         description: text(body.description, 2000) || null,
+        school,
         category,
         department,
         level,
