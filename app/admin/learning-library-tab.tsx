@@ -23,6 +23,7 @@ type Exam = {
   id: string
   title: string
   description: string | null
+  school: string
   department: string
   level: string
   subject: string
@@ -50,6 +51,7 @@ type Resource = {
   id: string
   title: string
   description: string | null
+  school: string
   category: string
   department: string
   level: string
@@ -67,6 +69,7 @@ type ResourceForm = Omit<Resource, "id"> & { id?: string }
 const blankExam: ExamForm = {
   title: "",
   description: "",
+  school: "Federal University Oye-Ekiti (FUOYE)",
   department: "",
   level: "",
   subject: "",
@@ -89,6 +92,7 @@ const blankQuestion = (examId = ""): QuestionForm => ({
 const blankResource: ResourceForm = {
   title: "",
   description: "",
+  school: "Federal University Oye-Ekiti (FUOYE)",
   category: "Lecture notes",
   department: "General",
   level: "All levels",
@@ -413,6 +417,7 @@ export function LearningLibraryTab() {
               <form onSubmit={event => { event.preventDefault(); void save("exam", examForm) }} className="space-y-3 rounded-xl border border-cyan-900/70 bg-slate-900 p-4">
                 <div className="flex items-center justify-between"><h4 className="text-sm font-semibold text-white">{examForm.id ? "Edit exam" : "Create exam"}</h4><button type="button" aria-label="Close exam form" onClick={() => setExamForm(null)} className="text-slate-400 hover:text-white"><X size={17} /></button></div>
                 <label className="block"><span className={labelClass}>Title</span><input required maxLength={180} value={examForm.title} onChange={event => setExamForm({ ...examForm, title: event.target.value })} className={inputClass} /></label>
+                <label className="block"><span className={labelClass}>School or institution</span><input required maxLength={180} value={examForm.school} onChange={event => setExamForm({ ...examForm, school: event.target.value })} placeholder="e.g. University of Lagos" className={inputClass} /></label>
                 <div className="grid grid-cols-2 gap-3">
                   <label><span className={labelClass}>Department</span><input required value={examForm.department} onChange={event => setExamForm({ ...examForm, department: event.target.value })} className={inputClass} /></label>
                   <label><span className={labelClass}>Level</span><input required value={examForm.level} onChange={event => setExamForm({ ...examForm, level: event.target.value })} className={inputClass} /></label>
@@ -431,6 +436,7 @@ export function LearningLibraryTab() {
               <article key={exam.id} className={`rounded-xl border p-3.5 transition ${selectedExam === exam.id ? "border-cyan-700 bg-cyan-950/20" : "border-slate-800 bg-slate-900/70"}`}>
                 <button type="button" onClick={() => setSelectedExam(exam.id)} className="w-full text-left">
                   <div className="flex items-start justify-between gap-3"><h4 className="font-medium text-white">{exam.title}</h4><span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-semibold ${exam.published ? "bg-emerald-950 text-emerald-300" : "bg-slate-800 text-slate-400"}`}>{exam.published ? "Published" : "Draft"}</span></div>
+                  <p className="mt-1 text-xs text-cyan-200">{exam.school}</p>
                   <p className="mt-1 text-xs text-slate-400">{exam.department} · {exam.level} · {exam.course_code ? `${exam.course_code} · ` : ""}{exam.subject}</p>
                   <p className="mt-2 text-[11px] text-slate-500">{exam.total_questions} questions · {exam.duration_minutes} min</p>
                 </button>
@@ -498,6 +504,7 @@ export function LearningLibraryTab() {
             <div className="flex items-center justify-between"><h3 className="text-sm font-semibold text-white">{resourceForm?.id ? "Edit resource" : "Add a resource"}</h3>{resourceForm && <button type="button" onClick={() => setResourceForm(null)} aria-label="Cancel resource editing" className="text-slate-400 hover:text-white"><X size={17} /></button>}</div>
             <form onSubmit={event => { event.preventDefault(); if (resourceForm) void save("resource", resourceForm) }} className="space-y-3 rounded-xl border border-slate-800 bg-slate-900 p-4">
               <label className="block"><span className={labelClass}>Title</span><input required maxLength={180} value={resourceForm?.title ?? ""} onChange={event => setResourceForm({ ...(resourceForm ?? blankResource), title: event.target.value })} className={inputClass} /></label>
+              <label className="block"><span className={labelClass}>School or institution</span><input required maxLength={180} value={resourceForm?.school ?? blankResource.school} onChange={event => setResourceForm({ ...(resourceForm ?? blankResource), school: event.target.value })} placeholder="e.g. University of Lagos" className={inputClass} /></label>
               <label className="block"><span className={labelClass}>Description</span><textarea rows={2} value={resourceForm?.description ?? ""} onChange={event => setResourceForm({ ...(resourceForm ?? blankResource), description: event.target.value })} className={inputClass} /></label>
               <label className="block"><span className={labelClass}>Resource URL</span><input required type="url" placeholder="https://" value={resourceForm?.resource_url ?? ""} onChange={event => setResourceForm({ ...(resourceForm ?? blankResource), resource_url: event.target.value })} className={inputClass} /></label>
               <div className="grid grid-cols-2 gap-3">
@@ -522,7 +529,7 @@ export function LearningLibraryTab() {
             {data.resources.map(resource => (
               <article key={resource.id} className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="min-w-0"><h4 className="font-medium text-white">{resource.title}</h4><p className="mt-1 text-xs text-slate-400">{resource.course_code ? `${resource.course_code} · ` : ""}{resource.category} · {resource.department} · {resource.level}</p><a href={resource.resource_url} target="_blank" rel="noopener noreferrer" className="mt-2 block truncate text-xs text-cyan-300 underline underline-offset-2">{resource.resource_url}</a></div>
+                  <div className="min-w-0"><h4 className="font-medium text-white">{resource.title}</h4><p className="mt-1 text-xs text-cyan-200">{resource.school}</p><p className="mt-1 text-xs text-slate-400">{resource.course_code ? `${resource.course_code} · ` : ""}{resource.category} · {resource.department} · {resource.level}</p><a href={resource.resource_url} target="_blank" rel="noopener noreferrer" className="mt-2 block truncate text-xs text-cyan-300 underline underline-offset-2">{resource.resource_url}</a></div>
                   <span className={`rounded-full px-2 py-1 text-[10px] font-semibold ${resource.is_published ? "bg-emerald-950 text-emerald-300" : "bg-slate-800 text-slate-400"}`}>{resource.is_published ? "Published" : "Draft"}</span>
                 </div>
                 <div className="mt-3 flex gap-4 border-t border-slate-800 pt-2.5">
@@ -539,5 +546,3 @@ export function LearningLibraryTab() {
     </div>
   )
 }
-
-
