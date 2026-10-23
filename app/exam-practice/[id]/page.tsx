@@ -7,7 +7,7 @@ type PageProps = { params: Promise<{ id: string }> }
 
 export const metadata: Metadata = {
   title: "Take a Practice Exam",
-  description: "Complete a timed FUOYE practice exam and review your results.",
+  description: "Complete a timed university practice exam and review your results.",
   robots: { index: false, follow: false },
 }
 
@@ -16,7 +16,7 @@ export default async function ExamAttemptPage({ params }: PageProps) {
   const db = createServiceClient()
   const [{ data: exam, error: examError }, { data: questions, error: questionsError }] = await Promise.all([
     db.from("practice_exams")
-      .select("id, title, description, department, level, subject, duration_minutes, total_questions")
+      .select("id, title, description, school, department, level, subject, duration_minutes, total_questions")
       .eq("id", id)
       .eq("published", true)
       .maybeSingle(),
