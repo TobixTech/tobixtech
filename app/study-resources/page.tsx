@@ -3,9 +3,33 @@ import { listDepartmentNames, listPublishedStudentResources } from "@/lib/studen
 import StudyResourcesClient from "./study-resources-client"
 
 export const metadata: Metadata = {
-  title: "FUOYE Study Resources, Course Materials and Past Questions",
-  description: "Explore university study materials, course resources, revision guides and past-question links. Browse by department and level, with coverage expanding across FUOYE programmes.",
+  title: "Study Materials & Course Resources | TobixFuoye",
+  description: "Discover study materials, course notes, revision guides, textbooks and past-question resources for students across universities, polytechnics and colleges.",
+  keywords: [
+    "study materials for university students",
+    "course materials",
+    "student revision notes",
+    "university study resources",
+    "polytechnic study materials",
+    "college course resources",
+    "past questions and answers",
+    "exam revision resources",
+    "student textbooks",
+    "TobixFuoye study resources",
+  ],
   alternates: { canonical: "https://tobixfuoye.com.ng/study-resources" },
+  openGraph: {
+    type: "website",
+    url: "https://tobixfuoye.com.ng/study-resources",
+    title: "Study Materials & Course Resources | TobixFuoye",
+    description: "Find study materials, course notes, revision guides and learning resources for students across different institutions.",
+    siteName: "TobixFuoye",
+  },
+  twitter: {
+    card: "summary",
+    title: "Study Materials & Course Resources | TobixFuoye",
+    description: "Explore course materials, revision guides, textbooks and study resources for students across institutions.",
+  },
 }
 
 export const dynamic = "force-dynamic"
