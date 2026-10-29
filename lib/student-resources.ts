@@ -26,3 +26,17 @@ export async function listPublishedStudentResources() {
   return (data ?? []) as StudentResource[]
 }
 
+/**
+ * Returns the full department list so filters remain useful before every
+ * department has its own published resources or CBT papers.
+ */
+export async function listDepartmentNames(): Promise<string[]> {
+  const db = createServiceClient()
+  const { data, error } = await db
+    .from("departments")
+    .select("name")
+    .order("name", { ascending: true })
+
+  if (error) throw new Error(error.message)
+  return [...new Set((data ?? []).map((row) => row.name).filter(Boolean))] as string[]
+}
