@@ -82,7 +82,7 @@ export function Footer() {
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-cyan-300">The Tobix promise</p>
-              <h2 id="footer-highlights-title" className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">A better FUOYE experience, all in one place.</h2>
+              <h2 id="footer-highlights-title" className="mt-2 text-xl font-semibold tracking-tight sm:text-2xl">A better student experience, all in one place.</h2>
             </div>
             <span className="hidden rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] text-[#a9b8ca] sm:inline-flex">Built around student life</span>
           </div>

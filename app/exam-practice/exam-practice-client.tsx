@@ -90,7 +90,7 @@ function FilterSelect({
   }
 
   return (
-    <div ref={rootRef} className="relative min-w-0" onKeyDown={onKeyDown}>
+    <div ref={rootRef} className={`relative min-w-0 ${open ? "z-[100]" : "z-0"}`} onKeyDown={onKeyDown}>
       <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">{label}</span>
       <button
         ref={buttonRef}
@@ -115,7 +115,7 @@ function FilterSelect({
         id={`${id}-listbox`}
         aria-label={label}
         aria-hidden={!open}
-        className={`absolute left-0 top-full z-30 mt-3 w-full min-w-[220px] origin-top-left rounded-2xl border border-cyan-400/25 bg-white p-1.5 shadow-[0_24px_48px_-12px_rgba(15,23,42,0.25),0_0_28px_-8px_rgba(34,211,238,0.35)] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] dark:bg-slate-900 dark:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.7),0_0_32px_-8px_rgba(34,211,238,0.3)] ${open ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none -translate-y-3 scale-75 opacity-0"}`}
+        className={`absolute left-0 top-full z-[100] mt-3 max-h-[min(60vh,420px)] w-full min-w-[220px] overflow-y-auto overscroll-contain origin-top-left rounded-2xl border border-cyan-400/25 bg-white p-1.5 shadow-[0_24px_48px_-12px_rgba(15,23,42,0.25),0_0_28px_-8px_rgba(34,211,238,0.35)] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] dark:bg-slate-900 dark:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.7),0_0_32px_-8px_rgba(34,211,238,0.3)] ${open ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none -translate-y-3 scale-75 opacity-0"}`}
       >
         <span aria-hidden="true" className="absolute -top-[7px] left-6 h-3.5 w-3.5 rotate-45 rounded-sm border-l border-t border-cyan-400/25 bg-white dark:bg-slate-900" />
         {items.map((item, index) => {
@@ -181,7 +181,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
   const totalQuestions = exams.reduce((total, exam) => total + exam.total_questions, 0)
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#f5f7f4] px-4 pb-24 pt-28 text-slate-900 transition-colors dark:bg-[#080e16] dark:text-slate-100 sm:px-6 sm:pt-32">
+    <main className="relative min-h-screen bg-[#f5f7f4] px-4 pb-24 pt-28 text-slate-900 transition-colors dark:bg-[#080e16] dark:text-slate-100 sm:px-6 sm:pt-32">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[680px] bg-[radial-gradient(ellipse_65%_58%_at_4%_0%,rgba(6,182,212,0.12),transparent_70%)] dark:bg-[radial-gradient(ellipse_65%_58%_at_4%_0%,rgba(34,211,238,0.11),transparent_70%)]" />
       <section className="relative mx-auto max-w-7xl">
         <div className="relative z-20 mb-4 flex justify-end">
@@ -260,7 +260,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_12px_40px_-28px_rgba(15,23,42,0.25)] dark:border-slate-800 dark:bg-slate-900/80 sm:p-5">
+          <div className="relative z-10 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_12px_40px_-28px_rgba(15,23,42,0.25)] dark:border-slate-800 dark:bg-slate-900/80 sm:p-5">
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               <label className="block min-w-0">
                 <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">Search the library</span>
