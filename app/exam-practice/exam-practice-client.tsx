@@ -260,7 +260,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
             </div>
           </div>
 
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_12px_40px_-28px_rgba(15,23,42,0.25)] dark:border-slate-800 dark:bg-slate-900/80 sm:p-5">
+          <div className="relative z-10 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_12px_40px_-28px_rgba(15,23,42,0.25)] dark:border-slate-800 dark:bg-slate-900/80 sm:p-5">
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               <label className="block min-w-0">
                 <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">Search the library</span>
