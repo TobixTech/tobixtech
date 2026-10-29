@@ -150,7 +150,7 @@ const cardAccents = [
   { border: "group-hover:border-sky-300 dark:group-hover:border-sky-500/60", icon: "bg-sky-50 text-sky-700 dark:bg-sky-400/10 dark:text-sky-300", bar: "from-sky-400 to-cyan-300" },
 ]
 
-export default function ExamPracticeClient({ initialExams }: { initialExams: PracticeExam[] }) {
+export default function ExamPracticeClient({ initialExams, departmentOptions = [] }: { initialExams: PracticeExam[]; departmentOptions?: string[] }) {
   const [school, setSchool] = useState("")
   const [department, setDepartment] = useState("")
   const [level, setLevel] = useState("")
@@ -163,7 +163,7 @@ export default function ExamPracticeClient({ initialExams }: { initialExams: Pra
   const { data: exams = [], error, isLoading: loading, mutate } = useSWR<PracticeExam[]>(`/api/exam-practice?${params}`, fetchExams, {
     fallbackData: school || department || level ? undefined : initialExams,
   })
-  const departments = useMemo(() => [...new Set(exams.map(exam => exam.department).filter(Boolean))].sort(), [exams])
+  const departments = useMemo(() => [...new Set([...departmentOptions, ...exams.map(exam => exam.department).filter(Boolean)])].sort((a, b) => a.localeCompare(b)), [departmentOptions, exams])
   const levels = useMemo(() => [...new Set(exams.map(exam => exam.level).filter(Boolean))].sort(), [exams])
 
   const filteredExams = useMemo(() => {
