@@ -143,9 +143,11 @@ function ResourceIcon({ fileType }: { fileType: string }) {
 
 export default function StudyResourcesClient({
   resources,
+  departmentOptions = [],
   loadError,
 }: {
   resources: StudentResource[]
+  departmentOptions?: string[]
   loadError?: string
 }) {
   const router = useRouter()
@@ -157,7 +159,7 @@ export default function StudyResourcesClient({
 
   const categories = useMemo(() => [...new Set(resources.map(resource => resource.category))].sort(), [resources])
   const schools = useMemo(() => [...new Set(resources.map(resource => resource.school).filter(Boolean))].sort(), [resources])
-  const departments = useMemo(() => [...new Set(resources.map(resource => resource.department).filter(value => value !== "General"))].sort(), [resources])
+  const departments = useMemo(() => [...new Set([...departmentOptions, ...resources.map(resource => resource.department).filter(value => value !== "General")])].sort((a, b) => a.localeCompare(b)), [departmentOptions, resources])
   const levels = useMemo(() => [...new Set(resources.map(resource => resource.level).filter(value => value !== "All levels"))].sort(), [resources])
   const filteredResources = useMemo(() => {
     const query = search.trim().toLowerCase()
@@ -305,7 +307,7 @@ export default function StudyResourcesClient({
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-cyan-50 text-cyan-700 dark:bg-cyan-400/10 dark:text-cyan-300">{hasFilters ? <SearchX size={21} /> : <BookOpen size={21} />}</span>
                 <h3 className="mt-4 text-base font-semibold">{hasFilters ? "No matching materials" : "The archive is ready for its first resource"}</h3>
                 <p className="mt-2 max-w-sm text-sm leading-6 text-slate-500 dark:text-slate-400">
-                  {hasFilters ? "Adjust your search or reset the filters to see more." : "Published notes, guides, and past questions will appear here once added to the database."}
+                  {hasFilters ? "Adjust your search or reset the filters to see more. Some departments may not have dedicated materials published yet." : "Published notes, guides, and past questions will appear here once added to the database."}
                 </p>
                 {hasFilters && <button type="button" onClick={resetFilters} className="mt-4 text-sm font-semibold text-cyan-800 underline underline-offset-4 dark:text-cyan-300">Clear all filters</button>}
               </div>
