@@ -18,7 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Every published Talk post becomes its own indexable URL, so we want
   // Googlebot to discover them within hours of publishing.
   const [{ data: posts }, { data: courses }, { data: talkPosts }] = await Promise.all([
-    supabase.from("blog_posts").select("id, created_at, updated_at").eq("published", true),
+    supabase.from("blog_posts").select("id, slug, created_at, updated_at").eq("published", true),
     supabase.from("courses").select("slug, created_at, updated_at").eq("is_published", true),
     supabase
       .from("talk_posts")
@@ -85,7 +85,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // Dynamic blog posts
   const blogRoutes: MetadataRoute.Sitemap = (posts ?? []).map((post) => ({
-    url: `${BASE}/blog/${post.id}`,
+    url: `${BASE}/blog/${post.slug || post.id}`,
     lastModified: new Date(post.updated_at ?? post.created_at),
     changeFrequency: "weekly" as const,
     priority: 0.82,

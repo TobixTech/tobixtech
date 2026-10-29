@@ -86,7 +86,7 @@ export default async function BlogPage() {
             {blogPosts.map((post) => (
               <Link
                 key={post.id}
-                href={`/blog/${post.id}`}
+                href={`/blog/${post.slug || post.id}`}
                 className="group bg-slate-900/60 border border-slate-700/50 hover:border-cyan-400/30 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col"
               >
                 {post.cover_image_url ? (

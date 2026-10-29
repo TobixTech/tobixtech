@@ -2,18 +2,60 @@ import Link from "next/link"
 import { createClient } from "@/lib/supabase/server"
 import { notFound } from "next/navigation"
 import { ArrowLeft, Calendar, Tag, Eye } from "lucide-react"
+import type { Metadata } from "next"
 
 export const revalidate = 60
 
-export default async function BlogPostPage({ params }: { params: { id: string } }) {
+const BASE_URL = "https://tobixfuoye.com.ng"
+type BlogParams = { params: Promise<{ id: string }> }
+
+export async function generateMetadata({ params }: BlogParams): Promise<Metadata> {
+  const { id } = await params
+  const supabase = await createClient()
+  const { data: post } = await supabase
+    .from("blog_posts")
+    .select("id, slug, title, excerpt, cover_image_url, published, created_at, updated_at")
+    .or(`slug.eq.${id},id.eq.${id}`)
+    .eq("published", true)
+    .maybeSingle()
+
+  if (!post) {
+    return { title: "Article not found", robots: { index: false, follow: false } }
+  }
+
+  const canonical = `${BASE_URL}/blog/${post.slug || post.id}`
+  const description = (post.excerpt || `Read ${post.title} on TobixFuoye, the digital companion for FUOYE students and aspirants.`).slice(0, 160)
+  const image = post.cover_image_url || `${BASE_URL}/tbxfuoye.png`
+
+  return {
+    title: post.title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      type: "article",
+      url: canonical,
+      siteName: "TobixFuoye",
+      title: post.title,
+      description,
+      publishedTime: post.created_at,
+      modifiedTime: post.updated_at || post.created_at,
+      images: [{ url: image, alt: post.title }],
+    },
+    twitter: { card: "summary_large_image", title: post.title, description, images: [image] },
+    robots: { index: true, follow: true },
+  }
+}
+
+export default async function BlogPostPage({ params }: BlogParams) {
+  const { id } = await params
   const supabase = await createClient()
 
   const { data: post } = await supabase
     .from("blog_posts")
     .select("*")
-    .eq("id", params.id)
+    .or(`slug.eq.${id},id.eq.${id}`)
     .eq("published", true)
-    .single()
+    .maybeSingle()
 
   if (!post) notFound()
 
