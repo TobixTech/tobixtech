@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: BlogParams): Promise<Metadata
   const supabase = await createClient()
   const { data: post } = await supabase
     .from("blog_posts")
-    .select("id, title, excerpt, cover_image_url, published, created_at, updated_at")
-    .eq("id", id)
+    .select("id, slug, title, excerpt, cover_image_url, published, created_at, updated_at")
+    .or(`slug.eq.${id},id.eq.${id}`)
     .eq("published", true)
     .maybeSingle()
 
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: BlogParams): Promise<Metadata
     return { title: "Article not found", robots: { index: false, follow: false } }
   }
 
-  const canonical = `${BASE_URL}/blog/${post.id}`
+  const canonical = `${BASE_URL}/blog/${post.slug || post.id}`
   const description = (post.excerpt || `Read ${post.title} on TobixFuoye, the digital companion for FUOYE students and aspirants.`).slice(0, 160)
   const image = post.cover_image_url || `${BASE_URL}/tbxfuoye.png`
 
@@ -53,9 +53,9 @@ export default async function BlogPostPage({ params }: BlogParams) {
   const { data: post } = await supabase
     .from("blog_posts")
     .select("*")
-    .eq("id", id)
+    .or(`slug.eq.${id},id.eq.${id}`)
     .eq("published", true)
-    .single()
+    .maybeSingle()
 
   if (!post) notFound()
 
