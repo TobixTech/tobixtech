@@ -4,11 +4,11 @@ import { Calendar, BookOpen, ArrowRight, Tag } from "lucide-react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Blog — Web Development, FUOYE Student Life & Digital Marketing | Tobix Technology",
+  title: "Blog — CBT EXAM, FUOYE Student Life & Digital Marketing | Tobix Technology",
   description:
     "Read articles on web development, FUOYE student life, digital marketing, and tech from Ikeh Dominion — FUOYE Software Engineering student and founder of Tobix Technology.",
   keywords: [
-    "Tobix Technology blog",
+    "TobixFuoye blog",
     "web development articles Nigeria",
     "FUOYE student blog",
     "digital marketing tips Nigeria",
