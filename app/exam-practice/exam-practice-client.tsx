@@ -200,7 +200,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                 Make every study session <span className="text-cyan-300">count.</span>
               </h1>
               <p className="mt-5 max-w-lg text-base leading-7 text-cyan-50/75 sm:text-lg">
-                Get exam-ready with focused practice, realistic timing, and room to learn from every question.
+                Prepare for exams across your institution with CBT-style practice, realistic timing, and a chance to learn from every question.
               </p>
               <a
                 href="#exam-library"
@@ -252,7 +252,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-700 dark:text-cyan-300">Choose your challenge</p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Practice exam library</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">Find the right paper for your department and level.</p>
+              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">Browse practice exams by school, subject, department, and level.</p>
             </div>
             <div className="inline-flex w-fit items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-2 text-xs font-medium text-slate-600 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-300">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
@@ -328,7 +328,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
               </div>
               <h3 className="mt-5 text-lg font-semibold">{hasFilters ? "No exams match those filters" : "No exams published just yet"}</h3>
               <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-600 dark:text-slate-400">
-                {hasFilters ? "Try another search or clear your filters to browse all available practice exams." : "New practice papers are on their way. Check back soon."}
+                {hasFilters ? "Try another search or clear your filters to browse all available practice exams." : "New practice sets will be published here as they become available. Check back soon."}
               </p>
               {hasFilters && <button type="button" onClick={resetFilters} className="mt-5 h-10 rounded-xl bg-cyan-700 px-4 text-sm font-semibold text-white transition hover:bg-cyan-800 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300">Clear filters</button>}
             </div>
