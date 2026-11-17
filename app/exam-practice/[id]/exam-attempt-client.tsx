@@ -449,7 +449,25 @@ export default function ExamAttemptClient({
                 const options = { a: question.option_a, b: question.option_b, c: question.option_c, d: question.option_d }
                 return (
                   <article key={question.id} className="classic-cbt-panel rounded-2xl border border-slate-700/70 p-6">
-                    <p className="text-xs font-semibold text-cyan-300">QUESTION {index + 1}</p>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <p className="text-xs font-semibold text-cyan-300">QUESTION {index + 1}</p>
+                      {reviewed && <button type="button"
+                        aria-pressed={savedQuestionIds.includes(question.id)}
+                        onClick={()=>{
+                          toggleSavedReviewQuestion({
+                            id:question.id,examId:exam.id,examTitle:exam.title,
+                            questionText:question.question_text,topic:question.topic,
+                            options:{a:question.option_a,b:question.option_b,c:question.option_c,d:question.option_d},
+                            selectedOption:reviewed.selected_option,correctOption:reviewed.correct_option,
+                            explanation:reviewed.explanation,
+                          })
+                          setSavedQuestionIds(getSavedReviewQuestions().filter(q=>q.examId===exam.id).map(q=>q.id))
+                        }}
+                        className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-cyan-400/30 px-3 text-xs font-semibold text-cyan-200 hover:bg-cyan-400/10">
+                        {savedQuestionIds.includes(question.id)?<BookmarkCheck size={16}/>:<Bookmark size={16}/>}
+                        {savedQuestionIds.includes(question.id)?"Saved for revision":"Save question"}
+                      </button>}
+                    </div>
                     <h4 className="mt-2 font-medium leading-6">{question.question_text}</h4>
                     {question.topic && <p className="mt-1 text-xs text-slate-500">Topic: {question.topic}</p>}
                     <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
@@ -483,7 +501,7 @@ export default function ExamAttemptClient({
               }} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-cyan-400 px-4 text-sm font-bold text-slate-950 transition hover:bg-cyan-300"><RotateCcw size={15} /> Try again</button>
               <Link href="/exam-practice" className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-700 px-4 text-sm font-semibold text-slate-300 transition hover:border-cyan-400 hover:text-cyan-200">Return to exam library <ArrowRight size={16} /></Link>
             </div>
-            <p className="mt-4 text-xs text-slate-500">This attempt outcome is saved to your student record.</p>
+            <p className="mt-4 text-xs text-slate-500">The completed attempt is saved on the server. Bookmarked review questions are also kept on this browser until account syncing is enabled.</p>
           </section>
         ) : !profileIdentity ? (
           <section className="classic-cbt-panel classic-cbt-rise classic-cbt-rise-delayed mt-6 rounded-[1.75rem] border border-slate-700/70 px-6 py-14 text-center sm:px-10 sm:py-16">
