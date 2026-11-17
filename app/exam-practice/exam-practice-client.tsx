@@ -21,6 +21,8 @@ import {
 import type { PracticeExam } from "@/lib/exam-practice"
 import { StudentProfileControl } from "@/components/student-profile-control"
 import { StudyHero } from "./study-hero"
+import { CoursePathways } from "./course-pathways"
+import type { CatalogCourse } from "@/lib/cbt/catalog"
 
 async function fetchExams(url: string): Promise<PracticeExam[]> {
   const response = await fetch(url)
@@ -151,7 +153,7 @@ const cardAccents = [
   { border: "group-hover:border-sky-300 dark:group-hover:border-sky-500/60", icon: "bg-sky-50 text-sky-700 dark:bg-sky-400/10 dark:text-sky-300", bar: "from-sky-400 to-cyan-300" },
 ]
 
-export default function ExamPracticeClient({ initialExams, departmentOptions = [] }: { initialExams: PracticeExam[]; departmentOptions?: string[] }) {
+export default function ExamPracticeClient({ initialExams, departmentOptions = [], courses = [] }: { initialExams: PracticeExam[]; departmentOptions?: string[]; courses?: CatalogCourse[] }) {
   const [school, setSchool] = useState("")
   const [department, setDepartment] = useState("")
   const [level, setLevel] = useState("")
@@ -206,6 +208,8 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
             <ArrowRight size={18} className="text-cyan-700 transition-transform group-hover:translate-x-1 dark:text-cyan-300"/>
           </Link>
         </div>
+
+        <CoursePathways courses={courses} />
 
         <div id="exam-library" className="scroll-mt-28 pt-12 sm:pt-16">
           <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
