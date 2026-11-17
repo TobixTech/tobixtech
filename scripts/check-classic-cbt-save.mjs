@@ -14,7 +14,7 @@ const historyApi=read("app/api/exam-practice/history/route.ts")
 const storage=read("lib/cbt/legacy-attempt-storage.ts")
 
 const checks=[
-  ["private POST resume endpoint",resume.includes("export async function POST(")&&api.includes('eq("profile_id",profile.id)')],
+  ["private POST resume endpoint",resume.includes("export async function POST(")&&resume.includes('eq("profile_id",profile.id)')],
   ["server save endpoint",api.includes("export async function PUT(")&&api.includes("exam_answers")],
   ["no correct answers returned before submission",resume.includes('if(attempt.status==="in_progress") return NextResponse.json({')&&resume.includes("answers,server_now")],
   ["duplicate attempts avoided",api.includes('eq("status","in_progress").order("started_at"')],
