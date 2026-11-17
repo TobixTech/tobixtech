@@ -185,7 +185,7 @@ export default function CbtTestPage() {
   const answeredCount=Object.keys(answers).filter(key=>questions.some(q=>q.id===key)).length
   const expired=state?.ends_at ? secondsLeft===0 : false
 
-  return <main className="mx-auto min-h-screen max-w-4xl bg-white px-4 pb-28 pt-5 text-slate-900 sm:px-7">
+  return <main className="mx-auto min-h-screen max-w-4xl bg-white px-4 pb-28 pt-5 text-slate-900 lg:pt-28 sm:px-7">
     <header className="flex items-center justify-between gap-3 border-b border-slate-200 pb-4">
       <div>
         <p className="text-xs font-semibold uppercase tracking-widest text-cyan-800">TobixFuoye Study</p>
