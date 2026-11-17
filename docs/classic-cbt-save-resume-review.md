@@ -8,12 +8,12 @@ Branch: `feat/cbt-classic-save-and-resume`, stacked on `feat/classic-cbt-premium
 - Published exam cards had no functional Save Exam action.
 
 ## Fixed in this branch
-1. GET `/api/exam-practice/[id]/attempt` finds the caller's saved attempt by validated device-profile and returns selected answers only. Completed attempts may return review/answer keys.
+1. POST `/api/exam-practice/[id]/attempt/resume` finds the caller's saved attempt by validated device-profile and returns selected answers only while in progress. Completed attempts may return review/answer keys. Profile identity stays in the POST body, not a URL.
 2. POST reuses an already in-progress classic attempt instead of duplicating it.
 3. PUT autosaves the full current answer sheet, validates selected questions/choices, removes cleared selections and blocks edits after the server deadline.
 4. PATCH uses server-saved answers when the timer has expired so late browser-only choices are not counted; it reconciles cleared answers.
 5. Classic exam UI restores attempt, choices, current question, and original server start time on refresh. It caches a device-local draft for offline recovery and retries autosave on reconnect.
-6. `/api/exam-practice/history` and the My CBT Attempts page display real classic attempt history, plus separate account-based attempts if available.
+6. POST `/api/exam-practice/history` and the My CBT Attempts page display real classic attempt history, plus separate account-based attempts if available.
 7. Classic published exam cards include Save/Unsave. `/exam-practice/bookmarks` displays saved exams and reviewed classic questions from this browser, even without the new CBT migrations.
 8. After completing a classic exam, individual reviewed questions can be saved for later, including explanations and options.
 
