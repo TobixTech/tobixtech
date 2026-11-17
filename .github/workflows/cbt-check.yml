@@ -1,0 +1,35 @@
+name: CBT quality checks
+
+on:
+  pull_request:
+    paths:
+      - 'app/exam-practice/**'
+      - 'lib/cbt/**'
+      - 'components/navigation.tsx'
+      - 'supabase/migrations/**'
+      - 'scripts/check-cbt-contract.mjs'
+      - '.github/workflows/cbt-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Check CBT contracts
+        run: node scripts/check-cbt-contract.mjs
+      - name: Typecheck
+        run: pnpm exec tsc --noEmit
