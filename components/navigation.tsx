@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ArrowRight, ChevronDown, Home, Menu, Sparkles, X, Search } from "lucide-react"
+import { ArrowRight, BookOpen, ChevronDown, Home, Menu, Sparkles, X, Search } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 const navItems = [
@@ -23,6 +23,7 @@ const navItems = [
 const topLinks = [
   { name: "Home", href: "/" },
   { name: "Accommodation", href: "/accommodation" },
+  { name: "Study", href: "/exam-practice" },
   { name: "Admission", href: "/admission" },
   { name: "Roommates", href: "/accommodation/roommate" },
   { name: "Request a Room", href: "/accommodation/request" },
@@ -74,10 +75,10 @@ export function Navigation() {
     document.getElementById("accommodation-search")?.focus()
   }
 
-  if (pathname.startsWith("/payment/")) return null
+  if (pathname.startsWith("/payment/") || pathname.startsWith("/exam-practice/test/") || pathname.startsWith("/exam-practice/result/") || pathname.startsWith("/exam-practice/review/")) return null
 
   const isActive = (href: string) =>
-    pathname === href || (href === "/accommodation" && pathname.startsWith("/accommodation"))
+    pathname === href || (href === "/accommodation" && pathname.startsWith("/accommodation")) || (href === "/exam-practice" && pathname.startsWith("/exam-practice"))
 
   return (
     <>
@@ -183,11 +184,11 @@ export function Navigation() {
           </Link>
           <span className="h-6 w-px bg-border/80" aria-hidden="true" />
           <Link
-            href="/tobix-ai"
+            href="/exam-practice"
             className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground"
           >
-            <Sparkles className="h-4 w-4" />
-            <span className="hidden min-[380px]:inline">TobixAI</span>
+            <BookOpen className="h-4 w-4" />
+            <span className="hidden min-[380px]:inline">Study</span>
           </Link>
           <button
             type="button"
