@@ -36,8 +36,8 @@ export async function loadCbtCatalog(): Promise<Catalog> {
     db.from("cbt_exam_sets").select("id,course_id,title,description,duration_minutes,exam_type,legacy_exam_id")
       .eq("publish_status","published").order("created_at",{ascending:false}),
   ])
-  if (schools.error || departments.error || courses.error || sets.error) {
-    // Existing content must remain discoverable until the approved migration is applied.
+  if (schools.error || departments.error || courses.error || sets.error || !sets.data?.length) {
+    // Existing content must remain discoverable until the approved migration is applied\n    // and until at least one new exam set is published.
     const exams = await listPublishedExams()
     return {
       mode:"legacy",
