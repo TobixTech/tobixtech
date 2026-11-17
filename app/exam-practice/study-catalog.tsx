@@ -33,6 +33,15 @@ export default function StudyCatalog({catalog}:{catalog:Catalog}) {
         </a>
       </header>
 
+      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <Link href="/exam-practice/attempts" className="flex min-h-14 items-center justify-between rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-cyan-900">
+          My CBT attempts <ArrowRight size={17}/>
+        </Link>
+        <Link href="/exam-practice/bookmarks" className="flex min-h-14 items-center justify-between rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-cyan-900">
+          Saved questions <ArrowRight size={17}/>
+        </Link>
+      </div>
+
       <section id="courses" className="scroll-mt-28 pt-9">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
           <div>

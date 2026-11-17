@@ -181,6 +181,22 @@ export default function CbtTestPage() {
     } finally {setBusy(false)}
   }
 
+  // Once the server deadline has passed, unsynced local choices cannot be
+  // accepted by the server. Let the student discard these explicitly and
+  // submit answers already saved on the server.
+  const discardExpiredQueue = () => {
+    if (!state?.ends_at || new Date(state.ends_at).getTime()>Date.now()) return
+    const localPending=readQueue(attemptId)
+    if (!localPending.length) return
+    const localChoices=new Set(localPending.map(item=>item.question_id))
+    const restored={...answersRef.current}
+    for(const questionId of localChoices) delete restored[questionId]
+    putAnswers(restored)
+    window.localStorage.removeItem(queueKey(attemptId))
+    setPending(0)
+    setError("Unsynced choices made after the network disconnected were discarded. Only answers saved on the server will count.")
+  }
+
   const current=questions[index]
   const answeredCount=Object.keys(answers).filter(key=>questions.some(q=>q.id===key)).length
   const expired=state?.ends_at ? secondsLeft===0 : false
@@ -236,7 +252,10 @@ export default function CbtTestPage() {
           className={`min-h-11 rounded-lg border text-sm font-semibold ${i===index?"border-cyan-800 ring-2 ring-cyan-300":answers[question.id]?"border-cyan-700 bg-cyan-50":"border-slate-200"}`}>{i+1}</button>)}
       </div>
       <footer className="mt-8 border-t border-slate-200 pt-5">
-        {expired && <p className="mb-3 text-sm text-amber-800">Time is up. Submit to finalize the answers saved on the server.</p>}
+        {expired && <p className="mb-3 text-sm text-amber-800">Time is up. Only answers saved on the server before the deadline can count.</p>}
+        {expired && pending>0 && <button onClick={discardExpiredQueue} className="mb-3 min-h-11 rounded-lg border border-amber-400 px-4 text-sm font-semibold text-amber-900">
+          Discard {pending} unsynced {pending===1?"choice":"choices"} and submit saved answers
+        </button>}
         {!canSubmit && !expired && <button className="min-h-11 rounded-lg border border-slate-300 px-5"
           onClick={()=>setCanSubmit(true)}>Finish test</button>}
         {(canSubmit || expired) && <div className="flex flex-wrap items-center gap-3">
