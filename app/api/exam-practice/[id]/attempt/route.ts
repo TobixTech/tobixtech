@@ -136,6 +136,16 @@ export async function PUT(request: Request, context: RouteContext) {
   const byId=new Map((questions??[]).map(q=>[q.id,q.correct_option]))
   if(Object.keys(answers).some(id=>!byId.has(id)))return NextResponse.json({error:"Answers outside this exam"},{status:400})
   const selected=Object.entries(answers) as [string,Choice][]
+  // This endpoint represents the entire current answer sheet, so cleared
+  // choices must be removed from storage rather than silently counted later.
+  const chosenIds=selected.map(([id])=>id)
+  let remove=db.from("exam_answers").delete().eq("attempt_id",attemptId)
+  if(chosenIds.length)remove=remove.not("question_id","in",`(${chosenIds.join(",")})`)
+  const {error:removeError}=await remove
+  if(removeError){
+    console.error("[classic-cbt] failed to clear old selections",removeError)
+    return NextResponse.json({error:"Unable to update cleared answers"},{status:500})
+  }
   if(selected.length){
     const {error:saveError}=await db.from("exam_answers").upsert(
       selected.map(([question_id,selected_option])=>({
@@ -298,6 +308,16 @@ export async function PATCH(request: Request, context: RouteContext) {
   const wrongAnswers = answeredCount - correctAnswers
   const unansweredQuestions = totalQuestions - answeredCount
   const percentage = totalQuestions ? Number(((correctAnswers / totalQuestions) * 100).toFixed(2)) : 0
+  // Persist the current submitted sheet exactly; earlier cleared answers
+  // must not remain in exam_answers after submission.
+  const chosenIds=selected.map(([id])=>id)
+  let clearOld=db.from("exam_answers").delete().eq("attempt_id",attempt.id)
+  if(chosenIds.length)clearOld=clearOld.not("question_id","in",`(${chosenIds.join(",")})`)
+  const {error:clearError}=await clearOld
+  if(clearError){
+    console.error("[exam-practice] failed to clear superseded choices",clearError)
+    return NextResponse.json({error:"Unable to reconcile your saved answers"},{status:500})
+  }
   if (selected.length) {
     const { error: answerError } = await db.from("exam_answers").upsert(selected.map(([questionId, choice]) => ({
       attempt_id: attempt.id,
