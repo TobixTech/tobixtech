@@ -1,0 +1,32 @@
+name: Premium Study UI checks
+
+on:
+  pull_request:
+    paths:
+      - 'app/exam-practice/**'
+      - 'components/navigation.tsx'
+      - 'scripts/check-study-ui.mjs'
+      - '.github/workflows/study-ui-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Premium Study UI contracts
+        run: node scripts/check-study-ui.mjs
+      - name: TypeScript check
+        run: pnpm exec tsc --noEmit
