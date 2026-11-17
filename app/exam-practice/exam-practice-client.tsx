@@ -5,6 +5,8 @@ import Link from "next/link"
 import useSWR from "swr"
 import {
   ArrowRight,
+  Bookmark,
+  BookmarkCheck,
   BookOpen,
   Check,
   Clock3,
@@ -20,6 +22,7 @@ import {
 } from "lucide-react"
 import type { PracticeExam } from "@/lib/exam-practice"
 import { StudentProfileControl } from "@/components/student-profile-control"
+import { getSavedExams, toggleSavedExam } from "@/lib/cbt/legacy-library"
 import { StudyHero } from "./study-hero"
 import { CoursePathways } from "./course-pathways"
 import type { CatalogCourse } from "@/lib/cbt/catalog"
@@ -188,6 +191,22 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
   const departments = useMemo(() => [...new Set([...departmentOptions, ...exams.map(exam => exam.department).filter(Boolean)])].sort((a, b) => a.localeCompare(b)), [departmentOptions, exams])
   const levels = useMemo(() => [...new Set(exams.map(exam => exam.level).filter(Boolean))].sort(), [exams])
 
+  const [savedExamIds, setSavedExamIds] = useState<string[]>([])
+  useEffect(() => {
+    const sync=()=>setSavedExamIds(getSavedExams().map(exam=>exam.id))
+    sync()
+    window.addEventListener("storage",sync)
+    window.addEventListener("tobix-study-saved",sync)
+    return ()=>{window.removeEventListener("storage",sync);window.removeEventListener("tobix-study-saved",sync)}
+  }, [])
+  const toggleExam=(exam:PracticeExam)=>{
+    toggleSavedExam({
+      id:exam.id,title:exam.title,subject:exam.subject,department:exam.department,
+      level:exam.level,questionCount:exam.total_questions,durationMinutes:exam.duration_minutes,
+    })
+    setSavedExamIds(getSavedExams().map(item=>item.id))
+  }
+
   const filteredExams = useMemo(() => {
     const query = search.trim().toLowerCase()
     return exams.filter(exam =>
@@ -351,13 +370,23 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                         <span className="inline-flex items-center gap-1.5"><Clock3 size={14} className="text-cyan-600 dark:text-cyan-300" />{exam.duration_minutes} mins</span>
                       </div>
                       <p className="mb-3 flex items-center gap-1.5 truncate text-xs text-slate-500 dark:text-slate-400"><Check size={13} className="shrink-0 text-emerald-600 dark:text-emerald-400" />{exam.department}</p>
-                      <Link
-                        href={`/exam-practice/${exam.id}`}
-                        className="flex h-11 items-center justify-between rounded-xl bg-[#071b2b] px-4 text-sm font-semibold text-white transition duration-200 hover:bg-cyan-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-600 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300"
-                      >
-                        Start practice
-                        <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
-                      </Link>
+                      <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
+                        <Link
+                          href={`/exam-practice/${exam.id}`}
+                          className="flex min-h-12 items-center justify-between rounded-xl bg-[#071b2b] px-4 text-sm font-semibold text-white transition duration-200 hover:bg-cyan-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-600 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300"
+                        >
+                          Start practice
+                          <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+                        </Link>
+                        <button type="button" onClick={()=>toggleExam(exam)}
+                          aria-pressed={savedExamIds.includes(exam.id)}
+                          aria-label={savedExamIds.includes(exam.id)?`Remove ${exam.title} from saved exams`:`Save ${exam.title} for later`}
+                          title={savedExamIds.includes(exam.id)?"Saved on this device":"Save exam for later"}
+                          className={`flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-xl border px-3 text-xs font-bold transition ${savedExamIds.includes(exam.id)?"border-cyan-500 bg-cyan-50 text-cyan-800 dark:bg-cyan-400/10 dark:text-cyan-200":"border-slate-200 text-slate-600 hover:border-cyan-400 hover:text-cyan-700 dark:border-slate-700 dark:text-slate-300"}`}>
+                          {savedExamIds.includes(exam.id)?<BookmarkCheck size={19}/>:<Bookmark size={19}/>}
+                          <span className="hidden sm:inline">{savedExamIds.includes(exam.id)?"Saved":"Save"}</span>
+                        </button>
+                      </div>
                     </div>
                   </article>
                 )
