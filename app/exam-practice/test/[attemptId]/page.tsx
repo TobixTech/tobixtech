@@ -49,6 +49,7 @@ export default function CbtTestPage() {
   const [online,setOnline] = useState(true)
   const [canSubmit,setCanSubmit] = useState(false)
   const answersRef = useRef<Record<string,string>>({})
+  const confirmedAnswersRef = useRef<Record<string,string>>({})
   const stateRef = useRef<AttemptState | null>(null)
   const flushLock = useRef(false)
   const lastServerSync = useRef(0)
@@ -74,6 +75,7 @@ export default function CbtTestPage() {
           setError("Some answers are waiting to sync. Keep this tab open or return when connected.")
           return false
         }
+        confirmedAnswersRef.current = {...confirmedAnswersRef.current,[item.question_id]:item.option_id}
         if (stateRef.current?.attempt_mode === "practice" && data && typeof data === "object") {
           const result = data as Feedback
           setFeedback(prev=>({...prev,[item.question_id]:{
@@ -120,6 +122,7 @@ export default function CbtTestPage() {
       setQuestions(list)
       const saved: Record<string,string>={}
       for(const a of current.answers ?? []) saved[a.question_id]=a.option_id
+      confirmedAnswersRef.current={...saved}
       const queue = readQueue(attemptId)
       for(const a of queue) saved[a.question_id]=a.option_id
       putAnswers(saved)
@@ -188,13 +191,12 @@ export default function CbtTestPage() {
     if (!state?.ends_at || new Date(state.ends_at).getTime()>Date.now()) return
     const localPending=readQueue(attemptId)
     if (!localPending.length) return
-    const localChoices=new Set(localPending.map(item=>item.question_id))
-    const restored={...answersRef.current}
-    for(const questionId of localChoices) delete restored[questionId]
-    putAnswers(restored)
+    // Restore confirmed server choices, including earlier answers that were
+    // changed locally but could not sync before the deadline.
+    putAnswers({...confirmedAnswersRef.current})
     window.localStorage.removeItem(queueKey(attemptId))
     setPending(0)
-    setError("Unsynced choices made after the network disconnected were discarded. Only answers saved on the server will count.")
+    setError("Unsynced choices were discarded. Your previously saved answers remain selected and will count.")
   }
 
   const current=questions[index]
