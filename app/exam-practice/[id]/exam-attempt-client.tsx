@@ -262,22 +262,22 @@ export default function ExamAttemptClient({
         {error && <p role="alert" className="mt-5 rounded-xl border border-rose-900 bg-rose-950/50 px-4 py-3 text-sm text-rose-200">{error}</p>}
 
         {result ? (
-          <section className="mt-6">
-            <div className={`rounded-2xl border bg-slate-900 p-6 text-center sm:p-9 ${result.passed ? "border-emerald-500/25" : "border-amber-500/25"}`}>
-              <span className={`mx-auto flex h-14 w-14 items-center justify-center rounded-2xl ${result.passed ? "bg-emerald-400/10 text-emerald-300" : "bg-amber-400/10 text-amber-300"}`}><CheckCircle2 size={28} /></span>
+          <section className="classic-cbt-rise mt-6">
+            <div className={`classic-cbt-hero relative overflow-hidden rounded-[1.75rem] border p-7 text-center sm:p-11 ${result.passed ? "border-emerald-500/25" : "border-amber-500/25"}`}>
+              <span className={`mx-auto flex h-12 w-12 items-center justify-center rounded-2xl ${result.passed ? "bg-emerald-400/10 text-emerald-300" : "bg-amber-400/10 text-amber-300"}`}><Trophy size={26}/></span>
               <p className={`mt-5 text-xs font-bold uppercase tracking-[0.16em] ${result.passed ? "text-emerald-300" : "text-amber-300"}`}>{result.passed ? "Passed · exam complete" : "Needs more practice"}</p>
-              <h2 className="mt-2 text-4xl font-bold tabular-nums">{result.percentage}%</h2>
+              <div className="classic-cbt-score-ring mx-auto mt-6 flex h-44 w-44 items-center justify-center rounded-full p-2.5" style={{"--cbt-score": `${Math.min(100,Math.max(0,result.percentage))}%`} as React.CSSProperties}><div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-[#0b2135]"><span className="text-4xl font-extrabold tabular-nums tracking-tight">{result.percentage}%</span><span className="mt-1 text-[10px] font-bold uppercase tracking-[.16em] text-cyan-200">Final score</span></div></div>
               <p className="mt-2 text-sm text-slate-400">{result.correct_answers} correct · {result.wrong_answers} incorrect · {result.unanswered_questions} unanswered</p>
               <p className="mt-2 text-xs text-slate-500">Pass mark: {result.pass_mark}% · Time used: {Math.floor(result.time_used_seconds / 60)}m {result.time_used_seconds % 60}s</p>
               {result.timed_out && <p className="mt-3 text-sm font-medium text-rose-300">The time limit was exceeded, so this attempt is recorded as failed.</p>}
               {!result.passed && !result.timed_out && <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-300">You need {result.pass_mark}% to pass. Use the topic breakdown and explanations below to plan your next revision, then try again.</p>}
             </div>
-            <section aria-labelledby="topic-feedback-title" className="mt-5 rounded-2xl border border-slate-800 bg-slate-900 p-5 sm:p-6">
+            <section aria-labelledby="topic-feedback-title" className="classic-cbt-panel mt-5 rounded-[1.65rem] border border-slate-700/70 p-6 sm:p-8">
               <h3 id="topic-feedback-title" className="text-base font-semibold">Your revision map</h3>
               <p className="mt-1 text-sm text-slate-400">Start with the topics where you missed the most questions.</p>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 {result.topics.length ? [...result.topics].sort((a, b) => a.percentage - b.percentage).map(topic => (
-                  <div key={topic.topic} className="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+                  <div key={topic.topic} className="rounded-xl border border-slate-700/70 bg-[#081627]/75 p-5">
                     <div className="flex items-center justify-between gap-3">
                       <p className="text-sm font-semibold text-slate-200">{topic.topic}</p>
                       <span className={`text-xs font-bold tabular-nums ${topic.percentage >= 75 ? "text-emerald-300" : "text-amber-300"}`}>{topic.correct}/{topic.total} · {topic.percentage}%</span>
@@ -295,13 +295,13 @@ export default function ExamAttemptClient({
                 const selected = reviewed?.selected_option
                 const options = { a: question.option_a, b: question.option_b, c: question.option_c, d: question.option_d }
                 return (
-                  <article key={question.id} className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+                  <article key={question.id} className="classic-cbt-panel rounded-2xl border border-slate-700/70 p-6">
                     <p className="text-xs font-semibold text-cyan-300">QUESTION {index + 1}</p>
                     <h4 className="mt-2 font-medium leading-6">{question.question_text}</h4>
                     {question.topic && <p className="mt-1 text-xs text-slate-500">Topic: {question.topic}</p>}
-                    <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                    <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
                       {(Object.keys(options) as Array<keyof typeof options>).map(option => (
-                        <p key={option} className={`rounded-lg border px-3 py-2.5 text-sm ${option === reviewed?.correct_option ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-200" : option === selected ? "border-rose-500/40 bg-rose-500/10 text-rose-200" : "border-slate-800 text-slate-400"}`}>
+                        <p key={option} className={`rounded-xl border px-4 py-3 text-sm leading-6 ${option === reviewed?.correct_option ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-200" : option === selected ? "border-rose-500/40 bg-rose-500/10 text-rose-200" : "border-slate-700/70 text-slate-300"}`}>
                           <span className="mr-2 font-semibold uppercase">{option}.</span>{options[option]}
                         </p>
                       ))}
