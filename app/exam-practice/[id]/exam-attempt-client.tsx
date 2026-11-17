@@ -11,8 +11,14 @@ import {
   FileQuestion,
   Loader2,
   RotateCcw,
+  ShieldCheck,
+  Sparkles,
+  Target,
+  Trophy,
+  Zap,
 } from "lucide-react"
 import { EmailGateModal } from "@/components/email-gate-modal"
+import "./classic-cbt.css"
 import { ensureProfile, getDeviceId, getLocalEmail } from "@/lib/user-profile"
 
 type ProfileIdentity = { deviceId: string; email: string }
@@ -230,16 +236,16 @@ export default function ExamAttemptClient({
   const resultByQuestion = new Map(result?.answers.map(answer => [answer.question_id, answer]) ?? [])
 
   return (
-    <main className="min-h-screen bg-[#080d17] px-4 pb-20 pt-28 text-slate-100 sm:px-6 sm:pt-32">
-      <div className="mx-auto max-w-5xl">
-        <Link href="/exam-practice" className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-cyan-300"><ArrowLeft size={16} /> All practice exams</Link>
+    <main className="classic-cbt-shell relative min-h-screen overflow-hidden px-4 pb-28 pt-8 text-slate-100 sm:px-6 sm:pt-12">
+      <div className="relative mx-auto max-w-6xl">
+        <div className="flex flex-wrap items-center justify-between gap-3"><Link href="/exam-practice" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-200 transition hover:text-cyan-100"><ArrowLeft size={17} /> Back to Study</Link><span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-400/5 px-3 py-2 text-[11px] font-bold uppercase tracking-[.14em] text-cyan-200"><ShieldCheck size={14}/> Focus mode</span></div>
 
-        <header className="mt-7 rounded-2xl border border-slate-800 bg-slate-900/80 p-5 sm:p-7">
+        <header className="classic-cbt-hero classic-cbt-rise relative mt-5 overflow-hidden rounded-[1.75rem] border border-cyan-200/10 p-6 sm:p-9">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-cyan-300">{exam.school} · {exam.department} · {exam.level}</p>
-              <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">{exam.title}</h1>
-              <p className="mt-2 text-sm text-slate-400">{exam.subject}{exam.description ? ` · ${exam.description}` : ""}</p>
+              <p className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[.16em] text-cyan-300"><Sparkles size={15}/>{exam.school} · {exam.department} · {exam.level}</p>
+              <h1 className="mt-4 max-w-3xl text-3xl font-bold leading-tight tracking-[-.04em] sm:text-4xl">{exam.title}</h1>
+              <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-300">{exam.subject}{exam.description ? ` · ${exam.description}` : ""}</p>
             </div>
             {attemptId && !result && (
               <div className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 font-mono text-lg font-bold tabular-nums ${secondsLeft <= 60 ? "border-rose-500/40 bg-rose-500/10 text-rose-300" : "border-cyan-500/25 bg-cyan-500/10 text-cyan-200"}`} aria-live="polite">
@@ -247,7 +253,7 @@ export default function ExamAttemptClient({
               </div>
             )}
           </div>
-          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-slate-800 pt-4 text-xs text-slate-400">
+          <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-5 text-xs font-medium text-slate-300">
             <span className="inline-flex items-center gap-1.5"><FileQuestion size={14} className="text-cyan-300" />{questions.length} questions</span>
             <span className="inline-flex items-center gap-1.5"><Clock3 size={14} className="text-cyan-300" />{exam.duration_minutes} minutes</span>
           </div>
@@ -256,22 +262,22 @@ export default function ExamAttemptClient({
         {error && <p role="alert" className="mt-5 rounded-xl border border-rose-900 bg-rose-950/50 px-4 py-3 text-sm text-rose-200">{error}</p>}
 
         {result ? (
-          <section className="mt-6">
-            <div className={`rounded-2xl border bg-slate-900 p-6 text-center sm:p-9 ${result.passed ? "border-emerald-500/25" : "border-amber-500/25"}`}>
-              <span className={`mx-auto flex h-14 w-14 items-center justify-center rounded-2xl ${result.passed ? "bg-emerald-400/10 text-emerald-300" : "bg-amber-400/10 text-amber-300"}`}><CheckCircle2 size={28} /></span>
+          <section className="classic-cbt-rise mt-6">
+            <div className={`classic-cbt-hero relative overflow-hidden rounded-[1.75rem] border p-7 text-center sm:p-11 ${result.passed ? "border-emerald-500/25" : "border-amber-500/25"}`}>
+              <span className={`mx-auto flex h-12 w-12 items-center justify-center rounded-2xl ${result.passed ? "bg-emerald-400/10 text-emerald-300" : "bg-amber-400/10 text-amber-300"}`}><Trophy size={26}/></span>
               <p className={`mt-5 text-xs font-bold uppercase tracking-[0.16em] ${result.passed ? "text-emerald-300" : "text-amber-300"}`}>{result.passed ? "Passed · exam complete" : "Needs more practice"}</p>
-              <h2 className="mt-2 text-4xl font-bold tabular-nums">{result.percentage}%</h2>
+              <div className="classic-cbt-score-ring mx-auto mt-6 flex h-44 w-44 items-center justify-center rounded-full p-2.5" style={{"--cbt-score": `${Math.min(100,Math.max(0,result.percentage))}%`} as React.CSSProperties}><div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-[#0b2135]"><span className="text-4xl font-extrabold tabular-nums tracking-tight">{result.percentage}%</span><span className="mt-1 text-[10px] font-bold uppercase tracking-[.16em] text-cyan-200">Final score</span></div></div>
               <p className="mt-2 text-sm text-slate-400">{result.correct_answers} correct · {result.wrong_answers} incorrect · {result.unanswered_questions} unanswered</p>
               <p className="mt-2 text-xs text-slate-500">Pass mark: {result.pass_mark}% · Time used: {Math.floor(result.time_used_seconds / 60)}m {result.time_used_seconds % 60}s</p>
               {result.timed_out && <p className="mt-3 text-sm font-medium text-rose-300">The time limit was exceeded, so this attempt is recorded as failed.</p>}
               {!result.passed && !result.timed_out && <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-300">You need {result.pass_mark}% to pass. Use the topic breakdown and explanations below to plan your next revision, then try again.</p>}
             </div>
-            <section aria-labelledby="topic-feedback-title" className="mt-5 rounded-2xl border border-slate-800 bg-slate-900 p-5 sm:p-6">
+            <section aria-labelledby="topic-feedback-title" className="classic-cbt-panel mt-5 rounded-[1.65rem] border border-slate-700/70 p-6 sm:p-8">
               <h3 id="topic-feedback-title" className="text-base font-semibold">Your revision map</h3>
               <p className="mt-1 text-sm text-slate-400">Start with the topics where you missed the most questions.</p>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 {result.topics.length ? [...result.topics].sort((a, b) => a.percentage - b.percentage).map(topic => (
-                  <div key={topic.topic} className="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+                  <div key={topic.topic} className="rounded-xl border border-slate-700/70 bg-[#081627]/75 p-5">
                     <div className="flex items-center justify-between gap-3">
                       <p className="text-sm font-semibold text-slate-200">{topic.topic}</p>
                       <span className={`text-xs font-bold tabular-nums ${topic.percentage >= 75 ? "text-emerald-300" : "text-amber-300"}`}>{topic.correct}/{topic.total} · {topic.percentage}%</span>
@@ -289,13 +295,13 @@ export default function ExamAttemptClient({
                 const selected = reviewed?.selected_option
                 const options = { a: question.option_a, b: question.option_b, c: question.option_c, d: question.option_d }
                 return (
-                  <article key={question.id} className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
+                  <article key={question.id} className="classic-cbt-panel rounded-2xl border border-slate-700/70 p-6">
                     <p className="text-xs font-semibold text-cyan-300">QUESTION {index + 1}</p>
                     <h4 className="mt-2 font-medium leading-6">{question.question_text}</h4>
                     {question.topic && <p className="mt-1 text-xs text-slate-500">Topic: {question.topic}</p>}
-                    <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                    <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
                       {(Object.keys(options) as Array<keyof typeof options>).map(option => (
-                        <p key={option} className={`rounded-lg border px-3 py-2.5 text-sm ${option === reviewed?.correct_option ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-200" : option === selected ? "border-rose-500/40 bg-rose-500/10 text-rose-200" : "border-slate-800 text-slate-400"}`}>
+                        <p key={option} className={`rounded-xl border px-4 py-3 text-sm leading-6 ${option === reviewed?.correct_option ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-200" : option === selected ? "border-rose-500/40 bg-rose-500/10 text-rose-200" : "border-slate-700/70 text-slate-300"}`}>
                           <span className="mr-2 font-semibold uppercase">{option}.</span>{options[option]}
                         </p>
                       ))}
@@ -316,7 +322,7 @@ export default function ExamAttemptClient({
             <p className="mt-4 text-xs text-slate-500">This attempt outcome is saved to your student record.</p>
           </section>
         ) : !profileIdentity ? (
-          <section className="mt-6 rounded-2xl border border-slate-800 bg-slate-900 px-5 py-12 text-center">
+          <section className="classic-cbt-panel classic-cbt-rise classic-cbt-rise-delayed mt-6 rounded-[1.75rem] border border-slate-700/70 px-6 py-14 text-center sm:px-10 sm:py-16">
             {profileLoading ? <Loader2 size={28} className="mx-auto animate-spin text-cyan-300" /> : <FileQuestion size={28} className="mx-auto text-cyan-300" />}
             <h2 className="mt-4 text-lg font-semibold">{profileLoading ? "Connecting your student profile…" : "Student profile required"}</h2>
             <p className="mt-2 text-sm text-slate-400">Create or connect your student profile to take this exam and save your result.</p>
@@ -330,25 +336,25 @@ export default function ExamAttemptClient({
         ) : !attemptId ? (
           <section className="mt-6 rounded-2xl border border-slate-800 bg-slate-900 px-5 py-12 text-center">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-300"><FileQuestion size={26} /></div>
-            <h2 className="mt-4 text-lg font-semibold">Ready when you are</h2>
-            <p className="mx-auto mt-2 max-w-lg text-sm leading-6 text-slate-400">You have {questions.length} questions and {exam.duration_minutes} minutes. Your timer begins when you start. You can review your answers after submission.</p>
+            <p className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-cyan-200"><Zap size={14}/> Your next challenge</p><h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Ready to put your knowledge to work?</h2>
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-300">Complete {questions.length} questions in {exam.duration_minutes} minutes. Your timer starts when you begin. After submitting, you can review every answer and understand your weak topics.</p><div className="mx-auto mt-6 grid max-w-md grid-cols-3 gap-2.5 text-center">{[{label:"QUESTIONS",value:questions.length},{label:"MINUTES",value:exam.duration_minutes},{label:"MODE",value:"TIMED"}].map(item=><div key={item.label} className="rounded-xl border border-white/10 bg-white/[.04] px-2 py-4"><p className="text-xl font-bold text-white">{item.value}</p><p className="mt-1 text-[10px] font-bold tracking-widest text-cyan-200/70">{item.label}</p></div>)}</div>
             {questions.length === 0 ? (
               <p className="mt-5 text-sm text-amber-300">This exam doesn’t have any questions yet.</p>
             ) : (
-              <button type="button" onClick={() => void startAttempt()} disabled={starting} className="mt-6 inline-flex h-11 items-center gap-2 rounded-xl bg-cyan-400 px-5 text-sm font-bold text-slate-950 transition hover:bg-cyan-300 disabled:opacity-60">
+              <button type="button" onClick={() => void startAttempt()} disabled={starting} className="mt-8 inline-flex min-h-14 items-center gap-3 rounded-xl bg-cyan-300 px-8 text-sm font-extrabold text-[#06202d] shadow-[0_14px_30px_-15px_rgba(103,232,249,.65)] transition hover:-translate-y-0.5 hover:bg-cyan-200 disabled:opacity-60">
                 {starting ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />}
                 {starting ? "Starting…" : "Start exam"}
               </button>
             )}
           </section>
         ) : currentQuestion ? (
-          <section className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_220px]">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5 sm:p-7">
-              <div className="flex items-center justify-between text-xs text-slate-400"><span>Question {activeIndex + 1} of {questions.length}</span><span>{Object.keys(answers).length} answered</span></div>
-              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-800"><div className="h-full rounded-full bg-cyan-400 transition-all" style={{ width: `${((activeIndex + 1) / questions.length) * 100}%` }} /></div>
-              <h2 className="mt-7 whitespace-pre-wrap text-lg font-semibold leading-7 sm:text-xl">{currentQuestion.question_text}</h2>
+          <section className="classic-cbt-rise mt-6 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_280px]">
+            <div className="classic-cbt-panel classic-cbt-sheen rounded-[1.65rem] border border-slate-700/70 p-5 sm:p-9">
+              <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-bold uppercase tracking-[.12em] text-slate-400"><span className="inline-flex items-center gap-2 text-cyan-200"><Target size={15}/> Question {activeIndex + 1} <span className="text-slate-500">/ {questions.length}</span></span><span>{Object.keys(answers).length} answered</span></div>
+              <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-800"><div className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-cyan-200 transition-[width] duration-300" style={{ width: `${(Object.keys(answers).length / questions.length) * 100}%` }} /></div>
+              <h2 className="mt-9 whitespace-pre-wrap text-xl font-semibold leading-relaxed tracking-[-.02em] sm:text-2xl">{currentQuestion.question_text}</h2>
               {currentQuestion.topic && <p className="mt-2 text-xs text-slate-500">{currentQuestion.topic}</p>}
-              <div className="mt-6 space-y-3">
+              <div className="mt-8 space-y-3">
                 {([
                   ["a", currentQuestion.option_a],
                   ["b", currentQuestion.option_b],
@@ -357,8 +363,8 @@ export default function ExamAttemptClient({
                 ] as const).map(([option, text]) => {
                   const selected = answers[currentQuestion.id] === option
                   return (
-                    <button key={option} type="button" aria-pressed={selected} onClick={() => setAnswers(current => ({ ...current, [currentQuestion.id]: option }))} className={`flex w-full items-start gap-3 rounded-xl border p-4 text-left text-sm leading-6 transition ${selected ? "border-cyan-400 bg-cyan-400/10 text-white" : "border-slate-800 bg-slate-950/50 text-slate-300 hover:border-slate-600"}`}>
-                      <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-bold uppercase ${selected ? "border-cyan-400 bg-cyan-400 text-slate-950" : "border-slate-700 text-slate-400"}`}>{option}</span>
+                    <button key={option} type="button" aria-pressed={selected} onClick={() => setAnswers(current => ({ ...current, [currentQuestion.id]: option }))} data-selected={selected} className={`classic-cbt-answer flex min-h-16 w-full items-center gap-4 rounded-2xl border px-5 py-4 text-left text-[15px] leading-7 ${selected ? "border-cyan-300 bg-cyan-400/15 text-white" : "border-slate-700/80 bg-[#081627]/80 text-slate-200 hover:border-cyan-500/60 hover:bg-[#0d2840]"}`}>
+                      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border text-sm font-extrabold uppercase ${selected ? "border-cyan-300 bg-cyan-300 text-slate-950" : "border-slate-600 bg-white/[.035] text-cyan-100"}`}>{option}</span>
                       {text}
                     </button>
                   )
@@ -376,10 +382,10 @@ export default function ExamAttemptClient({
                 <button type="button" onClick={() => void submitAttempt(attemptId, answers)} disabled={submitting} className="mt-5 w-full text-center text-xs font-medium text-slate-500 underline underline-offset-4 hover:text-cyan-300 disabled:opacity-50">Submit exam now</button>
               )}
             </div>
-            <aside className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Question navigator</p>
-              <div className="mt-4 grid grid-cols-5 gap-2 lg:grid-cols-4">
-                {questions.map((question, index) => <button key={question.id} type="button" aria-label={`Go to question ${index + 1}${answers[question.id] ? ", answered" : ", unanswered"}`} onClick={() => setActiveIndex(index)} className={`flex aspect-square items-center justify-center rounded-lg border text-xs font-semibold transition ${activeIndex === index ? "border-cyan-400 bg-cyan-400 text-slate-950" : answers[question.id] ? "border-cyan-500/30 bg-cyan-500/10 text-cyan-200" : "border-slate-700 text-slate-400 hover:border-slate-500"}`}>{index + 1}</button>)}
+            <aside className="classic-cbt-panel rounded-[1.65rem] border border-slate-700/70 p-5 lg:sticky lg:top-8">
+              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.12em] text-cyan-200"><FileQuestion size={15}/> Question map</p><p className="mt-2 text-xs leading-5 text-slate-400">Jump to any question. Your selections stay in this session.</p>
+              <div className="mt-5 grid grid-cols-6 gap-2 sm:grid-cols-9 lg:grid-cols-5">
+                {questions.map((question, index) => <button key={question.id} type="button" aria-label={`Go to question ${index + 1}${answers[question.id] ? ", answered" : ", unanswered"}`} onClick={() => setActiveIndex(index)} className={`flex min-h-10 items-center justify-center rounded-lg border text-xs font-bold transition-colors ${activeIndex === index ? "border-cyan-300 bg-cyan-300 text-slate-950" : answers[question.id] ? "border-cyan-400/40 bg-cyan-400/10 text-cyan-200" : "border-slate-700 bg-[#09192a] text-slate-400 hover:border-cyan-500/50"}`}>{index + 1}</button>)}
               </div>
               <div className="mt-5 border-t border-slate-800 pt-4 text-xs text-slate-400"><p>{Object.keys(answers).length} answered</p><p className="mt-1">{questions.length - Object.keys(answers).length} unanswered</p></div>
               <button type="button" onClick={() => { if (window.confirm("Clear all selected answers?")) setAnswers({}) }} className="mt-4 inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-rose-300"><RotateCcw size={13} /> Clear answers</button>
