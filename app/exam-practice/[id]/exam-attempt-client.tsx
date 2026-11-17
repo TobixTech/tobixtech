@@ -195,12 +195,12 @@ export default function ExamAttemptClient({
       try {
         const identity = profileIdentity!
         const local = readClassicDraft(exam.id, identity.email, identity.deviceId)
-        const params = new URLSearchParams({ deviceId: identity.deviceId, email: identity.email })
         // History links may target a specific completed attempt.
         const requested = new URLSearchParams(window.location.search).get("attempt")
-        if (requested) params.set("attemptId", requested)
-        else if (local?.attemptId) params.set("attemptId", local.attemptId)
-        const response = await fetch(`/api/exam-practice/${exam.id}/attempt?${params}`, { cache: "no-store" })
+        const response = await fetch(`/api/exam-practice/${exam.id}/attempt/resume`, {
+          method:"POST",headers:{"Content-Type":"application/json"},cache:"no-store",
+          body:JSON.stringify({...identity,attemptId:requested||local?.attemptId||""}),
+        })
         const body = await response.json()
         if (!active) return
         if (!response.ok) throw new Error(body.error || "Unable to resume your exam")
@@ -361,8 +361,10 @@ export default function ExamAttemptClient({
       autoSubmitted.current = false
       if(body.resumed){
         setResumeNotice("Your previous attempt is continuing. The timer has not restarted.")
-        const params=new URLSearchParams({deviceId:profileIdentity.deviceId,email:profileIdentity.email,attemptId:body.attempt.id})
-        const saved=await fetch(`/api/exam-practice/${exam.id}/attempt?${params}`,{cache:"no-store"})
+        const saved=await fetch(`/api/exam-practice/${exam.id}/attempt/resume`,{
+          method:"POST",headers:{"Content-Type":"application/json"},cache:"no-store",
+          body:JSON.stringify({...profileIdentity,attemptId:body.attempt.id}),
+        })
         const savedBody=await saved.json()
         if(saved.ok && savedBody.answers){
           const restored=savedBody.answers as Record<string,"a"|"b"|"c"|"d">
