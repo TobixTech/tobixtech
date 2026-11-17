@@ -13,6 +13,11 @@ export const metadata: Metadata = {
 
 export default async function ExamAttemptPage({ params }: PageProps) {
   const { id } = await params
+  // Named Study routes must never fall through to the legacy UUID exam loader.
+  // Invalid slugs get a normal 404 instead of crashing on a Postgres uuid cast.
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+    notFound()
+  }
   const db = createServiceClient()
   const [{ data: exam, error: examError }, { data: questions, error: questionsError }] = await Promise.all([
     db.from("practice_exams")

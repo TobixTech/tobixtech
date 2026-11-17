@@ -12,6 +12,8 @@ const start=read("app/exam-practice/start/[examSetId]/page.tsx")
 const result=read("app/exam-practice/result/[attemptId]/page.tsx")
 const nav=read("components/navigation.tsx")
 const css=read("app/exam-practice/study-motion.css")
+const attemptHistory=read("app/exam-practice/attempts/page.tsx")
+const legacyExam=read("app/exam-practice/[id]/page.tsx")
 
 const required=[
   ["existing published exam library",home.includes("fetchExams")&&home.includes("filteredExams.map")],
@@ -29,6 +31,11 @@ const required=[
   ["motion accessibility",css.includes("prefers-reduced-motion:reduce")],
   ["no new fake metrics",!hero.includes("students helped")&&!hero.includes("pass rate")],
   ["server-side catalog read",page.includes("loadCbtCatalog()")],
+  ["attempts route exists and handles missing auth",attemptHistory.includes("My CBT attempts")&&attemptHistory.includes("signed_out")],
+  ["attempts route handles missing CBT RPC",attemptHistory.includes("unavailable")&&attemptHistory.includes("cbt_get_recent_attempts")],
+  ["legacy exam rejects invalid UUID before database call",legacyExam.includes("test(id)")&&legacyExam.indexOf("test(id)")<legacyExam.indexOf("createServiceClient()")],
+  ["dropdown is short and scrollable",home.includes("max-h-[min(17rem,43dvh)]")&&home.includes("overflow-y-auto")],
+  ["long department list is searchable",home.includes("Search \\${label.toLowerCase()}")||home.includes("type=\"search\"")],
 ]
 for (const [name,passed] of required) {
   assert.ok(passed, `Study check failed: ${name}`)
