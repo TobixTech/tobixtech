@@ -20,7 +20,7 @@ export default function StudyCatalog({catalog}:{catalog:Catalog}) {
   const sets=courses.reduce((sum,c)=>sum+c.sets.length,0)
   const clear=()=>{setQuery("");setSchool("");setDepartment("");setLevel("")}
 
-  return <main className="min-h-screen bg-slate-50 px-4 pb-28 pt-28 text-slate-900 sm:px-6">
+  return <main className="min-h-screen bg-slate-50 px-4 pb-28 pt-8 text-slate-900 lg:pt-28 sm:px-6">
     <div className="mx-auto max-w-6xl">
       <header className="rounded-2xl border border-slate-200 bg-white px-6 py-8 sm:px-9 sm:py-10">
         <div className="flex items-center gap-2 text-sm font-semibold text-cyan-800"><BookOpen size={19}/> TobixFuoye Study</div>
