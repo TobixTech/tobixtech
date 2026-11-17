@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { listPublishedExams } from "@/lib/exam-practice"
 import { listDepartmentNames } from "@/lib/student-resources"
 import ExamPracticeClient from "./exam-practice-client"
+import { loadCbtCatalog } from "@/lib/cbt/catalog"
 
 export const metadata: Metadata = {
   title: "CBT Practice Tests & Exam Revision | TobixFuoye",
@@ -36,6 +37,6 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic"
 
 export default async function Page() {
-  const [exams, departmentOptions] = await Promise.all([listPublishedExams(), listDepartmentNames()])
-  return <ExamPracticeClient initialExams={exams} departmentOptions={departmentOptions} />
+  const [exams, departmentOptions, catalog] = await Promise.all([listPublishedExams(), listDepartmentNames(), loadCbtCatalog()])
+  return <ExamPracticeClient initialExams={exams} departmentOptions={departmentOptions} courses={catalog.mode === "cbt" ? catalog.courses : []} />
 }
