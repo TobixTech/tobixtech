@@ -20,6 +20,7 @@ import {
 } from "lucide-react"
 import type { PracticeExam } from "@/lib/exam-practice"
 import { StudentProfileControl } from "@/components/student-profile-control"
+import { StudyHero } from "./study-hero"
 
 async function fetchExams(url: string): Promise<PracticeExam[]> {
   const response = await fetch(url)
@@ -169,7 +170,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
   const filteredExams = useMemo(() => {
     const query = search.trim().toLowerCase()
     return exams.filter(exam =>
-      `${exam.title} ${exam.school} ${exam.subject} ${exam.department}`.toLowerCase().includes(query)
+      `${exam.title} ${exam.school} ${exam.subject} ${exam.department} ${exam.level}`.toLowerCase().includes(query)
     )
   }, [exams, search])
 
@@ -187,64 +188,23 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
         <div className="relative z-20 mb-4 flex justify-end">
           <StudentProfileControl />
         </div>
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-[#071b2b] px-6 py-9 text-white shadow-[0_28px_80px_-38px_rgba(6,45,65,0.7)] sm:px-10 sm:py-12 lg:px-14 lg:py-14">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_82%_15%,rgba(34,211,238,0.24),transparent_31%),radial-gradient(circle_at_100%_100%,rgba(56,189,248,0.12),transparent_35%)]" />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 -z-10 h-80 w-80 rounded-full border border-white/10 sm:right-[22%] sm:top-[-16rem] sm:h-[34rem] sm:w-[34rem]" />
-          <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14">
-            <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-200/20 bg-cyan-100/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-cyan-100">
-                <Sparkles size={14} />
-                STUDENT STUDY TOOLKIT
-              </div>
-              <h1 className="mt-6 max-w-xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.6rem]">
-                Make every study session <span className="text-cyan-300">count.</span>
-              </h1>
-              <p className="mt-5 max-w-lg text-base leading-7 text-cyan-50/75 sm:text-lg">
-                Prepare for exams across your institution with CBT-style practice, realistic timing, and a chance to learn from every question.
-              </p>
-              <a
-                href="#exam-library"
-                className="mt-8 inline-flex h-12 items-center gap-3 rounded-xl bg-cyan-300 px-5 text-sm font-bold text-[#06202d] transition hover:-translate-y-0.5 hover:bg-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
-              >
-                Explore practice exams
-                <ArrowRight size={17} />
-              </a>
-            </div>
-
-            <div className="relative mx-auto w-full max-w-sm">
-              <div aria-hidden="true" className="absolute -inset-4 rounded-[2rem] border border-white/[0.08]" />
-              <div className="relative rounded-[1.6rem] border border-white/10 bg-white/[0.07] p-5 shadow-2xl backdrop-blur-sm sm:p-6">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-300 text-[#06202d]"><GraduationCap size={21} /></span>
-                    <div>
-                      <p className="text-sm font-semibold">Your next best score</p>
-                      <p className="mt-0.5 text-xs text-cyan-50/55">starts with one question</p>
-                    </div>
-                  </div>
-                  <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-cyan-200"><ArrowRight size={15} /></span>
-                </div>
-                <div className="my-6 h-px bg-white/10" />
-                <div className="grid grid-cols-3 gap-2">
-                  {[
-                    { value: exams.length, label: "PRACTICE SETS" },
-                    { value: departmentCount, label: "DEPARTMENTS" },
-                    { value: subjectCount, label: "SUBJECTS" },
-                  ].map(item => (
-                    <div key={item.label} className="rounded-xl bg-black/15 px-3 py-4">
-                      <p className="text-2xl font-semibold tracking-tight tabular-nums">{loading ? "—" : item.value}</p>
-                      <p className="mt-1 text-[9px] font-semibold tracking-[0.12em] text-cyan-50/55 sm:text-[10px]">{item.label}</p>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-4 flex items-center justify-between rounded-xl border border-white/10 px-3.5 py-3">
-                  <span className="inline-flex items-center gap-2 text-xs text-cyan-50/70"><ListChecks size={15} className="text-cyan-300" />Questions to explore</span>
-                  <span className="text-sm font-semibold tabular-nums">{loading ? "—" : totalQuestions.toLocaleString()}</span>
-                </div>
-              </div>
-              <div aria-hidden="true" className="absolute -bottom-5 -right-3 flex h-12 w-12 rotate-6 items-center justify-center rounded-2xl bg-cyan-300 text-[#06202d] shadow-lg sm:-right-5"><BookOpen size={21} /></div>
-            </div>
-          </div>
+        <StudyHero
+          examCount={exams.length}
+          questionCount={totalQuestions}
+          subjectCount={subjectCount}
+          departmentCount={departmentCount}
+          featured={exams.find(exam => exam.total_questions > 0) ?? null}
+          loading={loading}
+        />
+        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+          <Link href="/exam-practice/attempts" className="study-entrance group flex min-h-16 items-center justify-between rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-[0_10px_30px_-22px_rgba(8,48,64,.4)] transition hover:-translate-y-1 hover:border-cyan-300 dark:border-slate-800 dark:bg-slate-900">
+            <span className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700 dark:bg-cyan-400/10 dark:text-cyan-300"><Clock3 size={20}/></span><span><strong className="block text-sm">Continue studying</strong><span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">Resume your recent CBT attempts</span></span></span>
+            <ArrowRight size={18} className="text-cyan-700 transition-transform group-hover:translate-x-1 dark:text-cyan-300"/>
+          </Link>
+          <Link href="/exam-practice/bookmarks" className="study-entrance group flex min-h-16 items-center justify-between rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-[0_10px_30px_-22px_rgba(8,48,64,.4)] transition hover:-translate-y-1 hover:border-cyan-300 dark:border-slate-800 dark:bg-slate-900">
+            <span className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-700 dark:bg-sky-400/10 dark:text-sky-300"><BookOpen size={20}/></span><span><strong className="block text-sm">Your saved questions</strong><span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">Revisit questions worth practising</span></span></span>
+            <ArrowRight size={18} className="text-cyan-700 transition-transform group-hover:translate-x-1 dark:text-cyan-300"/>
+          </Link>
         </div>
 
         <div id="exam-library" className="scroll-mt-28 pt-12 sm:pt-16">
@@ -260,6 +220,15 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
             </div>
           </div>
 
+          <div className="mb-5 flex flex-wrap items-center gap-2" aria-label="Quick subject filters">
+            <span className="mr-1 text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Quick picks</span>
+            {[...new Set(initialExams.map(exam => exam.subject).filter(Boolean))].slice(0, 5).map(subject => (
+              <button key={subject} type="button" onClick={() => {setSearch(subject);document.getElementById("exam-library")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
+                className={`min-h-10 rounded-full border px-3.5 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500 ${search===subject?"border-cyan-700 bg-cyan-700 text-white dark:border-cyan-400 dark:bg-cyan-400 dark:text-slate-950":"border-slate-200 bg-white text-slate-600 hover:border-cyan-400 hover:text-cyan-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"}`}>
+                {subject}
+              </button>
+            ))}
+          </div>
           <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_12px_40px_-28px_rgba(15,23,42,0.25)] dark:border-slate-800 dark:bg-slate-900/80 sm:p-5">
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               <label className="block min-w-0">
@@ -337,7 +306,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
               {filteredExams.map((exam, index) => {
                 const accent = cardAccents[index % cardAccents.length]
                 return (
-                  <article key={exam.id} className={`group relative flex min-h-[310px] flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_10px_32px_-24px_rgba(15,23,42,0.3)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-24px_rgba(15,23,42,0.25)] dark:border-slate-800 dark:bg-slate-900 ${accent.border}`}>
+                  <article key={exam.id} className={`study-course-card group relative flex min-h-[310px] flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_10px_32px_-24px_rgba(15,23,42,0.3)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-24px_rgba(15,23,42,0.25)] dark:border-slate-800 dark:bg-slate-900 ${accent.border}`}>
                     <div aria-hidden="true" className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${accent.bar}`} />
                     <div className="flex items-start justify-between gap-3">
                       <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${accent.icon}`}><BookOpen size={20} /></span>
