@@ -37,9 +37,11 @@ export default function MyAttemptsPage(){
       setClassicStatus("loading")
       const email=getLocalEmail()
       if(!email){if(active)setClassicStatus("profile_missing");return}
-      const params=new URLSearchParams({deviceId:getDeviceId(),email})
       try{
-        const response=await fetch(`/api/exam-practice/history?${params}`,{cache:"no-store"})
+        const response=await fetch("/api/exam-practice/history",{
+          method:"POST",headers:{"Content-Type":"application/json"},cache:"no-store",
+          body:JSON.stringify({deviceId:getDeviceId(),email}),
+        })
         const body=await response.json()
         if(!active)return
         if(!response.ok||!Array.isArray(body.attempts)){setClassicStatus("unavailable");return}
