@@ -196,7 +196,10 @@ export default function ExamAttemptClient({
         const identity = profileIdentity!
         const local = readClassicDraft(exam.id, identity.email, identity.deviceId)
         const params = new URLSearchParams({ deviceId: identity.deviceId, email: identity.email })
-        if (local?.attemptId) params.set("attemptId", local.attemptId)
+        // History links may target a specific completed attempt.
+        const requested = new URLSearchParams(window.location.search).get("attempt")
+        if (requested) params.set("attemptId", requested)
+        else if (local?.attemptId) params.set("attemptId", local.attemptId)
         const response = await fetch(`/api/exam-practice/${exam.id}/attempt?${params}`, { cache: "no-store" })
         const body = await response.json()
         if (!active) return
@@ -489,6 +492,9 @@ export default function ExamAttemptClient({
             <div className="mt-6 flex flex-wrap gap-3">
               <button type="button" onClick={()=>{
                 clearClassicDraft(exam.id)
+                if (new URLSearchParams(window.location.search).has("attempt")) {
+                  window.history.replaceState(null,"",`/exam-practice/${exam.id}`)
+                }
                 setAttemptId("")
                 setStartedAt("")
                 setAnswers({})
