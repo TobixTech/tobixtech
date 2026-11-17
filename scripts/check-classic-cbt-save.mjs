@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs"
 const read=path=>readFileSync(path,"utf8")
 const api=read("app/api/exam-practice/[id]/attempt/route.ts")
 const client=read("app/exam-practice/[id]/exam-attempt-client.tsx")
+const resume=read("app/api/exam-practice/[id]/attempt/resume/route.ts")
 const cards=read("app/exam-practice/exam-practice-client.tsx")
 const saved=read("app/exam-practice/bookmarks/page.tsx")
 const history=read("app/exam-practice/attempts/page.tsx")
@@ -13,15 +14,15 @@ const historyApi=read("app/api/exam-practice/history/route.ts")
 const storage=read("lib/cbt/legacy-attempt-storage.ts")
 
 const checks=[
-  ["server resume endpoint",api.includes("export async function GET(")&&api.includes('eq("profile_id",profile.id)')],
+  ["private POST resume endpoint",resume.includes("export async function POST(")&&api.includes('eq("profile_id",profile.id)')],
   ["server save endpoint",api.includes("export async function PUT(")&&api.includes("exam_answers")],
-  ["no correct answers returned before submission",api.includes('if(attempt.status==="in_progress") return NextResponse.json({')&&api.includes("answers,server_now")],
+  ["no correct answers returned before submission",resume.includes('if(attempt.status==="in_progress") return NextResponse.json({')&&resume.includes("answers,server_now")],
   ["duplicate attempts avoided",api.includes('eq("status","in_progress").order("started_at"')],
   ["deadline enforced for writes",api.includes("Date.now()>deadline")],
   ["late answers only from server",api.includes("submittedAnswers=Object.fromEntries(")],
   ["clearing answers removes saved rows",api.includes('delete().eq("attempt_id",attemptId)')],
   ["resume uses server start timer",client.includes("new Date(startedAt).getTime()+exam.duration_minutes*60_000")],
-  ["resume after refresh",client.includes("readClassicDraft(")&&client.includes("setAttemptId(body.attempt.id)")],
+  ["resume after refresh",client.includes("readClassicDraft(")&&client.includes("setAttemptId(body.attempt.id)")&&client.includes("/attempt/resume")],
   ["autosave queued after selections",client.includes("window.setTimeout(()=>{void flushAnswers()},550)")],
   ["offline autosave retry",client.includes('window.addEventListener("online",retry)')],
   ["exam bookmark on cards",cards.includes("toggleSavedExam(")&&cards.includes("savedExamIds.includes(exam.id)")],
