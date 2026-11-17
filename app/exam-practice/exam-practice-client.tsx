@@ -46,54 +46,66 @@ function FilterSelect({
 }) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
-  const id = `exam-filter-${label.toLowerCase().replace(/\s+/g, "-")}`
+  const [query, setQuery] = useState("")
+  const id = `exam-filter-${label.toLowerCase().replace(/\\s+/g, "-")}`
   const rootRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
-  const items = [{ value: "", text: allLabel }, ...options.map(option => ({ value: option, text: option }))]
-  const selected = items.find(item => item.value === value) ?? items[0]
+  const allItems = [{ value: "", text: allLabel }, ...options.map(option => ({ value: option, text: option }))]
+  const selected = allItems.find(item => item.value === value) ?? allItems[0]
+  const items = query.trim()
+    ? allItems.filter(item => item.value && item.text.toLowerCase().includes(query.trim().toLowerCase()))
+    : allItems
 
   useEffect(() => {
     if (!open) return
     const onPointerDown = (event: PointerEvent) => {
       if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false)
     }
+    const onScroll = (event: Event) => {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false)
+    }
     document.addEventListener("pointerdown", onPointerDown)
-    return () => document.removeEventListener("pointerdown", onPointerDown)
+    document.addEventListener("scroll", onScroll, true)
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown)
+      document.removeEventListener("scroll", onScroll, true)
+    }
   }, [open])
 
   const toggle = () => {
-    setActive(Math.max(0, items.findIndex(item => item.value === value)))
+    setQuery("")
+    setActive(Math.max(0, allItems.findIndex(item => item.value === value)))
     setOpen(current => !current)
   }
   const choose = (next: string) => {
     onChange(next)
     setOpen(false)
+    setQuery("")
     buttonRef.current?.focus()
   }
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "Escape") {
+      if (!open) return
       event.preventDefault()
       setOpen(false)
       buttonRef.current?.focus()
-      return
-    }
-    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    } else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault()
       if (!open) {
-        setActive(Math.max(0, items.findIndex(item => item.value === value)))
         setOpen(true)
-        return
+        setQuery("")
+        setActive(Math.max(0, allItems.findIndex(item => item.value === value)))
+      } else if (items.length) {
+        setActive(current => (current + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length)
       }
-      setActive(current => (current + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length)
-    }
-    if (event.key === "Enter" && open) {
+    } else if (event.key === "Enter" && open && items[active]) {
       event.preventDefault()
       choose(items[active].value)
     }
   }
 
   return (
-    <div ref={rootRef} className="relative min-w-0" onKeyDown={onKeyDown}>
+    <div ref={rootRef} className={`relative min-w-0 ${open ? "z-40" : ""}`} onKeyDown={onKeyDown}>
       <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">{label}</span>
       <button
         ref={buttonRef}
@@ -104,44 +116,51 @@ function FilterSelect({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={`${id}-listbox`}
-        aria-activedescendant={open ? `${id}-option-${active}` : undefined}
+        aria-activedescendant={open && items[active] ? `${id}-option-${active}` : undefined}
         onClick={toggle}
         className={`flex h-12 w-full items-center justify-between rounded-xl border bg-white pl-4 pr-3.5 text-left text-sm outline-none transition hover:border-cyan-400 focus-visible:ring-2 focus-visible:ring-cyan-400/20 dark:bg-slate-900 ${open ? "border-cyan-500 ring-2 ring-cyan-500/15 dark:border-cyan-400" : "border-slate-200 dark:border-slate-700"}`}
       >
         <span className={`truncate ${value ? "font-medium text-slate-800 dark:text-slate-100" : "text-slate-500 dark:text-slate-400"}`}>{selected.text}</span>
-        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={`ml-2 h-4 w-4 shrink-0 transition-transform duration-300 ${open ? "rotate-180 text-cyan-500 dark:text-cyan-300" : "text-slate-400"}`}>
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" className={`ml-2 h-4 w-4 shrink-0 transition-transform duration-200 ${open ? "rotate-180 text-cyan-500 dark:text-cyan-300" : "text-slate-400"}`}>
           <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
-      <div
-        role="listbox"
-        id={`${id}-listbox`}
-        aria-label={label}
-        aria-hidden={!open}
-        className={`absolute left-0 top-full z-30 mt-3 w-full min-w-[220px] origin-top-left rounded-2xl border border-cyan-400/25 bg-white p-1.5 shadow-[0_24px_48px_-12px_rgba(15,23,42,0.25),0_0_28px_-8px_rgba(34,211,238,0.35)] transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] dark:bg-slate-900 dark:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.7),0_0_32px_-8px_rgba(34,211,238,0.3)] ${open ? "translate-y-0 scale-100 opacity-100" : "pointer-events-none -translate-y-3 scale-75 opacity-0"}`}
-      >
-        <span aria-hidden="true" className="absolute -top-[7px] left-6 h-3.5 w-3.5 rotate-45 rounded-sm border-l border-t border-cyan-400/25 bg-white dark:bg-slate-900" />
-        {items.map((item, index) => {
-          const isSelected = item.value === value
-          return (
-            <button
-              key={item.value || "all"}
-              id={`${id}-option-${index}`}
-              type="button"
-              role="option"
-              aria-selected={isSelected}
-              tabIndex={-1}
-              onClick={() => choose(item.value)}
-              onMouseEnter={() => setActive(index)}
-              style={{ transitionDelay: open ? `${index * 35 + 60}ms` : "0ms" }}
-              className={`relative flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm transition-[opacity,transform,background-color,color] duration-300 ${open ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"} ${index === active ? "bg-cyan-50 text-cyan-800 dark:bg-cyan-400/10 dark:text-cyan-200" : "text-slate-600 dark:text-slate-300"} ${isSelected ? "font-semibold text-cyan-700 dark:text-cyan-300" : ""}`}
-            >
-              <span className="truncate">{item.text}</span>
-              {isSelected && <Check size={16} className="ml-2 shrink-0 text-cyan-600 dark:text-cyan-300" />}
-            </button>
-          )
-        })}
-      </div>
+      {open && (
+        <div className="absolute left-0 top-full z-40 mt-2 w-full min-w-[220px] max-w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-cyan-300/50 bg-white p-2 shadow-[0_20px_50px_-18px_rgba(15,23,42,0.35)] dark:border-slate-700 dark:bg-slate-900">
+          {options.length > 8 && (
+            <div className="mb-2 px-1">
+              <input
+                type="search"
+                value={query}
+                onChange={event => { setQuery(event.target.value); setActive(0) }}
+                placeholder={`Search ${label.toLowerCase()}...`}
+                aria-label={`Search ${label.toLowerCase()}`}
+                className="h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 outline-none focus:border-cyan-500 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              />
+            </div>
+          )}
+          <div role="listbox" id={`${id}-listbox`} aria-label={label}
+            className="max-h-[min(17rem,43dvh)] space-y-0.5 overflow-y-auto overscroll-contain rounded-lg">
+            {items.length ? items.map((item, index) => {
+              const isSelected = item.value === value
+              return <button
+                key={item.value || "all"}
+                id={`${id}-option-${index}`}
+                type="button"
+                role="option"
+                aria-selected={isSelected}
+                onClick={() => choose(item.value)}
+                onMouseEnter={() => setActive(index)}
+                className={`flex min-h-10 w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-sm transition-colors ${index === active ? "bg-cyan-50 text-cyan-900 dark:bg-cyan-400/10 dark:text-cyan-200" : "text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800"} ${isSelected ? "font-semibold" : ""}`}
+              >
+                <span className="min-w-0 truncate">{item.text}</span>
+                {isSelected && <Check size={15} className="shrink-0 text-cyan-700 dark:text-cyan-300" />}
+              </button>
+            }) : <p className="px-3 py-4 text-sm text-slate-500 dark:text-slate-400">No matching departments</p>}
+          </div>
+          {options.length > 8 && <p className="px-2 pt-2 text-[11px] text-slate-500 dark:text-slate-400">{items.length} matching options · scroll to see more</p>}
+        </div>
+      )}
     </div>
   )
 }
