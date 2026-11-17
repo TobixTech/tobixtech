@@ -10,7 +10,7 @@ export default async function CourseSetsPage({params}:Props){
   const {courses}=await loadCbtCatalog()
   const course=courses.find(item=>item.id===courseId)
   if(!course)notFound()
-  return <main className="min-h-screen bg-slate-50 px-4 pb-28 pt-28 text-slate-900 sm:px-6">
+  return <main className="min-h-screen bg-slate-50 px-4 pb-28 pt-8 text-slate-900 lg:pt-28 sm:px-6">
     <div className="mx-auto max-w-4xl">
       <Link href="/exam-practice" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-800">
         <ArrowLeft size={17}/> Study library
