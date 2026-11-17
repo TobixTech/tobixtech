@@ -1,9 +1,12 @@
-import { NextRequest, NextResponse } from "next/server"
+import { NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
 
-export async function GET(request:NextRequest){
-  const deviceId=(request.nextUrl.searchParams.get("deviceId")??"").trim().slice(0,160)
-  const email=(request.nextUrl.searchParams.get("email")??"").trim().toLowerCase().slice(0,254)
+export async function POST(request:Request){
+  let body:{deviceId?:unknown;email?:unknown}
+  try{body=await request.json()}
+  catch{return NextResponse.json({error:"Invalid request"},{status:400})}
+  const deviceId=typeof body.deviceId==="string"?body.deviceId.trim().slice(0,160):""
+  const email=typeof body.email==="string"?body.email.trim().toLowerCase().slice(0,254):""
   if(!/^tbx-[a-z0-9-]+$/i.test(deviceId) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
     return NextResponse.json({error:"Student profile required"},{status:401})
   }
