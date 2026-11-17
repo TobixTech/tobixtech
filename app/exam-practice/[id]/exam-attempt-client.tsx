@@ -272,12 +272,14 @@ export default function ExamAttemptClient({
   },[profileIdentity,attemptId,result,startedAt,exam.id])
 
   useEffect(()=>{
-    if(!attemptId||!startedAt||!profileIdentity)return
+    // Opening an older completed result must not overwrite a different
+    // in-progress attempt's device-local unsynced choices.
+    if(!attemptId||!startedAt||!profileIdentity||result)return
     storeClassicDraft(exam.id,{
       attemptId,startedAt,email:profileIdentity.email,deviceId:profileIdentity.deviceId,
       answers,activeIndex,
     })
-  },[exam.id,attemptId,startedAt,profileIdentity,answers,activeIndex])
+  },[exam.id,attemptId,startedAt,profileIdentity,answers,activeIndex,result])
 
   useEffect(()=>{
     if(!attemptId || result || restoring)return
