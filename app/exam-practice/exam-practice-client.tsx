@@ -47,7 +47,7 @@ function FilterSelect({
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
   const [query, setQuery] = useState("")
-  const id = `exam-filter-${label.toLowerCase().replace(/\\s+/g, "-")}`
+  const id = `exam-filter-${label.toLowerCase().replace(/\s+/g, "-")}`
   const rootRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const allItems = [{ value: "", text: allLabel }, ...options.map(option => ({ value: option, text: option }))]
@@ -156,7 +156,7 @@ function FilterSelect({
                 <span className="min-w-0 truncate">{item.text}</span>
                 {isSelected && <Check size={15} className="shrink-0 text-cyan-700 dark:text-cyan-300" />}
               </button>
-            }) : <p className="px-3 py-4 text-sm text-slate-500 dark:text-slate-400">No matching departments</p>}
+            }) : <p className="px-3 py-4 text-sm text-slate-500 dark:text-slate-400">No matching options</p>}
           </div>
           {options.length > 8 && <p className="px-2 pt-2 text-[11px] text-slate-500 dark:text-slate-400">{items.length} matching options · scroll to see more</p>}
         </div>
