@@ -30,7 +30,7 @@ This PR is stacked on Phase 4, which is stacked on Phase 3. It is NOT ready to m
 9. Run `npm run build` and `npm run lint` in an installed checkout, and test all affected routes. CI/build was NOT run during this GitHub-only implementation.
 
 ## Known remaining gaps
-- Phase 2 offline queue may contain unsynced answers when the timer expires. The server rightly rejects these late changes; the UI currently blocks submission while such a queue remains. This needs a dedicated reconciliation/expiry handling test and fix before production.
+- Phase 2 expired-attempt UI now offers an explicit control to discard unsynced local choices and submit server-saved answers. Staging must confirm the student sees accurate feedback and no late answer is scored.
 - The site-wide navigation from Phase 4 requires full QA across accommodation and admin pages.
 - The legacy exam system remains active and has a different authentication model; do not retire it without a planned migration.
 - No automatic UI tests have been added yet.
