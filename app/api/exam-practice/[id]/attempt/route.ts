@@ -21,13 +21,8 @@ async function getStudentProfile(db: ReturnType<typeof createServiceClient>, dev
 const ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 /** Resume a classic profile-based CBT. Never return correctness before submission. */
-export async function GET(request: Request, context: RouteContext) {
-  const examId=(await context.params).id
+export async function readClassicAttemptState(examId:string,deviceId:string,email:string,savedId:string) {
   if (!ID_PATTERN.test(examId)) return NextResponse.json({error:"Invalid exam ID"}, {status:400})
-  const url=new URL(request.url)
-  const deviceId=(url.searchParams.get("deviceId")??"").slice(0,160)
-  const email=(url.searchParams.get("email")??"").slice(0,254)
-  const savedId=url.searchParams.get("attemptId")??""
   if (savedId && !ID_PATTERN.test(savedId)) return NextResponse.json({error:"Invalid attempt ID"}, {status:400})
 
   const db=createServiceClient()
