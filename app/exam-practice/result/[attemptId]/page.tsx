@@ -44,7 +44,7 @@ export default function CbtResultPage() {
 
   const score=number(result?.percentage)
   const passed=score>=50 && !result?.timed_out
-  return <main className="mx-auto min-h-screen max-w-2xl bg-white px-4 py-8 text-slate-900 sm:px-7">
+  return <main className="mx-auto min-h-screen max-w-2xl bg-white px-4 pb-28 pt-8 text-slate-900 lg:pt-28 sm:px-7">
     <Link href="/exam-practice" className="text-sm font-medium text-cyan-800 underline">Study home</Link>
     <header className="mt-6">
       <p className="text-xs font-semibold uppercase tracking-widest text-cyan-800">TobixFuoye Study</p>
