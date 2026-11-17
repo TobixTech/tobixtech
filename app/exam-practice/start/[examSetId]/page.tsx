@@ -31,7 +31,7 @@ export default function StartCbtPage() {
     }catch{setError("Unable to start this exam. Please try again.")}
     finally{setBusy(false)}
   }
-  return <main className="mx-auto max-w-lg px-5 py-10 text-slate-900">
+  return <main className="mx-auto max-w-lg px-5 pb-28 pt-10 text-slate-900 lg:pt-28">
     <Link href="/exam-practice" className="text-sm text-cyan-800 underline">Back to study</Link>
     <h1 className="mt-6 text-2xl font-bold">Start CBT test</h1>
     <p className="mt-3 text-sm leading-relaxed text-slate-600">

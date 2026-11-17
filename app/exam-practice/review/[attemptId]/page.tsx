@@ -76,7 +76,7 @@ export default function CbtReviewPage() {
     unanswered:questions.filter(q=>classification(q)==="unanswered").length,
   }
 
-  return <main className="mx-auto min-h-screen max-w-3xl bg-white px-4 py-8 text-slate-900 sm:px-7">
+  return <main className="mx-auto min-h-screen max-w-3xl bg-white px-4 pb-28 pt-8 text-slate-900 lg:pt-28 sm:px-7">
     <Link href={`/exam-practice/result/${attemptId}`} className="text-sm font-medium text-cyan-800 underline">Back to results</Link>
     <header className="mt-6">
       <p className="text-xs font-semibold uppercase tracking-widest text-cyan-800">TobixFuoye Study</p>
