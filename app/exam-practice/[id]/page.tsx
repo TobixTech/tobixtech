@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { createServiceClient } from "@/lib/supabase/service"
 import ExamAttemptClient from "./exam-attempt-client"
+import { FrozenExamNotice } from "@/components/study/frozen-exam"
+import "../study-motion.css"
 
 type PageProps = { params: Promise<{ id: string }> }
 
@@ -19,9 +21,9 @@ export default async function ExamAttemptPage({ params }: PageProps) {
     notFound()
   }
   const db = createServiceClient()
-  const [{ data: exam, error: examError }, { data: questions, error: questionsError }] = await Promise.all([
+  const [firstExam, { data: questions, error: questionsError }] = await Promise.all([
     db.from("practice_exams")
-      .select("id, title, description, school, department, level, subject, duration_minutes, total_questions")
+      .select("id, title, description, school, department, level, subject, duration_minutes, total_questions, is_frozen, semester")
       .eq("id", id)
       .eq("published", true)
       .maybeSingle(),
@@ -31,11 +33,28 @@ export default async function ExamAttemptPage({ params }: PageProps) {
       .order("created_at", { ascending: true }),
   ])
 
+  let {data:exam,error:examError}=firstExam
+  if(examError && (examError.code==="42703" || examError.message.includes("is_frozen") || examError.message.includes("semester"))){
+    const fallback=await db.from("practice_exams")
+      .select("id, title, description, school, department, level, subject, duration_minutes, total_questions")
+      .eq("id",id).eq("published",true).maybeSingle()
+    exam=fallback.data as typeof exam
+    examError=fallback.error
+  }
   if (examError || questionsError) {
     console.error("[exam-practice] failed to load exam", examError ?? questionsError)
     throw new Error("Unable to load this practice exam")
   }
   if (!exam) notFound()
+
+  if(exam.is_frozen){
+    return <main className="min-h-screen bg-[#06101d] px-4 pb-28 pt-28 sm:px-6">
+      <div className="mx-auto max-w-4xl">
+        <FrozenExamNotice semester={exam.semester||"unspecified"}
+          detailsHref={`/exam-practice/exams/${exam.id}`}/>
+      </div>
+    </main>
+  }
 
   // A record can still be published after all its questions were removed.
   // Preserve its URL and show a helpful explanation instead of a blank exam.
