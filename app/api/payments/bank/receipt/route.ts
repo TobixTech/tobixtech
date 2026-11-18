@@ -2,7 +2,7 @@ import { uploadStoredFile } from "@/lib/media/service"
 import { NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
 
-const MAX_SIZE = 8 * 1024 * 1024
+const MAX_SIZE = 4 * 1024 * 1024
 const TYPES = new Set(["image/jpeg", "image/png", "image/webp", "application/pdf"])
 
 export async function POST(req: NextRequest) {
@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
     const file = form.get("file")
     if (!paymentId || !(file instanceof File)) return NextResponse.json({ error: "Payment and receipt file are required" }, { status: 400 })
     if (!TYPES.has(file.type)) return NextResponse.json({ error: "Upload a JPG, PNG, WEBP, or PDF receipt" }, { status: 400 })
-    if (file.size <= 0 || file.size > MAX_SIZE) return NextResponse.json({ error: "Receipt must be smaller than 8MB" }, { status: 400 })
+    if (file.size <= 0 || file.size > MAX_SIZE) return NextResponse.json({ error: "Receipt must be smaller than 4MB" }, { status: 400 })
     const db = createServiceClient()
     const { data: payment } = await db.from("booking_payments").select("id, payment_method, receipt_status").eq("id", paymentId).maybeSingle()
     if (!payment || payment.payment_method !== "bank_transfer") return NextResponse.json({ error: "Bank-transfer payment not found" }, { status: 404 })
