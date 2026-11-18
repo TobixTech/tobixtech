@@ -1,5 +1,7 @@
 "use client"
 
+import {uploadToMediaStorage} from "@/lib/media/client"
+
 import { useCallback, useEffect, useState } from "react"
 import {
   BookOpen,
@@ -325,6 +327,7 @@ export function LearningLibraryTab() {
   const [data, setData] = useState<LibraryData>({ exams: [], questions: [], resources: [] })
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
+  const [uploadingResource, setUploadingResource] = useState(false)
   const [freezing, setFreezing] = useState(false)
   const [message, setMessage] = useState("")
   const [error, setError] = useState("")
@@ -534,7 +537,23 @@ export function LearningLibraryTab() {
               <label className="block"><span className={labelClass}>Title</span><input required maxLength={180} value={resourceForm?.title ?? ""} onChange={event => setResourceForm({ ...(resourceForm ?? blankResource), title: event.target.value })} className={inputClass} /></label>
               <label className="block"><span className={labelClass}>School or institution</span><input required maxLength={180} value={resourceForm?.school ?? blankResource.school} onChange={event => setResourceForm({ ...(resourceForm ?? blankResource), school: event.target.value })} placeholder="e.g. University of Lagos" className={inputClass} /></label>
               <label className="block"><span className={labelClass}>Description</span><textarea rows={2} value={resourceForm?.description ?? ""} onChange={event => setResourceForm({ ...(resourceForm ?? blankResource), description: event.target.value })} className={inputClass} /></label>
-              <label className="block"><span className={labelClass}>Resource URL</span><input required type="url" placeholder="https://" value={resourceForm?.resource_url ?? ""} onChange={event => setResourceForm({ ...(resourceForm ?? blankResource), resource_url: event.target.value })} className={inputClass} /></label>
+              <label className="block"><span className={labelClass}>Resource URL</span><input required type="text" placeholder="https://... or /api/media/..." value={resourceForm?.resource_url ?? ""} onChange={event => setResourceForm({ ...(resourceForm ?? blankResource), resource_url: event.target.value })} className={inputClass} /></label>
+              <label className="block rounded-xl border border-dashed border-cyan-500/30 bg-cyan-400/5 p-3">
+                <span className={labelClass}>Or upload a PDF / study image directly</span>
+                <input type="file" accept=".pdf,application/pdf,image/jpeg,image/png,image/webp" disabled={uploadingResource} className="mt-2 block w-full text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-cyan-400 file:px-3 file:py-2 file:font-bold file:text-slate-950"
+                  onChange={async event => {
+                    const file=event.target.files?.[0]
+                    if(!file)return
+                    setUploadingResource(true);setError("")
+                    try {
+                      const stored=await uploadToMediaStorage(file,"study")
+                      setResourceForm(form=>({... (form??blankResource),resource_url:stored.url,file_type:file.type==="application/pdf"?"pdf":"document"}))
+                      setMessage(stored.backupPending?"Uploaded to primary storage; backup will need retry.":"File uploaded to both storage providers.")
+                    }catch(error){setError(error instanceof Error?error.message:"File upload failed")}
+                    finally {setUploadingResource(false);event.target.value=""}
+                  }} />
+                <p className="mt-2 text-xs text-slate-400">PDF up to 35 MB, image up to 10 MB. The file address is added automatically.</p>
+              </label>
               <div className="grid grid-cols-2 gap-3">
                 <label><span className={labelClass}>Category</span><input required value={resourceForm?.category ?? ""} onChange={event => setResourceForm({ ...(resourceForm ?? blankResource), category: event.target.value })} className={inputClass} /></label>
                 <label><span className={labelClass}>File type</span><select value={resourceForm?.file_type ?? "pdf"} onChange={event => setResourceForm({ ...(resourceForm ?? blankResource), file_type: event.target.value })} className={selectClass}><option value="pdf">PDF</option><option value="document">Document</option><option value="past_question">Past question</option><option value="study_guide">Study guide</option><option value="video">Video</option><option value="link">Link</option><option value="other">Other</option></select></label>
@@ -545,7 +564,7 @@ export function LearningLibraryTab() {
               </div>
               <label className="block"><span className={labelClass}>Course code (optional)</span><input value={resourceForm?.course_code ?? ""} onChange={event => setResourceForm({ ...(resourceForm ?? blankResource), course_code: event.target.value })} className={inputClass} /></label>
               <label className="flex items-center gap-2 text-sm text-slate-300"><input type="checkbox" checked={resourceForm?.is_published ?? false} onChange={event => setResourceForm({ ...(resourceForm ?? blankResource), is_published: event.target.checked })} className="accent-cyan-400" />Published in student library</label>
-              <button disabled={saving} className="inline-flex h-10 items-center gap-2 rounded-lg bg-cyan-400 px-4 text-sm font-bold text-slate-950 hover:bg-cyan-300 disabled:opacity-50"><Check size={15} />{saving ? "Saving…" : resourceForm?.id ? "Save changes" : "Add resource"}</button>
+              <button disabled={saving||uploadingResource} className="inline-flex h-10 items-center gap-2 rounded-lg bg-cyan-400 px-4 text-sm font-bold text-slate-950 hover:bg-cyan-300 disabled:opacity-50"><Check size={15} />{saving||uploadingResource ? "Working…" : resourceForm?.id ? "Save changes" : "Add resource"}</button>
             </form>
           </div>
 
