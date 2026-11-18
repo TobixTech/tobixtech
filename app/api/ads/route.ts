@@ -81,12 +81,12 @@ function validatePayload(body: Record<string, unknown>, partial = false) {
   if (!partial || "interstitial_delay_seconds" in body)
     set("interstitial_delay_seconds", clamp(body.interstitial_delay_seconds, 10, 0))
   if (!partial || "starts_at" in body) {
-    const date = dateOrNull(body.starts_at)
+    const date = body.starts_at === undefined && !partial ? null : dateOrNull(body.starts_at)
     if (date === undefined) return { error: "Invalid start date." }
     set("starts_at", date)
   }
   if (!partial || "ends_at" in body) {
-    const date = dateOrNull(body.ends_at)
+    const date = body.ends_at === undefined && !partial ? null : dateOrNull(body.ends_at)
     if (date === undefined) return { error: "Invalid end date." }
     set("ends_at", date)
   }
@@ -118,7 +118,6 @@ export async function GET(request: NextRequest) {
   }
   const ads = (data ?? []).filter(item => {
     if (!safeAdHref(item.cta_link)) return false
-    if (variant === "interstitial" && item.placement !== "interstitial") return false
     return true
   })
   return NextResponse.json({ ads }, { headers: noStore })
