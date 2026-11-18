@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useParams } from "next/navigation"
 import { useCallback, useEffect, useState } from "react"
 import { createClient } from "@/lib/supabase/client"
+import { shuffleQuestionsForAttempt } from "@/lib/cbt/attempt-order"
 
 type Option = { id: string; label: string; text: string }
 type ReviewedQuestion = {
@@ -42,7 +43,7 @@ export default function CbtReviewPage() {
       setLoading(false)
       return
     }
-    setQuestions(data as ReviewedQuestion[])
+    setQuestions(shuffleQuestionsForAttempt((data as ReviewedQuestion[]).map(q=>({...q,id:q.question_id})),attemptId))
     // Bookmarks are not necessary to view an attempt; failure to read them is nonfatal.
     const {data:rows}=await dbRef.from("cbt_bookmarks").select("question_id")
       .in("question_id",(data as ReviewedQuestion[]).map(q=>q.question_id).length
@@ -81,7 +82,7 @@ export default function CbtReviewPage() {
     <header className="mt-6">
       <p className="text-xs font-semibold uppercase tracking-widest text-cyan-800">TobixFuoye Study</p>
       <h1 className="mt-2 text-2xl font-bold">Review your answers</h1>
-      <p className="mt-2 text-sm text-slate-600">Compare your choice with the correct answer. Bookmark any question to revisit later.</p>
+      <p className="mt-2 text-sm text-slate-600">Compare your choice with the correct answer in the same shuffled order you saw during the test. Bookmark any question to revisit later.</p>
     </header>
     {loading && <p className="mt-10 text-slate-600" role="status">Loading your submitted answers…</p>}
     {error && <p role="alert" className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">{error}</p>}
