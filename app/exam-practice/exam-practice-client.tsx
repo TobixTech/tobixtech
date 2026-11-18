@@ -363,7 +363,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                     </div>
                     <p className="mt-5 truncate text-xs font-bold uppercase tracking-[0.13em] text-cyan-700 dark:text-cyan-300">{exam.subject}</p>
                     <p className="mt-1 truncate text-xs font-medium text-slate-500 dark:text-slate-400">{exam.school}</p>
-                    <h3 className="mt-2 line-clamp-2 text-lg font-semibold leading-snug tracking-tight text-slate-900 dark:text-white">{exam.title}</h3>
+                    <h3 className="mt-2 line-clamp-2 text-lg font-semibold leading-snug tracking-tight text-slate-900 dark:text-white"><Link href={`/exam-practice/exams/${exam.id}`} className="hover:underline">{exam.title}</Link></h3>
                     <span className="mt-2 block text-xs font-medium text-slate-500 dark:text-slate-400">{exam.semester === "second" ? "Second" : "First"} semester</span>
                     <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
                       {exam.description || `${exam.subject} practice questions for ${exam.department}.`}
