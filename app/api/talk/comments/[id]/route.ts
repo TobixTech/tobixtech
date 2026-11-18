@@ -1,3 +1,4 @@
+import { hasTrustedAdminRole } from "@/lib/admin-role"
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
@@ -30,7 +31,7 @@ export async function DELETE(
     .maybeSingle()
   if (!row) return NextResponse.json({ error: "Not found" }, { status: 404 })
 
-  const isAdmin = Boolean(user.user_metadata?.is_admin)
+  const isAdmin = hasTrustedAdminRole(user)
   if (row.user_id !== user.id && !isAdmin) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 })
   }
