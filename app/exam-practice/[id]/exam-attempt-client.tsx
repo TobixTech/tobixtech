@@ -523,6 +523,7 @@ export default function ExamAttemptClient({
                 autoSubmitted.current=false
               }} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-cyan-400 px-4 text-sm font-bold text-slate-950 transition hover:bg-cyan-300"><RotateCcw size={15} /> Try again</button>
               <Link href="/exam-practice" className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-700 px-4 text-sm font-semibold text-slate-300 transition hover:border-cyan-400 hover:text-cyan-200">Return to exam library <ArrowRight size={16} /></Link>
+              <Link href="/exam-practice/progress" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-cyan-400/40 px-4 text-sm font-semibold text-cyan-200 hover:bg-cyan-400/10"><Target size={16}/> View my study progress</Link>
             </div>
             <p className="mt-4 text-xs text-slate-500">The completed attempt is saved on the server. Bookmarked review questions are also kept on this browser until account syncing is enabled.</p>
           </section>
