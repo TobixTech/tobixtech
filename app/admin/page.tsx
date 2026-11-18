@@ -1098,7 +1098,7 @@ export default function AdminPage() {
     try {
       const formData = new FormData()
       formData.append("files", file)
-      const res = await fetch("/api/upload/media", { method: "POST", body: formData })
+      const res = await fetch("/api/ads/upload", { method: "POST", body: formData })
       const data = await res.json().catch(() => ({}))
       if (!res.ok || !data.uploads?.[0]?.url) {
         flash(`Ad image upload failed: ${data.error ?? "Please try again."}`)
