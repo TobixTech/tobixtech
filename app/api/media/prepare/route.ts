@@ -37,10 +37,11 @@ export async function POST(request:Request) {
   const id=crypto.randomUUID()
   const key=`${purpose}/${id}.${MIME[mime].ext}`
   const token=secureAccessToken()
-  const signed=([
-   ["r2",signedObjectUrl("r2","PUT",key,300)],
-   ["b2",signedObjectUrl("b2","PUT",key,300)]
-  ] as const).filter((entry):entry is [ "r2"|"b2",string]=>Boolean(entry[1]))
+  const candidates:{provider:"r2"|"b2";url:string|null}[]=[
+   {provider:"r2",url:signedObjectUrl("r2","PUT",key,300)},
+   {provider:"b2",url:signedObjectUrl("b2","PUT",key,300)}
+  ]
+  const signed=candidates.filter((item):item is {provider:"r2"|"b2";url:string}=>item.url!==null)
   if(!signed.length)return NextResponse.json({error:"Storage temporarily unavailable"},{status:503})
   const {error}=await db.from("media_assets").insert({
    id,object_key:key,file_name:name,mime_type:mime,bytes:size,purpose,visibility:"public",
@@ -48,7 +49,7 @@ export async function POST(request:Request) {
   })
   if(error){console.error("[media/prepare] inventory error",error.code);return NextResponse.json({error:"Could not prepare upload"},{status:503})}
   return NextResponse.json({
-   id,uploadToken:token,uploads:signed.map(([provider,url])=>({provider,url})),
+   id,uploadToken:token,uploads:signed.map(({provider,url})=>({provider,url})),
    expiresIn:300,maxBytes:max
   },{headers:{"Cache-Control":"no-store"}})
  }catch{return NextResponse.json({error:"Could not prepare upload"},{status:400})}
