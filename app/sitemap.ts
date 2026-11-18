@@ -17,13 +17,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Fetch published blog posts, courses, AND Talk-to-Tobix threads.
   // Every published Talk post becomes its own indexable URL, so we want
   // Googlebot to discover them within hours of publishing.
-  const [{ data: posts }, { data: courses }, { data: talkPosts }] = await Promise.all([
+  const [{ data: posts }, { data: courses }, { data: talkPosts }, { data: practiceExams }, { data: cbtSets }] = await Promise.all([
     supabase.from("blog_posts").select("id, slug, created_at, updated_at").eq("published", true),
     supabase.from("courses").select("slug, created_at, updated_at").eq("is_published", true),
     supabase
       .from("talk_posts")
       .select("slug, created_at, updated_at")
       .eq("is_published", true),
+    supabase.from("practice_exams").select("id,created_at").eq("published",true),
+    supabase.from("cbt_exam_sets").select("id,created_at").eq("publish_status","published"),
   ])
 
   const NOW = new Date()
@@ -112,5 +114,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.86,
     }))
 
-  return [...staticRoutes, ...blogRoutes, ...courseRoutes, ...talkRoutes]
+  // Only canonical public exam description pages are indexed. The actual test/session routes stay private.
+  const examIds = new Set<string>()
+  const examRoutes: MetadataRoute.Sitemap = [...(practiceExams ?? []), ...(cbtSets ?? [])].flatMap(exam => {
+    if (examIds.has(exam.id)) return []
+    examIds.add(exam.id)
+    return [{ url: `${BASE}/exam-practice/exams/${exam.id}`, lastModified: new Date(exam.created_at), changeFrequency: "weekly" as const, priority: 0.79 }]
+  })
+  return [...staticRoutes, ...blogRoutes, ...courseRoutes, ...talkRoutes, ...examRoutes]
 }

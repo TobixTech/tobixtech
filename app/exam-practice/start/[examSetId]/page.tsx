@@ -3,13 +3,13 @@
 import { useParams, useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, BookOpenCheck, CheckCircle2, Clock3, GraduationCap, ShieldCheck, Sparkles, Target } from "lucide-react"
+import { ArrowLeft, ArrowRight, BookOpenCheck, CheckCircle2, Clock3, GraduationCap, ShieldCheck, Sparkles, Target, Snowflake } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import { EmailGateModal } from "@/components/email-gate-modal"
 import "../../study-motion.css"
 
 type Mode="practice"|"exam"
-type ExamSet={title:string;exam_type:string;duration_minutes:number}
+type ExamSet={title:string;exam_type:string;duration_minutes:number;is_frozen:boolean;semester:string}
 export default function StartCbtPage(){
   const {examSetId}=useParams<{examSetId:string}>()
   const router=useRouter()
@@ -24,7 +24,7 @@ export default function StartCbtPage(){
   useEffect(()=>{
     let mounted=true
     const db=createClient()
-    void db.from("cbt_exam_sets").select("title,exam_type,duration_minutes").eq("id",examSetId).eq("publish_status","published").maybeSingle()
+    void db.from("cbt_exam_sets").select("title,exam_type,duration_minutes,is_frozen,semester").eq("id",examSetId).eq("publish_status","published").maybeSingle()
       .then(({data,error})=>{
         if(!mounted)return
         if(!error && data){setExam(data as ExamSet);if(data.exam_type==="past_question")setMode("exam")}
@@ -34,7 +34,7 @@ export default function StartCbtPage(){
     return ()=>{mounted=false}
   },[examSetId])
   const start=async()=>{
-    if(busy||loading||!exam)return
+    if(busy||loading||!exam||exam.is_frozen)return
     setBusy(true);setError("")
     try{
       const db=createClient()
@@ -64,7 +64,8 @@ export default function StartCbtPage(){
           </div>
         </div>
       </header>
-      <section className="mt-8 rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_18px_60px_-40px_rgba(8,43,63,.3)] dark:border-slate-800 dark:bg-slate-900 sm:p-8">
+      {exam?.is_frozen && <section className="mt-6 rounded-3xl border border-cyan-300/30 bg-[#0b2436] p-8 text-center text-white"><Snowflake size={44} className="mx-auto animate-[spin_18s_linear_infinite] text-cyan-200"/><h2 className="mt-4 text-2xl font-bold">Frozen for this semester ❄️</h2><p className="mt-3 text-sm text-slate-300">This exam is still published, but new attempts are temporarily closed. Your saved results remain available.</p><Link href="/exam-practice" className="mt-5 inline-flex rounded-xl bg-cyan-300 px-5 py-3 text-sm font-bold text-slate-950">Explore open exams</Link></section>}
+      {!exam?.is_frozen && <section className="mt-8 rounded-[1.5rem] border border-slate-200 bg-white p-5 shadow-[0_18px_60px_-40px_rgba(8,43,63,.3)] dark:border-slate-800 dark:bg-slate-900 sm:p-8">
         <div className="mb-5 flex items-center gap-3"><Target size={22} className="text-cyan-700 dark:text-cyan-300"/><div><h2 className="text-xl font-bold">Choose your mode</h2><p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Pick the experience that fits today's study goal.</p></div></div>
         <fieldset className="grid gap-3 sm:grid-cols-2"><legend className="sr-only">Exam mode</legend>
           {([
@@ -97,7 +98,7 @@ export default function StartCbtPage(){
           <Link href="/exam-practice#exam-library" className="inline-flex min-h-11 items-center rounded-xl border border-slate-300 px-4 text-sm font-semibold">Go to classic exams</Link>
         </div>}
         <p className="mt-5 flex items-center justify-center gap-2 text-center text-xs text-slate-500 dark:text-slate-400"><Sparkles size={14}/> One question at a time. Less pressure, better focus.</p>
-      </section>
+      </section>}
     </div>
     {showStudentModal&&<EmailGateModal context="exam" onComplete={()=>{
       setShowStudentModal(false)

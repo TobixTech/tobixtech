@@ -18,6 +18,7 @@ import {
   Search,
   SearchX,
   Sparkles,
+  Snowflake,
   X,
 } from "lucide-react"
 import type { PracticeExam } from "@/lib/exam-practice"
@@ -179,6 +180,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
   const [school, setSchool] = useState("")
   const [department, setDepartment] = useState("")
   const [level, setLevel] = useState("")
+  const [semester, setSemester] = useState("")
   const [search, setSearch] = useState("")
   const schools = useMemo(() => [...new Set(initialExams.map(exam => exam.school).filter(Boolean))].sort(), [initialExams])
   const params = new URLSearchParams()
@@ -210,12 +212,13 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
   const filteredExams = useMemo(() => {
     const query = search.trim().toLowerCase()
     return exams.filter(exam =>
+      (!semester || exam.semester === semester) &&
       `${exam.title} ${exam.school} ${exam.subject} ${exam.department} ${exam.level}`.toLowerCase().includes(query)
     )
-  }, [exams, search])
+  }, [exams, search, semester])
 
-  const hasFilters = Boolean(school || department || level || search)
-  const resetFilters = () => { setSchool(""); setDepartment(""); setLevel(""); setSearch("") }
+  const hasFilters = Boolean(school || department || level || search || semester)
+  const resetFilters = () => { setSchool(""); setDepartment(""); setLevel(""); setSearch(""); setSemester("") }
   const changeSchool = (value: string) => { setSchool(value); setDepartment(""); setLevel("") }
   const subjectCount = new Set(exams.map(exam => exam.subject)).size
   const departmentCount = new Set(exams.map(exam => exam.department)).size
@@ -272,7 +275,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
             ))}
           </div>
           <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_12px_40px_-28px_rgba(15,23,42,0.25)] dark:border-slate-800 dark:bg-slate-900/80 sm:p-5">
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
               <label className="block min-w-0">
                 <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">Search the library</span>
                 <span className="relative block">
@@ -293,6 +296,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
               <FilterSelect label="School" value={school} onChange={changeSchool} allLabel="All schools" options={schools} />
               <FilterSelect label="Department" value={department} onChange={setDepartment} allLabel="All departments" options={departments} />
               <FilterSelect label="Level" value={level} onChange={setLevel} allLabel="All levels" options={levels} />
+              <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Semester<select aria-label="Semester" value={semester} onChange={e => setSemester(e.target.value)} className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium normal-case text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"><option value="">All semesters</option><option value="first">First semester</option><option value="second">Second semester</option></select></label>
             </div>
             <div className="mt-4 flex min-h-8 flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 dark:border-slate-800">
               <p aria-live="polite" className="text-sm text-slate-600 dark:text-slate-400">
@@ -359,7 +363,8 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                     </div>
                     <p className="mt-5 truncate text-xs font-bold uppercase tracking-[0.13em] text-cyan-700 dark:text-cyan-300">{exam.subject}</p>
                     <p className="mt-1 truncate text-xs font-medium text-slate-500 dark:text-slate-400">{exam.school}</p>
-                    <h3 className="mt-2 line-clamp-2 text-lg font-semibold leading-snug tracking-tight text-slate-900 dark:text-white">{exam.title}</h3>
+                    <h3 className="mt-2 line-clamp-2 text-lg font-semibold leading-snug tracking-tight text-slate-900 dark:text-white"><Link href={`/exam-practice/exams/${exam.id}`} className="hover:underline">{exam.title}</Link></h3>
+                    <span className="mt-2 block text-xs font-medium text-slate-500 dark:text-slate-400">{exam.semester === "second" ? "Second" : "First"} semester</span>
                     <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
                       {exam.description || `${exam.subject} practice questions for ${exam.department}.`}
                     </p>
@@ -372,10 +377,10 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                       <p className="mb-3 flex items-center gap-1.5 truncate text-xs text-slate-500 dark:text-slate-400"><Check size={13} className="shrink-0 text-emerald-600 dark:text-emerald-400" />{exam.department}</p>
                       <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
                         <Link
-                          href={`/exam-practice/${exam.id}`}
+                          href={exam.is_frozen ? `/exam-practice/exams/${exam.id}` : `/exam-practice/${exam.id}`}
                           className="flex min-h-12 items-center justify-between rounded-xl bg-[#071b2b] px-4 text-sm font-semibold text-white transition duration-200 hover:bg-cyan-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-600 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300"
                         >
-                          Start practice
+                          {exam.is_frozen ? <><Snowflake size={17} className="text-cyan-200" /> Frozen for semester</> : "Start practice"}
                           <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
                         </Link>
                         <button type="button" onClick={()=>toggleExam(exam)}
