@@ -3,6 +3,7 @@
 import type React from "react"
 
 import { useState } from "react"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -14,38 +15,38 @@ export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const { toast } = useToast()
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
+  const [receipt,setReceipt] = useState("")
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (isSubmitting) return
+    const form=event.currentTarget
+    const formData=new FormData(form)
     setIsSubmitting(true)
-
-    const formData = new FormData(e.currentTarget)
-    const data = {
-      name: formData.get("name"),
-      email: formData.get("email"),
-      subject: formData.get("subject"),
-      message: formData.get("message"),
-    }
-
+    setReceipt("")
     try {
-      // Simulate form submission
-      await new Promise((resolve) => setTimeout(resolve, 2000))
-
-      toast({
-        title: "Message Sent!",
-        description: "Thank you for your message. I'll get back to you soon.",
+      const response=await fetch("/api/feedback",{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          kind:"contact",
+          name:String(formData.get("name")||""),
+          email:String(formData.get("email")||""),
+          subject:String(formData.get("subject")||""),
+          message:String(formData.get("message")||""),
+          pagePath:window.location.pathname,
+        }),
       })
-
-      // Reset form
-      e.currentTarget.reset()
-    } catch (error) {
+      const body=await response.json().catch(()=>null)
+      if(!response.ok || body?.success!==true)throw new Error(body?.error||"Unable to save your message")
+      setReceipt(String(body.reference||""))
+      form.reset()
+      toast({title:"Message received",description:"Your message was saved. Reference: "+body.reference+"."})
+    }catch(error){
       toast({
-        title: "Error",
-        description: "Something went wrong. Please try again.",
-        variant: "destructive",
+        title:"Message not sent",
+        description:error instanceof Error?error.message:"Please try again.",
+        variant:"destructive",
       })
-    } finally {
-      setIsSubmitting(false)
-    }
+    }finally{setIsSubmitting(false)}
   }
 
   return (
@@ -57,8 +58,7 @@ export default function ContactPage() {
             Get In <span className="text-blue-500">Touch</span>
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Ready to start your next project or have questions about my courses? I'd love to hear from you. Let's create
-            something amazing together.
+            Questions, student support, partnership ideas or a project enquiry? Send a real message to TobixFuoye or share an improvement idea.
           </p>
         </div>
 
@@ -116,7 +116,7 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold">Response Time</h3>
-                    <p className="text-gray-600 dark:text-gray-300">Within 24 hours</p>
+                    <p className="text-gray-600 dark:text-gray-300">As soon as the team is available</p>
                   </div>
                 </div>
               </CardContent>
@@ -159,6 +159,7 @@ export default function ContactPage() {
               <CardTitle>Send Me a Message</CardTitle>
             </CardHeader>
             <CardContent>
+              <p className="mb-5 text-sm leading-6 text-gray-600 dark:text-gray-300">This form sends your message to the private TobixFuoye admin inbox. For a bug report, feature request, public rating or contribution, use <Link href="/feedback" className="font-semibold text-cyan-700 underline dark:text-cyan-300">Feedback & Support</Link>.</p>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
@@ -201,6 +202,7 @@ export default function ContactPage() {
                   />
                 </div>
 
+                {receipt&&<p role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-950">Your message was saved. Reference: <strong>{receipt}</strong>.</p>}
                 <Button type="submit" disabled={isSubmitting} className="w-full bg-blue-500 hover:bg-blue-600">
                   {isSubmitting ? (
                     <>
