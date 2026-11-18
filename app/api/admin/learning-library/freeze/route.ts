@@ -6,7 +6,7 @@ async function requireAdmin() {
   const session = await createClient()
   const { data: { user }, error } = await session.auth.getUser()
   // User metadata is writable by the user. Only trusted app_metadata can authorize this mutation.
-  return !error && user?.app_metadata?.role === "admin" ? user : null
+  return !error && (user?.app_metadata?.role === "admin" || user?.app_metadata?.is_admin === true) ? user : null
 }
 
 export async function POST(request: Request) {
