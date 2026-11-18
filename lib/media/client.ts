@@ -16,9 +16,20 @@ export async function uploadToMediaStorage(file:File,purpose:UploadPurpose,partn
   body:JSON.stringify({purpose,fileName:file.name,contentType:file.type,size:file.size,partnerToken})
  })) as Pending
  const results=await Promise.allSettled(pending.uploads.map(async({provider,url})=>{
-   const response=await fetch(url,{method:"PUT",headers:{"Content-Type":file.type},body:file})
-   if(!response.ok)throw new Error(`${provider} rejected upload: ${response.status}`)
-   return provider
+   // Retry a transient network error once. URL is valid for five minutes.
+   let lastError:unknown=null
+   for(let attempt=0;attempt<2;attempt++){
+     try{
+       const response=await fetch(url,{method:"PUT",headers:{"Content-Type":file.type},body:file})
+       if(response.ok)return provider
+       if(response.status>=400&&response.status<500)throw new Error(`${provider} rejected upload (${response.status}). Check CORS and signed credentials.`)
+       lastError=new Error(`${provider} returned HTTP ${response.status}`)
+     }catch(error){
+       lastError=error
+       if(error instanceof Error && error.message.includes("Check CORS"))break
+     }
+   }
+   throw lastError instanceof Error?lastError:new Error(`${provider} upload failed`)
  }))
  if(!results.some(result=>result.status==="fulfilled"))
   throw new Error("Both storage providers could not accept your file. Please retry.")
