@@ -4,11 +4,11 @@ import Link from "next/link"
 import { useCallback, useEffect, useMemo, useState } from "react"
 import {
   ArrowLeft, ArrowRight, Award, BookOpen, CalendarDays, CheckCircle2, Clock3,
-  Flame, GraduationCap, Layers3, LineChart, RefreshCw, ShieldCheck, Sparkles,
+  Flame, GraduationCap, Layers3, RefreshCw, ShieldCheck, Sparkles,
   Target, TrendingUp, UserRound, Zap,
 } from "lucide-react"
 import { EmailGateModal } from "@/components/email-gate-modal"
-import { getDeviceId, getLocalEmail } from "@/lib/user-profile"
+import { ensureProfile, getDeviceId, getLocalEmail } from "@/lib/user-profile"
 
 type RecordItem = {
   id:string; examId:string; title:string; subject:string; published:boolean
@@ -256,7 +256,8 @@ export default function StudyProgressPage(){
     </div>
     {modal && <EmailGateModal context="exam" onComplete={()=>{
       setModal(false)
-      setRefresh(x=>x+1)
+      // Reconnect the recovered student record before requesting its statistics.
+      void ensureProfile().finally(()=>setRefresh(x=>x+1))
     }}/>}
   </main>
 }
