@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { SiteReviewPrompt } from "@/components/site-review-prompt"
 import { useCallback, useEffect, useRef, useState } from "react"
 import {
   ArrowLeft,
@@ -636,6 +637,7 @@ export default function ExamAttemptClient({
           </section>
         </div>
       )}
+      <SiteReviewPrompt enabled={Boolean(result)} />
       {showProfileModal && (
         <EmailGateModal
           context="exam"
