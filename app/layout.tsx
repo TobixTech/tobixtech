@@ -11,6 +11,7 @@ import { TobixEducationalOrgLd } from "@/components/seo/json-ld"
 import { ScreeningCalculatorProvider } from "@/components/screening-calculator"
 import { UserTrackingProvider } from "@/components/user-tracking-provider"
 import { InterstitialAdManager } from "@/components/interstitial-ad-manager"
+import { WeeklyFeedbackPrompt } from "@/components/weekly-feedback-prompt"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -296,6 +297,7 @@ export default function RootLayout({
           </UserTrackingProvider>
   <Toaster />
   <InterstitialAdManager />
+          <WeeklyFeedbackPrompt />
   </ThemeProvider>
       </body>
     </html>
