@@ -25,3 +25,19 @@
 @media(prefers-reduced-motion:reduce) {
  .study-stage *, .study-stage *::before,.study-stage *::after,.study-entrance,.study-course-card { animation:none!important;transition:none!important;transform:none!important; }
 }
+
+/* Semester freeze visual identity: decorative snow, never a click-blocking layer. */
+.freeze-panel,.freeze-card{isolation:isolate}
+.freeze-card{border-color:rgba(103,232,249,.42)!important;box-shadow:0 0 0 1px rgba(103,232,249,.12),0 18px 48px -30px rgba(8,145,178,.5)!important}
+.freeze-glass{background:linear-gradient(115deg,rgba(8,47,73,.12),rgba(125,211,252,.12) 42%,rgba(224,242,254,.08) 60%,rgba(8,47,73,.12));backdrop-filter:saturate(1.1)}
+.freeze-sheen{background:linear-gradient(115deg,transparent 26%,rgba(186,230,253,.15) 45%,transparent 63%);background-size:230% 100%;animation:freezeShimmer 6s ease-in-out infinite}
+.freeze-crystal{background:radial-gradient(circle,rgba(125,211,252,.26),rgba(56,189,248,0) 70%);filter:blur(12px);animation:freezePulse 5s ease-in-out infinite}
+.freeze-flake{animation:freezeDrift 7s ease-in-out infinite;filter:drop-shadow(0 0 5px rgba(125,211,252,.5))}
+.freeze-spin{animation:freezeTurn 14s linear infinite}
+@keyframes freezeShimmer{0%,100%{background-position:-100% 0}55%{background-position:100% 0}}
+@keyframes freezePulse{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes freezeDrift{0%,100%{opacity:.24;transform:translate(0,0) rotate(0)}45%{opacity:.75;transform:translate(-12px,18px) rotate(35deg)}70%{opacity:.4;transform:translate(6px,28px) rotate(65deg)}}
+@keyframes freezeTurn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+ .freeze-sheen,.freeze-crystal,.freeze-flake,.freeze-spin{animation:none!important}
+}
