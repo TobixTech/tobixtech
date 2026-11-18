@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { SiteReviewPrompt } from "@/components/site-review-prompt"
 import { useParams } from "next/navigation"
 import { useEffect, useState } from "react"
 import { ArrowLeft, ArrowRight, BookOpenCheck, CheckCircle2, Clock3, RotateCcw, Target, Trophy, XCircle } from "lucide-react"
@@ -90,5 +91,6 @@ export default function CbtResultPage(){
         </div>
       </>}
     </div>
+    <SiteReviewPrompt enabled={Boolean(result)}/>
   </main>
 }
