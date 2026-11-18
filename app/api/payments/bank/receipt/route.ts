@@ -1,5 +1,4 @@
-import { put } from "@vercel/blob"
-import { randomUUID } from "node:crypto"
+import { uploadStoredFile } from "@/lib/media/service"
 import { NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
 
@@ -18,8 +17,9 @@ export async function POST(req: NextRequest) {
     const { data: payment } = await db.from("booking_payments").select("id, payment_method, receipt_status").eq("id", paymentId).maybeSingle()
     if (!payment || payment.payment_method !== "bank_transfer") return NextResponse.json({ error: "Bank-transfer payment not found" }, { status: 404 })
     if (payment.receipt_status === "approved") return NextResponse.json({ error: "This receipt has already been approved" }, { status: 409 })
-    const blob = await put(`payment-receipts/${paymentId}/${randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "-")}`, file, { access: "public", contentType: file.type, addRandomSuffix: false })
-    const { error } = await db.from("booking_payments").update({ receipt_url: blob.pathname, receipt_status: "pending", receipt_note: null }).eq("id", paymentId)
+    const stored = await uploadStoredFile(file,"receipt")
+    if (!stored) return NextResponse.json({ error: "Receipt storage is temporarily unavailable" }, { status: 503 })
+    const { error } = await db.from("booking_payments").update({ receipt_url: stored.url, receipt_status: "pending", receipt_note: null }).eq("id", paymentId)
     if (error) return NextResponse.json({ error: "Could not save receipt" }, { status: 500 })
     return NextResponse.json({ ok: true, status: "pending" })
   } catch (error) {
