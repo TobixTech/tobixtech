@@ -2856,11 +2856,11 @@ export default function AdminPage() {
                       <Field label="Frequency (0 = every eligible slot)">
                         <input type="number" min="0" value={editingAd.frequency ?? 0} onChange={(e) => setEditingAd({ ...editingAd, frequency: Math.max(0, Number(e.target.value)) })} className={inputCls} />
                       </Field>
-                      <Field label="Creative delay (interstitial timing is managed globally)">
-                        <input type="number" min="0" value={editingAd.interstitial_delay_seconds ?? 0} onChange={(e) => setEditingAd({ ...editingAd, interstitial_delay_seconds: Math.max(0, Number(e.target.value)) })} className={inputCls} />
+                      <Field label="Legacy ad delay (interstitials use the global 3s/6s timing)">
+                        <input type="number" min="0" disabled={editingAd.variant === "interstitial"} value={editingAd.interstitial_delay_seconds ?? 0} onChange={(e) => setEditingAd({ ...editingAd, interstitial_delay_seconds: Math.max(0, Number(e.target.value)) })} className={inputCls + " disabled:cursor-not-allowed disabled:opacity-50"} />
                       </Field>
-                      <Field label="Max impressions per session (interstitial always limited to 1)">
-                        <input type="number" min="0" value={editingAd.max_impressions_per_session ?? 0} onChange={(e) => setEditingAd({ ...editingAd, max_impressions_per_session: Math.max(0, Number(e.target.value)) })} className={inputCls} />
+                      <Field label="Max impressions per session (0 means up to 3 per session for non-interstitials)">
+                        <input type="number" min="0" disabled={editingAd.variant === "interstitial"} value={editingAd.variant === "interstitial" ? 1 : (editingAd.max_impressions_per_session ?? 3)} onChange={(e) => setEditingAd({ ...editingAd, max_impressions_per_session: Math.max(0, Number(e.target.value)) })} className={inputCls + " disabled:cursor-not-allowed disabled:opacity-50"} />
                       </Field>
                       <Field label="Page Target">
                         <select value={editingAd.page_target ?? "all"} onChange={(e) => setEditingAd({ ...editingAd, page_target: e.target.value })} className={inputCls}>
