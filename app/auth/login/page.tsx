@@ -1,3 +1,4 @@
+import { hasTrustedAdminRole } from "@/lib/admin-role"
 "use client"
 
 import { useState, useEffect } from "react"
@@ -113,7 +114,7 @@ export default function AdminLoginPage() {
       return
     }
 
-    const isAdmin = data.user?.user_metadata?.is_admin === true
+    const isAdmin = data.hasTrustedAdminRole(user)
     if (!isAdmin) {
       await supabase.auth.signOut()
       setError("Access denied. Admin credentials required.")
