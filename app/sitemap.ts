@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next"
 import { createClient } from "@/lib/supabase/server"
+import { listPublishedExams } from "@/lib/exam-practice"
+import { loadCbtCatalog } from "@/lib/cbt/catalog"
 
 const BASE = "https://tobixfuoye.com.ng"
 
@@ -10,6 +12,8 @@ const BASE = "https://tobixfuoye.com.ng"
 // surface as multiple results across image search.
 const IKEH_PHOTO = `${BASE}/ikeh-dominion.jpg`
 const TOBIX_LOGO = `${BASE}/icon.svg?v=3`
+
+export const revalidate = 300
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const supabase = await createClient()
@@ -31,56 +35,56 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Highest priority — FUOYE pages (most searched)
     // Include Ikeh's photo on the homepage too so it shows up alongside
     // branded "Tobix Technology" queries in Google Images.
-    { url: BASE, lastModified: NOW, changeFrequency: "daily", priority: 1.0, images: [IKEH_PHOTO, TOBIX_LOGO] },
-    { url: `${BASE}/accommodation`, lastModified: NOW, changeFrequency: "daily", priority: 0.99 },
-    { url: `${BASE}/admission`, lastModified: NOW, changeFrequency: "weekly", priority: 0.98 },
-    { url: `${BASE}/jamb-guide`, lastModified: NOW, changeFrequency: "weekly", priority: 0.97 },
+    { url: BASE, changeFrequency: "daily", priority: 1.0, images: [IKEH_PHOTO, TOBIX_LOGO] },
+    { url: `${BASE}/accommodation`, changeFrequency: "daily", priority: 0.99 },
+    { url: `${BASE}/admission`, changeFrequency: "weekly", priority: 0.98 },
+    { url: `${BASE}/jamb-guide`, changeFrequency: "weekly", priority: 0.97 },
     // Personal brand & authority — include Ikeh's photo as a sitemap image
     // so Google picks it up as the feature image of each of these pages.
-    { url: `${BASE}/about`, lastModified: NOW, changeFrequency: "monthly", priority: 0.9, images: [IKEH_PHOTO] },
-    { url: `${BASE}/about-authority`, lastModified: NOW, changeFrequency: "monthly", priority: 0.95, images: [IKEH_PHOTO] },
-    { url: `${BASE}/projects`, lastModified: NOW, changeFrequency: "monthly", priority: 0.85 },
-    { url: `${BASE}/projects/frixtalk`, lastModified: NOW, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${BASE}/projects/mobix-tv`, lastModified: NOW, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${BASE}/skills`, lastModified: NOW, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE}/about`, changeFrequency: "monthly", priority: 0.9, images: [IKEH_PHOTO] },
+    { url: `${BASE}/about-authority`, changeFrequency: "monthly", priority: 0.95, images: [IKEH_PHOTO] },
+    { url: `${BASE}/projects`, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${BASE}/projects/frixtalk`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/projects/mobix-tv`, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${BASE}/skills`, changeFrequency: "monthly", priority: 0.8 },
     // Courses (monetization)
-    { url: `${BASE}/courses`, lastModified: NOW, changeFrequency: "weekly", priority: 0.95 },
-    { url: `${BASE}/courses/google-ads-mastery`, lastModified: NOW, changeFrequency: "monthly", priority: 0.85 },
-    { url: `${BASE}/courses/meta-facebook-ads`, lastModified: NOW, changeFrequency: "monthly", priority: 0.85 },
-    { url: `${BASE}/courses/tiktok-ads-mastery`, lastModified: NOW, changeFrequency: "monthly", priority: 0.85 },
-    { url: `${BASE}/courses/pinterest-ads-pro`, lastModified: NOW, changeFrequency: "monthly", priority: 0.82 },
-    { url: `${BASE}/courses/snapchat-ads-advanced`, lastModified: NOW, changeFrequency: "monthly", priority: 0.82 },
-    { url: `${BASE}/courses/react-nextjs-bootcamp`, lastModified: NOW, changeFrequency: "monthly", priority: 0.85 },
-    { url: `${BASE}/courses/web-development-fundamentals`, lastModified: NOW, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${BASE}/courses`, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${BASE}/courses/google-ads-mastery`, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${BASE}/courses/meta-facebook-ads`, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${BASE}/courses/tiktok-ads-mastery`, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${BASE}/courses/pinterest-ads-pro`, changeFrequency: "monthly", priority: 0.82 },
+    { url: `${BASE}/courses/snapchat-ads-advanced`, changeFrequency: "monthly", priority: 0.82 },
+    { url: `${BASE}/courses/react-nextjs-bootcamp`, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${BASE}/courses/web-development-fundamentals`, changeFrequency: "monthly", priority: 0.85 },
     // Community / FUOYE tools
-    { url: `${BASE}/community`, lastModified: NOW, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${BASE}/exam-practice`, lastModified: NOW, changeFrequency: "daily", priority: 0.9 },
-    { url: `${BASE}/study-resources`, lastModified: NOW, changeFrequency: "daily", priority: 0.9 },
-    { url: `${BASE}/student-tools`, lastModified: NOW, changeFrequency: "monthly", priority: 0.75 },
+    { url: `${BASE}/community`, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${BASE}/exam-practice`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${BASE}/study-resources`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${BASE}/student-tools`, changeFrequency: "monthly", priority: 0.75 },
     // Talk to Tobix — community board index page. Individual threads are
     // appended below as dynamic entries.
-    { url: `${BASE}/talk`, lastModified: NOW, changeFrequency: "hourly", priority: 0.95 },
+    { url: `${BASE}/talk`, changeFrequency: "hourly", priority: 0.95 },
     // Talk-to-Tobix category landing pages — each one is its own indexable
     // hub for the long-tail query "FUOYE <topic>" (e.g. "FUOYE admission",
     // "FUOYE accommodation"). Keeping them at high priority so Google
     // indexes them ahead of individual threads.
-    { url: `${BASE}/talk/category/admission`, lastModified: NOW, changeFrequency: "daily", priority: 0.9 },
-    { url: `${BASE}/talk/category/accommodation`, lastModified: NOW, changeFrequency: "daily", priority: 0.9 },
-    { url: `${BASE}/talk/category/jamb`, lastModified: NOW, changeFrequency: "daily", priority: 0.9 },
-    { url: `${BASE}/talk/category/courses`, lastModified: NOW, changeFrequency: "daily", priority: 0.88 },
-    { url: `${BASE}/talk/category/student-life`, lastModified: NOW, changeFrequency: "daily", priority: 0.88 },
-    { url: `${BASE}/talk/category/general`, lastModified: NOW, changeFrequency: "daily", priority: 0.85 },
+    { url: `${BASE}/talk/category/admission`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${BASE}/talk/category/accommodation`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${BASE}/talk/category/jamb`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${BASE}/talk/category/courses`, changeFrequency: "daily", priority: 0.88 },
+    { url: `${BASE}/talk/category/student-life`, changeFrequency: "daily", priority: 0.88 },
+    { url: `${BASE}/talk/category/general`, changeFrequency: "daily", priority: 0.85 },
     // FAQ — high-leverage rich-result page for long-tail student queries.
-    { url: `${BASE}/faq`, lastModified: NOW, changeFrequency: "weekly", priority: 0.92 },
-    { url: `${BASE}/tobix-ai`, lastModified: NOW, changeFrequency: "monthly", priority: 0.8, images: [IKEH_PHOTO, TOBIX_LOGO] },
-    { url: `${BASE}/blog`, lastModified: NOW, changeFrequency: "daily", priority: 0.88 },
-    { url: `${BASE}/contact`, lastModified: NOW, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE}/become-tutor`, lastModified: NOW, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/faq`, changeFrequency: "weekly", priority: 0.92 },
+    { url: `${BASE}/tobix-ai`, changeFrequency: "monthly", priority: 0.8, images: [IKEH_PHOTO, TOBIX_LOGO] },
+    { url: `${BASE}/blog`, changeFrequency: "daily", priority: 0.88 },
+    { url: `${BASE}/contact`, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${BASE}/become-tutor`, changeFrequency: "monthly", priority: 0.7 },
     // Human-readable HTML sitemap page — helps crawlers & users alike
-    { url: `${BASE}/sitemap`, lastModified: NOW, changeFrequency: "weekly", priority: 0.75 },
+    { url: `${BASE}/sitemap`, changeFrequency: "weekly", priority: 0.75 },
     // Legal — required for Meta Live mode, Paystack onboarding, and NDPR/GDPR compliance
-    { url: `${BASE}/privacy`, lastModified: NOW, changeFrequency: "yearly", priority: 0.6 },
-    { url: `${BASE}/data-deletion`, lastModified: NOW, changeFrequency: "yearly", priority: 0.55 },
+    { url: `${BASE}/privacy`, changeFrequency: "yearly", priority: 0.6 },
+    { url: `${BASE}/data-deletion`, changeFrequency: "yearly", priority: 0.55 },
   ]
 
   // Dynamic blog posts
@@ -112,5 +116,35 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.86,
     }))
 
-  return [...staticRoutes, ...blogRoutes, ...courseRoutes, ...talkRoutes]
+  // Crawlable exam INFO pages only. Never expose actual exam sessions,
+  // answer sheets, drafts or zero-question sets to search engines.
+  // Frozen published exams remain discoverable as an honest semester archive.
+  const [classicResult,catalogResult]=await Promise.allSettled([
+    listPublishedExams(),loadCbtCatalog(),
+  ])
+  if(classicResult.status==="rejected")console.error("[sitemap] Classic exam listings unavailable",classicResult.reason)
+  if(catalogResult.status==="rejected")console.error("[sitemap] CBT course listings unavailable",catalogResult.reason)
+
+  const classicExamRoutes:MetadataRoute.Sitemap=(classicResult.status==="fulfilled"?classicResult.value:[])
+    .map(exam=>({
+      url:`${BASE}/exam-practice/exams/${exam.id}`,
+      changeFrequency:"weekly" as const,
+      priority:0.79,
+    }))
+  const catalog=catalogResult.status==="fulfilled"?catalogResult.value:null
+  const studyCourseRoutes:MetadataRoute.Sitemap=(catalog?.courses??[])
+    .filter(course=>course.sets.some(set=>set.question_count>0))
+    .map(course=>({
+      url:`${BASE}/exam-practice/course/${course.id}`,
+      changeFrequency:"weekly" as const,
+      priority:0.8,
+    }))
+  const setRoutes:MetadataRoute.Sitemap=(catalog?.mode==="cbt"?catalog.courses:[])
+    .flatMap(course=>course.sets.filter(set=>!set.legacy && set.question_count>0).map(set=>({
+      url:`${BASE}/exam-practice/sets/${set.id}`,
+      changeFrequency:"weekly" as const,
+      priority:0.78,
+    })))
+  return [...staticRoutes,...blogRoutes,...courseRoutes,...talkRoutes,
+    ...classicExamRoutes,...studyCourseRoutes,...setRoutes]
 }
