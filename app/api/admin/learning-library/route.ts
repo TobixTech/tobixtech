@@ -1,3 +1,4 @@
+import { hasTrustedAdminRole } from "@/lib/admin-role"
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
@@ -5,7 +6,7 @@ import { createServiceClient } from "@/lib/supabase/service"
 async function requireAdmin() {
   const session = await createClient()
   const { data: { user } } = await session.auth.getUser()
-  return user?.app_metadata?.role === "admin" || user?.app_metadata?.is_admin === true ? user : null
+  return hasTrustedAdminRole(user) ? user : null
 }
 
 function text(value: unknown, max = 5000) {
