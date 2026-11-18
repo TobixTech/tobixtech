@@ -48,6 +48,7 @@ export default function CbtTestPage() {
   const [secondsLeft,setSecondsLeft] = useState<number | null>(null)
   const [online,setOnline] = useState(true)
   const [canSubmit,setCanSubmit] = useState(false)
+  const [confirmSubmit,setConfirmSubmit] = useState(false)
   const answersRef = useRef<Record<string,string>>({})
   const stateRef = useRef<AttemptState | null>(null)
   const flushLock = useRef(false)
@@ -241,7 +242,7 @@ export default function CbtTestPage() {
           onClick={()=>setCanSubmit(true)}>Finish test</button>}
         {(canSubmit || expired) && <div className="flex flex-wrap items-center gap-3">
           <p className="text-sm">{questions.length-answeredCount} unanswered. Submit your test?</p>
-          <button disabled={busy || pending>0 || !online} onClick={()=>void submit()}
+          <button disabled={busy || pending>0 || !online} onClick={()=>setConfirmSubmit(true)}
             className="min-h-11 rounded-lg bg-slate-900 px-6 font-semibold text-white disabled:opacity-40">
             {busy?"Submitting…":"Submit test"}
           </button>
@@ -249,5 +250,27 @@ export default function CbtTestPage() {
         </div>}
       </footer>
     </>}
+    {confirmSubmit && state && !busy && <div className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+      onMouseDown={event=>{if(event.currentTarget===event.target)setConfirmSubmit(false)}}>
+      <section role="alertdialog" aria-modal="true" aria-labelledby="cbt-confirm-title" aria-describedby="cbt-confirm-detail"
+        onKeyDown={event=>{if(event.key==="Escape"){event.preventDefault();setConfirmSubmit(false)}}}
+        className="w-full max-w-md rounded-2xl border border-cyan-200/30 bg-white p-6 text-slate-900 shadow-2xl sm:p-8">
+        <h2 id="cbt-confirm-title" className="text-2xl font-bold">Submit your test?</h2>
+        <p id="cbt-confirm-detail" className="mt-3 text-sm leading-6 text-slate-600">
+          You answered <strong>{answeredCount} of {questions.length}</strong> questions.
+          {questions.length>answeredCount && <> <strong className="text-amber-800">{questions.length-answeredCount} unanswered</strong> will remain unanswered.</>}
+          {" "}You cannot change your answers after submission.
+        </p>
+        {expired && <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">Time has ended. Only server-saved answers will count.</p>}
+        {(pending>0 || !online) && <p className="mt-3 text-sm text-amber-900">You have unsynced answers. Reconnect before submitting.</p>}
+        <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row">
+          <button type="button" autoFocus onClick={()=>setConfirmSubmit(false)}
+            className="min-h-12 flex-1 rounded-xl border border-slate-300 px-4 font-semibold">Keep answering</button>
+          <button type="button" disabled={busy || pending>0 || !online}
+            onClick={()=>{setConfirmSubmit(false);void submit()}}
+            className="min-h-12 flex-1 rounded-xl bg-cyan-800 px-4 font-bold text-white disabled:opacity-40">Yes, submit</button>
+        </div>
+      </section>
+    </div>}
   </main>
 }
