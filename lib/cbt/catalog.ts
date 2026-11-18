@@ -70,11 +70,19 @@ export async function loadCbtCatalog(): Promise<Catalog> {
   const ids = published.map(s=>s.id)
   const counts = new Map<string,number>()
   if(ids.length) {
-    const {data:rows,error} = await db.from("cbt_questions").select("exam_set_id").in("exam_set_id",ids)
-    if(!error) for(const row of rows??[]) counts.set(row.exam_set_id,(counts.get(row.exam_set_id)??0)+1)
+    // COUNT rather than fetching question rows; avoids PostgREST's default
+    // row limit silently hiding some published sets from the catalog/sitemap.
+    const results=await Promise.all(ids.map(async id=>{
+      const {count,error}=await db.from("cbt_questions").select("id",{count:"exact",head:true})
+        .eq("exam_set_id",id)
+      if(error)throw error
+      return {id,count:count??0}
+    }))
+    for(const {id,count} of results)counts.set(id,count)
   }
   const byCourse=new Map<string,CatalogSet[]>()
   for(const set of published) {
+    if((counts.get(set.id)??0)===0)continue // Never offer an empty set as a live exam.
     const existing=byCourse.get(set.course_id)??[]
     existing.push({id:set.id,course_id:set.course_id,title:set.title,description:set.description,
       duration_minutes:set.duration_minutes,exam_type:set.exam_type as CatalogSet["exam_type"],
