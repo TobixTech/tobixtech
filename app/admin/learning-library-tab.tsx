@@ -16,6 +16,8 @@ import {
   RefreshCw,
   Trash2,
   Upload,
+  Snowflake,
+  Sun,
   X,
 } from "lucide-react"
 
@@ -31,6 +33,8 @@ type Exam = {
   duration_minutes: number
   total_questions: number
   published: boolean
+  semester: "first" | "second"
+  is_frozen: boolean
 }
 
 type Question = {
@@ -76,6 +80,8 @@ const blankExam: ExamForm = {
   course_code: "",
   duration_minutes: 30,
   published: false,
+  semester: "first",
+  is_frozen: false,
 }
 const blankQuestion = (examId = ""): QuestionForm => ({
   exam_id: examId,
@@ -319,6 +325,7 @@ export function LearningLibraryTab() {
   const [data, setData] = useState<LibraryData>({ exams: [], questions: [], resources: [] })
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
+  const [freezing, setFreezing] = useState(false)
   const [message, setMessage] = useState("")
   const [error, setError] = useState("")
   const [examForm, setExamForm] = useState<ExamForm | null>(null)
@@ -377,6 +384,18 @@ export function LearningLibraryTab() {
     }
   }
 
+  async function setFreeze(payload: { semester?: "first" | "second"; examId?: string }, frozen: boolean) {
+    setFreezing(true); setError(""); setMessage("")
+    try {
+      await requestLibrary("/api/admin/learning-library/freeze", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...payload, frozen }),
+      })
+      setMessage(frozen ? "Exams frozen successfully." : "Exams unfrozen successfully.")
+      await load()
+    } catch (err) { setError(err instanceof Error ? err.message : "Unable to update freeze status") }
+    finally { setFreezing(false) }
+  }
   const currentQuestions = data.questions.filter(question => question.exam_id === selectedExam)
   const currentExam = data.exams.find(exam => exam.id === selectedExam)
 
@@ -409,6 +428,13 @@ export function LearningLibraryTab() {
       {!loading && section === "exams" && (
         <div className="grid gap-5 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <section className="space-y-3">
+            <div className="grid gap-3 sm:grid-cols-2">
+              {(["first","second"] as const).map(semester => {
+                const semesterExams=data.exams.filter(exam=>exam.semester===semester)
+                const allFrozen=semesterExams.length>0 && semesterExams.every(exam=>exam.is_frozen)
+                return <div key={semester} className="rounded-2xl border border-cyan-600/25 bg-slate-950 p-4"><div className="flex items-center justify-between gap-2"><div><p className="text-sm font-semibold capitalize text-white">{semester} semester</p><p className="mt-1 text-xs text-slate-400">{semesterExams.length} exams · {semesterExams.filter(e=>e.is_frozen).length} frozen</p></div>{allFrozen?<Snowflake size={25} className="animate-pulse text-cyan-300"/>:<Sun size={25} className="text-amber-300"/>}</div><button type="button" disabled={freezing||semesterExams.length===0} onClick={()=>void setFreeze({semester},!allFrozen)} className="mt-4 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-3 text-xs font-bold text-cyan-200 hover:bg-cyan-400/20 disabled:opacity-40">{allFrozen?<Sun size={15}/>:<Snowflake size={15}/>} {allFrozen?"Unfreeze semester":"Freeze semester"}</button></div>
+              })}
+            </div>
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-semibold text-white">Exam papers</h3>
               <button type="button" onClick={() => setExamForm({ ...blankExam })} className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-400 px-3 py-2 text-xs font-bold text-slate-950 hover:bg-cyan-300"><Plus size={14} /> New exam</button>
@@ -428,6 +454,7 @@ export function LearningLibraryTab() {
                 </div>
                 <label className="block"><span className={labelClass}>Course code (required for file imports)</span><input value={examForm.course_code ?? ""} onChange={event => setExamForm({ ...examForm, course_code: event.target.value.toUpperCase() })} maxLength={40} placeholder="e.g. CSC 101" className={inputClass} /></label>
                 <label className="block"><span className={labelClass}>Description</span><textarea rows={2} value={examForm.description ?? ""} onChange={event => setExamForm({ ...examForm, description: event.target.value })} className={inputClass} /></label>
+                <label className="block"><span className={labelClass}>Semester</span><select className={selectClass} value={examForm.semester} onChange={event => setExamForm({...examForm,semester:event.target.value as "first"|"second"})}><option value="first">First semester</option><option value="second">Second semester</option></select></label>
                 <label className="flex items-center gap-2 text-sm text-slate-300"><input type="checkbox" checked={examForm.published} onChange={event => setExamForm({ ...examForm, published: event.target.checked })} className="accent-cyan-400" />Published on exam practice page</label>
                 <button disabled={saving} className="inline-flex h-10 items-center gap-2 rounded-lg bg-cyan-400 px-4 text-sm font-bold text-slate-950 hover:bg-cyan-300 disabled:opacity-50"><Check size={15} />{saving ? "Saving…" : "Save exam"}</button>
               </form>
@@ -435,7 +462,7 @@ export function LearningLibraryTab() {
             {data.exams.map(exam => (
               <article key={exam.id} className={`rounded-xl border p-3.5 transition ${selectedExam === exam.id ? "border-cyan-700 bg-cyan-950/20" : "border-slate-800 bg-slate-900/70"}`}>
                 <button type="button" onClick={() => setSelectedExam(exam.id)} className="w-full text-left">
-                  <div className="flex items-start justify-between gap-3"><h4 className="font-medium text-white">{exam.title}</h4><span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-semibold ${exam.published ? "bg-emerald-950 text-emerald-300" : "bg-slate-800 text-slate-400"}`}>{exam.published ? "Published" : "Draft"}</span></div>
+                  <div className="flex items-start justify-between gap-3"><h4 className="font-medium text-white">{exam.title}</h4><span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-semibold ${exam.published ? "bg-emerald-950 text-emerald-300" : "bg-slate-800 text-slate-400"}`}>{exam.is_frozen ? "❄ Frozen" : exam.published ? "Published" : "Draft"}</span></div>
                   <p className="mt-1 text-xs text-cyan-200">{exam.school}</p>
                   <p className="mt-1 text-xs text-slate-400">{exam.department} · {exam.level} · {exam.course_code ? `${exam.course_code} · ` : ""}{exam.subject}</p>
                   <p className="mt-2 text-[11px] text-slate-500">{exam.total_questions} questions · {exam.duration_minutes} min</p>
@@ -443,6 +470,7 @@ export function LearningLibraryTab() {
                 <div className="mt-3 flex gap-2 border-t border-slate-800 pt-2.5">
                   <button type="button" onClick={() => { setSelectedExam(exam.id); setExamForm({ ...exam }) }} className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-cyan-300"><Pencil size={13} /> Edit</button>
                   <button type="button" onClick={() => void save("exam", { ...exam, published: !exam.published })} className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-cyan-300">{exam.published ? <EyeOff size={13} /> : <Eye size={13} />}{exam.published ? "Unpublish" : "Publish"}</button>
+                  <button type="button" disabled={freezing} onClick={() => void setFreeze({examId:exam.id},!exam.is_frozen)} className="inline-flex items-center gap-1.5 text-xs text-cyan-300 hover:text-white disabled:opacity-50">{exam.is_frozen ? <Sun size={13}/> : <Snowflake size={13}/>} {exam.is_frozen ? "Unfreeze" : "Freeze"}</button>
                   <button type="button" onClick={() => void remove("exam", exam.id, exam.title)} className="ml-auto inline-flex items-center gap-1.5 text-xs text-rose-400 hover:text-rose-300"><Trash2 size={13} /> Delete</button>
                 </div>
               </article>
