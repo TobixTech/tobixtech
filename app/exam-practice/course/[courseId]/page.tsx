@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft, ArrowRight, BookOpenCheck, CheckCircle2, Clock3, GraduationCap, Layers3, ShieldCheck, Sparkles, Target } from "lucide-react"
+import { ArrowLeft, ArrowRight, BookOpenCheck, CheckCircle2, Clock3, GraduationCap, Layers3, ShieldCheck, Sparkles, Target, Snowflake } from "lucide-react"
 import { loadCbtCatalog } from "@/lib/cbt/catalog"
 import "../../study-motion.css"
 
@@ -42,7 +42,7 @@ export default async function CourseSetsPage({params}:Props){
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700 dark:bg-cyan-400/10 dark:text-cyan-300"><Target size={22}/></span>
               <span className="rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1.5 text-[11px] font-bold capitalize text-cyan-800 dark:border-cyan-400/20 dark:bg-cyan-400/10 dark:text-cyan-300">{set.legacy?"Classic exam":set.exam_type.replace("_"," ")}</span>
             </div>
-            <h3 className="mt-5 text-lg font-bold">{set.title}</h3>
+            <h3 className="mt-5 text-lg font-bold">{set.title}</h3><p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{set.semester === "second" ? "Second" : "First"} semester</p>
             <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600 dark:text-slate-400">{set.description||"Build your exam confidence with this published question set."}</p>
             <div className="mt-auto">
               <div className="my-5 h-px bg-slate-100 dark:bg-slate-800"/>
@@ -50,9 +50,9 @@ export default async function CourseSetsPage({params}:Props){
                 <span className="inline-flex items-center gap-1.5"><CheckCircle2 size={15} className="text-cyan-600"/>{set.question_count} questions</span>
                 <span className="inline-flex items-center gap-1.5"><Clock3 size={15} className="text-cyan-600"/>{set.duration_minutes} min timed session</span>
               </div>
-              <Link href={set.legacy?`/exam-practice/${set.id}`:`/exam-practice/start/${set.id}`}
+              <Link href={set.is_frozen ? `/exam-practice/exams/${set.id}` : set.legacy?`/exam-practice/${set.id}`:`/exam-practice/start/${set.id}`}
                 className="flex min-h-12 items-center justify-between rounded-xl bg-[#082b3e] px-4 text-sm font-bold text-white transition hover:bg-cyan-800 dark:bg-cyan-400 dark:text-slate-950">
-                {set.legacy?"Open classic exam":"Choose your practice mode"}<ArrowRight size={18} className="transition-transform group-hover:translate-x-1"/>
+                {set.is_frozen ? <><Snowflake size={17}/> Frozen for semester</> : set.legacy?"Open classic exam":"Choose your practice mode"}<ArrowRight size={18} className="transition-transform group-hover:translate-x-1"/>
               </Link>
             </div>
           </article>)}
