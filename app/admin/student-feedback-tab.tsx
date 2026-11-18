@@ -1,0 +1,60 @@
+"use client"
+
+import {useEffect,useState,useCallback} from "react"
+import {RefreshCw,Star,Inbox,Check,ShieldAlert} from "lucide-react"
+
+type Item={
+ id:string;category:string;area:string;display_name:string;email:string|null;subject:string;message:string;
+ rating:number|null;status:"new"|"in_review"|"resolved"|"rejected";approved_for_public:boolean;
+ admin_note:string|null;created_at:string
+}
+const statuses=["new","in_review","resolved","rejected"] as const
+export function StudentFeedbackTab(){
+ const [items,setItems]=useState<Item[]>([])
+ const [loading,setLoading]=useState(true)
+ const [filter,setFilter]=useState("all")
+ const [error,setError]=useState("")
+ const [message,setMessage]=useState("")
+ const [saving,setSaving]=useState<string|null>(null)
+ const [notes,setNotes]=useState<Record<string,string>>({})
+ const load=useCallback(async()=>{
+  setLoading(true);setError("")
+  try{
+   const r=await fetch("/api/admin/student-feedback",{cache:"no-store"})
+   const data=await r.json()
+   if(!r.ok)throw new Error(data.error||"Unable to load inbox")
+   setItems(data.items??[])
+   setNotes(Object.fromEntries((data.items??[]).map((x:Item)=>[x.id,x.admin_note??""])))
+  }catch(e){setError(e instanceof Error?e.message:"Unable to load inbox")}
+  finally{setLoading(false)}
+ },[])
+ useEffect(()=>{void load()},[load])
+ async function update(id:string, patch:Record<string,unknown>){
+  setSaving(id);setError("");setMessage("")
+  try{
+   const r=await fetch("/api/admin/student-feedback",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,...patch})})
+   const data=await r.json()
+   if(!r.ok)throw new Error(data.error||"Could not update")
+   setItems(current=>current.map(item=>item.id===id?{...item,...data.item}:item))
+   setMessage("Update saved")
+  }catch(e){setError(e instanceof Error?e.message:"Update failed")}
+  finally{setSaving(null)}
+ }
+ const visible=items.filter(x=>filter==="all" || x.status===filter)
+ const pending=items.filter(x=>x.status==="new").length
+ return <div className="space-y-5">
+  <header className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-cyan-400">Student voices</p><h2 className="mt-1 text-xl font-bold text-white">Review & Support Inbox</h2><p className="mt-2 text-xs text-slate-400">{items.length} messages · {pending} new · Reviews, reports, ideas and contributions</p></div><button type="button" onClick={()=>void load()} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-700 px-4 text-sm text-slate-200"><RefreshCw size={15}/> Refresh</button></header>
+  {error&&<p role="alert" className="rounded-xl border border-rose-900 bg-rose-950/30 p-3 text-sm text-rose-300">{error}</p>}
+  {message&&<p role="status" className="rounded-xl border border-emerald-900 bg-emerald-950/30 p-3 text-sm text-emerald-300">{message}</p>}
+  <div className="flex flex-wrap gap-2">{["all",...statuses].map(s=><button key={s} type="button" onClick={()=>setFilter(s)} className={`rounded-full border px-3 py-2 text-xs font-semibold capitalize ${filter===s?"border-cyan-400 bg-cyan-500/15 text-cyan-200":"border-slate-700 text-slate-400 hover:text-white"}`}>{s.replaceAll("_"," ")}</button>)}</div>
+  {loading?<p className="py-10 text-sm text-slate-400">Loading inbox...</p>:visible.length===0?<p className="rounded-2xl border border-dashed border-slate-700 py-12 text-center text-sm text-slate-400">No messages in this category.</p>:<div className="space-y-3">{visible.map(item=><article key={item.id} className="rounded-2xl border border-slate-700 bg-slate-900/70 p-5">
+   <div className="flex flex-wrap items-start justify-between gap-3"><div><p className="text-[11px] font-bold uppercase tracking-widest text-cyan-300">{item.category} · {item.area}</p><h3 className="mt-2 font-bold text-white">{item.subject}</h3><p className="mt-1 text-xs text-slate-400">{item.display_name} · {new Date(item.created_at).toLocaleString()} {item.email&&<>· <a href={`mailto:${item.email}`} className="text-cyan-300 underline">{item.email}</a></>}</p></div><span className="rounded-full border border-slate-600 px-3 py-1 text-xs font-semibold capitalize text-slate-300">{item.status.replaceAll("_"," ")}</span></div>
+   {item.rating&&<p className="mt-3 text-amber-400">{"★".repeat(item.rating)}{"☆".repeat(5-item.rating)}</p>}
+   <p className="mt-4 whitespace-pre-wrap break-words text-sm leading-7 text-slate-200">{item.message}</p>
+   <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-slate-700 pt-4"><label className="text-xs text-slate-300">Status<select value={item.status} disabled={saving===item.id} onChange={e=>void update(item.id,{status:e.target.value})} className="ml-2 rounded-lg border border-slate-600 bg-slate-950 px-2 py-2 text-sm text-white">{statuses.map(status=><option key={status} value={status}>{status.replaceAll("_"," ")}</option>)}</select></label>
+    {item.category==="review"&&<label className="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" checked={item.approved_for_public} disabled={saving===item.id||item.status==="rejected"} onChange={e=>void update(item.id,{approved_for_public:e.target.checked})} className="accent-cyan-400"/> Approve public review</label>}
+   </div>
+   <div className="mt-4 flex flex-wrap items-end gap-3"><label className="min-w-[14rem] flex-1 text-xs text-slate-400">Internal admin note<textarea rows={2} value={notes[item.id]??""} onChange={e=>setNotes(v=>({...v,[item.id]:e.target.value}))} maxLength={2000} className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm text-white" placeholder="Follow-up details, investigation notes..."/></label><button type="button" disabled={saving===item.id} onClick={()=>void update(item.id,{admin_note:notes[item.id]??""})} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-cyan-400 px-4 text-xs font-bold text-slate-950 disabled:opacity-40"><Check size={15}/> Save note</button></div>
+  </article>)}</div>}
+ </div>
+}
