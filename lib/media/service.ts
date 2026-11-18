@@ -46,8 +46,8 @@ export async function canPrepareMedia(purpose:MediaPurpose,partnerToken?:string)
  }
  return {approved:false,uploaderId:null}
 }
-export function publicMediaUrl(id:string):string{return `/api/media/${id}`}
-export function privateMediaUrl(id:string,accessToken:string):string{return `/api/media/${id}?access=${encodeURIComponent(accessToken)}`}
+export function publicMediaUrl(id:string):string{return `${(process.env.MEDIA_PUBLIC_BASE_URL||"https://tobixfuoye.com.ng").replace(/\/$/,"")}/api/media/${id}`}
+export function privateMediaUrl(id:string,accessToken:string):string{return `${publicMediaUrl(id)}?access=${encodeURIComponent(accessToken)}`}
 export async function uploadStoredFile(file:File,purpose:MediaPurpose):Promise<{url:string;id:string}|null>{
  const limit=fileLimit(purpose,file.type)
  if(!storageReady()||!limit||file.size<1||file.size>limit)return null
