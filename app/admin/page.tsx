@@ -54,6 +54,7 @@ import {
   Sparkles,
   MapPin,
   CreditCard,
+  Snowflake,
 } from "lucide-react"
 import { EscrowStaffTab } from "./escrow-staff-tab"
 import { AccommodationRequestsTab } from "./accommodation-requests-tab"
@@ -65,6 +66,7 @@ import { EmailCampaignsTab } from "./email-campaigns"
 import { CommunityTab, type CommunityConfig } from "./community-tab"
 import { PaymentReceiptsTab } from "./payment-receipts-tab"
 import { LearningLibraryTab } from "./learning-library-tab"
+import { SemesterFreezeTab } from "./semester-freeze-tab"
 
 
 type Tab =
@@ -91,6 +93,7 @@ type Tab =
   | "community"
   | "payment_receipts"
   | "learning_library"
+  | "semester_freeze"
 
 interface HostelApplication {
   id: string
@@ -1247,6 +1250,7 @@ export default function AdminPage() {
   { id: "community", label: "Community Page", icon: <MessageCircle size={14} /> },
   { id: "payment_receipts", label: "Payment Receipts", icon: <CreditCard size={14} /> },
   { id: "learning_library", label: "Learning Library", icon: <BookOpen size={14} /> },
+  { id: "semester_freeze", label: "Semester Freeze", icon: <Snowflake size={14} /> },
     {
       id: "roommate_matching",
       label: "Roommate Matching",
@@ -4485,6 +4489,7 @@ export default function AdminPage() {
         {tab === "talk" && <TalkTab />}
 
         {tab === "learning_library" && <LearningLibraryTab />}
+        {tab === "semester_freeze" && <SemesterFreezeTab />}
 
         {/* Cutoff Marks — Manage JAMB cut-off marks for all departments in real-time.
           Updates are reflected immediately across the site. */}
