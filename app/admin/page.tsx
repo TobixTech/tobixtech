@@ -2697,6 +2697,11 @@ export default function AdminPage() {
             {/* ===== ADS ===== */}
             {tab === "ads" && (
               <div className="space-y-5">
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <div className="rounded-2xl border border-slate-700/70 bg-slate-900/70 p-4"><p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Campaigns</p><p className="mt-2 text-2xl font-bold text-white">{ads.length}</p><p className="mt-1 text-xs text-slate-400">Created promotions</p></div>
+                  <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/[.06] p-4"><p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">Active</p><p className="mt-2 text-2xl font-bold text-white">{ads.filter(ad => ad.is_active).length}</p><p className="mt-1 text-xs text-slate-400">Eligible before page and schedule rules</p></div>
+                  <div className="rounded-2xl border border-cyan-500/20 bg-cyan-500/[.06] p-4"><p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Interstitials</p><p className="mt-2 text-2xl font-bold text-white">{ads.filter(ad => ad.is_active && ad.variant === "interstitial").length}</p><p className="mt-1 text-xs text-slate-400">3s continue · 6s auto-close · once per session</p></div>
+                </div>
                 <div className="flex items-center justify-between">
                   <div>
                     <h2 className="text-lg font-bold">In-App Ads</h2>
@@ -2827,6 +2832,8 @@ export default function AdminPage() {
                             setEditingAd({
                               ...editingAd,
                               variant: e.target.value as Ad["variant"],
+                              placement: e.target.value === "interstitial" ? "interstitial" : (editingAd.placement === "interstitial" ? "inline" : editingAd.placement),
+                              max_impressions_per_session: e.target.value === "interstitial" ? 1 : (editingAd.max_impressions_per_session ?? 3),
                             })
                           }
                           className={inputCls}
