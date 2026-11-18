@@ -20,6 +20,9 @@ export default function robots(): MetadataRoute.Robots {
     "/jamb-guide",
     "/community",
     "/exam-practice",
+    "/exam-practice/exams/",
+    "/exam-practice/sets/",
+    "/exam-practice/course/",
     "/study-resources",
     "/student-tools",
     "/about",
@@ -56,8 +59,15 @@ export default function robots(): MetadataRoute.Robots {
     "/partner/",
     "/list-hostel",
     "/booking/",
-    // Exam attempt pages are interactive sessions, not searchable landing pages.
-    "/exam-practice/",
+    // Search engines may crawl /exams/, /sets/ and /course/ information pages.
+    // Student records, active attempts and test interfaces remain private.
+    "/exam-practice/start/",
+    "/exam-practice/test/",
+    "/exam-practice/result/",
+    "/exam-practice/review/",
+    "/exam-practice/attempts",
+    "/exam-practice/bookmarks",
+    "/exam-practice/progress",
   ]
 
   return {
