@@ -37,6 +37,31 @@ export default async function ExamAttemptPage({ params }: PageProps) {
   }
   if (!exam) notFound()
 
+  // A record can still be published after all its questions were removed.
+  // Preserve its URL and show a helpful explanation instead of a blank exam.
+  if (!questions?.length) {
+    return (
+      <main className="min-h-screen bg-[#070f1c] px-4 pb-24 pt-24 text-slate-100 sm:px-6">
+        <div className="mx-auto max-w-2xl rounded-3xl border border-slate-700 bg-[#102136] p-7 text-center sm:p-10">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">TobixFuoye Study</p>
+          <h1 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">This exam has no questions available</h1>
+          <p className="mt-4 text-sm leading-7 text-slate-300">
+            {exam.title} is listed in our records, but its question set is currently empty.
+            We have kept previous attempt records. You can open another exam or return to your history.
+          </p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <a href="/exam-practice" className="inline-flex min-h-12 items-center rounded-xl bg-cyan-300 px-5 text-sm font-bold text-slate-950">
+              Browse available exams
+            </a>
+            <a href="/exam-practice/attempts" className="inline-flex min-h-12 items-center rounded-xl border border-slate-600 px-5 text-sm font-semibold text-white">
+              My CBT attempts
+            </a>
+          </div>
+        </div>
+      </main>
+    )
+  }
+
   return (
     <ExamAttemptClient
       exam={exam}
