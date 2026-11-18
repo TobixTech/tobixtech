@@ -22,10 +22,17 @@ export async function GET(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
   const body = await req.json()
-  const { id, image_urls, video_url } = body
+  const { id, image_urls, video_url, partner_token } = body
+  const auth = await createClient()
+  const { data: { user } } = await auth.auth.getUser()
+  const { hasTrustedAdminRole } = await import("@/lib/admin-role")
   if (!id) return Response.json({ error: "Missing id" }, { status: 400 })
 
   const supabase = createServiceClient()
+
+  const { data: current } = await supabase.from("hostel_applications").select("partner_token").eq("id",id).maybeSingle()
+  if (!current || (!hasTrustedAdminRole(user) && (!partner_token || partner_token !== current.partner_token)))
+    return Response.json({ error: "Unauthorized partner media update" }, { status: 403 })
 
   const updates: Record<string, unknown> = {}
   if (image_urls !== undefined) updates.image_urls = image_urls
