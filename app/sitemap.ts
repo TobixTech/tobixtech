@@ -30,7 +30,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .eq("is_published", true),
   ])
 
-  const NOW = new Date()
   const staticRoutes: MetadataRoute.Sitemap = [
     // Highest priority — FUOYE pages (most searched)
     // Include Ikeh's photo on the homepage too so it shows up alongside
