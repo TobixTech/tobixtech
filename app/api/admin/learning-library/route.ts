@@ -257,7 +257,7 @@ export async function POST(request: Request) {
       const level = text(body.level, 60)
       const resource_url = text(body.resource_url, 2000)
       const file_type = text(body.file_type, 40)
-      if (!title || !school || !category || !department || !level || !/^https?:\/\/\S+$/i.test(resource_url)) {
+      if (!title || !school || !category || !department || !level || !(/^https?:\/\/\S+$/i.test(resource_url) || /^\/api\/media\/[0-9a-f-]{36}$/i.test(resource_url))) {
         return NextResponse.json({ error: "Title, school, category, department, level, and a valid HTTP(S) resource URL are required" }, { status: 400 })
       }
       if (!["pdf", "document", "past_question", "study_guide", "video", "link", "other"].includes(file_type)) {
