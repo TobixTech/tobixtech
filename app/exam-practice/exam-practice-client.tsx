@@ -26,6 +26,8 @@ import { getSavedExams, toggleSavedExam } from "@/lib/cbt/legacy-library"
 import { StudyHero } from "./study-hero"
 import { CoursePathways } from "./course-pathways"
 import type { CatalogCourse } from "@/lib/cbt/catalog"
+import { FrozenExamBadge, FrozenExamOverlay } from "@/components/study/frozen-exam"
+import "./study-motion.css"
 
 async function fetchExams(url: string): Promise<PracticeExam[]> {
   const response = await fetch(url)
@@ -348,7 +350,8 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
               {filteredExams.map((exam, index) => {
                 const accent = cardAccents[index % cardAccents.length]
                 return (
-                  <article key={exam.id} className={`study-course-card group relative flex min-h-[310px] flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_10px_32px_-24px_rgba(15,23,42,0.3)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-24px_rgba(15,23,42,0.25)] dark:border-slate-800 dark:bg-slate-900 ${accent.border}`}>
+                  <article key={exam.id} className={`study-course-card group relative flex min-h-[310px] flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_10px_32px_-24px_rgba(15,23,42,0.3)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-24px_rgba(15,23,42,0.25)] dark:border-slate-800 dark:bg-slate-900 ${accent.border} ${exam.is_frozen?"freeze-card":""}`}>
+                    {exam.is_frozen && <FrozenExamOverlay/>}
                     <div aria-hidden="true" className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${accent.bar}`} />
                     <div className="flex items-start justify-between gap-3">
                       <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${accent.icon}`}><BookOpen size={20} /></span>
@@ -357,13 +360,14 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                         <span className="truncate">{exam.level}</span>
                       </span>
                     </div>
-                    <p className="mt-5 truncate text-xs font-bold uppercase tracking-[0.13em] text-cyan-700 dark:text-cyan-300">{exam.subject}</p>
+                    <div className="relative z-[2] mt-3">{exam.is_frozen&&<FrozenExamBadge semester={exam.semester}/>}</div>
+                    <p className="relative z-[2] mt-3 truncate text-xs font-bold uppercase tracking-[0.13em] text-cyan-700 dark:text-cyan-300">{exam.subject}</p>
                     <p className="mt-1 truncate text-xs font-medium text-slate-500 dark:text-slate-400">{exam.school}</p>
                     <h3 className="mt-2 line-clamp-2 text-lg font-semibold leading-snug tracking-tight text-slate-900 dark:text-white">{exam.title}</h3>
                     <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
                       {exam.description || `${exam.subject} practice questions for ${exam.department}.`}
                     </p>
-                    <div className="mt-auto">
+                    <div className="relative z-[2] mt-auto">
                       <div className="my-5 h-px bg-slate-100 dark:bg-slate-800" />
                       <div className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-slate-500 dark:text-slate-400">
                         <span className="inline-flex items-center gap-1.5"><ListChecks size={14} className="text-cyan-600 dark:text-cyan-300" />{exam.total_questions} questions</span>
@@ -372,10 +376,10 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                       <p className="mb-3 flex items-center gap-1.5 truncate text-xs text-slate-500 dark:text-slate-400"><Check size={13} className="shrink-0 text-emerald-600 dark:text-emerald-400" />{exam.department}</p>
                       <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
                         <Link
-                          href={`/exam-practice/${exam.id}`}
-                          className="flex min-h-12 items-center justify-between rounded-xl bg-[#071b2b] px-4 text-sm font-semibold text-white transition duration-200 hover:bg-cyan-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-600 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300"
+                          href={exam.is_frozen?`/exam-practice/exams/${exam.id}`:`/exam-practice/${exam.id}`}
+                          className={`flex min-h-12 items-center justify-between rounded-xl px-4 text-sm font-semibold transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-600 ${exam.is_frozen?"border border-cyan-400/30 bg-[#092b41] text-cyan-100 hover:bg-[#12435d]":"bg-[#071b2b] text-white hover:bg-cyan-800 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300"}`}
                         >
-                          Start practice
+                          {exam.is_frozen?"Frozen · View details":"Start practice"}
                           <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
                         </Link>
                         <button type="button" onClick={()=>toggleExam(exam)}
@@ -387,6 +391,8 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                           <span className="hidden sm:inline">{savedExamIds.includes(exam.id)?"Saved":"Save"}</span>
                         </button>
                       </div>
+                      <Link className="mt-3 inline-block text-xs font-semibold text-cyan-700 underline underline-offset-4 dark:text-cyan-300"
+                        href={`/exam-practice/exams/${exam.id}`}>Exam info, syllabus and availability</Link>
                     </div>
                   </article>
                 )
