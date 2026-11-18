@@ -1,4 +1,4 @@
-import { put } from "@vercel/blob"
+import { uploadStoredFile } from "@/lib/media/service"
 import { type NextRequest, NextResponse } from "next/server"
 import { createClient } from "@supabase/supabase-js"
 
@@ -55,8 +55,8 @@ export async function POST(req: NextRequest) {
 
     // 1. Upload — public blob so the roommate can load it from /booking/<code>
     //    without an auth dance. It's a selfie, not a secret; the URL is random.
-    const safeName = `accommodation-verify/${sessionId}-${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`
-    const blob = await put(safeName, file, { access: "public" })
+    const stored = await uploadStoredFile(file,"verification")
+    if (!stored) return NextResponse.json({ error: "Verification photo storage is currently unavailable" }, { status: 503 })
 
     // 2. Stash on chat_histories — upsert the pending column. Service client
     //    because the session row might not exist yet (rare edge case: the
@@ -85,7 +85,7 @@ export async function POST(req: NextRequest) {
     // is the first request, insert a skeleton; a concurrent insert is handled
     // by retrying the safe update instead of returning the old 409 failure.
     const pendingUpdate = {
-      pending_verification_image_url: blob.url,
+      pending_verification_image_url: stored.url,
       updated_at: new Date().toISOString(),
     }
     const { data: updatedChat, error: updateError } = await db
@@ -110,7 +110,7 @@ export async function POST(req: NextRequest) {
         accommodation_id: accommodationId,
         accommodation_name: accom?.name ?? "Unknown",
         messages: [],
-        pending_verification_image_url: blob.url,
+        pending_verification_image_url: stored.url,
       })
 
       if (insertError && insertError.code !== "23505") {
@@ -139,12 +139,12 @@ export async function POST(req: NextRequest) {
     //    booking-status page updates immediately.
     await db
       .from("agreement_codes")
-      .update({ verification_image_url: blob.url })
+      .update({ verification_image_url: stored.url })
       .eq("session_id", sessionId)
       .eq("accommodation_id", accommodationId)
       .neq("status", "expired")
 
-    return NextResponse.json({ url: blob.url })
+    return NextResponse.json({ url: stored.url })
   } catch (err) {
     console.error("[upload-verification] error:", err)
     return NextResponse.json({ error: "Upload failed" }, { status: 500 })
