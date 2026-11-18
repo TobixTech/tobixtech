@@ -1,3 +1,4 @@
+import { hasTrustedAdminRole } from "@/lib/admin-role"
 import { createServerClient } from "@supabase/ssr"
 import { type NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
@@ -13,7 +14,7 @@ async function requireAdmin(req: NextRequest) {
     cookies: { getAll: () => req.cookies.getAll(), setAll: (items) => { items.forEach(({ name, value }) => req.cookies.set(name, value)); response = NextResponse.next({ request: req }); items.forEach(({ name, value, options }) => response.cookies.set(name, value, options)) } },
   })
   const { data: { user } } = await supabase.auth.getUser()
-  return user?.user_metadata?.is_admin === true ? user : null
+  return hasTrustedAdminRole(user) ? user : null
 }
 
 function clean(value: unknown, max: number) {
