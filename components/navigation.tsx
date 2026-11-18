@@ -18,6 +18,7 @@ const navItems = [
   { name: "About", href: "/about" },
   { name: "FAQ", href: "/faq" },
   { name: "Contact", href: "/contact" },
+  { name: "Review & Support", href: "/review-support" },
 ]
 
 const topLinks = [
