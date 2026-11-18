@@ -36,6 +36,7 @@ import {
   ChevronUp,
   Send,
   Upload,
+  HardDrive,
   MessageCircle,
   RefreshCw,
   FileText,
@@ -68,6 +69,7 @@ import { CommunityTab, type CommunityConfig } from "./community-tab"
 import { PaymentReceiptsTab } from "./payment-receipts-tab"
 import { LearningLibraryTab } from "./learning-library-tab"
 import { StudentFeedbackTab } from "./student-feedback-tab"
+import { MediaStorageTab } from "./media-storage-tab"
 
 
 type Tab =
@@ -95,6 +97,7 @@ type Tab =
   | "payment_receipts"
   | "learning_library"
   | "student_feedback"
+  | "media_storage"
 
 interface HostelApplication {
   id: string
@@ -1244,6 +1247,7 @@ export default function AdminPage() {
   { id: "payment_receipts", label: "Payment Receipts", icon: <CreditCard size={14} /> },
   { id: "learning_library", label: "Learning Library", icon: <BookOpen size={14} /> },
   { id: "student_feedback", label: "Review & Support", icon: <MessageCircle size={14} /> },
+  { id: "media_storage", label: "Storage Health", icon: <HardDrive size={14} /> },
     {
       id: "roommate_matching",
       label: "Roommate Matching",
@@ -4489,6 +4493,7 @@ export default function AdminPage() {
 
         {tab === "learning_library" && <LearningLibraryTab />}
         {tab === "student_feedback" && <StudentFeedbackTab />}
+        {tab === "media_storage" && <MediaStorageTab />}
 
         {/* Cutoff Marks — Manage JAMB cut-off marks for all departments in real-time.
           Updates are reflected immediately across the site. */}
