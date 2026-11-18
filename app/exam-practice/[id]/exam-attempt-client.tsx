@@ -143,6 +143,7 @@ export default function ExamAttemptClient({
   const [secondsLeft, setSecondsLeft] = useState(exam.duration_minutes * 60)
   const [starting, setStarting] = useState(false)
   const [submitting, setSubmitting] = useState(false)
+  const [showSubmitConfirmation, setShowSubmitConfirmation] = useState(false)
   const [error, setError] = useState("")
   const [result, setResult] = useState<Result | null>(null)
   const autoSubmitted = useRef(false)
@@ -390,6 +391,16 @@ export default function ExamAttemptClient({
     }
   }
 
+  const requestManualSubmit = () => {
+    if (submitting || result || !attemptId) return
+    setShowSubmitConfirmation(true)
+  }
+  const confirmManualSubmit = async () => {
+    if (!attemptId || submitting || result) return
+    setShowSubmitConfirmation(false)
+    await submitAttempt(attemptId, answersRef.current)
+  }
+
   const formattedTime = `${Math.floor(secondsLeft / 60).toString().padStart(2, "0")}:${(secondsLeft % 60).toString().padStart(2, "0")}`
   const currentQuestion = questions[activeIndex]
   const resultByQuestion = new Map(result?.answers.map(answer => [answer.question_id, answer]) ?? [])
@@ -572,11 +583,11 @@ export default function ExamAttemptClient({
                 {activeIndex < questions.length - 1 ? (
                   <button type="button" onClick={() => setActiveIndex(index => index + 1)} className="inline-flex h-10 items-center gap-2 rounded-lg bg-cyan-400 px-4 text-sm font-bold text-slate-950 hover:bg-cyan-300">Next <ArrowRight size={15} /></button>
                 ) : (
-                  <button type="button" onClick={() => void submitAttempt(attemptId, answers)} disabled={submitting} className="inline-flex h-10 items-center gap-2 rounded-lg bg-cyan-400 px-4 text-sm font-bold text-slate-950 hover:bg-cyan-300 disabled:opacity-60">{submitting && <Loader2 size={15} className="animate-spin" />}{submitting ? "Submitting…" : "Submit exam"} <Check size={15} /></button>
+                  <button type="button" onClick={requestManualSubmit} disabled={submitting} className="inline-flex h-10 items-center gap-2 rounded-lg bg-cyan-400 px-4 text-sm font-bold text-slate-950 hover:bg-cyan-300 disabled:opacity-60">{submitting && <Loader2 size={15} className="animate-spin" />}{submitting ? "Submitting…" : "Submit exam"} <Check size={15} /></button>
                 )}
               </div>
               {activeIndex < questions.length - 1 && (
-                <button type="button" onClick={() => void submitAttempt(attemptId, answers)} disabled={submitting} className="mt-5 w-full text-center text-xs font-medium text-slate-500 underline underline-offset-4 hover:text-cyan-300 disabled:opacity-50">Submit exam now</button>
+                <button type="button" onClick={requestManualSubmit} disabled={submitting} className="mt-5 w-full text-center text-xs font-medium text-slate-500 underline underline-offset-4 hover:text-cyan-300 disabled:opacity-50">Submit exam now</button>
               )}
             </div>
             <aside className="classic-cbt-panel rounded-[1.65rem] border border-slate-700/70 p-5 lg:sticky lg:top-8">
@@ -590,6 +601,41 @@ export default function ExamAttemptClient({
           </section>
         ) : null}
       </div>
+      {showSubmitConfirmation && attemptId && !result && (
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[#020914]/85 p-4 backdrop-blur-sm"
+          role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)setShowSubmitConfirmation(false)}}>
+          <section role="alertdialog" aria-modal="true" aria-labelledby="classic-submit-title" aria-describedby="classic-submit-details"
+            onKeyDown={event=>{if(event.key==="Escape"){event.preventDefault();setShowSubmitConfirmation(false)}}}
+            className="w-full max-w-md rounded-[1.6rem] border border-cyan-200/20 bg-[#0d2032] p-6 text-slate-100 shadow-2xl sm:p-8">
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-400/10 text-cyan-300">
+              <ShieldCheck size={26} />
+            </div>
+            <h2 id="classic-submit-title" className="text-2xl font-bold tracking-tight">Submit your exam?</h2>
+            <p id="classic-submit-details" className="mt-3 text-sm leading-6 text-slate-300">
+              You have answered <strong className="text-white">{Object.keys(answers).length} of {questions.length}</strong> questions.
+              {questions.length-Object.keys(answers).length>0 && <>
+                {" "}<strong className="text-amber-300">{questions.length-Object.keys(answers).length} unanswered</strong> will be marked unanswered.
+              </>}
+            </p>
+            <div className="mt-4 rounded-xl border border-slate-700 bg-slate-900/60 p-4 text-xs leading-6 text-slate-300">
+              {secondsLeft>0
+                ? `Time remaining: ${formattedTime}. Submission is final and you cannot edit answers afterwards.`
+                : "Time is up. Only answers saved before the deadline will count."}
+              {saveStatus==="offline" && <p className="mt-2 text-amber-300">Your device has unsynced answers. Check your connection before submitting.</p>}
+            </div>
+            <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row">
+              <button type="button" autoFocus onClick={()=>setShowSubmitConfirmation(false)}
+                className="min-h-12 flex-1 rounded-xl border border-slate-600 px-4 text-sm font-semibold text-slate-100 hover:bg-white/5">
+                Keep answering
+              </button>
+              <button type="button" disabled={submitting} onClick={()=>void confirmManualSubmit()}
+                className="min-h-12 flex-1 rounded-xl bg-cyan-300 px-4 text-sm font-extrabold text-[#06202d] hover:bg-cyan-200 disabled:opacity-50">
+                Yes, submit exam
+              </button>
+            </div>
+          </section>
+        </div>
+      )}
       {showProfileModal && (
         <EmailGateModal
           context="exam"
