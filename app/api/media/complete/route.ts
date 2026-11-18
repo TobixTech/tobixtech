@@ -1,6 +1,7 @@
 import {NextResponse} from "next/server"
 import {createServiceClient} from "@/lib/supabase/service"
 import {matchesAccessToken,objectMetadata} from "@/lib/media/s3"
+import {publicMediaUrl} from "@/lib/media/service"
 
 export const runtime="nodejs"
 export async function POST(request:Request) {
@@ -15,7 +16,7 @@ export async function POST(request:Request) {
    .eq("id",id).maybeSingle()
   if(error||!data||!matchesAccessToken(token,data.access_secret_hash))
     return NextResponse.json({error:"Upload not found"},{status:404})
-  if(data.status==="ready") return NextResponse.json({url:`/api/media/${id}`,r2:data.r2_ready,b2:data.b2_ready})
+  if(data.status==="ready") return NextResponse.json({url:publicMediaUrl(id),r2:data.r2_ready,b2:data.b2_ready})
   const [r2,b2]=await Promise.all([objectMetadata("r2",data.object_key),objectMetadata("b2",data.object_key)])
   const valid=(meta:{size:number;contentType:string}|null)=>meta!==null&&meta.size===data.bytes
     && meta.contentType.split(";")[0].trim()===data.mime_type
@@ -26,7 +27,7 @@ export async function POST(request:Request) {
    updated_at:new Date().toISOString()
   }).eq("id",id).eq("status","pending")
   if(saveError)return NextResponse.json({error:"Unable to finalize media"},{status:503})
-  return NextResponse.json({url:`/api/media/${id}`,r2:r2Ready,b2:b2Ready,
+  return NextResponse.json({url:publicMediaUrl(id),r2:r2Ready,b2:b2Ready,
     backupPending:!r2Ready||!b2Ready},{headers:{"Cache-Control":"no-store"}})
  }catch{return NextResponse.json({error:"Unable to finalize upload"},{status:400})}
 }
