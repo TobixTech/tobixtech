@@ -19,6 +19,7 @@ type Feedback = { is_correct?: boolean; explanation?: string | null }
 type QueuedAnswer = SavedAnswer & { updated_at: number }
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const queueKey = (id: string) => `tobix-cbt-pending:${id}`
+const positionKey = (id: string) => `tobix-cbt-position:${id}`
 function readQueue(id: string): QueuedAnswer[] {
   try {
     const raw = window.localStorage.getItem(queueKey(id))
@@ -122,6 +123,12 @@ export default function CbtTestPage() {
       stateRef.current=current
       setState(current)
       setQuestions(shuffleQuestionsForAttempt(list,attemptId))
+      // Restore the same question position when a student refreshes mid-test.
+      try {
+        const savedRaw=window.localStorage.getItem(positionKey(attemptId))
+        const saved=savedRaw===null?0:Number(savedRaw)
+        setIndex(Number.isInteger(saved) && saved>=0 ? Math.min(saved,Math.max(0,list.length-1)) : 0)
+      } catch { setIndex(0) }
       const saved: Record<string,string>={}
       for(const a of current.answers ?? []) saved[a.question_id]=a.option_id
       const queue = readQueue(attemptId)
@@ -152,6 +159,11 @@ export default function CbtTestPage() {
     return ()=>window.clearInterval(interval)
   },[state?.ends_at])
 
+  useEffect(()=>{
+    if(!questions.length || !uuid.test(attemptId)) return
+    try { window.localStorage.setItem(positionKey(attemptId),String(index)) } catch {}
+  },[attemptId,index,questions.length])
+
   const select = (questionId: string, optionId: string) => {
     if (busy || secondsLeft === 0 || state?.attempt_status !== "in_progress") return
     if(state?.attempt_mode==="practice" && feedback[questionId]) return
@@ -181,6 +193,7 @@ export default function CbtTestPage() {
       const { error: submitError } = await dbRef.current.rpc("cbt_submit_attempt",{p_attempt_id:attemptId})
       if(submitError) {setError("Unable to submit. Check your connection and retry.");return}
       window.localStorage.removeItem(queueKey(attemptId))
+      window.localStorage.removeItem(positionKey(attemptId))
       router.replace(`/exam-practice/result/${attemptId}`)
     } finally {setBusy(false)}
   }
