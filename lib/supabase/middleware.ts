@@ -1,3 +1,4 @@
+import { hasTrustedAdminRole } from "@/lib/admin-role"
 import { createServerClient } from "@supabase/ssr"
 import { NextResponse, type NextRequest } from "next/server"
 
@@ -39,7 +40,7 @@ export async function updateSession(request: NextRequest) {
     }
     
     // Check if user is admin
-    const isAdmin = user.user_metadata?.is_admin === true
+    const isAdmin = hasTrustedAdminRole(user)
     if (!isAdmin) {
       // Logged in but not admin - bounce to home
       const url = request.nextUrl.clone()
