@@ -25,6 +25,8 @@ export async function POST(request:Request) {
   if(!access.approved)return NextResponse.json({error:"Not permitted to upload this media"},{status:403})
   if (!storageConfigured("r2")&&!storageConfigured("b2"))
     return NextResponse.json({error:"Storage is being configured. Try again after setup."},{status:503})
+  if(!process.env.MEDIA_TOKEN_SECRET || process.env.MEDIA_TOKEN_SECRET.length<32)
+    return NextResponse.json({error:"Media storage is not fully configured yet"},{status:503})
   const db=createServiceClient()
   const ip=request.headers.get("x-forwarded-for")?.split(",")[0]?.trim()||"unknown"
   const ipHash=mediaIpHash(ip)
