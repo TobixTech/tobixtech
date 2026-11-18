@@ -1,3 +1,4 @@
+import { hasTrustedAdminRole } from "@/lib/admin-role"
 import { createClient } from "@/lib/supabase/server"
 import { NextRequest, NextResponse } from "next/server"
 
@@ -13,7 +14,7 @@ export async function GET(request: NextRequest) {
     if (!error) {
       // Check if user is admin and next param is /admin
       const { data: { user } } = await supabase.auth.getUser()
-      if (next.startsWith("/admin") && user?.user_metadata?.is_admin === true) {
+      if (next.startsWith("/admin") && hasTrustedAdminRole(user)) {
         return NextResponse.redirect(`${origin}${next}`)
       }
       // For non-admin or if next isn't /admin, redirect to the specified next or home
