@@ -18,8 +18,8 @@ export function fileLimit(purpose:MediaPurpose,mime:string):number {
  if(!kind)return 0
  if(purpose==="profile")return kind==="image" ? 3*1024*1024 : 0
  if(purpose==="advert")return kind==="image" ? 5*1024*1024 : 0
- if(purpose==="receipt")return kind==="image"||kind==="document" ? 8*1024*1024 : 0
- if(purpose==="verification")return kind==="image" ? 8*1024*1024 : 0
+ if(purpose==="receipt")return kind==="image"||kind==="document" ? 4*1024*1024 : 0
+ if(purpose==="verification")return kind==="image" ? 4*1024*1024 : 0
  if(purpose==="hostel")return kind==="video"?100*1024*1024:kind==="image"?10*1024*1024:0
  if(purpose==="study")return kind==="document"?35*1024*1024:kind==="image"?10*1024*1024:0
  return kind==="image"?3*1024*1024:0
