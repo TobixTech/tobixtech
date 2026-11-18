@@ -62,7 +62,7 @@ Add the settings to Preview first (ideally with isolated test buckets). Producti
 - Student roommate profile images (max 3 MB)
 - Student study materials, PDFs (max 35 MB) and associated images
 - Advertising creatives
-- Private payment receipts (up to 8 MB) and accommodation verification images (up to 8 MB)
+- Private payment receipts (up to 4 MB) and accommodation verification images (up to 4 MB) via existing multipart handlers; larger uploads require a separately authorized direct-upload flow.
 
 ## Important limitations / future hardening
 - Each new browser file is uploaded to both providers directly. If one upload fails, the asset may be marked `backupPending`. A background retry/replication worker is a future hardening step; do not claim every asset has a backup unless both provider flags are true.
