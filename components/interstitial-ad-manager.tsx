@@ -15,6 +15,7 @@ import {
 export function InterstitialAdManager() {
   const pathname = usePathname()
   const [show, setShow] = useState(false)
+  const [adIndex, setAdIndex] = useState(0)
 
   useEffect(() => {
     setShow(false)
@@ -32,6 +33,9 @@ export function InterstitialAdManager() {
         if (sessionStorage.getItem(INTERSTITIAL_SESSION_KEY) === "1") return
         sessionStorage.setItem(INTERSTITIAL_SESSION_KEY, "1")
         localStorage.setItem(INTERSTITIAL_RECENT_KEY, String(Date.now()))
+        const nextIndex = Math.max(0, Number(localStorage.getItem("tbx-ad-interstitial-rotation-v2") || 0))
+        setAdIndex(nextIndex)
+        localStorage.setItem("tbx-ad-interstitial-rotation-v2", String((nextIndex + 1) % 1000))
       } catch { return }
       setShow(true)
     }, INTERSTITIAL_FIRST_SHOW_DELAY_MS)
@@ -42,6 +46,7 @@ export function InterstitialAdManager() {
   return <IkehAdBanner
     key={pathname}
     variant="interstitial"
+    adIndex={adIndex}
     target={adTargetForPath(pathname) || "all"}
     onDismiss={() => setShow(false)}
   />
