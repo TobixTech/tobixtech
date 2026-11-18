@@ -31,6 +31,7 @@ export function WeeklyFeedbackPrompt() {
       pathname.startsWith("/review-support") || pathname.startsWith("/exam-practice/support") ||
       pathname.startsWith("/contact")) {
       setEligible(false)
+      setOpen(false)
       return
     }
     try {
