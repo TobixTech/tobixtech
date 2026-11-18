@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Image from "next/image"
-import { ArrowRight, Check, Megaphone, X } from "lucide-react"
+import { ArrowRight, Megaphone, X } from "lucide-react"
 import { safeAdHref, safeAdImage, INTERSTITIAL_AUTO_CLOSE_MS, INTERSTITIAL_SKIP_AFTER_MS } from "@/lib/ads/ad-policy"
 import type { AdVariant } from "@/lib/ads/ad-policy"
 
@@ -52,7 +52,14 @@ export default function IkehAdBanner({ variant = "banner", target = "all", adInd
         const picked = pool[Math.abs(adIndex) % pool.length]
         const href = safeAdHref(picked.cta_link)
         if (!href || !picked.title) return
-        if (picked.frequency > 1 && Math.abs(adIndex) % picked.frequency !== 0) return
+        // Count eligible slots rather than relying on adIndex (many page slots omit it).
+        let eligibleSlot = Math.abs(adIndex) + 1
+        try {
+          const slotKey = `tbx-ad-slot-v2-${target}-${variant}`
+          eligibleSlot = Number(sessionStorage.getItem(slotKey) || "0") + 1
+          sessionStorage.setItem(slotKey, String(eligibleSlot))
+        } catch { /* use local index when storage is unavailable */ }
+        if (picked.frequency > 1 && eligibleSlot % picked.frequency !== 0) return
         const impressionsKey = `tbx-ad-view-v2-${picked.id}`
         try {
           const shown = Number(sessionStorage.getItem(impressionsKey) || "0")
@@ -120,7 +127,7 @@ export default function IkehAdBanner({ variant = "banner", target = "all", adInd
         className="relative my-auto w-full max-w-md overflow-hidden rounded-3xl border border-cyan-300/25 bg-[#0b1d2c] text-white shadow-[0_24px_90px_rgba(0,0,0,.6)]">
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
           <span className="text-[11px] font-bold uppercase tracking-[.16em] text-cyan-200">Sponsored message</span>
-          <button type="button" onClick={dismiss} aria-label="Close advertisement now"
+          <button type="button" autoFocus onClick={dismiss} aria-label="Close advertisement now"
             className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-cyan-200/35 bg-slate-800 px-3 text-xs font-bold text-white transition hover:bg-slate-700 focus-visible:ring-2 focus-visible:ring-cyan-300">
             <X size={17}/> Close
           </button>
@@ -138,7 +145,7 @@ export default function IkehAdBanner({ variant = "banner", target = "all", adInd
             </div>
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-cyan-300 transition-[width] duration-100" style={{width:`${100 * elapsed / INTERSTITIAL_AUTO_CLOSE_MS}%`}}/></div>
           </div>
-          {canSkip ? <button type="button" autoFocus onClick={dismiss}
+          {canSkip ? <button type="button" onClick={dismiss}
               className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-cyan-300 bg-cyan-300/10 text-sm font-extrabold text-cyan-100 transition hover:bg-cyan-300 hover:text-slate-950">
               Continue to website <ArrowRight size={18}/>
             </button> :
