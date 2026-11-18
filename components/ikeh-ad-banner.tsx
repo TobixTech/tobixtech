@@ -1,320 +1,170 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useEffect, useState } from "react"
 import Image from "next/image"
-import Link from "next/link"
-import { X, ArrowRight, Sparkles, Code2 } from "lucide-react"
+import { ArrowRight, Check, Megaphone, X } from "lucide-react"
+import { safeAdHref, safeAdImage, INTERSTITIAL_AUTO_CLOSE_MS, INTERSTITIAL_SKIP_AFTER_MS } from "@/lib/ads/ad-policy"
+import type { AdVariant } from "@/lib/ads/ad-policy"
 
-const FALLBACK_AD_IMAGE = "/placeholder.svg"
-
-interface DbAd {
-  id: string
-  title: string
-  subtitle: string
-  cta_text: string
-  cta_link: string
-  image_url: string
-  badge_text: string
-  variant: "card" | "banner" | "short" | "large" | "interstitial" | "floating"
-  placement: string
-  frequency: number
-  interstitial_delay_seconds: number
-  max_impressions_per_session: number
-  is_active: boolean
+type Ad = {
+  id: string; title: string; subtitle: string | null; cta_text: string;
+  cta_link: string; image_url: string | null; badge_text: string | null;
+  variant: AdVariant; placement: string; frequency: number;
+  interstitial_delay_seconds: number; max_impressions_per_session: number;
   priority: number
-  page_target: string
 }
 
-// Accent colour cycling for DB ads that have no stored accent
-const ACCENTS = [
-  { accent: "from-cyan-500 to-sky-500", border: "border-cyan-400/30", glow: "bg-cyan-500/10" },
-  { accent: "from-sky-500 to-teal-500", border: "border-sky-400/30", glow: "bg-sky-500/10" },
-  { accent: "from-teal-500 to-cyan-500", border: "border-teal-400/30", glow: "bg-teal-500/10" },
-]
-
-interface Props {
-  /** Which format to render. */
-  variant?: "banner" | "card" | "short" | "large" | "interstitial" | "floating"
-  /** Page/placement target used by the admin controls. */
+type Props = {
+  variant?: AdVariant
   target?: string
-  /** Fallback index when no DB ad is found (0-based). */
   adIndex?: number
-  /** Unique key for session-dismiss storage. */
   dismissKey?: string
+  onDismiss?: () => void
 }
 
-export default function IkehAdBanner({ variant = "banner", target = "all", adIndex = 0, dismissKey }: Props) {
-  const [ad, setAd] = useState<DbAd | null>(null)
+export default function IkehAdBanner({ variant = "banner", target = "all", adIndex = 0, dismissKey, onDismiss }: Props) {
+  const [ad, setAd] = useState<Ad | null>(null)
   const [dismissed, setDismissed] = useState(false)
   const [visible, setVisible] = useState(false)
-  const storageKey = dismissKey ?? `ad-dismissed-${target}-${variant}-${adIndex}`
-  const impressionKey = `ad-impressions-${target}-${variant}`
+  const [elapsed, setElapsed] = useState(0)
+  const [brokenImage, setBrokenImage] = useState(false)
+  const storageKey = dismissKey || `tbx-ad-dismissed-v2-${target}-${variant}-${adIndex}`
 
   useEffect(() => {
-    // Don't fetch if already dismissed this session
-    if (sessionStorage.getItem(storageKey) === "1") {
-      setDismissed(true)
-      return
-    }
+    let active = true
+    const controller = new AbortController()
+    let revealTimer: ReturnType<typeof setTimeout> | undefined
+    setAd(null); setVisible(false); setDismissed(false); setBrokenImage(false)
+    try {
+      if (sessionStorage.getItem(storageKey) === "1") return () => { active = false }
+    } catch { /* Storage denial never blocks a visitor. */ }
 
-    fetch(`/api/ads?target=${encodeURIComponent(target)}&variant=${encodeURIComponent(variant)}&_t=${Date.now()}`, { cache: "no-store" })
-      .then((r) => r.json())
-      .then(({ ads: data }: { ads: DbAd[] }) => {
-        if (!data || data.length === 0) return
-        // prefer exact variant match, fall back to any active ad
-        const exactMatch = data.filter((d) => d.variant === variant)
-        const pool = exactMatch.length > 0 ? exactMatch : data
-        const picked = pool[adIndex % pool.length]
-        // A frequency of 1 means every trigger; 3 means every third trigger.
-        if (picked.frequency > 0 && adIndex % picked.frequency !== 0) {
-          setDismissed(true)
-          return
-        }
-        const shown = Number(sessionStorage.getItem(impressionKey) ?? "0")
-        if (picked.max_impressions_per_session > 0 && shown >= picked.max_impressions_per_session) {
-          setDismissed(true)
-          return
-        }
-        sessionStorage.setItem(impressionKey, String(shown + 1))
-        setAd(picked)
-        const delay = variant === "interstitial" ? Math.max(0, picked.interstitial_delay_seconds ?? 0) * 1000 : 400
-        const t = setTimeout(() => setVisible(true), delay)
-        return () => clearTimeout(t)
+    const params = new URLSearchParams({ target, variant })
+    fetch(`/api/ads?${params}`, { cache: "no-store", signal: controller.signal })
+      .then(async response => {
+        if (!response.ok) throw new Error("Ad inventory unavailable")
+        return response.json() as Promise<{ ads: Ad[] }>
       })
-      .catch(() => {/* no ads — stay hidden */})
+      .then(data => {
+        if (!active || !Array.isArray(data.ads) || !data.ads.length) return
+        const pool = data.ads.filter(item => item.variant === variant)
+        if (!pool.length) return
+        const picked = pool[Math.abs(adIndex) % pool.length]
+        const href = safeAdHref(picked.cta_link)
+        if (!href || !picked.title) return
+        if (picked.frequency > 1 && Math.abs(adIndex) % picked.frequency !== 0) return
+        const impressionsKey = `tbx-ad-view-v2-${picked.id}`
+        try {
+          const shown = Number(sessionStorage.getItem(impressionsKey) || "0")
+          const cap = variant === "interstitial" ? 1 : Math.max(1, picked.max_impressions_per_session || 3)
+          if (shown >= cap) return
+          sessionStorage.setItem(impressionsKey, String(shown + 1))
+        } catch { /* Allow non-blocking placements without storage. */ }
+        setAd(picked)
+        // A promotional display should be immediate once an eligible slot is selected.
+        // Interstitial manager handles entry timing, not per-creative extra delays.
+        revealTimer = window.setTimeout(() => { if (active) setVisible(true) }, variant === "interstitial" ? 0 : 120)
+      })
+      .catch(error => { if (error?.name !== "AbortError") console.warn("[ads] unavailable") })
+    return () => {
+      active = false
+      controller.abort()
+      if (revealTimer) window.clearTimeout(revealTimer)
+    }
   }, [variant, target, adIndex, storageKey])
+
+  useEffect(() => {
+    if (!visible || variant !== "interstitial" || dismissed) return
+    setElapsed(0)
+    const start = Date.now()
+    const ticker = window.setInterval(() => setElapsed(Math.min(INTERSTITIAL_AUTO_CLOSE_MS, Date.now() - start)), 100)
+    const timeout = window.setTimeout(() => dismiss(), INTERSTITIAL_AUTO_CLOSE_MS)
+    const keydown = (e: KeyboardEvent) => { if (e.key === "Escape") dismiss() }
+    window.addEventListener("keydown", keydown)
+    return () => {
+      window.clearInterval(ticker)
+      window.clearTimeout(timeout)
+      window.removeEventListener("keydown", keydown)
+    }
+  // Only restart the timer when an interstitial actually opens.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible, variant, dismissed])
 
   function dismiss() {
     setVisible(false)
-    setTimeout(() => {
-      setDismissed(true)
-      sessionStorage.setItem(storageKey, "1")
-    }, 300)
+    setDismissed(true)
+    try { sessionStorage.setItem(storageKey, "1") } catch { /* optional */ }
+    onDismiss?.()
   }
 
-  if (dismissed || !ad) return null
+  if (!ad || dismissed || !visible) return null
+  const href = safeAdHref(ad.cta_link)
+  if (!href) return null
+  const photo = !brokenImage ? safeAdImage(ad.image_url) : null
+  const external = href.startsWith("http")
+  const cta = <a href={href} onClick={variant === "interstitial" ? dismiss : undefined}
+    target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer sponsored" : "sponsored"}
+    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-cyan-300 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500">
+    {ad.cta_text || "Learn more"} <ArrowRight size={16}/>
+  </a>
+  const image = photo ? <Image src={photo} alt={ad.title} fill sizes="(max-width: 640px) 85vw, 420px" unoptimized
+    className="object-cover" onError={() => setBrokenImage(true)} /> :
+    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#103b50] to-[#06131f] text-cyan-200"><Megaphone size={34}/></div>
 
-  const colors = ACCENTS[ad.priority % ACCENTS.length] ?? ACCENTS[0]
-  // Ads must use the creative uploaded for that ad. Never substitute the site owner's photo.
-  const photo = typeof ad.image_url === "string" && ad.image_url.trim().length > 0
-    ? ad.image_url.trim()
-    : FALLBACK_AD_IMAGE
-
-  // ── INTERSTITIAL variant ──────────────────────────────────────────
   if (variant === "interstitial") {
-    return (
-      <div className={`fixed inset-0 z-[70] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm transition-opacity duration-500 ${visible ? "opacity-100" : "pointer-events-none opacity-0"}`} role="dialog" aria-label="Sponsored message">
-        <div className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-cyan-400/20 bg-slate-950 shadow-2xl shadow-black/60">
-          <button onClick={dismiss} aria-label="Close ad" className="absolute right-3 top-3 z-10 rounded-full bg-black/50 p-2 text-slate-400 hover:text-white"><X size={16} /></button>
-          <div className="relative h-40 w-full sm:h-56">
-            <Image src={photo} alt={ad.title} fill className="object-cover" sizes="(max-width: 640px) 100vw, 512px" unoptimized />
-          </div>
-          <div className="space-y-3 p-5">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-cyan-400">Sponsored</span>
-            <h2 className="text-xl font-bold text-white text-balance">{ad.title}</h2>
-            <p className="text-sm leading-relaxed text-slate-400">{ad.subtitle}</p>
-            <Link href={ad.cta_link} className={`flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r ${colors.accent} py-3 text-sm font-bold text-slate-950`}>{ad.cta_text} <ArrowRight size={14} /></Link>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  // ── FLOATING variant ──────────────────────────────────────────────
-  if (variant === "floating") {
-    return (
-      <div
-        className={`fixed bottom-6 right-4 z-50 w-[320px] transition-all duration-500 ${
-          visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6 pointer-events-none"
-        }`}
-      >
-        <div
-          className={`relative bg-[#0c1525] border ${colors.border} rounded-2xl shadow-2xl shadow-black/50 overflow-hidden`}
-        >
-          {/* Glow */}
-          <div className={`absolute inset-0 ${colors.glow} pointer-events-none`} />
-
-          {/* Header */}
-          <div className="relative flex items-center gap-3 p-4 border-b border-white/5">
-            <div className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-cyan-400/40 shrink-0">
-              <Image
-                src={photo}
-                alt="Ikeh Dominion — Founder, Tobix Technology"
-                fill
-                className="object-cover object-top"
-                sizes="40px"
-              />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-white text-xs font-bold leading-tight">Ikeh Dominion</p>
-              <p className="text-slate-400 text-[10px]">Founder, Tobix Technology</p>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <span
-                className={`text-[10px] font-semibold bg-gradient-to-r ${colors.accent} text-transparent bg-clip-text`}
-              >
-                Ad
-              </span>
-              <button
-                onClick={dismiss}
-                aria-label="Close ad"
-                className="text-slate-500 hover:text-white transition-colors"
-              >
-                <X size={14} />
-              </button>
-            </div>
-          </div>
-
-          {/* Body */}
-          <div className="relative p-4 space-y-3">
-            {ad.badge_text && (
-              <div
-                className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gradient-to-r ${colors.accent} text-white`}
-              >
-                <Sparkles size={9} />
-                {ad.badge_text}
-              </div>
-            )}
-            <p className="text-white text-sm font-bold leading-tight text-pretty">{ad.title}</p>
-            <p className="text-slate-400 text-xs leading-relaxed">{ad.subtitle}</p>
-            <Link
-              href={ad.cta_link}
-              className={`flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-xs font-bold text-[#080d17] bg-gradient-to-r ${colors.accent} hover:opacity-90 transition-opacity`}
-            >
-              {ad.cta_text} <ArrowRight size={12} />
-            </Link>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  // ── CARD variant ──────────────────────────────────────────────────
-  if (variant === "card") {
-    return (
-      <div
-        className={`relative bg-[#0c1525] border ${colors.border} rounded-2xl overflow-hidden transition-all duration-500 ${
-          visible ? "opacity-100 scale-100" : "opacity-0 scale-95"
-        }`}
-      >
-        <div className={`absolute inset-0 ${colors.glow} pointer-events-none`} />
-
-        <button
-          onClick={dismiss}
-          aria-label="Close ad"
-          className="absolute top-3 right-3 z-10 text-slate-500 hover:text-white bg-black/30 rounded-full p-1 transition-colors"
-        >
-          <X size={12} />
-        </button>
-
-        <div className="relative p-5 flex gap-4 items-start">
-          {/* Photo */}
-          <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-cyan-400/20 shrink-0">
-            <Image
-              src={photo}
-              alt="Ikeh Dominion"
-              fill
-              className="object-cover object-top"
-              sizes="56px"
-            />
-          </div>
-
-          <div className="flex-1 min-w-0 space-y-2">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-white text-xs font-bold">Ikeh Dominion</span>
-              <span className="text-[10px] text-slate-500">·</span>
-              <span
-                className={`text-[10px] font-semibold bg-gradient-to-r ${colors.accent} text-transparent bg-clip-text`}
-              >
-                Sponsored
-              </span>
-            </div>
-            <p className="text-white text-sm font-bold leading-tight">{ad.title}</p>
-            <p className="text-slate-400 text-xs leading-relaxed line-clamp-2">{ad.subtitle}</p>
-            <Link
-              href={ad.cta_link}
-              className={`inline-flex items-center gap-1.5 text-xs font-bold py-1.5 px-3.5 rounded-lg text-[#080d17] bg-gradient-to-r ${colors.accent} hover:opacity-90 transition-opacity`}
-            >
-              {ad.cta_text} <ArrowRight size={11} />
-            </Link>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  // ── SHORT/LARGE/BANNER variants ───────────────────────────────────
-  if (variant === "short" || variant === "large") {
-    return (
-      <div className={`relative mx-auto w-full max-w-5xl overflow-hidden border-y border-cyan-400/15 bg-slate-950/80 transition-all duration-500 ${visible ? "opacity-100" : "opacity-0 max-h-0"}`}>
-        <div className={`h-1 bg-gradient-to-r ${colors.accent}`} />
-        <div className={`flex items-center gap-4 px-4 ${variant === "large" ? "py-8" : "py-3"}`}>
-          <div className="min-w-0 flex-1">
-            <p className="text-xs font-bold text-white sm:text-sm">{ad.title}</p>
-            <p className={`${variant === "large" ? "mt-2 text-sm" : "hidden sm:block text-xs"} text-slate-400`}>{ad.subtitle}</p>
-          </div>
-          <Link href={ad.cta_link} className={`shrink-0 rounded-lg bg-gradient-to-r ${colors.accent} px-3 py-2 text-xs font-bold text-slate-950`}>{ad.cta_text} <ArrowRight size={11} className="inline" /></Link>
-          <button onClick={dismiss} aria-label="Close ad" className="text-slate-500 hover:text-white"><X size={15} /></button>
-        </div>
-      </div>
-    )
-  }
-
-  // ── BANNER variant (default) ───────────────────────────────────────
-  return (
-    <div
-      className={`relative overflow-hidden transition-all duration-500 ${
-        visible ? "opacity-100 max-h-40" : "opacity-0 max-h-0"
-      }`}
-    >
-      <div className="relative bg-gradient-to-r from-[#0c1525] via-[#0a1520] to-[#0c1525] border-y border-cyan-400/15">
-        {/* Accent line */}
-        <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${colors.accent}`} />
-
-        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center gap-4">
-          {/* Photo */}
-          <div className="relative w-9 h-9 rounded-full overflow-hidden border-2 border-cyan-400/30 shrink-0 hidden sm:block">
-            <Image
-              src={photo}
-              alt="Ikeh Dominion"
-              fill
-              className="object-cover object-top"
-              sizes="36px"
-            />
-          </div>
-
-          {/* Badge + text */}
-          <div className="flex items-center gap-2 flex-1 min-w-0 flex-wrap">
-            {ad.badge_text && (
-              <div
-                className={`flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-gradient-to-r ${colors.accent} text-white shrink-0`}
-              >
-                <Code2 size={9} />
-                {ad.badge_text}
-              </div>
-            )}
-            <p className="text-white text-xs font-bold shrink-0">{ad.title}</p>
-            <p className="text-slate-400 text-xs hidden md:block truncate">{ad.subtitle}</p>
-          </div>
-
-          {/* CTA */}
-          <Link
-            href={ad.cta_link}
-            className={`shrink-0 flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-lg text-[#080d17] bg-gradient-to-r ${colors.accent} hover:opacity-90 transition-opacity`}
-          >
-            {ad.cta_text} <ArrowRight size={11} />
-          </Link>
-
-          {/* Dismiss */}
-          <button
-            onClick={dismiss}
-            aria-label="Close"
-            className="text-slate-500 hover:text-white transition-colors shrink-0"
-          >
-            <X size={15} />
+    const remaining = Math.max(0, Math.ceil((INTERSTITIAL_AUTO_CLOSE_MS - elapsed) / 1000))
+    const canSkip = elapsed >= INTERSTITIAL_SKIP_AFTER_MS
+    return <div role="presentation" className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-slate-950/65 p-3 backdrop-blur-sm sm:p-5"
+      onMouseDown={e => { if (e.target === e.currentTarget) dismiss() }}>
+      <section role="dialog" aria-modal="true" aria-labelledby="advertisement-title" aria-describedby="advertisement-hint"
+        className="relative my-auto w-full max-w-md overflow-hidden rounded-3xl border border-cyan-300/25 bg-[#0b1d2c] text-white shadow-[0_24px_90px_rgba(0,0,0,.6)]">
+        <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
+          <span className="text-[11px] font-bold uppercase tracking-[.16em] text-cyan-200">Sponsored message</span>
+          <button type="button" onClick={dismiss} aria-label="Close advertisement now"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-cyan-200/35 bg-slate-800 px-3 text-xs font-bold text-white transition hover:bg-slate-700 focus-visible:ring-2 focus-visible:ring-cyan-300">
+            <X size={17}/> Close
           </button>
         </div>
-      </div>
+        <div className="relative h-32 w-full sm:h-40">{image}</div>
+        <div className="space-y-3 p-5 sm:p-6">
+          {ad.badge_text && <span className="text-xs font-semibold text-cyan-200">{ad.badge_text}</span>}
+          <h2 id="advertisement-title" className="line-clamp-2 text-xl font-extrabold leading-snug">{ad.title}</h2>
+          {ad.subtitle && <p className="line-clamp-3 text-sm leading-6 text-slate-300">{ad.subtitle}</p>}
+          {cta}
+          <div className="rounded-xl border border-cyan-200/15 bg-slate-950/50 p-3">
+            <div className="flex items-center justify-between gap-2">
+              <p id="advertisement-hint" className="text-xs text-slate-300">Returns to the website automatically in <strong className="text-white">{remaining}s</strong></p>
+              <span aria-hidden="true" className="text-xs tabular-nums text-cyan-200">{Math.round(100 * elapsed / INTERSTITIAL_AUTO_CLOSE_MS)}%</span>
+            </div>
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-cyan-300 transition-[width] duration-100" style={{width:`${100 * elapsed / INTERSTITIAL_AUTO_CLOSE_MS}%`}}/></div>
+          </div>
+          {canSkip ? <button type="button" autoFocus onClick={dismiss}
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border-2 border-cyan-300 bg-cyan-300/10 text-sm font-extrabold text-cyan-100 transition hover:bg-cyan-300 hover:text-slate-950">
+              Continue to website <ArrowRight size={18}/>
+            </button> :
+            <p aria-live="polite" className="text-center text-xs text-slate-400">Continue button appears in {Math.ceil((INTERSTITIAL_SKIP_AFTER_MS-elapsed)/1000)}s. Close is available now.</p>}
+        </div>
+      </section>
     </div>
-  )
+  }
+
+  if (variant === "floating") return <aside aria-label="Sponsored promotion" className="fixed bottom-20 right-3 z-40 w-[min(320px,calc(100vw-1.5rem))] rounded-2xl border border-cyan-300/25 bg-[#0b1d2c] p-4 text-white shadow-xl sm:bottom-5">
+    <div className="mb-3 flex items-center justify-between"><span className="text-[10px] font-bold uppercase tracking-widest text-cyan-200">Sponsored</span><button type="button" onClick={dismiss} aria-label="Dismiss promotional card" className="flex min-h-10 min-w-10 items-center justify-center rounded-xl border border-white/20 bg-white/5 hover:bg-white/15"><X size={18}/></button></div>
+    <div className="flex gap-3"><div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl">{image}</div><div className="min-w-0"><p className="line-clamp-2 text-sm font-bold">{ad.title}</p><p className="mt-1 line-clamp-2 text-xs text-slate-300">{ad.subtitle}</p></div></div>
+    <div className="mt-3">{cta}</div>
+  </aside>
+
+  if (variant === "card") return <aside aria-label="Sponsored recommendation" className="relative overflow-hidden rounded-2xl border border-cyan-400/20 bg-[#0c2030] p-4 text-white">
+    <div className="flex items-start justify-between gap-3"><span className="text-[10px] font-extrabold uppercase tracking-widest text-cyan-200">Sponsored</span><button type="button" onClick={dismiss} aria-label="Dismiss sponsored card" className="flex min-h-9 min-w-9 items-center justify-center rounded-lg border border-white/15 hover:bg-white/10"><X size={17}/></button></div>
+    <div className="mt-2 flex gap-4"><div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl">{image}</div><div className="min-w-0"><p className="line-clamp-2 text-sm font-bold">{ad.title}</p><p className="mt-1 line-clamp-2 text-xs leading-5 text-slate-300">{ad.subtitle}</p></div></div>
+    <div className="mt-3">{cta}</div>
+  </aside>
+
+  return <aside aria-label="Sponsored promotion" className={`relative overflow-hidden border-y border-cyan-400/20 bg-[#0c2030] text-white ${variant === "large" ? "mx-auto my-6 w-full max-w-5xl rounded-2xl border-x" : "w-full"}`}>
+    <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3 sm:flex-nowrap">
+      {variant === "large" && <div className="relative hidden h-20 w-28 shrink-0 overflow-hidden rounded-xl sm:block">{image}</div>}
+      <div className="min-w-0 flex-1"><span className="text-[10px] font-extrabold uppercase tracking-widest text-cyan-200">Sponsored</span><h3 className="mt-1 line-clamp-2 text-sm font-bold">{ad.title}</h3>{variant !== "short" && <p className="mt-1 line-clamp-2 text-xs text-slate-300">{ad.subtitle}</p>}</div>
+      <div className="flex items-center gap-2">{cta}<button type="button" onClick={dismiss} aria-label="Dismiss banner ad" className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 hover:bg-white/10"><X size={18}/></button></div>
+    </div>
+  </aside>
 }
