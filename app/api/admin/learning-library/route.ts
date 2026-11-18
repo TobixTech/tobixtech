@@ -5,7 +5,7 @@ import { createServiceClient } from "@/lib/supabase/service"
 async function requireAdmin() {
   const session = await createClient()
   const { data: { user } } = await session.auth.getUser()
-  return user?.user_metadata?.is_admin === true ? user : null
+  return user?.app_metadata?.role === "admin" || user?.app_metadata?.is_admin === true ? user : null
 }
 
 function text(value: unknown, max = 5000) {
@@ -73,6 +73,7 @@ export async function POST(request: Request) {
       const level = text(body.level, 60)
       const subject = text(body.subject, 120)
       const course_code = text(body.course_code, 40).toUpperCase()
+      const semester = body.semester === "second" ? "second" : "first"
       if (!title || !school || !department || !level || !subject) {
         return NextResponse.json({ error: "Exam title, school, department, level, and subject are required" }, { status: 400 })
       }
@@ -85,6 +86,7 @@ export async function POST(request: Request) {
         level,
         subject,
         course_code: course_code || null,
+        semester,
         duration_minutes,
         published: body.published === true,
         ...(id ? {} : { created_by: admin.id }),
