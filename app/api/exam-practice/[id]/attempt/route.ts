@@ -18,6 +18,73 @@ async function getStudentProfile(db: ReturnType<typeof createServiceClient>, dev
   return { profile, error }
 }
 
+const ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+/** Resume a classic profile-based CBT. Never return correctness before submission. */
+export async function PUT(request: Request, context: RouteContext) {
+  const examId=(await context.params).id
+  if(!ID_PATTERN.test(examId))return NextResponse.json({error:"Invalid exam ID"},{status:400})
+  let body:{deviceId?:unknown;email?:unknown;attemptId?:unknown;answers?:unknown}
+  try { body=await request.json() }
+  catch { return NextResponse.json({error:"Invalid body"},{status:400}) }
+  const deviceId=typeof body.deviceId==="string"?body.deviceId.slice(0,160):""
+  const email=typeof body.email==="string"?body.email.slice(0,254):""
+  const attemptId=typeof body.attemptId==="string"?body.attemptId:""
+  if(!ID_PATTERN.test(attemptId)||!body.answers||typeof body.answers!=="object"||Array.isArray(body.answers)){
+    return NextResponse.json({error:"Invalid autosave request"},{status:400})
+  }
+  const answers=body.answers as Record<string,unknown>
+  if(Object.keys(answers).length>500 || Object.values(answers).some(value=>!["a","b","c","d"].includes(value as string))) {
+    return NextResponse.json({error:"Invalid answer values"},{status:400})
+  }
+  const db=createServiceClient()
+  const {profile,error:profileError}=await getStudentProfile(db,deviceId,email)
+  if(profileError)return NextResponse.json({error:"Profile lookup unavailable"},{status:500})
+  if(!profile)return NextResponse.json({error:"Student profile not found"},{status:401})
+  const {data:attempt,error:attemptError}=await db.from("exam_attempts")
+    .select("id,started_at,status").eq("id",attemptId).eq("profile_id",profile.id)
+    .eq("exam_id",examId).maybeSingle()
+  if(attemptError)return NextResponse.json({error:"Unable to load attempt"},{status:500})
+  if(!attempt)return NextResponse.json({error:"Attempt not found"},{status:404})
+  if(attempt.status!=="in_progress")return NextResponse.json({error:"Attempt submitted",code:"CLOSED"},{status:409})
+  const {data:exam,error:examError}=await db.from("practice_exams")
+    .select("duration_minutes").eq("id",examId).maybeSingle()
+  if(examError||!exam)return NextResponse.json({error:"Exam unavailable"},{status:404})
+  const deadline=new Date(attempt.started_at).getTime()+exam.duration_minutes*60_000
+  if(!Number.isFinite(deadline))return NextResponse.json({error:"Invalid server timer"},{status:500})
+  if(Date.now()>deadline)return NextResponse.json({error:"Time expired. Only earlier saved answers count.",code:"EXPIRED"},{status:409})
+  const {data:questions,error:questionsError}=await db.from("practice_questions")
+    .select("id,correct_option").eq("exam_id",examId)
+  if(questionsError)return NextResponse.json({error:"Unable to validate answers"},{status:500})
+  const byId=new Map((questions??[]).map(q=>[q.id,q.correct_option]))
+  if(Object.keys(answers).some(id=>!byId.has(id)))return NextResponse.json({error:"Answers outside this exam"},{status:400})
+  const selected=Object.entries(answers) as [string,Choice][]
+  // This endpoint represents the entire current answer sheet, so cleared
+  // choices must be removed from storage rather than silently counted later.
+  const chosenIds=selected.map(([id])=>id)
+  let remove=db.from("exam_answers").delete().eq("attempt_id",attemptId)
+  if(chosenIds.length)remove=remove.not("question_id","in",`(${chosenIds.join(",")})`)
+  const {error:removeError}=await remove
+  if(removeError){
+    console.error("[classic-cbt] failed to clear old selections",removeError)
+    return NextResponse.json({error:"Unable to update cleared answers"},{status:500})
+  }
+  if(selected.length){
+    const {error:saveError}=await db.from("exam_answers").upsert(
+      selected.map(([question_id,selected_option])=>({
+        attempt_id:attemptId,question_id,selected_option,
+        is_correct:byId.get(question_id)===selected_option,
+      })),{onConflict:"attempt_id,question_id"}
+    )
+    if(saveError){
+      console.error("[classic-cbt] failed to autosave",saveError)
+      return NextResponse.json({error:"Save failed, retry when connected"},{status:500})
+    }
+  }
+  return NextResponse.json({saved:true,server_now:new Date().toISOString(),answered:selected.length})
+}
+
+
 export async function POST(request: Request, context: RouteContext) {
   let body: { deviceId?: unknown; email?: unknown } = {}
   try {
@@ -48,6 +115,13 @@ export async function POST(request: Request, context: RouteContext) {
   }
   if (!exam) return NextResponse.json({ error: "This exam is not available." }, { status: 404 })
 
+  // Reuse an unfinished attempt instead of creating a new one on refresh.
+  const {data:ongoing,error:ongoingError}=await db.from("exam_attempts")
+    .select("id,started_at").eq("profile_id",profile.id).eq("exam_id",examId)
+    .eq("status","in_progress").order("started_at",{ascending:false}).limit(1).maybeSingle()
+  if(ongoingError)return NextResponse.json({error:"Unable to check existing attempt"},{status:500})
+  if(ongoing)return NextResponse.json({attempt:ongoing,resumed:true,server_now:new Date().toISOString(),duration_minutes:exam.duration_minutes})
+
   const { count, error: questionError } = await db
     .from("practice_questions")
     .select("id", { count: "exact", head: true })
@@ -69,7 +143,7 @@ export async function POST(request: Request, context: RouteContext) {
     console.error("[exam-practice] failed to create attempt", error)
     return NextResponse.json({ error: "Unable to start this exam." }, { status: 500 })
   }
-  return NextResponse.json({ attempt, duration_minutes: exam.duration_minutes }, { status: 201 })
+  return NextResponse.json({ attempt, resumed:false, server_now:new Date().toISOString(),duration_minutes: exam.duration_minutes }, { status: 201 })
 }
 
 export async function PATCH(request: Request, context: RouteContext) {
@@ -86,7 +160,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     return NextResponse.json({ error: "A valid attempt, student profile, and answer set are required." }, { status: 400 })
   }
 
-  const submittedAnswers = body.answers as Record<string, unknown>
+  let submittedAnswers = body.answers as Record<string, unknown>
   if (Object.values(submittedAnswers).some(value => !["a", "b", "c", "d"].includes(String(value)))) {
     return NextResponse.json({ error: "One or more selected answers are invalid." }, { status: 400 })
   }
@@ -136,6 +210,20 @@ export async function PATCH(request: Request, context: RouteContext) {
     return NextResponse.json({ error: "Answers include questions outside this exam." }, { status: 400 })
   }
 
+  const startedAt = new Date(attempt.started_at).getTime()
+  if (!Number.isFinite(startedAt)) {
+    console.error("[exam-practice] invalid attempt start time", attempt.id)
+    return NextResponse.json({ error: "Unable to verify when this exam attempt started." }, { status: 500 })
+  }
+  // After expiry, client-side unsynced choices must never be counted.
+  // Use only answers persisted by autosave while the timer was valid.
+  if(Date.now()>startedAt+exam.duration_minutes*60_000){
+    const {data:saved,error:savedError}=await db.from("exam_answers")
+      .select("question_id,selected_option").eq("attempt_id",attempt.id)
+    if(savedError)return NextResponse.json({error:"Unable to retrieve saved answers"},{status:500})
+    submittedAnswers=Object.fromEntries((saved??[]).map(row=>[row.question_id,row.selected_option]))
+  }
+
   const selected = Object.entries(submittedAnswers) as Array<[string, Choice]>
   const questionMap = new Map((questions ?? []).map(question => [question.id, question]))
   const correctAnswers = selected.filter(([questionId, choice]) => questionMap.get(questionId)?.correct_option === choice).length
@@ -144,10 +232,15 @@ export async function PATCH(request: Request, context: RouteContext) {
   const wrongAnswers = answeredCount - correctAnswers
   const unansweredQuestions = totalQuestions - answeredCount
   const percentage = totalQuestions ? Number(((correctAnswers / totalQuestions) * 100).toFixed(2)) : 0
-  const startedAt = new Date(attempt.started_at).getTime()
-  if (!Number.isFinite(startedAt)) {
-    console.error("[exam-practice] invalid attempt start time", attempt.id)
-    return NextResponse.json({ error: "Unable to verify when this exam attempt started." }, { status: 500 })
+  // Persist the current submitted sheet exactly; earlier cleared answers
+  // must not remain in exam_answers after submission.
+  const chosenIds=selected.map(([id])=>id)
+  let clearOld=db.from("exam_answers").delete().eq("attempt_id",attempt.id)
+  if(chosenIds.length)clearOld=clearOld.not("question_id","in",`(${chosenIds.join(",")})`)
+  const {error:clearError}=await clearOld
+  if(clearError){
+    console.error("[exam-practice] failed to clear superseded choices",clearError)
+    return NextResponse.json({error:"Unable to reconcile your saved answers"},{status:500})
   }
   if (selected.length) {
     const { error: answerError } = await db.from("exam_answers").upsert(selected.map(([questionId, choice]) => ({

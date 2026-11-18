@@ -1,55 +1,239 @@
 "use client"
 
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { BookOpen, Home, House, UserRound, UsersRound } from "lucide-react"
-import type { LucideIcon } from "lucide-react"
+import { ArrowRight, BookOpen, ChevronDown, Home, Menu, Sparkles, X, Search } from "lucide-react"
+import { ThemeToggle } from "@/components/theme-toggle"
 
-const links: { name: string; href: string; icon: LucideIcon }[] = [
-  {name:"Home",href:"/",icon:Home},
-  {name:"Housing",href:"/accommodation",icon:House},
-  {name:"Study",href:"/exam-practice",icon:BookOpen},
-  {name:"Roommates",href:"/accommodation/roommate",icon:UsersRound},
-  {name:"Me",href:"/auth/login",icon:UserRound},
+const navItems = [
+  { name: "Home", href: "/" },
+  { name: "Accommodation", href: "/accommodation" },
+  { name: "Exam Practice", href: "/exam-practice" },
+  { name: "Study Resources", href: "/study-resources" },
+  { name: "Talk to Tobix", href: "/talk" },
+  { name: "FUOYE Guide", href: "/admission" },
+  { name: "Student Tools", href: "/student-tools", badge: "Coming soon" },
+  { name: "About", href: "/about" },
+  { name: "FAQ", href: "/faq" },
+  { name: "Contact", href: "/contact" },
 ]
 
-export function Navigation(){
-  const pathname=usePathname()
-  if(pathname.startsWith("/payment/"))return null
+const topLinks = [
+  { name: "Home", href: "/" },
+  { name: "Accommodation", href: "/accommodation" },
+  { name: "Study", href: "/exam-practice" },
+  { name: "Admission", href: "/admission" },
+  { name: "Roommates", href: "/accommodation/roommate" },
+  { name: "Request a Room", href: "/accommodation/request" },
+]
 
-  const selected=(href:string)=>{
-    if(href==="/")return pathname==="/"
-    if(href==="/accommodation")return pathname==="/accommodation" || (
-      pathname.startsWith("/accommodation/") && !pathname.startsWith("/accommodation/roommate"))
-    if(href==="/auth/login")return pathname.startsWith("/auth/")
-    return pathname===href || pathname.startsWith(href+"/")
+export function Navigation() {
+  const pathname = usePathname()
+  const [isOpen, setIsOpen] = useState(false) // bottom dock menu (unchanged)
+  const [isVisible, setIsVisible] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false) // NEW: top menu sheet
+  const [scrolled, setScrolled] = useState(false) // NEW
+  const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 8)
+      setIsVisible(true)
+      if (hideTimer.current) clearTimeout(hideTimer.current)
+      hideTimer.current = setTimeout(() => {
+        setIsVisible(false)
+        setIsOpen(false)
+      }, 8000)
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", handleScroll)
+      if (hideTimer.current) clearTimeout(hideTimer.current)
+    }
+  }, [])
+
+  // NEW: close the sheet on navigation / Escape, and lock page scroll while open
+  useEffect(() => { setMenuOpen(false) }, [pathname])
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : ""
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false) }
+    window.addEventListener("keydown", onKey)
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey) }
+  }, [menuOpen])
+
+  const closeMenu = () => setIsOpen(false)
+  const focusAccommodationSearch = () => {
+    closeMenu()
+    setMenuOpen(false)
+    if (pathname !== "/accommodation") {
+      window.location.href = "/accommodation#accommodation-search"
+      return
+    }
+    document.getElementById("accommodation-search")?.focus()
   }
 
-  return <>
-    <nav aria-label="Primary navigation" className="fixed inset-x-0 top-0 z-50 hidden border-b border-slate-200 bg-white/95 backdrop-blur-md lg:block">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-6">
-        <Link href="/" className="flex items-center gap-3">
-          <Image src="/tobix-logo.jpg" width={42} height={42} alt="TobixFuoye logo" className="rounded-lg"/>
-          <span className="text-sm font-bold text-slate-900">TobixFuoye Hub</span>
-        </Link>
-        <div className="flex items-center gap-1">
-          {links.map(item=><Link key={item.name} href={item.href} aria-current={selected(item.href)?"page":undefined}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors ${selected(item.href)?"bg-cyan-50 text-cyan-800":"text-slate-600 hover:bg-slate-100 hover:text-slate-900"}`}>
-            <item.icon size={17}/>{item.name}
-          </Link>)}
+  if (pathname.startsWith("/payment/") || /^\/exam-practice\/[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(pathname) || pathname.startsWith("/exam-practice/test/") || pathname.startsWith("/exam-practice/result/") || pathname.startsWith("/exam-practice/review/")) return null
+
+  const isActive = (href: string) =>
+    pathname === href || (href === "/accommodation" && pathname.startsWith("/accommodation")) || (href === "/exam-practice" && pathname.startsWith("/exam-practice"))
+
+  return (
+    <>
+      {menuOpen && (
+        <div className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm" onClick={() => setMenuOpen(false)} aria-hidden="true" />
+      )}
+
+      <nav className="fixed left-0 right-0 top-0 z-50 pointer-events-none" aria-label="Primary navigation">
+        <div className={`mx-auto flex max-w-7xl items-center justify-between rounded-b-3xl border-x border-b border-border/60 bg-background/90 px-5 py-3 backdrop-blur-xl transition-shadow sm:px-8 ${scrolled ? "shadow-xl shadow-black/20" : "shadow-lg shadow-black/5"}`}>
+          <Link
+            href="/"
+            className="pointer-events-auto group flex shrink-0 items-center gap-3"
+            aria-label="TobixFuoye Hub by Ikeh Dominion home"
+          >
+            <Image
+              src="/tobix-logo.jpg"
+              alt="TobixFuoye Hub logo"
+              width={42}
+              height={42}
+              priority
+              className="rounded-xl object-cover shadow-lg shadow-black/20 transition-transform duration-300 group-hover:scale-105"
+            />
+            <span className="flex flex-col leading-none">
+              <span className="text-sm font-semibold tracking-tight text-foreground">TobixFuoye Hub</span>
+              <span className="mt-1 text-[10px] font-medium tracking-[0.12em] text-muted-foreground">By Ikeh Dominion</span>
+            </span>
+          </Link>
+
+          <div className="pointer-events-auto hidden items-center gap-1 lg:flex">
+            {topLinks.map((item) => (
+              <Link key={item.name} href={item.href} className={`rounded-full px-3 py-2 text-xs font-medium transition-colors ${isActive(item.href) ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
+                {item.name}
+              </Link>
+            ))}
+          </div>
+
+          <div className="pointer-events-auto flex items-center gap-2">
+            <button type="button" onClick={focusAccommodationSearch} aria-label="Search accommodations" className="hidden rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground lg:block"><Search className="h-4 w-4" /></button>
+            <ThemeToggle />
+            <Link href="/accommodation/request" className="hidden rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 lg:inline-block">Request a Room</Link>
+            {/* NEW: always-visible menu button (phones + desktop) */}
+            <button
+              type="button"
+              onClick={() => setMenuOpen((o) => !o)}
+              aria-expanded={menuOpen}
+              aria-controls="site-menu"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-border/70 text-foreground transition-colors hover:bg-muted"
+            >
+              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+        </div>
+
+        {/* NEW: menu sheet */}
+        <div
+          id="site-menu"
+          className={`mx-auto max-w-7xl px-3 pt-2 transition-all duration-300 ${menuOpen ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"}`}
+          aria-hidden={!menuOpen}
+        >
+          <div className="max-h-[calc(100dvh-90px)] overflow-y-auto rounded-3xl border border-border/70 bg-background/95 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl">
+            <p className="px-3 pb-2 pt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Explore Tobix</p>
+            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-5">
+              {navItems.map((item) => (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  tabIndex={menuOpen ? 0 : -1}
+                  className={`rounded-2xl px-4 py-3.5 text-sm font-medium transition-colors ${pathname === item.href ? "bg-primary/10 text-primary" : "text-foreground/80 hover:bg-muted hover:text-foreground"}`}
+                >
+                  <span className="flex items-center justify-between gap-2">
+                    {item.name}
+                    {"badge" in item && <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{item.badge}</span>}
+                  </span>
+                </Link>
+              ))}
+            </div>
+            <div className="mt-3 grid gap-2 border-t border-border/70 pt-3 sm:grid-cols-2">
+              <Link href="/accommodation/request" tabIndex={menuOpen ? 0 : -1} className="flex items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+                Request a Room <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link href="/tobix-ai" tabIndex={menuOpen ? 0 : -1} className="flex items-center justify-center gap-2 rounded-2xl border border-border/70 px-4 py-3 text-sm font-semibold hover:bg-muted">
+                <Sparkles className="h-4 w-4" /> Ask TobixAI
+              </Link>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Bottom dock: unchanged */}
+      <div
+        className={`fixed bottom-5 left-1/2 z-50 -translate-x-1/2 transition-all duration-500 ease-out ${
+          isVisible || isOpen ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-5 opacity-0"
+        }`}
+      >
+        <div className="relative flex items-center gap-1 rounded-2xl border border-border/70 bg-background/80 p-1.5 shadow-2xl shadow-black/30 backdrop-blur-xl">
+          <Link
+            href="/accommodation"
+            className="flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground"
+          >
+            <Home className="h-4 w-4" />
+            <span className="hidden min-[380px]:inline">Accommodation</span>
+          </Link>
+          <span className="h-6 w-px bg-border/80" aria-hidden="true" />
+          <Link
+            href="/exam-practice"
+            className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground"
+          >
+            <BookOpen className="h-4 w-4" />
+            <span className="hidden min-[380px]:inline">Study</span>
+          </Link>
+          <button
+            type="button"
+            onClick={() => setIsOpen((open) => !open)}
+            className="flex h-10 w-10 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground"
+            aria-expanded={isOpen}
+            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          >
+            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+
+        <div
+          className={`absolute bottom-full left-1/2 mb-3 w-[min(21rem,calc(100vw-2rem))] -translate-x-1/2 origin-bottom rounded-2xl border border-border/70 bg-background/90 p-2 shadow-2xl shadow-black/30 backdrop-blur-xl transition-all duration-300 ${
+            isOpen ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"
+          }`}
+          aria-hidden={!isOpen}
+        >
+          <div className="flex items-center justify-between border-b border-border/70 px-3 pb-2 pt-1">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Explore Tobix</span>
+            <ChevronDown className="h-3.5 w-3.5 rotate-180 text-muted-foreground" />
+          </div>
+          <div className="grid grid-cols-2 gap-1 pt-2">
+            {navItems.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                onClick={closeMenu}
+                className={`rounded-xl px-3 py-2.5 text-sm transition-colors ${
+                  pathname === item.href
+                    ? "bg-foreground/10 text-foreground"
+                    : "text-muted-foreground hover:bg-foreground/8 hover:text-foreground"
+                }`}
+              >
+                <span className="flex items-center justify-between gap-2">
+                  {item.name}
+                  {"badge" in item && <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[9px] font-semibold text-primary">{item.badge}</span>}
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
-    </nav>
-    <nav aria-label="Primary navigation" className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-6px_24px_-18px_rgba(15,23,42,0.4)] backdrop-blur-md lg:hidden">
-      <div className="mx-auto grid h-16 max-w-xl grid-cols-5 items-center px-1">
-        {links.map(item=><Link key={item.name} href={item.href} aria-current={selected(item.href)?"page":undefined}
-          className={`flex min-h-12 flex-col items-center justify-center gap-1 rounded-lg text-[11px] font-semibold ${selected(item.href)?"bg-cyan-50 text-cyan-800":"text-slate-600"}`}>
-          <item.icon size={19} strokeWidth={selected(item.href)?2.5:1.9}/>
-          <span>{item.name}</span>
-        </Link>)}
-      </div>
-    </nav>
-  </>
+    </>
+  )
 }
+
 export default Navigation

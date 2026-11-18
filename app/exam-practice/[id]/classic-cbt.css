@@ -1,0 +1,38 @@
+/* Classic CBT redesign. Scoped to the actual /exam-practice/[id] test route. */
+.classic-cbt-shell {
+  background: radial-gradient(ellipse 58% 32% at 84% -5%, rgba(8,145,178,.15),transparent 78%),
+    radial-gradient(ellipse 60% 40% at 0% 75%,rgba(14,116,144,.08),transparent 80%),
+    #050c16;
+}
+.classic-cbt-hero {
+  background: radial-gradient(circle at 89% 4%,rgba(34,211,238,.24),transparent 38%),
+    linear-gradient(126deg,#082135 0%,#0b1c30 64%,#091727 100%);
+  box-shadow: 0 24px 75px -45px rgba(34,211,238,.3);
+}
+.classic-cbt-panel {
+  background: linear-gradient(165deg,rgba(19,35,55,.97),rgba(11,23,39,.98));
+  box-shadow:0 20px 64px -43px rgba(0,0,0,.8);
+}
+.classic-cbt-sheen {position:relative;isolation:isolate;overflow:hidden}
+.classic-cbt-sheen::after {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 25%,rgba(103,232,249,.035) 52%,transparent 74%);
+}
+.classic-cbt-rise {animation:classicCbtRise .65s cubic-bezier(.2,.75,.2,1) both}
+.classic-cbt-rise-delayed {animation-delay:.14s}
+.classic-cbt-answer {
+  transition:background-color .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+.classic-cbt-answer:hover {transform:translateX(3px)}
+.classic-cbt-answer[data-selected="true"] {box-shadow:inset 3px 0 0 #67e8f9,0 8px 24px -19px rgba(103,232,249,.8)}
+.classic-cbt-live {animation:classicCbtGlow 2.8s ease-in-out infinite}
+.classic-cbt-score-ring {
+  background:conic-gradient(#67e8f9 var(--cbt-score),rgba(255,255,255,.1) var(--cbt-score) 100%);
+}
+@keyframes classicCbtRise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes classicCbtGlow{0%,100%{box-shadow:0 0 0 0 rgba(34,211,238,.34)}50%{box-shadow:0 0 0 7px rgba(34,211,238,0)}}
+@media(prefers-reduced-motion:reduce){
+  .classic-cbt-shell *, .classic-cbt-shell *::before, .classic-cbt-shell *::after {
+    animation:none!important;transition:none!important;transform:none!important
+  }
+}
