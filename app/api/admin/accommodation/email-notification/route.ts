@@ -1,3 +1,4 @@
+import { hasTrustedAdminRole } from "@/lib/admin-role"
 import { createServerClient } from "@supabase/ssr"
 import { type NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
@@ -22,7 +23,7 @@ export async function POST(req: NextRequest) {
     },
   )
   const { data: { user } } = await supabase.auth.getUser()
-  if (!user || user.user_metadata?.is_admin !== true) {
+  if (!user || !hasTrustedAdminRole(user)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   }
 
