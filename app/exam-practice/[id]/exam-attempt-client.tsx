@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   ArrowLeft,
   ArrowRight,
@@ -21,6 +21,7 @@ import { EmailGateModal } from "@/components/email-gate-modal"
 import "./classic-cbt.css"
 import { ensureProfile, getDeviceId, getLocalEmail } from "@/lib/user-profile"
 import { clearClassicDraft, readClassicDraft, storeClassicDraft } from "@/lib/cbt/legacy-attempt-storage"
+import { shuffleQuestionsForAttempt } from "@/lib/cbt/attempt-order"
 import { getSavedReviewQuestions, toggleSavedReviewQuestion } from "@/lib/cbt/legacy-library"
 import { Bookmark, BookmarkCheck, WifiOff, Cloud, CloudOff } from "lucide-react"
 
@@ -138,6 +139,7 @@ export default function ExamAttemptClient({
   const [profileError, setProfileError] = useState("")
   const [showProfileModal, setShowProfileModal] = useState(false)
   const [attemptId, setAttemptId] = useState("")
+  const orderedQuestions = useMemo(() => shuffleQuestionsForAttempt(questions, attemptId), [questions, attemptId])
   const [answers, setAnswers] = useState<Record<string, "a" | "b" | "c" | "d">>({})
   const [activeIndex, setActiveIndex] = useState(0)
   const [secondsLeft, setSecondsLeft] = useState(exam.duration_minutes * 60)
@@ -402,7 +404,7 @@ export default function ExamAttemptClient({
   }
 
   const formattedTime = `${Math.floor(secondsLeft / 60).toString().padStart(2, "0")}:${(secondsLeft % 60).toString().padStart(2, "0")}`
-  const currentQuestion = questions[activeIndex]
+  const currentQuestion = orderedQuestions[activeIndex]
   const resultByQuestion = new Map(result?.answers.map(answer => [answer.question_id, answer]) ?? [])
 
   return (
@@ -425,7 +427,7 @@ export default function ExamAttemptClient({
           </div>
           {resumeNotice && !result && <p className="mt-4 rounded-xl border border-cyan-500/20 bg-cyan-500/10 px-4 py-3 text-xs leading-6 text-cyan-100" role="status">{resumeNotice}</p>}
           <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/10 pt-5 text-xs font-medium text-slate-300">
-            <span className="inline-flex items-center gap-1.5"><FileQuestion size={14} className="text-cyan-300" />{questions.length} questions</span>
+            <span className="inline-flex items-center gap-1.5"><FileQuestion size={14} className="text-cyan-300" />{questions.length} questions · Shuffled for this attempt</span>
             <span className="inline-flex items-center gap-1.5"><Clock3 size={14} className="text-cyan-300" />{exam.duration_minutes} minutes</span>
           </div>
         </header>
@@ -461,7 +463,7 @@ export default function ExamAttemptClient({
             </section>
             <h3 className="mb-3 mt-8 text-lg font-semibold">Review your answers</h3>
             <div className="space-y-3">
-              {questions.map((question, index) => {
+              {orderedQuestions.map((question, index) => {
                 const reviewed = resultByQuestion.get(question.id)
                 const selected = reviewed?.selected_option
                 const options = { a: question.option_a, b: question.option_b, c: question.option_c, d: question.option_d }
@@ -593,7 +595,7 @@ export default function ExamAttemptClient({
             <aside className="classic-cbt-panel rounded-[1.65rem] border border-slate-700/70 p-5 lg:sticky lg:top-8">
               <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.12em] text-cyan-200"><FileQuestion size={15}/> Question map</p><p className="mt-2 text-xs leading-5 text-slate-400">Jump to any question. Your selections stay in this session.</p>
               <div className="mt-5 grid grid-cols-6 gap-2 sm:grid-cols-9 lg:grid-cols-5">
-                {questions.map((question, index) => <button key={question.id} type="button" aria-label={`Go to question ${index + 1}${answers[question.id] ? ", answered" : ", unanswered"}`} onClick={() => setActiveIndex(index)} className={`flex min-h-10 items-center justify-center rounded-lg border text-xs font-bold transition-colors ${activeIndex === index ? "border-cyan-300 bg-cyan-300 text-slate-950" : answers[question.id] ? "border-cyan-400/40 bg-cyan-400/10 text-cyan-200" : "border-slate-700 bg-[#09192a] text-slate-400 hover:border-cyan-500/50"}`}>{index + 1}</button>)}
+                {orderedQuestions.map((question, index) => <button key={question.id} type="button" aria-label={`Go to question ${index + 1}${answers[question.id] ? ", answered" : ", unanswered"}`} onClick={() => setActiveIndex(index)} className={`flex min-h-10 items-center justify-center rounded-lg border text-xs font-bold transition-colors ${activeIndex === index ? "border-cyan-300 bg-cyan-300 text-slate-950" : answers[question.id] ? "border-cyan-400/40 bg-cyan-400/10 text-cyan-200" : "border-slate-700 bg-[#09192a] text-slate-400 hover:border-cyan-500/50"}`}>{index + 1}</button>)}
               </div>
               <div className="mt-5 border-t border-slate-800 pt-4 text-xs text-slate-400"><p>{Object.keys(answers).length} answered</p><p className="mt-1">{questions.length - Object.keys(answers).length} unanswered</p></div>
               <button type="button" onClick={() => { if (window.confirm("Clear all selected answers?")) setAnswers({}) }} className="mt-4 inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-rose-300"><RotateCcw size={13} /> Clear answers</button>
