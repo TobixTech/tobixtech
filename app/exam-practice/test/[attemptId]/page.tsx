@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { createClient } from "@/lib/supabase/client"
+import { shuffleQuestionsForAttempt } from "@/lib/cbt/attempt-order"
 import { EmailGateModal } from "@/components/email-gate-modal"
 
 type Option = { id: string; label: string; text: string }
@@ -120,7 +121,7 @@ export default function CbtTestPage() {
       const list = questionRows as Question[]
       stateRef.current=current
       setState(current)
-      setQuestions(list)
+      setQuestions(shuffleQuestionsForAttempt(list,attemptId))
       const saved: Record<string,string>={}
       for(const a of current.answers ?? []) saved[a.question_id]=a.option_id
       const queue = readQueue(attemptId)
@@ -193,6 +194,7 @@ export default function CbtTestPage() {
       <div>
         <p className="text-xs font-semibold uppercase tracking-widest text-cyan-800">TobixFuoye Study</p>
         <h1 className="mt-1 text-xl font-bold">CBT test</h1>
+        <p className="mt-1 text-xs text-slate-500">Questions shuffled per attempt. Refreshing keeps your order.</p>
       </div>
       {secondsLeft!==null && <div className={`rounded-lg px-3 py-2 text-lg font-bold tabular-nums ${secondsLeft<60?"bg-amber-100 text-amber-900":"bg-slate-100"}`}
         aria-label="Time remaining" role="timer">{formatClock(secondsLeft)}</div>}
