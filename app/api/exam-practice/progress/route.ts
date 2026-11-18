@@ -70,7 +70,7 @@ export async function POST(request: Request) {
   const exams = new Map(examDetails.map(e => [e.id, e]))
   const completed = attempts.filter(a => a.status === "submitted")
   const inProgress = attempts.filter(a => a.status === "in_progress")
-  const scores = completed.map(a => Number(a.percentage)).filter(Number.isFinite)
+  const scores = completed.filter(a => a.percentage !== null).map(a => Number(a.percentage)).filter(Number.isFinite)
   const average = scores.length ? Math.round(scores.reduce((sum, score) => sum + score, 0) / scores.length * 10) / 10 : null
   const best = scores.length ? Math.max(...scores) : null
   const answered = completed.reduce((sum, a) => sum + Math.max(0, (a.correct_answers ?? 0) + (a.wrong_answers ?? 0)), 0)
@@ -101,6 +101,7 @@ export async function POST(request: Request) {
         .order("answered_at", { ascending: false }).range(offset, offset + 499)
       if (error) { topicsAvailable = false; break }
       answeredRows.push(...(data ?? []))
+      if (offset + 500 >= TOPIC_ATTEMPTS * 500 && (data ?? []).length === 500) topicsAvailable = false
       if ((data ?? []).length < 500) break
     }
     if (topicsAvailable && answeredRows.length) {
