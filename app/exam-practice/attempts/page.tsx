@@ -90,6 +90,10 @@ export default function MyAttemptsPage(){
         </div>
       </header>
 
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-slate-600 dark:text-slate-300">Want to track improvements across all your classic practice exams?</p>
+        <Link href="/exam-practice/progress" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-cyan-800 px-4 text-sm font-semibold text-white">My study progress <ArrowRight size={16}/></Link>
+      </div>
       <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="CBT history types">
         <button type="button" aria-pressed={tab==="classic"} onClick={()=>setTab("classic")}
           className={`min-h-11 rounded-full border px-5 text-sm font-semibold ${tab==="classic"?"border-cyan-700 bg-cyan-700 text-white":"border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"}`}>
