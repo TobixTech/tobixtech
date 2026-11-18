@@ -1,6 +1,6 @@
 import "server-only"
 import { createServiceClient } from "@/lib/supabase/service"
-import { listPublishedExams } from "@/lib/exam-practice"
+import { listPublishedExams, type ExamSemester } from "@/lib/exam-practice"
 
 export type CatalogSet = {
   id: string
@@ -11,6 +11,8 @@ export type CatalogSet = {
   exam_type: "practice" | "timed" | "past_question"
   question_count: number
   legacy: boolean
+  is_frozen: boolean
+  semester: ExamSemester
 }
 export type CatalogCourse = {
   id: string
@@ -29,13 +31,20 @@ export type Catalog = {
 /** Safe server-side catalog: no questions, answer keys or draft sets leave the server. */
 export async function loadCbtCatalog(): Promise<Catalog> {
   const db = createServiceClient()
-  const [schools, departments, courses, sets] = await Promise.all([
+  const [schools, departments, courses, initialSets] = await Promise.all([
     db.from("cbt_schools").select("id,name"),
     db.from("cbt_departments").select("id,school_id,name"),
     db.from("cbt_courses").select("id,department_id,level,code,title"),
-    db.from("cbt_exam_sets").select("id,course_id,title,description,duration_minutes,exam_type,legacy_exam_id")
+    db.from("cbt_exam_sets").select("id,course_id,title,description,duration_minutes,exam_type,legacy_exam_id,is_frozen,semester")
       .eq("publish_status","published").order("created_at",{ascending:false}),
   ])
+  let sets=initialSets
+  if(initialSets.error && (initialSets.error.code==="42703" || initialSets.error.message.includes("is_frozen") || initialSets.error.message.includes("semester"))) {
+    // Compatible with existing deployments until the reviewed schema is installed.
+    sets=await db.from("cbt_exam_sets")
+      .select("id,course_id,title,description,duration_minutes,exam_type,legacy_exam_id")
+      .eq("publish_status","published").order("created_at",{ascending:false}) as typeof initialSets
+  }
   if (schools.error || departments.error || courses.error || sets.error) {
     // Existing content must remain discoverable until the approved migration is applied.
     const exams = await listPublishedExams()
@@ -45,7 +54,8 @@ export async function loadCbtCatalog(): Promise<Catalog> {
         const existing=items.find(item=>item.school===exam.school && item.department===exam.department &&
           item.level===exam.level && item.code===exam.subject)
         const entry: CatalogSet={id:exam.id,course_id:exam.id,title:exam.title,description:exam.description,
-          duration_minutes:exam.duration_minutes,exam_type:"timed",question_count:exam.total_questions,legacy:true}
+          duration_minutes:exam.duration_minutes,exam_type:"timed",question_count:exam.total_questions,legacy:true,
+          is_frozen:exam.is_frozen,semester:exam.semester}
         if(existing) existing.sets.push(entry)
         else items.push({id:exam.id,school:exam.school,department:exam.department,level:exam.level,
           code:exam.subject,title:exam.subject,sets:[entry]})
@@ -68,7 +78,9 @@ export async function loadCbtCatalog(): Promise<Catalog> {
     const existing=byCourse.get(set.course_id)??[]
     existing.push({id:set.id,course_id:set.course_id,title:set.title,description:set.description,
       duration_minutes:set.duration_minutes,exam_type:set.exam_type as CatalogSet["exam_type"],
-      question_count:counts.get(set.id)??0,legacy:false})
+      question_count:counts.get(set.id)??0,legacy:false,
+      is_frozen:typeof set.is_frozen==="boolean"?set.is_frozen:false,
+      semester:(set.semester||"unspecified") as ExamSemester})
     byCourse.set(set.course_id,existing)
   }
   const entries:CatalogCourse[]=[]
