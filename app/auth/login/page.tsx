@@ -1,5 +1,6 @@
-import { hasTrustedAdminRole } from "@/lib/admin-role"
 "use client"
+
+import { hasTrustedAdminRole } from "@/lib/admin-role"
 
 import { useState, useEffect } from "react"
 import { createClient } from "@/lib/supabase/client"
