@@ -6,10 +6,11 @@ import Link from "next/link"
 import { ArrowLeft, ArrowRight, BookOpenCheck, CheckCircle2, Clock3, GraduationCap, ShieldCheck, Sparkles, Target } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import { EmailGateModal } from "@/components/email-gate-modal"
+import { FrozenExamNotice } from "@/components/study/frozen-exam"
 import "../../study-motion.css"
 
 type Mode="practice"|"exam"
-type ExamSet={title:string;exam_type:string;duration_minutes:number}
+type ExamSet={title:string;exam_type:string;duration_minutes:number;is_frozen?:boolean;semester?:string}
 export default function StartCbtPage(){
   const {examSetId}=useParams<{examSetId:string}>()
   const router=useRouter()
@@ -24,8 +25,18 @@ export default function StartCbtPage(){
   useEffect(()=>{
     let mounted=true
     const db=createClient()
-    void db.from("cbt_exam_sets").select("title,exam_type,duration_minutes").eq("id",examSetId).eq("publish_status","published").maybeSingle()
-      .then(({data,error})=>{
+    void (async()=>{
+      let {data,error}=await db.from("cbt_exam_sets")
+        .select("title,exam_type,duration_minutes,is_frozen,semester").eq("id",examSetId)
+        .eq("publish_status","published").maybeSingle()
+      if(error && (error.code==="42703"||error.message.includes("is_frozen")||error.message.includes("semester"))){
+        const older=await db.from("cbt_exam_sets").select("title,exam_type,duration_minutes")
+          .eq("id",examSetId).eq("publish_status","published").maybeSingle()
+        data=older.data as typeof data
+        error=older.error
+      }
+      return {data,error}
+    })().then(({data,error})=>{
         if(!mounted)return
         if(!error && data){setExam(data as ExamSet);if(data.exam_type==="past_question")setMode("exam")}
         else setError("This set is not available yet. Check that the approved CBT migrations have been applied.")
@@ -35,6 +46,7 @@ export default function StartCbtPage(){
   },[examSetId])
   const start=async()=>{
     if(busy||loading||!exam)return
+    if(exam.is_frozen){setError("This exam is frozen for the semester. New attempts are unavailable.");return}
     setBusy(true);setError("")
     try{
       const db=createClient()
@@ -48,6 +60,12 @@ export default function StartCbtPage(){
       router.push(`/exam-practice/test/${data.attempt_id}`)
     }catch{setError("Unable to start your exam. Try again.")}
     finally{setBusy(false)}
+  }
+  if(!loading && exam?.is_frozen){
+    return <main className="min-h-screen bg-[#06101d] px-4 pb-28 pt-28 sm:px-6">
+      <div className="mx-auto max-w-4xl"><FrozenExamNotice semester={exam.semester}
+        detailsHref={`/exam-practice/sets/${examSetId}`}/></div>
+    </main>
   }
   return <main className="min-h-screen bg-[#f5f7f9] px-4 pb-28 pt-8 text-slate-950 dark:bg-[#080e16] dark:text-white lg:pt-28">
     <div className="mx-auto max-w-3xl">
