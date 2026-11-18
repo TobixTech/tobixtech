@@ -22,8 +22,9 @@ export async function POST(request: Request) {
     const email = clean(input.email, 254).toLowerCase()
     const subject = clean(input.subject, 180)
     const message = clean(input.message, 4000)
-    const area = clean(input.area, 80) || "exam-practice"
+    const area = clean(input.area, 80) || "general"
     const rating = category === "review" ? Number(input.rating) : null
+    // All site sections share one support inbox, with a lightweight area label.
 
     if (!CATEGORIES.has(category) || name.length < 2 || subject.length < 3 || message.length < 10 ||
         (email && !ADDRESS.test(email)) || (category === "review" && (!Number.isInteger(rating) || rating! < 1 || rating! > 5))) {
