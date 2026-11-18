@@ -138,7 +138,7 @@ function ListingDetail({
   setUploadError(null)
   try {
       const allImgs = [...(app.image_urls ?? []), ...uploadedImgs]
-      const body: Record<string, unknown> = { id: app.id, image_urls: allImgs }
+      const body: Record<string, unknown> = { id: app.id, image_urls: allImgs, partner_token: getPartnerToken() }
       if (uploadedVideo) body.video_url = uploadedVideo
       const response = await fetch("/api/hostel-partner/application", {
         method: "PATCH",
