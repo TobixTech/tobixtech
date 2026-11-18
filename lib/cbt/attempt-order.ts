@@ -10,7 +10,7 @@ export function shuffleQuestionsForAttempt<T extends { id: string }>(
   questions: readonly T[],
   attemptId: string,
 ): T[] {
-  const ordered = [...questions].sort((a, b) => a.id.localeCompare(b.id))
+  const ordered = [...questions].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
   if (!attemptId || ordered.length < 2) return ordered
   let state = 2166136261
   for (let i = 0; i < attemptId.length; i++) {
@@ -18,6 +18,7 @@ export function shuffleQuestionsForAttempt<T extends { id: string }>(
     state = Math.imul(state, 16777619)
   }
   state >>>= 0
+  if (state === 0) state = 0x9e3779b9
   const nextRandom = () => {
     state ^= state << 13
     state ^= state >>> 17
