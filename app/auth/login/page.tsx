@@ -114,7 +114,7 @@ export default function AdminLoginPage() {
       return
     }
 
-    const isAdmin = data.hasTrustedAdminRole(user)
+    const isAdmin = hasTrustedAdminRole(data.user)
     if (!isAdmin) {
       await supabase.auth.signOut()
       setError("Access denied. Admin credentials required.")
