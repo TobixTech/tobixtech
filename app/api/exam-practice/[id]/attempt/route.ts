@@ -105,7 +105,7 @@ export async function POST(request: Request, context: RouteContext) {
   const { id: examId } = await context.params
   const { data: exam, error: examError } = await db
     .from("practice_exams")
-    .select("id, duration_minutes, published")
+    .select("id, duration_minutes, published, is_frozen")
     .eq("id", examId)
     .eq("published", true)
     .maybeSingle()
@@ -114,6 +114,7 @@ export async function POST(request: Request, context: RouteContext) {
     return NextResponse.json({ error: "Unable to start this exam." }, { status: 500 })
   }
   if (!exam) return NextResponse.json({ error: "This exam is not available." }, { status: 404 })
+  if (exam.is_frozen) return NextResponse.json({ error: "This exam is frozen for the semester.", code: "FROZEN" }, { status: 423 })
 
   // Reuse an unfinished attempt instead of creating a new one on refresh.
   const {data:ongoing,error:ongoingError}=await db.from("exam_attempts")
