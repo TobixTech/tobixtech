@@ -2722,8 +2722,7 @@ export default function AdminPage() {
                         page_target: "all",
                         cta_text: "Learn More",
                         cta_link: "https://tobixfuoye.com.ng/courses",
-                        image_url:
-                          "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg",
+                        image_url: "",
                       })
                     }
                     className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold text-sm px-4 py-2 rounded-xl transition-colors"
