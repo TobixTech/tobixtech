@@ -5,11 +5,13 @@ import { useEffect, useState } from "react"
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock3, GraduationCap, RefreshCw, ShieldCheck } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import { getDeviceId, getLocalEmail } from "@/lib/user-profile"
+import { EmailGateModal } from "@/components/email-gate-modal"
 
 type ClassicAttempt={
   attemptId:string;examId:string;examTitle:string;subject:string;durationMinutes:number
   startedAt:string;submittedAt:string|null;status:string;percentage:number|null
   totalQuestions:number;correctAnswers:number|null
+  available:boolean;unavailableReason:string|null
 }
 type AccountAttempt={
   attempt_id:string;exam_set_id:string;exam_title:string;status:"in_progress"|"submitted"
@@ -30,6 +32,7 @@ export default function MyAttemptsPage(){
   const [classicStatus,setClassicStatus]=useState<State>("loading")
   const [accountStatus,setAccountStatus]=useState<State>("loading")
   const [refresh,setRefresh]=useState(0)
+  const [showProfileModal,setShowProfileModal]=useState(false)
 
   useEffect(()=>{
     let active=true
@@ -74,7 +77,7 @@ export default function MyAttemptsPage(){
   },[refresh])
 
   const state=tab==="classic"?classicStatus:accountStatus
-  return <main className="min-h-screen bg-[#f5f7f9] px-4 pb-32 pt-8 text-slate-900 dark:bg-[#080e16] dark:text-white lg:pt-28 sm:px-6">
+  return <main className="min-h-screen bg-[#f5f7f9] px-4 pb-32 pt-28 text-slate-900 dark:bg-[#080e16] dark:text-white lg:pt-36 sm:px-6">
     <div className="mx-auto max-w-5xl">
       <Link href="/exam-practice" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-800 dark:text-cyan-300"><ArrowLeft size={17}/> Back to Study</Link>
       <header className="relative mt-4 overflow-hidden rounded-[1.7rem] bg-[#061b2b] px-6 py-9 text-white sm:px-10 sm:py-11">
@@ -103,11 +106,15 @@ export default function MyAttemptsPage(){
         <h2 className="text-xl font-bold">{tab==="classic"?"Connect your student profile":"Sign in to view account-based CBT history"}</h2>
         <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">{tab==="classic"
           ?"Start by opening a classic practice exam and connecting your student profile. Your future attempts will appear here."
-          :"New CBT requires account sign-in. Your classic practice history is available under the other tab."}</p>
+          :"The New CBT engine uses a separate authenticated account session. The existing TobixFuoye student registration modal does not create that session, so this tab cannot be unlocked through the confidential admin login. Your classic practice history remains available."}</p>
         <div className="mt-5 flex flex-wrap gap-3">
-          <Link href={tab==="classic"?"/exam-practice#exam-library":"/auth/login"} className="inline-flex min-h-12 items-center rounded-xl bg-cyan-800 px-5 text-sm font-bold text-white">
-            {tab==="classic"?"Browse classic exams":"Sign in"}
-          </Link>
+          <button type="button" onClick={()=>{
+            if(tab==="account")setTab("classic")
+            if(!getLocalEmail())setShowProfileModal(true)
+            else setRefresh(n=>n+1)
+          }} className="inline-flex min-h-12 items-center rounded-xl bg-cyan-800 px-5 text-sm font-bold text-white">
+            {tab==="classic"?"Register or connect student profile":"Go to classic practice"}
+          </button>
           <Link href="/exam-practice" className="inline-flex min-h-12 items-center rounded-xl border border-slate-300 px-5 text-sm font-semibold dark:border-slate-700">Study home</Link>
         </div>
       </section>}
@@ -138,10 +145,15 @@ export default function MyAttemptsPage(){
                 <h2 className="mt-2 text-lg font-bold">{item.examTitle}</h2>
                 <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{item.totalQuestions} questions{ongoing?"":` · ${Number(item.percentage??0).toFixed(1)}% score`}</p>
               </div>
-              <Link href={`/exam-practice/${item.examId}?attempt=${item.attemptId}`}
-                className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-cyan-800 px-5 text-sm font-semibold text-white">
-                {ongoing?"Resume exam":"Review result"} <ArrowRight size={16}/>
-              </Link>
+              {item.available
+                ? <Link href={`/exam-practice/${item.examId}?attempt=${item.attemptId}`}
+                    className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-cyan-800 px-5 text-sm font-semibold text-white">
+                    {ongoing?"Resume exam":"Review result"} <ArrowRight size={16}/>
+                  </Link>
+                : <div className="max-w-xs rounded-xl border border-amber-300/40 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:bg-amber-500/10 dark:text-amber-200">
+                    {item.unavailableReason||"This exam is currently unavailable."}
+                    <p className="mt-1 text-xs">Your attempt history is kept here. No new attempt can be started from this record.</p>
+                  </div>}
             </article>
           })}
         </div>
@@ -167,5 +179,10 @@ export default function MyAttemptsPage(){
         </div>
       </>}
     </div>
+    {showProfileModal && <EmailGateModal context="exam" onComplete={()=>{
+      setShowProfileModal(false)
+      setTab("classic")
+      setRefresh(n=>n+1)
+    }}/>}
   </main>
 }

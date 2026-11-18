@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useParams, useRouter } from "next/navigation"
 import { createClient } from "@/lib/supabase/client"
+import { EmailGateModal } from "@/components/email-gate-modal"
 
 type Option = { id: string; label: string; text: string }
 type Question = { id: string; question_text: string; topic: string | null; options: Option[] }
@@ -48,6 +49,8 @@ export default function CbtTestPage() {
   const [secondsLeft,setSecondsLeft] = useState<number | null>(null)
   const [online,setOnline] = useState(true)
   const [canSubmit,setCanSubmit] = useState(false)
+  const [confirmSubmit,setConfirmSubmit] = useState(false)
+  const [showStudentModal,setShowStudentModal] = useState(false)
   const answersRef = useRef<Record<string,string>>({})
   const stateRef = useRef<AttemptState | null>(null)
   const flushLock = useRef(false)
@@ -198,7 +201,17 @@ export default function CbtTestPage() {
 
     {loading && <p className="py-12 text-center text-slate-600" role="status">Loading your saved test…</p>}
     {error && <div role="alert" className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-950">{error}</div>}
-    {!loading && !state && <p className="mt-5 text-sm"><Link href="/auth/login" className="text-cyan-800 underline">Sign in</Link> or refresh to try again.</p>}
+    {!loading && !state && <div className="mt-5 rounded-xl border border-slate-200 p-5 text-sm text-slate-700">
+      <p>The account-based CBT requires its own authenticated session. The confidential admin login is not a student sign-in page.</p>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <button type="button" onClick={()=>setShowStudentModal(true)}
+          className="min-h-11 rounded-lg border border-cyan-700 px-4 font-semibold text-cyan-900">Connect student profile</button>
+        <Link href="/exam-practice#exam-library" className="inline-flex min-h-11 items-center rounded-lg bg-cyan-800 px-4 font-semibold text-white">
+          Return to classic practice
+        </Link>
+      </div>
+      <p className="mt-3 text-xs text-slate-500">The student profile works with classic exams; it does not automatically authenticate this new CBT session.</p>
+    </div>}
 
     {state && current && <>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
@@ -241,7 +254,7 @@ export default function CbtTestPage() {
           onClick={()=>setCanSubmit(true)}>Finish test</button>}
         {(canSubmit || expired) && <div className="flex flex-wrap items-center gap-3">
           <p className="text-sm">{questions.length-answeredCount} unanswered. Submit your test?</p>
-          <button disabled={busy || pending>0 || !online} onClick={()=>void submit()}
+          <button disabled={busy || pending>0 || !online} onClick={()=>setConfirmSubmit(true)}
             className="min-h-11 rounded-lg bg-slate-900 px-6 font-semibold text-white disabled:opacity-40">
             {busy?"Submitting…":"Submit test"}
           </button>
@@ -249,5 +262,31 @@ export default function CbtTestPage() {
         </div>}
       </footer>
     </>}
+    {showStudentModal && <EmailGateModal context="exam" onComplete={()=>{
+      setShowStudentModal(false)
+      setError("Student profile connected. Return to classic practice; account-based CBT still needs separate authentication.")
+    }}/>}
+    {confirmSubmit && state && !busy && <div className="fixed inset-0 z-[120] flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+      onMouseDown={event=>{if(event.currentTarget===event.target)setConfirmSubmit(false)}}>
+      <section role="alertdialog" aria-modal="true" aria-labelledby="cbt-confirm-title" aria-describedby="cbt-confirm-detail"
+        onKeyDown={event=>{if(event.key==="Escape"){event.preventDefault();setConfirmSubmit(false)}}}
+        className="w-full max-w-md rounded-2xl border border-cyan-200/30 bg-white p-6 text-slate-900 shadow-2xl sm:p-8">
+        <h2 id="cbt-confirm-title" className="text-2xl font-bold">Submit your test?</h2>
+        <p id="cbt-confirm-detail" className="mt-3 text-sm leading-6 text-slate-600">
+          You answered <strong>{answeredCount} of {questions.length}</strong> questions.
+          {questions.length>answeredCount && <> <strong className="text-amber-800">{questions.length-answeredCount} unanswered</strong> will remain unanswered.</>}
+          {" "}You cannot change your answers after submission.
+        </p>
+        {expired && <p className="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">Time has ended. Only server-saved answers will count.</p>}
+        {(pending>0 || !online) && <p className="mt-3 text-sm text-amber-900">You have unsynced answers. Reconnect before submitting.</p>}
+        <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row">
+          <button type="button" autoFocus onClick={()=>setConfirmSubmit(false)}
+            className="min-h-12 flex-1 rounded-xl border border-slate-300 px-4 font-semibold">Keep answering</button>
+          <button type="button" disabled={busy || pending>0 || !online}
+            onClick={()=>{setConfirmSubmit(false);void submit()}}
+            className="min-h-12 flex-1 rounded-xl bg-cyan-800 px-4 font-bold text-white disabled:opacity-40">Yes, submit</button>
+        </div>
+      </section>
+    </div>}
   </main>
 }

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight, BookOpenCheck, CheckCircle2, Clock3, GraduationCap, ShieldCheck, Sparkles, Target } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
+import { EmailGateModal } from "@/components/email-gate-modal"
 import "../../study-motion.css"
 
 type Mode="practice"|"exam"
@@ -16,6 +17,7 @@ export default function StartCbtPage(){
   const [busy,setBusy]=useState(false)
   const [error,setError]=useState("")
   const [signIn,setSignIn]=useState(false)
+  const [showStudentModal,setShowStudentModal]=useState(false)
   const [exam,setExam]=useState<ExamSet|null>(null)
   const [loading,setLoading]=useState(true)
   const isPast=exam?.exam_type==="past_question"
@@ -37,7 +39,7 @@ export default function StartCbtPage(){
     try{
       const db=createClient()
       const {data:{user},error:authError}=await db.auth.getUser()
-      if(authError||!user){setSignIn(true);setError("Sign in to start this test.");return}
+      if(authError||!user){setSignIn(true);setError("This new CBT mode needs a separate authenticated account. The existing student profile modal does not create that session.");return}
       const {data,error:rpcError}=await db.rpc("cbt_start_attempt",{p_exam_set_id:examSetId,p_mode:isPast?"exam":mode})
       if(rpcError||!data||typeof data.attempt_id!=="string"){
         setError("Could not start your exam. Check your connection and try again.")
@@ -86,9 +88,20 @@ export default function StartCbtPage(){
           {busy?"Starting your test…":`Start ${isPast||mode==="exam"?"exam simulation":"practice session"}`}<ArrowRight size={18}/>
         </button>
         {error&&<p className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900" role="alert">{error}</p>}
-        {signIn&&<Link href="/auth/login" className="mt-3 inline-block text-sm font-semibold text-cyan-700 underline">Sign in to continue</Link>}
+        {signIn&&<div className="mt-4 flex flex-wrap gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
+          <div className="w-full text-sm leading-6 text-amber-950">Use your normal student modal to register or reconnect your classic CBT profile. It will not sign you into this separate account-based test yet.</div>
+          <button type="button" onClick={()=>setShowStudentModal(true)}
+            className="min-h-11 rounded-xl bg-cyan-800 px-4 text-sm font-semibold text-white">
+            Connect student profile
+          </button>
+          <Link href="/exam-practice#exam-library" className="inline-flex min-h-11 items-center rounded-xl border border-slate-300 px-4 text-sm font-semibold">Go to classic exams</Link>
+        </div>}
         <p className="mt-5 flex items-center justify-center gap-2 text-center text-xs text-slate-500 dark:text-slate-400"><Sparkles size={14}/> One question at a time. Less pressure, better focus.</p>
       </section>
     </div>
+    {showStudentModal&&<EmailGateModal context="exam" onComplete={()=>{
+      setShowStudentModal(false)
+      setError("Student profile connected. Classic CBT is available; this new account-based mode still needs a separate authenticated session.")
+    }}/>}
   </main>
 }

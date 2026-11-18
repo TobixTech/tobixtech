@@ -26,5 +26,16 @@ export async function listPublishedExams(filters?: { school?: string; department
 
   const { data, error } = await query
   if (error) throw new Error(error.message)
-  return (data ?? []) as PracticeExam[]
+
+  // The metadata total_questions can become stale after question edits.
+  // Only display exams with real question rows, and use the verified count
+  // instead of linking students to published-but-empty exam cards.
+  const exams=(data??[]) as PracticeExam[]
+  const checked=await Promise.all(exams.map(async exam=>{
+    const {count,error:countError}=await db.from("practice_questions")
+      .select("id",{count:"exact",head:true}).eq("exam_id",exam.id)
+    if(countError)throw new Error("Unable to verify question count for "+exam.id)
+    return {...exam,total_questions:count??0}
+  }))
+  return checked.filter(exam=>exam.total_questions>0)
 }
