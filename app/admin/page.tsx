@@ -485,7 +485,7 @@ export default function AdminPage() {
         supabase.from("courses").select("*").order("created_at", { ascending: false }),
         supabase.from("course_modules").select("*").order("order_index"),
         supabase.from("quizzes").select("*").order("order_index"),
-        supabase.from("ads").select("*").order("priority", { ascending: false }),
+        fetch("/api/ads/admin", { cache: "no-store" }).then(async response => { const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "Unable to load ads"); return { data: payload.ads as Ad[] } }),
         supabase.from("faculties").select("*").order("name"),
         supabase.from("departments").select("*").order("name"),
         supabase.from("ai_prompts").select("*"),
@@ -1098,7 +1098,7 @@ export default function AdminPage() {
     try {
       const formData = new FormData()
       formData.append("files", file)
-      const res = await fetch("/api/upload/media", { method: "POST", body: formData })
+      const res = await fetch("/api/ads/upload", { method: "POST", body: formData })
       const data = await res.json().catch(() => ({}))
       if (!res.ok || !data.uploads?.[0]?.url) {
         flash(`Ad image upload failed: ${data.error ?? "Please try again."}`)
@@ -2697,11 +2697,16 @@ export default function AdminPage() {
             {/* ===== ADS ===== */}
             {tab === "ads" && (
               <div className="space-y-5">
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <div className="rounded-2xl border border-slate-700/70 bg-slate-900/70 p-4"><p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Campaigns</p><p className="mt-2 text-2xl font-bold text-white">{ads.length}</p><p className="mt-1 text-xs text-slate-400">Created promotions</p></div>
+                  <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/[.06] p-4"><p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">Active</p><p className="mt-2 text-2xl font-bold text-white">{ads.filter(ad => ad.is_active).length}</p><p className="mt-1 text-xs text-slate-400">Eligible before page and schedule rules</p></div>
+                  <div className="rounded-2xl border border-cyan-500/20 bg-cyan-500/[.06] p-4"><p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Interstitials</p><p className="mt-2 text-2xl font-bold text-white">{ads.filter(ad => ad.is_active && ad.variant === "interstitial").length}</p><p className="mt-1 text-xs text-slate-400">3s continue · 6s auto-close · once per session</p></div>
+                </div>
                 <div className="flex items-center justify-between">
                   <div>
                     <h2 className="text-lg font-bold">In-App Ads</h2>
                     <p className="text-slate-500 text-xs mt-0.5">
-                      Create and manage promotional banners shown across the site.                       Choose the format, page target, placement, and frequency for every ad. Interstitial ads can appear on page entry and selected navigation clicks.
+                      Manage site promotions without trapping visitors. Interstitials appear at most once per session, show a prominent Continue button after 3 seconds, and close automatically at 6 seconds. Pages with exams, payments and forms are excluded.
                     </p>
                   </div>
                   <button
@@ -2711,14 +2716,13 @@ export default function AdminPage() {
                         placement: "inline",
                         frequency: 0,
                         interstitial_delay_seconds: 0,
-                        max_impressions_per_session: 0,
+                        max_impressions_per_session: 1,
                         is_active: true,
                         priority: 5,
                         page_target: "all",
                         cta_text: "Learn More",
                         cta_link: "https://tobixfuoye.com.ng/courses",
-                        image_url:
-                          "https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/IMG-20251227-WA0017-5jdzyH4gZ4KQVUzTWq6VB3HXTyHtbN.jpg",
+                        image_url: "",
                       })
                     }
                     className="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold text-sm px-4 py-2 rounded-xl transition-colors"
@@ -2738,7 +2742,7 @@ export default function AdminPage() {
                   <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
                     <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3"><span className="block font-medium text-slate-200">Inline</span><span className="mt-1 block text-slate-500">Inside content</span></div>
                     <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3"><span className="block font-medium text-slate-200">After cards</span><span className="mt-1 block text-slate-500">Every 1 or 2</span></div>
-                    <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3"><span className="block font-medium text-slate-200">Interstitial</span><span className="mt-1 block text-slate-500">Delayed popup</span></div>
+                    <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3"><span className="block font-medium text-slate-200">Interstitial</span><span className="mt-1 block text-slate-500">3s skip · 6s auto-close</span></div>
                     <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3"><span className="block font-medium text-slate-200">Targeting</span><span className="mt-1 block text-slate-500">Page-specific</span></div>
                   </div>
                 </div>
@@ -2827,6 +2831,8 @@ export default function AdminPage() {
                             setEditingAd({
                               ...editingAd,
                               variant: e.target.value as Ad["variant"],
+                              placement: e.target.value === "interstitial" ? "interstitial" : (editingAd.placement === "interstitial" ? "inline" : editingAd.placement),
+                              max_impressions_per_session: e.target.value === "interstitial" ? 1 : (editingAd.max_impressions_per_session ?? 3),
                             })
                           }
                           className={inputCls}
@@ -2835,7 +2841,7 @@ export default function AdminPage() {
                           <option value="short">Short (compact inline)</option>
                           <option value="large">Large (full-width feature)</option>
                           <option value="banner">Banner (slim top strip)</option>
-                          <option value="interstitial">Interstitial (full-screen interruption)</option>
+                          <option value="interstitial">Interstitial (auto-closes after 6s)</option>
                           <option value="floating">Floating (bottom-right popup)</option>
                         </select>
                       </Field>
@@ -2850,11 +2856,11 @@ export default function AdminPage() {
                       <Field label="Frequency (0 = every eligible slot)">
                         <input type="number" min="0" value={editingAd.frequency ?? 0} onChange={(e) => setEditingAd({ ...editingAd, frequency: Math.max(0, Number(e.target.value)) })} className={inputCls} />
                       </Field>
-                      <Field label="Interstitial delay (seconds)">
-                        <input type="number" min="0" value={editingAd.interstitial_delay_seconds ?? 0} onChange={(e) => setEditingAd({ ...editingAd, interstitial_delay_seconds: Math.max(0, Number(e.target.value)) })} className={inputCls} />
+                      <Field label="Legacy ad delay (interstitials use the global 3s/6s timing)">
+                        <input type="number" min="0" disabled={editingAd.variant === "interstitial"} value={editingAd.interstitial_delay_seconds ?? 0} onChange={(e) => setEditingAd({ ...editingAd, interstitial_delay_seconds: Math.max(0, Number(e.target.value)) })} className={inputCls + " disabled:cursor-not-allowed disabled:opacity-50"} />
                       </Field>
-                      <Field label="Max impressions per session (0 = unlimited)">
-                        <input type="number" min="0" value={editingAd.max_impressions_per_session ?? 0} onChange={(e) => setEditingAd({ ...editingAd, max_impressions_per_session: Math.max(0, Number(e.target.value)) })} className={inputCls} />
+                      <Field label="Max impressions per session (0 means up to 3 per session for non-interstitials)">
+                        <input type="number" min="0" disabled={editingAd.variant === "interstitial"} value={editingAd.variant === "interstitial" ? 1 : (editingAd.max_impressions_per_session ?? 3)} onChange={(e) => setEditingAd({ ...editingAd, max_impressions_per_session: Math.max(0, Number(e.target.value)) })} className={inputCls + " disabled:cursor-not-allowed disabled:opacity-50"} />
                       </Field>
                       <Field label="Page Target">
                         <select value={editingAd.page_target ?? "all"} onChange={(e) => setEditingAd({ ...editingAd, page_target: e.target.value })} className={inputCls}>
@@ -2962,7 +2968,7 @@ export default function AdminPage() {
                               {ad.page_target === "all" ? "All pages" : ad.page_target}
                             </span>
                             <span className="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">{ad.placement ?? "inline"}</span>
-                            <span className="text-xs text-slate-600">Priority: {ad.priority}</span>
+                            <span className="text-xs text-slate-500">Priority: {ad.priority}</span>
                           </div>
                           <p className="text-white text-sm font-semibold">{ad.title}</p>
                           <p className="text-slate-400 text-xs mt-0.5 line-clamp-1">{ad.subtitle}</p>

@@ -1,48 +1,48 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { usePathname } from "next/navigation"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
+import {
+  adTargetForPath, isInterstitialSafePath, INTERSTITIAL_SESSION_KEY,
+  INTERSTITIAL_RECENT_KEY, INTERSTITIAL_COOLDOWN_MS, INTERSTITIAL_FIRST_SHOW_DELAY_MS,
+} from "@/lib/ads/ad-policy"
 
+/** A gentle, optional promotional interruption, never a navigation blocker.
+ * On eligible public routes only, at most once per tab per session and every
+ * 30 minutes per browser. No popstate hooks, no click interception.
+ */
 export function InterstitialAdManager() {
-  const [instance, setInstance] = useState<number | null>(null)
+  const pathname = usePathname()
+  const [show, setShow] = useState(false)
 
   useEffect(() => {
-    let initialTimer: number | undefined
-    const show = () => {
-      const now = Date.now()
-      const last = Number(sessionStorage.getItem("tobix-interstitial-last-trigger") ?? "0")
-      // Prevent duplicate triggers from remounts, HMR, and bubbling navigation clicks.
-      if (now - last < 15000) return
-      sessionStorage.setItem("tobix-interstitial-last-trigger", String(now))
-      setInstance((value) => (value === null ? 0 : value + 1))
+    setShow(false)
+    if (!isInterstitialSafePath(pathname)) return
+    try {
+      if (sessionStorage.getItem(INTERSTITIAL_SESSION_KEY) === "1") return
+      const recent = Number(localStorage.getItem(INTERSTITIAL_RECENT_KEY) || 0)
+      if (Number.isFinite(recent) && Date.now() - recent < INTERSTITIAL_COOLDOWN_MS) return
+    } catch {
+      return // Privacy-mode restrictions should not produce a blocking popup.
     }
-    const onClick = (event: MouseEvent) => {
-      const target = event.target
-      if (!(target instanceof Element)) return
-      if (target.closest("[data-ad-trigger]")) show()
-    }
-    const onRouteChange = () => {
-      window.setTimeout(show, 250)
-    }
-    document.addEventListener("click", onClick, true)
-    window.addEventListener("popstate", onRouteChange)
-    initialTimer = window.setTimeout(show, 900)
-    return () => {
-      if (initialTimer) window.clearTimeout(initialTimer)
-      document.removeEventListener("click", onClick, true)
-      window.removeEventListener("popstate", onRouteChange)
-    }
-  }, [])
+    const timer = window.setTimeout(() => {
+      if (document.visibilityState !== "visible" || !isInterstitialSafePath(window.location.pathname)) return
+      try {
+        if (sessionStorage.getItem(INTERSTITIAL_SESSION_KEY) === "1") return
+        sessionStorage.setItem(INTERSTITIAL_SESSION_KEY, "1")
+        localStorage.setItem(INTERSTITIAL_RECENT_KEY, String(Date.now()))
+      } catch { return }
+      setShow(true)
+    }, INTERSTITIAL_FIRST_SHOW_DELAY_MS)
+    return () => window.clearTimeout(timer)
+  }, [pathname])
 
-  if (instance === null) return null
-
-  return (
-    <IkehAdBanner
-      key={`${instance}`}
-      variant="interstitial"
-      target="all"
-      adIndex={instance}
-      dismissKey={`global-interstitial-${instance}`}
-    />
-  )
+  if (!show || !isInterstitialSafePath(pathname)) return null
+  return <IkehAdBanner
+    key={pathname}
+    variant="interstitial"
+    target={adTargetForPath(pathname) || "all"}
+    onDismiss={() => setShow(false)}
+  />
 }
