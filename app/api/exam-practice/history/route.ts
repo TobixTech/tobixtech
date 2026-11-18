@@ -24,16 +24,30 @@ export async function POST(request:Request){
     return NextResponse.json({error:"Unable to load attempt history"},{status:500})
   }
   const examIds=[...new Set((attempts??[]).map(item=>item.exam_id))]
-  const {data:exams,error:examError}=examIds.length
-    ? await db.from("practice_exams").select("id,title,subject,duration_minutes").in("id",examIds)
-    : {data:[],error:null}
-  if(examError)return NextResponse.json({error:"Unable to load exam details"},{status:500})
+  const [{data:exams,error:examError},{data:questionRefs,error:questionsError}]=await Promise.all([
+    examIds.length ? db.from("practice_exams")
+      .select("id,title,subject,duration_minutes,published").in("id",examIds)
+      : Promise.resolve({data:[],error:null}),
+    examIds.length ? db.from("practice_questions").select("exam_id").in("exam_id",examIds)
+      : Promise.resolve({data:[],error:null}),
+  ])
+  if(examError||questionsError)return NextResponse.json({error:"Unable to load exam details"},{status:500})
   const byId=new Map((exams??[]).map(e=>[e.id,e]))
+  const counts=new Map<string,number>()
+  for(const row of questionRefs??[])counts.set(row.exam_id,(counts.get(row.exam_id)??0)+1)
   return NextResponse.json({attempts:(attempts??[]).map(attempt=>({
     attemptId:attempt.id,examId:attempt.exam_id,
     examTitle:byId.get(attempt.exam_id)?.title??"Practice exam",
     subject:byId.get(attempt.exam_id)?.subject??"",
     durationMinutes:byId.get(attempt.exam_id)?.duration_minutes??0,
+    available:!!byId.get(attempt.exam_id)?.published && (counts.get(attempt.exam_id)??0)>0,
+    unavailableReason:!byId.has(attempt.exam_id)
+      ?"This exam has been removed from the current library."
+      :!byId.get(attempt.exam_id)?.published
+      ?"This exam is no longer published."
+      :(counts.get(attempt.exam_id)??0)===0
+      ?"This exam currently contains no questions."
+      :null,
     startedAt:attempt.started_at,submittedAt:attempt.submitted_at,
     status:attempt.status,percentage:attempt.percentage,
     totalQuestions:attempt.total_questions,correctAnswers:attempt.correct_answers,
