@@ -49,8 +49,8 @@ export async function POST(req: NextRequest) {
     if (!file.type.startsWith("image/")) {
       return NextResponse.json({ error: "File must be an image" }, { status: 400 })
     }
-    if (file.size > 8 * 1024 * 1024) {
-      return NextResponse.json({ error: "Image must be under 8MB" }, { status: 400 })
+    if (file.size > 4 * 1024 * 1024) {
+      return NextResponse.json({ error: "Image must be under 4MB" }, { status: 400 })
     }
 
     // 1. Upload — public blob so the roommate can load it from /booking/<code>
