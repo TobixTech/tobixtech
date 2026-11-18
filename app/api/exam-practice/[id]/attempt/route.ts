@@ -103,12 +103,16 @@ export async function POST(request: Request, context: RouteContext) {
   if (!profile) return NextResponse.json({ error: "Create or connect your student profile before starting this exam." }, { status: 401 })
 
   const { id: examId } = await context.params
-  const { data: exam, error: examError } = await db
+  let { data: exam, error: examError } = await db
     .from("practice_exams")
-    .select("id, duration_minutes, published")
-    .eq("id", examId)
-    .eq("published", true)
-    .maybeSingle()
+    .select("id, duration_minutes, published, is_frozen")
+    .eq("id", examId).eq("published", true).maybeSingle()
+  if (examError && (examError.code === "42703" || examError.message.includes("is_frozen"))) {
+    const legacy = await db.from("practice_exams").select("id, duration_minutes, published")
+      .eq("id",examId).eq("published",true).maybeSingle()
+    exam = legacy.data as typeof exam
+    examError = legacy.error
+  }
   if (examError) {
     console.error("[exam-practice] failed to find exam", examError)
     return NextResponse.json({ error: "Unable to start this exam." }, { status: 500 })
@@ -121,6 +125,13 @@ export async function POST(request: Request, context: RouteContext) {
     .eq("status","in_progress").order("started_at",{ascending:false}).limit(1).maybeSingle()
   if(ongoingError)return NextResponse.json({error:"Unable to check existing attempt"},{status:500})
   if(ongoing)return NextResponse.json({attempt:ongoing,resumed:true,server_now:new Date().toISOString(),duration_minutes:exam.duration_minutes})
+
+  // A frozen semester remains published and previous attempts can still be
+  // reviewed. Only creating a new attempt is forbidden.
+  if(exam.is_frozen)return NextResponse.json({
+    error:"This semester's exam is frozen. New attempts are currently unavailable.",
+    code:"EXAM_FROZEN",
+  },{status:423})
 
   const { count, error: questionError } = await db
     .from("practice_questions")
