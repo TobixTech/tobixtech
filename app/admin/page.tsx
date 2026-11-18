@@ -485,7 +485,7 @@ export default function AdminPage() {
         supabase.from("courses").select("*").order("created_at", { ascending: false }),
         supabase.from("course_modules").select("*").order("order_index"),
         supabase.from("quizzes").select("*").order("order_index"),
-        supabase.from("ads").select("*").order("priority", { ascending: false }),
+        fetch("/api/ads/admin", { cache: "no-store" }).then(async response => { const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "Unable to load ads"); return { data: payload.ads as Ad[] } }),
         supabase.from("faculties").select("*").order("name"),
         supabase.from("departments").select("*").order("name"),
         supabase.from("ai_prompts").select("*"),
@@ -2701,7 +2701,7 @@ export default function AdminPage() {
                   <div>
                     <h2 className="text-lg font-bold">In-App Ads</h2>
                     <p className="text-slate-500 text-xs mt-0.5">
-                      Create and manage promotional banners shown across the site.                       Choose the format, page target, placement, and frequency for every ad. Interstitial ads can appear on page entry and selected navigation clicks.
+                      Manage site promotions without trapping visitors. Interstitials appear at most once per session, show a prominent Continue button after 3 seconds, and close automatically at 6 seconds. Pages with exams, payments and forms are excluded.
                     </p>
                   </div>
                   <button
@@ -2711,7 +2711,7 @@ export default function AdminPage() {
                         placement: "inline",
                         frequency: 0,
                         interstitial_delay_seconds: 0,
-                        max_impressions_per_session: 0,
+                        max_impressions_per_session: 1,
                         is_active: true,
                         priority: 5,
                         page_target: "all",
@@ -2738,7 +2738,7 @@ export default function AdminPage() {
                   <div className="grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
                     <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3"><span className="block font-medium text-slate-200">Inline</span><span className="mt-1 block text-slate-500">Inside content</span></div>
                     <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3"><span className="block font-medium text-slate-200">After cards</span><span className="mt-1 block text-slate-500">Every 1 or 2</span></div>
-                    <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3"><span className="block font-medium text-slate-200">Interstitial</span><span className="mt-1 block text-slate-500">Delayed popup</span></div>
+                    <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3"><span className="block font-medium text-slate-200">Interstitial</span><span className="mt-1 block text-slate-500">3s skip · 6s auto-close</span></div>
                     <div className="rounded-xl border border-slate-700 bg-slate-900/60 p-3"><span className="block font-medium text-slate-200">Targeting</span><span className="mt-1 block text-slate-500">Page-specific</span></div>
                   </div>
                 </div>
@@ -2835,7 +2835,7 @@ export default function AdminPage() {
                           <option value="short">Short (compact inline)</option>
                           <option value="large">Large (full-width feature)</option>
                           <option value="banner">Banner (slim top strip)</option>
-                          <option value="interstitial">Interstitial (full-screen interruption)</option>
+                          <option value="interstitial">Interstitial (auto-closes after 6s)</option>
                           <option value="floating">Floating (bottom-right popup)</option>
                         </select>
                       </Field>
@@ -2850,10 +2850,10 @@ export default function AdminPage() {
                       <Field label="Frequency (0 = every eligible slot)">
                         <input type="number" min="0" value={editingAd.frequency ?? 0} onChange={(e) => setEditingAd({ ...editingAd, frequency: Math.max(0, Number(e.target.value)) })} className={inputCls} />
                       </Field>
-                      <Field label="Interstitial delay (seconds)">
+                      <Field label="Creative delay (interstitial timing is managed globally)">
                         <input type="number" min="0" value={editingAd.interstitial_delay_seconds ?? 0} onChange={(e) => setEditingAd({ ...editingAd, interstitial_delay_seconds: Math.max(0, Number(e.target.value)) })} className={inputCls} />
                       </Field>
-                      <Field label="Max impressions per session (0 = unlimited)">
+                      <Field label="Max impressions per session (interstitial always limited to 1)">
                         <input type="number" min="0" value={editingAd.max_impressions_per_session ?? 0} onChange={(e) => setEditingAd({ ...editingAd, max_impressions_per_session: Math.max(0, Number(e.target.value)) })} className={inputCls} />
                       </Field>
                       <Field label="Page Target">
@@ -2962,7 +2962,7 @@ export default function AdminPage() {
                               {ad.page_target === "all" ? "All pages" : ad.page_target}
                             </span>
                             <span className="text-xs bg-slate-800 text-slate-400 px-2 py-0.5 rounded-full">{ad.placement ?? "inline"}</span>
-                            <span className="text-xs text-slate-600">Priority: {ad.priority}</span>
+                            <span className="text-xs text-slate-500">Priority: {ad.priority}</span>
                           </div>
                           <p className="text-white text-sm font-semibold">{ad.title}</p>
                           <p className="text-slate-400 text-xs mt-0.5 line-clamp-1">{ad.subtitle}</p>
