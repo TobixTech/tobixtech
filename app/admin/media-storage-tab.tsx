@@ -26,12 +26,18 @@ export function MediaStorageTab(){
   const items=data?.assets??[]
   return {ready:items.filter(i=>i.status==="ready").length,
    replicated:items.filter(i=>i.r2_ready&&i.b2_ready).length,
-   pending:items.filter(i=>i.status==="pending"||(i.status==="ready"&&!(i.r2_ready&&i.b2_ready))).length,
+   pending:items.filter(i=>i.status!=="ready"||!(i.r2_ready&&i.b2_ready)).length,
    size:items.reduce((sum,i)=>sum+i.bytes,0)}
  },[data])
  return <section className="space-y-5 text-white">
   <header className="flex flex-wrap items-center justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[.16em] text-cyan-300">Resilient media</p><h2 className="mt-1 text-xl font-extrabold">Storage Health</h2><p className="mt-1 text-xs leading-5 text-slate-400">Cloudflare R2 primary · Backblaze B2 backup · Supabase inventory</p></div><button type="button" disabled={loading} onClick={()=>void refresh()} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 text-sm font-semibold hover:border-cyan-300 disabled:opacity-50"><RefreshCw size={16}/> Refresh</button></header>
   {error&&<p role="alert" className="rounded-xl border border-rose-700/50 bg-rose-900/20 p-4 text-sm text-rose-200">{error}</p>}
+  {data&&!data.configured.b2&&<div role="status" className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-100">
+   <p className="font-bold">Backups are not configured</p>
+   <p className="mt-1 leading-6">Cloudflare R2 is the primary store, but Backblaze B2 is not configured. Files are not fully protected until both providers contain verified copies. Set up a private B2 bucket and configure B2_ENDPOINT, B2_REGION, B2_BUCKET, B2_ACCESS_KEY_ID and B2_SECRET_ACCESS_KEY in the server-only Vercel environment variables, then redeploy. Never paste secret keys into this page or chat.</p>
+   <p className="mt-2 text-amber-200">Existing uploads will not back up automatically just because credentials are added. They need a separate, authorized replication and verification process.</p>
+  </div>}
+  {data&&data.assets.some(i=>i.status==="pending")&&<p role="status" className="rounded-xl border border-sky-500/30 bg-sky-500/10 p-3 text-sm text-sky-100">Some uploads are still pending. Check the upload flow and verify the underlying objects before marking them ready; refreshing this page cannot retry an upload.</p>}
   <div className="grid gap-3 sm:grid-cols-2">
    {(["r2","b2"] as const).map(provider=><div key={provider} className="rounded-2xl border border-slate-700 bg-slate-900/70 p-4"><div className="flex items-center gap-3"><Cloud className="text-cyan-300" size={22}/><p className="font-semibold">{provider==="r2"?"Cloudflare R2 · Primary":"Backblaze B2 · Backup"}</p></div><p className="mt-3 text-xs text-slate-300">{data?.configured[provider]?"Credentials configured":"Not configured yet"}</p></div>)}
   </div>
