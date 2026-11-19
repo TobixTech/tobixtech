@@ -88,7 +88,7 @@ export function Navigation() {
       )}
 
       <nav className="fixed left-0 right-0 top-0 z-50 pointer-events-none" aria-label="Primary navigation">
-        <div className={`mx-auto flex max-w-7xl items-center justify-between rounded-b-3xl border-x border-b border-border/60 bg-background/90 px-5 py-3 backdrop-blur-xl transition-shadow sm:px-8 ${scrolled ? "shadow-xl shadow-black/20" : "shadow-lg shadow-black/5"}`}>
+        <div className={`mx-auto flex max-w-7xl items-center justify-between rounded-b-3xl border-x border-b border-border/60 bg-background/90 px-3 py-2.5 backdrop-blur-xl transition-shadow sm:px-8 ${scrolled ? "shadow-xl shadow-black/20" : "shadow-lg shadow-black/5"}`}>
           <Link
             href="/"
             className="pointer-events-auto group flex shrink-0 items-center gap-3"
@@ -140,15 +140,15 @@ export function Navigation() {
           className={`mx-auto max-w-7xl px-3 pt-2 transition-all duration-300 ${menuOpen ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"}`}
           aria-hidden={!menuOpen}
         >
-          <div className="max-h-[calc(100dvh-90px)] overflow-y-auto rounded-3xl border border-border/70 bg-background/95 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl">
+          <div className="max-h-[calc(100dvh-75px)] overflow-y-auto rounded-2xl border border-border/70 bg-background/95 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl">
             <p className="px-3 pb-2 pt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Explore Tobix</p>
-            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="grid grid-cols-1 gap-1 sm:grid-cols-3 lg:grid-cols-5">
               {navItems.map((item) => (
                 <Link
                   key={item.name}
                   href={item.href}
                   tabIndex={menuOpen ? 0 : -1}
-                  className={`rounded-2xl px-4 py-3.5 text-sm font-medium transition-colors ${pathname === item.href ? "bg-primary/10 text-primary" : "text-foreground/80 hover:bg-muted hover:text-foreground"}`}
+                  className={`rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${pathname === item.href ? "bg-primary/10 text-primary" : "text-foreground/80 hover:bg-muted hover:text-foreground"}`}
                 >
                   <span className="flex items-center justify-between gap-2">
                     {item.name}
@@ -171,7 +171,7 @@ export function Navigation() {
 
       {/* Bottom dock: unchanged */}
       <div
-        className={`fixed bottom-5 left-1/2 z-50 -translate-x-1/2 transition-all duration-500 ease-out ${
+        className={`fixed bottom-3 left-1/2 z-50 -translate-x-1/2 transition-all duration-500 ease-out ${
           isVisible || isOpen ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-5 opacity-0"
         }`}
       >
