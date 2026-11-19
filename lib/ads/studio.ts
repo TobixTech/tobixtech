@@ -1,7 +1,7 @@
 import type { AdVariant, AdTarget } from "@/lib/ads/ad-policy"
 
 export type SlotKey =
- | "interstitial_global" | "home_floating" | "home_inline"
+ | "interstitial_global" | "home_floating" | "home_inline" | "home_feature_large"
  | "accommodation_results" | "exam_catalog" | "study_resources_inline"
  | "talk_feed" | "talk_post" | "courses_header"
  | "admission_guide" | "jamb_corner"
@@ -13,7 +13,7 @@ export type AdCampaign = {
  id:string;title:string;subtitle:string|null;cta_text:string;cta_link:string;
  image_url:string|null;badge_text:string|null;variant:AdVariant;placement:string;
  priority:number;frequency:number;max_impressions_per_session:number;
- advertiser_kind:AdSource;advertiser_name:string|null;
+ advertiser_kind:AdSource;advertiser_name:string|null;slot_key?:SlotKey|null;
  is_active?:boolean;page_target?:AdTarget;booked_amount_ngn?:number|null;
  starts_at?:string|null;ends_at?:string|null
 }
@@ -32,6 +32,7 @@ export const SLOT_INFO: Record<SlotKey,{label:string;description:string;target:A
  interstitial_global:{label:"Welcome promotion",description:"Short, skippable house or direct-sponsor message",target:"all",variant:"interstitial",networkAllowed:false},
  home_floating:{label:"Home corner",description:"Small dismissible corner promotion",target:"home",variant:"floating",networkAllowed:false},
  home_inline:{label:"Home feature",description:"Promotional strip after main content",target:"home",variant:"banner",networkAllowed:true},
+ home_feature_large:{label:"Home featured sponsor",description:"Large creative in the homepage content",target:"home",variant:"large",networkAllowed:true},
  accommodation_results:{label:"Hostel listings",description:"Sponsored card between accommodation listings",target:"accommodation",variant:"card",networkAllowed:true},
  exam_catalog:{label:"Exam catalog",description:"Sponsored card among exam choices, never during a test",target:"study",variant:"card",networkAllowed:true},
  study_resources_inline:{label:"Study resources",description:"Responsive banner between study resources",target:"study",variant:"banner",networkAllowed:true},
