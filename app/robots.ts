@@ -19,6 +19,7 @@ export default function robots(): MetadataRoute.Robots {
     "/jamb-guide",
     "/community",
     "/exam-practice",
+    "/curriculum",
     "/review-support",
     "/advertise",
     "/exam-practice/exams/",
