@@ -21,6 +21,7 @@ export type AcademicOffering = {
   verificationStatus: "unverified" | "reviewed" | "verified"
   sourceUrl: string | null
   sets: AcademicPracticeSet[]
+  topics?: string[]
 }
 
 /**
@@ -54,6 +55,16 @@ export async function getDepartmentAcademicJourney(departmentId: string): Promis
       .select("id,course_code,course_title,level,semester,credit_units,requirement_status,verification_status,source_url")
       .ilike("department",department.name)
     if(catalogError) return {offerings:[],configured:false}
+    const {data:topics,error:topicsError}=await db.from("academic_course_topics")
+      .select("course_id,title").in("course_id",(catalog??[]).map(row=>row.id))
+      .order("position",{ascending:true})
+    if(topicsError) return {offerings:[],configured:false}
+    const topicsByCourse=new Map<string,string[]>()
+    for(const t of topics??[]){
+      const entries=topicsByCourse.get(t.course_id)??[]
+      if(!entries.includes(t.title)) entries.push(t.title)
+      topicsByCourse.set(t.course_id,entries)
+    }
     const {data:exams,error:examError}=await db.from("practice_exams")
       .select("id,title,department,course_code,subject,semester,level,duration_minutes,is_frozen")
       .eq("published",true)
@@ -107,7 +118,7 @@ export async function getDepartmentAcademicJourney(departmentId: string): Promis
         courseType:row.requirement_status==="elective"?"elective":"required",
         verificationStatus:(["verified","reviewed"].includes(row.verification_status)
           ?row.verification_status:"unverified") as AcademicOffering["verificationStatus"],
-        sourceUrl:row.source_url,sets:[...unique.values()]}
+        sourceUrl:row.source_url,sets:[...unique.values()],topics:topicsByCourse.get(row.id)??[]}
     })
     return {offerings:out.sort((a,b)=>a.level-b.level||a.semester.localeCompare(b.semester)||a.code.localeCompare(b.code)),configured:true}
   }
