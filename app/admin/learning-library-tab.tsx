@@ -337,6 +337,9 @@ export function LearningLibraryTab() {
   const [questionForm, setQuestionForm] = useState<QuestionForm | null>(null)
   const [resourceForm, setResourceForm] = useState<ResourceForm | null>(null)
   const [courseSearch,setCourseSearch]=useState("")
+  const [courseDepartment,setCourseDepartment]=useState("")
+  const [courseLevel,setCourseLevel]=useState("")
+  const [courseSemester,setCourseSemester]=useState("")
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -401,7 +404,14 @@ export function LearningLibraryTab() {
     } catch (err) { setError(err instanceof Error ? err.message : "Unable to update freeze status") }
     finally { setFreezing(false) }
   }
-  const visibleCourses=data.course_catalog.filter(course=>course.level===100&&course.semester==="first"&&[course.course_code,course.course_title].join(" ").toLowerCase().includes(courseSearch.toLowerCase()))
+  const courseDepartments=[...new Set(data.course_catalog.map(c=>c.department))].sort()
+  const courseLevels=[...new Set(data.course_catalog.map(c=>c.level))].sort((a,b)=>a-b)
+  const visibleCourses=data.course_catalog.filter(course=>
+    (!courseDepartment||course.department===courseDepartment)&&
+    (!courseLevel||String(course.level)===courseLevel)&&
+    (!courseSemester||course.semester===courseSemester)&&
+    [course.course_code,course.course_title,course.department].join(" ").toLowerCase().includes(courseSearch.trim().toLowerCase())
+  )
   function prepareCourse(course:CourseItem){
     setExamForm({...blankExam, title:`${course.course_code} | ${course.course_title} | Practice Set 1`,
       course_code:course.course_code,subject:course.course_title,school:course.school,
@@ -448,10 +458,10 @@ export function LearningLibraryTab() {
           <input className={inputClass+" mt-4"} value={courseSearch} onChange={e=>setCourseSearch(e.target.value)} placeholder="Search GST 101, MTH 101, STA 111..." aria-label="Search verified courses"/>
         </div>
         <div className="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-3">{visibleCourses.map(course=>{
-          const count=data.exams.filter(e=>(e.course_code||"").replace(/\s/g,"").toUpperCase()===course.course_code.replace(/\s/g,"").toUpperCase()&&e.semester===course.semester).length
+          const count=data.exams.filter(e=>(e.course_code||"").replace(/\s/g,"").toUpperCase()===course.course_code.replace(/\s/g,"").toUpperCase()&&e.semester===course.semester&&(e.department===course.department||(course.is_general&&/general studies|all departments/i.test(e.department)))).length
           return <article key={course.id} className="flex min-w-0 flex-col rounded-2xl border border-slate-700 bg-slate-900/80 p-4">
             <div className="flex items-center justify-between gap-2"><span className="font-bold text-cyan-300">{course.course_code}</span><span className="text-[10px] text-slate-400">{course.credit_units} units</span></div>
-            <h4 className="mt-2 text-sm font-semibold text-white">{course.course_title}</h4>
+            <h4 className="mt-2 text-sm font-semibold text-white">{course.course_title}</h4><p className="mt-1 text-xs text-slate-400">{course.department} · {course.level} Level · {course.semester} semester</p>
             <p className="mt-2 text-xs text-slate-400">{count} exam card{count===1?"":"s"} · Goal: 5 reviewed banks</p>
             <div className="mt-auto flex flex-wrap items-center gap-3 pt-4">
               <button type="button" onClick={()=>prepareCourse(course)} className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-cyan-300 px-3 text-xs font-bold text-slate-950"><Plus size={15}/> Create draft exam</button>
