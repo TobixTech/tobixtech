@@ -58,6 +58,14 @@ export async function getDepartmentAcademicJourney(departmentId: string): Promis
       .select("id,title,department,course_code,subject,semester,level,duration_minutes,is_frozen")
       .eq("published",true)
     if(examError) return {offerings:[],configured:false}
+    const {data:practiceLinks,error:linkError}=await db.from("academic_practice_links")
+      .select("catalog_course_id,exam_id").in("catalog_course_id",(catalog??[]).map(row=>row.id))
+    if(linkError && linkError.code!=="42P01") return {offerings:[],configured:false}
+    const linkedSets=new Map<string,Set<string>>()
+    for(const link of practiceLinks??[]){
+      const ids=linkedSets.get(link.catalog_course_id)??new Set<string>()
+      ids.add(link.exam_id);linkedSets.set(link.catalog_course_id,ids)
+    }
     const examIds=(exams??[]).map(exam=>exam.id)
     const counts=new Map<string,number>()
     for(let i=0;i<examIds.length;i+=100) {
@@ -82,6 +90,7 @@ export async function getDepartmentAcademicJourney(departmentId: string): Promis
       // only when code, semester, level and exact normalized title all agree.
       // Never conflate unrelated subjects solely by a reused code.
       const matching=(exams??[]).filter(exam=>{
+        if(practiceLinks) return (linkedSets.get(row.id)?.has(exam.id)??false) && (counts.get(exam.id)??0)>0
         const sameCode=norm(exam.course_code||exam.subject)===courseCode
         const sameSemester=normalizeSemester(exam.semester)===semester
         const sameLevel=Number(String(exam.level).replace(/[^0-9]/g,""))===level
