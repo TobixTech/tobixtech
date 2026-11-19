@@ -19,7 +19,7 @@ import {
 } from "lucide-react"
 import type { StudentResource } from "@/lib/student-resources"
 import { getDeviceId, getLocalEmail } from "@/lib/user-profile"
-import { StudentProfileControl } from "@/components/student-profile-control"
+import { StudentProfileControl } from "@/components/student-profile-control"\nimport { AdSlot } from "@/components/ads/ad-slot"
 
 function FilterDropdown({
   label,
@@ -292,6 +292,10 @@ export default function StudyResourcesClient({
                 {filteredResources.length} {filteredResources.length === 1 ? "item" : "items"}
               </p>
             </div>
+
+            {!loadError && filteredResources.length > 0 && (
+              <div className="my-5"><AdSlot slot="study_resources_inline" dismissKey="study-resource-sponsor-v3" /></div>
+            )}
 
             {loadError ? (
               <div role="alert" className="mt-6 border-l-2 border-rose-500 bg-rose-50 px-5 py-5 dark:bg-rose-950/25">
