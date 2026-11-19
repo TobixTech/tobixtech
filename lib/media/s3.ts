@@ -31,6 +31,33 @@ function configuration(provider: StorageProvider): Credentials | null {
   if (endpoint.protocol !== "https:" || endpoint.search || endpoint.hash || endpoint.pathname !== "/") return null
   return {endpoint: endpoint.origin, region, bucket, keyId, secret}
 }
+/** Only validation category names are returned, never environment values or credentials. */
+export function storageConfigIssues(provider: StorageProvider): string[] {
+  const prefix = provider === "r2" ? "R2" : "B2"
+  const issues: string[] = []
+  const required = provider === "r2"
+    ? ["R2_BUCKET", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"]
+    : ["B2_ENDPOINT", "B2_REGION", "B2_BUCKET", "B2_ACCESS_KEY_ID", "B2_SECRET_ACCESS_KEY"]
+  for (const key of required) {
+    if (!process.env[key]?.trim()) issues.push(key + " missing")
+  }
+  if (provider === "r2" && !process.env.R2_ACCOUNT_ID?.trim() && !process.env.R2_ENDPOINT?.trim()) {
+    issues.push("R2_ACCOUNT_ID or R2_ENDPOINT missing")
+  }
+  const bucket = process.env[`${prefix}_BUCKET`]?.trim()
+  if (bucket && !/^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/.test(bucket)) issues.push(prefix + "_BUCKET invalid format")
+  const rawEndpoint = provider === "r2"
+    ? process.env.R2_ENDPOINT?.trim() || (process.env.R2_ACCOUNT_ID?.trim() ? `https://${process.env.R2_ACCOUNT_ID.trim()}.r2.cloudflarestorage.com` : "")
+    : process.env.B2_ENDPOINT?.trim()
+  if (rawEndpoint) {
+    try {
+      const u = new URL(rawEndpoint)
+      if (u.protocol !== "https:" || u.search || u.hash || u.pathname !== "/") issues.push(prefix + "_ENDPOINT invalid URL")
+    } catch { issues.push(prefix + "_ENDPOINT invalid URL") }
+  }
+  if (!issues.length && !configuration(provider)) issues.push(prefix + " configuration invalid")
+  return issues
+}
 export function storageConfigured(provider: StorageProvider): boolean { return configuration(provider) !== null }
 export function storageReady(): boolean { return storageConfigured("r2") || storageConfigured("b2") }
 export function secureAccessToken(): string { return randomBytes(32).toString("base64url") }
