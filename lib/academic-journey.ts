@@ -104,11 +104,6 @@ export async function getDepartmentAcademicJourney(departmentId: string): Promis
   }
   if (error) return loadLegacy()
 
-  /* fallback branch handled above */
-  if (false) {
-    console.warn("Academic journey lookup unavailable:", error.code)
-    return { offerings: [], configured: false }
-  }
   if (!offerings?.length) return loadLegacy()
 
   const courseIds = [...new Set(offerings.map(row => row.course_id))]
