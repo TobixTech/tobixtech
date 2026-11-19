@@ -2,7 +2,7 @@ import {NextResponse} from "next/server"
 import {createClient} from "@/lib/supabase/server"
 import {createServiceClient} from "@/lib/supabase/service"
 import {hasTrustedAdminRole} from "@/lib/admin-role"
-import {storageConfigured} from "@/lib/media/s3"
+import {storageConfigured,storageConfigIssues} from "@/lib/media/s3"
 
 export const dynamic="force-dynamic"
 export async function GET(){
@@ -16,6 +16,6 @@ export async function GET(){
    .order("created_at",{ascending:false}).limit(200)
   if(dbError)throw dbError
   return NextResponse.json({configured:{r2:storageConfigured("r2"),b2:storageConfigured("b2")},
-   total:count??0,assets:data??[]},{headers:{"Cache-Control":"no-store"}})
+   configurationIssues:{r2:storageConfigIssues("r2"),b2:storageConfigIssues("b2")},total:count??0,assets:data??[]},{headers:{"Cache-Control":"no-store"}})
  }catch{return NextResponse.json({error:"Storage inventory unavailable. Check database migration."},{status:503})}
 }
