@@ -1,0 +1,35 @@
+name: Ad Studio release validation
+on:
+  push:
+    branches:
+      - fix/ad-studio-release-build-sql-20261119
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-placeholder-not-a-real-secret
+      SUPABASE_SERVICE_ROLE_KEY: ci-placeholder-not-a-real-secret
+      MEDIA_TOKEN_SECRET: ci-placeholder-only-do-not-use-in-production
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364cfd # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pnpm
+        run: npm install -g pnpm@10.28.0
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Typecheck
+        run: pnpm exec tsc --noEmit
+      - name: Production compilation
+        run: pnpm run build
