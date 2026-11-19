@@ -184,6 +184,10 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
   const [level, setLevel] = useState("")
   const [semester, setSemester] = useState("")
   const [search, setSearch] = useState("")
+  useEffect(()=>{
+    const code=new URLSearchParams(window.location.search).get("course")
+    if(code&&code.length<=40)setSearch(code)
+  },[])
   const schools = useMemo(() => [...new Set(initialExams.map(exam => exam.school).filter(Boolean))].sort(), [initialExams])
   const params = new URLSearchParams()
   if (school) params.set("school", school)
@@ -215,7 +219,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
     const query = search.trim().toLowerCase()
     return exams.filter(exam =>
       (!semester || exam.semester === semester) &&
-      `${exam.title} ${exam.school} ${exam.subject} ${exam.department} ${exam.level}`.toLowerCase().includes(query)
+      `${exam.title} ${exam.school} ${exam.subject} ${exam.department} ${exam.level} ${exam.course_code||""}`.toLowerCase().includes(query)
     )
   }, [exams, search, semester])
 
@@ -232,6 +236,10 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
       <section className="relative mx-auto max-w-7xl">
         <div className="relative z-20 mb-4 flex justify-end">
           <StudentProfileControl />
+        </div>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-cyan-400/20 bg-[#0b283a] px-3 py-3 text-white sm:px-5">
+          <div className="min-w-0"><p className="text-sm font-semibold">Find your courses in seconds</p><p className="mt-1 text-xs text-slate-300">Choose a department, level and semester before starting practice.</p></div>
+          <Link href="/curriculum" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-cyan-300 px-3.5 text-xs font-bold text-slate-950 hover:bg-cyan-200"><BookOpen size={16}/> Find my courses <ArrowRight size={16}/></Link>
         </div>
         <StudyHero
           examCount={exams.length}
