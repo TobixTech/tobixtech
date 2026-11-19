@@ -40,6 +40,19 @@ function validatePayload(body: Record<string, unknown>, partial = false) {
     if (!title) return { error: "An ad headline is required." }
     set("title", title)
   }
+  if (!partial || "advertiser_kind" in body) {
+    if (body.advertiser_kind !== undefined && body.advertiser_kind !== "house" && body.advertiser_kind !== "direct")
+      return { error: "Choose an internal promotion or direct sponsor." }
+    set("advertiser_kind", body.advertiser_kind === "direct" ? "direct" : "house")
+  }
+  if (!partial || "advertiser_name" in body) set("advertiser_name", text(body.advertiser_name, 120) || null)
+  if (!partial || "booked_amount_ngn" in body) {
+    const amount = body.booked_amount_ngn
+    if (amount === null || amount === undefined || amount === "") set("booked_amount_ngn", null)
+    else if (typeof amount === "number" && Number.isFinite(amount) && amount >= 0 && amount <= 1000000000)
+      set("booked_amount_ngn", Math.round(amount * 100) / 100)
+    else return { error: "Enter a valid booked campaign amount in naira." }
+  }
   if (!partial || "subtitle" in body) set("subtitle", text(body.subtitle, 350))
   if (!partial || "badge_text" in body) set("badge_text", text(body.badge_text, 45))
   if (!partial || "cta_text" in body) set("cta_text", text(body.cta_text, 45) || "Learn more")
