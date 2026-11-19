@@ -62,10 +62,13 @@ grant select on public.academic_courses,public.academic_course_offerings,public.
 -- The canonical key is institution+normalized course code. Labels are unverified
 -- until official curricular evidence is reviewed by an administrator.
 insert into public.academic_courses(institution_key,code,title)
-select 'FUOYE', upper(trim(code)), min(title)
+select 'FUOYE', upper(trim(code)), min(trim(title))
 from public.cbt_courses
-where trim(coalesce(code,'')) <> ''
+where trim(coalesce(code,'')) <> '' and trim(coalesce(title,'')) <> ''
 group by upper(trim(code))
+-- Do not silently merge different subjects that happen to share a code.
+-- Conflicting code/title pairs require manual admin review before linking sets.
+having count(distinct lower(trim(title))) = 1
 on conflict (institution_key,code) do nothing;
 
 -- Match departments by exact case-insensitive names, avoiding fuzzy collisions.
