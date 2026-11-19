@@ -351,7 +351,7 @@ export default async function TalkPostPage({
             </figure>
           )}
 
-          <IkehAdBanner variant="banner" target="talk_post" adIndex={0} dismissKey={`talk-post-top-${post.id}`} />
+          <IkehAdBanner variant="card" target="talk_post" slot="talk_post" adIndex={0} dismissKey={`talk-post-top-${post.id}`} />
 
           {/* Body — rendered through PostBody so editorial Markdown
               (headings, bold, lists, internal links, blockquotes) gets
