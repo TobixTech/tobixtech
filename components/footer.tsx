@@ -27,7 +27,6 @@ const groups = [
       ["Roommates", "/accommodation/roommate"],
       ["Study resources", "/study-resources"],
       ["Exam practice", "/exam-practice"],
-      ["Review & Support", "/exam-practice/support"],
       ["Student tools", "/student-tools", "Coming soon"],
     ],
   },
@@ -47,6 +46,7 @@ const groups = [
     links: [
       ["About Tobix", "/about"],
       ["Contact", "/contact"],
+      ["Review & Support", "/review-support"],
       ["List your hostel", "/list-hostel"],
       ["Site map", "/sitemap"],
     ],

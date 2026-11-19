@@ -206,10 +206,13 @@ export default function ContactPage() {
                   <Textarea
                     id="message"
                     name="message"
-                    rows={6}
-                    placeholder="Tell me about your project or question..."
+                    rows={5}
+                    minLength={10}
+                    maxLength={4000}
+                    placeholder="Describe your question or issue in at least 10 characters..."
                     required
                   />
+                  <p className="mt-1.5 text-xs text-muted-foreground">Please write at least 10 characters so we can understand your message.</p>
                 </div>
 
                 <Button type="submit" disabled={isSubmitting} className="w-full bg-blue-500 hover:bg-blue-600">
