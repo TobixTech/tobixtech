@@ -67,7 +67,8 @@ type Resource = {
   is_published: boolean
 }
 
-type LibraryData = { exams: Exam[]; questions: Question[]; resources: Resource[] }
+type CourseItem={id:string;school:string;department:string;course_code:string;course_title:string;level:number;semester:"first"|"second";credit_units:number;is_general:boolean;source_url:string|null}
+type LibraryData = { exams: Exam[]; questions: Question[]; resources: Resource[]; course_catalog:CourseItem[] }
 type ExamForm = Omit<Exam, "id" | "total_questions"> & { id?: string }
 type QuestionForm = Omit<Question, "id"> & { id?: string }
 type ResourceForm = Omit<Resource, "id"> & { id?: string }
@@ -323,8 +324,8 @@ function QuestionFileImporter({ exam, onImported }: { exam: Exam; onImported: ()
 }
 
 export function LearningLibraryTab() {
-  const [section, setSection] = useState<"exams" | "resources">("exams")
-  const [data, setData] = useState<LibraryData>({ exams: [], questions: [], resources: [] })
+  const [section, setSection] = useState<"exams" | "resources" | "courses">("courses")
+  const [data, setData] = useState<LibraryData>({ exams: [], questions: [], resources: [],course_catalog:[] })
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [uploadingResource, setUploadingResource] = useState(false)
@@ -335,13 +336,14 @@ export function LearningLibraryTab() {
   const [selectedExam, setSelectedExam] = useState("")
   const [questionForm, setQuestionForm] = useState<QuestionForm | null>(null)
   const [resourceForm, setResourceForm] = useState<ResourceForm | null>(null)
+  const [courseSearch,setCourseSearch]=useState("")
 
   const load = useCallback(async () => {
     setLoading(true)
     setError("")
     try {
       const result = await requestLibrary("/api/admin/learning-library") as LibraryData
-      setData(result)
+      setData({...result,course_catalog:result.course_catalog??[]})
       setSelectedExam(current => result.exams.some(exam => exam.id === current) ? current : result.exams[0]?.id ?? "")
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to load the learning library")
@@ -399,6 +401,16 @@ export function LearningLibraryTab() {
     } catch (err) { setError(err instanceof Error ? err.message : "Unable to update freeze status") }
     finally { setFreezing(false) }
   }
+  const visibleCourses=data.course_catalog.filter(course=>course.level===100&&course.semester==="first"&&[course.course_code,course.course_title].join(" ").toLowerCase().includes(courseSearch.toLowerCase()))
+  function prepareCourse(course:CourseItem){
+    setExamForm({...blankExam, title:`${course.course_code} | ${course.course_title} | Practice Set 1`,
+      course_code:course.course_code,subject:course.course_title,school:course.school,
+      department:course.is_general?"General Studies (All Departments)":course.department,
+      level:`${course.level} Level`,semester:course.semester,published:false,
+      description:`Unpublished question bank for ${course.course_code}. Review source material and answers before publishing.`})
+    setSection("exams")
+    setMessage(`Prepared an unpublished ${course.course_code} exam. Verify the source and answers before publishing.`)
+  }
   const currentQuestions = data.questions.filter(question => question.exam_id === selectedExam)
   const currentExam = data.exams.find(exam => exam.id === selectedExam)
 
@@ -415,7 +427,8 @@ export function LearningLibraryTab() {
         </button>
       </header>
 
-      <div className="flex gap-2 border-b border-slate-800">
+      <div className="flex max-w-full gap-2 overflow-x-auto border-b border-slate-800">
+        <button type="button" onClick={()=>setSection("courses")} className={`inline-flex min-h-11 shrink-0 items-center gap-2 border-b-2 px-3 py-3 text-sm font-medium ${section==="courses"?"border-cyan-400 text-cyan-300":"border-transparent text-slate-400"}`}><BookOpen size={16}/> Course bank <span className="rounded-full bg-slate-800 px-2 py-0.5 text-[10px]">{data.course_catalog.length}</span></button>
         <button type="button" onClick={() => setSection("exams")} className={`inline-flex items-center gap-2 border-b-2 px-3 py-3 text-sm font-medium transition ${section === "exams" ? "border-cyan-400 text-cyan-300" : "border-transparent text-slate-400 hover:text-white"}`}>
           <FileQuestion size={16} /> Exam practice <span className="rounded-full bg-slate-800 px-2 py-0.5 text-[10px]">{data.exams.length}</span>
         </button>
@@ -428,6 +441,27 @@ export function LearningLibraryTab() {
       {error && <p role="alert" className="rounded-lg border border-rose-900 bg-rose-950/50 px-4 py-3 text-sm text-rose-300">{error}</p>}
       {loading && <div className="flex items-center gap-2 py-5 text-sm text-slate-400"><Loader2 size={16} className="animate-spin" />Loading learning library…</div>}
 
+      {!loading&&section==="courses"&&<section className="min-w-0 space-y-4">
+        <div className="rounded-2xl border border-cyan-500/20 bg-slate-900 p-4">
+          <h3 className="text-base font-bold text-white">FUOYE verified course bank</h3>
+          <p className="mt-2 text-xs leading-6 text-slate-300">100 level · First semester · Software Engineering. Course metadata verified against FUOYE's published departmental programme. Existing exam questions are not automatically moved or regenerated.</p>
+          <input className={inputClass+" mt-4"} value={courseSearch} onChange={e=>setCourseSearch(e.target.value)} placeholder="Search GST 101, MTH 101, STA 111..." aria-label="Search verified courses"/>
+        </div>
+        <div className="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-3">{visibleCourses.map(course=>{
+          const count=data.exams.filter(e=>(e.course_code||"").replace(/\s/g,"").toUpperCase()===course.course_code.replace(/\s/g,"").toUpperCase()&&e.semester===course.semester).length
+          return <article key={course.id} className="flex min-w-0 flex-col rounded-2xl border border-slate-700 bg-slate-900/80 p-4">
+            <div className="flex items-center justify-between gap-2"><span className="font-bold text-cyan-300">{course.course_code}</span><span className="text-[10px] text-slate-400">{course.credit_units} units</span></div>
+            <h4 className="mt-2 text-sm font-semibold text-white">{course.course_title}</h4>
+            <p className="mt-2 text-xs text-slate-400">{count} exam card{count===1?"":"s"} · Goal: 5 reviewed banks</p>
+            <div className="mt-auto flex flex-wrap items-center gap-3 pt-4">
+              <button type="button" onClick={()=>prepareCourse(course)} className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-cyan-300 px-3 text-xs font-bold text-slate-950"><Plus size={15}/> Create draft exam</button>
+              {course.source_url&&<a href={course.source_url} target="_blank" rel="noopener noreferrer" className="text-xs text-cyan-200 hover:underline">FUOYE source</a>}
+            </div>
+          </article>
+        })}</div>
+        {!visibleCourses.length&&<p className="rounded-xl border border-slate-700 p-4 text-sm text-slate-400">No matching verified course.</p>}
+        <p className="text-xs text-slate-400">First-semester course codes are verified. No questions have been invented. Only publish a set after source review, answer-key checking and approval.</p>
+      </section>}
       {!loading && section === "exams" && (
         <div className="grid gap-5 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
           <section className="space-y-3">
