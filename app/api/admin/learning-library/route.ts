@@ -26,12 +26,13 @@ function positiveInteger(value: unknown, label: string, maximum = 10000) {
 export async function GET() {
   if (!(await requireAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   const db = createServiceClient()
-  const [exams, questions, resources] = await Promise.all([
+  const [exams, questions, resources, catalog] = await Promise.all([
     db.from("practice_exams").select("*").order("created_at", { ascending: false }),
     db.from("practice_questions").select("*").order("created_at", { ascending: true }),
     db.from("student_resources").select("*").order("created_at", { ascending: false }),
+    db.from("academic_course_catalog").select("id,school,department,course_code,course_title,level,semester,credit_units,is_general,verification_status,source_url").order("course_code",{ascending:true}),
   ])
-  const error = exams.error ?? questions.error ?? resources.error
+  const error = exams.error ?? questions.error ?? resources.error ?? catalog.error
   if (error) {
     console.error("[admin/learning-library] failed to load records", error)
     return NextResponse.json({ error: `Unable to load learning library records: ${error.message}` }, { status: 500 })
@@ -40,6 +41,7 @@ export async function GET() {
     exams: exams.data ?? [],
     questions: questions.data ?? [],
     resources: resources.data ?? [],
+    course_catalog: catalog.data ?? [],
   })
 }
 
@@ -77,6 +79,19 @@ export async function POST(request: Request) {
       const semester = body.semester === "second" ? "second" : "first"
       if (!title || !school || !department || !level || !subject) {
         return NextResponse.json({ error: "Exam title, school, department, level, and subject are required" }, { status: 400 })
+      }
+      // Protect officially verified course/semester mappings without guessing
+      // unfamiliar codes. Other departments' courses remain editable pending verification.
+      const matchCode=course_code.replace(/\\s+/g," ").replace(/([A-Z])(?=\\d)/g,"$1 ").trim()
+      if(matchCode && /100/.test(level) && school.toUpperCase().includes("FUOYE")){
+        const {data:verified, error:verifiedError}=await db.from("academic_course_catalog")
+          .select("course_code,course_title,semester")
+          .eq("level",100).eq("course_code",matchCode)
+          .eq("department","Software Engineering").maybeSingle()
+        if(verifiedError)throw verifiedError
+        if(verified && verified.semester!==semester){
+          return NextResponse.json({error:`${verified.course_code} (${verified.course_title}) belongs to the ${verified.semester} semester in FUOYE's Software Engineering course list. Choose the correct semester before saving.`},{status:400})
+        }
       }
       const duration_minutes = positiveInteger(body.duration_minutes, "Duration", 1440)
       const payload = {
