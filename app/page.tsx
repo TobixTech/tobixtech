@@ -131,7 +131,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-[#080d17] text-white selection:bg-cyan-400 selection:text-black">
 
       {/* ── Hero ── */}
-      <section className="relative min-h-[90vh] flex items-center pt-24 pb-16 px-4 md:px-12 lg:px-24 overflow-hidden">
+      <section className="relative min-h-0 flex items-center overflow-hidden px-3 pb-10 pt-24 sm:min-h-[70vh] sm:px-6 sm:pb-16 md:px-12 lg:min-h-[85vh] lg:px-24">
         {/* grid + glow */}
         <div className="absolute inset-0 bg-[linear-gradient(rgba(34,211,238,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,0.04)_1px,transparent_1px)] bg-[size:64px_64px] pointer-events-none" />
         <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-cyan-500/6 rounded-full blur-[130px] animate-pulse pointer-events-none" />
@@ -148,7 +148,7 @@ export default function HomePage() {
             </div>
 
             <div className="space-y-4">
-              <h1 className="text-4xl md:text-5xl lg:text-[3.4rem] font-bold leading-[1.1] tracking-tight text-balance">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.4rem] font-bold leading-[1.1] tracking-tight text-balance">
                 Everything you need to{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-sky-400">
                   start and survive school
@@ -170,7 +170,7 @@ export default function HomePage() {
               <Button
                 asChild
                 size="lg"
-                className="bg-cyan-400 hover:bg-cyan-300 text-[#080d17] font-bold px-8 rounded-xl shadow-lg shadow-cyan-400/20 hover:shadow-cyan-400/40 transition-all duration-200 hover:-translate-y-0.5"
+                className="bg-cyan-400 hover:bg-cyan-300 text-[#080d17] font-bold px-5 sm:px-8 rounded-xl shadow-lg shadow-cyan-400/20 hover:shadow-cyan-400/40 transition-all duration-200 hover:-translate-y-0.5"
               >
                 <Link href="/accommodation">
                   Find Accommodation <ArrowRight className="ml-2 h-4 w-4" />
@@ -223,7 +223,7 @@ export default function HomePage() {
                 <GraduationCap className="h-5 w-5 text-cyan-400" />
               </div>
             </div>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 min-[390px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
               {[
                 { icon: Home, label: "Accommodation", desc: "Verified rooms" },
                 { icon: GraduationCap, label: "Admission", desc: "Cut-offs & JAMB" },
