@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { ExamShareButton } from "@/components/exam-share-button"
 import { notFound } from "next/navigation"
 import { ArrowLeft, ArrowRight, BookOpenCheck, CheckCircle2, Clock3, GraduationCap, Layers3, ShieldCheck, Sparkles, Target, Snowflake } from "lucide-react"
 import { loadCbtCatalog } from "@/lib/cbt/catalog"
@@ -50,6 +51,7 @@ export default async function CourseSetsPage({params}:Props){
                 <span className="inline-flex items-center gap-1.5"><CheckCircle2 size={15} className="text-cyan-600"/>{set.question_count} questions</span>
                 <span className="inline-flex items-center gap-1.5"><Clock3 size={15} className="text-cyan-600"/>{set.duration_minutes} min timed session</span>
               </div>
+              <div className="mb-3 flex items-center justify-between"><span className="text-xs text-slate-500">Invite friends to practise</span><ExamShareButton examId={set.id} title={set.title} compact /></div>
               <Link href={set.is_frozen ? `/exam-practice/exams/${set.id}` : set.legacy?`/exam-practice/${set.id}`:`/exam-practice/start/${set.id}`}
                 className="flex min-h-12 items-center justify-between rounded-xl bg-[#082b3e] px-4 text-sm font-bold text-white transition hover:bg-cyan-800 dark:bg-cyan-400 dark:text-slate-950">
                 {set.is_frozen ? <><Snowflake size={17}/> Frozen for semester</> : set.legacy?"Open classic exam":"Choose your practice mode"}<ArrowRight size={18} className="transition-transform group-hover:translate-x-1"/>
