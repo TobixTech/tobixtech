@@ -79,6 +79,15 @@ export function DepartmentAcademicJourney({
                       {course.verificationStatus==="verified"?"Curriculum verified":"Curriculum unverified"}
                     </span>
                   </div>
+                  {Boolean(course.topics?.length) && (
+                    <details className="mt-4 rounded-xl border border-white/10 bg-white/[.025] p-3">
+                      <summary className="cursor-pointer text-sm font-semibold text-cyan-200">Explore {course.topics!.length} practice topic{course.topics!.length===1?"":"s"}</summary>
+                      <ul className="mt-3 grid gap-2 text-xs text-slate-300 sm:grid-cols-2">
+                        {course.topics!.map((topic,index)=><li key={index} className="rounded-lg bg-white/5 px-3 py-2">{topic}</li>)}
+                      </ul>
+                      <p className="mt-3 text-xs text-amber-200/80">Topics extracted from existing practice questions, not a verified university course outline.</p>
+                    </details>
+                  )}
                   {course.sets.length>0 ? (
                     <div className="mt-5 space-y-2 border-t border-white/10 pt-4">
                       <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-400">{course.sets.length} practice set{course.sets.length===1?"":"s"}</p>
