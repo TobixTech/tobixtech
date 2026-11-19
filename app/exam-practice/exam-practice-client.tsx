@@ -250,7 +250,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
           </Link>
         </div>
 
-        <div className="mt-5 rounded-2xl border border-cyan-300/20 bg-[#082b3e] px-5 py-5 text-white sm:flex sm:items-center sm:justify-between sm:gap-5"><div><p className="text-sm font-bold">Help us improve Exam Practice</p><p className="mt-1 text-xs leading-6 text-slate-300">Rate the CBT system, report a wrong answer, share ideas or contribute study materials.</p></div><Link href="/review-support" className="mt-4 inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 text-sm font-bold text-slate-950 transition hover:bg-cyan-300 sm:mt-0">Review & Support <ArrowRight size={16}/></Link></div>
+        <div className="mt-5 rounded-2xl border border-cyan-300/20 bg-[#082b3e] px-3.5 py-4 sm:px-5 sm:py-5 text-white sm:flex sm:items-center sm:justify-between sm:gap-5"><div><p className="text-sm font-bold">Help us improve Exam Practice</p><p className="mt-1 text-xs leading-6 text-slate-300">Rate the CBT system, report a wrong answer, share ideas or contribute study materials.</p></div><Link href="/review-support" className="mt-4 inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 text-sm font-bold text-slate-950 transition hover:bg-cyan-300 sm:mt-0 sm:w-auto">Review & Support <ArrowRight size={16}/></Link></div>
         <CoursePathways courses={courses} />
 
         <div id="exam-library" className="scroll-mt-28 pt-12 sm:pt-16">
@@ -327,7 +327,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
           {loading ? (
             <div aria-busy="true" className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {Array.from({ length: 6 }).map((_, index) => (
-                <div key={index} className="h-[310px] animate-pulse rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                <div key={index} className="h-[245px] animate-pulse sm:h-[310px] rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                   <div className="h-10 w-10 rounded-xl bg-slate-100 dark:bg-slate-800" />
                   <div className="mt-6 h-3 w-24 rounded bg-slate-100 dark:bg-slate-800" />
                   <div className="mt-3 h-5 w-3/4 rounded bg-slate-200 dark:bg-slate-700" />
@@ -353,7 +353,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
               {filteredExams.map((exam, index) => {
                 const accent = cardAccents[index % cardAccents.length]
                 return (
-                  <article key={exam.id} className={`study-course-card group relative flex min-h-[310px] flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_10px_32px_-24px_rgba(15,23,42,0.3)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-24px_rgba(15,23,42,0.25)] dark:border-slate-800 dark:bg-slate-900 ${accent.border}`}>
+                  <article key={exam.id} className={`study-course-card group relative flex min-h-0 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3.5 sm:min-h-[310px] sm:p-5 shadow-[0_10px_32px_-24px_rgba(15,23,42,0.3)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-24px_rgba(15,23,42,0.25)] dark:border-slate-800 dark:bg-slate-900 ${accent.border}`}>
                     <div aria-hidden="true" className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${accent.bar}`} />
                     <div className="flex items-start justify-between gap-3">
                       <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${accent.icon}`}><BookOpen size={20} /></span>

@@ -78,7 +78,7 @@ export function Footer() {
       <div className="pointer-events-none absolute -top-32 left-1/4 -z-10 h-72 w-72 rounded-full bg-cyan-500/[0.08] blur-[100px] motion-safe:animate-[pulse_8s_ease-in-out_infinite]" />
       <div className="pointer-events-none absolute right-0 top-24 -z-10 h-64 w-64 rounded-full bg-blue-500/[0.06] blur-[100px]" />
 
-      <div className="mx-auto max-w-7xl px-4 pb-28 pt-12 sm:px-6 sm:pt-16 lg:px-10">
+      <div className="mx-auto max-w-7xl px-3 pb-24 pt-8 sm:px-6 sm:pt-16 lg:px-10">
         <section aria-labelledby="footer-highlights-title">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -88,18 +88,18 @@ export function Footer() {
             <span className="hidden rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[11px] text-[#a9b8ca] sm:inline-flex">Built around student life</span>
           </div>
 
-          <div className="grid auto-rows-fr gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-            <article className="group relative flex min-h-[218px] flex-col overflow-hidden rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-[#0d1c2e] via-[#0b1727] to-[#0b1422] p-5 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/45 hover:shadow-xl hover:shadow-cyan-950/30 motion-reduce:transform-none motion-reduce:transition-none sm:p-6">
+          <div className="grid gap-2 sm:auto-rows-fr sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+            <article className="group relative flex min-h-0 flex-col overflow-hidden rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-[#0d1c2e] via-[#0b1727] to-[#0b1422] p-3.5 sm:min-h-[218px] transition duration-300 hover:-translate-y-1 hover:border-cyan-300/45 hover:shadow-xl hover:shadow-cyan-950/30 motion-reduce:transform-none motion-reduce:transition-none sm:p-6">
               <div className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-cyan-400/[0.07] blur-2xl transition duration-500 group-hover:bg-cyan-400/[0.13]" />
               <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-cyan-300/10 bg-cyan-400/10 text-cyan-300 transition duration-300 group-hover:scale-105 group-hover:bg-cyan-400/15 motion-reduce:transform-none motion-reduce:transition-none"><ShieldCheck size={20} /></span>
-              <h3 className="mt-5 text-base font-semibold">Escrow-protected payments</h3>
+              <h3 className="mt-3 text-sm font-semibold sm:mt-5 sm:text-base">Escrow-protected payments</h3>
               <p className="mt-2 max-w-sm text-sm leading-6 text-[#a9b8ca]">Your money is held securely until your room has been inspected.</p>
               <Link href="/accommodation" className="mt-auto inline-flex min-h-11 items-center gap-2 pt-4 text-sm font-semibold text-cyan-300 transition-colors hover:text-cyan-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300">
                 Explore accommodation <ArrowRight size={16} className="transition-transform group-hover:translate-x-1 motion-reduce:transform-none" />
               </Link>
             </article>
 
-            <article className="group relative flex min-h-[218px] flex-col overflow-hidden rounded-2xl border border-emerald-400/20 bg-gradient-to-br from-[#0b2829] via-[#0b1d25] to-[#0b1723] p-5 transition duration-300 hover:-translate-y-1 hover:border-emerald-300/40 hover:shadow-xl hover:shadow-emerald-950/25 motion-reduce:transform-none motion-reduce:transition-none sm:p-6">
+            <article className="group relative flex min-h-[218px] flex-col overflow-hidden rounded-2xl border border-emerald-400/20 bg-gradient-to-br from-[#0b2829] via-[#0b1d25] to-[#0b1723] p-3.5 sm:min-h-[218px] transition duration-300 hover:-translate-y-1 hover:border-emerald-300/40 hover:shadow-xl hover:shadow-emerald-950/25 motion-reduce:transform-none motion-reduce:transition-none sm:p-6">
               <div className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.07] blur-2xl transition duration-500 group-hover:bg-emerald-400/[0.13]" />
               <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-300/10 bg-emerald-400/10 text-emerald-300 transition duration-300 group-hover:scale-105 group-hover:bg-emerald-400/15 motion-reduce:transform-none motion-reduce:transition-none"><MessageCircle size={20} /></span>
               <h3 className="mt-5 text-base font-semibold">Join the FUOYE community</h3>
@@ -109,7 +109,7 @@ export function Footer() {
               </a>
             </article>
 
-            <article className="group relative flex min-h-[218px] flex-col overflow-hidden rounded-2xl border border-blue-400/20 bg-gradient-to-br from-[#101d32] via-[#0d1829] to-[#0b1422] p-5 transition duration-300 hover:-translate-y-1 hover:border-blue-300/40 hover:shadow-xl hover:shadow-blue-950/25 motion-reduce:transform-none motion-reduce:transition-none sm:col-span-2 sm:p-6 lg:col-span-1">
+            <article className="group relative flex min-h-[218px] flex-col overflow-hidden rounded-2xl border border-blue-400/20 bg-gradient-to-br from-[#101d32] via-[#0d1829] to-[#0b1422] p-3.5 sm:min-h-[218px] transition duration-300 hover:-translate-y-1 hover:border-blue-300/40 hover:shadow-xl hover:shadow-blue-950/25 motion-reduce:transform-none motion-reduce:transition-none sm:col-span-2 sm:p-6 lg:col-span-1">
               <div className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-blue-400/[0.07] blur-2xl transition duration-500 group-hover:bg-blue-400/[0.13]" />
               <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-blue-300/10 bg-blue-400/10 text-cyan-200 transition duration-300 group-hover:scale-105 group-hover:bg-blue-400/15 motion-reduce:transform-none motion-reduce:transition-none"><Home size={20} /></span>
               <h3 className="mt-5 text-base font-semibold">Own a hostel near FUOYE?</h3>
