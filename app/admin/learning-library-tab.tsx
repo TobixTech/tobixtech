@@ -67,7 +67,7 @@ type Resource = {
   is_published: boolean
 }
 
-type CourseItem={id:string;school:string;department:string;course_code:string;course_title:string;level:number;semester:"first"|"second";credit_units:number;is_general:boolean;source_url:string|null}
+type CourseItem={id:string;school:string;department:string;course_code:string;course_title:string;level:number;semester:"first"|"second";credit_units:number|null;is_general:boolean;source_url:string|null}
 type LibraryData = { exams: Exam[]; questions: Question[]; resources: Resource[]; course_catalog:CourseItem[] }
 type ExamForm = Omit<Exam, "id" | "total_questions"> & { id?: string }
 type QuestionForm = Omit<Question, "id"> & { id?: string }
@@ -337,6 +337,10 @@ export function LearningLibraryTab() {
   const [questionForm, setQuestionForm] = useState<QuestionForm | null>(null)
   const [resourceForm, setResourceForm] = useState<ResourceForm | null>(null)
   const [courseSearch,setCourseSearch]=useState("")
+  const [catalogDepartment,setCatalogDepartment]=useState("")
+  const [catalogLevel,setCatalogLevel]=useState(100)
+  const [catalogSemester,setCatalogSemester]=useState<"first"|"second">("first")
+  const catalogDepartments=[...new Set(data.course_catalog.map(c=>c.department))].sort((a,b)=>a.localeCompare(b))
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -401,7 +405,11 @@ export function LearningLibraryTab() {
     } catch (err) { setError(err instanceof Error ? err.message : "Unable to update freeze status") }
     finally { setFreezing(false) }
   }
-  const visibleCourses=data.course_catalog.filter(course=>course.level===100&&course.semester==="first"&&[course.course_code,course.course_title].join(" ").toLowerCase().includes(courseSearch.toLowerCase()))
+  const visibleCourses=data.course_catalog.filter(course=>
+    (!catalogDepartment||course.department===catalogDepartment)&&
+    course.level===catalogLevel&&course.semester===catalogSemester&&
+    [course.course_code,course.course_title,course.department].join(" ").toLowerCase().includes(courseSearch.trim().toLowerCase())
+  )
   function prepareCourse(course:CourseItem){
     setExamForm({...blankExam, title:`${course.course_code} | ${course.course_title} | Practice Set 1`,
       course_code:course.course_code,subject:course.course_title,school:course.school,
@@ -444,14 +452,36 @@ export function LearningLibraryTab() {
       {!loading&&section==="courses"&&<section className="min-w-0 space-y-4">
         <div className="rounded-2xl border border-cyan-500/20 bg-slate-900 p-4">
           <h3 className="text-base font-bold text-white">FUOYE verified course bank</h3>
-          <p className="mt-2 text-xs leading-6 text-slate-300">100 level · First semester · Software Engineering. Course metadata verified against FUOYE's published departmental programme. Existing exam questions are not automatically moved or regenerated.</p>
-          <input className={inputClass+" mt-4"} value={courseSearch} onChange={e=>setCourseSearch(e.target.value)} placeholder="Search GST 101, MTH 101, STA 111..." aria-label="Search verified courses"/>
+          <p className="mt-2 text-xs leading-6 text-slate-300">Browse university-sourced departmental course outlines by level and semester. No questions or compulsory registrations are invented.</p>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <label className="min-w-0 text-xs font-semibold text-slate-300">Department
+              <select className={selectClass+" mt-1.5"} value={catalogDepartment} onChange={e=>setCatalogDepartment(e.target.value)}>
+                <option value="">All verified departments</option>
+                {catalogDepartments.map(dept=><option value={dept} key={dept}>{dept}</option>)}
+              </select>
+            </label>
+            <label className="min-w-0 text-xs font-semibold text-slate-300">Level
+              <select className={selectClass+" mt-1.5"} value={catalogLevel} onChange={e=>setCatalogLevel(Number(e.target.value))}>
+                {[100,200,300,400,500,600].map(level=><option value={level} key={level}>{level} level</option>)}
+              </select>
+            </label>
+            <label className="min-w-0 text-xs font-semibold text-slate-300">Semester
+              <select className={selectClass+" mt-1.5"} value={catalogSemester} onChange={e=>setCatalogSemester(e.target.value as "first"|"second")}>
+                <option value="first">First semester</option><option value="second">Second semester</option>
+              </select>
+            </label>
+            <label className="min-w-0 text-xs font-semibold text-slate-300">Search code or title
+              <input className={inputClass+" mt-1.5"} value={courseSearch} onChange={e=>setCourseSearch(e.target.value)} placeholder="GST 101, MTH 201..."/>
+            </label>
+          </div>
+          <p className="mt-3 text-xs text-cyan-200" aria-live="polite">{visibleCourses.length} matching courses · {catalogDepartments.length} departments with verified entries</p>
         </div>
         <div className="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-3">{visibleCourses.map(course=>{
           const count=data.exams.filter(e=>(e.course_code||"").replace(/\s/g,"").toUpperCase()===course.course_code.replace(/\s/g,"").toUpperCase()&&e.semester===course.semester).length
           return <article key={course.id} className="flex min-w-0 flex-col rounded-2xl border border-slate-700 bg-slate-900/80 p-4">
-            <div className="flex items-center justify-between gap-2"><span className="font-bold text-cyan-300">{course.course_code}</span><span className="text-[10px] text-slate-400">{course.credit_units} units</span></div>
+            <div className="flex items-center justify-between gap-2"><span className="font-bold text-cyan-300">{course.course_code}</span><span className="text-[10px] text-slate-400">{course.credit_units===null?"Units unconfirmed":`${course.credit_units} units`}</span></div>
             <h4 className="mt-2 text-sm font-semibold text-white">{course.course_title}</h4>
+            <p className="mt-1 text-xs text-slate-400">{course.department} · {course.level}L · {course.semester} semester</p>
             <p className="mt-2 text-xs text-slate-400">{count} exam card{count===1?"":"s"} · Goal: 5 reviewed banks</p>
             <div className="mt-auto flex flex-wrap items-center gap-3 pt-4">
               <button type="button" onClick={()=>prepareCourse(course)} className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-cyan-300 px-3 text-xs font-bold text-slate-950"><Plus size={15}/> Create draft exam</button>
@@ -460,7 +490,7 @@ export function LearningLibraryTab() {
           </article>
         })}</div>
         {!visibleCourses.length&&<p className="rounded-xl border border-slate-700 p-4 text-sm text-slate-400">No matching verified course.</p>}
-        <p className="text-xs text-slate-400">First-semester course codes are verified. No questions have been invented. Only publish a set after source review, answer-key checking and approval.</p>
+        <p className="text-xs text-slate-400">The directory contains referenced FUOYE curricula, not invented exam questions. Verify every question and its answer key before publishing a set.</p>
       </section>}
       {!loading && section === "exams" && (
         <div className="grid gap-5 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
