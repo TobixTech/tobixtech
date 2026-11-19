@@ -1,70 +1,35 @@
-import { put } from "@vercel/blob"
-import { handleUpload } from "@vercel/blob/client"
-import { type NextRequest, NextResponse } from "next/server"
-
-const MAX_IMAGE_BYTES = 10 * 1024 * 1024
-const MAX_VIDEO_BYTES = 100 * 1024 * 1024
-const MAX_FILES = 8
-const VIDEO_EXTENSIONS = new Set([".mp4", ".webm", ".mov"])
-const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp", ".gif"])
-
-function extensionOf(name: string) {
-  const index = name.lastIndexOf(".")
-  return index >= 0 ? name.slice(index).toLowerCase() : ""
-}
-const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"])
-const VIDEO_TYPES = new Set(["video/mp4", "video/webm", "video/quicktime"])
-
-export async function POST(request: NextRequest) {
-  const contentType = request.headers.get("content-type") ?? ""
-  if (contentType.includes("application/json")) {
-    try {
-      const body = await request.json()
-      const jsonResponse = await handleUpload({
-        body,
-        request,
-        onBeforeGenerateToken: async () => ({
-          allowedContentTypes: [...IMAGE_TYPES, ...VIDEO_TYPES],
-          maximumSizeInBytes: MAX_VIDEO_BYTES,
-          addRandomSuffix: true,
-          tokenPayload: JSON.stringify({ purpose: "hostel-media" }),
-        }),
-        onUploadCompleted: async () => undefined,
-      })
-      return NextResponse.json(jsonResponse)
-    } catch (error) {
-      console.error("Blob client upload token error:", error)
-      const message = error instanceof Error ? error.message : "Could not prepare the upload"
-      return NextResponse.json({ error: message }, { status: 500 })
-    }
+import {type NextRequest,NextResponse} from "next/server"
+import {canPrepareMedia,fileLimit,uploadStoredFile,type MediaPurpose} from "@/lib/media/service"
+export const runtime="nodejs"
+export const maxDuration=60
+/** Backward-compatible multipart endpoint for small files.
+ * Large hostel videos and study PDFs use /api/media/prepare direct browser uploads.
+ * Vercel Blob is intentionally no longer used.
+ */
+export async function POST(request:NextRequest){
+ try{
+  const length=Number(request.headers.get("content-length")||0)
+  if(length>4*1024*1024)return NextResponse.json({error:"Use direct upload for files larger than 4 MB"},{status:413})
+  const form=await request.formData()
+  const purpose=(form.get("purpose")||"profile") as MediaPurpose
+  if(!["profile","hostel","study","advert","general"].includes(purpose))
+   return NextResponse.json({error:"Invalid media category"},{status:403})
+  const partnerToken=typeof form.get("partnerToken")==="string"?String(form.get("partnerToken")):undefined
+  const access=await canPrepareMedia(purpose,partnerToken)
+  if(!access.approved)return NextResponse.json({error:"Forbidden"},{status:403})
+  const files=form.getAll("files").filter((item):item is File=>item instanceof File&&item.size>0)
+  if(!files.length||files.length>4)return NextResponse.json({error:"Upload between 1 and 4 files"},{status:400})
+  if(files.some(file=>file.size>3*1024*1024||!fileLimit(purpose,file.type)||file.size>fileLimit(purpose,file.type)))
+   return NextResponse.json({error:"Unsupported type or size. Use direct upload for larger files."},{status:413})
+  const uploads=[]
+  for(const file of files){
+   const stored=await uploadStoredFile(file,purpose)
+   if(!stored)return NextResponse.json({error:"Media storage is not configured or upload failed"},{status:503})
+   uploads.push({url:stored.url,name:file.name,size:file.size,type:file.type})
   }
-
-  try {
-    const formData = await request.formData()
-    const files = formData.getAll("files").filter((value): value is File => value instanceof File && value.size > 0)
-    if (!files.length) return NextResponse.json({ error: "No files provided" }, { status: 400 })
-    if (files.length > MAX_FILES) return NextResponse.json({ error: `Upload up to ${MAX_FILES} files at a time` }, { status: 400 })
-
-    for (const file of files) {
-      const extension = extensionOf(file.name)
-      const isImage = IMAGE_TYPES.has(file.type) || (!file.type && IMAGE_EXTENSIONS.has(extension))
-      const isVideo = VIDEO_TYPES.has(file.type) || (!file.type && VIDEO_EXTENSIONS.has(extension))
-      if (!isImage && !isVideo) return NextResponse.json({ error: `${file.name}: unsupported file type. Use JPG, PNG, WEBP, MP4, WEBM, or MOV.` }, { status: 415 })
-      const maxBytes = isVideo ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES
-      if (file.size > maxBytes) return NextResponse.json({ error: `${file.name}: file is larger than ${isVideo ? "100MB" : "10MB"}` }, { status: 413 })
-    }
-
-    const uploads = await Promise.all(files.map(async (file) => {
-      const safeName = `hostel-media/${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`
-      const blob = await put(safeName, file, { access: "public", contentType: file.type })
-      return { url: blob.url, type: file.type, name: file.name, size: file.size }
-    }))
-    return NextResponse.json({ uploads })
-  } catch (error) {
-    console.error("Media upload error:", error)
-    return NextResponse.json({ error: "Upload failed. Please try again." }, { status: 500 })
-  }
+  return NextResponse.json({uploads},{headers:{"Cache-Control":"no-store"}})
+ }catch(error){
+  console.error("[media/upload] failed",error instanceof Error?error.name:"unknown")
+  return NextResponse.json({error:"Media upload failed"},{status:503})
+ }
 }
-
-export const runtime = "nodejs"
-export const maxDuration = 60

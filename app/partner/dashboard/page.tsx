@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect, useRef, Suspense, useCallback } from "react"
-import { upload } from "@vercel/blob/client"
+import { uploadMediaFiles,uploadToMediaStorage } from "@/lib/media/client"
 import { useSearchParams } from "next/navigation"
 import Link from "next/link"
 import { ListerInbox } from "./lister-inbox"
@@ -109,7 +109,7 @@ function ListingDetail({
     setUploadError(null)
     setUploadProgress(0)
     try {
-  const uploads = await Promise.all(Array.from(files).map((file) => upload(`hostel-media/${crypto.randomUUID()}-${file.name}`, file, { access: "public", handleUploadUrl: "/api/upload/media" })))
+  const uploads = await uploadMediaFiles(Array.from(files),"hostel",getPartnerToken()??undefined)
   setUploadedImgs((prev) => [...prev, ...uploads.map((item) => item.url)])
     } catch (error) {
       setUploadError(error instanceof Error ? error.message : "Image upload failed")
@@ -125,7 +125,7 @@ function ListingDetail({
     try {
   const file = files[0]
   if (!file) return
-  const uploaded = await upload(`hostel-media/${crypto.randomUUID()}-${file.name}`, file, { access: "public", handleUploadUrl: "/api/upload/media" })
+  const uploaded = await uploadToMediaStorage(file,"hostel",getPartnerToken()??undefined)
   setUploadedVideo(uploaded.url)
   setUploadProgress(100)
     } catch (error) {
@@ -138,7 +138,7 @@ function ListingDetail({
   setUploadError(null)
   try {
       const allImgs = [...(app.image_urls ?? []), ...uploadedImgs]
-      const body: Record<string, unknown> = { id: app.id, image_urls: allImgs }
+      const body: Record<string, unknown> = { id: app.id, image_urls: allImgs, partner_token: getPartnerToken() }
       if (uploadedVideo) body.video_url = uploadedVideo
       const response = await fetch("/api/hostel-partner/application", {
         method: "PATCH",

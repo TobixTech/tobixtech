@@ -1,5 +1,7 @@
 "use client"
 
+import { uploadMediaFiles,uploadToMediaStorage } from "@/lib/media/client"
+
 import { useEffect, useRef, useState } from "react"
 import { createClient } from "@/lib/supabase/client"
 import { CAMPUSES, getCampus, type CampusId } from "@/lib/fuoye-data"
@@ -34,6 +36,7 @@ import {
   ChevronUp,
   Send,
   Upload,
+  HardDrive,
   MessageCircle,
   RefreshCw,
   FileText,
@@ -66,6 +69,7 @@ import { CommunityTab, type CommunityConfig } from "./community-tab"
 import { PaymentReceiptsTab } from "./payment-receipts-tab"
 import { LearningLibraryTab } from "./learning-library-tab"
 import { StudentFeedbackTab } from "./student-feedback-tab"
+import { MediaStorageTab } from "./media-storage-tab"
 
 
 type Tab =
@@ -93,6 +97,7 @@ type Tab =
   | "payment_receipts"
   | "learning_library"
   | "student_feedback"
+  | "media_storage"
 
 interface HostelApplication {
   id: string
@@ -887,12 +892,9 @@ export default function AdminPage() {
     if (!files || files.length === 0) return
     setUploadingMedia(true)
     try {
-      const fd = new FormData()
-      Array.from(files).forEach((f) => fd.append("files", f))
-      const res = await fetch("/api/upload/media", { method: "POST", body: fd })
-      const data = await res.json()
-      if (!res.ok) { flash("Upload failed: " + (data.error ?? "unknown")); return }
-      const urls: string[] = data.uploads.map((u: { url: string }) => u.url)
+      const purpose = type === "files" ? "study" : "hostel"
+      const uploads = await uploadMediaFiles(Array.from(files),purpose)
+      const urls: string[] = uploads.map(item => item.url)
       if (type === "images") {
         setMediaImgUrls((prev) => {
           const existing = prev.split(",").map((s) => s.trim()).filter(Boolean)
@@ -907,6 +909,8 @@ export default function AdminPage() {
         })
       }
       flash(`${urls.length} file(s) uploaded!`)
+    } catch (error) {
+      flash(error instanceof Error ? error.message : "Media upload failed")
     } finally {
       setUploadingMedia(false)
     }
@@ -1096,15 +1100,8 @@ export default function AdminPage() {
     if (!editingAd || uploadingAdImage) return
     setUploadingAdImage(true)
     try {
-      const formData = new FormData()
-      formData.append("files", file)
-      const res = await fetch("/api/ads/upload", { method: "POST", body: formData })
-      const data = await res.json().catch(() => ({}))
-      if (!res.ok || !data.uploads?.[0]?.url) {
-        flash(`Ad image upload failed: ${data.error ?? "Please try again."}`)
-        return
-      }
-      setEditingAd((current) => current ? { ...current, image_url: data.uploads[0].url } : current)
+      const uploaded = await uploadToMediaStorage(file,"advert")
+      setEditingAd(current => current ? {...current,image_url: uploaded.url} : current)
       flash("Ad image uploaded.")
     } catch {
       flash("Ad image upload failed. Please try again.")
@@ -1250,6 +1247,7 @@ export default function AdminPage() {
   { id: "payment_receipts", label: "Payment Receipts", icon: <CreditCard size={14} /> },
   { id: "learning_library", label: "Learning Library", icon: <BookOpen size={14} /> },
   { id: "student_feedback", label: "Review & Support", icon: <MessageCircle size={14} /> },
+  { id: "media_storage", label: "Storage Health", icon: <HardDrive size={14} /> },
     {
       id: "roommate_matching",
       label: "Roommate Matching",
@@ -2812,7 +2810,7 @@ export default function AdminPage() {
                           />
                           {uploadingAdImage && (
                             <p className="flex items-center gap-2 text-xs text-cyan-400">
-                              <Loader2 size={14} className="animate-spin" /> Uploading to Blob...
+                              <Loader2 size={14} className="animate-spin" /> Uploading to secure storage...
                             </p>
                           )}
                           {editingAd.image_url && (
@@ -2821,7 +2819,7 @@ export default function AdminPage() {
                               <span className="min-w-0 truncate text-xs text-slate-400">Uploaded image ready</span>
                             </div>
                           )}
-                          <p className="text-xs text-slate-500">Upload an image from your device. It will be stored in Vercel Blob and attached to this ad.</p>
+                          <p className="text-xs text-slate-500">Upload an image from your device. It will be stored in R2 with a Backblaze B2 backup and attached to this ad.</p>
                         </div>
                       </Field>
                       <Field label="Variant (display style)">
@@ -4495,6 +4493,7 @@ export default function AdminPage() {
 
         {tab === "learning_library" && <LearningLibraryTab />}
         {tab === "student_feedback" && <StudentFeedbackTab />}
+        {tab === "media_storage" && <MediaStorageTab />}
 
         {/* Cutoff Marks — Manage JAMB cut-off marks for all departments in real-time.
           Updates are reflected immediately across the site. */}

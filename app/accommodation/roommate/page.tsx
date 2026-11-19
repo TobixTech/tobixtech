@@ -1,5 +1,7 @@
 "use client"
 
+import { uploadToMediaStorage } from "@/lib/media/client"
+
 import { useState, useEffect, useCallback, useRef } from "react"
 import { createClient } from "@/lib/supabase/client"
 import { getLocalEmail, getLocalUserInfo } from "@/lib/user-profile"
@@ -393,20 +395,15 @@ function ProfileSetupForm({
       setUploadError("Please choose an image file.")
       return
     }
-    if (file.size > 10 * 1024 * 1024) {
-      setUploadError("Profile photo must be smaller than 10MB.")
+    if (file.size > 3 * 1024 * 1024) {
+      setUploadError("Profile photo must be smaller than 3MB.")
       return
     }
     setUploadError(null)
     setUploading(true)
     try {
-      const formData = new FormData()
-      formData.append("files", file)
-      const res = await fetch("/api/upload/media", { method: "POST", body: formData })
-      const data = await res.json().catch(() => ({}))
-      const url = data.uploads?.[0]?.url
-      if (!res.ok || !url) throw new Error(data.error ?? "Upload failed. Please try again.")
-      setForm((f) => ({ ...f, photo_url: url }))
+      const uploaded = await uploadToMediaStorage(file,"profile")
+      setForm((f) => ({ ...f, photo_url: uploaded.url }))
     } catch (error) {
       setUploadError(error instanceof Error ? error.message : "Upload failed. Please try again.")
     } finally {
