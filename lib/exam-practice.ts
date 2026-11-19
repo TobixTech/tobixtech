@@ -8,6 +8,7 @@ export type PracticeExam = {
   department: string
   level: string
   subject: string
+  course_code: string | null
   duration_minutes: number
   total_questions: number
   semester: "first" | "second"
@@ -18,7 +19,7 @@ export async function listPublishedExams(filters?: { school?: string; department
   const db = createServiceClient()
   let query = db
     .from("practice_exams")
-    .select("id, title, description, school, department, level, subject, duration_minutes, total_questions, semester, is_frozen")
+    .select("id, title, description, school, department, level, subject, course_code, duration_minutes, total_questions, semester, is_frozen")
     .eq("published", true)
     .order("created_at", { ascending: false })
 
