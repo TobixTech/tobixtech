@@ -80,6 +80,19 @@ export async function POST(request: Request) {
       if (!title || !school || !department || !level || !subject) {
         return NextResponse.json({ error: "Exam title, school, department, level, and subject are required" }, { status: 400 })
       }
+      // Protect officially verified course/semester mappings without guessing
+      // unfamiliar codes. Other departments' courses remain editable pending verification.
+      const matchCode=course_code.replace(/\\s+/g," ").replace(/([A-Z])(?=\\d)/g,"$1 ").trim()
+      if(matchCode && /100/.test(level) && school.toUpperCase().includes("FUOYE")){
+        const {data:verified, error:verifiedError}=await db.from("academic_course_catalog")
+          .select("course_code,course_title,semester")
+          .eq("level",100).eq("course_code",matchCode)
+          .eq("department","Software Engineering").maybeSingle()
+        if(verifiedError)throw verifiedError
+        if(verified && verified.semester!==semester){
+          return NextResponse.json({error:`${verified.course_code} (${verified.course_title}) belongs to the ${verified.semester} semester in FUOYE's Software Engineering course list. Choose the correct semester before saving.`},{status:400})
+        }
+      }
       const duration_minutes = positiveInteger(body.duration_minutes, "Duration", 1440)
       const payload = {
         title,
