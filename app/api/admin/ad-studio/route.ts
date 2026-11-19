@@ -15,14 +15,15 @@ export async function GET(){
  if(!(await permitted()))return NextResponse.json({error:"Forbidden"},{status:403})
  const db=createServiceClient()
  const from=new Date(Date.now()-30*86400000).toISOString().slice(0,10)
- const [campaigns,slots,network,analytics]=await Promise.all([
+ const [campaigns,slots,network,analytics,inquiries]=await Promise.all([
   db.from("ads").select("*").order("priority",{ascending:false}),
   db.from("ad_placements").select("*").order("sort_order",{ascending:true}),
   db.from("ad_network_settings").select("provider,publisher_id,enabled").eq("provider","adsense").maybeSingle(),
   db.from("ad_analytics_daily").select("day,ad_id,slot_key,event_type,total").gte("day",from).limit(20000),
+  db.from("ad_inquiries").select("id,business_name,contact_name,email,whatsapp,interested_placement,budget_band,message,status,created_at").order("created_at",{ascending:false}).limit(150),
  ])
- if(campaigns.error||slots.error||network.error||analytics.error){
-  console.error("[ad-studio] missing config",campaigns.error?.code,slots.error?.code,network.error?.code,analytics.error?.code)
+ if(campaigns.error||slots.error||network.error||analytics.error||inquiries.error){
+  console.error("[ad-studio] missing config",campaigns.error?.code,slots.error?.code,network.error?.code,analytics.error?.code,inquiries.error?.code)
   return NextResponse.json({error:"Ad Studio is not fully configured. Apply the new database migration before using it."},{status:503})
  }
  const byCampaign:Record<string,{impressions:number;clicks:number;dismissals:number}>={}
@@ -36,7 +37,7 @@ export async function GET(){
  }
  return NextResponse.json({
   campaigns:campaigns.data||[],slots:slots.data||[],network:network.data||{provider:"adsense",publisher_id:null,enabled:false},
-  analytics:{overall,byCampaign,days:30}
+  analytics:{overall,byCampaign,days:30},inquiries:inquiries.data||[]
  },{headers:noStore})
 }
 export async function PATCH(request:NextRequest){
@@ -73,6 +74,15 @@ export async function PATCH(request:NextRequest){
   const {data,error}=await db.from("ad_placements").update(patch).eq("slot_key",slot).select("*").maybeSingle()
   if(error||!data)return NextResponse.json({error:"Unable to update placement"},{status:500})
   return NextResponse.json({slot:data},{headers:noStore})
+ }
+ if(input.section==="inquiry"){
+  const id=input.id,status=input.status
+  if(typeof id!=="string"||! /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id) ||
+     !["new","contacted","approved","closed"].includes(String(status)))
+   return NextResponse.json({error:"Invalid enquiry status request"},{status:400})
+  const {data,error}=await db.from("ad_inquiries").update({status,updated_at:new Date().toISOString()}).eq("id",id).select("id,status").maybeSingle()
+  if(error||!data)return NextResponse.json({error:"Could not update enquiry"},{status:500})
+  return NextResponse.json({inquiry:data},{headers:noStore})
  }
  if(input.section==="network"){
   if(input.provider!=="adsense")return NextResponse.json({error:"Unsupported provider"},{status:400})
