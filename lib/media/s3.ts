@@ -14,14 +14,18 @@ function hmac(key: Buffer | string, input: string): Buffer {
 }
 function configuration(provider: StorageProvider): Credentials | null {
   const prefix = provider === "r2" ? "R2" : "B2"
-  const rawEndpoint = provider === "r2"
+  const rawEndpointValue = provider === "r2"
     ? process.env.R2_ENDPOINT || (process.env.R2_ACCOUNT_ID ? `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com` : "")
     : process.env.B2_ENDPOINT
-  const region = provider === "r2" ? "auto" : process.env.B2_REGION
-  const bucket = process.env[`${prefix}_BUCKET`]
-  const keyId = process.env[`${prefix}_ACCESS_KEY_ID`]
-  const secret = process.env[`${prefix}_SECRET_ACCESS_KEY`]
+  const rawEndpoint = rawEndpointValue?.trim()
+  const region = provider === "r2" ? "auto" : process.env.B2_REGION?.trim()
+  // Environment values pasted from dashboards can contain invisible tabs/newlines.
+  // Never encode such whitespace into the object URL or SigV4 bucket path.
+  const bucket = process.env[`${prefix}_BUCKET`]?.trim()
+  const keyId = process.env[`${prefix}_ACCESS_KEY_ID`]?.trim()
+  const secret = process.env[`${prefix}_SECRET_ACCESS_KEY`]?.trim()
   if (!rawEndpoint || !region || !bucket || !keyId || !secret) return null
+  if (!/^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/.test(bucket)) return null
   let endpoint: URL
   try { endpoint = new URL(rawEndpoint) } catch { return null }
   if (endpoint.protocol !== "https:" || endpoint.search || endpoint.hash || endpoint.pathname !== "/") return null
