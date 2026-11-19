@@ -9,12 +9,13 @@ import type {AdVariant,AdTarget} from "@/lib/ads/ad-policy"
 
 type FullCampaign=AdCampaign&{is_active:boolean;page_target:AdTarget;starts_at:string|null;ends_at:string|null;created_at:string}
 type Stats={impressions:number;clicks:number;dismissals:number}
+type SponsorInquiry={id:string;business_name:string;contact_name:string;email:string;whatsapp:string|null;interested_placement:string;budget_band:string;message:string;status:"new"|"contacted"|"approved"|"closed";created_at:string}
 type Studio={
- campaigns:FullCampaign[];slots:AdSlotSettings[];
+ campaigns:FullCampaign[];slots:AdSlotSettings[];inquiries:SponsorInquiry[];
  network:{provider:"adsense";publisher_id:string|null;enabled:boolean};
  analytics:{overall:Stats;byCampaign:Record<string,Stats>;days:number}
 }
-type Page="campaigns"|"placements"|"networks"|"analytics"
+type Page="campaigns"|"placements"|"networks"|"analytics"|"inquiries"
 type Draft={
  id?:string;advertiser_kind:AdSource;advertiser_name:string;booked_amount_ngn:string;slot_key:SlotKey|null;
  title:string;subtitle:string;cta_text:string;cta_link:string;image_url:string;badge_text:string;
@@ -155,6 +156,18 @@ export function AdStudio(){
    setMessage("Network settings saved.");await load()
   }catch(e){setError(e instanceof Error?e.message:"Could not save network settings")}finally{setWorking(false)}
  }
+ async function updateInquiry(item:SponsorInquiry,status:SponsorInquiry["status"]){
+  setWorking(true);setError("");setMessage("")
+  try{
+   const r=await fetch("/api/admin/ad-studio",{method:"PATCH",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({section:"inquiry",id:item.id,status})})
+   const body=await r.json()
+   if(!r.ok)throw new Error(body.error||"Could not update enquiry")
+   setMessage("Enquiry updated.");await load()
+  }catch(e){setError(e instanceof Error?e.message:"Unable to update enquiry")}
+  finally{setWorking(false)}
+ }
+ const newInquiries=data?.inquiries.filter(i=>i.status==="new").length||0
  const metrics=[{label:"Campaigns",value:fmtN(data?.campaigns.length||0),icon:Megaphone},
   {label:"Running",value:fmtN(active),icon:Check},{label:"Direct sponsors",value:fmtN(direct),icon:Wallet},
   {label:"Recorded views (30d)",value:fmtN(a.impressions),icon:BarChart3}]
@@ -172,7 +185,7 @@ export function AdStudio(){
    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">{metrics.map(m=><div key={m.label} className="min-w-0 rounded-xl border border-slate-700 bg-[#0d1c2e] p-3 sm:rounded-2xl sm:p-4"><m.icon size={17} className="text-cyan-300"/><p className="mt-2 text-xl font-extrabold tabular-nums sm:text-2xl">{m.value}</p><p className="mt-1 text-[11px] text-slate-400">{m.label}</p></div>)}</div>
    <nav aria-label="Ad Studio sections" className="flex w-full gap-2 overflow-x-auto pb-1">
     {([{key:"campaigns",label:"Campaigns",icon:Megaphone},{key:"placements",label:"Placements",icon:Layers3},
-       {key:"networks",label:"Ad networks",icon:MonitorSmartphone},{key:"analytics",label:"Performance",icon:BarChart3}] as const)
+       {key:"networks",label:"Ad networks",icon:MonitorSmartphone},{key:"inquiries",label:`Enquiries${newInquiries?` (${newInquiries})`:""}`,icon:Wallet},{key:"analytics",label:"Performance",icon:BarChart3}] as const)
       .map(t=><button key={t.key} type="button" onClick={()=>{setPage(t.key);setDraft(null)}} className={selectTab(page===t.key)}><t.icon size={15}/>{t.label}</button>)}
    </nav>
    {page==="campaigns"&&<section className="space-y-4">
@@ -299,6 +312,26 @@ export function AdStudio(){
      <button type="button" disabled={working} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-cyan-300 px-4 text-sm font-bold text-slate-950 disabled:opacity-40" onClick={()=>void saveNetwork()}><Check size={16}/> Save network settings</button>
     </div>
    </section>}
+   {page==="inquiries"&&<section className="space-y-3">
+     <div><h3 className="text-base font-bold">Advertising enquiries</h3><p className="mt-1 text-xs leading-5 text-slate-400">Requests received through the public Advertise page. Contact details are only visible to trusted admins.</p></div>
+     {(data?.inquiries||[]).map(item=><article key={item.id} className="rounded-2xl border border-slate-700 bg-[#0c1e30] p-3 sm:p-4">
+       <div className="flex flex-wrap items-start justify-between gap-3">
+        <div><p className="text-[11px] font-semibold uppercase tracking-widest text-cyan-300">{item.interested_placement} · {item.budget_band.replaceAll("_"," ")}</p>
+          <h4 className="mt-1 text-sm font-bold text-white">{item.business_name}</h4><p className="mt-1 text-xs text-slate-400">{item.contact_name} · {new Date(item.created_at).toLocaleDateString()}</p></div>
+        <span className="rounded-full border border-slate-600 px-3 py-1 text-xs font-semibold capitalize text-slate-300">{item.status}</span>
+       </div>
+       <p className="mt-3 whitespace-pre-wrap break-words text-sm leading-6 text-slate-200">{item.message}</p>
+       <div className="mt-3 flex flex-wrap items-center gap-3 text-xs"><a href={`mailto:${item.email}`} className="break-all font-semibold text-cyan-300 hover:underline">{item.email}</a>
+         {item.whatsapp&&<span className="text-slate-300">{item.whatsapp}</span>}</div>
+       <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-slate-700 pt-3">
+        <label className="min-w-[12rem] flex-1 text-xs text-slate-400">Review status
+         <select className={input} value={item.status} disabled={working} onChange={e=>void updateInquiry(item,e.target.value as SponsorInquiry["status"])}>
+          <option value="new">New</option><option value="contacted">Contacted</option><option value="approved">Approved</option><option value="closed">Closed</option>
+         </select></label>
+       </div>
+     </article>)}
+     {!data?.inquiries.length&&<p className="rounded-xl border border-dashed border-slate-700 p-8 text-center text-sm text-slate-400">No advertiser enquiries yet. Share the Advertise page with potential partners.</p>}
+    </section>}
    {page==="analytics"&&<section className="space-y-4">
     <div><h3 className="text-base font-bold">Campaign performance · last 30 days</h3><p className="mt-1 text-xs leading-5 text-slate-400">Session-deduplicated ad events for your own/direct campaigns. External network revenue is only available in its provider dashboard.</p></div>
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{[
