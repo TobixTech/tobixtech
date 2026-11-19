@@ -30,7 +30,17 @@ export function AdSlot({slot,adIndex=0,dismissKey}:{slot:SlotKey;adIndex?:number
   }catch{rotation.current=adIndex}
   fetch(`/api/ads/deliver?slot=${encodeURIComponent(slot)}&rotation=${rotation.current}`,{signal:controller.signal,cache:"no-store"})
    .then(async response=>{if(!response.ok)throw new Error("Ad inventory unavailable");return response.json() as Promise<DeliveredAd>})
-   .then(result=>{if(mounted)setDelivery(result)})
+   .then(result=>{
+    if(!mounted)return
+    if(result.kind==="campaign"){
+      try{
+        const views=Number(sessionStorage.getItem(`tbx-ad3-viewed-${result.campaign.id}`)||"0")
+        const cap=Math.max(1,result.campaign.max_impressions_per_session||3)
+        if(Number.isFinite(views)&&views>=cap){setDelivery({kind:"empty",slot});return}
+      }catch{}
+    }
+    setDelivery(result)
+   })
    .catch(()=>{})
   return()=>{mounted=false;controller.abort()}
  },[slot,dismissalKey,adIndex])
@@ -44,20 +54,21 @@ export function AdSlot({slot,adIndex=0,dismissKey}:{slot:SlotKey;adIndex?:number
     if(!timer)timer=setTimeout(()=>{
       if(tracked.current||document.visibilityState!=="visible")return
       tracked.current=true
+      try{
+       const key=`tbx-ad3-viewed-${adId}`
+       const views=Number(sessionStorage.getItem(key)||0)
+       sessionStorage.setItem(key,String((Number.isFinite(views)?views:0)+1))
+      }catch{}
       void emit("impression",adId)
     },1000)
    }else{if(timer)clearTimeout(timer);timer=undefined}
   },{threshold:[0,.5,1]})
-  observer.observe(root.current)
+  observer.observe(root.current.querySelector("[data-ad-slot]")||root.current)
   return()=>{observer.disconnect();if(timer)clearTimeout(timer)}
  },[delivery,dismissed,emit])
  if(!delivery||delivery.kind==="empty"||dismissed)return null
  if(delivery.kind==="network")return <div ref={root} className="min-w-0"><AdSenseUnit unit={delivery.unit} slot={slot}/></div>
  const ad=delivery.campaign
- const limit=Math.max(1,ad.max_impressions_per_session||3)
- const viewedKey=`tbx-ad3-viewed-${ad.id}`
- // Legacy campaigns with no explicit caps are limited by the delivery placement.
- // Session caps are counted on actual intersection, not on a mere API fetch.
  function dismiss(){
   setDismissed(true)
   try{sessionStorage.setItem(dismissalKey,"1")}catch{}
