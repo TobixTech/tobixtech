@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import {applyNewProfileReferral,profileCookie} from "@/lib/exam-shares"
 import { createClient as createSupabaseClient } from "@supabase/supabase-js"
 
 function adminClient() {
@@ -27,12 +28,17 @@ export async function POST(request: Request) {
     if (existing) {
       const { error } = await db.from("user_profiles").update(profile).eq("id", existing.id)
       if (error) return NextResponse.json({ error: "Could not update profile" }, { status: 500 })
-      return NextResponse.json({ success: true, profileId: existing.id, isNew: false })
+      const response=NextResponse.json({ success: true, profileId: existing.id, isNew: false })
+      const signed=profileCookie(existing.id); response.cookies.set(signed.name,signed.value,signed.options)
+      return response
     }
     const { data: created, error } = await db.from("user_profiles").insert({ ...profile, first_seen_at: now, page_views: 1, ai_conversations: 0, engagement_score: 0, metadata: { source: "profile_modal" } }).select("id").single()
     if (error) return NextResponse.json({ error: "Could not create profile" }, { status: 500 })
     await db.from("email_collection_events").insert({ profile_id: created.id, email, source, trigger: "user_provided", page_url: request.headers.get("referer") || null })
-    return NextResponse.json({ success: true, profileId: created.id, isNew: true })
+    await applyNewProfileReferral(created.id)
+    const response=NextResponse.json({ success: true, profileId: created.id, isNew: true })
+    const signed=profileCookie(created.id); response.cookies.set(signed.name,signed.value,signed.options)
+    return response
   } catch {
     return NextResponse.json({ error: "Invalid profile request" }, { status: 400 })
   }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { ExamShareButton } from "@/components/exam-share-button"
 import { notFound } from "next/navigation"
 import { createServiceClient } from "@/lib/supabase/service"
 import { Snowflake, BookOpen, Clock3, ArrowRight } from "lucide-react"
@@ -66,6 +67,7 @@ export default async function PublicExamPage({params}:Props) {
           <p className="mt-5 text-sm text-slate-300">{exam.school} · {exam.department} · {exam.course_code||exam.subject}</p>
           <div className="mt-7 flex flex-wrap gap-3"><span className="flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2 text-sm"><Clock3 size={16}/>{exam.duration_minutes} minutes</span>{exam.total_questions!==null&&<span className="flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2 text-sm"><BookOpen size={16}/>{exam.total_questions} questions</span>}</div>
           {exam.is_frozen ? <div className="mt-8 rounded-2xl border border-cyan-300/25 bg-cyan-400/10 p-6 text-center"><Snowflake size={46} className="mx-auto animate-[spin_18s_linear_infinite] text-cyan-200"/><h2 className="mt-4 text-xl font-bold">This exam is frozen ❄️</h2><p className="mt-2 text-sm text-slate-300">New sessions are closed for now. Your past attempts and results stay safe.</p></div> : <Link href={href} className="mt-8 inline-flex min-h-12 items-center gap-3 rounded-xl bg-cyan-300 px-6 text-sm font-bold text-slate-950 hover:bg-cyan-200">Start CBT practice <ArrowRight size={18}/></Link>}
+          <div className="mt-6 flex items-center gap-3"><ExamShareButton examId={id} title={exam.title}/><span className="text-xs text-slate-400">Help classmates discover this practice exam.</span></div>
           <p className="mt-6 text-xs text-slate-400">Status: {availability}. Practice sets may be updated by administrators.</p>
         </div>
       </article>

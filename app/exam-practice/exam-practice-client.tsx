@@ -23,6 +23,7 @@ import {
 } from "lucide-react"
 import type { PracticeExam } from "@/lib/exam-practice"
 import { StudentProfileControl } from "@/components/student-profile-control"
+import { ExamShareButton } from "@/components/exam-share-button"
 import { getSavedExams, toggleSavedExam } from "@/lib/cbt/legacy-library"
 import { StudyHero } from "./study-hero"
 import { CoursePathways } from "./course-pathways"
@@ -376,6 +377,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                         <span className="inline-flex items-center gap-1.5"><Clock3 size={14} className="text-cyan-600 dark:text-cyan-300" />{exam.duration_minutes} mins</span>
                       </div>
                       <p className="mb-3 flex items-center gap-1.5 truncate text-xs text-slate-500 dark:text-slate-400"><Check size={13} className="shrink-0 text-emerald-600 dark:text-emerald-400" />{exam.department}</p>
+                      <div className="mb-3 flex items-center justify-between"><span className="text-xs font-medium text-slate-500 dark:text-slate-400">Share this test with friends</span><ExamShareButton examId={exam.id} title={exam.title} compact /></div>
                       <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
                         <Link
                           href={exam.is_frozen ? `/exam-practice/exams/${exam.id}` : `/exam-practice/${exam.id}`}

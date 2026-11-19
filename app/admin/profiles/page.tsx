@@ -97,6 +97,27 @@ export default async function AdminUserProfilesPage() {
     })
   }
 
+  // Referral totals are based on signed profile-owned short links, not raw clicks.
+  const shareByProfile = new Map<string,{shares:number;visitors:number;newProfiles:number;links:number}>()
+  if (profileIds.length) {
+    const {data:shareLinks,error:shareError}=await db.from("exam_share_links")
+      .select("owner_profile_id,share_count,unique_visits,new_profiles").in("owner_profile_id",profileIds).limit(10000)
+    if (shareError) {
+      console.error("[admin/profiles] share tracking not ready",shareError.code)
+    } else {
+      for(const row of shareLinks??[]){
+        if(!row.owner_profile_id)continue
+        const stats=shareByProfile.get(row.owner_profile_id)??{shares:0,visitors:0,newProfiles:0,links:0}
+        stats.shares+=Number(row.share_count||0);stats.visitors+=Number(row.unique_visits||0)
+        stats.newProfiles+=Number(row.new_profiles||0);stats.links+=1
+        shareByProfile.set(row.owner_profile_id,stats)
+      }
+    }
+  }
+  profilesWithActivity=profilesWithActivity.map(profile=>({...profile,
+    sharing:shareByProfile.get(profile.id)??{shares:0,visitors:0,newProfiles:0,links:0}
+  }))
+
   // Get email collection sources breakdown
   const { data: sourceBreakdown } = await db
     .from("user_profiles")

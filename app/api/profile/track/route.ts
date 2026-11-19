@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import {applyNewProfileReferral,profileCookie} from "@/lib/exam-shares"
 import { createClient as createSupabaseClient } from "@supabase/supabase-js"
 
 function getAdminClient() {
@@ -61,7 +62,9 @@ export async function POST(request: Request) {
         console.error("[profile/track] failed to update profile", updateError)
         return NextResponse.json({ error: "Could not update profile" }, { status: 500 })
       }
-      return NextResponse.json({ profileId: existing.id, pageViews: (existing.page_views || 0) + 1, created: false })
+      const response=NextResponse.json({ profileId: existing.id, pageViews: (existing.page_views || 0) + 1, created: false })
+      const signed=profileCookie(existing.id);response.cookies.set(signed.name,signed.value,signed.options)
+      return response
     }
 
     const { data: created, error } = await supabase
@@ -82,7 +85,10 @@ export async function POST(request: Request) {
       .single()
 
     if (error) return NextResponse.json({ error: "Could not save profile" }, { status: 500 })
-    return NextResponse.json({ profileId: created.id, created: true })
+    await applyNewProfileReferral(created.id)
+    const response=NextResponse.json({ profileId: created.id, created: true })
+    const signed=profileCookie(created.id);response.cookies.set(signed.name,signed.value,signed.options)
+    return response
   } catch {
     return NextResponse.json({ error: "Invalid tracking request" }, { status: 400 })
   }

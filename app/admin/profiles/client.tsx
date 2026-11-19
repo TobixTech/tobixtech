@@ -21,6 +21,7 @@ type Profile = {
   ai_conversations: number
   engagement_score: number
   metadata: Record<string, string> | null
+  sharing?: {shares:number;visitors:number;newProfiles:number;links:number}
 }
 
 export function UserProfilesAdmin({ initialProfiles }: { initialProfiles: Profile[] }) {
@@ -242,6 +243,7 @@ export function UserProfilesAdmin({ initialProfiles }: { initialProfiles: Profil
                           {/* Profile details */}
                           <div className="space-y-3">
                             <h4 className="text-sm font-semibold text-white">Profile Details</h4>
+                            <div className="mt-3 rounded-xl border border-cyan-500/20 bg-cyan-400/5 p-3"><p className="text-xs font-semibold text-cyan-300">Exam sharing impact</p><div className="mt-3 grid grid-cols-3 gap-2 text-center"><div><strong className="block text-lg text-white">{p.sharing?.shares??0}</strong><span className="text-[10px] text-slate-400">Shares</span></div><div><strong className="block text-lg text-white">{p.sharing?.visitors??0}</strong><span className="text-[10px] text-slate-400">Visitors</span></div><div><strong className="block text-lg text-white">{p.sharing?.newProfiles??0}</strong><span className="text-[10px] text-slate-400">New profiles</span></div></div><p className="mt-2 text-[11px] text-slate-400">{p.sharing?.links??0} attributed exam links. Counts are not verified social posts.</p></div>
                             <div className="grid grid-cols-2 gap-2 text-xs">
                               <div>
                                 <span className="text-slate-500">Gender:</span>
