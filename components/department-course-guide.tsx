@@ -93,6 +93,7 @@ export function DepartmentCourseGuide({department,courses}:{department:string;co
                <Clock3 size={14}/> Practice now · {open[0].questionCount} questions <ArrowRight size={14}/>
              </Link>:
              <span className="text-xs text-slate-500">Question bank coming soon</span>}
+           {open.some(e=>e.questionCount>=10)&&<Link href={`/exam-practice/quick?course=${encodeURIComponent(c.course_code)}`} className="inline-flex min-h-10 items-center justify-center rounded-lg border border-cyan-400/30 px-3 text-xs font-semibold text-cyan-200 hover:bg-cyan-400/10">Quick 10</Link>}
            {c.examSets.length>1&&<Link href={`/exam-practice?course=${encodeURIComponent(c.course_code)}`} className="inline-flex min-h-10 items-center text-xs font-semibold text-cyan-200 hover:underline">{c.examSets.length} practice sets</Link>}
           </div>
          </article>
