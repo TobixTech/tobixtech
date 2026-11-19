@@ -99,7 +99,7 @@ export function Footer() {
               </Link>
             </article>
 
-            <article className="group relative flex min-h-[218px] flex-col overflow-hidden rounded-2xl border border-emerald-400/20 bg-gradient-to-br from-[#0b2829] via-[#0b1d25] to-[#0b1723] p-3.5 sm:min-h-[218px] transition duration-300 hover:-translate-y-1 hover:border-emerald-300/40 hover:shadow-xl hover:shadow-emerald-950/25 motion-reduce:transform-none motion-reduce:transition-none sm:p-6">
+            <article className="group relative flex min-h-0 flex-col overflow-hidden rounded-2xl border border-emerald-400/20 bg-gradient-to-br from-[#0b2829] via-[#0b1d25] to-[#0b1723] p-3.5 sm:min-h-[218px] transition duration-300 hover:-translate-y-1 hover:border-emerald-300/40 hover:shadow-xl hover:shadow-emerald-950/25 motion-reduce:transform-none motion-reduce:transition-none sm:p-6">
               <div className="pointer-events-none absolute -right-10 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.07] blur-2xl transition duration-500 group-hover:bg-emerald-400/[0.13]" />
               <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-300/10 bg-emerald-400/10 text-emerald-300 transition duration-300 group-hover:scale-105 group-hover:bg-emerald-400/15 motion-reduce:transform-none motion-reduce:transition-none"><MessageCircle size={20} /></span>
               <h3 className="mt-5 text-base font-semibold">Join the FUOYE community</h3>
@@ -121,9 +121,9 @@ export function Footer() {
           </div>
         </section>
 
-        <div className="my-10 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent sm:my-12" />
+        <div className="my-6 h-px sm:my-10 bg-gradient-to-r from-transparent via-white/10 to-transparent sm:my-12" />
 
-        <div className="grid gap-9 lg:grid-cols-12 lg:gap-10">
+        <div className="grid gap-6 sm:gap-9 lg:grid-cols-12 lg:gap-10">
           <div className="space-y-5 lg:col-span-4">
             <Link href="/" className="group inline-flex items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300" aria-label="TobixFuoye Hub home">
               <Image src="/tobix-logo.jpg" alt="TobixFuoye Hub logo" width={48} height={48} className="rounded-xl object-cover shadow-lg shadow-black/20 transition-transform duration-300 group-hover:rotate-[-4deg] group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none" />
