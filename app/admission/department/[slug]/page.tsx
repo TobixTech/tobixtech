@@ -6,6 +6,7 @@ import Link from "next/link"
 import Script from "next/script"
 import { ArrowRight, GraduationCap, BookOpen, Briefcase, Clock, CheckCircle2, ArrowLeft } from "lucide-react"
 import { getSiteConfig } from "@/lib/site-config"
+import {DepartmentCourseGuide,type CourseGuideRow} from "@/components/department-course-guide"
 
 const BASE_URL = "https://tobixfuoye.com.ng"
 
@@ -110,6 +111,34 @@ export default async function DepartmentPage({
   if (!dept) {
     notFound()
   }
+
+  // Source-verified curriculum, separate from admission criteria.
+  // All 86 departments render a useful empty-state; only imported FUOYE
+  // course mappings are displayed as verified.
+  const catalogDb = createServiceClient()
+  const [{data:courseRows,error:curriculumError},{data:publishedSets,error:setError}] = await Promise.all([
+    catalogDb.from("academic_course_catalog")
+      .select("id,course_code,course_title,level,semester,credit_units,requirement_status,source_url")
+      .eq("department",dept.name).eq("verification_status","verified")
+      .order("level").order("course_code").limit(400),
+    catalogDb.from("practice_exams")
+      .select("id,title,course_code,department,semester,total_questions,is_frozen")
+      .eq("published",true).gt("total_questions",0).limit(350),
+  ])
+  if(curriculumError)console.error("[department] course mapping failed",curriculumError.code)
+  if(setError)console.error("[department] practice availability failed",setError.code)
+  const courseKey=(v:string|null)=> (v||"").toUpperCase().replace(/[^A-Z0-9]/g,"")
+  const curriculum:CourseGuideRow[]=(courseRows||[]).map(row=>({
+    ...row,
+    semester:row.semester==="second"?"second" as const:"first" as const,
+    credit_units:row.credit_units===null?null:Number(row.credit_units),
+    requirement_status:row.requirement_status||"listed",
+    examSets:(publishedSets||[])
+      .filter(ex=>courseKey(ex.course_code)===courseKey(row.course_code)&&
+        ex.semester===row.semester&&
+        (ex.department===dept.name||/general studies|all departments|offered course|^general$/i.test(ex.department||"")))
+      .map(ex=>({id:ex.id,title:ex.title,questionCount:ex.total_questions,available:!ex.is_frozen})),
+  }))
 
   const faculty = faculties?.find((f) => f.id === dept.faculty_id) as Faculty | undefined
 
@@ -265,6 +294,8 @@ export default async function DepartmentPage({
             </div>
           </div>
         </section>
+
+        <DepartmentCourseGuide department={dept.name} courses={curriculum} />
 
         {/* Career Paths */}
         {careers.length > 0 && (
