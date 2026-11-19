@@ -28,7 +28,7 @@ values
  ('interstitial_global','Welcome promotion','all','interstitial',true,1),
  ('home_floating','Home corner promo','home','floating',true,10),
  ('home_inline','Home content placement','home','banner',true,15),
- ('home_feature_large','Home featured promotion','home','large',true,17),
+ ('home_feature_large','Home featured promotion','home','large',false,17),
  ('accommodation_results','Accommodation results','accommodation','card',true,20),
  ('exam_catalog','Practice exam catalog','study','card',true,25),
  ('study_resources_inline','Study resources','study','banner',true,30),
