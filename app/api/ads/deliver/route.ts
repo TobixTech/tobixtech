@@ -17,14 +17,14 @@ export async function GET(request:NextRequest){
  const spec=SLOT_INFO[key]
  const now=new Date().toISOString()
  const {data:campaigns,error}=await db.from("ads")
-  .select("id,title,subtitle,cta_text,cta_link,image_url,badge_text,variant,placement,priority,frequency,max_impressions_per_session,advertiser_kind,advertiser_name")
+  .select("id,title,subtitle,cta_text,cta_link,image_url,badge_text,variant,placement,priority,frequency,max_impressions_per_session,advertiser_kind,advertiser_name,slot_key")
   .eq("is_active",true).eq("variant",spec.variant)
   .or(spec.target==="all"?"page_target.eq.all":`page_target.eq.all,page_target.eq.${spec.target}`)
   .or(`starts_at.is.null,starts_at.lte.${now}`)
   .or(`ends_at.is.null,ends_at.gte.${now}`)
   .order("priority",{ascending:false}).limit(50)
  if(error){console.error("[ads/deliver] campaigns",error.code);return NextResponse.json({error:"Ad service unavailable"},{status:503})}
- const possible=(campaigns??[]).filter(ad=>Boolean(safeAdHref(ad.cta_link))&&Boolean(ad.title?.trim()))
+ const possible=(campaigns??[]).filter(ad=>(!ad.slot_key||ad.slot_key===key)&&Boolean(safeAdHref(ad.cta_link))&&Boolean(ad.title?.trim()))
  // The legacy 'frequency' number used to silently suppress every pop-up:
  // an interstitial with frequency=40 never showed on the first visit.
  // Interstitial timing/exposure is now globally controlled, not campaign frequency.
