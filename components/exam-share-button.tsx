@@ -1,7 +1,7 @@
 "use client"
 
 import {useEffect,useState} from "react"
-import {Share2,Copy,ExternalLink,Link2,X,Users,MousePointerClick,MessageCircle} from "lucide-react"
+import {Share2,Copy,X} from "lucide-react"
 
 type Props={examId:string;title:string;compact?:boolean}
 type Stats={shares:number;visitors:number;newProfiles:number}
@@ -53,7 +53,7 @@ export function ExamShareButton({examId,title,compact=false}:Props){
  return <>
    <button type="button" onClick={()=>setOpen(true)} aria-label={`Share ${title}`}
      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-cyan-500/25 bg-cyan-400/10 px-3 text-xs font-bold text-cyan-800 transition hover:bg-cyan-400/20 focus-visible:ring-2 focus-visible:ring-cyan-500 dark:text-cyan-200">
-      <Share2 size={17}/>{compact?"Share":`Share · ${stats.shares}`}
+      <Share2 size={17}/>{`Share · ${stats.shares}`}
    </button>
    {open&&<div role="presentation" className="fixed inset-0 z-[160] flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm" onMouseDown={e=>{if(e.target===e.currentTarget)setOpen(false)}}>
      <section role="dialog" aria-modal="true" aria-labelledby="exam-share-title" className="w-full max-w-md rounded-3xl border border-cyan-300/25 bg-[#0b1c2d] p-5 text-white shadow-2xl sm:p-7">
