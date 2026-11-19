@@ -80,17 +80,19 @@ export async function POST(request: Request) {
       if (!title || !school || !department || !level || !subject) {
         return NextResponse.json({ error: "Exam title, school, department, level, and subject are required" }, { status: 400 })
       }
-      // Protect officially verified course/semester mappings without guessing
-      // unfamiliar codes. Other departments' courses remain editable pending verification.
-      const matchCode=course_code.replace(/\\s+/g," ").replace(/([A-Z])(?=\\d)/g,"$1 ").trim()
-      if(matchCode && /100/.test(level) && school.toUpperCase().includes("FUOYE")){
-        const {data:verified, error:verifiedError}=await db.from("academic_course_catalog")
-          .select("course_code,course_title,semester")
-          .eq("level",100).eq("course_code",matchCode)
-          .eq("department","Software Engineering").maybeSingle()
-        if(verifiedError)throw verifiedError
-        if(verified && verified.semester!==semester){
-          return NextResponse.json({error:`${verified.course_code} (${verified.course_title}) belongs to the ${verified.semester} semester in FUOYE's Software Engineering course list. Choose the correct semester before saving.`},{status:400})
+      // Validate against this department's verified curriculum only. Course codes
+      // may be shared across departments, so never borrow another department's semester.
+      const normalizedCode=course_code.replace(/\s+/g,"").toUpperCase()
+      const levelNumber=Number(level.match(/\d{3}/)?.[0])
+      if(normalizedCode && Number.isInteger(levelNumber) && school.toUpperCase().includes("FUOYE")){
+        const {data:catalogRows,error:catalogError}=await db.from("academic_course_catalog")
+          .select("course_code,course_title,semester,department")
+          .eq("level",levelNumber).eq("department",department)
+          .eq("verification_status","verified").limit(300)
+        if(catalogError)throw catalogError
+        const matches=(catalogRows||[]).filter(c=>c.course_code.replace(/\s+/g,"").toUpperCase()===normalizedCode)
+        if(matches.length && !matches.some(c=>c.semester===semester)){
+          return NextResponse.json({error:`${course_code} is verified for ${department} in ${matches.map(c=>c.semester).join(" or ")} semester. Check your selected semester.`},{status:400})
         }
       }
       const duration_minutes = positiveInteger(body.duration_minutes, "Duration", 1440)
