@@ -171,11 +171,11 @@ export function Navigation() {
 
       {/* Bottom dock: unchanged */}
       <div
-        className={`fixed bottom-3 left-1/2 z-50 -translate-x-1/2 transition-all duration-500 ease-out ${
+        className={`fixed bottom-3 left-1/2 z-50 lg:hidden -translate-x-1/2 transition-all duration-500 ease-out ${
           isVisible || isOpen ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-5 opacity-0"
         }`}
       >
-        <div className="relative flex items-center gap-1 rounded-2xl border border-border/70 bg-background/80 p-1.5 shadow-2xl shadow-black/30 backdrop-blur-xl">
+        <div className="relative flex max-w-[calc(100vw-1rem)] items-center gap-1 rounded-2xl border border-border/70 bg-background/80 p-1.5 shadow-2xl shadow-black/30 backdrop-blur-xl">
           <Link
             href="/accommodation"
             className="flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground"
