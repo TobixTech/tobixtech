@@ -29,7 +29,7 @@ export function DepartmentCourseGuide({department,courses}:{department:string;co
      <p className="text-xs font-bold uppercase tracking-[.13em] text-cyan-300">Curriculum and past questions</p>
      <h2 className="mt-2 text-xl font-bold text-white sm:text-2xl">Courses offered in {department}</h2>
      <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
-      Choose your level and semester, or search any course code directly. Practice buttons appear only where questions have been reviewed and published.
+      Choose your level and semester, or search any course code directly. Practice buttons appear only where exam sets are published and open for practice.
      </p>
     </div>
     <Link href="/curriculum" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/15 px-3 text-xs font-semibold text-cyan-200 hover:bg-white/5">
