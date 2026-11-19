@@ -7,10 +7,9 @@ import type { MetadataRoute } from "next"
  * the AI assistant crawlers that actually decide whether tobixfuoye.com.ng
  * gets cited inside ChatGPT, Claude, Perplexity, Gemini, Grok, etc.
  *
- * These bots each read /robots.txt first. If a site does NOT explicitly
- * allow them, many modern AI engines treat that as "opted out" and will
- * skip the domain when composing answers. We opt in aggressively because
- * Tobix is a student resource and being cited IS the whole goal.
+ * The site makes public content available to search and user-initiated
+ * AI fetchers while protecting private sessions and administrative routes.
+ * Robots access alone does not guarantee indexing, citation or model knowledge.
  */
 export default function robots(): MetadataRoute.Robots {
   const publicAllow = [
@@ -22,6 +21,7 @@ export default function robots(): MetadataRoute.Robots {
     "/exam-practice",
     "/review-support",
     "/exam-practice/exams/",
+    "/s/",
     "/study-resources",
     "/student-tools",
     "/about",
@@ -54,12 +54,17 @@ export default function robots(): MetadataRoute.Robots {
     "/Adminpage",
     "/api/",
     "/auth/",
-    "/_next/",
     "/partner/",
     "/list-hostel",
     "/booking/",
-    // Exam attempt pages are interactive sessions, not searchable landing pages.
-    "/exam-practice/",
+    // Keep public exam information pages crawlable. Only sessions and results are private.
+    "/exam-practice/start/",
+    "/exam-practice/result/",
+    "/exam-practice/results/",
+    "/exam-practice/attempts/",
+    "/exam-practice/history/",
+    "/exam-practice/session/",
+    "/exam-practice/review/",
   ]
 
   return {
