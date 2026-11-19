@@ -89,7 +89,7 @@ export function DepartmentAcademicJourney({
                             <p className="mt-1 flex flex-wrap items-center gap-3 text-xs text-slate-400"><span className="inline-flex items-center gap-1"><GraduationCap size={13}/>{set.questionCount} questions</span><span className="inline-flex items-center gap-1"><Clock3 size={13}/>{set.durationMinutes} min</span></p>
                           </div>
                           {set.isFrozen?<span className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-200"><Snowflake size={14}/> Frozen</span>:
-                            <Link href={`/exam-practice/start/${set.id}`} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-cyan-300 px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-cyan-200">Start practice <ArrowRight size={14}/></Link>}
+                            <Link href={set.legacy ? `/exam-practice/${set.id}` : `/exam-practice/start/${set.id}`} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-cyan-300 px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-cyan-200">Start practice <ArrowRight size={14}/></Link>}
                         </div>
                       ))}
                     </div>
