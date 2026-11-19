@@ -42,7 +42,7 @@ export function StudentFeedbackTab(){
  }
  const visible=items.filter(x=>filter==="all" || x.status===filter)
  const pending=items.filter(x=>x.status==="new").length
- return <div className="min-w-0 space-y-4>
+ return <div className="min-w-0 space-y-4">
   <header className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-cyan-400">Student voices</p><h2 className="mt-1 text-xl font-bold text-white">Review & Support Inbox</h2><p className="mt-2 text-xs text-slate-400">{items.length} messages · {pending} new · Reviews, reports, ideas and contributions</p></div><button type="button" onClick={()=>void load()} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-700 px-4 text-sm text-slate-200"><RefreshCw size={15}/> Refresh</button></header>
   {error&&<p role="alert" className="rounded-xl border border-rose-900 bg-rose-950/30 p-3 text-sm text-rose-300">{error}</p>}
   {message&&<p role="status" className="rounded-xl border border-emerald-900 bg-emerald-950/30 p-3 text-sm text-emerald-300">{message}</p>}
