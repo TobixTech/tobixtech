@@ -35,6 +35,9 @@ export function ExamShareButton({examId,title}:Props){
     if(!open)return
     let active=true
     const previousOverflow=document.body.style.overflow
+    const previousPadding=document.body.style.paddingRight
+    const gap=window.innerWidth-document.documentElement.clientWidth
+    if(gap>0)document.body.style.paddingRight=`${gap}px`
     document.body.style.overflow="hidden"
     closeButton.current?.focus()
     const onKey=(event:KeyboardEvent)=>{
@@ -62,6 +65,7 @@ export function ExamShareButton({examId,title}:Props){
     return()=>{
       active=false
       document.body.style.overflow=previousOverflow
+      document.body.style.paddingRight=previousPadding
       window.removeEventListener("keydown",onKey)
       trigger.current?.focus()
     }
