@@ -19,7 +19,8 @@ import {
 } from "lucide-react"
 import type { StudentResource } from "@/lib/student-resources"
 import { getDeviceId, getLocalEmail } from "@/lib/user-profile"
-import { StudentProfileControl } from "@/components/student-profile-control"\nimport { AdSlot } from "@/components/ads/ad-slot"
+import { StudentProfileControl } from "@/components/student-profile-control"
+import { AdSlot } from "@/components/ads/ad-slot"
 
 function FilterDropdown({
   label,
