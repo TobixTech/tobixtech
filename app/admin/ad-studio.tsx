@@ -16,11 +16,11 @@ type Studio={
 }
 type Page="campaigns"|"placements"|"networks"|"analytics"
 type Draft={
- id?:string;advertiser_kind:AdSource;advertiser_name:string;booked_amount_ngn:string;
+ id?:string;advertiser_kind:AdSource;advertiser_name:string;booked_amount_ngn:string;slot_key:SlotKey|null;
  title:string;subtitle:string;cta_text:string;cta_link:string;image_url:string;badge_text:string;
  variant:AdVariant;page_target:AdTarget;priority:number;is_active:boolean;starts_at:string;ends_at:string
 }
-const blank:Draft={advertiser_kind:"house",advertiser_name:"",booked_amount_ngn:"",
+const blank:Draft={advertiser_kind:"house",advertiser_name:"",booked_amount_ngn:"",slot_key:null,
  title:"",subtitle:"",cta_text:"Learn more",cta_link:"",image_url:"",badge_text:"",
  variant:"card",page_target:"all",priority:5,is_active:false,starts_at:"",ends_at:""}
 const variantLabels:Record<AdVariant,string>={
@@ -39,7 +39,7 @@ const selectTab=(selected:boolean)=>`inline-flex min-h-10 items-center gap-2 whi
 function fmtN(n:number){return new Intl.NumberFormat("en-NG").format(n)}
 function fmtMoney(n:number){return "₦"+new Intl.NumberFormat("en-NG",{maximumFractionDigits:0}).format(n)}
 function fromCampaign(c:FullCampaign):Draft{return{
- id:c.id,advertiser_kind:c.advertiser_kind==="direct"?"direct":"house",advertiser_name:c.advertiser_name||"",
+ id:c.id,advertiser_kind:c.advertiser_kind==="direct"?"direct":"house",advertiser_name:c.advertiser_name||"",slot_key:c.slot_key||null,
  booked_amount_ngn:c.booked_amount_ngn===null||c.booked_amount_ngn===undefined?"":String(c.booked_amount_ngn),
  title:c.title,subtitle:c.subtitle||"",cta_text:c.cta_text,cta_link:c.cta_link,image_url:c.image_url||"",badge_text:c.badge_text||"",
  variant:c.variant,page_target:c.page_target||"all",priority:c.priority,is_active:c.is_active,
@@ -242,9 +242,16 @@ export function AdStudio(){
      </div>}
      {step===3&&<div className="mt-5 space-y-4">
        <div className="grid gap-3 sm:grid-cols-2">
-        <Field title="Ad format"><select className={input} value={draft.variant} onChange={e=>change("variant",e.target.value as AdVariant)}>
+        <Field title="Ad format"><select className={input} value={draft.variant} onChange={e=>setDraft(d=>d?{...d,variant:e.target.value as AdVariant,slot_key:e.target.value==="interstitial"?"interstitial_global":null}:d)}>
          {Object.entries(variantLabels).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></Field>
-        <Field title="Eligible pages"><select className={input} value={draft.page_target} onChange={e=>change("page_target",e.target.value as AdTarget)}>
+        <Field title="Exact placement"><select className={input} value={draft.slot_key||""} onChange={e=>{
+           const key=e.target.value as SlotKey
+           setDraft(d=>d?{...d,slot_key:key||null,page_target:key?SLOT_INFO[key].target:d.page_target}:d)
+         }}>
+         <option value="">Any matching slot (legacy)</option>
+         {Object.entries(SLOT_INFO).filter(([,info])=>info.variant===draft.variant).map(([key,info])=><option key={key} value={key}>{info.label}</option>)}
+        </select></Field>
+        <Field title="Eligible pages"><select className={input} value={draft.page_target} disabled={Boolean(draft.slot_key)} onChange={e=>change("page_target",e.target.value as AdTarget)}>
          {targets.map(t=><option key={t.id} value={t.id}>{t.label}</option>)}</select></Field>
         <Field title="Priority (0–100)"><input className={input} type="number" min={0} max={100} value={draft.priority} onChange={e=>change("priority",Number(e.target.value))}/></Field>
         <Field title="Status"><select className={input} value={draft.is_active?"active":"paused"} onChange={e=>change("is_active",e.target.value==="active")}><option value="paused">Paused (review first)</option><option value="active">Active (deliver when eligible)</option></select></Field>
