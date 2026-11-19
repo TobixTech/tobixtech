@@ -27,6 +27,7 @@ const groups = [
       ["Roommates", "/accommodation/roommate"],
       ["Study resources", "/study-resources"],
       ["Exam practice", "/exam-practice"],
+      ["Department course directory", "/curriculum"],
       ["Student tools", "/student-tools", "Coming soon"],
     ],
   },
