@@ -1,0 +1,50 @@
+import {NextRequest,NextResponse} from "next/server"
+import {createServiceClient} from "@/lib/supabase/service"
+import {safeAdHref,safeAdImage} from "@/lib/ads/ad-policy"
+import {isSlotKey,SLOT_INFO,type AdCampaign,type DeliveredAd} from "@/lib/ads/studio"
+export const dynamic="force-dynamic"
+
+export async function GET(request:NextRequest){
+ const key=request.nextUrl.searchParams.get("slot")
+ if(!isSlotKey(key))return NextResponse.json({error:"Unknown placement"},{status:400})
+ const indexRaw=Number(request.nextUrl.searchParams.get("rotation")||0)
+ const rotation=Number.isSafeInteger(indexRaw)?Math.min(100000,Math.max(0,indexRaw)):0
+ const db=createServiceClient()
+ const {data:slot,error:slotErr}=await db.from("ad_placements").select("*").eq("slot_key",key).maybeSingle()
+ if(slotErr){console.error("[ads/deliver] registry",slotErr.code);return NextResponse.json({error:"Ad service unavailable"},{status:503})}
+ const empty:DeliveredAd={kind:"empty",slot:key}
+ if(!slot?.active)return NextResponse.json(empty,{headers:{"Cache-Control":"no-store"}})
+ const spec=SLOT_INFO[key]
+ const now=new Date().toISOString()
+ const {data:campaigns,error}=await db.from("ads")
+  .select("id,title,subtitle,cta_text,cta_link,image_url,badge_text,variant,placement,priority,frequency,max_impressions_per_session,advertiser_kind,advertiser_name")
+  .eq("is_active",true).eq("variant",spec.variant)
+  .or(spec.target==="all"?"page_target.eq.all":`page_target.eq.all,page_target.eq.${spec.target}`)
+  .or(`starts_at.is.null,starts_at.lte.${now}`)
+  .or(`ends_at.is.null,ends_at.gte.${now}`)
+  .order("priority",{ascending:false}).limit(50)
+ if(error){console.error("[ads/deliver] campaigns",error.code);return NextResponse.json({error:"Ad service unavailable"},{status:503})}
+ const possible=(campaigns??[]).filter(ad=>Boolean(safeAdHref(ad.cta_link))&&Boolean(ad.title?.trim()))
+ // The legacy 'frequency' number used to silently suppress every pop-up:
+ // an interstitial with frequency=40 never showed on the first visit.
+ // Interstitial timing/exposure is now globally controlled, not campaign frequency.
+ const eligible=possible.filter(ad=>key==="interstitial_global"||
+   !ad.frequency || ad.frequency<=1 || (rotation+1)%ad.frequency===0)
+ const chosen=eligible.length?eligible[rotation%eligible.length]:null
+ let network:null|{kind:"network";slot:typeof key;unit:{provider:"adsense";publisher_id:string;slot_id:string}}=null
+ if(spec.networkAllowed&&slot.network_enabled&&/^\d{5,30}$/.test(slot.network_slot_id||"")){
+   const {data:config}=await db.from("ad_network_settings").select("publisher_id,enabled").eq("provider","adsense").maybeSingle()
+   if(config?.enabled&&/^ca-pub-\d{16}$/.test(config.publisher_id||"")){
+     network={kind:"network",slot:key,unit:{provider:"adsense",publisher_id:config.publisher_id,slot_id:slot.network_slot_id}}
+   }
+ }
+ const useNetwork=Boolean(network&&(
+  !chosen ||
+  (slot.delivery_mode==="network_first") ||
+  (slot.delivery_mode==="alternate"&&rotation%2===1)
+ ))
+ const output:DeliveredAd=useNetwork&&network?network:
+  chosen?{kind:"campaign",slot:key,campaign:{...chosen,advertiser_kind:chosen.advertiser_kind==="direct"?"direct":"house"} as AdCampaign}:
+  network||empty
+ return NextResponse.json(output,{headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex"}})
+}
