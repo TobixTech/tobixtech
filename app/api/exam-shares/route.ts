@@ -19,7 +19,7 @@ export async function POST(request:NextRequest){
   try{payload=await request.json()}catch{return NextResponse.json({error:"Invalid JSON"},{status:400})}
   const id=typeof payload.examId==="string"?payload.examId:""
   const channel=typeof payload.channel==="string"?payload.channel:""
-  if(!UUID.test(id)||!CHANNELS.has(channel))return NextResponse.json({error:"Invalid exam or channel"},{status:400})
+  if(!UUID.test(id)||!(CHANNELS.has(channel)||channel==="prepare"))return NextResponse.json({error:"Invalid exam or channel"},{status:400})
   const examKind=await examPublished(id)
   if(!examKind)return NextResponse.json({error:"This exam is not published"},{status:404})
   const db=createServiceClient()
@@ -39,10 +39,14 @@ export async function POST(request:NextRequest){
     if(!link)return NextResponse.json({error:"Could not generate short link"},{status:503})
   }
   const visitor=await visitorToken()
-  const slot=Math.floor(Date.now()/900000)
-  const {error}=await db.from("exam_share_actions").insert({link_id:link.id,visitor_hash:hmac(visitor.token),channel,slot})
-  if(error&&error.code!=="23505")console.error("[exam-share] action not recorded",error.code)
-  const response=NextResponse.json({url:shortUrl(link.code),code:link.code,channel,shares:Number(link.share_count)+(error?0:1)},
+  let recorded=false
+  if(channel!=="prepare"){
+    const slot=Math.floor(Date.now()/900000)
+    const {error}=await db.from("exam_share_actions").insert({link_id:link.id,visitor_hash:hmac(visitor.token),channel,slot})
+    if(error&&error.code!=="23505")console.error("[exam-share] action not recorded",error.code)
+    recorded=!error
+  }
+  const response=NextResponse.json({url:shortUrl(link.code),code:link.code,channel,shares:Number(link.share_count)+(recorded?1:0)},
     {headers:{"Cache-Control":"no-store"}})
   if(visitor.created)response.cookies.set("tbx_share_visitor",visitor.token,{httpOnly:true,secure:true,sameSite:"lax",path:"/",maxAge:60*60*24*365})
   return response
