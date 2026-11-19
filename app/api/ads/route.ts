@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { hasTrustedAdminRole } from "@/lib/admin-role"
 import { AD_PLACEMENTS, AD_TARGETS, AD_VARIANTS, safeAdHref, safeAdImage } from "@/lib/ads/ad-policy"
+import {isSlotKey} from "@/lib/ads/studio"
 
 export const dynamic = "force-dynamic"
 
@@ -44,6 +45,11 @@ function validatePayload(body: Record<string, unknown>, partial = false) {
     if (body.advertiser_kind !== undefined && body.advertiser_kind !== "house" && body.advertiser_kind !== "direct")
       return { error: "Choose an internal promotion or direct sponsor." }
     set("advertiser_kind", body.advertiser_kind === "direct" ? "direct" : "house")
+  }
+  if (!partial || "slot_key" in body) {
+    if (body.slot_key===null || body.slot_key===undefined || body.slot_key==="") set("slot_key",null)
+    else if(isSlotKey(body.slot_key))set("slot_key",body.slot_key)
+    else return {error:"Select an available ad placement."}
   }
   if (!partial || "advertiser_name" in body) set("advertiser_name", text(body.advertiser_name, 120) || null)
   if (!partial || "booked_amount_ngn" in body) {
