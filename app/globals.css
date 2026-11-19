@@ -295,3 +295,19 @@ html {
    ".dark .bg-card" blocks. They used hsl(var(--foreground)) on oklch values
    (invalid CSS) and overrode every Tailwind text color in dark mode. The
    body rule above (text-foreground) already handles default text colour. */
+
+
+/* Mobile/touch stability shared across student features.
+ * A hover transform can remain stuck after taps on touch browsers and make
+ * card-level controls appear to jump. Keep keyboard focus styles instead.
+ */
+@media (hover: none) and (pointer: coarse) {
+  .study-course-card:hover,
+  .study-course-card:active {
+    transform: none !important;
+  }
+}
+@media (max-width: 639px) {
+  .study-course-card { min-width: 0; }
+  input, textarea, select { max-width: 100%; }
+}

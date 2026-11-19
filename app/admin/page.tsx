@@ -362,6 +362,10 @@ export default function AdminPage() {
   const supabase = createClient()
   const router = useRouter()
   const [tab, setTab] = useState<Tab>("accommodations")
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("section")
+    if (requested === "student_feedback" || requested === "learning_library" || requested === "media_storage") setTab(requested)
+  }, [])
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [msg, setMsg] = useState("")
@@ -1222,6 +1226,7 @@ export default function AdminPage() {
 
   const tabs: { id: Tab; label: string; icon: React.ReactNode; count?: number }[] = [
     { id: "accommodations", label: "Accommodations", icon: <Building2 size={14} />, count: accommodations.length },
+    { id: "student_feedback", label: "Feedback Inbox", icon: <MessageCircle size={14} /> },
     { id: "blog", label: "Blog", icon: <Newspaper size={14} />, count: blogPosts.length },
     { id: "courses", label: "Courses", icon: <MonitorPlay size={14} />, count: courses.length },
     { id: "ads", label: "Ads", icon: <Megaphone size={14} />, count: ads.filter((a) => a.is_active).length },
@@ -1246,7 +1251,7 @@ export default function AdminPage() {
   { id: "community", label: "Community Page", icon: <MessageCircle size={14} /> },
   { id: "payment_receipts", label: "Payment Receipts", icon: <CreditCard size={14} /> },
   { id: "learning_library", label: "Learning Library", icon: <BookOpen size={14} /> },
-  { id: "student_feedback", label: "Review & Support", icon: <MessageCircle size={14} /> },
+
   { id: "media_storage", label: "Storage Health", icon: <HardDrive size={14} /> },
     {
       id: "roommate_matching",
@@ -1314,8 +1319,8 @@ export default function AdminPage() {
     <div className="min-h-screen bg-[#080d17] text-white">
       {/* Header */}
       <header className="border-b border-slate-800 bg-slate-900/60 sticky top-0 z-50 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-7xl min-w-0 flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-4 sm:py-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <Image
               src="https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/1002834394-dmIxWDzCRXfYkPAI0aJxHDDrEtbN24.jpg"
               alt="Tobix Tech"
@@ -1328,7 +1333,10 @@ export default function AdminPage() {
               <p className="text-slate-500 text-xs">Dashboard — Ikeh Dominion</p>
             </div>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+            <a href="/admin?section=student_feedback" className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-2.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/20 sm:px-3">
+              <MessageCircle size={15}/><span className="hidden sm:inline">Feedback Inbox</span><span className="sm:hidden">Feedback</span>
+            </a>
             <a
               href="/admin/profiles"
               className="flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-sm transition-colors"
@@ -1351,7 +1359,7 @@ export default function AdminPage() {
         </div>
       )}
 
-  <div className="mx-auto flex max-w-[1500px] gap-6 px-4 py-6 lg:px-6">
+  <div className="mx-auto flex max-w-[1500px] min-w-0 gap-4 px-3 py-4 sm:px-4 sm:py-6 lg:gap-6 lg:px-6">
   <aside className="hidden h-[calc(100vh-10rem)] w-64 shrink-0 flex-col rounded-2xl border border-slate-800 bg-slate-900/70 p-3 lg:flex">
     <div className="border-b border-slate-800 px-3 pb-4"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-400">Control centre</p><p className="mt-1 text-sm text-slate-400">Manage TobixFuoye</p></div>
     <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto pt-3" aria-label="Admin sections">

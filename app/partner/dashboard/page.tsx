@@ -289,7 +289,7 @@ function ListingDetail({
                 <p className="text-slate-400 text-xs mb-2 flex items-center gap-1.5">
                   <ImageIcon size={12} /> Photos ({(app.image_urls?.length ?? 0) + uploadedImgs.length})
                 </p>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 min-[390px]:grid-cols-3 gap-2">
                   {(app.image_urls ?? []).map((url, i) => (
                     <a key={`saved-${i}`} href={url} target="_blank" rel="noopener noreferrer">
                       <img src={url} alt={`Hostel photo ${i + 1}`} className="w-full h-24 object-cover rounded-xl border border-slate-700/50 hover:border-cyan-400/40 transition-colors" />
@@ -413,7 +413,7 @@ function ListingDetail({
               </div>
             ) : messages.map((m) => (
               <div key={m.id} className={`flex ${m.sender === "partner" ? "justify-end" : "justify-start"}`}>
-                <div className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+                <div className={`max-w-[min(80%,calc(100vw-5rem))] break-words rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                   m.sender === "partner"
                     ? "bg-cyan-500 text-slate-900 font-medium rounded-br-sm"
                     : "bg-slate-800 text-slate-200 rounded-bl-sm border border-slate-700/50"
@@ -625,7 +625,7 @@ function PartnerDashboardInner() {
               </div>
 
               {/* Stats row */}
-              <div className="grid grid-cols-3 gap-3 mt-4 pt-4 border-t border-slate-800/60">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 mt-4 pt-4 border-t border-slate-800/60">
                 {[
                   { label: "Total", value: applications.length, color: "text-white" },
                   { label: "Live", value: approvedCount, color: "text-green-400" },
