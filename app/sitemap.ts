@@ -58,6 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/community`, lastModified: NOW, changeFrequency: "weekly", priority: 0.85 },
     { url: `${BASE}/exam-practice`, lastModified: NOW, changeFrequency: "daily", priority: 0.9 },
     { url: `${BASE}/review-support`, changeFrequency: "monthly", priority: 0.65 },
+    { url: `${BASE}/advertise`, lastModified: NOW, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/study-resources`, lastModified: NOW, changeFrequency: "daily", priority: 0.9 },
     { url: `${BASE}/student-tools`, lastModified: NOW, changeFrequency: "monthly", priority: 0.75 },
     // Talk to Tobix — community board index page. Individual threads are

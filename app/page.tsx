@@ -309,6 +309,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      <div className="mx-auto max-w-6xl px-3 py-6 sm:px-6"><IkehAdBanner slot="home_feature_large" variant="large" target="home" /></div>
+
       {/* ── NEW (optional): how escrow works. Delete this whole section if you don't want it ── */}
       <section className="py-20 px-4 md:px-12 lg:px-24">
         <div className="max-w-7xl mx-auto space-y-10">
@@ -334,6 +336,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Reserved in-content advertising slot. Not shown when no eligible ad exists. */}
+      <div className="mx-auto max-w-6xl px-3 pb-5 sm:px-6"><IkehAdBanner slot="home_inline" variant="banner" target="home" dismissKey="home-feature-v3" /></div>
 
       {/* ── In-App Ad — Courses (unchanged) ── */}
       <IkehAdBanner variant="floating" target="home" adIndex={0} dismissKey="home-floating-ad" />

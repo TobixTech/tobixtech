@@ -47,6 +47,7 @@ const groups = [
       ["About Tobix", "/about"],
       ["Contact", "/contact"],
       ["Review & Support", "/review-support"],
+      ["Advertise with us", "/advertise"],
       ["List your hostel", "/list-hostel"],
       ["Site map", "/sitemap"],
     ],

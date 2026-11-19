@@ -12,12 +12,13 @@ export const INTERSTITIAL_COOLDOWN_MS = 30 * 60 * 1000
 
 export const AD_VARIANTS = ["card","banner","short","large","interstitial","floating"] as const
 export type AdVariant = (typeof AD_VARIANTS)[number]
-export const AD_TARGETS = ["all","home","accommodation","talk","talk_post","courses","admission","jamb"] as const
+export const AD_TARGETS = ["all","home","accommodation","talk","talk_post","courses","admission","jamb","study"] as const
 export type AdTarget = (typeof AD_TARGETS)[number]
 export const AD_PLACEMENTS = ["inline","after_card","after_two_cards","interstitial"] as const
 
 export function adTargetForPath(pathname: string): AdTarget | null {
   if (pathname === "/") return "home"
+  if (pathname === "/exam-practice" || pathname.startsWith("/exam-practice/course/") || pathname.startsWith("/study-resources")) return "study"
   if (pathname.startsWith("/accommodation")) return "accommodation"
   if (pathname === "/talk" || pathname.startsWith("/talk/category/")) return "talk"
   if (pathname.startsWith("/talk/")) return "talk_post"
@@ -30,9 +31,15 @@ export function adTargetForPath(pathname: string): AdTarget | null {
 /** No interstitial on exams, private actions, forms, payments or onboarding. */
 export function isInterstitialSafePath(pathname: string): boolean {
   if (!pathname || !pathname.startsWith("/")) return false
+  // Catalog browsing is eligible, but the actual exam and score flow never is.
   const path = pathname.toLowerCase()
+  // Study catalog is browseable, but every actual CBT session, results page,
+  // attempt detail and question page is strictly excluded from pop-ups.
+  if (path.startsWith("/exam-practice/")) return false
+  if (path.startsWith("/accommodation/roommate") || path.startsWith("/accommodation/request")) return false
   return ![
-    "/admin", "/auth", "/payment", "/booking", "/checkout", "/exam-practice",
+    "/admin", "/auth", "/payment", "/booking", "/checkout", "/partner", "/advertise",
+    "/exam-practice/exams", "/exam-practice/test", "/exam-practice/result", "/exam-practice/review", "/exam-practice/attempts",
     "/contact", "/review-support", "/profile", "/account", "/privacy",
     "/data-deletion", "/terms", "/api", "/list-hostel", "/become-tutor"
   ].some(prefix => path === prefix || path.startsWith(prefix + "/"))
