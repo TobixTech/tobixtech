@@ -183,3 +183,24 @@ grant select,insert,update,delete on public.ad_network_settings to service_role;
 grant select,insert on public.ad_events to service_role;
 grant select on public.ad_analytics_daily to service_role;
 grant usage,select on sequence public.ad_events_id_seq to service_role;
+
+-- Public form submissions are accepted only through a validated server endpoint.
+create table if not exists public.ad_inquiries (
+ id uuid primary key default gen_random_uuid(),
+ business_name text not null,
+ contact_name text not null,
+ email text not null,
+ whatsapp text,
+ interested_placement text not null,
+ budget_band text not null,
+ message text not null,
+ status text not null default 'new' check(status in ('new','contacted','approved','closed')),
+ ip_hash text not null,
+ created_at timestamptz not null default now(),
+ updated_at timestamptz not null default now()
+);
+create index if not exists ad_inquiries_created_idx on public.ad_inquiries(created_at desc);
+create index if not exists ad_inquiries_ip_idx on public.ad_inquiries(ip_hash,created_at desc);
+alter table public.ad_inquiries enable row level security;
+revoke all on public.ad_inquiries from anon,authenticated;
+grant select,insert,update on public.ad_inquiries to service_role;
