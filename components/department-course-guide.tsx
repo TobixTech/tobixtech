@@ -85,8 +85,9 @@ export function DepartmentCourseGuide({department,courses}:{department:string;co
            <span className="rounded-lg bg-cyan-400/10 px-2.5 py-1.5 text-xs font-bold text-cyan-200">{c.course_code}</span>
            <span className="text-[11px] text-slate-400">{c.credit_units===null?"Units unconfirmed":`${c.credit_units} unit${c.credit_units===1?"":"s"}`} · {c.level}L · {c.semester}</span>
           </div>
-          <h3 className="mt-2 text-sm font-semibold leading-6 text-white">{c.course_title}</h3>
+          <Link href={`/curriculum/course/${c.id}`} className="mt-2 block text-sm font-semibold leading-6 text-white hover:text-cyan-200">{c.course_title} <ArrowRight size={14} className="inline"/></Link>
           {c.requirement_status==="elective"&&<p className="mt-1 text-[11px] font-semibold text-amber-300">Listed elective</p>}
+          <Link href={`/curriculum/course/${c.id}`} className="mt-3 inline-flex min-h-10 items-center text-xs font-semibold text-cyan-200 hover:underline">Open course details, notes and assignments <ArrowRight size={14} className="ml-1"/></Link>
           <div className="mt-3 flex min-w-0 flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3">
            {open.length?
              <Link href={`/exam-practice/${open[0].id}`} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-cyan-300 px-3 text-xs font-bold text-slate-950 hover:bg-cyan-200">
