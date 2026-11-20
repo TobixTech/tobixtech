@@ -344,7 +344,11 @@ export function LearningLibraryTab() {
     try {
       const result = await requestLibrary("/api/admin/learning-library") as LibraryData
       setData({...result,course_catalog:result.course_catalog??[]})
-      setSelectedExam(current => result.exams.some(exam => exam.id === current) ? current : result.exams[0]?.id ?? "")
+      setSelectedExam(current => {
+        const requested=new URLSearchParams(window.location.search).get("exam_id")
+        if(requested && result.exams.some(exam=>exam.id===requested)) return requested
+        return result.exams.some(exam=>exam.id===current)?current:result.exams[0]?.id??""
+      })
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to load the learning library")
     } finally {
@@ -411,6 +415,19 @@ export function LearningLibraryTab() {
     setSection("exams")
     setMessage(`Prepared an unpublished ${course.course_code} exam. Verify the source and answers before publishing.`)
   }
+  useEffect(()=>{
+    const params=new URLSearchParams(window.location.search)
+    const questionId=params.get("question_id")
+    if(!questionId||!data.questions.length)return
+    const question=data.questions.find(item=>item.id===questionId)
+    if(!question)return
+    setSelectedExam(question.exam_id)
+    setSection("exams")
+    setQuestionForm({...question})
+    params.delete("question_id")
+    window.history.replaceState(null,"",window.location.pathname+(params.toString()?"?"+params.toString():""))
+  },[data.questions])
+
   const currentQuestions = data.questions.filter(question => question.exam_id === selectedExam)
   const currentExam = data.exams.find(exam => exam.id === selectedExam)
 
@@ -517,7 +534,7 @@ export function LearningLibraryTab() {
 
           <section className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div><h3 className="text-sm font-semibold text-white">Questions</h3><p className="mt-1 text-xs text-slate-500">{currentExam ? `For ${currentExam.title}` : "Select an exam paper first"}</p></div>
+              <div><h3 className="text-sm font-semibold text-white">Questions</h3><p className="mt-1 text-xs text-slate-500">{currentExam ? `For ${currentExam.title} · ${currentQuestions.length} loaded` : "Select an exam paper first"}</p></div>
               <button type="button" disabled={!currentExam} onClick={() => setQuestionForm(blankQuestion(selectedExam))} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-cyan-500 disabled:opacity-40"><Plus size={14} /> Add question</button>
             </div>
             {questionForm && (
