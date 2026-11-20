@@ -2,7 +2,7 @@ import {NextRequest,NextResponse} from "next/server"
 import {createClient} from "@/lib/supabase/server"
 import {createServiceClient} from "@/lib/supabase/service"
 import {hasTrustedAdminRole} from "@/lib/admin-role"
-import {DEFAULT_MAINTENANCE_TITLE,DEFAULT_MAINTENANCE_MESSAGE,normalizeMaintenancePath} from "@/lib/site-maintenance"
+import {normalizeMaintenancePath} from "@/lib/site-maintenance"
 
 export const dynamic="force-dynamic"
 const headers={"Cache-Control":"no-store"}
