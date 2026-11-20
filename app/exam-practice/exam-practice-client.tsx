@@ -216,7 +216,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
     return exams.filter(exam =>
       (!semester || exam.semester === semester) &&
       `${exam.title} ${exam.school} ${exam.subject} ${exam.department} ${exam.level}`.toLowerCase().includes(query)
-    )
+    ).sort((a, b) => Number(a.is_frozen) - Number(b.is_frozen) || a.subject.localeCompare(b.subject) || a.title.localeCompare(b.title))
   }, [exams, search, semester])
 
   const hasFilters = Boolean(school || department || level || search || semester)
@@ -238,7 +238,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
           questionCount={totalQuestions}
           subjectCount={subjectCount}
           departmentCount={departmentCount}
-          featured={exams.find(exam => exam.total_questions > 0) ?? null}
+          featured={exams.find(exam => !exam.is_frozen && exam.total_questions > 0) ?? null}
           loading={loading}
         />
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
