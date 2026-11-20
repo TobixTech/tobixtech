@@ -31,17 +31,22 @@ export type NetworkUnit =
 export const ADSTERRA_NATIVE = {key:"be3acc47f2b62b703d6870757fe93135",src:"https://bicea.org/21/be3acc47f2b62b703d6870757fe93135"} as const
 export const ADSTERRA_BANNERS = {
  "300x250":{key:"9a1d29d56eed0ac4f6ff93832245db8f",width:300,height:250,src:"https://bicea.org/22/9a1d29d56eed0ac4f6ff93832245db8f"},
+ "320x50":{key:"d7ab6b03d24f7263cac544832732d64f",width:320,height:50,src:"https://bicea.org/22/d7ab6b03d24f7263cac544832732d64f"},
  "728x90":{key:"83a42dce4841248396098ea6b41bd047",width:728,height:90,src:"https://bicea.org/22/83a42dce4841248396098ea6b41bd047"},
 } as const
-/** Adsterra currently approved exactly one native and two unique banner units. */
+/** Whitelisted publisher-supplied Native, 300x250, 320x50 and 728x90 units. */
 export function adsterraUnitForSlot(slot:SlotKey,viewportWidth=1024):Extract<NetworkUnit,{provider:"adsterra"}>|null{
  if(slot==="exam_catalog"||slot==="talk_feed")return {provider:"adsterra",format:"native",key:ADSTERRA_NATIVE.key}
  if(["home_inline","home_feature_large","courses_header"].includes(slot)){
-  const b=viewportWidth<760?ADSTERRA_BANNERS["300x250"]:ADSTERRA_BANNERS["728x90"]
+  const b=viewportWidth<760?ADSTERRA_BANNERS["320x50"]:ADSTERRA_BANNERS["728x90"]
   return {provider:"adsterra",format:"banner",key:b.key,width:b.width,height:b.height}
  }
- if(["exam_catalog_secondary","exam_intro","exam_review","sitewide_inline","sitewide_footer",
-     "accommodation_results","study_resources_inline","talk_post","admission_guide"].includes(slot)){
+ if(slot==="sitewide_footer"||slot==="study_resources_inline"){
+  const b=viewportWidth<760?ADSTERRA_BANNERS["320x50"]:ADSTERRA_BANNERS["728x90"]
+  return {provider:"adsterra",format:"banner",key:b.key,width:b.width,height:b.height}
+ }
+ if(["exam_catalog_secondary","exam_intro","exam_review","sitewide_inline",
+     "accommodation_results","talk_post","admission_guide"].includes(slot)){
   const b=ADSTERRA_BANNERS["300x250"]
   return {provider:"adsterra",format:"banner",key:b.key,width:b.width,height:b.height}
  }
