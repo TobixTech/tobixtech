@@ -5,6 +5,7 @@ export type SlotKey =
  | "accommodation_results" | "exam_catalog" | "study_resources_inline"
  | "talk_feed" | "talk_post" | "courses_header"
  | "admission_guide" | "jamb_corner"
+ | "sitewide_footer" | "sitewide_inline" | "exam_catalog_secondary" | "exam_intro" | "exam_review"
 
 export type AdSource = "house" | "direct"
 export type DeliveryMode = "internal_first" | "network_first" | "alternate"
@@ -29,6 +30,11 @@ export type DeliveredAd =
  | {kind:"empty";slot:SlotKey}
 
 export const SLOT_INFO: Record<SlotKey,{label:string;description:string;target:AdTarget;variant:AdVariant;networkAllowed:boolean}> = {
+ sitewide_footer:{label:"Public footer",description:"Compact native promotion before the footer on eligible public pages",target:"all",variant:"short",networkAllowed:true},
+ sitewide_inline:{label:"Public inline",description:"Sponsored content block on informational public pages",target:"all",variant:"card",networkAllowed:true},
+ exam_catalog_secondary:{label:"CBT catalog repeated",description:"Additional native card among course cards; spaced apart from other promotions",target:"study",variant:"card",networkAllowed:true},
+ exam_intro:{label:"CBT introduction",description:"Sponsored recommendation before the timed test starts",target:"study",variant:"short",networkAllowed:true},
+ exam_review:{label:"CBT results",description:"Optional promotion after the student has finished and received a score",target:"study",variant:"short",networkAllowed:true},
  interstitial_global:{label:"Welcome promotion",description:"Short, skippable house or direct-sponsor message",target:"all",variant:"interstitial",networkAllowed:false},
  home_floating:{label:"Home corner",description:"Small dismissible corner promotion",target:"home",variant:"floating",networkAllowed:false},
  home_inline:{label:"Home feature",description:"Promotional strip after main content",target:"home",variant:"banner",networkAllowed:true},
