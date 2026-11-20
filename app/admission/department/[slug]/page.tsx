@@ -6,6 +6,8 @@ import Link from "next/link"
 import Script from "next/script"
 import { ArrowRight, GraduationCap, BookOpen, Briefcase, Clock, CheckCircle2, ArrowLeft } from "lucide-react"
 import { getSiteConfig } from "@/lib/site-config"
+import { getDepartmentAcademicJourney } from "@/lib/academic-journey"
+import { DepartmentAcademicJourney } from "@/components/department-academic-journey"
 
 const BASE_URL = "https://tobixfuoye.com.ng"
 
@@ -111,6 +113,7 @@ export default async function DepartmentPage({
     notFound()
   }
 
+  const academicJourney = await getDepartmentAcademicJourney(dept.id)
   const faculty = faculties?.find((f) => f.id === dept.faculty_id) as Faculty | undefined
 
   // Related departments (same faculty)
@@ -265,6 +268,8 @@ export default async function DepartmentPage({
             </div>
           </div>
         </section>
+
+        <DepartmentAcademicJourney offerings={academicJourney.offerings} configured={academicJourney.configured} />
 
         {/* Career Paths */}
         {careers.length > 0 && (
