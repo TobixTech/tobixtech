@@ -4,7 +4,7 @@ import {useCallback,useEffect,useRef,useState} from "react"
 import {createPortal} from "react-dom"
 import {usePathname} from "next/navigation"
 import {ArrowRight,X} from "lucide-react"
-import {isInterstitialSafePath,INTERSTITIAL_FIRST_SHOW_DELAY_MS,INTERSTITIAL_AUTO_CLOSE_MS,INTERSTITIAL_SKIP_AFTER_MS,INTERSTITIAL_COOLDOWN_MS} from "@/lib/ads/ad-policy"
+import {isInterstitialSafePath,INTERSTITIAL_FIRST_SHOW_DELAY_MS,INTERSTITIAL_SKIP_AFTER_MS,INTERSTITIAL_COOLDOWN_MS} from "@/lib/ads/ad-policy"
 import type {AdCampaign,DeliveredAd} from "@/lib/ads/studio"
 import {AdCreative} from "@/components/ads/ad-creative"
 
@@ -17,6 +17,7 @@ export function InterstitialAdManager(){
  const [open,setOpen]=useState(false)
  const [campaign,setCampaign]=useState<AdCampaign|null>(null)
  const [elapsed,setElapsed]=useState(0)
+ const [autoCloseMs,setAutoCloseMs]=useState(12000)
  const [loadFailed,setLoadFailed]=useState(false)
  const focusBefore=useRef<HTMLElement|null>(null)
  const closeButton=useRef<HTMLButtonElement>(null)
@@ -43,6 +44,14 @@ export function InterstitialAdManager(){
   timer=setTimeout(async()=>{
    if(!alive||document.visibilityState!=="visible")return
    try{
+    // Runtime settings are owned by Ad Studio. A failed fetch must not show
+    // an unconfigured overlay or trap a visitor.
+    const settingsResponse = await fetch("/api/ads/runtime",{signal:controller.signal,cache:"no-store"})
+    if(!settingsResponse.ok)return
+    const settings = await settingsResponse.json() as {interstitial_enabled:boolean;interstitial_auto_close_seconds:number}
+    if(!settings.interstitial_enabled)return
+    const duration=Number(settings.interstitial_auto_close_seconds)
+    setAutoCloseMs((Number.isInteger(duration) && duration>=10 && duration<=15 ? duration : 12)*1000)
     const raw=Number(localStorage.getItem(ROTATION)||0)
     const index=Number.isSafeInteger(raw)?Math.max(0,raw):0
     const r=await fetch(`/api/ads/deliver?slot=interstitial_global&rotation=${index}`,{cache:"no-store",signal:controller.signal})
@@ -73,8 +82,8 @@ export function InterstitialAdManager(){
   if(gap>0)document.body.style.paddingRight=`${gap}px`
   document.body.style.overflow="hidden"
   closeButton.current?.focus()
-  const tick=window.setInterval(()=>setElapsed(Math.min(INTERSTITIAL_AUTO_CLOSE_MS,Date.now()-started)),100)
-  const timeout=window.setTimeout(()=>setOpen(false),INTERSTITIAL_AUTO_CLOSE_MS)
+  const tick=window.setInterval(()=>setElapsed(Math.min(autoCloseMs,Date.now()-started)),100)
+  const timeout=window.setTimeout(()=>setOpen(false),autoCloseMs)
   const onKey=(event:KeyboardEvent)=>{
    if(event.key==="Escape")dismiss("escape")
    if(event.key==="Tab"){
@@ -94,10 +103,10 @@ export function InterstitialAdManager(){
    document.body.style.paddingRight=oldPadding
    focusBefore.current?.focus()
   }
- },[open,campaign,dismiss])
+ },[open,campaign,dismiss,autoCloseMs])
  if(!mounted||!open||!campaign||!isInterstitialSafePath(pathname))return null
- const remain=Math.max(0,Math.ceil((INTERSTITIAL_AUTO_CLOSE_MS-elapsed)/1000))
- const progress=Math.min(100,Math.round((elapsed/INTERSTITIAL_AUTO_CLOSE_MS)*100))
+ const remain=Math.max(0,Math.ceil((autoCloseMs-elapsed)/1000))
+ const progress=Math.min(100,Math.round((elapsed/autoCloseMs)*100))
  return createPortal(
   <div className="fixed inset-0 z-[9999] flex items-end justify-center bg-slate-950/75 p-0 backdrop-blur-[3px] sm:items-center sm:p-5"
    role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)dismiss("backdrop")}}>

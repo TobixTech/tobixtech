@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Clock3, GraduationCap, R
 import { createClient } from "@/lib/supabase/client"
 import { getDeviceId, getLocalEmail } from "@/lib/user-profile"
 import { EmailGateModal } from "@/components/email-gate-modal"
+import { recommendRevision } from "@/lib/study-recommendations"
 
 type ClassicAttempt={
   attemptId:string;examId:string;examTitle:string;subject:string;durationMinutes:number
@@ -127,6 +128,24 @@ export default function MyAttemptsPage(){
         </div>
       </section>}
 
+      {tab==="classic" && state==="ready" && classic.length>0 && (
+        <section className="mt-6 rounded-2xl border border-cyan-500/20 bg-cyan-400/5 p-5 sm:p-6" aria-labelledby="personal-revision-heading">
+          <p className="text-xs font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">Your personal revision plan</p>
+          <h2 id="personal-revision-heading" className="mt-2 text-xl font-bold">Recommended next practice</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">Based on your completed practice results, not AI guesses. Lower-scoring courses are prioritised.</p>
+          <div className="mt-5 grid gap-3 md:grid-cols-3">
+            {recommendRevision(classic).map(item=>(
+              <article key={item.examId} className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+                <p className="text-xs font-bold text-cyan-700 dark:text-cyan-300">{item.subject}</p>
+                <h3 className="mt-2 text-sm font-bold">{item.title}</h3>
+                <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{item.averageScore}% average across {item.attempts} completed attempt{item.attempts===1?"":"s"}</p>
+                <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">{item.reason}</p>
+                <Link href={`/exam-practice/${item.examId}`} className="mt-4 inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-cyan-700 dark:text-cyan-300">Practise again <ArrowRight size={15}/></Link>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
       {tab==="classic" && state==="ready" && <>
         {!classic.length&&<section className="mt-6 rounded-2xl border border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-slate-900">
           <BookOpen size={28} className="mx-auto text-cyan-700 dark:text-cyan-300"/>

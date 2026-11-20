@@ -311,3 +311,30 @@ html {
   .study-course-card { min-width: 0; }
   input, textarea, select { max-width: 100%; }
 }
+
+/* Homepage academic hub: restrained entrance and ambient motion. */
+@keyframes homeHeroEnter {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes homeGradientFlow {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@keyframes homeGlowFloat {
+  0%,100% { opacity: .55; transform: translate3d(0,0,0); }
+  50% { opacity: .95; transform: translate3d(20px,-12px,0); }
+}
+.home-hero-enter { animation: homeHeroEnter .7s both cubic-bezier(.22,1,.36,1); }
+.home-hero-enter-late { animation-delay: .12s; }
+.home-hero-enter-later { animation-delay: .22s; }
+.home-gradient-text { background-size: 180% 180%; animation: homeGradientFlow 7s ease-in-out infinite alternate; }
+.home-glow { animation: homeGlowFloat 11s ease-in-out infinite; }
+.home-feature-card { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+@media (hover: hover) and (pointer: fine) {
+  .home-feature-card:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(8,145,178,.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-enter, .home-gradient-text, .home-glow { animation: none !important; }
+  .home-feature-card, .home-feature-card:hover { transition: none !important; transform: none !important; }
+}

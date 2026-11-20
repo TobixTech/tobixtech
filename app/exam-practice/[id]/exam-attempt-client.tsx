@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
   ArrowLeft,
   ArrowRight,
@@ -18,6 +18,7 @@ import {
   Zap,
 } from "lucide-react"
 import { EmailGateModal } from "@/components/email-gate-modal"
+import { AdSlot } from "@/components/ads/ad-slot"
 import "./classic-cbt.css"
 import { ensureProfile, getDeviceId, getLocalEmail } from "@/lib/user-profile"
 import { clearClassicDraft, readClassicDraft, storeClassicDraft } from "@/lib/cbt/legacy-attempt-storage"
@@ -127,6 +128,27 @@ function normalizeResult(value: unknown, questions: Question[]): Result | null {
   }
 }
 
+/** Stable per-attempt Fisher-Yates shuffle. A resumed attempt keeps the same order. */
+function shuffleQuestionsForAttempt<T extends { id: string }>(items: T[], attemptId: string): T[] {
+  if (!attemptId) return items
+  let seed = 2166136261
+  for (const character of attemptId) {
+    seed = Math.imul(seed ^ character.charCodeAt(0), 16777619) >>> 0
+  }
+  const random = () => {
+    seed ^= seed << 13
+    seed ^= seed >>> 17
+    seed ^= seed << 5
+    return (seed >>> 0) / 4294967296
+  }
+  const ordered = [...items]
+  for (let i = ordered.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    ;[ordered[i], ordered[j]] = [ordered[j], ordered[i]]
+  }
+  return ordered
+}
+
 export default function ExamAttemptClient({
   exam,
   questions,
@@ -139,14 +161,19 @@ export default function ExamAttemptClient({
   const [profileError, setProfileError] = useState("")
   const [showProfileModal, setShowProfileModal] = useState(false)
   const [attemptId, setAttemptId] = useState("")
+  const orderedQuestions = useMemo(() => shuffleQuestionsForAttempt(questions,attemptId),[questions,attemptId])
   const [answers, setAnswers] = useState<Record<string, "a" | "b" | "c" | "d">>({})
   const [activeIndex, setActiveIndex] = useState(0)
+  const [flaggedQuestions,setFlaggedQuestions]=useState<string[]>([])
   const [secondsLeft, setSecondsLeft] = useState(exam.duration_minutes * 60)
   const [starting, setStarting] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [showSubmitConfirmation, setShowSubmitConfirmation] = useState(false)
   const [error, setError] = useState("")
   const [result, setResult] = useState<Result | null>(null)
+  const [reviewIndex,setReviewIndex]=useState<number|null>(null)
+  const [showExplanation,setShowExplanation]=useState(false)
+  const [showTopics,setShowTopics]=useState(false)
   const autoSubmitted = useRef(false)
   const [restoring, setRestoring] = useState(true)
   const [startedAt, setStartedAt] = useState("")
@@ -314,6 +341,7 @@ export default function ExamAttemptClient({
       if (!response.ok) throw new Error(body.error || "Unable to submit exam")
       const normalizedResult = normalizeResult(body.result, questions)
       if (!normalizedResult) throw new Error("The server response did not contain an exam result. Your attempt may have been recorded; contact an administrator before starting another attempt.")
+      setReviewIndex(null)
       setResult(normalizedResult)
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : "Unable to submit exam")
@@ -402,9 +430,43 @@ export default function ExamAttemptClient({
     await submitAttempt(attemptId, answersRef.current)
   }
 
+  // Device-local flags are keyed to the specific attempt; they never affect scoring.
+  useEffect(()=>{
+    if(!attemptId||result){setFlaggedQuestions([]);return}
+    try {
+      const raw=window.localStorage.getItem("tbx-cbt-flags:"+attemptId)
+      const stored=raw?JSON.parse(raw):[]
+      setFlaggedQuestions(Array.isArray(stored)?stored.filter((id:unknown)=>typeof id==="string"&&questions.some(q=>q.id===id)):[])
+    }catch{setFlaggedQuestions([])}
+  },[attemptId,result,questions])
+  const toggleFlag=(id:string)=>{
+    setFlaggedQuestions(previous=>{
+      const next=previous.includes(id)?previous.filter(item=>item!==id):[...previous,id]
+      if(attemptId)try{window.localStorage.setItem("tbx-cbt-flags:"+attemptId,JSON.stringify(next))}catch{}
+      return next
+    })
+  }
   const formattedTime = `${Math.floor(secondsLeft / 60).toString().padStart(2, "0")}:${(secondsLeft % 60).toString().padStart(2, "0")}`
-  const currentQuestion = questions[activeIndex]
+  const currentQuestion = orderedQuestions[activeIndex]
   const resultByQuestion = new Map(result?.answers.map(answer => [answer.question_id, answer]) ?? [])
+  const retryExam=()=>{
+    clearClassicDraft(exam.id)
+    if(new URLSearchParams(window.location.search).has("attempt"))
+      window.history.replaceState(null,"","/exam-practice/"+exam.id)
+    setAttemptId("")
+    setStartedAt("")
+    setAnswers({})
+    answersRef.current={}
+    savedJson.current="{}"
+    setActiveIndex(0)
+    setReviewIndex(null)
+    setShowExplanation(false)
+    setResult(null)
+    setResumeNotice("")
+    setSecondsLeft(exam.duration_minutes*60)
+    autoSubmitted.current=false
+    window.scrollTo({top:0,behavior:"smooth"})
+  }
 
   return (
     <main className="classic-cbt-shell relative min-h-screen overflow-hidden px-4 pb-28 pt-8 text-slate-100 sm:px-6 sm:pt-12">
@@ -433,17 +495,24 @@ export default function ExamAttemptClient({
 
         {error && <p role="alert" className="mt-5 rounded-xl border border-rose-900 bg-rose-950/50 px-4 py-3 text-sm text-rose-200">{error}</p>}
 
+        {!result && !restoring && !attemptId && <div className="mt-5"><AdSlot slot="exam_intro" dismissKey="cbt-intro-sponsor" /></div>}
         {result ? (
           <section className="classic-cbt-rise mt-6">
-            <div className={`classic-cbt-hero relative overflow-hidden rounded-[1.75rem] border p-7 text-center sm:p-11 ${result.passed ? "border-emerald-500/25" : "border-amber-500/25"}`}>
-              <span className={`mx-auto flex h-12 w-12 items-center justify-center rounded-2xl ${result.passed ? "bg-emerald-400/10 text-emerald-300" : "bg-amber-400/10 text-amber-300"}`}><Trophy size={26}/></span>
+            <div className={`classic-cbt-hero relative overflow-hidden rounded-[1.75rem] border p-4 text-center sm:p-8 ${result.passed ? "border-emerald-500/25" : "border-amber-500/25"}`}>
+              <span className={`mx-auto flex h-10 w-10 items-center justify-center rounded-2xl ${result.passed ? "bg-emerald-400/10 text-emerald-300" : "bg-amber-400/10 text-amber-300"}`}><Trophy size={26}/></span>
               <p className={`mt-5 text-xs font-bold uppercase tracking-[0.16em] ${result.passed ? "text-emerald-300" : "text-amber-300"}`}>{result.passed ? "Passed · exam complete" : "Needs more practice"}</p>
-              <div className="classic-cbt-score-ring mx-auto mt-6 flex h-44 w-44 items-center justify-center rounded-full p-2.5" style={{"--cbt-score": `${Math.min(100,Math.max(0,result.percentage))}%`} as React.CSSProperties}><div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-[#0b2135]"><span className="text-4xl font-extrabold tabular-nums tracking-tight">{result.percentage}%</span><span className="mt-1 text-[10px] font-bold uppercase tracking-[.16em] text-cyan-200">Final score</span></div></div>
+              <div className="classic-cbt-score-ring mx-auto mt-3 flex h-28 w-28 sm:h-36 sm:w-36 items-center justify-center rounded-full p-2.5" style={{"--cbt-score": `${Math.min(100,Math.max(0,result.percentage))}%`} as React.CSSProperties}><div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-[#0b2135]"><span className="text-3xl font-extrabold tabular-nums tracking-tight">{result.percentage}%</span><span className="mt-1 text-[10px] font-bold uppercase tracking-[.16em] text-cyan-200">Final score</span></div></div>
               <p className="mt-2 text-sm text-slate-400">{result.correct_answers} correct · {result.wrong_answers} incorrect · {result.unanswered_questions} unanswered</p>
               <p className="mt-2 text-xs text-slate-500">Pass mark: {result.pass_mark}% · Time used: {Math.floor(result.time_used_seconds / 60)}m {result.time_used_seconds % 60}s</p>
               {result.timed_out && <p className="mt-3 text-sm font-medium text-rose-300">The time limit was exceeded, so this attempt is recorded as failed.</p>}
               {!result.passed && !result.timed_out && <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-300">You need {result.pass_mark}% to pass. Use the topic breakdown and explanations below to plan your next revision, then try again.</p>}
             </div>
+            <div className="sticky top-2 z-30 mt-3 flex items-center gap-2 rounded-2xl border border-cyan-400/30 bg-[#071b2d]/95 p-2 shadow-xl backdrop-blur-md sm:static sm:mt-5 sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
+              <button type="button" onClick={retryExam} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-cyan-300 px-4 text-sm font-bold text-slate-950 sm:flex-none"><RotateCcw size={17}/>Try again</button>
+              <Link href="/exam-practice" className="inline-flex min-h-12 flex-1 items-center justify-center rounded-xl border border-slate-600 px-3 text-center text-sm font-semibold text-white sm:flex-none">Other exams</Link>
+            </div>
+            <p className="mt-3 text-center text-xs text-slate-400">{result.timed_out ? "Time expired. Your saved answers have been graded." : "Attempt saved."} Review your weak topics below when you're ready.</p>
+            <div className="mt-5"><AdSlot slot="exam_review" dismissKey="cbt-result-sponsor" /></div>
             <section aria-labelledby="topic-feedback-title" className="classic-cbt-panel mt-5 rounded-[1.65rem] border border-slate-700/70 p-6 sm:p-8">
               <h3 id="topic-feedback-title" className="text-base font-semibold">Your revision map</h3>
               <p className="mt-1 text-sm text-slate-400">Start with the topics where you missed the most questions.</p>
@@ -460,70 +529,48 @@ export default function ExamAttemptClient({
                 )) : <p className="rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-sm text-slate-400">There is no topic information for this exam yet. Review the answer explanations below to guide your revision.</p>}
               </div>
             </section>
-            <h3 className="mb-3 mt-8 text-lg font-semibold">Review your answers</h3>
-            <div className="space-y-3">
-              {questions.map((question, index) => {
-                const reviewed = resultByQuestion.get(question.id)
-                const selected = reviewed?.selected_option
-                const options = { a: question.option_a, b: question.option_b, c: question.option_c, d: question.option_d }
-                return (
-                  <article key={question.id} className="classic-cbt-panel rounded-2xl border border-slate-700/70 p-6">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <p className="text-xs font-semibold text-cyan-300">QUESTION {index + 1}</p>
-                      {reviewed && <button type="button"
-                        aria-pressed={savedQuestionIds.includes(question.id)}
-                        onClick={()=>{
-                          toggleSavedReviewQuestion({
-                            id:question.id,examId:exam.id,examTitle:exam.title,
-                            questionText:question.question_text,topic:question.topic,
-                            options:{a:question.option_a,b:question.option_b,c:question.option_c,d:question.option_d},
-                            selectedOption:reviewed.selected_option,correctOption:reviewed.correct_option,
-                            explanation:reviewed.explanation,
-                          })
-                          setSavedQuestionIds(getSavedReviewQuestions().filter(q=>q.examId===exam.id).map(q=>q.id))
-                        }}
-                        className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-cyan-400/30 px-3 text-xs font-semibold text-cyan-200 hover:bg-cyan-400/10">
-                        {savedQuestionIds.includes(question.id)?<BookmarkCheck size={16}/>:<Bookmark size={16}/>}
-                        {savedQuestionIds.includes(question.id)?"Saved for revision":"Save question"}
-                      </button>}
-                    </div>
-                    <h4 className="mt-2 font-medium leading-6">{question.question_text}</h4>
-                    {question.figures?.map((figure,i)=><img key={i} src={figure.url} alt={figure.alt} className="mt-3 max-h-72 max-w-full rounded-lg border bg-white object-contain" />)}
-                    {question.topic && <p className="mt-1 text-xs text-slate-500">Topic: {question.topic}</p>}
-                    <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
-                      {(Object.keys(options) as Array<keyof typeof options>).map(option => (
-                        <p key={option} className={`rounded-xl border px-4 py-3 text-sm leading-6 ${option === reviewed?.correct_option ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-200" : option === selected ? "border-rose-500/40 bg-rose-500/10 text-rose-200" : "border-slate-700/70 text-slate-300"}`}>
-                          <span className="mr-2 font-semibold uppercase">{option}.</span>{options[option]}
-                        </p>
-                      ))}
-                    </div>
-                    {reviewed?.explanation ? (
-                      <p className="mt-3 text-sm leading-6 text-slate-400"><span className="font-semibold text-slate-200">Why: </span>{reviewed.explanation}</p>
-                    ) : (
-                      <p className="mt-3 text-sm leading-6 text-slate-400"><span className="font-semibold text-slate-200">Study prompt: </span>Review this question’s topic, then explain in your own words why the highlighted answer is correct.</p>
-                    )}
-                  </article>
-                )
-              })}
-            </div>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <button type="button" onClick={()=>{
-                clearClassicDraft(exam.id)
-                if (new URLSearchParams(window.location.search).has("attempt")) {
-                  window.history.replaceState(null,"",`/exam-practice/${exam.id}`)
-                }
-                setAttemptId("")
-                setStartedAt("")
-                setAnswers({})
-                answersRef.current={}
-                savedJson.current="{}"
-                setActiveIndex(0)
-                setResult(null)
-                setResumeNotice("")
-                autoSubmitted.current=false
-              }} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-cyan-400 px-4 text-sm font-bold text-slate-950 transition hover:bg-cyan-300"><RotateCcw size={15} /> Try again</button>
-              <Link href="/exam-practice" className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-700 px-4 text-sm font-semibold text-slate-300 transition hover:border-cyan-400 hover:text-cyan-200">Return to exam library <ArrowRight size={16} /></Link>
-            </div>
+            <section className="classic-cbt-panel mt-5 rounded-2xl border border-slate-700/70 p-4 sm:p-6" aria-labelledby="review-title">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div><h3 id="review-title" className="text-base font-semibold">Answer review</h3>
+                <p className="mt-1 text-xs text-slate-400">One question at a time, not a long answer-key wall.</p></div>
+                {reviewIndex!==null && <button type="button" onClick={()=>{setReviewIndex(null);setShowExplanation(false)}} className="min-h-11 rounded-lg border border-slate-600 px-3 text-sm">Close</button>}
+              </div>
+              {reviewIndex===null ? <div className="mt-4 grid grid-cols-5 gap-2 sm:grid-cols-10" aria-label="Choose a question to review">
+                {orderedQuestions.map((q,i)=>{
+                  const item=resultByQuestion.get(q.id)
+                  const state=item?.selected_option===null?"Unanswered":item?.is_correct?"Correct":"Incorrect"
+                  return <button key={q.id} type="button" aria-label={"Review question "+(i+1)+": "+state}
+                    onClick={()=>{setReviewIndex(i);setShowExplanation(false)}}
+                    className={"min-h-11 rounded-lg border text-sm font-semibold "+(state==="Correct"?"border-emerald-500/30 bg-emerald-500/10 text-emerald-200":state==="Incorrect"?"border-rose-500/30 bg-rose-500/10 text-rose-200":"border-slate-600 text-slate-200")}>{i+1}</button>
+                })}
+              </div> : (() => {
+                const q=questions[reviewIndex]
+                const item=resultByQuestion.get(q.id)
+                const options={a:q.option_a,b:q.option_b,c:q.option_c,d:q.option_d}
+                return <div className="mt-5">
+                  <p className="text-xs font-semibold text-cyan-300">QUESTION {reviewIndex+1} OF {questions.length}</p>
+                  <h4 className="mt-2 whitespace-pre-wrap text-base font-semibold leading-7">{q.question_text}</h4>
+                  {q.figures?.map((figure,i)=><img key={i} src={figure.url} alt={figure.alt} className="mt-3 max-h-64 max-w-full rounded-xl bg-white object-contain"/>)}
+                  <div className="mt-4 grid gap-2">
+                    {(Object.keys(options) as Array<keyof typeof options>).map(option=><div key={option} className={"rounded-xl border p-3 text-sm "+(option===item?.selected_option?"border-cyan-400/60 bg-cyan-400/10":"border-slate-700 bg-slate-900/40")}>
+                      <span className="mr-2 font-bold uppercase">{option}.</span>{options[option]}{option===item?.selected_option&&<span className="ml-2 text-xs text-cyan-300">(Your choice)</span>}
+                    </div>)}
+                  </div>
+                  <div className="mt-4 rounded-xl border border-slate-700 bg-slate-900/50 p-3">
+                    <p className="text-sm">{item?.is_correct?"Correct answer":item?.selected_option?"Not quite right":"Not answered"}</p>
+                    <button type="button" aria-expanded={showExplanation} onClick={()=>setShowExplanation(v=>!v)} className="mt-2 min-h-11 rounded-lg border border-cyan-500/40 px-4 text-sm font-semibold text-cyan-200">{showExplanation?"Hide explanation":"Learn the solution"}</button>
+                    {showExplanation&&<div className="mt-3 space-y-2 border-t border-slate-700 pt-3 text-sm leading-6">
+                      <p><strong>Correct option:</strong> {item?.correct_option?.toUpperCase()}. {item?.correct_option?options[item.correct_option as keyof typeof options]:""}</p>
+                      <p className="text-slate-300">{item?.explanation||"Review this topic in your notes and try solving it again before checking the answer."}</p>
+                    </div>}
+                  </div>
+                  <div className="mt-4 flex gap-2">
+                    <button type="button" disabled={reviewIndex===0} onClick={()=>{setReviewIndex(i=>Math.max(0,(i??0)-1));setShowExplanation(false)}} className="min-h-12 flex-1 rounded-xl border border-slate-600 px-3 text-sm disabled:opacity-40">Previous</button>
+                    <button type="button" onClick={()=>{if(reviewIndex===questions.length-1)setReviewIndex(null);else setReviewIndex(i=>Math.min(questions.length-1,(i??0)+1));setShowExplanation(false)}} className="min-h-12 flex-1 rounded-xl bg-cyan-300 px-3 text-sm font-bold text-slate-950">{reviewIndex===questions.length-1?"Finish review":"Next question"}</button>
+                  </div>
+                </div>
+              })()}
+            </section>
             <p className="mt-4 text-xs text-slate-500">The completed attempt is saved on the server. Bookmarked review questions are also kept on this browser until account syncing is enabled.</p>
           </section>
         ) : !profileIdentity ? (
@@ -562,6 +609,12 @@ export default function ExamAttemptClient({
             <div className="classic-cbt-panel classic-cbt-sheen rounded-[1.65rem] border border-slate-700/70 p-5 sm:p-9">
               <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-bold uppercase tracking-[.12em] text-slate-400"><span className="inline-flex items-center gap-2 text-cyan-200"><Target size={15}/> Question {activeIndex + 1} <span className="text-slate-500">/ {questions.length}</span></span><span className="inline-flex items-center gap-2">{saveStatus==="saved" ? <Cloud size={14} className="text-emerald-300"/> : saveStatus==="offline" ? <CloudOff size={14} className="text-amber-300"/> : <Clock3 size={14} className="text-cyan-300"/>}{saveStatus==="saved"?"Answers synced":saveStatus==="saving"?"Saving answers…":saveStatus==="expired"?"Time expired":saveStatus==="offline"?"Saved on this device":""} · {Object.keys(answers).length} answered</span></div>
               <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-800"><div className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-cyan-200 transition-[width] duration-300" style={{ width: `${(Object.keys(answers).length / questions.length) * 100}%` }} /></div>
+              <div className="mt-5 flex items-center justify-between gap-3">
+                <span className="text-xs text-slate-400">{flaggedQuestions.length} flagged for later</span>
+                <button type="button" aria-pressed={flaggedQuestions.includes(currentQuestion.id)} onClick={()=>toggleFlag(currentQuestion.id)} className={"inline-flex min-h-11 items-center gap-2 rounded-xl border px-3 text-xs font-semibold "+(flaggedQuestions.includes(currentQuestion.id)?"border-amber-400 bg-amber-400/10 text-amber-200":"border-slate-600 text-slate-200")}>
+                  <Bookmark size={15}/>{flaggedQuestions.includes(currentQuestion.id)?"Flagged · remove":"Flag for review"}
+                </button>
+              </div>
               <h2 className="mt-9 whitespace-pre-wrap text-xl font-semibold leading-relaxed tracking-[-.02em] sm:text-2xl">{currentQuestion.question_text}</h2>
               {currentQuestion.figures?.map((figure,i)=><img key={i} src={figure.url} alt={figure.alt} className="mt-4 max-h-[440px] max-w-full rounded-xl border border-slate-200 bg-white object-contain p-2" />)}
               {currentQuestion.topic && <p className="mt-2 text-xs text-slate-500">{currentQuestion.topic}</p>}
@@ -596,7 +649,7 @@ export default function ExamAttemptClient({
             <aside className="classic-cbt-panel rounded-[1.65rem] border border-slate-700/70 p-5 lg:sticky lg:top-8">
               <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.12em] text-cyan-200"><FileQuestion size={15}/> Question map</p><p className="mt-2 text-xs leading-5 text-slate-400">Jump to any question. Your selections stay in this session.</p>
               <div className="mt-5 grid grid-cols-6 gap-2 sm:grid-cols-9 lg:grid-cols-5">
-                {questions.map((question, index) => <button key={question.id} type="button" aria-label={`Go to question ${index + 1}${answers[question.id] ? ", answered" : ", unanswered"}`} onClick={() => setActiveIndex(index)} className={`flex min-h-10 items-center justify-center rounded-lg border text-xs font-bold transition-colors ${activeIndex === index ? "border-cyan-300 bg-cyan-300 text-slate-950" : answers[question.id] ? "border-cyan-400/40 bg-cyan-400/10 text-cyan-200" : "border-slate-700 bg-[#09192a] text-slate-400 hover:border-cyan-500/50"}`}>{index + 1}</button>)}
+                {orderedQuestions.map((question, index) => <button key={question.id} type="button" aria-label={`Go to question ${index + 1}${answers[question.id] ? ", answered" : ", unanswered"}`} onClick={() => setActiveIndex(index)} className={`flex min-h-10 items-center justify-center rounded-lg border text-xs font-bold transition-colors ${activeIndex === index ? "border-cyan-300 bg-cyan-300 text-slate-950" : answers[question.id] ? "border-cyan-400/40 bg-cyan-400/10 text-cyan-200" : "border-slate-700 bg-[#09192a] text-slate-400 hover:border-cyan-500/50"}`}>{index + 1}</button>)}
               </div>
               <div className="mt-5 border-t border-slate-800 pt-4 text-xs text-slate-400"><p>{Object.keys(answers).length} answered</p><p className="mt-1">{questions.length - Object.keys(answers).length} unanswered</p></div>
               <button type="button" onClick={() => { if (window.confirm("Clear all selected answers?")) setAnswers({}) }} className="mt-4 inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-rose-300"><RotateCcw size={13} /> Clear answers</button>
