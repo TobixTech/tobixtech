@@ -12,6 +12,7 @@ type Stats={impressions:number;clicks:number;dismissals:number}
 type SponsorInquiry={id:string;business_name:string;contact_name:string;email:string;whatsapp:string|null;interested_placement:string;budget_band:string;message:string;status:"new"|"contacted"|"approved"|"closed";created_at:string}
 type Studio={
  campaigns:FullCampaign[];slots:AdSlotSettings[];inquiries:SponsorInquiry[];
+ runtime:{interstitial_enabled:boolean;interstitial_auto_close_seconds:number};
  network:{provider:"adsense";publisher_id:string|null;enabled:boolean};
  analytics:{overall:Stats;byCampaign:Record<string,Stats>;days:number}
 }
@@ -75,6 +76,7 @@ export function AdStudio(){
  const [preview,setPreview]=useState<FullCampaign|null>(null)
  const [slotEdits,setSlotEdits]=useState<Record<string,AdSlotSettings>>({})
  const [networkForm,setNetworkForm]=useState({publisher_id:"",enabled:false})
+ const [runtimeForm,setRuntimeForm]=useState({interstitial_enabled:true,interstitial_auto_close_seconds:12})
  const load=useCallback(async()=>{
   setLoading(true);setError("")
   try{
@@ -84,6 +86,7 @@ export function AdStudio(){
    setData(body)
    setSlotEdits(Object.fromEntries((body.slots||[]).map((s:AdSlotSettings)=>[s.slot_key,s])))
    setNetworkForm({publisher_id:body.network.publisher_id||"",enabled:body.network.enabled})
+   setRuntimeForm(body.runtime||{interstitial_enabled:true,interstitial_auto_close_seconds:12})
   }catch(e){setError(e instanceof Error?e.message:"Ad Studio could not load")}
   finally{setLoading(false)}
  },[])
@@ -146,6 +149,17 @@ export function AdStudio(){
    const body=await r.json();if(!r.ok)throw new Error(body.error||"Unable to save placement")
    setMessage(`${slot.label} saved.`);await load()
   }catch(e){setError(e instanceof Error?e.message:"Could not save placement")}finally{setWorking(false)}
+ }
+ async function saveRuntime(){
+  setWorking(true);setError("");setMessage("")
+  try{
+   const response=await fetch("/api/admin/ad-studio",{method:"PATCH",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({section:"runtime",...runtimeForm})})
+   const payload=await response.json()
+   if(!response.ok)throw new Error(payload.error||"Could not save pop-up timing")
+   setMessage("Pop-up timing saved.");await load()
+  }catch(error){setError(error instanceof Error?error.message:"Could not save pop-up settings")}
+  finally{setWorking(false)}
  }
  async function saveNetwork(){
   setWorking(true);setError("");setMessage("")
@@ -303,6 +317,16 @@ export function AdStudio(){
     })}</div>
    </section>}
    {page==="networks"&&<section className="max-w-2xl space-y-4">
+     <div className="space-y-4 rounded-2xl border border-cyan-500/30 bg-[#0c1e30] p-4 sm:p-5">
+      <h3 className="text-base font-bold">Welcome pop-up controls</h3>
+      <p className="text-xs leading-6 text-slate-400">For TobixFuoye-owned and direct-sponsor campaigns only. The pop-up can always be closed immediately, auto-dismisses, appears at most once per session and never interrupts a timed CBT exam.</p>
+      <label className="flex items-center gap-2 text-sm font-semibold text-slate-200"><input type="checkbox" className="accent-cyan-400" checked={runtimeForm.interstitial_enabled} onChange={e=>setRuntimeForm(v=>({...v,interstitial_enabled:e.target.checked}))}/> Enable welcome promotions</label>
+      <Field title={`Auto-close after ${runtimeForm.interstitial_auto_close_seconds} seconds`}>
+       <input type="range" min={10} max={15} step={1} value={runtimeForm.interstitial_auto_close_seconds} onChange={e=>setRuntimeForm(v=>({...v,interstitial_auto_close_seconds:Number(e.target.value)}))} className="mt-3 w-full accent-cyan-300" />
+       <span className="mt-1 flex justify-between text-[11px] text-slate-400"><span>10s</span><span>15s</span></span>
+      </Field>
+      <button type="button" disabled={working} onClick={()=>void saveRuntime()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-cyan-300 px-4 font-bold text-slate-950 disabled:opacity-50"><Check size={16}/> Save pop-up timing</button>
+     </div>
     <div><h3 className="text-base font-bold">External ad network</h3><p className="mt-1 text-xs leading-5 text-slate-400">Connect your approved account. TobixFuoye never injects arbitrary third-party scripts from advertiser forms.</p></div>
     <div className="space-y-4 rounded-2xl border border-slate-700 bg-[#0c1e30] p-4 sm:p-5">
      <div><p className="font-bold">Google AdSense</p><p className="mt-1 text-xs leading-5 text-slate-400">Manual responsive units only. The provider reports its own earnings; internal Ad Studio doesn't invent network revenue.</p></div>
