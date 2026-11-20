@@ -9,6 +9,9 @@ export async function GET(request:NextRequest){
  if(!isSlotKey(key))return NextResponse.json({error:"Unknown placement"},{status:400})
  const indexRaw=Number(request.nextUrl.searchParams.get("rotation")||0)
  const rotation=Number.isSafeInteger(indexRaw)?Math.min(100000,Math.max(0,indexRaw)):0
+ // Explicit extra house placements do not consume duplicate external tags.
+ // The override can only limit delivery to internal campaigns.
+ const internalOnly=request.nextUrl.searchParams.get("source")==="internal"
  const db=createServiceClient()
  const {data:slot,error:slotErr}=await db.from("ad_placements").select("*").eq("slot_key",key).maybeSingle()
  if(slotErr){console.error("[ads/deliver] registry",slotErr.code);return NextResponse.json({error:"Ad service unavailable"},{status:503})}
@@ -32,7 +35,7 @@ export async function GET(request:NextRequest){
    !ad.frequency || ad.frequency<=1 || (rotation+1)%ad.frequency===0)
  const chosen=eligible.length?eligible[rotation%eligible.length]:null
  let network:Extract<DeliveredAd,{kind:"network"}>|null=null
- if(spec.networkAllowed && slot.network_enabled){
+ if(!internalOnly && spec.networkAllowed && slot.network_enabled){
    const viewport=Number(request.nextUrl.searchParams.get("vw")||1024)
    const approvedUnit=adsterraUnitForSlot(key,Number.isFinite(viewport)?Math.max(320,Math.min(1920,viewport)):1024)
    if(approvedUnit){
@@ -40,7 +43,7 @@ export async function GET(request:NextRequest){
      if(!settingsError&&settings?.enabled)network={kind:"network",slot:key,unit:approvedUnit}
    }
  }
- if(!network&&spec.networkAllowed&&slot.network_enabled&&/^\d{5,30}$/.test(slot.network_slot_id||"")){
+ if(!internalOnly && !network&&spec.networkAllowed&&slot.network_enabled&&/^\d{5,30}$/.test(slot.network_slot_id||"")){
    const {data:config}=await db.from("ad_network_settings").select("publisher_id,enabled").eq("provider","adsense").maybeSingle()
    if(config?.enabled&&/^ca-pub-\d{16}$/.test(config.publisher_id||"")){
      network={kind:"network",slot:key,unit:{provider:"adsense",publisher_id:config.publisher_id,slot_id:slot.network_slot_id}}
