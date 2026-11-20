@@ -23,7 +23,30 @@ export type AdSlotSettings = {
  active:boolean;delivery_mode:DeliveryMode;network_enabled:boolean;
  network_slot_id:string|null;sort_order:number
 }
-export type NetworkUnit = {provider:"adsense";publisher_id:string;slot_id:string}
+export type NetworkUnit =
+ | {provider:"adsense";publisher_id:string;slot_id:string}
+ | {provider:"adsterra";format:"native"|"banner";key:string;width?:number;height?:number}
+
+/** Approved publisher code only. Never accept arbitrary script URLs from requests. */
+export const ADSTERRA_NATIVE = {key:"be3acc47f2b62b703d6870757fe93135",src:"https://bicea.org/21/be3acc47f2b62b703d6870757fe93135"} as const
+export const ADSTERRA_BANNERS = {
+ "300x250":{key:"9a1d29d56eed0ac4f6ff93832245db8f",width:300,height:250,src:"https://bicea.org/22/9a1d29d56eed0ac4f6ff93832245db8f"},
+ "728x90":{key:"83a42dce4841248396098ea6b41bd047",width:728,height:90,src:"https://bicea.org/22/83a42dce4841248396098ea6b41bd047"},
+} as const
+/** Adsterra currently approved exactly one native and two unique banner units. */
+export function adsterraUnitForSlot(slot:SlotKey):Extract<NetworkUnit,{provider:"adsterra"}>|null{
+ if(slot==="exam_catalog"||slot==="talk_feed")return {provider:"adsterra",format:"native",key:ADSTERRA_NATIVE.key}
+ if(["home_inline","home_feature_large","courses_header"].includes(slot)){
+  const b=ADSTERRA_BANNERS["728x90"]
+  return {provider:"adsterra",format:"banner",key:b.key,width:b.width,height:b.height}
+ }
+ if(["exam_catalog_secondary","exam_intro","exam_review","sitewide_inline","sitewide_footer",
+     "accommodation_results","study_resources_inline","talk_post","admission_guide"].includes(slot)){
+  const b=ADSTERRA_BANNERS["300x250"]
+  return {provider:"adsterra",format:"banner",key:b.key,width:b.width,height:b.height}
+ }
+ return null
+}
 export type DeliveredAd =
  | {kind:"campaign";slot:SlotKey;campaign:AdCampaign}
  | {kind:"network";slot:SlotKey;unit:NetworkUnit}
