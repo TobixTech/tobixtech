@@ -38,7 +38,7 @@ export function isInterstitialSafePath(pathname: string): boolean {
   if (path.startsWith("/exam-practice/")) return false
   if (path.startsWith("/accommodation/roommate") || path.startsWith("/accommodation/request")) return false
   return ![
-    "/admin", "/auth", "/maintenance", "/payment", "/booking", "/checkout", "/partner", "/advertise",
+    "/admin", "/auth", "/payment", "/booking", "/checkout", "/partner", "/advertise",
     "/exam-practice/exams", "/exam-practice/test", "/exam-practice/result", "/exam-practice/review", "/exam-practice/attempts",
     "/contact", "/review-support", "/profile", "/account", "/privacy",
     "/data-deletion", "/terms", "/api", "/list-hostel", "/become-tutor"
