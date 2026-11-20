@@ -4,8 +4,9 @@
 User-supplied snippets have been integrated into the ad renderer on this branch:
 - **Native Banner**: `https://bicea.org/21/be3acc47f2b62b703d6870757fe93135`, container `container-be3acc47f2b62b703d6870757fe93135`
 - **300×250 iframe banner**: `https://bicea.org/22/9a1d29d56eed0ac4f6ff93832245db8f`
+- **320×50 iframe banner**: `https://bicea.org/22/d7ab6b03d24f7263cac544832732d64f`
 - **728×90 iframe banner**: `https://bicea.org/22/83a42dce4841248396098ea6b41bd047`
-- Snippets **#2 and #3 were identical**, so no 320×50 unit was received.
+- The original snippets **#2 and #3 were identical**. A separate 320×50 unit was subsequently supplied and added.
 - The supplied domain `bicea.org` also appears in contemporary Adsterra delivery examples, but only the exact user-supplied URLs are allowed.
 - Units are rendered in sandboxed iframes, labelled Advertisement. Display is suppressed when banner width exceeds mobile viewport. One active instance per ad key per route is used to avoid duplicate injection.
 - Server delivery requires **global Adsterra enabled AND per-placement network enabled**. The former is an admin-only control; both are currently disabled by default. AdSense may remain off.
@@ -50,4 +51,4 @@ INSERT INTO public.ad_network_settings(provider,publisher_id,enabled)
 COMMIT;
 ```
 
-The three approved user-supplied codes are whitelisted in the renderer, but external delivery remains off until QA and explicit dashboard enablement.
+The four approved user-supplied codes are whitelisted in the renderer, but external delivery remains off until QA and explicit dashboard enablement.
