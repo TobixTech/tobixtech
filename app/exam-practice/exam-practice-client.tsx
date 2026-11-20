@@ -238,7 +238,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
           questionCount={totalQuestions}
           subjectCount={subjectCount}
           departmentCount={departmentCount}
-          featured={exams.find(exam => exam.total_questions > 0) ?? null}
+          featured={exams.find(exam => !exam.is_frozen && exam.total_questions > 0) ?? null}
           loading={loading}
         />
         <Link href="/study-resources/revision" className="mt-5 flex min-h-20 items-center justify-between gap-3 rounded-2xl border border-cyan-500/30 bg-cyan-500/10 p-4 transition hover:border-cyan-400">
@@ -360,7 +360,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                 const accent = cardAccents[index % cardAccents.length]
                 return (
                   <Fragment key={exam.id}>
-                  <article className={`study-course-card group relative flex min-h-0 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3.5 sm:min-h-[310px] sm:p-5 shadow-[0_10px_32px_-24px_rgba(15,23,42,0.3)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-24px_rgba(15,23,42,0.25)] dark:border-slate-800 dark:bg-slate-900 ${accent.border}`}>
+                  <article className={`study-course-card group relative flex min-h-0 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-3.5 sm:min-h-[310px] sm:p-5 shadow-[0_10px_32px_-24px_rgba(15,23,42,0.3)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_22px_44px_-24px_rgba(15,23,42,0.25)] dark:border-slate-800 dark:bg-slate-900 ${exam.is_frozen ? "opacity-75 grayscale-[.2] dark:border-cyan-900/50" : accent.border}`}>
                     <div aria-hidden="true" className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${accent.bar}`} />
                     <div className="flex items-start justify-between gap-3">
                       <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${accent.icon}`}><BookOpen size={20} /></span>
@@ -372,7 +372,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                     <p className="mt-5 truncate text-xs font-bold uppercase tracking-[0.13em] text-cyan-700 dark:text-cyan-300">{exam.subject}</p>
                     <p className="mt-1 truncate text-xs font-medium text-slate-500 dark:text-slate-400">{exam.school}</p>
                     <h3 className="mt-2 line-clamp-2 text-lg font-semibold leading-snug tracking-tight text-slate-900 dark:text-white"><Link href={`/exam-practice/exams/${exam.id}`} className="hover:underline">{exam.title}</Link></h3>
-                    <span className="mt-2 block text-xs font-medium text-slate-500 dark:text-slate-400">{exam.semester === "second" ? "Second" : "First"} semester</span>
+                    <span className="mt-2 flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">{exam.semester === "second" ? "Second" : "First"} semester {exam.is_frozen && <span className="inline-flex items-center gap-1 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2 py-1 font-bold text-cyan-700 dark:text-cyan-300"><Snowflake size={12} /> Archived until reopened</span>}</span>
                     <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600 dark:text-slate-400">
                       {exam.description || `${exam.subject} practice questions for ${exam.department}.`}
                     </p>
