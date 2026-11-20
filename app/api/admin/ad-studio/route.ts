@@ -99,6 +99,14 @@ export async function PATCH(request:NextRequest){
   if(error||!data)return NextResponse.json({error:"Could not update enquiry"},{status:500})
   return NextResponse.json({inquiry:data},{headers:noStore})
  }
+ if(input.section==="adsterra"){
+  if(typeof input.enabled!=="boolean")return NextResponse.json({error:"Invalid Adsterra enabled setting"},{status:400})
+  const {data,error}=await db.from("ad_network_settings").update({
+   enabled:input.enabled,updated_at:new Date().toISOString()
+  }).eq("provider","adsterra").select("provider,enabled").maybeSingle()
+  if(error||!data)return NextResponse.json({error:"Could not update Adsterra settings"},{status:500})
+  return NextResponse.json({adsterra:data},{headers:noStore})
+ }
  if(input.section==="network"){
   if(input.provider!=="adsense")return NextResponse.json({error:"Unsupported provider"},{status:400})
   const client=input.publisher_id
