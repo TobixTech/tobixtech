@@ -94,7 +94,13 @@ export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;a
      // An unfilled/blocked publisher tag must not leave a blank white box.
      // Only fall back to approved internal campaigns; do NOT reload the third-party tag.
      fetch(`/api/ads/deliver?slot=${encodeURIComponent(slot)}&source=internal&rotation=${rotation.current+1}&avoid=${encodeURIComponent(seen.current.join(","))}`,{cache:"no-store"})
-      .then(r=>r.ok?r.json():null).then((next:DeliveredAd|null)=>{if(next&&next.kind==="campaign")setDelivery(next)}).catch(()=>{})
+      .then(r=>r.ok?r.json():null).then((next:DeliveredAd|null)=>{
+        if(next&&next.kind==="campaign"){
+          const cap=Math.max(1,next.campaign.max_impressions_per_session||3)
+          const views=Number(sessionStorage.getItem(`tbx-ad3-viewed-${next.campaign.id}`)||"0")
+          setDelivery(Number.isFinite(views)&&views>=cap?{kind:"empty",slot}:next)
+        }else setDelivery({kind:"empty",slot})
+      }).catch(()=>setDelivery({kind:"empty",slot}))
    }}/> : <AdSenseUnit unit={delivery.unit} slot={slot}/>}</div>
  const ad=delivery.campaign
  function dismiss(){

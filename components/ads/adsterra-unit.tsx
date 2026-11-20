@@ -33,10 +33,11 @@ export function AdsterraUnit({unit,slot,onUnfilled}:AdsterraUnitProps){
  const valid=Boolean(selected)
  const tooWide=unit.format==="banner" && viewport>0 && (unit.width??0)>viewport-32
  useEffect(()=>{
-  if(!valid||tooWide)return
-  // Avoid several duplicate impressions from the same publisher unit on a page.
+  if(!valid||tooWide){onUnfilledRef.current?.();return}
+  // Never request the same network publisher unit twice on a route.
+  // Duplicate positions must use the internal campaign fallback.
   const scope=window.location.pathname+":"+unit.key
-  if(activeUnits.has(scope))return
+  if(activeUnits.has(scope)){onUnfilledRef.current?.();return}
   activeUnits.add(scope)
   setAllowed(true)
   return()=>{activeUnits.delete(scope);setAllowed(false)}
