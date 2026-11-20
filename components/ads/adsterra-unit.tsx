@@ -64,7 +64,7 @@ export function AdsterraUnit({unit,slot,onUnfilled}:AdsterraUnitProps){
   const base='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{padding:0;margin:0;background:transparent;overflow:hidden}body{display:flex;justify-content:center;align-items:flex-start}</style></head><body>'
   // Watch for an inserted creative without trusting the third-party script with
   // access to the parent page. A blank iframe can then fall back to house ads.
-  const probe='<script>(function(){var key='+JSON.stringify(unit.key)+';var sent=false;function check(){if(sent)return;var box=document.querySelector("[id^=container-]");var filled=!!document.querySelector("body iframe,body img[src],body a[href]")||(box&&box.children.length>0);if(filled){sent=true;parent.postMessage({type:"tbx-ad-creative-ready",key:key},"*")}}new MutationObserver(check).observe(document.body,{childList:true,subtree:true});setInterval(check,500);check()})();<\\/script>'
+  const probe='<script>(function(){var key='+JSON.stringify(unit.key)+';var sent=false;function check(){if(sent)return;var box=document.querySelector("[id^=container-]");var filled=!!document.querySelector("body iframe,body img[src],body a[href]")||(box&&box.children.length>0);if(filled){sent=true;parent.postMessage({type:"tbx-ad-creative-ready",key:key},"*")}}new MutationObserver(check).observe(document.body,{childList:true,subtree:true});setInterval(check,500);check()})();<\/script>'
 
   if(unit.format==="native"){
    return base+'<div style="width:100%;min-height:180px" id="container-'+ADSTERRA_NATIVE.key+'"></div>'+probe+
