@@ -5,6 +5,7 @@ import type {AdVariant} from "@/lib/ads/ad-policy"
 import {legacySlot,type DeliveredAd,type SlotKey} from "@/lib/ads/studio"
 import {AdCreative} from "@/components/ads/ad-creative"
 import {AdSenseUnit} from "@/components/ads/adsense-unit"
+import {AdsterraUnit} from "@/components/ads/adsterra-unit"
 
 export function AdSlot({slot,adIndex=0,dismissKey}:{slot:SlotKey;adIndex?:number;dismissKey?:string}){
  const [delivery,setDelivery]=useState<DeliveredAd|null>(null)
@@ -67,7 +68,7 @@ export function AdSlot({slot,adIndex=0,dismissKey}:{slot:SlotKey;adIndex?:number
   return()=>{observer.disconnect();if(timer)clearTimeout(timer)}
  },[delivery,dismissed,emit])
  if(!delivery||delivery.kind==="empty"||dismissed)return null
- if(delivery.kind==="network")return <div ref={root} className="min-w-0"><AdSenseUnit unit={delivery.unit} slot={slot}/></div>
+ if(delivery.kind==="network")return <div ref={root} className="min-w-0">{delivery.unit.provider==="adsterra" ? <AdsterraUnit unit={delivery.unit} slot={slot}/> : <AdSenseUnit unit={delivery.unit} slot={slot}/>}</div>
  const ad=delivery.campaign
  function dismiss(){
   setDismissed(true)
