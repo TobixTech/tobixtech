@@ -5,7 +5,7 @@ export type SlotKey =
  | "accommodation_results" | "exam_catalog" | "study_resources_inline"
  | "talk_feed" | "talk_post" | "courses_header"
  | "admission_guide" | "jamb_corner"
- | "sitewide_footer" | "sitewide_inline" | "exam_catalog_secondary" | "exam_intro" | "exam_review"
+ | "sitewide_footer" | "sitewide_inline" | "exam_catalog_secondary" | "exam_catalog_vertical" | "exam_catalog_wide" | "exam_intro" | "exam_review"
 
 export type AdSource = "house" | "direct"
 export type DeliveryMode = "internal_first" | "network_first" | "alternate"
@@ -33,10 +33,20 @@ export const ADSTERRA_BANNERS = {
  "300x250":{key:"9a1d29d56eed0ac4f6ff93832245db8f",width:300,height:250,src:"https://bicea.org/22/9a1d29d56eed0ac4f6ff93832245db8f"},
  "320x50":{key:"d7ab6b03d24f7263cac544832732d64f",width:320,height:50,src:"https://bicea.org/22/d7ab6b03d24f7263cac544832732d64f"},
  "728x90":{key:"83a42dce4841248396098ea6b41bd047",width:728,height:90,src:"https://bicea.org/22/83a42dce4841248396098ea6b41bd047"},
+ "468x60":{key:"47d7ea86b833bb83286e6bd0f83218bc",width:468,height:60,src:"https://bicea.org/22/47d7ea86b833bb83286e6bd0f83218bc"},
+ "160x300":{key:"8f0ac6e1cf51c8fea6e3a3fbd6a97a20",width:160,height:300,src:"https://bicea.org/22/8f0ac6e1cf51c8fea6e3a3fbd6a97a20"},
 } as const
-/** Whitelisted publisher-supplied Native, 300x250, 320x50 and 728x90 units. */
+/** Whitelisted publisher-supplied Native and five banner units. */
 export function adsterraUnitForSlot(slot:SlotKey,viewportWidth=1024):Extract<NetworkUnit,{provider:"adsterra"}>|null{
  if(slot==="exam_catalog"||slot==="talk_feed")return {provider:"adsterra",format:"native",key:ADSTERRA_NATIVE.key}
+ if(slot==="exam_catalog_vertical"){
+  const b=ADSTERRA_BANNERS["160x300"]
+  return {provider:"adsterra",format:"banner",key:b.key,width:b.width,height:b.height}
+ }
+ if(slot==="exam_catalog_wide"){
+  const b=ADSTERRA_BANNERS["468x60"]
+  return viewportWidth>=520?{provider:"adsterra",format:"banner",key:b.key,width:b.width,height:b.height}:null
+ }
  if(["home_inline","home_feature_large","courses_header"].includes(slot)){
   const b=viewportWidth<760?ADSTERRA_BANNERS["320x50"]:ADSTERRA_BANNERS["728x90"]
   return {provider:"adsterra",format:"banner",key:b.key,width:b.width,height:b.height}
@@ -61,6 +71,8 @@ export const SLOT_INFO: Record<SlotKey,{label:string;description:string;target:A
  sitewide_footer:{label:"Public footer",description:"Compact native promotion before the footer on eligible public pages",target:"all",variant:"short",networkAllowed:true},
  sitewide_inline:{label:"Public inline",description:"Sponsored content block on informational public pages",target:"all",variant:"card",networkAllowed:true},
  exam_catalog_secondary:{label:"CBT catalog repeated",description:"Additional native card among course cards; spaced apart from other promotions",target:"study",variant:"card",networkAllowed:true},
+ exam_catalog_vertical:{label:"CBT vertical banner · 160×300",description:"Approved tall publisher banner between CBT exam cards",target:"study",variant:"card",networkAllowed:true},
+ exam_catalog_wide:{label:"CBT wide banner · 468×60",description:"Approved wide publisher banner across an exam-card row",target:"study",variant:"card",networkAllowed:true},
  exam_intro:{label:"CBT introduction",description:"Sponsored recommendation before the timed test starts",target:"study",variant:"short",networkAllowed:true},
  exam_review:{label:"CBT results",description:"Optional promotion after the student has finished and received a score",target:"study",variant:"short",networkAllowed:true},
  interstitial_global:{label:"Welcome promotion",description:"Short, skippable house or direct-sponsor message",target:"all",variant:"interstitial",networkAllowed:false},
