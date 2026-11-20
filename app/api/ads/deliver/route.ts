@@ -33,7 +33,8 @@ export async function GET(request:NextRequest){
  const chosen=eligible.length?eligible[rotation%eligible.length]:null
  let network:Extract<DeliveredAd,{kind:"network"}>|null=null
  if(spec.networkAllowed && slot.network_enabled){
-   const approvedUnit=adsterraUnitForSlot(key)
+   const viewport=Number(request.nextUrl.searchParams.get("vw")||1024)
+   const approvedUnit=adsterraUnitForSlot(key,Number.isFinite(viewport)?Math.max(320,Math.min(1920,viewport)):1024)
    if(approvedUnit){
      const {data:settings,error:settingsError}=await db.from("ad_network_settings").select("enabled").eq("provider","adsterra").maybeSingle()
      if(!settingsError&&settings?.enabled)network={kind:"network",slot:key,unit:approvedUnit}
