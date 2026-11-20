@@ -12,6 +12,9 @@ export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;a
  const [dismissed,setDismissed]=useState(false)
  const root=useRef<HTMLDivElement>(null)
  const tracked=useRef(false)
+ const [rotationCycle,setRotationCycle]=useState(0)
+ const seen=useRef<string[]>([])
+ const [onScreen,setOnScreen]=useState(false)
  const rotation=useRef(adIndex)
  const dismissalKey=dismissKey||`tbx-ad3-dismissed-${slot}`
  const emit=useCallback(async(type:"impression"|"click"|"dismiss",id:string)=>{
@@ -29,7 +32,8 @@ export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;a
    rotation.current=Number.isSafeInteger(previous)?previous:adIndex
    sessionStorage.setItem(key,String(rotation.current+1))
   }catch{rotation.current=adIndex}
-  fetch(`/api/ads/deliver?slot=${encodeURIComponent(slot)}&rotation=${rotation.current}&vw=${typeof window!=="undefined"?Math.max(320,Math.min(1920,window.innerWidth)):1024}&source=${source}`,{signal:controller.signal,cache:"no-store"})
+  const url=`/api/ads/deliver?slot=${encodeURIComponent(slot)}&rotation=${rotation.current}&vw=${typeof window!=="undefined"?Math.max(320,Math.min(1920,window.innerWidth)):1024}&source=${source}&avoid=${encodeURIComponent(seen.current.slice(-12).join(","))}`
+  fetch(url,{signal:controller.signal,cache:"no-store"})
    .then(async response=>{if(!response.ok)throw new Error("Ad inventory unavailable");return response.json() as Promise<DeliveredAd>})
    .then(result=>{
     if(!mounted)return
@@ -40,11 +44,28 @@ export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;a
         if(Number.isFinite(views)&&views>=cap){setDelivery({kind:"empty",slot});return}
       }catch{}
     }
+    if(result.kind==="campaign"&&!seen.current.includes(result.campaign.id)){
+      seen.current=[...seen.current,result.campaign.id].slice(-12)
+    }
     setDelivery(result)
    })
    .catch(()=>{})
   return()=>{mounted=false;controller.abort()}
- },[slot,dismissalKey,adIndex,source])
+ },[slot,dismissalKey,adIndex,source,rotationCycle])
+ // Count only meaningful time while an internal card is visible.
+ useEffect(()=>{
+   if(!root.current)return
+   const ob=new IntersectionObserver(entries=>setOnScreen(entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.4)),{threshold:[0,.4,1]})
+   ob.observe(root.current)
+   return()=>ob.disconnect()
+ },[delivery])
+ useEffect(()=>{
+   if(!onScreen||document.visibilityState!=="visible"||!delivery||delivery.kind!=="campaign"||dismissed)return
+   const seconds=delivery.rotate_after_seconds??0
+   if(seconds<30||(delivery.eligible_campaigns??0)<2)return
+   const timer=window.setTimeout(()=>setRotationCycle(c=>c+1),seconds*1000)
+   return()=>window.clearTimeout(timer)
+ },[delivery,onScreen,dismissed])
  useEffect(()=>{
   if(!delivery||delivery.kind!=="campaign"||!root.current||dismissed||tracked.current)return
   const adId=delivery.campaign.id
@@ -68,7 +89,19 @@ export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;a
   return()=>{observer.disconnect();if(timer)clearTimeout(timer)}
  },[delivery,dismissed,emit])
  if(!delivery||delivery.kind==="empty"||dismissed)return null
- if(delivery.kind==="network")return <div ref={root} className="min-w-0">{delivery.unit.provider==="adsterra" ? <AdsterraUnit unit={delivery.unit} slot={slot}/> : <AdSenseUnit unit={delivery.unit} slot={slot}/>}</div>
+ if(delivery.kind==="network")return <div ref={root} className="min-w-0">{delivery.unit.provider==="adsterra" ?
+   <AdsterraUnit unit={delivery.unit} slot={slot} onUnfilled={()=>{
+     // An unfilled/blocked publisher tag must not leave a blank white box.
+     // Only fall back to approved internal campaigns; do NOT reload the third-party tag.
+     fetch(`/api/ads/deliver?slot=${encodeURIComponent(slot)}&source=internal&rotation=${rotation.current+1}&avoid=${encodeURIComponent(seen.current.join(","))}`,{cache:"no-store"})
+      .then(r=>r.ok?r.json():null).then((next:DeliveredAd|null)=>{
+        if(next&&next.kind==="campaign"){
+          const cap=Math.max(1,next.campaign.max_impressions_per_session||3)
+          const views=Number(sessionStorage.getItem(`tbx-ad3-viewed-${next.campaign.id}`)||"0")
+          setDelivery(Number.isFinite(views)&&views>=cap?{kind:"empty",slot}:next)
+        }else setDelivery({kind:"empty",slot})
+      }).catch(()=>setDelivery({kind:"empty",slot}))
+   }}/> : <AdSenseUnit unit={delivery.unit} slot={slot}/>}</div>
  const ad=delivery.campaign
  function dismiss(){
   setDismissed(true)

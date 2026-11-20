@@ -74,6 +74,12 @@ export async function PATCH(request:NextRequest){
     return NextResponse.json({error:"Unknown delivery mode"},{status:400})
    patch.delivery_mode=input.delivery_mode as DeliveryMode
   }
+  if("rotation_seconds" in input){
+   const seconds=Number(input.rotation_seconds)
+   if(!Number.isInteger(seconds)||!(seconds===0||(seconds>=30&&seconds<=180)))
+    return NextResponse.json({error:"Rotation must be Off or between 30 and 180 seconds"},{status:400})
+   patch.rotation_seconds=seconds
+  }
   if("network_enabled" in input){
    if(typeof input.network_enabled!=="boolean"||(!spec.networkAllowed&&input.network_enabled))
     return NextResponse.json({error:"Ad networks are not allowed on this placement"},{status:400})
