@@ -162,6 +162,18 @@ export function AdStudio(){
   }catch(error){setError(error instanceof Error?error.message:"Could not save pop-up settings")}
   finally{setWorking(false)}
  }
+ async function saveAdsterra(enabled:boolean){
+  setWorking(true);setError("");setMessage("")
+  try{
+   const response=await fetch("/api/admin/ad-studio",{method:"PATCH",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({section:"adsterra",enabled})})
+   const result=await response.json()
+   if(!response.ok)throw new Error(result.error||"Unable to change Adsterra state")
+   setMessage(enabled?"Adsterra enabled for selected placements.":"Adsterra paused.")
+   await load()
+  }catch(error){setError(error instanceof Error?error.message:"Adsterra update failed")}
+  finally{setWorking(false)}
+ }
  async function saveNetwork(){
   setWorking(true);setError("");setMessage("")
   try{
@@ -310,8 +322,8 @@ export function AdStudio(){
        {spec.networkAllowed&&<div className="mt-3 grid gap-2 border-t border-slate-700 pt-3 sm:grid-cols-2">
         <Field title="Delivery preference"><select className={input} value={edit.delivery_mode} onChange={e=>setSlotEdits(v=>({...v,[slot.slot_key]:{...edit,delivery_mode:e.target.value as DeliveryMode}}))}>
          <option value="internal_first">Own ads first</option><option value="network_first">External network first</option><option value="alternate">Alternate</option></select></Field>
-        <Field title="AdSense unit ID (optional)"><input className={input} inputMode="numeric" value={edit.network_slot_id||""} placeholder="1234567890" onChange={e=>setSlotEdits(v=>({...v,[slot.slot_key]:{...edit,network_slot_id:e.target.value}}))}/></Field>
-        <label className="flex items-center gap-2 text-xs text-slate-300 sm:col-span-2"><input type="checkbox" className="accent-cyan-400" checked={edit.network_enabled} onChange={e=>setSlotEdits(v=>({...v,[slot.slot_key]:{...edit,network_enabled:e.target.checked}}))}/> Allow AdSense on this placement</label>
+        <Field title="Legacy AdSense unit ID (optional)"><input className={input} inputMode="numeric" value={edit.network_slot_id||""} placeholder="1234567890" onChange={e=>setSlotEdits(v=>({...v,[slot.slot_key]:{...edit,network_slot_id:e.target.value}}))}/></Field>
+        <label className="flex items-center gap-2 text-xs text-slate-300 sm:col-span-2"><input type="checkbox" className="accent-cyan-400" checked={edit.network_enabled} onChange={e=>setSlotEdits(v=>({...v,[slot.slot_key]:{...edit,network_enabled:e.target.checked}}))}/> Allow external network on this placement (Adsterra first)</label>
        </div>}
        <button type="button" disabled={working} onClick={()=>void savePlacement(edit)} className={btn+" mt-3 w-full sm:w-auto"}><Check size={15}/> Save placement</button>
       </article>
@@ -321,18 +333,19 @@ export function AdStudio(){
      <div className="rounded-2xl border border-cyan-400/30 bg-gradient-to-br from-[#103049] to-[#0b1d2b] p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
        <p className="text-base font-extrabold text-cyan-200">Adsterra · Primary external network</p>
-       <span className="rounded-full bg-amber-300/10 px-3 py-1 text-[11px] font-bold text-amber-200">Awaiting approved ad codes</span>
+       <span className={`rounded-full px-3 py-1 text-[11px] font-bold ${data?.adsterra.enabled?"bg-emerald-300/10 text-emerald-200":"bg-amber-300/10 text-amber-200"}`}>{data?.adsterra.enabled?"Enabled":"Paused"}</span>
       </div>
       <p className="mt-3 text-sm leading-7 text-slate-300">TobixFuoye will use Adsterra Native Banners and standard Banners in our designated sponsored slots. Internal and directly sold sponsor campaigns remain supported.</p>
-      <ol className="mt-4 list-decimal space-y-2 pl-5 text-xs leading-6 text-slate-300">
-       <li>Open your Adsterra <strong>Publisher</strong> account and add <strong>tobixfuoye.com.ng</strong>.</li>
-       <li>Request <strong>Native Banner</strong> and <strong>Banner</strong> units. Avoid Popunder, Social Bar and video for this launch.</li>
-       <li>After approval, open <strong>Websites → Get code</strong> for each unit. We need the complete exact code to validate its format and attach it safely.</li>
-       <li>Test your units on a preview site before enabling live delivery. Native ads require real provider inventory.</li>
-      </ol>
-      <p className="mt-4 rounded-xl border border-amber-300/15 bg-amber-300/5 p-3 text-xs leading-6 text-amber-100">Adsterra is registered in the database but intentionally disabled until real, approved placement codes are provided. No external ad views or revenue are being claimed.</p>
-     </div>
-     <div className="space-y-4 rounded-2xl border border-cyan-500/30 bg-[#0c1e30] p-4 sm:p-5">
+      <p className="mt-3 text-xs leading-6 text-slate-300">Approved Adsterra code integrated: Native Banner, 300×250 and 728×90. Your second 300×250 snippet is identical. A separate 320×50 snippet has not been provided.</p>
+       <p className="mt-3 rounded-xl border border-cyan-300/20 bg-cyan-300/5 p-3 text-xs leading-6 text-cyan-100">To show external advertisements, enable Adsterra here and open Placements to allow the network in selected public slots. Choose “External network first” or “Alternate.” Existing direct and internal promotions remain available.</p>
+       <div className="mt-4 flex flex-wrap gap-3">
+        <button type="button" disabled={working||Boolean(data?.adsterra.enabled)}
+         onClick={()=>void saveAdsterra(true)} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-cyan-300 px-4 font-bold text-slate-950 disabled:opacity-40"><PlayCircle size={16}/> Enable Adsterra</button>
+        <button type="button" disabled={working||!data?.adsterra.enabled}
+         onClick={()=>void saveAdsterra(false)} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-500 px-4 font-bold text-slate-200 disabled:opacity-40"><PauseCircle size={16}/> Pause network</button>
+       </div>
+      </div>
+      <div className="space-y-4 rounded-2xl border border-cyan-500/30 bg-[#0c1e30] p-4 sm:p-5">
       <h3 className="text-base font-bold">Welcome pop-up controls</h3>
       <p className="text-xs leading-6 text-slate-400">For TobixFuoye-owned and direct-sponsor campaigns only. The pop-up can always be closed immediately, auto-dismisses, appears at most once per session and never interrupts a timed CBT exam.</p>
       <label className="flex items-center gap-2 text-sm font-semibold text-slate-200"><input type="checkbox" className="accent-cyan-400" checked={runtimeForm.interstitial_enabled} onChange={e=>setRuntimeForm(v=>({...v,interstitial_enabled:e.target.checked}))}/> Enable welcome promotions</label>
@@ -342,7 +355,7 @@ export function AdStudio(){
       </Field>
       <button type="button" disabled={working} onClick={()=>void saveRuntime()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-cyan-300 px-4 font-bold text-slate-950 disabled:opacity-50"><Check size={16}/> Save pop-up timing</button>
      </div>
-    <div><h3 className="text-base font-bold">External ad networks</h3><p className="mt-1 text-xs leading-5 text-slate-400">Adsterra is the intended next provider for native banners once you obtain approved, site-specific ad code. We will not guess third-party script URLs. AdSense remains optional and disabled until you enable it.</p></div>
+    <div><h3 className="text-base font-bold">External ad networks</h3><p className="mt-1 text-xs leading-5 text-slate-400">Adsterra uses the three confirmed publisher ad tags. AdSense remains optional and disabled by default.</p></div>
     <div className="space-y-4 rounded-2xl border border-slate-700 bg-[#0c1e30] p-4 sm:p-5">
      <div><p className="font-bold">Optional: Google AdSense</p><p className="mt-1 text-xs leading-5 text-slate-400">Manual responsive units only. The provider reports its own earnings; internal Ad Studio doesn't invent network revenue.</p></div>
      <Field title="Publisher ID"><input className={input} placeholder="ca-pub-1234567890123456" value={networkForm.publisher_id} onChange={e=>setNetworkForm(v=>({...v,publisher_id:e.target.value}))}/></Field>
