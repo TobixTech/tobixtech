@@ -1,7 +1,7 @@
 "use client"
 
 import {useCallback,useEffect,useMemo,useState} from "react"
-import {AlertTriangle,Check,CheckCircle2,ChevronDown,Construction,ExternalLink,Globe2,Loader2,Plus,RefreshCcw,Save,ShieldCheck,Trash2} from "lucide-react"
+import {AlertTriangle,CheckCircle2,Construction,Loader2,Plus,RefreshCcw,Save,ShieldCheck,Trash2} from "lucide-react"
 import {DEFAULT_MAINTENANCE_MESSAGE,DEFAULT_MAINTENANCE_TITLE,normalizeMaintenancePath,type MaintenanceRule} from "@/lib/site-maintenance"
 
 const suggestedPaths=[
