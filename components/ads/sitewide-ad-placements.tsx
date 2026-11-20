@@ -9,7 +9,7 @@ import { AdSlot } from "@/components/ads/ad-slot"
 export function SitewideAdPlacements() {
   const pathname = usePathname() || "/"
   const path = pathname.toLowerCase()
-  if (["/admin", "/api", "/auth", "/account", "/profile", "/checkout", "/payment",
+  if (["/admin", "/api", "/auth", "/maintenance", "/account", "/profile", "/checkout", "/payment",
     "/booking", "/contact", "/privacy", "/terms", "/data-deletion"].some(root => path === root || path.startsWith(root + "/"))) return null
   if (path.startsWith("/exam-practice/") && !path.startsWith("/exam-practice/course/") && !path.startsWith("/exam-practice/exams/")) return null
   // Pages with existing dedicated ad slots should not receive two extra banners.
