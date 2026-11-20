@@ -29,7 +29,7 @@ export function AdSlot({slot,adIndex=0,dismissKey}:{slot:SlotKey;adIndex?:number
    rotation.current=Number.isSafeInteger(previous)?previous:adIndex
    sessionStorage.setItem(key,String(rotation.current+1))
   }catch{rotation.current=adIndex}
-  fetch(`/api/ads/deliver?slot=${encodeURIComponent(slot)}&rotation=${rotation.current}`,{signal:controller.signal,cache:"no-store"})
+  fetch(`/api/ads/deliver?slot=${encodeURIComponent(slot)}&rotation=${rotation.current}&vw=${typeof window!=="undefined"?Math.max(320,Math.min(1920,window.innerWidth)):1024}`,{signal:controller.signal,cache:"no-store"})
    .then(async response=>{if(!response.ok)throw new Error("Ad inventory unavailable");return response.json() as Promise<DeliveredAd>})
    .then(result=>{
     if(!mounted)return
