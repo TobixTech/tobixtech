@@ -34,7 +34,7 @@ async function activeMaintenanceRules():Promise<MaintenanceRule[]> {
   const controller=new AbortController()
   const timeout=setTimeout(()=>controller.abort(),1500)
   try{
-   const endpoint=url.replace(/\\/$/,"")+"/rest/v1/site_maintenance_rules?select=path,enabled,include_children,title,message&enabled=eq.true"
+   const endpoint=(url.endsWith("/")?url.slice(0,-1):url)+"/rest/v1/site_maintenance_rules?select=path,enabled,include_children,title,message&enabled=eq.true"
    const response=await fetch(endpoint,{headers:{apikey:key,Authorization:"Bearer "+key},cache:"no-store",signal:controller.signal})
    if(!response.ok)throw new Error("Status rules unavailable")
    const rules=await response.json() as MaintenanceRule[]
@@ -49,7 +49,7 @@ async function activeMaintenanceRules():Promise<MaintenanceRule[]> {
 function bypassMaintenance(path:string):boolean {
  return ["/admin","/auth","/api","/maintenance","/_next"].some(root=>path===root||path.startsWith(root+"/")) ||
   path==="/robots.txt" || path==="/ads.txt" || path==="/sitemap.xml" ||
-  path==="/favicon.ico" || /\\.(?:css|js|json|xml|txt|svg|png|jpe?g|gif|webp|ico|woff2?|map|pdf)$/i.test(path)
+  path==="/favicon.ico" || /\.(?:css|js|json|xml|txt|svg|png|jpe?g|gif|webp|ico|woff2?|map|pdf)$/i.test(path)
 }
 
 export async function middleware(request: NextRequest) {
