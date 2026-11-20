@@ -2,10 +2,14 @@
 
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
+import Link from "next/link"
 import {
   ArrowUpRight,
   BookOpen,
   BookOpenCheck,
+  Brain,
+  ClipboardCheck,
+  ChartNoAxesColumn,
   Check,
   ChevronDown,
   FileQuestion,
@@ -207,6 +211,27 @@ export default function StudyResourcesClient({
         <div className="relative z-20 mb-4 flex justify-end">
           <StudentProfileControl />
         </div>
+        <section aria-labelledby="study-hub-heading" className="mb-8 rounded-2xl border border-cyan-500/20 bg-white p-4 shadow-sm dark:bg-[#0e1b2a] sm:p-6">
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+            <div><p className="text-xs font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">Your learning hub</p>
+              <h2 id="study-hub-heading" className="mt-1 text-xl font-bold sm:text-2xl">Learn, practise, improve</h2></div>
+            <span className="text-xs text-slate-500 dark:text-slate-400">One connected study experience</span>
+          </div>
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            <a href="#resource-results-title" className="flex min-h-32 flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-4 transition hover:border-cyan-400 dark:border-slate-700 dark:bg-[#071522]">
+              <BookOpen size={23} className="text-cyan-600 dark:text-cyan-300"/><span><strong className="block text-sm">Study Notes</strong><span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">Materials and guides</span></span>
+            </a>
+            <Link href="/study-resources/revision" className="flex min-h-32 flex-col justify-between rounded-xl border border-cyan-400/40 bg-cyan-500/10 p-4 transition hover:border-cyan-400">
+              <Brain size={23} className="text-cyan-600 dark:text-cyan-300"/><span><strong className="block text-sm">Smart Revision</strong><span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">Revisit weak questions</span></span>
+            </Link>
+            <Link href="/exam-practice" className="flex min-h-32 flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-4 transition hover:border-cyan-400 dark:border-slate-700 dark:bg-[#071522]">
+              <ClipboardCheck size={23} className="text-cyan-600 dark:text-cyan-300"/><span><strong className="block text-sm">Practice CBT</strong><span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">Timed mock exams</span></span>
+            </Link>
+            <Link href="/exam-practice/attempts" className="flex min-h-32 flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-4 transition hover:border-cyan-400 dark:border-slate-700 dark:bg-[#071522]">
+              <ChartNoAxesColumn size={23} className="text-cyan-600 dark:text-cyan-300"/><span><strong className="block text-sm">My Progress</strong><span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">Scores and attempts</span></span>
+            </Link>
+          </div>
+        </section>
         <header className="relative overflow-hidden border-b border-slate-200 pb-10 dark:border-slate-800 sm:pb-14">
           <div aria-hidden="true" className="pointer-events-none absolute -right-4 -top-12 hidden select-none font-serif text-[19rem] leading-none text-cyan-500/[0.045] dark:text-cyan-300/[0.055] lg:block">R</div>
           <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
