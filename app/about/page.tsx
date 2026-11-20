@@ -2,16 +2,7 @@ import type { Metadata } from "next"
 import Script from "next/script"
 import Image from "next/image"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Download, MapPin, Calendar, Award, ArrowRight, ExternalLink } from "lucide-react"
-
-const projects = [
-  { name: "FrixTalk", desc: "Mental wellness communication platform — pour your heart out and feel lighter.", url: "https://frixtalk.space", tag: "Live", accent: "blue" },
-  { name: "moBix TV", desc: "Premium streaming entertainment platform for African audiences.", url: "https://mobixtv.online", tag: "Live", accent: "indigo" },
-  { name: "FUOYE Student Hub", desc: "Accommodation finder, cut-off marks, JAMB guide, and campus resources for FUOYE students.", url: "/admission", tag: "Ongoing", accent: "green", internal: true },
-  { name: "Digital Courses", desc: "Web development and digital marketing courses built for Nigerian students and professionals.", url: "/courses", tag: "New", accent: "purple", internal: true },
-]
+import { ArrowRight, BookOpen, GraduationCap, Home, MessageSquareText, ShieldCheck, Sparkles, Code2, Github, ExternalLink, Mail } from "lucide-react"
 
 const PAGE_URL = "https://tobixfuoye.com.ng/about"
 // Same-origin image so Google's image crawler indexes it reliably.
@@ -53,13 +44,13 @@ export const metadata: Metadata = {
 }
 
 export default function AboutPage() {
-  return (
-    <>
-      {/* ImageObject specifically for this page — makes the About page itself
-          a subjectOf the photo in Google's eyes, which is a separate indexing
-          signal from the global layout schema. The more pages mention the same
-          contentUrl with good context, the more likely the image surfaces
-          multiple times in search. */}
+  const features = [
+    { title: "CBT exam practice", description: "Practice course questions, review answers, and track your revision progress.", href: "/exam-practice", icon: BookOpen },
+    { title: "Accommodation", description: "Explore student accommodation and housing resources around FUOYE.", href: "/accommodation", icon: Home },
+    { title: "Admission resources", description: "Find admission guidance, cut-off mark resources, and useful student information.", href: "/admission", icon: GraduationCap },
+    { title: "Digital skills", description: "Explore practical learning resources and technology courses.", href: "/courses", icon: Code2 },
+  ]
+  return <>
       <Script id="schema-about-image" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         "@context": "https://schema.org",
         "@type": "ImageObject",
@@ -91,248 +82,23 @@ export default function AboutPage() {
         knowsAbout: ["Web Development", "React.js", "Next.js", "Digital Marketing", "Google Ads", "Facebook Ads", "TikTok Ads", "FUOYE student resources", "JAMB admissions Nigeria"],
         sameAs: ["https://linkedin.com/in/ikeh-dominion", "https://github.com/TobixTech", "https://x.com/tobixtechnology"],
       })}} />
-    <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">
-            About <span className="text-blue-500">Me</span>
-          </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Passionate web developer and digital marketing expert dedicated to creating exceptional digital experiences
-            and helping businesses grow online.
-          </p>
+
+    <main className="min-h-screen bg-[#f7fafb] text-slate-900 dark:bg-[#070f19] dark:text-white">
+      <section className="relative overflow-hidden bg-[#061a29] px-5 pb-20 pt-28 text-white sm:pt-36">
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_80%_10%,rgba(34,211,238,.19),transparent_55%)]" />
+        <div className="relative mx-auto max-w-6xl">
+          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-300/10 px-4 py-2 text-xs font-bold uppercase tracking-[.16em] text-cyan-200"><Sparkles size={14}/> About TobixFuoye</div>
+          <h1 className="mt-7 max-w-4xl text-4xl font-extrabold tracking-tight sm:text-6xl">Student life, made <span className="text-cyan-300">simpler.</span></h1>
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">TobixFuoye brings together practical resources for Federal University Oye-Ekiti students, from exam preparation and admission guidance to accommodation and digital skills.</p>
+          <div className="mt-9 flex flex-wrap gap-3"><Link href="/exam-practice" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-cyan-300 px-5 py-3 font-bold text-slate-950 hover:bg-cyan-200">Explore CBT practice <ArrowRight size={18}/></Link><Link href="/contact" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-cyan-200/30 px-5 py-3 font-semibold text-white hover:bg-white/10">Contact us <Mail size={17}/></Link></div>
         </div>
-
-        {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
-          <div className="space-y-6">
-            <div>
-              <h2 className="text-3xl font-bold mb-4">Hi, I'm Ikeh Dominion</h2>
-              <p className="text-gray-600 dark:text-gray-300 mb-4">
-                I'm a passionate web developer with over 5 years of experience in creating modern, responsive, and
-                user-friendly websites and applications. My journey in web development began when I built my first
-                website in high school, and since then I've been constantly learning and growing in this ever-evolving
-                field.
-              </p>
-              <p className="text-gray-600 dark:text-gray-300 mb-4">
-                Beyond web development, I specialize in digital marketing, particularly Facebook advertising. I help
-                businesses reach their target audience and achieve their marketing goals through strategic ad campaigns
-                and data-driven optimization.
-              </p>
-              <p className="text-gray-600 dark:text-gray-300">
-                When I'm not coding or managing ad campaigns, you can find me exploring new technologies, reading tech
-                blogs, or sharing my knowledge through online courses and tutorials.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-4">
-              <div className="flex items-center text-gray-600 dark:text-gray-300">
-                <MapPin className="h-4 w-4 mr-2" />
-                <span>Nigeria</span>
-              </div>
-              <div className="flex items-center text-gray-600 dark:text-gray-300">
-                <Calendar className="h-4 w-4 mr-2" />
-                <span>5+ Years Experience</span>
-              </div>
-              <div className="flex items-center text-gray-600 dark:text-gray-300">
-                <Award className="h-4 w-4 mr-2" />
-                <span>50+ Projects Completed</span>
-              </div>
-            </div>
-
-            <div className="pt-4">
-              <Button className="bg-blue-500 hover:bg-blue-600 mr-4">
-                <Download className="h-4 w-4 mr-2" />
-                Download Resume
-              </Button>
-              <Button variant="outline" asChild>
-                <Link href="/contact">Get In Touch</Link>
-              </Button>
-            </div>
-          </div>
-
-          <div className="relative">
-            <div className="relative w-full max-w-md mx-auto">
-              {/* Hero photo of Ikeh Dominion — served from our own domain for
-                  reliable Google image indexing. priority + fetchPriority="high"
-                  tell both Next.js and the browser to fetch it on initial paint,
-                  which helps LCP and also signals importance to crawlers. */}
-              <Image
-                src="/ikeh-dominion.jpg"
-                alt="Ikeh Dominion — Founder of Tobix Technology and FUOYE Software Engineering student"
-                width={1200}
-                height={1500}
-                sizes="(max-width: 768px) 90vw, 400px"
-                priority
-                fetchPriority="high"
-                className="rounded-xl shadow-xl w-full h-auto"
-              />
-              <figcaption className="mt-3 text-sm text-gray-500 dark:text-gray-400 text-center">
-                Ikeh Dominion — Founder of Tobix Technology, FUOYE Software Engineering student
-              </figcaption>
-            </div>
-          </div>
-        </div>
-
-        {/* Values & Approach */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center">
-                <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mr-3">
-                  <span className="text-blue-500 font-bold">1</span>
-                </div>
-                Quality First
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-gray-600 dark:text-gray-300">
-                I believe in delivering high-quality work that exceeds expectations. Every project is crafted with
-                attention to detail and best practices.
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center">
-                <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mr-3">
-                  <span className="text-blue-500 font-bold">2</span>
-                </div>
-                Continuous Learning
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-gray-600 dark:text-gray-300">
-                Technology evolves rapidly, and I stay updated with the latest trends, tools, and best practices to
-                provide cutting-edge solutions.
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center">
-                <div className="w-8 h-8 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center mr-3">
-                  <span className="text-blue-500 font-bold">3</span>
-                </div>
-                Client Success
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-gray-600 dark:text-gray-300">
-                Your success is my success. I work closely with clients to understand their goals and deliver solutions
-                that drive real business results.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Services */}
-        <Card className="mb-16">
-          <CardHeader>
-            <CardTitle className="text-2xl">What I Do</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div>
-                <h3 className="text-lg font-semibold mb-3">Web Development</h3>
-                <ul className="space-y-2 text-gray-600 dark:text-gray-300">
-                  <li>• Custom website development</li>
-                  <li>• E-commerce solutions</li>
-                  <li>• Web application development</li>
-                  <li>• API development and integration</li>
-                  <li>• Performance optimization</li>
-                  <li>• Maintenance and support</li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold mb-3">Digital Marketing</h3>
-                <ul className="space-y-2 text-gray-600 dark:text-gray-300">
-                  <li>• Facebook & Instagram advertising</li>
-                  <li>• Campaign strategy and optimization</li>
-                  <li>• Audience research and targeting</li>
-                  <li>• Ad creative development</li>
-                  <li>• Analytics and reporting</li>
-                  <li>• Marketing consultation</li>
-                </ul>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* What I've Built */}
-        <section className="mb-16" aria-labelledby="projects-heading">
-          <div className="mb-6">
-            <p className="text-sm font-semibold uppercase tracking-widest text-blue-500 mb-2">What I&apos;ve Built</p>
-            <div className="flex items-end justify-between gap-4">
-              <h2 id="projects-heading" className="text-2xl font-bold">Projects</h2>
-              <Link href="/projects" className="text-sm text-blue-500 hover:text-blue-600 inline-flex items-center gap-1">
-                View all <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {projects.map((project) => (
-              <Card key={project.name} className="h-full transition-shadow hover:shadow-md">
-                <CardHeader className="pb-3">
-                  <div className="flex items-center justify-between gap-3">
-                    <CardTitle className="text-lg">{project.name}</CardTitle>
-                    <span className="text-xs rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-300 px-2 py-1">
-                      {project.tag}
-                    </span>
-                  </div>
-                </CardHeader>
-                <CardContent className="flex flex-col gap-4">
-                  <p className="text-sm leading-relaxed text-gray-600 dark:text-gray-300">{project.desc}</p>
-                  {project.internal ? (
-                    <Link href={project.url} className="text-sm font-semibold text-blue-500 hover:text-blue-600 inline-flex items-center gap-1">
-                      Visit <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  ) : (
-                    <a href={project.url} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-blue-500 hover:text-blue-600 inline-flex items-center gap-1">
-                      Visit <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  )}
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        {/* Fun Facts */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-2xl">Fun Facts About Me</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-              <div className="text-center">
-                <div className="text-2xl mb-2">☕</div>
-                <div className="font-semibold">Coffee Lover</div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">5+ cups per day</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl mb-2">🌙</div>
-                <div className="font-semibold">Night Owl</div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">Best code at midnight</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl mb-2">📚</div>
-                <div className="font-semibold">Lifelong Learner</div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">Always exploring</div>
-              </div>
-              <div className="text-center">
-                <div className="text-2xl mb-2">🎮</div>
-                <div className="font-semibold">Gamer</div>
-                <div className="text-sm text-gray-600 dark:text-gray-300">Strategy games fan</div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    </div>
-    </>
-  )
+      </section>
+      <section className="mx-auto max-w-6xl px-5 py-20" aria-labelledby="mission-heading">
+        <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-start"><div><p className="text-xs font-bold uppercase tracking-[.2em] text-cyan-700 dark:text-cyan-300">Our purpose</p><h2 id="mission-heading" className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Built around real student needs</h2></div><div className="space-y-4 text-base leading-8 text-slate-600 dark:text-slate-300"><p>Finding reliable information about university life should not mean searching through scattered messages and outdated links. We are building one clear place to discover helpful resources and prepare for the next step.</p><p>Exam practice, student support and community feedback shape what we improve next. Course questions and historical papers are identified by source and reviewed as the library grows.</p></div></div>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2">{features.map(feature=><Link key={feature.title} href={feature.href} className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:border-cyan-400 hover:shadow-lg dark:border-slate-800 dark:bg-[#0d2030]"><feature.icon className="h-9 w-9 text-cyan-700 dark:text-cyan-300"/><h3 className="mt-5 text-xl font-bold">{feature.title}</h3><p className="mt-2 leading-7 text-slate-600 dark:text-slate-300">{feature.description}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-cyan-700 dark:text-cyan-300">Explore <ArrowRight size={16} className="transition group-hover:translate-x-1"/></span></Link>)}</div>
+      </section>
+      <section className="border-y border-slate-200 bg-white px-5 py-20 dark:border-slate-800 dark:bg-[#0a1826]"><div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[300px_1fr] lg:items-center"><div className="overflow-hidden rounded-3xl border border-cyan-200/30 bg-slate-900"><Image src="/ikeh-dominion.jpg" alt="Ikeh Dominion, founder of Tobix Technology" width={1200} height={1500} sizes="(max-width:1024px) 80vw,300px" className="h-auto w-full object-cover"/></div><div><p className="text-xs font-bold uppercase tracking-[.2em] text-cyan-700 dark:text-cyan-300">Meet the founder</p><h2 className="mt-3 text-3xl font-bold">Ikeh Dominion</h2><p className="mt-2 font-semibold text-slate-500 dark:text-slate-400">Software Engineering student at FUOYE · Founder of Tobix Technology</p><p className="mt-6 max-w-2xl leading-8 text-slate-600 dark:text-slate-300">I build web applications and student-focused digital tools. TobixFuoye is one part of that work: a practical platform designed to make studying and navigating campus life easier.</p><div className="mt-7 flex flex-wrap gap-3"><a href="https://github.com/TobixTech" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 px-4 font-semibold hover:border-cyan-500 dark:border-slate-700"><Github size={17}/> GitHub <ExternalLink size={14}/></a><Link href="/projects" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-300 px-4 font-semibold hover:border-cyan-500 dark:border-slate-700">Projects <ArrowRight size={16}/></Link></div></div></div></section>
+      <section className="mx-auto max-w-6xl px-5 py-20"><div className="rounded-3xl border border-cyan-300/20 bg-[#071e2c] p-8 text-white sm:p-12"><div className="flex items-center gap-3 text-cyan-300"><MessageSquareText size={24}/><span className="text-xs font-bold uppercase tracking-[.2em]">Help us improve</span></div><h2 className="mt-4 text-3xl font-bold">Your feedback belongs in the build.</h2><p className="mt-4 max-w-2xl leading-8 text-slate-300">Found a problem? Have an idea, contribution or review? Send it through our existing feedback and contact system. We use these reports to guide improvements.</p><div className="mt-7 flex flex-wrap gap-3"><Link href="/contact" className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-cyan-300 px-5 font-bold text-slate-950 hover:bg-cyan-200">Send feedback <ArrowRight size={17}/></Link><Link href="/privacy" className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-cyan-300/30 px-5 font-semibold text-white hover:bg-white/10"><ShieldCheck size={17}/> Privacy</Link></div></div></section>
+    </main>
+  </>
 }
