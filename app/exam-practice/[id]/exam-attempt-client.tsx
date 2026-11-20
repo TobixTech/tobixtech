@@ -46,6 +46,7 @@ type Question = {
   option_c: string
   option_d: string
   topic: string | null
+  figures?: Array<{url:string;alt:string}>
 }
 
 type Result = {
@@ -487,6 +488,7 @@ export default function ExamAttemptClient({
                       </button>}
                     </div>
                     <h4 className="mt-2 font-medium leading-6">{question.question_text}</h4>
+                    {question.figures?.map((figure,i)=><img key={i} src={figure.url} alt={figure.alt} className="mt-3 max-h-72 max-w-full rounded-lg border bg-white object-contain" />)}
                     {question.topic && <p className="mt-1 text-xs text-slate-500">Topic: {question.topic}</p>}
                     <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
                       {(Object.keys(options) as Array<keyof typeof options>).map(option => (
@@ -561,6 +563,7 @@ export default function ExamAttemptClient({
               <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-bold uppercase tracking-[.12em] text-slate-400"><span className="inline-flex items-center gap-2 text-cyan-200"><Target size={15}/> Question {activeIndex + 1} <span className="text-slate-500">/ {questions.length}</span></span><span className="inline-flex items-center gap-2">{saveStatus==="saved" ? <Cloud size={14} className="text-emerald-300"/> : saveStatus==="offline" ? <CloudOff size={14} className="text-amber-300"/> : <Clock3 size={14} className="text-cyan-300"/>}{saveStatus==="saved"?"Answers synced":saveStatus==="saving"?"Saving answers…":saveStatus==="expired"?"Time expired":saveStatus==="offline"?"Saved on this device":""} · {Object.keys(answers).length} answered</span></div>
               <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-800"><div className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-cyan-200 transition-[width] duration-300" style={{ width: `${(Object.keys(answers).length / questions.length) * 100}%` }} /></div>
               <h2 className="mt-9 whitespace-pre-wrap text-xl font-semibold leading-relaxed tracking-[-.02em] sm:text-2xl">{currentQuestion.question_text}</h2>
+              {currentQuestion.figures?.map((figure,i)=><img key={i} src={figure.url} alt={figure.alt} className="mt-4 max-h-[440px] max-w-full rounded-xl border border-slate-200 bg-white object-contain p-2" />)}
               {currentQuestion.topic && <p className="mt-2 text-xs text-slate-500">{currentQuestion.topic}</p>}
               <div className="mt-8 space-y-3">
                 {([
