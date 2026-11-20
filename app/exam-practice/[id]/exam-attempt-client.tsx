@@ -536,7 +536,7 @@ export default function ExamAttemptClient({
                 {reviewIndex!==null && <button type="button" onClick={()=>{setReviewIndex(null);setShowExplanation(false)}} className="min-h-11 rounded-lg border border-slate-600 px-3 text-sm">Close</button>}
               </div>
               {reviewIndex===null ? <div className="mt-4 grid grid-cols-5 gap-2 sm:grid-cols-10" aria-label="Choose a question to review">
-                {questions.map((q,i)=>{
+                {orderedQuestions.map((q,i)=>{
                   const item=resultByQuestion.get(q.id)
                   const state=item?.selected_option===null?"Unanswered":item?.is_correct?"Correct":"Incorrect"
                   return <button key={q.id} type="button" aria-label={"Review question "+(i+1)+": "+state}
