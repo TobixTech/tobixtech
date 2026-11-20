@@ -149,6 +149,67 @@ function shuffleQuestionsForAttempt<T extends { id: string }>(items: T[], attemp
   return ordered
 }
 
+/** Personal flags stay on the device. Reporting a bad question is a separate admin inbox action. */
+function QuestionIssueReport({ exam, question }: { exam: Exam; question: Question }) {
+  const [open,setOpen]=useState(false)
+  const [reason,setReason]=useState("Incorrect answer")
+  const [details,setDetails]=useState("")
+  const [sending,setSending]=useState(false)
+  const [feedback,setFeedback]=useState("")
+  const [success,setSuccess]=useState(false)
+  async function submit(event: import("react").FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if(sending || success) return
+    setSending(true);setFeedback("")
+    try {
+      const message=[
+        "Exam: "+exam.title,
+        "Exam ID: "+exam.id,
+        "Question ID: "+question.id,
+        "Question: "+question.question_text.slice(0,600),
+        "Issue: "+reason,
+        "Details: "+(details.trim()||"No additional details")
+      ].join("\n")
+      const response=await fetch("/api/student-feedback",{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+          category:"problem",area:"exam-practice",name:"CBT Student",
+          subject:"CBT question report: "+exam.title.slice(0,130),
+          message
+        })
+      })
+      const body=await response.json()
+      if(!response.ok)throw new Error(body?.error||"Could not send report")
+      setSuccess(true);setFeedback("Report sent to the admin Feedback Inbox. Thank you!")
+    }catch(error){setFeedback(error instanceof Error?error.message:"Could not send report")}
+    finally{setSending(false)}
+  }
+  return <div className="mt-4">
+    <button type="button" onClick={()=>setOpen(value=>!value)} aria-expanded={open}
+      className="min-h-10 rounded-lg border border-slate-600 px-3 text-xs font-semibold text-cyan-200 hover:border-cyan-400">
+      {open?"Close report":"Report a question problem to admin"}
+    </button>
+    {open&&<form onSubmit={event=>void submit(event)} className="mt-3 space-y-3 rounded-xl border border-cyan-700/40 bg-slate-950/60 p-4">
+      <p className="text-xs leading-5 text-slate-400">For wrong answers, typos or missing diagrams. The question ID is attached automatically. Use Flag for review to bookmark a question for yourself.</p>
+      <label className="block text-xs font-semibold text-slate-200">What's wrong?
+        <select value={reason} onChange={event=>setReason(event.target.value)} disabled={sending||success}
+          className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 p-3 text-sm text-white">
+          {["Incorrect answer","Unclear or wrong explanation","Typo or confusing wording","Missing or broken diagram","Duplicate question","Other problem"].map(value=><option key={value} value={value}>{value}</option>)}
+        </select>
+      </label>
+      <label className="block text-xs font-semibold text-slate-200">More information (optional)
+        <textarea value={details} onChange={event=>setDetails(event.target.value)} maxLength={1000} rows={3}
+          disabled={sending||success} placeholder="Tell us what needs correcting..."
+          className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-900 p-3 text-sm text-white"/>
+      </label>
+      <button disabled={sending||success} type="submit" className="min-h-10 rounded-lg bg-cyan-300 px-4 text-xs font-bold text-slate-950 disabled:opacity-50">
+        {sending?"Submitting…":success?"Report sent":"Send to admin"}
+      </button>
+      {feedback&&<p role="status" className={"text-xs "+(success?"text-emerald-300":"text-amber-300")}>{feedback}</p>}
+    </form>}
+  </div>
+}
+
 export default function ExamAttemptClient({
   exam,
   questions,
@@ -544,13 +605,14 @@ export default function ExamAttemptClient({
                     className={"min-h-11 rounded-lg border text-sm font-semibold "+(state==="Correct"?"border-emerald-500/30 bg-emerald-500/10 text-emerald-200":state==="Incorrect"?"border-rose-500/30 bg-rose-500/10 text-rose-200":"border-slate-600 text-slate-200")}>{i+1}</button>
                 })}
               </div> : (() => {
-                const q=questions[reviewIndex]
+                const q=orderedQuestions[reviewIndex]
                 const item=resultByQuestion.get(q.id)
                 const options={a:q.option_a,b:q.option_b,c:q.option_c,d:q.option_d}
                 return <div className="mt-5">
                   <p className="text-xs font-semibold text-cyan-300">QUESTION {reviewIndex+1} OF {questions.length}</p>
                   <h4 className="mt-2 whitespace-pre-wrap text-base font-semibold leading-7">{q.question_text}</h4>
                   {q.figures?.map((figure,i)=><img key={i} src={figure.url} alt={figure.alt} className="mt-3 max-h-64 max-w-full rounded-xl bg-white object-contain"/>)}
+                  <QuestionIssueReport key={q.id} exam={exam} question={q}/>
                   <div className="mt-4 grid gap-2">
                     {(Object.keys(options) as Array<keyof typeof options>).map(option=><div key={option} className={"rounded-xl border p-3 text-sm "+(option===item?.selected_option?"border-cyan-400/60 bg-cyan-400/10":"border-slate-700 bg-slate-900/40")}>
                       <span className="mr-2 font-bold uppercase">{option}.</span>{options[option]}{option===item?.selected_option&&<span className="ml-2 text-xs text-cyan-300">(Your choice)</span>}
@@ -610,12 +672,13 @@ export default function ExamAttemptClient({
               <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-bold uppercase tracking-[.12em] text-slate-400"><span className="inline-flex items-center gap-2 text-cyan-200"><Target size={15}/> Question {activeIndex + 1} <span className="text-slate-500">/ {questions.length}</span></span><span className="inline-flex items-center gap-2">{saveStatus==="saved" ? <Cloud size={14} className="text-emerald-300"/> : saveStatus==="offline" ? <CloudOff size={14} className="text-amber-300"/> : <Clock3 size={14} className="text-cyan-300"/>}{saveStatus==="saved"?"Answers synced":saveStatus==="saving"?"Saving answers…":saveStatus==="expired"?"Time expired":saveStatus==="offline"?"Saved on this device":""} · {Object.keys(answers).length} answered</span></div>
               <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-800"><div className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-cyan-200 transition-[width] duration-300" style={{ width: `${(Object.keys(answers).length / questions.length) * 100}%` }} /></div>
               <div className="mt-5 flex items-center justify-between gap-3">
-                <span className="text-xs text-slate-400">{flaggedQuestions.length} flagged for later</span>
+                <span className="text-xs text-slate-400">{flaggedQuestions.length} saved for your own revision</span>
                 <button type="button" aria-pressed={flaggedQuestions.includes(currentQuestion.id)} onClick={()=>toggleFlag(currentQuestion.id)} className={"inline-flex min-h-11 items-center gap-2 rounded-xl border px-3 text-xs font-semibold "+(flaggedQuestions.includes(currentQuestion.id)?"border-amber-400 bg-amber-400/10 text-amber-200":"border-slate-600 text-slate-200")}>
-                  <Bookmark size={15}/>{flaggedQuestions.includes(currentQuestion.id)?"Flagged · remove":"Flag for review"}
+                  <Bookmark size={15}/>{flaggedQuestions.includes(currentQuestion.id)?"Unflag for revision":"Flag for my revision"}
                 </button>
               </div>
               <h2 className="mt-9 whitespace-pre-wrap text-xl font-semibold leading-relaxed tracking-[-.02em] sm:text-2xl">{currentQuestion.question_text}</h2>
+              <QuestionIssueReport key={currentQuestion.id} exam={exam} question={currentQuestion}/>
               {currentQuestion.figures?.map((figure,i)=><img key={i} src={figure.url} alt={figure.alt} className="mt-4 max-h-[440px] max-w-full rounded-xl border border-slate-200 bg-white object-contain p-2" />)}
               {currentQuestion.topic && <p className="mt-2 text-xs text-slate-500">{currentQuestion.topic}</p>}
               <div className="mt-8 space-y-3">

@@ -23,12 +23,27 @@ function positiveInteger(value: unknown, label: string, maximum = 10000) {
   return number
 }
 
+/** Supabase defaults to at most 1,000 rows per query. Admin must see ALL bank questions. */
+async function loadAllQuestions(db: ReturnType<typeof createServiceClient>) {
+  const questions: Array<Record<string, unknown>> = []
+  const pageSize = 500
+  for (let offset = 0; offset < 100000; offset += pageSize) {
+    const {data,error} = await db.from("practice_questions").select("*")
+      .order("created_at",{ascending:true}).order("id",{ascending:true})
+      .range(offset,offset+pageSize-1)
+    if (error) throw error
+    questions.push(...(data ?? []))
+    if ((data ?? []).length < pageSize) return questions
+  }
+  throw new Error("Question bank exceeds the admin pagination safety limit")
+}
+
 export async function GET() {
   if (!(await requireAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   const db = createServiceClient()
   const [exams, questions, resources, catalog] = await Promise.all([
     db.from("practice_exams").select("*").order("created_at", { ascending: false }),
-    db.from("practice_questions").select("*").order("created_at", { ascending: true }),
+    loadAllQuestions(db).then(data => ({ data, error: null })).catch(error => ({ data: null, error })),
     db.from("student_resources").select("*").order("created_at", { ascending: false }),
     db.from("academic_course_catalog").select("id,school,department,course_code,course_title,level,semester,credit_units,is_general,verification_status,source_url").order("course_code",{ascending:true}),
   ])
