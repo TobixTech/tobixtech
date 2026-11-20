@@ -9,9 +9,9 @@ const PAGE_URL = "https://tobixfuoye.com.ng/about"
 const OG_IMAGE = "https://tobixfuoye.com.ng/tbxfuoye.png"
 
 export const metadata: Metadata = {
-  title: "About Ikeh Dominion — FUOYE Student, Full-Stack Developer & Founder of Tobix Technology",
+  title: "About TobixFuoye | Student Resources, CBT Practice & Founder",
   description:
-    "Ikeh Dominion is a Software Engineering student at Federal University Oye-Ekiti (FUOYE), full-stack web developer, digital marketing expert, and founder of Tobix Technology. He builds free AI-powered tools for FUOYE students including an accommodation finder, JAMB cut-off marks database, and admission guide.",
+    "Discover TobixFuoye, a student resource platform for FUOYE exam practice, accommodation, admission guidance and digital skills, founded by Software Engineering student Ikeh Dominion.",
   keywords: [
     "Ikeh Dominion",
     "Ikeh Dominion FUOYE",
@@ -29,16 +29,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "profile",
     url: PAGE_URL,
-    title: "About Ikeh Dominion — FUOYE Student, Developer & Founder of Tobix Technology",
+    title: "About TobixFuoye | FUOYE Student Resources",
     description:
-      "Software Engineering student at FUOYE, full-stack developer, digital marketing expert. Founder of Tobix Technology — building free tools for Nigerian students.",
+      "Learn about TobixFuoye, its student resources, exam practice and the founder building the platform.",
     images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Ikeh Dominion — Tobix Technology" }],
     siteName: "Tobix Technology",
   },
   twitter: {
     card: "summary_large_image",
-    title: "About Ikeh Dominion — FUOYE Student & Tobix Technology Founder",
-    description: "Software Engineering student at FUOYE. Full-stack developer & digital marketing expert. Founder of Tobix Technology.",
+    title: "About TobixFuoye | Student Resources",
+    description: "FUOYE student resources, CBT exam practice, accommodation and admission guidance, built by Tobix Technology.",
     images: [OG_IMAGE],
   },
 }
