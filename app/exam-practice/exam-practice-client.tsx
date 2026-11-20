@@ -308,7 +308,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
             <div className="mt-4 flex min-h-8 flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 dark:border-slate-800">
               <p aria-live="polite" className="text-sm text-slate-600 dark:text-slate-400">
                 {loading ? "Loading practice exams…" : error ? "We couldn’t refresh the exam library." : (
-                  <><span className="font-semibold tabular-nums text-slate-900 dark:text-white">{filteredExams.length}</span> {filteredExams.length === 1 ? "exam" : "exams"} available</>
+                  <><span className="font-semibold tabular-nums text-slate-900 dark:text-white">{filteredExams.filter(exam=>!exam.is_frozen).length}</span> ready to practice · <span className="font-semibold tabular-nums">{filteredExams.filter(exam=>exam.is_frozen).length}</span> semester-frozen</>
                 )}
               </p>
               {hasFilters && (
