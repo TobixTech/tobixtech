@@ -1,6 +1,7 @@
 import { updateSession } from "@/lib/supabase/middleware"
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
+import {selectMaintenanceRule,type MaintenanceRule} from "@/lib/site-maintenance"
 
 // Protected course content routes (PIN-gated)
 const protectedCourseRoutes = [
@@ -21,6 +22,36 @@ function needsSupabaseSession(pathname: string): boolean {
   )
 }
 
+// Short-lived in-memory snapshot reduces latency for normal public pages.
+// Admin saves become effective on the next cache refresh (at most ~10 seconds).
+let maintenanceCache:{expires:number;rules:MaintenanceRule[]}|null=null
+async function activeMaintenanceRules():Promise<MaintenanceRule[]> {
+ if(maintenanceCache && Date.now()<maintenanceCache.expires)return maintenanceCache.rules
+ const url=process.env.NEXT_PUBLIC_SUPABASE_URL
+ const key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+ if(!url||!key)return []
+ try {
+  const controller=new AbortController()
+  const timeout=setTimeout(()=>controller.abort(),1500)
+  try{
+   const endpoint=url.replace(/\\/$/,"")+"/rest/v1/site_maintenance_rules?select=path,enabled,include_children,title,message&enabled=eq.true"
+   const response=await fetch(endpoint,{headers:{apikey:key,Authorization:"Bearer "+key},cache:"no-store",signal:controller.signal})
+   if(!response.ok)throw new Error("Status rules unavailable")
+   const rules=await response.json() as MaintenanceRule[]
+   maintenanceCache={rules,expires:Date.now()+10000}
+   return rules
+  }finally{clearTimeout(timeout)}
+ }catch{
+  // Keep the last successfully loaded policy on transient outages.
+  return maintenanceCache?.rules??[]
+ }
+}
+function bypassMaintenance(path:string):boolean {
+ return ["/admin","/auth","/api","/maintenance","/_next"].some(root=>path===root||path.startsWith(root+"/")) ||
+  path==="/robots.txt" || path==="/ads.txt" || path==="/sitemap.xml" ||
+  path==="/favicon.ico" || /\\.(?:css|js|json|xml|txt|svg|png|jpe?g|gif|webp|ico|woff2?|map|pdf)$/i.test(path)
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
@@ -31,6 +62,22 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith("/api/paystack/webhook")
   ) {
     return NextResponse.next()
+  }
+
+  // Full-site and per-page maintenance. Never intercept admin, auth, APIs or assets.
+  if ((request.method==="GET" || request.method==="HEAD") && !bypassMaintenance(pathname)) {
+    const rule=selectMaintenanceRule(pathname,await activeMaintenanceRules())
+    if(rule){
+      const destination=request.nextUrl.clone()
+      destination.pathname="/maintenance"
+      destination.search=""
+      destination.searchParams.set("title",rule.title)
+      destination.searchParams.set("message",rule.message)
+      destination.searchParams.set("requested",pathname)
+      return NextResponse.rewrite(destination,{status:503,headers:{
+       "Cache-Control":"no-store,max-age=0","X-Robots-Tag":"noindex,nofollow","Retry-After":"600"
+      }})
+    }
   }
 
   // Course PIN protection (keep existing logic)
