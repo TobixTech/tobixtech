@@ -149,6 +149,7 @@ export default function ExamAttemptClient({
   const [result, setResult] = useState<Result | null>(null)
   const [reviewIndex,setReviewIndex]=useState<number|null>(null)
   const [showExplanation,setShowExplanation]=useState(false)
+  const [showTopics,setShowTopics]=useState(false)
   const autoSubmitted = useRef(false)
   const [restoring, setRestoring] = useState(true)
   const [startedAt, setStartedAt] = useState("")
@@ -456,10 +457,10 @@ export default function ExamAttemptClient({
 
         {result ? (
           <section className="classic-cbt-rise mt-6">
-            <div className={`classic-cbt-hero relative overflow-hidden rounded-[1.75rem] border p-7 text-center sm:p-11 ${result.passed ? "border-emerald-500/25" : "border-amber-500/25"}`}>
-              <span className={`mx-auto flex h-12 w-12 items-center justify-center rounded-2xl ${result.passed ? "bg-emerald-400/10 text-emerald-300" : "bg-amber-400/10 text-amber-300"}`}><Trophy size={26}/></span>
+            <div className={`classic-cbt-hero relative overflow-hidden rounded-[1.75rem] border p-4 text-center sm:p-8 ${result.passed ? "border-emerald-500/25" : "border-amber-500/25"}`}>
+              <span className={`mx-auto flex h-10 w-10 items-center justify-center rounded-2xl ${result.passed ? "bg-emerald-400/10 text-emerald-300" : "bg-amber-400/10 text-amber-300"}`}><Trophy size={26}/></span>
               <p className={`mt-5 text-xs font-bold uppercase tracking-[0.16em] ${result.passed ? "text-emerald-300" : "text-amber-300"}`}>{result.passed ? "Passed · exam complete" : "Needs more practice"}</p>
-              <div className="classic-cbt-score-ring mx-auto mt-6 flex h-44 w-44 items-center justify-center rounded-full p-2.5" style={{"--cbt-score": `${Math.min(100,Math.max(0,result.percentage))}%`} as React.CSSProperties}><div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-[#0b2135]"><span className="text-4xl font-extrabold tabular-nums tracking-tight">{result.percentage}%</span><span className="mt-1 text-[10px] font-bold uppercase tracking-[.16em] text-cyan-200">Final score</span></div></div>
+              <div className="classic-cbt-score-ring mx-auto mt-3 flex h-28 w-28 sm:h-36 sm:w-36 items-center justify-center rounded-full p-2.5" style={{"--cbt-score": `${Math.min(100,Math.max(0,result.percentage))}%`} as React.CSSProperties}><div className="flex h-full w-full flex-col items-center justify-center rounded-full bg-[#0b2135]"><span className="text-3xl font-extrabold tabular-nums tracking-tight">{result.percentage}%</span><span className="mt-1 text-[10px] font-bold uppercase tracking-[.16em] text-cyan-200">Final score</span></div></div>
               <p className="mt-2 text-sm text-slate-400">{result.correct_answers} correct · {result.wrong_answers} incorrect · {result.unanswered_questions} unanswered</p>
               <p className="mt-2 text-xs text-slate-500">Pass mark: {result.pass_mark}% · Time used: {Math.floor(result.time_used_seconds / 60)}m {result.time_used_seconds % 60}s</p>
               {result.timed_out && <p className="mt-3 text-sm font-medium text-rose-300">The time limit was exceeded, so this attempt is recorded as failed.</p>}
