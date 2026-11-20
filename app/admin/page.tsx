@@ -71,6 +71,7 @@ import { LearningLibraryTab } from "./learning-library-tab"
 import { StudentFeedbackTab } from "./student-feedback-tab"
 import { MediaStorageTab } from "./media-storage-tab"
 import { AdStudio } from "./ad-studio"
+import { SiteMaintenanceTab } from "./site-maintenance-tab"
 
 
 type Tab =
@@ -84,6 +85,7 @@ type Tab =
   | "agreements"
   | "chat_history"
   | "ads"
+  | "site_maintenance"
   | "partner_applications"
   | "settings"
   | "roommate_matching"
@@ -1249,6 +1251,7 @@ export default function AdminPage() {
       count: partnerApplications.filter((a) => a.status === "pending").length,
     },
     { id: "settings", label: "Site Settings", icon: <Settings size={14} /> },
+    { id: "site_maintenance", label: "Page Availability", icon: <Settings2 size={14} /> },
   { id: "community", label: "Community Page", icon: <MessageCircle size={14} /> },
   { id: "payment_receipts", label: "Payment Receipts", icon: <CreditCard size={14} /> },
   { id: "learning_library", label: "Learning Library", icon: <BookOpen size={14} /> },
@@ -2703,6 +2706,7 @@ export default function AdminPage() {
 
             {/* ===== AD STUDIO: CAMPAIGNS / PLACEMENTS / NETWORKS / ANALYTICS ===== */}
             {tab === "ads" && <AdStudio />}
+             {tab === "site_maintenance" && <SiteMaintenanceTab />}
 
             {/* ===== EMAIL CAMPAIGNS ===== */}
             {tab === "email_campaigns" && <EmailCampaignsTab />}
