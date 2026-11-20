@@ -199,7 +199,7 @@ export function AdStudio(){
    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">{metrics.map(m=><div key={m.label} className="min-w-0 rounded-xl border border-slate-700 bg-[#0d1c2e] p-3 sm:rounded-2xl sm:p-4"><m.icon size={17} className="text-cyan-300"/><p className="mt-2 text-xl font-extrabold tabular-nums sm:text-2xl">{m.value}</p><p className="mt-1 text-[11px] text-slate-400">{m.label}</p></div>)}</div>
    <nav aria-label="Ad Studio sections" className="flex w-full gap-2 overflow-x-auto pb-1">
     {([{key:"campaigns",label:"Campaigns",icon:Megaphone},{key:"placements",label:"Placements",icon:Layers3},
-       {key:"networks",label:"Ad networks",icon:MonitorSmartphone},{key:"inquiries",label:`Enquiries${newInquiries?` (${newInquiries})`:""}`,icon:Wallet},{key:"analytics",label:"Performance",icon:BarChart3}] as const)
+       {key:"networks",label:"Networks & pop-up",icon:MonitorSmartphone},{key:"inquiries",label:`Enquiries${newInquiries?` (${newInquiries})`:""}`,icon:Wallet},{key:"analytics",label:"Performance",icon:BarChart3}] as const)
       .map(t=><button key={t.key} type="button" onClick={()=>{setPage(t.key);setDraft(null)}} className={selectTab(page===t.key)}><t.icon size={15}/>{t.label}</button>)}
    </nav>
    {page==="campaigns"&&<section className="space-y-4">
