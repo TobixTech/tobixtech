@@ -12,6 +12,8 @@ export async function GET(request:NextRequest){
  // Explicit extra house placements do not consume duplicate external tags.
  // The override can only limit delivery to internal campaigns.
  const internalOnly=request.nextUrl.searchParams.get("source")==="internal"
+ const uuid=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
+ const avoid=new Set((request.nextUrl.searchParams.get("avoid")||"").split(",").slice(0,15).filter(id=>uuid.test(id)))
  const db=createServiceClient()
  const {data:slot,error:slotErr}=await db.from("ad_placements").select("*").eq("slot_key",key).maybeSingle()
  if(slotErr){console.error("[ads/deliver] registry",slotErr.code);return NextResponse.json({error:"Ad service unavailable"},{status:503})}
@@ -31,9 +33,10 @@ export async function GET(request:NextRequest){
  // The legacy 'frequency' number used to silently suppress every pop-up:
  // an interstitial with frequency=40 never showed on the first visit.
  // Interstitial timing/exposure is now globally controlled, not campaign frequency.
- const eligible=possible.filter(ad=>key==="interstitial_global"||
-   !ad.frequency || ad.frequency<=1 || (rotation+1)%ad.frequency===0)
- const chosen=eligible.length?eligible[rotation%eligible.length]:null
+ const eligible=possible
+ const fresh=eligible.filter(ad=>!avoid.has(ad.id))
+ const selectable=fresh.length?fresh:eligible
+ const chosen=selectable.length?selectable[rotation%selectable.length]:null
  let network:Extract<DeliveredAd,{kind:"network"}>|null=null
  if(!internalOnly && spec.networkAllowed && slot.network_enabled){
    const viewport=Number(request.nextUrl.searchParams.get("vw")||1024)
@@ -55,7 +58,9 @@ export async function GET(request:NextRequest){
   (slot.delivery_mode==="alternate"&&rotation%2===1)
  ))
  const output:DeliveredAd=useNetwork&&network?network:
-  chosen?{kind:"campaign",slot:key,campaign:{...chosen,advertiser_kind:chosen.advertiser_kind==="direct"?"direct":"house"} as AdCampaign}:
+  chosen?{kind:"campaign",slot:key,campaign:{...chosen,advertiser_kind:chosen.advertiser_kind==="direct"?"direct":"house"} as AdCampaign,
+    rotate_after_seconds:key==="interstitial_global"||spec.variant==="floating"?0:(slot.rotation_seconds??45),
+    eligible_campaigns:eligible.length}:
   network||empty
  return NextResponse.json(output,{headers:{"Cache-Control":"no-store","X-Robots-Tag":"noindex"}})
 }

@@ -146,7 +146,7 @@ export function AdStudio(){
   try{
    const r=await fetch("/api/admin/ad-studio",{method:"PATCH",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({section:"placement",slot_key:slot.slot_key,active:slot.active,delivery_mode:slot.delivery_mode,
-      network_enabled:slot.network_enabled,network_slot_id:slot.network_slot_id})})
+      network_enabled:slot.network_enabled,network_slot_id:slot.network_slot_id,rotation_seconds:slot.rotation_seconds})})
    const body=await r.json();if(!r.ok)throw new Error(body.error||"Unable to save placement")
    setMessage(`${slot.label} saved.`);await load()
   }catch(e){setError(e instanceof Error?e.message:"Could not save placement")}finally{setWorking(false)}
@@ -324,6 +324,15 @@ export function AdStudio(){
          <option value="internal_first">Own ads first</option><option value="network_first">External network first</option><option value="alternate">Alternate</option></select></Field>
         <Field title="Legacy AdSense unit ID (optional)"><input className={input} inputMode="numeric" value={edit.network_slot_id||""} placeholder="1234567890" onChange={e=>setSlotEdits(v=>({...v,[slot.slot_key]:{...edit,network_slot_id:e.target.value}}))}/></Field>
         <label className="flex items-center gap-2 text-xs text-slate-300 sm:col-span-2"><input type="checkbox" className="accent-cyan-400" checked={edit.network_enabled} onChange={e=>setSlotEdits(v=>({...v,[slot.slot_key]:{...edit,network_enabled:e.target.checked}}))}/> Allow external network on this placement (Adsterra first)</label>
+       </div>}
+       {slot.slot_key!=="interstitial_global"&&slot.variant!=="floating"&&<div className="mt-3 max-w-sm">
+        <Field title="Rotate own/direct sponsor cards when visible">
+         <select className={input} value={edit.rotation_seconds??45}
+          onChange={e=>setSlotEdits(v=>({...v,[slot.slot_key]:{...edit,rotation_seconds:Number(e.target.value)}}))}>
+          <option value={0}>Off</option>{[30,45,60,90,120,180].map(sec=><option key={sec} value={sec}>Every {sec} seconds</option>)}
+         </select>
+        </Field>
+        <p className="mt-1 text-xs leading-5 text-slate-400">Only changes if 2+ matching campaigns are available. Does not reload Adsterra.</p>
        </div>}
        <button type="button" disabled={working} onClick={()=>void savePlacement(edit)} className={btn+" mt-3 w-full sm:w-auto"}><Check size={15}/> Save placement</button>
       </article>

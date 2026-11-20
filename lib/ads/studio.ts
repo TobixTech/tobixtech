@@ -21,7 +21,7 @@ export type AdCampaign = {
 export type AdSlotSettings = {
  slot_key:SlotKey;label:string;page_target:AdTarget;variant:AdVariant;
  active:boolean;delivery_mode:DeliveryMode;network_enabled:boolean;
- network_slot_id:string|null;sort_order:number
+ network_slot_id:string|null;sort_order:number;rotation_seconds:number
 }
 export type NetworkUnit =
  | {provider:"adsense";publisher_id:string;slot_id:string}
@@ -63,7 +63,7 @@ export function adsterraUnitForSlot(slot:SlotKey,viewportWidth=1024):Extract<Net
  return null
 }
 export type DeliveredAd =
- | {kind:"campaign";slot:SlotKey;campaign:AdCampaign}
+ | {kind:"campaign";slot:SlotKey;campaign:AdCampaign;rotate_after_seconds?:number;eligible_campaigns?:number}
  | {kind:"network";slot:SlotKey;unit:NetworkUnit}
  | {kind:"empty";slot:SlotKey}
 
