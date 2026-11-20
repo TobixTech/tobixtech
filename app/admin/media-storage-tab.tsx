@@ -5,7 +5,7 @@ import {HardDrive,RefreshCw,Cloud,ShieldCheck,AlertTriangle} from "lucide-react"
 
 type Item={id:string;file_name:string;purpose:string;visibility:string;bytes:number;
  status:string;r2_ready:boolean;b2_ready:boolean;created_at:string}
-type Report={configured:{r2:boolean;b2:boolean};total:number;assets:Item[]}
+type Report={configured:{r2:boolean;b2:boolean};configurationIssues?:{r2:string[];b2:string[]};total:number;assets:Item[]}
 const fmt=(v:number)=>v>=1048576?`${(v/1048576).toFixed(1)} MB`:`${Math.round(v/1024)} KB`
 export function MediaStorageTab(){
  const [data,setData]=useState<Report|null>(null)
@@ -35,6 +35,7 @@ export function MediaStorageTab(){
   {data&&!data.configured.b2&&<div role="status" className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-sm text-amber-100">
    <p className="font-bold">Backups are not configured</p>
    <p className="mt-1 leading-6">Cloudflare R2 is the primary store, but Backblaze B2 is not configured. Files are not fully protected until both providers contain verified copies. Set up a private B2 bucket and configure B2_ENDPOINT, B2_REGION, B2_BUCKET, B2_ACCESS_KEY_ID and B2_SECRET_ACCESS_KEY in the server-only Vercel environment variables, then redeploy. Never paste secret keys into this page or chat.</p>
+   {!!data.configurationIssues?.b2?.length&&<div className="mt-3 rounded-lg border border-amber-300/25 p-3"><p className="font-semibold">Configuration checks:</p><ul className="mt-1 list-inside list-disc">{data.configurationIssues.b2.map(issue=><li key={issue}>{issue}</li>)}</ul></div>}
    <p className="mt-2 text-amber-200">Existing uploads will not back up automatically just because credentials are added. They need a separate, authorized replication and verification process.</p>
   </div>}
   {data&&data.assets.some(i=>i.status==="pending")&&<p role="status" className="rounded-xl border border-sky-500/30 bg-sky-500/10 p-3 text-sm text-sky-100">Some uploads are still pending. Check the upload flow and verify the underlying objects before marking them ready; refreshing this page cannot retry an upload.</p>}
