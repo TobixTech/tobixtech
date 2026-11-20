@@ -327,9 +327,9 @@ export function AdStudio(){
       </Field>
       <button type="button" disabled={working} onClick={()=>void saveRuntime()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-cyan-300 px-4 font-bold text-slate-950 disabled:opacity-50"><Check size={16}/> Save pop-up timing</button>
      </div>
-    <div><h3 className="text-base font-bold">External ad network</h3><p className="mt-1 text-xs leading-5 text-slate-400">Connect your approved account. TobixFuoye never injects arbitrary third-party scripts from advertiser forms.</p></div>
+    <div><h3 className="text-base font-bold">External ad networks</h3><p className="mt-1 text-xs leading-5 text-slate-400">Adsterra is the intended next provider for native banners once you obtain approved, site-specific ad code. We will not guess third-party script URLs. AdSense remains optional and disabled until you enable it.</p></div>
     <div className="space-y-4 rounded-2xl border border-slate-700 bg-[#0c1e30] p-4 sm:p-5">
-     <div><p className="font-bold">Google AdSense</p><p className="mt-1 text-xs leading-5 text-slate-400">Manual responsive units only. The provider reports its own earnings; internal Ad Studio doesn't invent network revenue.</p></div>
+     <div><p className="font-bold">Optional: Google AdSense</p><p className="mt-1 text-xs leading-5 text-slate-400">Manual responsive units only. The provider reports its own earnings; internal Ad Studio doesn't invent network revenue.</p></div>
      <Field title="Publisher ID"><input className={input} placeholder="ca-pub-1234567890123456" value={networkForm.publisher_id} onChange={e=>setNetworkForm(v=>({...v,publisher_id:e.target.value}))}/></Field>
      <label className="flex items-center gap-2 text-xs font-semibold text-slate-200"><input type="checkbox" className="accent-cyan-400" checked={networkForm.enabled} onChange={e=>setNetworkForm(v=>({...v,enabled:e.target.checked}))}/> Enable AdSense after account approval</label>
      <p className="text-xs leading-5 text-slate-400">Next, open Placements and enter the ad-unit slot ID for each eligible location. Google ads cannot appear in our custom welcome pop-up or floating cards.</p>
