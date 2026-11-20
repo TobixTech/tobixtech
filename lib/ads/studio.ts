@@ -34,10 +34,10 @@ export const ADSTERRA_BANNERS = {
  "728x90":{key:"83a42dce4841248396098ea6b41bd047",width:728,height:90,src:"https://bicea.org/22/83a42dce4841248396098ea6b41bd047"},
 } as const
 /** Adsterra currently approved exactly one native and two unique banner units. */
-export function adsterraUnitForSlot(slot:SlotKey):Extract<NetworkUnit,{provider:"adsterra"}>|null{
+export function adsterraUnitForSlot(slot:SlotKey,viewportWidth=1024):Extract<NetworkUnit,{provider:"adsterra"}>|null{
  if(slot==="exam_catalog"||slot==="talk_feed")return {provider:"adsterra",format:"native",key:ADSTERRA_NATIVE.key}
  if(["home_inline","home_feature_large","courses_header"].includes(slot)){
-  const b=ADSTERRA_BANNERS["728x90"]
+  const b=viewportWidth<760?ADSTERRA_BANNERS["300x250"]:ADSTERRA_BANNERS["728x90"]
   return {provider:"adsterra",format:"banner",key:b.key,width:b.width,height:b.height}
  }
  if(["exam_catalog_secondary","exam_intro","exam_review","sitewide_inline","sitewide_footer",
