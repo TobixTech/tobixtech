@@ -336,7 +336,7 @@ export function AdStudio(){
        <span className={`rounded-full px-3 py-1 text-[11px] font-bold ${data?.adsterra.enabled?"bg-emerald-300/10 text-emerald-200":"bg-amber-300/10 text-amber-200"}`}>{data?.adsterra.enabled?"Enabled":"Paused"}</span>
       </div>
       <p className="mt-3 text-sm leading-7 text-slate-300">TobixFuoye will use Adsterra Native Banners and standard Banners in our designated sponsored slots. Internal and directly sold sponsor campaigns remain supported.</p>
-      <p className="mt-3 text-xs leading-6 text-slate-300">Approved Adsterra code integrated: Native Banner, 300×250 and 728×90. Your second 300×250 snippet is identical. A separate 320×50 snippet has not been provided.</p>
+      <p className="mt-3 text-xs leading-6 text-slate-300">Approved Adsterra code integrated: Native Banner, 300×250, 320×50 and 728×90. Your second 300×250 snippet was identical, and the separate 320×50 mobile code has now been added.</p>
        <p className="mt-3 rounded-xl border border-cyan-300/20 bg-cyan-300/5 p-3 text-xs leading-6 text-cyan-100">To show external advertisements, enable Adsterra here and open Placements to allow the network in selected public slots. Choose “External network first” or “Alternate.” Existing direct and internal promotions remain available.</p>
        <div className="mt-4 flex flex-wrap gap-3">
         <button type="button" disabled={working||Boolean(data?.adsterra.enabled)}
