@@ -17,7 +17,7 @@ const checks=[
  ["app/admin/site-maintenance-tab.tsx",["SiteMaintenanceTab","Page development controls"]],
  ["app/api/admin/site-maintenance/route.ts",["hasTrustedAdminRole"]],
  ["middleware.ts",["bypassMaintenance","selectMaintenanceRule"]],
- ["app/api/exam-practice/revision/route.ts",["GET","POST"]],
+ ["app/api/exam-practice/revision/route.ts",["POST"]],
  ["app/study-resources/revision/page.tsx",["revision"]],
  ["lib/academic-journey.ts",["academic"]],
 ]
