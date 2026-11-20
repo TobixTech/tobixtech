@@ -1,7 +1,7 @@
 import {NextRequest,NextResponse} from "next/server"
 import {createServiceClient} from "@/lib/supabase/service"
 import {safeAdHref,safeAdImage} from "@/lib/ads/ad-policy"
-import {isSlotKey,SLOT_INFO,type AdCampaign,type DeliveredAd} from "@/lib/ads/studio"
+import {isSlotKey,SLOT_INFO,adsterraUnitForSlot,type AdCampaign,type DeliveredAd} from "@/lib/ads/studio"
 export const dynamic="force-dynamic"
 
 export async function GET(request:NextRequest){
@@ -31,8 +31,15 @@ export async function GET(request:NextRequest){
  const eligible=possible.filter(ad=>key==="interstitial_global"||
    !ad.frequency || ad.frequency<=1 || (rotation+1)%ad.frequency===0)
  const chosen=eligible.length?eligible[rotation%eligible.length]:null
- let network:null|{kind:"network";slot:typeof key;unit:{provider:"adsense";publisher_id:string;slot_id:string}}=null
- if(spec.networkAllowed&&slot.network_enabled&&/^\d{5,30}$/.test(slot.network_slot_id||"")){
+ let network:Extract<DeliveredAd,{kind:"network"}>|null=null
+ if(spec.networkAllowed && slot.network_enabled){
+   const approvedUnit=adsterraUnitForSlot(key)
+   if(approvedUnit){
+     const {data:settings,error:settingsError}=await db.from("ad_network_settings").select("enabled").eq("provider","adsterra").maybeSingle()
+     if(!settingsError&&settings?.enabled)network={kind:"network",slot:key,unit:approvedUnit}
+   }
+ }
+ if(!network&&spec.networkAllowed&&slot.network_enabled&&/^\d{5,30}$/.test(slot.network_slot_id||"")){
    const {data:config}=await db.from("ad_network_settings").select("publisher_id,enabled").eq("provider","adsense").maybeSingle()
    if(config?.enabled&&/^ca-pub-\d{16}$/.test(config.publisher_id||"")){
      network={kind:"network",slot:key,unit:{provider:"adsense",publisher_id:config.publisher_id,slot_id:slot.network_slot_id}}
