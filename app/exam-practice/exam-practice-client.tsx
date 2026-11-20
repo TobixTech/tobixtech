@@ -241,8 +241,8 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
           featured={exams.find(exam => exam.total_questions > 0) ?? null}
           loading={loading}
         />
-        <Link href="/exam-practice/revision" className="mt-5 flex min-h-20 items-center justify-between gap-3 rounded-2xl border border-cyan-500/30 bg-cyan-500/10 p-4 transition hover:border-cyan-400">
-          <span><span className="block text-base font-bold">Smart Revision</span><span className="mt-1 block text-xs text-slate-600 dark:text-slate-300">Retry your missed questions. Learn from mistakes and build recall.</span></span>
+        <Link href="/study-resources/revision" className="mt-5 flex min-h-20 items-center justify-between gap-3 rounded-2xl border border-cyan-500/30 bg-cyan-500/10 p-4 transition hover:border-cyan-400">
+          <span><span className="block text-base font-bold">Smart Revision in Study Resources</span><span className="mt-1 block text-xs text-slate-600 dark:text-slate-300">Review missed questions and return to learning materials.</span></span>
           <ArrowRight size={20} className="shrink-0 text-cyan-500"/>
         </Link>
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
