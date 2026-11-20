@@ -6,6 +6,7 @@ import Link from "next/link"
 import useSWR from "swr"
 import {
   ArrowRight,
+  BarChart3,
   Bookmark,
   BookmarkCheck,
   BookOpen,
@@ -241,9 +242,13 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
           featured={exams.find(exam => exam.total_questions > 0) ?? null}
           loading={loading}
         />
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <Link href="/exam-practice/attempts" className="study-entrance group flex min-h-16 items-center justify-between rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-[0_10px_30px_-22px_rgba(8,48,64,.4)] transition hover:-translate-y-1 hover:border-cyan-300 dark:border-slate-800 dark:bg-slate-900">
             <span className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700 dark:bg-cyan-400/10 dark:text-cyan-300"><Clock3 size={20}/></span><span><strong className="block text-sm">Continue studying</strong><span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">Resume your recent CBT attempts</span></span></span>
+            <ArrowRight size={18} className="text-cyan-700 transition-transform group-hover:translate-x-1 dark:text-cyan-300"/>
+          </Link>
+          <Link href="/exam-practice/progress" className="study-entrance group flex min-h-16 items-center justify-between rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-[0_10px_30px_-22px_rgba(8,48,64,.4)] transition hover:-translate-y-1 hover:border-cyan-300 dark:border-slate-800 dark:bg-slate-900">
+            <span className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-400/10 dark:text-teal-300"><BarChart3 size={20}/></span><span><strong className="block text-sm">My study progress</strong><span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">Scores, weak topics and study goals</span></span></span>
             <ArrowRight size={18} className="text-cyan-700 transition-transform group-hover:translate-x-1 dark:text-cyan-300"/>
           </Link>
           <Link href="/exam-practice/bookmarks" className="study-entrance group flex min-h-16 items-center justify-between rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-[0_10px_30px_-22px_rgba(8,48,64,.4)] transition hover:-translate-y-1 hover:border-cyan-300 dark:border-slate-800 dark:bg-slate-900">

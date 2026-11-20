@@ -84,6 +84,9 @@ export default function CbtResultPage(){
             Review every answer <ArrowRight size={18}/>
           </Link>
         </section>
+        <Link href="/exam-practice/progress" className="mt-4 flex min-h-12 items-center justify-between rounded-xl border border-cyan-200 bg-cyan-50 px-5 text-sm font-bold text-cyan-900 hover:border-cyan-400 dark:border-cyan-500/30 dark:bg-cyan-500/10 dark:text-cyan-200">
+          See my classic CBT study progress <ArrowRight size={17}/>
+        </Link>
         <div className="mt-5 flex flex-wrap justify-between gap-3 rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
           <span className="inline-flex items-center gap-1.5"><Clock3 size={15}/> Started: {readableTime(result.started_at)}</span>
           <span>Submitted: {readableTime(result.submitted_at)}</span>

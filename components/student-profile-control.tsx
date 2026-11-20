@@ -1,7 +1,8 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { CheckCircle2, ChevronDown, Loader2, UserRound } from "lucide-react"
+import Link from "next/link"
+import { BarChart3, CheckCircle2, ChevronDown, Loader2, UserRound } from "lucide-react"
 import { EmailGateModal } from "@/components/email-gate-modal"
 import { ensureProfile, getDeviceId, getLocalEmail, getLocalUserInfo } from "@/lib/user-profile"
 
@@ -120,7 +121,11 @@ export function StudentProfileControl() {
             </button>
           )}
           {error && <p role="alert" className="mt-2 text-xs text-rose-600 dark:text-rose-300">{error}</p>}
-          <button type="button" onClick={() => { setMenuOpen(false); setModalOpen(true) }} className="mt-4 w-full rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-cyan-500 hover:text-cyan-800 dark:border-slate-700 dark:text-slate-200 dark:hover:text-cyan-200">
+          <Link href="/exam-practice/progress" onClick={() => setMenuOpen(false)}
+            className="mt-4 flex min-h-11 w-full items-center gap-2 rounded-xl bg-cyan-800 px-4 text-sm font-bold text-white hover:bg-cyan-700">
+            <BarChart3 size={17}/> My study progress
+          </Link>
+          <button type="button" onClick={() => { setMenuOpen(false); setModalOpen(true) }} className="mt-2 w-full rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-cyan-500 hover:text-cyan-800 dark:border-slate-700 dark:text-slate-200 dark:hover:text-cyan-200">
             Update profile
           </button>
         </div>
