@@ -7,7 +7,7 @@ import {AdCreative} from "@/components/ads/ad-creative"
 import {AdSenseUnit} from "@/components/ads/adsense-unit"
 import {AdsterraUnit} from "@/components/ads/adsterra-unit"
 
-export function AdSlot({slot,adIndex=0,dismissKey}:{slot:SlotKey;adIndex?:number;dismissKey?:string}){
+export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;adIndex?:number;dismissKey?:string;source?:"auto"|"internal"}){
  const [delivery,setDelivery]=useState<DeliveredAd|null>(null)
  const [dismissed,setDismissed]=useState(false)
  const root=useRef<HTMLDivElement>(null)
@@ -29,7 +29,7 @@ export function AdSlot({slot,adIndex=0,dismissKey}:{slot:SlotKey;adIndex?:number
    rotation.current=Number.isSafeInteger(previous)?previous:adIndex
    sessionStorage.setItem(key,String(rotation.current+1))
   }catch{rotation.current=adIndex}
-  fetch(`/api/ads/deliver?slot=${encodeURIComponent(slot)}&rotation=${rotation.current}&vw=${typeof window!=="undefined"?Math.max(320,Math.min(1920,window.innerWidth)):1024}`,{signal:controller.signal,cache:"no-store"})
+  fetch(`/api/ads/deliver?slot=${encodeURIComponent(slot)}&rotation=${rotation.current}&vw=${typeof window!=="undefined"?Math.max(320,Math.min(1920,window.innerWidth)):1024}&source=${source}`,{signal:controller.signal,cache:"no-store"})
    .then(async response=>{if(!response.ok)throw new Error("Ad inventory unavailable");return response.json() as Promise<DeliveredAd>})
    .then(result=>{
     if(!mounted)return
@@ -44,7 +44,7 @@ export function AdSlot({slot,adIndex=0,dismissKey}:{slot:SlotKey;adIndex?:number
    })
    .catch(()=>{})
   return()=>{mounted=false;controller.abort()}
- },[slot,dismissalKey,adIndex])
+ },[slot,dismissalKey,adIndex,source])
  useEffect(()=>{
   if(!delivery||delivery.kind!=="campaign"||!root.current||dismissed||tracked.current)return
   const adId=delivery.campaign.id

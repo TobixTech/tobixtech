@@ -41,11 +41,17 @@ export function AdCreative({ad,slot,variant=ad.variant,onDismiss,onClick,preview
    <div className="mt-3">{link}</div>
  </aside>
  if(variant==="card")return <aside aria-label={sourceLabel} data-ad-slot={slot}
-   className="min-w-0 overflow-hidden rounded-2xl border border-cyan-300/20 bg-[#102032] p-3 text-white sm:p-4">
+   className={`min-w-0 overflow-hidden rounded-2xl border border-cyan-300/20 bg-[#102032] p-3 text-white sm:p-4 ${slot==="exam_catalog"||slot==="exam_catalog_secondary"?"flex min-h-[265px] flex-col sm:min-h-[310px]":""}`}>
    <div className="flex items-center justify-between gap-2">{meta}{dismiss}</div>
-   <div className="mt-3 grid grid-cols-[68px_minmax(0,1fr)] gap-3 sm:grid-cols-[92px_minmax(0,1fr)]">
-     <div className="h-[78px] sm:h-[98px]">{picture}</div><div className="flex min-w-0 flex-col items-start gap-3">{heading}{link}</div>
-   </div>
+   {slot==="exam_catalog"||slot==="exam_catalog_secondary"?
+     <div className="mt-3 flex flex-1 flex-col gap-3">
+       <div className="h-28 w-full overflow-hidden rounded-xl sm:h-36">{picture}</div>
+       <div className="space-y-2">{heading}</div>
+       <div className="mt-auto pt-1">{link}</div>
+     </div>:
+     <div className="mt-3 grid grid-cols-[68px_minmax(0,1fr)] gap-3 sm:grid-cols-[92px_minmax(0,1fr)]">
+       <div className="h-[78px] sm:h-[98px]">{picture}</div><div className="flex min-w-0 flex-col items-start gap-3">{heading}{link}</div>
+     </div>}
  </aside>
  if(variant==="interstitial")return <div className="min-w-0 space-y-3 text-white">
    <div className="h-28 sm:h-40">{picture}</div>{meta}

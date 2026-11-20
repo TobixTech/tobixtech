@@ -403,9 +403,18 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                       </div>
                     </div>
                   </article>
-                  {((index + 1) % 2 === 0 || index === filteredExams.length - 1) && (
-                    <div className="min-w-0 self-center"><AdSlot slot={Math.floor(index/2)%2===0?"exam_catalog":"exam_catalog_secondary"} adIndex={Math.floor(index/2)} dismissKey={`exam-catalog-sponsored-${index}`} /></div>
-                  )}
+                  {((index + 1) % 3 === 0 || index === filteredExams.length - 1) && (() => {
+                    // Insert a sponsored card after roughly three exam cards.
+                    // Use each approved external publisher unit once per page,
+                    // then alternate in our own/direct-sponsored campaigns.
+                    const block = Math.floor(index / 3)
+                    const externalSlot = block === 0 ? "exam_catalog" : block === 2 ? "exam_catalog_secondary" : null
+                    return <div className="min-w-0 self-stretch" aria-label="Sponsored recommendation">
+                      <AdSlot slot={externalSlot ?? "exam_catalog_secondary"} adIndex={block}
+                        source={externalSlot ? "auto" : "internal"}
+                        dismissKey={`exam-catalog-sponsored-v4-${index}`} />
+                    </div>
+                  })()}
                   </Fragment>
                 )
               })}
