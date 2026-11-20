@@ -1,7 +1,21 @@
 # Adsterra chosen as TobixFuoye external network (20 Nov 2026)
 
+## Received publisher codes and integration status (20 Nov 2026)
+User-supplied snippets have been integrated into the ad renderer on this branch:
+- **Native Banner**: `https://bicea.org/21/be3acc47f2b62b703d6870757fe93135`, container `container-be3acc47f2b62b703d6870757fe93135`
+- **300×250 iframe banner**: `https://bicea.org/22/9a1d29d56eed0ac4f6ff93832245db8f`
+- **728×90 iframe banner**: `https://bicea.org/22/83a42dce4841248396098ea6b41bd047`
+- Snippets **#2 and #3 were identical**, so no 320×50 unit was received.
+- The supplied domain `bicea.org` also appears in contemporary Adsterra delivery examples, but only the exact user-supplied URLs are allowed.
+- Units are rendered in sandboxed iframes, labelled Advertisement. Display is suppressed when banner width exceeds mobile viewport. One active instance per ad key per route is used to avoid duplicate injection.
+- Server delivery requires **global Adsterra enabled AND per-placement network enabled**. The former is an admin-only control; both are currently disabled by default. AdSense may remain off.
+- Exact native/banner rendering, attribution and CPM need browser/Adsterra dashboard testing; a code commit alone cannot confirm ad impressions or earnings.
+- **Do not enable before test:** verify scripts display under iframe isolation, are non-disruptive on mobile, create no unexpected redirects and report impressions correctly.
+- If the sandbox prevents Adsterra delivery, evaluate a separately audited first-party DOM integration, not arbitrary script injection, before enabling.
+- Adsterra's own material allows native banners in the page body and provides configuration choices for mobile layouts. External tag behaviour can change.
+
 ## Current status
-The publisher chose Adsterra. This is a **selection and onboarding step**, not live Adsterra monetization. No network code was fabricated.
+The publisher chose Adsterra. This is a **selection and onboarding step**, not live Adsterra monetization. Only the publisher-supplied ad code is integrated; no network URLs were fabricated.
 
 - Supabase `ad_network_settings` now permits `provider='adsterra'` and has a disabled Adsterra row.
 - Existing AdSense configuration remains disabled and its legacy adapter is not used unless explicitly configured.
@@ -36,4 +50,4 @@ INSERT INTO public.ad_network_settings(provider,publisher_id,enabled)
 COMMIT;
 ```
 
-No sitewide external Adsterra script is injected until a trusted placement code has been reviewed and approved.
+The three approved user-supplied codes are whitelisted in the renderer, but external delivery remains off until QA and explicit dashboard enablement.
