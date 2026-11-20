@@ -141,6 +141,7 @@ export default function ExamAttemptClient({
   const [attemptId, setAttemptId] = useState("")
   const [answers, setAnswers] = useState<Record<string, "a" | "b" | "c" | "d">>({})
   const [activeIndex, setActiveIndex] = useState(0)
+  const [flaggedQuestions,setFlaggedQuestions]=useState<string[]>([])
   const [secondsLeft, setSecondsLeft] = useState(exam.duration_minutes * 60)
   const [starting, setStarting] = useState(false)
   const [submitting, setSubmitting] = useState(false)
@@ -406,6 +407,22 @@ export default function ExamAttemptClient({
     await submitAttempt(attemptId, answersRef.current)
   }
 
+  // Device-local flags are keyed to the specific attempt; they never affect scoring.
+  useEffect(()=>{
+    if(!attemptId||result){setFlaggedQuestions([]);return}
+    try {
+      const raw=window.localStorage.getItem("tbx-cbt-flags:"+attemptId)
+      const stored=raw?JSON.parse(raw):[]
+      setFlaggedQuestions(Array.isArray(stored)?stored.filter((id:unknown)=>typeof id==="string"&&questions.some(q=>q.id===id)):[])
+    }catch{setFlaggedQuestions([])}
+  },[attemptId,result,questions])
+  const toggleFlag=(id:string)=>{
+    setFlaggedQuestions(previous=>{
+      const next=previous.includes(id)?previous.filter(item=>item!==id):[...previous,id]
+      if(attemptId)try{window.localStorage.setItem("tbx-cbt-flags:"+attemptId,JSON.stringify(next))}catch{}
+      return next
+    })
+  }
   const formattedTime = `${Math.floor(secondsLeft / 60).toString().padStart(2, "0")}:${(secondsLeft % 60).toString().padStart(2, "0")}`
   const currentQuestion = questions[activeIndex]
   const resultByQuestion = new Map(result?.answers.map(answer => [answer.question_id, answer]) ?? [])
@@ -567,6 +584,12 @@ export default function ExamAttemptClient({
             <div className="classic-cbt-panel classic-cbt-sheen rounded-[1.65rem] border border-slate-700/70 p-5 sm:p-9">
               <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-bold uppercase tracking-[.12em] text-slate-400"><span className="inline-flex items-center gap-2 text-cyan-200"><Target size={15}/> Question {activeIndex + 1} <span className="text-slate-500">/ {questions.length}</span></span><span className="inline-flex items-center gap-2">{saveStatus==="saved" ? <Cloud size={14} className="text-emerald-300"/> : saveStatus==="offline" ? <CloudOff size={14} className="text-amber-300"/> : <Clock3 size={14} className="text-cyan-300"/>}{saveStatus==="saved"?"Answers synced":saveStatus==="saving"?"Saving answers…":saveStatus==="expired"?"Time expired":saveStatus==="offline"?"Saved on this device":""} · {Object.keys(answers).length} answered</span></div>
               <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-800"><div className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-cyan-200 transition-[width] duration-300" style={{ width: `${(Object.keys(answers).length / questions.length) * 100}%` }} /></div>
+              <div className="mt-5 flex items-center justify-between gap-3">
+                <span className="text-xs text-slate-400">{flaggedQuestions.length} flagged for later</span>
+                <button type="button" aria-pressed={flaggedQuestions.includes(currentQuestion.id)} onClick={()=>toggleFlag(currentQuestion.id)} className={"inline-flex min-h-11 items-center gap-2 rounded-xl border px-3 text-xs font-semibold "+(flaggedQuestions.includes(currentQuestion.id)?"border-amber-400 bg-amber-400/10 text-amber-200":"border-slate-600 text-slate-200")}>
+                  <Bookmark size={15}/>{flaggedQuestions.includes(currentQuestion.id)?"Flagged · remove":"Flag for review"}
+                </button>
+              </div>
               <h2 className="mt-9 whitespace-pre-wrap text-xl font-semibold leading-relaxed tracking-[-.02em] sm:text-2xl">{currentQuestion.question_text}</h2>
               {currentQuestion.figures?.map((figure,i)=><img key={i} src={figure.url} alt={figure.alt} className="mt-4 max-h-[440px] max-w-full rounded-xl border border-slate-200 bg-white object-contain p-2" />)}
               {currentQuestion.topic && <p className="mt-2 text-xs text-slate-500">{currentQuestion.topic}</p>}
