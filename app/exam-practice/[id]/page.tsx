@@ -69,17 +69,23 @@ export default async function ExamAttemptPage({ params }: PageProps) {
   // Only reviewed figures from published exams receive short-lived signed URLs.
   // No source scans or answer keys are publicly exposed.
   const {data:figures,error:figureError}=await db.from("practice_question_visuals")
-    .select("question_id,storage_path,alt_text")
+    .select("question_id,storage_path,alt_text,svg_markup")
     .in("question_id",(questions??[]).map(q=>q.id))
     .eq("transcription_status","reviewed")
   if(figureError) throw new Error("Unable to load exam diagrams")
   const figureMap=new Map<string,{url:string;alt:string}[]>()
   for(const figure of figures??[]){
-    const {data:signed,error:signError}=await db.storage.from("practice-math-figures")
-      .createSignedUrl(figure.storage_path,3600)
-    if(signError||!signed?.signedUrl) continue
+    let figureUrl:string
+    if(figure.svg_markup){
+      figureUrl="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(figure.svg_markup)
+    }else{
+      const {data:signed,error:signError}=await db.storage.from("practice-math-figures")
+        .createSignedUrl(figure.storage_path,3600)
+      if(signError||!signed?.signedUrl) continue
+      figureUrl=signed.signedUrl
+    }
     const list=figureMap.get(figure.question_id)??[]
-    list.push({url:signed.signedUrl,alt:figure.alt_text||"Mathematical figure"})
+    list.push({url:figureUrl,alt:figure.alt_text||"Mathematical figure"})
     figureMap.set(figure.question_id,list)
   }
   const visualQuestions=(questions??[]).map(question=>({
