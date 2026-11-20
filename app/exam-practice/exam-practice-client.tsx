@@ -408,11 +408,22 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                     // Use each approved external publisher unit once per page,
                     // then alternate in our own/direct-sponsored campaigns.
                     const block = Math.floor(index / 3)
-                    const externalSlot = block === 0 ? "exam_catalog" : block === 2 ? "exam_catalog_secondary" : null
-                    return <div className="min-w-0 self-stretch" aria-label="Sponsored recommendation">
-                      <AdSlot slot={externalSlot ?? "exam_catalog_secondary"} adIndex={block}
+                    // Each external slot has a distinct approved publisher code.
+                    // Other breaks keep our own and direct-sponsor cards in rotation.
+                    const externalSlot = block === 0 ? "exam_catalog" :
+                      block === 2 ? "exam_catalog_secondary" :
+                      block === 3 ? "exam_catalog_vertical" :
+                      block === 5 ? "exam_catalog_wide" : null
+                    const wide = externalSlot === "exam_catalog_wide"
+                    return <div className={`min-w-0 self-stretch ${wide ? "md:col-span-2 lg:col-span-3" : ""}`} aria-label="Sponsored recommendation">
+                      {wide ? <>
+                        <div className="hidden min-w-0 md:block"><AdSlot slot="exam_catalog_wide" adIndex={block}
+                          dismissKey={`exam-catalog-wide-v5-${index}`} /></div>
+                        <div className="md:hidden"><AdSlot slot="exam_catalog_secondary" adIndex={block}
+                          source="internal" dismissKey={`exam-catalog-house-mobile-v5-${index}`} /></div>
+                      </> : <AdSlot slot={externalSlot ?? "exam_catalog_secondary"} adIndex={block}
                         source={externalSlot ? "auto" : "internal"}
-                        dismissKey={`exam-catalog-sponsored-v4-${index}`} />
+                        dismissKey={`exam-catalog-sponsored-v5-${index}`} />}
                     </div>
                   })()}
                   </Fragment>
