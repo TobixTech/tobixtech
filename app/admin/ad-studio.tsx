@@ -14,6 +14,7 @@ type Studio={
  campaigns:FullCampaign[];slots:AdSlotSettings[];inquiries:SponsorInquiry[];
  runtime:{interstitial_enabled:boolean;interstitial_auto_close_seconds:number};
  network:{provider:"adsense";publisher_id:string|null;enabled:boolean};
+ adsterra:{provider:"adsterra";enabled:boolean};
  analytics:{overall:Stats;byCampaign:Record<string,Stats>;days:number}
 }
 type Page="campaigns"|"placements"|"networks"|"analytics"|"inquiries"
@@ -317,6 +318,20 @@ export function AdStudio(){
     })}</div>
    </section>}
    {page==="networks"&&<section className="max-w-2xl space-y-4">
+     <div className="rounded-2xl border border-cyan-400/30 bg-gradient-to-br from-[#103049] to-[#0b1d2b] p-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+       <p className="text-base font-extrabold text-cyan-200">Adsterra · Primary external network</p>
+       <span className="rounded-full bg-amber-300/10 px-3 py-1 text-[11px] font-bold text-amber-200">Awaiting approved ad codes</span>
+      </div>
+      <p className="mt-3 text-sm leading-7 text-slate-300">TobixFuoye will use Adsterra Native Banners and standard Banners in our designated sponsored slots. Internal and directly sold sponsor campaigns remain supported.</p>
+      <ol className="mt-4 list-decimal space-y-2 pl-5 text-xs leading-6 text-slate-300">
+       <li>Open your Adsterra <strong>Publisher</strong> account and add <strong>tobixfuoye.com.ng</strong>.</li>
+       <li>Request <strong>Native Banner</strong> and <strong>Banner</strong> units. Avoid Popunder, Social Bar and video for this launch.</li>
+       <li>After approval, open <strong>Websites → Get code</strong> for each unit. We need the complete exact code to validate its format and attach it safely.</li>
+       <li>Test your units on a preview site before enabling live delivery. Native ads require real provider inventory.</li>
+      </ol>
+      <p className="mt-4 rounded-xl border border-amber-300/15 bg-amber-300/5 p-3 text-xs leading-6 text-amber-100">Adsterra is registered in the database but intentionally disabled until real, approved placement codes are provided. No external ad views or revenue are being claimed.</p>
+     </div>
      <div className="space-y-4 rounded-2xl border border-cyan-500/30 bg-[#0c1e30] p-4 sm:p-5">
       <h3 className="text-base font-bold">Welcome pop-up controls</h3>
       <p className="text-xs leading-6 text-slate-400">For TobixFuoye-owned and direct-sponsor campaigns only. The pop-up can always be closed immediately, auto-dismisses, appears at most once per session and never interrupts a timed CBT exam.</p>
