@@ -5,6 +5,7 @@ export type SlotKey =
  | "accommodation_results" | "exam_catalog" | "study_resources_inline"
  | "talk_feed" | "talk_post" | "courses_header"
  | "admission_guide" | "jamb_corner"
+ | "sitewide_footer" | "sitewide_inline" | "exam_catalog_secondary" | "exam_intro" | "exam_review"
 
 export type AdSource = "house" | "direct"
 export type DeliveryMode = "internal_first" | "network_first" | "alternate"
@@ -22,13 +23,46 @@ export type AdSlotSettings = {
  active:boolean;delivery_mode:DeliveryMode;network_enabled:boolean;
  network_slot_id:string|null;sort_order:number
 }
-export type NetworkUnit = {provider:"adsense";publisher_id:string;slot_id:string}
+export type NetworkUnit =
+ | {provider:"adsense";publisher_id:string;slot_id:string}
+ | {provider:"adsterra";format:"native"|"banner";key:string;width?:number;height?:number}
+
+/** Approved publisher code only. Never accept arbitrary script URLs from requests. */
+export const ADSTERRA_NATIVE = {key:"be3acc47f2b62b703d6870757fe93135",src:"https://bicea.org/21/be3acc47f2b62b703d6870757fe93135"} as const
+export const ADSTERRA_BANNERS = {
+ "300x250":{key:"9a1d29d56eed0ac4f6ff93832245db8f",width:300,height:250,src:"https://bicea.org/22/9a1d29d56eed0ac4f6ff93832245db8f"},
+ "320x50":{key:"d7ab6b03d24f7263cac544832732d64f",width:320,height:50,src:"https://bicea.org/22/d7ab6b03d24f7263cac544832732d64f"},
+ "728x90":{key:"83a42dce4841248396098ea6b41bd047",width:728,height:90,src:"https://bicea.org/22/83a42dce4841248396098ea6b41bd047"},
+} as const
+/** Whitelisted publisher-supplied Native, 300x250, 320x50 and 728x90 units. */
+export function adsterraUnitForSlot(slot:SlotKey,viewportWidth=1024):Extract<NetworkUnit,{provider:"adsterra"}>|null{
+ if(slot==="exam_catalog"||slot==="talk_feed")return {provider:"adsterra",format:"native",key:ADSTERRA_NATIVE.key}
+ if(["home_inline","home_feature_large","courses_header"].includes(slot)){
+  const b=viewportWidth<760?ADSTERRA_BANNERS["320x50"]:ADSTERRA_BANNERS["728x90"]
+  return {provider:"adsterra",format:"banner",key:b.key,width:b.width,height:b.height}
+ }
+ if(slot==="sitewide_footer"||slot==="study_resources_inline"){
+  const b=viewportWidth<760?ADSTERRA_BANNERS["320x50"]:ADSTERRA_BANNERS["728x90"]
+  return {provider:"adsterra",format:"banner",key:b.key,width:b.width,height:b.height}
+ }
+ if(["exam_catalog_secondary","exam_intro","exam_review","sitewide_inline",
+     "accommodation_results","talk_post","admission_guide"].includes(slot)){
+  const b=ADSTERRA_BANNERS["300x250"]
+  return {provider:"adsterra",format:"banner",key:b.key,width:b.width,height:b.height}
+ }
+ return null
+}
 export type DeliveredAd =
  | {kind:"campaign";slot:SlotKey;campaign:AdCampaign}
  | {kind:"network";slot:SlotKey;unit:NetworkUnit}
  | {kind:"empty";slot:SlotKey}
 
 export const SLOT_INFO: Record<SlotKey,{label:string;description:string;target:AdTarget;variant:AdVariant;networkAllowed:boolean}> = {
+ sitewide_footer:{label:"Public footer",description:"Compact native promotion before the footer on eligible public pages",target:"all",variant:"short",networkAllowed:true},
+ sitewide_inline:{label:"Public inline",description:"Sponsored content block on informational public pages",target:"all",variant:"card",networkAllowed:true},
+ exam_catalog_secondary:{label:"CBT catalog repeated",description:"Additional native card among course cards; spaced apart from other promotions",target:"study",variant:"card",networkAllowed:true},
+ exam_intro:{label:"CBT introduction",description:"Sponsored recommendation before the timed test starts",target:"study",variant:"short",networkAllowed:true},
+ exam_review:{label:"CBT results",description:"Optional promotion after the student has finished and received a score",target:"study",variant:"short",networkAllowed:true},
  interstitial_global:{label:"Welcome promotion",description:"Short, skippable house or direct-sponsor message",target:"all",variant:"interstitial",networkAllowed:false},
  home_floating:{label:"Home corner",description:"Small dismissible corner promotion",target:"home",variant:"floating",networkAllowed:false},
  home_inline:{label:"Home feature",description:"Promotional strip after main content",target:"home",variant:"banner",networkAllowed:true},

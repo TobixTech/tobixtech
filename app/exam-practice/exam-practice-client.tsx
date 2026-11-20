@@ -399,9 +399,11 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                       </div>
                     </div>
                   </article>
-                  {(index === 2 || (index === filteredExams.length - 1 && index < 2)) && (
-                    <div className="min-w-0 self-center"><AdSlot slot="exam_catalog" dismissKey="exam-catalog-sponsor-v3" /></div>
-                  )}
+                  {((index + 1) % 2 === 0 || index === filteredExams.length - 1) && (
+                     <div className="min-w-0 self-center">
+                       <AdSlot slot={Math.floor(index / 2) % 2 === 0 ? "exam_catalog" : "exam_catalog_secondary"} adIndex={Math.floor(index / 2)} dismissKey={`exam-catalog-sponsored-${index}`} />
+                     </div>
+                   )}
                   </Fragment>
                 )
               })}

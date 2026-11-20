@@ -11,6 +11,7 @@ import { TobixEducationalOrgLd } from "@/components/seo/json-ld"
 import { ScreeningCalculatorProvider } from "@/components/screening-calculator"
 import { UserTrackingProvider } from "@/components/user-tracking-provider"
 import { InterstitialAdManager } from "@/components/interstitial-ad-manager"
+import { SitewideAdPlacements } from "@/components/ads/sitewide-ad-placements"
 import { WeeklyFeedbackPrompt } from "@/components/weekly-feedback-prompt"
 
 const inter = Inter({ subsets: ["latin"] })
@@ -291,7 +292,8 @@ export default function RootLayout({
             <div className="relative min-h-screen flex flex-col bg-background text-foreground">
               <Navigation />
               <main className="flex-1">{children}</main>
-              <Footer />
+              <SitewideAdPlacements />
+               <Footer />
             </div>
           </ScreeningCalculatorProvider>
           </UserTrackingProvider>
