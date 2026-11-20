@@ -18,7 +18,6 @@ import {
   Zap,
 } from "lucide-react"
 import { EmailGateModal } from "@/components/email-gate-modal"
-import { AdSlot } from "@/components/ads/ad-slot"
 import "./classic-cbt.css"
 import { ensureProfile, getDeviceId, getLocalEmail } from "@/lib/user-profile"
 import { clearClassicDraft, readClassicDraft, storeClassicDraft } from "@/lib/cbt/legacy-attempt-storage"
@@ -434,7 +433,6 @@ export default function ExamAttemptClient({
 
         {error && <p role="alert" className="mt-5 rounded-xl border border-rose-900 bg-rose-950/50 px-4 py-3 text-sm text-rose-200">{error}</p>}
 
-        {!result && !restoring && !attemptId && <div className="mt-5"><AdSlot slot="exam_intro" dismissKey="cbt-intro-sponsor" /></div>}
         {result ? (
           <section className="classic-cbt-rise mt-6">
             <div className={`classic-cbt-hero relative overflow-hidden rounded-[1.75rem] border p-7 text-center sm:p-11 ${result.passed ? "border-emerald-500/25" : "border-amber-500/25"}`}>
@@ -446,7 +444,6 @@ export default function ExamAttemptClient({
               {result.timed_out && <p className="mt-3 text-sm font-medium text-rose-300">The time limit was exceeded, so this attempt is recorded as failed.</p>}
               {!result.passed && !result.timed_out && <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-300">You need {result.pass_mark}% to pass. Use the topic breakdown and explanations below to plan your next revision, then try again.</p>}
             </div>
-            <div className="mt-5"><AdSlot slot="exam_review" dismissKey="cbt-result-sponsor" /></div>
             <section aria-labelledby="topic-feedback-title" className="classic-cbt-panel mt-5 rounded-[1.65rem] border border-slate-700/70 p-6 sm:p-8">
               <h3 id="topic-feedback-title" className="text-base font-semibold">Your revision map</h3>
               <p className="mt-1 text-sm text-slate-400">Start with the topics where you missed the most questions.</p>

@@ -5,7 +5,6 @@ import type {AdVariant} from "@/lib/ads/ad-policy"
 import {legacySlot,type DeliveredAd,type SlotKey} from "@/lib/ads/studio"
 import {AdCreative} from "@/components/ads/ad-creative"
 import {AdSenseUnit} from "@/components/ads/adsense-unit"
-import {AdsterraUnit} from "@/components/ads/adsterra-unit"
 
 export function AdSlot({slot,adIndex=0,dismissKey}:{slot:SlotKey;adIndex?:number;dismissKey?:string}){
  const [delivery,setDelivery]=useState<DeliveredAd|null>(null)
@@ -29,7 +28,7 @@ export function AdSlot({slot,adIndex=0,dismissKey}:{slot:SlotKey;adIndex?:number
    rotation.current=Number.isSafeInteger(previous)?previous:adIndex
    sessionStorage.setItem(key,String(rotation.current+1))
   }catch{rotation.current=adIndex}
-  fetch(`/api/ads/deliver?slot=${encodeURIComponent(slot)}&rotation=${rotation.current}&vw=${typeof window!=="undefined"?Math.max(320,Math.min(1920,window.innerWidth)):1024}`,{signal:controller.signal,cache:"no-store"})
+  fetch(`/api/ads/deliver?slot=${encodeURIComponent(slot)}&rotation=${rotation.current}`,{signal:controller.signal,cache:"no-store"})
    .then(async response=>{if(!response.ok)throw new Error("Ad inventory unavailable");return response.json() as Promise<DeliveredAd>})
    .then(result=>{
     if(!mounted)return
@@ -68,7 +67,7 @@ export function AdSlot({slot,adIndex=0,dismissKey}:{slot:SlotKey;adIndex?:number
   return()=>{observer.disconnect();if(timer)clearTimeout(timer)}
  },[delivery,dismissed,emit])
  if(!delivery||delivery.kind==="empty"||dismissed)return null
- if(delivery.kind==="network")return <div ref={root} className="min-w-0">{delivery.unit.provider==="adsterra" ? <AdsterraUnit unit={delivery.unit} slot={slot}/> : <AdSenseUnit unit={delivery.unit} slot={slot}/>}</div>
+ if(delivery.kind==="network")return <div ref={root} className="min-w-0"><AdSenseUnit unit={delivery.unit} slot={slot}/></div>
  const ad=delivery.campaign
  function dismiss(){
   setDismissed(true)
