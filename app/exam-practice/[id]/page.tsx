@@ -66,10 +66,29 @@ export default async function ExamAttemptPage({ params }: PageProps) {
     )
   }
 
+  // Only reviewed figures from published exams receive short-lived signed URLs.
+  // No source scans or answer keys are publicly exposed.
+  const {data:figures,error:figureError}=await db.from("practice_question_visuals")
+    .select("question_id,storage_path,alt_text")
+    .in("question_id",(questions??[]).map(q=>q.id))
+    .eq("transcription_status","reviewed")
+  if(figureError) throw new Error("Unable to load exam diagrams")
+  const figureMap=new Map<string,{url:string;alt:string}[]>()
+  for(const figure of figures??[]){
+    const {data:signed,error:signError}=await db.storage.from("practice-math-figures")
+      .createSignedUrl(figure.storage_path,3600)
+    if(signError||!signed?.signedUrl) continue
+    const list=figureMap.get(figure.question_id)??[]
+    list.push({url:signed.signedUrl,alt:figure.alt_text||"Mathematical figure"})
+    figureMap.set(figure.question_id,list)
+  }
+  const visualQuestions=(questions??[]).map(question=>({
+    ...question,figures:figureMap.get(question.id)??[],
+  }))
   return (
     <ExamAttemptClient
       exam={exam}
-      questions={questions ?? []}
+      questions={visualQuestions}
     />
   )
 }
