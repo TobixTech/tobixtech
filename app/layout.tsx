@@ -160,6 +160,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning className="bg-background">
       <head>
         <meta name="author" content="Ikeh Dominion" />
+        <meta name="monetag" content="c60cb707bf2c0d38f2c68b24d2601182" />
         <meta name="geo.region" content="NG-EK" />
         <meta name="geo.placename" content="Oye-Ekiti, Ekiti State, Nigeria" />
         <meta name="geo.position" content="7.7756;5.2986" />
