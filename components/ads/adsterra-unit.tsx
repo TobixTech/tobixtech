@@ -92,9 +92,8 @@ export function AdsterraUnit({unit,slot,onUnfilled}:AdsterraUnitProps){
  const height=unit.format==="native"?280:unit.height??250
  return <aside ref={shell} aria-label="Advertisement" data-ad-placement={slot} className="mx-auto flex w-full min-w-0 flex-col items-center gap-2 overflow-hidden rounded-2xl border border-slate-700 bg-[#0c2030] px-2 py-3">
   <span className="text-[10px] font-semibold uppercase tracking-[.15em] text-muted-foreground">Advertisement</span>
-  {!filled&&<span className="text-xs text-slate-400">Sponsored content loading…</span>}
   <iframe ref={frame} title={"Advertisement · "+slot} sandbox="allow-scripts allow-popups" loading="lazy"
     referrerPolicy="strict-origin-when-cross-origin" scrolling="no"
-    srcDoc={srcDoc} style={{border:0,width,maxWidth:"100%",height,display:"block",background:"transparent",opacity:filled?1:0}} />
+    srcDoc={srcDoc} style={{border:0,width,maxWidth:"100%",height,display:"block",background:"transparent"}} />
  </aside>
 }
