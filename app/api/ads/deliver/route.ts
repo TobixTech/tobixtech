@@ -1,7 +1,7 @@
 import {NextRequest,NextResponse} from "next/server"
 import {createServiceClient} from "@/lib/supabase/service"
 import {safeAdHref,safeAdImage} from "@/lib/ads/ad-policy"
-import {isSlotKey,SLOT_INFO,adsterraUnitForSlot,type AdCampaign,type DeliveredAd} from "@/lib/ads/studio"
+import {isSlotKey,SLOT_INFO,type AdCampaign,type DeliveredAd} from "@/lib/ads/studio"
 export const dynamic="force-dynamic"
 
 export async function GET(request:NextRequest){
@@ -38,14 +38,6 @@ export async function GET(request:NextRequest){
  const selectable=fresh.length?fresh:eligible
  const chosen=selectable.length?selectable[rotation%selectable.length]:null
  let network:Extract<DeliveredAd,{kind:"network"}>|null=null
- if(!internalOnly && spec.networkAllowed && slot.network_enabled){
-   const viewport=Number(request.nextUrl.searchParams.get("vw")||1024)
-   const approvedUnit=adsterraUnitForSlot(key,Number.isFinite(viewport)?Math.max(320,Math.min(1920,viewport)):1024)
-   if(approvedUnit){
-     const {data:settings,error:settingsError}=await db.from("ad_network_settings").select("enabled").eq("provider","adsterra").maybeSingle()
-     if(!settingsError&&settings?.enabled)network={kind:"network",slot:key,unit:approvedUnit}
-   }
- }
  if(!internalOnly && !network&&spec.networkAllowed&&slot.network_enabled&&/^\d{5,30}$/.test(slot.network_slot_id||"")){
    const {data:config}=await db.from("ad_network_settings").select("publisher_id,enabled").eq("provider","adsense").maybeSingle()
    if(config?.enabled&&/^ca-pub-\d{16}$/.test(config.publisher_id||"")){
