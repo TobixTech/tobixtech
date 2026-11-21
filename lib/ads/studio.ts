@@ -25,43 +25,7 @@ export type AdSlotSettings = {
 }
 export type NetworkUnit =
  | {provider:"adsense";publisher_id:string;slot_id:string}
- | {provider:"adsterra";format:"native"|"banner";key:string;width?:number;height?:number}
 
-/** Approved publisher code only. Never accept arbitrary script URLs from requests. */
-export const ADSTERRA_NATIVE = {key:"be3acc47f2b62b703d6870757fe93135",src:"https://bicea.org/21/be3acc47f2b62b703d6870757fe93135"} as const
-export const ADSTERRA_BANNERS = {
- "300x250":{key:"9a1d29d56eed0ac4f6ff93832245db8f",width:300,height:250,src:"https://bicea.org/22/9a1d29d56eed0ac4f6ff93832245db8f"},
- "320x50":{key:"d7ab6b03d24f7263cac544832732d64f",width:320,height:50,src:"https://bicea.org/22/d7ab6b03d24f7263cac544832732d64f"},
- "728x90":{key:"83a42dce4841248396098ea6b41bd047",width:728,height:90,src:"https://bicea.org/22/83a42dce4841248396098ea6b41bd047"},
- "468x60":{key:"47d7ea86b833bb83286e6bd0f83218bc",width:468,height:60,src:"https://bicea.org/22/47d7ea86b833bb83286e6bd0f83218bc"},
- "160x300":{key:"8f0ac6e1cf51c8fea6e3a3fbd6a97a20",width:160,height:300,src:"https://bicea.org/22/8f0ac6e1cf51c8fea6e3a3fbd6a97a20"},
-} as const
-/** Whitelisted publisher-supplied Native and five banner units. */
-export function adsterraUnitForSlot(slot:SlotKey,viewportWidth=1024):Extract<NetworkUnit,{provider:"adsterra"}>|null{
- if(slot==="exam_catalog"||slot==="talk_feed")return {provider:"adsterra",format:"native",key:ADSTERRA_NATIVE.key}
- if(slot==="exam_catalog_vertical"){
-  const b=ADSTERRA_BANNERS["160x300"]
-  return {provider:"adsterra",format:"banner",key:b.key,width:b.width,height:b.height}
- }
- if(slot==="exam_catalog_wide"){
-  const b=ADSTERRA_BANNERS["468x60"]
-  return viewportWidth>=520?{provider:"adsterra",format:"banner",key:b.key,width:b.width,height:b.height}:null
- }
- if(["home_inline","home_feature_large","courses_header"].includes(slot)){
-  const b=viewportWidth<760?ADSTERRA_BANNERS["320x50"]:ADSTERRA_BANNERS["728x90"]
-  return {provider:"adsterra",format:"banner",key:b.key,width:b.width,height:b.height}
- }
- if(slot==="sitewide_footer"||slot==="study_resources_inline"){
-  const b=viewportWidth<760?ADSTERRA_BANNERS["320x50"]:ADSTERRA_BANNERS["728x90"]
-  return {provider:"adsterra",format:"banner",key:b.key,width:b.width,height:b.height}
- }
- if(["exam_catalog_secondary","exam_intro","exam_review","sitewide_inline",
-     "accommodation_results","talk_post","admission_guide"].includes(slot)){
-  const b=ADSTERRA_BANNERS["300x250"]
-  return {provider:"adsterra",format:"banner",key:b.key,width:b.width,height:b.height}
- }
- return null
-}
 export type DeliveredAd =
  | {kind:"campaign";slot:SlotKey;campaign:AdCampaign;rotate_after_seconds?:number;eligible_campaigns?:number}
  | {kind:"network";slot:SlotKey;unit:NetworkUnit}
