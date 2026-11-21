@@ -1,7 +1,7 @@
 "use client"
 
 import {useCallback,useEffect,useMemo,useState} from "react"
-import {ArrowRight,BarChart3,Check,ChevronLeft,ImagePlus,Layers3,Loader2,Megaphone,MonitorSmartphone,PauseCircle,PlayCircle,Plus,RefreshCw,ShieldCheck,Trash2,Wallet,X} from "lucide-react"
+import {ArrowRight,BarChart3,Check,ChevronLeft,ImagePlus,Layers3,Loader2,Megaphone,MonitorSmartphone,Plus,RefreshCw,ShieldCheck,Trash2,Wallet,X} from "lucide-react"
 import {uploadToMediaStorage} from "@/lib/media/client"
 import {AdCreative} from "@/components/ads/ad-creative"
 import {SLOT_INFO,type AdCampaign,type AdSlotSettings,type AdSource,type DeliveryMode,type SlotKey} from "@/lib/ads/studio"
@@ -14,7 +14,6 @@ type Studio={
  campaigns:FullCampaign[];slots:AdSlotSettings[];inquiries:SponsorInquiry[];
  runtime:{interstitial_enabled:boolean;interstitial_auto_close_seconds:number};
  network:{provider:"adsense";publisher_id:string|null;enabled:boolean};
- adsterra:{provider:"adsterra";enabled:boolean};
  analytics:{overall:Stats;byCampaign:Record<string,Stats>;days:number}
 }
 type Page="campaigns"|"placements"|"networks"|"analytics"|"inquiries"
@@ -76,7 +75,7 @@ export function AdStudio(){
  const [search,setSearch]=useState("")
  const [preview,setPreview]=useState<FullCampaign|null>(null)
  const [slotEdits,setSlotEdits]=useState<Record<string,AdSlotSettings>>({})
- const [networkForm,setNetworkForm]=useState({publisher_id:"",enabled:false})
+ const [networkForm,setNetworkForm]=useState({publisher_id:"ca-pub-5476195682810266",enabled:false})
  const [runtimeForm,setRuntimeForm]=useState({interstitial_enabled:true,interstitial_auto_close_seconds:12})
  const load=useCallback(async()=>{
   setLoading(true);setError("")
@@ -160,18 +159,6 @@ export function AdStudio(){
    if(!response.ok)throw new Error(payload.error||"Could not save pop-up timing")
    setMessage("Pop-up timing saved.");await load()
   }catch(error){setError(error instanceof Error?error.message:"Could not save pop-up settings")}
-  finally{setWorking(false)}
- }
- async function saveAdsterra(enabled:boolean){
-  setWorking(true);setError("");setMessage("")
-  try{
-   const response=await fetch("/api/admin/ad-studio",{method:"PATCH",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({section:"adsterra",enabled})})
-   const result=await response.json()
-   if(!response.ok)throw new Error(result.error||"Unable to change Adsterra state")
-   setMessage(enabled?"Adsterra enabled for selected placements.":"Adsterra paused.")
-   await load()
-  }catch(error){setError(error instanceof Error?error.message:"Adsterra update failed")}
   finally{setWorking(false)}
  }
  async function saveNetwork(){
@@ -323,7 +310,7 @@ export function AdStudio(){
         <Field title="Delivery preference"><select className={input} value={edit.delivery_mode} onChange={e=>setSlotEdits(v=>({...v,[slot.slot_key]:{...edit,delivery_mode:e.target.value as DeliveryMode}}))}>
          <option value="internal_first">Own ads first</option><option value="network_first">External network first</option><option value="alternate">Alternate</option></select></Field>
         <Field title="Legacy AdSense unit ID (optional)"><input className={input} inputMode="numeric" value={edit.network_slot_id||""} placeholder="1234567890" onChange={e=>setSlotEdits(v=>({...v,[slot.slot_key]:{...edit,network_slot_id:e.target.value}}))}/></Field>
-        <label className="flex items-center gap-2 text-xs text-slate-300 sm:col-span-2"><input type="checkbox" className="accent-cyan-400" checked={edit.network_enabled} onChange={e=>setSlotEdits(v=>({...v,[slot.slot_key]:{...edit,network_enabled:e.target.checked}}))}/> Allow external network on this placement (Adsterra first)</label>
+        <label className="flex items-center gap-2 text-xs text-slate-300 sm:col-span-2"><input type="checkbox" className="accent-cyan-400" checked={edit.network_enabled} onChange={e=>setSlotEdits(v=>({...v,[slot.slot_key]:{...edit,network_enabled:e.target.checked}}))}/> Allow Google AdSense on this placement</label>
        </div>}
        {slot.slot_key!=="interstitial_global"&&slot.variant!=="floating"&&<div className="mt-3 max-w-sm">
         <Field title="Rotate own/direct sponsor cards when visible">
@@ -332,28 +319,13 @@ export function AdStudio(){
           <option value={0}>Off</option>{[30,45,60,90,120,180].map(sec=><option key={sec} value={sec}>Every {sec} seconds</option>)}
          </select>
         </Field>
-        <p className="mt-1 text-xs leading-5 text-slate-400">Only changes if 2+ matching campaigns are available. Does not reload Adsterra.</p>
+        <p className="mt-1 text-xs leading-5 text-slate-400">Only changes if 2+ matching internal or direct sponsor campaigns are available.</p>
        </div>}
        <button type="button" disabled={working} onClick={()=>void savePlacement(edit)} className={btn+" mt-3 w-full sm:w-auto"}><Check size={15}/> Save placement</button>
       </article>
     })}</div>
    </section>}
    {page==="networks"&&<section className="max-w-2xl space-y-4">
-     <div className="rounded-2xl border border-cyan-400/30 bg-gradient-to-br from-[#103049] to-[#0b1d2b] p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-       <p className="text-base font-extrabold text-cyan-200">Adsterra · Primary external network</p>
-       <span className={`rounded-full px-3 py-1 text-[11px] font-bold ${data?.adsterra.enabled?"bg-emerald-300/10 text-emerald-200":"bg-amber-300/10 text-amber-200"}`}>{data?.adsterra.enabled?"Enabled":"Paused"}</span>
-      </div>
-      <p className="mt-3 text-sm leading-7 text-slate-300">TobixFuoye will use Adsterra Native Banners and standard Banners in our designated sponsored slots. Internal and directly sold sponsor campaigns remain supported.</p>
-      <p className="mt-3 text-xs leading-6 text-slate-300">Approved Adsterra code integrated: Native Banner, 300×250, 320×50 and 728×90. Your second 300×250 snippet was identical, and the separate 320×50 mobile code has now been added.</p>
-       <p className="mt-3 rounded-xl border border-cyan-300/20 bg-cyan-300/5 p-3 text-xs leading-6 text-cyan-100">To show external advertisements, enable Adsterra here and open Placements to allow the network in selected public slots. Choose “External network first” or “Alternate.” Existing direct and internal promotions remain available.</p>
-       <div className="mt-4 flex flex-wrap gap-3">
-        <button type="button" disabled={working||Boolean(data?.adsterra.enabled)}
-         onClick={()=>void saveAdsterra(true)} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-cyan-300 px-4 font-bold text-slate-950 disabled:opacity-40"><PlayCircle size={16}/> Enable Adsterra</button>
-        <button type="button" disabled={working||!data?.adsterra.enabled}
-         onClick={()=>void saveAdsterra(false)} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-500 px-4 font-bold text-slate-200 disabled:opacity-40"><PauseCircle size={16}/> Pause network</button>
-       </div>
-      </div>
       <div className="space-y-4 rounded-2xl border border-cyan-500/30 bg-[#0c1e30] p-4 sm:p-5">
       <h3 className="text-base font-bold">Welcome pop-up controls</h3>
       <p className="text-xs leading-6 text-slate-400">For TobixFuoye-owned and direct-sponsor campaigns only. The pop-up can always be closed immediately, auto-dismisses, appears at most once per session and never interrupts a timed CBT exam.</p>
@@ -364,7 +336,7 @@ export function AdStudio(){
       </Field>
       <button type="button" disabled={working} onClick={()=>void saveRuntime()} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-cyan-300 px-4 font-bold text-slate-950 disabled:opacity-50"><Check size={16}/> Save pop-up timing</button>
      </div>
-    <div><h3 className="text-base font-bold">External ad networks</h3><p className="mt-1 text-xs leading-5 text-slate-400">Adsterra uses the three confirmed publisher ad tags. AdSense remains optional and disabled by default.</p></div>
+    <div><h3 className="text-base font-bold">External ad networks</h3><p className="mt-1 text-xs leading-5 text-slate-400">Google AdSense is optional. Direct sponsorships and house promotions work independently.</p></div>
     <div className="space-y-4 rounded-2xl border border-slate-700 bg-[#0c1e30] p-4 sm:p-5">
      <div><p className="font-bold">Optional: Google AdSense</p><p className="mt-1 text-xs leading-5 text-slate-400">Manual responsive units only. The provider reports its own earnings; internal Ad Studio doesn't invent network revenue.</p></div>
      <Field title="Publisher ID"><input className={input} placeholder="ca-pub-1234567890123456" value={networkForm.publisher_id} onChange={e=>setNetworkForm(v=>({...v,publisher_id:e.target.value}))}/></Field>
