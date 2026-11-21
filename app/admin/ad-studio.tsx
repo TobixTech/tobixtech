@@ -1,7 +1,7 @@
 "use client"
 
 import {useCallback,useEffect,useMemo,useState} from "react"
-import {ArrowRight,BarChart3,Check,ChevronLeft,ImagePlus,Layers3,Loader2,Megaphone,MonitorSmartphone,Plus,RefreshCw,ShieldCheck,Trash2,Wallet,X} from "lucide-react"
+import {ArrowRight,BarChart3,Check,ChevronLeft,ImagePlus,Layers3,Loader2,Megaphone,MonitorSmartphone,PauseCircle,PlayCircle,Plus,RefreshCw,ShieldCheck,Trash2,Wallet,X} from "lucide-react"
 import {uploadToMediaStorage} from "@/lib/media/client"
 import {AdCreative} from "@/components/ads/ad-creative"
 import {SLOT_INFO,type AdCampaign,type AdSlotSettings,type AdSource,type DeliveryMode,type SlotKey} from "@/lib/ads/studio"
