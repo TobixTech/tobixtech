@@ -85,7 +85,7 @@ export function AdStudio(){
    if(!r.ok)throw new Error(body.error||"Could not load ads")
    setData(body)
    setSlotEdits(Object.fromEntries((body.slots||[]).map((s:AdSlotSettings)=>[s.slot_key,s])))
-   setNetworkForm({publisher_id:body.network.publisher_id||"",enabled:body.network.enabled})
+   setNetworkForm({publisher_id:body.network.publisher_id||"ca-pub-5476195682810266",enabled:body.network.enabled})
    setRuntimeForm(body.runtime||{interstitial_enabled:true,interstitial_auto_close_seconds:12})
   }catch(e){setError(e instanceof Error?e.message:"Ad Studio could not load")}
   finally{setLoading(false)}
