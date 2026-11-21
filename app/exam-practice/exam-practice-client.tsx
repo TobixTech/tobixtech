@@ -408,12 +408,14 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                     // Use each approved external publisher unit once per page,
                     // then alternate in our own/direct-sponsored campaigns.
                     const block = Math.floor(index / 3)
-                    // Each external slot has a distinct approved publisher code.
-                    // Other breaks keep our own and direct-sponsor cards in rotation.
+                    // 3 external sponsored positions then 1 house/direct promotion.
+                    // Never replay the same publisher code on one catalogue page.
+                    // Four independently approved network units are available here;
+                    // remaining breaks are eligible for house/direct promotions.
                     const externalSlot = block === 0 ? "exam_catalog" :
-                      block === 2 ? "exam_catalog_secondary" :
-                      block === 3 ? "exam_catalog_vertical" :
-                      block === 5 ? "exam_catalog_wide" : null
+                      block === 1 ? "exam_catalog_secondary" :
+                      block === 2 ? "exam_catalog_vertical" :
+                      block === 4 ? "exam_catalog_wide" : null
                     const wide = externalSlot === "exam_catalog_wide"
                     return <div className={`min-w-0 self-stretch ${wide ? "md:col-span-2 lg:col-span-3" : ""}`} aria-label="Sponsored recommendation">
                       {wide ? <>
