@@ -9,9 +9,8 @@ const root=process.cwd()
 const checks=[
  ["app/about/page.tsx",["Built by a student.","Built for students.","What guides us"]],
  ["app/page.tsx",["home-hero-enter"]],
- ["app/admin/ad-studio.tsx",["saveAdsterra","runtimeForm"]],
- ["components/ads/adsterra-unit.tsx",["AdsterraUnit","Advertisement"]],
- ["lib/ads/studio.ts",["d7ab6b03d24f7263cac544832732d64f","ADSTERRA_NATIVE"]],
+ ["app/admin/ad-studio.tsx",["saveNetwork","runtimeForm"]],
+ ["lib/ads/studio.ts",["SLOT_INFO","DeliveredAd"]],
  ["app/exam-practice/[id]/exam-attempt-client.tsx",["shuffleQuestionsForAttempt","orderedQuestions","exam_intro","exam_review"]],
  ["app/exam-practice/exam-practice-client.tsx",["exam_catalog_secondary","is_frozen"]],
  ["app/admin/site-maintenance-tab.tsx",["SiteMaintenanceTab","Page development controls"]],
