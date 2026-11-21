@@ -16,6 +16,8 @@ export function AdsterraUnit({unit,slot,onUnfilled}:AdsterraUnitProps){
  const frame=useRef<HTMLIFrameElement>(null)
  const shell=useRef<HTMLElement>(null)
  const onUnfilledRef=useRef(onUnfilled)
+ const failedRef=useRef(false)
+ const fail=()=>{if(failedRef.current)return;failedRef.current=true;onUnfilledRef.current?.()}
  useEffect(()=>{onUnfilledRef.current=onUnfilled},[onUnfilled])
  const [filled,setFilled]=useState(false)
  const [visible,setVisible]=useState(false)
@@ -33,11 +35,11 @@ export function AdsterraUnit({unit,slot,onUnfilled}:AdsterraUnitProps){
  const valid=Boolean(selected)
  const tooWide=unit.format==="banner" && viewport>0 && (unit.width??0)>viewport-32
  useEffect(()=>{
-  if(!valid||tooWide){onUnfilledRef.current?.();return}
+  if(!valid||tooWide){fail();return}
   // Never request the same network publisher unit twice on a route.
   // Duplicate positions must use the internal campaign fallback.
   const scope=window.location.pathname+":"+unit.key
-  if(activeUnits.has(scope)){onUnfilledRef.current?.();return}
+  if(activeUnits.has(scope)){fail();return}
   activeUnits.add(scope)
   setAllowed(true)
   return()=>{activeUnits.delete(scope);setAllowed(false)}
@@ -57,9 +59,17 @@ export function AdsterraUnit({unit,slot,onUnfilled}:AdsterraUnitProps){
    if(e.data.type==="tbx-ad-creative-ready"&&e.data.key===unit.key){rendered=true;setFilled(true)}
   }
   window.addEventListener("message",handle)
-  const timeout=window.setTimeout(()=>{if(!rendered)onUnfilledRef.current?.()},10000)
+  const timeout=window.setTimeout(()=>{if(!rendered)fail()},10000)
   return()=>{window.removeEventListener("message",handle);window.clearTimeout(timeout)}
  },[unit.key,allowed,visible])
+ // A network request must never leave a persistent "loading" card.
+ // Fail closed to the existing internal-ad fallback if the viewport observer
+ // does not fire, the iframe is blocked, or the vendor never supplies content.
+ useEffect(()=>{
+  if(!allowed)return
+  const timer=window.setTimeout(()=>{if(!filled)fail()},18000)
+  return()=>window.clearTimeout(timer)
+ },[allowed,filled])
  const srcDoc=useMemo(()=>{
   if(!selected)return ""
   const base='<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{padding:0;margin:0;background:transparent;overflow:hidden}body{display:flex;justify-content:center;align-items:flex-start}</style></head><body>'
