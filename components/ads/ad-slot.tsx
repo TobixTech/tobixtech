@@ -5,7 +5,6 @@ import type {AdVariant} from "@/lib/ads/ad-policy"
 import {legacySlot,type DeliveredAd,type SlotKey} from "@/lib/ads/studio"
 import {AdCreative} from "@/components/ads/ad-creative"
 import {AdSenseUnit} from "@/components/ads/adsense-unit"
-import {AdsterraUnit} from "@/components/ads/adsterra-unit"
 
 export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;adIndex?:number;dismissKey?:string;source?:"auto"|"internal"}){
  const [delivery,setDelivery]=useState<DeliveredAd|null>(null)
@@ -89,19 +88,8 @@ export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;a
   return()=>{observer.disconnect();if(timer)clearTimeout(timer)}
  },[delivery,dismissed,emit])
  if(!delivery||delivery.kind==="empty"||dismissed)return null
- if(delivery.kind==="network")return <div ref={root} className="min-w-0">{delivery.unit.provider==="adsterra" ?
-   <AdsterraUnit unit={delivery.unit} slot={slot} onUnfilled={()=>{
-     // An unfilled/blocked publisher tag must not leave a blank white box.
-     // Only fall back to approved internal campaigns; do NOT reload the third-party tag.
-     fetch(`/api/ads/deliver?slot=${encodeURIComponent(slot)}&source=internal&rotation=${rotation.current+1}&avoid=${encodeURIComponent(seen.current.join(","))}`,{cache:"no-store"})
-      .then(r=>r.ok?r.json():null).then((next:DeliveredAd|null)=>{
-        if(next&&next.kind==="campaign"){
-          const cap=Math.max(1,next.campaign.max_impressions_per_session||3)
-          const views=Number(sessionStorage.getItem(`tbx-ad3-viewed-${next.campaign.id}`)||"0")
-          setDelivery(Number.isFinite(views)&&views>=cap?{kind:"empty",slot}:next)
-        }else setDelivery({kind:"empty",slot})
-      }).catch(()=>setDelivery({kind:"empty",slot}))
-   }}/> : <AdSenseUnit unit={delivery.unit} slot={slot}/>}</div>
+ // External publisher delivery is discontinued; retain house and direct sponsorship.
+ if(delivery.kind==="network")return null
  const ad=delivery.campaign
  function dismiss(){
   setDismissed(true)
