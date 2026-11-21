@@ -4,7 +4,6 @@ import {useCallback,useEffect,useRef,useState} from "react"
 import type {AdVariant} from "@/lib/ads/ad-policy"
 import {legacySlot,type DeliveredAd,type SlotKey} from "@/lib/ads/studio"
 import {AdCreative} from "@/components/ads/ad-creative"
-import {AdSenseUnit} from "@/components/ads/adsense-unit"
 
 export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;adIndex?:number;dismissKey?:string;source?:"auto"|"internal"}){
  const [delivery,setDelivery]=useState<DeliveredAd|null>(null)
