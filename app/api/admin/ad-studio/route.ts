@@ -15,17 +15,16 @@ export async function GET(){
  if(!(await permitted()))return NextResponse.json({error:"Forbidden"},{status:403})
  const db=createServiceClient()
  const from=new Date(Date.now()-30*86400000).toISOString().slice(0,10)
- const [campaigns,slots,network,adsterra,analytics,inquiries,runtime]=await Promise.all([
+ const [campaigns,slots,network,analytics,inquiries,runtime]=await Promise.all([
   db.from("ads").select("*").order("priority",{ascending:false}),
   db.from("ad_placements").select("*").order("sort_order",{ascending:true}),
   db.from("ad_network_settings").select("provider,publisher_id,enabled").eq("provider","adsense").maybeSingle(),
-  db.from("ad_network_settings").select("provider,enabled").eq("provider","adsterra").maybeSingle(),
   db.from("ad_analytics_daily").select("day,ad_id,slot_key,event_type,total").gte("day",from).limit(20000),
   db.from("ad_inquiries").select("id,business_name,contact_name,email,whatsapp,interested_placement,budget_band,message,status,created_at").order("created_at",{ascending:false}).limit(150),
   db.from("ad_runtime_settings").select("interstitial_enabled,interstitial_auto_close_seconds").eq("id",1).maybeSingle(),
  ])
- if(campaigns.error||slots.error||network.error||adsterra.error||analytics.error||inquiries.error||runtime.error){
-  console.error("[ad-studio] missing config",campaigns.error?.code,slots.error?.code,network.error?.code,adsterra.error?.code,analytics.error?.code,inquiries.error?.code,runtime.error?.code)
+ if(campaigns.error||slots.error||network.error||analytics.error||inquiries.error||runtime.error){
+  console.error("[ad-studio] missing config",campaigns.error?.code,slots.error?.code,network.error?.code,analytics.error?.code,inquiries.error?.code,runtime.error?.code)
   return NextResponse.json({error:"Ad Studio is not fully configured. Apply the new database migration before using it."},{status:503})
  }
  const byCampaign:Record<string,{impressions:number;clicks:number;dismissals:number}>={}
@@ -39,7 +38,6 @@ export async function GET(){
  }
  return NextResponse.json({
   campaigns:campaigns.data||[],slots:slots.data||[],network:network.data||{provider:"adsense",publisher_id:null,enabled:false},
-  adsterra:adsterra.data||{provider:"adsterra",enabled:false},
   analytics:{overall,byCampaign,days:30},inquiries:inquiries.data||[],
   runtime:runtime.data||{interstitial_enabled:false,interstitial_auto_close_seconds:12}
  },{headers:noStore})
@@ -104,14 +102,6 @@ export async function PATCH(request:NextRequest){
   const {data,error}=await db.from("ad_inquiries").update({status,updated_at:new Date().toISOString()}).eq("id",id).select("id,status").maybeSingle()
   if(error||!data)return NextResponse.json({error:"Could not update enquiry"},{status:500})
   return NextResponse.json({inquiry:data},{headers:noStore})
- }
- if(input.section==="adsterra"){
-  if(typeof input.enabled!=="boolean")return NextResponse.json({error:"Invalid Adsterra enabled setting"},{status:400})
-  const {data,error}=await db.from("ad_network_settings").update({
-   enabled:input.enabled,updated_at:new Date().toISOString()
-  }).eq("provider","adsterra").select("provider,enabled").maybeSingle()
-  if(error||!data)return NextResponse.json({error:"Could not update Adsterra settings"},{status:500})
-  return NextResponse.json({adsterra:data},{headers:noStore})
  }
  if(input.section==="network"){
   if(input.provider!=="adsense")return NextResponse.json({error:"Unsupported provider"},{status:400})
