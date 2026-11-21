@@ -276,6 +276,7 @@ export default function RootLayout({
         })}} />
       </head>
       <body className={inter.className}>
+        <Script id="adsense-global" strategy="afterInteractive" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5476195682810266" crossOrigin="anonymous" />
         {/* Sitewide EducationalOrganization schema — tells Google / AI
             crawlers on every single page that Tobix Technology is the
             authoritative FUOYE student-resource org. Helps brand searches
