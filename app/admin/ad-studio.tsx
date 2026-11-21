@@ -4,7 +4,7 @@ import {useCallback,useEffect,useMemo,useState} from "react"
 import {ArrowRight,BarChart3,Check,ChevronLeft,ImagePlus,Layers3,Loader2,Megaphone,MonitorSmartphone,PauseCircle,PlayCircle,Plus,RefreshCw,ShieldCheck,Trash2,Wallet,X} from "lucide-react"
 import {uploadToMediaStorage} from "@/lib/media/client"
 import {AdCreative} from "@/components/ads/ad-creative"
-import {SLOT_INFO,type AdCampaign,type AdSlotSettings,type AdSource,type DeliveryMode,type SlotKey} from "@/lib/ads/studio"
+import {SLOT_INFO,type AdCampaign,type AdSlotSettings,type AdSource,type SlotKey} from "@/lib/ads/studio"
 import type {AdVariant,AdTarget} from "@/lib/ads/ad-policy"
 
 type FullCampaign=AdCampaign&{is_active:boolean;page_target:AdTarget;starts_at:string|null;ends_at:string|null;created_at:string}
@@ -83,7 +83,6 @@ export function AdStudio(){
    if(!r.ok)throw new Error(body.error||"Could not load ads")
    setData(body)
    setSlotEdits(Object.fromEntries((body.slots||[]).map((s:AdSlotSettings)=>[s.slot_key,s])))
-   setNetworkForm({publisher_id:body.network.publisher_id||"",enabled:body.network.enabled})
    setRuntimeForm(body.runtime||{interstitial_enabled:true,interstitial_auto_close_seconds:12})
   }catch(e){setError(e instanceof Error?e.message:"Ad Studio could not load")}
   finally{setLoading(false)}

@@ -88,8 +88,6 @@ export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;a
   return()=>{observer.disconnect();if(timer)clearTimeout(timer)}
  },[delivery,dismissed,emit])
  if(!delivery||delivery.kind==="empty"||dismissed)return null
- // External publisher delivery is discontinued; retain house and direct sponsorship.
- if(delivery.kind==="network")return null
  const ad=delivery.campaign
  function dismiss(){
   setDismissed(true)
