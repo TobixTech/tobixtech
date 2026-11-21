@@ -1,0 +1,8 @@
+# Monetag publisher pilot
+Exact publisher-supplied tags, 2026-11-21:
+- In-Page Push (Banner) `https://nap5k.com/tag.min.js` with `data-zone="12313470"`.
+- Vignette Banner `https://n6wxm.com/vignette.min.js` with `data-zone="12313476"`.
+
+We use Next.js `Script` to inject each approved external script once after hydration into the page document, not into the Adsterra sandbox iframe. The In-Page Push tag is scoped to `/exam-practice` catalogue, and the Vignette tag to the homepage, not server-rendered timed CBT attempt pages. The publisher controls actual creative placement and fill. **These are not 300×250 in-grid slots and do not guarantee a 3-to-1 placement ratio.** Do not use duplicate tags. We do not integrate the previous MultiTag, OnClick (popunder), or Push Notification scripts.
+
+Current Ad Studio Adsterra switches and direct sponsor campaigns are not changed in this draft. For a network migration, after confirming Monetag renders in a browser and account statistics register impressions, disable the old Adsterra provider and update Ad Studio to manage Monetag as the preferred provider. Otherwise loading both simultaneously may overlap and create UX issues. If a script persists after an SPA navigation, investigate and consider a route-level hard reload or provider lifecycle support before broad rollout. Test desktop/mobile and exam attempt navigation before merging. Use Monetag's official Help Center instructions for In-Page Push/Vignette head placement.

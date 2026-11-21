@@ -1,4 +1,5 @@
 import Link from "next/link"
+import Script from "next/script"
 import { Button } from "@/components/ui/button"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
 import { ChatDemo } from "@/components/chat-demo"
@@ -118,6 +119,11 @@ const steps = [
 
 export default function HomePage() {
   return (
+    <>
+      {/* Homepage-only Monetag Vignette pilot; do not load this on CBT attempts.
+          The Monetag publisher tag controls its own ad rendering and frequency. */}
+      <Script id="monetag-vignette-12313476" src="https://n6wxm.com/vignette.min.js"
+        data-zone="12313476" strategy="afterInteractive" />
     <div className="min-h-screen bg-[#080d17] text-white selection:bg-cyan-400 selection:text-black">
 
       {/* ── Hero ── */}
@@ -336,5 +342,6 @@ export default function HomePage() {
       <IkehAdBanner variant="floating" target="home" adIndex={0} dismissKey="home-floating-ad" />
 
     </div>
+    </>
   )
 }
