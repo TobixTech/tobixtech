@@ -8,7 +8,7 @@ async function requireAdmin() {
   return !error && (user?.app_metadata?.role === "admin" || user?.app_metadata?.is_admin === true)
 }
 
-const statuses = new Set(["new","in_review","resolved","rejected"])
+const statuses = new Set(["new","in_review","resolved","rejected","spam"])
 const noStore = { "Cache-Control": "no-store" }
 
 export async function GET(request: Request) {
@@ -47,10 +47,10 @@ export async function PATCH(request: Request) {
   // Enforce that only non-rejected reviews can be published.
   if(patch.approved_for_public===true){
     const {data:item}=await db.from("student_feedback").select("category,status").eq("id",id).maybeSingle()
-    if(!item || item.category!=="review" || item.status==="rejected" || patch.status==="rejected")
+    if(!item || item.category!=="review" || ["rejected","spam"].includes(item.status) || ["rejected","spam"].includes(String(patch.status)))
       return NextResponse.json({error:"Only non-rejected reviews may be published"},{status:400})
   }
-  if(patch.status==="rejected")patch.approved_for_public=false
+  if(patch.status==="rejected" || patch.status==="spam")patch.approved_for_public=false
   const {data,error}=await db.from("student_feedback").update(patch).eq("id",id)
     .select("id,status,approved_for_public,admin_note").maybeSingle()
   if(error)return NextResponse.json({error:"Unable to update feedback"},{status:500})
