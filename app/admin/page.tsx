@@ -1321,38 +1321,22 @@ export default function AdminPage() {
 
   return (
     <div className="min-h-screen bg-[#080d17] text-white">
-      {/* Header */}
-      <header className="border-b border-slate-800 bg-slate-900/60 sticky top-0 z-50 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-7xl min-w-0 flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-4 sm:py-3">
-          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-            <Image
-              src="https://qostiwggpzrf0n5i.public.blob.vercel-storage.com/1002834394-dmIxWDzCRXfYkPAI0aJxHDDrEtbN24.jpg"
-              alt="Tobix Tech"
-              width={32}
-              height={32}
-              className="rounded-lg object-cover"
-            />
-            <div>
-              <p className="font-bold text-sm text-white">Tobix Tech Admin</p>
-              <p className="text-slate-500 text-xs">Dashboard — Ikeh Dominion</p>
+      {/* Compact responsive admin toolbar */}
+      <header className="sticky top-0 z-50 border-b border-slate-800 bg-[#0d1728]/95 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3 py-2 sm:px-4 sm:py-3">
+          <div className="flex min-w-0 flex-1 items-center gap-2.5">
+            <Image src="/tobix-logo.jpg" alt="Tobix Tech logo" width={36} height={36} className="h-9 w-9 shrink-0 rounded-lg object-cover" />
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold text-white sm:text-base">Tobix Tech Admin</p>
+              <p className="truncate text-[11px] text-slate-400">Control centre · Ikeh Dominion</p>
             </div>
           </div>
-          <div className="flex min-w-0 items-center gap-2 sm:gap-4">
-            <a href="/admin?section=student_feedback" className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-2.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/20 sm:px-3">
-              <MessageCircle size={15}/><span className="hidden sm:inline">Feedback Inbox</span><span className="sm:hidden">Feedback</span>
+          <div className="flex shrink-0 items-center gap-2">
+            <a href="/admin?section=student_feedback" aria-label="Feedback inbox" title="Feedback inbox" className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-2.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/20">
+              <MessageCircle size={16}/><span className="hidden sm:inline">Feedback</span>
             </a>
-            <a
-              href="/admin/profiles"
-              className="flex items-center gap-2 text-slate-400 hover:text-cyan-400 text-sm transition-colors"
-            >
-              <Users size={15} /> User Profiles
-            </a>
-            <button
-              onClick={signOut}
-              className="flex items-center gap-2 text-slate-400 hover:text-rose-400 text-sm transition-colors"
-            >
-              <LogOut size={15} /> Sign Out
-            </button>
+            <a href="/admin/profiles" aria-label="User profiles" title="User profiles" className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-slate-300 transition hover:bg-slate-800 hover:text-cyan-300"><Users size={16}/><span className="hidden md:inline text-xs">Profiles</span></a>
+            <button type="button" onClick={signOut} aria-label="Sign out" title="Sign out" className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-slate-300 transition hover:bg-slate-800 hover:text-rose-300"><LogOut size={16}/><span className="hidden md:inline text-xs">Sign out</span></button>
           </div>
         </div>
       </header>
@@ -1371,7 +1355,7 @@ export default function AdminPage() {
     </nav>
   </aside>
   <main className="min-w-0 flex-1">
-  <div className="mb-5 lg:hidden"><label htmlFor="admin-section" className="sr-only">Admin section</label><select id="admin-section" value={tab} onChange={(event) => setTab(event.target.value as Tab)} className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-3 text-sm text-white">{tabs.map((t) => <option key={t.id} value={t.id}>{t.label}{t.count !== undefined ? ` (${t.count})` : ""}</option>)}</select></div>
+  <div className="sticky top-[53px] z-40 mb-3 rounded-xl bg-[#080d17]/95 pb-2 pt-1 backdrop-blur-md lg:hidden"><label htmlFor="admin-section" className="sr-only">Admin section</label><select id="admin-section" value={tab} onChange={(event) => setTab(event.target.value as Tab)} className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white">{tabs.map((t) => <option key={t.id} value={t.id}>{t.label}{t.count !== undefined ? ` (${t.count})` : ""}</option>)}</select></div>
 
   {loading ? (
           <div className="flex items-center gap-3 text-slate-400 text-sm py-20 justify-center">
