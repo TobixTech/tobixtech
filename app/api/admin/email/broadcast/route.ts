@@ -1,5 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { createClient } from "@/lib/supabase/server"
+import { hasTrustedAdminRole } from "@/lib/admin-role"
 import { sendAdminBroadcast, sendBookingUpdate } from "@/lib/email"
 
 /**
@@ -16,24 +18,23 @@ import { sendAdminBroadcast, sendBookingUpdate } from "@/lib/email"
  */
 
 export async function POST(req: NextRequest) {
-  // Simple admin auth via header
-  const adminPassword = req.headers.get("x-admin-password")
-  const expectedPassword = process.env.ADMIN_PASSWORD || "tobix2026" // Default for testing
-  if (adminPassword !== expectedPassword) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-  }
+  const auth=await createClient()
+  const {data:{user},error:authError}=await auth.auth.getUser()
+  if(authError||!hasTrustedAdminRole(user))return NextResponse.json({error:"Forbidden"},{status:403})
 
   const body = await req.json().catch(() => ({}))
-  const { type, subject, htmlContent, message, title, recipients } = body as {
-    type?: "broadcast" | "booking_update"
+  const { type, subject, htmlContent, message, title, recipients, emails, body: customBody } = body as {
+    type?: "broadcast" | "booking_update" | "custom"
     subject?: string
     htmlContent?: string
     message?: string
     title?: string
     recipients?: "all" | "paid" | "unpaid" | string[]
+    emails?: string[]
+    body?: string
   }
 
-  if (!type || !subject) {
+  if (!type || !subject || subject.length > 180) {
     return NextResponse.json({ error: "type and subject required" }, { status: 400 })
   }
 
@@ -42,6 +43,18 @@ export async function POST(req: NextRequest) {
   // Build recipient list based on selection
   let recipientList: { email: string; name: string; bookingCode?: string }[] = []
 
+  if(type==="custom"){
+    const allowed=(emails||[]).filter(x=>typeof x==="string"&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x)).map(x=>x.toLowerCase()).slice(0,10)
+    if(!allowed.length||!customBody||customBody.length>10000)return NextResponse.json({error:"Invalid message or recipients"},{status:400})
+    const {data:prefs,error:prefError}=await db.from("email_preferences").select("email").eq("opted_in",true).eq("consent_source","student_opt_in").in("email",allowed)
+    if(prefError)return NextResponse.json({error:"Unable to verify subscription preferences"},{status:503})
+    const subscribed=new Set((prefs||[]).map(p=>p.email.toLowerCase()))
+    const recipients=allowed.filter(x=>subscribed.has(x))
+    if(!recipients.length)return NextResponse.json({error:"Recipient has not opted in to updates"},{status:400})
+    const safe=customBody.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]||c)).replace(/\n/g,"<br/>")
+    const result=await sendAdminBroadcast(recipients.map(email=>({email,name:"Student"})),subject,safe)
+    return NextResponse.json({ok:result.failed===0,...result,totalRecipients:recipients.length})
+  }
   if (Array.isArray(recipients)) {
     // Specific booking codes
     const { data: codes } = await db
@@ -100,6 +113,11 @@ export async function POST(req: NextRequest) {
     })
   }
 
+  const valid=recipientList.filter(r=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email))
+  const {data:subscriberRows,error:subscriberError}=await db.from("email_preferences").select("email").eq("opted_in",true).eq("consent_source","student_opt_in").in("email",valid.map(x=>x.email.toLowerCase()))
+  if(subscriberError)return NextResponse.json({error:"Cannot verify consent"},{status:503})
+  const subscribed=new Set((subscriberRows||[]).map(x=>x.email.toLowerCase()))
+  recipientList=valid.filter(x=>subscribed.has(x.email.toLowerCase())).slice(0,200)
   if (recipientList.length === 0) {
     return NextResponse.json({ ok: false, error: "No recipients with email addresses found" }, { status: 400 })
   }
