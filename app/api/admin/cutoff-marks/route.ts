@@ -1,5 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import {createClient} from "@/lib/supabase/server"
+import {hasTrustedAdminRole} from "@/lib/admin-role"
 
 /**
  * GET /api/admin/cutoff-marks
@@ -32,12 +34,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  // Admin auth via header
-  const adminPassword = req.headers.get("x-admin-password")
-  const expectedPassword = process.env.ADMIN_PASSWORD || "tobix2026"
-  if (adminPassword !== expectedPassword) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-  }
+  const auth=await createClient()
+  const {data:{user},error:authError}=await auth.auth.getUser()
+  if(authError||!hasTrustedAdminRole(user))return NextResponse.json({error:"Forbidden"},{status:403})
 
   const body = await req.json().catch(() => ({}))
   const { departmentId, departmentName, jambCutoff, postUtme, academicYear, notes, updatedBy } = body as {
@@ -116,12 +115,9 @@ export async function POST(req: NextRequest) {
  * DELETE /api/admin/cutoff-marks?departmentId=xxx&academicYear=2026/2027
  */
 export async function DELETE(req: NextRequest) {
-  // Admin auth
-  const adminPassword = req.headers.get("x-admin-password")
-  const expectedPassword = process.env.ADMIN_PASSWORD || "tobix2026"
-  if (adminPassword !== expectedPassword) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-  }
+  const auth=await createClient()
+  const {data:{user},error:authError}=await auth.auth.getUser()
+  if(authError||!hasTrustedAdminRole(user))return NextResponse.json({error:"Forbidden"},{status:403})
 
   const departmentId = req.nextUrl.searchParams.get("departmentId")
   const academicYear = req.nextUrl.searchParams.get("academicYear") || "2026/2027"
