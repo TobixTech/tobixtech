@@ -62,7 +62,6 @@ export function UserProfilesAdmin({ initialProfiles }: { initialProfiles: Profil
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "x-admin-password": localStorage.getItem("tbx_admin_pw") || "",
         },
         body: JSON.stringify({
           type: "custom",
