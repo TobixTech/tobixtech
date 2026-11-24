@@ -17,6 +17,8 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
   const [whatsapp, setWhatsapp] = useState("")
   const [step, setStep] = useState<"email" | "verify" | "details">("email")
   const [otp, setOtp] = useState("")
+  const [marketingOptIn,setMarketingOptIn]=useState(false)
+  const [cbtReminders,setCbtReminders]=useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
 
@@ -76,6 +78,11 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
     try {
       const source = context === "ai_chat" ? "ai_chat" : context === "booking" ? "booking" : "modal"
       await saveUserInfo({ email, name: fullName, whatsapp: whatsapp || undefined }, source)
+      if(marketingOptIn||cbtReminders){
+        const preferenceResponse=await fetch("/api/email/preferences",{method:"POST",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({opted_in:marketingOptIn,cbt_updates:cbtReminders})})
+        if(!preferenceResponse.ok)throw new Error("Could not save notification preferences")
+      }
       onComplete({ email, name: fullName, whatsapp: whatsapp || undefined })
     } catch {
       setError("Something went wrong. Please try again.")
@@ -260,6 +267,13 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
                 </div>
               </div>
 
+              <div className="space-y-3 rounded-xl border border-slate-700 bg-slate-950/50 p-3">
+                <label className="flex items-start gap-2 text-xs leading-5 text-slate-300"><input type="checkbox" className="mt-1 accent-cyan-400" checked={cbtReminders} onChange={e=>setCbtReminders(e.target.checked)}/>
+                  Email me optional CBT revision reminders and study updates 📚</label>
+                <label className="flex items-start gap-2 text-xs leading-5 text-slate-300"><input type="checkbox" className="mt-1 accent-cyan-400" checked={marketingOptIn} onChange={e=>setMarketingOptIn(e.target.checked)}/>
+                  Send me TobixFuoye announcements, news and occasional offers 💌</label>
+                <p className="text-[11px] text-slate-500">Both choices are optional. Unsubscribe or change preferences at any time.</p>
+              </div>
               {error && <p className="text-xs text-red-400">{error}</p>}
 
               <div className="flex gap-2 pt-2">
