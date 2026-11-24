@@ -3,6 +3,8 @@ import { createServerClient } from "@supabase/ssr"
 import { type NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { sendEmail } from "@/lib/email"
+import {queueNotification} from "@/lib/notifications/queue"
+import {createHash} from "node:crypto"
 
 const MAX_RECIPIENTS = 2000
 const MAX_CAMPAIGNS_PER_HOUR = 10
@@ -81,7 +83,7 @@ export async function POST(req: NextRequest) {
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
     return NextResponse.json({ campaign: data })
   }
-  const { count } = await db.from("email_campaigns").select("id", { count: "exact", head: true }).gte("created_at", new Date(Date.now() - 3600000).toISOString()).in("status", ["sent", "sending"])
+  const { count } = await db.from("email_campaigns").select("id", { count: "exact", head: true }).gte("created_at", new Date(Date.now() - 3600000).toISOString()).in("status", ["queued", "sending", "sent", "sent_with_errors"])
   if ((count || 0) >= MAX_CAMPAIGNS_PER_HOUR) return NextResponse.json({ error: "Hourly campaign limit reached. Try again later.", retryAfterSeconds: 3600 }, { status: 429 })
   let list:Awaited<ReturnType<typeof recipients>>
   try{list=await recipients(db)}catch{return NextResponse.json({error:"Could not verify subscriber consent"},{status:503})}
@@ -89,12 +91,26 @@ export async function POST(req: NextRequest) {
   if (list.length > MAX_RECIPIENTS) return NextResponse.json({ error: `This campaign has ${list.length} eligible recipients. The maximum is ${MAX_RECIPIENTS}.` }, { status: 400 })
   const { data: campaign, error: createError } = await db.from("email_campaigns").insert({ ...payload, status: "sending", recipient_count: list.length, created_by: admin.id }).select().single()
   if (createError || !campaign) return NextResponse.json({ error: createError?.message || "Could not create campaign" }, { status: 500 })
-  let sent = 0, failed = 0
-  for (const recipient of list) {
-    const result = await sendEmail({ to: recipient.email, subject: payload.subject, html: campaignHtml({ recipientName: recipient.name, subject: payload.subject, preheader: payload.preheader, headline: payload.name, body: payload.content, ctaLabel: payload.cta_label, ctaUrl: payload.cta_url, unsubscribeToken: recipient.token }) })
-    if (result.ok) sent++; else failed++
-    await db.from("email_campaign_sends").upsert({ campaign_id: campaign.id, email: recipient.email, status: result.ok ? "sent" : "failed", error: result.ok ? null : "Provider rejected message", sent_at: result.ok ? new Date().toISOString() : null }, { onConflict: "campaign_id,email" })
+  let queued=0,failed=0
+  for(const recipient of list){
+    const emailDigest=createHash("sha256").update(recipient.email).digest("hex")
+    const result=await queueNotification({
+      eventType:"campaign_broadcast",recipientEmail:recipient.email,subject:payload.subject,
+      payload:{name:recipient.name,title:payload.name,
+        message:payload.content,url:payload.cta_url},
+      idempotencyKey:"campaign:"+campaign.id+":"+emailDigest
+    })
+    if(result.queued)queued++;else failed++
+    await db.from("email_campaign_sends").upsert({
+      campaign_id:campaign.id,email:recipient.email,status:result.queued?"pending":"failed",
+      error:result.queued?null:"Queue failure"
+    },{onConflict:"campaign_id,email"})
   }
-  await db.from("email_campaigns").update({ status: failed ? "sent_with_errors" : "sent", sent_count: sent, failed_count: failed, sent_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq("id", campaign.id)
-  return NextResponse.json({ ok: true, campaignId: campaign.id, sent, failed, totalRecipients: list.length })
+  await db.from("email_campaigns").update({
+    status:queued?"queued":"failed",recipient_count:list.length,sent_count:0,
+    failed_count:failed,updated_at:new Date().toISOString()
+  }).eq("id",campaign.id)
+  return NextResponse.json({
+    ok:queued>0,campaignId:campaign.id,queued,failed,totalRecipients:list.length
+  })
 }
