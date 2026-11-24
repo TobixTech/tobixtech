@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import {verifiedStudentProfile} from "@/lib/student-identity"
+import {queueNotification} from "@/lib/notifications/queue"
 
 type RouteContext = { params: Promise<{ id: string }> }
 type Choice = "a" | "b" | "c" | "d"
@@ -298,6 +299,20 @@ export async function PATCH(request: Request, context: RouteContext) {
     topicResult.total += 1
     if (submittedAnswers[question.id] === question.correct_option) topicResult.correct += 1
     topicResults.set(topic, topicResult)
+  }
+
+  // Delivery is optional and must never cause exam submission to fail.
+  if(profile.email){
+    try{
+      await queueNotification({
+        recipientEmail:profile.email,eventType:"cbt_result",
+        subject:"📚 Your TobixFuoye CBT result is ready",
+        payload:{name:profile.name||"Student",title:"Your exam result is ready 🎉",
+          message:"You scored "+percentage+"%. Review your answers and continue practicing.",
+          url:"https://tobixfuoye.com.ng/exam-practice/"+examId},
+        idempotencyKey:"cbt-result:"+attempt.id
+      })
+    }catch{console.error("[cbt] unable to enqueue result reminder")}
   }
 
   return NextResponse.json({
