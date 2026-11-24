@@ -1,5 +1,12 @@
--- Email Studio v2: explicit preferences and auditable notification outbox.
+-- Email Studio v2: explicit preferences, verified identity and auditable notification outbox.
 -- Apply in staging before deploying Email Studio v2; review existing subscriptions first.
+alter table public.user_profiles
+ add column if not exists auth_user_id uuid references auth.users(id);
+create unique index if not exists user_profiles_auth_user_unique
+ on public.user_profiles(auth_user_id) where auth_user_id is not null;
+create unique index if not exists user_profiles_email_casefold
+ on public.user_profiles(lower(email)) where email is not null;
+
 alter table public.email_preferences
   add column if not exists consent_source text,
   add column if not exists consented_at timestamptz,
