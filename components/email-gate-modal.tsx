@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { Mail, User, Phone, Sparkles, ArrowRight } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
-import { getDeviceId, getLocalUserInfo, hasStoredEmail, restoreUserProfile, saveUserInfo } from "@/lib/user-profile"
+import { getDeviceId, getLocalUserInfo, restoreUserProfile, saveUserInfo } from "@/lib/user-profile"
 
 interface EmailGateModalProps {
   onComplete: (info: { email: string; name?: string; whatsapp?: string }) => void
@@ -19,7 +19,6 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
   const [otp, setOtp] = useState("")
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
-  const [verifiedEmail, setVerifiedEmail] = useState("")
 
   // Pre-fill from any existing local data
   useEffect(() => {
