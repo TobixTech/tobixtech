@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { createClient } from "@/lib/supabase/server"
+import { hasTrustedAdminRole } from "@/lib/admin-role"
+import { createHash, timingSafeEqual } from "node:crypto"
 import { headers } from "next/headers"
 
 const MAX_ATTEMPTS = 5
@@ -66,8 +69,11 @@ export async function POST(req: Request) {
   
   const currentCode = setting?.value || ""
   
-  // First-time setup
+  // Initial setup is restricted to authenticated admins, never anonymous visitors.
   if (action === "setup" && !currentCode) {
+    const auth=await createClient()
+    const {data:{user}}=await auth.auth.getUser()
+    if(!hasTrustedAdminRole(user))return NextResponse.json({error:"Admin authentication required"},{status:403})
     await svc
       .from("site_settings")
       .update({ value: code })
@@ -84,7 +90,9 @@ export async function POST(req: Request) {
   }
   
   // Verify code
-  if (code === currentCode) {
+  const provided=createHash("sha256").update(code).digest()
+  const expected=createHash("sha256").update(currentCode).digest()
+  if (currentCode && timingSafeEqual(provided,expected)) {
     // Log successful attempt
     await svc.from("admin_access_attempts").insert({
       ip_address: ip,
