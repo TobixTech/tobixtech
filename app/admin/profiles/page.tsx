@@ -1,5 +1,6 @@
 import { createServiceClient } from "@/lib/supabase/service"
-import { cookies } from "next/headers"
+import {createClient} from "@/lib/supabase/server"
+import {hasTrustedAdminRole} from "@/lib/admin-role"
 import { redirect } from "next/navigation"
 import { UserProfilesAdmin } from "./client"
 
@@ -7,9 +8,9 @@ export const dynamic = "force-dynamic"
 
 export default async function AdminUserProfilesPage() {
   // Check admin auth
-  const cookieStore = await cookies()
-  const adminSession = cookieStore.get("tobix_admin_session")?.value
-  if (adminSession !== process.env.ADMIN_PASSWORD) {
+  const auth=await createClient()
+  const {data:{user},error}=await auth.auth.getUser()
+  if (error||!hasTrustedAdminRole(user)) {
     redirect("/admin")
   }
 
