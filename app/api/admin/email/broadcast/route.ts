@@ -46,7 +46,7 @@ export async function POST(req: NextRequest) {
   if(type==="custom"){
     const allowed=(emails||[]).filter(x=>typeof x==="string"&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x)).map(x=>x.toLowerCase()).slice(0,10)
     if(!allowed.length||!customBody||customBody.length>10000)return NextResponse.json({error:"Invalid message or recipients"},{status:400})
-    const {data:prefs,error:prefError}=await db.from("email_preferences").select("email").eq("opted_in",true).in("email",allowed)
+    const {data:prefs,error:prefError}=await db.from("email_preferences").select("email").eq("opted_in",true).eq("consent_source","student_opt_in").in("email",allowed)
     if(prefError)return NextResponse.json({error:"Unable to verify subscription preferences"},{status:503})
     const subscribed=new Set((prefs||[]).map(p=>p.email.toLowerCase()))
     const recipients=allowed.filter(x=>subscribed.has(x))
@@ -114,7 +114,7 @@ export async function POST(req: NextRequest) {
   }
 
   const valid=recipientList.filter(r=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email))
-  const {data:subscriberRows,error:subscriberError}=await db.from("email_preferences").select("email").eq("opted_in",true).in("email",valid.map(x=>x.email.toLowerCase()))
+  const {data:subscriberRows,error:subscriberError}=await db.from("email_preferences").select("email").eq("opted_in",true).eq("consent_source","student_opt_in").in("email",valid.map(x=>x.email.toLowerCase()))
   if(subscriberError)return NextResponse.json({error:"Cannot verify consent"},{status:503})
   const subscribed=new Set((subscriberRows||[]).map(x=>x.email.toLowerCase()))
   recipientList=valid.filter(x=>subscribed.has(x.email.toLowerCase())).slice(0,200)
