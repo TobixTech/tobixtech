@@ -1180,36 +1180,29 @@ export default function AccommodationClient({
     return () => { supabase.removeChannel(channel) }
   }, [])
 
+  // Chat history is private; poll our scoped API rather than subscribe to
+  // unrestricted PostgREST change events containing full message bodies.
   useEffect(() => {
-    if (!sessionId) return
-    const supabase = createClient()
-    const channel = supabase
-      .channel(`chat-history-${sessionId}`)
-      .on(
-        "postgres_changes",
-        {
-          event: "UPDATE",
-          schema: "public",
-          table: "chat_histories",
-          filter: `session_id=eq.${sessionId}`,
-        },
-        (payload) => {
-          const row = payload.new as { accommodation_id: string; messages: unknown[] }
-          if (Array.isArray(row.messages)) {
-            if (
-              chatOpenRef.current &&
-              selectedListingIdRef.current === row.accommodation_id &&
-              !chatStreamingRef.current &&
-              row.messages.length > currentMessagesRef.current.length
-            ) {
-              setMessages(row.messages as Parameters<typeof setMessages>[0])
-            }
-          }
-        },
-      )
-      .subscribe()
-    return () => { supabase.removeChannel(channel) }
-  }, [sessionId, setMessages])
+    if(!sessionId)return
+    let active=true
+    const poll=async()=>{
+      const accommodationId=selectedListingIdRef.current
+      if(!chatOpenRef.current||!accommodationId||chatStreamingRef.current)return
+      try{
+        const url="/api/accommodation/history?sessionId="+encodeURIComponent(sessionId)+
+          "&accommodationId="+encodeURIComponent(accommodationId)
+        const response=await fetch(url,{cache:"no-store"})
+        if(!response.ok||!active)return
+        const data=await response.json()
+        const messages=Array.isArray(data.messages)?data.messages:null
+        if(messages&&active&&messages.length>currentMessagesRef.current.length)
+          setMessages(messages)
+      }catch{/* Keep existing messages if network temporarily fails. */}
+    }
+    void poll()
+    const timer=setInterval(()=>void poll(),8000)
+    return ()=>{active=false;clearInterval(timer)}
+  },[sessionId,setMessages])
 
   useEffect(() => {
     if (!sessionId) return
