@@ -96,7 +96,7 @@ export async function POST(req: NextRequest) {
     const emailDigest=createHash("sha256").update(recipient.email).digest("hex")
     const result=await queueNotification({
       eventType:"campaign_broadcast",recipientEmail:recipient.email,subject:payload.subject,
-      payload:{name:recipient.name,title:payload.name,
+      payload:{campaignId:campaign.id,name:recipient.name,title:payload.name,
         message:payload.content,url:payload.cta_url},
       idempotencyKey:"campaign:"+campaign.id+":"+emailDigest
     })
