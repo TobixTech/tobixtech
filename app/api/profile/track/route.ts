@@ -46,7 +46,7 @@ export async function POST(request: Request) {
 
     if (existing) {
       if(existing.auth_user_id&&existing.auth_user_id!==user.id)return NextResponse.json({error:"Profile ownership mismatch"},{status:403})
-      const { error: updateError } = await supabase
+      const { data:updated, error: updateError } = await supabase
         .from("user_profiles")
         .update({
           auth_user_id:user.id,
@@ -58,10 +58,12 @@ export async function POST(request: Request) {
         })
         .eq("id", existing.id)
         .or(`auth_user_id.is.null,auth_user_id.eq.${user.id}`)
+        .select("id").maybeSingle()
       if (updateError) {
         console.error("[profile/track] failed to update profile", updateError)
         return NextResponse.json({ error: "Could not update profile" }, { status: 500 })
       }
+      if(!updated)return NextResponse.json({error:"Profile ownership changed. Please sign in again."},{status:409})
       const response=NextResponse.json({ profileId: existing.id, pageViews: (existing.page_views || 0) + 1, created: false, email, name: existing.name })
       const signed=profileCookie(existing.id);response.cookies.set(signed.name,signed.value,signed.options)
       return response
