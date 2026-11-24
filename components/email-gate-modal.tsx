@@ -51,7 +51,7 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
   }
 
   const handleExistingProfileVerify = async () => {
-    if(!/^\d{6}$/.test(otp)){setError("Enter the six-digit code from your email");return}
+    if(!/^\d{6,8}$/.test(otp)){setError("Enter the complete 6- or 8-digit code from your email");return}
     setSaving(true);setError("")
     try{
       const supabase=createClient()
@@ -207,17 +207,17 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
           ) : step === "verify" ? (
             <div className="space-y-4">
               <p className="text-sm leading-6 text-slate-300 text-center">
-                Enter the six-digit verification code sent to <strong>{email}</strong>.
+                Enter the complete verification code sent to <strong>{email}</strong>.
                 This confirms that you own the email address. No password required.
               </p>
               <label className="block text-xs font-medium text-slate-300">Verification code
-                <input type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6}
+                <input type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={8}
                   value={otp} onChange={e=>{setOtp(e.target.value.replace(/\\D/g,""));setError("")}}
                   onKeyDown={e=>e.key==="Enter"&&void handleExistingProfileVerify()}
                   placeholder="000000" className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-center text-xl tracking-[.3em] text-white"/>
               </label>
               {error&&<p role="alert" className="text-xs text-red-400">{error}</p>}
-              <button type="button" onClick={()=>void handleExistingProfileVerify()} disabled={saving||otp.length!==6}
+              <button type="button" onClick={()=>void handleExistingProfileVerify()} disabled={saving||![6,8].includes(otp.length)}
                 className="w-full rounded-xl border border-cyan-500/50 bg-cyan-500/20 py-3 text-sm font-semibold text-white disabled:opacity-50">
                 {saving?"Verifying…":"Verify and continue"}
               </button>
