@@ -1,5 +1,5 @@
 import {NextRequest,NextResponse} from "next/server"
-import {timingSafeEqual} from "node:crypto"
+import {isAuthorizedCron} from "@/lib/notifications/cron-auth"
 import {createServiceClient} from "@/lib/supabase/service"
 import {sendEmail} from "@/lib/email"
 import {renderNotification,type EventType} from "@/lib/notifications/templates"
@@ -8,15 +8,8 @@ export const dynamic="force-dynamic"
 export const maxDuration=60
 
 const allowed=new Set<EventType>(["cbt_result","cbt_revision","community_post","accommodation_update","account_security"])
-function authorized(request:NextRequest){
- const secret=process.env.CRON_SECRET
- const incoming=request.headers.get("authorization")?.replace(/^Bearer\s+/i,"")||""
- if(!secret||!incoming)return false
- const a=Buffer.from(secret),b=Buffer.from(incoming)
- return a.length===b.length&&timingSafeEqual(a,b)
-}
 export async function GET(request:NextRequest){
- if(!authorized(request))return NextResponse.json({error:"Forbidden"},{status:403})
+ if(!isAuthorizedCron(request))return NextResponse.json({error:"Forbidden"},{status:403})
  const db=createServiceClient()
  const {data:rows,error}=await db.rpc("notification_claim_due",{p_limit:12})
  if(error){console.error("[notifications] claim failed",error.code);return NextResponse.json({error:"Notification queue unavailable"},{status:503})}
@@ -25,7 +18,9 @@ export async function GET(request:NextRequest){
   const type=row.event_type as EventType
   const valid=allowed.has(type)&&typeof row.recipient_email==="string"&&typeof row.subject==="string"
   const payload=row.payload&&typeof row.payload==="object"&&!Array.isArray(row.payload)?row.payload:{}
-  const result=valid?await sendEmail({to:row.recipient_email,subject:row.subject,html:renderNotification(type,payload)}):
+  const {data:preferences}=await db.from("email_preferences").select("unsubscribe_token").eq("email",row.recipient_email).maybeSingle()
+  const withUnsubscribe={...payload,...(preferences?.unsubscribe_token?{unsubscribeUrl:"https://tobixfuoye.com.ng/api/email/unsubscribe?token="+encodeURIComponent(preferences.unsubscribe_token)}:{})}
+  const result=valid?await sendEmail({to:row.recipient_email,subject:row.subject,html:renderNotification(type,withUnsubscribe)}):
     {ok:false,error:"Invalid notification event",id:undefined}
   const successful=result.ok===true
   if(successful)sent++;else failed++
