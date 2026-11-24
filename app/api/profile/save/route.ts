@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import {applyNewProfileReferral,profileCookie} from "@/lib/exam-shares"
+import {createClient} from "@/lib/supabase/server"
 import { createClient as createSupabaseClient } from "@supabase/supabase-js"
 
 function adminClient() {
@@ -8,6 +9,9 @@ function adminClient() {
 
 export async function POST(request: Request) {
   try {
+    const auth=await createClient()
+    const {data:{user},error:authError}=await auth.auth.getUser()
+    if(authError||!user?.email||!user.email_confirmed_at)return NextResponse.json({error:"Verify your email first"},{status:401})
     const body = await request.json()
     const deviceId = typeof body.deviceId === "string" ? body.deviceId.trim().slice(0, 160) : ""
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase().slice(0, 254) : ""
@@ -21,7 +25,7 @@ export async function POST(request: Request) {
     const source = typeof body.source === "string" ? body.source.slice(0, 40) : "other"
     const now = new Date().toISOString()
     const db = adminClient()
-    const { data: existing, error: lookupError } = await db.from("user_profiles").select("id, email").or(`device_fingerprint.eq.${deviceId},email.eq.${email}`).limit(1).maybeSingle()
+    const { data: existing, error: lookupError } = await db.from("user_profiles").select("id, email").eq("email",email).order("last_seen_at",{ascending:false}).limit(1).maybeSingle()
     if (lookupError) return NextResponse.json({ error: "Could not look up profile" }, { status: 500 })
 
     const profile = { device_fingerprint: deviceId, email, name, whatsapp, gender, level, faculty, email_collected_at: now, email_source: source, last_seen_at: now, updated_at: now }
