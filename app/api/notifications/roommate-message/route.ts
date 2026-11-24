@@ -1,111 +1,38 @@
-import { type NextRequest, NextResponse } from "next/server"
-import { createServiceClient } from "@/lib/supabase/service"
-import { sendOccupantMessage } from "@/lib/email"
-
-/**
- * POST /api/notifications/roommate-message
- * 
- * Sends an email notification when a roommate sends a message.
- * Called by the client after inserting a message.
- * 
- * Body:
- * - senderId: string (agreement_codes.id or roommate_seekers.id)
- * - recipientId: string  
- * - message: string
- * - bookingCode: string (optional)
- */
-
-export async function POST(req: NextRequest) {
-  const body = await req.json().catch(() => ({}))
-  const { senderId, recipientId, message, bookingCode } = body as {
-    senderId?: string
-    recipientId?: string
-    message?: string
-    bookingCode?: string
-  }
-
-  if (!senderId || !recipientId || !message) {
-    return NextResponse.json({ ok: false, error: "Missing required fields" }, { status: 400 })
-  }
-
-  const db = createServiceClient()
-
-  // Try to find recipient in agreement_codes first (for booking chat)
-  let recipientEmail: string | null = null
-  let recipientName = "Student"
-  let senderName = "Your roommate"
-
-  // Check agreement_codes
-  const { data: recipientCode } = await db
-    .from("agreement_codes")
-    .select("occupant_email, occupant_name")
-    .eq("id", recipientId)
-    .maybeSingle()
-
-  if (recipientCode) {
-    recipientEmail = recipientCode.occupant_email
-    recipientName = recipientCode.occupant_name ?? "Student"
-  }
-
-  // Check sender name
-  const { data: senderCode } = await db
-    .from("agreement_codes")
-    .select("occupant_name")
-    .eq("id", senderId)
-    .maybeSingle()
-
-  if (senderCode?.occupant_name) {
-    senderName = senderCode.occupant_name
-  }
-
-  // If not found in agreement_codes, try roommate_seekers
-  if (!recipientEmail) {
-    const { data: recipientSeeker } = await db
-      .from("roommate_seekers")
-      .select("whatsapp, full_name")
-      .eq("id", recipientId)
-      .maybeSingle()
-
-    // Roommate seekers might have email in a linked agreement_code
-    if (recipientSeeker) {
-      recipientName = recipientSeeker.full_name ?? "Student"
-      
-      // Try to find linked agreement_code
-      const { data: linkedCode } = await db
-        .from("agreement_codes")
-        .select("occupant_email")
-        .eq("id", recipientSeeker.full_name) // This won't work, need to link properly
-        .maybeSingle()
-      
-      // For now, we can't send email to roommate seekers without email
-    }
-
-    const { data: senderSeeker } = await db
-      .from("roommate_seekers")
-      .select("full_name")
-      .eq("id", senderId)
-      .maybeSingle()
-
-    if (senderSeeker?.full_name) {
-      senderName = senderSeeker.full_name
-    }
-  }
-
-  // Don't fail if no email - just skip
-  if (!recipientEmail) {
-    return NextResponse.json({ ok: true, skipped: true, reason: "no_email" })
-  }
-
-  // Send email notification
-  const result = await sendOccupantMessage(recipientEmail, {
-    recipientName,
-    senderName,
-    messagePreview: message,
-    bookingCode: bookingCode ?? "",
-    chatUrl: bookingCode 
-      ? `https://tobixfuoye.com.ng/booking/${bookingCode}`
-      : "https://tobixfuoye.com.ng/accommodation/roommate",
-  })
-
-  return NextResponse.json({ ok: result.ok, emailSent: result.ok })
+import {NextResponse} from "next/server"
+import {createClient} from "@/lib/supabase/server"
+import {createServiceClient} from "@/lib/supabase/service"
+import {queueNotification} from "@/lib/notifications/queue"
+const uuid=/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
+export async function POST(request:Request){
+ const auth=await createClient()
+ const {data:{user},error:authError}=await auth.auth.getUser()
+ if(authError||!user?.email||!user.email_confirmed_at)
+   return NextResponse.json({error:"Verify your email to send notifications"},{status:401})
+ let body:Record<string,unknown>
+ try{body=await request.json()}catch{return NextResponse.json({error:"Invalid request"},{status:400})}
+ const senderId=typeof body.senderId==="string"?body.senderId:""
+ const recipientId=typeof body.recipientId==="string"?body.recipientId:""
+ if(!uuid.test(senderId)||!uuid.test(recipientId)||senderId===recipientId)
+   return NextResponse.json({error:"Invalid conversation participants"},{status:400})
+ const db=createServiceClient()
+ const {data:sender,error}=await db.from("agreement_codes")
+  .select("id,group_id,occupant_name,occupant_email").eq("id",senderId).maybeSingle()
+ if(error)return NextResponse.json({error:"Conversation lookup unavailable"},{status:503})
+ if(!sender?.group_id||sender.occupant_email?.trim().toLowerCase()!==user.email.toLowerCase())
+   return NextResponse.json({error:"Not authorized for this conversation"},{status:403})
+ const {data:recipient,error:recipientError}=await db.from("agreement_codes")
+  .select("id,group_id,occupant_email").eq("id",recipientId).eq("group_id",sender.group_id).maybeSingle()
+ if(recipientError)return NextResponse.json({error:"Recipient lookup unavailable"},{status:503})
+ if(!recipient?.occupant_email)return NextResponse.json({ok:true,skipped:true})
+ const window=Math.floor(Date.now()/300000) // at most once per pair per five-minute window
+ const result=await queueNotification({
+  recipientEmail:recipient.occupant_email,eventType:"occupant_message",
+  subject:"💬 New message in your roommate conversation",
+  payload:{name:"Student",title:"A roommate conversation has an update",
+   message:"Open your booking page to read the latest message from your roommate.",
+   url:"https://tobixfuoye.com.ng/accommodation/roommate"},
+  idempotencyKey:`roommate:${sender.id}:${recipient.id}:${window}`
+ })
+ if(!result.queued)return NextResponse.json({error:"Notification service unavailable"},{status:503})
+ return NextResponse.json({ok:true,queued:true},{headers:{"Cache-Control":"no-store"}})
 }
