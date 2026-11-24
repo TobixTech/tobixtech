@@ -1,22 +1,24 @@
 import { NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { createClient } from "@/lib/supabase/server"
 
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 type Identity={email?:unknown;deviceId?:unknown}
-async function identify(db:ReturnType<typeof createServiceClient>,identity:Identity){
-  const email=typeof identity.email==="string"?identity.email.trim().toLowerCase():""
-  const deviceId=typeof identity.deviceId==="string"?identity.deviceId.trim():""
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!/^tbx-[a-z0-9-]+$/i.test(deviceId))return null
-  const {data,error}=await db.from("user_profiles").select("id").eq("email",email).eq("device_fingerprint",deviceId).maybeSingle()
-  if(error)throw error
-  return data
+async function identify(db:ReturnType<typeof createServiceClient>){
+  const auth=await createClient()
+  const {data:{user},error}=await auth.auth.getUser()
+  if(error||!user?.email||!user.email_confirmed_at)return null
+  const {data:profile, error:profileError}=await db.from("user_profiles").select("id")
+    .eq("email",user.email.toLowerCase()).order("last_seen_at",{ascending:false}).limit(1).maybeSingle()
+  if(profileError)throw profileError
+  return profile
 }
 export async function POST(request:Request){
   let body:Identity&{questionId?:unknown;choice?:unknown}
   try{body=await request.json()}catch{return NextResponse.json({error:"Invalid request"},{status:400})}
   const db=createServiceClient()
   let profile
-  try{profile=await identify(db,body)}catch{return NextResponse.json({error:"Unable to verify student profile"},{status:500})}
+  try{profile=await identify(db)}catch{return NextResponse.json({error:"Unable to verify student profile"},{status:500})}
   if(!profile)return NextResponse.json({error:"Student profile not found"},{status:401})
   const questionId=typeof body.questionId==="string"?body.questionId:""
   const choice=typeof body.choice==="string"?body.choice:""
@@ -40,7 +42,7 @@ export async function PUT(request:Request){
   try{body=await request.json()}catch{return NextResponse.json({error:"Invalid request"},{status:400})}
   const db=createServiceClient()
   let profile
-  try{profile=await identify(db,body)}catch{return NextResponse.json({error:"Unable to verify student profile"},{status:500})}
+  try{profile=await identify(db)}catch{return NextResponse.json({error:"Unable to verify student profile"},{status:500})}
   if(!profile)return NextResponse.json({error:"Student profile not found"},{status:401})
   const {data:attempts,error:aError}=await db.from("exam_attempts").select("id").eq("profile_id",profile.id).neq("status","in_progress").order("started_at",{ascending:false}).limit(100)
   if(aError)return NextResponse.json({error:"Unable to load exam history"},{status:500})
