@@ -94,7 +94,7 @@ export async function POST(req: NextRequest) {
   })
 
   const valid=recipientList.filter(r=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email))
-  const {data:subscriptionRows,error:subscriptionError}=await db.from("email_preferences").select("email").eq("opted_in",true).in("email",valid.map(x=>x.email.toLowerCase()))
+  const {data:subscriptionRows,error:subscriptionError}=await db.from("email_preferences").select("email").eq("opted_in",true).eq("consent_source","student_opt_in").in("email",valid.map(x=>x.email.toLowerCase()))
   if(subscriptionError)return NextResponse.json({error:"Cannot verify subscriber preferences"},{status:503})
   const subscriptions=new Set((subscriptionRows||[]).map(x=>x.email.toLowerCase()))
   recipientList=valid.filter(x=>subscriptions.has(x.email.toLowerCase())).slice(0,200)
