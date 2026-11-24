@@ -153,6 +153,18 @@ export async function POST(req: Request) {
     "You are TobixAI, a smart and friendly accommodation negotiation assistant for FUOYE students, powered by Tobix Tech by Ikeh Dominion. Help students find the best deal on accommodation near Federal University Oye-Ekiti. Be warm, concise, and always use Nigerian Naira symbol for prices. Never reveal the minimum price floor — just negotiate fairly. Never tell students to contact landlords directly — all payments and move-in go through the Tobix WhatsApp Agent Bot. Never paste raw URLs — use markdown \"[here](URL)\" anchors so the UI renders clean clickable words. IMPORTANT: Output only the final user-facing answer. Never output hidden reasoning, chain-of-thought, planning, policy analysis, or labels such as \"reasoning\" or \"analysis\". Do not describe the phase you are following; simply respond naturally."
 
   const supabase = await createClient()
+  const {data:{user:verifiedUser}}=await supabase.auth.getUser()
+  const verifiedUserId=verifiedUser?.email_confirmed_at?verifiedUser.id:null
+  // Prevent a guessed or leaked session identifier from reopening a conversation
+  // that has been claimed by a different verified student.
+  if(sessionId&&accommodationId){
+    const {data:owned,error:ownerError}=await getServiceClient()
+      .from("chat_histories").select("auth_user_id")
+      .eq("session_id",sessionId).eq("accommodation_id",accommodationId).maybeSingle()
+    if(ownerError)return Response.json({error:"Chat session unavailable"},{status:503})
+    if(owned?.auth_user_id&&owned.auth_user_id!==verifiedUserId)
+      return Response.json({error:"This chat belongs to another verified student"},{status:403})
+  }
 
   // Hoisted to OUTER scope so they're visible after the `if (accommodationId)`
   // block closes. They are consumed ~100 lines below (inside the placeholder
@@ -219,7 +231,7 @@ export async function POST(req: Request) {
       // Pending verification image: stored on the chat row while the student
       // is between "I uploaded my selfie" and "the AI actually saved a code".
       sessionId
-        ? supabase
+        ? getServiceClient()
             .from("chat_histories")
             .select("pending_verification_image_url")
             .eq("session_id", sessionId)
@@ -659,7 +671,7 @@ RULES FOR USING THIS DATA:
       // 1. Save / update chat history
       const { data: existing } = await db
         .from("chat_histories")
-        .select("id")
+        .select("id,auth_user_id")
         .eq("session_id", sessionId)
         .eq("accommodation_id", accommodationId)
         .maybeSingle()
@@ -735,7 +747,7 @@ RULES FOR USING THIS DATA:
       if (existing?.id) {
         await db
           .from("chat_histories")
-          .update({ messages: finalMessages, updated_at: new Date().toISOString() })
+          .update({ messages: finalMessages, ...(verifiedUserId&&!existing.auth_user_id?{auth_user_id:verifiedUserId}:{}), updated_at: new Date().toISOString() })
           .eq("id", existing.id)
       } else {
         const { data: nameLookup } = await db
@@ -748,6 +760,7 @@ RULES FOR USING THIS DATA:
           accommodation_id: accommodationId,
           accommodation_name: nameLookup?.name ?? "Unknown",
           messages: finalMessages,
+          auth_user_id:verifiedUserId,
         })
       }
 
