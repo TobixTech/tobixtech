@@ -1,7 +1,7 @@
 import "server-only"
 import {createServiceClient} from "@/lib/supabase/service"
 import {type EventType,optionalEvents} from "./templates"
-type Payload={name?:string;title?:string;message?:string;url?:string}
+type Payload={campaignId?:string;name?:string;title?:string;message?:string;url?:string}
 type Args={recipientEmail:string;eventType:EventType;subject:string;payload:Payload;idempotencyKey:string;scheduledAt?:string}
 export async function queueNotification(input:Args){
  const email=input.recipientEmail.trim().toLowerCase()
