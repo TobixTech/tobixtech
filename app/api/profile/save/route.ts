@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     const body = await request.json()
     const deviceId = typeof body.deviceId === "string" ? body.deviceId.trim().slice(0, 160) : ""
     const email = typeof body.email === "string" ? body.email.trim().toLowerCase().slice(0, 254) : ""
-    if (!/^tbx-[a-z0-9-]+$/i.test(deviceId) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: "Valid device and email are required" }, { status: 400 })
+    if (email!==user.email.toLowerCase() || !/^tbx-[a-z0-9-]+$/i.test(deviceId) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return NextResponse.json({ error: "Valid device and email are required" }, { status: 400 })
 
     const name = typeof body.name === "string" ? body.name.trim().slice(0, 120) : null
     const whatsapp = typeof body.whatsapp === "string" ? body.whatsapp.trim().slice(0, 40) : null
