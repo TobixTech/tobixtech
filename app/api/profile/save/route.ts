@@ -25,11 +25,12 @@ export async function POST(request: Request) {
     const source = typeof body.source === "string" ? body.source.slice(0, 40) : "other"
     const now = new Date().toISOString()
     const db = adminClient()
-    const { data: existing, error: lookupError } = await db.from("user_profiles").select("id, email").eq("email",email).order("last_seen_at",{ascending:false}).limit(1).maybeSingle()
+    const { data: existing, error: lookupError } = await db.from("user_profiles").select("id, email, auth_user_id").eq("email",email).order("last_seen_at",{ascending:false}).limit(1).maybeSingle()
     if (lookupError) return NextResponse.json({ error: "Could not look up profile" }, { status: 500 })
 
-    const profile = { device_fingerprint: deviceId, email, name, whatsapp, gender, level, faculty, email_collected_at: now, email_source: source, last_seen_at: now, updated_at: now }
+    const profile = { auth_user_id:user.id,device_fingerprint: deviceId, email, name, whatsapp, gender, level, faculty, email_collected_at: now, email_source: source, last_seen_at: now, updated_at: now }
     if (existing) {
+      if(existing.auth_user_id&&existing.auth_user_id!==user.id)return NextResponse.json({error:"This student profile is linked to a different account"},{status:403})
       const { error } = await db.from("user_profiles").update(profile).eq("id", existing.id)
       if (error) return NextResponse.json({ error: "Could not update profile" }, { status: 500 })
       const response=NextResponse.json({ success: true, profileId: existing.id, isNew: false })
