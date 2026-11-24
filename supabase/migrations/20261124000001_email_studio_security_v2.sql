@@ -40,3 +40,26 @@ create table if not exists public.notification_delivery_events (
 );
 alter table public.notification_delivery_events enable row level security;
 revoke all on public.notification_delivery_events from anon,authenticated;
+
+-- Atomically claim a bounded batch; stale attempts can be safely retried.
+create or replace function public.notification_claim_due(p_limit integer default 15)
+returns setof public.notification_outbox
+language plpgsql security definer set search_path=''
+as $$
+begin
+  return query
+  with claimed as (
+    select id from public.notification_outbox
+    where (status in ('pending','failed') and scheduled_at<=now() and attempts<5)
+       or (status='sending' and updated_at<now()-interval '15 minutes' and attempts<5)
+    order by scheduled_at,created_at
+    for update skip locked
+    limit greatest(1,least(coalesce(p_limit,15),30))
+  )
+  update public.notification_outbox o
+  set status='sending', attempts=o.attempts+1,updated_at=now()
+  from claimed where o.id=claimed.id
+  returning o.*;
+end $$;
+revoke execute on function public.notification_claim_due(integer) from public,anon,authenticated;
+grant execute on function public.notification_claim_due(integer) to service_role;
