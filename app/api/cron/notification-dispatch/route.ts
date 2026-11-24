@@ -18,10 +18,26 @@ export async function GET(request:NextRequest){
   const type=row.event_type as EventType
   const valid=allowed.has(type)&&typeof row.recipient_email==="string"&&typeof row.subject==="string"
   const payload=row.payload&&typeof row.payload==="object"&&!Array.isArray(row.payload)?row.payload:{}
-  const {data:preferences}=await db.from("email_preferences").select("unsubscribe_token").eq("email",row.recipient_email).maybeSingle()
-  const withUnsubscribe={...payload,...(preferences?.unsubscribe_token?{unsubscribeUrl:"https://tobixfuoye.com.ng/api/email/unsubscribe?token="+encodeURIComponent(preferences.unsubscribe_token)}:{})}
-  const result=valid?await sendEmail({to:row.recipient_email,subject:row.subject,html:renderNotification(type,withUnsubscribe)}):
-    {ok:false,error:"Invalid notification event",id:undefined}
+  const {data:preferences,error:prefError}=await db.from("email_preferences")
+    .select("unsubscribe_token,cbt_updates,community_updates,accommodation_updates")
+    .eq("email",row.recipient_email).maybeSingle()
+  const eventAllowed=type==="account_security"?
+    true:type==="cbt_result"||type==="cbt_revision"?preferences?.cbt_updates===true:
+    type==="community_post"||type==="occupant_message"?preferences?.community_updates===true:
+    type==="accommodation_update"?preferences?.accommodation_updates===true:false
+  if(prefError||!eventAllowed){
+    await db.from("notification_outbox").update({
+      status:prefError?"failed":"canceled",updated_at:new Date().toISOString(),
+      last_error:prefError?"Preferences unavailable":"Recipient unsubscribed"
+    }).eq("id",row.id).eq("status","sending")
+    continue
+  }
+  const withUnsubscribe={...payload,...(preferences?.unsubscribe_token?{
+    unsubscribeUrl:"https://tobixfuoye.com.ng/api/email/unsubscribe?token="+encodeURIComponent(preferences.unsubscribe_token)
+  }:{})}
+  const result=valid?await sendEmail({
+    to:row.recipient_email,subject:row.subject,html:renderNotification(type,withUnsubscribe)
+  }):{ok:false,error:"Invalid notification event",id:undefined}
   const successful=result.ok===true
   if(successful)sent++;else failed++
   // Keep retryable failures bounded. No arbitrary requests may call this worker.
