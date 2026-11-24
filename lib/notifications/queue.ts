@@ -9,9 +9,10 @@ export async function queueNotification(input:Args){
  const db=createServiceClient()
  if(optionalEvents.has(input.eventType)){
   const {data:pref,error}=await db.from("email_preferences")
-   .select("cbt_updates,community_updates,accommodation_updates").eq("email",email).maybeSingle()
+   .select("opted_in,consent_source,cbt_updates,community_updates,accommodation_updates").eq("email",email).maybeSingle()
   if(error)return {queued:false,reason:"preferences_unavailable"}
-  const enabled=input.eventType.startsWith("cbt_")?pref?.cbt_updates:
+  const enabled=input.eventType==="campaign_broadcast"?pref?.opted_in===true&&pref?.consent_source==="student_opt_in":
+    input.eventType.startsWith("cbt_")?pref?.cbt_updates:
     input.eventType==="community_post"?pref?.community_updates:pref?.accommodation_updates
   if(!enabled)return {queued:false,reason:"not_subscribed"}
  }
