@@ -501,6 +501,7 @@ export async function sendEmail(params: {
   subject: string
   html: string
   replyTo?: string
+  idempotencyKey?: string
 }) {
   if (!process.env.RESEND_API_KEY) {
     console.error("[email] RESEND_API_KEY not set")
@@ -528,7 +529,7 @@ export async function sendEmail(params: {
       subject: params.subject.trim(),
       html: params.html,
       replyTo,
-    })
+    }, params.idempotencyKey ? {idempotencyKey:params.idempotencyKey} : undefined)
 
     if (error) {
       console.error("[email] Resend error:", error)
