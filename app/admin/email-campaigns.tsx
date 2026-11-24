@@ -68,7 +68,7 @@ export function EmailCampaignsTab(){
    const result=await response.json().catch(()=>({}))
    if(!response.ok)throw new Error(result.error||"Unable to save message")
    setNotice(action==="draft"?"Draft saved":action==="test"?"Test email submitted":
-    `Sent to ${result.sent} subscribers${result.failed?` (${result.failed} failed)`:""}`)
+    `Queued ${result.queued??0} subscribed recipients${result.failed?` (${result.failed} failed to queue)`:""}`)
    await load()
   }catch(e){setError(e instanceof Error?e.message:"Email operation failed")}
   finally{setSaving(false)}
@@ -123,7 +123,7 @@ export function EmailCampaignsTab(){
      <div className="flex flex-wrap gap-2 border-t border-slate-700 pt-3">
       <button type="button" disabled={saving} onClick={()=>void save("draft")} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-700 px-4 text-xs font-bold disabled:opacity-40"><FileText size={15}/> Save draft</button>
       <button type="button" disabled={saving} onClick={()=>void save("test")} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-cyan-500/40 px-4 text-xs font-bold text-cyan-200 disabled:opacity-40"><Mail size={15}/> Test to my admin email</button>
-      <button type="button" disabled={saving} onClick={()=>void save("send")} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-cyan-300 px-4 text-xs font-bold text-slate-950 disabled:opacity-40"><Send size={15}/> Send to subscribers</button>
+      <button type="button" disabled={saving} onClick={()=>void save("send")} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-cyan-300 px-4 text-xs font-bold text-slate-950 disabled:opacity-40"><Send size={15}/> Queue for subscribers</button>
      </div>
     </section>
     <aside className="space-y-3 rounded-2xl border border-slate-700 bg-[#0f1b2e] p-4">
