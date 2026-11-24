@@ -5,7 +5,7 @@ import {Activity,CheckCircle2,Clock3,FileText,Mail,RefreshCw,Send,ShieldCheck,Sp
 
 type Campaign={id:string;name:string;headline?:string|null;template_type:string;subject:string;preheader?:string|null;content:string;cta_label?:string|null;cta_url?:string|null;status:string;recipient_count:number;sent_count:number;failed_count:number;created_at:string}
 type Event={id:string;event_type:string;recipient_email:string;subject:string;status:string;attempts:number;created_at:string;sent_at:string|null}
-type Stats={pending:number;failed:number;sent:number;subscribers:number}
+type Stats={pending:number;failed:number;sent:number;subscribers:number;profiles:number;preferenceRecords:number;cbtSubscribers:number}
 type Form={name:string;subject:string;headline:string;content:string;ctaLabel:string;ctaUrl:string;preheader:string}
 type View="overview"|"drafts"|"compose"|"automation"|"delivery"|"audience"
 const templates={
@@ -22,7 +22,7 @@ export function EmailCampaignsTab(){
  const [view,setView]=useState<View>("overview")
  const [campaigns,setCampaigns]=useState<Campaign[]>([])
  const [events,setEvents]=useState<Event[]>([])
- const [stats,setStats]=useState<Stats>({pending:0,failed:0,sent:0,subscribers:0})
+ const [stats,setStats]=useState<Stats>({pending:0,failed:0,sent:0,subscribers:0,profiles:0,preferenceRecords:0,cbtSubscribers:0})
  const [template,setTemplate]=useState<keyof typeof templates>("custom")
  const [editingId,setEditingId]=useState<string|null>(null)
  const [form,setForm]=useState<Form>({...templates.custom,preheader:""})
@@ -132,7 +132,7 @@ export function EmailCampaignsTab(){
     </section>
     <section className="rounded-2xl border border-slate-700 bg-slate-900/60 p-4">
      <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="flex items-center gap-2 text-sm font-bold"><Activity size={16} className="text-cyan-300"/> Latest campaigns</h3><button type="button" onClick={()=>setView("drafts")} className="text-xs font-semibold text-cyan-300">Manage {drafts.length} drafts</button></div>
-     <div className="mt-3 space-y-2">{campaigns.slice(0,6).map(c=><div key={c.id} className="rounded-lg border border-slate-800 p-3"><div className="flex flex-wrap justify-between gap-2 text-xs"><strong>{c.name}</strong><span className="text-cyan-300">{c.status}</span></div><p className="mt-1 text-[11px] text-slate-400">{formatDate(c.created_at)}</p></div>)}
+     <div className="mt-3 space-y-2">{campaigns.slice(0,6).map(c=><div key={c.id} className="rounded-lg border border-slate-800 p-3"><div className="flex flex-wrap justify-between gap-2 text-xs"><strong>{c.name}</strong><span className="text-cyan-300">{c.status}</span></div><p className="mt-1 text-[11px] text-slate-400">{formatDate(c.created_at)}</p>{c.status==="draft"&&<button type="button" onClick={()=>openDraft(c)} className="mt-2 rounded-lg border border-cyan-400/40 px-3 py-2 text-xs font-bold text-cyan-300">Edit draft</button>}</div>)}
       {!campaigns.length&&<p className="py-5 text-xs text-slate-400">No campaigns yet.</p>}</div>
     </section>
    </div>
@@ -193,7 +193,14 @@ export function EmailCampaignsTab(){
   </section>}
   {view==="audience"&&<section className="max-w-2xl rounded-2xl border border-slate-700 bg-slate-900/70 p-5">
    <h3 className="flex items-center gap-2 text-sm font-bold"><Users size={18} className="text-cyan-300"/> Subscriber audience</h3>
-   <p className="mt-3 text-3xl font-bold">{dashboardReady?count(stats.subscribers):"—"}</p><p className="text-sm text-slate-400">Students who explicitly agreed to announcements.</p>
+   <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+    {[{label:"Registered students",value:stats.profiles},{label:"Email preference records",value:stats.preferenceRecords},
+      {label:"CBT email subscribers",value:stats.cbtSubscribers},{label:"Marketing subscribers",value:stats.subscribers}].map(item=>
+     <div key={item.label} className="rounded-xl border border-slate-700 bg-slate-950/60 p-3">
+      <p className="text-xl font-bold">{dashboardReady?count(item.value):"—"}</p><p className="mt-1 text-xs text-slate-400">{item.label}</p>
+     </div>)}
+   </div>
+   <p className="mt-3 text-xs leading-5 text-slate-400">A registered student is not automatically an email subscriber. Students manage study reminders and promotional mail separately in their notification preferences.</p>
    <div className="mt-4 flex items-start gap-2 rounded-xl border border-emerald-600/20 bg-emerald-900/10 p-3 text-xs leading-5 text-slate-300"><ShieldCheck className="shrink-0 text-emerald-300" size={18}/> Entering an email for a booking, CBT profile, or accommodation enquiry does not automatically subscribe a student to marketing.</div>
   </section>}
  </div>
