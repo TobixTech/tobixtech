@@ -28,18 +28,24 @@ function campaignHtml(input: { recipientName: string; subject: string; preheader
 }
 
 async function recipients(db: ReturnType<typeof createServiceClient>) {
-  const { data: profiles } = await db.from("user_profiles").select("email,name").not("email", "is", null)
-  const emails = (profiles || []).filter((p) => p.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email.trim()))
-  const { data: prefs } = await db.from("email_preferences").select("email,opted_in,unsubscribe_token").in("email", emails.map((p) => p.email!.trim().toLowerCase()))
-  const prefMap = new Map<string, { email: string; opted_in?: boolean; unsubscribe_token: string }>((prefs || []).map((p) => [p.email.toLowerCase(), p]))
-  const seen = new Set<string>()
-  const eligible = emails.filter((p) => { const email = p.email!.trim().toLowerCase(); const pref = prefMap.get(email); if (pref?.opted_in === false || seen.has(email)) return false; seen.add(email); return true })
-  const missing = eligible.filter((p) => !prefMap.has(p.email!.trim().toLowerCase())).map((p) => ({ email: p.email!.trim().toLowerCase(), opted_in: true }))
-  if (missing.length) {
-    const { data: created } = await db.from("email_preferences").upsert(missing, { onConflict: "email" }).select("email,unsubscribe_token")
-    for (const pref of created || []) prefMap.set(pref.email, pref)
-  }
-  return eligible.map((p) => { const email = p.email!.trim().toLowerCase(); return { email, name: p.name || "Student", token: prefMap.get(email)?.unsubscribe_token || email } })
+  // Marketing is strictly opt-in. A student providing an email for CBT or bookings
+  // is not marketing consent. Historical rows without consent_source are excluded.
+  const {data:prefs,error:prefError}=await db.from("email_preferences")
+    .select("email,unsubscribe_token").eq("opted_in",true).eq("consent_source","student_opt_in").limit(MAX_RECIPIENTS+1)
+  if(prefError)throw new Error("Could not check marketing consent")
+  if(!(prefs||[]).length)return []
+  const emails=(prefs||[]).map(x=>x.email.toLowerCase())
+  const {data:profiles,error:profilesError}=await db.from("user_profiles")
+    .select("email,name").in("email",emails)
+  if(profilesError)throw new Error("Could not load confirmed recipients")
+  const names=new Map((profiles||[]).filter(p=>p.email).map(p=>[p.email!.toLowerCase(),p.name||"Student"]))
+  const seen=new Set<string>()
+  return (prefs||[]).filter(p=>{
+    const email=p.email.toLowerCase()
+    if(!names.has(email)||seen.has(email))return false
+    seen.add(email)
+    return true
+  }).map(p=>({email:p.email.toLowerCase(),name:names.get(p.email.toLowerCase())||"Student",token:p.unsubscribe_token}))
 }
 
 export async function GET(req: NextRequest) {
