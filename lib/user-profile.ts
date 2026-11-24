@@ -155,22 +155,22 @@ export function restoreUserProfile(info: {
 
 // Track only an identifiable profile. Anonymous visitors stay out of user_profiles.
 export async function ensureProfile() {
-  if (typeof window === "undefined") return null
-  const email = getLocalEmail()
-  if (!email) return null
-  const info = getLocalUserInfo()
-  try {
-    const response = await fetch("/api/profile/track", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ deviceId: getDeviceId(), email, name: info?.name }),
+  if(typeof window==="undefined")return null
+  // The browser's old email cache is not an authentication credential.
+  // The server resolves and owns the profile through Supabase Auth.
+  try{
+    const response=await fetch("/api/profile/track",{
+      method:"POST",headers:{"Content-Type":"application/json"},
+      cache:"no-store",
+      body:JSON.stringify({deviceId:getDeviceId()})
     })
-    if (!response.ok) return null
-    const tracked = await response.json()
-    return { id: tracked.profileId, page_views: tracked.pageViews, name: info?.name || null, email }
-  } catch {
-    return null
-  }
+    if(!response.ok)return null
+    const tracked=await response.json()
+    if(!tracked?.profileId||!tracked?.email)return null
+    restoreUserProfile({email:tracked.email,name:tracked.name??null})
+    return {id:tracked.profileId,page_views:tracked.pageViews??0,
+      name:tracked.name??null,email:tracked.email as string}
+  }catch{return null}
 }
 
 // Track user interest (only if they have a profile with email)

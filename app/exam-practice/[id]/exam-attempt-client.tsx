@@ -20,7 +20,8 @@ import {
 import { EmailGateModal } from "@/components/email-gate-modal"
 import { AdSlot } from "@/components/ads/ad-slot"
 import "./classic-cbt.css"
-import { ensureProfile, getDeviceId, getLocalEmail } from "@/lib/user-profile"
+import { ensureProfile, getDeviceId } from "@/lib/user-profile"
+import {createClient} from "@/lib/supabase/client"
 import { clearClassicDraft, readClassicDraft, storeClassicDraft } from "@/lib/cbt/legacy-attempt-storage"
 import { getSavedReviewQuestions, toggleSavedReviewQuestion } from "@/lib/cbt/legacy-library"
 import { Bookmark, BookmarkCheck, WifiOff, Cloud, CloudOff } from "lucide-react"
@@ -251,22 +252,27 @@ export default function ExamAttemptClient({
   const connectProfile = useCallback(async () => {
     setProfileLoading(true)
     setProfileError("")
-    try {
-      const email = getLocalEmail()
-      if (!email) {
+    try{
+      const {data:{user},error:authError}=await createClient().auth.getUser()
+      if(authError||!user?.email||!user.email_confirmed_at){
         setProfileIdentity(null)
         setShowProfileModal(true)
         return
       }
-      const profile = await ensureProfile()
-      if (!profile) throw new Error("Your student profile could not be connected. Please try again.")
-      setProfileIdentity({ deviceId: getDeviceId(), email: email.trim().toLowerCase() })
+      const profile=await ensureProfile()
+      if(!profile){
+        setProfileIdentity(null)
+        setProfileError("We couldn't connect your verified student profile. Reopen verification or retry.")
+        setShowProfileModal(true)
+        return
+      }
+      setProfileIdentity({deviceId:getDeviceId(),email:profile.email})
       setShowProfileModal(false)
-    } catch (error) {
-      setProfileError(error instanceof Error ? error.message : "Unable to connect your student profile.")
-    } finally {
-      setProfileLoading(false)
-    }
+    }catch(error){
+      setProfileIdentity(null)
+      setProfileError(error instanceof Error?error.message:"Unable to connect your profile")
+      setShowProfileModal(true)
+    }finally{setProfileLoading(false)}
   }, [])
 
   useEffect(() => {
@@ -643,7 +649,7 @@ export default function ExamAttemptClient({
             {profileError && <p role="alert" className="mx-auto mt-4 max-w-lg text-sm text-rose-300">{profileError}</p>}
             {!profileLoading && (
               <button type="button" onClick={() => profileError ? void connectProfile() : setShowProfileModal(true)} className="mt-5 inline-flex h-11 items-center gap-2 rounded-xl bg-cyan-400 px-4 text-sm font-bold text-slate-950 hover:bg-cyan-300">
-                {profileError ? "Retry profile connection" : "Create or connect profile"} <ArrowRight size={16} />
+                {profileError ? "Retry verified profile" : "Verify student email"} <ArrowRight size={16} />
               </button>
             )}
           </section>
