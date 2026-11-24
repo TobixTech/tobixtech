@@ -2,8 +2,8 @@ import "server-only"
 type Payload=Record<string,unknown>
 const escapeHtml=(v:unknown)=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]||c))
 const site="https://tobixfuoye.com.ng"
-export type EventType="cbt_result"|"cbt_revision"|"community_post"|"accommodation_update"|"occupant_message"|"account_security"
-export const optionalEvents=new Set<EventType>(["cbt_result","cbt_revision","community_post","accommodation_update"])
+export type EventType="cbt_result"|"cbt_revision"|"community_post"|"accommodation_update"|"occupant_message"|"campaign_broadcast"|"account_security"
+export const optionalEvents=new Set<EventType>(["cbt_result","cbt_revision","community_post","accommodation_update","campaign_broadcast"])
 export function renderNotification(type:EventType,payload:Payload){
  const name=escapeHtml(payload.name||"Student")
  const title=escapeHtml(payload.title||"Your TobixFuoye update")
