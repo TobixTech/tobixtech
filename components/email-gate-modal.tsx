@@ -51,7 +51,7 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
   }
 
   const handleExistingProfileVerify = async () => {
-    if(!/^\\d{6}$/.test(otp)){setError("Enter the six-digit code from your email");return}
+    if(!/^\d{6}$/.test(otp)){setError("Enter the six-digit code from your email");return}
     setSaving(true);setError("")
     try{
       const supabase=createClient()
