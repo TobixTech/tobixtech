@@ -24,16 +24,16 @@ const BASE_URL = "https://tobixfuoye.com.ng"
 // an external blob URL again.
 const OG_IMAGE = `${BASE_URL}/tbxfuoye.png`
 const IKEH_PHOTO_URL = `${BASE_URL}/ikeh-dominion.jpg`
-const LOGO_URL = IKEH_PHOTO_URL
+const LOGO_URL = `${BASE_URL}/tobix-logo.jpg`
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "Ikeh Dominion | Tobix Technology — FUOYE Student, Developer & Digital Marketer",
-    template: "%s | Tobix Technology",
+    default: "TobixFuoye | FUOYE CBT, Accommodation, Courses & Admission",
+    template: "%s | TobixFuoye",
   },
   description:
-    "Ikeh Dominion is a Full-Stack Developer, Digital Marketing Expert, and Software Engineering student at Federal University Oye-Ekiti (FUOYE). Founder of Tobix Technology — building tools for FUOYE students including AI-powered accommodation finder, JAMB cut-off marks guide, and professional web & digital marketing courses.",
+    "TobixFuoye helps FUOYE students practise CBT questions, find course materials, explore admission guidance and accommodation, and access student support. Built by Tobix Tech.",
   keywords: [
     // Personal brand
     "Ikeh Dominion",
@@ -83,27 +83,24 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Ikeh Dominion", url: BASE_URL }],
   creator: "Ikeh Dominion",
-  publisher: "Tobix Technology",
+  publisher: "TobixFuoye by Tobix Tech",
   category: "Education, Technology, Student Resources",
   classification: "Education / Technology / Student Resources",
-  alternates: {
-    canonical: BASE_URL,
-  },
   openGraph: {
     type: "website",
     locale: "en_NG",
     url: BASE_URL,
-    siteName: "Tobix Technology",
-    title: "Ikeh Dominion | Tobix Technology — FUOYE Student, Developer & Digital Marketer",
+    siteName: "TobixFuoye",
+    title: "TobixFuoye | Your FUOYE Student Hub",
     description:
-      "Ikeh Dominion is a FUOYE Software Engineering student and founder of Tobix Technology. Explore AI-powered FUOYE accommodation, cut-off marks, JAMB guide, web dev & digital marketing courses.",
+      "Study with CBT practice and course guides, find accommodation, explore FUOYE admission updates, and connect with student support on TobixFuoye.",
     images: [
       {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Ikeh Dominion — Tobix Technology, FUOYE Student Developer",
-        type: "image/jpeg",
+        alt: "TobixFuoye FUOYE student platform",
+        type: "image/png",
       },
     ],
   },
@@ -113,7 +110,7 @@ export const metadata: Metadata = {
     creator: "@tobixtechnology",
     title: "Ikeh Dominion | Tobix Technology — FUOYE Student, Developer & Digital Marketer",
     description:
-      "AI-powered FUOYE accommodation, cut-off marks, JAMB guide, web dev & digital marketing courses. By Ikeh Dominion, FUOYE Software Engineering student.",
+      "FUOYE study resources, CBT exam practice, accommodation, admission support and a connected student community.",
     images: [OG_IMAGE],
   },
   robots: {

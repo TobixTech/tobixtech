@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { CheckCircle2, ChevronDown, Loader2, UserRound } from "lucide-react"
 import { EmailGateModal } from "@/components/email-gate-modal"
+import {createClient} from "@/lib/supabase/client"
 import { ensureProfile, getDeviceId, getLocalEmail, getLocalUserInfo } from "@/lib/user-profile"
 
 type StudentProfile = {
@@ -23,20 +24,19 @@ export function StudentProfileControl() {
   useEffect(() => {
     let active = true
     const initialize = async () => {
-      const email = getLocalEmail()
-      const details = getLocalUserInfo()
-      if (email) {
-        setProfile({ email, name: details?.name ?? null, whatsapp: details?.whatsapp ?? null })
-        try {
-          const tracked = await ensureProfile()
-          if (active && tracked) setProfileId(tracked.id)
-          else if (active) setError("Your profile details are saved on this device, but profile sync did not complete.")
-        } catch (profileError) {
-          if (active) setError(profileError instanceof Error ? profileError.message : "Unable to load your saved profile.")
+      const {data:{user}}=await createClient().auth.getUser()
+      const email=user?.email_confirmed_at?user.email?.toLowerCase():null
+      const details=getLocalUserInfo()
+      if(email){
+        const localMatch=getLocalEmail()?.toLowerCase()===email
+        setProfile({email,name:localMatch?details?.name??null:null,whatsapp:localMatch?details?.whatsapp??null:null})
+        const tracked=await ensureProfile()
+        if(active&&tracked)setProfileId(tracked.id)
+        else if(active){
+          setError("Complete profile setup to securely connect this device.")
+          setModalOpen(true)
         }
-      } else {
-        setModalOpen(true)
-      }
+      }else setModalOpen(true)
       try {
         getDeviceId()
       } catch (deviceError) {

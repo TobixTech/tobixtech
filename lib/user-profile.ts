@@ -6,7 +6,6 @@
  * Once email is collected, user never gets asked again.
  */
 
-import { createClient } from "@/lib/supabase/client"
 
 const DEVICE_ID_KEY = "tbx_device_id"
 const USER_EMAIL_KEY = "tbx_user_email"
@@ -119,7 +118,7 @@ export async function saveUserInfo(info: {
   memoryUserInfo = normalizedInfo
   try {
     window.localStorage.setItem(USER_EMAIL_KEY, normalizedInfo.email)
-    window.localStorage.setItem(USER_INFO_KEY, JSON.stringify(normalizedInfo))
+    window.localStorage.setItem(USER_INFO_KEY, JSON.stringify({email:normalizedInfo.email,name:normalizedInfo.name}))
   } catch {
     // The profile is already safely saved on the server and this tab keeps an in-memory copy.
   }
@@ -175,93 +174,26 @@ export async function ensureProfile() {
 }
 
 // Track user interest (only if they have a profile with email)
-export async function trackInterest(
-  type: "accommodation" | "department" | "search" | "page",
-  value: string
-) {
-  if (typeof window === "undefined") return
-  if (!hasStoredEmail()) return // Only track for users with email
-  
-  const supabase = createClient()
-  const deviceId = getDeviceId()
-  
-  const { data: profile } = await supabase
-    .from("user_profiles")
-    .select("id, interests, engagement_score")
-    .eq("device_fingerprint", deviceId)
-    .maybeSingle()
-  
-  if (!profile) return
-  
-  const interests = (profile.interests as Record<string, string[]>) || {}
-  const key = type + "s" // accommodations, departments, searches, pages
-  
-  if (!interests[key]) interests[key] = []
-  if (!interests[key].includes(value)) {
-    interests[key].push(value)
-    if (interests[key].length > 20) interests[key].shift()
-  }
-  
-  const scoreIncrease = type === "accommodation" ? 5 : type === "department" ? 3 : 1
-  
-  await supabase
-    .from("user_profiles")
-    .update({ 
-      interests,
-      engagement_score: (profile.engagement_score || 0) + scoreIncrease,
-      updated_at: new Date().toISOString(),
-    })
-    .eq("id", profile.id)
+export async function trackInterest(type:"accommodation"|"department"|"search"|"page",value:string){
+ if(typeof window==="undefined"||!hasStoredEmail())return
+ try{await fetch("/api/profile/activity",{method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({kind:"interest",category:type,value})})}catch{}
 }
-
-// Increment AI conversation count (only if they have a profile with email)
-export async function trackAIConversation() {
-  if (typeof window === "undefined") return
-  if (!hasStoredEmail()) return // Only track for users with email
-  
-  const supabase = createClient()
-  const deviceId = getDeviceId()
-  
-  const { data: profile } = await supabase
-    .from("user_profiles")
-    .select("id, ai_conversations")
-    .eq("device_fingerprint", deviceId)
-    .maybeSingle()
-  
-  if (profile) {
-    await supabase
-      .from("user_profiles")
-      .update({ 
-        ai_conversations: (profile.ai_conversations || 0) + 1,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("id", profile.id)
-  }
+export async function trackAIConversation(){
+ if(typeof window==="undefined"||!hasStoredEmail())return
+ try{await fetch("/api/profile/activity",{method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({kind:"ai_conversation"})})}catch{}
 }
-
-// Link chat session to user profile
-export async function linkSessionToProfile(sessionId: string) {
-  if (typeof window === "undefined") return
-  
-  const deviceId = getDeviceId()
-  const localEmail = getLocalEmail()
-  
-  // Store in localStorage for quick access
-  const sessions = JSON.parse(localStorage.getItem("tbx_sessions") || "[]")
-  if (!sessions.includes(sessionId)) {
-    sessions.push(sessionId)
-    localStorage.setItem("tbx_sessions", JSON.stringify(sessions.slice(-50))) // Keep last 50
-  }
-  
-  // Also update chat_histories to link to device
-  const supabase = createClient()
-  await supabase
-    .from("chat_histories")
-    .update({ 
-      device_id: deviceId,
-      user_email: localEmail || undefined,
-    })
-    .eq("session_id", sessionId)
+export async function linkSessionToProfile(sessionId:string){
+ if(typeof window==="undefined"||!sessionId)return
+ // Local session list is not an authorization token. Do not write chat ownership
+ // directly from the browser: the server must verify the session's owner.
+ try{
+  const sessions=JSON.parse(localStorage.getItem("tbx_sessions")||"[]") as unknown
+  const current=Array.isArray(sessions)?sessions.filter((x):x is string=>typeof x==="string"):[]
+  if(!current.includes(sessionId))current.push(sessionId)
+  localStorage.setItem("tbx_sessions",JSON.stringify(current.slice(-50)))
+ }catch{}
 }
 
 // Check if email collection is needed

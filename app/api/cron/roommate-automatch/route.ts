@@ -1,5 +1,6 @@
 import { createClient as createSupabaseClient } from "@supabase/supabase-js"
 import { NextResponse } from "next/server"
+import {isAuthorizedCron} from "@/lib/notifications/cron-auth"
 
 /**
  * Background auto-match job — runs on a Vercel cron every 3 hours.
@@ -30,7 +31,7 @@ export const dynamic = "force-dynamic"
 function getDb() {
   return createSupabaseClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    process.env.SUPABASE_SERVICE_ROLE_KEY!,
   )
 }
 
@@ -255,16 +256,8 @@ async function runAutomatch() {
 }
 
 async function handle(req: Request) {
-  // Auth: require CRON_SECRET header if the env var is configured.
-  // Vercel crons auto-inject `authorization: Bearer <CRON_SECRET>` on scheduled calls.
-  const secret = process.env.CRON_SECRET
-  if (secret) {
-    const header = req.headers.get("authorization") ?? ""
-    const expected = `Bearer ${secret}`
-    if (header !== expected) {
-      return NextResponse.json({ error: "unauthorized" }, { status: 401 })
-    }
-  }
+  if(!isAuthorizedCron(req))return NextResponse.json({error:"Forbidden"},{status:403})
+  if(!process.env.SUPABASE_SERVICE_ROLE_KEY)return NextResponse.json({error:"Service configuration unavailable"},{status:503})
 
   try {
     const result = await runAutomatch()

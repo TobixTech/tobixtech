@@ -16,6 +16,8 @@ export function SecurityTab() {
   
   // Change access code state
   const [newAccessCode, setNewAccessCode] = useState("")
+  const [existingAccessCode,setExistingAccessCode]=useState("")
+  const [existingPin,setExistingPin]=useState("")
   const [showAccessCode, setShowAccessCode] = useState(false)
   const [accessCodeLoading, setAccessCodeLoading] = useState(false)
   const [accessCodeSuccess, setAccessCodeSuccess] = useState("")
@@ -50,8 +52,8 @@ export function SecurityTab() {
     setPinLoading(true)
     setPinError("")
 
-    if (currentPin.length < 4) {
-      setPinError("PIN must be at least 4 digits")
+    if (currentPin.length < 6) {
+      setPinError("New PIN must be at least 6 digits")
       setPinLoading(false)
       return
     }
@@ -114,8 +116,8 @@ export function SecurityTab() {
     setAccessCodeError("")
     setAccessCodeSuccess("")
 
-    if (newAccessCode.length < 6) {
-      setAccessCodeError("Access code must be at least 6 characters")
+    if (newAccessCode.length < 10 || existingAccessCode.length < 6) {
+      setAccessCodeError("Enter the current code and a new code of at least 10 characters")
       setAccessCodeLoading(false)
       return
     }
@@ -125,7 +127,7 @@ export function SecurityTab() {
       const res = await fetch("/api/admin/access-code", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code: newAccessCode, action: "setup" }),
+        body: JSON.stringify({ code: newAccessCode, currentCode:existingAccessCode, action: "change" }),
       })
       const data = await res.json()
 
@@ -136,6 +138,7 @@ export function SecurityTab() {
       }
 
       setAccessCodeSuccess("Access code changed successfully!")
+      setExistingAccessCode("")
       setNewAccessCode("")
       setTimeout(() => setAccessCodeSuccess(""), 3000)
     } catch {
@@ -151,8 +154,8 @@ export function SecurityTab() {
     setChangePinError("")
     setChangePinSuccess("")
 
-    if (newPin.length < 4) {
-      setChangePinError("PIN must be at least 4 digits")
+    if (newPin.length < 6 || existingPin.length < 4) {
+      setChangePinError("Enter your current PIN and a new PIN of at least 6 digits")
       setChangePinLoading(false)
       return
     }
@@ -167,7 +170,7 @@ export function SecurityTab() {
       const res = await fetch("/api/admin/settings-pin", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ pin: currentPin || newPin, action: pinSetup ? "change" : "setup", newPin }),
+        body: JSON.stringify({ pin: existingPin, action: "change", newPin }),
       })
       const data = await res.json()
 
@@ -178,6 +181,7 @@ export function SecurityTab() {
       }
 
       setChangePinSuccess("Settings PIN changed successfully!")
+      setExistingPin("")
       setNewPin("")
       setConfirmNewPin("")
       setTimeout(() => setChangePinSuccess(""), 3000)
@@ -233,7 +237,7 @@ export function SecurityTab() {
 
             <button
               type="submit"
-              disabled={pinLoading || currentPin.length < 4}
+              disabled={pinLoading || currentPin.length < 6}
               className="w-full bg-cyan-500 hover:bg-cyan-400 disabled:bg-slate-700 disabled:text-slate-500 text-slate-900 font-bold py-3 rounded-xl transition-colors text-sm flex items-center justify-center gap-2"
             >
               {pinLoading ? (
@@ -342,6 +346,11 @@ export function SecurityTab() {
             </div>
           )}
 
+          <label className="block text-sm text-slate-300">Current access code
+            <input type="password" value={existingAccessCode} onChange={e=>setExistingAccessCode(e.target.value)}
+              autoComplete="current-password" minLength={6} required
+              className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-3 text-white"/>
+          </label>
           <div>
             <label className="block text-slate-300 text-sm font-medium mb-2">New Access Code</label>
             <div className="relative">
@@ -350,8 +359,8 @@ export function SecurityTab() {
                 value={newAccessCode}
                 onChange={(e) => setNewAccessCode(e.target.value)}
                 required
-                minLength={6}
-                placeholder="Minimum 6 characters"
+                minLength={10}
+                placeholder="Minimum 10 characters"
                 className="w-full bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500 rounded-xl px-4 py-3 pr-12 text-sm focus:outline-none focus:border-cyan-400/60 transition-colors"
               />
               <button
@@ -366,7 +375,7 @@ export function SecurityTab() {
 
           <button
             type="submit"
-            disabled={accessCodeLoading || newAccessCode.length < 6}
+            disabled={accessCodeLoading || newAccessCode.length < 10 || existingAccessCode.length < 6}
             className="bg-cyan-500 hover:bg-cyan-400 disabled:bg-slate-700 disabled:text-slate-500 text-slate-900 font-bold py-2.5 px-6 rounded-xl transition-colors text-sm flex items-center gap-2"
           >
             {accessCodeLoading ? (
@@ -402,6 +411,10 @@ export function SecurityTab() {
             </div>
           )}
 
+          <label className="block text-sm text-slate-300">Current PIN
+            <input type="password" inputMode="numeric" value={existingPin} onChange={e=>setExistingPin(e.target.value.replace(/\D/g,"").slice(0,8))}
+              required minLength={4} className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-800 px-3 py-3 text-white"/>
+          </label>
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-slate-300 text-sm font-medium mb-2">New PIN</label>
@@ -410,8 +423,8 @@ export function SecurityTab() {
                 value={newPin}
                 onChange={(e) => setNewPin(e.target.value.replace(/\D/g, "").slice(0, 8))}
                 required
-                minLength={4}
-                placeholder="Min 4 digits"
+                minLength={6}
+                placeholder="Min 6 digits"
                 className="w-full bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-400/60 transition-colors text-center tracking-widest"
               />
             </div>
@@ -422,7 +435,7 @@ export function SecurityTab() {
                 value={confirmNewPin}
                 onChange={(e) => setConfirmNewPin(e.target.value.replace(/\D/g, "").slice(0, 8))}
                 required
-                minLength={4}
+                minLength={6}
                 placeholder="Repeat PIN"
                 className="w-full bg-slate-800/60 border border-slate-700 text-white placeholder-slate-500 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-cyan-400/60 transition-colors text-center tracking-widest"
               />
@@ -432,7 +445,7 @@ export function SecurityTab() {
           <div className="flex items-center gap-4">
             <button
               type="submit"
-              disabled={changePinLoading || newPin.length < 4 || newPin !== confirmNewPin}
+              disabled={changePinLoading || newPin.length < 6 || existingPin.length < 4 || newPin !== confirmNewPin}
               className="bg-amber-500 hover:bg-amber-400 disabled:bg-slate-700 disabled:text-slate-500 text-slate-900 font-bold py-2.5 px-6 rounded-xl transition-colors text-sm flex items-center gap-2"
             >
               {changePinLoading ? (

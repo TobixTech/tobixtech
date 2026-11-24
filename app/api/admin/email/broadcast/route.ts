@@ -46,13 +46,14 @@ export async function POST(req: NextRequest) {
   if(type==="custom"){
     const allowed=(emails||[]).filter(x=>typeof x==="string"&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(x)).map(x=>x.toLowerCase()).slice(0,10)
     if(!allowed.length||!customBody||customBody.length>10000)return NextResponse.json({error:"Invalid message or recipients"},{status:400})
-    const {data:prefs,error:prefError}=await db.from("email_preferences").select("email").eq("opted_in",true).eq("consent_source","student_opt_in").in("email",allowed)
+    const {data:prefs,error:prefError}=await db.from("email_preferences").select("email,unsubscribe_token").eq("opted_in",true).eq("consent_source","student_opt_in").in("email",allowed)
     if(prefError)return NextResponse.json({error:"Unable to verify subscription preferences"},{status:503})
     const subscribed=new Set((prefs||[]).map(p=>p.email.toLowerCase()))
     const recipients=allowed.filter(x=>subscribed.has(x))
     if(!recipients.length)return NextResponse.json({error:"Recipient has not opted in to updates"},{status:400})
     const safe=customBody.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]||c)).replace(/\n/g,"<br/>")
-    const result=await sendAdminBroadcast(recipients.map(email=>({email,name:"Student"})),subject,safe)
+    const unsub=new Map((prefs||[]).map(x=>[x.email.toLowerCase(),x.unsubscribe_token]))
+    const result=await sendAdminBroadcast(recipients.map(email=>({email,name:"Student",unsubscribeToken:unsub.get(email)})),subject,safe)
     return NextResponse.json({ok:result.failed===0,...result,totalRecipients:recipients.length})
   }
   if (Array.isArray(recipients)) {
@@ -117,6 +118,7 @@ export async function POST(req: NextRequest) {
   const {data:subscriberRows,error:subscriberError}=await db.from("email_preferences").select("email").eq("opted_in",true).eq("consent_source","student_opt_in").in("email",valid.map(x=>x.email.toLowerCase()))
   if(subscriberError)return NextResponse.json({error:"Cannot verify consent"},{status:503})
   const subscribed=new Set((subscriberRows||[]).map(x=>x.email.toLowerCase()))
+  const tokens=new Map((subscriberRows||[]).map(x=>[x.email.toLowerCase(),x.unsubscribe_token]))
   recipientList=valid.filter(x=>subscribed.has(x.email.toLowerCase())).slice(0,200)
   if (recipientList.length === 0) {
     return NextResponse.json({ ok: false, error: "No recipients with email addresses found" }, { status: 400 })
@@ -129,7 +131,7 @@ export async function POST(req: NextRequest) {
     }
 
     const result = await sendAdminBroadcast(
-      recipientList.map((r) => ({ email: r.email, name: r.name })),
+      recipientList.map((r) => ({ email: r.email, name: r.name, unsubscribeToken:tokens.get(r.email.toLowerCase()) })),
       subject,
       htmlContent
     )

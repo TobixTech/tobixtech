@@ -1,21 +1,14 @@
 import { NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import {verifiedStudentProfile} from "@/lib/student-identity"
+import {queueNotification} from "@/lib/notifications/queue"
 
 type RouteContext = { params: Promise<{ id: string }> }
 type Choice = "a" | "b" | "c" | "d"
 const PASS_MARK = 50
 
-async function getStudentProfile(db: ReturnType<typeof createServiceClient>, deviceId: string, email: string) {
-  if (!/^tbx-[a-z0-9-]+$/i.test(deviceId) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return { profile: null, error: null }
-  }
-  const { data: profile, error } = await db
-    .from("user_profiles")
-    .select("id")
-    .eq("device_fingerprint", deviceId)
-    .eq("email", email.trim().toLowerCase())
-    .maybeSingle()
-  return { profile, error }
+async function getStudentProfile(db:ReturnType<typeof createServiceClient>, _deviceId:string, _email:string){
+  return verifiedStudentProfile(db)
 }
 
 const ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -306,6 +299,20 @@ export async function PATCH(request: Request, context: RouteContext) {
     topicResult.total += 1
     if (submittedAnswers[question.id] === question.correct_option) topicResult.correct += 1
     topicResults.set(topic, topicResult)
+  }
+
+  // Delivery is optional and must never cause exam submission to fail.
+  if(profile.email){
+    try{
+      await queueNotification({
+        recipientEmail:profile.email,eventType:"cbt_result",
+        subject:"📚 Your TobixFuoye CBT result is ready",
+        payload:{name:profile.name||"Student",title:"Your exam result is ready 🎉",
+          message:"You scored "+percentage+"%. Review your answers and continue practicing.",
+          url:"https://tobixfuoye.com.ng/exam-practice/"+examId},
+        idempotencyKey:"cbt-result:"+attempt.id
+      })
+    }catch{console.error("[cbt] unable to enqueue result reminder")}
   }
 
   return NextResponse.json({

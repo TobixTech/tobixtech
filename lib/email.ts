@@ -482,12 +482,14 @@ export function adminBroadcastEmail(data: {
   recipientName: string
   subject: string
   htmlContent: string
+  unsubscribeToken?: string
 }) {
   const content = `
     <p style="margin:0 0 16px;color:#94a3b8;font-size:14px;">Hi ${esc(data.recipientName)},</p>
     <div style="color:#fff;font-size:14px;line-height:1.6;">
       ${data.htmlContent}
     </div>
+    ${data.unsubscribeToken ? `<p style="margin:24px 0 0;font-size:12px;"><a href="https://tobixfuoye.com.ng/api/email/unsubscribe?token=${encodeURIComponent(data.unsubscribeToken)}" style="color:#67e8f9;">Unsubscribe from optional updates</a></p>` : ""}
   `
   return baseTemplate(content)
 }
@@ -499,6 +501,7 @@ export async function sendEmail(params: {
   subject: string
   html: string
   replyTo?: string
+  idempotencyKey?: string
 }) {
   if (!process.env.RESEND_API_KEY) {
     console.error("[email] RESEND_API_KEY not set")
@@ -526,7 +529,7 @@ export async function sendEmail(params: {
       subject: params.subject.trim(),
       html: params.html,
       replyTo,
-    })
+    }, params.idempotencyKey ? {idempotencyKey:params.idempotencyKey} : undefined)
 
     if (error) {
       console.error("[email] Resend error:", error)
@@ -620,7 +623,7 @@ export async function sendAccommodationNotification(
 }
 
 export async function sendAdminBroadcast(
-  recipients: { email: string; name: string }[],
+  recipients: { email: string; name: string; unsubscribeToken?: string }[],
   subject: string,
   htmlContent: string
 ) {
@@ -633,6 +636,7 @@ export async function sendAdminBroadcast(
           recipientName: r.name,
           subject,
           htmlContent,
+          unsubscribeToken: r.unsubscribeToken,
         }),
       })
     )
