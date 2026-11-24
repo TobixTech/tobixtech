@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import {applyNewProfileReferral,profileCookie} from "@/lib/exam-shares"
 import {createClient} from "@/lib/supabase/server"
+import {ensureEmailPreference} from "@/lib/email-preferences"
 import { createClient as createSupabaseClient } from "@supabase/supabase-js"
 
 function getAdminClient() {
@@ -64,6 +65,7 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: "Could not update profile" }, { status: 500 })
       }
       if(!updated)return NextResponse.json({error:"Profile ownership changed. Please sign in again."},{status:409})
+      await ensureEmailPreference(email)
       const response=NextResponse.json({ profileId: existing.id, pageViews: (existing.page_views || 0) + 1, created: false, email, name: existing.name })
       const signed=profileCookie(existing.id);response.cookies.set(signed.name,signed.value,signed.options)
       return response
@@ -88,6 +90,7 @@ export async function POST(request: Request) {
       .single()
 
     if (error) return NextResponse.json({ error: "Could not save profile" }, { status: 500 })
+    await ensureEmailPreference(email)
     await applyNewProfileReferral(created.id)
     const response=NextResponse.json({ profileId: created.id, created: true, email, name })
     const signed=profileCookie(created.id);response.cookies.set(signed.name,signed.value,signed.options)

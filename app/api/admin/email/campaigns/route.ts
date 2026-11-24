@@ -65,8 +65,9 @@ export async function POST(req: NextRequest) {
   const action = body.action || "draft"
   if(!["draft","send","test"].includes(action))return NextResponse.json({error:"Invalid campaign action"},{status:400})
   const id = clean(body.id, 80)
+  if(id && !/^[0-9a-f]{8}-[0-9a-f-]{27,36}$/i.test(id))return NextResponse.json({error:"Invalid campaign ID"},{status:400})
   const db = createServiceClient()
-  const payload = { name: clean(body.name, 100) || "Untitled campaign", template_type: clean(body.templateType, 40) || "custom", subject: clean(body.subject, 180), preheader: clean(body.preheader, 180), content: clean(body.content, 12000), cta_label: clean(body.ctaLabel, 60), cta_url: clean(body.ctaUrl, 500), audience: "opted_in", status: "draft", created_by: admin.id, updated_at: new Date().toISOString() }
+  const payload = { name: clean(body.name, 100) || "Untitled campaign", headline:clean(body.headline,180) || clean(body.name,100) || "TobixFuoye update", template_type: clean(body.templateType, 40) || "custom", subject: clean(body.subject, 180), preheader: clean(body.preheader, 180), content: clean(body.content, 12000), cta_label: clean(body.ctaLabel, 60), cta_url: clean(body.ctaUrl, 500), audience: "opted_in", status: "draft", created_by: admin.id, updated_at: new Date().toISOString() }
   if (payload.cta_url && !/^https:\/\//i.test(payload.cta_url))return NextResponse.json({error:"CTA URL must use HTTPS"},{status:400})
   if (!payload.subject || !payload.content) return NextResponse.json({ error: "Subject and message are required" }, { status: 400 })
   if(action==="test"){
@@ -78,10 +79,16 @@ export async function POST(req: NextRequest) {
     return result.ok?NextResponse.json({ok:true}):NextResponse.json({error:"Test send failed"},{status:503})
   }
   if (action === "draft") {
-    const query = id ? db.from("email_campaigns").update(payload).eq("id", id).select().single() : db.from("email_campaigns").insert(payload).select().single()
-    const { data, error } = await query
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-    return NextResponse.json({ campaign: data })
+    if(id){
+      const {data,error}=await db.from("email_campaigns").update(payload)
+        .eq("id",id).eq("status","draft").select().maybeSingle()
+      if(error)return NextResponse.json({error:"Unable to update draft"},{status:500})
+      if(!data)return NextResponse.json({error:"Draft not found or already queued"},{status:409})
+      return NextResponse.json({campaign:data})
+    }
+    const {data,error}=await db.from("email_campaigns").insert(payload).select().single()
+    if(error)return NextResponse.json({error:"Unable to save draft"},{status:500})
+    return NextResponse.json({campaign:data})
   }
   const { count } = await db.from("email_campaigns").select("id", { count: "exact", head: true }).gte("created_at", new Date(Date.now() - 3600000).toISOString()).in("status", ["queued", "sending", "sent", "sent_with_errors"])
   if ((count || 0) >= MAX_CAMPAIGNS_PER_HOUR) return NextResponse.json({ error: "Hourly campaign limit reached. Try again later.", retryAfterSeconds: 3600 }, { status: 429 })
@@ -89,14 +96,19 @@ export async function POST(req: NextRequest) {
   try{list=await recipients(db)}catch{return NextResponse.json({error:"Could not verify subscriber consent"},{status:503})}
   if (!list.length) return NextResponse.json({ error: "No opted-in users with valid emails found" }, { status: 400 })
   if (list.length > MAX_RECIPIENTS) return NextResponse.json({ error: `This campaign has ${list.length} eligible recipients. The maximum is ${MAX_RECIPIENTS}.` }, { status: 400 })
-  const { data: campaign, error: createError } = await db.from("email_campaigns").insert({ ...payload, status: "sending", recipient_count: list.length, created_by: admin.id }).select().single()
-  if (createError || !campaign) return NextResponse.json({ error: createError?.message || "Could not create campaign" }, { status: 500 })
+  // Sending an existing draft must reuse that campaign, never create a duplicate.
+  const campaignQuery=id
+    ?db.from("email_campaigns").update({...payload,status:"sending",recipient_count:list.length})
+       .eq("id",id).eq("status","draft").select().maybeSingle()
+    :db.from("email_campaigns").insert({...payload,status:"sending",recipient_count:list.length,created_by:admin.id}).select().maybeSingle()
+  const {data:campaign,error:createError}=await campaignQuery
+  if(createError||!campaign)return NextResponse.json({error:id?"Draft not found or already sent":"Unable to create campaign"},{status:id?409:500})
   let queued=0,failed=0
   for(const recipient of list){
     const emailDigest=createHash("sha256").update(recipient.email).digest("hex")
     const result=await queueNotification({
       eventType:"campaign_broadcast",recipientEmail:recipient.email,subject:payload.subject,
-      payload:{campaignId:campaign.id,name:recipient.name,title:payload.name,
+      payload:{campaignId:campaign.id,name:recipient.name,title:payload.headline,
         message:payload.content,url:payload.cta_url},
       idempotencyKey:"campaign:"+campaign.id+":"+emailDigest
     })
@@ -113,4 +125,18 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({
     ok:queued>0,campaignId:campaign.id,queued,failed,totalRecipients:list.length
   })
+}
+
+export async function DELETE(req:NextRequest){
+ const admin=await requireAdmin(req)
+ if(!admin)return NextResponse.json({error:"Unauthorized"},{status:401})
+ const id=req.nextUrl.searchParams.get("id")?.trim()||""
+ if(!/^[0-9a-f]{8}-[0-9a-f-]{27,36}$/i.test(id))
+   return NextResponse.json({error:"Invalid draft ID"},{status:400})
+ const db=createServiceClient()
+ const {data,error}=await db.from("email_campaigns").delete()
+   .eq("id",id).eq("status","draft").select("id").maybeSingle()
+ if(error)return NextResponse.json({error:"Could not delete draft"},{status:500})
+ if(!data)return NextResponse.json({error:"Only saved drafts can be deleted"},{status:409})
+ return NextResponse.json({ok:true})
 }

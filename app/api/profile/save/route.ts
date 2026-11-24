@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import {applyNewProfileReferral,profileCookie} from "@/lib/exam-shares"
 import {createClient} from "@/lib/supabase/server"
+import {ensureEmailPreference} from "@/lib/email-preferences"
 import { createClient as createSupabaseClient } from "@supabase/supabase-js"
 
 function adminClient() {
@@ -33,6 +34,7 @@ export async function POST(request: Request) {
       if(existing.auth_user_id&&existing.auth_user_id!==user.id)return NextResponse.json({error:"This student profile is linked to a different account"},{status:403})
       const { error } = await db.from("user_profiles").update(profile).eq("id", existing.id)
       if (error) return NextResponse.json({ error: "Could not update profile" }, { status: 500 })
+      await ensureEmailPreference(email)
       const response=NextResponse.json({ success: true, profileId: existing.id, isNew: false })
       const signed=profileCookie(existing.id); response.cookies.set(signed.name,signed.value,signed.options)
       return response
@@ -40,6 +42,7 @@ export async function POST(request: Request) {
     const { data: created, error } = await db.from("user_profiles").insert({ ...profile, first_seen_at: now, page_views: 1, ai_conversations: 0, engagement_score: 0, metadata: { source: "profile_modal" } }).select("id").single()
     if (error) return NextResponse.json({ error: "Could not create profile" }, { status: 500 })
     await db.from("email_collection_events").insert({ profile_id: created.id, email, source, trigger: "user_provided", page_url: request.headers.get("referer") || null })
+    await ensureEmailPreference(email)
     await applyNewProfileReferral(created.id)
     const response=NextResponse.json({ success: true, profileId: created.id, isNew: true })
     const signed=profileCookie(created.id); response.cookies.set(signed.name,signed.value,signed.options)
