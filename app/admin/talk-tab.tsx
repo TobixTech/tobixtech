@@ -272,7 +272,6 @@ export function TalkTab() {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
-          "x-admin-password": localStorage.getItem("admin_password") ?? "",
         },
         body: JSON.stringify({ 
           postId: post.id,
