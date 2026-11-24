@@ -42,7 +42,7 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
     setSaving(true);setError("")
     try{
       const supabase=createClient()
-      const {error}=await supabase.auth.signInWithOtp({email:normalizedEmail,options:{shouldCreateUser:true}})
+      const {error}=await supabase.auth.signInWithOtp({email:normalizedEmail,options:{shouldCreateUser:true,emailRedirectTo:"https://tobixfuoye.com.ng/auth/callback"}})
       if(error)throw error
       setEmail(normalizedEmail)
       setStep("verify")
