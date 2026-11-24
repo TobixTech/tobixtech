@@ -11,7 +11,7 @@ const allowed=new Set<EventType>(["cbt_result","cbt_revision","community_post","
 export async function GET(request:NextRequest){
  if(!isAuthorizedCron(request))return NextResponse.json({error:"Forbidden"},{status:403})
  const db=createServiceClient()
- const {data:rows,error}=await db.rpc("notification_claim_due",{p_limit:12})
+ const {data:rows,error}=await db.rpc("notification_claim_due",{p_limit:5})
  if(error){console.error("[notifications] claim failed",error.code);return NextResponse.json({error:"Notification queue unavailable"},{status:503})}
  let sent=0,failed=0
  for(const row of rows||[]){
