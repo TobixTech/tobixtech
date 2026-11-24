@@ -61,12 +61,20 @@ export async function POST(req: NextRequest) {
   if (!admin) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   const body = await req.json().catch(() => ({}))
   const action = body.action || "draft"
-  if(!["draft","send"].includes(action))return NextResponse.json({error:"Invalid campaign action"},{status:400})
+  if(!["draft","send","test"].includes(action))return NextResponse.json({error:"Invalid campaign action"},{status:400})
   const id = clean(body.id, 80)
   const db = createServiceClient()
   const payload = { name: clean(body.name, 100) || "Untitled campaign", template_type: clean(body.templateType, 40) || "custom", subject: clean(body.subject, 180), preheader: clean(body.preheader, 180), content: clean(body.content, 12000), cta_label: clean(body.ctaLabel, 60), cta_url: clean(body.ctaUrl, 500), audience: "opted_in", status: "draft", created_by: admin.id, updated_at: new Date().toISOString() }
   if (payload.cta_url && !/^https:\/\//i.test(payload.cta_url))return NextResponse.json({error:"CTA URL must use HTTPS"},{status:400})
   if (!payload.subject || !payload.content) return NextResponse.json({ error: "Subject and message are required" }, { status: 400 })
+  if(action==="test"){
+    if(!admin.email)return NextResponse.json({error:"Admin account has no email"},{status:400})
+    const result=await sendEmail({to:admin.email,subject:"[TEST] "+payload.subject,
+      html:campaignHtml({recipientName:"Admin",subject:payload.subject,preheader:payload.preheader,
+      headline:payload.name,body:payload.content,ctaLabel:payload.cta_label,ctaUrl:payload.cta_url,
+      unsubscribeToken:"test-preview"})})
+    return result.ok?NextResponse.json({ok:true}):NextResponse.json({error:"Test send failed"},{status:503})
+  }
   if (action === "draft") {
     const query = id ? db.from("email_campaigns").update(payload).eq("id", id).select().single() : db.from("email_campaigns").insert(payload).select().single()
     const { data, error } = await query
