@@ -8,7 +8,7 @@ export async function verifiedStudentProfile(db:ReturnType<typeof createServiceC
   const {data:{user},error:authError}=await auth.auth.getUser()
   if(authError||!user?.email||!user.email_confirmed_at)return {profile:null,error:null}
   const {data:profile,error}=await db.from("user_profiles").select("id,email,name")
-    .eq("email",user.email.toLowerCase())
+    .eq("email",user.email.toLowerCase()).eq("auth_user_id",user.id)
     .order("last_seen_at",{ascending:false}).limit(1).maybeSingle()
   return {profile,error}
 }
