@@ -27,7 +27,7 @@ export async function GET(request:NextRequest){
   // Keep retryable failures bounded. No arbitrary requests may call this worker.
   const retryAt=new Date(Date.now()+Math.min(3600000,Math.pow(2,Math.min(6,row.attempts))*60000)).toISOString()
   await db.from("notification_outbox").update({
-   status:successful?"sent":"failed",provider_id:successful?result.id??null:null,
+   status:successful?"sent":"failed",provider_id:successful&&('id' in result)?result.id??null:null,
    last_error:successful?null:"Provider delivery failure",
    sent_at:successful?new Date().toISOString():null,
    scheduled_at:retryAt,updated_at:new Date().toISOString()
