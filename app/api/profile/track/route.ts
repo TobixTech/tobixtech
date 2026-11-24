@@ -29,7 +29,7 @@ export async function POST(request: Request) {
     const now = new Date().toISOString()
     let { data: existing, error: lookupError } = await supabase
       .from("user_profiles")
-      .select("id, page_views, ai_conversations")
+      .select("id, auth_user_id, page_views, ai_conversations")
       .eq("device_fingerprint", deviceId)
       .eq("email", email)
       .maybeSingle()
@@ -52,9 +52,11 @@ export async function POST(request: Request) {
     }
 
     if (existing) {
+      if(existing.auth_user_id&&existing.auth_user_id!==user.id)return NextResponse.json({error:"Profile ownership mismatch"},{status:403})
       const { error: updateError } = await supabase
         .from("user_profiles")
         .update({
+          auth_user_id:user.id,
           last_seen_at: now,
           page_views: (existing.page_views || 0) + 1,
           updated_at: now,
@@ -75,6 +77,7 @@ export async function POST(request: Request) {
       .from("user_profiles")
       .insert({
         device_fingerprint: deviceId,
+        auth_user_id:user.id,
         email,
         name,
         first_seen_at: now,
