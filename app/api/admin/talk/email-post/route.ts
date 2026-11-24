@@ -1,5 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { createClient } from "@/lib/supabase/server"
+import { hasTrustedAdminRole } from "@/lib/admin-role"
 import { sendPostNotification } from "@/lib/email"
 
 /**
@@ -16,12 +18,9 @@ import { sendPostNotification } from "@/lib/email"
  */
 
 export async function POST(req: NextRequest) {
-  // Simple admin auth via header
-  const adminPassword = req.headers.get("x-admin-password")
-  const expectedPassword = process.env.ADMIN_PASSWORD || "tobix2026" // Default for testing
-  if (adminPassword !== expectedPassword) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-  }
+  const auth=await createClient()
+  const {data:{user},error:authError}=await auth.auth.getUser()
+  if(authError||!hasTrustedAdminRole(user))return NextResponse.json({error:"Forbidden"},{status:403})
 
   const body = await req.json().catch(() => ({}))
   const { postId, recipients = "all_profiles" } = body as {
@@ -94,6 +93,11 @@ export async function POST(req: NextRequest) {
     return true
   })
 
+  const valid=recipientList.filter(r=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email))
+  const {data:subscriptionRows,error:subscriptionError}=await db.from("email_preferences").select("email").eq("opted_in",true).in("email",valid.map(x=>x.email.toLowerCase()))
+  if(subscriptionError)return NextResponse.json({error:"Cannot verify subscriber preferences"},{status:503})
+  const subscriptions=new Set((subscriptionRows||[]).map(x=>x.email.toLowerCase()))
+  recipientList=valid.filter(x=>subscriptions.has(x.email.toLowerCase())).slice(0,200)
   if (recipientList.length === 0) {
     return NextResponse.json({ 
       ok: false, 
