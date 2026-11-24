@@ -47,10 +47,18 @@ export async function POST(req: NextRequest) {
   if (accommodationError || !accommodation) return NextResponse.json({ error: "Accommodation not found" }, { status: 404 })
   if (!accommodation.is_available) return NextResponse.json({ error: "Make the accommodation available before notifying users" }, { status: 400 })
 
-  const { data: profiles, error: profilesError } = await db.from("user_profiles").select("email,name").not("email", "is", null)
+  // Email collection for bookings does not imply consent to accommodation alerts.
+  const { data: preferences, error: preferencesError } = await db.from("email_preferences")
+    .select("email").eq("accommodation_updates", true).limit(200)
+  if (preferencesError) return NextResponse.json({ error: "Could not verify subscriber preferences" }, { status: 503 })
+  const subscribedEmails = [...new Set((preferences ?? []).map(p => p.email.toLowerCase()))]
+  if (!subscribedEmails.length) return NextResponse.json({ error: "No students have opted in to accommodation alerts" }, { status: 400 })
+  const { data: profiles, error: profilesError } = await db.from("user_profiles")
+    .select("email,name").in("email", subscribedEmails)
   if (profilesError) return NextResponse.json({ error: "Could not load recipients" }, { status: 500 })
-
-  const recipients = [...new Map((profiles ?? []).filter((p) => p.email).map((p) => [p.email!.toLowerCase(), { email: p.email!, name: p.name ?? "Student" }])).values()]
+  const consented = new Set(subscribedEmails)
+  const recipients = [...new Map((profiles ?? []).filter(p => p.email && consented.has(p.email.toLowerCase()))
+    .map(p => [p.email!.toLowerCase(), { email: p.email!, name: p.name ?? "Student" }])).values()]
   if (!recipients.length) return NextResponse.json({ error: "No users with email addresses found" }, { status: 400 })
 
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tobixfuoye.com.ng"
