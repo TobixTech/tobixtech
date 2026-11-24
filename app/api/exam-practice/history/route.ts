@@ -1,18 +1,13 @@
 import { NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import {verifiedStudentProfile} from "@/lib/student-identity"
 
 export async function POST(request:Request){
   let body:{deviceId?:unknown;email?:unknown}
   try{body=await request.json()}
   catch{return NextResponse.json({error:"Invalid request"},{status:400})}
-  const deviceId=typeof body.deviceId==="string"?body.deviceId.trim().slice(0,160):""
-  const email=typeof body.email==="string"?body.email.trim().toLowerCase().slice(0,254):""
-  if(!/^tbx-[a-z0-9-]+$/i.test(deviceId) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-    return NextResponse.json({error:"Student profile required"},{status:401})
-  }
   const db=createServiceClient()
-  const {data:profile,error:profileError}=await db.from("user_profiles")
-    .select("id").eq("device_fingerprint",deviceId).eq("email",email).maybeSingle()
+  const {profile,error:profileError}=await verifiedStudentProfile(db)
   if(profileError)return NextResponse.json({error:"Unable to load student profile"},{status:500})
   if(!profile)return NextResponse.json({error:"Student profile not found"},{status:401})
 
