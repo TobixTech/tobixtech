@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import {applyNewProfileReferral,profileCookie} from "@/lib/exam-shares"
+import {createClient} from "@/lib/supabase/server"
 import { createClient as createSupabaseClient } from "@supabase/supabase-js"
 
 function getAdminClient() {
@@ -12,11 +13,14 @@ function getAdminClient() {
 
 export async function POST(request: Request) {
   try {
+    const auth=await createClient()
+    const {data:{user},error:authError}=await auth.auth.getUser()
+    if(authError||!user?.email||!user.email_confirmed_at)return NextResponse.json({error:"Verify your email first"},{status:401})
     const body = await request.json()
     const deviceId = typeof body.deviceId === "string" ? body.deviceId.trim().slice(0, 160) : ""
     const email = typeof body.email === "string" && body.email.includes("@") ? body.email.trim().toLowerCase().slice(0, 254) : null
     const name = typeof body.name === "string" ? body.name.trim().slice(0, 120) : null
-    if (!email) return NextResponse.json({ error: "Email is required before tracking a profile" }, { status: 400 })
+    if (!email||email!==user.email.toLowerCase()) return NextResponse.json({ error: "Email does not match verified session" }, { status: 403 })
     if (!deviceId || !/^tbx-[a-z0-9-]+$/i.test(deviceId)) {
       return NextResponse.json({ error: "Invalid device id" }, { status: 400 })
     }
