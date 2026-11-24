@@ -7,7 +7,7 @@ export const runtime="nodejs"
 export const dynamic="force-dynamic"
 export const maxDuration=60
 
-const allowed=new Set<EventType>(["cbt_result","cbt_revision","community_post","accommodation_update","account_security"])
+const allowed=new Set<EventType>(["cbt_result","cbt_revision","community_post","accommodation_update","occupant_message","account_security"])
 export async function GET(request:NextRequest){
  if(!isAuthorizedCron(request))return NextResponse.json({error:"Forbidden"},{status:403})
  const db=createServiceClient()
