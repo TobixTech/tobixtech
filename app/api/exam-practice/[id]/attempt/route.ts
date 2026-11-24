@@ -1,21 +1,13 @@
 import { NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import {verifiedStudentProfile} from "@/lib/student-identity"
 
 type RouteContext = { params: Promise<{ id: string }> }
 type Choice = "a" | "b" | "c" | "d"
 const PASS_MARK = 50
 
-async function getStudentProfile(db: ReturnType<typeof createServiceClient>, deviceId: string, email: string) {
-  if (!/^tbx-[a-z0-9-]+$/i.test(deviceId) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return { profile: null, error: null }
-  }
-  const { data: profile, error } = await db
-    .from("user_profiles")
-    .select("id")
-    .eq("device_fingerprint", deviceId)
-    .eq("email", email.trim().toLowerCase())
-    .maybeSingle()
-  return { profile, error }
+async function getStudentProfile(db:ReturnType<typeof createServiceClient>, _deviceId:string, _email:string){
+  return verifiedStudentProfile(db)
 }
 
 const ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
