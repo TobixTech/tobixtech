@@ -49,6 +49,26 @@ export async function GET(request:NextRequest){
    sent_at:successful?new Date().toISOString():null,
    scheduled_at:retryAt,updated_at:new Date().toISOString()
   }).eq("id",row.id).eq("status","sending")
+  if(type==="campaign_broadcast"&&typeof payload.campaignId==="string"){
+    const campaignId=payload.campaignId
+    await db.from("email_campaign_sends").upsert({
+      campaign_id:campaignId,email:row.recipient_email,
+      status:successful?"sent":"failed",provider_id:successful&&"id" in result?result.id??null:null,
+      error:successful?null:"Delivery failed",
+      sent_at:successful?new Date().toISOString():null
+    },{onConflict:"campaign_id,email"})
+    const [sentCount,failedCount,pendingCount]=await Promise.all([
+      db.from("email_campaign_sends").select("id",{head:true,count:"exact"}).eq("campaign_id",campaignId).eq("status","sent"),
+      db.from("email_campaign_sends").select("id",{head:true,count:"exact"}).eq("campaign_id",campaignId).eq("status","failed"),
+      db.from("email_campaign_sends").select("id",{head:true,count:"exact"}).eq("campaign_id",campaignId).eq("status","pending")
+    ])
+    const remain=pendingCount.count||0
+    await db.from("email_campaigns").update({
+      sent_count:sentCount.count||0,failed_count:failedCount.count||0,
+      status:remain?"queued":failedCount.count?"sent_with_errors":"sent",
+      updated_at:new Date().toISOString()
+    }).eq("id",campaignId)
+  }
  }
  return NextResponse.json({claimed:(rows||[]).length,sent,failed},{headers:{"Cache-Control":"no-store"}})
 }
