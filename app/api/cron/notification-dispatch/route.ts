@@ -7,7 +7,7 @@ export const runtime="nodejs"
 export const dynamic="force-dynamic"
 export const maxDuration=60
 
-const allowed=new Set<EventType>(["cbt_result","cbt_revision","community_post","accommodation_update","occupant_message","account_security"])
+const allowed=new Set<EventType>(["cbt_result","cbt_revision","community_post","accommodation_update","occupant_message","campaign_broadcast","account_security"])
 export async function GET(request:NextRequest){
  if(!isAuthorizedCron(request))return NextResponse.json({error:"Forbidden"},{status:403})
  const db=createServiceClient()
@@ -19,9 +19,10 @@ export async function GET(request:NextRequest){
   const valid=allowed.has(type)&&typeof row.recipient_email==="string"&&typeof row.subject==="string"
   const payload=row.payload&&typeof row.payload==="object"&&!Array.isArray(row.payload)?row.payload:{}
   const {data:preferences,error:prefError}=await db.from("email_preferences")
-    .select("unsubscribe_token,cbt_updates,community_updates,accommodation_updates")
+    .select("unsubscribe_token,opted_in,consent_source,cbt_updates,community_updates,accommodation_updates")
     .eq("email",row.recipient_email).maybeSingle()
-  const eventAllowed=type==="account_security"?
+  const eventAllowed=type==="campaign_broadcast"?preferences?.opted_in===true&&preferences?.consent_source==="student_opt_in":
+    type==="account_security"?
     true:type==="cbt_result"||type==="cbt_revision"?preferences?.cbt_updates===true:
     type==="community_post"||type==="occupant_message"?preferences?.community_updates===true:
     type==="accommodation_update"?preferences?.accommodation_updates===true:false
@@ -36,7 +37,7 @@ export async function GET(request:NextRequest){
     unsubscribeUrl:"https://tobixfuoye.com.ng/api/email/unsubscribe?token="+encodeURIComponent(preferences.unsubscribe_token)
   }:{})}
   const result=valid?await sendEmail({
-    to:row.recipient_email,subject:row.subject,html:renderNotification(type,withUnsubscribe)
+    to:row.recipient_email,subject:row.subject,html:renderNotification(type,withUnsubscribe),idempotencyKey:row.idempotency_key
   }):{ok:false,error:"Invalid notification event",id:undefined}
   const successful=result.ok===true
   if(successful)sent++;else failed++
