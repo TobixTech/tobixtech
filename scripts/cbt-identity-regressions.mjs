@@ -1,0 +1,17 @@
+import assert from "node:assert/strict"
+import {readFileSync} from "node:fs"
+const read=p=>readFileSync(p,"utf8")
+const exam=read("app/exam-practice/[id]/exam-attempt-client.tsx")
+const track=read("app/api/profile/track/route.ts")
+const profile=read("lib/user-profile.ts")
+const student=read("lib/student-identity.ts")
+assert.match(exam,/auth\.getUser\(\)/,"CBT must inspect real Auth session")
+assert.doesNotMatch(exam,/if \(!email\) \{/,"CBT cannot depend solely on a cached email")
+assert.match(track,/\.eq\("auth_user_id",user\.id\)/,"Profile restore checks verified owner")
+assert.match(track,/Profile ownership changed/,"Prevent concurrent profile takeovers")
+assert.match(track,/auth_user_id&&existing\.auth_user_id!==user\.id/,"Block claimed records")
+assert.doesNotMatch(track,/\.eq\("device_fingerprint", deviceId\)/,"Device fingerprint is not identity")
+assert.match(profile,/\/api\/profile\/track/,"Profile connects via server")
+assert.doesNotMatch(profile.slice(profile.indexOf("export async function ensureProfile"),profile.indexOf("// Track user interest")),/getLocalEmail/,"No cached-email login shortcut")
+assert.match(student,/\.eq\("auth_user_id",user\.id\)/)
+console.log("CBT identity regression checks passed")
