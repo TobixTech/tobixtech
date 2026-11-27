@@ -14,7 +14,10 @@ function getResend(): Resend {
 
 // Resend requires the sender domain to be verified. Keep the current domain as
 // the safe fallback, but allow production to select the exact verified address.
-const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "Tobix Technology <noreply@tobixfuoye.com.ng>"
+// Preserve the configured sender mailbox while standardizing the inbox display name.
+const configuredSender = process.env.RESEND_FROM_EMAIL?.trim() || "noreply@tobixfuoye.com.ng"
+const senderAddress = configuredSender.match(/<([^<>]+)>\s*$/)?.[1].trim() || configuredSender
+const FROM_EMAIL = `TobixFuoye <${senderAddress}>`
 const SUPPORT_EMAIL = process.env.RESEND_REPLY_TO || "support@tobixfuoye.com.ng"
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -62,7 +65,7 @@ function baseTemplate(content: string, preheader?: string) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tobix Technology</title>
+  <title>TobixFuoye</title>
   <!--[if !mso]><!-->
   <style>
     @media (prefers-reduced-motion: no-preference) {
@@ -108,11 +111,11 @@ function baseTemplate(content: string, preheader?: string) {
                     <table role="presentation" width="100%">
                       <tr>
                         <td width="52" valign="middle" style="padding-right:14px;">
-                          <img src="${LOGO_URL}" width="52" height="52" alt="Tobix Technology" class="fade-in" style="display:block;width:52px;height:52px;border-radius:14px;object-fit:cover;border:2px solid rgba(255,255,255,0.35);" />
+                          <img src="${LOGO_URL}" width="52" height="52" alt="TobixFuoye" class="fade-in" style="display:block;width:52px;height:52px;border-radius:14px;object-fit:cover;border:2px solid rgba(255,255,255,0.35);" />
                         </td>
                         <td valign="middle">
-                          <h1 style="margin:0;color:#fff;font-size:20px;font-weight:700;letter-spacing:-0.01em;">Tobix Technology</h1>
-                          <p style="margin:4px 0 0;color:rgba(255,255,255,0.85);font-size:12px;">FUOYE Student Accommodation</p>
+                          <h1 style="margin:0;color:#fff;font-size:20px;font-weight:700;letter-spacing:-0.01em;">TobixFuoye</h1>
+                          <p style="margin:4px 0 0;color:rgba(255,255,255,0.85);font-size:12px;">FUOYE Student Hub</p>
                         </td>
                       </tr>
                     </table>
@@ -131,7 +134,7 @@ function baseTemplate(content: string, preheader?: string) {
           <tr>
             <td style="padding:24px 32px 32px;border-top:1px solid #1e293b;">
               <p style="margin:0 0 16px;color:#64748b;font-size:12px;text-align:center;">
-                This email was sent by Tobix Technology.<br>
+                This email was sent by TobixFuoye.<br>
                 Visit us at <a href="https://tobixfuoye.com.ng" style="color:#22d3ee;text-decoration:none;">tobixfuoye.com.ng</a>
               </p>
               <table role="presentation" align="center" style="margin:0 auto;">
