@@ -1,7 +1,6 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
-import { ChatDemo } from "@/components/chat-demo"
 import { Reveal } from "@/components/reveal"
 import {
   ArrowRight,
@@ -9,12 +8,7 @@ import {
   BookOpen,
   Users,
   GraduationCap,
-  Briefcase,
-  MapPin,
-  MessageCircle,
-  HelpCircle,
   UserPlus,
-  ShieldCheck,
   FileQuestion,
   LibraryBig,
 } from "lucide-react"
@@ -102,20 +96,6 @@ const fuoyeTools = [
   },
 ]
 
-const skills = [
-  "React & Next.js", "TypeScript", "Node.js", "Supabase",
-  "Google Ads", "Meta Ads", "TikTok Ads", "Pinterest Ads",
-  "Snapchat Ads", "UI/UX Design", "SEO", "AI Integration",
-]
-
-// NEW (optional section, delete the block marked NEW below if you don't want it)
-const steps = [
-  ["01", "Browse & chat", "Find a verified room and negotiate the price with TobixAI."],
-  ["02", "Pay into escrow", "Your money is held safely, not handed to an agent."],
-  ["03", "Room inspection", "You or Tobix staff inspect the room before anything is released."],
-  ["04", "Payment released", "Everything checks out? Funds go to the lister."],
-]
-
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#080d17] text-white selection:bg-cyan-400 selection:text-black">
@@ -150,7 +130,7 @@ export default function HomePage() {
               <p className="home-hero-enter home-hero-enter-later text-sm md:text-lg text-gray-300 leading-relaxed max-w-xl">
                 Explore FUOYE departmental courses and available curricula, practise CBT exams,
                 discover past questions and study resources, check admission requirements and cut-off marks,
-                find accommodation and roommates, and build practical digital skills.
+                find accommodation and roommates, and read practical student guides.
                 Everything for studying and navigating student life in one place.
               </p>
               <p className="text-xs md:text-sm text-slate-500 leading-relaxed max-w-lg">
@@ -178,27 +158,15 @@ export default function HomePage() {
               </Button>
             </div>
 
-            {/* Trust signals (unchanged) */}
-            <div className="flex items-center gap-3 flex-wrap pt-2">
-              <div className="flex items-center gap-1.5 text-xs text-gray-500">
-                <MapPin className="h-3.5 w-3.5 text-cyan-400" />
-                <span>Verified rooms near campus</span>
-              </div>
-              <span className="text-white/20">·</span>
-              <div className="flex items-center gap-1.5 text-xs text-gray-500">
-                <MessageCircle className="h-3.5 w-3.5 text-cyan-400" />
-                <span>TobixAI negotiates for you</span>
-              </div>
-              <span className="text-white/20">·</span>
-              <div className="flex items-center gap-1.5 text-xs text-gray-500">
-                <Briefcase className="h-3.5 w-3.5 text-cyan-400" />
-                <span>Escrow-protected payments</span>
-              </div>
-            </div>
+            
           </div>
 
-          {/* Right — live chat demo (kept) */}
-          <ChatDemo />
+          <aside className="rounded-3xl border border-cyan-400/20 bg-[#0c1525] p-6 sm:p-8 space-y-5">
+            <h2 className="text-xl font-bold">Start with a student guide</h2>
+            <p className="text-sm text-gray-300 leading-relaxed">New to FUOYE? Learn how to organize your admission documents, plan your semester and inspect accommodation before paying. Our guides are free to read without an account.</p>
+            <Link href="/guides" className="inline-flex items-center gap-2 text-cyan-300 font-semibold">Read student guides <ArrowRight className="h-4 w-4" /></Link>
+            <p className="text-sm text-gray-400">TobixFuoye is an independent student resource, not an official university portal. Confirm deadlines, fees and admission decisions with FUOYE.</p>
+          </aside>
         </div>
       </section>
 
@@ -233,7 +201,7 @@ export default function HomePage() {
             </div>
             <div className="bg-cyan-400/5 border border-cyan-400/15 rounded-xl p-4">
               <p className="text-xs text-gray-500 mb-2">Need answers fast?</p>
-              <p className="text-white text-sm font-semibold">Talk to Tobix — a real FUOYE student</p>
+              <p className="text-white text-sm font-semibold">Ask the student community</p>
               <Link href="/talk" className="text-cyan-400 text-xs mt-1 inline-flex items-center gap-1 hover:text-cyan-300">
                 Ask anything <ArrowRight className="h-3 w-3" />
               </Link>
@@ -242,22 +210,6 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      {/* ── Skills (your original badges) ── */}
-      <section className="py-12 px-4 md:px-12 lg:px-24 border-y border-white/5">
-        <div className="max-w-7xl mx-auto">
-          <p className="text-xs text-gray-600 uppercase tracking-widest mb-5">Skills & Stack</p>
-          <div className="flex flex-wrap gap-2">
-            {skills.map((s) => (
-              <span
-                key={s}
-                className="bg-white/4 border border-white/8 text-gray-300 text-xs px-3.5 py-1.5 rounded-full hover:border-cyan-400/30 hover:text-cyan-400 transition-colors"
-              >
-                {s}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ── FUOYE Student Tools (your original cards) ── */}
       <section className="py-20 px-4 md:px-12 lg:px-24 bg-[#0a1018]">
@@ -303,37 +255,10 @@ export default function HomePage() {
 
       <div className="mx-auto max-w-6xl px-3 py-6 sm:px-6"><IkehAdBanner slot="home_feature_large" variant="large" target="home" /></div>
 
-      {/* ── NEW (optional): how escrow works. Delete this whole section if you don't want it ── */}
-      <section className="py-20 px-4 md:px-12 lg:px-24">
-        <div className="max-w-7xl mx-auto space-y-10">
-          <Reveal className="max-w-2xl space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="h-px w-8 bg-cyan-400" />
-              <span className="text-cyan-400 text-xs font-semibold tracking-widest uppercase flex items-center gap-1.5">
-                <ShieldCheck className="h-3.5 w-3.5" /> How escrow protects you
-              </span>
-            </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-pretty">Your money moves only when you&apos;re happy</h2>
-          </Reveal>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {steps.map(([n, title, d], i) => (
-              <Reveal key={n} delay={i * 80}>
-                <div className="h-full bg-[#0c1525] border border-white/8 rounded-2xl p-5 space-y-2">
-                  <p className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-sky-400">{n}</p>
-                  <p className="font-semibold text-white text-sm">{title}</p>
-                  <p className="text-gray-500 text-xs leading-relaxed">{d}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Reserved in-content advertising slot. Not shown when no eligible ad exists. */}
       <div className="mx-auto max-w-6xl px-3 pb-5 sm:px-6"><IkehAdBanner slot="home_inline" variant="banner" target="home" dismissKey="home-feature-v3" /></div>
 
-      {/* ── In-App Ad — Courses (unchanged) ── */}
-      <IkehAdBanner variant="floating" target="home" adIndex={0} dismissKey="home-floating-ad" />
 
     </div>
   )

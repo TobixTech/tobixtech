@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Shield, Database, MessageCircle, CreditCard, UserCheck, Mail } from "lucide-react"
 
 const PAGE_URL = "https://tobixfuoye.com.ng/privacy"
-const LAST_UPDATED = "April 17, 2026"
+const LAST_UPDATED = "November 27, 2026"
 
 export const metadata: Metadata = {
   title: "Privacy Policy — Tobix Technology",
@@ -136,7 +136,7 @@ export default function PrivacyPage() {
             </ul>
             <p>
               We <strong className="text-gray-200">never</strong> sell your data to third parties. We do not run
-              ad-retargeting or behavioural advertising on our users.
+              ad-retargeting on our users through our own advertising tools. See the advertising disclosure below for third-party advertising.
             </p>
           </Section>
 
@@ -194,6 +194,11 @@ export default function PrivacyPage() {
               <li><strong className="text-gray-200">Google Search Console & Bing Webmaster Tools</strong> — search indexing and analytics</li>
             </ul>
             <p>Each of these providers has its own privacy policy and security standards that we review before integrating.</p>
+          </Section>
+
+          <Section id="advertising" icon={Database} title="Advertising, cookies and local storage">
+            <p>We use cookies and browser storage for essential account functions, preferences and internal promotion frequency controls. Internal promotion events may include impressions, clicks and dismissals. We are applying for Google AdSense; Google ad serving is disabled pending review and consent configuration.</p>
+            <p>If Google advertising is enabled, Google and its partners may use cookies, web beacons, IP addresses and other identifiers to serve and measure ads, including based on prior visits where permitted and with consent where required. See <a className="text-cyan-400 underline" href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites or apps that use its services</a> and <a className="text-cyan-400 underline" href="https://myadcenter.google.com/">Google My Ad Center</a>. Browser settings can also restrict cookies. We will configure applicable consent controls before enabling Google ad serving.</p>
           </Section>
 
           <Section id="retention" icon={Shield} title="6. Data retention">

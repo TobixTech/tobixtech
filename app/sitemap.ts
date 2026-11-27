@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+import { studentGuides } from "@/lib/student-guides"
 import { createClient } from "@/lib/supabase/server"
 
 const BASE = "https://tobixfuoye.com.ng"
@@ -40,11 +41,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Personal brand & authority — include Ikeh's photo as a sitemap image
     // so Google picks it up as the feature image of each of these pages.
     { url: `${BASE}/about`, lastModified: NOW, changeFrequency: "monthly", priority: 0.9, images: [IKEH_PHOTO] },
-    { url: `${BASE}/about-authority`, lastModified: NOW, changeFrequency: "monthly", priority: 0.95, images: [IKEH_PHOTO] },
-    { url: `${BASE}/projects`, lastModified: NOW, changeFrequency: "monthly", priority: 0.85 },
-    { url: `${BASE}/projects/frixtalk`, lastModified: NOW, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${BASE}/projects/mobix-tv`, lastModified: NOW, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${BASE}/skills`, lastModified: NOW, changeFrequency: "monthly", priority: 0.8 },
     // Courses (monetization)
     { url: `${BASE}/courses`, lastModified: NOW, changeFrequency: "weekly", priority: 0.95 },
     { url: `${BASE}/courses/google-ads-mastery`, lastModified: NOW, changeFrequency: "monthly", priority: 0.85 },
@@ -60,7 +56,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE}/review-support`, changeFrequency: "monthly", priority: 0.65 },
     { url: `${BASE}/advertise`, lastModified: NOW, changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE}/study-resources`, lastModified: NOW, changeFrequency: "daily", priority: 0.9 },
-    { url: `${BASE}/student-tools`, lastModified: NOW, changeFrequency: "monthly", priority: 0.75 },
     // Talk to Tobix — community board index page. Individual threads are
     // appended below as dynamic entries.
     { url: `${BASE}/talk`, lastModified: NOW, changeFrequency: "hourly", priority: 0.95 },
@@ -83,6 +78,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Human-readable HTML sitemap page — helps crawlers & users alike
     { url: `${BASE}/sitemap`, lastModified: NOW, changeFrequency: "weekly", priority: 0.75 },
     // Legal — required for Meta Live mode, Paystack onboarding, and NDPR/GDPR compliance
+    { url: `${BASE}/guides`, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${BASE}/terms`, changeFrequency: "yearly", priority: 0.6 },
+    { url: `${BASE}/disclaimer`, changeFrequency: "yearly", priority: 0.6 },
+    { url: `${BASE}/editorial-policy`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${BASE}/privacy`, lastModified: NOW, changeFrequency: "yearly", priority: 0.6 },
     { url: `${BASE}/data-deletion`, lastModified: NOW, changeFrequency: "yearly", priority: 0.55 },
   ]
@@ -123,5 +122,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     examIds.add(exam.id)
     return [{ url: `${BASE}/exam-practice/exams/${exam.id}`, lastModified: new Date(exam.created_at), changeFrequency: "weekly" as const, priority: 0.79 }]
   })
-  return [...staticRoutes, ...blogRoutes, ...courseRoutes, ...talkRoutes, ...examRoutes]
+  const guideRoutes: MetadataRoute.Sitemap = studentGuides.map(g=>({url:`${BASE}/guides/${g.slug}`,changeFrequency:"monthly",priority:0.8}))
+  return [...staticRoutes, ...guideRoutes, ...blogRoutes, ...courseRoutes, ...talkRoutes, ...examRoutes]
 }
