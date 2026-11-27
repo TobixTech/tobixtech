@@ -10,7 +10,6 @@ import { Toaster } from "@/components/ui/toaster"
 import { TobixEducationalOrgLd } from "@/components/seo/json-ld"
 import { ScreeningCalculatorProvider } from "@/components/screening-calculator"
 import { UserTrackingProvider } from "@/components/user-tracking-provider"
-import { InterstitialAdManager } from "@/components/interstitial-ad-manager"
 import { SitewideAdPlacements } from "@/components/ads/sitewide-ad-placements"
 import { WeeklyFeedbackPrompt } from "@/components/weekly-feedback-prompt"
 
@@ -158,7 +157,6 @@ export default function RootLayout({
       <head>
         <meta name="author" content="Ikeh Dominion" />
         <meta name="google-adsense-account" content="ca-pub-5476195682810266" />
-        <Script id="adsense-global" strategy="beforeInteractive" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5476195682810266" crossOrigin="anonymous" />
         <meta name="geo.region" content="NG-EK" />
         <meta name="geo.placename" content="Oye-Ekiti, Ekiti State, Nigeria" />
         <meta name="geo.position" content="7.7756;5.2986" />
@@ -297,7 +295,7 @@ export default function RootLayout({
           </ScreeningCalculatorProvider>
           </UserTrackingProvider>
   <Toaster />
-  <InterstitialAdManager />
+
           <WeeklyFeedbackPrompt />
   </ThemeProvider>
       </body>

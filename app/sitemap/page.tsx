@@ -206,6 +206,7 @@ export default async function SiteMapPage() {
     <main className="min-h-screen bg-background pt-24 pb-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
+        <nav className="mb-6 flex flex-wrap gap-4 text-sm"><Link href="/guides">Student Guides</Link><Link href="/terms">Terms</Link><Link href="/disclaimer">Disclaimer</Link><Link href="/editorial-policy">Editorial Policy</Link></nav>
         {/* ---------- HERO ---------- */}
         <header className="mb-10 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/10 border border-cyan-400/20 text-cyan-400 text-xs font-medium mb-4">

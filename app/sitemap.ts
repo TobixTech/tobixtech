@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+import { studentGuides } from "@/lib/student-guides"
 import { createClient } from "@/lib/supabase/server"
 
 const BASE = "https://tobixfuoye.com.ng"
@@ -121,5 +122,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     examIds.add(exam.id)
     return [{ url: `${BASE}/exam-practice/exams/${exam.id}`, lastModified: new Date(exam.created_at), changeFrequency: "weekly" as const, priority: 0.79 }]
   })
-  return [...staticRoutes, ...blogRoutes, ...courseRoutes, ...talkRoutes, ...examRoutes]
+  const guideRoutes: MetadataRoute.Sitemap = studentGuides.map(g=>({url:`${BASE}/guides/${g.slug}`,changeFrequency:"monthly",priority:0.8}))
+  return [...staticRoutes, ...guideRoutes, ...blogRoutes, ...courseRoutes, ...talkRoutes, ...examRoutes]
 }

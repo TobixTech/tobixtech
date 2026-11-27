@@ -4,9 +4,12 @@ import {useCallback,useEffect,useRef,useState} from "react"
 import type {AdVariant} from "@/lib/ads/ad-policy"
 import {legacySlot,type DeliveredAd,type SlotKey} from "@/lib/ads/studio"
 import {AdCreative} from "@/components/ads/ad-creative"
-import {AdSenseUnit} from "@/components/ads/adsense-unit"
+import {usePathname} from "next/navigation"
+import {isEditorialAdPath} from "@/lib/ads/editorial-policy"
 
 export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;adIndex?:number;dismissKey?:string;source?:"auto"|"internal"}){
+ const pathname=usePathname() || "/"
+ const allowed=isEditorialAdPath(pathname)
  const [delivery,setDelivery]=useState<DeliveredAd|null>(null)
  const [dismissed,setDismissed]=useState(false)
  const root=useRef<HTMLDivElement>(null)
@@ -20,6 +23,7 @@ export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;a
    try{await fetch("/api/ads/events",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,slot,type}),keepalive:true})}catch{}
  },[slot])
  useEffect(()=>{
+  if(!allowed){setDelivery(null);return}
   let mounted=true
   const controller=new AbortController()
   tracked.current=false
@@ -31,7 +35,7 @@ export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;a
    rotation.current=Number.isSafeInteger(previous)?previous:adIndex
    sessionStorage.setItem(key,String(rotation.current+1))
   }catch{rotation.current=adIndex}
-  const url=`/api/ads/deliver?slot=${encodeURIComponent(slot)}&rotation=${rotation.current}&vw=${typeof window!=="undefined"?Math.max(320,Math.min(1920,window.innerWidth)):1024}&source=${source}&avoid=${encodeURIComponent(seen.current.slice(-12).join(","))}`
+  const url=`/api/ads/deliver?slot=${encodeURIComponent(slot)}&rotation=${rotation.current}&vw=${typeof window!=="undefined"?Math.max(320,Math.min(1920,window.innerWidth)):1024}&source=internal&avoid=${encodeURIComponent(seen.current.slice(-12).join(","))}`
   fetch(url,{signal:controller.signal,cache:"no-store"})
    .then(async response=>{if(!response.ok)throw new Error("Ad inventory unavailable");return response.json() as Promise<DeliveredAd>})
    .then(result=>{
@@ -50,7 +54,7 @@ export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;a
    })
    .catch(()=>{})
   return()=>{mounted=false;controller.abort()}
- },[slot,dismissalKey,adIndex,source,rotationCycle])
+ },[slot,dismissalKey,adIndex,source,rotationCycle,allowed,pathname])
  // Count only meaningful time while an internal card is visible.
  useEffect(()=>{
    if(!root.current)return
@@ -87,8 +91,8 @@ export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;a
   observer.observe(root.current.querySelector("[data-ad-slot]")||root.current)
   return()=>{observer.disconnect();if(timer)clearTimeout(timer)}
  },[delivery,dismissed,emit])
- if(!delivery||delivery.kind==="empty"||dismissed)return null
- if(delivery.kind==="network")return <div ref={root} className="min-w-0"><AdSenseUnit unit={delivery.unit} slot={slot}/></div>
+ if(!allowed||!delivery||delivery.kind==="empty"||dismissed)return null
+ if(delivery.kind==="network")return null
  const ad=delivery.campaign
  function dismiss(){
   setDismissed(true)
