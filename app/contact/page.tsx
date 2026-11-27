@@ -1,292 +1,34 @@
-"use client"
-
-import type React from "react"
-
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { useToast } from "@/hooks/use-toast"
-import { Mail, Phone, MapPin, Clock, Send } from "lucide-react"
-
-export default function ContactPage() {
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const { toast } = useToast()
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-
-    const formData = new FormData(e.currentTarget)
-    const data = {
-      name: formData.get("name"),
-      email: formData.get("email"),
-      subject: formData.get("subject"),
-      message: formData.get("message"),
-    }
-
-    try {
-      const response = await fetch("/api/student-feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          category: "contact",
-          area: "contact",
-          name: data.name,
-          email: data.email,
-          subject: data.subject,
-          message: data.message,
-        }),
-      })
-      const result = await response.json()
-      if (!response.ok) throw new Error(result.error || "Unable to send your message")
-      toast({
-        title: "Message received!",
-        description: "Your message was saved in the TobixFuoye support inbox.",
-      })
-
-      // Reset form
-      e.currentTarget.reset()
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: error instanceof Error ? error.message : "Something went wrong. Please try again.",
-        variant: "destructive",
-      })
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
-
-  return (
-    <div className="min-h-screen py-16 px-4 md:px-12 lg:px-24">
-      <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">
-            Get In <span className="text-blue-500">Touch</span>
-          </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Ready to start your next project or have questions about my courses? I'd love to hear from you. Let's create
-            something amazing together.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Contact Information */}
-          <div className="space-y-8">
-            <Card>
-              <CardHeader>
-                <CardTitle>Contact Information</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <div className="flex items-start space-x-4">
-                  <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center">
-                    <Mail className="h-5 w-5 text-blue-500" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold">Email</h3>
-                    <a
-                      href="mailto:tobixtech@gmail.com"
-                      className="text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors"
-                    >
-                      tobixtech@gmail.com
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4">
-                  <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center">
-                    <Phone className="h-5 w-5 text-blue-500" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold">Phone</h3>
-                    <a
-                      href="tel:+2347038352887"
-                      className="text-gray-600 dark:text-gray-300 hover:text-blue-500 transition-colors"
-                    >
-                      +234 703 835 2887
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4">
-                  <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center">
-                    <MapPin className="h-5 w-5 text-blue-500" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold">Location</h3>
-                    <p className="text-gray-600 dark:text-gray-300">Nigeria</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4">
-                  <div className="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-lg flex items-center justify-center">
-                    <Clock className="h-5 w-5 text-blue-500" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold">Response Time</h3>
-                    <p className="text-gray-600 dark:text-gray-300">Within 24 hours</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle>Why Work With Me?</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-3 text-gray-600 dark:text-gray-300">
-                  <li className="flex items-center">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
-                    5+ years of professional experience
-                  </li>
-                  <li className="flex items-center">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
-                    Modern technologies and best practices
-                  </li>
-                  <li className="flex items-center">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
-                    Responsive and mobile-first design
-                  </li>
-                  <li className="flex items-center">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
-                    SEO optimization and performance
-                  </li>
-                  <li className="flex items-center">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full mr-3"></div>
-                    Ongoing support and maintenance
-                  </li>
-                </ul>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Contact Form */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Send Me a Message</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label htmlFor="name" className="block text-sm font-medium mb-2">
-                      Your Name *
-                    </label>
-                    <Input id="name" name="name" type="text" placeholder="John Doe" required />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className="block text-sm font-medium mb-2">
-                      Your Email *
-                    </label>
-                    <Input id="email" name="email" type="email" placeholder="john@example.com" required />
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="subject" className="block text-sm font-medium mb-2">
-                    Subject *
-                  </label>
-                  <Input
-                    id="subject"
-                    name="subject"
-                    type="text"
-                    placeholder="Project inquiry / Course question"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="message" className="block text-sm font-medium mb-2">
-                    Message *
-                  </label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    rows={5}
-                    minLength={10}
-                    maxLength={4000}
-                    placeholder="Describe your question or issue in at least 10 characters..."
-                    required
-                  />
-                  <p className="mt-1.5 text-xs text-muted-foreground">Please write at least 10 characters so we can understand your message.</p>
-                </div>
-
-                <Button type="submit" disabled={isSubmitting} className="w-full bg-blue-500 hover:bg-blue-600">
-                  {isSubmitting ? (
-                    <>
-                      <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
-                      Sending...
-                    </>
-                  ) : (
-                    <>
-                      <Send className="h-4 w-4 mr-2" />
-                      Send Message
-                    </>
-                  )}
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* FAQ Section */}
-        <div className="mt-16">
-          <h2 className="text-2xl font-bold text-center mb-8">Frequently Asked Questions</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg">How long does a typical project take?</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 dark:text-gray-300">
-                  Project timelines vary based on complexity. A simple website takes 2-4 weeks, while complex web
-                  applications can take 2-3 months. I'll provide a detailed timeline during our initial consultation.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg">Do you provide ongoing support?</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 dark:text-gray-300">
-                  Yes! I offer ongoing maintenance and support packages to keep your website updated, secure, and
-                  running smoothly. This includes regular updates, backups, and technical support.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg">What's included in your courses?</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 dark:text-gray-300">
-                  My courses include comprehensive video tutorials, practical exercises, downloadable resources, and
-                  ongoing support. You'll also get lifetime access to course materials and updates.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-lg">Can you help with Facebook advertising?</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 dark:text-gray-300">
-                  I specialize in Facebook and Instagram advertising. I can help you create, manage, and optimize
-                  campaigns to reach your target audience and achieve your marketing goals.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
+import type { Metadata } from "next"
+import Link from "next/link"
+import { ArrowRight, BookOpen, GraduationCap, Home, Mail, MessageCircle, ShieldCheck, LifeBuoy, FileQuestion } from "lucide-react"
+import { ContactSupportForm } from "@/components/contact-support-form"
+export const metadata: Metadata = {title:"Contact & Student Support",description:"Contact TobixFuoye for CBT support, admission guidance, accommodation enquiries, corrections and student contributions.",alternates:{canonical:"/contact"}}
+const resources=[
+ {icon:FileQuestion,title:"CBT & exam support",desc:"Find practice sets or get help with exam practice.",href:"/exam-practice/support"},
+ {icon:GraduationCap,title:"Admission guidance",desc:"Explore programme information and admission resources.",href:"/admission"},
+ {icon:Home,title:"Accommodation safety",desc:"Report suspicious listings or housing concerns.",href:"/report-hostel"},
+ {icon:BookOpen,title:"Student guides",desc:"Find practical answers for campus and academic life.",href:"/guides"},
+]
+const faqs=[
+ ["Where does my message go?","Your submission is saved in the TobixFuoye support inbox for the team to review. Include a working email address so we can contact you if follow-up is needed."],
+ ["Can you correct a CBT question or course outline?","Yes. Choose Report a problem or Content correction, and include the course code, question or page link and the reason you believe it is incorrect."],
+ ["Can I contribute notes or past questions?","Yes. Choose Contribution and describe the material, its source and whether you have permission to share it. Do not send confidential or unauthorized examination material."],
+ ["Can TobixFuoye confirm my admission?","No. We are an independent student platform. Confirm admission decisions, fees and registration requirements through the official FUOYE and JAMB channels."],
+ ["What should I do about a suspicious hostel or payment?","Use the accommodation reporting page or select Housing & bookings. Include the listing or transaction reference, but never share your card PIN, password or one-time code."],
+]
+export default function ContactPage(){return <main className="min-h-screen bg-background pb-20 pt-24">
+ <section className="relative overflow-hidden border-b border-border/60 px-4 py-12 sm:py-20">
+  <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(6,182,212,.12),transparent_60%)]"/>
+  <div className="relative mx-auto max-w-6xl"><div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-700 dark:text-cyan-300"><LifeBuoy size={15}/> Student support centre</div>
+  <h1 className="mt-5 max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl">How can we <span className="text-cyan-600 dark:text-cyan-400">help you?</span></h1>
+  <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">Whether you are preparing for exams, navigating admission, finding a room or helping improve TobixFuoye, this is the place to reach our team.</p>
+  <a href="#contact-form" className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-cyan-500 px-5 text-sm font-bold text-slate-950 hover:bg-cyan-400">Send a message <ArrowRight size={16}/></a></div>
+ </section>
+ <div className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6">
+ <section aria-labelledby="quick-help"><h2 id="quick-help" className="text-xl font-bold">Find help faster</h2><p className="mt-2 text-sm text-muted-foreground">Start with the resource that matches your question.</p><div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{resources.map(r=><Link key={r.href} href={r.href} className="group rounded-2xl border border-border bg-card p-5 transition hover:border-cyan-500/60 motion-safe:hover:-translate-y-1"><r.icon className="mb-4 h-5 w-5 text-cyan-600 dark:text-cyan-400"/><h3 className="font-semibold">{r.title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{r.desc}</p><span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-cyan-700 dark:text-cyan-300">Explore <ArrowRight size={13}/></span></Link>)}</div></section>
+ <section className="grid items-start gap-6 lg:grid-cols-[1fr_1.65fr]">
+ <aside className="space-y-4"><div className="rounded-2xl border border-border bg-card p-6"><h2 className="text-xl font-bold">Reach the team</h2><p className="mt-3 text-sm leading-6 text-muted-foreground">Use the form to help us route your request. You can also contact us by email.</p><a href="mailto:tobixtech@gmail.com" className="mt-5 flex min-w-0 items-center gap-3 rounded-xl border border-border p-3 hover:border-cyan-500/60"><Mail size={19} className="shrink-0 text-cyan-600 dark:text-cyan-400"/><span className="min-w-0 break-all text-sm font-semibold">tobixtech@gmail.com</span></a><Link href="/community" className="mt-3 flex items-center gap-3 rounded-xl border border-border p-3 hover:border-cyan-500/60"><MessageCircle size={19} className="shrink-0 text-cyan-600 dark:text-cyan-400"/><span className="text-sm font-semibold">Student community</span></Link><Link href="/review-support" className="mt-3 block text-sm font-medium text-cyan-700 underline dark:text-cyan-300">Leave a review or suggestion</Link></div>
+ <div className="rounded-2xl border border-border bg-muted/30 p-5"><ShieldCheck className="mb-3 h-5 w-5 text-cyan-600 dark:text-cyan-400"/><h3 className="font-semibold">Your privacy matters</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">Never include passwords, card details or verification codes. TobixFuoye is independent of Federal University Oye-Ekiti. <Link href="/privacy" className="underline">Privacy policy</Link> · <Link href="/disclaimer" className="underline">Disclaimer</Link></p></div></aside>
+ <div id="contact-form" className="scroll-mt-24 rounded-2xl border border-border bg-card p-5 sm:p-8"><h2 className="text-2xl font-bold">Send us a message</h2><p className="mb-6 mt-2 text-sm text-muted-foreground">No account required. Choose the relevant topic and tell us what happened.</p><ContactSupportForm/></div></section>
+ <section className="max-w-3xl"><h2 className="text-2xl font-bold">Frequently asked questions</h2><div className="mt-5 divide-y divide-border rounded-2xl border border-border bg-card">{faqs.map(([q,a])=><details key={q} className="px-5 py-4"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 text-sm leading-6 text-muted-foreground">{a}</p></details>)}</div><Link href="/faq" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-cyan-700 dark:text-cyan-300">Explore all FAQs <ArrowRight size={15}/></Link></section>
+ </div></main>}
