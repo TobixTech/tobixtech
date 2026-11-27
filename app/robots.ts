@@ -59,6 +59,7 @@ export default function robots(): MetadataRoute.Robots {
     "/list-hostel",
     "/booking/",
     // Keep public exam information pages crawlable. Only sessions and results are private.
+    "/exam-practice/test/",
     "/exam-practice/start/",
     "/exam-practice/result/",
     "/exam-practice/results/",
@@ -72,6 +73,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       // ---------- Classic search engines ----------
       { userAgent: "*", allow: publicAllow, disallow: privateDisallow },
+      { userAgent: "Mediapartners-Google", allow: publicAllow, disallow: privateDisallow },
       { userAgent: "Googlebot", allow: publicAllow, disallow: privateDisallow },
       { userAgent: "Bingbot", allow: publicAllow, disallow: privateDisallow },
       { userAgent: "DuckDuckBot", allow: publicAllow, disallow: privateDisallow },

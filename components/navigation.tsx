@@ -9,7 +9,7 @@ import { ThemeToggle } from "@/components/theme-toggle"
 
 const navSections = [
   { title: "Student Essentials", items: [
-    { name:"Student Hub",href:"/student-tools" },
+    { name:"Student Guides",href:"/guides" },
     { name:"Practice CBT",href:"/exam-practice" },
     { name:"Study Materials",href:"/study-resources" },
     { name:"Ask TobixAI",href:"/tobix-ai" },
@@ -23,6 +23,8 @@ const navSections = [
   ] },
   { title:"Community & Help", items: [
     { name:"Student Discussions",href:"/talk" },
+    { name:"School Updates",href:"/news" },
+    { name:"Blog",href:"/blog" },
     { name:"FAQ",href:"/faq" },
     { name:"Report or Review",href:"/review-support" },
     { name:"Contact",href:"/contact" },
@@ -32,7 +34,7 @@ const navSections = [
 
 const topLinks = [
   { name:"Home",href:"/" },
-  { name:"Student Hub",href:"/student-tools" },
+  { name:"Student Guides",href:"/guides" },
   { name:"CBT",href:"/exam-practice" },
   { name:"Housing",href:"/accommodation" },
   { name:"Admission",href:"/admission" },
