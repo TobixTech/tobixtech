@@ -51,7 +51,7 @@ export default function StartCbtPage(){
   }
   return <main className="min-h-screen bg-[#f5f7f9] px-4 pb-28 pt-8 text-slate-950 dark:bg-[#080e16] dark:text-white lg:pt-28">
     <div className="mx-auto max-w-3xl">
-      <Link href="/exam-practice#cbt-pathways" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-800 dark:text-cyan-300"><ArrowLeft size={17}/> Back to Study</Link>
+      <Link href="/exam-practice#exam-library" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-800 dark:text-cyan-300"><ArrowLeft size={17}/> Back to Study</Link>
       <header className="study-stage relative mt-4 overflow-hidden rounded-[1.6rem] bg-[#061a29] px-6 py-9 text-white sm:px-9 sm:py-11">
         <div aria-hidden="true" className="absolute -right-28 -top-36 h-80 w-80 rounded-full bg-cyan-400/[.12] blur-3xl"/>
         <div className="study-reveal relative z-10">

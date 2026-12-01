@@ -27,8 +27,6 @@ import { StudentProfileControl } from "@/components/student-profile-control"
 import { ExamShareButton } from "@/components/exam-share-button"
 import { getSavedExams, toggleSavedExam } from "@/lib/cbt/legacy-library"
 import { StudyHero } from "./study-hero"
-import { CoursePathways } from "./course-pathways"
-import type { CoursePathway } from "@/lib/cbt/course-directory"
 
 async function fetchExams(url: string): Promise<PracticeExam[]> {
   const response = await fetch(url)
@@ -178,7 +176,7 @@ const cardAccents = [
   { border: "group-hover:border-sky-300 dark:group-hover:border-sky-500/60", icon: "bg-sky-50 text-sky-700 dark:bg-sky-400/10 dark:text-sky-300", bar: "from-sky-400 to-cyan-300" },
 ]
 
-export default function ExamPracticeClient({ initialExams, departmentOptions = [], courses = [] }: { initialExams: PracticeExam[]; departmentOptions?: string[]; courses?: CoursePathway[] }) {
+export default function ExamPracticeClient({ initialExams, departmentOptions = [] }: { initialExams: PracticeExam[]; departmentOptions?: string[] }) {
   const [school, setSchool] = useState("")
   const [department, setDepartment] = useState("")
   const [level, setLevel] = useState("")
@@ -257,10 +255,9 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
         </div>
 
         <div className="mt-5 rounded-2xl border border-cyan-300/20 bg-[#082b3e] px-3.5 py-4 sm:px-5 sm:py-5 text-white sm:flex sm:items-center sm:justify-between sm:gap-5"><div><p className="text-sm font-bold">Help us improve Exam Practice</p><p className="mt-1 text-xs leading-6 text-slate-300">Rate the CBT system, report a wrong answer, share ideas or contribute study materials.</p></div><Link href="/review-support" className="mt-4 inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 text-sm font-bold text-slate-950 transition hover:bg-cyan-300 sm:mt-0 sm:w-auto">Review & Support <ArrowRight size={16}/></Link></div>
-        <CoursePathways courses={courses} />
 
         <div id="exam-library" className="scroll-mt-28 pt-12 sm:pt-16">
-          <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div id="cbt-pathways" className="mb-6 flex scroll-mt-28 flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-700 dark:text-cyan-300">Choose your challenge</p>
               <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Practice exam library</h2>
