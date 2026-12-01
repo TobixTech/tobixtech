@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server"
-import { createClient as createServerSupabase } from "@/lib/supabase/server"
+import { verifyAdminSession } from "@/lib/admin-auth"
+import { createServiceClient } from "@/lib/supabase/service"
 
 /**
  * Admin-only endpoint to manually mark a single agreement_code slot as paid.
@@ -22,37 +23,29 @@ import { createClient as createServerSupabase } from "@/lib/supabase/server"
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
 
-async function isAdmin(): Promise<boolean> {
-  const db = await createServerSupabase()
-  const {
-    data: { user },
-  } = await db.auth.getUser()
-  return !!user
-}
-
 async function getSettingInt(key: string, fallback: number): Promise<number> {
-  const db = await createServerSupabase()
+  const db = createServiceClient()
   const { data } = await db.from("site_settings").select("value").eq("key", key).maybeSingle()
   const n = Number(data?.value)
   return Number.isFinite(n) && n > 0 ? n : fallback
 }
 
 async function getSettingBool(key: string, fallback: boolean): Promise<boolean> {
-  const db = await createServerSupabase()
+  const db = createServiceClient()
   const { data } = await db.from("site_settings").select("value").eq("key", key).maybeSingle()
   if (!data) return fallback
   return data.value === "true"
 }
 
 export async function POST(req: NextRequest) {
-  if (!(await isAdmin())) return NextResponse.json({ error: "forbidden" }, { status: 403 })
+  if (!(await verifyAdminSession()).valid) return NextResponse.json({ error: "forbidden" }, { status: 403 })
 
   const body = await req.json().catch(() => ({}))
   const codeId = typeof body?.codeId === "string" ? body.codeId : null
   const note = typeof body?.note === "string" ? body.note.slice(0, 240) : null
   if (!codeId) return NextResponse.json({ error: "codeId required" }, { status: 400 })
 
-  const db = await createServerSupabase()
+  const db = createServiceClient()
 
   // 1. Load the slot
   const { data: code, error: codeErr } = await db

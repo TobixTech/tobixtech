@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server"
-import { createClient as createServerSupabase } from "@/lib/supabase/server"
+import { verifyAdminSession } from "@/lib/admin-auth"
 import { createServiceClient } from "@/lib/supabase/service"
 import { sendText } from "@/lib/whatsapp"
 
@@ -11,8 +11,7 @@ import { sendText } from "@/lib/whatsapp"
  *   action: "assign_staff"     → set booking_groups.assigned_staff_id + WhatsApp the student
  *   action: "set_inspection"   → change inspection_hours for this group (or disable with 0)
  *
- * All actions require an admin PIN in the request header `x-admin-pin`.
- * The PIN is validated via the same helper used by other admin routes.
+ * All actions require a verified Supabase administrator session.
  *
  * NOTE: real Paystack refunds happen through the Paystack API, which
  * requires a transfer-recipient or refunds endpoint call. We leave that
@@ -22,19 +21,8 @@ import { sendText } from "@/lib/whatsapp"
 
 export const runtime = "nodejs"
 
-async function requireAdmin(): Promise<boolean> {
-  // Admin surface is gated by a valid Supabase session — same rule as the
-  // /admin middleware. Anyone reaching this endpoint from the admin UI is
-  // already logged in.
-  const db = await createServerSupabase()
-  const {
-    data: { user },
-  } = await db.auth.getUser()
-  return !!user
-}
-
 export async function GET() {
-  if (!(await requireAdmin())) return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 })
+  if (!(await verifyAdminSession()).valid) return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 })
   const db = createServiceClient()
   const [{ data: groups, error: groupsError }, { data: staff, error: staffError }, { data: payments, error: paymentsError }] = await Promise.all([
     db.from("booking_groups").select("*").order("created_at", { ascending: false }),
@@ -65,7 +53,7 @@ export async function GET() {
 }
 
 export async function POST(req: NextRequest) {
-  if (!(await requireAdmin())) {
+  if (!(await verifyAdminSession()).valid) {
     return NextResponse.json({ error: "forbidden" }, { status: 403 })
   }
 
@@ -77,7 +65,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "action and groupId required" }, { status: 400 })
   }
 
-  const db = await createServerSupabase()
+  const db = createServiceClient()
 
   const { data: group } = await db
     .from("booking_groups")
