@@ -3,9 +3,12 @@ import { listDepartmentNames, listPublishedStudentResources } from "@/lib/studen
 import { loadCourseDirectory } from "@/lib/cbt/course-directory"
 import StudyResourcesClient from "./study-resources-client"
 
+const title = "FUOYE 100 Level Study Resources & Past Questions | Tobix Technology"
+const description = "Find FUOYE 100 level past questions, course notes and revision guides. Browse first- and second-semester resources by course or department."
+
 export const metadata: Metadata = {
-  title: "Study Materials & Course Resources | TobixFuoye",
-  description: "Discover study materials, course notes, revision guides, textbooks and past-question resources for students across universities, polytechnics and colleges.",
+  title: { absolute: title },
+  description,
   keywords: [
     "study materials for university students",
     "course materials",
@@ -22,14 +25,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://tobixfuoye.com.ng/study-resources",
-    title: "Study Materials & Course Resources | TobixFuoye",
-    description: "Find study materials, course notes, revision guides and learning resources for students across different institutions.",
+    title,
+    description,
     siteName: "TobixFuoye",
   },
   twitter: {
     card: "summary",
-    title: "Study Materials & Course Resources | TobixFuoye",
-    description: "Explore course materials, revision guides, textbooks and study resources for students across institutions.",
+    title,
+    description,
   },
 }
 

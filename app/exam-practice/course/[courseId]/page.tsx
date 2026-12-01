@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const snippet = fuoye && courseSnippet(fuoye)
   const title = snippet ? snippet.title : `${course.code} CBT Practice | Tobix Technology`
-  const description = snippet ? snippet.answer : `Browse published ${course.title} CBT practice sets for ${course.school}.`
+  const description = snippet ? snippet.description : `Browse published ${course.title} CBT practice sets for ${course.school}.`
   const url = `${practiceBaseUrl}/exam-practice/course/${fuoye?.slug ?? course.id}`
   return {
     title: { absolute: title },
@@ -43,27 +43,59 @@ export default async function CourseSetsPage({params}:Props){
   if (fuoye && courseId !== fuoye.slug) permanentRedirect(`/exam-practice/course/${fuoye.slug}`)
 
   const snippet = fuoye && courseSnippet(fuoye)
-  const jsonLd = fuoye && snippet && {
+  const courseUrl = `${practiceBaseUrl}/exam-practice/course/${fuoye?.slug ?? course.id}`
+  const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Course",
-    name: `FUOYE ${fuoye.code}${fuoye.title === fuoye.code ? "" : ` · ${fuoye.title}`} CBT Practice`,
-    courseCode: fuoye.code,
-    description: snippet.answer,
-    url: `${practiceBaseUrl}/exam-practice/course/${fuoye.slug}`,
-    inLanguage: "en",
-    provider: { "@type": "Organization", name: "Tobix Technology", url: practiceBaseUrl },
-    hasPart: fuoye.sets.filter(set => !set.is_frozen).map(set => ({
-      "@type": "Quiz",
-      name: set.title,
-      url: `${practiceBaseUrl}/exam-practice/exams/${set.id}`,
-    })),
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Exam Practice", item: `${practiceBaseUrl}/exam-practice` },
+          { "@type": "ListItem", position: 2, name: course.code, item: courseUrl },
+        ],
+      },
+      ...(fuoye && snippet ? [
+        {
+          "@type": "Course",
+          name: `FUOYE ${fuoye.code}${fuoye.title === fuoye.code ? "" : ` · ${fuoye.title}`} CBT Practice`,
+          courseCode: fuoye.code,
+          description: snippet.description,
+          url: courseUrl,
+          inLanguage: "en",
+          provider: { "@type": "Organization", name: "Tobix Technology", url: practiceBaseUrl },
+          hasPart: fuoye.sets.filter(set => !set.is_frozen).map(set => ({
+            "@type": "Quiz",
+            name: set.title,
+            url: `${practiceBaseUrl}/exam-practice/exams/${set.id}`,
+          })),
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: [{
+            "@type": "Question",
+            name: snippet.question,
+            acceptedAnswer: { "@type": "Answer", text: snippet.answer },
+          }],
+        },
+      ] : []),
+    ],
   }
   const questionCount=course.sets.reduce((sum,set)=>sum+set.question_count,0)
   return <main className="relative min-h-screen overflow-hidden bg-[#f5f7f9] px-4 pb-32 pt-8 text-slate-950 dark:bg-[#080e16] dark:text-white lg:pt-28 sm:px-6">
-    {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />}
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     <div aria-hidden="true" className="pointer-events-none absolute left-[-10%] top-0 h-[35rem] w-[35rem] rounded-full bg-cyan-400/[.07] blur-[100px]"/>
     <div className="relative mx-auto max-w-5xl">
-      <Link href="/exam-practice#cbt-pathways" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-800 hover:underline dark:text-cyan-300"><ArrowLeft size={17}/> All study courses</Link>
+      <nav aria-label="Breadcrumb" className="text-sm">
+        <ol className="flex flex-wrap items-center gap-x-2">
+          <li>
+            <Link href="/exam-practice#cbt-pathways" className="inline-flex min-h-11 items-center gap-2 font-semibold text-cyan-800 hover:underline dark:text-cyan-300">
+              <ArrowLeft aria-hidden="true" size={17} /> Exam Practice
+            </Link>
+          </li>
+          <li aria-hidden="true" className="text-slate-500">/</li>
+          <li aria-current="page" className="font-medium text-slate-600 dark:text-slate-300">{course.code}</li>
+        </ol>
+      </nav>
       <header className="study-stage relative mt-4 overflow-hidden rounded-[2rem] bg-[#061a29] px-6 py-9 text-white sm:px-10 sm:py-12">
         <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-36 h-96 w-96 rounded-full border border-cyan-300/15"/>
         <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 h-80 w-80 rounded-full bg-cyan-400/[.12] blur-3xl"/>
