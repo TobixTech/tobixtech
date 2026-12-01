@@ -56,14 +56,15 @@ export const loadCourseDirectory = cache(async () => {
 
 export function courseSnippet(course: FuoyeCourse) {
   const available = course.sets.filter(set => !set.is_frozen)
-  const past = available.some(isPastQuestionSet)
+  const past = course.sets.some(isPastQuestionSet)
+  const availablePast = available.some(isPastQuestionSet)
   const timed = available.some(set => set.duration_minutes > 0)
   const subject = course.title === course.code ? course.code : `${course.code} (${course.title})`
-  const resource = past ? "CBT past questions" : "CBT practice questions"
+  const resource = availablePast ? "CBT past questions" : "CBT practice questions"
   const question = `Where can I find FUOYE ${course.code} ${past ? "past questions" : "practice questions"}?`
   const answer = available.length
-    ? `You can practice FUOYE ${subject} ${resource}${timed ? " in timed sets" : ""} and review your answers after submission on Tobix Technology.`
-    : `Tobix Technology lists FUOYE ${subject} practice sets. New attempts are temporarily paused for these sets.`
+    ? `You can practice FUOYE ${subject} ${resource}${timed ? " in timed sets" : ""} and review your answers after submission on Tobix Technology.${past && !availablePast ? " New attempts for the past-question sets are temporarily paused." : ""}`
+    : `Tobix Technology lists FUOYE ${subject} ${past ? "past-question and practice sets" : "practice sets"}. New attempts are temporarily paused for these sets.`
 
   return { question, answer, title: `FUOYE ${course.code} ${past ? "CBT Past Questions & Practice" : "CBT Practice"} | Tobix Technology` }
 }

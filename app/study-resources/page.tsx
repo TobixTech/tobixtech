@@ -37,7 +37,6 @@ export const dynamic = "force-dynamic"
 
 export default async function Page() {
   const courseLinks = loadCourseDirectory().then(({ fuoyeCourses }) => fuoyeCourses
-    .filter(course => course.sets.some(set => !set.is_frozen))
     .map(({ code, slug }) => ({ code, slug }))).catch(() => [])
   try {
     const [resources, departmentOptions, practiceCourses] = await Promise.all([listPublishedStudentResources(), listDepartmentNames(), courseLinks])
