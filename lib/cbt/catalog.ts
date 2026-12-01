@@ -44,13 +44,14 @@ export async function loadCbtCatalog(): Promise<Catalog> {
     return {
       mode:"legacy",
       courses:exams.reduce<CatalogCourse[]>((items,exam)=>{
+        const code=exam.course_code?.trim() || exam.subject
         const existing=items.find(item=>item.school===exam.school && item.department===exam.department &&
-          item.level===exam.level && item.code===exam.subject)
+          item.level===exam.level && item.code===code && item.title===exam.subject)
         const entry: CatalogSet={id:exam.id,course_id:exam.id,title:exam.title,description:exam.description,
           duration_minutes:exam.duration_minutes,exam_type:"timed",question_count:exam.total_questions,legacy:true,semester:exam.semester,is_frozen:exam.is_frozen}
         if(existing) existing.sets.push(entry)
         else items.push({id:exam.id,school:exam.school,department:exam.department,level:exam.level,
-          code:exam.subject,title:exam.subject,sets:[entry]})
+          code,title:exam.subject,sets:[entry]})
         return items
       },[]),
     }

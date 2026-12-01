@@ -1,3 +1,4 @@
+import { cache } from "react"
 import { createServiceClient } from "@/lib/supabase/service"
 
 export type PracticeExam = {
@@ -8,17 +9,18 @@ export type PracticeExam = {
   department: string
   level: string
   subject: string
+  course_code?: string | null
   duration_minutes: number
   total_questions: number
   semester: "first" | "second"
   is_frozen: boolean
 }
 
-export async function listPublishedExams(filters?: { school?: string; department?: string; level?: string }) {
+export const listPublishedExams = cache(async function listPublishedExams(filters?: { school?: string; department?: string; level?: string }) {
   const db = createServiceClient()
   let query = db
     .from("practice_exams")
-    .select("id, title, description, school, department, level, subject, duration_minutes, total_questions, semester, is_frozen")
+    .select("id, title, description, school, department, level, subject, course_code, duration_minutes, total_questions, semester, is_frozen")
     .eq("published", true)
     .order("created_at", { ascending: false })
 
@@ -40,4 +42,4 @@ export async function listPublishedExams(filters?: { school?: string; department
     return {...exam,total_questions:count??0}
   }))
   return checked.filter(exam=>exam.total_questions>0)
-}
+})

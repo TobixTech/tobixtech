@@ -149,10 +149,12 @@ function ResourceIcon({ fileType }: { fileType: string }) {
 export default function StudyResourcesClient({
   resources,
   departmentOptions = [],
+  practiceCourses = [],
   loadError,
 }: {
   resources: StudentResource[]
   departmentOptions?: string[]
+  practiceCourses?: { code: string; slug: string }[]
   loadError?: string
 }) {
   const router = useRouter()
@@ -232,6 +234,18 @@ export default function StudyResourcesClient({
             </Link>
           </div>
         </section>
+        {practiceCourses.length > 0 && (
+          <nav aria-label="FUOYE CBT practice by course" className="mb-8">
+            <h2 className="mb-3 text-base font-bold">FUOYE CBT practice by course</h2>
+            <ul className="flex flex-wrap gap-2">
+              {practiceCourses.map(({ code, slug }) => (
+                <li key={slug}>
+                  <Link className="inline-flex min-h-11 items-center rounded-lg border border-cyan-500/30 px-3 text-sm font-semibold text-cyan-800 hover:underline dark:text-cyan-200" href={`/exam-practice/course/${slug}`}>{code} CBT practice</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
         <header className="relative overflow-hidden border-b border-slate-200 pb-10 dark:border-slate-800 sm:pb-14">
           <div aria-hidden="true" className="pointer-events-none absolute -right-4 -top-12 hidden select-none font-serif text-[19rem] leading-none text-cyan-500/[0.045] dark:text-cyan-300/[0.055] lg:block">R</div>
           <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
