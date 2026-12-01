@@ -1,7 +1,8 @@
+import { hasTrustedAdminRole } from "@/lib/admin-role"
 import { createClient } from "@/lib/supabase/server"
 
 /**
- * Verifies admin session by checking Supabase auth.
+ * Verifies a Supabase session and checks server-managed administrator metadata.
  * Returns { valid: true, user } if authenticated, { valid: false } otherwise.
  */
 export async function verifyAdminSession(): Promise<
@@ -11,9 +12,10 @@ export async function verifyAdminSession(): Promise<
     const db = await createClient()
     const {
       data: { user },
+      error,
     } = await db.auth.getUser()
 
-    if (!user) {
+    if (error || !user || !hasTrustedAdminRole(user)) {
       return { valid: false }
     }
 

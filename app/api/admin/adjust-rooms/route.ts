@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server"
-import { createClient as createServerSupabase } from "@/lib/supabase/server"
+import { verifyAdminSession } from "@/lib/admin-auth"
+import { createServiceClient } from "@/lib/supabase/service"
 
 /**
  * Admin-only: directly adjust accommodations.rooms_available.
@@ -19,16 +20,8 @@ import { createClient as createServerSupabase } from "@/lib/supabase/server"
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
 
-async function isAdmin(): Promise<boolean> {
-  const db = await createServerSupabase()
-  const {
-    data: { user },
-  } = await db.auth.getUser()
-  return !!user
-}
-
 export async function POST(req: NextRequest) {
-  if (!(await isAdmin())) return NextResponse.json({ error: "forbidden" }, { status: 403 })
+  if (!(await verifyAdminSession()).valid) return NextResponse.json({ error: "forbidden" }, { status: 403 })
 
   const body = await req.json().catch(() => ({}))
   const accommodationId = typeof body?.accommodationId === "string" ? body.accommodationId : null
@@ -40,7 +33,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Provide either 'delta' or 'value'" }, { status: 400 })
   }
 
-  const db = await createServerSupabase()
+  const db = createServiceClient()
 
   const { data: listing, error: fetchErr } = await db
     .from("accommodations")

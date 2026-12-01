@@ -1,4 +1,5 @@
-import { createClient as createSupabaseClient } from "@supabase/supabase-js"
+import { verifyAdminSession } from "@/lib/admin-auth"
+import { createServiceClient } from "@/lib/supabase/service"
 import { NextResponse } from "next/server"
 
 /**
@@ -20,13 +21,6 @@ import { NextResponse } from "next/server"
  *     larger group IFF neither side has paid. Otherwise skip the group
  *     merge (payment integrity wins) but still mark them matched.
  */
-
-function getDb() {
-  return createSupabaseClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-  )
-}
 
 type Seeker = {
   id: string
@@ -66,7 +60,7 @@ type AgreementCode = {
 }
 
 async function fetchSeekerCode(
-  db: ReturnType<typeof getDb>,
+  db: ReturnType<typeof createServiceClient>,
   seeker: Seeker,
 ): Promise<AgreementCode | null> {
   if (!seeker.session_id || !seeker.accommodation_id) return null
@@ -80,7 +74,7 @@ async function fetchSeekerCode(
 }
 
 async function fetchGroup(
-  db: ReturnType<typeof getDb>,
+  db: ReturnType<typeof createServiceClient>,
   groupId: string,
 ): Promise<BookingGroup | null> {
   const { data } = await db
@@ -95,7 +89,7 @@ async function fetchGroup(
 
 /** Expand an existing group to hold one more occupant; recompute share amounts. */
 async function widenGroupForOnePartner(
-  db: ReturnType<typeof getDb>,
+  db: ReturnType<typeof createServiceClient>,
   group: BookingGroup,
   incomingSeeker: Seeker,
   incomingCode: AgreementCode | null,
@@ -199,7 +193,7 @@ async function widenGroupForOnePartner(
  * and run the appropriate path.
  */
 async function orchestrateGroupMerge(
-  db: ReturnType<typeof getDb>,
+  db: ReturnType<typeof createServiceClient>,
   seekerA: Seeker,
   seekerB: Seeker,
 ): Promise<{
@@ -310,13 +304,16 @@ async function orchestrateGroupMerge(
 }
 
 export async function POST(req: Request) {
+  if (!(await verifyAdminSession()).valid) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+  }
   const { seekerAId, seekerBId } = await req.json()
 
   if (!seekerAId || !seekerBId) {
     return NextResponse.json({ error: "Missing seekerAId or seekerBId" }, { status: 400 })
   }
 
-  const db = getDb()
+  const db = createServiceClient()
 
   // Fetch both seeker rows in full
   const [{ data: seekerA, error: errA }, { data: seekerB, error: errB }] = await Promise.all([

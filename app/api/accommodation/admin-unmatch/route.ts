@@ -1,4 +1,5 @@
-import { createClient as createSupabaseClient } from "@supabase/supabase-js"
+import { verifyAdminSession } from "@/lib/admin-auth"
+import { createServiceClient } from "@/lib/supabase/service"
 import { NextResponse } from "next/server"
 
 /**
@@ -16,13 +17,6 @@ import { NextResponse } from "next/server"
  *   left intact (payment integrity wins) and the reason is annotated.
  */
 
-function getDb() {
-  return createSupabaseClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-  )
-}
-
 type Seeker = {
   id: string
   session_id: string | null
@@ -35,13 +29,16 @@ type Seeker = {
 }
 
 export async function POST(req: Request) {
+  if (!(await verifyAdminSession()).valid) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+  }
   const { seekerId, reason: rawReason } = await req.json().catch(() => ({}))
   if (!seekerId) {
     return NextResponse.json({ error: "Missing seekerId" }, { status: 400 })
   }
 
   const reason = typeof rawReason === "string" ? rawReason.trim().slice(0, 500) : ""
-  const db = getDb()
+  const db = createServiceClient()
 
   // Pull the seeker we're unmatching, then pull their current partner (if any)
   const { data: seekerA, error: errA } = await db

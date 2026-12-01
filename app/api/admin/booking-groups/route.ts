@@ -1,13 +1,11 @@
 import { NextResponse } from "next/server"
-import { createClient as createServerSupabase } from "@/lib/supabase/server"
+import { verifyAdminSession } from "@/lib/admin-auth"
 import { createServiceClient } from "@/lib/supabase/service"
 
 export const runtime = "nodejs"
 
 export async function GET() {
-  const sessionDb = await createServerSupabase()
-  const { data: { user } } = await sessionDb.auth.getUser()
-  if (!user) return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 })
+  if (!(await verifyAdminSession()).valid) return NextResponse.json({ ok: false, error: "forbidden" }, { status: 403 })
 
   const db = createServiceClient()
   const [{ data: groups, error: groupsError }, { data: slots, error: slotsError }] = await Promise.all([
