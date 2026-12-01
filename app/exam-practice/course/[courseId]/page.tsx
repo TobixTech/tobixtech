@@ -88,7 +88,7 @@ export default async function CourseSetsPage({params}:Props){
       <nav aria-label="Breadcrumb" className="text-sm">
         <ol className="flex flex-wrap items-center gap-x-2">
           <li>
-            <Link href="/exam-practice#cbt-pathways" className="inline-flex min-h-11 items-center gap-2 font-semibold text-cyan-800 hover:underline dark:text-cyan-300">
+            <Link href="/exam-practice#exam-library" className="inline-flex min-h-11 items-center gap-2 font-semibold text-cyan-800 hover:underline dark:text-cyan-300">
               <ArrowLeft aria-hidden="true" size={17} /> Exam Practice
             </Link>
           </li>

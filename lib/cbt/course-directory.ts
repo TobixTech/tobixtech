@@ -4,7 +4,6 @@ import { loadCbtCatalog, type CatalogCourse, type CatalogSet } from "@/lib/cbt/c
 
 export const practiceBaseUrl = "https://tobixfuoye.com.ng"
 
-export type CoursePathway = CatalogCourse & { slug?: string }
 type FuoyeCourse = CatalogCourse & { slug: string }
 
 export function isFuoyeSchool(school: string): boolean {
@@ -51,7 +50,7 @@ export const loadCourseDirectory = cache(async () => {
   const fuoyeCourses = groupFuoyeCourses(catalog.courses)
   const fuoyeSetIds = new Set(fuoyeCourses.flatMap(course => course.sets.map(set => set.id)))
   const otherCourses = catalog.courses.filter(course => !course.sets.some(set => fuoyeSetIds.has(set.id)))
-  return { fuoyeCourses, otherCourses, mode: catalog.mode }
+  return { fuoyeCourses, otherCourses }
 })
 
 export function courseSnippet(course: FuoyeCourse) {
