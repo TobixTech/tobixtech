@@ -258,7 +258,8 @@ export default function StudyResourcesClient({
                 A good study day starts <span className="font-serif italic text-cyan-700 dark:text-cyan-300">right here.</span>
               </h1>
               <p className="mt-5 max-w-xl text-base leading-7 text-slate-600 dark:text-slate-400">
-                Find notes, past questions, and guides for your school—sorted by course, department, and level.
+                Find free <strong className="text-slate-900 dark:text-white">FUOYE 100 level CBT past questions and answers</strong> alongside course notes and revision guides.
+                Browse materials by course and level as you prepare for first- and second-semester exams at Federal University Oye-Ekiti.
               </p>
             </div>
             <div className="flex items-center gap-3 lg:mb-1 lg:justify-self-end">

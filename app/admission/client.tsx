@@ -105,6 +105,23 @@ export default function AdmissionClient({ faculties, departments, academicYear }
         </div>
       </section>
 
+      <section className="mx-auto mb-8 max-w-4xl px-4" aria-labelledby="first-year-practice">
+        <div className="flex flex-col gap-4 rounded-2xl border border-cyan-300/25 bg-cyan-400/10 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 id="first-year-practice" className="text-base font-bold text-white">Cleared your cut-off mark?</h2>
+            <p className="mt-1 text-sm text-slate-300">Start preparing for your first-year exams with free FUOYE 100L CBT practice and study resources.</p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <Link href="/exam-practice" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-cyan-300 px-4 text-sm font-bold text-slate-950 hover:bg-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+              FUOYE 100L CBT practice <ArrowRight aria-hidden="true" size={16} />
+            </Link>
+            <Link href="/study-resources" className="inline-flex min-h-11 items-center rounded-xl border border-cyan-300/40 px-4 text-sm font-semibold text-cyan-100 hover:bg-cyan-300/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+              FUOYE study resources
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Quick stats */}
       <section className="max-w-4xl mx-auto px-4 mb-8">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

@@ -34,7 +34,8 @@ export function StudyHero({examCount,questionCount,subjectCount,departmentCount,
           Walk in <span className="text-white/85">prepared.</span>
         </h1>
         <p className="mt-6 max-w-lg text-[15px] leading-7 text-slate-300 sm:text-[17px]">
-          Your next exam deserves more than guesswork. Find your course, practise with real question sets, and build confidence one answer at a time.
+          Browse free <strong className="text-white">FUOYE 100 level CBT past questions and answers</strong>.
+          Prepare for first- and second-semester exams at Federal University Oye-Ekiti with available timed practice sets and review your answers after submission.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a href="#exam-library" className="study-primary-cta inline-flex min-h-12 items-center gap-2.5 rounded-xl bg-cyan-300 px-5 text-sm font-extrabold text-[#06202d] shadow-[0_14px_30px_-14px_rgba(103,232,249,.6)] transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
