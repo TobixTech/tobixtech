@@ -502,7 +502,7 @@ export default function AdminPage() {
         supabase.from("departments").select("*").order("name"),
         supabase.from("ai_prompts").select("*"),
         supabase.from("agreement_codes").select("*").order("created_at", { ascending: false }),
-        supabase.from("chat_histories").select("*").order("updated_at", { ascending: false }),
+        fetch("/api/admin/private-chats", { cache: "no-store" }).then(async response => { const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "Unable to load chats"); return { data: payload.chats as ChatHistory[] } }),
         supabase.from("hostel_applications").select("*").order("created_at", { ascending: false }),
         supabase.from("site_settings").select("key, value"),
         supabase.from("roommate_seekers").select("*").order("created_at", { ascending: false }),
