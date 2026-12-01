@@ -4,6 +4,7 @@ import Script from "next/script"
 import Link from "next/link"
 import { MessageCircle, ArrowRight, Users } from "lucide-react"
 import AccommodationClient from "./client"
+import { AccommodationStudyLink } from "@/components/accommodation-study-link"
 
 const PAGE_URL = "https://tobixfuoye.com.ng/accommodation"
 const OG_IMAGE = "https://tobixfuoye.com.ng/tbxfuoye.png"
@@ -158,6 +159,7 @@ export default async function AccommodationPage() {
           </div>
           <ArrowRight className="h-5 w-5 shrink-0 text-cyan-300 transition-transform group-hover:translate-x-1" />
         </Link>
+        <AccommodationStudyLink />
       </div>
       <AccommodationClient accommodations={listings} />
     </>

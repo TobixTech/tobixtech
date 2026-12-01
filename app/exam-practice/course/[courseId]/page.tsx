@@ -1,19 +1,66 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 import { ExamShareButton } from "@/components/exam-share-button"
-import { notFound } from "next/navigation"
-import { ArrowLeft, ArrowRight, BookOpenCheck, CheckCircle2, Clock3, GraduationCap, Layers3, ShieldCheck, Sparkles, Target, Snowflake } from "lucide-react"
-import { loadCbtCatalog } from "@/lib/cbt/catalog"
+import { notFound, permanentRedirect } from "next/navigation"
+import { ArrowLeft, ArrowRight, BookOpenCheck, CheckCircle2, Clock3, GraduationCap, Layers3, ShieldCheck, Target, Snowflake } from "lucide-react"
+import { courseSnippet, loadCourseDirectory, practiceBaseUrl } from "@/lib/cbt/course-directory"
 import "../../study-motion.css"
 
 type Props={params:Promise<{courseId:string}>}
 export const dynamic="force-dynamic"
+
+async function findCourse(courseId: string) {
+  const { fuoyeCourses, otherCourses } = await loadCourseDirectory()
+  const fuoye = fuoyeCourses.find(course => course.slug === courseId.toLowerCase()
+    || course.id === courseId || course.sets.some(set => set.course_id === courseId))
+  const course = fuoye ?? otherCourses.find(item => item.id === courseId
+    || item.sets.some(set => set.legacy && set.course_id === courseId))
+  return { fuoye, course }
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { courseId } = await params
+  const { fuoye, course } = await findCourse(courseId)
+  if (!course) return { title: "Course unavailable", robots: { index: false, follow: false } }
+
+  const snippet = fuoye && courseSnippet(fuoye)
+  const title = snippet ? snippet.title : `${course.code} CBT Practice | Tobix Technology`
+  const description = snippet ? snippet.answer : `Browse published ${course.title} CBT practice sets for ${course.school}.`
+  const url = `${practiceBaseUrl}/exam-practice/course/${fuoye?.slug ?? course.id}`
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: "website", url, title, description, siteName: "Tobix Technology" },
+    twitter: { card: "summary", title, description },
+  }
+}
+
 export default async function CourseSetsPage({params}:Props){
   const {courseId}=await params
-  const {courses}=await loadCbtCatalog()
-  const course=courses.find(item=>item.id===courseId)
+  const { fuoye, course } = await findCourse(courseId)
   if(!course)notFound()
+  if (fuoye && courseId !== fuoye.slug) permanentRedirect(`/exam-practice/course/${fuoye.slug}`)
+
+  const snippet = fuoye && courseSnippet(fuoye)
+  const jsonLd = fuoye && snippet && {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: `FUOYE ${fuoye.code}${fuoye.title === fuoye.code ? "" : ` · ${fuoye.title}`} CBT Practice`,
+    courseCode: fuoye.code,
+    description: snippet.answer,
+    url: `${practiceBaseUrl}/exam-practice/course/${fuoye.slug}`,
+    inLanguage: "en",
+    provider: { "@type": "Organization", name: "Tobix Technology", url: practiceBaseUrl },
+    hasPart: fuoye.sets.filter(set => !set.is_frozen).map(set => ({
+      "@type": "Quiz",
+      name: set.title,
+      url: `${practiceBaseUrl}/exam-practice/exams/${set.id}`,
+    })),
+  }
   const questionCount=course.sets.reduce((sum,set)=>sum+set.question_count,0)
   return <main className="relative min-h-screen overflow-hidden bg-[#f5f7f9] px-4 pb-32 pt-8 text-slate-950 dark:bg-[#080e16] dark:text-white lg:pt-28 sm:px-6">
+    {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />}
     <div aria-hidden="true" className="pointer-events-none absolute left-[-10%] top-0 h-[35rem] w-[35rem] rounded-full bg-cyan-400/[.07] blur-[100px]"/>
     <div className="relative mx-auto max-w-5xl">
       <Link href="/exam-practice#cbt-pathways" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-800 hover:underline dark:text-cyan-300"><ArrowLeft size={17}/> All study courses</Link>
@@ -22,7 +69,8 @@ export default async function CourseSetsPage({params}:Props){
         <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 h-80 w-80 rounded-full bg-cyan-400/[.12] blur-3xl"/>
         <div className="study-reveal relative z-10 max-w-2xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/[.1] px-3 py-1.5 text-xs font-bold text-cyan-200"><GraduationCap size={16}/> {course.level} · {course.code}</p>
-          <h1 className="mt-5 text-3xl font-bold tracking-tight sm:text-5xl">{course.title}</h1>
+          <h1 className="mt-5 text-3xl font-bold tracking-tight sm:text-5xl">{fuoye ? `FUOYE ${fuoye.code} CBT Practice` : course.title}</h1>
+          {fuoye && fuoye.title !== fuoye.code && <p className="mt-3 text-lg text-cyan-100">{fuoye.title}</p>}
           <p className="mt-3 text-sm leading-7 text-slate-300">{course.department} · {course.school}</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <span className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[.06] px-3 py-2 text-xs font-semibold"><Layers3 size={16} className="text-cyan-300"/>{course.sets.length} published {course.sets.length===1?"set":"sets"}</span>
@@ -30,6 +78,14 @@ export default async function CourseSetsPage({params}:Props){
           </div>
         </div>
       </header>
+
+      {snippet && (
+        <section aria-labelledby="practice-faq" className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 sm:p-6">
+          <h2 id="practice-faq" className="text-lg font-bold">{snippet.question}</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{snippet.answer}</p>
+          <Link href="/study-resources" className="mt-3 inline-block text-sm font-semibold text-cyan-800 hover:underline dark:text-cyan-300">Browse FUOYE study resources</Link>
+        </section>
+      )}
 
       <section className="mt-10" aria-labelledby="sets-heading">
         <div className="mb-5">

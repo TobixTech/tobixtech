@@ -2,6 +2,7 @@ import { NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { canPrepareMedia,fileLimit,MIME,mediaIpHash, type MediaPurpose } from "@/lib/media/service"
 import { hashAccessToken,secureAccessToken,signedObjectUrl,storageConfigured } from "@/lib/media/s3"
+import { studyFilename } from "@/lib/media/study-filename"
 
 export const runtime="nodejs"
 export const dynamic="force-dynamic"
@@ -37,7 +38,8 @@ export async function POST(request:Request) {
   if((count??0)>=(access.uploaderId?60:MAX_PENDING_HOUR))
     return NextResponse.json({error:"Hourly upload limit reached"},{status:429})
   const id=crypto.randomUUID()
-  const key=`${purpose}/${id}.${MIME[mime].ext}`
+  const fileName=purpose==="study"?studyFilename(name,mime):name
+  const key=purpose==="study"?`study/${id}/${fileName}`:`${purpose}/${id}.${MIME[mime].ext}`
   const token=secureAccessToken()
   const candidates:{provider:"r2"|"b2";url:string|null}[]=[
    {provider:"r2",url:signedObjectUrl("r2","PUT",key,300)},
@@ -46,7 +48,7 @@ export async function POST(request:Request) {
   const signed=candidates.filter((item):item is {provider:"r2"|"b2";url:string}=>item.url!==null)
   if(!signed.length)return NextResponse.json({error:"Storage temporarily unavailable"},{status:503})
   const {error}=await db.from("media_assets").insert({
-   id,object_key:key,file_name:name,mime_type:mime,bytes:size,purpose,visibility:"public",
+   id,object_key:key,file_name:fileName,mime_type:mime,bytes:size,purpose,visibility:"public",
    status:"pending",access_secret_hash:hashAccessToken(token),ip_hash:ipHash,uploader_id:access.uploaderId
   })
   if(error){console.error("[media/prepare] inventory error",error.code);return NextResponse.json({error:"Could not prepare upload"},{status:503})}

@@ -1,5 +1,7 @@
 "use client"
 
+import { AccommodationStudyLink } from "@/components/accommodation-study-link"
+
 import { useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/client"
@@ -666,6 +668,8 @@ export default function BookingStatusClient({
           <span>/</span>
           <span className="text-foreground">Booking</span>
         </div>
+
+        {(group.status === "paid" || personalSlot?.payment_status === "paid") && <AccommodationStudyLink secured />}
 
         {/* Merge notification — shown when a student arrives via their old code */}
         {mergedFromCode && (

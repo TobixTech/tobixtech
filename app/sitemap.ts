@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next"
 import { studentGuides } from "@/lib/student-guides"
 import { createClient } from "@/lib/supabase/server"
+import { loadCourseDirectory } from "@/lib/cbt/course-directory"
 
 const BASE = "https://tobixfuoye.com.ng"
 
@@ -18,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Fetch published blog posts, courses, AND Talk-to-Tobix threads.
   // Every published Talk post becomes its own indexable URL, so we want
   // Googlebot to discover them within hours of publishing.
-  const [{ data: posts }, { data: courses }, { data: talkPosts }, { data: practiceExams }, { data: cbtSets }] = await Promise.all([
+  const [{ data: posts }, { data: courses }, { data: talkPosts }, { data: practiceExams }, { data: cbtSets }, fuoyeCourses] = await Promise.all([
     supabase.from("blog_posts").select("id, slug, created_at, updated_at").eq("published", true),
     supabase.from("courses").select("slug, created_at, updated_at").eq("is_published", true),
     supabase
@@ -27,6 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .eq("is_published", true),
     supabase.from("practice_exams").select("id,created_at").eq("published",true),
     supabase.from("cbt_exam_sets").select("id,created_at").eq("publish_status","published"),
+    loadCourseDirectory().then(directory => directory.fuoyeCourses).catch(() => []),
   ])
 
   const NOW = new Date()
@@ -123,5 +125,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return [{ url: `${BASE}/exam-practice/exams/${exam.id}`, lastModified: new Date(exam.created_at), changeFrequency: "weekly" as const, priority: 0.79 }]
   })
   const guideRoutes: MetadataRoute.Sitemap = studentGuides.map(g=>({url:`${BASE}/guides/${g.slug}`,changeFrequency:"monthly",priority:0.8}))
-  return [...staticRoutes, ...guideRoutes, ...blogRoutes, ...courseRoutes, ...talkRoutes, ...examRoutes]
+  const practiceCourseRoutes: MetadataRoute.Sitemap = fuoyeCourses.map(({ slug }) => ({
+    url: `${BASE}/exam-practice/course/${slug}`,
+    changeFrequency: "weekly",
+  }))
+  return [...staticRoutes, ...guideRoutes, ...blogRoutes, ...courseRoutes, ...talkRoutes, ...practiceCourseRoutes, ...examRoutes]
 }

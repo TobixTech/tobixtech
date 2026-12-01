@@ -3,10 +3,10 @@
 import { useMemo, useState } from "react"
 import Link from "next/link"
 import { ArrowRight, BookOpen, ChevronRight, Clock3, GraduationCap, Layers3, Search, Zap } from "lucide-react"
-import type { CatalogCourse } from "@/lib/cbt/catalog"
+import type { CoursePathway } from "@/lib/cbt/course-directory"
 import "./study-motion.css"
 
-export function CoursePathways({courses}:{courses:CatalogCourse[]}) {
+export function CoursePathways({courses}:{courses:CoursePathway[]}) {
   const [query,setQuery]=useState("")
   const [department,setDepartment]=useState("")
   const departments=useMemo(()=>[...new Set(courses.map(c=>c.department))].sort(),[courses])
@@ -22,7 +22,7 @@ export function CoursePathways({courses}:{courses:CatalogCourse[]}) {
         <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.17em] text-cyan-700 dark:text-cyan-300"><Zap size={15}/> Course pathways</p>
         <h2 id="cbt-heading" className="mt-2 text-2xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-3xl">Your course. Your next milestone.</h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 dark:text-slate-400">
-          Explore published course sets in the new CBT experience, with practice mode, timed exams and results after submission.
+          Find published CBT practice and past-question sets by course code.
         </p>
       </div>
       <span className="rounded-full border border-cyan-200 bg-cyan-50 px-3 py-2 text-xs font-bold text-cyan-800 dark:border-cyan-400/20 dark:bg-cyan-400/10 dark:text-cyan-200">{courses.length} available courses</span>
@@ -64,7 +64,7 @@ export function CoursePathways({courses}:{courses:CatalogCourse[]}) {
               <span className="inline-flex items-center gap-1.5"><BookOpen size={15} className="text-cyan-600"/>{total} questions</span>
               <span className="inline-flex items-center gap-1.5"><Clock3 size={15} className="text-cyan-600"/>Timed & practice</span>
             </div>
-            <Link href={`/exam-practice/course/${course.id}`} className="flex min-h-12 items-center justify-between rounded-xl bg-[#082b3e] px-4 text-sm font-bold text-white transition hover:bg-cyan-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-600 dark:bg-cyan-400 dark:text-slate-950">
+            <Link href={`/exam-practice/course/${course.slug ?? course.id}`} className="flex min-h-12 items-center justify-between rounded-xl bg-[#082b3e] px-4 text-sm font-bold text-white transition hover:bg-cyan-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-600 dark:bg-cyan-400 dark:text-slate-950">
               Explore course sets <ChevronRight size={18} className="transition-transform group-hover:translate-x-1"/>
             </Link>
           </div>

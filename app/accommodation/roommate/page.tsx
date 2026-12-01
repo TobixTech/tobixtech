@@ -1,5 +1,7 @@
 "use client"
 
+import { AccommodationStudyLink } from "@/components/accommodation-study-link"
+
 import { uploadToMediaStorage } from "@/lib/media/client"
 
 import { useState, useEffect, useCallback, useRef } from "react"
@@ -933,6 +935,7 @@ export default function RoommateFinderPage() {
                 </div>
               )}
               {matchError && <p role="alert" className="mb-6 text-sm text-rose-300">{matchError}</p>}
+              {matchState === "matched" && <AccommodationStudyLink />}
 
               {/* Seekers grid */}
               {seekers.length === 0 ? (

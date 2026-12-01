@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { listDepartmentNames, listPublishedStudentResources } from "@/lib/student-resources"
+import { loadCourseDirectory } from "@/lib/cbt/course-directory"
 import StudyResourcesClient from "./study-resources-client"
 
 export const metadata: Metadata = {
@@ -35,11 +36,13 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic"
 
 export default async function Page() {
+  const courseLinks = loadCourseDirectory().then(({ fuoyeCourses }) => fuoyeCourses
+    .map(({ code, slug }) => ({ code, slug }))).catch(() => [])
   try {
-    const [resources, departmentOptions] = await Promise.all([listPublishedStudentResources(), listDepartmentNames()])
-    return <StudyResourcesClient resources={resources} departmentOptions={departmentOptions} />
+    const [resources, departmentOptions, practiceCourses] = await Promise.all([listPublishedStudentResources(), listDepartmentNames(), courseLinks])
+    return <StudyResourcesClient resources={resources} departmentOptions={departmentOptions} practiceCourses={practiceCourses} />
   } catch (error) {
     console.error("[study-resources] failed to render resource library", error)
-    return <StudyResourcesClient resources={[]} departmentOptions={[]} loadError="Study resources could not be loaded. Please try again." />
+    return <StudyResourcesClient resources={[]} departmentOptions={[]} practiceCourses={await courseLinks} loadError="Study resources could not be loaded. Please try again." />
   }
 }

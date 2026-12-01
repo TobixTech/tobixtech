@@ -28,7 +28,7 @@ import { ExamShareButton } from "@/components/exam-share-button"
 import { getSavedExams, toggleSavedExam } from "@/lib/cbt/legacy-library"
 import { StudyHero } from "./study-hero"
 import { CoursePathways } from "./course-pathways"
-import type { CatalogCourse } from "@/lib/cbt/catalog"
+import type { CoursePathway } from "@/lib/cbt/course-directory"
 
 async function fetchExams(url: string): Promise<PracticeExam[]> {
   const response = await fetch(url)
@@ -178,7 +178,7 @@ const cardAccents = [
   { border: "group-hover:border-sky-300 dark:group-hover:border-sky-500/60", icon: "bg-sky-50 text-sky-700 dark:bg-sky-400/10 dark:text-sky-300", bar: "from-sky-400 to-cyan-300" },
 ]
 
-export default function ExamPracticeClient({ initialExams, departmentOptions = [], courses = [] }: { initialExams: PracticeExam[]; departmentOptions?: string[]; courses?: CatalogCourse[] }) {
+export default function ExamPracticeClient({ initialExams, departmentOptions = [], courses = [] }: { initialExams: PracticeExam[]; departmentOptions?: string[]; courses?: CoursePathway[] }) {
   const [school, setSchool] = useState("")
   const [department, setDepartment] = useState("")
   const [level, setLevel] = useState("")
