@@ -1,10 +1,10 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ArrowRight, BookOpen, ChevronDown, Home, Menu, Sparkles, X, Search } from "lucide-react"
+import { ArrowRight, BookOpen, Home, Menu, Sparkles, X, Search } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 const navSections = [
@@ -44,28 +44,13 @@ const topLinks = [
 
 export function Navigation() {
   const pathname = usePathname()
-  const [isOpen, setIsOpen] = useState(false) // bottom dock menu (unchanged)
-  const [isVisible, setIsVisible] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false) // NEW: top menu sheet
-  const [scrolled, setScrolled] = useState(false) // NEW
-  const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 8)
-      setIsVisible(true)
-      if (hideTimer.current) clearTimeout(hideTimer.current)
-      hideTimer.current = setTimeout(() => {
-        setIsVisible(false)
-        setIsOpen(false)
-      }, 8000)
-    }
-
-    window.addEventListener("scroll", handleScroll, { passive: true })
-    return () => {
-      window.removeEventListener("scroll", handleScroll)
-      if (hideTimer.current) clearTimeout(hideTimer.current)
-    }
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
   // NEW: close the sheet on navigation / Escape, and lock page scroll while open
@@ -77,9 +62,7 @@ export function Navigation() {
     return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey) }
   }, [menuOpen])
 
-  const closeMenu = () => setIsOpen(false)
   const focusAccommodationSearch = () => {
-    closeMenu()
     setMenuOpen(false)
     if (pathname !== "/accommodation") {
       window.location.href = "/accommodation#accommodation-search"
@@ -139,7 +122,7 @@ export function Navigation() {
               aria-expanded={menuOpen}
               aria-controls="site-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-border/70 text-foreground transition-colors hover:bg-muted"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-border/70 text-foreground transition-colors hover:bg-muted"
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -158,7 +141,7 @@ export function Navigation() {
               {navSections.map(section=><section key={section.title} className="rounded-xl bg-muted/20 p-2">
                 <h2 className="px-2 pb-2 text-[11px] font-bold uppercase tracking-[.1em] text-muted-foreground">{section.title}</h2>
                 <div className="grid gap-1">{section.items.map(item=><Link key={item.href} href={item.href}
-                  tabIndex={menuOpen?0:-1} className={`rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${pathname===item.href?"bg-primary/10 text-primary":"text-foreground/80 hover:bg-muted hover:text-foreground"}`}>
+                  tabIndex={menuOpen?0:-1} className={`flex min-h-11 items-center rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${pathname===item.href?"bg-primary/10 text-primary":"text-foreground/80 hover:bg-muted hover:text-foreground"}`}>
                   {item.name}</Link>)}</div>
               </section>)}
             </div>
@@ -174,58 +157,23 @@ export function Navigation() {
         </div>
       </nav>
 
-      {/* Bottom dock: unchanged */}
-      <div
-        className={`fixed bottom-3 left-1/2 z-50 lg:hidden -translate-x-1/2 transition-all duration-500 ease-out ${
-          isVisible || isOpen ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-5 opacity-0"
-        }`}
-      >
-        <div className="relative flex max-w-[calc(100vw-1rem)] items-center gap-1 rounded-2xl border border-border/70 bg-background/80 p-1.5 shadow-2xl shadow-black/30 backdrop-blur-xl">
-          <Link
-            href="/accommodation"
-            className="flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground"
-          >
-            <Home className="h-4 w-4" />
-            <span className="hidden min-[380px]:inline">Accommodation</span>
+      <nav aria-label="Mobile shortcuts" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-border bg-background/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
+        {[
+          { href: "/", label: "Home", Icon: Home },
+          { href: "/exam-practice", label: "Study", Icon: BookOpen },
+          { href: "/accommodation", label: "Housing", Icon: Search },
+        ].map(({ href, label, Icon }) => {
+          const active = isActive(href) || (label === "Study" && pathname.startsWith("/study-resources"))
+          return <Link key={href} href={href} aria-current={active ? "location" : undefined}
+            className={`flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-semibold ${active ? "text-primary" : "text-muted-foreground"}`}>
+            <Icon size={18} aria-hidden="true"/>{label}
           </Link>
-          <span className="h-6 w-px bg-border/80" aria-hidden="true" />
-          <Link
-            href="/exam-practice"
-            className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground"
-          >
-            <BookOpen className="h-4 w-4" />
-            <span className="hidden min-[380px]:inline">Study</span>
-          </Link>
-          <button
-            type="button"
-            onClick={() => setIsOpen((open) => !open)}
-            className="flex h-10 w-10 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground"
-            aria-expanded={isOpen}
-            aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-          >
-            {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
+        })}
+        <button type="button" aria-controls="site-menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)} className="flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-semibold">
+          <Menu size={18} aria-hidden="true"/>Menu
+        </button>
+      </nav>
 
-        <div
-          className={`absolute bottom-full left-1/2 mb-3 w-[min(21rem,calc(100vw-2rem))] -translate-x-1/2 origin-bottom rounded-2xl border border-border/70 bg-background/90 p-2 shadow-2xl shadow-black/30 backdrop-blur-xl transition-all duration-300 ${
-            isOpen ? "scale-100 opacity-100" : "pointer-events-none scale-95 opacity-0"
-          }`}
-          aria-hidden={!isOpen}
-        >
-          <div className="flex items-center justify-between border-b border-border/70 px-3 pb-2 pt-1">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Explore Tobix</span>
-            <ChevronDown className="h-3.5 w-3.5 rotate-180 text-muted-foreground" />
-          </div>
-          <div className="max-h-[50vh] space-y-3 overflow-y-auto pt-2">
-            {navSections.map(section=><section key={section.title}>
-              <h2 className="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">{section.title}</h2>
-              <div className="grid grid-cols-2 gap-1">{section.items.map(item=><Link key={item.href} href={item.href}
-                onClick={closeMenu} className={`rounded-xl px-3 py-2.5 text-xs transition-colors ${pathname===item.href?"bg-foreground/10 text-foreground":"text-muted-foreground hover:bg-foreground/8 hover:text-foreground"}`}>{item.name}</Link>)}</div>
-            </section>)}
-          </div>
-        </div>
-      </div>
     </>
   )
 }

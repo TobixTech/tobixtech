@@ -26,7 +26,7 @@ import type { PracticeExam } from "@/lib/exam-practice"
 import { StudentProfileControl } from "@/components/student-profile-control"
 import { ExamShareButton } from "@/components/exam-share-button"
 import { getSavedExams, toggleSavedExam } from "@/lib/cbt/legacy-library"
-import { StudyHero } from "./study-hero"
+
 
 async function fetchExams(url: string): Promise<PracticeExam[]> {
   const response = await fetch(url)
@@ -65,14 +65,9 @@ function FilterSelect({
     const onPointerDown = (event: PointerEvent) => {
       if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false)
     }
-    const onScroll = (event: Event) => {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false)
-    }
     document.addEventListener("pointerdown", onPointerDown)
-    document.addEventListener("scroll", onScroll, true)
     return () => {
       document.removeEventListener("pointerdown", onPointerDown)
-      document.removeEventListener("scroll", onScroll, true)
     }
   }, [open])
 
@@ -220,87 +215,46 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
   const hasFilters = Boolean(school || department || level || search || semester)
   const resetFilters = () => { setSchool(""); setDepartment(""); setLevel(""); setSearch(""); setSemester("") }
   const changeSchool = (value: string) => { setSchool(value); setDepartment(""); setLevel("") }
-  const subjectCount = new Set(exams.map(exam => exam.subject)).size
-  const departmentCount = new Set(exams.map(exam => exam.department)).size
-  const totalQuestions = exams.reduce((total, exam) => total + exam.total_questions, 0)
-
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#f5f7f4] px-4 pb-24 pt-28 text-slate-900 transition-colors dark:bg-[#080e16] dark:text-slate-100 sm:px-6 sm:pt-32">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[680px] bg-[radial-gradient(ellipse_65%_58%_at_4%_0%,rgba(6,182,212,0.12),transparent_70%)] dark:bg-[radial-gradient(ellipse_65%_58%_at_4%_0%,rgba(34,211,238,0.11),transparent_70%)]" />
       <section className="relative mx-auto max-w-7xl">
-        <div className="relative z-20 mb-4 flex justify-end">
+        <header id="cbt-pathways" className="flex items-start justify-between gap-3">
+          <div>
+            <p className="text-sm font-semibold text-cyan-800 dark:text-cyan-300">CBT practice</p>
+            <h1 className="mt-2 max-w-md text-3xl font-semibold tracking-tight sm:text-4xl">What are you practising today?</h1>
+          </div>
           <StudentProfileControl />
-        </div>
-        <StudyHero
-          examCount={exams.length}
-          questionCount={totalQuestions}
-          subjectCount={subjectCount}
-          departmentCount={departmentCount}
-          featured={exams.find(exam => !exam.is_frozen && exam.total_questions > 0) ?? null}
-          loading={loading}
-        />
-        <Link href="/study-resources/revision" className="mt-5 flex min-h-20 items-center justify-between gap-3 rounded-2xl border border-cyan-500/30 bg-cyan-500/10 p-4 transition hover:border-cyan-400">
-          <span><span className="block text-base font-bold">Smart Revision in Study Resources</span><span className="mt-1 block text-xs text-slate-600 dark:text-slate-300">Review missed questions and return to learning materials.</span></span>
-          <ArrowRight size={20} className="shrink-0 text-cyan-500"/>
-        </Link>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
-          <Link href="/exam-practice/attempts" className="study-entrance group flex min-h-16 items-center justify-between rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-[0_10px_30px_-22px_rgba(8,48,64,.4)] transition hover:-translate-y-1 hover:border-cyan-300 dark:border-slate-800 dark:bg-slate-900">
-            <span className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700 dark:bg-cyan-400/10 dark:text-cyan-300"><Clock3 size={20}/></span><span><strong className="block text-sm">Continue studying</strong><span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">Resume your recent CBT attempts</span></span></span>
-            <ArrowRight size={18} className="text-cyan-700 transition-transform group-hover:translate-x-1 dark:text-cyan-300"/>
-          </Link>
-          <Link href="/exam-practice/bookmarks" className="study-entrance group flex min-h-16 items-center justify-between rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-[0_10px_30px_-22px_rgba(8,48,64,.4)] transition hover:-translate-y-1 hover:border-cyan-300 dark:border-slate-800 dark:bg-slate-900">
-            <span className="flex items-center gap-3"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-700 dark:bg-sky-400/10 dark:text-sky-300"><BookOpen size={20}/></span><span><strong className="block text-sm">Your saved questions</strong><span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">Revisit questions worth practising</span></span></span>
-            <ArrowRight size={18} className="text-cyan-700 transition-transform group-hover:translate-x-1 dark:text-cyan-300"/>
-          </Link>
-        </div>
-
-        <div className="mt-5 rounded-2xl border border-cyan-300/20 bg-[#082b3e] px-3.5 py-4 sm:px-5 sm:py-5 text-white sm:flex sm:items-center sm:justify-between sm:gap-5"><div><p className="text-sm font-bold">Help us improve Exam Practice</p><p className="mt-1 text-xs leading-6 text-slate-300">Rate the CBT system, report a wrong answer, share ideas or contribute study materials.</p></div><Link href="/review-support" className="mt-4 inline-flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 text-sm font-bold text-slate-950 transition hover:bg-cyan-300 sm:mt-0 sm:w-auto">Review & Support <ArrowRight size={16}/></Link></div>
-
-        <div id="exam-library" className="scroll-mt-28 pt-12 sm:pt-16">
-          <div id="cbt-pathways" className="mb-6 flex scroll-mt-28 flex-col justify-between gap-3 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-cyan-700 dark:text-cyan-300">Choose your challenge</p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Practice exam library</h2>
-              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">Browse practice exams by school, subject, department, and level.</p>
-            </div>
-            <div className="inline-flex w-fit items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-2 text-xs font-medium text-slate-600 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-300">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              Published exams
-            </div>
-          </div>
-
-          <div className="mb-5 flex flex-wrap items-center gap-2" aria-label="Quick subject filters">
-            <span className="mr-1 text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">Quick picks</span>
-            {[...new Set(initialExams.map(exam => exam.subject).filter(Boolean))].slice(0, 5).map(subject => (
-              <button key={subject} type="button" onClick={() => {setSearch(subject);document.getElementById("exam-library")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}}
-                className={`min-h-10 rounded-full border px-3.5 text-xs font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500 ${search===subject?"border-cyan-700 bg-cyan-700 text-white dark:border-cyan-400 dark:bg-cyan-400 dark:text-slate-950":"border-slate-200 bg-white text-slate-600 hover:border-cyan-400 hover:text-cyan-800 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300"}`}>
-                {subject}
-              </button>
-            ))}
-          </div>
+        </header>
+        <div id="exam-library" className="mt-5 scroll-mt-24">
           <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_12px_40px_-28px_rgba(15,23,42,0.25)] dark:border-slate-800 dark:bg-slate-900/80 sm:p-5">
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+            <div className="grid gap-1">
               <label className="block min-w-0">
-                <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">Search the library</span>
+                <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">Find a course</span>
                 <span className="relative block">
                   <Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
                   <input
                     value={search}
                     onChange={event => setSearch(event.target.value)}
-                    placeholder="Try a subject, course or exam"
+                    placeholder="Search by course code, title or subject"
                     className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-10 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-cyan-400 focus:border-cyan-500 focus:bg-white focus:ring-4 focus:ring-cyan-500/10 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:bg-slate-950"
                   />
                   {search && (
-                    <button type="button" onClick={() => setSearch("")} aria-label="Clear search" className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-200 dark:text-slate-400 dark:hover:bg-slate-800">
+                    <button type="button" onClick={() => setSearch("")} aria-label="Clear search" className="absolute right-2.5 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-200 dark:text-slate-400 dark:hover:bg-slate-800">
                       <X size={16} />
                     </button>
                   )}
                 </span>
               </label>
+              <details className="min-w-0 sm:col-span-full">
+                <summary className="min-h-11 cursor-pointer py-3 font-semibold text-cyan-800 dark:text-cyan-300">Browse by department{department ? ` · ${department}` : ""}</summary>
+                <div className="grid gap-4 py-3 sm:grid-cols-2 lg:grid-cols-4">
               <FilterSelect label="School" value={school} onChange={changeSchool} allLabel="All schools" options={schools} />
               <FilterSelect label="Department" value={department} onChange={setDepartment} allLabel="All departments" options={departments} />
               <FilterSelect label="Level" value={level} onChange={setLevel} allLabel="All levels" options={levels} />
               <label className="block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Semester<select aria-label="Semester" value={semester} onChange={e => setSemester(e.target.value)} className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium normal-case text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"><option value="">All semesters</option><option value="first">First semester</option><option value="second">Second semester</option></select></label>
+                </div>
+              </details>
             </div>
             <div className="mt-4 flex min-h-8 flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 dark:border-slate-800">
               <p aria-live="polite" className="text-sm text-slate-600 dark:text-slate-400">
@@ -317,6 +271,10 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
             </div>
           </div>
 
+          <nav aria-label="Practice shortcuts" className="my-4 flex flex-wrap gap-x-5">
+            <Link href="/exam-practice/attempts" className="inline-flex min-h-11 items-center gap-2 font-semibold text-cyan-800 dark:text-cyan-300"><Clock3 size={18}/>Resume practice</Link>
+            <Link href="/exam-practice/bookmarks" className="inline-flex min-h-11 items-center gap-2 text-sm"><Bookmark size={16}/>Saved questions</Link>
+          </nav>
           {error && (
             <div role="alert" className="mt-5 flex flex-col justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-800 dark:border-rose-900/70 dark:bg-rose-950/40 dark:text-rose-200 sm:flex-row sm:items-center">
               <p>{error.message || "Unable to load practice exams. Please try again."}</p>
@@ -431,6 +389,10 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
             </div>
           )}
         </div>
+        <nav aria-label="More study tools" className="mt-8 flex flex-wrap gap-4 border-t pt-4">
+          <Link className="inline-flex min-h-11 items-center underline" href="/study-resources/revision">Smart revision</Link>
+          <Link className="inline-flex min-h-11 items-center underline" href="/review-support">Review &amp; support</Link>
+        </nav>
       </section>
     </main>
   )
