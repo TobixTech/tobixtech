@@ -12,6 +12,7 @@ import {
   BookOpen,
   Check,
   Clock3,
+  ChevronDown,
   FileQuestion,
   GraduationCap,
   Layers3,
@@ -247,8 +248,12 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                   )}
                 </span>
               </label>
-              <details className="min-w-0 sm:col-span-full">
-                <summary className="min-h-11 cursor-pointer py-3 font-semibold text-cyan-800 dark:text-cyan-300">Browse by department{department ? ` · ${department}` : ""}</summary>
+              <details className="group min-w-0 sm:col-span-full">
+                <summary className="mt-2 flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-xl border border-cyan-500/25 bg-cyan-500/5 px-3 py-2 text-sm font-semibold text-cyan-900 hover:bg-cyan-500/10 focus-visible:outline-2 focus-visible:outline-cyan-500 dark:text-cyan-100 [&::-webkit-details-marker]:hidden">
+                  <GraduationCap aria-hidden="true" size={18} className="shrink-0"/>
+                  <span className="flex-1">Browse by department{department ? ` · ${department}` : ""}</span>
+                  <ChevronDown aria-hidden="true" size={16} className="shrink-0 motion-safe:transition-transform group-open:rotate-180"/>
+                </summary>
                 <div className="grid gap-4 py-3 sm:grid-cols-2 lg:grid-cols-4">
               <FilterSelect label="School" value={school} onChange={changeSchool} allLabel="All schools" options={schools} />
               <FilterSelect label="Department" value={department} onChange={setDepartment} allLabel="All departments" options={departments} />
@@ -272,9 +277,9 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
             </div>
           </div>
 
-          <nav aria-label="Practice shortcuts" className="my-4 flex flex-wrap gap-x-5">
-            <Link href="/exam-practice/attempts" className="inline-flex min-h-11 items-center gap-2 font-semibold text-cyan-800 dark:text-cyan-300"><Clock3 size={18}/>Resume practice</Link>
-            <Link href="/exam-practice/bookmarks" className="inline-flex min-h-11 items-center gap-2 text-sm"><Bookmark size={16}/>Saved questions</Link>
+          <nav aria-label="Practice shortcuts" className="my-4 flex flex-wrap gap-2">
+            <Link href="/exam-practice/attempts" className="study-action study-action-primary"><Clock3 size={18}/>Resume practice</Link>
+            <Link href="/exam-practice/bookmarks" className="study-action"><Bookmark size={16}/>Saved questions</Link>
           </nav>
           {error && (
             <div role="alert" className="mt-5 flex flex-col justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-800 dark:border-rose-900/70 dark:bg-rose-950/40 dark:text-rose-200 sm:flex-row sm:items-center">
@@ -392,8 +397,8 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
           )}
         </div>
         <nav aria-label="More study tools" className="mt-8 flex flex-wrap gap-4 border-t pt-4">
-          <Link className="inline-flex min-h-11 items-center underline" href="/study-resources/revision">Smart revision</Link>
-          <Link className="inline-flex min-h-11 items-center underline" href="/review-support">Review &amp; support</Link>
+          <Link className="study-action" href="/study-resources/revision">Smart revision</Link>
+          <Link className="study-action" href="/review-support">Review &amp; support</Link>
         </nav>
       </section>
     </main>

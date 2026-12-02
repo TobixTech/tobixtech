@@ -57,7 +57,7 @@ function ReadAloud({ section }: { section: Section }) {
   if (!supported) return null
   return <div>
     <div className="flex flex-wrap items-center gap-2">
-      <button type="button" onClick={toggle} className="min-h-11 rounded-full bg-teal-800 px-5 font-semibold text-white">
+      <button type="button" onClick={toggle} className="study-action study-action-primary">
         {state === "idle" ? "Listen to this section" : state === "paused" ? "Resume audio" : "Pause audio"}
       </button>
       {state === "idle" && <select aria-label="Reading speed" value={speed} onChange={e => setSpeed(Number(e.target.value))} className="min-h-11 rounded-lg border bg-background px-3 text-foreground">
@@ -82,7 +82,7 @@ export default function GuideReader({ slug }: { slug: string }) {
       <article key={page} aria-live="polite" className="min-h-64 space-y-5 rounded-r-2xl border-l-4 border-teal-700 bg-amber-50 p-6 font-serif text-lg leading-8 text-stone-900 shadow-md motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-2 sm:p-10">
         <h2 className="text-2xl font-semibold">{section.topic}</h2><p>{section.lesson}</p><h3 className="font-semibold">Worked example</h3><p>{section.example}</p>
       </article>
-      <nav aria-label="Chapters" className="flex items-center justify-between"><button className="p-3 underline disabled:opacity-40" disabled={!page} onClick={() => setPage(page-1)}>Previous</button><span>{page+1} / {guide.sections.length}</span><button className="p-3 underline disabled:opacity-40" disabled={page===guide.sections.length-1} onClick={() => setPage(page+1)}>Next</button></nav>
+      <nav aria-label="Chapters" className="flex flex-wrap items-center justify-between gap-2"><button className="study-action" disabled={!page} onClick={() => setPage(page-1)}>Previous</button><span>{page+1} / {guide.sections.length}</span><button className="study-action" disabled={page===guide.sections.length-1} onClick={() => setPage(page+1)}>Next</button></nav>
       <a className="underline" href={guide.url}>Read the academic source</a>
       <AdSlot slot="study_resources_inline" dismissKey="study-guide-sponsor" />
     </div>
