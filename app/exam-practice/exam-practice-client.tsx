@@ -65,14 +65,9 @@ function FilterSelect({
     const onPointerDown = (event: PointerEvent) => {
       if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false)
     }
-    const onScroll = (event: Event) => {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false)
-    }
     document.addEventListener("pointerdown", onPointerDown)
-    document.addEventListener("scroll", onScroll, true)
     return () => {
       document.removeEventListener("pointerdown", onPointerDown)
-      document.removeEventListener("scroll", onScroll, true)
     }
   }, [open])
 

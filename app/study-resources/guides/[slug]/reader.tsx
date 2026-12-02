@@ -77,7 +77,7 @@ export default function GuideReader({ slug }: { slug: string }) {
       <Link href="/study-resources" className="underline">Study resources</Link>
       <header><p>{guide.code}</p><h1 className="font-serif text-4xl">{guide.title}</h1></header>
       <label className="block">Chapter <select className="mt-2 block min-h-11 w-full rounded-lg border bg-background px-3 text-foreground" value={page} onChange={event => setPage(Number(event.target.value))}>{guide.sections.map((s,i) => <option key={s.topic} value={i}>{i+1}. {s.topic}</option>)}</select></label>
-      <ReadAloud key={page} section={section} />
+      <ReadAloud key={`audio-${page}`} section={section} />
       <article key={page} aria-live="polite" className="min-h-64 space-y-5 rounded-r-2xl border-l-4 border-teal-700 bg-amber-50 p-6 font-serif text-lg leading-8 text-stone-900 shadow-md motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-2 sm:p-10">
         <h2 className="text-2xl font-semibold">{section.topic}</h2><p>{section.lesson}</p><h3 className="font-semibold">Worked example</h3><p>{section.example}</p>
       </article>
