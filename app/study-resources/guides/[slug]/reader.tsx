@@ -89,8 +89,8 @@ function ReadAloud({ section, activeAudio }: { section: Section; activeAudio: { 
   </div>
 }
 
-export default function GuideReader({ slug }: { slug: string }) {
-  const guide = caseGuides.find(entry => entry.slug === slug) ?? guides.find(entry => entry.code.toLowerCase().replace(" ", "-") === slug)
+export default function GuideReader({ slug, additional }: { slug: string; additional?: { code: string; title: string; url: string; sections: Section[] } }) {
+  const guide = additional ?? caseGuides.find(entry => entry.slug === slug) ?? guides.find(entry => entry.code.toLowerCase().replace(" ", "-") === slug)
   const sections: Section[] = guide?.sections ?? []
   const [page, setPage] = useState(0)
   const [mode, setMode] = useState<"scroll" | "book">("scroll")
