@@ -4,10 +4,11 @@ import { useState } from "react"
 import Link from "next/link"
 import { AdSlot } from "@/components/ads/ad-slot"
 import guides from "./guides.json"
+import caseGuides from "./case-guides.json"
 
 export default function GuideReader({ slug }: { slug: string }) {
   const [page, setPage] = useState(0)
-  const guide = guides.find(entry => entry.code.toLowerCase().replace(" ", "-") === slug)
+  const guide = caseGuides.find(entry => entry.slug === slug) ?? guides.find(entry => entry.code.toLowerCase().replace(" ", "-") === slug)
   if (!guide) return <Link href="/study-resources">Back to study resources</Link>
   const section = guide.sections[page]
   return <main className="min-h-screen bg-stone-100 px-4 py-8 text-stone-900 dark:bg-slate-950 dark:text-slate-100">
