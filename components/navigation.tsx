@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ArrowRight, BookOpen, Home, Menu, Sparkles, X, Search } from "lucide-react"
+import { ArrowRight, BookOpen, Building2, Home, Menu, Sparkles, X, Search } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 const navSections = [
@@ -157,21 +157,23 @@ export function Navigation() {
         </div>
       </nav>
 
-      <nav aria-label="Mobile shortcuts" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-border bg-background/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden">
-        {[
-          { href: "/", label: "Home", Icon: Home },
-          { href: "/exam-practice", label: "Study", Icon: BookOpen },
-          { href: "/accommodation", label: "Housing", Icon: Search },
-        ].map(({ href, label, Icon }) => {
-          const active = isActive(href) || (label === "Study" && pathname.startsWith("/study-resources"))
-          return <Link key={href} href={href} aria-current={active ? "location" : undefined}
-            className={`flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-semibold ${active ? "text-primary" : "text-muted-foreground"}`}>
-            <Icon size={18} aria-hidden="true"/>{label}
-          </Link>
-        })}
-        <button type="button" aria-controls="site-menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)} className="flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-semibold">
-          <Menu size={18} aria-hidden="true"/>Menu
-        </button>
+      <nav aria-label="Mobile shortcuts" className="mobile-dock fixed inset-x-3 bottom-[calc(.75rem+env(safe-area-inset-bottom))] z-30 mx-auto max-w-sm lg:hidden">
+        <div className="mobile-dock-surface grid grid-cols-4 gap-1 rounded-[1.75rem] p-1.5">
+          {[
+            { href: "/", label: "Home", Icon: Home },
+            { href: "/exam-practice", label: "Study", Icon: BookOpen },
+            { href: "/accommodation", label: "Housing", Icon: Building2 },
+          ].map(({ href, label, Icon }) => {
+            const active = isActive(href) || (label === "Study" && pathname.startsWith("/study-resources"))
+            return <Link key={href} href={href} aria-current={active ? "location" : undefined}
+              className="mobile-dock-tab">
+              <Icon size={18} aria-hidden="true"/>{label}
+            </Link>
+          })}
+          <button type="button" aria-controls="site-menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)} className="mobile-dock-tab">
+            {menuOpen ? <X size={18} aria-hidden="true"/> : <Menu size={18} aria-hidden="true"/>}Menu
+          </button>
+        </div>
       </nav>
 
     </>
