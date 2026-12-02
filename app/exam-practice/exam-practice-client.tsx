@@ -1,5 +1,6 @@
 "use client"
 
+import { examReading } from "@/lib/cbt/exam-reading"
 import { Fragment, useEffect, useMemo, useRef, useState } from "react"
 import { AdSlot } from "@/components/ads/ad-slot"
 import Link from "next/link"
@@ -339,6 +340,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                       </div>
                       <p className="mb-3 flex items-center gap-1.5 truncate text-xs text-slate-500 dark:text-slate-400"><Check size={13} className="shrink-0 text-emerald-600 dark:text-emerald-400" />{exam.department}</p>
                       <div className="mb-3 flex items-center justify-between"><span className="text-xs font-medium text-slate-500 dark:text-slate-400">Share this test with friends</span><ExamShareButton examId={exam.id} title={exam.title} compact /></div>
+                      {examReading[exam.id] && <Link href={examReading[exam.id].length === 1 ? examReading[exam.id][0] : "/study-resources?exam=" + exam.id} className="mb-2 flex min-h-11 items-center justify-center rounded-xl border border-teal-600 px-4 text-sm font-semibold">Study these topics</Link>}
                       <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
                         <Link
                           href={exam.is_frozen ? `/exam-practice/exams/${exam.id}` : `/exam-practice/${exam.id}`}
