@@ -218,5 +218,62 @@
         "example": "In an M/M/1 queue μ = 1003 jobs/s and λ = 3 jobs/s. What is the mean total residence time in milliseconds? 1000 ÷ (1003 − 3) = 1."
       }
     ]
+  },
+  {
+    "code": "ACC 203",
+    "title": "Job costing from materials to sale",
+    "url": "https://openstax.org/books/principles-managerial-accounting/pages/4-5-compute-the-cost-of-a-job-using-job-order-costing",
+    "sections": [
+      {
+        "topic": "Materials ledger",
+        "lesson": "Include inward freight in material acquisition cost when the case specifies capitalisation. A requisition moves material from stores to a job or to overhead. A return reverses that issue. Reconcile physical quantities and value separately.",
+        "example": "A store buys 50 identical panels for ₦45,000 plus ₦5,000 freight. Each costs ₦1,000. Issuing 12 to a customer job charges ₦12,000 to the job. If two return unused, its net charge is ₦10,000."
+      },
+      {
+        "topic": "Labour time records",
+        "lesson": "Start from hours by activity. Direct job time goes to the named job, while maintenance is indirect. Separate the basic pay element of overtime from the premium and follow the stated premium policy.",
+        "example": "A worker spends two overtime hours on a job at a base of ₦2,000 per hour with a 50% premium. Under a general-overtime policy, ₦4,000 goes to the job and ₦2,000 to factory overhead."
+      },
+      {
+        "topic": "Predetermined overhead",
+        "lesson": "Divide budgeted overhead by budgeted activity to set a rate before work begins. Multiply this rate by the actual activity consumed by each job. For a period, actual overhead exceeding applied overhead is underapplied.",
+        "example": "Budgeting ₦60,000 for 300 machine-hours gives ₦200 per hour. A job using six hours receives ₦1,200 even if actual electricity bills arrive later."
+      },
+      {
+        "topic": "Departmental rates",
+        "lesson": "Calculate each department’s rate using its own activity base. A labour-hour in one department need not carry the same cost as a machine-hour in another. Keep activity and rates paired until all charges are converted into money.",
+        "example": "Design at ₦100 per labour-hour and cutting at ₦400 per machine-hour give a job using 3 and 2 hours respectively ₦1,100 overhead. Pooling the five hours at a simple average can distort the result."
+      },
+      {
+        "topic": "Job cost sheet",
+        "lesson": "A manufacturing job includes direct materials, direct labour and assigned factory overhead. Prime cost combines the first two. Conversion cost combines labour and overhead. Labour belongs to both subtotals, so adding prime and conversion would count it twice.",
+        "example": "Materials of ₦6,000, labour of ₦4,000 and applied overhead of ₦2,000 give ₦12,000 job cost. If four equal units are completed, unit manufacturing cost is ₦3,000. A sales fee is accounted for separately."
+      },
+      {
+        "topic": "Work in process",
+        "lesson": "Opening work in process already includes prior-period manufacturing costs. Add only current charges to compute accumulated cost. Transfer complete jobs at their full accumulated cost. The remaining job balances reconcile to closing work in process.",
+        "example": "A job starts the month with ₦20,000 and receives ₦8,000 more. Completion moves ₦28,000 out of work in process. A separate unfinished job stays in work in process even if its materials were issued earlier."
+      },
+      {
+        "topic": "Finished goods and sales",
+        "lesson": "When individual jobs are identified, use the manufacturing cost of the units actually sold. Selling price determines revenue. Unsold completed units remain in finished goods, and gross profit equals sales less cost of goods sold.",
+        "example": "A job yields 20 manuals at ₦300 cost each. Selling 12 for ₦500 each produces revenue of ₦6,000 and cost of sales of ₦3,600. Eight manuals costing ₦2,400 remain in inventory."
+      },
+      {
+        "topic": "Quoting a custom order",
+        "lesson": "Define the cost base before applying a markup. Multiplying cost by 1 plus the markup gives the selling price. A profit margin uses selling price as its denominator. For a desired margin m, price equals cost divided by 1 minus m.",
+        "example": "An order costing ₦80,000 quoted at a 25% markup sells for ₦100,000. The ₦20,000 profit is 20% of the selling price. A 25% margin would instead require about ₦106,667."
+      },
+      {
+        "topic": "Overhead reconciliation",
+        "lesson": "Actual factory overhead accumulates as debits. Applied overhead produces credits to the overhead control account and debits to work in process. A debit balance means jobs received too little overhead. Under the stated close-to-cost-of-sales policy, a debit balance increases cost of sales.",
+        "example": "Actual overhead ₦75,000 and applied overhead ₦72,000 leave a ₦3,000 debit balance. Closing that balance to cost of sales raises cost of sales by ₦3,000 and reduces gross profit by ₦3,000."
+      },
+      {
+        "topic": "Correcting a job record",
+        "lesson": "Trace the original source document, identify the wrong job and the receiving job, then transfer each affected element. A labour-hour correction may also move applied overhead. Reassigning existing costs between two unfinished jobs changes their individual profits and balances but leaves total work in process unchanged.",
+        "example": "If three hours were posted to the wrong job at ₦1,000 wages and ₦500 overhead per hour, transfer ₦3,000 labour and ₦1,500 applied overhead. Each job changes by ₦4,500 in opposite directions."
+      }
+    ]
   }
 ]

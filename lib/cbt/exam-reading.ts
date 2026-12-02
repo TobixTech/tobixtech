@@ -1,4 +1,5 @@
 export const examReading: Record<string, string[]> = {
+  "8cb8dd2d-04e4-46e9-95a8-8d41bdbc04c8": ["/study-resources/guides/acc-203"],
   "05184a56-058b-4037-adf7-3968351c37f7": [
     "/study-resources/guides/gst-206-contingency-planning",
     "/study-resources/guides/gst-206-operational-planning",
