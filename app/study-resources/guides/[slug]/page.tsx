@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import readings1 from "@/content/study-drafts/dec02-reconciliation-1.json"
 import readings9 from "@/content/study-drafts/dec02-reconciliation-9.json"
 import readings17 from "@/content/study-drafts/dec02-reconciliation-17.json"
@@ -8,9 +9,35 @@ import Reader from "./reader"
 import guides from "./guides.json"
 import caseGuides from "./case-guides.json"
 
-export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params
+type GuidePageProps = { params: Promise<{ slug: string }> }
+
+function resolveGuide(slug: string) {
   const additional = [readings1, readings9, readings17, readings25, readings33].flat().find(entry => entry.slug === slug)
-  if (!additional && !guides.some(guide => guide.code.toLowerCase().replace(" ", "-") === slug) && !caseGuides.some(guide => guide.slug === slug)) notFound()
+  const guide = additional
+    ?? caseGuides.find(entry => entry.slug === slug)
+    ?? guides.find(entry => entry.code.toLowerCase().replace(" ", "-") === slug)
+  if (!guide) notFound()
+  return { guide, additional }
+}
+
+export async function generateMetadata({ params }: GuidePageProps): Promise<Metadata> {
+  const { slug } = await params
+  const { guide } = resolveGuide(slug)
+  const title = `${guide.code}: ${guide.title} | TobixFuoye`
+  const description = `Study ${guide.code} at FUOYE: ${guide.title}. Read the guide and follow the worked examples on TobixFuoye.`
+  const url = `https://tobixfuoye.com.ng/study-resources/guides/${slug}`
+
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: "article", siteName: "TobixFuoye", url, title, description },
+    twitter: { card: "summary", title, description },
+  }
+}
+
+export default async function Page({ params }: GuidePageProps) {
+  const { slug } = await params
+  const { additional } = resolveGuide(slug)
   return <Reader key={slug} slug={slug} additional={additional} />
 }

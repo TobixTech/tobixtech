@@ -3,8 +3,8 @@ import { listDepartmentNames, listPublishedStudentResources } from "@/lib/studen
 import { loadCourseDirectory } from "@/lib/cbt/course-directory"
 import StudyResourcesClient from "./study-resources-client"
 
-const title = "FUOYE 100 Level Study Resources & Past Questions | Tobix Technology"
-const description = "Find FUOYE 100 level past questions, course notes and revision guides. Browse first- and second-semester resources by course or department."
+const title = "FUOYE Study Resources & Past Questions | TobixFuoye"
+const description = "Find FUOYE course notes, study guides and past questions for all undergraduate levels. Browse by course, department or semester."
 
 export const metadata: Metadata = {
   title: { absolute: title },
