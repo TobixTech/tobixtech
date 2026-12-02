@@ -1,0 +1,222 @@
+[
+  {
+    "code": "MTH 101",
+    "title": "Sequences and counting",
+    "url": "https://openstax.org/books/college-algebra/pages/9-key-equations",
+    "sections": [
+      {
+        "topic": "Arithmetic sequences",
+        "lesson": "Start with the first term and add the common difference once per gap. There are n−1 gaps before term n.",
+        "example": "A sequence starts at 5 and increases by 3. Find term 3. 5 + 3 × (3 − 1) = 11."
+      },
+      {
+        "topic": "Recovering the first term",
+        "lesson": "Work backwards by subtracting all previous increments from the known term.",
+        "example": "Term 3 is 19 in a progression of difference 4. Find term one. 19 − 4 × 2 = 11."
+      },
+      {
+        "topic": "Counting pairs",
+        "lesson": "An unordered pair is counted twice if both selection orders are allowed. Divide the ordered count by two.",
+        "example": "From 3 students, how many different two-person teams can be chosen? 3 × 2 ÷ 2 = 3."
+      }
+    ]
+  },
+  {
+    "code": "STA 112",
+    "title": "Finite probability",
+    "url": "https://openstax.org/books/college-algebra/pages/9-key-equations",
+    "sections": [
+      {
+        "topic": "Equally likely outcomes",
+        "lesson": "Divide the number of favourable outcomes by the total number of equally likely outcomes. Multiply by 100 for a percentage.",
+        "example": "A fair draw uses 100 tickets, 3 marked blue. What percentage chance does blue have? 100 × 3/100 = 3."
+      },
+      {
+        "topic": "Complement",
+        "lesson": "Count all outcomes except those in the named event. Their probabilities sum to one.",
+        "example": "Of 100 equally likely orders, 3 are delayed. What is the probability of an on-time order as a percentage? 100 − 3 = 97."
+      },
+      {
+        "topic": "Union",
+        "lesson": "When counting either event, subtract the overlap once because it appears in both totals.",
+        "example": "Of 100 students, 8 take art, 40 take music and 5 take both. What percentage takes at least one? 8 + 40 − 5 = 43."
+      }
+    ]
+  },
+  {
+    "code": "CSC 211",
+    "title": "Logic inputs and minterms",
+    "url": "https://www2.cs.uh.edu/~jhuang/JCH/LD/chapter3h.pdf",
+    "sections": [
+      {
+        "topic": "Decoding input words",
+        "lesson": "Read an unsigned binary word as a sum of powers of two. Each set bit contributes its place value.",
+        "example": "A decoder receives unsigned binary 11. Which decimal output index is selected? 1 + 2 = 3."
+      },
+      {
+        "topic": "Canonical sum",
+        "lesson": "Each listed distinct minterm selects one row. All other rows produce zero in a canonical sum.",
+        "example": "A six-input output is the sum of 3 distinct minterms. How many input combinations give zero? 2⁶ − 3 = 61."
+      },
+      {
+        "topic": "Changing a high bit",
+        "lesson": "Changing an unsigned bit from zero to one adds its positional weight while the lower bits keep their values.",
+        "example": "A 7-bit input has decimal value 3. Bit 6 (weight 64) is set to one. What decimal row is selected? 3 + 64 = 67."
+      }
+    ]
+  },
+  {
+    "code": "ACC 303",
+    "title": "Cost–volume–profit decisions",
+    "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-summary",
+    "sections": [
+      {
+        "topic": "Unit contribution",
+        "lesson": "Selling price less variable cost is the amount each unit contributes towards fixed costs and profit.",
+        "example": "A product sells for ₦35 and incurs ₦9 variable cost. Find contribution in naira per unit. 35 − 9 = 26."
+      },
+      {
+        "topic": "Break-even volume",
+        "lesson": "Assuming constant unit contribution, divide fixed costs by contribution per unit to find break-even units.",
+        "example": "Fixed costs are ₦360. Each sale contributes ₦12. How many units cover fixed costs? 360 ÷ 12 = 30."
+      },
+      {
+        "topic": "Target profit",
+        "lesson": "Required contribution must cover both fixed costs and the target operating profit.",
+        "example": "A workshop needs ₦60 profit after ₦100 fixed costs. Unit contribution is ₦5. How many units must it sell? (60 + 100) ÷ 5 = 32."
+      }
+    ]
+  },
+  {
+    "code": "CSC 302",
+    "title": "Counting graph structure",
+    "url": "https://opendsa.cs.vt.edu/ODSA/StandaloneModules/20260527004920/html/index.html",
+    "sections": [
+      {
+        "topic": "Trees",
+        "lesson": "A connected undirected tree has exactly one fewer edge than vertices. Adding one leaf adds one vertex and one edge.",
+        "example": "A connected acyclic undirected graph has 6 vertices. How many edges does it have? 6 − 1 = 5."
+      },
+      {
+        "topic": "Degree sum",
+        "lesson": "Each undirected edge has two endpoints and contributes two to the total degree.",
+        "example": "The sum of degrees in an undirected graph is 18. How many edges does it contain? 18 ÷ 2 = 9."
+      },
+      {
+        "topic": "Complete graphs",
+        "lesson": "Every pair of distinct vertices in a simple complete graph determines one undirected edge.",
+        "example": "How many edges are needed to connect every pair of 4 vertices directly in a simple undirected graph? 4 × 3 ÷ 2 = 6."
+      }
+    ]
+  },
+  {
+    "code": "CSC 309",
+    "title": "Array-backed complete trees",
+    "url": "https://opendsa.cs.vt.edu/ODSA/Books/nyu/csci-ua102/spring-2021/section_5/html/CompleteTree.html",
+    "sections": [
+      {
+        "topic": "Left child",
+        "lesson": "In breadth-first zero-based order, children of node i occupy slots 2i+1 and 2i+2 if present.",
+        "example": "In a 200-node zero-based binary heap, what is the left-child index of node 3? 2 × 3 + 1 = 7."
+      },
+      {
+        "topic": "Right child",
+        "lesson": "The right sibling is immediately after the left child. Check the result against the heap size.",
+        "example": "In a 200-node zero-based heap, where is the right child of index 3? 2 × 3 + 2 = 8."
+      },
+      {
+        "topic": "Parent",
+        "lesson": "For a non-root node j, subtract one, divide by two, then round down to recover its parent index.",
+        "example": "Which index is the parent of node 8 in a zero-based binary heap? floor((8 − 1)/2) = 3."
+      }
+    ]
+  },
+  {
+    "code": "CSC 321",
+    "title": "Packet timing",
+    "url": "https://intronetworks.cs.luc.edu/1/html/packets.html",
+    "sections": [
+      {
+        "topic": "Serialization",
+        "lesson": "A sender needs L/R seconds to place L bits on a link of R bits per second. Convert bytes to bits first.",
+        "example": "How many microseconds serialize 75 bytes at 100 Mbit/s? Use decimal units. 75 × 8 ÷ 100 = 6."
+      },
+      {
+        "topic": "Propagation",
+        "lesson": "Propagation follows distance divided by signal speed, independent of packet length.",
+        "example": "A fibre link is 6 km long. At 200,000 km/s, what is one-way propagation in microseconds? 6 ÷ 200000 × 1000000 = 30."
+      },
+      {
+        "topic": "Last-bit arrival",
+        "lesson": "Add serialization and one-way propagation to time the arrival of the final bit from the start of transmission.",
+        "example": "A packet takes 9 μs to serialize and 7 μs to propagate. With no queue, when does its last bit arrive, in μs? 9 + 7 = 16."
+      }
+    ]
+  },
+  {
+    "code": "CSC 404",
+    "title": "Operational performance measures",
+    "url": "https://users.cs.duke.edu/~chase/cps196/slides/serversx6.pdf",
+    "sections": [
+      {
+        "topic": "Throughput",
+        "lesson": "Count completed jobs and divide by the observation interval. Keep the time unit consistent.",
+        "example": "A server completes 180 jobs in one minute. Find throughput in jobs per second. 180 ÷ 60 = 3."
+      },
+      {
+        "topic": "Utilization",
+        "lesson": "Divide total busy time by the observation period. Express that fraction as a percentage.",
+        "example": "A processor is busy for 6 seconds in 200 seconds. Find utilization in percent. 100 × 6/200 = 3."
+      },
+      {
+        "topic": "Service demand",
+        "lesson": "Mean busy time per completed request equals total measured busy time divided by completions, assuming all busy time belongs to these jobs.",
+        "example": "A dedicated device uses 24 ms to serve eight completed requests. What is mean demand in ms/request? 24 ÷ 8 = 3."
+      }
+    ]
+  },
+  {
+    "code": "CSC 407",
+    "title": "Network capacity and overhead",
+    "url": "https://intronetworks.cs.luc.edu/current/ComputerNetworks.pdf",
+    "sections": [
+      {
+        "topic": "Bandwidth-delay product",
+        "lesson": "Multiply rate by one-way delay to estimate bits simultaneously in transit on a full link.",
+        "example": "A continuously busy 3 Mbit/s link has 4 ms one-way propagation. How many kilobits are in flight (decimal units)? 3 × 4 = 12."
+      },
+      {
+        "topic": "Payload efficiency",
+        "lesson": "Divide useful payload bytes by total transmitted bytes including headers. Ignore lower-layer overhead only when specified.",
+        "example": "A 100-byte frame carries 3 header bytes and the rest is payload. What percentage of transmitted bytes is payload? 100 × (100 − 3)/100 = 97."
+      },
+      {
+        "topic": "Bottleneck rate",
+        "lesson": "A long stream crossing links in series cannot exceed the lowest link rate in steady state.",
+        "example": "A long flow crosses links at 13, 3, and 10 Mbit/s. Ignoring overhead and competing traffic, what is its maximum steady throughput in Mbit/s? min(13, 3, 10) = 3."
+      }
+    ]
+  },
+  {
+    "code": "CSC 413",
+    "title": "Steady-state queues",
+    "url": "https://web.mit.edu/dimitrib/www/Queueing_Data_Nets.pdf",
+    "sections": [
+      {
+        "topic": "Mean system population",
+        "lesson": "Little’s law relates average number in a stable system to effective arrival rate times average total residence time.",
+        "example": "A stable queue admits 6 jobs/s. Each job spends 0.5 s in the system on average. Find mean jobs in the system. 6 × 0.5 = 3."
+      },
+      {
+        "topic": "Waiting before service",
+        "lesson": "Use the queue-only form of Little’s law with queue length excluding the customer in service.",
+        "example": "A stable queue has 9 waiting jobs on average and throughput 3 jobs/s. What is mean wait before service in seconds? 9 ÷ 3 = 3."
+      },
+      {
+        "topic": "Single-server headroom",
+        "lesson": "For a stable M/M/1 queue with service rate μ and arrival rate λ, mean total residence time is 1/(μ−λ). Convert seconds to milliseconds last.",
+        "example": "In an M/M/1 queue μ = 1003 jobs/s and λ = 3 jobs/s. What is the mean total residence time in milliseconds? 1000 ÷ (1003 − 3) = 1."
+      }
+    ]
+  }
+]
