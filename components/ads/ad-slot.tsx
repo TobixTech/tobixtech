@@ -9,7 +9,8 @@ import {isEditorialAdPath} from "@/lib/ads/editorial-policy"
 
 export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;adIndex?:number;dismissKey?:string;source?:"auto"|"internal"}){
  const pathname=usePathname() || "/"
- const allowed=isEditorialAdPath(pathname)
+ const isStudyGuideSlot = source === "internal" && slot === "study_resources_inline" && /^\/study-resources\/guides\/[a-z0-9-]+$/.test(pathname)
+ const allowed = isEditorialAdPath(pathname) || isStudyGuideSlot
  const [delivery,setDelivery]=useState<DeliveredAd|null>(null)
  const [dismissed,setDismissed]=useState(false)
  const root=useRef<HTMLDivElement>(null)
