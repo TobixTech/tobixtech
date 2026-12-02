@@ -46,15 +46,27 @@ export function Navigation() {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [dockHidden, setDockHidden] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    let previous = Math.max(0, window.scrollY)
+    const onScroll = () => {
+      const current = Math.max(0, window.scrollY)
+      setScrolled(current > 8)
+      if (current <= 48) {
+        setDockHidden(false)
+        previous = current
+      } else if (Math.abs(current - previous) >= 12) {
+        setDockHidden(current > previous)
+        previous = current
+      }
+    }
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
   // NEW: close the sheet on navigation / Escape, and lock page scroll while open
-  useEffect(() => { setMenuOpen(false) }, [pathname])
+  useEffect(() => { setMenuOpen(false); setDockHidden(false) }, [pathname])
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : ""
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false) }
@@ -157,8 +169,8 @@ export function Navigation() {
         </div>
       </nav>
 
-      <nav aria-label="Mobile shortcuts" className="mobile-dock fixed inset-x-3 bottom-[calc(.75rem+env(safe-area-inset-bottom))] z-30 mx-auto max-w-sm lg:hidden">
-        <div className="mobile-dock-surface grid grid-cols-4 gap-1 rounded-[1.75rem] p-1.5">
+      <nav aria-label="Mobile shortcuts" data-scroll-hidden={dockHidden && !menuOpen} className="mobile-dock fixed inset-x-3 bottom-[calc(.75rem+env(safe-area-inset-bottom))] z-30 mx-auto max-w-sm lg:hidden">
+        <div className="mobile-dock-surface grid grid-cols-4 gap-1 rounded-[1.5rem] p-1">
           {[
             { href: "/", label: "Home", Icon: Home },
             { href: "/exam-practice", label: "Study", Icon: BookOpen },

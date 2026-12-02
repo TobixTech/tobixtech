@@ -383,7 +383,7 @@ html {
 }
 
 .mobile-dock-tab {
-  @apply flex min-h-13 min-w-0 flex-col items-center justify-center gap-1 rounded-[1.25rem] text-xs font-semibold text-foreground transition-colors hover:bg-muted active:bg-muted focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-cyan-500 motion-reduce:transition-none;
+  @apply flex min-h-11 min-w-0 flex-col items-center justify-center gap-1 rounded-[1.25rem] text-xs font-semibold text-foreground transition-colors hover:bg-muted active:bg-muted focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-cyan-500 motion-reduce:transition-none;
 }
 .mobile-dock-tab[aria-current="location"],
 .mobile-dock-tab[aria-expanded="true"] {
@@ -404,4 +404,17 @@ html {
 }
 @media (prefers-reduced-motion: reduce) {
   .mobile-dock::before, .mobile-dock-surface::before { animation: none; }
+}
+
+
+.mobile-dock {
+  transition: transform .22s ease, opacity .22s ease;
+}
+.mobile-dock[data-scroll-hidden="true"]:not(:focus-within) {
+  transform: translateY(calc(100% + 1rem + env(safe-area-inset-bottom)));
+  opacity: 0;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-dock { transition: none; }
 }
