@@ -1,6 +1,6 @@
 "use client"
 
-import guides from "./guides/[slug]/guides.json"
+import { examReading } from "@/lib/cbt/exam-reading"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
@@ -159,6 +159,8 @@ export default function StudyResourcesClient({
   loadError?: string
 }) {
   const router = useRouter()
+  const [examId, setExamId] = useState("")
+  useEffect(() => { setExamId(new URLSearchParams(window.location.search).get("exam") ?? "") }, [])
   const [search, setSearch] = useState("")
   const [school, setSchool] = useState("All schools")
   const [category, setCategory] = useState("All resources")
@@ -177,9 +179,11 @@ export default function StudyResourcesClient({
       const matchesDepartment = department === "All departments" || resource.department === department || resource.department === "General"
       const matchesLevel = level === "All levels" || resource.level === level || resource.level === "All levels"
       const searchable = `${resource.title} ${resource.description ?? ""} ${resource.school} ${resource.course_code ?? ""} ${resource.category} ${resource.department} ${resource.level}`.toLowerCase()
-      return matchesSchool && matchesCategory && matchesDepartment && matchesLevel && searchable.includes(query)
+      const chapters = examReading[examId]
+      const matchesExam = !chapters || chapters.some(path => resource.resource_url === path || resource.resource_url === "https://tobixfuoye.com.ng" + path)
+      return matchesExam && matchesSchool && matchesCategory && matchesDepartment && matchesLevel && searchable.includes(query)
     })
-  }, [resources, search, school, category, department, level])
+  }, [resources, search, school, category, department, level, examId])
 
   const hasFilters = Boolean(search.trim() || school !== "All schools" || category !== "All resources" || department !== "All departments" || level !== "All levels")
   const resetFilters = () => {
@@ -214,83 +218,13 @@ export default function StudyResourcesClient({
         <div className="relative z-20 mb-4 flex justify-end">
           <StudentProfileControl />
         </div>
-        <details className="mb-5 rounded-2xl border border-teal-500/30 bg-background p-4">
-          <summary className="min-h-11 cursor-pointer py-2 font-semibold">Read or listen to a course guide</summary>
-          <ul className="mt-2 divide-y divide-border">
-            {guides.map(guide => <li key={guide.code}><Link className="flex min-h-12 flex-wrap items-center gap-x-3 py-2" href={`/study-resources/guides/${guide.code.toLowerCase().replace(" ", "-")}`}>
-              <strong>{guide.code}</strong><span>{guide.title}</span>
-            </Link></li>)}
-          </ul>
-        </details>
-        <section aria-labelledby="study-hub-heading" className="mb-8 rounded-2xl border border-cyan-500/20 bg-white p-4 shadow-sm dark:bg-[#0e1b2a] sm:p-6">
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
-            <div><p className="text-xs font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">Your learning hub</p>
-              <h2 id="study-hub-heading" className="mt-1 text-xl font-bold sm:text-2xl">Learn, practise, improve</h2></div>
-            <span className="text-xs text-slate-500 dark:text-slate-400">One connected study experience</span>
-          </div>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <a href="#resource-results-title" className="flex min-h-32 flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-4 transition hover:border-cyan-400 dark:border-slate-700 dark:bg-[#071522]">
-              <BookOpen size={23} className="text-cyan-600 dark:text-cyan-300"/><span><strong className="block text-sm">Study Notes</strong><span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">Materials and guides</span></span>
-            </a>
-            <Link href="/study-resources/revision" className="flex min-h-32 flex-col justify-between rounded-xl border border-cyan-400/40 bg-cyan-500/10 p-4 transition hover:border-cyan-400">
-              <Brain size={23} className="text-cyan-600 dark:text-cyan-300"/><span><strong className="block text-sm">Smart Revision</strong><span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">Revisit weak questions</span></span>
-            </Link>
-            <Link href="/exam-practice" className="flex min-h-32 flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-4 transition hover:border-cyan-400 dark:border-slate-700 dark:bg-[#071522]">
-              <ClipboardCheck size={23} className="text-cyan-600 dark:text-cyan-300"/><span><strong className="block text-sm">Practice CBT</strong><span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">Timed mock exams</span></span>
-            </Link>
-            <Link href="/exam-practice/attempts" className="flex min-h-32 flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-4 transition hover:border-cyan-400 dark:border-slate-700 dark:bg-[#071522]">
-              <ChartNoAxesColumn size={23} className="text-cyan-600 dark:text-cyan-300"/><span><strong className="block text-sm">My Progress</strong><span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">Scores and attempts</span></span>
-            </Link>
-          </div>
-        </section>
-        {practiceCourses.length > 0 && (
-          <nav aria-label="FUOYE CBT practice by course" className="mb-8">
-            <h2 className="mb-3 text-base font-bold">FUOYE CBT practice by course</h2>
-            <ul className="flex flex-wrap gap-2">
-              {practiceCourses.map(({ code, slug }) => (
-                <li key={slug}>
-                  <Link className="inline-flex min-h-11 items-center rounded-lg border border-cyan-500/30 px-3 text-sm font-semibold text-cyan-800 hover:underline dark:text-cyan-200" href={`/exam-practice/course/${slug}`}>{code} CBT practice</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
-        <header className="relative overflow-hidden border-b border-slate-200 pb-10 dark:border-slate-800 sm:pb-14">
-          <div aria-hidden="true" className="pointer-events-none absolute -right-4 -top-12 hidden select-none font-serif text-[19rem] leading-none text-cyan-500/[0.045] dark:text-cyan-300/[0.055] lg:block">R</div>
-          <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-            <div className="max-w-3xl">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-300">
-                <LibraryBig size={15} />
-                STUDENT LEARNING ARCHIVE
-              </div>
-              <h1 className="mt-5 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
-                A good study day starts <span className="font-serif italic text-cyan-700 dark:text-cyan-300">right here.</span>
-              </h1>
-              <p className="mt-5 max-w-xl text-base leading-7 text-slate-600 dark:text-slate-400">
-                Find free <strong className="text-slate-900 dark:text-white">FUOYE 100 level CBT past questions and answers</strong> alongside course notes and revision guides.
-                Browse materials by course and level as you prepare for first- and second-semester exams at Federal University Oye-Ekiti.
-              </p>
-            </div>
-            <div className="flex items-center gap-3 lg:mb-1 lg:justify-self-end">
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-cyan-500/25 text-cyan-700 dark:text-cyan-300"><GraduationCap size={21} /></span>
-              <div>
-                <p className="text-2xl font-semibold tabular-nums">{resources.length.toLocaleString()}</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">{resources.length === 1 ? "published resource" : "published resources"}</p>
-              </div>
-            </div>
-          </div>
-          <div className="relative mt-9 flex flex-wrap items-center gap-x-7 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
-            <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-cyan-500" />Resources for students across schools</span>
-            <span>Notes · Past questions · Study guides</span>
-          </div>
-        </header>
-
+        <header className="mb-5"><h1 className="font-serif text-4xl font-semibold">Study library</h1><p className="mt-2">Find a course, choose a topic and read at your own pace.</p></header>
         <div className="grid gap-8 pt-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12 lg:pt-10">
           <aside className="lg:sticky lg:top-28 lg:self-start">
             <div className="flex items-center justify-between lg:block">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500 dark:text-slate-400">Find something</p>
-                <h2 className="mt-1 text-lg font-semibold">Refine the archive</h2>
+                <h2 className="mt-1 text-lg font-semibold">Find reading material</h2>
               </div>
               {hasFilters && (
                 <button type="button" onClick={resetFilters} className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-800 hover:text-cyan-600 dark:text-cyan-300 dark:hover:text-cyan-200 lg:mt-4">
@@ -308,6 +242,7 @@ export default function StudyResourcesClient({
               </span>
             </label>
 
+            <details className="mt-4"><summary className="cursor-pointer py-2 font-semibold">Filter materials</summary>
             <div className="mt-4">
               <FilterDropdown label="School" value={school} onChange={changeSchool} options={schools} allLabel="All schools" />
             </div>
@@ -330,13 +265,14 @@ export default function StudyResourcesClient({
                 ))}
               </div>
             </div>
+            </details>
           </aside>
 
           <section aria-labelledby="resource-results-title" className="min-w-0">
             <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
               <div>
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">THE COLLECTION</p>
-                <h2 id="resource-results-title" className="mt-1 text-xl font-semibold tracking-tight">Study materials</h2>
+                <h2 id="resource-results-title" className="mt-1 text-xl font-semibold tracking-tight">{examReading[examId] ? "Reading for this exam" : "Study materials"}</h2>
               </div>
               <p aria-live="polite" className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
                 {filteredResources.length} {filteredResources.length === 1 ? "item" : "items"}
@@ -379,8 +315,8 @@ export default function StudyResourcesClient({
                       {resource.description && <p className="mt-1 line-clamp-2 text-sm leading-6 text-slate-600 dark:text-slate-400">{resource.description}</p>}
                       <p className="mt-2 text-xs text-slate-500 dark:text-slate-500">{resource.school} <span className="mx-1.5 text-slate-300 dark:text-slate-700">/</span> {resource.department} <span className="mx-1.5 text-slate-300 dark:text-slate-700">/</span> {resource.level}</p>
                     </div>
-                    <a href={resource.resource_url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${resource.title}`} onClick={() => { void trackResourceView(resource.id).catch(error => console.error("[study-resources] failed to record resource activity", error)) }} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-700 transition hover:border-cyan-500 hover:bg-cyan-50 hover:text-cyan-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500 dark:border-slate-700 dark:text-slate-300 dark:hover:border-cyan-500 dark:hover:bg-cyan-400/10 dark:hover:text-cyan-200">
-                      Open resource
+                    <a href={resource.resource_url} target={resource.resource_url.includes("/study-resources/guides/") ? undefined : "_blank"} rel="noopener noreferrer" aria-label={`Open ${resource.title}`} onClick={() => { void trackResourceView(resource.id).catch(error => console.error("[study-resources] failed to record resource activity", error)) }} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-700 transition hover:border-cyan-500 hover:bg-cyan-50 hover:text-cyan-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500 dark:border-slate-700 dark:text-slate-300 dark:hover:border-cyan-500 dark:hover:bg-cyan-400/10 dark:hover:text-cyan-200">
+                      {resource.file_type === "study_guide" ? "Read guide" : resource.file_type === "pdf" ? "Read PDF" : resource.file_type === "video" ? "Watch video" : "Open material"}
                       <ArrowUpRight size={14} />
                     </a>
                   </article>
