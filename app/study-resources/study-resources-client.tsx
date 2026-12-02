@@ -1,5 +1,6 @@
 "use client"
 
+import guides from "./guides/[slug]/guides.json"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
@@ -213,6 +214,14 @@ export default function StudyResourcesClient({
         <div className="relative z-20 mb-4 flex justify-end">
           <StudentProfileControl />
         </div>
+        <details className="mb-5 rounded-2xl border border-teal-500/30 bg-background p-4">
+          <summary className="min-h-11 cursor-pointer py-2 font-semibold">Read or listen to a course guide</summary>
+          <ul className="mt-2 divide-y divide-border">
+            {guides.map(guide => <li key={guide.code}><Link className="flex min-h-12 flex-wrap items-center gap-x-3 py-2" href={`/study-resources/guides/${guide.code.toLowerCase().replace(" ", "-")}`}>
+              <strong>{guide.code}</strong><span>{guide.title}</span>
+            </Link></li>)}
+          </ul>
+        </details>
         <section aria-labelledby="study-hub-heading" className="mb-8 rounded-2xl border border-cyan-500/20 bg-white p-4 shadow-sm dark:bg-[#0e1b2a] sm:p-6">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
             <div><p className="text-xs font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-300">Your learning hub</p>
