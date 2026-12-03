@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { recordProfileCommunityActivity } from "@/lib/profile-community-activity"
 
 /**
  * POST /api/talk/likes
@@ -47,6 +48,7 @@ export async function POST(req: Request) {
   if (existing) {
     const { error } = await svc.from("talk_likes").delete().eq("id", existing.id)
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+    await recordProfileCommunityActivity(post_id ? "post_unlike" : "comment_unlike")
     return NextResponse.json({ liked: false })
   }
 
@@ -56,5 +58,6 @@ export async function POST(req: Request) {
     comment_id,
   })
   if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+  await recordProfileCommunityActivity(post_id ? "post_like" : "comment_like")
   return NextResponse.json({ liked: true })
 }

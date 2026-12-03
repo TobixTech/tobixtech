@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { recordProfileCommunityActivity } from "@/lib/profile-community-activity"
 import { pingIndexNow } from "@/lib/indexnow"
 
 /**
@@ -80,5 +81,6 @@ export async function POST(req: Request) {
   // recrawl quickly (new comments = new long-tail content).
   void pingIndexNow(`/talk/${post.slug}`)
 
+  await recordProfileCommunityActivity("comment_posted")
   return NextResponse.json({ comment: inserted })
 }

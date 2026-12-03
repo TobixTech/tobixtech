@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { Fragment, useState } from "react"
+import Link from "next/link"
 import { Search, Mail, MessageCircle, ChevronDown, ChevronUp, Send, Loader2 } from "lucide-react"
 
 type Profile = {
@@ -148,12 +149,12 @@ export function UserProfilesAdmin({ initialProfiles }: { initialProfiles: Profil
             </thead>
             <tbody className="divide-y divide-slate-800">
               {filteredProfiles.map((p) => (
-                <>
-                  <tr key={p.id} className="hover:bg-slate-800/40 transition-colors">
+                <Fragment key={p.id}>
+                  <tr className="hover:bg-slate-800/40 transition-colors">
                     <td className="px-4 py-3">
                       <div>
                         <p className="text-sm text-white font-medium">
-                          {p.name || "Anonymous"}
+                          <Link className="text-cyan-200 underline-offset-4 hover:underline" href={`/admin/profiles/${encodeURIComponent(p.id)}`}>{p.name || "Anonymous"}</Link>
                         </p>
                         <p className="text-xs text-slate-500 font-mono">
                           {p.device_fingerprint.slice(0, 12)}...
@@ -206,6 +207,7 @@ export function UserProfilesAdmin({ initialProfiles }: { initialProfiles: Profil
                     </td>
                     <td className="px-4 py-3 text-center">
                       <div className="flex items-center justify-center gap-2">
+                        <Link className="inline-flex min-h-11 items-center rounded px-2 text-xs text-cyan-200 hover:bg-slate-800" href={`/admin/profiles/${encodeURIComponent(p.id)}`}>Activity</Link>
                         {p.email && (
                           <button
                             onClick={() => setExpanded(expanded === p.id ? null : p.id)}
@@ -320,7 +322,7 @@ export function UserProfilesAdmin({ initialProfiles }: { initialProfiles: Profil
                       </td>
                     </tr>
                   )}
-                </>
+                </Fragment>
               ))}
             </tbody>
           </table>
