@@ -1,0 +1,676 @@
+[
+  {
+    "code": "EAE 101",
+    "title": "Introduction to Adult Education: learn, facilitate and evaluate",
+    "slug": "eae-101-introduction-to-adult-education",
+    "url": "/study-resources/guides/eae-101-introduction-to-adult-education",
+    "sections": [
+      {
+        "topic": "Scope, purposes and settings of adult education",
+        "lesson": "Adult education supports people regarded as adults to learn for personal, social, civic and economic purposes. It is broader than a school timetable or a course leading to a certificate. Lifelong learning considers learning across stages of life and in different settings.",
+        "detail": [
+          "Formal learning typically takes place in an organised recognised education system. Nonformal education is also intentional and organised but does not necessarily lead to a formal award. Informal learning can emerge in everyday settings such as work or home without a scheduled course. These categories describe the arrangement, not the quality, worth or difficulty of learning.",
+          "UNESCO's adult learning framework describes literacy and basic skills, continuing education and professional development, and learning that supports active citizenship. These purposes can overlap. A single community workshop might help participants calculate prices, understand a cooperative record and become confident speaking at a meeting. Ask what participants need to be able to do, not only which institutional category covers them."
+        ],
+        "example": "A trading cooperative organises a brief receipt class. Participants first practise unit-price decisions, then interpret a shared balance statement. The training is nonformal even if attendance is recorded; it combines basic numeracy with economic and civic participation.",
+        "check": {
+          "prompt": "An adult learns a shortcut by watching a coworker during an ordinary shift. Is the learning automatically formal because it happened at work?",
+          "answer": "No. Compare it with an intentionally organised course. The observation can be informal even though it has workplace value."
+        }
+      },
+      {
+        "topic": "Adult learners, experience and motivation",
+        "lesson": "Adult learners bring varied experiences, skills, motives and responsibilities. Andragogical models invite teachers to connect new tasks to adults’ goals and experiences. These are useful assumptions to consider, not fixed characteristics of every adult.",
+        "detail": [
+          "Some learners want immediate responsibility for planning their learning. Others may need accessible examples, clear routines or help using a new language. Ask which aspects can reasonably be learner-directed and what boundaries or standards still apply. Provide scaffolded support such as worked examples and cues, then reduce the support when performance improves.",
+          "Experience can support learning or carry assumptions that no longer fit. Invite learners to test beliefs against evidence and explain why an idea works, rather than treating experience as proof. Offer examples connected to employment, family or community goals. Diagnose low engagement through access, usefulness, confidence and feedback before assuming that age or motivation explains it."
+        ],
+        "example": "A cooperative member has kept shop records for years but has never checked unit prices when package sizes differ. The tutor starts with a familiar purchase, shows the unit-price idea and then asks the learner to apply it to a new package comparison without guidance.",
+        "check": {
+          "prompt": "Can adults use a facilitator's worked example and still be developing self-direction?",
+          "answer": "Yes. Guidance can be temporary, useful support. Self-direction also includes choosing strategies and checking progress within agreed goals."
+        }
+      },
+      {
+        "topic": "Needs assessment and learner consultation",
+        "lesson": "Needs assessment identifies the gap between what people can currently do or access and what a valued task requires. It also examines the reasons for the gap before choosing teaching as the response.",
+        "detail": [
+          "Use observations, sample tasks, interviews and available service records to understand the current position. Distinguish a learning gap from an equipment, policy, time or access barrier. A participant who understands a form may still be unable to submit it if internet access is unreliable. Include non-attendees and people from affected groups rather than surveying only regular participants.",
+          "Ask neutral questions about recent tasks and actual problems. Triangulate information across sources; administrative records can show how frequent a problem is but not necessarily why it happens. Document the evidence, uncertainty, practical priorities and people consulted. Be explicit that a workshop may address only part of the problem."
+        ],
+        "example": "A centre receives complaints about online receipts. Sample exercises show learners understand the receipts, but two villages have unreliable phone data. The centre keeps practice support and adds an offline example and an assisted access route rather than treating access as a knowledge failure.",
+        "check": {
+          "prompt": "Which is more informative: asking whether your preferred app is useful or asking people to describe a recent task that went wrong?",
+          "answer": "A description of the recent task is generally less leading and better reveals what the learner actually needs."
+        }
+      },
+      {
+        "topic": "Programme planning and learning objectives",
+        "lesson": "A programme connects a stated need to clear learning objectives, suitable practice, evaluation and practical delivery arrangements. Assessment should give learners a fair opportunity to demonstrate what the objectives name.",
+        "detail": [
+          "Write an objective as a performance that someone can observe, with a criterion or relevant condition where useful. Constructive alignment links the intended outcome, learning activities and method of assessment. For a goal about recognising misleading prices, provide price comparison practice and assess a new comparison instead of relying on attendance or memory of terms.",
+          "Sequence prerequisites before more complex activities. Check staffing, materials, safeguarding, usable space and whether participants can realistically attend. Pilot a small version to see whether activities, workload and time work in practice. Decide on baseline information, success criteria and later review before seeing results; an activity delivered is an output, not necessarily a change in skill."
+        ],
+        "example": "A centre aims for trainees to find three required fields in a realistic invoice. It teaches the fields with sample invoices, then asks learners to find them in a new layout. A short pilot detects that the last task needs a larger print format and two additional minutes.",
+        "check": {
+          "prompt": "If the stated objective is to calculate unit price but the test only asks whether learners attended, what is wrong?",
+          "answer": "The assessment is not aligned with the target skill. Attendance cannot show whether someone can do the calculation."
+        }
+      },
+      {
+        "topic": "Facilitation, practice and feedback",
+        "lesson": "A facilitator organises conditions for learning and helps participants practise relevant skills. Use explanation, demonstration, dialogue and independent practice to suit the objective rather than assuming any one method is always best.",
+        "detail": [
+          "A useful sequence is a concise demonstration, guided practice, then independent performance on a related task. Use examples that resemble situations learners encounter and vary a condition to test transfer. Role-play can help practise conversations or decisions with different responses. Debrief by asking what people tried, why and how they might adapt it elsewhere.",
+          "Make space for people who are less comfortable speaking in a large group. Pairs, turn-taking, written responses or alternate ways to present a task can improve participation. Discuss errors respectfully and avoid unnecessary public identification. When time is limited, retain the practice most closely linked to the target and shorten peripheral tasks."
+        ],
+        "example": "In a class on requesting corrections to an account statement, learners watch a brief example, practise two versions with partners and then handle a new case alone. Their debrief distinguishes reading the figures from explaining an error to another person.",
+        "check": {
+          "prompt": "A lively discussion uses the whole period, so nobody practises the intended skill. What should the facilitator protect next time?",
+          "answer": "Time for relevant attempted performance and feedback. Discussion is valuable when it supports the objective, not if it replaces applying the skill."
+        }
+      },
+      {
+        "topic": "Assessment, transfer and programme evaluation",
+        "lesson": "Assessment gathers evidence about learning; evaluation makes judgements about the programme and its effects. Diagnostic evidence shows starting strengths and gaps. Formative evidence supports improvement during learning. Summative assessment evaluates attainment at an identified completion point.",
+        "detail": [
+          "Align the task with the competency. A learner who can name addition procedures may still be unable to check change under practical conditions. Criterion-referenced assessment compares performance with a stated standard. A rubric should make important features observable, and assessors can compare examples together to reduce inconsistent scoring.",
+          "Distinguish attendance, attainment and transfer. Attainment on a final exercise does not by itself show sustained use at work or home. A later relevant performance check can test transfer. For programme effects, compare baseline and later measures where feasible and consider alternative explanations. Collect only necessary data and keep identifiable results appropriately private."
+        ],
+        "example": "Twenty learners attend and eighteen pass a simulated receipt check. Later, a voluntary follow-up examines whether they apply the method to new purchases. Attendance, simulation results and follow-up each answer a different question.",
+        "check": {
+          "prompt": "What makes useful feedback after a learner calculates a correct subtotal but misreads the final total?",
+          "answer": "Identify the specific missed step, explain how to find the total and give a similar exercise to check the correction."
+        }
+      },
+      {
+        "topic": "Functional literacy, numeracy and language",
+        "lesson": "Functional literacy involves applying reading, writing and related skills in practical contexts. Functional numeracy involves choosing and using quantitative information to handle a real problem, not only recalling an arithmetic rule.",
+        "detail": [
+          "Use authentic or realistic materials such as notices, receipts, timetables and simple forms. Model how to find needed information and interpret it, then ask learners to show both what the text says and what action follows. A learner who reads each word aloud may still need support understanding how instructions fit together.",
+          "Compare quantities and money using units. For unit price, divide the total cost by the amount purchased; when comparing unlike package sizes, put both on the same unit basis. Learning in a familiar language can reveal what someone already understands and help teach new terms. Provide clear presentation, private feedback and varied examples so learners can transfer the method."
+        ],
+        "example": "Pack A costs ₦800 for 400 g, and pack B costs ₦1,500 for 1,000 g. Pack A is ₦2.00 per gram and pack B is ₦1.50 per gram, ignoring other differences. A suitable exercise asks which source figures support that comparison, not only which label shows the smaller total price.",
+        "check": {
+          "prompt": "A notice says a form is due on Thursday before 3 pm. What does a comprehension task test beyond reading the sentence aloud?",
+          "answer": "Whether the learner can identify both parts of the requirement and apply them, for example by rejecting submission at 4 pm Thursday."
+        }
+      },
+      {
+        "topic": "Access, equity and inclusive adult learning",
+        "lesson": "Inclusion means more than accepting applications. The programme must offer a practical way to participate, practise and demonstrate competence despite avoidable barriers.",
+        "detail": [
+          "Review physical access, time, cost, communication, language and technology. Some adults manage rotating shifts or caregiving and may need another schedule. An accessible venue, accurate captions, suitable print and offline options can remove particular barriers. Do not presume a diagnosis, age or other category tells you what every individual needs; invite consultation and check the accommodation works.",
+          "Equity can require different supports while keeping the intended skill and relevant standard comparable. Distinguish a real competency requirement from an incidental barrier: high-speed access is not naturally required to demonstrate a paper-based budget comparison. Where overall rates conceal problems, responsibly disaggregate participation or completion and investigate reasons without publishing private identifiers."
+        ],
+        "example": "A centre uses inaccessible stairs for the only scheduled session. Rather than treating missed attendance as lack of interest, it provides a usable venue and checks transport and timing with those affected. Assessment continues to measure the same administrative task.",
+        "check": {
+          "prompt": "Every learner receives the same uncaptioned recording. Does identical delivery establish equitable access?",
+          "answer": "No. A common format may exclude people who need a usable text route. Accessible alternatives can preserve the same learning objective."
+        }
+      },
+      {
+        "topic": "Community education, participation and livelihoods",
+        "lesson": "Community education can strengthen people's ability to shape local decisions and solve shared problems. Livelihoods education can develop competence and confidence without, by itself, guaranteeing jobs or income.",
+        "detail": [
+          "Start with local priorities and existing assets: people, skills, associations, meeting places, language resources and trusted connections. Make partner duties explicit, including delivery, costs, ownership of resources and follow-up. Invitation alone is not participation; learners should influence relevant choices and see how their input was considered.",
+          "Check whether activities produced changes in practice, not only distributed materials or held meetings. Costs such as attendance fees or lost work hours can exclude people. Plan how people can share knowledge and maintain resources after outside facilitators leave; local support, documented processes and succession can make a useful programme less dependent on short-term funding."
+        ],
+        "example": "A trading association plans to train members to interpret cooperative reports. Members recommend practical examples and two possible session times. Local volunteers are then trained to run practice circles, and the programme checks whether members can raise informed questions at later meetings.",
+        "check": {
+          "prompt": "Does printing and distributing fifty guides prove that members are taking part in community decisions?",
+          "answer": "No. Distribution is an output. Look for evidence that people use the information and participate in decisions."
+        }
+      },
+      {
+        "topic": "Digital, blended and continuing pathways",
+        "lesson": "Digital provision should support learning goals rather than make device ownership the objective. In blended learning, face-to-face and online components each contribute to a planned learning sequence.",
+        "detail": [
+          "Check actual devices, data costs, accessibility and connection quality before making a digital route essential. Offer low-data or offline alternatives where the competency does not require streaming. Asynchronous tasks need clear instructions and a practical way to obtain feedback. Use realistic fictional records instead of unnecessary personal data in practice tasks.",
+          "Recognition of prior learning assesses evidence of what someone already knows or can do against a stated criterion rather than equating years of experience with automatic credit. Keep learning materials under appropriate shared ownership so another facilitator can continue delivery. Plan spaced practice and referral to further opportunities after the initial course."
+        ],
+        "example": "A centre uses a weekly practical session, short downloadable explanations and a workbook that does not require continuous internet. Learners coming from similar work can submit relevant evidence of established skills; any gaps are addressed through additional practice rather than repeating everything.",
+        "check": {
+          "prompt": "Do forum replies and logins measure whether adults learned to make a reasoned comparison?",
+          "answer": "Not alone. Compare their explanations against relevant criteria or ask them to apply the method independently to a new case."
+        }
+      }
+    ]
+  },
+  {
+    "code": "LIT 107",
+    "title": "Creative writing: draft, develop and revise",
+    "slug": "lit-107-creative-writing-draft-develop-and-revise",
+    "url": "/study-resources/guides/lit-107-creative-writing-draft-develop-and-revise",
+    "sections": [
+      {
+        "topic": "Observation and idea development",
+        "lesson": "A written observation gives you material you can return to. Record what changed, who noticed it, and one sensory detail you could use in a scene. Separate observation from proposed meaning: seeing a hand shake is different from knowing the person’s motive. Keep more possibilities than you need.",
+        "detail": [
+          "A premise starts to generate action when a particular person wants something for a reason and meets an obstacle. Freewriting postpones criticism so useful material can emerge; selection and organisation happen later. Sometimes a small constraint makes invention easier by setting limits. If drawing from life, protect private information and check whether people remain identifiable from several details combined."
+        ],
+        "example": "A note reads ‘A torn envelope slid under the counter’. Draft one scene where the clerk needs it before a deadline and another where the clerk must avoid recognising its sender. The same observation makes different premises depending on stakes.",
+        "check": {
+          "prompt": "Why is ‘The speaker gripped the chair’ a more flexible draft note than ‘The speaker was dishonest’?",
+          "answer": "It preserves an observable action that can acquire different meanings rather than prescribing one motive immediately."
+        }
+      },
+      {
+        "topic": "Premise, stakes and scene movement",
+        "lesson": "A workable scene opens a question about whether someone will achieve an immediate objective. A deadline, relationship or possible consequence can define what is at stake. The obstacle can be ordinary, such as a closed office, as long as it matters to this character and creates a real choice.",
+        "detail": [
+          "Look for change between the first and last moment of a scene. A new fact, decision or cost can alter the situation. Setup helps a surprise feel earned without giving the outcome away. Start nearer the important action if preliminary details are not carrying a function. End once the changed situation can be felt, not necessarily after recounting every routine consequence."
+        ],
+        "example": "A student wants a reference before the office closes. Rather than narrating their entire week, begin as the officer retrieves the wrong file. End not merely with a closing clock but with the student choosing whether to admit the form was never submitted.",
+        "check": {
+          "prompt": "What makes a coincidence more difficult to accept when it resolves the final problem?",
+          "answer": "Without earlier groundwork or a credible causal connection, it may make the characters’ choices irrelevant."
+        }
+      },
+      {
+        "topic": "Creating characters through choices",
+        "lesson": "Build character from actions and situations rather than biography alone. Define what a person wants now, what they value and what they would hesitate to sacrifice. The reader can infer traits from a decision that has a consequence. Do not give every supporting figure only the job of helping or opposing the protagonist.",
+        "detail": [
+          "Contradictions can deepen a character when they arise from competing values, uncertainty or changing pressure. A shift in belief becomes more convincing when earlier situations test it and lead to recognisable consequences. Describing a group identity should not replace evidence about an individual’s life, choices and voice."
+        ],
+        "example": "A friend says they dislike confrontation but publicly corrects a false accusation. One interpretation is that loyalty outweighs discomfort in that case. Earlier scenes can establish both values and let the decisive action reveal which matters more under pressure.",
+        "check": {
+          "prompt": "Why give a supporting character a separate goal?",
+          "answer": "It makes their cooperation or opposition a choice with a motive, rather than simply a device for the central character."
+        }
+      },
+      {
+        "topic": "Voice, point of view and distance",
+        "lesson": "The author can invent a voice, including one that uses I. Decide what a narrator or focal character is able to observe, infer and misread. Person and viewpoint do different work: third-person sentence forms do not by themselves grant access to all minds. When shifting perspective, help readers identify who now shapes the scene.",
+        "detail": [
+          "Narrative distance can vary: staying close to sensory experience and thoughts can create immediacy, while moving farther away can condense time or encourage readers to observe patterns. Test changes for purpose rather than technical novelty. A conflicting letter can complicate a character’s memory if the reader gets enough evidence to compare both accounts."
+        ],
+        "example": "Describe a waiting area first through a driver who is late, then through someone who welcomes the delay. The first notices the clock and queue; the second notices a seat near the fan. Different priorities produce distinct details without changing the space.",
+        "check": {
+          "prompt": "How can you preserve uncertainty about a guest’s intentions?",
+          "answer": "Restrict information to a character who sees and interprets the guest’s conduct without direct access to the guest’s thoughts."
+        }
+      },
+      {
+        "topic": "Dialogue, subtext and pacing",
+        "lesson": "Dialogue is selected speech, not a transcription of all conversation. Use it to change an understanding, relationship or decision. Subtext is what can be inferred beneath or beyond the literal reply. A character’s gestures, pauses or refusal to answer may create an effect that overt statements cannot.",
+        "detail": [
+          "Read an exchange for its dynamics. Ask what each speaker wants, how they try to get it, and which replies alter the balance. Use tags or action beats where readers may lose track of the speaker. Remove routine talk when it does not contribute; retain hesitations that reveal a meaningful difficulty or shift. Distinguish voices through syntax, priorities and vocabulary, rather than depending on exaggerated spelling."
+        ],
+        "example": "‘Did you return it?’ ‘It was on the desk at nine.’ The second line avoids confirming the action. If the speaker pushes the still-wrapped object behind a book, the beat can deepen the discrepancy without an explanatory speech.",
+        "check": {
+          "prompt": "What should happen to background facts both speakers already know?",
+          "answer": "Give any necessary disclosure a present reason, perhaps a dispute, accusation or changed decision, rather than making them recite shared facts."
+        }
+      },
+      {
+        "topic": "Description, sensory detail and sound",
+        "lesson": "Readers ordinarily experience place through selected details, not catalogues. Choose details tied to what a character notices, needs or fears. Sensory detail can vary across sound, texture, smell and sight. Establish where actions occur before relying on spatial details to convey mood or influence choices.",
+        "detail": [
+          "Figurative language has a job. A clear comparison can help readers grasp a movement or perception, while several competing images may obscure it. Read for the pace of noticing: a short break can isolate one sound, and a delayed main clause can slow recognition. Direct summary is also useful when a sensation does not need a fully enacted moment."
+        ],
+        "example": "‘The hall was unpleasant’ offers a verdict. ‘The paint felt warm, and something dripped behind the locked ticket window’ places the reader in a more particular experience. Keep only details the scene’s viewpoint or action can use.",
+        "check": {
+          "prompt": "When might you choose ‘She became afraid’ rather than dramatise every bodily reaction?",
+          "answer": "When a summary or transition needs clarity and the reaction is not itself the focus of the scene."
+        }
+      },
+      {
+        "topic": "Poetry, line breaks and compression",
+        "lesson": "Lineation can give words temporary independence before the next line completes the idea. Enjambment carries syntax over a break; a strong syntactic stop can align with an ending. Test alternate layouts aloud and on the page. Sound patterns can help the reader anticipate and remember language, but they should support the poem’s movement or imagery.",
+        "detail": [
+          "Free verse does not require regularly repeated metre or rhyme, but still offers choices about repetition, line length, sound and structure. Try removing filler before adding images or satisfying a rhyme. A refrain can change slightly each time to mark developing concerns. Do not assume the poem’s speaker is the biographical author."
+        ],
+        "example": "Compare ‘At the station / alone’ with ‘At the station alone / I checked the time’. The first briefly sets alone in isolation; the second links it with a larger phrase and gives different weight to the next action.",
+        "check": {
+          "prompt": "Why might it be useful to abandon a rhyme in revision?",
+          "answer": "A rhyme that forces unnatural syntax or weakens the important image may work against the poem’s aims."
+        }
+      },
+      {
+        "topic": "Drama, blocking and playable action",
+        "lesson": "A stage action needs to be playable and comprehensible to an audience. Show actions performers can carry out, and give a short scene an objective someone can pursue. Blocking concerns positions and movement. A late shift across an otherwise empty stage can matter if it corresponds to a changed relationship, an obstacle, or a decision.",
+        "detail": [
+          "Props need continuity: if an actor exits with a letter, the next scene cannot silently assume a different person has it without a handoff. Audio-only drama must use available sound rather than invisible costumes. Silence is useful when it lets the audience attend to an action or infer a tension; it should not merely substitute for missing information."
+        ],
+        "example": "Rather than directing ‘Ayo feels guilty’, write ‘Ayo folds the receipt carefully, then slips it into a different envelope when the guard looks away’. The actor can play the observable choice without the page dictating a private emotion.",
+        "check": {
+          "prompt": "What should you do after several readers disagree about who holds the letter?",
+          "answer": "Clarify the handoff in playable action or motivated speech, then try it in another read-through."
+        }
+      },
+      {
+        "topic": "Revision, workshop and editing",
+        "lesson": "Revision can change large decisions, including structure, viewpoint, stakes or order of revelation. Local editing focuses on clarity and consistency of sentences. Proofreading catches surface slips near the end. Fix the most consequential issue first so you do not spend time polishing material that will later be removed.",
+        "detail": [
+          "Useful workshop feedback names a purpose, a moment and an observed effect. Ask where a particular kind of confusion started, rather than requesting a global rating. Compare comments against your own intent. Preserve versions when testing alternatives. Contradictory observations may show two possible readings, which can be useful if the work is clear about the possibilities it wants to invite."
+        ],
+        "example": "If most readers cannot tell why a late decision matters, try giving the goal an earlier consequence instead of correcting just the ending’s punctuation. Save the old version and test whether the change makes the ending stronger without making it entirely predictable.",
+        "check": {
+          "prompt": "What makes ‘This line disrupted the point of view’ actionable?",
+          "answer": "Name the line, explain which perspective the earlier writing established, and identify what new knowledge caused the confusion."
+        }
+      },
+      {
+        "topic": "Genre choices, attribution and responsible sharing",
+        "lesson": "Different genres ask readers to trust different things. Fiction may invent people and events. Memoir ordinarily makes claims about lived experience, so reconstructed conversations and uncertain memories deserve transparent handling. Labelling an imagined announcement or document avoids giving it an institutional authority it does not have.",
+        "detail": [
+          "Writers can learn how a technique works without claiming another author’s wording. Credit influences where appropriate, and verify permission, licence or another lawful basis for retained material before publishing. Workshop circulation does not automatically permit publication of identifiable private information. Keep versions, and check venue expectations about format, rights and genre before submitting."
+        ],
+        "example": "You admire how a published poem alternates short commands with long descriptions. Study that contrast, then write new wording around a completely different scene. If you instead carry over an actual passage, attribution alone does not settle whether republication is permitted.",
+        "check": {
+          "prompt": "How can a writer use regional expressions without turning them into decoration or caricature?",
+          "answer": "Learn the meanings and contexts, give speakers distinct situations, and ensure the choices serve both character and comprehension."
+        }
+      }
+    ]
+  },
+  {
+    "code": "PAD 203",
+    "title": "Descriptive Statistics for Public Administration: Reading Service Data",
+    "slug": "pad-203-descriptive-statistics-in-public-administration",
+    "url": "/study-resources/guides/pad-203-descriptive-statistics-in-public-administration",
+    "sections": [
+      {
+        "topic": "Units, variables and administrative populations",
+        "lesson": "Administrative statistics describe records for a stated public-service question. Define the target population, period, unit of analysis and source first. A row might represent a household, person, service visit or office-month. Counting one kind of row does not necessarily count another kind of unit.",
+        "detail": [
+          "Nominal categories identify groups without order, such as district name. Ordinal categories have an order without established spacing, such as urgency rating. Numeric discrete values count events; duration is a continuous measurement. Ratios of durations are meaningful because zero means no elapsed time, unlike ratios of calendar year numbers.",
+          "IDs can contain digits without measuring quantity. Keep significant leading zeros and avoid averaging codes. For a repeated monthly office record, office and month together may form the identifying pair. Data source coverage and exclusions determine which population a total can represent."
+        ],
+        "example": "A register lists 160 visits for 95 distinct IDs during May. Repeat visits explain why visit totals and user totals differ. If 12 records lack an ID, report the available count of documented unique users and explain that incomplete identification could affect the actual distinct-user total.",
+        "check": {
+          "prompt": "A dashboard has one row for each payment and a household can make several payments. Which method reports unique matched households?",
+          "answer": "Count distinct valid household IDs over the selected period, not payment rows."
+        }
+      },
+      {
+        "topic": "Ratios, rates and denominators",
+        "lesson": "A proportion divides a subset by a containing eligible total. A rate can standardise counts by exposure such as residents, visits or operating days. Choose the time period and case grain before computing the statistic, and ensure those eligible for the denominator could contribute to the numerator.",
+        "detail": [
+          "Compare equal scaling: incidents per 1,000 residents = incidents/population×1,000. A rate may be fractional even if events are integers. Percentage points are the absolute difference of percentages; relative change compares the difference with the starting value.",
+          "To combine group rates with unequal denominators, sum the numerators and denominators before dividing. An average of percentages without weights may answer a different question. In an administrative flow, applications received and cases closed that month need not represent the same cohort; state whether the figure represents operational throughput or same-cohort completion."
+        ],
+        "example": "Branch X reaches 32 of 40 eligible users (80%); Y reaches 48 of 120 (40%). Together that is 80 of 160, or 50%, not the equally weighted average of 60%. X has a higher share but Y serves more in total.",
+        "check": {
+          "prompt": "An approval share increases from 20% to 25%. Calculate the percentage-point increase and the relative increase.",
+          "answer": "The absolute increase is 5 percentage points. Relative increase is (25−20)/20=25%."
+        }
+      },
+      {
+        "topic": "Frequency tables and grouped distributions",
+        "lesson": "A frequency table counts observations in categories or intervals. Relative frequency divides by the relevant total. Cumulative frequency adds counts through ordered categories or classes. Subtract two cumulative values to recover the number of observations in their nonoverlapping interval.",
+        "detail": [
+          "Define class boundaries so each valid observation belongs in exactly one class. A class 10–<20 includes 10 and excludes 20. Explain missing data and state whether percentages use valid responses or all records. An open-ended interval permits a frequency count but has no midpoint without further assumptions.",
+          "The grouped mean is an estimate obtained by multiplying each interval midpoint by its frequency and dividing the summed products by total frequency. For unequal bin widths, frequency density is count divided by width so area, rather than unadjusted bar height, represents the count."
+        ],
+        "example": "A waiting register has 5 cases in 0–<10 minutes, 8 in 10–<20 and 7 in 20–<30. The cumulative count below 20 is 13. Midpoint-weighted mean = (5×5+8×15+7×25)/20 =16 minutes. It is an estimate because exact waits inside each interval are not available.",
+        "check": {
+          "prompt": "The cumulative count below 12 minutes is 9 and below 20 is 21. How many observations are in 12–<20?",
+          "answer": "21−9=12 observations."
+        }
+      },
+      {
+        "topic": "Data visualisation and interpretation",
+        "lesson": "Choose a display to match the comparison. A bar chart compares distinct groups; a histogram shows the distribution of intervals for a numeric variable; a scatter plot shows paired values; a time plot preserves calendar order. Box plots compare medians and spread. Use long enough labels to define units, populations, periods and sources.",
+        "detail": [
+          "Bars are generally compared by length, so a truncated baseline can exaggerate differences. Histogram bars are adjacent intervals, and when widths differ their heights should use density if area represents count. A 25% share on a pie corresponds to 90 degrees by multiplying the share by 360.",
+          "A graph must show changes in definitions or missing periods honestly. An absent observation is not zero. Pair a raw-count map with an exposure-adjusted rate map when comparing regions of different population. Use equivalent axes or clearly separate panels when compared variables have unlike scales."
+        ],
+        "example": "A report shows calls in two regions: A records 120 calls among 3,000 residents and B records 200 among 10,000. A total-count bar chart shows more calls in B, but the rates are 40 and 20 per 1,000 respectively. Either display is valid for its question; show both when the distinction matters.",
+        "check": {
+          "prompt": "A chart of two office totals, 101 and 103, shows bars starting at 100. What visual issue should be noted?",
+          "answer": "Their drawn lengths appear in a 1:3 ratio despite actual totals 101:103. A zero baseline is better if comparing magnitudes by bar length."
+        }
+      },
+      {
+        "topic": "Centre, ranks and weighted averages",
+        "lesson": "A mean sums values and divides by their number; it uses actual magnitudes. A median uses the central ordered rank, or average of the middle two for even-sized numeric data. Mode identifies the most frequent value or category. These answer different questions and can diverge sharply under skew.",
+        "detail": [
+          "A weighted mean is the sum of each value multiplied by its weight, divided by total weights. To combine branch means, weight each by its case count unless another weighting explicitly fits the question. Do not average means from very different sample sizes as though they describe equal numbers of cases.",
+          "Recover a group total by multiplying its mean by its count. Adding a constant to every observation increases the mean by the constant. Recheck whether an outlying observation represents a real case before excluding it; medians are useful because their ranks are less affected by distant magnitudes."
+        ],
+        "example": "Waiting times 5, 9, 11, 11 and 34 have mean 14, median 11 and mode 11. If 34 reflects one legitimate unusual case, it may matter for workload even though the median better describes a typical visit. Report both a usual wait and evidence about the longer tail.",
+        "check": {
+          "prompt": "A small group of 5 cases averages 20 minutes and a group of 15 averages 12. What is the combined mean?",
+          "answer": "(5×20+15×12)/20=280/20=14 minutes."
+        }
+      },
+      {
+        "topic": "Spread, variability and standardisation",
+        "lesson": "Range is maximum minus minimum; interquartile range is upper quartile minus lower quartile. The IQR describes middle-half spread and is less responsive to extreme observations than the range. A larger standard deviation means greater dispersion around the mean on the same numeric scale.",
+        "detail": [
+          "Variance divides the sum of squared deviations from the mean by N for a population, or by n−1 for the usual sample-variance estimate. Standard deviation takes its square root and returns to the original units. Scaling data by a constant scales SD by that constant's magnitude and variance by its square.",
+          "A z score is (value−mean)/SD when SD is nonzero, indicating deviations from the mean in SD units. A common exploratory flag uses lower fence Q1−1.5×IQR and upper fence Q3+1.5×IQR. An unusual point is a reason to verify, not an instruction to erase it."
+        ],
+        "example": "Treat waits of 6, 9 and 12 as the full population. Their mean is 9; squared deviations are 9, 0 and 9, so variance is 18/3=6 minutes² and SD is √6 minutes. If treated as a sample for estimating population variance, the usual denominator is 2, giving 9 minutes².",
+        "check": {
+          "prompt": "For Q1=7 and Q3=15, find the upper 1.5×IQR fence. Is 28 beyond it?",
+          "answer": "IQR=8 and the upper fence is 15+12=27. A value of 28 is beyond the fence and should be investigated."
+        }
+      },
+      {
+        "topic": "Time series, comparisons and index numbers",
+        "lesson": "A time series follows the same measure over time. Distinguish longer-run trend, regularly recurring seasonal patterns and short-run variation. Keep calendar elapsed times visible and compare like seasons where useful, since one short period may give a misleading view.",
+        "detail": [
+          "An index with base 100 is 100×current quantity/base quantity. An index of 110 means the current quantity is 10% above its base. Comparing two index values uses their ratio or relative difference; a move from 110 to 121 is an 11-point rise and a 10% relative rise.",
+          "A moving average smooths short fluctuations but may hide rapid shifts and needs clearly stated window rules. Document changes in territorial coverage, definitions and data quality. Expenditure changes can reflect prices, real quantities or both; distinguish nominal and price-adjusted figures when relevant."
+        ],
+        "example": "Consider three monthly counts 22, 34 and 43. The centred three-month average is 33. If the middle month has a yearly surge, a multi-year month-to-month comparison may show seasonality rather than a persistent trend. For a base quantity of 40 and a later 48, the later index is 120.",
+        "check": {
+          "prompt": "A permit index rises from 80 to 100. What is the relative increase from the first to the second?",
+          "answer": "(100−80)/80=25%. The index-point change is 20."
+        }
+      },
+      {
+        "topic": "Cross-tabulations and subgroup comparisons",
+        "lesson": "A cross-tabulation summarises two categorical variables together. A joint count lies in a single cell. A marginal total sums the categories of the other variable. A conditional percentage divides by the total of the stated group, while a joint percentage divides by the whole table's eligible total.",
+        "detail": [
+          "The numerator may be identical in two statements but the denominators differ: “among rural applicants, share approved” and “among approved applicants, share rural” answer different questions. Label row or column denominators to make the calculation traceable.",
+          "Aggregates can mislead when subgroups have different mix. Use breakdowns by relevant factors and report their sizes without exposing identifying details for tiny groups. Do not infer that the same overall outcome means groups share the same within-stratum performance."
+        ],
+        "example": "A table has 24 approved out of 40 rural applications and 36 approved out of 80 town applications. Rural approval is 24/40=60%; town approval is 36/80=45%. Rural approvals are 24/60=40% of all approvals and 24/120=20% of all applications.",
+        "check": {
+          "prompt": "Of 80 applications, 20 were approvals from branch A. Branch A received 30 total applications and there were 40 approvals across branches. Find A's within-branch approval rate and A's share of approvals.",
+          "answer": "A's approval rate is 20/30≈66.7%; its share of all approvals is 20/40=50%."
+        }
+      },
+      {
+        "topic": "Association, simple fitted lines and interpretation",
+        "lesson": "Use a scatter plot to inspect the relationship between paired numeric variables. Pearson correlation ranges from −1 to +1 when the statistic is defined. It measures linear direction and strength. A near-zero value does not rule out a curved relationship, and a strong value does not establish causation.",
+        "detail": [
+          "A fitted line ŷ=a+bx gives a prediction at a specified x. Its slope b is the predicted change in y per unit of x; the intercept a is the predicted value at x=0 and may be outside the meaningful scope. Residual means observed y minus predicted y.",
+          "Check for influential observations, subgroup differences and variables that may affect both measurements. Report the observed input range because extrapolating outside it assumes stability not directly observed. Describe the association without claiming that a management change caused the result from the plot or fit alone."
+        ],
+        "example": "A model predicts processing time as 12+0.8x minutes based on the count of queued cases x. At x=10 it predicts 20 minutes. If actual time is 17, observed minus predicted is −3 minutes. The slope is a fitted association; it does not prove that an extra case alone caused precisely 0.8 extra minutes.",
+        "check": {
+          "prompt": "A line gives ŷ=30−2x. At x=4, observed y=25. Find predicted y and residual.",
+          "answer": "Predicted y=30−8=22. Residual=25−22=3."
+        }
+      },
+      {
+        "topic": "Responsible administrative summaries",
+        "lesson": "Good public summaries describe the scope, sources and limitations. Record numerator, denominator, missingness, units, definitions, version and time period. A missing outcome is not a measured zero; an empty denominator makes a rate undefined. Publish methods alongside results so readers can interpret and reproduce calculations.",
+        "detail": [
+          "Where definitions change, compare measured outcomes on a consistent basis if possible or clearly mark the discontinuity. Count distinct users rather than duplicated visits when the indicator concerns people. Keep full computational precision and apply the declared rounding rule at display time to reduce artificial discrepancies.",
+          "Open statistical methods and reporting do not require releasing sensitive individual records. Use disclosure checks for small groups and aggregate accordingly. A convenience or self-selected sample describes its observed respondents, not necessarily all intended users. Descriptive differences do not demonstrate causation or misconduct."
+        ],
+        "example": "A portal invites 200 users; 50 respond and 35 express satisfaction. Report that 70% of respondents expressed satisfaction, and that 17.5% of all invitees returned an affirmative response, alongside the 25% overall response rate. This does not imply that the other 150 invitees were dissatisfied.",
+        "check": {
+          "prompt": "A region has no eligible users for a pilot in one month. Should its completion rate be 0%?",
+          "answer": "No. With no eligible users the denominator is zero and the rate is undefined; report no eligible cases for that period."
+        }
+      }
+    ]
+  },
+  {
+    "code": "HIS 205",
+    "title": "Foreign policy decisions, instruments and evaluation",
+    "slug": "dec03-his205-foreign-policy-decisions-instruments-and-evaluation",
+    "url": "/study-resources/guides/dec03-his205-foreign-policy-decisions-instruments-and-evaluation",
+    "sections": [
+      {
+        "topic": "Foreign policy as an object of study",
+        "lesson": "Foreign policy concerns authorised choices and actions directed towards the external environment. Foreign policy analysis asks who made a choice, what alternatives were considered, which constraints shaped it and how it changed. Distinguish policy goals, official instruments, observed behaviour and eventual outcomes.",
+        "detail": [
+          "A stated policy does not always represent a detailed commitment, and not every event with international consequences is a government policy. Analysis can compare public words with budgets, laws, instructions and implementation records. Define an outcome concretely before choosing an explanation; 'the official document was released' is a different observation from 'other governments changed their behaviour.'"
+        ],
+        "example": "A ministry announces an international student-mobility initiative. An analyst can test adoption by reviewing the authorised plan, activity by examining newly funded programmes, and outcomes by comparing actual student participation with a baseline.",
+        "check": {
+          "prompt": "Why should implementation not be inferred from an official press release alone?",
+          "answer": "A release can establish an announcement; expenditure, administrative changes and results need separate evidence."
+        }
+      },
+      {
+        "topic": "Levels of analysis and causal evidence",
+        "lesson": "Individual-level explanations examine leaders' beliefs, experience and perceptions. State-level explanations consider domestic institutions, resources, coalitions and policy processes. System-level explanations focus on external conditions such as relative power, dependencies and global rules.",
+        "detail": [
+          "Levels are analytical lenses, not mutually exclusive causes. A study should explain how a factor at one level affected choices through a visible mechanism. Distinguish a permissive condition from a specific cause and consider different effects when circumstances are similar. A single outcome does not let a researcher infer the most important level without additional evidence."
+        ],
+        "example": "Three neighbours face the same fall in commodity prices but adopt different approaches. A common external shock helps explain timing; differences in import dependence or political coalitions may explain why their policies diverged.",
+        "check": {
+          "prompt": "Why not label the shock a complete explanation simply because it preceded the decisions?",
+          "answer": "It leaves both the decision mechanism and the cross-country variation unexplained."
+        }
+      },
+      {
+        "topic": "Foreign policy actors and domestic constraints",
+        "lesson": "Foreign policy is rarely made by a single actor in isolation. Executives and foreign ministries often shape policy, while legislatures, courts, agencies, regional governments or professional groups can affect particular choices. Actual powers vary. Trace the mandate, veto or approval path rather than assuming one institutional form fits every state.",
+        "detail": [
+          "Domestic concerns can matter because voters, employers, interest groups and communities experience costs or benefits differently. Bias toward organised voices can obscure less visible impacts. Policy makers may negotiate acceptable terms externally while seeking support for those terms internally. Distinguish stated pressure from evidence that it affected deliberation."
+        ],
+        "example": "A trade minister prefers an adjustment; parliament controls finance for implementation. Industry supports the change but administrative offices have limited capacity. The viable option depends on the overlap among external acceptability, domestic authority and implementation capacity.",
+        "check": {
+          "prompt": "Which evidence would show lobbying affected the decision rather than merely happening simultaneously?",
+          "answer": "Decision records or credible accounts linking arguments, agenda changes or votes to the lobbying."
+        }
+      },
+      {
+        "topic": "Decision models and bounded rationality",
+        "lesson": "Allison's decision-model comparison distinguishes a rational policy or unitary actor lens, organisational process and bureaucratic politics. A rational actor analysis treats policy as a relatively coherent choice among alternatives given objectives and constraints. Organisational process analysis highlights routines and capacities; bureaucratic politics examines bargaining among officials with different priorities and leverage.",
+        "detail": [
+          "These lenses describe explanatory expectations rather than labels to guess from outcomes alone. Evidence on written options, standard procedures and negotiations between offices helps tell them apart. Bounded rationality adds limits of time, information and attention: officials may settle on an adequate choice instead of calculating an optimum over every possible option."
+        ],
+        "example": "A fast policy shift uses an existing export licensing form despite a new objective. Organisational routines may explain the available template. If ministries explicitly exchange concessions about which agency supervises it, bargaining helps explain the final arrangement.",
+        "check": {
+          "prompt": "Does using administrative routines prove officials made no purposeful choice?",
+          "answer": "No. Routines can constrain usable options while officials still choose goals or negotiate among alternatives."
+        }
+      },
+      {
+        "topic": "Perception, uncertainty and decision quality",
+        "lesson": "Officials must choose when evidence is incomplete or contested. Perceptions can be influenced by past experience, framing, trust and incentives. Common risks include interpreting ambiguous evidence to confirm an existing belief or suppressing dissent to maintain group agreement.",
+        "detail": [
+          "Improve reasoning by stating assumptions, considering plausible alternative explanations, identifying observations that would change a view and revisiting choices when new information arrives. Alternative scenarios are not predictions; they test how robust a policy is under different conditions. Assess a decision using what was reasonably known at the time, not future results alone."
+        ],
+        "example": "A government thinks neighbouring customs checks target its products. One explanation is political discrimination; another is a new software validation system affecting many imports. Compare inspection data across exporters and ask what each explanation predicts before changing policy.",
+        "check": {
+          "prompt": "What is hindsight bias in reviewing a policy failure?",
+          "answer": "Treating an outcome that later became clear as though it must have been obvious at the earlier decision date."
+        }
+      },
+      {
+        "topic": "Policy instruments, leverage and trade-offs",
+        "lesson": "Foreign policy instruments include diplomacy, international agreements, assistance, economic measures, information and participation in institutions. A choice of instrument should match a plausible mechanism: finance can reduce implementation costs, technical cooperation can build capacity, and a review process can improve accountability.",
+        "detail": [
+          "Assess feasibility, legal authority, expected behavioural responses, unintended consequences and credible follow-up. Combining instruments may strengthen policy but also strain capacity or produce conflicting incentives. Dependence can convey leverage, but the target may have alternative partners and an instrument can affect third parties disproportionately. Avoid assuming that the most visible measure is the most effective."
+        ],
+        "example": "To improve food safety in a shared market, governments can select joint testing protocols, technical assistance or restricted market entry with safeguards. Compare what each changes directly and who bears costs. A test protocol fixes measurement; assistance addresses capacity; entry rules change access conditions.",
+        "check": {
+          "prompt": "Why consider substitute markets before treating access to one market as decisive leverage?",
+          "answer": "The target's dependence depends on whether it can realistically change partners, products or supplies."
+        }
+      },
+      {
+        "topic": "Foreign economic policy and interdependence",
+        "lesson": "Foreign economic policy includes trade, investment, finance and development choices that relate a domestic economy to others. A measure often produces different effects for producers, consumers and intermediaries. Interdependence connects states, but it can be asymmetric because one side can replace partners or absorb disruption more easily.",
+        "detail": [
+          "Evaluate project terms, adjustment costs and institutions rather than assuming increased flows benefit every group. Trade policy review and data disclosure can improve understanding; mechanisms differ from dispute settlement or decisions changing national law. Consider both the direct objective and effects on complementary or competing domestic policies."
+        ],
+        "example": "An import rule helps local producers compete but increases costs for firms using imported inputs. An analyst compares margins, consumer prices, substitution and the time in which producers can expand instead of judging from an import statistic alone.",
+        "check": {
+          "prompt": "If exports rise after a policy change, what alternative causes should be checked?",
+          "answer": "Exchange rates, world demand, price movements and unrelated supply improvements may explain the rise."
+        }
+      },
+      {
+        "topic": "Nigeria's stated objectives and historical context",
+        "lesson": "Section 19 of Nigeria’s Constitution lists foreign policy objectives concerning national interest, African integration and unity, international cooperation and peace, respect for international law and treaty obligations, peaceful settlement and a just world economic order. This sets out stated principles; an analysis still needs dated evidence about choices and results.",
+        "detail": [
+          "The Treaty of Lagos launching ECOWAS in 1975 offers a historical entry point for studying Nigerian regional engagement. The Ministry of Foreign Affairs’ 4D policy page identifies Demography, Development, Diaspora and Democracy as pillars of a particular administration framework. Distinguish this dated policy framing from the constitutional statement. Do not infer current ECOWAS membership or policy performance from a historical founding document alone."
+        ],
+        "example": "For student mobility, an analyst might compare a constitutional commitment to African integration, a ministry programme under a stated policy pillar and actual qualification recognition by institutions. The three pieces show principle, instrument and implementation separately.",
+        "check": {
+          "prompt": "Why check current membership and effective rules before applying an old ECOWAS treaty description?",
+          "answer": "A founding record establishes an historical arrangement, not current participation or how present rules are implemented."
+        }
+      },
+      {
+        "topic": "Comparing policy choices across cases",
+        "lesson": "Comparative foreign policy examines why governments facing comparable problems adopt different instruments, or why different settings produce similar choices. Pick cases and times deliberately, decide what is comparable and trace policy differences using evidence, not stereotypes about state size.",
+        "detail": [
+          "A smaller economy may use institutional membership, joint bargaining or issue-specific expertise to increase leverage, but the working strategy depends on partners, constraints and alternatives. A most-similar comparison tries to keep several conditions broadly alike while examining a relevant difference; it does not eliminate all confounding. Historical comparisons also require checking whether apparently similar labels refer to the same choices."
+        ],
+        "example": "Two neighbouring states face the same global transport disruption. One increases regional purchasing, another spreads purchases across suppliers in other markets. Compare warehouse capacity, treaty commitments and replacement costs to understand why each choice was feasible.",
+        "check": {
+          "prompt": "Can analysts infer that a model works for all small states from one effective coalition?",
+          "answer": "No. Identify the mechanism and conditions, then test it in other contexts or limit the claim."
+        }
+      },
+      {
+        "topic": "Implementation, evaluation and policy learning",
+        "lesson": "An implementation chain connects an authorised decision to implementing agencies, resources, timeline, outputs and outcomes. Different failure modes require different responses: no funds, unclear authority and unexpected external change are not interchangeable explanations. Inspect each link in the chain before attributing a result to poor commitment.",
+        "detail": [
+          "Evaluation asks whether a policy remains relevant, is coherent with others, meets objectives, uses resources efficiently, contributes to wider effects and can sustain benefits. These criteria, adapted from OECD guidance, are lenses rather than a universal checklist for every enquiry. Document baseline, comparison evidence, learning and what would justify revising or ending the policy."
+        ],
+        "example": "A cross-border training initiative certifies 200 participants; its goal was faster credential recognition. Verify the certificates as an output, then compare processing time and comparable cases before inferring policy effects.",
+        "check": {
+          "prompt": "What if implementation is complete but the desired change does not occur?",
+          "answer": "The policy may have had a design flaw, the assumed mechanism may not operate, or external conditions may have changed. Evidence helps distinguish explanations."
+        }
+      }
+    ]
+  },
+  {
+    "code": "BUS 303",
+    "title": "Research Methodology Study Guide",
+    "slug": "bus-303-research-methodology",
+    "url": "/study-resources/guides/bus-303-research-methodology",
+    "sections": [
+      {
+        "topic": "Research questions and proposals",
+        "lesson": "Turn a management concern into an evidence question, then specify who or what is studied and what evidence a realistic project can obtain.",
+        "detail": [
+          "A manager asks what should be done; a research question asks what can be discovered. Complaints about late deliveries might become a question about whether delay is associated with refunds for orders in two named outlets during one quarter. The objective then states an action the research can perform: estimate, describe, compare or explain. A directional hypothesis makes a falsifiable prediction, not a recommendation. Exploratory work can map unknown barriers, descriptive research estimates frequencies, and explanatory research investigates a proposed relationship.",
+          "Choose the unit of analysis before choosing the unit of measurement: daily records may be used to compare outlets. Boundaries chosen deliberately are delimitations, unlike unavoidable limitations. In a proposal, explain practical significance, clarify research questions, and detail recruitment, measurement and analysis before preparing the timeline.",
+          "One way to organise an investigation is to move from problem definition through design, field collection, analysis and reporting. Inductive reasoning develops an explanation from observed patterns; deduction derives a prediction from a theory and checks it. Many projects use both. A proposal should make the next phase executable with realistic timing and decision rules."
+        ],
+        "example": "An Oye-Ekiti distributor cannot check five years of paper logs before the fieldwork deadline. It limits its study to eight recent weeks at two depots and estimates the relationship between late dispatch and return requests. That scope protects feasibility without claiming national relevance.",
+        "check": {
+          "prompt": "Which unit is compared if each depot contributes weekly logs but results compare depots?",
+          "answer": "The depot. The weekly logs supply measurements."
+        }
+      },
+      {
+        "topic": "Literature and conceptual models",
+        "lesson": "Read across relevant studies and make a diagram showing which variables may be connected and why.",
+        "detail": [
+          "Use primary studies for their actual methods and data, and reviews to discover bodies of literature. Record search terms, filters and inclusion rules. A synthesis compares what studies agree on, where they diverge and whether their samples, context and measurement explain the differences. A legitimate gap can be an under-studied population or ambiguous mechanism rather than the absence of any prior research.",
+          "Draw the predictor, outcome and other plausible roles. A mediator is a proposed pathway through which the predictor works. A moderator changes the strength or direction of a relationship. A conceptual link is not itself evidence; operationalise constructs through observable items and link each measure to its role. Consider whether a third variable might explain both exposure and outcome.",
+          "A variable differs across cases or times; a constant is deliberately fixed or observed not to vary within the comparison. If every outlet is observed for four weeks, window length is constant in that analysis, but the number of stockouts can vary."
+        ],
+        "example": "Suppose ordering training is predicted to improve stock accuracy because staff learn to recognise duplicate orders. That recognition skill is a proposed mediator. If improvement is larger only in stores with stable internet, stability might moderate the relationship.",
+        "check": {
+          "prompt": "Does a source summarising four published studies count as a primary study of the firms?",
+          "answer": "No. It is secondary for those firms, although it can be a useful synthesis."
+        }
+      },
+      {
+        "topic": "Research design and causal claims",
+        "lesson": "Match design to the claim; a comparison can be informative without proving a policy worked.",
+        "detail": [
+          "A cross-sectional study captures a snapshot. A panel follows the same units across time. Case studies examine bounded settings in depth and may combine records and interviews. Explanatory sequential mixed methods begin with quantitative patterns and use qualitative work to explain them. Design choices should match the question rather than the newest available technique.",
+          "Causal inference requires temporal order, a corresponding change and a defensible account of rival explanations. Random assignment improves baseline comparability in expectation but does not replace good implementation. Quasi-experiments study interventions without random allocation. History, selection and reactivity can distort conclusions. Internal validity concerns the strength of attribution; external validity concerns application outside the studied case. Repeat observations and standardisation can improve interpretation."
+        ],
+        "example": "A chain introduces a coupon at three outlets while fuel prices fall. Post-launch sales improve, but lower transport costs offer a history explanation. Comparison outlets and pre-intervention trends help assess the coupon claim without pretending that the outlets were randomised.",
+        "check": {
+          "prompt": "Does observing the policy before the change prove causation?",
+          "answer": "No. It establishes temporal order, leaving competing explanations unresolved."
+        }
+      },
+      {
+        "topic": "Population, sampling and field recruitment",
+        "lesson": "Separate whom you want to describe from the list you can reach, the people you invite, and those who actually respond.",
+        "detail": [
+          "The target population and sampling frame differ if a list is incomplete. A probability design gives eligible units a known, positive selection chance under the design. Stratified random sampling draws from each defined group; one-stage cluster sampling draws groups then includes their eligible units. Systematic sampling uses a random start and a fixed interval. Inspect frame order for repeated patterns related to the interval.",
+          "Purposive recruitment aligns with questions needing specialised experience but does not provide a population prevalence estimate by itself. Coverage and nonresponse differ: the first is exclusion from the frame or reachable mode, the second is a lack of response among invited eligible units. Oversampling a small group can support its comparison; aggregate estimates may need suitable weighting."
+        ],
+        "example": "A survey invites 200 eligible merchants and hears from 120, a 60% basic response rate. If many traders who never use email were left off the frame, the survey has a coverage issue regardless of the observed response rate.",
+        "check": {
+          "prompt": "A researcher randomly samples outlets separately within small, medium and large groups. Which design is this?",
+          "answer": "Stratified random sampling."
+        }
+      },
+      {
+        "topic": "Measurement, reliability and validity",
+        "lesson": "A measurement procedure must define what it captures, produce usefully consistent observations, and support the intended interpretation.",
+        "detail": [
+          "Nominal measurements distinguish categories, ordinal measurements rank categories, interval measurements assume equal steps without a true zero, and ratio measurements have meaningful zeros as well as equal steps. Single ordered satisfaction responses do not guarantee equally spaced differences. Define whether an invoice count includes reversed or duplicated invoices, and specify a reporting window.",
+          "Reliability can involve stability over time, agreement between raters, or consistency among items. Validity concerns whether evidence supports an interpretation for a purpose. Experts can assess coverage of the domain; a relevant external outcome can provide criterion-related evidence. Consistency alone does not validate a scale, especially when repeated items capture the wrong concept."
+        ],
+        "example": "A firm operationalises service failure as a distinct ticket that remained unresolved after 48 hours, excluding duplicate tickets for the same issue. Two analysts independently code the same 40 tickets and investigate disagreements before checking whether the code predicts renewal.",
+        "check": {
+          "prompt": "Can a scale consistently overstate costs and still be reliable?",
+          "answer": "Yes. Its readings are consistent, but the bias weakens their accuracy for the intended use."
+        }
+      },
+      {
+        "topic": "Surveys, interviews and observation",
+        "lesson": "Choose instruments based on what people know, what they can recall and what can be directly observed.",
+        "detail": [
+          "Avoid leading questions and separate double-barrelled items. Response categories should not overlap and should cover relevant answers. Cognitive pretesting asks respondents to explain their interpretation or recall process. Translation should aim for equivalent meaning and be piloted locally rather than assuming literal wording conveys the same concept.",
+          "Use neutral interview prompts and note where a supervisor's presence could influence answers. Use an observation schedule that defines behaviours, times and units consistently. Secondary records come from an earlier purpose and require checking completeness, definitions and timing before use. Comparing client recall with observed waiting times can help understand why two measures do not agree.",
+          "Questionnaires can use open responses for unforeseen meanings or closed choices for comparisons. At field editing, check blanks, skip logic and consistency while approved clarification is still possible. Mark missing responses using the agreed procedure and never make up a response."
+        ],
+        "example": "Replace 'How efficient and courteous was our outstanding support?' with two neutral questions about speed and courtesy. For speed, compare arrival-to-service records with reported experience; a wait of five minutes might feel longer on a hot day.",
+        "check": {
+          "prompt": "How can a test interviewer discover the meanings people assign to 'regular purchase'?",
+          "answer": "Ask respondents to describe what that phrase meant as they chose an answer."
+        }
+      },
+      {
+        "topic": "Quantitative evidence and test selection",
+        "lesson": "Choose a test by the research question, variable types, independence or pairing, and assumptions; interpret the effect rather than a threshold alone.",
+        "detail": [
+          "Paired t-tests examine within-unit differences; ANOVA compares means across groups when assumptions fit. Chi-square independence tests use counts across categorical combinations and need suitable expected counts. A one-proportion z-test relies on sufficiently large expected success and failure counts under the null for its normal approximation. A rank-sum test compares two independent ordered distributions; a median interpretation generally needs additional conditions about distribution shapes.",
+          "Pearson r summarises linear association, not causation. Simple linear regression expresses a conditional mean outcome as a linear function of one predictor. A p-value assumes the null and reference model; a large value does not prove no effect. Report magnitude and a suitable uncertainty interval. Before running tools, document missing data and assumptions.",
+          "A typical chi-square test of independence asks whether two categorical variables are associated in one sample. A test of homogeneity usually samples from several groups and asks whether a categorical outcome is distributed similarly across them. The contingency-table computation can be identical, but sampling and the research claim differ."
+        ],
+        "example": "Suppose a paired study estimates a ₦400 reduction per order after routing changes. An uncertainty interval spanning a ₦900 decrease to a ₦100 increase leaves room for meaningful savings and small losses. Even if the decision deadline is near, do not treat that estimate as proof.",
+        "check": {
+          "prompt": "Which analysis compares paired before–after mean processing times when its assumptions fit?",
+          "answer": "A paired t-test on the within-business differences."
+        }
+      },
+      {
+        "topic": "Qualitative analysis and integration",
+        "lesson": "Treat qualitative analysis as a reasoned interpretation with an inspectable link to evidence, not a collection of quotations.",
+        "detail": [
+          "Code relevant segments and review how related codes form higher-order patterns. Keep a dated decision trail for changed codes, exclusions and emerging themes. Reflexivity documents how the researcher or relationship could shape interpretation. Look for disconfirming cases: they can expose limits to a claim rather than weaken a project merely by disagreeing.",
+          "Triangulation examines whether multiple sources or methods converge, complement each other or conflict. Consider whether the sources measure different things. Saturation depends on whether new data add meaningful insight for the specific question and scope. Use purposive accounts for contextual explanation, not unsupported prevalence. Explain why quotations matter and support a theme with evidence beyond a single striking example."
+        ],
+        "example": "Interviewees describe delayed supplier transfers and temporarily smaller orders. Researchers code 'delay' and 'smaller orders', then build a theme about uncertainty in stock planning. One consistently unaffected vendor has a backup credit line; that case narrows the explanation.",
+        "check": {
+          "prompt": "What is stronger evidence of saturation: achieving an expected transcript count, or focused new interviews adding no meaningful insights?",
+          "answer": "The second, within the study's specific scope and analytic aims."
+        }
+      },
+      {
+        "topic": "Ethics, privacy and local fieldwork",
+        "lesson": "Protect voluntary participation and minimise how much sensitive information enters the study.",
+        "detail": [
+          "Explain the purpose, foreseeable risks, uses and participant choices in understandable language before consent. Gatekeeper permission is not individual consent. A manager's visibility can undermine workers' freedom to decline, so separate recruitment and protect participation choices. Disclose sponsor interests and preserve independent interpretation. Handle withdrawals according to approved procedures and consent terms.",
+          "Collect only necessary information. Pseudonymous records are not anonymous while a link exists. Limit access, keep the link separate, use approved secure storage, and plan retention and disposal. Protect small groups in tables and quotes where roles might identify participants. Plan for language access and weak connectivity with secure offline workflows approved by the research team."
+        ],
+        "example": "A researcher studying market-credit disputes receives permission from the traders' association but requests voluntary consent separately. Interviews use codes, and rare combinations of locality and trader role are removed from public tables. Field collection uses approved encrypted offline storage until secure synchronisation.",
+        "check": {
+          "prompt": "Does replacing names with codes make records anonymous while the linkage key remains?",
+          "answer": "No. Protect the key and treat the coded records as reidentifiable."
+        }
+      },
+      {
+        "topic": "Research reporting and referencing",
+        "lesson": "Make findings easy to interpret and possible to audit without overstating what the study established.",
+        "detail": [
+          "Report methods, recruitment and nonresponse, scoring and cleaning, and analysis decisions. In results, present estimates, sample counts and uncertainty without replacing them with conclusions. The discussion explains interpretation, limitations and recommendations. Captions should identify groups, outcomes and units. Keep causal wording proportionate to the design and distinguish preregistered and exploratory checks.",
+          "Cite paraphrased ideas and identify borrowed wording as quotation when used. Append instruments and scoring instructions when appropriate without exposing participant records. Retain analysis steps and a data dictionary securely, rather than relying entirely on a slide deck. Be transparent about the family of significance tests and adjustments as applicable."
+        ],
+        "example": "Two pilot outlets using payment reminders have fewer overdue invoices, but both also increased staffing. Report the observed difference and its uncertainty, identify possible staffing effects, then recommend a broader monitored comparison rather than an immediate chain-wide rollout.",
+        "check": {
+          "prompt": "When a survey recruited daytime cashiers only, what should readers be told?",
+          "answer": "Night-shift views may be underrepresented, and the findings should not be treated as covering them equally."
+        }
+      }
+    ]
+  }
+]
