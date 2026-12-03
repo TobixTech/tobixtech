@@ -1,3 +1,4 @@
+import waveNine from "@/content/study-drafts/dec03-cbt-wave-nine-guides.json"
 import waveEight from "@/content/study-drafts/dec03-cbt-wave-eight-guides.json"
 import waveSeven from "@/content/study-drafts/dec03-cbt-wave-seven-guides.json"
 import waveSix from "@/content/study-drafts/dec03-cbt-wave-six-guides.json"
@@ -22,7 +23,7 @@ import caseGuides from "./case-guides.json"
 type GuidePageProps = { params: Promise<{ slug: string }>; searchParams: Promise<{ exam?: string | string[] }> }
 
 function resolveGuide(slug: string) {
-  const additional = [readings1, readings9, readings17, readings25, readings33, computingGuides, revisionGuides, waveOne, waveTwo, waveThree, waveFour, waveFive, waveSix, waveSeven, waveEight].flat().find(entry => entry.slug === slug)
+  const additional = [readings1, readings9, readings17, readings25, readings33, computingGuides, revisionGuides, waveOne, waveTwo, waveThree, waveFour, waveFive, waveSix, waveSeven, waveEight, waveNine].flat().find(entry => entry.slug === slug)
   const guide = additional
     ?? caseGuides.find(entry => entry.slug === slug)
     ?? guides.find(entry => entry.code.toLowerCase().replace(" ", "-") === slug)
