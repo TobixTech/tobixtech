@@ -47,6 +47,7 @@ function ReadAloud({ section, activeAudio }: { section: Section; activeAudio: { 
     activeAudio.current?.()
     activeAudio.current = () => {
       current.current = null
+      activeAudio.current = null
       engine.cancel()
       setState("idle")
     }
@@ -107,6 +108,7 @@ export default function GuideReader({ slug, additional, sourceExamId }: { slug: 
   const activeAudio = useRef<(() => void) | null>(null)
   const reader = useRef<HTMLDivElement>(null)
   const mobileContents = useRef<HTMLDetailsElement>(null)
+  const readingOptions = useRef<HTMLDetailsElement>(null)
   const pendingJump = useRef<{ index: number; focus: boolean } | null>(null)
   const key = `tobix-reader:${slug}`
 
@@ -161,7 +163,8 @@ export default function GuideReader({ slug, additional, sourceExamId }: { slug: 
           if (chapters[middle].getBoundingClientRect().top <= readingLine) low = middle + 1
           else high = middle
         }
-        const index = Math.max(0, low - 1)
+        if (low === 0) return
+        const index = low - 1
         if (index !== lastChapter) {
           lastChapter = index
           setPage(index)
@@ -206,6 +209,7 @@ export default function GuideReader({ slug, additional, sourceExamId }: { slug: 
     if (nextMode === mode) return
     activeAudio.current?.()
     setResumeChapter(0)
+    if (readingOptions.current) readingOptions.current.open = false
     pendingJump.current = { index: page, focus: true }
     setMode(nextMode)
   }
@@ -275,17 +279,17 @@ export default function GuideReader({ slug, additional, sourceExamId }: { slug: 
         <p className="mt-2 text-sm text-stone-600 dark:text-slate-300">{sections.length} {sections.length === 1 ? "chapter" : "chapters"} · Read on TobixFuoye</p>
       </header>
 
-      <div className="mt-4 flex min-w-0 flex-wrap items-start justify-between gap-2 lg:justify-end">
-        <details ref={mobileContents} className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-white/75 dark:border-slate-700 dark:bg-slate-900 lg:hidden">
+      <div className="sticky top-[4.5rem] z-20 -mx-1 mt-3 flex min-w-0 flex-wrap items-start justify-between gap-2 bg-[#f6f3ea] px-1 py-2 dark:bg-slate-950 lg:justify-end">
+        <details ref={mobileContents} onToggle={event => { if (event.currentTarget.open && readingOptions.current) readingOptions.current.open = false }} className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-white/75 dark:border-slate-700 dark:bg-slate-900 lg:hidden">
           <summary className="min-h-11 cursor-pointer px-3 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-teal-700">
             Contents <span className="ml-1 whitespace-nowrap font-normal tabular-nums text-stone-600 dark:text-slate-300">{page + 1}/{sections.length}</span>
           </summary>
-          <nav aria-label="Chapters" className="border-t border-stone-200 px-1 pb-2 pt-1 dark:border-slate-800">{chapterList()}</nav>
+          <nav aria-label="Chapters" className="absolute inset-x-1 top-full max-h-[min(55dvh,24rem)] overflow-y-auto overscroll-contain rounded-xl border border-stone-300 bg-white px-1 pb-2 pt-1 shadow-lg dark:border-slate-700 dark:bg-slate-900">{chapterList()}</nav>
         </details>
 
-        <details className="max-w-full rounded-xl border border-stone-300 bg-white/75 dark:border-slate-700 dark:bg-slate-900">
+        <details ref={readingOptions} onToggle={event => { if (event.currentTarget.open && mobileContents.current) mobileContents.current.open = false }} className="max-w-full rounded-xl border border-stone-300 bg-white/75 dark:border-slate-700 dark:bg-slate-900">
           <summary className="min-h-11 cursor-pointer px-3 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-teal-700">Reading options</summary>
-          <div className="grid gap-3 border-t border-stone-200 px-3 pb-3 pt-2 dark:border-slate-800 sm:flex sm:flex-wrap sm:items-end">
+          <div className="absolute inset-x-1 top-full grid max-h-[min(55dvh,24rem)] gap-3 overflow-y-auto overscroll-contain rounded-xl border border-stone-300 bg-white px-3 pb-3 pt-2 shadow-lg dark:border-slate-700 dark:bg-slate-900 sm:left-auto sm:flex sm:flex-wrap sm:items-end">
             <label className="grid gap-1 text-sm font-medium">Reading view
               <select className={control} value={mode} onChange={event => changeMode(event.target.value === "book" ? "book" : "scroll")}>
                 <option value="scroll">Continuous</option>
@@ -308,7 +312,7 @@ export default function GuideReader({ slug, additional, sourceExamId }: { slug: 
 
       <div className="mt-4 grid min-w-0 gap-8 lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
         <aside className="hidden min-w-0 lg:block">
-          <nav aria-label="Chapters" className="sticky top-24 max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain rounded-xl border border-stone-300 bg-white/70 px-2 py-3 dark:border-slate-700 dark:bg-slate-900">
+          <nav aria-label="Chapters" className="sticky top-36 max-h-[calc(100dvh-10.5rem)] overflow-y-auto overscroll-contain rounded-xl border border-stone-300 bg-white/70 px-2 py-3 dark:border-slate-700 dark:bg-slate-900">
             <h2 className="px-3 pb-2 text-sm font-semibold">Contents</h2>
             {chapterList()}
           </nav>
@@ -317,7 +321,7 @@ export default function GuideReader({ slug, additional, sourceExamId }: { slug: 
         <div className="min-w-0">
           <div ref={reader} className="divide-y divide-stone-200 overflow-hidden rounded-2xl border border-stone-200 bg-[#fffdf7] dark:divide-slate-800 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             {visible.map(({ section, index }) => <div key={index}>
-              <article id={`chapter-${index + 1}`} data-chapter={index} className="scroll-mt-28 px-4 py-7 sm:px-9 sm:py-10 xl:px-14">
+              <article id={`chapter-${index + 1}`} data-chapter={index} className="scroll-mt-36 px-4 py-7 sm:px-9 sm:py-10 xl:px-14">
                 <div className="mx-auto max-w-[63ch]">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-800 dark:text-teal-200">Chapter {index + 1} of {sections.length}</p>
                   <h2 tabIndex={-1} className="mt-2 break-words font-serif text-2xl font-semibold leading-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700 sm:text-4xl">{section.topic}</h2>
