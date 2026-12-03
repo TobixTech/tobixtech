@@ -5,15 +5,16 @@ import readings17 from "@/content/study-drafts/dec02-reconciliation-17.json"
 import readings25 from "@/content/study-drafts/dec02-reconciliation-25.json"
 import readings33 from "@/content/study-drafts/dec02-reconciliation-33.json"
 import computingGuides from "@/content/study-drafts/dec03-computing-guides.json"
+import revisionGuides from "@/content/study-drafts/legacy-revision-guides.json"
 import { notFound } from "next/navigation"
 import Reader from "./reader"
 import guides from "./guides.json"
 import caseGuides from "./case-guides.json"
 
-type GuidePageProps = { params: Promise<{ slug: string }> }
+type GuidePageProps = { params: Promise<{ slug: string }>; searchParams: Promise<{ exam?: string | string[] }> }
 
 function resolveGuide(slug: string) {
-  const additional = [readings1, readings9, readings17, readings25, readings33, computingGuides].flat().find(entry => entry.slug === slug)
+  const additional = [readings1, readings9, readings17, readings25, readings33, computingGuides, revisionGuides].flat().find(entry => entry.slug === slug)
   const guide = additional
     ?? caseGuides.find(entry => entry.slug === slug)
     ?? guides.find(entry => entry.code.toLowerCase().replace(" ", "-") === slug)
@@ -37,8 +38,8 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
   }
 }
 
-export default async function Page({ params }: GuidePageProps) {
-  const { slug } = await params
+export default async function Page({ params, searchParams }: GuidePageProps) {
+  const [{ slug }, { exam }] = await Promise.all([params, searchParams])
   const { additional } = resolveGuide(slug)
-  return <Reader key={slug} slug={slug} additional={additional} />
+  return <Reader key={slug} slug={slug} additional={additional} sourceExamId={typeof exam === "string" ? exam : undefined} />
 }
