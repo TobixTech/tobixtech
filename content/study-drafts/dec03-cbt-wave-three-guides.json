@@ -1,0 +1,399 @@
+[
+  {
+    "slug": "bio-107-practical-observation-and-identification",
+    "code": "BIO 107",
+    "title": "Practical observation and identification",
+    "url": "https://vc.fuoye.edu.ng/wp-content/uploads/2020/07/AEB-Undegraduate-Academic-Prospectus.pdf#page=30",
+    "sections": [
+      {
+        "topic": "Laboratory conduct and evidence",
+        "lesson": "Safe classroom work begins by following the instructor’s procedures and knowing how to report an incident. A cracked slide, unknown spill or unclear specimen label is a reason to stop, keep others away and tell the instructor, not to guess or improvise. In an evacuation, follow the designated route and instructions rather than trying to preserve paperwork.",
+        "detail": [
+          "Record the specimen identifier, date, context, measurement and units. Preserve unexpected observations and flag uncertainty. Distinguish what is visible from what it may mean. If labels are lost, record that as a break in identification rather than silently reassigning them. Check units before comparing records from different groups."
+        ],
+        "example": "A bench note says a leaf measured 4.8 cm and looks narrow compared with neighboring leaves. The length is an observation; a statement about habitat adaptation is an inference that needs separate evidence. Converting 4.8 cm to 48 mm before combining tables preserves the measurement.",
+        "check": {
+          "prompt": "Two unlabeled images appear similar. What should an identification report say?",
+          "answer": "State that the labels are missing and the identification is unconfirmed; describe only the evidence you can check."
+        }
+      },
+      {
+        "topic": "Microscope images and scale",
+        "lesson": "In a compound light microscope the objective is the lens nearest the specimen, while the eyepiece supplies further magnification. Total optical magnification is the objective multiplied by the eyepiece. Resolution is the ability to distinguish closely spaced features. Contrast is how clearly different tones or structures stand out.",
+        "detail": [
+          "Making an image larger on a screen adds no resolved specimen detail by itself. With the same eyepiece, an otherwise comparable fourfold magnification narrows the visible field diameter to roughly one quarter. A scale bar that resizes along with its image is more reliable than a stale caption such as “400×.” Use identical units before dividing the displayed size by true size."
+        ],
+        "example": "A cell spans three 12 µm bars, so its estimated length is 36 µm. In a separate drawing, a 24 mm figure represents a 120 µm object: 24,000 ÷ 120 gives a drawing magnification of 200×.",
+        "check": {
+          "prompt": "A 7× objective and a 10× eyepiece are listed together. What total optical magnification is listed?",
+          "answer": "70×. This does not by itself tell you the microscope’s resolution."
+        }
+      },
+      {
+        "topic": "Comparing cell images",
+        "lesson": "Compare structures the image supports. Typical plant and animal eukaryotic cells both have a plasma membrane; typical plant cells also have a rigid wall outside it. The membrane regulates exchange, while the wall supports shape and provides mechanical strength. The nucleus contains chromosomes that carry most of the cell's genetic information. A large central vacuole can contribute to support in many mature plant cells.",
+        "detail": [
+          "Green chloroplasts are often visible in photosynthetic tissue; a storage organ can have colourless plant cells. Apparent absence is not biological absence. A nucleus may lie out of the viewing plane, and structures included in a textbook diagram, such as mitochondria, may not be distinguishable in a classroom image. Recheck diagram labels when the wall and membrane are shown as the same line."
+        ],
+        "example": "A rectangular cell lies within a clear wall and has no visible green bodies. The image is consistent with some nonphotosynthetic plant tissues, but the shape alone does not identify a species or prove what was present beyond the image's resolution.",
+        "check": {
+          "prompt": "No nucleus is visible in one cell from a labelled animal tissue image. What is the strongest safe statement?",
+          "answer": "No nucleus is discernible in that field or image; this alone does not show that the cell lacks one."
+        }
+      },
+      {
+        "topic": "Biological drawings and figures",
+        "lesson": "A biological drawing is a record, not an ideal textbook reconstruction. Draw the outlines and proportions you observed. Keep reference textbook structures out of the figure if you cannot verify them in the specimen. Position labels so their straight lines end at the correct structure without unnecessary crossing.",
+        "detail": [
+          "A useful title names the subject and view. A caption can explain what was selected, how an image was oriented, or whether a region shown is representative. State units and show an accurate scale when known. Use an inset to make a small, important region easier to interpret; identify the region on the main figure and give the inset its own scale if needed."
+        ],
+        "example": "If a teaching micrograph has many cells but only three are sharply resolved, label the figure ‘Three representative cells from the observed field’ and preserve their relative proportions. An enlarged inset of one boundary should be anchored to its location in the main view.",
+        "check": {
+          "prompt": "Why should a label line touch the relevant outline instead of stopping far short?",
+          "answer": "The endpoint is part of the evidence; it shows which structure the label names."
+        }
+      },
+      {
+        "topic": "Identification keys and classification",
+        "lesson": "A dichotomous key narrows candidate identities through paired choices. Use visible and measurable traits such as vein patterns, blade width in millimetres, or the presence of a clear boundary between neighbouring cells. If a crucial feature cannot be seen, stop at the last justified branch and record the uncertainty; do not turn 'not visible' into 'absent'.",
+        "detail": [
+          "Combine more than one diagnostic feature when individual traits recur across groups. Evidence for a multicellular organism includes connected tissue and organised cell arrangements, not simply many independent cells in the same image. In the common sequence order, family, genus and species, family lies between order and genus. Format a typed species name in italics, with a capitalised genus and lowercase specific epithet."
+        ],
+        "example": "A labelled photograph shows netted veins and opposite leaves. Both observed traits narrow the key more than either alone. If the arrangement is blurred, use only the reliable vein observation and flag what remains unresolved.",
+        "check": {
+          "prompt": "What would improve a field note that calls a leaf 'rather large'?",
+          "answer": "Record its measured length or width with units and specify the part and comparison used."
+        }
+      },
+      {
+        "topic": "Experimental design and data interpretation",
+        "lesson": "An explanatory variable is the factor being compared or varied; a response is the outcome being measured. A reference control helps interpret the response against an otherwise appropriate baseline. In observational comparisons, an association alone does not prove cause. Varying the measuring order or using a common method can help avoid consistent order bias in comparisons.",
+        "detail": [
+          "Report sample sizes alongside group means. Independent plants are different observational units; repeated readings on one plant can improve measurement but do not count as additional plants. Use common units, then calculate the mean by dividing the sum by the number of observations. The range is maximum minus minimum. A scatter plot represents paired numerical observations."
+        ],
+        "example": "Five leaf lengths of 10, 12, 14, 16 and 18 cm have a mean of 14 cm and a range of 8 cm. If they are five readings from one leaf, report them as repeated readings, not five independent leaves.",
+        "check": {
+          "prompt": "For ‘Does leaf width differ among habitats?’, which variable is the response?",
+          "answer": "Leaf width. Habitat is the grouping or explanatory variable in the comparison."
+        }
+      },
+      {
+        "topic": "Habitats and adaptation",
+        "lesson": "A habitat includes living influences, such as grazing and competition, and abiotic conditions, such as temperature, moisture, light and substrate. Compare similar surveyed areas and observation effort. Search time matters: a longer survey may find more individuals even if actual abundance is similar.",
+        "detail": [
+          "Relate a visible trait to a plausible function without overstating the evidence. Air spaces in floating tissue can support buoyancy, and a leaf exposed to air can exchange gases at that surface. Similar shapes may evolve in unrelated groups facing similar constraints. One unusually shaped individual or one site comparison is not sufficient to establish a species distribution or a causal adaptation."
+        ],
+        "example": "A field sheet shows more moss under shade than in one bright plot. Record that comparison and add moisture, surface temperature, area and repeated sites where available. A single association does not isolate shade from other variables.",
+        "check": {
+          "prompt": "Would measurements from three comparable shaded sites and three bright sites be stronger than one comparison? Why?",
+          "answer": "Yes. Replication and consistent effort reduce the influence of a single unusual site; they still do not establish causation alone."
+        }
+      },
+      {
+        "topic": "Algal and fungal form",
+        "lesson": "Algae span unicellular, filamentous and multicellular forms; green pigment can support a photosynthetic interpretation but does not establish species. In a well-resolved diagram, repeated cross-walls and connected compartments may support a chain of cells rather than one long cell. A simple algal body is often called a thallus. A tuft or filament alone is not an identity.",
+        "detail": [
+          "Fungi take up nutrients by absorption rather than photosynthesis. An individual fungal filament in a standard diagram is a hypha; a network is a mycelium. In a mushroom figure the cap is one visible part of a reproductive structure, and gills are commonly spore-bearing surfaces. A cell wall appears in multiple groups, so it does not settle an identification. A typical fern has vascular tissues absent from a simple algal thallus."
+        ],
+        "example": "A mushroom diagram labels cap, stalk, gills and a dashed underground network. The label mycelium fits the network; a gill label belongs to the structures beneath the cap, not to the whole organism.",
+        "check": {
+          "prompt": "Can you identify a green filament's species solely from its colour?",
+          "answer": "No. Pigment is one piece of evidence, not a sufficient diagnostic description."
+        }
+      },
+      {
+        "topic": "Mosses, ferns and seed plants",
+        "lesson": "A typical moss lacks the true vascular roots, stems and leaves of a vascular plant. Rootlike rhizoids anchor its body but are not true roots. Its green leafy stage commonly belongs to the gametophyte, while the stalk and capsule of a labelled example form the attached sporophyte. A visible capsule alone does not distinguish all spore-producing groups.",
+        "detail": [
+          "A typical fern is vascular and its conspicuous fronds belong to the sporophyte. In many ferns clusters of spore-producing structures called sori occur on the underside of fronds; a young coiled frond expands as it uncurls. Seeds contain a developing plant embryo with a protective coat and usually stored nutrition, while a spore is a different kind of reproductive unit. An identified flower is direct evidence of a flowering plant, not a fern."
+        ],
+        "example": "A figure with a leafy frond, a coiled young frond and sori supports a fern identification more strongly than a lone spore-bearing structure. A green mat with attached upright capsules is consistent with a moss diagram.",
+        "check": {
+          "prompt": "Which structures in a standard leafy moss drawing belong to the sporophyte?",
+          "answer": "The attached stalk and its spore-forming capsule."
+        }
+      },
+      {
+        "topic": "Plant structures and flowers",
+        "lesson": "Roots often show branching but no nodes or attached leaves; stems can have nodes, buds and leaves. In a standard onion diagram the short central base is stem tissue, while the thick storage layers are modified leaf bases. Compare longitudinal and cross-sectional diagrams carefully: the first follows length, while the second shows structure around the chosen level.",
+        "detail": [
+          "A stamen typically has an anther on a filament. The stigma receives pollen; ovules are inside the ovary. In the standard post-fertilisation model, ovules can become seeds, and the ovary develops into fruit, sometimes with contributions from nearby structures. Sepals and petals form the perianth in a flower where those parts are distinct. A waxy surface can reduce water loss in some plants; broad, thin blades often favour light capture but do not prove identity."
+        ],
+        "example": "In a flower image an arrow to a slender structure supporting the pollen-bearing part identifies the filament. The surrounding petals and sepals collectively represent the perianth rather than the male or female reproductive organs.",
+        "check": {
+          "prompt": "What is the likely location of an ovule before fertilisation in the standard flower model?",
+          "answer": "Inside the ovary."
+        }
+      }
+    ]
+  },
+  {
+    "code": "GST 201",
+    "title": "Philosophy, logic and human existence",
+    "slug": "gst-201-philosophy-logic-and-human-existence",
+    "url": "https://openstax.org/books/introduction-philosophy/pages/1-introduction",
+    "sections": [
+      {
+        "topic": "Philosophical methods",
+        "lesson": "Philosophical inquiry clarifies concepts, finds assumptions and tests the reasons for beliefs. A descriptive claim reports how things are, while a normative claim evaluates or recommends what ought to happen.",
+        "example": "Suppose a rule promises equal access, but ‘equal’ might mean identical hours or an equal practical chance to visit. Separating those meanings is conceptual analysis. Imagining a commuter who cannot attend any of the identical hours tests whether that definition fits the intended goal.",
+        "detail": [
+          "Epistemology concerns knowledge and justification. Metaphysics asks about existence and the structure of reality. Ethics and political philosophy consider right conduct or just arrangements; aesthetics considers matters such as art and beauty. The boundaries can overlap."
+        ],
+        "check": {
+          "prompt": "Why use the strongest reasonable interpretation of an opposing position?",
+          "answer": "It tests the real argument rather than gaining an easy victory over a weaker caricature."
+        }
+      },
+      {
+        "topic": "Premises and conclusions",
+        "lesson": "An argument offers one or more premises as reasons for a conclusion. Look for the claim the author wants the audience to believe, then trace the supporting relation. Words such as ‘since’ and ‘therefore’ are signals, not guarantees of logical success.",
+        "example": "Consider ‘The only quiet room is locked, so give commuters access to another one.’ The lock status and scarcity are factual premises. There is also an unstated reason: commuters should have a practicable option for quiet study.",
+        "detail": [
+          "An explanation accounts for something accepted or assumed in context. An intermediate conclusion is supported by earlier claims and in turn supports another conclusion. A missing premise may need explicit defence."
+        ],
+        "check": {
+          "prompt": "If a claim is already accepted and a speaker tells you why it happened, what are they most likely offering?",
+          "answer": "An explanation, though the same wording can play a different role in a different context."
+        }
+      },
+      {
+        "topic": "Deductive inference and validity",
+        "lesson": "A deductive argument is valid if there is no possible case with true premises and a false conclusion. It is sound when it is valid and its premises are in fact true. A form can be valid even when its premises are false.",
+        "example": "If the power is off, the lamp does not shine. The lamp is not shining. One cannot conclude that power is off: a broken bulb could leave power on and the lamp dark.",
+        "detail": [
+          "For if P then Q, P licenses Q by modus ponens. Not Q licenses not P by modus tollens. From Q alone you cannot infer P; from not P alone you cannot infer not Q. Use countermodels to show that a supposed guarantee fails."
+        ],
+        "check": {
+          "prompt": "All poets are writers. A writer is standing outside. Does that guarantee a poet is outside?",
+          "answer": "No. It is possible that the writer is a novelist and not a poet."
+        }
+      },
+      {
+        "topic": "Induction, abduction and causation",
+        "lesson": "Induction uses observations to support a generalisation or prediction with some degree of uncertainty. A representative sampling process matters more than collecting many observations from the same narrow population.",
+        "example": "A later starting time accompanies higher attendance, but the lecturer also changed the topic and room. Attendance data from comparable sessions with only the start time changed would better isolate its effect.",
+        "detail": [
+          "Abduction compares explanations for observations. Ask about explanatory range, accuracy, fit with other well-supported facts and whether alternatives make different predictions. A temporal sequence or association is not by itself causal proof."
+        ],
+        "check": {
+          "prompt": "Can a new observation overturn yesterday’s best explanation?",
+          "answer": "Yes. It can shift the relative evidence in favour of another explanation."
+        }
+      },
+      {
+        "topic": "Propositional logic and quantifiers",
+        "lesson": "Conjunction requires both components; inclusive disjunction requires at least one. Material if P then Q is false only when P is true and Q false. A negative flips the respective truth value.",
+        "example": "The negation of ‘every report arrived on time’ is ‘at least one did not arrive on time’. This leaves open whether all the others were on time.",
+        "detail": [
+          "Necessary conditions must hold for the outcome, but need not guarantee it. De Morgan’s laws swap ‘and’ and ‘or’ when negating a compound and negate each component. The negation of ‘all’ is one or more exceptions, not necessarily none.",
+          "The classical contrapositive of if P then Q is if not Q then not P; the converse is not equivalent. The law of excluded middle, P or not P, is true under every classical assignment of truth values."
+        ],
+        "check": {
+          "prompt": "If entering requires a pass, does having a pass alone guarantee entry?",
+          "answer": "No; the pass is necessary, but additional requirements can remain."
+        }
+      },
+      {
+        "topic": "Fallacies and interpretation",
+        "lesson": "A fallacy is a pattern of poor support, not merely a conclusion you dislike. Identify what the premises actually do and point to the missing link or evidence. A fallacious argument might accidentally reach a true conclusion.",
+        "example": "‘You want this fee reviewed, so you must want all services closed’ confuses review with a much more extreme policy. Restating the original position accurately is the first step toward evaluating it.",
+        "detail": [
+          "Ad hominem attacks a person instead of relevant support; a straw man replaces a view with an easier one; a false dilemma omits reasonable options; circular support restates the claim. Equivocation changes a key term’s meaning. A red herring changes the subject."
+        ],
+        "check": {
+          "prompt": "Why does a relevant expert opinion differ from a celebrity’s comment outside their field?",
+          "answer": "Expert testimony can supply evidence where expertise, access and reliability are relevant; celebrity by itself cannot."
+        }
+      },
+      {
+        "topic": "Knowledge, belief and evidence",
+        "lesson": "A true belief can be true by luck. Epistemology asks what additional relation between evidence, belief and truth is needed for knowledge. Cases of accidentally correct belief test whether a proposed account is adequate.",
+        "example": "A learner finds five posts saying a deadline is Friday. Four copy the first, which has no official source. Looking for a separately issued university calendar changes the quality of evidence rather than merely the count of posts.",
+        "detail": [
+          "Independent records can provide genuine corroboration; multiple copies of one report may not. Assess testimony by access to the event, reliability, independence and incentives. Empirical support typically relies on observations; a priori reasoning does not depend on particular sense observations for the stated justification."
+        ],
+        "check": {
+          "prompt": "Can confidence be lowered without replacing a belief with its opposite?",
+          "answer": "Yes. Evidence can show the existing grounds are weaker without proving the opposite claim."
+        }
+      },
+      {
+        "topic": "Ethics, justice and responsibility",
+        "lesson": "Ethics evaluates reasons for action. Consequentialist approaches emphasise outcomes; duty-based views attend to obligations and constraints; virtue ethics focuses on character and practical judgement. These are families of approaches rather than mechanical formulas.",
+        "example": "A policy convenience might help most students but make a small group unable to participate. Analyse net benefits, duties of fair treatment and what thoughtful decision-makers should do, rather than assuming popularity settles the matter.",
+        "detail": [
+          "Distributive justice examines who receives benefits and bears burdens. Procedural fairness looks at how decisions are made, including voice, evidence and conflicts of interest. Legal permission and moral justification need not coincide."
+        ],
+        "check": {
+          "prompt": "Why distinguish a fortunate result from a responsible decision?",
+          "answer": "An outcome can turn out well by luck even if known risks were ignored when choosing."
+        }
+      },
+      {
+        "topic": "Agency, freedom and personal identity",
+        "lesson": "Questions about agency distinguish acting intentionally, acting under coercion and having meaningful control. Compatibilists argue that relevant freedom can coexist with determinism, often by considering whether an action arises in the right way from the person’s reasoning or motives.",
+        "example": "Two identical printouts are qualitatively alike but numerically distinct. Similarly, perfect resemblance alone does not settle whether one later individual is the very same person.",
+        "detail": [
+          "Personal identity over time asks what makes a person one and the same, not merely similar. Psychological continuity involves linked memories, commitments and mental features; physical accounts focus on bodily continuity. Gaps and duplication test proposed criteria.",
+          "The mind–body problem asks how conscious experiences and other mental phenomena relate to bodily and neural processes. Distinguish the philosophical question about that relation from the empirical question about which brain signals accompany a report."
+        ],
+        "check": {
+          "prompt": "Why does chance not settle the free-will problem?",
+          "answer": "An undetermined occurrence can still be beyond a chooser’s control."
+        }
+      },
+      {
+        "topic": "Personhood, community and meaning",
+        "lesson": "Relational accounts highlight how persons develop and act through ties to others. African philosophical traditions include diverse debates about community, moral responsibility and personhood; do not treat a regional label or familiar slogan as a single doctrine.",
+        "example": "A student volunteers to teach because it builds a valued skill and helps others. That is one reasoned account of meaning, not proof that everyone must find meaning in the same activity.",
+        "detail": [
+          "An agency-focused account of meaning can emphasise chosen commitments, while other views emphasise relationships, service or wider purposes. The descriptive fact that people seek belonging does not itself prove that conformity is always morally required.",
+          "Ubuntu is used in some Southern African discussions of humanity and mutual recognition. Introductory approaches often connect it with personhood formed through relationships, but authors differ on which obligations and individual rights follow. See OpenStax Introduction to Philosophy, section 6.2, for one overview."
+        ],
+        "check": {
+          "prompt": "What should a careful comparison of philosophical traditions preserve?",
+          "answer": "The terms, contexts and reasons of each view, including relevant differences and disagreements."
+        }
+      }
+    ]
+  },
+  {
+    "code": "BUS 305",
+    "title": "Innovation Management: from discovery to responsible scale",
+    "slug": "bus-305-innovation-management",
+    "url": "https://www.oecd.org/en/publications/oslo-manual-2018_9789264304604-en.html",
+    "sections": [
+      {
+        "topic": "Innovation definitions and classification",
+        "lesson": "An innovation is an implemented change that differs significantly from the unit’s earlier products or processes. Product innovation covers a good or service introduced to users; business-process innovation covers an operational process brought into use. A novel idea, a lab demonstration or an unimplemented purchase is evidence of activity rather than implementation.",
+        "example": "A repairs business adopts remote queue booking already familiar elsewhere. Its customers can now reserve time slots, while service staff use a new assignment system. Compare both functions with the firm's earlier approach. If each difference is significant and each is used, both a service product innovation and a business-process innovation may be recorded.",
+        "detail": [
+          "For classification, identify the unit, the earlier baseline and the real date of introduction. Compare capabilities to decide whether the difference is significant; a different colour is not enough if it barely changes the offer. Then determine what changed: a customer-facing service, its internal delivery process, or both. In a digital offering the same technology can contribute to both, but the classifications describe different changes.",
+          "Do not infer success from the word innovation. A released service may generate losses and still qualify. Conversely, a well-funded research programme might yield no innovation during the reporting period. Novelty to the firm is a different threshold from novelty to the market. Claims about market novelty require a meaningful comparator and time window."
+        ],
+        "check": {
+          "prompt": "A supplier installs new routing software in a test environment only. Is the firm already using a process innovation?",
+          "answer": "Not yet on that evidence. Verify a significant difference and actual operational use."
+        }
+      },
+      {
+        "topic": "Opportunity discovery and problem framing",
+        "lesson": "Discovery examines whose problem is unmet, when it occurs and how people currently cope. Separate the user’s goal from a feature idea. Someone may want confidence a payment was recorded, which could be met by a receipt, status check or staff message.",
+        "example": "A service team thinks redesigning a front-page button will make campus forms quicker. Observation shows most lost time occurs when students wait for approval from a separate office. The team tests whether changing the handoff solves the delay before committing to a new front page.",
+        "detail": [
+          "Use recent-behaviour interviews and observation to investigate workarounds. Ask people to describe a real attempt and compare what they did with what they say they prefer. Do not only interview enthusiastic users who managed to stay; former users and people unable to enter the service can reveal barriers. Separate evidence of severity, prevalence and the suitability of a possible intervention.",
+          "Use a journey map to trace the process from initial need to completed outcome. Map dependencies and handoffs, then verify suspected bottlenecks rather than assuming the map proves causation. Look for independent corroboration across observation, interviews and records. In a workshop, generate multiple solutions before ranking them against the same evidence-based criteria."
+        ],
+        "check": {
+          "prompt": "What could you learn by interviewing people who abandoned the form, rather than only people who finished?",
+          "answer": "Which requirements, usability problems or access conditions caused failure, reducing survivorship bias."
+        }
+      },
+      {
+        "topic": "Innovation strategy and capabilities",
+        "lesson": "Innovation strategy connects changing customer needs and capabilities to choices about where to experiment, where to improve and where not to invest. Exploration searches for new opportunities; exploitation develops what the organisation already knows.",
+        "example": "A device maker invests in reducing defects for current customers and in small trials with a market it does not yet understand. It measures defect rates for the first effort and validates assumptions for the second, rather than requiring both to show the same monthly sales.",
+        "detail": [
+          "Product novelty and disruption describe different things. A radical technology can serve incumbent premium markets without starting a disruptive trajectory. A disruptive path typically originates in an overlooked low-end or new-market foothold, then can improve toward broader mainstream needs. Evaluate which customers are served and how the path changes over time rather than using the label as a synonym for any breakthrough.",
+          "Architectural changes reorganise how components connect, even if the components themselves are familiar. Bringing in outside knowledge also requires the ability to recognise, assimilate and apply it, often called absorptive capacity. Complementary assets such as service networks, supplier arrangements and trained installers can determine whether a promising core technology reaches users effectively."
+        ],
+        "check": {
+          "prompt": "An invention performs much better for current premium customers. Is improved performance enough to classify its market effect as disruptive?",
+          "answer": "No. You would need evidence about the initial foothold, underserved users and how the offering competes over time."
+        }
+      },
+      {
+        "topic": "Experiment design and evidence",
+        "lesson": "Experiments should start with a decision and a specific hypothesis. Define the intended outcome, comparison, decision threshold and any safety or inclusion guardrails before running the test.",
+        "example": "To test reminder timing, an enrolment office compares two randomly assigned timing groups and uses the same message and approval process in both. It measures completed registration among all users assigned, and separately tests accessibility. Comparing only completed registrants would hide some failures.",
+        "detail": [
+          "A prototype is a representation that can test design assumptions. A minimum viable product supplies the smallest credible usable offering that can test a business assumption with actual users. A manual but reliably fulfilled trial can sometimes test willingness to pay or service delivery before building software. Clicks show interest, while completed payments at clearly understood terms provide a more direct signal of willingness to pay.",
+          "Try to isolate changes, keep comparison conditions credible and preserve relevant excluded failures rather than analysing only successful completions. A small test without adequate sensitivity gives uncertain evidence even if it observes no difference. Avoid selectively stopping or changing metrics after inspecting results. If a test failed in execution, diagnose that failure and test again rather than treating an invalid run as conclusive."
+        ],
+        "check": {
+          "prompt": "A trial meets its sign-up goal but exposes an accessibility failure. What belongs in a gate decision?",
+          "answer": "The target and the guardrail both matter. Fix, test and verify the barrier before broader rollout if it violates the agreed requirement."
+        }
+      },
+      {
+        "topic": "Portfolio choices and investment gates",
+        "lesson": "An innovation portfolio is a collection of investments competing for scarce money, people and time. Review the portfolio for links to strategy, resource conflicts, uncertainty and relevant dependencies, not only individually attractive expected values.",
+        "example": "A retailer rates one proposal 3/5 on strategic fit and 5/5 on feasibility, using weights of 60% and 40%. The score is 3.8. The outcome is close to its rival, so it checks whether modest changes to the weighting reverse the decision and compares both proposals' demands on a shared team.",
+        "detail": [
+          "Different project types call for different evidence. Early exploration might need a demonstrated reduction in uncertainty; a mature rollout may need contribution, operational reliability and retention. Compare meaningful criteria explicitly. In a weighted score, multiply each grade by its weight and add the results, then test whether reasonable changes in assumptions reverse the ranking. Avoid presenting subjective inputs with false precision.",
+          "A gate is an evidence-based decision to continue, adjust, delay or stop. A small next-stage commitment can create the option to expand after decisive evidence arrives. Previously spent unrecoverable amounts are sunk costs; decisions still require comparison of future incremental benefits, costs and opportunity costs. Look across projects for correlated exposure to scarce specialists or the same supplier."
+        ],
+        "check": {
+          "prompt": "You have already spent ₦900,000. A final stage costs ₦400,000 and has an expected benefit of ₦300,000. Ignoring all other effects, what should drive the decision?",
+          "answer": "The remaining stage has expected incremental value of −₦100,000. The money already spent is not a reason to continue."
+        }
+      },
+      {
+        "topic": "Open innovation and knowledge protection",
+        "lesson": "Useful innovation knowledge can flow inward through partners, researchers or customers, and outward through licensing or other external routes. Opening selected boundaries does not require abandoning control of all information or ownership.",
+        "example": "A food distributor collaborates on a forecasting model. It lists the partner’s pre-existing code separately from jointly produced improvements and agrees how each can be used later. A staged trial tests whether its staff can operate the model before more fees become due.",
+        "detail": [
+          "Before collaboration, define which know-how and assets each party contributes, ownership or use of new results, allocation of costs, confidentiality and permitted future use. Distinguish a licence from an assignment of ownership; examine territory, use restrictions, exclusivity, duration and renegotiation conditions. Request capability-transfer evidence if the agreement assumes a team can actually use the technology.",
+          "Know the purposes of broad IP categories. A patent concerns a qualifying invention in a particular legal system; trademarks protect source-identifying signs; copyright protects certain expressions rather than an abstract idea; trade secrets rely on maintaining confidentiality. These are conceptual distinctions, not an automatic right to a specific outcome. Where pilots use personal data, define purpose, access, retention and minimisation before collection."
+        ],
+        "check": {
+          "prompt": "A partnership grants the right to use software in one market for one year. Does this normally mean the buyer owns the technology everywhere?",
+          "answer": "No. These facts describe a scoped licence, subject to the actual contract."
+        }
+      },
+      {
+        "topic": "Organisation, governance and learning",
+        "lesson": "Innovation governance identifies who can allocate resources, approve experiments, stop harmful work or unblock trade-offs. A champion can build support, but decision authority and accountable ownership must still be assigned.",
+        "example": "A software redesign initially measures new screen delivery. Support data shows complaints about billing accuracy are rising. The sponsor names a billing outcome owner, adds a guardrail and requires the next gate to review customer harm as well as feature delivery.",
+        "detail": [
+          "Bring operations, finance, support, technical and relevant compliance perspectives into significant changes early enough to affect the design. Give teams bounded authority over reversible decisions, document escalations and provide clear conditions for pausing risky work. A decision log should state what was considered, which evidence mattered, who decided and what would trigger a review.",
+          "Measure learning and results, not just apparent output. An idea-count incentive can generate duplicate submissions without improved outcomes. Staff need to report failed hypotheses, unintended effects and implementation barriers without being penalised simply for truthful reporting. Store enough evidence and scope to let later teams reuse learning rather than repeat the experiment unknowingly."
+        ],
+        "check": {
+          "prompt": "Can a management memo declaring new software a priority substitute for a named decision owner, escalation route and allocation of staff time?",
+          "answer": "No. A priority sets direction; operating authority and resources make it actionable."
+        }
+      },
+      {
+        "topic": "Diffusion, adoption and scaling",
+        "lesson": "Rollout distributes or installs something; adoption means people use it in a way that advances the intended work. Measure repeat use of a meaningful task among people who actually have the opportunity to use the innovation.",
+        "example": "A storefront installs new order software at ten branches, but only four use it for deliveries. Interviews reveal six still have to enter duplicate records in another directory. The adoption plan addresses that rule, rather than claiming success from the number of installations.",
+        "detail": [
+          "Adoption can be affected by perceived advantage over the existing approach, compatibility with routines, difficulty of use, ability to try it on a limited basis and visibility of results. Small supervised pilots can improve trialability, and credible comparisons can improve observability. Identify whether a barrier concerns the actual benefits, skills, authority, infrastructure or incentives rather than sending more reminders automatically.",
+          "Early adopters may have stronger skills, spare time or interest than mainstream users. Confirm that support, exception handling and infrastructure work at greater scale and in less favourable settings. Use phased releases, comparable outcomes and rollback criteria. Segment use by location or role to identify where experience varies."
+        ],
+        "check": {
+          "prompt": "What does a reversible, small-scale test improve when users are reluctant to commit before seeing how a tool fits?",
+          "answer": "Trialability. Demonstrating the observed results to comparable teams can also improve observability."
+        }
+      },
+      {
+        "topic": "Business models and unit economics",
+        "lesson": "A business model describes the value offered to a customer, how the offer is delivered, and how the firm captures enough value to sustain it. A new model can change a payment structure or channel without changing the underlying product design.",
+        "example": "A service charges ₦3,500 per order and costs ₦2,300 in variable costs, yielding ₦1,200 contribution. If it costs ₦61,000 to launch, it needs 51 orders to cover that fixed amount under constant conditions. If some orders replace an existing profitable service, also estimate the displaced contribution.",
+        "detail": [
+          "Measure contribution from relevant revenues minus variable costs. With positive and stable unit contribution, break-even units equal the relevant fixed cost divided by unit contribution, rounded up when necessary. Acquisition cost divides the attributable cost by new paying customers if that is the declared acquisition unit. Compare it against realistically measured contribution, allowing for retention and differences between trial and paying users.",
+          "An innovation's incremental profit can be smaller than its standalone contribution when it displaces profitable existing sales or consumes a scarce capacity. Platforms face cross-side coordination: the service's value to one group can depend on the presence of the other. Compare proposed delivery models for reach, fulfilment, contribution and the risk of dependence on complementary partners."
+        ],
+        "check": {
+          "prompt": "A campaign costs ₦30,000 for 60 new paying users. What is its acquisition cost per paying user?",
+          "answer": "₦500, using the stated spending and new paying users as the denominator."
+        }
+      },
+      {
+        "topic": "Measurement, impacts and responsible innovation",
+        "lesson": "Track both what the innovation team delivers and what changes for users or the business. Inputs are resources, activities describe work, outputs are direct deliveries, and outcomes are the changes the effort is meant to bring about.",
+        "example": "A workflow reduces staff handling from six minutes to four, a one-third reduction. But corrections requested from users double. The evaluation reports both outcomes, compares complete service records and corrects the workflow before recommending another rollout.",
+        "detail": [
+          "Define what is counted, the denominator, the period and the baseline. If a rate rises from 40% to 50%, it rose 10 percentage points or by 25% relative to the starting rate. Avoid double-counting the same people or orders across systems. Use comparison evidence and account for changes in demand or staffing before attributing observed improvements to an intervention.",
+          "Look past aggregate performance. A faster internal process can cause users more work, and energy intensity can fall while total energy rises because volume grows. Review outcomes for relevant subgroups and consider longer-term consequences. Keep data collection proportional to purpose and explain uncertainties rather than hiding missed metrics behind a different success claim."
+        ],
+        "check": {
+          "prompt": "A pilot missed its target but credibly identified why. How should the evaluation report it?",
+          "answer": "State the missed target separately from the useful learning, with the evidence and conditions for another test."
+        }
+      }
+    ]
+  }
+]
