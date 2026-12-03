@@ -4,6 +4,7 @@ import readings9 from "@/content/study-drafts/dec02-reconciliation-9.json"
 import readings17 from "@/content/study-drafts/dec02-reconciliation-17.json"
 import readings25 from "@/content/study-drafts/dec02-reconciliation-25.json"
 import readings33 from "@/content/study-drafts/dec02-reconciliation-33.json"
+import computingGuides from "@/content/study-drafts/dec03-computing-guides.json"
 import { notFound } from "next/navigation"
 import Reader from "./reader"
 import guides from "./guides.json"
@@ -12,7 +13,7 @@ import caseGuides from "./case-guides.json"
 type GuidePageProps = { params: Promise<{ slug: string }> }
 
 function resolveGuide(slug: string) {
-  const additional = [readings1, readings9, readings17, readings25, readings33].flat().find(entry => entry.slug === slug)
+  const additional = [readings1, readings9, readings17, readings25, readings33, computingGuides].flat().find(entry => entry.slug === slug)
   const guide = additional
     ?? caseGuides.find(entry => entry.slug === slug)
     ?? guides.find(entry => entry.code.toLowerCase().replace(" ", "-") === slug)
