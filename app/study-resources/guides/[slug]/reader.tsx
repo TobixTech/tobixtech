@@ -7,6 +7,11 @@ import { AdSlot } from "@/components/ads/ad-slot"
 import guides from "./guides.json"
 import caseGuides from "./case-guides.json"
 
+const controlBase = "inline-flex min-h-11 min-w-11 max-w-full items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-not-allowed disabled:opacity-50"
+const control = `${controlBase} border-stone-300 bg-white text-stone-800 hover:bg-stone-100 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800`
+const strongControl = `${controlBase} border-transparent bg-teal-800 text-white hover:bg-teal-900 dark:bg-teal-300 dark:text-slate-950 dark:hover:bg-teal-200`
+const textLink = "inline-flex min-h-11 items-center rounded text-sm font-medium text-teal-800 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:text-teal-200"
+
 type Section = { topic: string; lesson: string; example: string; detail?: string[]; check?: { prompt: string; answer: string } }
 
 function ReadAloud({ section, activeAudio }: { section: Section; activeAudio: { current: (() => void) | null } }) {
@@ -76,17 +81,18 @@ function ReadAloud({ section, activeAudio }: { section: Section; activeAudio: { 
   }
 
   if (!supported) return null
-  return <div>
-    <div className="flex flex-wrap items-center gap-2">
-      <button type="button" onClick={toggle} className="study-action study-action-primary">
+  return <details className="mt-4">
+    <summary className={`${textLink} cursor-pointer list-none`}>{state === "idle" ? "Read aloud" : state === "paused" ? "Audio paused" : "Audio playing"}</summary>
+    <div className="mt-1 flex flex-wrap items-center gap-2">
+      <button type="button" onClick={toggle} className={`${control} text-teal-900 dark:text-teal-200`}>
         {state === "idle" ? "Listen to this section" : state === "paused" ? "Resume audio" : "Pause audio"}
       </button>
-      {state === "idle" && <select aria-label="Reading speed" value={speed} onChange={e => setSpeed(Number(e.target.value))} className="min-h-11 rounded-lg border bg-background px-3 text-foreground">
+      {state === "idle" && <select aria-label="Reading speed" value={speed} onChange={e => setSpeed(Number(e.target.value))} className={control}>
         {[0.8, 1, 1.25, 1.5].map(rate => <option key={rate} value={rate}>{rate}×</option>)}
       </select>}
     </div>
-    {notice && <p role="status" className="mt-2 text-sm">{notice}</p>}
-  </div>
+    {notice && <p role="status" className="mt-2 text-sm text-stone-700 dark:text-slate-300">{notice}</p>}
+  </details>
 }
 
 export default function GuideReader({ slug, additional, sourceExamId }: { slug: string; sourceExamId?: string; additional?: { code: string; title: string; url: string; sections: Section[] } }) {
@@ -100,6 +106,8 @@ export default function GuideReader({ slug, additional, sourceExamId }: { slug: 
   const [resumeChapter, setResumeChapter] = useState(0)
   const activeAudio = useRef<(() => void) | null>(null)
   const reader = useRef<HTMLDivElement>(null)
+  const mobileContents = useRef<HTMLDetailsElement>(null)
+  const pendingJump = useRef<{ index: number; focus: boolean } | null>(null)
   const key = `tobix-reader:${slug}`
 
   useEffect(() => {
@@ -123,19 +131,54 @@ export default function GuideReader({ slug, additional, sourceExamId }: { slug: 
   }, [key, mode, page, ready, size])
 
   useEffect(() => {
+    const jump = pendingJump.current
+    if (!jump) return
+    const frame = window.requestAnimationFrame(() => {
+      const chapter = document.getElementById(`chapter-${jump.index + 1}`)
+      if (!chapter) return
+      pendingJump.current = null
+      if (jump.focus) chapter.querySelector("h2")?.focus({ preventScroll: true })
+      chapter.scrollIntoView({ block: "start" })
+    })
+    return () => window.cancelAnimationFrame(frame)
+  }, [mode, page])
+
+  useEffect(() => {
     if (!ready || mode !== "scroll" || !reader.current) return
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) setPage(Number((entry.target as HTMLElement).dataset.chapter))
-      }
-    }, { rootMargin: "-18% 0px -60% 0px" })
-    reader.current.querySelectorAll("[data-chapter]").forEach(chapter => observer.observe(chapter))
-    return () => observer.disconnect()
+    const chapters = Array.from(reader.current.querySelectorAll<HTMLElement>("[data-chapter]"))
+    let frame = 0
+    let lastChapter = -1
+    function track() {
+      if (frame) return
+      frame = window.requestAnimationFrame(() => {
+        frame = 0
+        // Find the last chapter to cross the reading line, even in the gaps between chapters.
+        let low = 0
+        let high = chapters.length
+        const readingLine = Math.min(180, window.innerHeight * 0.35)
+        while (low < high) {
+          const middle = Math.floor((low + high) / 2)
+          if (chapters[middle].getBoundingClientRect().top <= readingLine) low = middle + 1
+          else high = middle
+        }
+        const index = Math.max(0, low - 1)
+        if (index !== lastChapter) {
+          lastChapter = index
+          setPage(index)
+        }
+      })
+    }
+    window.addEventListener("scroll", track, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", track)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
   }, [mode, ready, slug])
 
   if (!guide) return <Link href="/study-resources">Back to study resources</Link>
   const title = guide.title
   const code = guide.code
+  const sourceUrl = guide.url
   const indexed = sections.map((section, index) => ({ section, index }))
   const visible = mode === "book" ? indexed.slice(page, page + 1) : indexed
   const guidePath = `/study-resources/guides/${slug}`
@@ -145,10 +188,42 @@ export default function GuideReader({ slug, additional, sourceExamId }: { slug: 
   const related = caseGuides.filter(entry => entry.code === code && entry.slug !== slug)
 
   function goTo(index: number) {
+    if (index < 0 || index >= sections.length) return
+    activeAudio.current?.()
+    if (mobileContents.current) mobileContents.current.open = false
+    setResumeChapter(0)
     setPage(index)
-    try { localStorage.setItem(key, JSON.stringify({ mode, page: index, size })) } catch {}
-    if (mode === "scroll") document.getElementById(`chapter-${index + 1}`)?.scrollIntoView()
-    else reader.current?.scrollIntoView({ block: "start" })
+    if (mode === "scroll" || index === page) {
+      const chapter = document.getElementById(`chapter-${index + 1}`)
+      chapter?.querySelector("h2")?.focus({ preventScroll: true })
+      chapter?.scrollIntoView({ block: "start" })
+    } else {
+      pendingJump.current = { index, focus: true }
+    }
+  }
+
+  function changeMode(nextMode: "scroll" | "book") {
+    if (nextMode === mode) return
+    activeAudio.current?.()
+    setResumeChapter(0)
+    pendingJump.current = { index: page, focus: true }
+    setMode(nextMode)
+  }
+
+  function chapterList() {
+    return <ol className="space-y-0.5">
+      {indexed.map(({ section, index }) => <li key={index}>
+        <button
+          type="button"
+          aria-current={index === page ? "location" : undefined}
+          className={`flex min-h-11 w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm leading-snug focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 ${index === page ? "bg-teal-50 font-semibold text-teal-950 dark:bg-teal-950/70 dark:text-teal-100" : "text-stone-700 hover:bg-stone-100 dark:text-slate-300 dark:hover:bg-slate-800"}`}
+          onClick={() => goTo(index)}
+        >
+          <span className="w-5 shrink-0 tabular-nums" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+          <span className="min-w-0 break-words">{section.topic}</span>
+        </button>
+      </li>)}
+    </ol>
   }
 
   async function downloadPdf() {
@@ -181,7 +256,7 @@ export default function GuideReader({ slug, additional, sourceExamId }: { slug: 
           write(`Solution: ${section.check.answer}`)
         }
       })
-      write(`Academic reference: ${guide.url}`)
+      write(`Academic reference: ${sourceUrl}`)
       pdf.save(`${slug}.pdf`)
       setPdfStatus("")
     } catch {
@@ -189,68 +264,106 @@ export default function GuideReader({ slug, additional, sourceExamId }: { slug: 
     }
   }
 
-  return <main className="min-h-screen bg-stone-100 px-4 pb-24 pt-24 text-stone-900 dark:bg-slate-950 dark:text-slate-100">
-    <div className="mx-auto max-w-3xl space-y-6">
-      <Link href="/study-resources" className="study-action">Study library</Link>
-      <header className="rounded-3xl bg-teal-950 p-6 text-white sm:p-9">
-        <p className="text-sm font-semibold text-teal-200">{code}</p>
-        <h1 className="mt-2 font-serif text-3xl sm:text-5xl">{title}</h1>
-        <p className="mt-3 text-sm text-teal-100">{sections.length} {sections.length === 1 ? "section" : "sections"}</p>
+  return <main className="min-h-screen bg-[#f6f3ea] px-4 pb-28 pt-24 text-stone-950 dark:bg-slate-950 dark:text-slate-100 sm:px-8">
+    <div className="mx-auto max-w-[72rem]">
+      <header className="border-b border-stone-300/80 pb-5 dark:border-slate-800 sm:pb-7">
+        <Link href="/study-resources" className={textLink}>
+          <span aria-hidden="true" className="mr-2">←</span> Study library
+        </Link>
+        <p className="mt-2 text-xs font-semibold uppercase tracking-[0.15em] text-teal-800 dark:text-teal-200">{code} · Study guide</p>
+        <h1 className="mt-2 max-w-[25ch] break-words font-serif text-[clamp(2rem,5vw,3.5rem)] leading-tight tracking-tight">{title}</h1>
+        <p className="mt-2 text-sm text-stone-600 dark:text-slate-300">{sections.length} {sections.length === 1 ? "chapter" : "chapters"} · Read on TobixFuoye</p>
       </header>
-      <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-border bg-background p-4">
-        <label className="grid gap-1 text-sm font-medium">Reading view
-          <select className="study-action" value={mode} onChange={event => setMode(event.target.value === "book" ? "book" : "scroll")}>
-            <option value="scroll">Continuous scroll</option><option value="book">Book view</option>
-          </select>
-        </label>
-        <label className="grid gap-1 text-sm font-medium">Text size
-          <select className="study-action" value={size} onChange={event => setSize(event.target.value)}>
-            <option value="standard">Standard</option><option value="large">Large</option>
-          </select>
-        </label>
-        <button type="button" className="study-action" disabled={pdfStatus === "Preparing PDF…"} onClick={() => void downloadPdf()}>Download PDF</button>
-        {pdfStatus && <p role="status" className="w-full text-sm">{pdfStatus}</p>}
+
+      <div className="mt-4 flex min-w-0 flex-wrap items-start justify-between gap-2 lg:justify-end">
+        <details ref={mobileContents} className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-white/75 dark:border-slate-700 dark:bg-slate-900 lg:hidden">
+          <summary className="min-h-11 cursor-pointer px-3 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-teal-700">
+            Contents <span className="ml-1 whitespace-nowrap font-normal tabular-nums text-stone-600 dark:text-slate-300">{page + 1}/{sections.length}</span>
+          </summary>
+          <nav aria-label="Chapters" className="border-t border-stone-200 px-1 pb-2 pt-1 dark:border-slate-800">{chapterList()}</nav>
+        </details>
+
+        <details className="max-w-full rounded-xl border border-stone-300 bg-white/75 dark:border-slate-700 dark:bg-slate-900">
+          <summary className="min-h-11 cursor-pointer px-3 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-teal-700">Reading options</summary>
+          <div className="grid gap-3 border-t border-stone-200 px-3 pb-3 pt-2 dark:border-slate-800 sm:flex sm:flex-wrap sm:items-end">
+            <label className="grid gap-1 text-sm font-medium">Reading view
+              <select className={control} value={mode} onChange={event => changeMode(event.target.value === "book" ? "book" : "scroll")}>
+                <option value="scroll">Continuous</option>
+                <option value="book">One chapter at a time</option>
+              </select>
+            </label>
+            <label className="grid gap-1 text-sm font-medium">Text size
+              <select className={control} value={size} onChange={event => setSize(event.target.value)}>
+                <option value="standard">Standard</option><option value="large">Large</option>
+              </select>
+            </label>
+            <button type="button" className={control} disabled={pdfStatus === "Preparing PDF…"} onClick={() => void downloadPdf()}>Download PDF</button>
+            {pdfStatus && <p role="status" className="w-full break-words text-sm">{pdfStatus}</p>}
+          </div>
+        </details>
       </div>
-      {mode === "scroll" && resumeChapter > 0 && <button type="button" className="study-action" onClick={() => { goTo(resumeChapter); setResumeChapter(0) }}>Continue at chapter {resumeChapter + 1}</button>}
-      <details className="rounded-2xl border border-border bg-background p-4">
-        <summary className="cursor-pointer font-semibold">Chapters · {page + 1} of {sections.length}</summary>
-        <ol className="mt-3 divide-y divide-border">
-          {indexed.map(({ section, index }) => <li key={index}><button type="button" className="min-h-11 w-full px-2 text-left hover:bg-muted" aria-current={index === page ? "location" : undefined} onClick={() => goTo(index)}>{index + 1}. {section.topic}</button></li>)}
-        </ol>
-      </details>
-      <div ref={reader} className="scroll-mt-24 space-y-5">
-        {visible.map(({ section, index }) => <div key={index}>
-          <article id={`chapter-${index + 1}`} data-chapter={index} className={`scroll-mt-24 rounded-3xl border border-stone-200 bg-[#fffdf7] px-5 py-7 text-stone-900 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:p-10 ${mode === "book" ? "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-2" : ""}`}>
-            <h2 className="mb-4 font-serif text-2xl font-semibold sm:text-3xl">{section.topic}</h2>
-            <ReadAloud section={section} activeAudio={activeAudio} />
-            <div className={`mt-5 space-y-4 font-serif leading-relaxed ${size === "large" ? "text-xl sm:text-2xl" : "text-lg"}`}>
-              <p>{section.lesson}</p>
-              {section.detail?.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
-              <div className="rounded-2xl bg-teal-500/10 p-4">
-                <h3 className="mb-2 font-semibold">Worked example</h3><p>{section.example}</p>
-              </div>
-              {section.check && <div className="rounded-2xl border border-border p-4">
-                <h3 className="mb-2 font-semibold">Try it yourself</h3><p>{section.check.prompt}</p>
-                <details className="mt-3"><summary className="cursor-pointer font-semibold text-teal-800 dark:text-teal-200">Reveal solution</summary><p className="mt-2">{section.check.answer}</p></details>
-              </div>}
+
+      {mode === "scroll" && resumeChapter > 0 &&
+        <p className="mt-2"><button type="button" className={textLink} onClick={() => goTo(resumeChapter)}>Continue at chapter {resumeChapter + 1}</button></p>}
+
+      <div className="mt-4 grid min-w-0 gap-8 lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
+        <aside className="hidden min-w-0 lg:block">
+          <nav aria-label="Chapters" className="sticky top-24 max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain rounded-xl border border-stone-300 bg-white/70 px-2 py-3 dark:border-slate-700 dark:bg-slate-900">
+            <h2 className="px-3 pb-2 text-sm font-semibold">Contents</h2>
+            {chapterList()}
+          </nav>
+        </aside>
+
+        <div className="min-w-0">
+          <div ref={reader} className="divide-y divide-stone-200 overflow-hidden rounded-2xl border border-stone-200 bg-[#fffdf7] dark:divide-slate-800 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            {visible.map(({ section, index }) => <div key={index}>
+              <article id={`chapter-${index + 1}`} data-chapter={index} className="scroll-mt-28 px-4 py-7 sm:px-9 sm:py-10 xl:px-14">
+                <div className="mx-auto max-w-[63ch]">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-800 dark:text-teal-200">Chapter {index + 1} of {sections.length}</p>
+                  <h2 tabIndex={-1} className="mt-2 break-words font-serif text-2xl font-semibold leading-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700 sm:text-4xl">{section.topic}</h2>
+
+                  <div className={`mt-5 space-y-4 break-words font-serif leading-[1.75] ${size === "large" ? "text-[1.3rem] sm:text-[1.4rem]" : "text-[1.1rem] sm:text-[1.18rem]"}`}>
+                    <p>{section.lesson}</p>
+                    {section.detail?.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+                    <div className="my-5 border-l-[3px] border-teal-700 bg-teal-50/80 px-4 py-3 dark:border-teal-300 dark:bg-teal-950/70 sm:px-5">
+                      <h3 className="mb-1 font-sans text-sm font-semibold text-teal-950 dark:text-teal-100">Worked example</h3>
+                      <p>{section.example}</p>
+                    </div>
+                    {section.check && <div className="border-t border-stone-200 pt-4 dark:border-slate-700">
+                      <h3 className="mb-1 font-sans text-sm font-semibold">Check your understanding</h3>
+                      <p>{section.check.prompt}</p>
+                      <details className="mt-1">
+                        <summary className={`${textLink} cursor-pointer font-sans`}>Show solution</summary>
+                        <p>{section.check.answer}</p>
+                      </details>
+                    </div>}
+                  </div>
+                  <ReadAloud section={section} activeAudio={activeAudio} />
+                </div>
+              </article>
+
+              {mode === "scroll" && sections.length >= 6 && index === Math.floor(sections.length / 2) - 1 &&
+                <div className="border-t border-stone-200 px-4 py-4 dark:border-slate-800 sm:px-8"><AdSlot source="internal" slot="study_resources_inline" dismissKey={`study-guide-${slug}`} /></div>}
+            </div>)}
+          </div>
+
+          {mode === "book" && <nav aria-label="Chapter navigation" className="mt-4 flex flex-wrap items-center justify-between gap-2">
+            <button type="button" className={control} disabled={!page} onClick={() => goTo(page - 1)}>Previous</button>
+            <span className="text-sm tabular-nums text-stone-600 dark:text-slate-300">{page + 1} / {sections.length}</span>
+            <button type="button" className={strongControl} disabled={page >= sections.length - 1} onClick={() => goTo(page + 1)}>Next chapter</button>
+          </nav>}
+
+          <footer className="mt-7 space-y-5 border-t border-stone-300 pt-5 dark:border-slate-800">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <Link href={practiceId ? `/exam-practice/exams/${practiceId}` : "/exam-practice"} className={strongControl}>{practiceId ? "Practise these topics" : "Find a practice exam"}</Link>
+              <a className={textLink} href={sourceUrl}>Academic reference</a>
             </div>
-          </article>
-          {mode === "scroll" && sections.length >= 6 && index === Math.floor(sections.length / 2) - 1 &&
-            <div className="mt-5"><AdSlot source="internal" slot="study_resources_inline" dismissKey={`study-guide-${slug}`} /></div>}
-        </div>)}
-      </div>
-      {mode === "book" && <nav aria-label="Chapter navigation" className="flex flex-wrap items-center justify-between gap-2">
-        <button type="button" className="study-action" disabled={!page} onClick={() => goTo(page - 1)}>Previous</button>
-        <span>{page + 1} / {sections.length}</span>
-        <button type="button" className="study-action study-action-primary" disabled={page === sections.length - 1} onClick={() => goTo(page + 1)}>Next chapter</button>
-      </nav>}
-      {related.length > 0 && <nav aria-label="Related lessons" className="rounded-2xl border border-border bg-background p-4">
-        <h2 className="mb-3 font-semibold">Keep studying {code}</h2>
-        <ul className="flex flex-wrap gap-2">{related.map(entry => <li key={entry.slug}><Link className="study-action" href={`/study-resources/guides/${entry.slug}`}>{entry.title}</Link></li>)}</ul>
-      </nav>}
-      <div className="flex flex-wrap gap-2">
-        <Link href={practiceId ? `/exam-practice/exams/${practiceId}` : "/exam-practice"} className="study-action study-action-primary">{practiceId ? "Practise these topics" : "Find a practice exam"}</Link>
-        <a className="study-action" href={guide.url}>Academic reference</a>
+            {related.length > 0 && <nav aria-label="Related lessons">
+              <h2 className="text-sm font-semibold">Keep studying {code}</h2>
+              <ul>{related.map(entry => <li key={entry.slug}><Link className={textLink} href={`/study-resources/guides/${entry.slug}`}>{entry.title}</Link></li>)}</ul>
+            </nav>}
+          </footer>
+        </div>
       </div>
     </div>
   </main>
