@@ -20,7 +20,7 @@ export const listPublishedExams = cache(async function listPublishedExams(filter
   const db = createServiceClient()
   let query = db
     .from("practice_exams")
-    .select("id, title, description, school, department, level, subject, course_code, duration_minutes, total_questions, semester, is_frozen")
+    .select("id, title, description, school, department, level, subject, course_code, duration_minutes, semester, is_frozen, practice_questions!practice_questions_exam_id_fkey(count)")
     .eq("published", true)
     .order("created_at", { ascending: false })
 
@@ -31,15 +31,16 @@ export const listPublishedExams = cache(async function listPublishedExams(filter
   const { data, error } = await query
   if (error) throw new Error(error.message)
 
-  // The metadata total_questions can become stale after question edits.
-  // Only display exams with real question rows, and use the verified count
-  // instead of linking students to published-but-empty exam cards.
-  const exams=(data??[]) as PracticeExam[]
-  const checked=await Promise.all(exams.map(async exam=>{
-    const {count,error:countError}=await db.from("practice_questions")
-      .select("id",{count:"exact",head:true}).eq("exam_id",exam.id)
-    if(countError)throw new Error("Unable to verify question count for "+exam.id)
-    return {...exam,total_questions:count??0}
-  }))
-  return checked.filter(exam=>exam.total_questions>0)
+  // Count related rows in the same database request. Do not trust the stored
+  // metadata total or include question bodies or answer keys in catalog results.
+  const rows = (data ?? []) as Array<
+    Omit<PracticeExam, "total_questions"> & { practice_questions: { count: number }[] }
+  >
+  return rows.flatMap(({ practice_questions, ...exam }) => {
+    const count = practice_questions?.[0]?.count
+    if (typeof count !== "number" || !Number.isSafeInteger(count) || count < 0) {
+      throw new Error("Unable to verify question count for exam catalog")
+    }
+    return count > 0 ? [{ ...exam, total_questions: count }] : []
+  })
 })
