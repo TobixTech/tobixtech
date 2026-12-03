@@ -1,0 +1,815 @@
+[
+  {
+    "code": "PAD 104",
+    "title": "Individual, Group and Society",
+    "slug": "pad-104-individual-group-and-society",
+    "url": "/study-resources/guides/pad-104-individual-group-and-society",
+    "sections": [
+      {
+        "topic": "Individual action, social structure and levels of analysis",
+        "lesson": "Social analysis asks how individual actions and the conditions surrounding them affect each other. Agency is the capacity to interpret situations and act; social structure describes recurring arrangements that make some choices easier, harder or unavailable. Norms, roles, rules and resources shape options without forcing every participant to act the same way. Move between micro-level encounters, meso-level groups and organisations, and macro-level institutional or population patterns.",
+        "detail": [
+          "Begin with the unit being explained. An interaction might concern who gets a turn in one conversation. A school-level comparison asks why clubs in two schools operate differently. A national-level question might compare how educational access changes by region. Combining levels can improve an explanation, but a pattern at one level does not automatically establish how every person behaves."
+        ],
+        "example": "Suppose late attendance rises in several offices after the only nearby bus route is interrupted. A sociological analysis investigates the shared transport constraint while recognising that workers respond differently. It does not infer that each person forgot the time, or that nothing any person can do will matter.",
+        "check": {
+          "prompt": "A few residents can afford alternative transport, even though journey times rose for most neighbourhoods. Does that disprove the structural explanation?",
+          "answer": "No. A shared condition can alter opportunities for many people while access to other resources gives some individuals ways to respond."
+        }
+      },
+      {
+        "topic": "Culture, values, norms and symbols",
+        "lesson": "Culture comprises shared and contested meanings, practices and objects. A value is a broad principle such as fairness. A norm turns an expectation into recognisable conduct, such as waiting for one's turn. Material culture includes objects used by people; nonmaterial culture includes the meanings and rules people attach to them. A signal can make sense only within a shared context, and conventions can vary within a society.",
+        "detail": [
+          "Look for sanctions to understand which expectations are active. Praise, an invitation or acceptance can reinforce conduct informally. A written rule may be enforced through an authorised procedure. People can disagree about what a norm means or when it applies; distinguish claimed values from observed decisions without treating any one participant as spokesperson for everyone."
+        ],
+        "example": "A shared-room group says that every person should have a chance to speak. It adopts a five-minute limit per speaker. Fair participation is the value; the five-minute limit is the norm. A timer placed on the table is material culture, while interpreting its sound as the end of a turn is a learned symbolic convention.",
+        "check": {
+          "prompt": "A team prints posters advocating cooperation, but recognition awards go only to people who defeat colleagues. What should an analyst compare?",
+          "answer": "Compare the stated value with observed rewards and patterns of interaction, which may establish a different practical expectation."
+        }
+      },
+      {
+        "topic": "Socialisation, life course and resocialisation",
+        "lesson": "Socialisation is lifelong learning about social meanings, roles and expectations. Families, peers, schools, media, workplaces and community groups can all supply models and feedback. Messages from different settings can conflict. Observing a practice, finding out why people expect it, accepting it and actually following it are different outcomes. People learn actively and may question what they encounter.",
+        "detail": [
+          "Anticipatory socialisation describes preparation for a prospective role. Resocialisation involves learning changed expectations in a new setting, without necessarily erasing all earlier identities or skills. A formal lesson teaches announced objectives, while informal patterns of attention or reward may teach something else. Compare evidence across time rather than attributing any change to a single event automatically."
+        ],
+        "example": "A volunteer shadows a library assistant before applying, practises greeting visitors and learns which questions need referral. This is anticipatory socialisation. Later, an experienced worker moving to a new service may replace familiar routines with a new vocabulary and pattern of interaction; that illustrates resocialisation.",
+        "check": {
+          "prompt": "An employee learns why colleagues expect messages outside working hours but chooses to send messages only during scheduled hours. Does this mean the employee failed to learn the expectation?",
+          "answer": "No. Recognising and understanding an expectation does not necessarily lead to agreement or compliance with it."
+        }
+      },
+      {
+        "topic": "Status, roles and interaction",
+        "lesson": "A status is a social position, while a role consists of expectations associated with it. People often occupy several positions simultaneously, creating a status set. An achieved status depends substantially on a person's actions or recognised accomplishments. An ascribed status is assigned without requiring that kind of achievement. In practice the opportunities for achieving positions may themselves be socially shaped.",
+        "detail": [
+          "Role conflict occurs when demands across distinct roles collide; role strain involves demands within one role. Expectations and recorded performance can differ. Social interaction involves interpretation: people adjust presentation to audiences and may misread attention, silence or expressions. Check how participants understand a cue instead of treating your interpretation as a fact about their motives."
+        ],
+        "example": "An officer has a training duty on the same evening as a family responsibility. This is role conflict between separate positions. During training preparation, the same officer must deal carefully with participants' questions and finish a report very quickly. Those competing demands within the same work role illustrate role strain.",
+        "check": {
+          "prompt": "A committee member appears silent because the chair has not allocated a speaking turn. What does an observer need before calling the silence agreement?",
+          "answer": "Context or direct evidence of the member's view. Silence can arise from turn-taking rules, uncertainty or other conditions rather than consent."
+        }
+      },
+      {
+        "topic": "Groups, aggregates and reference groups",
+        "lesson": "A group usually combines interaction, recognised belonging or shared purposes. A social category groups people by a common attribute without implying they know one another. An aggregate consists of people gathered in a place or setting without necessarily forming continuing social ties. A primary group often centres on close sustained relationships; a secondary group commonly assembles around particular tasks.",
+        "detail": [
+          "A reference group provides standards for comparison and can influence people without accepting them as members. In-groups and out-groups are relational distinctions grounded in identification. Group size changes available relationships: a third person can mediate or join one party. An informal network of relationships may overlap with membership in a formal organisation without being identical to it."
+        ],
+        "example": "A district records that 70 people work overnight: this is a category, even if the individuals never meet. Some wait together for a bus one morning: initially they form an aggregate. If they repeatedly coordinate rides, recognise one another and share responsibilities, their renewed interaction can support a group.",
+        "check": {
+          "prompt": "A novice compares their writing to the published work of a workshop whose members they have never met. What analytical concept helps?",
+          "answer": "The workshop can serve as a reference group, providing a standard of comparison without requiring membership or direct contact."
+        }
+      },
+      {
+        "topic": "Group influence, cooperation and decision quality",
+        "lesson": "Group influence is not always direct coercion. People can conform to gain acceptance or because they think others have better information. Public agreement does not prove private acceptance. Shared work can combine expertise, but rewards for agreement and unobservable individual contributions can undermine careful decisions. Pressure against dissent can lead to excessive consensus, while discussion among like-minded members can make a stance more extreme.",
+        "detail": [
+          "Create procedures where evidence and reasoning matter more than rank. Collect initial views independently, invite a check of assumptions, define contributions and clarify review roles. Genuine participation means members can offer contributions that might affect the outcome. Dissent is more informative when it can be expressed without having to challenge everyone's identity or loyalty."
+        ],
+        "example": "A team approves a plan unanimously after its leader speaks first. An anonymous follow-up finds several members expected problems but felt unable to object. The public vote documented conformity, not unanimous private belief. Next time, collecting initial judgments before discussion may make exceptions and evidence visible.",
+        "check": {
+          "prompt": "Why might a new member copy colleagues when filling in an unfamiliar form even without fearing exclusion?",
+          "answer": "The colleagues' conduct may act as information about the correct procedure. This differs from conformity driven chiefly by fear of social disapproval."
+        }
+      },
+      {
+        "topic": "Social institutions and institutional change",
+        "lesson": "Social institutions are durable arrangements of roles, practices and rules addressing recurring activities such as education, work, family life or religion. An organisation is a concrete coordinated body operating within or across such arrangements. One school is an organisation; education includes patterns of training, assessment and credentials across many organisations. Institutions can influence each other and affect individuals unevenly.",
+        "detail": [
+          "Distinguish intended, recognised functions from unintended consequences. A training programme is designed to teach particular abilities but may also create unplanned networks. To study change, examine published procedures and actual implementation. New rules may matter only as staff learn them, resources become available and participants come to expect the new practice."
+        ],
+        "example": "A college adds online submission to improve convenience. Students with stable internet gain flexibility while those with weak connectivity face new difficulties. The change reflects an educational institution's practices and unequal practical access, not simply an improvement or decline experienced equally by all.",
+        "check": {
+          "prompt": "An association writes eligibility criteria that used to be agreed orally. What changed, and what might not have changed?",
+          "answer": "Some previously informal practices became formalised. Informal relationships, unwritten expectations and uneven application can remain and should be investigated separately."
+        }
+      },
+      {
+        "topic": "Identity, inequality and inclusion",
+        "lesson": "Identity involves memberships, self-understandings and others' classifications. Individuals can identify with several communities and roles at once. A stereotype assigns a generalised view of a category to a person without relevant individual evidence. Prejudice refers to evaluations or attitudes; discriminatory treatment is a separate behavioural claim. Organisational barriers may create unequal effects even when no individual intention has yet been established.",
+        "detail": [
+          "Do not infer deficiency from nonparticipation. People may face different timing, transport, information or accessibility constraints. Examine how multiple conditions interact and whether eligibility criteria genuinely serve their intended purposes. Record both formal access, such as receiving a notice, and practical access, such as being able to attend."
+        ],
+        "example": "A mentoring scheme sends the same announcement to all learners but holds sessions only while some groups are on compulsory placements. Formal information access is equal; practical participation may differ because opportunities to attend are unequal. A second session or approved alternative can help test whether scheduling was a barrier.",
+        "check": {
+          "prompt": "If a promotion board receives applications only through informal managers' networks, what should an analyst test first?",
+          "answer": "Check who learns about the opportunity and through which channels. Network access may shape the pool before individual qualifications are ever assessed."
+        }
+      },
+      {
+        "topic": "Deviance, sanctions and social change",
+        "lesson": "Deviance is conduct judged against a norm in a setting; its classification can vary between groups or change with time. A legal violation and an informal breach are not the same thing. Sanctions are responses that may be positive or negative and formal or informal. Praise from friends is informal and positive; a recognised authority imposing a written penalty provides a formal negative sanction.",
+        "detail": [
+          "Study how conduct is noticed, interpreted and responded to. A label can persist after a behaviour changes and affect opportunities independently of the original action. Compare similar situations before attributing different sanctions to unfairness or individual intent. For causes, look beyond sanctions to the pressures, resources and opportunities which shape behaviour."
+        ],
+        "example": "A team previously discourages front-desk staff from openly identifying errors. Members organise a trial of nonpunitive reporting and document that earlier warnings prevent repeat problems. Over time the group praises careful reporting. The behaviour remained similar in meaning, but collective expectations and informal responses changed.",
+        "check": {
+          "prompt": "Two students make the same procedural error but only one is sanctioned. Does observed difference alone establish why it occurred?",
+          "answer": "No. It warrants checking who observed each event, what context mattered and how sanctions are applied, while keeping the explanation open to evidence."
+        }
+      },
+      {
+        "topic": "Research, evidence and responsible inference",
+        "lesson": "Good social research defines a question, identifies the population and evidence, and states how concepts are observed or measured. Operational definitions make measures reproducible. Observation can describe conduct; interviews can explore meaning; counts or surveys can estimate patterns within an appropriate sample. Use more than one source when the strengths of each address different parts of a question.",
+        "detail": [
+          "Avoid causal overstatement. If participation rises after a rule changes, also consider new staff, timing or resources. A single convenience sample can suggest hypotheses but may not support broad claims. Distinguish directly seen conduct from inferred motive. Seek informed agreement for participation and protect confidential details, including combinations that could identify someone indirectly."
+        ],
+        "example": "A researcher compares six small class discussions and six large ones. Instructors use different turn-taking methods. Lower participation in larger classes might relate to size, facilitation or their interaction. Record both factors, specify participation as identifiable speaking turns and avoid reporting an isolated causal effect unsupported by the design.",
+        "check": {
+          "prompt": "If an observer writes that nobody spoke for 20 seconds and everyone therefore disagreed, which part is evidence and which part is inference?",
+          "answer": "The observed duration is evidence. The conclusion about everyone's private views is an interpretation requiring corroboration."
+        }
+      }
+    ]
+  },
+  {
+    "code": "PAD 213",
+    "title": "Gender, Public Services and Policy Evaluation",
+    "slug": "dec04-pad213-gender-public-services-and-policy-evaluation",
+    "url": "/study-resources/guides/dec04-pad213-gender-public-services-and-policy-evaluation",
+    "sections": [
+      {
+        "topic": "Concepts, norms and institutions",
+        "lesson": "Gender analysis asks how roles, expectations and institutional practices affect people's opportunities and responsibilities. Gender norms describe expectations about behaviour; they are not reliable descriptions of every individual. A stereotype treats a whole group as if its members necessarily have the same qualities. In a research questionnaire, distinguish the specific variables being measured and avoid treating sex, gender identity, social expectations and observed behaviour as interchangeable.",
+        "detail": [
+          "To analyse a case, identify the rule, custom, or routine; trace which resources or choices it affects; then ask what evidence would establish whether the pattern is changing. Norms can be learned from peers, households, teachers, media and organisations, and people can challenge or revise them. A statement about average observed behaviour does not necessarily identify why that behaviour occurs. Expanded access can change what researchers observe without any change in individual ability."
+        ],
+        "example": "A student club has historically assigned public speaking by tradition rather than asking who wants to practise. It introduces an open sign-up rota and tracks speaking opportunities and repeat participation. A changing pattern would suggest organisational routines had contributed to the old distribution.",
+        "check": {
+          "prompt": "A cohort displays uneven participation in a task. Does this show that the less represented group lacks ability?",
+          "answer": "No. Examine allocation of opportunities, expectations, previous practice and barriers before proposing an explanation."
+        }
+      },
+      {
+        "topic": "Equality, equity and barriers",
+        "lesson": "Formal equality gives people the same stated rights or rules, while substantive equality asks whether people can actually exercise rights and access opportunities in practice. Equity refers to fair steps that address unequal starting points, needs or barriers. Identical service design can yield unequal access without any express intention to exclude.",
+        "detail": [
+          "Follow the pathway from eligibility to successful use. A service may be formally open but difficult to navigate because of cost, time, distance, accessibility, language, intimidation or documentation. Group-level differences can flag problems but need investigation, not assumptions. Compare ways of changing implementation without compromising the programme's purpose. Record who uses each alternative, who remains unable to access it, and whether corrective steps create unintended burdens."
+        ],
+        "example": "A scholarship office posts one form for all students but takes identity evidence only in person on weekdays. Interviews reveal eligible students at remote centres face higher travel costs. The office offers online verification and evaluates whether rejection errors and practical delays fall.",
+        "check": {
+          "prompt": "Can a targeted accommodation help achieve an equal goal without giving applicants lower standards?",
+          "answer": "Yes. Changing the route by which applicants demonstrate eligibility can remove barriers while keeping the eligibility standard unchanged."
+        }
+      },
+      {
+        "topic": "Intersectionality and local context",
+        "lesson": "Intersectional analysis asks how overlapping social positions and institutions produce distinct experiences. It does not merely count how many categories describe a person, rank identities, or assume every member of a group has a fixed experience. Gender may interact with disability, income, age, residence, work schedules or migration status, among other factors.",
+        "detail": [
+          "Start with a concrete service pathway and identify points where barriers combine. A rural applicant might be able to reach an office but not if travel schedules clash with service hours and the venue does not meet their accessibility needs. Use appropriately grouped quantitative evidence and qualitative accounts to understand how constraints operate, including differences within groups. Keep sensitive details confidential, and avoid publishing small identifiable cells merely to show that disaggregation was possible."
+        ],
+        "example": "A market-permit programme offers an accessible building in the district capital and evening meetings. Residents in one remote settlement have no accessible return transport after evening sessions. The barrier is not fully captured by separate counts of disability and distance.",
+        "check": {
+          "prompt": "Would measuring only gender averages reveal the experience of every participant who faces both disability-related and transport barriers?",
+          "answer": "No. Averaging can hide cross-group differences; specific evidence about relevant combinations of barriers is needed."
+        }
+      },
+      {
+        "topic": "Care, paid work and time poverty",
+        "lesson": "Care includes activities that support people's daily lives, such as caring for children, supporting an adult household member, preparing food or other household work. Care can be paid or unpaid. Time poverty concerns restricted time available for rest, learning, participation or other needs after unavoidable or demanding obligations. It is distinct from income poverty, though the two can interact.",
+        "detail": [
+          "A time-use diary can record what happened across specific intervals and capture activities conventional employment records overlook. Be clear about primary and simultaneous activities: caring for a child while preparing a meal should not be added uncritically as two full blocks of elapsed time. Ask how schedules vary on workdays, weekends or during seasonal changes. A care intervention can recognise unpaid work, reduce excessive burdens and support fairer sharing, but it should be based on local evidence and take care quality into account."
+        ],
+        "example": "A training programme offers sessions at midday while many prospective learners are occupied with unpaid care. It compares a daytime offering with an alternative schedule and child-friendly arrangements. Analysts track both improved participation and whether burdens simply move to someone else.",
+        "check": {
+          "prompt": "Is unpaid care absent simply because it does not appear as an employee wage?",
+          "answer": "No. It uses time and produces services even where carers receive no wage; use a measure suited to the work."
+        }
+      },
+      {
+        "topic": "Employment, pay and career progression",
+        "lesson": "Labour outcomes depend on recruitment, assignment, promotion, hours, working conditions and whether people can secure stable and fairly paid work. An unadjusted pay gap compares group-level average or median pay as defined in a study. It can flag uneven outcomes but is not, by itself, proof of different pay for identical work or proof that discrimination is absent.",
+        "detail": [
+          "Separate hourly earnings from total weekly or annual income, and compare roles, grades and work arrangements where appropriate. Differences in representation across jobs, access to training and availability for overtime may matter; these differences can themselves reflect earlier barriers. Track recruitment and promotion by stage and denominator, not just final headcount. A credible policy response should match the documented mechanism, preserve job-related assessment and include a fair review process."
+        ],
+        "example": "Two municipal departments report different pay gaps, but one metric uses monthly pay while the other uses hourly pay. Hours and scheduling may affect the monthly number. Harmonise the measure before comparing gaps, then investigate relevant role and progression data.",
+        "check": {
+          "prompt": "If equally graded workers have similar hourly pay but one group is concentrated in lower grades, what question should follow?",
+          "answer": "Examine recruitment, job assignment, training and promotion patterns to understand how people enter and progress through the grades."
+        }
+      },
+      {
+        "topic": "Power, representation and participation",
+        "lesson": "Descriptive representation concerns who is present in an institution. Substantive representation concerns which interests are voiced and acted upon. Presence can open participation, but a count alone does not tell whose issues enter the agenda or who has decision power. Track who can propose items, who speaks, which proposals are adopted and whether formal decisions are implemented.",
+        "detail": [
+          "Direct public consultations may privilege people who already know the procedures or have time to participate. Assess both reach and influence. A public process can invite different groups, rotate contacts and provide several accessible channels without assuming any participant personally speaks for everyone sharing a social identity. Track follow-up and clarify what suggestions can change, how a decision is reached and when reasons will be shared. Evidence of invitations is weaker than evidence that participants could contribute and see an official response."
+        ],
+        "example": "A planning board increases the variety of its membership. Separately, it measures whether members can place parking and trading concerns on the agenda and whether they receive a substantive answer. These indicators describe presence and influence, respectively.",
+        "check": {
+          "prompt": "If a town meeting was free to attend but some participants repeatedly could not speak, what extra evidence would support meaningful participation?",
+          "answer": "Examine agenda rules, opportunities to contribute, written or accessible alternatives, and whether submitted views received a documented response."
+        }
+      },
+      {
+        "topic": "Education, media and changing expectations",
+        "lesson": "Institutions and media communicate expectations through wording, imagery, examples and repeated interactions. Content analysis can examine patterns such as which people are shown speaking, deciding, supporting others or using technical skills. It cannot, by itself, establish the effect of a message on a specific audience. A study of effects needs additional evidence about interpretation, exposure and later choices or behaviour.",
+        "detail": [
+          "In a classroom or communications audit, define what counts as a role and use consistent coding. Distinguish a character's presence from their speaking time and agency. Consider how language interacts with accessibility, local context and repeated classroom practice. A revised teaching resource should provide varied examples rather than simply switching one stereotype for another. Assess whether students receive similar encouragement and practice and whether gains persist beyond an initial change to a poster or reading list."
+        ],
+        "example": "A course audit finds equal numbers of named characters but almost all examples of technical decisions feature just one group. The team codes both visibility and decision-making roles, revises examples across different topics, and observes who gets technical practice during classes.",
+        "check": {
+          "prompt": "Can a count of images alone prove why learners chose certain subjects?",
+          "answer": "No. Image content can describe repeated portrayals; studying influence would need evidence about exposure, interpretation, and other influences on choice."
+        }
+      },
+      {
+        "topic": "Gender mainstreaming and policy design",
+        "lesson": "Gender mainstreaming integrates gender analysis into ordinary public policy processes rather than leaving it only to a separate office or one-off project. It asks who has the problem, what barriers affect their choices, how an intervention might change those barriers, and what data would show progress. A targeted measure can complement mainstreaming when a specific exclusion needs a tailored response.",
+        "detail": [
+          "Use a practical sequence: diagnose the access problem, consult affected people safely, compare options, allocate responsibility and resources, and monitor results. Avoid treating service uptake as the only outcome when workflow or effect differs by user. Add a baseline and time-bound measures that can reveal differences without requiring intrusive data. Record implementation responsibilities rather than assuming staff or vendors will infer them, and give frontline feedback a path to reach decision-makers."
+        ],
+        "example": "A council planning a bus route asks who can access stops and how childcare, work hours or mobility needs affect journeys. It tests alternate routes, documents trade-offs and compares reliable arrival at work or services, not just the number of published bus schedules.",
+        "check": {
+          "prompt": "How is mainstreaming different from assigning a committee to write an inclusion statement?",
+          "answer": "Mainstreaming places analysis, budget, delivery and monitoring inside ordinary planning. A statement alone need not change any service decision."
+        }
+      },
+      {
+        "topic": "Gender-responsive budgeting and accountability",
+        "lesson": "Gender-responsive budgeting examines how public revenue and spending affect different people, and whether resources support stated equality objectives. It is not automatically a separate budget for one group, and equal nominal expenditure by group may not imply fair access. Review allocations, actual spending, beneficiary reach, time and travel costs, service quality, and outcomes when appropriate.",
+        "detail": [
+          "Budget formulation and budget execution answer different questions. A line item approved by a council does not establish that money was spent on schedule, reach was equitable, or programmes worked. Ex ante analysis anticipates effects before choices are made; monitoring observes delivery; audit and evaluation investigate expenditure, implementation and outcomes. Identify publicly responsible staff and specify what evidence a council or community should be able to inspect without disclosing private information."
+        ],
+        "example": "A council allocates ₦2m to improve market toilet access. At year-end only ₦900,000 was spent, and opening hours exclude traders working early shifts. A budget review should ask both why money was not spent and whether the work done changed practical access.",
+        "check": {
+          "prompt": "If a programme spends its entire budget, does that establish equitable benefit?",
+          "answer": "No. Expenditure establishes disbursement; equitable effects require evidence about who could use services, at what cost, and with what outcomes."
+        }
+      },
+      {
+        "topic": "Evidence, confidentiality and ethical administration",
+        "lesson": "Administrative records show interactions that made it into a system, not necessarily everyone who was eligible or needed help. A numerator counts the events of interest; a denominator defines the eligible or observed set. Disaggregate where useful, compare compatible definitions, and explain missing responses, small groups and measurement changes. Report whether a gap is measured in percentage points or as a relative percentage.",
+        "detail": [
+          "Inference should not outrun evidence. A before-after change might reflect a policy effect, seasonality, population change or a concurrent intervention. Compare credible baselines or similar comparison groups where possible and supplement figures with user experiences. Avoid claiming that every member of a group shares the cause observed in some. Sensitive information should be collected only with a defined purpose and appropriate permissions and disclosed in forms that guard against re-identification. Receiving a sensitive report is not a finding. Use approved channels, collect only relevant information, and separate public aggregate reporting from private case handling. Explain privacy limits without promising absolute confidentiality and refer any conflicts through an independent authorised pathway."
+        ],
+        "example": "One group has 40 completions among 50 eligible applicants (80%); another has 60 completions among 100 (60%). The second completes more applications in absolute terms, but the first has a higher completion rate. A fair comparison needs both counts and denominators.",
+        "check": {
+          "prompt": "What is the difference between a rise from 40% to 50% and a 10% relative increase?",
+          "answer": "The rise is 10 percentage points. Relative to 40%, the increase is 25%, because 10 divided by 40 is one quarter."
+        }
+      }
+    ]
+  },
+  {
+    "code": "LIT 104",
+    "title": "Introduction to Drama Study Guide",
+    "slug": "lit-104-introduction-to-drama",
+    "url": "/study-resources/guides/lit-104-introduction-to-drama",
+    "sections": [
+      {
+        "topic": "Plays, scripts and performance",
+        "lesson": "Read a play as words prepared for enactment, not as a transcript of one inevitable performance.",
+        "detail": [
+          "A script can identify speakers, give dialogue, describe setting and provide stage directions. A direction can name a required action yet leave timing, expression and exact movement open. The cast list identifies roles and may describe relationships. Characters belong to the represented story; actors are real performers who interpret them. An actor's biography does not automatically explain a character's motive.",
+          "Drama is collaborative. Directors work with actors, technical operators, designers and others to turn written possibilities into a particular production. When comparing the script with a production, separate what the text states from what you see, hear or infer. Try two plausible readings of a scene, changing only one performance choice to isolate its effect."
+        ],
+        "example": "Consider '[She straightens the spare chair.] MO: No one else is coming.' One actor adjusts the chair briefly and turns away, another centres it carefully and watches the doorway. The line remains the same, but the second staging suggests a hope the character does not admit.",
+        "check": {
+          "prompt": "Whose statement is 'No one else is coming': the author or the character?",
+          "answer": "It is spoken by the character Mo; authorial views need independent evidence."
+        }
+      },
+      {
+        "topic": "Dramatic structure and conflict",
+        "lesson": "Structure organises the actions and pressures that give a play momentum. Identify functional moments before assuming they fit a single formula.",
+        "detail": [
+          "Exposition might establish relationships, place, earlier events or the ordinary conditions about to change. An inciting incident starts or sharpens a conflict. Scenes group dramatic actions, and acts can group scenes. A conventional climax is a decisive high point; denouement shows what follows or clarifies loose threads. Some plays organise episodically, using jumps and parallel scenes rather than one rising arc; others end without full resolution.",
+          "Conflict can be external between people or forces, or internal between desires and obligations. Stakes specify what each side risks. A reversal redirects an expected result. The scene with the loudest delivery need not be the climax: focus on which action has the greatest consequence for the central conflict.",
+          "Try drawing the story chronology next to the order scenes are presented. A play might reveal an earlier agreement only after its breach, changing what the audience knows while leaving the chronology itself unchanged. Analyse the dramatic reason for postponing the information."
+        ],
+        "example": "A clerk plans to lock the market office by six. Discovering a second copy of disputed registration records launches the action. When the manager publicly confirms the clerk's evidence rather than suppressing it, control shifts. A later scene after the meeting can show the consequences.",
+        "check": {
+          "prompt": "Can a quiet admission be the climax?",
+          "answer": "Yes, if it decisively changes the central action or outcome."
+        }
+      },
+      {
+        "topic": "Character, objectives and relationships",
+        "lesson": "Ask what a character wants in the moment, what prevents it, and how the character tries to get past the obstacle.",
+        "detail": [
+          "An objective concerns the desired result; a tactic is the method used. A character may shift from persuasion to bargaining without changing the objective. What the character believes is at stake can explain urgency without making every tactic reasonable. Look at who grants or withholds information, occupies valuable space, asks questions or makes a decision. Those actions can reveal power more directly than rank.",
+          "Characterisation can be direct when a description supplies an explicit quality, or indirect when dialogue, choices and relationships invite inference. One scene can suggest a motive without proving a permanent trait. A foil highlights another character through contrast. Relate deductions to exact evidence and allow for ambiguity when actions support several readings."
+        ],
+        "example": "A caretaker wants the hall key returned before inspection. He jokes to ease tension, then offers to trade a later booking, and finally names the consequences of refusal. Those are different tactics; the key's return remains the objective.",
+        "check": {
+          "prompt": "What is the obstacle if the borrower insists the hall is needed for another hour?",
+          "answer": "The borrower's refusal and competing claim prevent the immediate return."
+        }
+      },
+      {
+        "topic": "Dialogue, subtext and silence",
+        "lesson": "Dramatic speech acts on other people. Ask whether a line invites, avoids, challenges, reassures, withholds or changes the direction of the exchange.",
+        "detail": [
+          "Subtext is what the interaction implies beneath literal words, including a feeling or an objective the speaker does not state. A line and gesture can support or contradict one another. A pause can delay consent or mark uncertainty; silence can deny an expected response. Interruptions can indicate competition for control, but could also reflect urgency or affection. Look for enough context to justify the reading rather than treating every silence as defiance.",
+          "Register can establish distance or familiarity through forms of address and level of formality. Repetition can change meaning each time if the speaker's tone or position changes. Delivery changes emphasis and can set up irony, particularly when literal praise contrasts with a clipped or dismissive delivery."
+        ],
+        "example": "ZAINAB: 'Take all the time you need.' [She checks her watch and pushes the folder towards him.] The statement offers patience, yet her movement and timing create pressure. A neutral line reading would not erase the gesture's evidence.",
+        "check": {
+          "prompt": "Is the line alone enough to prove sarcasm?",
+          "answer": "Not necessarily. Nearby action, voice and the situation establish the stronger reading."
+        }
+      },
+      {
+        "topic": "Dramatic conventions and audience knowledge",
+        "lesson": "Conventions tell audiences how to interpret actions that need not behave as they would outside theatre.",
+        "detail": [
+          "A soliloquy offers extended access to a character's thoughts, often when alone or treated as privately speaking. An aside is shorter and conventionally not heard by some onstage characters. A monologue is sustained individual speech and can be directed at another person. Direct address can break the imagined fourth wall. Dramatic irony arises when audiences understand something that characters do not.",
+          "Disguise may let audiences recognise somebody whom other characters misidentify. Doubling casts one performer in more than one part; it may be a practical choice or produce an interpretive link. A chorus may comment or supply collective perspective. A performance can draw attention to its own manufacture, such as when characters openly debate the acting of a play within the play.",
+          "Track knowledge using separate notes for each character and the audience. At an entrance, ask what the arriving character could have heard. At a reveal, note whose prior beliefs change. This technique clarifies how a brief private remark can shape interpretation several scenes later."
+        ],
+        "example": "The audience watches someone place a signed document inside a tin, then sees a second character search the waste basket. The earlier visible action makes the second person's confident claim ('No one signed') ironic for the audience.",
+        "check": {
+          "prompt": "Do all people onstage necessarily hear an aside?",
+          "answer": "No. The convention and staging establish who is treated as hearing it."
+        }
+      },
+      {
+        "topic": "Stage directions, blocking and gesture",
+        "lesson": "Stage directions may establish position, movement or behaviour, while blocking realises the physical pattern of the scene.",
+        "detail": [
+          "On a conventional face-on stage, upstage is farther from the audience and downstage nearer. Stage left and right are the performer's directions while facing the audience. Other layouts may use different production conventions. Blocking has practical work, such as preserving sightlines, and interpretive work, such as creating distance, alliance or isolation. Check how a gesture relates to what is spoken and when it occurs.",
+          "An explicit direction names an action. A general direction such as 'hesitates' leaves how it happens to performers and director. Infer choices grounded in the script and production conditions. Views from different seat locations can affect whether audiences see a small prop or an exchange, so stage key information where it can be perceived."
+        ],
+        "example": "Three councillors close ranks near a desk while a resident remains farther away. If a fourth councillor steps out and faces the resident during the testimony, the change in blocking can signal a break with the group without dialogue.",
+        "check": {
+          "prompt": "Is a character's exact hand movement fixed by the direction '[She hesitates]'?",
+          "answer": "No. Hesitation is required, but the means of showing it may be staged in different ways."
+        }
+      },
+      {
+        "topic": "Dramatic space, design and technical cues",
+        "lesson": "Design shapes dramatic information through what an audience can see, hear and notice at a particular moment.",
+        "detail": [
+          "A set creates or suggests the environment. Props are objects used within it; a hand prop is manipulated by performers. Costume can signal period, work or changing status. Lighting directs attention or marks shifts, and sound can suggest actions outside the stage. A cue coordinates when an effect or action begins; distinguish the cue from the resulting sound, blackout or movement.",
+          "A proscenium generally frames action from one face-on viewpoint. A thrust extends into audience space, and theatre in the round surrounds the acting area. Scenic height, placement and performer orientation affect views. Minimal staging can imply multiple settings with limited objects rather than indicate an incomplete production. Ask what each design choice contributes.",
+          "Design can supply exposition without dialogue: a nearly emptied shelf may suggest scarcity, and an out-of-date notice may imply a neglected service. Those are supported impressions rather than proven facts. Check whether later actions confirm or challenge the expectations that design creates."
+        ],
+        "example": "A dim light picks out a lone chair while footsteps approach from beyond the visible door. If the sound precedes the light, the audience may first notice an unknown presence; reversed timing could create an impression of someone waiting for a visitor.",
+        "check": {
+          "prompt": "Why might a tall wall obscure essential gestures in the round?",
+          "answer": "People watch from several sides, so wall placement can block views that are open in a front-facing arrangement."
+        }
+      },
+      {
+        "topic": "Comedy, tragedy and mixed forms",
+        "lesson": "Use genre terms to interpret patterns of action and reception, not to label a work from one isolated feeling.",
+        "detail": [
+          "Tragedy often concerns serious conflicts and irreversible consequences. Classical analyses sometimes use hamartia for an error or misjudgement; it need not be an inherent moral defect. Comedy can derive humour from social mismatch, wit, incongruity and surprising reversals. Farce often intensifies mistaken identities or objects, rapid changes and physical business. Satire uses humour or irony to expose a target such as a habit, social vice or institution.",
+          "Serious drama can include comic relief; laughter may make later tension sharper. Tragicomedy brings serious and comic effects into meaningful relationship rather than merely alternating unrelated scenes. A tableau is an arranged still image formed through positioning; it is a stage technique that can be used across genres."
+        ],
+        "example": "Two harried clerks repeatedly swap identical parcels and improvise excuses. The staging can resemble farce. If the mix-up later deprives a neighbour of important funds, the same plot can ask audiences to reconsider who pays for the jokes.",
+        "check": {
+          "prompt": "Does a single funny exchange make the entire play a comedy?",
+          "answer": "No. Assess sustained patterns, the purpose of the humour and how the action resolves."
+        }
+      },
+      {
+        "topic": "Production, audiences and adaptation",
+        "lesson": "A production is an interpretation in a place and time, and audience responses offer evidence rather than unanimous verdicts.",
+        "detail": [
+          "The same script can be performed in a studio or a large auditorium with different distances, amplification and gesture. Choice of access formats and sightlines determines who can perceive key parts of a production. A reviewer should distinguish what was observed from claims about what everyone felt. Test impressions against specific moments such as laughter, reported responses or visual changes.",
+          "Adaptation reshapes source material for another medium, time, language or context. In an audio version, visual action may need sound or changed dialogue; in a translation, wordplay and register may shift. Compare what changed, what continues and the new effect. Consult independent sources if a performance evokes historical events, as scenery and acting do not independently verify history.",
+          "When comparing productions, use the same moment and select a meaningful change. A warning delivered as a whisper may create intimacy in a small studio but require a microphone in a larger venue. Access design and acting intention can work together; accessibility is not an alternative to interpretation."
+        ],
+        "example": "A stage production shows a character silently pocketing a ring. An audio adaptation might use the small rattle of metal followed by an intentionally misleading line. It preserves audience suspicion while changing how the information is communicated.",
+        "check": {
+          "prompt": "What kind of evidence is 'several nearby people laughed'?",
+          "answer": "It is bounded reception evidence; it does not prove every spectator understood the moment in the same way."
+        }
+      },
+      {
+        "topic": "Close analysis and dramatic argument",
+        "lesson": "A strong drama analysis makes an arguable claim and demonstrates it using precisely located text and performance evidence.",
+        "detail": [
+          "Begin with a pattern or a specific contrast, not a broad statement that the play concerns life or society. Cite act and scene, or a timestamp for a particular video recording, when available. Name whether a line is scripted dialogue, a written instruction, or an observed director, actor or design choice. Keep descriptions of observed details exact and explain what they do for an audience.",
+          "Separate plot summary from analysis: summary says what happens; analysis asks how the staging or writing produces an effect. Give alternative readings fair attention and qualify a claim if important details resist it. End with why the evidence changes how one understands the play or a specific production.",
+          "A short revision exercise is to write two statements for each selected passage: first what can be observed, then what it implies. For example, distinguish the observed entrance after a long pause from the interpretation that an expected apology is being withheld. This helps keep inference traceable."
+        ],
+        "example": "An essay argues that an office loses emotional privacy as its lights widen. It compares an early narrow light during a personal confession with the full-stage illumination and visible waiting crowd after the complaint becomes public. The contrast makes the interpretation testable against observed cues.",
+        "check": {
+          "prompt": "What is missing from writing 'The scene is tense because it uses blocking'?",
+          "answer": "Explain the particular movement or arrangement and how its timing and relation to the exchange generate tension."
+        }
+      }
+    ]
+  },
+  {
+    "code": "LIN 103",
+    "title": "General Phonetics: How Speech Is Made, Measured and Heard",
+    "slug": "lin-103-general-phonetics-speech-and-sound",
+    "url": "/study-resources/guides/lin-103-general-phonetics-speech-and-sound",
+    "sections": [
+      {
+        "topic": "Speech production and airstreams",
+        "lesson": "From Breath to Speech",
+        "detail": [
+          "Trace airflow before naming a sound. The lungs normally supply an outward, pulmonic egressive airstream. At the larynx, the glottis is the space between the vocal folds. If they vibrate, they provide an acoustic source; the oral and nasal cavities filter the resulting energy. The tongue, lips and velum shape that filter, while some constrictions also generate noise as a separate source. In a typical oral consonant, the raised velum restricts the route to the nose; lowering it permits nasal airflow. Vocal-fold vibration and nasal airflow are separate mechanisms.",
+          "Not all sounds use only air pushed out by the lungs. A lingual ingressive click uses two closures and expands the cavity trapped between them; opening the forward closure admits air under the pressure difference. In a typical ejective the larynx rises with the glottis closed and compresses the air above it. Keep pressure source separate from the place and manner of the oral constriction. Articulatory phonetics studies production; acoustic phonetics studies the signal; auditory phonetics studies hearing and perception. The three sorts of evidence complement rather than replace each other."
+        ],
+        "example": "Sustain [m], then switch to [b] without shifting the lip position before the release. Both start with a lip closure. In [m], the nasal route allows continuous airflow and resonance. For a typical [b], the velum raises, airflow is blocked until the release and the sound is heard differently even though place stayed bilabial.",
+        "check": {
+          "prompt": "If you want to know whether the tongue makes contact in an unexpected area, which evidence is especially useful?",
+          "answer": "An articulatory image or a palate-contact measure provides direct information beyond acoustic and listening clues."
+        }
+      },
+      {
+        "topic": "Consonant place",
+        "lesson": "Place of Articulation",
+        "detail": [
+          "Locate the narrowest relevant constriction. Name the moving or active articulator and its target when possible. Bilabial sounds use both lips. Labiodental sounds commonly bring the lower lip against the upper teeth. Dental sounds place the tongue at or near the teeth; alveolars use the ridge just behind them; postalveolars constrict a little farther back. Palatals bring the tongue body toward the hard palate; velars bring it toward the soft palate. Constrictions can instead use the uvula or glottis. Some consonants have two concurrent places or a meaningful secondary articulation, so a place label need not describe every movement.",
+          "Choose contrasts designed to isolate place. To compare three nasals, listen to or produce [m], [n] and [ŋ]. They retain a normally voiced nasal manner while the closure moves from lips to ridge to velum. Conversely, [t] and [n] differ in manner even though both are alveolars. An accent or language can use dental or postalveolar variants near a category name, so describe the actual contact if you can observe it. The IPA chart presents reference categories, not a command that every speaker match a diagram exactly."
+        ],
+        "example": "A class transcription shows [n] followed by [ŋ]. Build a three-column grid for place, manner and voicing. Both entries are nasals normally voiced; assign [n] to the alveolar and [ŋ] to the velar column of places. The grid exposes the one intended contrast instead of relying on different spelling.",
+        "check": {
+          "prompt": "Compare [k] and [f]. Which active and passive articulators change?",
+          "answer": "[k] uses the tongue body and velum; [f] typically uses lower lip and upper teeth. Manner also differs, so the pair does not isolate place alone."
+        }
+      },
+      {
+        "topic": "Consonant manner",
+        "lesson": "Manner of Articulation",
+        "detail": [
+          "Classify the route and degree of airflow obstruction. All stops have a closure at some point, but an oral plosive stops airflow through the oral tract with the nasal route closed, whereas a nasal with oral closure lets air flow through the nose. A fricative constriction is narrow enough for sustained turbulent noise. An approximant constriction does not normally create strong sustained frication. In a lateral approximant, a central tongue contact can coexist with an air channel along the side. Mark one brief contact as a tap where appropriate rather than confusing it with multiple contacts of a trill.",
+          "An affricate integrates a stop-like closure with a fricative release. When boundary or sequence ambiguities matter, a tie bar can represent the intended combination, but compare timing and the language analysis rather than relying on typography alone. A plosive can lack an audible burst in some contexts without changing to a fricative. Note voicing separately: [z] and [s] are both fricatives even though one normally has voicing. A manner label captures how the constriction affects airflow, not exactly how loud a sound seems."
+        ],
+        "example": "Compare [d], [n], [z] and [l]. Start with their common articulatory region, the alveolar ridge. Identify a complete oral closure with release in [d], a nasal route in [n], a turbulent channel in [z] and a side air channel in [l]. This mini-grid controls place while exposing four manner descriptions.",
+        "check": {
+          "prompt": "What does seeing a sustained noisy interval after a stop closure suggest in an affricate analysis?",
+          "answer": "It can be fricative release after an integrated closure; examine timing and run comparisons to distinguish a linked affricate from a stop–fricative sequence."
+        }
+      },
+      {
+        "topic": "Voicing and timing",
+        "lesson": "Voicing, Aspiration and Voice Onset Time",
+        "detail": [
+          "Measure when voicing begins, not just whether you expect it. Modal voicing involves repeated opening and closing of the vocal folds. You may feel a contrast between a sustained [s] and [z], but adjacent voiced sounds and weak vibration can confuse a tactile check. A waveform can show periodic cycles; a spectrogram may show low-frequency energy during a closure or other typically weak intervals. In voiced fricatives, periodic fold vibration can coexist with aperiodic frication, so treating every noisy interval as voiceless is a mistake.",
+          "For stop timing, use the release as the reference and calculate voice onset time as the time at which voicing begins minus the release time. If voicing begins before release, the signed value is negative; a longer positive lag may accompany aspiration. Not every language or speaker organizes stop categories using the same timings, and quality, recording conditions, place and context can matter. Report the likely timing range from multiple samples, not a universal threshold. Narrow IPA can mark aspiration with [ʰ] and devoicing with a small ring."
+        ],
+        "example": "A stop burst occurs at 38 ms; periodic vowel pulses begin at 84 ms. VOT is 46 ms. In another token voicing during closure begins at 14 ms, with release at 39 ms, giving −25 ms. Both are timing estimates; each requires consistent decisions about where the waveform shows stable voicing or release.",
+        "check": {
+          "prompt": "If the same consonant category has more audible aspiration at the start of a stressed syllable than after [s] in one variety, should you report that every English speaker does it?",
+          "answer": "No. Describe the observed pattern and contexts for those speakers, and distinguish context-dependent variation from a confirmed phonemic contrast."
+        }
+      },
+      {
+        "topic": "Vowel articulation",
+        "lesson": "Vowel Quality and Movement",
+        "detail": [
+          "Describe vowels without reading them off spelling. The IPA vowel chart offers reference points based on height, frontness or backness, and rounding. For example, [i] is close front unrounded, [y] close front rounded and [u] close back rounded. The pair [i] and [y] helps you hear a rounding contrast without intentionally shifting backness. [ə] represents a mid central vowel. Symbols have reference values; spoken tokens can be intermediate, moving, and influenced by neighbours. Use chart terms carefully and describe the actual sample where you can.",
+          "A monophthong aims for a comparatively stable quality. A diphthong changes quality within one syllable, which is different from two vowels separated into distinct syllables. Use a length mark where duration is relevant and the nasalization tilde where a vowel has a nasal resonance component. Consider recording and analysing several productions rather than projecting one accent's pattern onto another. Compare a stable vowel middle to moving portions so that coarticulatory transitions do not masquerade as the main target."
+        ],
+        "example": "Start with [i], then round the lips without deliberately moving the tongue. In an idealized chart exercise you approach [y]. Now shift the tongue toward a back rounded target [u]. The first comparison changes rounding; the second mainly changes backness. In experimental work, confirm the tokens rather than assuming your movements isolated just one dimension.",
+        "check": {
+          "prompt": "What is the difference between [aː] and [ã] in what is specified?",
+          "answer": "The first marks duration with [ː]; the second marks nasalization with a tilde. They describe separate properties."
+        }
+      },
+      {
+        "topic": "Transcription conventions",
+        "lesson": "Broad and Narrow IPA Transcription",
+        "detail": [
+          "Select bracketing and detail that match the claim. Phonetic transcriptions in square brackets represent phones or aspects of surface realization. Phonemic transcriptions use slashes to make an analysis of contrastive categories. An aspirated [pʰ] and an unaspirated [p] may be realizations of one category /p/ in one analysis but participate in a contrast with another category in a different language. Look for meaning contrasts in comparable contexts and examine the distribution of variants before mapping one phone to one phoneme. Spelling can supply words for recording, not a definitive list of sounds.",
+          "Broad phonetic notation can omit irrelevant details, whereas a narrower transcription may distinguish aspiration, unreleased stops, syllabic consonants or nasalization. Put [ˈ] and [ˌ] before the syllables bearing primary and secondary stress; a dot can explicitly mark the syllable boundary. Use a tie bar if linking symbols as an affricate is pertinent. Explain what was not measured and mark uncertain segments rather than implying precision unavailable from the sample. Ideally, keep short audio clips or time-stamped notes for checking."
+        ],
+        "example": "For a two-syllable token with an aspirated onset, stress on its first syllable and a final syllabic [n̩], you might write [ˈpʰa.n̩] for that hypothetical recording. The raised stroke flags stress, the dot gives your syllable boundary and the small vertical line makes [n̩] syllabic. Another transcription can omit the aspiration detail when it is not part of the research question.",
+        "check": {
+          "prompt": "Can two distinct symbols appearing in brackets alone establish that the phones distinguish words?",
+          "answer": "No. Compare their occurrence and meanings in comparable contexts before asserting a phonemic distinction."
+        }
+      },
+      {
+        "topic": "Acoustic measures",
+        "lesson": "Waveforms, Spectrograms and Formants",
+        "detail": [
+          "Read time, frequency and energy as separate observations. A waveform graphs signal amplitude over time. A spectrogram displays time horizontally and frequency vertically, with shading representing energy according to a chosen scale. Identify the display settings before comparing darkness across figures. For a periodic segment estimate the interval between pulses, convert it to seconds and use 1/period to estimate F0. Harmonics occur at multiples of F0. The resonant peaks called formants relate primarily to the shape of the vocal tract rather than simply tracking each harmonic.",
+          "A common within-speaker tendency is higher F1 for more open vowels and higher F2 for more front vowels when conditions are comparable. Lip rounding and anatomy can also affect the measurements. A rising F0 with relatively stable formants can suggest a changing pitch while the vowel retains broadly similar quality. Identify which measurement answers your question, mark a consistent region of the vowel and compare several tokens. Avoid trying to read vowel quality from pitch or loudness alone."
+        ],
+        "example": "Pulses repeat every 8 ms in part of a sustained vowel. Divide one by 0.008 s for F0 of 125 Hz; the second harmonic is near 250 Hz. A strong resonance near 750 Hz can amplify harmonics in that area but does not mean the folds are vibrating at 750 Hz.",
+        "check": {
+          "prompt": "Two recordings show similar F1 and F2 but differ in periodicity. Which numbers index periodicity most directly?",
+          "answer": "The period or F0 describes the repeating pattern. Compare peaks and formants separately when assessing the filter."
+        }
+      },
+      {
+        "topic": "Acoustic landmarks and listening",
+        "lesson": "From Acoustic Landmarks to Perception",
+        "detail": [
+          "Link candidate acoustic landmarks to how the sound was made. A stop closure often appears as reduced energy interrupted by a brief release burst, though a low-frequency voicing bar may persist and some releases lack a clear burst. A fricative interval commonly displays sustained, irregular energy; a voiced fricative can superimpose periodic energy. Transitions in F1 or F2 at segment edges can cue articulatory place and movement. Keep alternative explanations in mind: mic noise can resemble weak friction, and a small or absent release mark in one recording is not by itself conclusive.",
+          "Listening includes perception, not only signal inspection. Same-different judgements test discrimination without requiring learners to name a category. Identification along a continuum can change sharply even when stimuli change in equal small steps. Repetition, playback settings and listener language experience can affect responses. Keep playback level comfortable and as consistent as practical, use adequate repetitions, and distinguish pitch from F0, loudness from amplitude and vowel quality from one spectral peak. Avoid identifying a speaker's personal characteristics from isolated cues."
+        ],
+        "example": "In an intervocalic interval, higher-frequency vowel energy disappears for 45 ms while faint pulses remain at low frequencies. A short burst follows. As a working hypothesis identify an oral stop with voicing through at least part of the closure, then confirm against repeated tokens and distinguish the nearby vowel transitions.",
+        "check": {
+          "prompt": "How might you distinguish low-energy closure from a very quiet fricative in a recording?",
+          "answer": "Compare evidence of sustained irregular spectral energy, closure transitions and a possible release, and compare multiple clear tokens before choosing."
+        }
+      },
+      {
+        "topic": "Connected speech processes",
+        "lesson": "Patterns in Connected Speech",
+        "detail": [
+          "Compare connected speech with matched careful forms. Speech gestures overlap; anticipating rounding before a rounded vowel is coarticulation. Some context-conditioned outcomes can be transcribed as assimilation, meaning one sound becomes more like another. In regressive assimilation the following sound influences the earlier one; in progressive assimilation the influence goes forward. A segment may be absent in elision, added in epenthesis or changed in quality in reduction. A very short or weak segment is not necessarily absent, so inspect recordings before claiming deletion.",
+          "Connected-speech patterns differ by accent, formality, speech rate and neighbouring sounds. Collect the same phrase in more than one condition and mark your actual observations. In some English varieties flapping or glottal realizations occur in particular environments; avoid teaching them as obligatory for every written t. Distinguish categorically different outputs from gradual overlap. Give speakers ordinary contexts and cite measured evidence instead of imposing expected dictionary pronunciation on a real recording."
+        ],
+        "example": "In a hypothetical /an ba/ phrase, record several careful [an ba] and casual [am ba] tokens. Compare the nasal's closure location immediately before [b]. If the casual nasal becomes bilabial near the voiced bilabial stop, the label is regressive place assimilation. The examples do not establish that it must happen for every token or speaker.",
+        "check": {
+          "prompt": "A listener hears no clear consonant near a word boundary. What should the analyst compare before writing a deletion rule?",
+          "answer": "Examine signal evidence and several matched tokens for a shortened closure, weak release or overlapping gesture, and report uncertainty if resolution is insufficient."
+        }
+      },
+      {
+        "topic": "Prosody and phonetic variation",
+        "lesson": "Stress, Tone, Intonation and Variation",
+        "detail": [
+          "Interpret patterns across syllables without mistaking physical measures for meaning. Prosody spans segments and includes stress, pitch patterns, rhythm and duration. F0 is a measurable correlate of pitch for periodic speech, while perceived prominence can also use duration, intensity and vowel quality. Lexical tone can distinguish word meanings, whereas sentence intonation can express focus, discourse stance or an utterance type; both can affect pitch in one utterance. No single Hertz value or rising contour has identical meaning across speakers or languages, so compare patterns in context rather than relying on one numerical threshold.",
+          "For length contrasts, compare sounds in similar syllable, stress and phrase positions. Phrase endings often influence duration, while baseline pitch varies between speakers. A speaker-relative view helps compare contour rather than simply raw pitch. Where a pair differs in meaningful length categories with other segment properties controlled, the contrast is more informative than one spontaneous stretch for emphasis. Use [ː] when documenting length and stress marks where warranted, without confusing them with pitch measurements."
+        ],
+        "example": "Speaker A rises from 100 to 140 Hz and speaker B from 200 to 280 Hz across comparable syllables. The absolute rises differ, but both ratios are 1.4. Even comparable relative rises need context before you can assign them the same function; identify the language variety, words, focus and phrase position.",
+        "check": {
+          "prompt": "What could be wrong with comparing the length of a phrase-final vowel to the same vowel in the middle of a phrase as evidence of a lexical contrast?",
+          "answer": "Phrase-final lengthening could account for the duration difference. Compare equivalent positions and verify whether the categories distinguish words."
+        }
+      }
+    ]
+  },
+  {
+    "code": "PAD 211",
+    "title": "Element of Economics: Markets, Choices and Public Decisions",
+    "slug": "pad-211-element-of-economics",
+    "url": "/study-resources/guides/pad-211-element-of-economics",
+    "sections": [
+      {
+        "topic": "Scarcity, opportunity cost and marginal decisions",
+        "lesson": "Scarcity, Mobility of Resources and Marginal Choices",
+        "detail": [
+          "Compare what changes across feasible choices. Scarcity exists because time, people, equipment and money have competing uses. It is not the same as a shortage, which compares quantities demanded and supplied at one stated price. Define the feasible actions first, including doing nothing where appropriate. Opportunity cost is the value of the best feasible alternative you would otherwise choose; it is not every option listed and may not involve a cash payment. Using spare staff time could displace an inspection even when payroll is already fixed.",
+          "A production possibilities frontier shows efficient output combinations for given resources and technology. An interior point is feasible but has room for improvement; a frontier point involves a trade-off; an exterior point cannot be reached under the stated conditions. A move along the frontier reallocates resources, while better methods or additional effective resources can shift the frontier. Marginal reasoning asks about one additional unit. Ignore unrecoverable costs that do not change across the options, but count future or recoverable amounts that do."
+        ],
+        "example": "A maintenance group can repair 9 posts and clear 6 drains, or repair 12 posts and clear 2 drains, with equal resources. Moving between these choices costs 4 drains for 3 more posts, averaging 4/3 drains per post. A nonrefundable training payment already made matters for accounting but not for choosing between the two plans.",
+        "check": {
+          "prompt": "The next inspection brings 15 in expected benefit and costs 18, even though the first three were valuable. What should the office do with the next one?",
+          "answer": "Skip it under the stated assumptions: it lowers net benefit by 3, regardless of gains on earlier visits."
+        }
+      },
+      {
+        "topic": "Demand, supply and equilibrium",
+        "lesson": "Demand, Supply and Equilibrium",
+        "detail": [
+          "Start with supply and demand schedules, not with a prediction. Demand gives the quantities buyers want at each relevant price with other influences fixed; supply gives the amounts sellers offer at each such price. An own-price change usually moves along a curve. Changes in incomes, preferences or other prices can shift demand, while changes in input costs or productive technology can shift supply. Higher income tends to raise demand for a normal good, not every good. The price of a substitute and the price of a complement can have opposite effects on demand for the focal good.",
+          "Equilibrium in the competitive model equates quantities demanded and supplied. Below equilibrium, excess demand can appear; above equilibrium, excess supply can appear. Read the curves from a table or solve the equations and substitute to verify both sides match. Think separately about price and quantity when both curves shift. If downward-sloping demand and upward-sloping supply both move right, the new quantity is higher but the price can rise, fall or stay unchanged. Explain which assumptions support the prediction."
+        ],
+        "example": "If Qd=100−4P and Qs=10+2P, set 90=6P, getting P=15. Both schedules give Q=40. At P=12 demand is 52 and supply is 34, giving a shortage of 18. The calculation answers the model question; it does not guarantee an actual observed market adjusts smoothly.",
+        "check": {
+          "prompt": "A cheaper sterilizing supply reduces clinic costs at every output level. Is that a movement along the supply curve or a shift?",
+          "answer": "A cost change can shift supply right; cutting the clinic's own sale price with costs fixed would instead move along a given supply curve."
+        }
+      },
+      {
+        "topic": "Elasticities and revenue",
+        "lesson": "Elasticities and Revenue",
+        "detail": [
+          "Use percentages to interpret the size of a response. Price elasticity of demand compares the percentage response of quantity to percentage change in the good's own price. In midpoint calculations, each change is divided by the mean of its two endpoints, so reversing direction does not change the elasticity magnitude. The signed value for ordinary downward-sloping demand is negative; the magnitude describes responsiveness. Above one is elastic and below one is inelastic. Do not infer elasticity from the line's appearance: slope depends on units and an unchanging slope can coexist with different elasticities.",
+          "Income elasticity uses an income change instead; its sign can distinguish normal from inferior goods in the observed range. Cross-price elasticity uses the change in another good's price. Positive cross-price elasticity is consistent with substitutes, negative with complements. To explain changes in revenue, compare price and quantity together. A small price increase on an inelastic stretch generally raises total revenue holding the schedule fixed. For an observed large change, directly check price times quantity at both endpoints and ask whether other influences changed."
+        ],
+        "example": "A fare goes from 8 to 12 and trips fall from 120 to 88. The midpoint changes are 4/10=40% for price and −32/104≈−30.8% for quantity. The magnitude is about 0.77. Revenue changes from 960 to 1,056; the price gain outweighs the response in trips.",
+        "check": {
+          "prompt": "If one goods price rises 8% and demand for a second good falls 4% as a result, what is the cross-price elasticity?",
+          "answer": "−0.5. The negative sign is consistent with the goods being complements under the stated conditions."
+        }
+      },
+      {
+        "topic": "Price controls, taxation and market surplus",
+        "lesson": "Price Controls, Tax Wedges and Surplus",
+        "detail": [
+          "Separate private gains, government receipts and losses from forgone trades. A ceiling allows prices at or below a stated maximum, and a floor requires prices at or above a minimum. A floor below equilibrium or ceiling above equilibrium generally does not bind in the simple model. When a ceiling binds, waiting, lotteries or other allocation rules may determine who obtains items; the posted price does not reveal total access costs. A binding floor can leave excess supply. Do not call a legally permitted upper or lower bound an actual market price unless the evidence supports that result.",
+          "A buyer's surplus is willingness to pay minus payment. A seller's monetary surplus above a reservation price is payment minus that price. A unit tax creates a wedge between buyer and seller prices, and revenue equals the amount per unit times post-tax units traded. Legal responsibility for payment does not define who bears the economic burden: less responsive participants often bear more. Tax receipts are distinct from losses on trades prevented by a tax. In a market with external costs, tax analysis must also account for changes in those harms."
+        ],
+        "example": "A buyer values a unit at 32, while the seller needs at least 21. Without other effects, potential surplus is 11. At a tax such that the buyer pays 28 and seller keeps 23, the buyer keeps 4, seller keeps 2, and government collects 5, totaling 11 for that unit. If other mutually beneficial units no longer trade, their forgone gains are a separate issue.",
+        "check": {
+          "prompt": "After taxation, buyers pay 16 and sellers receive 13 on 90 units. What are the tax wedge and revenue?",
+          "answer": "3 per unit and 270 total. The two prices alone do not reveal the division of burden without a benchmark."
+        }
+      },
+      {
+        "topic": "Costs, production and business choices",
+        "lesson": "Production Costs and Business Decisions",
+        "detail": [
+          "Describe costs relative to an operating horizon and alternative. Over a specified range and period, fixed cost need not change when output changes; variable cost changes with activity. Total cost combines the two. Average total cost divides by current output, whereas marginal cost takes the change in total cost over a change in output. An added unit costing less than the current average pulls the average down. When an extra worker contributes less additional output with the same equipment, marginal product diminishes even if total production keeps rising.",
+          "Economic profit subtracts implicit opportunity costs along with explicit outlays. A sunk payment cannot be retrieved and is irrelevant to future choices; equipment that can be sold has an alternative value even if originally paid for long ago. In the standard short-run competitive model, compare achievable revenue with avoidable costs to decide whether to operate. A firm may run at a loss when operating covers variable cost and some unavoidable fixed cost. Long-run scale economies concern falling average cost when output rises with all inputs adjustable; this is distinct from adding one worker to a fixed workshop."
+        ],
+        "example": "A depot has rent 40 and variable cost 60 at 10 units. Its average total cost is 10 and average variable cost is 6. If the market price is 8 at this feasible output, the depot earns 80 and loses 20; shutting for the period while still owing rent loses 40. To choose optimal output, compare other feasible production levels too.",
+        "check": {
+          "prompt": "A supplier's total cost rises from 90 to 106 when output rises from 5 to 6. What is marginal cost?",
+          "answer": "16 for the sixth unit, not 106/6, which is the new average total cost."
+        }
+      },
+      {
+        "topic": "Market structure and strategic behaviour",
+        "lesson": "Markets, Concentration and Strategy",
+        "detail": [
+          "Match the market model to the alternatives people actually have. A price taker treats the market price as given when choosing its own output. A seller with market power faces trade-offs between price and quantity. For a uniform-price seller on a downward-sloping demand schedule, selling one more may require lowering the price on earlier units, making marginal revenue less than the new price. Product differentiation gives customers reasons to prefer a seller even when competitors offer close alternatives. Oligopoly models emphasize decisions made in anticipation of rivals' reactions.",
+          "Barriers to entry can limit competitive pressure. A natural-monopoly argument concerns costs: one network may be cheaper than duplicating fixed infrastructure over the relevant output range. It does not settle ownership, oversight, affordability or service quality on its own. To assess competition, identify real switching opportunities rather than counting brands mechanically. Ask whether consumers can substitute across products, locations or service timings. An apparent buyer option that takes weeks to reach may impose little everyday pressure on a supplier."
+        ],
+        "example": "Under a uniform pricing rule, sales of 6 at price 15 bring 90. Sales of 7 at price 14 bring 98. The extra sale adds 8 to revenue, not 14, because the first six also receive the lower price. A firm deciding whether to expand compares this extra revenue with the extra cost.",
+        "check": {
+          "prompt": "Why does high profit not establish that rival suppliers will enter immediately?",
+          "answer": "Potential rivals may face permits, large fixed costs, limited access to key inputs or other barriers. Evidence on feasible entry matters."
+        }
+      },
+      {
+        "topic": "Public goods, common resources and externalities",
+        "lesson": "Public Goods, Common Resources and Spillovers",
+        "detail": [
+          "Classify goods by rivalry and exclusion, then examine spillovers. Rivalry asks whether one person's use reduces what remains or worsens access for another. Excludability asks whether providers can limit access. A pure public good is non-rival and difficult to exclude; these features can invite free-riding when funding is voluntary. A government-owned bus can still offer rival seats and charge passengers. A fish stock combines rivalry with hard exclusion and is commonly treated as a common-pool resource. A road may be almost non-rival off-peak but become rival when crowded.",
+          "External effects are costs or gains that fall on people outside a transaction. In a simple case, marginal social cost adds external harm to the private marginal cost. The right intervention depends on observability, enforcement and available alternatives. A charge tied to pollution can alter incentives at the margin; a flat fee can raise money with a weaker direct incentive to cut additional emissions. Bargaining may be difficult when many people are affected. Distributional effects and administrative difficulty matter even where basic theory predicts an efficiency benefit."
+        ],
+        "example": "A unit of output costs the workshop 18 and causes neighbours measurable harm of 6. The marginal social cost is 24. If another unit is worth 21, selling it may look profitable privately but is not worthwhile in this simplified social comparison. Estimating harms and choosing a fair policy require evidence beyond this arithmetic.",
+        "check": {
+          "prompt": "Which features distinguish a fish stock open to many users from street lighting?",
+          "answer": "Fish catches leave less for others and access may be hard to control; street lighting is generally difficult to exclude but normally not depleted by one extra beneficiary."
+        }
+      },
+      {
+        "topic": "Public budgets, taxes and fiscal trade-offs",
+        "lesson": "Budget Measures and Fiscal Choices",
+        "detail": [
+          "Read fiscal choices in flows, rates and comparable outcomes. A budget balance compares revenues and spending in the same period. A deficit is a flow, unlike the amount of outstanding debt at a date. Separate direct public purchases from transfers that give recipients resources without directly purchasing a new good or service. Existing fiscal rules, such as receipts that fall with taxable incomes, can respond automatically to economic conditions. This does not mean every fiscal item moves automatically or that one deficit number identifies the cause.",
+          "The average tax rate is total tax divided by the relevant income; the marginal rate applies to additional income. A progressive average-rate schedule rises as income increases over the stated range. When comparing projects, define the outcome, expected quality and population reached; a lower cost per outcome is meaningful only for genuinely comparable outcomes. Real spending comparisons may need a relevant price index. Continue to distinguish costs still avoidable from sunk drafting or design spending."
+        ],
+        "example": "Two comparable operations prevent 8 and 12 breakdowns, respectively, at costs 32 and 42. The cost per breakdown prevented is 4 for the first and 3.5 for the second. If the first prevents more serious breakdowns, a count alone is not sufficient; compare impacts on a common basis before choosing.",
+        "check": {
+          "prompt": "A program collects 78 and spends 82 during one year. Is its outstanding debt 4?",
+          "answer": "The stated period has a deficit of 4. The outstanding debt cannot be determined from these flows without the opening stock and relevant adjustments."
+        }
+      },
+      {
+        "topic": "Output, inflation and employment basics",
+        "lesson": "Measuring Output, Prices and Employment",
+        "detail": [
+          "Check exactly what the headline measure counts. GDP can be measured as final production value or by adding value added at each stage. Value added subtracts intermediate purchases so earlier production is not counted twice. Expenditure measurement includes household consumption, investment, government purchases and net exports under common conventions. Nominal GDP combines quantities and current prices; real GDP adjusts for changes in production prices. Many unpaid household services are not included. These omissions do not mean households derive no value from them.",
+          "A basket index is the current cost divided by its base-period cost times 100. Consecutive index values require a percentage comparison relative to the earlier value, not just subtraction. Lower positive inflation means prices continue rising more slowly, while deflation is an actual fall in the price level. For unemployment, divide the unemployed by the labour force, not the entire adult population. Someone leaving the labour force can change the rate without finding work, so read participation and employment counts alongside it."
+        ],
+        "example": "A basket costs 240 at base date and 264 this year, producing an index of 110. A cash wage of 90 becomes 96, increasing about 6.7% nominally, but its purchasing power relative to the basket is 96/1.10≈87.27 in base money, below the original 90.",
+        "check": {
+          "prompt": "There are 72 employed and 8 unemployed among 100 surveyed adults, with 20 outside the labour force. What is the unemployment rate?",
+          "answer": "8 divided by 80, or 10%. The adults outside the labour force are not in the denominator."
+        }
+      },
+      {
+        "topic": "Money, trade and policy interpretation",
+        "lesson": "Money, Exchange Rates and Trade",
+        "detail": [
+          "Separate the roles of money, exchange rates and trade. Money serves as a common unit for quoting prices, a medium for making payments and a store of value over time, though rising prices erode purchasing power of an unchanged cash amount. In foreign exchange calculations, write units before multiplying. If the quote gives local currency per foreign unit, multiply the foreign purchase price by that quote. An increase in that quote raises the immediate local cost of an unchanged foreign-currency invoice, but actual consumer prices also depend on contracts, transport costs and margins.",
+          "Comparative advantage concerns what is forgone, not who can produce more outright. Compare opportunity costs within each producer before comparing between producers. Trade can lower some prices and create adjustment costs for others. Net exports subtract imports from exports, but a negative figure alone does not prove a policy failure. Monetary policy can affect credit costs and spending with lags and complications. A single movement in imports, borrowing or prices cannot by itself show that policy or exchange rates caused it."
+        ],
+        "example": "With constant trade-offs, region A produces 15 tools or 5 baskets, and B produces 12 tools or 12 baskets. One tool costs one-third of a basket for A and one basket for B. A has comparative advantage in tools. Separately, a foreign invoice of 18 rising only because the quote moves from 50 to 55 local units per foreign unit goes from 900 to 990 locally.",
+        "check": {
+          "prompt": "If exports of 100 and imports of 126 refer to the same period, what do you know?",
+          "answer": "Net exports equal −26 in those units. This arithmetic does not say which decisions or conditions generated the result."
+        }
+      }
+    ]
+  },
+  {
+    "code": "HED 101",
+    "title": "Introduction, History and Philosophy of Health Education Study Guide",
+    "slug": "hed-101-introduction-history-and-philosophy-of-health-education",
+    "url": "/study-resources/guides/hed-101-introduction-history-and-philosophy-of-health-education",
+    "sections": [
+      {
+        "topic": "Meaning and scope of health education",
+        "lesson": "Health education develops understanding, skills and judgement; health promotion also shapes the conditions in which people can use them.",
+        "detail": [
+          "Begin with the difference between providing information and enabling learning. A notice can bring an issue to someone's attention. A planned educational activity gives learners an opportunity to interpret, compare, practise or reflect, and allows an educator to check what learners gained. Common aims include identifying why a source is trustworthy, explaining a concept, discussing an attitude respectfully or demonstrating an appropriate communication skill. Education can happen at school, in youth groups or alongside community programmes, not only in formal lessons.",
+          "Health promotion includes education but is broader. An institution may adjust schedules, redesign a building or remove a cost barrier instead of asking learners to overcome the same difficulties alone. Clinical services, by contrast, may involve individual assessment or treatment by qualified providers. An introductory educational activity can explain these distinctions and signpost services without diagnosing anyone."
+        ],
+        "example": "A school wants students to find support information. Giving out an address list is communication. Asking learners to distinguish a dated official directory from an anonymous repost is education. Making a directory easier to reach online and off campus changes the environment.",
+        "check": {
+          "prompt": "If a course teaches students to compare two sources but the needed notice is hidden on an inaccessible page, what is the remaining issue?",
+          "answer": "Access; the educational activity helps learners judge information but does not itself make the source available."
+        }
+      },
+      {
+        "topic": "Global history and primary sources",
+        "lesson": "Use documents as evidence for what their authors adopted, not as proof that every community implemented the commitments.",
+        "detail": [
+          "The Declaration of Alma-Ata (1978) placed education about prevalent health problems and their prevention and control alongside other essential elements of primary health care. The Ottawa Charter (1986) gave health promotion a multi-sector orientation. Its three strategies are advocate, enable and mediate. Its five action areas are healthy public policy, supportive environments, community action, personal skills and reorienting health services. Developing skills is important, but it is only one part of the framework.",
+          "The Jakarta Declaration (1997) was adopted at the Fourth International Conference on Health Promotion. The Shanghai Declaration (2016) links health promotion to sustainable development. In 2021 WHO and UNESCO issued global standards for health-promoting schools. Distinguish event dates from later digitisation and webpage timestamps. For a Nigerian case, treat the official FUOYE programme table as primary evidence of its course listing, not evidence of Nigeria-wide implementation or a full public syllabus."
+        ],
+        "example": "A student encounters a copy of the Ottawa Charter hosted on a page with a 2012 publication timestamp. They check the overview and document, then cite 1986 for adoption while identifying the particular online edition they used.",
+        "check": {
+          "prompt": "What could verify that a specific school implemented a health policy rather than merely endorsing it?",
+          "answer": "Dated local records, observations or other direct evidence of what the school actually did."
+        }
+      },
+      {
+        "topic": "Philosophy, agency and social justice",
+        "lesson": "Ask who can use a lesson or service in practice rather than assuming information creates equal options.",
+        "detail": [
+          "Learner agency involves the ability to understand a choice, raise concerns and take part in decisions affecting one's life. Educators can support agency while recognising that time, income, facilities, language and relationships influence what learners can do. Identical provision is not always equitable. Equipment or information may need different supports to become equally usable; providing a low-bandwidth file or a translated handout can reduce a barrier without changing the lesson's goal.",
+          "Philosophical claims about what educators ought to do are not the same as empirical claims about what happened. Both matter: evidence can show how often learners participated, while values help decide whether selected participants were treated fairly. Work with communities to examine assumptions rather than blaming individuals for structural conditions. Meaningful participation lets affected people change decisions, not just comment after delivery."
+        ],
+        "example": "Two evening classes receive identical written information. One group cannot participate because its last bus leaves early. Repeating the class during an accessible time puts equity into practice; it need not give a new curriculum or different grading criteria.",
+        "check": {
+          "prompt": "What is the difference between equal handouts and equitable access to a lesson?",
+          "answer": "Equal handouts give everyone the same material; equitable access addresses barriers that prevent some learners from using it."
+        }
+      },
+      {
+        "topic": "Learning objectives and teaching methods",
+        "lesson": "Align the action learners will practise, the teaching method and the evidence used to assess it.",
+        "detail": [
+          "An observable objective tells the educator and learners what success looks like. Identify the task, conditions and standard rather than relying solely on words like “understand.” A knowledge objective could involve naming or explaining; a skill objective could ask learners to compare sources and give reasons. Sensitively teach attitudes by examining a fictional example or reflecting on consequences, not by demanding personal confessions.",
+          "Demonstration, guided practice and specific feedback often work together. Formative assessment informs the next teaching decision, such as slowing down or providing a contrasting example. A post-session quiz may indicate immediate performance; a later task can test retention and use in changed circumstances. Ask learners to work with more than one example so they learn transferable criteria rather than memorising the model answer."
+        ],
+        "example": "For a worksheet, a learner should compare two fictional notices on authorship, evidence and date. The teacher demonstrates with two different notices, supports paired practice and then checks each learner using a fresh pair. Feedback specifies which criterion was not yet used.",
+        "check": {
+          "prompt": "Why would a quiz asking only the year of the Ottawa Charter not assess the source-comparison skill?",
+          "answer": "It measures factual recall, not applying criteria to decide which source is better supported."
+        }
+      },
+      {
+        "topic": "Communication, health literacy and information judgement",
+        "lesson": "A useful message is accurate and understandable, and it gives readers ways to check and use it.",
+        "detail": [
+          "Health literacy involves working with information, not merely reading words. Use plain language, define needed terms, and ask members of the intended audience to explain the message in their own words. Pilot translations and alternative formats. Communication is not successful solely because many people saw a notice. Put the key information where readers can find it and say where the source came from.",
+          "Teach learners to check provenance, publication date, underlying evidence and intended audience. A claim about “most” people needs enough context to identify a numerator, denominator, timeframe and group. Multiple forwards of the same message are not independent confirmation. State what remains uncertain and avoid making claims more definite than the evidence allows. A well-designed source can still contain a weak conclusion."
+        ],
+        "example": "A student finds a poster that claims “80% improved.” The class asks who was assessed, what counted as improvement and whether the original data were published. In the report they find 8 of 10 volunteers met a short post-session task, not evidence of a broad long-term change.",
+        "check": {
+          "prompt": "How does teach-back differ from asking whether everyone understood?",
+          "answer": "Learners show what they understood in their own words, which reveals gaps a polite yes can hide."
+        }
+      },
+      {
+        "topic": "School and community approaches",
+        "lesson": "Build across settings instead of treating health learning as a single isolated event.",
+        "detail": [
+          "A health-promoting school pairs curriculum activity with supportive conditions, governance, participation and links to services. WHO and UNESCO's global standards describe a whole-school approach rather than one specific timetable or lesson. Institutions can reinforce learning through reliable notices, usable facilities, clear responsibilities and ways for learners to participate. Changes can involve partners outside the education or health sectors when an access barrier has another cause.",
+          "Community work starts by listening for needs, existing assets and barriers. People affected by the work should be able to influence priorities and delivery. A youth association, accessible community space or trusted local language facilitator can strengthen a programme. Agree roles and a method for revisiting decisions instead of counting a ceremonial meeting as consent or participation. Track who could not attend, not only the number of people reached."
+        ],
+        "example": "A school and community centre run sessions on evaluating information. Student representatives identify a travel barrier and choose two session times with staff. The programme tests whether both times reach people who previously could not attend.",
+        "check": {
+          "prompt": "What distinguishes co-design from consultation that cannot change a programme?",
+          "answer": "Co-design gives participants a meaningful role in choosing or revising the actual plan."
+        }
+      },
+      {
+        "topic": "Planning and programme logic",
+        "lesson": "Start from assessed needs and turn a clear objective into a realistic chain of work.",
+        "detail": [
+          "A needs assessment compares current with desired conditions and examines who faces barriers. Separate causes you can reasonably address through learning from those that need changes beyond teaching. A logic model links inputs, activities, outputs and outcomes. Inputs are resources such as staff or rooms. Activities are what the team does; outputs are direct products such as sessions delivered. Outcomes are changes among learners or in the setting. An assumption is a condition your plan relies on but should not treat as guaranteed.",
+          "Draft indicators and a way to collect evidence before delivery. Test the smallest viable activity and revise it if a key assumption fails. Record who owns each task and which conditions could affect it. A sustainability plan should state which roles and resources remain after pilot funding or initial enthusiasm ends. Keep objectives clear without promising an outcome the programme cannot measure."
+        ],
+        "example": "A library gives two workshops on source judgement. The rooms and facilitators are inputs, teaching and practice are activities, and two delivered workshops are outputs. Demonstrating a justified comparison of unfamiliar sources is a learning outcome. The plan assumes students have a convenient time to attend.",
+        "check": {
+          "prompt": "Why does “distribute 200 flyers” not establish a learning outcome?",
+          "answer": "It measures delivery of materials, not a change in understanding, skill or behaviour."
+        }
+      },
+      {
+        "topic": "Ethics, inclusion and responsible practice",
+        "lesson": "Protect people while making learning meaningful; the task rarely needs personal disclosure.",
+        "detail": [
+          "Respect, privacy, access and transparent decisions matter at each stage. Use fictional or anonymised educational material where personal details are unnecessary. If collecting data for evaluation, explain its purpose, whether participation is voluntary, access and intended reporting. Manage identifiable information carefully and avoid reporting a small subgroup in a way that exposes individuals. Participants should not be penalised for declining voluntary data collection.",
+          "Understand professional boundaries. An educator can support source judgement and offer accurate signposting, not diagnose or prescribe for a student. Choose examples that avoid blame, review language with affected groups, offer accessible alternatives and disclose conflicts of interest. Sponsorship is not evidence of validity. Keep a source list with dates so newer claims or service changes can be checked by qualified owners."
+        ],
+        "example": "A trainer plans to quote a participant by name to illustrate a session evaluation. Before publication, the participant withdraws permission. The report keeps the identifiable quote out and uses an aggregated description if the evaluation's agreed process allows.",
+        "check": {
+          "prompt": "Why should students be allowed to use fictional examples when practising responses to stigma?",
+          "answer": "They can demonstrate the learning objective without revealing private experience or creating pressure to disclose."
+        }
+      },
+      {
+        "topic": "Evaluation and evidence for improvement",
+        "lesson": "Ask different questions about what was delivered, what changed and what caused the change.",
+        "detail": [
+          "Process measures describe implementation, such as how many planned sessions were delivered or what participants could access. Outcome measures address changes, such as performance on a comparable learning task. Attendance by itself is not proof of learning. Reach needs an intended audience and a clear definition of unique participants. Small-group analysis can reveal patterns masked by an average, but privacy matters when observations could identify someone.",
+          "Compare evidence collected in more than one way when it adds insight: records show attendance and observations can reveal obstacles. Distinguish improvement measured immediately from later retention. Before-and-after scores can show change but other lessons, prior experience and selection effects may help explain it. Document uncertainty, draw conclusions supported by the evidence and revise the next activity based on what was observed."
+        ],
+        "example": "Out of 24 learners, 18 meet the new source-comparison criterion. That is 75%. Attendance records show 26 enrolled, but two did not take the task. Report which group formed the denominator and avoid counting unmeasured performance as mastery.",
+        "check": {
+          "prompt": "What can you report if attendance is documented but no learning task was used?",
+          "answer": "State participation or reach with its denominator; do not claim the intended skill improved."
+        }
+      },
+      {
+        "topic": "Applied programme cases and professional roles",
+        "lesson": "Combine clear learning tasks, supportive settings, ethical boundaries and evidence rather than searching for one action that fixes everything.",
+        "detail": [
+          "Work through a case in sequence: clarify the learning target, ask affected people about barriers, match practice to the goal, select a feasible measure and set role limits. In peer education, a trained peer facilitator can lead source-checking activities, but a qualified provider should handle individual concerns. Give facilitators reliable materials and spell out how to pass on requests that exceed their role. Evaluate the delivery as well as the learning.",
+          "At handover, document why choices were made, what the pilot showed, what changed, when the sources should be reviewed and who owns follow-up. Use history and frameworks to reason about the situation, not as decorative dates. For example, keeping an educational activity while making notices easier to access reflects the Ottawa distinction between skills and supportive environments."
+        ],
+        "example": "A pilot shows learners remember the names of trusted organisations but cannot explain why a repost is reliable. Educators add examples with hidden authorship and outdated evidence. The school improves its official notice page, and the follow-up task checks whether learners apply their reasoning to a new case.",
+        "check": {
+          "prompt": "What should the final report say if the redesign improved immediate task scores but there is no later evidence?",
+          "answer": "Report the immediate change, identify the missing retention evidence and plan a later assessment without claiming a lasting effect."
+        }
+      }
+    ]
+  }
+]
