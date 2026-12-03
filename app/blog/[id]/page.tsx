@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: BlogParams): Promise<Metadata
   const { data: post } = await supabase
     .from("blog_posts")
     .select("id, slug, title, excerpt, cover_image_url, published, created_at, updated_at")
-    .or(`slug.eq.${id},id.eq.${id}`)
+    .eq(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id) ? "id" : "slug", id)
     .eq("published", true)
     .maybeSingle()
 
@@ -53,7 +53,7 @@ export default async function BlogPostPage({ params }: BlogParams) {
   const { data: post } = await supabase
     .from("blog_posts")
     .select("*")
-    .or(`slug.eq.${id},id.eq.${id}`)
+    .eq(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id) ? "id" : "slug", id)
     .eq("published", true)
     .maybeSingle()
 
