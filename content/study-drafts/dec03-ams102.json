@@ -1,0 +1,58 @@
+{
+  "code": "AMS 102",
+  "title": "Applied linear mathematics",
+  "slug": "ams-102-applied-linear-mathematics",
+  "url": "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications",
+  "sections": [
+    {
+      "topic": "Fixed and variable costs",
+      "lesson": "Separate the once-only fee from the charge incurred for every unit.",
+      "example": "A ₦50 setup plus 12 sheets at ₦4 gives 50 + 12 × 4 = ₦98."
+    },
+    {
+      "topic": "Inverse equations",
+      "lesson": "Undo a fixed charge first, then divide by the rate. Substitute the answer back to test it.",
+      "example": "A ₦460 fare includes ₦100 plus ₦60/km. The variable part is ₦360, so the distance is 6 km."
+    },
+    {
+      "topic": "Percentage recovery",
+      "lesson": "Multiply the original price by the retained fraction to obtain the discounted price. To reverse the transaction, divide by that fraction.",
+      "example": "A ₦240 receipt after 20% off represents 80% of ₦300. Adding 20% to ₦240 would recover only ₦288."
+    },
+    {
+      "topic": "Ratio allocation",
+      "lesson": "Add the ratio terms to count equal shares. Divide the total by that count and multiply by the relevant number of shares.",
+      "example": "Divide 45 pens in ratio 2:3. Each share is nine pens; the allocations are 18 and 27."
+    },
+    {
+      "topic": "Break-even",
+      "lesson": "Write a total-cost equation for each plan and equate them. The fixed-cost difference must be offset by the rate difference.",
+      "example": "Plans costing 40 + 9x and 100 + 4x tie when 5x = 60. At x = 12 both cost 148."
+    },
+    {
+      "topic": "Weighted mean",
+      "lesson": "Convert each weight to a fraction, multiply each score by its own weight, and add. With positive weights summing to one the result must lie between the scores.",
+      "example": "Scores of 40 and 80 at weights 25% and 75% give 10 + 60 = 70."
+    },
+    {
+      "topic": "Linear rate",
+      "lesson": "Subtract two quantities measured at different times and divide by elapsed time. Write units explicitly.",
+      "example": "A tank rising from 12 to 27 litres between minutes 4 and 9 gains 15 litres in 5 minutes, or 3 L/min."
+    },
+    {
+      "topic": "Simultaneous equations",
+      "lesson": "Use the total number and total value together. Price every item at the lower price first; each upgrade explains one price difference.",
+      "example": "Ten seats at ₦50 or ₦80 collect ₦620. The ₦120 above the ₦500 baseline pays for four ₦30 upgrades."
+    },
+    {
+      "topic": "Budget inequality",
+      "lesson": "Use price times quantity ≤ available money. When incomplete units cannot be bought, round down and test the next integer.",
+      "example": "₦245 buys four ₦60 packs. Five would cost ₦300."
+    },
+    {
+      "topic": "Arithmetic progression",
+      "lesson": "Count the gaps from the first payment to the requested one. Payment n is the initial payment plus n−1 equal increments.",
+      "example": "A ₦40 first payment rising by ₦3 gives a sixth payment of 40 + 5 × 3 = ₦55."
+    }
+  ]
+}
