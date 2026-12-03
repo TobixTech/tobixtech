@@ -1,0 +1,686 @@
+[
+  {
+    "code": "AMS 102",
+    "title": "Applied linear mathematics",
+    "slug": "ams-102-applied-linear-mathematics",
+    "url": "https://openstax.org/books/college-algebra-2e/pages/2-3-models-and-applications",
+    "sections": [
+      {
+        "topic": "Fixed and variable costs",
+        "lesson": "Separate the once-only fee from the charge incurred for every unit.",
+        "example": "A ₦50 setup plus 12 sheets at ₦4 gives 50 + 12 × 4 = ₦98.",
+        "detail": [
+          "A fixed fee is the intercept, not a per-unit charge. It can still be incurred at zero output, depending on what the model calls an order.",
+          "Subtract two observations to remove the fixed fee. Dividing their cost difference by their quantity difference gives the rate. Substituting either point gives the intercept.",
+          "Check the model's domain. Whole units, capacity limits and billing steps often rule out perfectly legal algebraic inputs."
+        ],
+        "check": {
+          "prompt": "A venue bills ₦250 plus ₦15 per seat. What does it charge for 20 seats?",
+          "answer": "250+15×20=₦550."
+        }
+      },
+      {
+        "topic": "Inverse equations",
+        "lesson": "Undo a fixed charge first, then divide by the rate. Substitute the answer back to test it.",
+        "example": "A ₦460 fare includes ₦100 plus ₦60/km. The variable part is ₦360, so the distance is 6 km.",
+        "detail": [
+          "Isolate the unknown with operations that preserve equality. Work in reverse order for a variable inside a function. Apply each operation to both sides.",
+          "Clear denominators with a common multiple. When constants and variable terms are on both sides, collect like terms before dividing.",
+          "If the variable vanishes, inspect the remaining statement: a true identity means every allowed value works; a contradiction means none work."
+        ],
+        "check": {
+          "prompt": "Solve 5(x−2)=3x+4.",
+          "answer": "5x−10=3x+4, so 2x=14 and x=7."
+        }
+      },
+      {
+        "topic": "Percentage recovery",
+        "lesson": "Multiply the original price by the retained fraction to obtain the discounted price. To reverse the transaction, divide by that fraction.",
+        "example": "A ₦240 receipt after 20% off represents 80% of ₦300. Adding 20% to ₦240 would recover only ₦288.",
+        "detail": [
+          "A discount of r changes a price by multiplier 1−r. A rise of r uses 1+r. Several changes multiply their factors, rather than adding their percentages.",
+          "Divide the final value by its multiplier to recover the original. For percentage change use the original as denominator unless the question names another base.",
+          "Percentage points compare two stated rates by subtraction. A relative percentage change also divides that difference by the starting rate."
+        ],
+        "check": {
+          "prompt": "A 15% discount leaves a price of ₦340. What was the original?",
+          "answer": "340/0.85=₦400."
+        }
+      },
+      {
+        "topic": "Ratio allocation",
+        "lesson": "Add the ratio terms to count equal shares. Divide the total by that count and multiply by the relevant number of shares.",
+        "example": "Divide 45 pens in ratio 2:3. Each share is nine pens; the allocations are 18 and 27.",
+        "detail": [
+          "Ratios give relative shares. If a total is known, divide by the sum of ratio terms. If a difference is known, divide that difference by the difference in ratio terms.",
+          "To combine A:B and B:C, rescale both ratios so their B terms agree. Never multiply A and C entries without first aligning B.",
+          "Use common units before comparing ratios. If an allocation is inverse to times or rates, compare reciprocals and simplify."
+        ],
+        "check": {
+          "prompt": "Share 64 litres in ratio 3:5. How many litres form the larger share?",
+          "answer": "64/8=8 litres per share; the larger share is 40 litres."
+        }
+      },
+      {
+        "topic": "Break-even",
+        "lesson": "Write a total-cost equation for each plan and equate them. The fixed-cost difference must be offset by the rate difference.",
+        "example": "Plans costing 40 + 9x and 100 + 4x tie when 5x = 60. At x = 12 both cost 148.",
+        "detail": [
+          "Break-even means revenue equals cost, or profit equals zero. If price and unit variable cost are constant, their difference is the contribution per unit.",
+          "The first whole-unit output with nonnegative profit is the mathematical break-even quantity rounded up. Then check capacity and the assumed selling price.",
+          "Two separate cost lines can also tie. Equating them finds the quantity where neither is cheaper, not necessarily where either seller earns zero profit."
+        ],
+        "check": {
+          "prompt": "With ₦300 fixed cost and ₦12 contribution per unit, at what output is profit exactly zero?",
+          "answer": "300/12=25 units."
+        }
+      },
+      {
+        "topic": "Weighted mean",
+        "lesson": "Convert each weight to a fraction, multiply each score by its own weight, and add. With positive weights summing to one the result must lie between the scores.",
+        "example": "Scores of 40 and 80 at weights 25% and 75% give 10 + 60 = 70.",
+        "detail": [
+          "A weighted mean multiplies each observation by its weight and divides by the sum of the weights. Where weights are proportions adding to 1, the denominator is 1.",
+          "Combine groups using their sizes. Multiplying each group mean by its size recovers its total contribution.",
+          "Average rates using the correct denominator. For a trip, divide total distance by total time. An arithmetic average of speeds is only justified when equal time is spent at each speed."
+        ],
+        "check": {
+          "prompt": "Twelve items average 40 and eight items average 65. Find the combined mean.",
+          "answer": "(12×40+8×65)/(12+8)=50."
+        }
+      },
+      {
+        "topic": "Linear rate",
+        "lesson": "Subtract two quantities measured at different times and divide by elapsed time. Write units explicitly.",
+        "example": "A tank rising from 12 to 27 litres between minutes 4 and 9 gains 15 litres in 5 minutes, or 3 L/min.",
+        "detail": [
+          "The slope is change in output divided by change in input, recording the output unit per input unit. A negative slope means the output falls as input rises.",
+          "Find the intercept by substituting one known point into y=mx+b. Shifting all y values by the same constant changes b but leaves m unchanged.",
+          "A horizontal line has slope zero; a vertical one has undefined slope. If two observed intervals give different slopes, an exact single linear model cannot fit all of them."
+        ],
+        "check": {
+          "prompt": "Volume drops from 70 to 46 L in six minutes. Find the signed rate.",
+          "answer": "(46−70)/6=−4 L/min."
+        }
+      },
+      {
+        "topic": "Simultaneous equations",
+        "lesson": "Use the total number and total value together. Price every item at the lower price first; each upgrade explains one price difference.",
+        "example": "Ten seats at ₦50 or ₦80 collect ₦620. The ₦120 above the ₦500 baseline pays for four ₦30 upgrades.",
+        "detail": [
+          "Write one condition per equation and keep variable meanings fixed. Use substitution when one equation easily isolates a variable. Use elimination when coefficients can be aligned.",
+          "Check both equations after solving. For counts, check the solution is nonnegative and whole as well as algebraically correct.",
+          "Equal left sides with different right sides give no solution. If one equation is an exact multiple of the other, both name the same line and there are infinitely many real solutions."
+        ],
+        "check": {
+          "prompt": "Solve x+y=16 and x−y=4.",
+          "answer": "Adding gives 2x=20, so x=10 and y=6."
+        }
+      },
+      {
+        "topic": "Budget inequality",
+        "lesson": "Use price times quantity ≤ available money. When incomplete units cannot be bought, round down and test the next integer.",
+        "example": "₦245 buys four ₦60 packs. Five would cost ₦300.",
+        "detail": [
+          "Translate language first: at most uses ≤, at least uses ≥, below uses <, and above uses >. Decide whether equality is permitted.",
+          "Reverse the inequality only when multiplying or dividing both sides by a negative number. Adding or subtracting the same number does not reverse it.",
+          "For a whole-unit budget maximum, test both the answer and the next whole unit. For a minimum threshold, check the candidate and the immediately smaller one."
+        ],
+        "check": {
+          "prompt": "What is the largest whole n with 80+45n≤350?",
+          "answer": "45n≤270, so n≤6 and the maximum is 6."
+        }
+      },
+      {
+        "topic": "Arithmetic progression",
+        "lesson": "Count the gaps from the first payment to the requested one. Payment n is the initial payment plus n−1 equal increments.",
+        "example": "A ₦40 first payment rising by ₦3 gives a sixth payment of 40 + 5 × 3 = ₦55.",
+        "detail": [
+          "An arithmetic sequence has a constant difference between neighbouring terms. The nth term is a₁+(n−1)d because n terms span only n−1 gaps.",
+          "If two terms are known, divide their difference by the difference of their indices to find d, then work back to the first term.",
+          "Pair terms equally distant from the ends: each pair sums to first plus last. The sum of n terms is n times the mean of the first and last terms."
+        ],
+        "check": {
+          "prompt": "Find the first six terms’ total when a₁=4 and d=3.",
+          "answer": "The sixth term is 4+5×3=19. The sum is 6×(4+19)/2=69."
+        }
+      }
+    ]
+  },
+  {
+    "code": "MKT 101",
+    "title": "Marketing principles and decisions",
+    "slug": "mkt-101-marketing-principles",
+    "url": "https://openstax.org/books/principles-marketing/pages/preface",
+    "sections": [
+      {
+        "topic": "Value and the marketing mix",
+        "lesson": "Start with the problem and the customer's alternatives. Marketing includes choosing who to serve, designing the actual benefit, choosing how to deliver it, setting terms and communicating those decisions.",
+        "example": "A campus refilling vendor charged more but moved beside lecture halls. Interviews found that buyers saved an extra walk and no longer needed to carry several bottles. A new outlet is a place decision; the announcement is promotion. The outcome depends on perceived convenience as well as price.",
+        "detail": [
+          "Customers compare money, time, effort and uncertainty with what they receive. A need is the underlying problem, while a want is a preferred way of meeting it. The 4 Ps are product, price, place and promotion.",
+          "A market orientation starts from customer needs and evidence about alternatives. A production orientation instead stresses production scale or efficiency, and a selling orientation focuses on persuading people to buy what the firm already offers."
+        ],
+        "check": {
+          "prompt": "If a cook replaces a plastic tray with sealed packaging at the same price, which decision changed?",
+          "answer": "Product, because packaging is part of the offer."
+        }
+      },
+      {
+        "topic": "Research and evidence",
+        "lesson": "Specify the decision before collecting evidence. Primary research is conducted for the current study; secondary research reuses existing findings. Both can be useful, but they answer different questions and have different weaknesses.",
+        "example": "Ask a random or otherwise comparable set of customers the same price question, then run a small paid trial. The survey describes reported preference; actual paid orders indicate behaviour during that trial. Do not claim that either alone proves demand across the whole region.",
+        "detail": [
+          "Observation describes behaviour, interviews reveal reasons, and a carefully designed comparison can test an effect. Survey wording, who was invited, who responded and what they actually had to pay can affect the interpretation."
+        ],
+        "check": {
+          "prompt": "What is wrong with asking 'How wonderful were our price and delivery?'",
+          "answer": "It leads the answer and bundles two separate concepts."
+        }
+      },
+      {
+        "topic": "Segmentation, targeting and positioning",
+        "lesson": "Segmentation groups buyers with a meaningful difference. Geographic groups are based on place; demographic groups use characteristics such as age; psychographic groups use values or lifestyle; behavioural groups use patterns like repeat purchase.",
+        "example": "A campus print business finds that commuters value early collection and residential customers value evening collection. It can first focus on commuters if it can support the early window reliably, then test the message against competitors' convenience.",
+        "detail": [
+          "Targeting selects groups the organisation can serve effectively. Check whether a segment can be identified, reached and served, whether it is substantial enough, and what distinguishes its response. Positioning concerns the offer’s relative meaning to that audience, not the physical location of a product.",
+          "Undifferentiated targeting uses broadly the same programme for a market; differentiated targeting selects multiple segments and develops a tailored offer for each. Concentration focuses resources on one chosen segment."
+        ],
+        "check": {
+          "prompt": "Which basis groups students by how often they buy materials?",
+          "answer": "Behavioural segmentation, because frequency is an observed use or purchase pattern."
+        }
+      },
+      {
+        "topic": "Buyer behaviour and demand",
+        "lesson": "Buyer decisions can begin with recognition, move through searching and comparing, and continue after purchase. The order is a teaching model, not a guarantee: a habitual low-stakes purchase can shorten or skip some steps.",
+        "example": "A student realises their calculator is unsuitable, checks approved features, compares models on price and clarity, makes a purchase and later verifies that it is permitted in the exam. A helpful receipt and returns policy reduce post-purchase worry.",
+        "detail": [
+          "Family, peers, personal resources and previous experience can influence choice. End users and purchasers are not always the same; a parent may pay for a service a student must find useful. Organisational buying can add formal criteria, delegated authority and multiple reviewers."
+        ],
+        "check": {
+          "prompt": "Is stated interest sufficient evidence of paid demand?",
+          "answer": "No. Ability and willingness to pay at the real terms must also be established."
+        }
+      },
+      {
+        "topic": "Product decisions and service experience",
+        "lesson": "Think of customer benefit, the actual offer and the optional services that accompany it. Branding forms identifiable expectations, packaging affects protection and handling, and a line extension adds a related version.",
+        "example": "A tutoring service pilots a 30-minute revision class before booking a whole semester. The pilot tests attendance and clarity; a short recording helps future students judge the experience beforehand.",
+        "detail": [
+          "Services can be hard to inspect in advance, depend on how they are delivered, and use time-limited capacity. Samples, clear standards, training and sound scheduling reduce uncertainty. Modelled life-cycle stages describe observed market patterns rather than forecasting a fixed timetable.",
+          "A common market life-cycle model describes introduction, growth, maturity and decline. Mature offers often show relatively stable volume and strong established competition; that is a pattern, not a rule assigning a stage by age alone."
+        ],
+        "check": {
+          "prompt": "What happens to unsold capacity in an evening session once it ends?",
+          "answer": "That capacity is lost for that session; it cannot be stored and sold later."
+        }
+      },
+      {
+        "topic": "Pricing and contribution",
+        "lesson": "Pricing can emphasise costs, competitor prices or customer-perceived benefits. Penetration approaches start relatively low to encourage adoption; skimming starts high for early customers and may fall as the market broadens.",
+        "example": "A book costs ₦900 and sells for ₦1,350. Its contribution is ₦450; if fixed costs are ₦13,500, break-even is 30 books. The markup is 450/900 = 50%, while the margin is 450/1,350 ≈ 33.3%.",
+        "detail": [
+          "Contribution per unit is price minus variable unit cost; break-even units are fixed costs divided by contribution if it is positive and assumptions hold. Markup divides the price-cost difference by cost, while gross margin on a simple unit uses selling price. After a discount, evaluate total contribution rather than units sold alone."
+        ],
+        "check": {
+          "prompt": "If the unit contribution is ₦300 and monthly fixed costs are ₦9,900, how many whole units break even?",
+          "answer": "33 units."
+        }
+      },
+      {
+        "topic": "Channels and distribution",
+        "lesson": "Distribution chooses how users receive the offer. Producers can sell direct or via intermediaries. A wholesaler can acquire large lots then divide them among retailers; logistics moves, stores and replenishes goods.",
+        "example": "Bottled water near lecture halls benefits from broad availability; a service needing trained repair may be safer through a limited network. A direct website can complement shops if pricing and fulfilment responsibilities are made clear.",
+        "detail": [
+          "Intensive coverage prioritises wide availability, selective coverage uses a qualified subset and exclusive coverage deliberately restricts the number of sellers. Channel conflicts can occur over prices, access or customer ownership. Track reliability and contribution for each channel."
+        ],
+        "check": {
+          "prompt": "Why would a store measure stockouts and replenishment delays?",
+          "answer": "That distinguishes lost availability from low demand and points to a corrective distribution action."
+        }
+      },
+      {
+        "topic": "Promotion and communication",
+        "lesson": "Advertising uses paid placements, sales promotion uses temporary incentives, personal selling involves direct consultation, and public relations helps manage relationships and public understanding. One campaign can combine them.",
+        "example": "A programme advertises a trial class and offers a short first-week discount. The media placement is advertising; the time-limited incentive is sales promotion. If 5,000 impressions bring 150 clicks, CTR is 3%; that does not yet show purchases.",
+        "detail": [
+          "Match the message to the goal: inform people who lack knowledge, persuade buyers considering alternatives, or remind existing customers. Keep the promise consistent from poster to checkout and provide a clear next action. Identify paid endorsements."
+        ],
+        "check": {
+          "prompt": "What would make a poster with attention but no enrolments more useful to test?",
+          "answer": "Add a clear way to enrol and count actual signups, not just exposure."
+        }
+      },
+      {
+        "topic": "Metrics, retention and ethics",
+        "lesson": "Define numerator, denominator and time window. Conversion counts desired actions relative to a stated audience; acquisition cost compares spending with new customers; retention follows a defined group through time.",
+        "example": "A printer spends ₦12,000 for 40 new buyers, so its acquisition cost is ₦300. Twelve of those buyers order again within the month, which gives 30% repeat purchase for that cohort. Neither measure makes false stock claims acceptable.",
+        "detail": [
+          "Exposure, clicks, purchases, repeat purchases and contribution answer different questions. A change at the same time as a campaign does not by itself prove cause. Report limits, make claims verifiable and use personal information only for an explained purpose.",
+          "Unit market share equals the firm's units sold divided by total market units sold for the same place, period and product category. Revenue share uses sales value rather than unit counts."
+        ],
+        "check": {
+          "prompt": "Why is 'ordered twice within 30 days' clearer than 'loyal customers'?",
+          "answer": "It defines a measurable behaviour and observation window."
+        }
+      },
+      {
+        "topic": "Strategy and integration",
+        "lesson": "Connect opportunity, target, offer, execution and evaluation. A marketing plan defines objectives and tests assumptions before scaling. A strong objective specifies the audience, baseline, measurement and deadline.",
+        "example": "A shop aims to raise paid first orders from 25 to 35 per week while maintaining a minimum contribution. A promotion achieves 38 orders but support complaints double, so the team repairs fulfilment before buying more traffic.",
+        "detail": [
+          "SWOT separates internal strengths and weaknesses from external opportunities and threats. Marketing decisions should fit one another: a low-cost target, premium pricing and no differentiated benefit can work against the same goal. Use evidence to revise your choices."
+        ],
+        "check": {
+          "prompt": "Why count deduplicated orders instead of adding online and counter-signup totals blindly?",
+          "answer": "Some orders can appear in both systems, making raw totals misleading."
+        }
+      }
+    ]
+  },
+  {
+    "code": "BUA 101",
+    "title": "Business foundations, ownership and decisions",
+    "slug": "bua-101-business-foundations-and-decisions",
+    "url": "https://openstax.org/books/introduction-business/pages/preface",
+    "sections": [
+      {
+        "topic": "Business and value creation",
+        "lesson": "Value is the benefit a customer or beneficiary receives, not simply the amount charged. A business organises scarce resources to deliver that benefit again and again.",
+        "example": "A maker completes ₦135,000 of sales on credit and incurs ₦100,000 of expenses. Simplified profit is ₦35,000, but if none of the invoices has been paid the sales contributed no cash today.",
+        "detail": [
+          "Separate the product from the activities that make it useful. A bakery transforms flour into bread and can also make the same bread more valuable to customers by delivering it reliably. Wholesalers can create value without altering a product, by gathering supply and breaking bulk for small retailers. A social-purpose organisation can also create value; retaining an excess to pursue its mission does not make it exempt from managing resources.",
+          "Revenue measures sales activity; simplified profit is revenue minus expenses. Receipts show incoming cash and may occur at a different time. Before deciding between two projects, identify the best rejected alternative: that is what opportunity cost measures."
+        ],
+        "check": {
+          "prompt": "What exactly would a merchant give up by converting its only delivery vehicle to a permanent mobile shop?",
+          "answer": "The value of the best alternative use of that vehicle, such as deliveries the merchant would otherwise make."
+        }
+      },
+      {
+        "topic": "Forms of ownership",
+        "lesson": "Ownership determines rights to returns, authority over choices and exposure to obligations. No form is best without knowing the owner's objectives.",
+        "example": "A team requires outside capital but also wants founders to retain certain decisions. Compare voting provisions and required investor consents alongside the funding offered; the largest offer is not automatically the best.",
+        "detail": [
+          "A sole proprietorship can keep control with one person but normally does not create a separate shield from ordinary business debts. In a partnership, specify how capital is contributed, profits shared, authority delegated and exit handled. A share company separates the entity from shareholders in important respects and can issue ownership interests. Actual legal effects depend on company form, agreements and jurisdiction.",
+          "A cooperative is organised around member benefits and member governance. Franchising instead gives an operator rights to use a brand and business system under a contract, so a franchise can itself operate through different ownership forms. Use those distinctions to avoid calling any organised business a partnership."
+        ],
+        "check": {
+          "prompt": "Does limited liability defeat a personal guarantee signed for a specific business debt?",
+          "answer": "No. A personal guarantee is a separate promise that may be enforceable under its terms."
+        }
+      },
+      {
+        "topic": "The external business environment",
+        "lesson": "Most business choices are made inside constraints the firm did not create. Recognise economic, social, political or regulatory, and technological changes before deciding how to respond.",
+        "example": "An education shop faces higher transport prices and more first-year students. Run separate scenarios for increased costs and increased demand, then test whether likely orders cover revised delivery charges.",
+        "detail": [
+          "Economic shifts include changes in purchasing power and input costs. Social shifts include population changes and preferences. Policy changes may alter how businesses operate, while new technology can affect production or let customers compare products faster. Note the mechanism rather than merely naming a category.",
+          "In SWOT, strengths and weaknesses are internal; opportunities and threats are external. A market disruption is a possible threat, while depending on just one supplier is an internal vulnerability. Record the two separately so that the response targets what the firm can change."
+        ],
+        "check": {
+          "prompt": "A supplier has closed, and the shop has no alternative account. Which part is external and which part is internal?",
+          "answer": "The supplier closing is external; depending on a single supplier is an internal weakness."
+        }
+      },
+      {
+        "topic": "Demand, supply and competition",
+        "lesson": "Demand is willingness and ability to buy at different prices; supply is willingness and ability to sell at different prices. Start with the cause of a change.",
+        "example": "At ₦1,000 a bakery offers 200 packs and buyers want 150. There is a 50-pack surplus at that price. A popular event could shift demand; a discount instead primarily changes quantity demanded along the existing curve, other things equal.",
+        "detail": [
+          "A change in the product's own price can move quantity along its curve. A change in tastes, income or the price of a related item can instead shift demand. A production cost change can shift supply. Compare quantity supplied with quantity demanded at the same price to recognise surplus or shortage before discussing adjustment.",
+          "Substitutes meet a similar need, while complements are often used together. Elasticity compares percentage responses, not their absolute unit amounts. A seller facing many alternatives can still compete on quality, trust and service, but it should test whether customers value the difference."
+        ],
+        "check": {
+          "prompt": "What shifts first if a new machine lowers the cost of producing backpacks?",
+          "answer": "Supply. Lower costs can make sellers willing to offer more at each price."
+        }
+      },
+      {
+        "topic": "Management and coordination",
+        "lesson": "Management means coordinating goals, people and resources and learning from results. Introductory frameworks identify planning, organising, leading and controlling.",
+        "example": "A parcel shop targets fewer missing parcels, assigns intake scanning to one employee, coaches the team, then compares weekly gaps with the target. These four actions illustrate the four management functions in order.",
+        "detail": [
+          "Planning chooses a desired outcome and a route. Organising matches tasks with people, resources and authority. Leading includes coaching and communicating. Controlling compares actual results with standards and uses the difference to guide corrections. The functions work together: measurement without an actionable standard is weak control.",
+          "A useful target specifies what changes, by how much and by when. A useful performance measure is responsive to the problem. Use segmented measures when averages mask the issue and review more than one outcome if improvements might create costs elsewhere."
+        ],
+        "check": {
+          "prompt": "If a target is missed because stock did not arrive, what correction is more useful than merely raising the target?",
+          "answer": "Investigate supplier reliability and adjust procurement or stock planning to address the cause."
+        }
+      },
+      {
+        "topic": "Organisational structure",
+        "lesson": "A structure defines divisions of work, reporting relationships and decision rights. Choose it to match the organisation's product range, locations and coordination needs.",
+        "example": "A retailer lets branch managers vary local opening hours but makes prices centrally. This is a mixed allocation of decision rights, not a contradiction.",
+        "detail": [
+          "Functional structures bring specialists together in areas such as production, sales or finance. Divisional structures group around products or places, improving local focus but potentially duplicating roles. A matrix combines dimensions; it can share specialist resources but introduces dual accountability that needs explicit conflict resolution.",
+          "Span of control means the number of direct reports. Centralisation keeps decisions near the top; decentralisation moves some closer to people dealing with the issue. Managers can delegate one decision while retaining another. Clarify escalation and audit requirements where authority has limits."
+        ],
+        "check": {
+          "prompt": "Why might a product division duplicate functions that a functional structure shares?",
+          "answer": "It may employ dedicated finance, production or sales staff to support its own product line rather than sharing a central department."
+        }
+      },
+      {
+        "topic": "Business finance and cash",
+        "lesson": "A business finances itself through internal funds, borrowing, ownership contributions and arrangements such as supplier credit. Match the source to the security, timing and risk of the need.",
+        "example": "A shop begins the month with ₦90,000 in cash, collects ₦40,000 and pays ₦100,000, leaving ₦30,000. An unpaid invoice does not increase cash merely because it exists.",
+        "detail": [
+          "Retained earnings are past profits kept in the firm. Debt normally creates obligations to repay, often with interest; equity brings ownership rights and possible control changes. Trade credit lets a buyer postpone payment to a supplier. Compare financing costs, repayment schedules and how much flexibility remains if receipts arrive late.",
+          "Net working capital is current assets minus current liabilities; it is not the same as cash in hand. A cash budget lists when money is expected to be received or paid, not just when sales or expenses are recorded. An organisation should check the timing before promising repayments."
+        ],
+        "check": {
+          "prompt": "Why can a business with positive working capital still miss a payment due tomorrow?",
+          "answer": "Its working capital may be tied up in inventory or receivables that cannot be converted to cash by tomorrow."
+        }
+      },
+      {
+        "topic": "Costs, pricing and break-even",
+        "lesson": "Contribution is the portion of a selling price remaining after the variable cost of one more unit. It covers fixed costs first; only excess contribution becomes simplified operating profit.",
+        "example": "A vendor charges ₦750 per unit, spends ₦450 in variable costs and incurs ₦90,000 of fixed costs. Contribution is ₦300, break-even is 300 units and 350 units would yield simplified profit of ₦15,000.",
+        "detail": [
+          "For a one-product business with stable unit price and costs, contribution per unit equals price minus variable cost per unit. Break-even units equal fixed costs divided by contribution per unit, rounding up if a whole unit is needed. Profit equals units sold times contribution per unit minus fixed cost.",
+          "The model assumes relevant ranges and other conditions. A new facility can raise fixed costs, discounting can lower contribution, and a product-mix change can change the overall average. When evaluating a one-off opportunity with capacity available, compare incremental costs and receipts instead of blindly applying the ordinary price or average overhead."
+        ],
+        "check": {
+          "prompt": "If contribution falls to ₦250 while fixed cost remains ₦90,000, what happens to break-even?",
+          "answer": "It increases to 360 units: ₦90,000 divided by ₦250."
+        }
+      },
+      {
+        "topic": "Government, public policy and business",
+        "lesson": "Government can act as rule-maker, purchaser, provider of infrastructure and designer of incentives. Judge its actions by mechanisms and consequences rather than assuming all intervention has the same purpose.",
+        "example": "If manufacturers can release waste without paying for downstream clean-up, their ordinary cost calculation misses a cost borne by others. This explains why public measures might aim to change the incentive.",
+        "detail": [
+          "Infrastructure may connect buyers and suppliers. Procurement gives eligible sellers a route to compete for public work. Regulation can reduce harms such as pollution or information gaps such as unreliable product labels. Competition oversight may discourage practices that erode choice. An externality is a cost or benefit imposed on a third party.",
+          "Evaluating a rule means comparing costs of compliance with the harm it is intended to reduce, plus effects on different groups. For an actual business decision, check the responsible authority and current requirements rather than relying on general examples or an old classroom explanation."
+        ],
+        "check": {
+          "prompt": "What outcome would you track to assess an entry-reform programme?",
+          "answer": "Compare how long it takes eligible businesses to enter and how many steps they face before and after, while considering other changes."
+        }
+      },
+      {
+        "topic": "Social responsibility, stakeholders and judgement",
+        "lesson": "Stakeholders include groups that affect or are affected by a business, such as workers, customers, owners, suppliers and neighbours. Different stakeholders can reasonably value different outcomes.",
+        "example": "A small shop promises overnight delivery, but riders report unsafe pressure. Measure safety incidents and feasible delivery times, then compare a slower guaranteed deadline with changes to routes and staffing.",
+        "detail": [
+          "Ethical analysis begins by naming the choice, checking the facts and who bears its effects, then comparing feasible alternatives. Disclosing a conflict of interest, documenting significant decisions, and allowing independent review can improve trust. A policy should be monitored by what happens when people actually use it.",
+          "Business judgement also includes operational consequences. A low quotation can become expensive if poor quality causes returns and missed orders. A risk should be made specific and paired with evidence or a feasible safeguard; merely saying a risk exists is not a decision."
+        ],
+        "check": {
+          "prompt": "What is stronger evidence of an effective complaint system than a published policy?",
+          "answer": "Records that complaints are received, handled within reasonable times and resolved, together with feedback from those who used the system."
+        }
+      }
+    ]
+  },
+  {
+    "code": "PAD 101",
+    "title": "Essentials of public administration",
+    "slug": "pad-101-essentials-of-public-administration",
+    "url": "https://www.oecd.org/en/publications/2020/12/policy-framework-on-sound-public-governance_931b05fc.html",
+    "sections": [
+      {
+        "topic": "Public administration and public value",
+        "lesson": "Public administration turns collectively authorised goals into operational decisions and services. Administration is not simply private management with a different employer: it must work within public powers, lawful eligibility rules and obligations of fairness.",
+        "example": "A ministry can contract a firm to deliver supplies without giving up the responsibility to specify quality, check delivery and address complaints.",
+        "detail": [
+          "Measure public value against several objectives, such as service quality, equity and affordability. An agency may legitimately prioritise access where a commercial provider would reject an unprofitable customer."
+        ],
+        "check": {
+          "prompt": "Who owns performance oversight when a council outsources park maintenance?",
+          "answer": "The council retains responsibility for the service standard and oversight."
+        }
+      },
+      {
+        "topic": "Organisation and delegation",
+        "lesson": "Organisations assign tasks, reporting lines and decision rights. Line units deliver the core service; staff units provide specialist assistance. An organisation chart helps clarify hierarchy but is not a substitute for a written workflow.",
+        "example": "Let local managers choose staff shifts within common national eligibility and expenditure limits: the operational choice is distributed but the programme remains subject to common rules.",
+        "detail": [
+          "Delegation gives a subordinate authority to make defined decisions. The supervisor must still review performance and provide limits and an escalation route."
+        ],
+        "check": {
+          "prompt": "Why is allowing a clerk to approve only applications that meet listed conditions a form of bounded delegation?",
+          "answer": "The clerk can act independently within stated limits, but must escalate exceptions."
+        }
+      },
+      {
+        "topic": "Policy design and implementation",
+        "lesson": "A documented problem, possible interventions, decision, implementation and evaluation are useful analytical stages, but real work often revisits earlier stages.",
+        "example": "If residents fail to register because the form demands an unavailable certificate, compare verification options and test them before insisting on a single choice across every district.",
+        "detail": [
+          "Appraise options on feasibility, cost, equity and likely effectiveness. A logic model separates inputs, activities, outputs and outcomes and records the assumptions linking them."
+        ],
+        "check": {
+          "prompt": "In a reminder programme, is reliable network access an output or an assumption?",
+          "answer": "It is an assumption of the design; the reminders sent are outputs."
+        }
+      },
+      {
+        "topic": "Management and coordination",
+        "lesson": "Planning sets objectives; organising allocates work; leadership coordinates effort; control compares results with a standard and corrects differences. These functions overlap in practice.",
+        "example": "If one centre handles 120 requests a day but receives 180 on Mondays, measure the queue and test extra Monday staffing rather than raising staff uniformly.",
+        "detail": [
+          "Set targets that name the eligible population, measure, threshold and period. Identify staff capacity and process dependencies before commitments are made."
+        ],
+        "check": {
+          "prompt": "One installation delay blocks the work of two units. What should managers document?",
+          "answer": "A shared dependency, its owner, the mitigation and escalation route."
+        }
+      },
+      {
+        "topic": "Civil service and discretion",
+        "lesson": "A professional civil service separates recruitment and development from personal patronage. Published merit criteria and recorded evidence enable consistent decisions and review.",
+        "example": "An intake officer may offer one of two permitted verification routes but cannot invent a fee or substitute an irrelevant document.",
+        "detail": [
+          "Discretion is reasoned judgment within an authority. Shared rules, documented exceptions and review can protect fairness without requiring identical decisions in different circumstances."
+        ],
+        "check": {
+          "prompt": "What should a recruitment panel member do after discovering a close personal link to an applicant?",
+          "answer": "Declare the conflict and follow the applicable recusal process."
+        }
+      },
+      {
+        "topic": "Public budgets and procurement",
+        "lesson": "A proposal, authorisation, expenditure and audit are different stages. A comparison of planned to actual expenditure can identify a variance without immediately establishing misconduct.",
+        "example": "Budgeted supplies total ₦900,000 and expenditure reaches ₦990,000. The spending variance is ₦90,000 above plan; investigate quantities, prices and timing before diagnosing the cause.",
+        "detail": [
+          "Procurement should set clear comparable requirements and retain records of approval, receipt and payment. Separation of duties can reduce errors and conflicts."
+        ],
+        "check": {
+          "prompt": "Why compare operating costs as well as purchase price when buying equipment?",
+          "answer": "A cheap purchase can cost more over its life if it needs expensive operation or maintenance."
+        }
+      },
+      {
+        "topic": "Accountability and integrity",
+        "lesson": "Transparency makes important decisions and evidence understandable. Answerability makes officials explain conduct. Independent review and remedies allow institutions to respond when things go wrong.",
+        "example": "A published average that omits a struggling branch is misleading unless the exclusion and coverage are disclosed. A complaint reference gives the user a checkable trail.",
+        "detail": [
+          "Disclosure is not permission to publish everyone's private details. Aggregate performance, reasons and standards can often be reported with less personal data."
+        ],
+        "check": {
+          "prompt": "Why should an audit unit not need the reviewed manager's approval to report adverse findings?",
+          "answer": "The approval requirement undermines independent oversight."
+        }
+      },
+      {
+        "topic": "Decentralisation and local services",
+        "lesson": "Deconcentration distributes parts of the central hierarchy geographically. Devolution gives meaningful responsibility to subnational institutions. Delegation can assign particular functions without creating an independently elected government.",
+        "example": "Individual villages can run intake desks; several councils can pool one scarce specialist while applying consistent conditions for access.",
+        "detail": [
+          "Subsidiarity does not mean the smallest unit always decides. It asks for the lowest level that can solve the problem effectively, accounting for resources and effects on other areas."
+        ],
+        "check": {
+          "prompt": "What can happen if programme responsibilities move to a council without the funds or staff to do the work?",
+          "answer": "An unfunded mandate can leave services under-resourced despite the formal transfer."
+        }
+      },
+      {
+        "topic": "Monitoring and evaluation",
+        "lesson": "Inputs fund or support the work. Outputs count direct deliveries. Outcomes describe changes that matter to service users. An output can be valuable without by itself proving an outcome.",
+        "example": "A call centre answering 200 more calls has increased an output. A shorter median wait is an outcome. Changes in demand and staffing help explain whether a reform caused it.",
+        "detail": [
+          "Efficiency compares results with resources; effectiveness tests whether the intended objective was achieved. A baseline supports comparison but does not show by itself what caused the change."
+        ],
+        "check": {
+          "prompt": "What should a programme check before claiming a 10-point test increase was entirely caused by training?",
+          "answer": "Consider comparison evidence and other events that could have changed scores."
+        }
+      },
+      {
+        "topic": "Inclusive public services",
+        "lesson": "Fair access may need different delivery routes for people with different barriers. Participation lets affected groups shape decisions before they are final and can reveal conditions managers missed.",
+        "example": "An online-only service advertised to users without reliable internet can support access with an assisted in-person route and observe completion rates by area.",
+        "detail": [
+          "Break down service measures by relevant geography or group when privacy and sample size allow. A high average can hide declining access for a smaller group."
+        ],
+        "check": {
+          "prompt": "What does it mean to close the feedback loop after public consultation?",
+          "answer": "Explain which suggestions changed the decision and why others did not, without exposing unnecessary personal data."
+        }
+      }
+    ]
+  },
+  {
+    "code": "ACC 204",
+    "title": "Computerised accounting and spreadsheet controls",
+    "slug": "dec03-acc204-computerised-accounting-and-spreadsheet-controls",
+    "url": "https://openstax.org/books/principles-financial-accounting/pages/7-1-define-and-describe-the-components-of-an-accounting-information-system",
+    "sections": [
+      {
+        "topic": "Accounting systems and transaction flow",
+        "lesson": "Accounting information systems transform records of business events into journals, ledgers and reports. Separate the event, evidence, entry and report when checking a discrepancy.",
+        "example": "A sale on credit uses invoice I-081. A debit to receivables and credit to revenue are supported by the invoice and delivery evidence. Receiving the later payment clears the receivable; it does not create a second sale.",
+        "detail": [
+          "A sale can begin with a delivery record; the invoice documents the receivable; the posting produces ledger entries; the period report summarises them. A numbered document or reference links those stages. A chart of accounts describes account codes and classes rather than individual account balances. Review both timing and meaning before changing a posting.",
+          "Draw a four-column worksheet for event, evidence, ledger effect and reporting consequence. Repeat it for a customer credit, cash collection and new invoice. This makes cutoff and duplication errors visible: the event changes only once, even when there are several system documents."
+        ],
+        "check": {
+          "prompt": "A cash receipt is recorded as fresh revenue for an already posted credit sale. What should happen?",
+          "answer": "Correct the duplicate income and apply the receipt against the open receivable."
+        }
+      },
+      {
+        "topic": "Spreadsheet formulas and references",
+        "lesson": "A spreadsheet can calculate, classify and reconcile data. Explicit formulas and careful cell references make a workbook easier to audit.",
+        "example": "Enter an exchange rate in B2 and debit amounts in A5:A12. The formula =A5*$B$2 changes to =A6*$B$2 when filled down, retaining one source for the approved rate.",
+        "detail": [
+          "Relative references shift when copied. A dollar sign fixes the marked dimension, so $B$2 stays fixed while a row-relative A5 changes. SUMIFS totals amounts subject to criteria; COUNTIFS counts matching rows. An exact-match lookup should use a reliable unique identifier. Treat missing data as an exception to inspect rather than silently converting it to zero.",
+          "Audit the first, last and one middle row after filling a formula. Test a known no-match key and one duplicated key; the correct treatment might be deliberate rejection, not a reported zero. Format the output separately from the formula so number display does not obscure its underlying value."
+        ],
+        "check": {
+          "prompt": "Which reference holds column D fixed but allows the row to change?",
+          "answer": "$D7 fixes the column and leaves row 7 relative."
+        }
+      },
+      {
+        "topic": "Importing, cleaning and validating records",
+        "lesson": "Preserve raw files. Clean into a staging table and compare row counts, identifiers and totals before posting anything to the production ledger.",
+        "example": "A vendor export contains codes 0017 and 0170. Import the code column as text. Compare the resulting count and control total with the raw file; unresolved duplicate or invalid dates belong in an exception log.",
+        "detail": [
+          "A CSV may lose leading zeroes if an identifier is interpreted as a number. Dates can also be ambiguous across locales. Validation checks format or allowed values; it does not prove that the transaction is real. Duplicate investigation should distinguish accidental repeated input from legitimate lines sharing an invoice number.",
+          "Record rejected rows with their unaltered inputs, why they failed and who resolved the problem. Compare source and output by vendor and day when a grand total still agrees. Equal amounts can offset and leave a case invisible unless counts and meaningful groupings are also reconciled."
+        ],
+        "check": {
+          "prompt": "Why use original amount and a separately cleaned amount?",
+          "answer": "It makes transformations visible and allows a reviewer to reproduce or reverse them."
+        }
+      },
+      {
+        "topic": "Receivables ageing and reports",
+        "lesson": "Ageing reports assign open amounts to days past due based on an agreed cut-off. Distinguish due date from invoice date and apply only payments and credits eligible by the cut-off.",
+        "example": "An invoice is due 10 March and the reporting date is 30 March. It is 20 days overdue. A ₦50,000 invoice with an eligible ₦15,000 receipt contributes ₦35,000 to the 1–30 bucket.",
+        "detail": [
+          "Choose clear, non-overlapping buckets. Reconcile the sum of open balances to the receivables control account on the same date. A pivot or grouped report is a useful management view but should preserve the detail and exception logic. Negative or disputed balances may need separate review rather than silently disappearing.",
+          "Test an invoice on each side of a boundary, including due today and 30 days past due. A report should explain whether due today is current and should display both the date and the currency. Compare it with the same-day ledger, not a report of later receipts."
+        ],
+        "check": {
+          "prompt": "What happens when a receipt falls after the report date?",
+          "answer": "It does not reduce the open balance on the historical report date."
+        }
+      },
+      {
+        "topic": "Payables, bank reconciliation and cash",
+        "lesson": "Payables record unpaid supplier obligations; cash reconciliation compares cash records with the bank statement for the same cut-off. A three-way match uses the authorised order, evidence of receipt and invoice.",
+        "example": "Bank statement ₦180,000, deposit in transit ₦36,000 and outstanding payments ₦27,000 gives adjusted bank ₦189,000. If the unadjusted books show ₦191,000 and unposted fees are ₦2,000, adjusted books also equal ₦189,000.",
+        "detail": [
+          "Deposits in transit and outstanding payments generally adjust the bank side of a reconciliation if already in the books. Bank fees or credits not yet posted generally adjust the books side. Investigate errors separately. Do not substitute a cleared bank transaction for evidence of why it was authorised.",
+          "Use matched documents as evidence of purpose, quantity and authorised supplier, not just their existence. Look at older outstanding items separately from new timing differences: age can reveal later settlement, stale items, or posting errors that need a documented correction."
+        ],
+        "check": {
+          "prompt": "Why is a deposit in transit not normally journalised again?",
+          "answer": "It has already been recorded in the books; only the bank's timing is different."
+        }
+      },
+      {
+        "topic": "Posting controls and trial balances",
+        "lesson": "Debit and credit totals provide an arithmetic check, not proof of correct classification, date, or completeness. A suspense account identifies amounts needing investigation rather than giving permission to forget them.",
+        "example": "A ₦20,000 repair was posted to equipment using a balanced journal. The trial balance agrees but classification is wrong: inspect source evidence and post a reviewed reclassification.",
+        "detail": [
+          "Batch controls include approved count, sum of amount, unique batch identifier and account rules. Restrict correction entries to a documented process. In an electronic period close, use posting-date and access controls to prevent casual changes after reports have been approved.",
+          "Before closing, run count, amount and exception checks; confirm the expected accounting period; and retain an approved extract. Test a rejected upload and document how retries return an existing outcome rather than creating a second posting."
+        ],
+        "check": {
+          "prompt": "Could a completely missing balanced journal escape a trial balance equality check?",
+          "answer": "Yes. Both debit and credit were omitted equally."
+        }
+      },
+      {
+        "topic": "User roles, approvals and access reviews",
+        "lesson": "Assign access to match duties. Segregate incompatible functions such as setting up suppliers, preparing payments, approving and releasing funds.",
+        "example": "A finance clerk can enter invoices but cannot approve or release payments. Another person reviews exceptions against source evidence, and a designated person releases the approved batch.",
+        "detail": [
+          "Competent review requires specific evidence, not merely an electronic tick. Avoid shared identities because they prevent reliable attribution. Time-bound access, periodic privilege reviews and prompt changes when staff move roles limit exposure. A small entity may need a compensating independent review if complete separation is impractical.",
+          "Create an access matrix with user identity, role, approval limit and review evidence. In a small team, map each incompatible pair of responsibilities and write down what independent monitoring is feasible. Recheck access after a staff transfer rather than waiting for the next annual review."
+        ],
+        "check": {
+          "prompt": "An employee leaves next week. What should happen to their accounting access?",
+          "answer": "Schedule revocation when access is no longer needed and verify it, without deleting historical audit records."
+        }
+      },
+      {
+        "topic": "Audit trails, backups and change control",
+        "lesson": "An audit trail reconstructs who did what, when, and usually the affected records and values. It should be protected and reviewed appropriately. Logs supplement source evidence rather than replace it.",
+        "example": "A formula change alters the aged receivables report. Keep pre-change and post-change outputs, test known records and obtain review before deploying the new logic.",
+        "detail": [
+          "Backups protect recoverability. Test restoring them to an appropriate separate environment and verify data completeness and access. A change process should define proposed change, expected effect, tests, approval and recovery steps. Different questions are answered by backup, version history and audit logs.",
+          "Define what recovery should achieve before testing a restore: data freshness, usable login, representative transaction evidence and return to routine reporting. Keep a test record with date, restored period, discovered gaps and the person responsible for addressing them."
+        ],
+        "check": {
+          "prompt": "What evidence shows a backup is useful rather than merely scheduled?",
+          "answer": "A successful restore test with verified records and usable output."
+        }
+      },
+      {
+        "topic": "Inventory, assets and payroll in accounting systems",
+        "lesson": "Subsidiary modules hold detail for inventory, assets and payroll. Their totals should align with the general ledger at the same cut-off. Review whether adjustments reconciled quantities, costs or both.",
+        "example": "An asset cost ₦1,200,000, has ₦200,000 residual value and a five-year straight-line life. For a full year the depreciation is ₦200,000. An asset register calculation should agree with the controlling depreciation account.",
+        "detail": [
+          "Inventory reports should show movements for physical count comparisons. Asset registers normally hold cost, dates, useful lives, depreciation and disposals. Payroll separates gross amounts, deductions, net cash and unpaid amounts due to third parties. Controls vary, but accurate timing and stable worker or asset IDs matter throughout.",
+          "Run a register-to-ledger comparison before and after posting. Select an item in each module and trace from an approved source to the subsidiary detail, then to the controlling account. Check date boundaries with receipts, disposals and pay-cycle entries near month-end."
+        ],
+        "check": {
+          "prompt": "Why cannot net salary alone validate payroll?",
+          "answer": "Gross, deductions, employee-level detail, third-party liabilities and payment outputs also need checks."
+        }
+      },
+      {
+        "topic": "Reporting, reconciliation and interpretation",
+        "lesson": "Reports reflect source selection and definitions. Always state cut-off, scope, accounting basis and whether values are gross or net. Analytical reports are useful when traceable to transactional data.",
+        "example": "Reported sales ₦105,000 against budget ₦100,000 is a ₦5,000 favourable revenue variance under actual-minus-budget. In an expense analysis, the same arithmetic may represent an unfavourable overspend.",
+        "detail": [
+          "Separate the dashboard from the detailed register. Use joins carefully: an inner join may omit unmatched entries and a many-to-many join may duplicate totals. When calculating variances or ratios, set the comparison period, sign convention and handling of a zero denominator.",
+          "Describe each dashboard metric with its grain, denominator, inclusion criteria and data source. Compare a sample of records against base transactions. Review joins on reference data for duplicate keys and treat a failed reconciliation as a reason to withhold interpretation."
+        ],
+        "check": {
+          "prompt": "Why check a sum before and after joining sales to customers?",
+          "answer": "Duplicate matches may multiply sales, while unrecognised keys may be dropped by some join types."
+        }
+      }
+    ]
+  }
+]
