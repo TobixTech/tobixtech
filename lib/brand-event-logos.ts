@@ -1,5 +1,5 @@
 // All rules use calendar dates in Africa/Lagos. Start and end dates are inclusive.
-export const DEFAULT_SITE_LOGO = "/brand-events/fuoye-default.webp"
+export const DEFAULT_SITE_LOGO = "/brand-events/fuoye-default-fit.webp"
 export const FALLBACK_SITE_LOGO = "/tobix-logo.jpg"
 
 const dateFormat = new Intl.DateTimeFormat("en-CA", {
@@ -50,6 +50,6 @@ export function resolveSiteLogo(
   easter.setUTCDate(easter.getUTCDate() + 1)
   const monday = easter.toISOString().slice(0, 10)
   if (active({start: sunday, end: monday})) return EASTER_SRC
-  if (monthDay >= "12-01" && monthDay <= "12-31") return "/brand-events/christmas.webp"
+  if (monthDay >= "12-01" && monthDay <= "12-31") return "/brand-events/christmas-fit.webp"
   return DEFAULT_SITE_LOGO
 }
