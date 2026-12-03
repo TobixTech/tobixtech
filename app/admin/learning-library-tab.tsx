@@ -3,8 +3,9 @@
 import {uploadToMediaStorage} from "@/lib/media/client"
 import { namedStudyUpload } from "@/lib/media/study-filename"
 
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import {
+  ArrowLeft,
   BookOpen,
   Check,
   Download,
@@ -338,6 +339,49 @@ export function LearningLibraryTab() {
   const [questionForm, setQuestionForm] = useState<QuestionForm | null>(null)
   const [resourceForm, setResourceForm] = useState<ResourceForm | null>(null)
   const [courseSearch,setCourseSearch]=useState("")
+  const [examSearch, setExamSearch] = useState("")
+  const [examSort, setExamSort] = useState<"recent" | "course" | "questions">("recent")
+  const [mobileQuestions, setMobileQuestions] = useState(false)
+  const [focusTarget, setFocusTarget] = useState<"exams" | "questions" | "form" | null>(null)
+  const examsHeading = useRef<HTMLHeadingElement>(null)
+  const questionsHeading = useRef<HTMLHeadingElement>(null)
+  const questionFormRef = useRef<HTMLFormElement>(null)
+  const lastExamButton = useRef<HTMLButtonElement | null>(null)
+  const handledExamLink = useRef(false)
+
+  useEffect(() => {
+    if (loading || section !== "exams" || !focusTarget) return
+    const target = focusTarget === "form" ? questionFormRef.current
+      : focusTarget === "questions" ? questionsHeading.current
+      : lastExamButton.current?.isConnected ? lastExamButton.current : examsHeading.current
+    if (!target) return
+    target.focus({ preventScroll: true })
+    target.scrollIntoView({ block: "start", inline: "nearest" })
+    setFocusTarget(null)
+  }, [loading, section, focusTarget])
+
+  function openQuestions(examId: string, trigger?: HTMLButtonElement) {
+    if (saving || (questionForm && questionForm.exam_id !== examId && !window.confirm("Discard this question edit?"))) return
+    if (questionForm?.exam_id !== examId) setQuestionForm(null)
+    if (trigger) lastExamButton.current = trigger
+    setSelectedExam(examId)
+    setMobileQuestions(true)
+    setFocusTarget("questions")
+  }
+
+  function backToExams() {
+    if (saving || (questionForm && !window.confirm("Discard this question edit?"))) return
+    setQuestionForm(null)
+    setMobileQuestions(false)
+    setFocusTarget("exams")
+  }
+
+  function openQuestionForm(question: QuestionForm) {
+    if (saving || (questionForm && !window.confirm("Discard this question edit?"))) return
+    setQuestionForm(question)
+    setMobileQuestions(true)
+    setFocusTarget("form")
+  }
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -345,11 +389,16 @@ export function LearningLibraryTab() {
     try {
       const result = await requestLibrary("/api/admin/learning-library") as LibraryData
       setData({...result,course_catalog:result.course_catalog??[]})
-      setSelectedExam(current => {
-        const requested=new URLSearchParams(window.location.search).get("exam_id")
-        if(requested && result.exams.some(exam=>exam.id===requested)) return requested
-        return result.exams.some(exam=>exam.id===current)?current:result.exams[0]?.id??""
-      })
+      const requested = !handledExamLink.current ? new URLSearchParams(window.location.search).get("exam_id") : null
+      handledExamLink.current = true
+      if (requested && result.exams.some(exam => exam.id === requested)) {
+        setSelectedExam(requested)
+        setSection("exams")
+        setMobileQuestions(true)
+        setFocusTarget("questions")
+      } else {
+        setSelectedExam(current => result.exams.some(exam => exam.id === current) ? current : result.exams[0]?.id ?? "")
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to load the learning library")
     } finally {
@@ -413,6 +462,7 @@ export function LearningLibraryTab() {
       department:course.is_general?"General Studies (All Departments)":course.department,
       level:`${course.level} Level`,semester:course.semester,published:false,
       description:`Unpublished question bank for ${course.course_code}. Review source material and answers before publishing.`})
+    setMobileQuestions(false)
     setSection("exams")
     setMessage(`Prepared an unpublished ${course.course_code} exam. Verify the source and answers before publishing.`)
   }
@@ -425,12 +475,22 @@ export function LearningLibraryTab() {
     setSelectedExam(question.exam_id)
     setSection("exams")
     setQuestionForm({...question})
+    setMobileQuestions(true)
+    setFocusTarget("form")
     params.delete("question_id")
     window.history.replaceState(null,"",window.location.pathname+(params.toString()?"?"+params.toString():""))
   },[data.questions])
 
   const currentQuestions = data.questions.filter(question => question.exam_id === selectedExam)
   const currentExam = data.exams.find(exam => exam.id === selectedExam)
+  const examNeedle = examSearch.trim().toLowerCase()
+  const visibleExams = data.exams.filter(exam =>
+    [exam.title, exam.course_code, exam.department, exam.level, exam.subject].join(" ").toLowerCase().includes(examNeedle)
+  )
+  if (examSort === "course") visibleExams.sort((a, b) =>
+    (a.course_code || a.title).localeCompare(b.course_code || b.title, undefined, { numeric: true }) || a.title.localeCompare(b.title)
+  )
+  if (examSort === "questions") visibleExams.sort((a, b) => b.total_questions - a.total_questions || a.title.localeCompare(b.title))
 
   return (
     <div className="space-y-5">
@@ -482,7 +542,7 @@ export function LearningLibraryTab() {
       </section>}
       {!loading && section === "exams" && (
         <div className="grid gap-5 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-          <section className="space-y-3">
+          <section className={`min-w-0 space-y-3 ${mobileQuestions && currentExam ? "hidden xl:block" : ""}`}>
             <div className="grid gap-3 sm:grid-cols-2">
               {(["first","second"] as const).map(semester => {
                 const semesterExams=data.exams.filter(exam=>exam.semester===semester)
@@ -491,7 +551,7 @@ export function LearningLibraryTab() {
               })}
             </div>
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-white">Exam papers</h3>
+              <h3 ref={examsHeading} tabIndex={-1} className="scroll-mt-24 text-sm font-semibold text-white">Exam papers</h3>
               <button type="button" onClick={() => setExamForm({ ...blankExam })} className="inline-flex items-center gap-1.5 rounded-lg bg-cyan-400 px-3 py-2 text-xs font-bold text-slate-950 hover:bg-cyan-300"><Plus size={14} /> New exam</button>
             </div>
             {examForm && (
@@ -514,32 +574,39 @@ export function LearningLibraryTab() {
                 <button disabled={saving} className="inline-flex h-10 items-center gap-2 rounded-lg bg-cyan-400 px-4 text-sm font-bold text-slate-950 hover:bg-cyan-300 disabled:opacity-50"><Check size={15} />{saving ? "Saving…" : "Save exam"}</button>
               </form>
             )}
-            {data.exams.map(exam => (
+            <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
+              <label className="min-w-0"><span className={labelClass}>Find an exam</span><input type="search" value={examSearch} onChange={event => setExamSearch(event.target.value)} placeholder="Course code, department, or level" className={inputClass} /></label>
+              <label><span className={labelClass}>Sort exams</span><select value={examSort} onChange={event => setExamSort(event.target.value as typeof examSort)} className={selectClass}><option value="recent">Newest first</option><option value="course">Course code or title</option><option value="questions">Most questions</option></select></label>
+            </div>
+            {visibleExams.map(exam => (
               <article key={exam.id} className={`rounded-xl border p-3.5 transition ${selectedExam === exam.id ? "border-cyan-700 bg-cyan-950/20" : "border-slate-800 bg-slate-900/70"}`}>
-                <button type="button" onClick={() => setSelectedExam(exam.id)} className="w-full text-left">
+                <button type="button" onClick={event => openQuestions(exam.id, event.currentTarget)} aria-controls="learning-library-questions" className="min-h-11 w-full scroll-mt-24 text-left">
                   <div className="flex items-start justify-between gap-3"><h4 className="font-medium text-white">{exam.title}</h4><span className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-semibold ${exam.published ? "bg-emerald-950 text-emerald-300" : "bg-slate-800 text-slate-400"}`}>{exam.is_frozen ? "❄ Frozen" : exam.published ? "Published" : "Draft"}</span></div>
                   <p className="mt-1 text-xs text-cyan-200">{exam.school}</p>
                   <p className="mt-1 text-xs text-slate-400">{exam.department} · {exam.level} · {exam.course_code ? `${exam.course_code} · ` : ""}{exam.subject}</p>
                   <p className="mt-2 text-[11px] text-slate-500">{exam.total_questions} questions · {exam.duration_minutes} min</p>
+                  <span className="mt-2 inline-block text-xs font-semibold text-cyan-300">Open question editor</span>
                 </button>
                 <div className="mt-3 flex gap-2 border-t border-slate-800 pt-2.5">
-                  <button type="button" onClick={() => { setSelectedExam(exam.id); setExamForm({ ...exam }) }} className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-cyan-300"><Pencil size={13} /> Edit</button>
+                  <button type="button" onClick={() => { setMobileQuestions(false); setExamForm({ ...exam }) }} className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-cyan-300"><Pencil size={13} /> Edit</button>
                   <button type="button" onClick={() => void save("exam", { ...exam, published: !exam.published })} className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-cyan-300">{exam.published ? <EyeOff size={13} /> : <Eye size={13} />}{exam.published ? "Unpublish" : "Publish"}</button>
                   <button type="button" disabled={freezing} onClick={() => void setFreeze({examId:exam.id},!exam.is_frozen)} className="inline-flex items-center gap-1.5 text-xs text-cyan-300 hover:text-white disabled:opacity-50">{exam.is_frozen ? <Sun size={13}/> : <Snowflake size={13}/>} {exam.is_frozen ? "Unfreeze" : "Freeze"}</button>
                   <button type="button" onClick={() => void remove("exam", exam.id, exam.title)} className="ml-auto inline-flex items-center gap-1.5 text-xs text-rose-400 hover:text-rose-300"><Trash2 size={13} /> Delete</button>
                 </div>
               </article>
             ))}
+            {!!data.exams.length && !visibleExams.length && <p className="rounded-xl border border-dashed border-slate-700 p-4 text-sm text-slate-400">No exam papers match your search.</p>}
             {!data.exams.length && <p className="rounded-xl border border-dashed border-slate-700 px-4 py-8 text-center text-sm text-slate-500">No exam papers yet. Create one to start adding questions.</p>}
           </section>
 
-          <section className="space-y-3">
+          <section id="learning-library-questions" className={`min-w-0 space-y-3 ${mobileQuestions && currentExam ? "" : "hidden xl:block"}`}>
+            <button type="button" onClick={backToExams} disabled={saving} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-700 px-3 text-sm font-medium text-cyan-200 xl:hidden"><ArrowLeft size={16} /> Back to exams</button>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div><h3 className="text-sm font-semibold text-white">Questions</h3><p className="mt-1 text-xs text-slate-500">{currentExam ? `For ${currentExam.title} · ${currentQuestions.length} loaded` : "Select an exam paper first"}</p></div>
-              <button type="button" disabled={!currentExam} onClick={() => setQuestionForm(blankQuestion(selectedExam))} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-cyan-500 disabled:opacity-40"><Plus size={14} /> Add question</button>
+              <div className="min-w-0"><h3 ref={questionsHeading} tabIndex={-1} className="scroll-mt-24 text-sm font-semibold text-white">Questions</h3><p className="mt-1 text-xs text-slate-500">{currentExam ? `For ${currentExam.title} · ${currentQuestions.length} loaded` : "Select an exam paper first"}</p></div>
+              <button type="button" disabled={!currentExam || saving} onClick={() => openQuestionForm(blankQuestion(selectedExam))} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 px-3 py-2 text-xs font-semibold text-slate-200 hover:border-cyan-500 disabled:opacity-40"><Plus size={14} /> Add question</button>
             </div>
             {questionForm && (
-              <form onSubmit={event => { event.preventDefault(); void save("question", questionForm) }} className="space-y-3 rounded-xl border border-cyan-900/70 bg-slate-900 p-4">
+              <form ref={questionFormRef} tabIndex={-1} aria-label={questionForm.id ? "Edit question" : "Add question"} onSubmit={event => { event.preventDefault(); void save("question", questionForm) }} className="scroll-mt-24 space-y-3 rounded-xl border border-cyan-900/70 bg-slate-900 p-4">
                 <div className="flex items-center justify-between"><h4 className="text-sm font-semibold text-white">{questionForm.id ? "Edit question" : "Add question"}</h4><button type="button" aria-label="Close question form" onClick={() => setQuestionForm(null)} className="text-slate-400 hover:text-white"><X size={17} /></button></div>
                 <label className="block"><span className={labelClass}>Question</span><textarea required rows={3} value={questionForm.question_text} onChange={event => setQuestionForm({ ...questionForm, question_text: event.target.value })} className={inputClass} /></label>
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -571,7 +638,7 @@ export function LearningLibraryTab() {
               <article key={question.id} className="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
                 <div className="flex items-start gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-800 text-xs font-semibold text-cyan-300">{index + 1}</span><div className="min-w-0 flex-1"><p className="whitespace-pre-wrap text-sm font-medium text-white">{question.question_text}</p><p className="mt-2 text-xs text-slate-400">Correct: <span className="font-semibold uppercase text-emerald-300">{question.correct_option}</span> · {question.difficulty}{question.topic ? ` · ${question.topic}` : ""}</p></div></div>
                 <div className="mt-3 flex justify-end gap-4 border-t border-slate-800 pt-2.5">
-                  <button type="button" onClick={() => setQuestionForm({ ...question })} className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-cyan-300"><Pencil size={13} /> Edit</button>
+                  <button type="button" onClick={() => openQuestionForm({ ...question })} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-cyan-200 hover:text-cyan-300"><Pencil size={13} /> Edit question</button>
                   <button type="button" onClick={() => void remove("question", question.id, question.question_text.slice(0, 80))} className="inline-flex items-center gap-1.5 text-xs text-rose-400 hover:text-rose-300"><Trash2 size={13} /> Delete</button>
                 </div>
               </article>
