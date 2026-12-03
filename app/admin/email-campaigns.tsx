@@ -110,7 +110,7 @@ export function EmailCampaignsTab(){
   <header className="flex flex-wrap items-center justify-between gap-3">
    <div><p className="text-[11px] font-bold uppercase tracking-[.16em] text-cyan-300">TobixFuoye · Communications</p>
    <h2 className="mt-1 text-xl font-extrabold sm:text-2xl">Email Studio <span className="text-cyan-300">v2</span></h2>
-   <p className="mt-1 max-w-xl text-xs leading-5 text-slate-400">Secure, consent-first student communication and CBT updates.</p></div>
+   <p className="mt-1 max-w-xl text-xs leading-5 text-slate-400">Student communication, study updates and email preferences.</p></div>
    <button type="button" onClick={()=>void load()} disabled={loading} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-700 px-3 text-xs font-bold text-slate-200 disabled:opacity-40"><RefreshCw size={15}/>{loading?"Loading":"Refresh"}</button>
   </header>
   {error&&<p role="alert" className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-200">{error}</p>}
@@ -195,12 +195,12 @@ export function EmailCampaignsTab(){
    <h3 className="flex items-center gap-2 text-sm font-bold"><Users size={18} className="text-cyan-300"/> Subscriber audience</h3>
    <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
     {[{label:"Registered students",value:stats.profiles},{label:"Email preference records",value:stats.preferenceRecords},
-      {label:"CBT email subscribers",value:stats.cbtSubscribers},{label:"Marketing consent recorded",value:stats.subscribers}].map(item=>
+      {label:"CBT email subscribers",value:stats.cbtSubscribers},{label:"Enabled email preferences",value:stats.enabledPreferences}].map(item=>
      <div key={item.label} className="rounded-xl border border-slate-700 bg-slate-950/60 p-3">
       <p className="text-xl font-bold">{dashboardReady?count(item.value):"—"}</p><p className="mt-1 text-xs text-slate-400">{item.label}</p>
      </div>)}
    </div>
-   <p className="mt-3 text-xs leading-5 text-slate-400">A registered student is not automatically an email subscriber. Students manage study reminders and promotional mail separately in their notification preferences.</p>
+   <p className="mt-3 text-xs leading-5 text-slate-400">Students can manage their email preferences and unsubscribe from optional updates. Promotional campaigns have separate eligibility requirements.</p>
    <div className="mt-4 flex items-start gap-2 rounded-xl border border-emerald-600/20 bg-emerald-900/10 p-3 text-xs leading-5 text-slate-300"><ShieldCheck className="shrink-0 text-emerald-300" size={18}/> Entering an email for a booking, CBT profile, or accommodation enquiry does not automatically subscribe a student to marketing.</div>
   </section>}
  </div>
