@@ -1,0 +1,406 @@
+[
+  {
+    "code": "BUA 218",
+    "title": "Green Management: Impacts, Operations and Business Decisions",
+    "slug": "bua-218-green-management-in-practice",
+    "url": "/study-resources/guides/bua-218-green-management-in-practice",
+    "sections": [
+      {
+        "topic": "Green management and environmental impacts",
+        "lesson": "Green management integrates environmental performance into ordinary choices about operations, products and services. An environmental aspect is the part of an activity that interacts with the environment, such as fuel consumption. Its impact is a resulting change or pressure, such as contribution to greenhouse warming. Prioritise significant aspects with evidence about severity, frequency, control and relevant obligations.",
+        "detail": [
+          "A functional unit lets alternatives be compared for the same delivered service. Compare a cleaning system per 1,000 satisfactorily washed dishes, not per carton, if cartons differ in useful dose. Include quality and service reliability. A mode of delivery that reduces energy only by cancelling half the service does not achieve an equivalent outcome.",
+          "Look across life-cycle stages to catch shifting impacts between a supplier, the organisation, customers and end-of-life systems. An improvement in a chosen metric is useful, but report the metric, boundary and remaining trade-offs. A voluntary goal does not replace compliance or demonstrate zero environmental impact."
+        ],
+        "example": "An institution changes local printing to shared digital stations. It saves 9,000 sheets annually, but new devices and associated energy use can introduce other pressures. Compare both workflows on a common number of successfully delivered documents, account for device use and expected lifetimes, and report paper savings separately from any verified whole-life comparison.",
+        "check": {
+          "prompt": "A firm shifts laundry to a contractor and reports reduced own-site water use. Does this prove the service uses less water?",
+          "answer": "No. The site boundary changed. Include relevant contractor withdrawals, delivered service and conditions before claiming a reduction across the service."
+        }
+      },
+      {
+        "topic": "Resource economics and environmental externalities",
+        "lesson": "Private costs paid by the organisation do not always reflect social costs. An externality occurs when actions affect third parties outside the transaction. Where pollution damage is not paid by the emitter, a cheaper option for the firm can be more costly to society. Opportunity cost is the value of the best alternative forgone, not every alternative added together.",
+        "detail": [
+          "Common-pool resources are difficult to exclude users from and can be depleted by use. Even renewable stocks regenerate at finite rates. Persistent harvest above sustainable replenishment can reduce the stock over time. Pricing, collective rules and monitoring can change incentives, but the appropriate design depends on the resource and institutions.",
+          "When comparing abatement, divide costs by equivalent emissions or pollution avoided. Keep measurement periods and boundaries comparable. An internal carbon price adds a planning value to expected emissions and is distinct from physical emission reductions. Whole-life comparisons should include costs of purchase, use, repair and end of service where relevant."
+        ],
+        "example": "An office has two upgrades. A costs ₦36,000 and avoids 12 tonnes of measured emissions; B costs ₦22,000 and avoids 5. The cost per tonne is ₦3,000 for A and ₦4,400 for B. B is more affordable upfront, but A avoids more emissions per naira on the posed assumptions. Access to upfront funds, risk and co-benefits could still affect the decision.",
+        "check": {
+          "prompt": "An activity saves a private ₦50,000 but causes verified damage costs of ₦70,000 to neighbours. What does a social-cost comparison highlight?",
+          "answer": "If these are the only effects, costs to neighbours exceed the private saving by ₦20,000. The source of the mismatch is an external cost."
+        }
+      },
+      {
+        "topic": "Environmental management systems and standards",
+        "lesson": "An environmental management system provides a repeatable process for identifying aspects, planning environmental objectives, carrying out controls and evaluating performance. ISO 14001 sets criteria for an EMS. Certification is a claim about conformance with system requirements, not a guarantee that all products or operations have no environmental impacts.",
+        "detail": [
+          "In Plan–Do–Check–Act, plan objectives and methods, implement controls and responsibilities, check performance against evidence, and act to correct problems or improve. A significant change such as a new production process should prompt review of relevant aspects and obligations before relying on the old controls.",
+          "A quick correction deals with a current issue; corrective action tackles its cause to prevent recurrence. An audit compares evidence against defined criteria; a management review assesses whether objectives, controls, resources and system priorities remain suitable. Leading indicators measure preventive steps such as training completion; lagging indicators record outcomes such as waste generated."
+        ],
+        "example": "A refill station's weekly log shows repeated leakage. The immediate correction stops the current problem under procedure. The follow-up checks why it repeated, updates the relevant maintenance practice, assigns a responsible owner and confirms from subsequent logs that recurrence falls. Counting the written plan alone does not verify effectiveness.",
+        "check": {
+          "prompt": "An audit sees a required collection log is missing for several weeks. What is a defensible close-out?",
+          "answer": "Record the nonconformance and cause, assign an action and owner, and verify on later collections that the required records are being maintained."
+        }
+      },
+      {
+        "topic": "Lifecycle decisions and green procurement",
+        "lesson": "A product's environmental profile can involve materials and production, transport, customer use and its end of service. Set the comparison boundary explicitly. Cradle-to-gate includes upstream materials and production through the factory gate; a fuller life-cycle comparison considers downstream use and end of life. The function being compared must be equivalent.",
+        "detail": [
+          "Green procurement sets relevant performance expectations before selection and checks evidence during delivery. Ask what part of a product a claim covers, how it was tested and what conditions apply. Supplier statements, independent labels and measured records can carry different levels of evidence. A claim about the outer box should not be applied to the whole product.",
+          "A life-cycle cost comparison can include purchase, operating and maintenance costs plus disposal or retirement costs across a common period. Use a comparable service level and documented assumptions. Repairable or modular designs can extend useful life, but expected return cycles, refurbishment impacts and actual maintenance capacity matter."
+        ],
+        "example": "Two systems deliver 2,400 drinks. Crate A carries 40 per trip and takes 60 full trips; crate B carries 60 and takes 40. That establishes a 20-trip difference under the assumption of full loads. To decide which is greener overall, also check the crates' production, return distance, cleaning and actual reuse.",
+        "check": {
+          "prompt": "A packaging certificate concerns recycled plastic in the outer lid only. What should a buyer report?",
+          "answer": "Describe the documented recycled content of the lid only, identify the applicable percentage or scope, and do not extend it to the container or product without evidence."
+        }
+      },
+      {
+        "topic": "Energy, water and process improvement",
+        "lesson": "Energy and power are not the same. A kilowatt measures rate of energy use, and a kilowatt-hour measures energy used. At constant input power, energy equals power times operating hours. Compare energy totals for financial and environmental impact, and per-unit usage for efficiency when output is comparable.",
+        "detail": [
+          "Use bills, meters and targeted logs to locate significant consumption. A pilot with a stated baseline and operating conditions can test a proposal before scaling. Cooling use can vary with weather, occupancy and schedules independently of equipment efficiency; record those factors or choose comparable intervals.",
+          "A rebound may offset part of an efficiency gain when lower operating costs encourage extra use. Water reporting should distinguish source and purpose, for example reduced mains withdrawal versus unchanged total water delivered. Avoid confusing a process target with verified savings; compare measured outcomes once controls have been operating."
+        ],
+        "example": "A confirmed pump input of 1.5 kW runs 6 hours a day for 20 days, using 180 kWh. Its replacement draws 1.2 kW for the same schedule and delivered service, using 144 kWh. The difference is 36 kWh or 20%. At a stated energy-only rate of ₦110/kWh the simplified saving is ₦3,960, excluding other charges.",
+        "check": {
+          "prompt": "A site used 80 m³ for 2,000 units last month and 90 m³ for 3,000 units this month. Compare totals and intensity.",
+          "answer": "Total withdrawal rose by 10 m³. Intensity fell from 0.04 to 0.03 m³ per unit, a 25% reduction."
+        }
+      },
+      {
+        "topic": "Waste prevention, reuse and recovery",
+        "lesson": "The waste hierarchy prioritises preventing waste before it occurs, then retaining material value through reuse and recycling where appropriate, with other recovery and disposal lower in the hierarchy. Prevention changes design or need before waste is generated. Reuse keeps an item in service; recycling processes a material into new inputs or products.",
+        "detail": [
+          "Measure waste at a clearly defined scope and distinguish collected mass from verified downstream outcomes. Contamination can make a separated load unacceptable to a recycling facility. For unknown or hazardous material, follow established organisational procedures and authorised qualified staff rather than assuming an ordinary recycling pathway is safe.",
+          "Use stock planning, repair and procurement changes to address recurring causes of waste instead of simply adding bin capacity. Compare absolute generation and intensity where activity levels change. Exclusions and stream definitions should be disclosed so a recovery percentage cannot hide rising total waste or undocumented disposal."
+        ],
+        "example": "A restaurant records 180 kg generated, 90 kg collected for possible recovery and 72 kg confirmed recovered. Collection share is 90/180=50%, but confirmed recovery share is 72/180=40%. A separate effort to prevent stock spoilage would be evaluated by comparing generated stock waste on a comparable meal-output basis.",
+        "check": {
+          "prompt": "In a baseline month 400 kg was generated; this month 300 kg was generated at equivalent output. What is the reduction and which hierarchy step fits eliminating unnecessary packaging at source?",
+          "answer": "The reduction is 100/400=25%. Eliminating material before it becomes waste is prevention."
+        }
+      },
+      {
+        "topic": "Carbon footprints and emissions scopes",
+        "lesson": "A corporate GHG inventory describes greenhouse gas emissions within a stated organisation and period. Under the GHG Protocol, Scope 1 covers direct sources the organisation owns or controls. Scope 2 covers indirect emissions associated with generation of acquired energy it consumes. Scope 3 covers other indirect value-chain emissions, such as relevant materials purchased or contracted activities.",
+        "detail": [
+          "Activity data times an applicable emission factor gives an estimate. Track units and factors precisely: kWh × kg CO₂e/kWh results in kg CO₂e. CO₂ equivalent expresses emissions on a common warming basis using stated conversion factors and time horizons. Preserve the factor source, vintage and boundary for repeatability.",
+          "Disclose whether a change is absolute or per unit of service and distinguish real activity changes from boundary or factor changes. Report gross inventory emissions separately from any offset claims. Use the same organisational and time boundaries where comparison is intended or label the reasons for differences."
+        ],
+        "example": "A fictional office purchases 800 kWh of grid electricity in a month. Using the exercise factor 0.35 kg CO₂e/kWh, its activity estimate is 280 kg CO₂e in Scope 2. If its own stationary equipment burns fuel, those combustion emissions typically sit in Scope 1. Relevant transport from an independent logistics provider differs from both and can belong to Scope 3.",
+        "check": {
+          "prompt": "For 1,200 kWh and an exercise factor of 0.25 kg CO₂e/kWh, estimate emissions from purchased grid electricity and name the scope.",
+          "answer": "1,200×0.25=300 kg CO₂e, reported as a Scope 2 estimate for the stated purchased electricity."
+        }
+      },
+      {
+        "topic": "Climate change, risks and resilience",
+        "lesson": "Weather is short-run atmospheric conditions; climate concerns patterns and distributions over longer periods. Greenhouse gases alter Earth's energy balance by absorbing and re-emitting outgoing infrared radiation. Changing climate hazards can matter to organisations through assets, supply chains, workers and markets.",
+        "detail": [
+          "Physical risks include disruption or damage from hazards such as flooding and heat. Transition risks can arise from changes in policy, technology, finance and customer demand as economies respond to climate change. Combine hazard, exposure and vulnerability when considering potential harm. Similar hazards can create different risks for organisations with different sites and preparedness.",
+          "Mitigation aims to reduce emissions or enhance removals, while adaptation reduces harm or vulnerability from climate impacts. Resilience includes the ability to maintain or recover essential functions. For long-lived investments, plausible scenarios can test whether a decision remains useful over uncertain conditions without pretending to provide a precise prediction."
+        ],
+        "example": "A coastal supplier's only road closes during heavy rain, interrupting deliveries. A backup route and alternate stock point could help the organisation adapt to that physical risk. A separate procurement change to a lower-emission delivery process would pursue mitigation. A scenario analysis can test how both choices perform if closure frequency and market expectations change.",
+        "check": {
+          "prompt": "A team protects electrical equipment by relocating it above common flood depths, and also cuts generator fuel use. Classify the intended actions.",
+          "answer": "Relocating equipment for flood protection is adaptation. Avoiding generator fuel combustion to reduce emissions is mitigation."
+        }
+      },
+      {
+        "topic": "Environmental policy and incentive instruments",
+        "lesson": "Environmental instruments influence decisions through different mechanisms. A performance standard requires a defined outcome or practice. A per-unit levy prices a measured activity. A cap-and-trade programme sets an overall quantity for covered activity and allows eligible allowance trades under its rules. A grant encourages eligible actions and a deposit-refund scheme rewards verified returns.",
+        "detail": [
+          "Evaluation should consider monitoring, enforceability, unintended effects and baselines. Additionality asks what occurred because of an incentive rather than what would already have happened anyway. Enrolments, claim amounts and publicity are not enough to measure environmental outcomes; compare observed changes with a defensible reference and check for displacement.",
+          "These examples use textbook-style hypothetical values, not current legal or finance advice. Before relying on a real incentive, check the official current instrument, eligibility, reporting and deadlines for the project and location. Explore sensitivity to price or policy changes when decisions last many years."
+        ],
+        "example": "A fictional charge is ₦12 per measured unit of residual waste. A process prevents 350 charged units; the simplified charge saving is ₦4,200. This might improve its financial case, but the manager should also count implementation costs and verify that the waste was prevented rather than merely routed outside the charged boundary.",
+        "check": {
+          "prompt": "A business receives a grant for work it had already budgeted and scheduled unchanged. What should an evaluator ask before attributing the full improvement to the grant?",
+          "answer": "Ask whether the work, timing or environmental outcome would have differed without the grant. That is the additionality question."
+        }
+      },
+      {
+        "topic": "Reporting, green claims and performance review",
+        "lesson": "Credible environmental reporting defines what changed, where, compared with when, and using which method. Give meaningful units, time periods and baselines. Match the scope of a claim to its evidence: a process target, a site measurement, a package feature and a whole-product life-cycle comparison are different claims.",
+        "detail": [
+          "Environmental indicators can describe preventive processes or achieved results. Training completion is informative, but does not itself show lower pollution or waste. Compare outcomes and countervailing effects. Claims about recyclability should distinguish material design, local collection availability and actual processing evidence.",
+          "Maintain an audit trail: records, units, factors, assumptions and dates of changes or corrections. Give relevant declines as well as improvements. When a boundary or methodology changes, separate or restate comparisons where feasible rather than treating them as unchanged. Revise a claimed benefit that can't be supported."
+        ],
+        "example": "A delivery service records that fuel per completed trip fell from 0.8 to 0.65 L while total trips rose. Its claim can say fuel intensity fell by (0.8−0.65)/0.8=18.75% for comparable recorded trips. It should not claim total fuel fell without checking trip totals and route mix.",
+        "check": {
+          "prompt": "One package component contains 30% recycled material, but the product label reads ‘100% environmentally friendly’. What should the revised claim say?",
+          "answer": "State the specific component and its verified 30% recycled content within the documented scope. Do not claim a universal environmental outcome."
+        }
+      }
+    ]
+  },
+  {
+    "code": "BUA 102",
+    "title": "Business operations and decisions",
+    "slug": "bua-102-business-operations-and-decisions",
+    "url": "/study-resources/guides/bua-102-business-operations-and-decisions",
+    "sections": [
+      {
+        "topic": "Costs and contribution",
+        "lesson": "A selling price does not tell you what each sale earns toward keeping the shop open. Deduct the cost caused by producing and selling one additional unit. Fixed costs apply to a specified time and scale: the same shop lease might support 400 or 600 units, but a second lease would create a step up. Contribution is not profit until the relevant fixed costs are covered.",
+        "detail": [
+          "If capacity means a second shop is needed, recalculate fixed costs. Do not extend the earlier break-even result past that capacity. When choosing among products on the same machine, divide contribution by machine time rather than comparing contribution per unit alone."
+        ],
+        "example": "A kiosk charges ₦900 per notebook and spends ₦540 buying and packing each. Contribution is ₦360. With rent and other fixed operating costs of ₦36,000, 100 notebooks break even. At 112 notebooks, operating profit on these assumptions is 112 × ₦360 − ₦36,000 = ₦4,320.",
+        "check": {
+          "prompt": "A reseller has already paid for leaflets it cannot return, but could sell unused stock for ₦5,000. Which amounts can matter to a future use decision?",
+          "answer": "Leaflet payment is sunk. Forgone ₦5,000 resale proceeds are an opportunity cost of using the stock."
+        }
+      },
+      {
+        "topic": "Cash, working capital and finance",
+        "lesson": "Working capital ties up resources in short-term operations. Net working capital is current assets less current liabilities. Profit recognises earned revenue and incurred costs; a cash forecast identifies when payment can actually be made. A profitable seller may need finance while cash is tied up in stock and credit customers.",
+        "detail": [
+          "A loan brings cash and creates a repayment obligation. An equity investment brings cash and changes ownership shares. Separate loan interest from principal, and check when cleared cash will be available before promising payment."
+        ],
+        "example": "Opening cash is ₦28,000. Tomorrow's wages are ₦19,000 and supplier payment is ₦14,000. A customer owes ₦22,000 next week. Without finance or a negotiated delay, tomorrow's available cash is short by ₦5,000 even though the amount owed exceeds that gap.",
+        "check": {
+          "prompt": "Why can a firm record a profitable sale today yet be unable to pay its supplier today?",
+          "answer": "The firm has recognised revenue, but the buyer has not yet paid or the payment has not cleared."
+        }
+      },
+      {
+        "topic": "Operations and quality",
+        "lesson": "Map the work from order to delivery and include waiting time and handoffs. Where every order follows the same steps, the slowest essential stage limits throughput; increasing the rate of an earlier stage may only make a longer queue. Design quality into the steps instead of relying solely on final inspection.",
+        "detail": [
+          "Choose metrics that reflect useful work. Measuring only items handled invites speed even when defects rise. Track completed usable output, waiting time, and the error pattern. Retain checks that protect high-consequence situations."
+        ],
+        "example": "A laundry can sort 24 orders, wash 16 and package 20 per hour. Washing caps total completed orders at 16 per hour. Increasing sorting to 30 orders per hour leaves this capacity unchanged. Adding wash capacity to 22 shifts the bottleneck to packaging. Throughput then rises to no more than 20 per hour.",
+        "check": {
+          "prompt": "A delivery address is copied by three people and some orders go to the wrong place. What should be tested?",
+          "answer": "Capture the address once, confirm it with the buyer, reuse the same record, and compare misdelivery and handoff time."
+        }
+      },
+      {
+        "topic": "Inventory and suppliers",
+        "lesson": "Stock must be high enough to meet demand until replenishment and low enough to avoid tying up cash and generating waste. A simple reorder point is expected lead-time demand plus safety stock. Supplier quality, delivery performance, minimum orders and usable landed cost matter as well as quoted price.",
+        "detail": [
+          "Safety stock is not a reason to stop checking lead times. For perishable items, use what will safely expire first. Reconcile records to a physical count so reorder decisions do not rely on items no longer available."
+        ],
+        "example": "A bookstall sells six notebooks daily. Supplies take four days and the stall keeps eight notebooks as buffer. A reorder point of 32 units covers 24 expected sales plus eight in reserve. If lead time rises to six days, the old threshold no longer provides the same buffer; the equivalent threshold is 44 units.",
+        "check": {
+          "prompt": "Why might a vendor prefer a more expensive supplier with dependable delivery?",
+          "answer": "Fewer stockouts, rejects or emergency purchases can outweigh the higher purchase price."
+        }
+      },
+      {
+        "topic": "Marketing and customer relationships",
+        "lesson": "Segment the audience by needs you can recognise and serve. Position around a reason the target customer should choose you. Separate reach, conversion and retention: an ad impression is not an order, and a first order does not show regular use. Measure the question your team actually needs answered.",
+        "detail": [
+          "Avoid treating sales after an advert as proof the advert caused them. Look for a comparable group, use consistent definitions, and keep fees clear at the point of choice. Where a complaint reveals a repeat failure, fix the underlying process and confirm the first buyer is satisfied."
+        ],
+        "example": "A laundry gets 120 enquiries with 24 first orders, a 20% conversion rate. Among those 24 buyers, nine return within a defined month: the cohort's one-month repeat-purchase rate is 37.5%. The laundry should not claim that 37.5% of all enquiries returned.",
+        "check": {
+          "prompt": "What could a printing service test if it wants to compete on reliability rather than lowest price?",
+          "answer": "Whether a clear deadline and dependable collection lead to more completed and repeat orders among buyers who value predictable turnaround."
+        }
+      },
+      {
+        "topic": "People and delegation",
+        "lesson": "Delegation transfers appropriate authority without removing the manager's oversight. Staff need an agreed outcome, limits, time and support; exceptions have an escalation path. Good feedback describes what happened, why it matters and what changes on the next job. Cross-training builds continuity without erasing operational checks.",
+        "detail": [
+          "Performance must reflect what people can control. If two clerks handle orders of different complexity, raw quantity alone is an inadequate comparison. Give a new hire a realistic practice task and feedback rather than assuming a policy reading builds practical judgment."
+        ],
+        "example": "The store lead allows a designated clerk to place repeat orders up to ₦35,000 within an approved list, backed by order records and a weekly review. New suppliers or larger orders require separate approval. A ₦19,000 routine order can proceed; an unapproved vendor must still be escalated even at ₦19,000.",
+        "check": {
+          "prompt": "Why is a named decision owner useful when two supervisors give conflicting instructions?",
+          "answer": "The owner or agreed escalation route can reconcile priorities rather than leaving staff to choose between inconsistent instructions."
+        }
+      },
+      {
+        "topic": "Records and internal controls",
+        "lesson": "Useful records trace a transaction from authority to outcome. A purchase request authorises a proposed order; a receiving note shows what was actually received; an invoice describes what a supplier claims is owed. In a small team, compensate for limited segregation through genuinely independent checks.",
+        "detail": [
+          "Sequential receipts flag gaps, access permissions restrict unauthorised edits, and edit logs help reconstruct changes. In bank reconciliations, distinguish a genuine timing difference from an unexplained error. Follow older outstanding items until resolved."
+        ],
+        "example": "A purchase order says 40 cartons. A receiving note shows 35 delivered. The supplier bills 40. Record the shortage, hold or dispute the unmatched five cartons, and compare a corrected invoice against actual receipt. Paying the original invoice merely because the order says 40 would miss the exception.",
+        "check": {
+          "prompt": "What does comparing cash records to cleared bank deposits add if the same clerk sells, counts and records cash?",
+          "answer": "Independent evidence can expose missing deposits, misrecorded amounts or delays that self-review might miss."
+        }
+      },
+      {
+        "topic": "Risk, ethics and accountability",
+        "lesson": "A practical risk review asks what could happen, how likely it is, what harm it could cause, and who owns the response. Avoid an activity, reduce the likelihood or impact, transfer a defined exposure, or accept a manageable risk. For ethical conflicts, identify whose interests could bias a decision and protect independent judgment.",
+        "detail": [
+          "A checklist cannot replace evidence. Test a data restore before relying on a backup. Maintain confidential, fair routes for concerns. Collect only customer information required for the stated task, then protect access and retention."
+        ],
+        "example": "A store risks missing orders if its only supplier fails. Pre-qualifying another supplier reduces the impact; a policy covering certain losses transfers only the losses defined by that policy. Accepting the risk means planning how the store will absorb exposure rather than assuming it disappears.",
+        "check": {
+          "prompt": "A purchase adviser has a financial stake in a supplier. What two actions protect a fair decision?",
+          "answer": "Document the relationship and remove the adviser from choosing that supplier."
+        }
+      },
+      {
+        "topic": "Opportunity testing and implementation",
+        "lesson": "Turn a business idea into testable assumptions about demand, willingness to pay, distribution and cost. Decide what result counts before observing the pilot. Behaviour, such as genuine purchases at the proposed price, is normally more useful than compliments. Test whether the service can meet the offer as well as whether people want it.",
+        "detail": [
+          "Change one major factor at a time when possible. Compare similar customers under similar conditions, use a consistent measure, and distinguish actual pilot delivery from what the proposed design would have delivered. Write a downside cash scenario before committing to expansion."
+        ],
+        "example": "Before expanding lunch delivery, a vendor sets a test: at least 15 full-price orders across five weekday trials, with 90% ready by the stated pickup time. It sells 18, but 4 are late. Demand clears the threshold, but on-time service is about 78%, so improve fulfilment before spending more on ads.",
+        "check": {
+          "prompt": "What is weak about testing one pack size in one neighbourhood and another size in another?",
+          "answer": "Differences in customer demand by neighbourhood can be confused with differences caused by the pack size."
+        }
+      },
+      {
+        "topic": "Management information and decision review",
+        "lesson": "Decide what a number is supposed to measure before comparing it. Specify the numerator, denominator, time period, coverage and data owner. Use leading signals to prevent problems, and outcome measures to see what happened. Averages, anecdotes and ambiguous definitions can hide the outcome that matters.",
+        "detail": [
+          "Use few useful thresholds, logging who acts on exceptions. Preserve the decision and its assumptions as of the date made; later review separates flaws in the idea, implementation gaps, and changes in external conditions."
+        ],
+        "example": "A shop improves on-time completion from 72% to 81%, which is nine percentage points, or a 12.5% relative improvement. The team checks the definition before reporting progress. If the old number measured customer receipt and the new one only dispatch, the comparison does not support the claim.",
+        "check": {
+          "prompt": "Revenue rises 10%, and prices rise 10%, with a single product and unchanged mix. Can you conclude customers bought more units?",
+          "answer": "No. The two increases are consistent with the same sales volume; check quantity directly."
+        }
+      }
+    ]
+  },
+  {
+    "code": "ENG 205",
+    "title": "Advanced English Composition: argument, research and revision",
+    "slug": "eng-205-advanced-english-composition",
+    "url": "/study-resources/guides/eng-205-advanced-english-composition",
+    "sections": [
+      {
+        "topic": "Rhetorical situation and audience",
+        "lesson": "A composition responds to a rhetorical situation: someone addresses readers in a particular context to accomplish a purpose. The audience's existing knowledge, expectations and authority shape what counts as helpful information.",
+        "detail": [
+          "Write a precise purpose sentence for yourself before drafting. For example, 'enable first-time applicants to submit the right document by Friday' implies instructions and definitions, while 'persuade the committee to lengthen the deadline' implies reasons and feasibility evidence. Register is a choice about language appropriate to the conditions, not a judgement about readers.",
+          "Credibility (ethos), reasons and evidence (logos), the stakes shown through feeling (pathos), and the opportunity or timing of an appeal (kairos) may work together. None requires exaggeration. Evidence should match the case and remain open to scrutiny."
+        ],
+        "example": "When a committee votes tomorrow about library hours, put the decision and relevant usage evidence near the start. A welcome notice for new students instead gives exact steps, what to bring, and the official place to ask questions.",
+        "check": {
+          "prompt": "Why might a technical term be retained in a short public brief rather than silently replaced?",
+          "answer": "An accurate technical term can be defined once in plain language and used consistently after that."
+        }
+      },
+      {
+        "topic": "Thesis, focus and structure",
+        "lesson": "A thesis is the central claim, not simply a description of the topic. In a position essay it should be contestable, precise enough to support, and limited to what your evidence can show.",
+        "detail": [
+          "Use chronology when time order explains events, point-by-point organisation when comparing choices on common criteria, and problem–solution when recommending a response. A roadmap helps in a longer paper, but each section still needs a reason to be present.",
+          "Introductions set relevant context and lead to the main claim. Body paragraphs develop and test it. A conclusion draws together the reasoning and shows why the result matters; it should not depend on crucial new evidence never examined in the body."
+        ],
+        "example": "Start with 'This essay is about transport'; narrow it to 'A late shuttle on two evening lecture days would improve access for students whose last class ends after the final scheduled bus.' Now you can seek actual schedule and access evidence.",
+        "check": {
+          "prompt": "If you gathered attendance data only on Tuesdays and Thursdays, what wording would avoid overclaiming?",
+          "answer": "Refer to the days and groups measured, or collect additional evidence before asserting all-week impact."
+        }
+      },
+      {
+        "topic": "Paragraphs, coherence and transitions",
+        "lesson": "A useful paragraph has a controlling point, relevant development and a purposeful relation to what surrounds it. The topic sentence often states the claim directly, though genre may sometimes call for a different position.",
+        "detail": [
+          "After presenting an example, explain what it shows and why that supports the paragraph’s point. Dialogue between claims and evidence prevents a paragraph from becoming a list. Distinguish unity, which concerns shared focus, from coherence, which concerns how ideas and sentences fit together.",
+          "Transitions should express the particular relation: contrast, addition, cause, example, restatement or sequence. A repeated generic transition cannot repair illogical order. Clear reference phrases such as 'this relocation' can point back to an exact previous idea."
+        ],
+        "example": "A paragraph moves from trip length to fares by saying, 'Although the new stop reduced walking time, it did not lower the fare.' Now the second sentence makes the comparison explicit rather than appearing to contradict the first without explanation.",
+        "check": {
+          "prompt": "What should be done with a polished sentence about signage that never supports the cost paragraph where it appears?",
+          "answer": "Relocate it to an appropriate point, revise the paragraph's purpose if justified, or remove it."
+        }
+      },
+      {
+        "topic": "Argument, evidence and counterargument",
+        "lesson": "An argument gives reasons for a conclusion. A claim is what is asserted, evidence supports it, and a warrant explains why that evidence counts in its favour. An unstated warrant often becomes visible when a critical reader asks, 'Why does this follow?'",
+        "detail": [
+          "A strong counterargument is the best relevant objection, not a conveniently weak substitute. Conceding a valid point does not automatically defeat the thesis. You can accept higher staffing costs and still argue for a limited extension where access benefits are documented.",
+          "Avoid strengthening a claim beyond the available evidence. Qualify population, period and conditions. Timing can support a causal story only with additional checks: plausible mechanisms, competing explanations and a comparison where feasible."
+        ],
+        "example": "A workshop pilot improved scores, but practice materials also changed. A careful writer reports the observed improvement, describes both changes and proposes a comparable follow-up before crediting the entire gain to the pilot.",
+        "check": {
+          "prompt": "Which part of an argument makes a data point useful instead of merely adjacent to the claim?",
+          "answer": "Your reasoning must state what the data means and why it is relevant to the precise conclusion."
+        }
+      },
+      {
+        "topic": "Exposition, analysis and rhetorical modes",
+        "lesson": "Exposition answers a reader’s need to understand an idea, procedure or relationship. It may define, classify, compare, describe or trace sequence. Use the mode that fits the question, not simply the one easiest to write.",
+        "detail": [
+          "Analysis goes further than summary. It interprets how evidence supports an observation and, where warranted, what alternative interpretations do or do not fit. Comparing offers needs the same criteria; explaining a cause needs a mechanism and attention to rivals.",
+          "A narrative can illustrate a decision, but a single experience rarely establishes a population-wide pattern. Description gives useful conditions when the details matter. A problem–solution composition distinguishes defining the problem, evaluating options and explaining why a recommendation follows."
+        ],
+        "example": "Instead of merely recounting a novel's episodes, an analytical paragraph might compare two scenes where the narrator changes from certainty to hesitation, explain the language choices and argue that the contrast reveals anxiety about the same relationship.",
+        "check": {
+          "prompt": "What does process explanation add that a list of materials generally does not?",
+          "answer": "It explains ordered steps, who or what performs them, and the conditions under which one step leads to the next."
+        }
+      },
+      {
+        "topic": "Research sources and synthesis",
+        "lesson": "Match the source to the question. A dated announcement can establish what was announced; a survey can document reported experience; an administrative register may count actual visits. A source can play primary or secondary roles depending on the inquiry.",
+        "detail": [
+          "Evaluate authority, date, domain fit, definitions and coverage together. A respected author may still be using an old rule or a different population. Several articles may reuse the same data; they can contribute analyses, but do not become independent observations.",
+          "Synthesis organises by a question, pattern or disagreement rather than summarising each source in isolation. Compare methods and explain why results agree or differ. Take separate notes for direct quotations, paraphrase and your own analysis, with enough source detail to recover it."
+        ],
+        "example": "Two reports say participation rates are 42% and 65%; one includes every enrolled student and one only active portal users. Rather than average the numbers, identify denominators and explain which may answer your question.",
+        "check": {
+          "prompt": "If all supportive accounts cite one original survey, what evidence would add new corroboration?",
+          "answer": "A genuinely independent study or record using relevant measurements and an appropriate population."
+        }
+      },
+      {
+        "topic": "Using sources and scholarly integrity",
+        "lesson": "A quotation uses another person's exact wording; mark it as such and cite the source. A paraphrase puts the idea in substantially new expression and structure, retaining its meaning and scope. A summary condenses salient points. All normally require attribution when the material is borrowed.",
+        "detail": [
+          "Signal phrases help readers distinguish your voice from the source’s. Explain material after quoting or paraphrasing it so readers see its relation to your argument. Read the original context to avoid using fragments that reverse or misstate an author's claim.",
+          "Use the citation style required by the assignment, check that labels disambiguate works and verify that each reference points to the source used. Charts with original design can still rely on someone else's data; cite the source and explain meaningful transformations."
+        ],
+        "example": "If a study reports compliance in four of ten venues and cautions against generalising, a legitimate paraphrase keeps the 4-of-10 scope. 'The study proves that only 40% of all venues comply' overstates the sample and changes the claim.",
+        "check": {
+          "prompt": "Does replacing a few words in the original sentence always produce a valid paraphrase?",
+          "answer": "No. Rewrite the structure and expression genuinely, preserve the idea and cite it, or use a properly marked quotation."
+        }
+      },
+      {
+        "topic": "Genre choices and professional composition",
+        "lesson": "Genre describes conventions shaped by a recurring purpose and audience. A short briefing front-loads decisions; an analytical report separates evidence, method and inference; a proposal shows what should happen and how it is feasible. Choose structure for the task rather than treating one essay template as universal.",
+        "detail": [
+          "A review gives an informed evaluative judgement, a reflection interprets what experience taught, and a complaint letter presents a documented problem and a requested remedy. A concise abstract summarises the completed work instead of introducing unexamined evidence.",
+          "Practical instructions name actions in the order the reader performs them and keep terminology consistent with the interface. Shortening an article into an announcement usually means reselecting priorities and calls to action rather than just stopping after a word limit."
+        ],
+        "example": "For a centre’s closing-time change, a student notice puts days, dates and immediate alternatives first. A management proposal needs reasons, cost, affected groups, a workable schedule and who approves it.",
+        "check": {
+          "prompt": "Which feature distinguishes a progress report from a final evaluation?",
+          "answer": "Progress reporting explains current status and obstacles; evaluation weighs documented outcomes against criteria."
+        }
+      },
+      {
+        "topic": "Sentence style, precision and mechanics",
+        "lesson": "Clear sentences help readers track actors, actions and references. Active voice often names the actor directly, but passive can legitimately focus attention on a procedure or result. Decide whether your reader needs to know who acted.",
+        "detail": [
+          "Use parallel grammatical forms for equivalent items. Resolve unclear pronouns by naming the intended person or object, and place an introductory modifier next to the subject doing the action. Maintain consistent time frames unless there is a clear reason to shift.",
+          "Punctuate clauses according to their grammar. A semicolon can link closely related independent clauses; if you use a simple comma, add a suitable coordinating conjunction where required. Regular plurals ending in s normally place the possessive apostrophe after the s."
+        ],
+        "example": "'After examining the source, the appendix was corrected' leaves the implied examiner hanging. 'After examining the source, the editor corrected the appendix' supplies a subject to perform the action.",
+        "check": {
+          "prompt": "What revision makes 'She sent it' unmistakable when two women and two files have been mentioned?",
+          "answer": "Give the intended sender and file a name, such as 'Ngozi emailed the revised chapter'."
+        }
+      },
+      {
+        "topic": "Revision, editing and feedback",
+        "lesson": "Revision changes what the draft means or how it serves its purpose: thesis, evidence, organisation and development. Editing improves sentences and consistency. Proofreading catches remaining slips in the nearly finished file.",
+        "detail": [
+          "Use a reverse outline to label each paragraph's claim and job. Gaps show where evidence or reasoning is missing; repeated labels reveal redundancies. Seek feedback on specific problems and interpret conflicting suggestions by consulting the purpose and criteria.",
+          "Keep versions while revising. After structural changes, recheck references and quotations; moving paragraphs can separate material from citations. Read aloud for awkward wording, then check the submitted version rather than relying on an earlier draft."
+        ],
+        "example": "If a peer cannot see why a survey backs the recommendation, first determine whether the survey is relevant and representative. Revise the warrant or narrow the recommendation before correcting the commas in that paragraph.",
+        "check": {
+          "prompt": "Which check belongs near the end rather than the start of large-scale revision?",
+          "answer": "Proofread punctuation and ensure the exported document contains all intended sections and references."
+        }
+      }
+    ]
+  }
+]

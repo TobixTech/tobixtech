@@ -1,3 +1,4 @@
+import waveFive from "@/content/study-drafts/dec03-cbt-wave-five-exams.json"
 import waveFour from "@/content/study-drafts/dec03-cbt-wave-four-exams.json"
 import waveThree from "@/content/study-drafts/dec03-cbt-wave-three-exams.json"
 import waveTwo from "@/content/study-drafts/dec03-cbt-wave-two-exams.json"
@@ -14,6 +15,7 @@ export const examReading: Record<string, string[]> = {
   ...waveTwo,
   ...waveThree,
   ...waveFour,
+  ...waveFive,
   "18afc1f7-2be3-4025-984e-4b8025c41777": ["/study-resources/guides/acc-201-record-analysis"],
   "7a5bf6b8-e104-4405-b390-8b7b29c62873": ["/study-resources/guides/acc-202-record-analysis"],
   "9d3d207e-0b9e-41dc-8954-91c2427b99e9": ["/study-resources/guides/acc-206-record-analysis"],
