@@ -1,6 +1,7 @@
 import computingExamReading from "@/content/study-drafts/dec03-computing-exam-reading.json"
 
 export const examReading: Record<string, string[]> = {
+  "a1012026-1120-4101-8101-202611200101": ["/study-resources/guides/gst-101-use-of-english"],
   ...computingExamReading,
   "18afc1f7-2be3-4025-984e-4b8025c41777": ["/study-resources/guides/acc-201-record-analysis"],
   "7a5bf6b8-e104-4405-b390-8b7b29c62873": ["/study-resources/guides/acc-202-record-analysis"],
