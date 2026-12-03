@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
+import { SiteBrandLogo } from "@/components/site-brand-logo"
 import { useState } from "react"
 import {
   AlertTriangle,
@@ -119,7 +119,7 @@ export function Footer() {
         <div className="grid gap-6 sm:gap-9 lg:grid-cols-12 lg:gap-10">
           <div className="space-y-5 lg:col-span-4">
             <Link href="/" className="group inline-flex items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300" aria-label="TobixFuoye Hub home">
-              <Image src="/tobix-logo.jpg" alt="TobixFuoye Hub logo" width={48} height={48} className="rounded-xl object-cover shadow-lg shadow-black/20 transition-transform duration-300 group-hover:rotate-[-4deg] group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none" />
+              <SiteBrandLogo size={48} className="rounded-xl shadow-lg shadow-black/20 transition-transform duration-300 group-hover:rotate-[-4deg] group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none" />
               <span className="flex flex-col leading-none">
                 <span className="text-base font-semibold">TobixFuoye Hub</span>
                 <span className="mt-1.5 text-[10px] font-medium tracking-[0.14em] text-[#8696aa]">BY IKEH DOMINION</span>

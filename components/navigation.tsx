@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Image from "next/image"
+import { SiteBrandLogo } from "@/components/site-brand-logo"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ArrowRight, BookOpen, Building2, Home, Menu, Sparkles, X, Search } from "lucide-react"
@@ -101,14 +101,7 @@ export function Navigation() {
             className="pointer-events-auto group flex shrink-0 items-center gap-3"
             aria-label="TobixFuoye Hub by Ikeh Dominion home"
           >
-            <Image
-              src="/tobix-logo.jpg"
-              alt="TobixFuoye Hub logo"
-              width={42}
-              height={42}
-              priority
-              className="rounded-xl object-cover shadow-lg shadow-black/20 transition-transform duration-300 group-hover:scale-105"
-            />
+            <SiteBrandLogo size={42} priority className="rounded-xl shadow-lg shadow-black/20 transition-transform duration-300 group-hover:scale-105" />
             <span className="flex flex-col leading-none">
               <span className="text-sm font-semibold tracking-tight text-foreground">TobixFuoye Hub</span>
               <span className="mt-1 text-[10px] font-medium tracking-[0.12em] text-muted-foreground">By Ikeh Dominion</span>
