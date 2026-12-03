@@ -648,5 +648,133 @@
         "example": "An office uses the same written travel approval procedure for each trip. Repeated use saves managers from deciding the process anew."
       }
     ]
+  },
+  {
+    "code": "GST 101",
+    "title": "Use of English: reading, writing and communication",
+    "slug": "gst-101-use-of-english",
+    "url": "https://owl.purdue.edu/owl/general_writing/grammar/index.html",
+    "sections": [
+      {
+        "topic": "Academic writing",
+        "lesson": "A thesis is a claim the essay can defend. Separate evidence from the interpretation that connects it to the claim. Credit distinctive ideas even when you paraphrase. Use precise, proportionate language and conclude by explaining what the evidence supports.",
+        "detail": [
+          "The sample limits the population about which the writer can draw conclusions.",
+          "Accurate transcription still requires a source.",
+          "The claim invites testing against textual evidence.",
+          "Proportionate wording preserves what the evidence establishes.",
+          "Central evidence needs interpretation before the conclusion draws it together."
+        ],
+        "example": "A survey of 12 library volunteers found that nine wanted Sunday opening. Write ‘Nine of the 12 volunteers preferred Sunday opening.’ The sampling method gives no basis for estimating the percentage among all students."
+      },
+      {
+        "topic": "Communication",
+        "lesson": "Identify sender, audience, intended meaning, channel and response. Noise can be physical or semantic. Plain instructions name the action, deadline and audience. Gestures carry meaning that may differ across contexts.",
+        "detail": [
+          "A deadline replaces a subjective time expression.",
+          "The words reached the listener but their meaning was unclear.",
+          "The audience returned information through expression.",
+          "The selected medium can represent movement and order.",
+          "Successful delivery depends on knowing where to send the file."
+        ],
+        "example": "A class representative posts ‘Bring it soon.’ Revise to ‘Group leaders, bring your signed attendance sheet to Room 4 by 10 am on Thursday.’ The audience, object, destination and deadline are now identifiable."
+      },
+      {
+        "topic": "Grammar",
+        "lesson": "Find the head of a subject before choosing the verb. Classify words by the job they perform in the sentence. A modifier can describe a noun or express how an action happens. Conjunctions connect and prepositions introduce relationships.",
+        "detail": [
+          "The head noun bundle is singular.",
+          "It describes the manner of answering.",
+          "Before introduces the noun lunch as a time reference.",
+          "Although introduces a qualification that contrasts with the main description.",
+          "The word names the thing that disappeared."
+        ],
+        "example": "In ‘The stack of folders looks heavy’, remove the intervening phrase temporarily: ‘The stack looks heavy.’ Restoring ‘of folders’ cannot change the number of the head noun."
+      },
+      {
+        "topic": "Listening",
+        "lesson": "Identify the speaker’s central claim separately from anecdotes. Ask focused clarification questions, paraphrase to check interpretation and mark uncertain details in notes. Distraction and preparing a rebuttal can interfere with accurate listening.",
+        "detail": [
+          "Clarification tests the particular uncertainty directly.",
+          "The discourse marker signals a change in argumentative direction.",
+          "A paraphrase tests whether meaning survived transmission.",
+          "It retains uncertainty and the proposed explanation.",
+          "Attention shifts from incoming evidence to the planned response."
+        ],
+        "example": "A speaker says delays ‘might reflect traffic’. Notes reading ‘traffic caused delays’ lose the uncertainty. Preserve ‘might’ and ask whether the speaker collected evidence about traffic."
+      },
+      {
+        "topic": "Punctuation",
+        "lesson": "Identify the grammatical boundary before choosing punctuation. A colon can introduce an illustration after a complete clause. Semicolons can link independent clauses. Apostrophes mark possession or contraction; a plural alone needs neither.",
+        "detail": [
+          "The plural tutors takes the possessive apostrophe after s.",
+          "The words directly request an answer.",
+          "One task remains can stand on its own.",
+          "The apostrophe marks the omitted letter in it is.",
+          "A language name is a proper noun."
+        ],
+        "example": "In ‘One item was damaged: the projector’, the clause before the colon states a complete thought. ‘We repaired: the projector’ needlessly separates a verb from its object."
+      },
+      {
+        "topic": "Reading",
+        "lesson": "Skim to understand structure, scan to locate a named detail and read closely to test a claim. Infer only what the text warrants. Separate the author’s purpose from the topic being discussed.",
+        "detail": [
+          "The task is locating a specific detail.",
+          "The structure directs a reader through a procedure.",
+          "The timing supports a possibility without establishing a stronger cause.",
+          "Each instance illustrates the general claim.",
+          "Previewing provides a map for later detailed reading."
+        ],
+        "example": "A report says the queue shortened after a second window opened. Timing supports a possible explanation. Visitor numbers may also have fallen; examine them before attributing the whole change to staffing."
+      },
+      {
+        "topic": "Sentence structure",
+        "lesson": "Locate subjects and finite verbs. Independent clauses can stand alone; subordinators such as although create dependence. A shared subject with two verbs may still form one independent clause.",
+        "detail": [
+          "Although makes the clause dependent.",
+          "A coordinating conjunction and comma link two independent clauses.",
+          "One subject governs the coordinated verb phrases.",
+          "Waited completes the predicate.",
+          "That you requested modifies file."
+        ],
+        "example": "‘Because the printer stopped’ leaves the consequence unstated. ‘Because the printer stopped, we postponed the meeting’ adds an independent clause and completes the thought."
+      },
+      {
+        "topic": "Tenses",
+        "lesson": "Anchor each verb to the time of the event. Simple past reports a completed past event; past continuous presents ongoing activity. Past perfect can clarify which past event happened earlier. Present perfect connects a prior event to the present.",
+        "detail": [
+          "The ongoing background action was in progress in the past.",
+          "Past perfect positions completion before another past event.",
+          "Yesterday locates the completed event in past time.",
+          "Simple present with every Monday identifies repetition.",
+          "Present perfect highlights the current result."
+        ],
+        "example": "‘When the bell rang, Ada was writing’ places ringing inside an ongoing activity. ‘Ada had written the letter before the bell rang’ places completion earlier."
+      },
+      {
+        "topic": "Vocabulary",
+        "lesson": "Use contrasts, examples and definitions nearby to infer a word. Test a synonym in context; register and intensity can change meaning. Prefixes often modify meaning while suffixes can change word class.",
+        "detail": [
+          "The contrast with plentiful points to scarcity.",
+          "Investigate preserves the intended inquiry in formal language.",
+          "The suffix -ible indicates capability.",
+          "Pending confirmation qualifies its status.",
+          "The conventional antonym is impossible."
+        ],
+        "example": "‘The route was arduous: steep slopes forced several rests.’ The details support ‘difficult’. Replacing arduous with ‘long’ would add a claim about distance that the sentence never establishes."
+      },
+      {
+        "topic": "Writing process",
+        "lesson": "Start by generating and organising ideas. Revise claims, evidence and paragraph order before editing sentences. Proofread the finished text for surface errors and check that each paragraph develops its controlling idea.",
+        "detail": [
+          "An outline makes the argument’s structure visible.",
+          "Unity requires details to serve the paragraph’s central idea.",
+          "The problem concerns support for the argument.",
+          "Final proofreading catches surface problems after content decisions.",
+          "Scope should match the task and evidence available."
+        ],
+        "example": "Outline a paragraph as claim, example and interpretation. If a sentence fits none of those roles, check whether it belongs elsewhere. Check spelling after this structural edit so you polish only the text that survives."
+      }
+    ]
   }
 ]
