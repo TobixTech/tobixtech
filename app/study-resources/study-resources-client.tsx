@@ -147,6 +147,13 @@ function ResourceIcon({ fileType }: { fileType: string }) {
   return <FileText size={19} />
 }
 
+function readerHref(url: string, examId: string) {
+  const path = url.replace(/^https:\/\/tobixfuoye\.com\.ng(?=\/)/, "")
+  const chapters = examReading[examId]
+  if (!path.startsWith("/study-resources/guides/")) return url
+  return Array.isArray(chapters) && chapters.includes(path) ? `${path}?exam=${encodeURIComponent(examId)}` : path
+}
+
 export default function StudyResourcesClient({
   resources,
   departmentOptions = [],
@@ -180,7 +187,7 @@ export default function StudyResourcesClient({
       const matchesLevel = level === "All levels" || resource.level === level || resource.level === "All levels"
       const searchable = `${resource.title} ${resource.description ?? ""} ${resource.school} ${resource.course_code ?? ""} ${resource.category} ${resource.department} ${resource.level}`.toLowerCase()
       const chapters = examReading[examId]
-      const matchesExam = !chapters || chapters.some(path => resource.resource_url === path || resource.resource_url === "https://tobixfuoye.com.ng" + path)
+      const matchesExam = !Array.isArray(chapters) || chapters.some(path => resource.resource_url === path || resource.resource_url === "https://tobixfuoye.com.ng" + path)
       return matchesExam && matchesSchool && matchesCategory && matchesDepartment && matchesLevel && searchable.includes(query)
     })
   }, [resources, search, school, category, department, level, examId])
@@ -272,7 +279,7 @@ export default function StudyResourcesClient({
             <div className="flex flex-wrap items-end justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
               <div>
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">THE COLLECTION</p>
-                <h2 id="resource-results-title" className="mt-1 text-xl font-semibold tracking-tight">{examReading[examId] ? "Reading for this exam" : "Study materials"}</h2>
+                <h2 id="resource-results-title" className="mt-1 text-xl font-semibold tracking-tight">{Array.isArray(examReading[examId]) ? "Reading for this exam" : "Study materials"}</h2>
               </div>
               <p aria-live="polite" className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
                 {filteredResources.length} {filteredResources.length === 1 ? "item" : "items"}
@@ -315,7 +322,7 @@ export default function StudyResourcesClient({
                       {resource.description && <p className="mt-1 line-clamp-2 text-sm leading-6 text-slate-600 dark:text-slate-400">{resource.description}</p>}
                       <p className="mt-2 text-xs text-slate-500 dark:text-slate-500">{resource.school} <span className="mx-1.5 text-slate-300 dark:text-slate-700">/</span> {resource.department} <span className="mx-1.5 text-slate-300 dark:text-slate-700">/</span> {resource.level}</p>
                     </div>
-                    <a href={resource.resource_url} target={resource.resource_url.includes("/study-resources/guides/") ? undefined : "_blank"} rel="noopener noreferrer" aria-label={`Open ${resource.title}`} onClick={() => { void trackResourceView(resource.id).catch(error => console.error("[study-resources] failed to record resource activity", error)) }} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-700 transition hover:border-cyan-500 hover:bg-cyan-50 hover:text-cyan-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500 dark:border-slate-700 dark:text-slate-300 dark:hover:border-cyan-500 dark:hover:bg-cyan-400/10 dark:hover:text-cyan-200">
+                    <a href={readerHref(resource.resource_url, examId)} target={resource.resource_url.includes("/study-resources/guides/") ? undefined : "_blank"} rel="noopener noreferrer" aria-label={`Open ${resource.title}`} onClick={() => { void trackResourceView(resource.id).catch(error => console.error("[study-resources] failed to record resource activity", error)) }} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-700 transition hover:border-cyan-500 hover:bg-cyan-50 hover:text-cyan-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500 dark:border-slate-700 dark:text-slate-300 dark:hover:border-cyan-500 dark:hover:bg-cyan-400/10 dark:hover:text-cyan-200">
                       {resource.file_type === "study_guide" ? "Read guide" : resource.file_type === "pdf" ? "Read PDF" : resource.file_type === "video" ? "Watch video" : "Open material"}
                       <ArrowUpRight size={14} />
                     </a>
