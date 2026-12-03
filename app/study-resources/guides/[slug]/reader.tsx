@@ -7,8 +7,9 @@ import { AdSlot } from "@/components/ads/ad-slot"
 import guides from "./guides.json"
 import caseGuides from "./case-guides.json"
 
-const control = "inline-flex min-h-11 min-w-11 max-w-full items-center justify-center gap-2 rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 hover:bg-stone-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
-const strongControl = `${control} border-transparent bg-teal-800 text-white hover:bg-teal-900 dark:border-transparent dark:bg-teal-300 dark:text-slate-950 dark:hover:bg-teal-200`
+const controlBase = "inline-flex min-h-11 min-w-11 max-w-full items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-not-allowed disabled:opacity-50"
+const control = `${controlBase} border-stone-300 bg-white text-stone-800 hover:bg-stone-100 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800`
+const strongControl = `${controlBase} border-transparent bg-teal-800 text-white hover:bg-teal-900 dark:bg-teal-300 dark:text-slate-950 dark:hover:bg-teal-200`
 const textLink = "inline-flex min-h-11 items-center rounded text-sm font-medium text-teal-800 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 dark:text-teal-200"
 
 type Section = { topic: string; lesson: string; example: string; detail?: string[]; check?: { prompt: string; answer: string } }
@@ -177,6 +178,7 @@ export default function GuideReader({ slug, additional, sourceExamId }: { slug: 
   if (!guide) return <Link href="/study-resources">Back to study resources</Link>
   const title = guide.title
   const code = guide.code
+  const sourceUrl = guide.url
   const indexed = sections.map((section, index) => ({ section, index }))
   const visible = mode === "book" ? indexed.slice(page, page + 1) : indexed
   const guidePath = `/study-resources/guides/${slug}`
@@ -254,7 +256,7 @@ export default function GuideReader({ slug, additional, sourceExamId }: { slug: 
           write(`Solution: ${section.check.answer}`)
         }
       })
-      write(`Academic reference: ${guide.url}`)
+      write(`Academic reference: ${sourceUrl}`)
       pdf.save(`${slug}.pdf`)
       setPdfStatus("")
     } catch {
@@ -354,7 +356,7 @@ export default function GuideReader({ slug, additional, sourceExamId }: { slug: 
           <footer className="mt-7 space-y-5 border-t border-stone-300 pt-5 dark:border-slate-800">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <Link href={practiceId ? `/exam-practice/exams/${practiceId}` : "/exam-practice"} className={strongControl}>{practiceId ? "Practise these topics" : "Find a practice exam"}</Link>
-              <a className={textLink} href={guide.url}>Academic reference</a>
+              <a className={textLink} href={sourceUrl}>Academic reference</a>
             </div>
             {related.length > 0 && <nav aria-label="Related lessons">
               <h2 className="text-sm font-semibold">Keep studying {code}</h2>
