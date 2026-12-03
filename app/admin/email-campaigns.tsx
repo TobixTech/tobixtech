@@ -5,7 +5,7 @@ import {Activity,CheckCircle2,Clock3,FileText,Mail,RefreshCw,Send,ShieldCheck,Sp
 
 type Campaign={id:string;name:string;headline?:string|null;template_type:string;subject:string;preheader?:string|null;content:string;cta_label?:string|null;cta_url?:string|null;status:string;recipient_count:number;sent_count:number;failed_count:number;created_at:string}
 type Event={id:string;event_type:string;recipient_email:string;subject:string;status:string;attempts:number;created_at:string;sent_at:string|null}
-type Stats={pending:number;failed:number;sent:number;subscribers:number;profiles:number;preferenceRecords:number;cbtSubscribers:number}
+type Stats={pending:number;failed:number;sent:number;subscribers:number;enabledPreferences:number;profiles:number;preferenceRecords:number;cbtSubscribers:number}
 type Form={name:string;subject:string;headline:string;content:string;ctaLabel:string;ctaUrl:string;preheader:string}
 type View="overview"|"drafts"|"compose"|"automation"|"delivery"|"audience"
 const templates={
@@ -22,7 +22,7 @@ export function EmailCampaignsTab(){
  const [view,setView]=useState<View>("overview")
  const [campaigns,setCampaigns]=useState<Campaign[]>([])
  const [events,setEvents]=useState<Event[]>([])
- const [stats,setStats]=useState<Stats>({pending:0,failed:0,sent:0,subscribers:0,profiles:0,preferenceRecords:0,cbtSubscribers:0})
+ const [stats,setStats]=useState<Stats>({pending:0,failed:0,sent:0,subscribers:0,enabledPreferences:0,profiles:0,preferenceRecords:0,cbtSubscribers:0})
  const [template,setTemplate]=useState<keyof typeof templates>("custom")
  const [editingId,setEditingId]=useState<string|null>(null)
  const [form,setForm]=useState<Form>({...templates.custom,preheader:""})
@@ -121,7 +121,7 @@ export function EmailCampaignsTab(){
   </nav>
   {view==="overview"&&<div className="space-y-5">
    <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
-    {([{label:"Opted-in students",value:stats.subscribers,icon:Users},{label:"Queued",value:stats.pending,icon:Clock3},
+    {([{label:"Enabled email preferences",value:stats.enabledPreferences,icon:Users},{label:"Queued",value:stats.pending,icon:Clock3},
        {label:"Delivered",value:stats.sent,icon:CheckCircle2},{label:"Failed",value:stats.failed,icon:AlertTriangle}] as const).map(x=>
      <article key={x.label} className="rounded-2xl border border-slate-700 bg-slate-900/70 p-3 sm:p-4"><x.icon className="text-cyan-300" size={18}/><p className="mt-3 text-2xl font-extrabold">{dashboardReady?count(x.value):"—"}</p><p className="text-xs text-slate-400">{x.label}</p></article>)}
    </div>
@@ -164,7 +164,7 @@ export function EmailCampaignsTab(){
      <div className="flex flex-wrap gap-2 border-t border-slate-700 pt-3">
       <button type="button" disabled={saving} onClick={()=>void save("draft")} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-700 px-4 text-xs font-bold disabled:opacity-40"><FileText size={15}/> {editingId?"Update draft":"Save draft"}</button>
       <button type="button" disabled={saving} onClick={()=>void save("test")} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-cyan-500/40 px-4 text-xs font-bold text-cyan-200 disabled:opacity-40"><Mail size={15}/> Test to my admin email</button>
-      <button type="button" disabled={saving} onClick={()=>void save("send")} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-cyan-300 px-4 text-xs font-bold text-slate-950 disabled:opacity-40"><Send size={15}/> Queue for subscribers</button>
+      <button type="button" disabled={saving} onClick={()=>void save("send")} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-cyan-300 px-4 text-xs font-bold text-slate-950 disabled:opacity-40"><Send size={15}/> Queue for marketing subscribers</button>
      </div>
     </section>
     <aside className="space-y-3 rounded-2xl border border-slate-700 bg-[#0f1b2e] p-4">
@@ -195,7 +195,7 @@ export function EmailCampaignsTab(){
    <h3 className="flex items-center gap-2 text-sm font-bold"><Users size={18} className="text-cyan-300"/> Subscriber audience</h3>
    <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
     {[{label:"Registered students",value:stats.profiles},{label:"Email preference records",value:stats.preferenceRecords},
-      {label:"CBT email subscribers",value:stats.cbtSubscribers},{label:"Marketing subscribers",value:stats.subscribers}].map(item=>
+      {label:"CBT email subscribers",value:stats.cbtSubscribers},{label:"Marketing consent recorded",value:stats.subscribers}].map(item=>
      <div key={item.label} className="rounded-xl border border-slate-700 bg-slate-950/60 p-3">
       <p className="text-xl font-bold">{dashboardReady?count(item.value):"—"}</p><p className="mt-1 text-xs text-slate-400">{item.label}</p>
      </div>)}
