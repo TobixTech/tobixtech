@@ -1,0 +1,928 @@
+[
+  {
+    "code": "LIT 105",
+    "title": "Prose literature: form, narrative and close reading",
+    "slug": "lit-105-prose-literature-narrative-and-close-reading",
+    "url": "/study-resources/guides/lit-105-prose-literature-narrative-and-close-reading",
+    "sections": [
+      {
+        "topic": "Recognising prose forms",
+        "lesson": "Prose is usually organised in sentences and paragraphs rather than deliberately lineated verse. It can nevertheless use rhythm, imagery, repetition and other features associated with poetry. Literary prose is not exclusively fiction: conventions of fiction, memoir, biography and essay create different expectations about the relation between language and events.",
+        "detail": [
+          "Distinguish formal choices from truth claims. A first-person narration may be invented, and a historical novel can use researched settings while inventing characters. A memoir normally presents an account of lived experience while acknowledging selection or gaps. Terms such as novella or short story describe tendencies in concentration, scope and length rather than rigid thresholds."
+        ],
+        "example": "A one-afternoon story may focus on a shop apprentice’s decision and its consequence. A longer work could extend the same event across family histories and several viewpoints. Compare organisation and scope rather than relying on printed page count alone.",
+        "check": {
+          "prompt": "Does a diary-style voice prove that the work is a factual autobiography?",
+          "answer": "No. Fiction can imitate diary form; consider the work’s stated truth claims and overall framing."
+        }
+      },
+      {
+        "topic": "Plot, order and narrative pace",
+        "lesson": "Story events have a potential chronological order, but the plot presents them in an arrangement that can withhold, repeat or reorganise them. A flashback recounts an earlier event; foreshadowing prepares a later one with a signal that may not yet be understood. Stories can start in medias res, with the situation already unfolding.",
+        "detail": [
+          "Narrative pace relates the extent of story time to the amount of space used to tell it. A scene dwells on details and speech; summary compresses; an ellipsis skips unrepresented time. A turning point changes what can happen next. Separate causal links from simple sequence: neighbouring events need not cause one another."
+        ],
+        "example": "A story opens with a locked bag at a station, explains its earlier ownership through memory, then skips two months before the bag reappears. Opening order, flashback and ellipsis are three different aspects of how the author presents the events.",
+        "check": {
+          "prompt": "What material difference might moving an early clue to the ending make?",
+          "answer": "It changes what readers know and can anticipate before the outcome."
+        }
+      },
+      {
+        "topic": "Narrator, viewpoint and reliability",
+        "lesson": "The author makes the work; the narrator is the voice or constructed source that tells it. Person describes forms such as I, you or she; viewpoint describes whose observations or interior experience shapes the information available. Third-person presentation does not automatically reveal everyone’s mind.",
+        "detail": [
+          "An unreliable narrator may misstate facts, misunderstand them or interpret them in a questionable way. Use discrepancies and independent textual cues to justify that claim rather than assuming first-person narration is unreliable. Free indirect discourse can blend third-person narration with a character’s vocabulary, judgment or thought without direct quotation."
+        ],
+        "example": "A porter reports that everyone left before the storm. Later, without changing the telling voice, the text shows a visitor listening upstairs. Ask whether the porter is inventing an account, merely mistaken, or limited by his position; the details will distinguish these possibilities.",
+        "check": {
+          "prompt": "What does access to only one character’s thoughts show?",
+          "answer": "The narrative is restricted in viewpoint at that point; this does not establish the narrator’s person or reliability by itself."
+        }
+      },
+      {
+        "topic": "Character, motive and conflict",
+        "lesson": "Characterisation builds the reader’s sense of a person or agent. Direct characterisation states traits explicitly. Indirect characterisation supplies behaviour, speech, social response and other evidence from which readers infer traits. Distinguish a directly reported act from a conclusion about the actor’s whole personality.",
+        "detail": [
+          "Complexity and change can vary independently. A layered character can remain largely static; a relatively simple character can still change significantly. A foil works through contrast. Conflict can be internal, such as competing loyalties, or external, such as an institution blocking a goal. The protagonist’s own choices can generate opposition."
+        ],
+        "example": "An apprentice who fears public attention nonetheless speaks up when a worker is unfairly blamed. The act may locate competing motivations and reveal courage in context; it does not prove she is fearless in every situation.",
+        "check": {
+          "prompt": "What makes a nonhuman force such as a flood a source of antagonism?",
+          "answer": "It obstructs a goal and shapes the protagonist's choices, even though it has no moral intentions."
+        }
+      },
+      {
+        "topic": "Setting, social world and atmosphere",
+        "lesson": "Setting includes where and when the action occurs and the social or historical conditions around it. Place is not merely scenery if routes, pressures, access rules or resources constrain choices. Social codes can define who may enter, speak or claim authority in a space.",
+        "detail": [
+          "Atmosphere is an effect on the reader, often built through a pattern of sounds, light, distance, texture or other details. The same location can feel different when described through different viewpoints, or when a later event alters its associations. Compare settings through a shared question such as how each space distributes access."
+        ],
+        "example": "In an early scene, a wide veranda lets neighbours hear every visitor; later, the same openness prevents a private conversation. The physical place has not changed, but its significance changes with the characters’ needs.",
+        "check": {
+          "prompt": "Why not analyse a room only by measuring its printed description?",
+          "answer": "The location’s narrative effects depend on how it enables, limits or frames action, not how many words describe it."
+        }
+      },
+      {
+        "topic": "Dialogue, diction and syntax",
+        "lesson": "Diction means choices of words and expressions. Near synonyms can differ in connotation or social register. Syntax concerns how elements are arranged in sentences; brevity, repetition and delayed completion can direct attention or affect pace. Examine surrounding passages before prescribing universal effects.",
+        "detail": [
+          "Dialogue can convey information while showing status, hesitation, evasion or intimacy. Direct speech presents words as quoted; indirect speech reports or paraphrases them. Actions and pauses can qualify or complicate what a character says. Compare what is said with what the question asked and what happens afterward."
+        ],
+        "example": "Asked whether the fee has been refunded, a clerk says, ‘The request went upstairs yesterday.’ The words report action but avoid confirming repayment. If the clerk turns away and closes a ledger, that additional detail might reinforce discomfort without proving dishonest intent.",
+        "check": {
+          "prompt": "How would you strengthen a claim that repeated short sentences build urgency?",
+          "answer": "Quote a relevant example, compare it with nearby rhythm, and explain what the rapid command or action sequence directs the reader to notice."
+        }
+      },
+      {
+        "topic": "Imagery, symbolism and irony",
+        "lesson": "Imagery uses sensory description. Simile compares explicitly, often with like or as; metaphor identifies one thing figuratively with another. Personification gives nonhuman things human qualities. A motif is a recurring element; a motif can acquire changing significance, and a likely symbol needs supporting context.",
+        "detail": [
+          "Irony involves a gap between appearance, expectation and what the reader can infer. Verbal irony can arise when surface praise means the reverse; dramatic irony can arise when the audience knows more than a character; situational irony may appear in a marked reversal of expectations. Look for textual cues before applying any category."
+        ],
+        "example": "A narrator keeps returning to a broken bell: first it is a failed invitation, then its silence conceals an approaching visitor. The recurrence makes it a motif; changes in function may support a broader reading about information and isolation.",
+        "check": {
+          "prompt": "If the audience knows the locked cupboard is empty before a character announces a discovery, what kind of irony is possible?",
+          "answer": "Dramatic irony, because the audience has relevant knowledge the character lacks."
+        }
+      },
+      {
+        "topic": "Theme, interpretation and competing readings",
+        "lesson": "A topic such as loyalty names subject matter. A theme develops an idea about that subject. Identify significant patterns, reversals or contrasts and ask what they suggest about the topic. A thematic statement is stronger when it applies to the work and references its specific evidence instead of making claims about every person everywhere.",
+        "detail": [
+          "The narrator or characters can advance ideas the work challenges through what happens around them. Read the ending against earlier statements and make room for ambiguous or mixed outcomes. Competing readings should explain and address the relevant evidence, including details that do not neatly support the original claim."
+        ],
+        "example": "A tenant receives support twice but discovers that the second act obliges her to support someone else. A theme might be that help can establish relationships of obligation as well as express kindness. Specific words and consequences would test that reading.",
+        "check": {
+          "prompt": "What should a close reader do when an ending contradicts a simple thematic claim they formed in the first chapter?",
+          "answer": "Revisit and refine the claim in light of the new evidence rather than ignoring the contradiction."
+        }
+      },
+      {
+        "topic": "Close reading, evidence and argument",
+        "lesson": "Close reading notices specific choices and explains how they affect meaning or experience. Focus on a manageable feature such as unusual diction, conflict between statements, viewpoint, or a recurring object. Build a paragraph with a claim, selected evidence, and reasoning that explains the link. Quoting a phrase is not the same as explaining it.",
+        "detail": [
+          "Attribute direct dialogue, hearsay and memory to the appropriate story source. Compare two scenes using a shared criterion. Contextual research can inform an interpretation without replacing engagement with the writing. If you borrow a critic’s idea or language, credit the source even when you paraphrase it."
+        ],
+        "example": "Instead of writing ‘The ending is effective,’ argue that the final repetition of ‘not yet’ changes from a hopeful promise to an admission of failure, then identify the earlier and later instances and compare their surroundings.",
+        "check": {
+          "prompt": "Why quote a small phrase instead of pasting the entire page?",
+          "answer": "A targeted quotation makes the relevant pattern visible and leaves space to explain it; supply enough surrounding context to avoid misreading."
+        }
+      },
+      {
+        "topic": "Comparative reading, adaptation and literary context",
+        "lesson": "Comparative reading uses a shared question to explain why two texts handle an issue differently. The goal is not to rank forms in the abstract. Fiction can engage with historical evidence while inventing people or episodes; a historical study makes a different kind of factual claim. Treat a fictional social setting as a representation, not a survey of an entire population.",
+        "detail": [
+          "Adaptations can move effects between media: a book may give a character’s thoughts, while a performance conveys uncertainty through timing, gesture and silence. An allusion can bring existing meanings into a new scene, where they may be revised. Retellings can also change which characters have a voice and who is believed."
+        ],
+        "example": "Compare two openings by asking who knows why the gate was shut. One gives the caretaker’s memory and the other shows a warning notice from a passerby’s view. The same location yields different knowledge for readers and characters.",
+        "check": {
+          "prompt": "What is a useful way to examine an adaptation's changed ending?",
+          "answer": "Ask how the new ending changes readers’ or viewers’ access to evidence and alters the effect of the original conflict."
+        }
+      }
+    ]
+  },
+  {
+    "code": "HIS 101",
+    "title": "Historical sources, inquiry and writing",
+    "slug": "dec03-his101-historical-sources-inquiry-and-writing",
+    "url": "/study-resources/guides/dec03-his101-historical-sources-inquiry-and-writing",
+    "sections": [
+      {
+        "topic": "History and the historian's questions",
+        "lesson": "The past is everything that happened; history is a disciplined investigation and interpretation of selected aspects of it. Historians pose questions, examine traces, compare explanations and revise conclusions when better evidence emerges.",
+        "detail": [
+          "A historical question identifies a place, period, activity or population and leaves room for enquiry. 'How did access to a new road change trading patterns in two markets over a decade?' is more workable than 'What happened everywhere?' Significance depends on the question, groups affected, duration and implications. It is not a prize given only to famous events."
+        ],
+        "example": "A researcher asks why a town recorded declining market fees. The question does not assume trade declined; records may reflect a fee exemption, collection failures or temporary changes in boundaries. Each explanation suggests different evidence to locate.",
+        "check": {
+          "prompt": "Why is an evidence-driven argument stronger than a confident list of dates?",
+          "answer": "It explains how the dated events relate to the historical question and shows how the conclusion follows."
+        }
+      },
+      {
+        "topic": "Primary, secondary and reference sources",
+        "lesson": "A primary source supplies direct evidence for the question. A secondary work interprets or synthesises relevant evidence; a reference or tertiary resource usually provides orientation. A source's role depends on what you ask.",
+        "detail": [
+          "A speech from 1975 is direct evidence of the public message made in 1975; it may give only indirect evidence of how people responded. A historian's 2015 article on the speech is normally secondary for the 1975 event, but can be primary for research on the historian's own 2015 interpretation. Formats such as newspapers, maps and databases do not have fixed categories independent of use."
+        ],
+        "example": "For a study of how a local newspaper portrayed traders, its editorials are primary evidence of that portrayal. A later study explains media patterns as a secondary source. An encyclopaedia gives general background and leads to further reading.",
+        "check": {
+          "prompt": "Why can the same newspaper be used differently in two projects?",
+          "answer": "Its role changes with the claim: direct evidence of coverage is not necessarily direct evidence of the reported event."
+        }
+      },
+      {
+        "topic": "Authenticity, provenance and external criticism",
+        "lesson": "External criticism tests the source's identity, origin and integrity before the historian evaluates its claims. Provenance is the documented origin and custody of an item. Metadata helps establish creator, date, location and relationship to a collection.",
+        "detail": [
+          "Look at style, format, stamps, paper, version records or archive references as relevant. A historic source can survive as a contemporary original, a later copy, a translation or a digitised image; each needs identification and contextual checks. Lack of complete provenance calls for caution and further work, not automatic invention or condemnation."
+        ],
+        "example": "A photograph online is captioned 'the first railway station'. A collection catalogue attributes it to a later extension. Compare original date labels, site details and related photographs; note any unresolved conflict rather than silently using the circulated caption.",
+        "check": {
+          "prompt": "Does verifying a signed letter was written by a specified official prove every allegation it contains?",
+          "answer": "No. The check establishes authenticity; separate analysis is needed to decide what its claims can support."
+        }
+      },
+      {
+        "topic": "Credibility, viewpoint and corroboration",
+        "lesson": "Internal criticism asks what an authenticated source can establish. Consider an author's access to events, intended audience, motivations, timing and language. A partisan source can be valuable evidence of persuasion or an institutional position even if its empirical claims require corroboration.",
+        "detail": [
+          "Compare sources that are genuinely independent, not copies of one statement. Pay attention to disagreement, missing voices and whether a category meant the same thing in each record. Separate what the source explicitly asserts from what you infer. Authenticity and credibility answer different questions."
+        ],
+        "example": "Two papers repeat an official estimate of attendance; a ticket register and an independent organiser's log give other measures. Repetition across papers is not independent evidence if both quote the same person. Check what each counts before explaining differences.",
+        "check": {
+          "prompt": "Why might observers disagree and still both offer historical evidence?",
+          "answer": "They may have seen different things or counted different categories. Their viewpoints help explain the record while the specific claims still need testing."
+        }
+      },
+      {
+        "topic": "Oral tradition, interviews and research ethics",
+        "lesson": "Oral history normally records recollections through a documented interview. Oral tradition can be passed across people or generations through stories, performances or genealogies. Both can record evidence omitted from official documents but need careful contextual analysis.",
+        "detail": [
+          "Explain purpose, use, access and any restrictions before recording; obtain informed consent according to an agreed process. Ask open questions, identify dates where possible and preserve the narrator's voice without presenting recall as photographic certainty. Note whose voices are missing and how the interviewing relationship affects what is said. Store sensitive material securely and follow consent conditions."
+        ],
+        "example": "Instead of 'Why was the policy unfair?', ask 'What changed after the policy was introduced, and whom did it affect?' Use dated community records to compare changes, while respecting the interviewee's prescribed sharing restrictions.",
+        "check": {
+          "prompt": "A narrator approves class use but not publication. Can a student post the audio publicly?",
+          "answer": "No. Follow the agreed access conditions; seek explicit permission before expanding the audience."
+        }
+      },
+      {
+        "topic": "Material, visual and spatial evidence",
+        "lesson": "Objects, buildings, photographs and maps provide evidence beyond words. Their meaning depends on context: location, layer, scale, angle, selection, creation and collection history. An object can show how it was made or used, but cannot independently tell every fact about its owners.",
+        "detail": [
+          "An archaeological find without a recorded location or layer loses associations that help with dating and interpretation. Stratigraphic ordering can suggest relative chronology in undisturbed deposits, but disturbance complicates inference. Maps select symbols and scales; projected movement or planned boundaries are different from patterns observed on the ground. Photographs frame parts of a scene and exclude others."
+        ],
+        "example": "Two pots use similar clay, but one comes from a dated layer and the other is an unprovenanced purchase. The dated layer supports a stronger chronology. The second pot may support comparison of material without assuming its time or origin.",
+        "check": {
+          "prompt": "If a photograph shows an empty square at one moment, can it prove that the square was never busy?",
+          "answer": "No. It represents a selected place and time. Use records and images from other times to assess typical activity."
+        }
+      },
+      {
+        "topic": "Chronology, periodisation and historical context",
+        "lesson": "Chronology puts events in order. Periodisation divides continuous time into useful intervals, such as before and after a documented reform. Period boundaries are arguments about what changed, not universal facts about every place or person.",
+        "detail": [
+          "Relate a source to the context under which it was made, including geography, available institutions and shared language. Avoid anachronism: do not attribute tools or ideas to people before they were available without independent evidence. Distinguish the date of a document's creation, the events it describes and the date a copy or edition was published."
+        ],
+        "example": "A history uses 1950 as a boundary because a new municipal system began then. If older practices persisted in streets outside the jurisdiction, discuss the unequal pace of change instead of claiming everywhere transformed on the legal date.",
+        "check": {
+          "prompt": "Why might century boundaries be less useful than a locally documented policy date?",
+          "answer": "A locally significant change can explain developments better than a calendar division selected without reference to the enquiry."
+        }
+      },
+      {
+        "topic": "Causes, consequences and historical significance",
+        "lesson": "Historical causation separates immediate triggers, enabling conditions and longer-term pressures. Events can have several interacting causes, and something that occurred earlier is not automatically a cause. A reasonable explanation identifies a mechanism and evidential links as well as sequence.",
+        "detail": [
+          "A necessary condition is one without which a specified outcome could not occur; a sufficient condition under stated assumptions would produce it. Historians should avoid asserting either casually where evidence supports only contribution. Consequences can be intended or unintended and distributed unequally. Counterfactual questions can test explanations but do not prove what the unobserved alternative would have been."
+        ],
+        "example": "Rising prices and fewer market stalls coincide. Rental charges, transport interruptions and revised stall counts may all contribute. Compare when they changed and which vendors were exposed, then show which mechanism best explains the observed pattern.",
+        "check": {
+          "prompt": "Why compare near-by markets facing the same weather but different fees?",
+          "answer": "The comparison can test whether fees help explain differences beyond the shared weather, though other differences still need attention."
+        }
+      },
+      {
+        "topic": "Historiography and historical perspectives",
+        "lesson": "Historiography examines how history has been written and debated. It asks why historians select different questions, evidence and explanatory frameworks. Interpretations can differ because of access, scale, purpose or method, not simply because one scholar has not read the dates.",
+        "detail": [
+          "Political, economic, social, cultural, gender and environmental perspectives highlight different relationships; none exhausts every enquiry. Read which populations and experiences are included and which sources are unavailable or excluded. Revised interpretation should be justified by evidence or more persuasive reasoning, not novelty for its own sake."
+        ],
+        "example": "One history explains a school reform via top-level policy. Another uses pupil and parent accounts to discuss implementation. They may answer related but distinct questions. Their interpretations can be compared at the point where they make incompatible claims about actual enrolment or access.",
+        "check": {
+          "prompt": "Does acknowledging a historian’s viewpoint mean all interpretations are equally supported?",
+          "answer": "No. Check evidence, reasoning, scope and treatment of contrary material rather than treating perspective as a substitute for evaluation."
+        }
+      },
+      {
+        "topic": "Historical research, citation and argument writing",
+        "lesson": "Plan research from a focused question, locate source families, maintain a search and note log, compare evidence and build a claim. Keep direct quotation, paraphrase, source description and inference distinct. Citations should let other readers find the material and understand its context.",
+        "detail": [
+          "A focused essay normally presents a defensible thesis, paragraphs with specific evidence and explanation, and a conclusion describing what has been shown or remains uncertain. Direct quotations require accurate formatting and attribution; paraphrasing borrowed ideas still requires attribution. Preserve page, item or interview references as relevant and respect any access terms."
+        ],
+        "example": "A paragraph argues the new depot extended some traders' hours. It cites a revised schedule and two independent accounts, explains how each supports the claim and qualifies the finding for traders who could reach the depot. It does not claim universal benefit without evidence.",
+        "check": {
+          "prompt": "A digitised source has no page numbers. What should a useful citation include?",
+          "answer": "Use stable item identifiers, archival reference or timestamp/section as appropriate, plus source information required by the style."
+        }
+      }
+    ]
+  },
+  {
+    "code": "HIS 107",
+    "title": "Diplomatic history, institutions and practice",
+    "slug": "dec03-his107-diplomatic-history-institutions-and-practice",
+    "url": "/study-resources/guides/dec03-his107-diplomatic-history-institutions-and-practice",
+    "sections": [
+      {
+        "topic": "Diplomacy, foreign policy and representation",
+        "lesson": "Foreign policy expresses a state's external goals and choices. Diplomacy is a set of practices, institutions and relationships through which authorised actors communicate, negotiate or represent those choices. They overlap but are not synonymous.",
+        "detail": [
+          "Diplomacy can serve cooperation, consular assistance, international economic engagement or the management of disagreement. It commonly entails listening, reporting conditions lawfully, explaining views, advancing defined interests and following up commitments. A diplomatic meeting may succeed by clarifying a misunderstanding even if no agreement is signed. Authority and interlocutor matter: a participant can exchange views without permission to bind a state."
+        ],
+        "example": "A government decides to encourage student mobility: that is a policy direction. Its mission meets education officials, gathers information about entry rules and explores reciprocal institutional arrangements. Those actions are diplomatic work supporting the policy.",
+        "check": {
+          "prompt": "Does attending a diplomatic meeting prove that two states agreed on a binding arrangement?",
+          "answer": "No. Confirm who was authorised, what was agreed, and whether an instrument satisfying applicable conditions exists."
+        }
+      },
+      {
+        "topic": "Historical development and diplomatic institutions",
+        "lesson": "Diplomacy did not begin in one place or year. States and political communities used envoys, commerce and negotiated relationships long before modern ministries. Resident missions made some contacts continuous rather than sending envoys only for particular tasks.",
+        "detail": [
+          "The European Congress of Vienna of 1814–1815 is relevant to standardising aspects of diplomatic rank and conference practice, not the invention of diplomacy worldwide. The League of Nations followed the First World War, and the UN Charter entered into force in October 1945. Decolonisation changed membership and widened diplomatic participation. Regional institutions coexist with global and bilateral structures."
+        ],
+        "example": "Compare a temporary envoy sent to discuss one agreement with a resident mission that follows political and social developments daily. Both communicate a political community's position; they differ in duration and institutional capacity.",
+        "check": {
+          "prompt": "Why should periodisation not simply label one European congress as the start of world diplomacy?",
+          "answer": "Earlier and non-European forms of negotiation and representation already existed. The congress marked a development in a particular institutional context."
+        }
+      },
+      {
+        "topic": "Missions, diplomatic functions and diplomatic relations",
+        "lesson": "The Vienna Convention on Diplomatic Relations (VCDR, 1961) provides a framework for permanent diplomatic relations. The establishment of relations and permanent missions rests on mutual consent. Core functions include representation, protecting lawful interests, negotiation, lawful information gathering and encouraging friendly relations.",
+        "detail": [
+          "A sending state proposes a head of mission and seeks the receiving state's agrément first. Letters of credence formally identify a representative, with details of assuming functions governed by applicable protocol. A head of mission leads the mission or delegates under appropriate rules. A state can request recall or designate a person persona non grata under the Convention's applicable provision."
+        ],
+        "example": "State A wants to appoint a new ambassador to State B. Before accrediting the person, State A seeks agrément. State B's agreement is distinct from the ambassador's later formal presentation of credentials.",
+        "check": {
+          "prompt": "Does one state unilaterally establish a permanent mission on another state's territory?",
+          "answer": "No. Permanent missions and diplomatic relations under the framework depend on mutual consent."
+        }
+      },
+      {
+        "topic": "Diplomatic privileges, duties and common misconceptions",
+        "lesson": "Diplomatic privileges and immunities facilitate official functions rather than conferring personal superiority. Mission premises are inviolable under the VCDR; they generally remain part of the receiving state's territory. Authorities ordinarily cannot enter mission premises without the head of mission's consent under Article 22.",
+        "detail": [
+          "Diplomatic agents have important protections, including personal inviolability and immunity from receiving-state criminal jurisdiction; civil and administrative jurisdiction have specified exceptions. Waiver is a matter for the sending state and must be express under the VCDR. Diplomatic status does not cancel the duty to respect the receiving state's laws or the non-interference requirement. Staff categories have different protections."
+        ],
+        "example": "If a training exercise asks whether an embassy is foreign territory, distinguish inviolability from sovereignty. The receiving state's territory does not cease at the mission fence, but ordinary enforcement access is constrained.",
+        "check": {
+          "prompt": "Can one assume a tourist receives an ambassador’s immunities simply for entering an embassy?",
+          "answer": "No. Immunities depend on legal status and applicable rules, not merely being physically present on mission premises."
+        }
+      },
+      {
+        "topic": "Consular functions and assistance",
+        "lesson": "The Vienna Convention on Consular Relations (VCCR, 1963) addresses consular functions. Common duties include assisting nationals, processing travel documentation and supporting permitted economic or cultural links. Diplomatic missions can also perform consular functions, so the function and location do not always match the name on the building.",
+        "detail": [
+          "Consular officials cannot automatically override local laws or compel a court to release a national. Article 36 provides for consular communication and access under specified conditions, including informing persons of relevant rights and notifying a post on request. Exceptions, bilateral arrangements and case specifics matter; this is a course overview, not guidance for any actual detention."
+        ],
+        "example": "A student loses a passport overseas. The appropriate diplomatic or consular team may advise on replacement documents. The office does not guarantee what immigration decision another government will take.",
+        "check": {
+          "prompt": "Why distinguish consular assistance from representation in court?",
+          "answer": "A consular team can support communication and help identify legal resources; local proceedings retain their own authority."
+        }
+      },
+      {
+        "topic": "Bilateral, multilateral and regional diplomacy",
+        "lesson": "Bilateral diplomacy takes place between two parties. Multilateral diplomacy brings several participants into a forum, conference or negotiation. A bilateral meeting can take place alongside a multilateral gathering, and states usually use both forms.",
+        "detail": [
+          "Procedural rules shape multilateral work: agenda setting, chairing, drafting, coalition building, consensus or voting, and recording dissent. Consensus is not identical to unanimous enthusiasm; its precise meaning depends on procedure and generally signals no formal objection to adoption. Regional organisations address shared concerns across member states while preserving roles for national governments."
+        ],
+        "example": "Three coastal states seek a shared customs timetable. A wider regional meeting can establish a general standard while pairs of states separately handle transition dates and training. One channel supports the other without automatically extending any agreement to nonparticipants.",
+        "check": {
+          "prompt": "Why might small bilateral meetings occur during a large conference?",
+          "answer": "They clarify objections or explore compromises before wider discussion without replacing the forum’s own decision rules."
+        }
+      },
+      {
+        "topic": "Negotiation, mandates and agreement design",
+        "lesson": "Negotiation seeks terms the parties can accept. Positions state demanded outcomes; interests explain underlying priorities. Preparation identifies the authorised mandate, likely interests, alternatives if no agreement is reached and the evidence needed to compare offers.",
+        "detail": [
+          "Good settlement design clarifies obligations, timing, how implementation is observed and who addresses disagreement. A package can combine gains across issues where parties rank priorities differently. Separate exploratory ideas from official concessions and note which terms need approval. A BATNA is a baseline alternative when no negotiated deal is reached, not an opening demand."
+        ],
+        "example": "State A asks for year-round use of a crossing; State B asks for inspection during busy periods. Discuss why each prefers those terms. If throughput and monitoring are the underlying interests, staggered scheduling or funded inspection may create options within both mandates.",
+        "check": {
+          "prompt": "Why record the approving authority before making a tentative offer?",
+          "answer": "It clarifies what the negotiator can settle and what must return for formal approval."
+        }
+      },
+      {
+        "topic": "Peaceful settlement, mediation and facilitation",
+        "lesson": "The UN Charter's Chapter VI sets out peaceful settlement procedures for qualifying disputes. Article 33 includes negotiation, enquiry, mediation, conciliation, arbitration, judicial settlement, regional arrangements and other peaceful means. Methods differ in whether an external actor facilitates, establishes facts, proposes solutions or determines an outcome.",
+        "detail": [
+          "Direct negotiation is between parties. Good offices can help create or restore contact. Mediation usually assists dialogue and options without imposing a result. Enquiry examines facts, conciliation can propose non-binding solutions, and arbitration or adjudication can produce a decision under an agreed or applicable basis of jurisdiction. The procedures must fit the mandate and case."
+        ],
+        "example": "Two administrations disagree over whether the same river gauge was read correctly. A jointly accepted technical enquiry can first establish the observations. If disagreement concerns sharing priorities instead, mediation can help explore a voluntary settlement.",
+        "check": {
+          "prompt": "Is a mediator automatically entitled to issue a binding award?",
+          "answer": "No. Mediation facilitates parties’ resolution; arbitration or adjudication has a different authority basis and procedure."
+        }
+      },
+      {
+        "topic": "Treaties, instruments and entry into force",
+        "lesson": "A treaty is an international agreement governed by international law under the applicable framework. The Vienna Convention on the Law of Treaties supplies core rules for written treaties between states within its scope. Instruments can differ in name and legal character; examine text, intention and circumstances rather than relying only on labels.",
+        "detail": [
+          "Negotiation and adoption of text, signature, consent to be bound, and entry into force are distinct stages. Some treaties allow consent by definitive signature; others require ratification, acceptance, approval or accession. A depositary may receive and circulate instruments. Entry into force follows the agreed conditions and does not automatically occur for all signatories together."
+        ],
+        "example": "A treaty says entry occurs 30 days after deposit of the tenth qualifying instrument. Before that deposit, a signature alone does not prove the treaty has entered into force. Check the relevant party's status and the treaty's clauses.",
+        "check": {
+          "prompt": "Why can a nonbinding memorandum still matter even if not a treaty?",
+          "answer": "It can organise cooperation or public commitments, but its practical weight is different from legally binding obligations."
+        }
+      },
+      {
+        "topic": "Public, economic and African regional diplomacy",
+        "lesson": "Public diplomacy engages external audiences through communication, cultural and educational exchange and dialogue. It is not the same as talking only to another government. Economic diplomacy can involve trade, investment and development cooperation. Credibility depends on reliable information, understanding audience needs and recognising differences between outputs and outcomes.",
+        "detail": [
+          "Regional and international institutions work at different scales. The African Union Constitutive Act was adopted in 2000, entered into force in 2001 and the AU was launched in 2002; do not conflate the three dates. African regional engagement can combine bilateral work, multilateral forums and regional mechanisms. A government or organisation's policy may change, so distinguish a dated statement from a timeless description."
+        ],
+        "example": "A country hosts educational exchanges and publishes evidence about entry requirements. The number of events is an output; improved mutual understanding is an outcome requiring additional evidence. A joint regional trade workshop also needs subsequent implementation before its effects can be claimed.",
+        "check": {
+          "prompt": "What is the difference between the number of exchange visits and a change in relationships?",
+          "answer": "Visits measure activity; changed relationships are an outcome that should be examined with evidence."
+        }
+      }
+    ]
+  },
+  {
+    "code": "HIS 110",
+    "title": "Introduction to International Relations: actors, institutions and cooperation",
+    "slug": "his-110-introduction-to-international-relations",
+    "url": "/study-resources/guides/his-110-introduction-to-international-relations",
+    "sections": [
+      {
+        "topic": "Actors, sovereignty and levels of analysis",
+        "lesson": "International relations studies the cross-border interactions of states and other organised actors. A state is not the same as its current government: a government exercises authority at a time, while the political entity can continue through changes in office.",
+        "detail": [
+          "States, international organisations, firms, advocacy groups and communities can influence outcomes through different powers and resources. Sovereignty helps explain formal authority, but influence across borders still depends on relationships, institutions and choices. In international-relations theory, anarchy means there is no world sovereign, not that cooperation or rules are impossible.",
+          "An individual-level explanation focuses on leaders’ choices or beliefs. A domestic explanation examines institutions, political groups and economic interests within a country. A system-level explanation examines relations among states, including the distribution of capability. Use levels to separate mechanisms rather than forcing one factor to explain every feature."
+        ],
+        "example": "One country changes a trade policy after a minister's risk assessment, a parliamentary vote and a shift in foreign suppliers’ influence. Each observation suggests a different level, all potentially relevant to understanding the timing and form of the policy.",
+        "check": {
+          "prompt": "A country's port closure causes delays in overseas factories. Which concept helps explain the wider effect?",
+          "answer": "Interdependence: firms or countries depend on cross-border links, so the effects spread beyond the location of the original decision."
+        }
+      },
+      {
+        "topic": "Theories and perspectives",
+        "lesson": "Theories identify different causes and give different predictions. Realism emphasises security, power and survival. Liberal institutional approaches consider when shared rules, credible monitoring and repeated interaction support cooperation. Constructivism examines how norms, identities and shared meanings shape interests.",
+        "detail": [
+          "Comparing absolute and relative gains can explain a puzzle: both sides can gain from trade, but one may worry that the other benefits more. This concern can coexist with institutional efforts to reduce uncertainty. Different approaches need not be mutually exclusive; investigate which mechanism is supported by the case.",
+          "Political-economy, feminist and postcolonial accounts ask related but distinct questions about production, inequality, whose work is visible, and historical power. An explanatory claim should identify observations that support and could undermine it. Do not turn a description of a result into proof of whichever approach first predicted it."
+        ],
+        "example": "Two governments create a joint inspection process. For an institutional explanation, investigate whether credible verification changed their willingness to cooperate. For a constructivist account, look for shifts in how they understood the relationship. The existence of the agreement alone does not distinguish the two.",
+        "check": {
+          "prompt": "One scholar asks how gendered labour is missing from a security indicator. Is this just a count of state capabilities?",
+          "answer": "No. It uses a gender-sensitive lens to ask which experiences are included and how power shapes what the indicator captures."
+        }
+      },
+      {
+        "topic": "Foreign policy and sources of influence",
+        "lesson": "Foreign policy sets external objectives and priorities. Instruments are means, such as negotiation, economic measures, assistance or public engagement. Choosing an instrument requires considering which actor can use it, how it could influence others and what effects may follow.",
+        "detail": [
+          "Domestic institutions affect which actions are authorised and politically sustainable. Legislatures, voters, producers and NGOs can hold competing positions. A deal that seems acceptable abroad may still fail to obtain approval at home. International power, domestic constraints and individual judgement can therefore operate together.",
+          "Soft power relies on attraction or legitimacy. Coercive influence relies on threatened costs. Analysts should distinguish a stated goal, an observed action and an outcome attributed to it; each requires different evidence. Check assumptions and counterevidence before treating a government report or headline as a definitive cause."
+        ],
+        "example": "A government hopes to expand education cooperation. Scholarships and open research partnerships can create attractive opportunities; a threatened withdrawal of an unrelated benefit uses a different mechanism. Evaluate the tools by their fit with the aim and possible responses.",
+        "check": {
+          "prompt": "A cabinet has an approved objective but leaves no money or staff to implement it. Has the external outcome been achieved?",
+          "answer": "No. Authority and objectives are different from implementation capacity and demonstrated results."
+        }
+      },
+      {
+        "topic": "Diplomacy, bargaining and dispute settlement",
+        "lesson": "Diplomacy includes representation, communication and negotiation. Bilateral talks involve two parties; multilateral settings include several. Diplomacy can communicate positions without deciding a dispute or establishing a legally binding agreement.",
+        "detail": [
+          "Distinguish a bargaining position from the interest it serves. A government that demands control over a port may mainly want reliable access and predictable charges. Its best alternative to a negotiated agreement, or BATNA, sets a benchmark for assessing proposed deals. Multiple issues can create mutually beneficial trades when priorities differ.",
+          "Mediators help parties explore settlement without generally imposing terms. Arbitration authorises a decision under agreed rules. Verification, milestones and dispute procedures can make promised conduct easier to assess. Public diplomacy engages foreign publics, while a private channel can test ideas that are not yet formal commitments."
+        ],
+        "example": "Two towns in neighbouring states both want weekend access to a crossing. One values early hours and the other values evening hours. A facilitated timetable can address both interests without granting exclusive ownership to either.",
+        "check": {
+          "prompt": "If a neutral person helps the parties generate an agreement but cannot impose it, is the mechanism directly arbitration?",
+          "answer": "No. That arrangement is mediation; arbitration involves authority to decide within an agreed scope."
+        }
+      },
+      {
+        "topic": "International organisations and the United Nations",
+        "lesson": "Intergovernmental organisations are not interchangeable. They can convene members, develop standards, support coordination, monitor commitments or have specialised powers under their founding instruments.",
+        "detail": [
+          "The UN Charter assigns primary responsibility for international peace and security to the Security Council. The General Assembly brings all members together for voting and debate, and the Secretariat administers work under the Secretary-General. The Security Council's substantive voting rules include a special role for permanent members; sovereign equality of members is not the same as identical roles in each organ.",
+          "The International Court of Justice hears legal disputes between states when it has jurisdiction and may provide advisory opinions through authorised requests. The separate International Criminal Court can prosecute people within its jurisdiction for specified international crimes. Always distinguish the institution, type of decision and source of authority before claiming that a decision binds a party."
+        ],
+        "example": "A headline says the UN has issued a binding requirement without naming the organ. Check the original document to identify who acted, what authority they relied on and whether the text is a recommendation, an operational decision or another instrument.",
+        "check": {
+          "prompt": "Can a state bring an individual criminal prosecution to the ICJ as if it were the ICC?",
+          "answer": "No. These are different courts with different mandates. The ICJ does not prosecute people."
+        }
+      },
+      {
+        "topic": "International law and formal commitments",
+        "lesson": "International law regulates conduct through sources including treaties and customary rules. Start by identifying the instrument, applicable parties and time period before treating a general headline as a legal conclusion.",
+        "detail": [
+          "A treaty is an agreement governed by international law. Binding effect can depend on consent and conditions of entry into force. Signing can matter without always being final consent. Parties must perform binding treaties in force in good faith under the principle often called pacta sunt servanda.",
+          "Customary international law generally requires a general practice accepted as law. Political expectations, announcements and custom should not be treated as equivalent by default. A court’s jurisdiction to hear a case is also separate from its judgment on the merits. Peaceful dispute resolution can proceed through several channels, and a particular one may depend on the relevant agreement or authority."
+        ],
+        "example": "Two states announce an agreement. One has completed domestic ratification, but the instrument says it enters into force after both deposit their instruments. A reader should find the entry-into-force clause and deposits before stating what phase the process has reached.",
+        "check": {
+          "prompt": "Is a nonbinding joint declaration irrelevant to international relations?",
+          "answer": "No. It may affect expectations and cooperation; that does not by itself turn it into a binding treaty."
+        }
+      },
+      {
+        "topic": "Security, prevention and peacebuilding",
+        "lesson": "Security debates ask what is threatened and whose safety is measured. State security often examines territorial and political concerns, while human security focuses attention on people's exposure to harm and ability to meet basic needs.",
+        "detail": [
+          "A security dilemma can arise when policies intended as defensive are interpreted as a threat, undermining mutual confidence. Joint communication and agreed procedures can reduce misperception, but cannot guarantee consensus. Collective security concerns threats to general peace under a shared framework; alliances typically involve commitments among specified partners.",
+          "Conflict prevention and peacebuilding are not identical. Prevention seeks to manage risks and disagreements before escalation; peacebuilding supports longer-term conditions for durable peace. Assess local participation, trusted institutions, access to remedies and whether disruption returns. Do not reduce complex disputes to a single explanatory factor or presume that a short calm period establishes durable recovery."
+        ],
+        "example": "After neighbours resolve a boundary incident, they maintain a joint contact procedure and train local administrators to use it. Evaluation checks whether disagreements are resolved early and affected communities can restore everyday services, rather than looking only for an absence of headlines.",
+        "check": {
+          "prompt": "What can a ceasefire-monitoring report tell you that a signed document alone cannot?",
+          "answer": "It can provide evidence about whether commitments are observed in practice during a particular period. It does not alone establish lasting reconciliation."
+        }
+      },
+      {
+        "topic": "International political economy and trade",
+        "lesson": "International political economy studies how economic exchange and political decisions shape each other. Trade can create overall gains while changing which sectors, workers or consumers benefit, creating legitimate disagreements about adjustment.",
+        "detail": [
+          "Comparative advantage depends on opportunity cost. If one producer gives up fewer bags of grain to make another unit of a second item, it has a lower opportunity cost for that item than a producer giving up more grain. A tariff taxes imports, while a quota restricts their quantity. In a customs union, members also agree to a common external tariff in the standard simplified model.",
+          "Cross-border value chains can make production efficient while creating supplier dependence. The WTO provides a framework for trade rules and dispute processes; the IMF supports monetary cooperation and macroeconomic stability. When assessing measures, examine distributional effects, alternatives, and the period over which users and firms can adapt."
+        ],
+        "example": "A country prefers dependence on one low-cost input supplier. When transport breaks down, firms cannot replace the supplies quickly. Assess both the cost benefits in normal periods and the concentrated risk in disrupted periods rather than treating efficiency and resilience as the same outcome.",
+        "check": {
+          "prompt": "One trade proposal benefits consumers overall but is costly to workers in a particular region. Is the opposition evidence that there were no total gains?",
+          "answer": "No. Distributional losses can coexist with overall gains, so a fuller assessment considers how concentrated those losses are."
+        }
+      },
+      {
+        "topic": "African regionalism and Nigeria",
+        "lesson": "African institutions operate at different levels. The African Union's founding act addresses continental unity, integration and common action; ECOWAS operates at a West African regional scale. Do not infer current membership, mandates or legal effect from an outdated generic description.",
+        "detail": [
+          "Regional commitments can reduce transaction costs if domestic authorities have clear rules, resources and coordination to implement them. A signed agreement and a trader's experience at a particular border are different evidence. Compare both instead of using one to assume the other. Regional institutions can also coordinate norms and implementation questions when responsibilities overlap.",
+          "Nigeria's external relationships can be analysed at bilateral, regional, continental and global levels. An action at one level can complement another; forums can have different powers and memberships. Compare state positions with the consequences for businesses, communities and people whose views may be underrepresented."
+        ],
+        "example": "A regional body agrees to common documentation, but two border points apply different forms. Researchers compare the published requirement, implementing guidance and trader processing data before claiming that the agreement is fully operating or ineffective everywhere.",
+        "check": {
+          "prompt": "If Nigeria engages with West African counterparts and the UN on related issues, are those necessarily competing forums?",
+          "answer": "No. Different forums can complement one another, provided the relevant roles and commitments are understood."
+        }
+      },
+      {
+        "topic": "Global problems and cross-border cooperation",
+        "lesson": "Global governance is the coordination of public problems across multiple governments, institutions and other actors. Examples include climate risk, migration, shared resources, health reporting and digital standards.",
+        "detail": [
+          "Collective-action challenges arise when an actor bears costs while benefits also spread to other actors. Agreements can help share costs, improve information or verify actions. In climate policy, mitigation limits the drivers of climate change, while adaptation reduces harm from impacts. The same hazard can have different consequences depending on exposure, vulnerability and available capacity.",
+          "Data should be comparable across organisations: check definitions, dates, geography and which people were missed. Forced displacement within a country is not automatically cross-border movement. Describe observed facts before assigning legal status. Ask about the distribution of costs and benefits, whose participation influences decisions and how responsibilities remain accountable."
+        ],
+        "example": "States along a river agree to share rainfall and river-level data and to review water-sharing rules when conditions change. Early disagreements over measurement are addressed through an agreed technical review. Independent data and dispute processes make the arrangement more usable than a pledge without procedures.",
+        "check": {
+          "prompt": "A shared fund pays only when member governments face a severe verified shock. How can it still benefit members that make no claim this year?",
+          "answer": "It pools risks across members and over time. Those not claiming in one year retain the possibility of help under shared rules if serious shocks affect them later."
+        }
+      }
+    ]
+  },
+  {
+    "code": "ENG 102",
+    "title": "English grammar: word classes and clause patterns",
+    "slug": "eng-102-english-grammar-word-classes-and-clause-patterns",
+    "url": "/study-resources/guides/eng-102-english-grammar-word-classes-and-clause-patterns",
+    "sections": [
+      {
+        "topic": "Word classes in context",
+        "lesson": "A word class is a category such as noun, verb, adjective, adverb, preposition or determiner. Classify words from the structures they enter, not only from a general definition: a noun can name an abstract idea, and a verb can express a state. The same spelling can occur in more than one class.",
+        "detail": [
+          "Look for distribution and grammatical behaviour. A determiner can introduce a noun phrase; an adjective can describe a noun or provide a property after a linking verb. An adverb can modify an action, an adjective or sometimes an entire clause. A preposition commonly introduces a spatial, temporal or abstract relationship and can take a complement. Coordinators link units rather than becoming part of a lexical stem."
+        ],
+        "example": "Compare ‘a clean shirt’ with ‘clean the shirt’. The first clean modifies the noun, and the second takes an object as a verb. Shape alone did not determine its class.",
+        "check": {
+          "prompt": "What evidence distinguishes carefully from careful in common uses?",
+          "answer": "Carefully typically modifies an action, while careful can describe a noun or occur after a linking verb."
+        }
+      },
+      {
+        "topic": "Determiners and noun-phrase structure",
+        "lesson": "The noun phrase can include a head, determiners and modifiers. Identify what the whole phrase denotes: the broken handle of my mug is about a handle, not the mug. Modifiers can appear before the head, such as broken, or after it, such as of my mug. The determiner helps specify quantity, possession or identification.",
+        "detail": [
+          "Definite the can refer to something identifiable from the shared context, not only to something mentioned before. Demonstratives such as those point to particular referents. Count and mass interpretations depend on use: two coffees can refer to servings, whereas coffee spilled construes a substance. Quantifiers can also shape interpretation, as with a few versus few."
+        ],
+        "example": "In ‘the three red bags under my desk’, bags is head, three counts and red describes, while under my desk narrows the intended bags. Introductory analyses may subdivide determiner-like items differently; use the classification requested in the question.",
+        "check": {
+          "prompt": "Why is advice ordinarily paired with a piece of when referring to one suggestion?",
+          "answer": "Advice is normally a mass noun in this sense, so a piece supplies a countable unit."
+        }
+      },
+      {
+        "topic": "Complements, objects and adjuncts",
+        "lesson": "Grammatical functions describe what units do inside a clause. A direct object is closely connected to the action of a transitive verb. Some verbs permit both a recipient-like indirect object and a direct object, as in send the staff a memo. Linking verbs can take a predicative complement describing their subject.",
+        "detail": [
+          "Complements are licensed by a head; adjuncts contribute extra detail such as time, place or manner. Optionality helps but is not a universal test: a complement can sometimes be omitted, and the story may still need an adjunct pragmatically. Compare the place phrase in sing at the station with a placement complement after put. An object complement can assign a property or role to the object instead of naming a second recipient."
+        ],
+        "example": "In ‘They made the room quiet’, the room is the object and quiet describes the resulting property of the room. In ‘They sent the team a receipt’, the team receives something, so the structure instead has an indirect object.",
+        "check": {
+          "prompt": "What is the difference between safely and on the shelf in ‘She put the cup safely on the shelf’?",
+          "answer": "Safely adds manner; on the shelf supplies the destination that placement put calls for."
+        }
+      },
+      {
+        "topic": "Auxiliary sequences, aspect and modality",
+        "lesson": "A lexical verb supplies the central predicate. Auxiliaries help build forms and interpretations. Progressive be takes an -ing form; perfect have takes a past participle; passive be also takes a participle. A modal such as may, must or can normally precedes a plain form, and several auxiliaries can combine.",
+        "detail": [
+          "Auxiliaries need not share one meaning across contexts. Have can be a main verb of possession or a perfect auxiliary. Modals can express ability, requirement, permission or an inference. Compare must in an evidence-based conclusion and must in a rule. Learn to parse the sequence from one verb to the next instead of assuming each word independently carries tense."
+        ],
+        "example": "In ‘She might have been waiting’, might is modal and selects plain have, have selects the participle been, and progressive been selects waiting. This preserves both the layered form and uncertainty conveyed by might.",
+        "check": {
+          "prompt": "Which part of ‘They have packed’ signals perfect aspect?",
+          "answer": "Have plus the past participle packed."
+        }
+      },
+      {
+        "topic": "Voice and participant roles",
+        "lesson": "An active transitive clause often places the agent in subject position and the affected participant in object position. A common passive uses be and a past participle, promotes an affected participant or recipient to subject, and can add an agent in a by-phrase. The agent need not be named when unknown or not central.",
+        "detail": [
+          "Separate passive voice from progressive or perfect aspect. A clause may combine them, such as has been checked, with perfect have and passive be. Surface meaning is not enough: the glass broke has an affected subject but is active and intransitive, without passive marking. Identify the verb pattern before using a transformation."
+        ],
+        "example": "‘The coordinator gave the trainees instructions’ allows ‘The trainees were given instructions’ to make the recipients the subject. ‘Instructions were given to the trainees’ instead gives instructions that role. Neither passive necessarily says who provided them.",
+        "check": {
+          "prompt": "Can a sentence using be and an -ing verb be active?",
+          "answer": "Yes. They are checking uses progressive be and active voice; the papers are being checked combines progressive and passive."
+        }
+      },
+      {
+        "topic": "Clause types and question formation",
+        "lesson": "The usual main clause types include declarative, interrogative, imperative and exclamative. Grammatical form and communicative use are different: an interrogative can ask for action politely, and a declarative can be said with rising intonation as a check. Distinguish open questions requesting specific information from polar questions requiring a yes/no judgment.",
+        "detail": [
+          "Main questions can place an auxiliary before the subject. When a simple lexical verb has no auxiliary, English commonly uses do-support and leaves the lexical verb plain. Subject questions such as Who opened the door? usually do not require it. Embedded questions usually use subject–verb order, not the inversion found in their direct equivalent."
+        ],
+        "example": "The direct question ‘Where did they park?’ uses inversion and do-support. In ‘I wonder where they parked’, the embedded question has ordinary ordering and past tense is carried by parked.",
+        "check": {
+          "prompt": "What is the likely use of ‘Could you close the window?’ even though its form is interrogative?",
+          "answer": "It is commonly understood as a polite request to close the window."
+        }
+      },
+      {
+        "topic": "Finite and nonfinite subordination",
+        "lesson": "A subordinate clause functions within or in relation to a larger clause. Some provide the content of a verb such as hope or know. Others act as adjuncts expressing time, reason, concession, condition or purpose. The connector and the resulting relationship help distinguish them.",
+        "detail": [
+          "Finite verbs carry grammatical tense or show a finite auxiliary. Nonfinite clauses can contain infinitives, bare infinitives, -ing forms or participles. Do not confuse infinitival to plus verb with prepositional to plus noun phrase. Some nonfinite clauses serve as subjects, while others express purpose or act as verb complements."
+        ],
+        "example": "In ‘She hopes to train tomorrow’, the infinitive provides what she hopes to do. In ‘She stayed late to train the new staff’, the final clause explains her purpose. The similar form is doing different grammatical work.",
+        "check": {
+          "prompt": "What purpose does ‘although the hall was full’ serve in ‘Although the hall was full, we found two seats’?",
+          "answer": "It introduces concession, acknowledging a circumstance that might have prevented the outcome."
+        }
+      },
+      {
+        "topic": "Relative clauses and modification",
+        "lesson": "Relative clauses modify nouns and can integrate into the identification of a referent or supply supplementary information. Commas often set off supplementary relatives in writing. Identify the noun modified and the missing or linked element within the relative clause: use whose for possession and expressions such as where when the connection is a place.",
+        "detail": [
+          "The relative marker can commonly be omitted when it is not the subject of an integrated relative, as in the form she signed. It is not normally omitted in standard subject relatives or supplementary relatives. Participial and infinitival clauses can also modify nouns without overt finite markers, such as tickets sold yesterday and a place to rest."
+        ],
+        "example": "Compare ‘The students who arrived early sat first’ with ‘The students, who arrived early, sat first.’ The first describes which students; the second adds that early arrival applied to the already identifiable students.",
+        "check": {
+          "prompt": "In ‘The receipt that he filed was torn’, what does the relative clause identify?",
+          "answer": "The receipt is identified as the one he filed."
+        }
+      },
+      {
+        "topic": "Negation, polarity and emphasis",
+        "lesson": "Clause negation commonly places not after the first auxiliary. English also uses do-support with ordinary lexical verbs when needed. A negative adverbial before the subject can trigger auxiliary inversion in formal constructions. Positive auxiliary do can be stressed for emphasis, for example when the speaker contradicts an assumed denial.",
+        "detail": [
+          "Scope asks what an expression affects. Not all denies an exhaustive claim rather than denying that any occurred. Placement of only can restrict a participant or an object. Reason phrases and other attached units can take different scopes in context; punctuation and stress can make an intended reading clearer. Never infer the stronger claim unless the wording supports it."
+        ],
+        "example": "In ‘Only Nkiru took a ticket’, only excludes the other possible ticket-takers. In ‘Nkiru took only a ticket’, it excludes other things she might have taken. The position helps locate the relevant set of alternatives.",
+        "check": {
+          "prompt": "Does ‘Not all routes were blocked’ entail that no routes were blocked?",
+          "answer": "No. It rules out every route being blocked but leaves open how many were blocked."
+        }
+      },
+      {
+        "topic": "Coordination, ellipsis and information structure",
+        "lesson": "Coordination links elements such as two nouns, two prepositional phrases or two independent clauses. Ellipsis leaves some material unspoken when context supplies it. In gapping, a verb may be missing from a noninitial coordinate; verb-phrase ellipsis can leave an auxiliary that points back to understood material. So can substitute for a proposition in some constructions.",
+        "detail": [
+          "Information structure concerns how a sentence presents known and new matters. A cleft can highlight a contrasted item, and fronting can move an element into a prominent starting position without making it a subject. Existential there can introduce a new referent, unlike locative there, which identifies a place."
+        ],
+        "example": "An answer to ‘Who checked both rooms?’ can say ‘It was Bisi who checked both rooms’ to foreground Bisi. An answer to ‘What happened to the rooms?’ might start ‘Both rooms were checked’ to keep attention on the known rooms.",
+        "check": {
+          "prompt": "What is understood after can in ‘Niyi can open the safe, and Efe can too’?",
+          "answer": "Open the safe is omitted from the second clause but recoverable from the first."
+        }
+      }
+    ]
+  },
+  {
+    "code": "PAD 212",
+    "title": "Rural and Community Development: Livelihoods, Participation and Project Delivery",
+    "slug": "pad-212-rural-and-community-development",
+    "url": "/study-resources/guides/pad-212-rural-and-community-development",
+    "sections": [
+      {
+        "topic": "Rural development and livelihood assets",
+        "lesson": "Rural development improves people's opportunities, living conditions, access to services and ability to shape decisions. Farming may be important, but rural livelihoods also include trade, transport, remittances, services, natural-resource access and unpaid care. A higher district production total is not proof that every household has benefited.",
+        "detail": [
+          "A livelihood combines capabilities, assets, activities and the access needed to make a living. The FAO livelihoods framework distinguishes natural assets (land and water), physical assets (infrastructure and equipment), human assets (skills and health), financial assets (savings and credit) and social assets (relationships and support networks). Assess who can access them and on what terms, not only their physical presence.",
+          "Diversification across activities or seasons can reduce dependence on one income source, but its effect depends on whether shocks affect those activities together. Resilience concerns the ability to cope and recover without eroding essential assets. Rural and urban areas connect through migration, markets and services; any assessment should consider those links."
+        ],
+        "example": "A milling service gives three hamlets better market access. Growers with storage can wait for a good price, while households without working funds sell immediately. Compare prices and net incomes by group, and consider a storage or working-capital barrier separately from whether the mill was delivered. This distinguishes physical assets from the access needed to turn them into livelihood gains.",
+        "check": {
+          "prompt": "A village trains 30 mechanics but few can reach tools or buyers. Which explanation best connects the evidence?",
+          "answer": "Training builds human assets, but physical or financial access and market demand can still block how those skills contribute to livelihoods."
+        }
+      },
+      {
+        "topic": "Needs assessment and prioritisation",
+        "lesson": "A needs assessment clarifies who faces what gap and why. A need is an outcome or service deficiency, not a pre-selected purchase. Problem trees separate underlying causes, a focal problem and its effects. Assets mapping complements this by identifying existing groups, skills, buildings and networks that can support a response.",
+        "detail": [
+          "Use multiple forms of evidence. Household interviews capture experienced barriers; route observation tests travel and terrain; records show past service use; a seasonal calendar captures recurring changes over the year. Triangulation means checking whether the sources agree and understanding conflicts, not averaging incompatible numbers.",
+          "Participation and assessment can miss people who work at particular times, cannot travel, do not speak the dominant language or are excluded from existing lists. Where that matters, seek other ways to hear their views. Translate evidence into public criteria such as urgency, equity, reach, feasibility and life-cycle maintenance before ranking options."
+        ],
+        "example": "A hamlet reports that a market is 1 km away on the map but takes 45 minutes to reach after heavy rain. Walkthroughs and trader interviews identify a damaged crossing. The need is reliable access in wet conditions, not necessarily to build a second market. Compare crossing repairs, alternative routing and schedule changes on reach, cost and remaining access barriers.",
+        "check": {
+          "prompt": "Why interview both growers and traders before redesigning a joint market service?",
+          "answer": "They can face different barriers and use the service differently. Evidence from one group cannot be assumed to represent the other."
+        }
+      },
+      {
+        "topic": "Participation, voice and inclusion",
+        "lesson": "Participation can range from information sharing to consultation, shared decision-making and delegated control. Each can have a legitimate purpose, but describe the actual level honestly. The key test is whether people understand what is open to change and have a meaningful opportunity to influence it.",
+        "detail": [
+          "Equal attendance is not the same as equal voice or impact on the decision. Accessibility, timing, language, payment requirements and group power shape who is heard. Offer ways to contribute that do not depend solely on attendance or ability to pay, and document how priorities and eligibility criteria were finally chosen.",
+          "Elite capture occurs when people with power direct benefits toward themselves or their networks. Transparently applied criteria, conflict rules, independent review and confidential complaint routes can reduce risk. Close the feedback loop: let contributors know what changed, why alternatives were not chosen and how issues can be revisited."
+        ],
+        "example": "A community panel selects one of three repair sites within a disclosed budget. Before voting, the facilitators share comparison criteria and obtain input from residents who cannot travel to the meeting. Afterward they publish the selected site and a rationale, and make a confidential route available for people who believe criteria were misapplied.",
+        "check": {
+          "prompt": "A project invites public views after location and investment are irreversible. How should this be described?",
+          "answer": "It provides information and may solicit feedback for remaining choices, but it does not share control over the decisions already made."
+        }
+      },
+      {
+        "topic": "Local institutions and collaborative governance",
+        "lesson": "Local development depends on public authorities, community associations, customary institutions, cooperatives, service workers and other organisations. Their mandates differ. Formal government functions should not be assumed by every volunteer group; local groups can nevertheless offer knowledge, coordination, service input and scrutiny.",
+        "detail": [
+          "Subsidiarity favours decisions at the lowest level that is capable of addressing them effectively and lawfully. Decentralisation requires alignment between the decision rights, staff, budget and accountability of the receiving institution. Assigning a duty without the resources to carry it out can lead to poor services even when participation improves.",
+          "Create explicit handoffs: who approves priorities, handles funds, delivers, inspects work, receives complaints and takes responsibility after handover. Social accountability gives residents ways to see performance, raise concerns and receive a response. Internal controls and community scrutiny complement each other rather than serving as substitutes."
+        ],
+        "example": "A council approves the project within its mandate, residents rank candidate repairs and an engineer verifies completed milestones. The maintenance committee and approving office sign an agreement assigning reporting and escalation. If a committee member owns a vendor, that member discloses the conflict and follows recusal rules; independent reviewers assess the offer.",
+        "check": {
+          "prompt": "A local office receives a new maintenance duty without spending authority or staff. What should a governance review examine?",
+          "answer": "Whether responsibilities were matched with authority, funds, expertise and oversight. Delegating responsibility alone does not establish the capacity to deliver."
+        }
+      },
+      {
+        "topic": "Local economic development and livelihoods",
+        "lesson": "Local economic development aims to improve durable opportunities to earn a living. Start by understanding demand, barriers and existing capabilities. A value chain links inputs, production, storage, processing, distribution and purchase. Constraints at any point can reduce net benefit even when output improves.",
+        "detail": [
+          "Cooperatives can pool volumes, coordinate market information and share services. Their effectiveness depends on transparent governance, clear member rules, demand and cost discipline. Rural economies also include repair, processing, retail, logistics and other non-farm services; these may complement agriculture and reduce seasonal dependence.",
+          "Revenue is sales income, not necessarily livelihood surplus. Compare operating costs, shared overhead, unpaid time and variations in prices or volumes. Skills training needs viable routes into work: confirm what customers and employers need, whether tools are available and which groups can participate."
+        ],
+        "example": "A chilli team sells ₦140,000 of produce. Transport and packaging cost ₦82,000 and allocated fees are ₦18,000, leaving a simplified surplus of ₦40,000. If sales rise to ₦160,000 but added logistics cost is ₦25,000, the surplus falls by ₦5,000 under these assumptions despite higher sales. Ask whether changed timing or pooling shipments can improve net returns.",
+        "check": {
+          "prompt": "How could a storage project raise the quantity sold yet leave producer returns unchanged?",
+          "answer": "Storage fees or delayed deliveries could offset gains, or market prices could fall. Compare net realised prices and costs, not sales volume alone."
+        }
+      },
+      {
+        "topic": "Rural services and infrastructure",
+        "lesson": "A finished building, water point or road is an asset; development goals usually concern the reliable service that people receive from it. Check capacity, actual use, timing, affordability, safety and accessibility. Straight-line distance can hide inaccessible terrain, seasonal barriers and conditions facing particular groups.",
+        "detail": [
+          "Compare rehabilitation and new construction on delivered service, group coverage, reliability, operating costs and life-cycle costs. Record who maintains the asset, how maintenance is funded, what equipment is needed and where failures should be reported. A launch or one successful visit is not evidence that a service will remain functional.",
+          "Distinguish available infrastructure from realised outcomes. An improved classroom may be necessary for learning, but teacher availability and access barriers also affect attendance. Measure the organisation's delivered output and users' changed experience separately, and check unfavourable seasons as well as ideal conditions."
+        ],
+        "example": "A programme completes 15 service points and 12 work during the quarterly inspection, a functionality rate of 12/15=80%. Ask whether the three outages cluster in a remote settlement and whether a repair plan exists. Also measure opening hours and affordability; a functioning point that people cannot practically use does not provide full access.",
+        "check": {
+          "prompt": "Which costs should be considered when comparing a new facility with repair of an existing one?",
+          "answer": "Consider expected service delivered, capital, staffing, operating and repair costs, replacement needs and who can access each option across seasons."
+        }
+      },
+      {
+        "topic": "Project planning and implementation",
+        "lesson": "A project cycle starts by assessing needs and available resources, then appraising feasible responses, designing, implementing, monitoring and learning. A results chain connects inputs and activities to outputs and expected outcomes. State assumptions that must hold for the link between stages, such as continued access or a partner's delivery capacity.",
+        "detail": [
+          "An objective should name what changes, for whom, by when and from what starting point. Plan schedules around dependencies: approval may precede procurement, which precedes delivery and acceptance. Identify important risks, the chance and consequences of each, a responsible person and proposed mitigation.",
+          "A scope change deserves review of access, cost, schedule, responsibilities and other applicable constraints. Keep records of an authorised decision and inform affected groups. Adaptive management revises a plan after credible evidence without obscuring its purpose or claiming every experiment succeeded."
+        ],
+        "example": "A plan restores 2 km of footpath. Materials and effort are inputs; 2 km adequately restored is an output; lower median walking time during the wet season is an outcome. The outcome assumes rainwater drainage works and intended paths remain accessible. Compare times from a recorded baseline under similar conditions after completion.",
+        "check": {
+          "prompt": "A bridge permit is required before materials can be ordered. If the permit is delayed two weeks, should the original completion date be treated as unchanged by default?",
+          "answer": "No. Check its dependency and available schedule flexibility, update affected dates and communicate the authorised revision."
+        }
+      },
+      {
+        "topic": "Financing, procurement and accountability",
+        "lesson": "Project finance distinguishes committed funds, actual payments, cash remaining, in-kind inputs and future operating obligations. Record what each amount covers and compare spending with a budget over the same scope and period. A maintenance budget includes recurring costs and a realistic plan for irregular repairs and eventual replacement.",
+        "detail": [
+          "Procurement criteria should be stated up front, relevant and applied consistently. Keep a record of bids or justified exceptions, scope, evaluation and approval. Invoices are payment requests; inspect work against milestones and agreed quality requirements before treating it as accepted. Do not invent comparison bids or hide conflicts to make a process appear compliant.",
+          "Separation of authorising, paying and reconciling spending where practical can reduce the risk of concealed mistakes or misuse. Transparency is not an uncontrolled data release: show understandable criteria and appropriate figures while protecting sensitive personal details and respecting obligations."
+        ],
+        "example": "A village repair has ₦360,000 allocated. Accepted work and transport cost ₦264,000 and ₦36,000. Disclosed fees are ₦9,000, so ₦51,000 remains if those are all cash expenses and there are no unrecorded liabilities. A gifted set of tools is an in-kind input and should not be added as cash available for a new invoice.",
+        "check": {
+          "prompt": "Why might a positive cash balance not be fully available for new work?",
+          "answer": "Approved commitments or unpaid obligations may still have to be funded. Separate cash held from unrestricted funds available after liabilities and commitments."
+        }
+      },
+      {
+        "topic": "Monitoring, evaluation and learning",
+        "lesson": "Monitoring tracks progress through repeatable observations during implementation. Evaluation assesses things such as relevance, effectiveness, sustainability or contribution and may examine what would have happened without the project. A baseline defines the starting measurement; a target is a desired later result, not a guaranteed prediction.",
+        "detail": [
+          "Define an indicator's numerator, denominator, population, unit, time and data collection method. Report functionality and use separately. Show subgroup trends when safe and relevant. A higher complaint count can reflect problems, better awareness of the channel, more users or some combination; avoid interpreting it without context.",
+          "Use both quantitative and qualitative evidence when useful. Records can show where access rates differ; resident accounts help explain what creates those differences. Disclose evidence limits and avoid claiming causation from before-and-after figures alone. Use findings to revise delivery and revisit the same outcomes."
+        ],
+        "example": "Twenty-four of 40 eligible households in Area A use a new service (60%), versus 48 of 120 in Area B (40%). B has a higher count but lower take-up. Talk with residents in B and check route and opening-time records; after adjustments, retain the same eligibility definition so later changes are interpretable.",
+        "check": {
+          "prompt": "A programme increased usage after the district introduced a separate transport subsidy. What can the evaluation say from timing alone?",
+          "answer": "Usage rose after both changes. Timing alone does not isolate the programme's contribution from the subsidy or other factors."
+        }
+      },
+      {
+        "topic": "Sustainability, safeguards and resilience",
+        "lesson": "A sustainable service continues to meet its purpose after initial funding or a founding team leaves, without treating depleted funds, people or environmental resources as free. Assess operating budgets, recognised decision authority, technical capacity, maintenance and succession. Real ownership means more than attending an opening; it includes a continuing ability to influence and oversee service.",
+        "detail": [
+          "Social and environmental safeguards help identify possible harms, including displacement of livelihoods, resource pressure and inclusion barriers. Ask who benefits and who bears losses. Compare alternatives and define mitigation, complaint routes and monitoring before and during implementation rather than responding only after harm.",
+          "Resilience uses preparation, diversified support and rules for managing shocks while maintaining essential services. When scaling, identify the mechanisms behind pilot results and where conditions differ. Adapt designs rather than claiming success will transfer automatically, and keep monitoring subgroup outcomes and unintended effects."
+        ],
+        "example": "A river crossing works well but one trained volunteer keeps all maintenance knowledge. The programme develops an approved maintenance calendar, funds parts replacements, trains two backups and places complaint contacts in a public notice. For flood disruption it sets a transparent fallback route and priority criteria. These measures support continuity beyond one person.",
+        "check": {
+          "prompt": "A hall improves meeting access but displaces traders relying on the old site. What should a sustainability review consider?",
+          "answer": "Identify who gains and loses, consult affected traders, compare feasible alternatives and evaluate mitigation and longer-term livelihood effects."
+        }
+      }
+    ]
+  },
+  {
+    "code": "ENG 306",
+    "title": "Discourse Analysis: language, context and social action",
+    "slug": "eng-306-discourse-analysis",
+    "url": "/study-resources/guides/eng-306-discourse-analysis",
+    "sections": [
+      {
+        "topic": "Discourse as language in context",
+        "lesson": "Discourse analysis examines language as it is used to do things in particular settings. A notice, message or short turn can be discourse because it has readers, placement, and a purpose. Form, action and context are related but not interchangeable.",
+        "detail": [
+          "An utterance is a situated use of language. To decide what 'Next' means, consider who says it, the point in the interaction, the surrounding activity and any accompanying gesture or image. Context is not everything around the speech: it is evidence relevant to interpreting a particular action.",
+          "Begin with observable details and identify what supports your interpretation. A sequence of repeated patterns in comparable texts can support a wider claim more strongly than a single selected case. Mark uncertainty, including unintelligible or missing material, rather than inventing it."
+        ],
+        "example": "The word 'Next' after a receptionist ends one consultation, points to a counter and looks at the waiting queue is likely an invitation to proceed. The same label on a slideshow is a navigation control. Neither use can be determined from the spelling alone.",
+        "check": {
+          "prompt": "If a transcript says 'inaudible', what should an analysis not infer from that label?",
+          "answer": "It does not establish what was said, whether the speaker intended something, or whether a particular action took place."
+        }
+      },
+      {
+        "topic": "Cohesion, reference and coherence",
+        "lesson": "Cohesion refers to linguistic ties connecting parts of a text. Reference can look backward, as in 'Amina arrived. She sat down', or forward, as in 'Before she spoke, Amina checked the notes', on the intended co-reference reading.",
+        "detail": [
+          "Substitution uses a replacement such as 'one' for a previously named type of object or 'did' for an earlier action. Ellipsis leaves material unspoken or unwritten when it can be recovered. Lexical cohesion includes repetition and related vocabulary organised around a topic.",
+          "Coherence concerns the intelligibility of relations among ideas in context. A connector such as 'therefore' can signal the writer's intended relation without proving its logic. Conversely, readers may infer a causal or contrastive relation without an overt connector."
+        ],
+        "example": "In 'Lara wanted a white folder, but a blue one was available,' one substitutes for folder. In 'Lara chose white; Ayo, blue,' the verb after Ayo is omitted but recoverable. Both aid continuity in different ways.",
+        "check": {
+          "prompt": "Does 'therefore' make any two connected statements a sound inference?",
+          "answer": "No. Check whether the second statement actually follows from the first or requires additional premises."
+        }
+      },
+      {
+        "topic": "Information structure, register and genre",
+        "lesson": "Theme can be described as the clause's starting point and Rheme as the remainder under a common functional model. A fronted time phrase may frame a whole clause. Given information is treated as recoverable in context; it is not automatically identical to grammatical subject or Theme.",
+        "detail": [
+          "Register relates patterns of language to a context of situation. Field concerns the activity or subject matter; tenor concerns participant roles and relationships; mode concerns communication channel and the role language plays. These dimensions can change separately.",
+          "Genre concerns recurrent forms of social action and their typical stages. A complaint and an audit may both be formal written texts, yet differ in what they do and how they organise moves. Treat generic patterns as evidence-based tendencies rather than templates every instance must obey."
+        ],
+        "example": "'The team wrote an access guide. The guide reduced repeated enquiries' advances by moving the newly introduced guide to the next clause's starting position. Repeating 'the team' in the next clause would instead continue the same topic.",
+        "check": {
+          "prompt": "When a live briefing is rewritten as a message which will be read asynchronously, which register dimension changes most directly?",
+          "answer": "Mode, though the new channel can also reshape relationships and kinds of content in practice."
+        }
+      },
+      {
+        "topic": "Deixis, presupposition and implicature",
+        "lesson": "Deixis anchors language to participants, time, place and other context. 'I', 'here' and 'tomorrow' need the original communicative situation or signs that establish a new anchor in reported speech.",
+        "detail": [
+          "A presupposition is information a construction often treats as background. 'She stopped cycling' generally takes earlier cycling for granted, and so does the negation 'She did not stop cycling'; particular contexts can challenge or cancel presuppositions. Entailment is a consequence of what is asserted, not a contextual guess.",
+          "Conversational implicature is inferred beyond what is said using context and expectations about informative, relevant, clear and truthful talk. Grice's maxims offer one account. A common inference that 'some' means 'not all' can be cancelled by adding 'in fact, all'."
+        ],
+        "example": "When invited to a meeting, someone replies, 'My train departs before it starts.' The departure is explicitly stated. The listener may infer nonattendance if the background makes travel and attendance incompatible, but that inference is not a literal statement of refusal.",
+        "check": {
+          "prompt": "If a recorded speaker says 'tomorrow' on Tuesday, should Thursday playback change the day they originally referred to?",
+          "answer": "No. On the original reading, the expression is anchored to Tuesday and means Wednesday."
+        }
+      },
+      {
+        "topic": "Speech acts and interpersonal meaning",
+        "lesson": "Speech acts distinguish what is uttered, the action performed in saying it, and the effects of saying it. The locution provides the words or content; illocution concerns a request, warning, promise or other act; perlocution concerns effects such as persuading or causing someone to stop.",
+        "detail": [
+          "Direct and indirect forms can accomplish similar actions. An interrogative such as 'Could you close the window?' can be used as a request rather than a literal survey of ability. Context and recipient response are important evidence of force.",
+          "Some acts require appropriate roles and procedures. An unauthorised spectator cannot necessarily adjourn a meeting by using the right words. Politeness conventions are also situated; indirect language does not have identical interpersonal effects everywhere."
+        ],
+        "example": "At a cold reading desk, a person asks 'Can you shut the window?' and their neighbour moves to close it. The response supports an indirect-request analysis and gives an example of an effect, although one must not infer every private motive.",
+        "check": {
+          "prompt": "What kind of action is 'I will send the report by twelve' when used to commit the speaker to that outcome?",
+          "answer": "A promise or commissive, distinct from a directive asking the other person to act."
+        }
+      },
+      {
+        "topic": "Conversation analysis and sequence",
+        "lesson": "Conversation analysis studies how participants organise actions turn by turn. A question makes a relevant answer expectable; a greeting makes a return greeting expectable. A clarifying question may be inserted before the second part of a larger sequence.",
+        "detail": [
+          "Participants allocate turns through cues such as naming the next speaker or self-selecting when prior talk can be treated as complete. Grammar, intonation, gaze and the kind of action can all help show potential turn completion. Overlap is not automatically hostile interruption.",
+          "Repair recognises and addresses trouble in speaking, hearing or understanding; the same or another participant can initiate and perform it. Preference organisation concerns the form and timing of responses, not an analyst's claim about private likes and dislikes."
+        ],
+        "example": "A asks for access, B asks 'To which room?', A specifies Room 2 and B grants access. The question–answer clarification is an insertion serving the original request rather than an unrelated topic shift.",
+        "check": {
+          "prompt": "In 'We'll meet Friday, sorry, Thursday', who initiates repair and who performs it?",
+          "answer": "The original speaker does both: self-initiated self-repair."
+        }
+      },
+      {
+        "topic": "Narrative, stance and reported discourse",
+        "lesson": "Narrative analysis asks how events are selected, ordered and evaluated in a telling. Orientation introduces context, complicating events advance the story, and evaluation signals why an episode matters. Not every account follows one fixed template.",
+        "detail": [
+          "Stance includes degrees of certainty, affect, alignment and the source of a claim. 'Probably' qualifies certainty; reporting verbs such as 'claimed' or 'confirmed' can position readers toward a statement. They do not establish truth by themselves.",
+          "Direct quotation and indirect report can shift deixis and perspective, particularly pronoun and temporal anchors. Quoted voices may be endorsing, contested or used to demonstrate disagreement. Identify who says what and what the surrounding discourse does with it."
+        ],
+        "example": "‘I am going tomorrow,’ said Ayo anchors I and tomorrow in Ayo's original speech. 'Ayo said she was going the next day' restates the event from a reporting perspective. Match the reported expression to context before assuming time or identity changed.",
+        "check": {
+          "prompt": "Why might two tellers narrate the same event differently?",
+          "answer": "They may select different details, order developments differently, and evaluate what matters for different audiences."
+        }
+      },
+      {
+        "topic": "Critical discourse, agency and institutional power",
+        "lesson": "Critical discourse analysis relates linguistic patterns to social relations and power. Work from observable choices, such as who appears as an agent, who is quoted, how conduct is labelled, and which obligations or permissions are attributed to whom.",
+        "detail": [
+          "Passives and nominalisations can make actors less explicit, but that alone does not prove deliberate concealment or harmful intent. A phrase such as 'cancellation of bookings' names an event as a thing and may leave open who acted and why. Modal terms such as 'must' and 'may' can represent different levels of necessity and discretion.",
+          "Compare practices across texts and plausible contexts. Questions about speaking rights, response, circulation and representation can test a critical interpretation. Avoid claiming one wording forces every audience to think the same way."
+        ],
+        "example": "An office writes 'Users must submit evidence by Friday; the office may request clarification.' The difference suggests unequal obligations and discretion. Legal effect would depend on authority and other rules, not just the presence of modal words.",
+        "check": {
+          "prompt": "What is a defensible first observation about 'The application was rejected' instead of 'The committee rejected the application'?",
+          "answer": "The rejecting agent is unnamed in the passive sentence. Further evidence is needed about context and motive."
+        }
+      },
+      {
+        "topic": "Digital and multimodal discourse",
+        "lesson": "A communicative act can draw on words, screens, layout, gesture, sound and timing. Consider how these modes distribute meaning rather than assuming one mode is the complete text.",
+        "detail": [
+          "Digital affordances are possibilities for action that a platform makes easier, such as quoting, replying in threads, or selecting a button. They influence visibility, sequential organisation and participation without dictating what every user must do.",
+          "Recontextualisation moves material into a new setting, where audience, availability and framing can change interpretation. Visual devices such as captions and zoom draw attention; contextual and audience evidence still matter to claims about effect."
+        ],
+        "example": "A course reminder appears in a group chat with a threaded reply 'here' and an arrow on a screenshot. Preserve the quoted parent message, arrow and screenshot if needed to interpret the deictic word. A plain text extraction could not establish the exact referent.",
+        "check": {
+          "prompt": "Why might a phone clip and its transcript lead analysts to different first impressions?",
+          "answer": "The clip preserves features such as gesture, timing and visual salience which may be absent from the written extraction."
+        }
+      },
+      {
+        "topic": "Data, corpus methods and responsible interpretation",
+        "lesson": "Define the sample and research question before analysing a dataset. For a corpus, document text boundaries, genre, period, and selection criteria. Counts from corpora of different sizes usually need compatible denominators or normalised rates.",
+        "detail": [
+          "Concordance lines show words in surrounding context. Collocation examines systematic co-occurrence in a defined corpus; a single instance is not a robust pattern. Check distinctive patterns qualitatively and test claims against exceptions. For annotation, write criteria and examine disagreed examples.",
+          "Private or identifiable data require proper access, consent where applicable, minimisation and treatment appropriate to the research. A reproducible method records search terms, selection and exclusions without exposing needless personal details. Describe association and timing without claiming untested causation."
+        ],
+        "example": "Corpus A has 30 occurrences in 300,000 words, equivalent to 100 per million. Corpus B has 80 in a million, so A's normalised rate is higher despite its smaller raw count. Then inspect the uses and whether the corpora are genuinely comparable.",
+        "check": {
+          "prompt": "Why include an example that does not fit the dominant pattern?",
+          "answer": "It can reveal scope, conditions or a more accurate distinction instead of being an inconvenient case to omit."
+        }
+      }
+    ]
+  }
+]
