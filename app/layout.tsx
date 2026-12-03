@@ -11,6 +11,7 @@ import { TobixEducationalOrgLd } from "@/components/seo/json-ld"
 import { ScreeningCalculatorProvider } from "@/components/screening-calculator"
 import { UserTrackingProvider } from "@/components/user-tracking-provider"
 import { SitewideAdPlacements } from "@/components/ads/sitewide-ad-placements"
+import { EmailOptInPrompt } from "@/components/email-opt-in-prompt"
 import { WeeklyFeedbackPrompt } from "@/components/weekly-feedback-prompt"
 
 const inter = Inter({ subsets: ["latin"] })
@@ -297,6 +298,7 @@ export default function RootLayout({
   <Toaster />
 
           <WeeklyFeedbackPrompt />
+          <EmailOptInPrompt />
   </ThemeProvider>
       </body>
     </html>

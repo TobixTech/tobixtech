@@ -48,7 +48,7 @@ export function WeeklyFeedbackPrompt() {
     if (!eligible || open) return
     // A quiet prompt after the user has had time to engage with the page.
     const timer = window.setTimeout(() => {
-      if (document.visibilityState !== "visible") return
+      if (document.visibilityState !== "visible" || document.getElementById("tobix-email-opt-in")) return
       try {
         if (window.localStorage.getItem(OPT_OUT_KEY) === "1") return
         const last = Number(window.localStorage.getItem(LAST_PROMPT_KEY) || "0")
