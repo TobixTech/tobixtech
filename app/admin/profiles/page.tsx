@@ -1,202 +1,157 @@
-import { createServiceClient } from "@/lib/supabase/service"
-import {createClient} from "@/lib/supabase/server"
-import {hasTrustedAdminRole} from "@/lib/admin-role"
+import Link from "next/link"
 import { redirect } from "next/navigation"
-import { UserProfilesAdmin } from "./client"
+import { hasTrustedAdminRole } from "@/lib/admin-role"
+import { createClient } from "@/lib/supabase/server"
+import { createServiceClient } from "@/lib/supabase/service"
+import { UserProfilesAdmin, type LearningSummary, type Profile } from "./client"
 
 export const dynamic = "force-dynamic"
 
-export default async function AdminUserProfilesPage() {
-  // Check admin auth
-  const auth=await createClient()
-  const {data:{user},error}=await auth.auth.getUser()
-  if (error||!hasTrustedAdminRole(user)) {
-    redirect("/admin")
+const pageSize = 500
+const cohortSize = 80
+const pageBudget = 24
+
+// Explicitly report any unavailable/truncated source rather than displaying false zeroes.
+async function pages<T>(
+  get: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>,
+  budget: number,
+) {
+  const rows: T[] = []
+  for (let i = 0; i < budget; i++) {
+    const low = i * pageSize
+    const result = await get(low, low + pageSize - 1)
+    if (result.error) return { rows, complete: false }
+    rows.push(...(result.data ?? []))
+    if ((result.data?.length ?? 0) < pageSize) return { rows, complete: true }
   }
+  return { rows, complete: false }
+}
+
+function later(current: string | null, added: string | null) {
+  return added && (!current || Date.parse(added) > Date.parse(current)) ? added : current
+}
+
+function emptySummary(): LearningSummary {
+  return {
+    submitted: 0, lastSubmission: null, lastCbtStart: null, guideOpens: 0,
+    lastGuideOpen: null, lastTalk: null, talkActions: 0, cbtComplete: true,
+    guideComplete: true, talkComplete: true, sharing: { shares: 0, visitors: 0, newProfiles: 0, links: 0 },
+  }
+}
+
+export default async function AdminUserProfilesPage() {
+  const auth = await createClient()
+  const { data: { user }, error } = await auth.auth.getUser()
+  if (error || !hasTrustedAdminRole(user)) redirect("/admin")
 
   const db = createServiceClient()
+  const { rows: profiles, complete: profilesComplete } = await pages((from, to) =>
+    db.from("user_profiles")
+      .select("id,auth_user_id,name,email,whatsapp,level,faculty,first_seen_at,last_seen_at,email_collected_at,email_source,engagement_score,page_views,ai_conversations")
+      .order("id").range(from, to), pageBudget)
 
-  // Get profile stats
-  const { count: totalProfiles } = await db
-    .from("user_profiles")
-    .select("*", { count: "exact", head: true })
+  if (!profiles.length && !profilesComplete) throw new Error("Unable to load student profiles")
 
-  const { count: withEmail } = await db
-    .from("user_profiles")
-    .select("*", { count: "exact", head: true })
-    .not("email", "is", null)
-
-  const { count: highEngagement } = await db
-    .from("user_profiles")
-    .select("*", { count: "exact", head: true })
-    .gte("engagement_score", 10)
-
-  // Get recent profiles
-  const { data: profiles, error: profilesError } = await db
-    .from("user_profiles")
-    .select("*")
-    .order("last_seen_at", { ascending: false })
-    .limit(100)
-  if (profilesError) {
-    console.error("[admin/profiles] failed to load profiles", profilesError)
-    throw new Error("Unable to load student profiles")
-  }
-
-  const profileIds = (profiles ?? []).map(profile => profile.id)
-  let profilesWithActivity = (profiles ?? []).map(profile => ({
-    ...profile,
-    learningActivity: { examAttempts: 0, passed: 0, failed: 0, averageScore: null as number | null, resourceViews: 0 },
-  }))
-  if (profileIds.length) {
-    const [attemptsResult, resourceViewsResult] = await Promise.all([
-      db.from("exam_attempts").select("profile_id, status, percentage").in("profile_id", profileIds).limit(10000),
-      db.from("student_resource_views").select("profile_id").in("profile_id", profileIds).limit(10000),
+  const activityByProfile = new Map(profiles.map(profile => [profile.id, emptySummary()] as const))
+  const since = new Date(Date.now() - 30 * 86_400_000).toISOString()
+  for (let offset = 0; offset < profiles.length; offset += cohortSize) {
+    const cohort = profiles.slice(offset, offset + cohortSize)
+    const ids = cohort.map(profile => profile.id)
+    const authIds = [...new Set(cohort.flatMap(profile => profile.auth_user_id ? [profile.auth_user_id] : []))]
+    const [attempts, views, community, links] = await Promise.all([
+      pages((from, to) => db.from("exam_attempts").select("profile_id,status,started_at,submitted_at")
+        .in("profile_id", ids).or(`started_at.gte.${since},submitted_at.gte.${since}`)
+        .order("id").range(from, to), pageBudget),
+      pages((from, to) => db.from("student_resource_views").select("profile_id,viewed_at,student_resources!inner(file_type)")
+        .in("profile_id", ids).gte("viewed_at", since).eq("student_resources.file_type", "study_guide")
+        .order("id").range(from, to), pageBudget),
+      authIds.length ? pages((from, to) => db.from("profile_community_activity").select("auth_user_id,created_at")
+        .in("auth_user_id", authIds).gte("created_at", since).order("id").range(from, to), pageBudget)
+        : Promise.resolve({ rows: [], complete: true }),
+      pages((from, to) => db.from("exam_share_links").select("owner_profile_id,share_count,unique_visits,new_profiles")
+        .in("owner_profile_id", ids).order("id").range(from, to), pageBudget),
     ])
-    if (attemptsResult.error || resourceViewsResult.error) {
-      console.error("[admin/profiles] failed to load learning activity", attemptsResult.error ?? resourceViewsResult.error)
-      throw new Error("Unable to load student learning activity. Apply the learning profile migration and try again.")
+
+    for (const row of attempts.rows) {
+      const metric = row.profile_id ? activityByProfile.get(row.profile_id) : undefined
+      if (!metric) continue
+      if (row.started_at && Date.parse(row.started_at) >= Date.parse(since)) metric.lastCbtStart = later(metric.lastCbtStart, row.started_at)
+      if (row.status === "submitted" && row.submitted_at && Date.parse(row.submitted_at) >= Date.parse(since)) {
+        metric.submitted++
+        metric.lastSubmission = later(metric.lastSubmission, row.submitted_at)
+      }
     }
 
-    const activityByProfile = new Map(profileIds.map(id => [id, {
-      examAttempts: 0,
-      passed: 0,
-      failed: 0,
-      scoreTotal: 0,
-      scoredAttempts: 0,
-      resourceViews: 0,
-    }]))
-    for (const attempt of attemptsResult.data ?? []) {
-      if (!attempt.profile_id) continue
-      const activity = activityByProfile.get(attempt.profile_id)
-      if (!activity) continue
-      activity.examAttempts += 1
-      if (attempt.status === "failed") activity.failed += 1
-      if (attempt.status === "submitted") activity.passed += 1
-      if (typeof attempt.percentage === "number") {
-        activity.scoreTotal += attempt.percentage
-        activity.scoredAttempts += 1
-      }
+    for (const row of views.rows) {
+      const metric = row.profile_id ? activityByProfile.get(row.profile_id) : undefined
+      if (!metric) continue
+      metric.guideOpens++
+      metric.lastGuideOpen = later(metric.lastGuideOpen, row.viewed_at)
     }
-    for (const view of resourceViewsResult.data ?? []) {
-      if (view.profile_id) {
-        const activity = activityByProfile.get(view.profile_id)
-        if (activity) activity.resourceViews += 1
-      }
+
+    const talk = new Map<string, { count: number; last: string | null }>()
+    for (const row of community.rows) {
+      if (!row.auth_user_id) continue
+      const entry = talk.get(row.auth_user_id) ?? { count: 0, last: null }
+      entry.count++
+      entry.last = later(entry.last, row.created_at)
+      talk.set(row.auth_user_id, entry)
     }
-    profilesWithActivity = profilesWithActivity.map(profile => {
-      const activity = activityByProfile.get(profile.id)
-      return {
-        ...profile,
-        learningActivity: {
-          examAttempts: activity?.examAttempts ?? 0,
-          passed: activity?.passed ?? 0,
-          failed: activity?.failed ?? 0,
-          averageScore: activity?.scoredAttempts ? Math.round(activity.scoreTotal / activity.scoredAttempts) : null,
-          resourceViews: activity?.resourceViews ?? 0,
-        },
+
+    for (const profile of cohort) {
+      const metric = activityByProfile.get(profile.id)
+      if (!metric) continue
+      const talkEntry = profile.auth_user_id && talk.get(profile.auth_user_id)
+      if (talkEntry) {
+        metric.talkActions = talkEntry.count
+        metric.lastTalk = talkEntry.last
       }
-    })
+      metric.cbtComplete = attempts.complete
+      metric.guideComplete = views.complete
+      metric.talkComplete = community.complete || !profile.auth_user_id
+      if (!links.complete) metric.sharing = null
+    }
+
+    if (links.complete) for (const row of links.rows) {
+      const metrics = row.owner_profile_id ? activityByProfile.get(row.owner_profile_id)?.sharing : null
+      if (!metrics) continue
+      metrics.shares += Number(row.share_count ?? 0)
+      metrics.visitors += Number(row.unique_visits ?? 0)
+      metrics.newProfiles += Number(row.new_profiles ?? 0)
+      metrics.links++
+    }
   }
 
-  // Referral totals are based on signed profile-owned short links, not raw clicks.
-  const shareByProfile = new Map<string,{shares:number;visitors:number;newProfiles:number;links:number}>()
-  if (profileIds.length) {
-    const {data:shareLinks,error:shareError}=await db.from("exam_share_links")
-      .select("owner_profile_id,share_count,unique_visits,new_profiles").in("owner_profile_id",profileIds).limit(10000)
-    if (shareError) {
-      console.error("[admin/profiles] share tracking not ready",shareError.code)
-    } else {
-      for(const row of shareLinks??[]){
-        if(!row.owner_profile_id)continue
-        const stats=shareByProfile.get(row.owner_profile_id)??{shares:0,visitors:0,newProfiles:0,links:0}
-        stats.shares+=Number(row.share_count||0);stats.visitors+=Number(row.unique_visits||0)
-        stats.newProfiles+=Number(row.new_profiles||0);stats.links+=1
-        shareByProfile.set(row.owner_profile_id,stats)
-      }
-    }
-  }
-  profilesWithActivity=profilesWithActivity.map(profile=>({...profile,
-    sharing:shareByProfile.get(profile.id)??{shares:0,visitors:0,newProfiles:0,links:0}
+  const adminProfiles = profiles.map((profile): Profile => ({
+    id: profile.id,
+    name: profile.name,
+    email: profile.email,
+    whatsapp: profile.whatsapp,
+    level: profile.level,
+    faculty: profile.faculty,
+    first_seen_at: profile.first_seen_at,
+    last_seen_at: profile.last_seen_at,
+    email_collected_at: profile.email_collected_at,
+    email_source: profile.email_source,
+    engagement_score: profile.engagement_score,
+    page_views: profile.page_views,
+    ai_conversations: profile.ai_conversations,
+    registered: Boolean(profile.auth_user_id),
+    activity: activityByProfile.get(profile.id) ?? emptySummary(),
   }))
-
-  // Get email collection sources breakdown
-  const { data: sourceBreakdown } = await db
-    .from("user_profiles")
-    .select("email_source")
-    .not("email", "is", null)
-
-  const sourceCounts = (sourceBreakdown || []).reduce((acc, p) => {
-    const source = p.email_source || "unknown"
-    acc[source] = (acc[source] || 0) + 1
-    return acc
-  }, {} as Record<string, number>)
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
-      <div className="max-w-7xl mx-auto px-4 py-8">
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-2xl font-bold">User Profiles</h1>
-            <p className="text-slate-400 text-sm mt-1">
-              Shadow profiles and email collection tracking
-            </p>
-          </div>
-          <a
-            href="/admin"
-            className="px-4 py-2 text-sm text-slate-400 hover:text-white border border-slate-700 rounded-lg"
-          >
-            Back to Admin
-          </a>
-        </div>
-
-        {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-4">
-            <p className="text-slate-400 text-xs uppercase tracking-wide">Total Profiles</p>
-            <p className="text-2xl font-bold text-white mt-1">{totalProfiles ?? 0}</p>
-          </div>
-          <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-4">
-            <p className="text-slate-400 text-xs uppercase tracking-wide">With Email</p>
-            <p className="text-2xl font-bold text-emerald-400 mt-1">{withEmail ?? 0}</p>
-            <p className="text-xs text-slate-500">
-              {totalProfiles ? Math.round(((withEmail ?? 0) / totalProfiles) * 100) : 0}% conversion
-            </p>
-          </div>
-          <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-4">
-            <p className="text-slate-400 text-xs uppercase tracking-wide">High Engagement</p>
-            <p className="text-2xl font-bold text-cyan-400 mt-1">{highEngagement ?? 0}</p>
-            <p className="text-xs text-slate-500">Score 10+</p>
-          </div>
-          <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-4">
-            <p className="text-slate-400 text-xs uppercase tracking-wide">Collection Rate</p>
-            <p className="text-2xl font-bold text-violet-400 mt-1">
-              {totalProfiles && highEngagement 
-                ? Math.round(((withEmail ?? 0) / Math.max(highEngagement, 1)) * 100) 
-                : 0}%
-            </p>
-            <p className="text-xs text-slate-500">Of engaged users</p>
-          </div>
-        </div>
-
-        {/* Source breakdown */}
-        <div className="bg-slate-900/60 border border-slate-800 rounded-xl p-4 mb-8">
-          <h3 className="text-sm font-semibold text-white mb-3">Email Collection Sources</h3>
-          <div className="flex flex-wrap gap-3">
-            {Object.entries(sourceCounts).map(([source, count]) => (
-              <div key={source} className="px-3 py-2 rounded-lg bg-slate-800/60 border border-slate-700">
-                <span className="text-slate-400 text-xs">{source}:</span>
-                <span className="text-white font-semibold ml-2">{count}</span>
-              </div>
-            ))}
-            {Object.keys(sourceCounts).length === 0 && (
-              <p className="text-slate-500 text-sm">No emails collected yet</p>
-            )}
-          </div>
-        </div>
-
-        {/* Profiles list */}
-        <UserProfilesAdmin initialProfiles={profilesWithActivity} />
+    <main className="min-h-screen bg-slate-950 text-slate-100">
+      <div className="mx-auto max-w-7xl space-y-5 px-4 py-5 sm:px-6 sm:py-8">
+        <Link href="/admin" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-slate-700 px-3 text-sm font-medium text-cyan-200 hover:bg-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"><span aria-hidden="true">←</span> Back to Admin</Link>
+        <header className="rounded-2xl border border-slate-800 border-t-cyan-500/50 bg-slate-900 p-5 sm:p-7">
+          <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Admin workspace</p>
+          <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Users &amp; activity</h1>
+          <p className="mt-2 text-sm text-slate-300">See who is using Exam Practice and the Study Library. Manage collected email addresses in a separate view.</p>
+        </header>
+        {!profilesComplete && <p role="status" className="rounded-lg border border-amber-900 bg-amber-950/40 p-3 text-sm text-amber-200">The full directory could not be loaded. Counts and filters below cover only loaded profiles.</p>}
+        <UserProfilesAdmin initialProfiles={adminProfiles} />
       </div>
-    </div>
+    </main>
   )
 }
