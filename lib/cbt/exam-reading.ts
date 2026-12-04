@@ -28,6 +28,7 @@ export const examReading: Record<string, string[]> = {
   ...waveNine,
   ...waveTen,
   ...waveEleven,
+  "1b60901f-69d6-5bb8-b05f-4c8de648d4ba": ["/study-resources/guides/csc-206-theory-of-computation"],
   "18afc1f7-2be3-4025-984e-4b8025c41777": ["/study-resources/guides/acc-201-record-analysis"],
   "7a5bf6b8-e104-4405-b390-8b7b29c62873": ["/study-resources/guides/acc-202-record-analysis"],
   "9d3d207e-0b9e-41dc-8954-91c2427b99e9": ["/study-resources/guides/acc-206-record-analysis"],
