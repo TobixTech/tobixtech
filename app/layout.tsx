@@ -13,6 +13,7 @@ import { UserTrackingProvider } from "@/components/user-tracking-provider"
 import { SitewideAdPlacements } from "@/components/ads/sitewide-ad-placements"
 import { EmailOptInPrompt } from "@/components/email-opt-in-prompt"
 import { WeeklyFeedbackPrompt } from "@/components/weekly-feedback-prompt"
+import { DropNotification } from "@/components/drop-notification"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -290,6 +291,7 @@ export default function RootLayout({
             <div className="relative min-h-screen flex flex-col bg-background text-foreground">
               <Navigation />
               <main className="flex-1">{children}</main>
+              <DropNotification />
               <SitewideAdPlacements />
                <Footer />
             </div>
