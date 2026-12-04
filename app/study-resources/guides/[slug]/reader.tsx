@@ -1,5 +1,7 @@
 "use client"
 
+import { DropGuideOpen } from "@/components/drop-guide-open"
+
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { examReading } from "@/lib/cbt/exam-reading"
@@ -277,6 +279,7 @@ export default function GuideReader({ slug, additional, sourceExamId }: { slug: 
         <p className="mt-2 text-xs font-semibold uppercase tracking-[0.15em] text-teal-800 dark:text-teal-200">{code} · Study guide</p>
         <h1 className="mt-2 max-w-[25ch] break-words font-serif text-[clamp(2rem,5vw,3.5rem)] leading-tight tracking-tight">{title}</h1>
         <p className="mt-2 text-sm text-stone-600 dark:text-slate-300">{sections.length} {sections.length === 1 ? "chapter" : "chapters"} · Read on TobixFuoye</p>
+        <DropGuideOpen slug={slug} />
       </header>
 
       <div className="sticky top-[4.5rem] z-20 -mx-1 mt-3 flex min-w-0 flex-wrap items-start justify-between gap-2 bg-[#f6f3ea] px-1 py-2 dark:bg-slate-950 lg:justify-end">

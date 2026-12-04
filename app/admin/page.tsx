@@ -1,5 +1,7 @@
 "use client"
 
+import { Gift } from "lucide-react"
+
 import { uploadMediaFiles,uploadToMediaStorage } from "@/lib/media/client"
 
 import { useEffect, useRef, useState } from "react"
@@ -68,6 +70,7 @@ import { EmailCampaignsTab } from "./email-campaigns"
 import { CommunityTab, type CommunityConfig } from "./community-tab"
 import { PaymentReceiptsTab } from "./payment-receipts-tab"
 import { LearningLibraryTab } from "./learning-library-tab"
+import DropsPage from "./drops/page"
 import { StudentFeedbackTab } from "./student-feedback-tab"
 import { MediaStorageTab } from "./media-storage-tab"
 import { AdStudio } from "./ad-studio"
@@ -99,6 +102,7 @@ type Tab =
   | "community"
   | "payment_receipts"
   | "learning_library"
+  | "drops"
   | "student_feedback"
   | "media_storage"
 
@@ -110,7 +114,7 @@ type AdminData = "accommodations" | "blog" | "courses" | "modules" | "quizzes" |
 const WORKSPACE_GROUPS: { label: string; sections: Tab[] }[] = [
   { label: "Housing", sections: ["accommodations", "accommodation_requests", "partner_applications", "roommate_matching", "booking_groups", "merges", "agreements", "chat_history"] },
   { label: "Learning & admission", sections: ["learning_library", "courses", "faculties", "departments", "cutoff_marks"] },
-  { label: "Content & community", sections: ["blog", "talk", "community", "student_feedback", "email_campaigns", "ads"] },
+  { label: "Content & community", sections: ["blog", "talk", "community", "drops", "student_feedback", "email_campaigns", "ads"] },
   { label: "Payments & operations", sections: ["payment_receipts", "escrow", "settings", "site_maintenance", "media_storage", "security", "ai_prompts"] },
 ]
 
@@ -1385,6 +1389,7 @@ export default function AdminPage() {
   { id: "community", label: "Community Page", icon: <MessageCircle size={14} /> },
   { id: "payment_receipts", label: "Payment Receipts", icon: <CreditCard size={14} /> },
   { id: "learning_library", label: "Learning Library", icon: <BookOpen size={14} /> },
+  { id: "drops", label: "Drops", icon: <Gift size={14} /> },
 
   { id: "media_storage", label: "Storage Health", icon: <HardDrive size={14} /> },
     {
@@ -4454,6 +4459,7 @@ export default function AdminPage() {
         {tab === "talk" && <TalkTab />}
 
         {tab === "learning_library" && <LearningLibraryTab />}
+        {tab === "drops" && <DropsPage />}
         {tab === "student_feedback" && <StudentFeedbackTab />}
         {tab === "media_storage" && <MediaStorageTab />}
 
