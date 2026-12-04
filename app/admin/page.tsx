@@ -102,6 +102,73 @@ type Tab =
   | "student_feedback"
   | "media_storage"
 
+
+type AdminData = "accommodations" | "blog" | "courses" | "modules" | "quizzes" | "ads" |
+  "faculties" | "departments" | "prompts" | "agreements" | "chats" | "applications" |
+  "siteSettings" | "roommates" | "bookingGroups" | "fees" | "bankAccounts"
+
+const WORKSPACE_GROUPS: { label: string; sections: Tab[] }[] = [
+  { label: "Housing", sections: ["accommodations", "accommodation_requests", "partner_applications", "roommate_matching", "booking_groups", "merges", "agreements", "chat_history"] },
+  { label: "Learning & admission", sections: ["learning_library", "courses", "faculties", "departments", "cutoff_marks"] },
+  { label: "Content & community", sections: ["blog", "talk", "community", "student_feedback", "email_campaigns", "ads"] },
+  { label: "Payments & operations", sections: ["payment_receipts", "escrow", "settings", "site_maintenance", "media_storage", "security", "ai_prompts"] },
+]
+
+const DEFAULT_SECTION: Tab = "accommodations"
+const DATA_FRESH_FOR_MS = 45_000
+
+const TAB_DATA: Partial<Record<Tab, AdminData[]>> = {
+  accommodations: ["accommodations", "roommates", "bankAccounts"],
+  roommate_matching: ["roommates"],
+  booking_groups: ["bookingGroups"],
+  partner_applications: ["applications"],
+  agreements: ["agreements"],
+  chat_history: ["chats"],
+  blog: ["blog"],
+  courses: ["courses"],
+  ads: ["ads"],
+  faculties: ["faculties", "departments"],
+  departments: ["faculties", "departments"],
+  community: ["siteSettings"],
+  settings: ["siteSettings", "fees", "bankAccounts"],
+  ai_prompts: ["prompts"],
+}
+
+const COUNT_SOURCE: Partial<Record<Tab, AdminData>> = {
+  accommodations: "accommodations", roommate_matching: "roommates", booking_groups: "bookingGroups",
+  partner_applications: "applications", agreements: "agreements", chat_history: "chats", blog: "blog",
+  courses: "courses", ads: "ads", faculties: "faculties", departments: "departments", ai_prompts: "prompts",
+}
+
+const DATA_LABEL: Record<AdminData, string> = {
+  accommodations: "listings", blog: "posts", courses: "courses", modules: "modules", quizzes: "quizzes",
+  ads: "ads", faculties: "faculties", departments: "departments", prompts: "AI prompts",
+  agreements: "agreements", chats: "chat history", applications: "applications", siteSettings: "site settings",
+  roommates: "roommate records", bookingGroups: "booking groups", fees: "payment fees", bankAccounts: "bank accounts",
+}
+
+type DataState = { ready: boolean; pending: boolean; failed: boolean }
+
+function parseAdminSection(search: string): Tab {
+  const requested = new URLSearchParams(search).get("section")
+  return WORKSPACE_GROUPS.some(({ sections }) => sections.some((id) => id === requested))
+    ? requested as Tab
+    : DEFAULT_SECTION
+}
+
+function requiredAdminData(tab: Tab, courseView: "list" | "modules" | "quizzes"): AdminData[] {
+  const keys = TAB_DATA[tab] ?? []
+  return tab === "courses" && courseView !== "list" ? [...keys, courseView] : keys
+}
+
+async function readAdminRows<T>(
+  request: PromiseLike<{ data: T[] | null; error: { message: string } | null }>,
+): Promise<T[]> {
+  const { data, error } = await request
+  if (error) throw error
+  return data ?? []
+}
+
 interface HostelApplication {
   id: string
   applicant_name: string
@@ -364,12 +431,46 @@ const textareaCls =
 export default function AdminPage() {
   const supabase = createClient()
   const router = useRouter()
-  const [tab, setTab] = useState<Tab>("accommodations")
+  const [tab, setTab] = useState<Tab>(DEFAULT_SECTION)
+  const [sectionResolved, setSectionResolved] = useState(false)
+  const [sectionMenuOpen, setSectionMenuOpen] = useState(false)
+  const [sectionQuery, setSectionQuery] = useState("")
+  const workspaceHeading = useRef<HTMLHeadingElement>(null)
+  const mobileSectionButton = useRef<HTMLButtonElement>(null)
+  const mobileSectionSearch = useRef<HTMLInputElement>(null)
+  const [dataState, setDataState] = useState<Partial<Record<AdminData, DataState>>>({})
+  const loadedData = useRef(new Map<AdminData, number>())
+  const inFlightData = useRef(new Map<AdminData, Promise<void>>())
+
+  function goToSection(next: Tab) {
+    setSectionMenuOpen(false)
+    setSectionQuery("")
+    if (next !== tab) {
+      const url = new URL(window.location.href)
+      url.searchParams.set("section", next)
+      window.history.pushState(null, "", url)
+      setTab(next)
+      window.scrollTo({ top: 0, behavior: "auto" })
+    }
+    workspaceHeading.current?.focus({ preventScroll: true })
+  }
+
   useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get("section")
-    if (requested === "student_feedback" || requested === "learning_library" || requested === "media_storage") setTab(requested)
+    if (sectionMenuOpen) mobileSectionSearch.current?.focus()
+  }, [sectionMenuOpen])
+
+  useEffect(() => {
+    function syncSection() {
+      setTab(parseAdminSection(window.location.search))
+      setSectionResolved(true)
+      setSectionMenuOpen(false)
+      setSectionQuery("")
+    }
+    syncSection()
+    window.addEventListener("popstate", syncSection)
+    return () => window.removeEventListener("popstate", syncSection)
   }, [])
-  const [loading, setLoading] = useState(true)
+
   const [saving, setSaving] = useState(false)
   const [msg, setMsg] = useState("")
   const [emailingAccommodationId, setEmailingAccommodationId] = useState<string | null>(null)
@@ -445,7 +546,7 @@ export default function AdminPage() {
           ? `Auto-matcher paired ${matches} new roommate${matches === 1 ? "" : "s"} across ${scanned} seekers. Both users will see a consent prompt in their chat.`
           : `Auto-matcher scanned ${scanned} seeker${scanned === 1 ? "" : "s"} — no new compatible pairs right now.`,
       )
-      await fetchAll()
+      await refreshAdminData(["roommates", "chats"], true, true)
     } catch (err) {
       alert(`Auto-matcher failed: ${err instanceof Error ? err.message : String(err)}`)
     } finally {
@@ -484,112 +585,140 @@ export default function AdminPage() {
   const [editingPrompt, setEditingPrompt] = useState<Partial<AiPrompt> | null>(null)
 
   useEffect(() => {
-  fetchAll()
-  loadBankAccounts()
-  }, [])
+    if (!sectionResolved) return
+    void refreshAdminData(requiredAdminData(tab, courseSubTab))
+    // Only a workspace change should schedule reads. Refreshes and form edits don't refetch.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sectionResolved, tab, courseSubTab])
 
-  async function fetchAll() {
-    setLoading(true)
-    try {
-      const results = await Promise.allSettled([
-        supabase.from("accommodations").select("*").order("created_at", { ascending: false }),
-        supabase.from("blog_posts").select("*").order("created_at", { ascending: false }),
-        supabase.from("courses").select("*").order("created_at", { ascending: false }),
-        supabase.from("course_modules").select("*").order("order_index"),
-        supabase.from("quizzes").select("*").order("order_index"),
-        fetch("/api/ads/admin", { cache: "no-store" }).then(async response => { const payload = await response.json(); if (!response.ok) throw new Error(payload.error || "Unable to load ads"); return { data: payload.ads as Ad[] } }),
-        supabase.from("faculties").select("*").order("name"),
-        supabase.from("departments").select("*").order("name"),
-        supabase.from("ai_prompts").select("*"),
-        supabase.from("agreement_codes").select("*").order("created_at", { ascending: false }),
-        supabase.from("chat_histories").select("*").order("updated_at", { ascending: false }),
-        supabase.from("hostel_applications").select("*").order("created_at", { ascending: false }),
-        supabase.from("site_settings").select("key, value"),
-        supabase.from("roommate_seekers").select("*").order("created_at", { ascending: false }),
-        fetch("/api/admin/booking-groups", { cache: "no-store" }).then(async (response) => {
-          const payload = await response.json()
-          if (!response.ok || !payload.ok) throw new Error(payload.error ?? "Booking groups unavailable")
-          return { data: payload.groups ?? [], slots: payload.slots ?? [] }
-        }),
-        supabase.from("payment_fee_settings").select("platform_fee_amount, vat_rate_basis_points, processing_fee_amount, currency").eq("is_active", true).maybeSingle(),
-      ])
-
-      const val = <T,>(r: PromiseSettledResult<T>, fallback: unknown): T =>
-        r.status === "fulfilled" ? r.value : fallback as T
-
-      const accoms    = val(results[0], { data: [] }) as { data: Accommodation[] | null }
-      const posts     = val(results[1], { data: [] }) as { data: BlogPost[] | null }
-      const courseData= val(results[2], { data: [] }) as { data: Course[] | null }
-      const mods      = val(results[3], { data: [] }) as { data: CourseModule[] | null }
-      const qzs       = val(results[4], { data: [] }) as { data: Quiz[] | null }
-      const adsData   = val(results[5], { data: [] }) as { data: Ad[] | null }
-      const facs      = val(results[6], { data: [] }) as { data: Faculty[] | null }
-      const depts     = val(results[7], { data: [] }) as { data: Department[] | null }
-      const prompts   = val(results[8], { data: [] }) as { data: AiPrompt[] | null }
-      const codes     = val(results[9], { data: [] }) as { data: AgreementCode[] | null }
-      const chats     = val(results[10], { data: [] }) as { data: ChatHistory[] | null }
-      const partnerApps = val(results[11], { data: [] }) as { data: HostelApplication[] | null }
-      const siteSettings = val(results[12], { data: [] }) as { data: { key: string; value: string }[] | null }
-      const roommateRows = val(results[13], { data: [] }) as { data: RoommateSeeker[] | null }
-      const bookingGroupsResponse = val(results[14], { data: [], slots: [] }) as { data: BookingGroupSummary[]; slots: AgreementSlot[] }
-      const bookingGroupsRows = { data: bookingGroupsResponse.data }
-      const bookingSlotsRows = { data: bookingGroupsResponse.slots }
-      const feeSettings = val(results[15], { data: null } as never) as { data: { platform_fee_amount: number; vat_rate_basis_points: number; processing_fee_amount: number } | null }
-
-      const communitySetting = (siteSettings.data || []).find((setting) => setting.key === "community_config")
-      if (communitySetting?.value) {
+  async function readDataset(key: AdminData) {
+    switch (key) {
+      case "accommodations":
+        setAccommodations(await readAdminRows<Accommodation>(supabase.from("accommodations").select("*").order("created_at", { ascending: false })))
+        break
+      case "blog":
+        setBlogPosts(await readAdminRows<BlogPost>(supabase.from("blog_posts").select("*").order("created_at", { ascending: false })))
+        break
+      case "courses":
+        setCourses(await readAdminRows<Course>(supabase.from("courses").select("*").order("created_at", { ascending: false })))
+        break
+      case "modules":
+        setCourseModules(await readAdminRows<CourseModule>(supabase.from("course_modules").select("*").order("order_index")))
+        break
+      case "quizzes":
+        setQuizzes(await readAdminRows<Quiz>(supabase.from("quizzes").select("*").order("order_index")))
+        break
+      case "ads": {
+        const response = await fetch("/api/ads/admin", { cache: "no-store" })
+        const payload = await response.json()
+        if (!response.ok) throw new Error(payload.error || "Unable to load ads")
+        setAds(payload.ads ?? [])
+        break
+      }
+      case "faculties":
+        setFaculties(await readAdminRows<Faculty>(supabase.from("faculties").select("*").order("name")))
+        break
+      case "departments":
+        setDepartments(await readAdminRows<Department>(supabase.from("departments").select("*").order("name")))
+        break
+      case "prompts":
+        setAiPrompts(await readAdminRows<AiPrompt>(supabase.from("ai_prompts").select("*")))
+        break
+      case "agreements":
+        setAgreements(await readAdminRows<AgreementCode>(supabase.from("agreement_codes").select("*").order("created_at", { ascending: false })))
+        break
+      case "chats":
+        setChatHistories(await readAdminRows<ChatHistory>(supabase.from("chat_histories").select("*").order("updated_at", { ascending: false })))
+        break
+      case "applications":
+        setPartnerApplications(await readAdminRows<HostelApplication>(supabase.from("hostel_applications").select("*").order("created_at", { ascending: false })))
+        break
+      case "siteSettings": {
+        const rows = await readAdminRows<{ key: string; value: string }>(supabase.from("site_settings").select("key, value"))
+        const settingsMap = Object.fromEntries(rows.map((r) => [r.key, r.value]))
+        const yr = settingsMap["academic_year"] ?? "2026/2027"
+        setAcademicYear(yr)
+        setAcademicYearInput(yr)
+        setListingsOpen(settingsMap["listings_open"] !== "false")
         try {
-          const saved = JSON.parse(communitySetting.value) as Partial<CommunityConfig>
+          const saved = JSON.parse(settingsMap["community_config"] ?? "{}") as Partial<CommunityConfig>
           setCommunityConfig({
             whatsappUrl: saved.whatsappUrl || defaultCommunityConfig.whatsappUrl,
             topics: saved.topics?.length ? saved.topics.map((topic, index) => ({ ...defaultCommunityConfig.topics[index % defaultCommunityConfig.topics.length], ...topic })) : defaultCommunityConfig.topics,
           })
         } catch { setCommunityConfig(defaultCommunityConfig) }
+        break
       }
-      setAccommodations(accoms.data || [])
-      setBlogPosts(posts.data || [])
-      setCourses(courseData.data || [])
-      setCourseModules(mods.data || [])
-      setQuizzes(qzs.data || [])
-      setAds(adsData.data || [])
-      setFaculties(facs.data || [])
-      setDepartments(depts.data || [])
-      setAiPrompts(prompts.data || [])
-      setAgreements(codes.data || [])
-      setChatHistories(chats.data || [])
-      setPartnerApplications(partnerApps.data || [])
-      const settingsMap = Object.fromEntries((siteSettings.data || []).map((r) => [r.key, r.value]))
-      const yr = settingsMap["academic_year"] ?? "2026/2027"
-      setAcademicYear(yr)
-      setAcademicYearInput(yr)
-  setListingsOpen(settingsMap["listings_open"] !== "false")
-  setPlatformFee(feeSettings.data ? String(feeSettings.data.platform_fee_amount) : "")
-  setVatFee(feeSettings.data ? String(feeSettings.data.vat_rate_basis_points / 100) : "")
-  setKorapayFee(feeSettings.data ? String(feeSettings.data.processing_fee_amount) : "")
-  // Flat list for the dedicated Roommate Matching tab
-      setRoommateSeekersAll(roommateRows.data || [])
-      // Group by accommodation_id for the inline accommodation view
-      const rmMap: Record<string, RoommateSeeker[]> = {}
-      for (const seeker of (roommateRows.data || [])) {
-        if (!rmMap[seeker.accommodation_id]) rmMap[seeker.accommodation_id] = []
-        rmMap[seeker.accommodation_id].push(seeker)
+      case "roommates": {
+        const rows = await readAdminRows<RoommateSeeker>(supabase.from("roommate_seekers").select("*").order("created_at", { ascending: false }))
+        const rmMap: Record<string, RoommateSeeker[]> = {}
+        for (const seeker of rows) (rmMap[seeker.accommodation_id] ??= []).push(seeker)
+        setRoommateSeekersAll(rows)
+        setRoommateSeekersMap(rmMap)
+        break
       }
-      setRoommateSeekersMap(rmMap)
-
-      // Booking groups
-      setBookingGroups(bookingGroupsRows.data || [])
-      const slotsMap: Record<string, AgreementSlot[]> = {}
-      for (const slot of (bookingSlotsRows.data || [])) {
-        if (!slot.group_id) continue
-        if (!slotsMap[slot.group_id]) slotsMap[slot.group_id] = []
-        slotsMap[slot.group_id].push(slot)
+      case "bookingGroups": {
+        const response = await fetch("/api/admin/booking-groups", { cache: "no-store" })
+        const payload = await response.json()
+        if (!response.ok || !payload.ok) throw new Error(payload.error ?? "Booking groups unavailable")
+        const slotsMap: Record<string, AgreementSlot[]> = {}
+        for (const slot of (payload.slots ?? []) as AgreementSlot[]) {
+          if (slot.group_id) (slotsMap[slot.group_id] ??= []).push(slot)
+        }
+        setBookingGroups(payload.groups ?? [])
+        setBookingSlots(slotsMap)
+        break
       }
-      setBookingSlots(slotsMap)
-    } catch (err) {
-      console.error("[admin] fetchAll error:", err)
-    } finally {
-      setLoading(false)
+      case "fees": {
+        const { data, error } = await supabase.from("payment_fee_settings").select("platform_fee_amount, vat_rate_basis_points, processing_fee_amount, currency").eq("is_active", true).maybeSingle()
+        if (error) throw error
+        setPlatformFee(data ? String(data.platform_fee_amount) : "")
+        setVatFee(data ? String(data.vat_rate_basis_points / 100) : "")
+        setKorapayFee(data ? String(data.processing_fee_amount) : "")
+        break
+      }
+      case "bankAccounts":
+        await loadBankAccounts()
+        break
     }
+  }
+
+  function refreshAdminData(keys: AdminData[], force = false, onlyVisited = false) {
+    return Promise.all(keys.map((key) => {
+      const previousRequest = inFlightData.current.get(key)
+      const ready = loadedData.current.has(key)
+      if (onlyVisited && !ready && !previousRequest) return
+      const lastLoadedAt = loadedData.current.get(key)
+      // A section-scoped, stale-while-revalidate read on revisit. Keep form
+      // settings stable while editing; those have an explicit refresh.
+      const fresh = lastLoadedAt !== undefined && (
+        key === "siteSettings" || key === "fees" || Date.now() - lastLoadedAt < DATA_FRESH_FOR_MS
+      )
+      if (!force && (previousRequest || fresh)) return previousRequest
+      setDataState((current) => ({ ...current, [key]: { ready, pending: true, failed: false } }))
+
+      // Queue a post-mutation read behind any older in-flight read. An older
+      // response can never overwrite the newer result or mark it as finished.
+      const nextRequest = (previousRequest ?? Promise.resolve()).then(() => readDataset(key))
+        .then(() => {
+          loadedData.current.set(key, Date.now())
+          if (inFlightData.current.get(key) === nextRequest) {
+            setDataState((current) => ({ ...current, [key]: { ready: true, pending: false, failed: false } }))
+          }
+        })
+        .catch((err: unknown) => {
+          console.error("[admin] Dataset unavailable:", key, err)
+          if (inFlightData.current.get(key) === nextRequest) {
+            const stillReady = loadedData.current.has(key)
+            setDataState((current) => ({ ...current, [key]: { ready: stillReady, pending: false, failed: true } }))
+          }
+        })
+        .finally(() => {
+          if (inFlightData.current.get(key) === nextRequest) inFlightData.current.delete(key)
+        })
+      inFlightData.current.set(key, nextRequest)
+      return nextRequest
+    }))
   }
 
   async function signOut() {
@@ -620,7 +749,7 @@ export default function AdminPage() {
         setSaving(false)
         return
       }
-      await fetchAll()
+      await refreshAdminData(["roommates", "chats", "bookingGroups"], true, true)
       flash(`Matched ${seekerA.full_name} with ${seekerB.full_name} — proposal sent to both chats!`)
     } catch (err) {
       console.error("[admin] adminMatchRoommates error:", err)
@@ -631,7 +760,7 @@ export default function AdminPage() {
 
   async function confirmRoommateMatch(seeker: RoommateSeeker, field: "match_confirmed_by_user" | "match_confirmed_by_partner") {
     await supabase.from("roommate_seekers").update({ [field]: true, updated_at: new Date().toISOString() }).eq("id", seeker.id)
-    await fetchAll()
+    await refreshAdminData(["roommates"], true, true)
     flash("Confirmation recorded.")
   }
 
@@ -655,7 +784,7 @@ export default function AdminPage() {
           : ""
         flash(`Unmatched ${who}. Both notified in their chats.${note}`)
       }
-      await fetchAll()
+      await refreshAdminData(["roommates", "chats", "bookingGroups", "agreements"], true, true)
     } catch (err) {
       console.error("[admin] unmatchRoommates error:", err)
       flash("Unmatch failed — see console for details.")
@@ -677,7 +806,7 @@ export default function AdminPage() {
       } else {
         flash(`Rooms available set to ${json.rooms_available}.`)
       }
-      await fetchAll()
+      await refreshAdminData(["accommodations"], true, true)
     } catch (err) {
       console.error("[admin] adjustRooms error:", err)
       flash("Rooms update failed.")
@@ -705,7 +834,7 @@ export default function AdminPage() {
           : " Partial: group not fully paid yet."
         flash(`${codeLabel} marked paid.${suffix}`)
       }
-      await fetchAll()
+      await refreshAdminData(["agreements", "bookingGroups", "accommodations"], true, true)
     } catch (err) {
       console.error("[admin] markCodePaid error:", err)
       flash("Mark paid failed.")
@@ -731,14 +860,14 @@ export default function AdminPage() {
 
   async function expireRoommateSeeker(id: string) {
     await supabase.from("roommate_seekers").update({ status: "expired", updated_at: new Date().toISOString() }).eq("id", id)
-    await fetchAll()
+    await refreshAdminData(["roommates"], true, true)
     flash("Seeker marked as expired.")
   }
 
   async function deleteRoommateSeeker(id: string) {
     if (!confirm("Permanently delete this roommate seeker record?")) return
     await supabase.from("roommate_seekers").delete().eq("id", id)
-    await fetchAll()
+    await refreshAdminData(["roommates"], true, true)
     flash("Seeker deleted.")
   }
 
@@ -762,7 +891,8 @@ export default function AdminPage() {
 
   async function loadBankAccounts() {
     const response = await fetch("/api/admin/payments")
-    if (response.ok) setBankAccounts((await response.json()).accounts || [])
+    if (!response.ok) throw new Error("Unable to load payment accounts")
+    setBankAccounts((await response.json()).accounts || [])
   }
 
   async function saveBankAccount() {
@@ -770,7 +900,7 @@ export default function AdminPage() {
     const response = await fetch("/api/admin/payments", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "account", ...bankAccountForm }) })
     const data = await response.json().catch(() => ({}))
     flash(response.ok ? "Bank account saved." : data.error || "Could not save bank account.")
-    if (response.ok) { setBankAccountForm({ label: "", bankName: "", accountName: "", accountNumber: "" }); await loadBankAccounts() }
+    if (response.ok) { setBankAccountForm({ label: "", bankName: "", accountName: "", accountNumber: "" }); await refreshAdminData(["bankAccounts"], true) }
     setBankSaving(false)
   }
 
@@ -855,7 +985,7 @@ export default function AdminPage() {
     }
 
     await supabase.from("hostel_applications").update(updates).eq("id", app.id)
-    await fetchAll()
+    await refreshAdminData(["applications", "accommodations"], true, true)
     setSelectedPartnerApp((p) => p ? { ...p, ...updates } : null)
     flash(status === "approved" ? "Application approved and hostel listed!" : "Application rejected.")
     setSaving(false)
@@ -869,7 +999,7 @@ export default function AdminPage() {
     if (app?.accommodation_id) {
       await supabase.from("accommodations").update({ ai_rules: editingAppRules }).eq("id", app.accommodation_id)
     }
-    await fetchAll()
+    await refreshAdminData(["applications", "accommodations"], true, true)
     flash("AI rules saved.")
     setSaving(false)
   }
@@ -889,7 +1019,7 @@ export default function AdminPage() {
         await supabase.from("accommodations").update(accomUpdate).eq("id", app.accommodation_id)
       }
     }
-    await fetchAll()
+    await refreshAdminData(["applications", "accommodations"], true, true)
     setSelectedPartnerApp((p) => p ? { ...p, ...fields } : null)
     flash("Media updated!")
     setSaving(false)
@@ -950,7 +1080,7 @@ export default function AdminPage() {
       await supabase.from("accommodations").insert(payload)
     }
     setEditingAccom(null)
-    await fetchAll()
+    await refreshAdminData(["accommodations"], true, true)
     flash("Accommodation saved!")
     setSaving(false)
   }
@@ -958,7 +1088,7 @@ export default function AdminPage() {
   async function deleteAccom(id: string) {
   if (!confirm("Delete this accommodation?")) return
   await supabase.from("accommodations").delete().eq("id", id)
-  await fetchAll()
+  await refreshAdminData(["accommodations"], true, true)
   flash("Deleted.")
   }
 
@@ -1002,7 +1132,7 @@ export default function AdminPage() {
       await supabase.from("blog_posts").insert(payload)
     }
     setEditingBlog(null)
-    await fetchAll()
+    await refreshAdminData(["blog"], true, true)
     flash("Blog post saved!")
     setSaving(false)
   }
@@ -1010,13 +1140,13 @@ export default function AdminPage() {
   async function deleteBlog(id: string) {
     if (!confirm("Delete this blog post?")) return
     await supabase.from("blog_posts").delete().eq("id", id)
-    await fetchAll()
+    await refreshAdminData(["blog"], true, true)
     flash("Deleted.")
   }
 
   async function togglePublishBlog(post: BlogPost) {
     await supabase.from("blog_posts").update({ published: !post.published }).eq("id", post.id)
-    await fetchAll()
+    await refreshAdminData(["blog"], true, true)
     flash(post.published ? "Post unpublished." : "Post published!")
   }
 
@@ -1035,7 +1165,7 @@ export default function AdminPage() {
       await supabase.from("courses").insert(payload)
     }
     setEditingCourse(null)
-    await fetchAll()
+    await refreshAdminData(["courses"], true, true)
     flash("Course saved!")
     setSaving(false)
   }
@@ -1043,7 +1173,7 @@ export default function AdminPage() {
   async function deleteCourse(id: string) {
     if (!confirm("Delete this course and all its modules/quizzes?")) return
     await supabase.from("courses").delete().eq("id", id)
-    await fetchAll()
+    await refreshAdminData(["courses", "modules", "quizzes"], true, true)
     flash("Deleted.")
   }
 
@@ -1058,7 +1188,7 @@ export default function AdminPage() {
       await supabase.from("course_modules").insert(payload)
     }
     setEditingModule(null)
-    await fetchAll()
+    await refreshAdminData(["modules"], true, true)
     flash("Module saved!")
     setSaving(false)
   }
@@ -1066,7 +1196,7 @@ export default function AdminPage() {
   async function deleteModule(id: string) {
     if (!confirm("Delete this module?")) return
     await supabase.from("course_modules").delete().eq("id", id)
-    await fetchAll()
+    await refreshAdminData(["modules", "quizzes"], true, true)
     flash("Module deleted.")
   }
 
@@ -1090,7 +1220,7 @@ export default function AdminPage() {
       await supabase.from("quizzes").insert(payload)
     }
     setEditingQuiz(null)
-    await fetchAll()
+    await refreshAdminData(["quizzes"], true, true)
     flash("Quiz question saved!")
     setSaving(false)
   }
@@ -1098,7 +1228,7 @@ export default function AdminPage() {
   async function deleteQuiz(id: string) {
     if (!confirm("Delete this quiz question?")) return
     await supabase.from("quizzes").delete().eq("id", id)
-    await fetchAll()
+    await refreshAdminData(["quizzes"], true, true)
     flash("Quiz deleted.")
   }
 
@@ -1130,7 +1260,7 @@ export default function AdminPage() {
     const json = await res.json()
     if (!res.ok) { flash("Error saving ad: " + (json.error ?? res.statusText)); setSaving(false); return }
     setEditingAd(null)
-    await fetchAll()
+    await refreshAdminData(["ads"], true, true)
     flash(isNew ? "Ad created!" : "Ad saved!")
     setSaving(false)
   }
@@ -1140,7 +1270,7 @@ export default function AdminPage() {
     const res = await fetch(`/api/ads?id=${id}`, { method: "DELETE" })
     const json = await res.json()
     if (!res.ok) { flash("Error deleting ad: " + (json.error ?? res.statusText)); return }
-    await fetchAll()
+    await refreshAdminData(["ads"], true, true)
     flash("Ad deleted.")
   }
 
@@ -1153,7 +1283,7 @@ export default function AdminPage() {
     })
     const json = await res.json()
     if (!res.ok) { flash("Error toggling ad: " + (json.error ?? res.statusText)); return }
-    await fetchAll()
+    await refreshAdminData(["ads"], true, true)
     flash(newState ? "Ad activated!" : "Ad paused.")
   }
 
@@ -1167,7 +1297,7 @@ export default function AdminPage() {
       await supabase.from("faculties").insert(editingFaculty)
     }
     setEditingFaculty(null)
-    await fetchAll()
+    await refreshAdminData(["faculties"], true, true)
     flash("Faculty saved!")
     setSaving(false)
   }
@@ -1175,7 +1305,7 @@ export default function AdminPage() {
   async function deleteFaculty(id: string) {
     if (!confirm("Delete this faculty?")) return
     await supabase.from("faculties").delete().eq("id", id)
-    await fetchAll()
+    await refreshAdminData(["faculties", "departments"], true, true)
     flash("Deleted.")
   }
 
@@ -1189,7 +1319,7 @@ export default function AdminPage() {
       await supabase.from("departments").insert(editingDept)
     }
     setEditingDept(null)
-    await fetchAll()
+    await refreshAdminData(["departments"], true, true)
     flash("Department saved!")
     setSaving(false)
   }
@@ -1197,7 +1327,7 @@ export default function AdminPage() {
   async function deleteDept(id: string) {
     if (!confirm("Delete this department?")) return
     await supabase.from("departments").delete().eq("id", id)
-    await fetchAll()
+    await refreshAdminData(["departments"], true, true)
     flash("Deleted.")
   }
 
@@ -1210,7 +1340,7 @@ export default function AdminPage() {
       .update({ prompt: editingPrompt.prompt, updated_at: new Date().toISOString() })
       .eq("id", editingPrompt.id)
     setEditingPrompt(null)
-    await fetchAll()
+    await refreshAdminData(["prompts"], true, true)
     flash("AI prompt updated!")
     setSaving(false)
   }
@@ -1218,7 +1348,7 @@ export default function AdminPage() {
   // --- AGREEMENTS ---
   async function verifyAgreement(id: string) {
     await supabase.from("agreement_codes").update({ is_verified: true }).eq("id", id)
-    await fetchAll()
+    await refreshAdminData(["agreements"], true, true)
     flash("Agreement verified!")
   }
 
@@ -1301,6 +1431,77 @@ export default function AdminPage() {
     },
   ]
 
+  const sectionById = new Map(tabs.map((item) => [item.id, item]))
+  const activeSection = sectionById.get(tab)
+  const activeGroup = WORKSPACE_GROUPS.find(({ sections }) => sections.includes(tab))?.label ?? "Workspaces"
+  const activeKeys = requiredAdminData(tab, courseSubTab)
+  const missingKeys = activeKeys.filter((key) => !dataState[key]?.ready)
+  const failedKeys = activeKeys.filter((key) => dataState[key]?.failed)
+  const canRenderWorkspace = sectionResolved && missingKeys.length === 0
+  const refreshing = canRenderWorkspace && activeKeys.some((key) => dataState[key]?.pending)
+  const firstLoadFailed = missingKeys.some((key) => dataState[key]?.failed)
+  const searchTerms = sectionQuery.toLowerCase().trim().split(/\s+/).filter(Boolean)
+  const sectionGroups = WORKSPACE_GROUPS.map(({ label, sections }) => ({
+    label,
+    sections: sections.flatMap((id) => {
+      const section = sectionById.get(id)
+      if (!section) return []
+      const text = `${label} ${section.label} ${section.id.replaceAll("_", " ")}`.toLowerCase()
+      return searchTerms.every((term) => text.includes(term)) ? [section] : []
+    }),
+  })).filter(({ sections }) => sections.length > 0)
+
+  function renderSectionMenu(variant: "desktop" | "mobile") {
+    return (
+      <>
+        <div className="relative shrink-0">
+          <Search size={16} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <input
+            ref={variant === "mobile" ? mobileSectionSearch : undefined}
+            type="search"
+            aria-label="Find an admin workspace"
+            value={sectionQuery}
+            placeholder="Find a workspace…"
+            onChange={(event) => setSectionQuery(event.target.value)}
+            className="min-h-11 w-full rounded-xl border border-slate-700 bg-[#0a1424] py-2 pl-9 pr-3 text-base text-white outline-none placeholder:text-slate-400 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 sm:text-sm"
+          />
+        </div>
+        <nav aria-label="Admin workspaces" className="min-h-0 space-y-4 overflow-y-auto overscroll-contain pr-1">
+          {sectionGroups.length === 0 && <p role="status" className="p-3 text-sm text-slate-300">No workspaces match your search.</p>}
+          {sectionGroups.map((group) => (
+            <div key={group.label}>
+              <p className="mb-1 px-2 text-[11px] font-semibold uppercase tracking-[0.13em] text-slate-400">{group.label}</p>
+              <div className="space-y-0.5">
+                {group.sections.map((item) => {
+                  const current = tab === item.id
+                  const countSource = COUNT_SOURCE[item.id]
+                  const count = countSource && dataState[countSource]?.ready ? item.count : undefined
+                  return (
+                    <a
+                      key={item.id}
+                      href={`/admin?section=${item.id}`}
+                      aria-current={current ? "page" : undefined}
+                      onClick={(event) => {
+                        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+                        event.preventDefault()
+                        goToSection(item.id)
+                      }}
+                      className={`flex min-h-11 items-center gap-2.5 rounded-xl border px-2.5 py-2 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-cyan-300 ${current ? "border-cyan-400/30 bg-cyan-400/10 text-cyan-100" : "border-transparent text-slate-300 hover:bg-slate-800 hover:text-white"}`}
+                    >
+                      <span aria-hidden="true" className="shrink-0">{item.icon}</span>
+                      <span className="min-w-0 flex-1">{item.label}</span>
+                      {count !== undefined && <span className="shrink-0 rounded-md bg-slate-950/60 px-1.5 py-0.5 text-[11px] tabular-nums text-slate-300">{count}</span>}
+                    </a>
+                  )
+                })}
+              </div>
+            </div>
+          ))}
+        </nav>
+      </>
+    )
+  }
+
   const SaveCancel = ({ onSave, onCancel }: { onSave: () => void; onCancel: () => void }) => (
     <div className="flex gap-3 pt-2">
       <button
@@ -1332,38 +1533,118 @@ export default function AdminPage() {
             </div>
           </div>
           <div className="flex shrink-0 items-center gap-2">
-            <a href="/admin?section=student_feedback" aria-label="Feedback inbox" title="Feedback inbox" className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-2.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/20">
+            <a href="/admin?section=student_feedback" onClick={(event) => {
+              if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+              event.preventDefault()
+              goToSection("student_feedback")
+            }} aria-label="Feedback inbox" title="Feedback inbox" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-2.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/20">
               <MessageCircle size={16}/><span className="hidden sm:inline">Feedback</span>
             </a>
-            <a href="/admin/profiles" aria-label="User profiles" title="User profiles" className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-slate-300 transition hover:bg-slate-800 hover:text-cyan-300"><Users size={16}/><span className="hidden md:inline text-xs">Profiles</span></a>
-            <button type="button" onClick={signOut} aria-label="Sign out" title="Sign out" className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-slate-300 transition hover:bg-slate-800 hover:text-rose-300"><LogOut size={16}/><span className="hidden md:inline text-xs">Sign out</span></button>
+            <a href="/admin/profiles" aria-label="User profiles" title="User profiles" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2 text-slate-300 transition hover:bg-slate-800 hover:text-cyan-300"><Users size={16}/><span className="hidden md:inline text-xs">Profiles</span></a>
+            <button type="button" onClick={signOut} aria-label="Sign out" title="Sign out" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2 text-slate-300 transition hover:bg-slate-800 hover:text-rose-300"><LogOut size={16}/><span className="hidden md:inline text-xs">Sign out</span></button>
           </div>
         </div>
       </header>
 
       {msg && (
-        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-cyan-500 text-slate-900 font-semibold text-sm px-5 py-2.5 rounded-full shadow-lg animate-in fade-in">
+        <div role="status" className="fixed left-1/2 top-20 z-50 max-w-[calc(100%-1.5rem)] -translate-x-1/2 break-words rounded-xl bg-cyan-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-lg motion-safe:animate-in motion-safe:fade-in">
           {msg}
         </div>
       )}
 
-  <div className="mx-auto flex max-w-[1500px] min-w-0 gap-4 px-3 py-4 sm:px-4 sm:py-6 lg:gap-6 lg:px-6">
-  <aside className="hidden h-[calc(100vh-10rem)] w-64 shrink-0 flex-col rounded-2xl border border-slate-800 bg-slate-900/70 p-3 lg:flex">
-    <div className="border-b border-slate-800 px-3 pb-4"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-400">Control centre</p><p className="mt-1 text-sm text-slate-400">Manage TobixFuoye</p></div>
-    <nav className="min-h-0 flex-1 space-y-1 overflow-y-auto pt-3" aria-label="Admin sections">
-      {tabs.map((t) => <button key={t.id} onClick={() => setTab(t.id)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-xs font-medium transition-colors ${tab === t.id ? "bg-cyan-500 font-semibold text-slate-950" : "text-slate-400 hover:bg-slate-800 hover:text-white"}`}>{t.icon}<span className="min-w-0 flex-1 truncate">{t.label}</span>{t.count !== undefined && <span className={`rounded-full px-1.5 py-0.5 text-[10px] ${tab === t.id ? "bg-slate-950/20" : "bg-slate-800"}`}>{t.count}</span>}</button>)}
-    </nav>
-  </aside>
-  <main className="min-w-0 flex-1">
-  <div className="sticky top-[53px] z-40 mb-3 rounded-xl bg-[#080d17]/95 pb-2 pt-1 backdrop-blur-md lg:hidden"><label htmlFor="admin-section" className="sr-only">Admin section</label><select id="admin-section" value={tab} onChange={(event) => setTab(event.target.value as Tab)} className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm text-white">{tabs.map((t) => <option key={t.id} value={t.id}>{t.label}{t.count !== undefined ? ` (${t.count})` : ""}</option>)}</select></div>
-
-  {loading ? (
-          <div className="flex items-center gap-3 text-slate-400 text-sm py-20 justify-center">
-            <div className="w-5 h-5 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
-            Loading...
+      <div className="mx-auto flex max-w-[1500px] min-w-0 gap-5 px-3 py-3 sm:px-4 sm:py-5 lg:px-6">
+        <aside className="sticky top-[80px] hidden max-h-[calc(100dvh-96px)] w-64 shrink-0 flex-col gap-4 self-start rounded-2xl border border-slate-800 bg-slate-900/70 p-3 lg:flex">
+          <div className="shrink-0 border-b border-slate-800 px-1 pb-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.17em] text-cyan-300">Control centre</p>
+            <p className="mt-1 text-sm text-slate-300">TobixFuoye workspaces</p>
           </div>
-        ) : (
-          <>
+          {renderSectionMenu("desktop")}
+        </aside>
+
+        <main id="admin-workspace" className="min-w-0 flex-1">
+          <div className="mb-4 space-y-2 lg:hidden">
+            <button
+              ref={mobileSectionButton}
+              type="button"
+              aria-expanded={sectionMenuOpen}
+              aria-controls="mobile-admin-workspaces"
+              onClick={() => {
+                if (sectionMenuOpen) setSectionQuery("")
+                setSectionMenuOpen(!sectionMenuOpen)
+              }}
+              className="flex min-h-12 w-full items-center gap-3 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-left text-sm font-semibold text-white outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+            >
+              <Layers size={17} aria-hidden="true" className="shrink-0 text-cyan-300" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">Choose workspace</span>
+                <span className="block truncate">{activeSection?.label}</span>
+              </span>
+              {sectionMenuOpen ? <ChevronUp size={17} aria-hidden="true" /> : <ChevronDown size={17} aria-hidden="true" />}
+            </button>
+            {sectionMenuOpen && (
+              <div
+                id="mobile-admin-workspaces"
+                className="flex max-h-[min(60dvh,28rem)] flex-col gap-3 rounded-xl border border-slate-700 bg-slate-900 p-3"
+                onKeyDown={(event) => {
+                  if (event.key !== "Escape") return
+                  event.stopPropagation()
+                  setSectionMenuOpen(false)
+                  setSectionQuery("")
+                  mobileSectionButton.current?.focus()
+                }}
+              >
+                {renderSectionMenu("mobile")}
+              </div>
+            )}
+          </div>
+
+          <div className="mb-5 flex min-w-0 items-center justify-between gap-3 border-b border-slate-800 pb-3">
+            <div className="min-w-0">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.17em] text-cyan-300">{activeGroup}</p>
+              <h1 ref={workspaceHeading} tabIndex={-1} className="mt-1 break-words text-xl font-bold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 sm:text-2xl">
+                {activeSection?.label ?? "Admin workspace"}
+              </h1>
+            </div>
+            {canRenderWorkspace && activeKeys.length > 0 && (
+              <button
+                type="button"
+                onClick={() => void refreshAdminData(activeKeys, true)}
+                disabled={refreshing}
+                aria-label={refreshing ? "Refreshing workspace" : "Refresh workspace"}
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-2.5 text-xs font-semibold text-slate-200 outline-none hover:bg-slate-800 focus-visible:ring-2 focus-visible:ring-cyan-300 disabled:opacity-70 sm:px-3"
+              >
+                <RefreshCw size={15} aria-hidden="true" className={refreshing ? "motion-safe:animate-spin" : undefined} />
+                <span className="hidden sm:inline">{refreshing ? "Refreshing…" : "Refresh"}</span>
+              </button>
+            )}
+          </div>
+
+          {refreshing && <p role="status" className="sr-only">Refreshing {activeSection?.label}. The current records are still available.</p>}
+
+          {failedKeys.length > 0 && (
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300/30 bg-amber-300/10 px-3 py-2">
+              <p role="status" className="text-sm text-amber-100">
+                {canRenderWorkspace ? "Showing previously loaded information." : "This workspace couldn't finish loading."} Try again to load {failedKeys.map((key) => DATA_LABEL[key]).join(", ")}.
+              </p>
+              <button
+                type="button"
+                onClick={() => void refreshAdminData(failedKeys, true)}
+                className="inline-flex min-h-11 shrink-0 items-center rounded-lg border border-amber-300/40 px-3 text-sm font-semibold text-amber-100 outline-none hover:bg-amber-300/10 focus-visible:ring-2 focus-visible:ring-amber-200"
+              >
+                Retry
+              </button>
+            </div>
+          )}
+
+          {!canRenderWorkspace ? (
+            !firstLoadFailed && (
+              <div role="status" className="flex items-center justify-center gap-3 rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-12 text-sm text-slate-300">
+                <Loader2 size={18} aria-hidden="true" className="text-cyan-300 motion-safe:animate-spin" />
+                Loading {sectionResolved ? activeSection?.label ?? "workspace" : "workspace"}…
+              </div>
+            )
+          ) : (
+            <>
             {/* ===== ACCOMMODATIONS ===== */}
             {tab === "accommodations" && (
               <div className="space-y-5">
@@ -1979,7 +2260,7 @@ export default function AdminPage() {
                   {blogPosts.map((p) => (
                     <div
                       key={p.id}
-                      className="bg-slate-900/60 border border-slate-700/50 rounded-2xl p-5 flex items-start justify-between gap-4"
+                      className="bg-slate-900/60 border border-slate-700/50 rounded-2xl p-4 flex min-w-0 flex-col items-stretch gap-3 sm:flex-row sm:items-start sm:justify-between sm:p-5"
                     >
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-1">
@@ -1994,7 +2275,7 @@ export default function AdminPage() {
                           </span>
                           <span className="text-slate-600 text-xs">{p.views} views</span>
                         </div>
-                        <h3 className="font-semibold text-white text-sm">{p.title}</h3>
+                        <h3 className="break-words font-semibold text-white text-sm">{p.title}</h3>
                         <p className="text-slate-400 text-xs mt-1 line-clamp-1">{p.excerpt}</p>
                         <div className="flex flex-wrap gap-1 mt-2">
                           {p.tags?.map((tag) => (
@@ -2004,10 +2285,10 @@ export default function AdminPage() {
                           ))}
                         </div>
                       </div>
-                      <div className="flex gap-2 shrink-0">
+                      <div className="flex shrink-0 flex-wrap gap-2">
                         <button
                           onClick={() => togglePublishBlog(p)}
-                          className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg transition-colors ${
+                          className={`flex min-h-11 items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg transition-colors ${
                             p.published
                               ? "bg-slate-800 hover:bg-slate-700 text-slate-300"
                               : "bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400"
@@ -3060,7 +3341,7 @@ export default function AdminPage() {
                 <div className={`md:w-80 md:shrink-0 flex flex-col gap-3 md:overflow-y-auto ${selectedPartnerApp ? "hidden md:flex" : "flex"}`}>
                   <div className="flex items-center justify-between">
                     <h2 className="text-base font-bold text-white">Partner Applications</h2>
-                    <button onClick={fetchAll} className="text-slate-400 hover:text-white p-1">
+                    <button type="button" aria-label="Refresh partner applications" disabled={dataState.applications?.pending} onClick={() => void refreshAdminData(["applications"], true)} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white disabled:opacity-60">
                       <RefreshCw size={14} />
                     </button>
                   </div>
@@ -3587,8 +3868,6 @@ export default function AdminPage() {
                 </div>
               </div>
             )}
-          </>
-        )}
 
         {/* ===== ROOMMATE MATCHING TAB ===== */}
         {tab === "roommate_matching" && (() => {
@@ -3735,7 +4014,7 @@ export default function AdminPage() {
                       </>
                     )}
                   </button>
-                  <button onClick={fetchAll} className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs px-4 py-2 rounded-xl transition-colors">
+                  <button type="button" disabled={dataState.roommates?.pending} onClick={() => void refreshAdminData(["roommates"], true)} className="flex min-h-11 items-center gap-2 rounded-xl bg-slate-800 px-4 py-2 text-xs text-slate-300 transition-colors hover:bg-slate-700 disabled:opacity-60">
                     <RefreshCw size={13} /> Refresh
                   </button>
                 </div>
@@ -4001,8 +4280,10 @@ export default function AdminPage() {
                     <option value="expired">Expired</option>
                   </select>
                   <button
-                    onClick={fetchAll}
-                    className="flex items-center gap-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-lg transition-colors"
+                    type="button"
+                    disabled={dataState.bookingGroups?.pending}
+                    onClick={() => void refreshAdminData(["bookingGroups"], true)}
+                    className="flex min-h-11 items-center gap-1.5 rounded-lg bg-slate-800 px-3 py-1.5 text-xs text-slate-300 transition-colors hover:bg-slate-700 disabled:opacity-60"
                   >
                     <RefreshCw size={12} /> Refresh
                   </button>
@@ -4183,7 +4464,8 @@ export default function AdminPage() {
         {/* Security — Manage access code and settings PIN. Protected by
           settings PIN verification before any changes can be made. */}
         {tab === "security" && <SecurityTab />}
-
+            </>
+          )}
         </main>
         </div>
         </div>
@@ -4191,3 +4473,4 @@ export default function AdminPage() {
 }
 
       
+
