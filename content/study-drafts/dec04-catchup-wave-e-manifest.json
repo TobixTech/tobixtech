@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Africa/Lagos",
+  "phase": "catch-up",
+  "sets": [
+    {
+      "lane": "0920",
+      "code": "SOC 109",
+      "exam": "119435c1-f4fa-51fb-a057-034efc05ada5",
+      "resource": "5335b7ca-d91d-5719-b2d3-5c42d1779b86",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "302f62b4-5d26-4672-9e8d-1f8abdfdea3f"
+      ],
+      "slug": "soc-109-sociology-of-education",
+      "questions": 100,
+      "digest": "f852af32b043ee0b4557b7023877035e",
+      "packet_sha": "4566548975065f3fc3eb44e79c47ad78e9d794f51ed06c665aedcd4ca37a0305"
+    },
+    {
+      "lane": "0920",
+      "code": "ACC 209",
+      "exam": "2b088151-5977-59bc-a082-c25691f79486",
+      "resource": "af9462b9-294e-5610-bcc6-00026a8d3391",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "7993db80-dc06-456a-bcd6-a06a626f1ecd"
+      ],
+      "slug": "acc-209-introduction-to-ifrs",
+      "questions": 100,
+      "digest": "7dfc0193d1d57cb38208cb5139bc9f8c",
+      "packet_sha": "f101ae012b6ed15877c0fc58c5be91ef8aa2d092d9020230796e783ecd5558fc"
+    },
+    {
+      "lane": "0920",
+      "code": "SOC 106",
+      "exam": "0f7a0785-77ff-5225-949c-eb443cee1abe",
+      "resource": "ef4162f6-20cc-5212-bf92-3710a3783b9f",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "dfff4bb9-4a1c-4049-9d80-9e6822a285c2"
+      ],
+      "slug": "soc-106-structures-of-nigeria-society",
+      "questions": 100,
+      "digest": "cd5981b630bb6177a662cd999690f176",
+      "packet_sha": "4cca8fd25b940087ad2330c3e1230e461b2b65a4809bb706b241f8748051982b"
+    },
+    {
+      "lane": "0920",
+      "code": "SOC 105",
+      "exam": "adb100e9-77ad-5175-9bec-0a6fe51def0b",
+      "resource": "6608eecd-a99b-5e96-88a6-a264f23b6007",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "9dc4fbae-8340-42a1-854f-c1dd4f01f8c2"
+      ],
+      "slug": "soc-105-people-and-culture",
+      "questions": 100,
+      "digest": "46102e1af934138db172dea4e992b5aa",
+      "packet_sha": "d9678fcc3a2cfc49315717ef18fa764dfae17ff3c0e4b667495aa85810e3f1aa"
+    },
+    {
+      "lane": "0920",
+      "code": "SOC 111",
+      "exam": "e72ae6a0-c07a-51f6-bb3e-9f1302d00ff6",
+      "resource": "1a61eee1-c4b4-5978-879f-24796ae1f2a4",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "9f1a339f-0d02-4c68-87f9-c584f4f0af50"
+      ],
+      "slug": "soc-111-sociology-of-mass-communication",
+      "questions": 100,
+      "digest": "fd55378bdd8c1b59a5aea77ea5af9428",
+      "packet_sha": "dbd15a498bd4c5ac07adfcb4922e57f07b9e7089d73cade05a3ff481ec641972"
+    }
+  ]
+}
