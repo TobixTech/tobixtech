@@ -1,343 +1,265 @@
 "use client"
 
-import { Fragment, useState } from "react"
+import { useMemo, useState } from "react"
 import Link from "next/link"
-import { Search, Mail, MessageCircle, ChevronDown, ChevronUp, Send, Loader2 } from "lucide-react"
 
-type Profile = {
+export type LearningSummary = {
+  submitted: number
+  lastSubmission: string | null
+  lastCbtStart: string | null
+  guideOpens: number
+  lastGuideOpen: string | null
+  lastTalk: string | null
+  talkActions: number
+  cbtComplete: boolean
+  guideComplete: boolean
+  talkComplete: boolean
+  sharing: { shares: number; visitors: number; newProfiles: number; links: number } | null
+}
+
+export type Profile = {
   id: string
-  email: string | null
-  device_fingerprint: string
+  registered: boolean
   name: string | null
+  email: string | null
   whatsapp: string | null
-  gender: string | null
   level: string | null
   faculty: string | null
-  first_seen_at: string
-  last_seen_at: string
+  first_seen_at: string | null
+  last_seen_at: string | null
   email_collected_at: string | null
   email_source: string | null
-  interests: Record<string, string[]> | null
-  page_views: number
-  ai_conversations: number
-  engagement_score: number
-  metadata: Record<string, string> | null
-  sharing?: {shares:number;visitors:number;newProfiles:number;links:number}
+  engagement_score: number | null
+  page_views: number | null
+  ai_conversations: number | null
+  activity: LearningSummary
+}
+
+const button = "inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-slate-700 px-3 text-sm font-medium text-slate-200 hover:bg-slate-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 disabled:opacity-40"
+const field = "mt-1 w-full min-h-11 min-w-0 rounded-lg border border-slate-700 bg-slate-950 px-3 text-sm text-white placeholder:text-slate-400 focus-visible:outline-2 focus-visible:outline-cyan-300"
+const formatter = new Intl.DateTimeFormat("en-NG", { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Lagos" })
+const time = (s: string | null) => s ? Date.parse(s) || 0 : 0
+const showCount = (n: number, complete: boolean) => complete ? n : n ? `${n}+` : "—"
+const perPage = 20
+const sourceName = (profile: Profile) => profile.email_source?.trim() || "Unknown source"
+const displayName = (profile: Profile) => profile.name?.trim() || (profile.registered ? "Unnamed student" : "Visitor profile")
+
+function ActivityDate({ value, fallback = "Not recorded" }: { value: string | null; fallback?: string }) {
+  return value && time(value) ? <time dateTime={value}>{formatter.format(time(value))}</time> : <>{fallback}</>
+}
+
+function latest(p: Profile) {
+  const candidates: [string, string | null][] = [
+    ["Submitted CBT", p.activity.lastSubmission],
+    ["Opened study guide", p.activity.lastGuideOpen],
+    ["Started CBT", p.activity.lastCbtStart],
+    ["Talk activity", p.activity.lastTalk],
+    ["Profile seen", p.last_seen_at],
+  ]
+  return candidates.sort((a, b) => time(b[1]) - time(a[1]))[0]
+}
+
+function Stat({ title, count, when, available = true }: { title: string; count: number; when: string | null; available?: boolean }) {
+  return <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/60 p-2.5 sm:p-3">
+    <dt className="text-xs font-medium text-slate-300">{title}</dt>
+    <dd className="mt-0.5 text-lg font-semibold tabular-nums text-cyan-100">{showCount(count, available)}</dd>
+    <dd className="mt-0.5 break-words text-xs leading-relaxed text-slate-400"><ActivityDate value={when} fallback={available ? "None in last 30 days" : "Data incomplete"} /></dd>
+  </div>
 }
 
 export function UserProfilesAdmin({ initialProfiles }: { initialProfiles: Profile[] }) {
-  const [profiles, setProfiles] = useState(initialProfiles)
+  const [view, setView] = useState<"activity" | "email">("activity")
   const [search, setSearch] = useState("")
-  const [filter, setFilter] = useState<"all" | "with_email" | "no_email" | "high_engagement">("all")
+  const [filter, setFilter] = useState("registered")
+  const [level, setLevel] = useState("")
+  const [sort, setSort] = useState("recent")
+  const [page, setPage] = useState(0)
   const [expanded, setExpanded] = useState<string | null>(null)
-  const [sendingEmail, setSendingEmail] = useState<string | null>(null)
-  const [emailSubject, setEmailSubject] = useState("")
-  const [emailBody, setEmailBody] = useState("")
+  const [compose, setCompose] = useState<string | null>(null)
+  const [subject, setSubject] = useState("")
+  const [body, setBody] = useState("")
+  const [review, setReview] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [mailResult, setMailResult] = useState<{ id: string; text: string } | null>(null)
 
-  const filteredProfiles = profiles.filter((p) => {
-    // Search filter
-    const searchLower = search.toLowerCase()
-    const matchesSearch =
-      !search ||
-      p.email?.toLowerCase().includes(searchLower) ||
-      p.name?.toLowerCase().includes(searchLower) ||
-      p.whatsapp?.includes(search) ||
-      p.device_fingerprint.includes(search)
+  const emailProfiles = useMemo(() => initialProfiles.filter(p => Boolean(p.email?.trim())), [initialProfiles])
+  const directoryStats = useMemo(() => {
+    const sources = new Map<string, number>()
+    for (const p of emailProfiles) sources.set(sourceName(p), 1 + (sources.get(sourceName(p)) ?? 0))
+    return {
+      sources: [...sources.entries()].sort((a, b) => b[1] - a[1]),
+      registered: initialProfiles.filter(p => p.registered).length,
+      levels: [...new Set(initialProfiles.flatMap(p => p.level ? [p.level] : []))].sort((a, b) => a.localeCompare(b, "en", { numeric: true })),
+    }
+  }, [emailProfiles, initialProfiles])
 
-    // Category filter
-    const matchesFilter =
-      filter === "all" ||
-      (filter === "with_email" && p.email) ||
-      (filter === "no_email" && !p.email) ||
-      (filter === "high_engagement" && p.engagement_score >= 10)
+  const matches = useMemo(() => {
+    const q = search.trim().toLowerCase()
+    const population = view === "email" ? emailProfiles : initialProfiles
+    return population.filter(p => {
+      if (view === "email" && filter !== "all" && sourceName(p) !== filter) return false
+      if (view === "activity") {
+        if (level && p.level !== level) return false
+        if (filter === "registered" && !p.registered) return false
+        if (filter === "submitted" && !p.activity.submitted) return false
+        if (filter === "guides" && !p.activity.guideOpens) return false
+        if (filter === "engaged" && (p.engagement_score ?? 0) < 10) return false
+      }
+      return !q || [p.name, p.email, p.faculty, p.level].some(value => value?.toLowerCase().includes(q))
+    }).sort((a, b) => {
+      if (sort === "name") return displayName(a).localeCompare(displayName(b))
+      if (sort === "submitted") return b.activity.submitted - a.activity.submitted || time(b.activity.lastSubmission) - time(a.activity.lastSubmission)
+      if (sort === "guides") return b.activity.guideOpens - a.activity.guideOpens || time(b.activity.lastGuideOpen) - time(a.activity.lastGuideOpen)
+      if (view === "email") return time(b.email_collected_at) - time(a.email_collected_at)
+      return time(latest(b)[1]) - time(latest(a)[1])
+    })
+  }, [emailProfiles, filter, initialProfiles, level, search, sort, view])
 
-    return matchesSearch && matchesFilter
-  })
+  const visible = matches.slice(page * perPage, (page + 1) * perPage)
+  const partial = initialProfiles.some(p => !p.activity.cbtComplete || !p.activity.guideComplete || !p.activity.talkComplete)
 
-  const sendEmail = async (profile: Profile) => {
-    if (!profile.email || !emailSubject.trim() || !emailBody.trim()) return
-    setSendingEmail(profile.id)
+  function changeView(next: typeof view) {
+    if (next === view || sending) return
+    setView(next)
+    setSearch("")
+    setFilter(next === "email" ? "all" : "registered")
+    setSort("recent")
+    setLevel("")
+    setPage(0)
+    setExpanded(null)
+    setCompose(null)
+    setReview(false)
+    setSubject("")
+    setBody("")
+  }
 
+  function openCompose(id: string) {
+    if (sending) return
+    setCompose(compose === id ? null : id)
+    setReview(false)
+    setSubject("")
+    setBody("")
+    setMailResult(null)
+  }
+
+  async function sendEmail(p: Profile) {
+    if (!p.email || compose !== p.id || !subject.trim() || !body.trim() || !review || sending) return
+    setSending(true)
+    setMailResult(null)
+    setReview(false)
     try {
       const res = await fetch("/api/admin/email/broadcast", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          type: "custom",
-          emails: [profile.email],
-          subject: emailSubject,
-          body: emailBody,
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ type: "custom", emails: [p.email], subject: subject.trim(), body: body.trim() }),
       })
-
-      if (res.ok) {
-        alert("Email sent successfully!")
-        setEmailSubject("")
-        setEmailBody("")
-        setExpanded(null)
+      const result = await res.json().catch(() => null)
+      if (res.ok && result?.ok === true && result?.sent === 1) {
+        setMailResult({ id: p.id, text: "The provider accepted the email. Delivery is not confirmed." })
+        setCompose(null)
+        setSubject("")
+        setBody("")
       } else {
-        alert("Failed to send email")
+        setMailResult({ id: p.id, text: typeof result?.error === "string" ? result.error : "The email service did not confirm acceptance. Check send records before retrying." })
       }
     } catch {
-      alert("Error sending email")
+      setMailResult({ id: p.id, text: "Send status is unknown. Check send records before retrying." })
     } finally {
-      setSendingEmail(null)
+      setSending(false)
     }
   }
 
-  return (
-    <div>
-      {/* Filters */}
-      <div className="flex flex-col sm:flex-row gap-4 mb-6">
-        <div className="relative flex-1">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by email, name, or fingerprint..."
-            className="w-full bg-slate-900/60 border border-slate-700 rounded-lg pl-10 pr-4 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50"
-          />
-        </div>
-        <div className="flex gap-2">
-          {(["all", "with_email", "no_email", "high_engagement"] as const).map((f) => (
-            <button
-              key={f}
-              onClick={() => setFilter(f)}
-              className={`px-3 py-2 text-xs rounded-lg border transition-colors ${
-                filter === f
-                  ? "bg-cyan-500/20 border-cyan-500/50 text-cyan-300"
-                  : "bg-slate-900/60 border-slate-700 text-slate-400 hover:text-white"
-              }`}
-            >
-              {f === "all" && "All"}
-              {f === "with_email" && "Has Email"}
-              {f === "no_email" && "No Email"}
-              {f === "high_engagement" && "Engaged"}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Profiles table */}
-      <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
-              <tr className="border-b border-slate-800">
-                <th className="px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wide">
-                  User
-                </th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wide">
-                  Email
-                </th>
-                <th className="px-4 py-3 text-center text-xs font-semibold text-slate-400 uppercase tracking-wide">
-                  Engagement
-                </th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wide">
-                  Source
-                </th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-slate-400 uppercase tracking-wide">
-                  Last Seen
-                </th>
-                <th className="px-4 py-3 text-center text-xs font-semibold text-slate-400 uppercase tracking-wide">
-                  Actions
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-800">
-              {filteredProfiles.map((p) => (
-                <Fragment key={p.id}>
-                  <tr className="hover:bg-slate-800/40 transition-colors">
-                    <td className="px-4 py-3">
-                      <div>
-                        <p className="text-sm text-white font-medium">
-                          <Link className="text-cyan-200 underline-offset-4 hover:underline" href={`/admin/profiles/${encodeURIComponent(p.id)}`}>{p.name || "Anonymous"}</Link>
-                        </p>
-                        <p className="text-xs text-slate-500 font-mono">
-                          {p.device_fingerprint.slice(0, 12)}...
-                        </p>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3">
-                      {p.email ? (
-                        <span className="text-sm text-emerald-400">{p.email}</span>
-                      ) : (
-                        <span className="text-sm text-slate-500">—</span>
-                      )}
-                    </td>
-                    <td className="px-4 py-3 text-center">
-                      <div className="inline-flex items-center gap-2">
-                        <span
-                          className={`px-2 py-1 rounded text-xs font-medium ${
-                            p.engagement_score >= 20
-                              ? "bg-emerald-500/20 text-emerald-300"
-                              : p.engagement_score >= 10
-                                ? "bg-cyan-500/20 text-cyan-300"
-                                : "bg-slate-700 text-slate-400"
-                          }`}
-                        >
-                          {p.engagement_score}
-                        </span>
-                        <span className="text-xs text-slate-500">
-                          {p.page_views}pv / {p.ai_conversations}ai
-                        </span>
-                      </div>
-                    </td>
-                    <td className="px-4 py-3">
-                      {p.email_source ? (
-                        <span className="text-xs px-2 py-1 rounded bg-violet-500/20 text-violet-300">
-                          {p.email_source}
-                        </span>
-                      ) : (
-                        <span className="text-slate-500">—</span>
-                      )}
-                    </td>
-                    <td className="px-4 py-3">
-                      <span className="text-sm text-slate-400">
-                        {new Date(p.last_seen_at).toLocaleDateString("en-NG", {
-                          day: "numeric",
-                          month: "short",
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 text-center">
-                      <div className="flex items-center justify-center gap-2">
-                        <Link className="inline-flex min-h-11 items-center rounded px-2 text-xs text-cyan-200 hover:bg-slate-800" href={`/admin/profiles/${encodeURIComponent(p.id)}`}>Activity</Link>
-                        {p.email && (
-                          <button
-                            onClick={() => setExpanded(expanded === p.id ? null : p.id)}
-                            className="p-1.5 rounded hover:bg-slate-700 text-slate-400 hover:text-cyan-400 transition-colors"
-                            title="Send email"
-                          >
-                            <Mail size={14} />
-                          </button>
-                        )}
-                        {p.whatsapp && (
-                          <a
-                            href={`https://wa.me/${p.whatsapp.replace(/\D/g, "")}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-1.5 rounded hover:bg-slate-700 text-slate-400 hover:text-emerald-400 transition-colors"
-                            title="WhatsApp"
-                          >
-                            <MessageCircle size={14} />
-                          </a>
-                        )}
-                        <button
-                          onClick={() => setExpanded(expanded === p.id ? null : p.id)}
-                          className="p-1.5 rounded hover:bg-slate-700 text-slate-400 hover:text-white transition-colors"
-                        >
-                          {expanded === p.id ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                  {expanded === p.id && (
-                    <tr key={`${p.id}-expanded`}>
-                      <td colSpan={6} className="px-4 py-4 bg-slate-800/40">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                          {/* Profile details */}
-                          <div className="space-y-3">
-                            <h4 className="text-sm font-semibold text-white">Profile Details</h4>
-                            <div className="mt-3 rounded-xl border border-cyan-500/20 bg-cyan-400/5 p-3"><p className="text-xs font-semibold text-cyan-300">Exam sharing impact</p><div className="mt-3 grid grid-cols-3 gap-2 text-center"><div><strong className="block text-lg text-white">{p.sharing?.shares??0}</strong><span className="text-[10px] text-slate-400">Shares</span></div><div><strong className="block text-lg text-white">{p.sharing?.visitors??0}</strong><span className="text-[10px] text-slate-400">Visitors</span></div><div><strong className="block text-lg text-white">{p.sharing?.newProfiles??0}</strong><span className="text-[10px] text-slate-400">New profiles</span></div></div><p className="mt-2 text-[11px] text-slate-400">{p.sharing?.links??0} attributed exam links. Counts are not verified social posts.</p></div>
-                            <div className="grid grid-cols-2 gap-2 text-xs">
-                              <div>
-                                <span className="text-slate-500">Gender:</span>
-                                <span className="ml-2 text-slate-300">{p.gender || "—"}</span>
-                              </div>
-                              <div>
-                                <span className="text-slate-500">Level:</span>
-                                <span className="ml-2 text-slate-300">{p.level || "—"}</span>
-                              </div>
-                              <div>
-                                <span className="text-slate-500">Faculty:</span>
-                                <span className="ml-2 text-slate-300">{p.faculty || "—"}</span>
-                              </div>
-                              <div>
-                                <span className="text-slate-500">Device:</span>
-                                <span className="ml-2 text-slate-300">
-                                  {p.metadata?.device || "—"}
-                                </span>
-                              </div>
-                            </div>
-                            {p.interests && Object.keys(p.interests).length > 0 && (
-                              <div>
-                                <span className="text-slate-500 text-xs">Interests:</span>
-                                <div className="flex flex-wrap gap-1 mt-1">
-                                  {Object.entries(p.interests).map(([key, values]) =>
-                                    values.slice(0, 3).map((v) => (
-                                      <span
-                                        key={`${key}-${v}`}
-                                        className="px-2 py-0.5 text-xs rounded bg-slate-700 text-slate-300"
-                                      >
-                                        {v}
-                                      </span>
-                                    ))
-                                  )}
-                                </div>
-                              </div>
-                            )}
-                          </div>
-
-                          {/* Send email form */}
-                          {p.email && (
-                            <div className="space-y-3">
-                              <h4 className="text-sm font-semibold text-white">Send Email</h4>
-                              <input
-                                type="text"
-                                value={emailSubject}
-                                onChange={(e) => setEmailSubject(e.target.value)}
-                                placeholder="Subject"
-                                className="w-full bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50"
-                              />
-                              <textarea
-                                value={emailBody}
-                                onChange={(e) => setEmailBody(e.target.value)}
-                                placeholder="Email body (supports markdown)"
-                                rows={3}
-                                className="w-full bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 resize-none"
-                              />
-                              <button
-                                onClick={() => sendEmail(p)}
-                                disabled={
-                                  sendingEmail === p.id || !emailSubject.trim() || !emailBody.trim()
-                                }
-                                className="w-full px-4 py-2 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 disabled:opacity-50 border border-cyan-500/40 text-cyan-100 text-sm font-medium flex items-center justify-center gap-2"
-                              >
-                                {sendingEmail === p.id ? (
-                                  <Loader2 size={14} className="animate-spin" />
-                                ) : (
-                                  <Send size={14} />
-                                )}
-                                Send to {p.email}
-                              </button>
-                            </div>
-                          )}
-                        </div>
-                      </td>
-                    </tr>
-                  )}
-                </Fragment>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        {filteredProfiles.length === 0 && (
-          <div className="py-12 text-center">
-            <p className="text-slate-500">No profiles found</p>
-          </div>
-        )}
-      </div>
-
-      <p className="mt-4 text-xs text-slate-500">
-        Showing {filteredProfiles.length} of {profiles.length} profiles
-      </p>
-    </div>
-  )
+  return <div className="space-y-4">
+    <nav aria-label="Users workspace" className="flex flex-wrap gap-2">
+      <button type="button" className={button + (view === "activity" ? " border-cyan-500 bg-cyan-500/15 text-cyan-100" : "")} aria-pressed={view === "activity"} disabled={sending} onClick={() => changeView("activity")}>User activity</button>
+      <button type="button" className={button + (view === "email" ? " border-cyan-500 bg-cyan-500/15 text-cyan-100" : "")} aria-pressed={view === "email"} disabled={sending} onClick={() => changeView("email")}>Email collection</button>
+    </nav>
+    {view === "activity" ? <>
+      <h2 className="text-lg font-semibold">Registered users <span className="text-cyan-200">{directoryStats.registered}</span></h2>
+      <p className="text-sm leading-relaxed text-slate-400">Learning counts cover the last 30 days. A submission is not a pass, and opening a guide does not show that it was read. Dates use Nigeria time.</p>
+      {partial && <p role="status" className="rounded-lg border border-amber-900 bg-amber-950/40 p-3 text-sm text-amber-200">Some activity records are unavailable; a dash or + marks incomplete counts.</p>}
+    </> : <>
+      <h2 className="text-lg font-semibold">Email collection <span className="text-cyan-200">{emailProfiles.length}</span></h2>
+      <p className="text-sm text-slate-400">Collected addresses are not necessarily subscribed. Existing email preferences are checked by the sending service.</p>
+      {directoryStats.sources.length > 0 && <details className="rounded-xl border border-slate-800 bg-slate-900 p-3 text-sm"><summary className="cursor-pointer py-1 font-medium text-cyan-100">Collection sources</summary><ul className="mt-2 flex flex-wrap gap-2">{directoryStats.sources.map(([source, count]) => <li key={source} className="max-w-full break-words rounded-lg bg-slate-800 px-2.5 py-1 text-slate-200">{source}: {count}</li>)}</ul></details>}
+    </>}
+    <section aria-label="Directory filters" className="grid gap-3 rounded-xl border border-slate-800 bg-slate-900 p-3 text-sm text-slate-300 sm:grid-cols-2 lg:grid-cols-4">
+      <label>Search<input type="search" className={field} value={search} onChange={e => { setSearch(e.target.value); setPage(0) }} placeholder="Name, email, faculty or level" /></label>
+      <label>{view === "activity" ? "Show profiles" : "Collection source"}<select className={field} value={filter} onChange={e => { setFilter(e.target.value); setPage(0) }}>
+        {view === "activity" ? <>
+          <option value="registered">Registered only</option><option value="all">All profiles incl. visitors</option><option value="submitted">Submitted CBT</option><option value="guides">Opened study guide</option><option value="engaged">Engagement score 10+</option>
+        </> : <><option value="all">All sources</option>{directoryStats.sources.map(([source]) => <option key={source} value={source}>{source}</option>)}</>}
+      </select></label>
+      {view === "activity" && <label>Level<select className={field} value={level} onChange={e => { setLevel(e.target.value); setPage(0) }}><option value="">All levels</option>{directoryStats.levels.map(value => <option key={value} value={value}>{value}</option>)}</select></label>}
+      <label>Sort by<select className={field} value={sort} onChange={e => { setSort(e.target.value); setPage(0) }}>
+        <option value="recent">{view === "activity" ? "Last recorded activity" : "Recently collected"}</option><option value="name">Name A–Z</option>
+        {view === "activity" && <><option value="submitted">Most CBT submissions</option><option value="guides">Most guide opens</option></>}
+      </select></label>
+    </section>
+    <p aria-live="polite" className="text-sm text-slate-400">{matches.length ? `Showing ${page * perPage + 1}–${Math.min((page + 1) * perPage, matches.length)} of ${matches.length}` : "No profiles match these filters."}</p>
+    <ul className="space-y-2">
+      {visible.map(p => {
+        const [lastLabel, lastDate] = latest(p)
+        const whatsapp = p.whatsapp?.replace(/\D/g, "")
+        return <li key={p.id} className="min-w-0 rounded-xl border border-slate-800 bg-slate-900/70 p-3 sm:p-4">
+          {view === "activity" ? <>
+            <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(12rem,1.1fr)_minmax(22rem,2fr)_auto] lg:items-center">
+              <div className="min-w-0">
+                <h3 className="break-words font-semibold">{displayName(p)}</h3>
+                <p className="mt-0.5 break-words text-xs text-slate-400">{[p.level, p.faculty].filter(Boolean).join(" · ") || (p.registered ? "Registered account" : "Visitor profile")}</p>
+                {!p.registered && (p.level || p.faculty) && <p className="text-xs text-slate-400">Visitor profile</p>}
+              </div>
+              <dl className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3">
+                <div className="col-span-2 min-w-0 rounded-xl border border-slate-800 bg-slate-950/60 p-2.5 sm:col-span-1 sm:p-3">
+                  <dt className="text-xs font-medium text-slate-300">Latest recorded activity</dt>
+                  <dd className="mt-0.5 text-sm font-semibold text-cyan-100">{time(lastDate) ? lastLabel : "No record"}</dd>
+                  <dd className="mt-0.5 break-words text-xs leading-relaxed text-slate-400"><ActivityDate value={lastDate} /></dd>
+                </div>
+                <Stat title="CBTs submitted" count={p.activity.submitted} when={p.activity.lastSubmission} available={p.activity.cbtComplete} />
+                <Stat title="Study guide opens" count={p.activity.guideOpens} when={p.activity.lastGuideOpen} available={p.activity.guideComplete} />
+              </dl>
+              <button type="button" className={button + " justify-self-start"} aria-expanded={expanded === p.id} aria-controls={`detail-${p.id}`} onClick={() => setExpanded(expanded === p.id ? null : p.id)}>{expanded === p.id ? "Hide details" : "Quick view"}</button>
+            </div>
+            {expanded === p.id && <div id={`detail-${p.id}`} className="mt-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3">
+              <dl className="grid gap-3 text-sm text-slate-200 sm:grid-cols-2 lg:grid-cols-3">
+                <div><dt className="text-xs text-slate-400">First seen</dt><dd><ActivityDate value={p.first_seen_at} /></dd></div>
+                <div><dt className="text-xs text-slate-400">Latest CBT start (30 days)</dt><dd><ActivityDate value={p.activity.lastCbtStart} fallback={p.activity.cbtComplete ? "None recorded" : "Data incomplete"} /></dd></div>
+                <div><dt className="text-xs text-slate-400">Talk likes, comments and other recorded actions (30 days)</dt><dd>{p.registered ? <>{showCount(p.activity.talkActions, p.activity.talkComplete)} · <ActivityDate value={p.activity.lastTalk} /></> : "No linked account"}</dd></div>
+                <div><dt className="text-xs text-slate-400">Site engagement</dt><dd>Score {p.engagement_score ?? "—"} · {p.page_views ?? 0} page views · {p.ai_conversations ?? 0} AI conversations</dd></div>
+                <div><dt className="text-xs text-slate-400">Attributed exam shares</dt><dd>{p.activity.sharing ? `${p.activity.sharing.links} links · ${p.activity.sharing.shares} shares · ${p.activity.sharing.visitors} visitors · ${p.activity.sharing.newProfiles} new profiles` : "Data incomplete"}</dd></div>
+              </dl>
+              <Link className={button + " mt-3 text-cyan-200"} href={`/admin/profiles/${encodeURIComponent(p.id)}`}>Open full activity history</Link>
+            </div>}
+          </> : <>
+            <div className="grid min-w-0 gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-center">
+              <div className="min-w-0"><h3 className="break-words font-semibold">{displayName(p)}</h3><p className="mt-0.5 break-all text-sm text-slate-300">{p.email}</p></div>
+              <div className="text-sm text-slate-300"><p className="break-words">{sourceName(p)}</p><p className="mt-0.5 text-xs text-slate-400"><ActivityDate value={p.email_collected_at} /></p></div>
+              <div className="flex flex-wrap gap-2"><button type="button" className={button} disabled={sending} aria-expanded={compose === p.id} onClick={() => openCompose(p.id)}>{compose === p.id ? "Close compose" : "Compose email"}</button>
+                {whatsapp && <a className={button} href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>}</div>
+            </div>
+            {compose === p.id && <div className="mt-3 grid gap-3 rounded-xl border border-slate-800 bg-slate-950/60 p-3 text-sm">
+              <p className="break-all text-slate-300">To: {p.email}</p>
+              {review ? <div className="min-w-0 rounded-lg border border-slate-700 bg-slate-900 p-3">
+                <p className="break-words font-semibold">{subject.trim()}</p><p className="mt-2 whitespace-pre-wrap break-words text-slate-300">{body.trim()}</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button type="button" className={button} onClick={() => setReview(false)}>Edit</button>
+                  <button type="button" className={button + " border-cyan-500 text-cyan-100"} onClick={() => void sendEmail(p)}>Confirm send</button>
+                </div>
+              </div> : <>
+                <label>Subject<input className={field} value={subject} disabled={sending} onChange={e => setSubject(e.target.value)} /></label>
+                <label>Message<textarea className={field + " min-h-24 py-2"} rows={4} maxLength={10000} value={body} disabled={sending} onChange={e => setBody(e.target.value)} /></label>
+                <button type="button" className={button + " justify-self-start text-cyan-100"} disabled={sending || !subject.trim() || !body.trim()} onClick={() => setReview(true)}>{sending ? "Sending…" : "Review email"}</button>
+              </>}
+            </div>}
+            {mailResult?.id === p.id && <p role="status" className="mt-2 text-sm text-slate-300">{mailResult.text}</p>}
+          </>}
+        </li>
+      })}
+    </ul>
+    {matches.length > perPage && <nav aria-label="Profile list pages" className="flex flex-wrap items-center gap-2">
+      <button type="button" className={button} disabled={!page || sending} onClick={() => setPage(page - 1)}>Previous</button>
+      <span className="px-1 text-sm text-slate-300">Page {page + 1} of {Math.ceil(matches.length / perPage)}</span>
+      <button type="button" className={button} disabled={(page + 1) * perPage >= matches.length || sending} onClick={() => setPage(page + 1)}>Next</button>
+    </nav>}
+  </div>
 }

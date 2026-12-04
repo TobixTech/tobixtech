@@ -1,9 +1,15 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import { Mail, User, Phone, Sparkles, ArrowRight } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import { getDeviceId, getLocalUserInfo, restoreUserProfile, saveUserInfo } from "@/lib/user-profile"
+
+type SavedProfile = { email: string; name: string; whatsapp?: string }
+type SubscriptionIssue = { canRetry: boolean; message: string }
+
+const preferenceEndpoint = "/api/email/preferences"
+const choiceButton = "min-h-12 w-full rounded-xl border border-cyan-500/45 bg-cyan-500/10 px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cyan-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 disabled:cursor-not-allowed disabled:opacity-50"
 
 interface EmailGateModalProps {
   onComplete: (info: { email: string; name?: string; whatsapp?: string }) => void
@@ -17,10 +23,28 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
   const [whatsapp, setWhatsapp] = useState("")
   const [step, setStep] = useState<"email" | "verify" | "details">("email")
   const [otp, setOtp] = useState("")
-  const [marketingOptIn,setMarketingOptIn]=useState(false)
-  const [cbtReminders,setCbtReminders]=useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
+  const [savedProfile, setSavedProfile] = useState<SavedProfile | null>(null)
+  const [subscriptionIssue, setSubscriptionIssue] = useState<SubscriptionIssue | null>(null)
+  const inFlight = useRef(false)
+  const modalTitleId = useId()
+  const modalDescriptionId = useId()
+  const nameFieldId = useId()
+  const phoneFieldId = useId()
+
+  function begin() {
+    if (inFlight.current) return false
+    inFlight.current = true
+    setSaving(true)
+    setError("")
+    return true
+  }
+
+  function finish() {
+    inFlight.current = false
+    setSaving(false)
+  }
 
   // Pre-fill from any existing local data
   useEffect(() => {
@@ -39,7 +63,7 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
   const handleEmailSubmit = async () => {
     const normalizedEmail=email.trim().toLowerCase()
     if(!validateEmail(normalizedEmail)){setError("Enter a valid email address");return}
-    setSaving(true);setError("")
+    if (!begin()) return
     try{
       const supabase=createClient()
       const {error}=await supabase.auth.signInWithOtp({email:normalizedEmail,options:{shouldCreateUser:true,emailRedirectTo:"https://tobixfuoye.com.ng/auth/callback"}})
@@ -47,12 +71,12 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
       setEmail(normalizedEmail)
       setStep("verify")
     }catch(e){setError(e instanceof Error?e.message:"Could not send verification code")}
-    finally{setSaving(false)}
+    finally{finish()}
   }
 
   const handleExistingProfileVerify = async () => {
-    if(!/^\d{6,8}$/.test(otp)){setError("Enter the complete 6- or 8-digit code from your email");return}
-    setSaving(true);setError("")
+    if(!/^(?:\d{6}|\d{8})$/.test(otp)){setError("Enter the complete 6- or 8-digit code from your email");return}
+    if (!begin()) return
     try{
       const supabase=createClient()
       const {error:authError}=await supabase.auth.verifyOtp({email,token:otp,type:"email"})
@@ -65,29 +89,81 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
       restoreUserProfile(profile)
       onComplete({email:profile.email,name:profile.name??undefined,whatsapp:profile.whatsapp??undefined})
     }catch(e){setError(e instanceof Error?e.message:"Verification failed")}
-    finally{setSaving(false)}
+    finally{finish()}
   }
 
-  const handleComplete = async () => {
+  // This helper is only reached by an explicit subscribe button, after the profile is saved.
+  async function subscribeToCbt(profile: SavedProfile) {
+    setSubscriptionIssue(null)
+    try {
+      const { data: { user }, error: authError } = await createClient().auth.getUser()
+      if (authError || !user?.email_confirmed_at || user.email?.trim().toLowerCase() !== profile.email) {
+        setSubscriptionIssue({ canRetry: false, message: "Your profile is saved. Sign in to the same account under Email preferences to change subscriptions." })
+        return
+      }
+      const current = await fetch(preferenceEndpoint, { credentials: "same-origin", cache: "no-store" })
+      if (!current.ok) throw new Error("Could not read your existing email preferences")
+      const { preferences } = await current.json()
+      if (typeof preferences?.cbt_updates !== "boolean") throw new Error("Unexpected preference response")
+      if (preferences.cbt_updates === true) {
+        onComplete(profile)
+        return
+      }
+      // A new default row has every channel off and no consent source. Leave older
+      // decisions alone; individual channels can be changed in Email preferences.
+      if (preferences.consent_source || preferences.opted_in === true ||
+          preferences.community_updates === true || preferences.accommodation_updates === true) {
+        setSubscriptionIssue({ canRetry: false, message: "Your profile is saved and your existing email preferences were kept. You can change them later under Email preferences." })
+        return
+      }
+      const response = await fetch(preferenceEndpoint, {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cbt_updates: true }),
+      })
+      if (response.status === 401) {
+        setSubscriptionIssue({ canRetry: false, message: "Your profile is saved. Sign in to the same account under Email preferences to change subscriptions." })
+        return
+      }
+      const outcome = await response.json().catch(() => null)
+      if (!response.ok || outcome?.ok !== true) throw new Error("Could not save your CBT email choice")
+      onComplete(profile)
+    } catch {
+      // The account was already saved. Don't roll it back or change consent on
+      // an ambiguous response. A user-requested retry will first read preferences.
+      setSubscriptionIssue({ canRetry: true, message: "Your profile is saved, but we couldn’t confirm your CBT email subscription." })
+    }
+  }
+
+  async function handleComplete(subscribe: boolean) {
     const fullName = name.trim()
     if (!fullName) {
-      setError("Enter your name to personalize your student profile.")
+      setError("Enter your name to personalise your student profile.")
       return
     }
-    setSaving(true)
+    if (!begin()) return
     try {
       const source = context === "ai_chat" ? "ai_chat" : context === "booking" ? "booking" : "modal"
-      await saveUserInfo({ email, name: fullName, whatsapp: whatsapp || undefined }, source)
-      if(marketingOptIn||cbtReminders){
-        const preferenceResponse=await fetch("/api/email/preferences",{method:"POST",headers:{"Content-Type":"application/json"},
-          body:JSON.stringify({opted_in:marketingOptIn,cbt_updates:cbtReminders})})
-        if(!preferenceResponse.ok)throw new Error("Could not save notification preferences")
-      }
-      onComplete({ email, name: fullName, whatsapp: whatsapp || undefined })
+      const profile: SavedProfile = { email: email.trim().toLowerCase(), name: fullName, whatsapp: whatsapp.trim() || undefined }
+      const saved = await saveUserInfo(profile, source)
+      if (!saved?.success) throw new Error("Unable to confirm your profile")
+      setSavedProfile(profile)
+      if (subscribe) await subscribeToCbt(profile)
+      else onComplete(profile)
     } catch {
-      setError("Something went wrong. Please try again.")
+      setError("We couldn’t create your profile. Please try again.")
     } finally {
-      setSaving(false)
+      finish()
+    }
+  }
+
+  async function retrySubscription() {
+    if (!savedProfile || !subscriptionIssue?.canRetry || !begin()) return
+    try {
+      await subscribeToCbt(savedProfile)
+    } finally {
+      finish()
     }
   }
 
@@ -101,7 +177,7 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
       benefits: [
         "Save your chat history",
         "Send booking confirmations",
-        "Notify you of price drops",
+        "Restore your profile when you sign in",
       ],
     },
     booking: {
@@ -125,13 +201,13 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
       ],
     },
     general: {
-      title: "Stay connected with Tobix",
-      subtitle: "Get updates on accommodations and admission info",
-      emailLabel: "Benefits:",
+      title: "Create or restore your profile",
+      subtitle: "Verify your email to connect your TobixFuoye student account.",
+      emailLabel: "Your student profile lets you:",
       benefits: [
-        "Accommodation alerts",
-        "Admission updates",
-        "Exclusive offers",
+        "Keep your study progress together",
+        "Connect your saved student details",
+        "Restore access with a secure code",
       ],
     },
   }
@@ -139,8 +215,8 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
   const content = contextMessages[context]
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-      <div className="relative w-full max-w-md rounded-2xl border border-slate-700/80 bg-slate-900 shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4">
+      <div role="dialog" aria-modal="true" aria-labelledby={modalTitleId} aria-describedby={modalDescriptionId} className="relative max-h-[calc(100dvh-1.5rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-slate-700/80 bg-slate-900 shadow-2xl">
         {/* Header gradient */}
         <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-cyan-500/10 to-transparent pointer-events-none" />
         
@@ -153,14 +229,21 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
           </div>
 
           {/* Title */}
-          <h2 className="text-xl font-semibold text-white text-center mb-1">
-            {content.title}
+          <h2 id={modalTitleId} className="text-xl font-semibold text-white text-center mb-1">
+            {savedProfile ? "Your profile is ready" : step === "details" ? "Create your profile" : content.title}
           </h2>
-          <p className="text-sm text-slate-400 text-center mb-6">
-            {content.subtitle}
+          <p id={modalDescriptionId} className="text-sm text-slate-400 text-center mb-6">
+            {savedProfile ? "Your account and optional email settings are separate." : step === "details" ? "Your email is verified. Add your name to finish." : content.subtitle}
           </p>
 
-          {step === "email" ? (
+          {savedProfile ? (
+            <div className="space-y-3">
+              {subscriptionIssue && <p role={subscriptionIssue.canRetry ? "alert" : "status"} className="rounded-xl border border-slate-700 bg-slate-950/60 p-3 text-sm leading-6 text-slate-200">{subscriptionIssue.message}</p>}
+              {saving && !subscriptionIssue && <p role="status" className="text-sm text-slate-300">Saving your CBT email choice…</p>}
+              {subscriptionIssue?.canRetry && <button type="button" disabled={saving} onClick={() => void retrySubscription()} className={choiceButton}>Retry CBT email subscription</button>}
+              {subscriptionIssue && <button type="button" disabled={saving} onClick={() => onComplete(savedProfile)} className={choiceButton}>Continue to my profile</button>}
+            </div>
+          ) : step === "email" ? (
             <div className="space-y-4">
               {/* Email input */}
               <div>
@@ -223,24 +306,23 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
               </button>
               <button type="button" onClick={()=>{setOtp("");void handleEmailSubmit()}} disabled={saving}
                 className="w-full py-2 text-xs text-cyan-300">Resend code</button>
-              <button type="button" onClick={()=>{setStep("email");setOtp("");setError("")}} className="w-full py-2 text-xs text-slate-400">Use another email</button>
+              <button type="button" onClick={()=>{setStep("email");setOtp("");setError("")}} disabled={saving} className="w-full py-2 text-xs text-slate-400">Use another email</button>
             </div>
           ) : (
             <div className="space-y-4">
-              <p className="text-xs text-slate-400 text-center">
-                Your email is verified. Tell us what you would like to be called.
-              </p>
-
               {/* Name */}
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                <label htmlFor={nameFieldId} className="block text-xs font-medium text-slate-300 mb-1.5">
                   Your full name
                 </label>
                 <div className="relative">
                   <User size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                   <input
+                    id={nameFieldId}
                     type="text"
                     value={name}
+                    disabled={saving}
+                    maxLength={120}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="First and last name"
                     autoComplete="name"
@@ -252,14 +334,17 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
 
               {/* WhatsApp */}
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                  WhatsApp number
+                <label htmlFor={phoneFieldId} className="block text-xs font-medium text-slate-300 mb-1.5">
+                  WhatsApp number (optional)
                 </label>
                 <div className="relative">
                   <Phone size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                   <input
+                    id={phoneFieldId}
                     type="tel"
                     value={whatsapp}
+                    disabled={saving}
+                    maxLength={40}
                     onChange={(e) => setWhatsapp(e.target.value)}
                     placeholder="08012345678"
                     className="w-full bg-slate-950/60 border border-slate-700 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 transition-colors"
@@ -267,28 +352,25 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
                 </div>
               </div>
 
-              <div className="space-y-3 rounded-xl border border-slate-700 bg-slate-950/50 p-3">
-                <label className="flex items-start gap-2 text-xs leading-5 text-slate-300"><input type="checkbox" className="mt-1 accent-cyan-400" checked={cbtReminders} onChange={e=>setCbtReminders(e.target.checked)}/>
-                  Email me optional CBT revision reminders and study updates 📚</label>
-                <label className="flex items-start gap-2 text-xs leading-5 text-slate-300"><input type="checkbox" className="mt-1 accent-cyan-400" checked={marketingOptIn} onChange={e=>setMarketingOptIn(e.target.checked)}/>
-                  Send me TobixFuoye announcements, news and occasional offers 💌</label>
-                <p className="text-[11px] text-slate-500">Both choices are optional. Unsubscribe or change preferences at any time.</p>
+              <div className="rounded-xl border border-cyan-500/25 bg-cyan-500/10 p-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="text-sm font-semibold text-slate-100">CBT and study emails</p>
+                  <span className="rounded-full border border-cyan-400/25 px-2 py-0.5 text-[10px] font-semibold text-cyan-200">Suggested · Optional</span>
+                </div>
+                <p className="mt-1.5 text-xs leading-5 text-slate-300">Get CBT practice, revision and study updates by email. Skipping this keeps any existing settings. You can unsubscribe or change your choices in Email preferences.</p>
               </div>
-              {error && <p className="text-xs text-red-400">{error}</p>}
+              {error && <p role="alert" className="text-xs text-red-300">{error}</p>}
 
-              <div className="flex gap-2 pt-2">
-                <button
-                  onClick={() => setStep("email")}
-                  className="px-4 py-3 rounded-xl text-sm text-slate-400 hover:text-white transition-colors"
-                >
-                  Back
+              <div className="grid gap-2 pt-1">
+                <button type="button" onClick={() => void handleComplete(true)} disabled={saving} className={choiceButton}>
+                  {saving ? "Saving…" : "Create profile and subscribe"}
                 </button>
-                <button
-                  onClick={handleComplete}
-                  disabled={saving}
-                  className="flex-1 py-3 rounded-xl bg-gradient-to-r from-cyan-500/30 to-violet-500/30 hover:from-cyan-500/40 hover:to-violet-500/40 border border-cyan-500/50 text-white text-sm font-semibold transition-all flex items-center justify-center gap-2 disabled:opacity-50"
-                >
-                  {saving ? "Saving..." : "Start chatting"}
+                <button type="button" onClick={() => void handleComplete(false)} disabled={saving} className={choiceButton}>
+                  {saving ? "Saving…" : "Create profile without emails"}
+                </button>
+                <button type="button" onClick={() => { setStep("email"); setOtp(""); setError("") }} disabled={saving}
+                  className="min-h-11 rounded-lg px-3 text-sm text-slate-400 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
+                  Back
                 </button>
               </div>
 
@@ -297,7 +379,7 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
 
           {/* Privacy note */}
           <p className="text-[10px] text-slate-600 text-center mt-4">
-            Your email is used for account verification and essential service messages. Marketing updates require separate consent.
+            Verification and essential service emails are separate from optional CBT emails.
           </p>
         </div>
       </div>
