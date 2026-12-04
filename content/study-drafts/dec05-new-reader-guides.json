@@ -1,0 +1,448 @@
+[
+  {
+    "code": "POL 105",
+    "title": "POL 105: Constitutional Development in Nigeria revision guide",
+    "slug": "pol-105-constitutional-development-in-nigeria",
+    "sections": [
+      {
+        "topic": "Amalgamation and early administration",
+        "lesson": "The 1914 amalgamation brought Northern and Southern Nigeria under a single colonial administration. It was an administrative merger under British rule, not independence, a republic or universal political participation.",
+        "detail": [
+          "A common governmental name does not establish identical local institutions. To assess consequences, compare how laws, councils and fiscal responsibilities actually operated in the different territories after the merger."
+        ],
+        "example": "One record uses a shared colonial designation for the entire territory. A second shows different arrangements for local administration. The records need not conflict: shared administration and different local practices can coexist.",
+        "check": {
+          "prompt": "What distinction prevents confusing 1914 with 1960?",
+          "answer": "Amalgamation consolidated colonial administration; independence transferred governing sovereignty."
+        }
+      },
+      {
+        "topic": "Clifford Constitution and limited election",
+        "lesson": "The Clifford Constitution of 1922 introduced the elective principle into the Legislative Council on a small scale. Four elected seats were allotted to Lagos and Calabar: three to Lagos and one to Calabar.",
+        "detail": [
+          "A limited franchise is not popular representation on a universal basis. Distinguish rulemaking for the south through the council from the governor's proclamation power regarding the north, and remember that elected members were a small portion of the council."
+        ],
+        "example": "If one asks whether an adult resident could vote, three independent facts matter: where elective seats existed, what franchise qualifications applied and how many council seats were elective.",
+        "check": {
+          "prompt": "Why is introducing elected members not equivalent to establishing majority elected control?",
+          "answer": "Elected places can be only a small share of a larger appointed or official body."
+        }
+      },
+      {
+        "topic": "Richards Constitution and regional councils",
+        "lesson": "The Richards Constitution of 1946 sought a legislature with nationwide scope while recognising regional differences. It provided regional houses but those bodies did not have the later independent regional lawmaking powers associated with the Macpherson arrangement.",
+        "detail": [
+          "Continuity and change are important. Geographic and franchise limitations continued for the small elected element, even as the constitutional structure recognised regions and broadened the central council's territorial scope."
+        ],
+        "example": "A regional house discussed regional concerns and could shape representation at the centre. That consultative function is not the same as passing binding laws for a region.",
+        "check": {
+          "prompt": "Why distinguish the recognition of regions from full federal autonomy?",
+          "answer": "Giving regions advisory or representative roles does not establish protected regional lawmaking."
+        }
+      },
+      {
+        "topic": "Macpherson Constitution and wider participation",
+        "lesson": "The Macpherson Constitution of 1951 followed broader consultation, including local levels and the 1950 Ibadan conference. It created a central House of Representatives and regional legislatures with powers not held by the earlier advisory houses.",
+        "detail": [
+          "Wider consultation did not automatically make the system stable or resolve disagreements about regional and central power. Separate consultation procedure, institutional design and practical durability."
+        ],
+        "example": "A historian compares records of village and divisional discussions with the final constitutional provisions. Evidence of participation in preparation does not imply every recommendation was adopted.",
+        "check": {
+          "prompt": "What changed in the status of regional bodies compared with Richards?",
+          "answer": "Regional legislatures could make laws within their powers, unlike purely consultative forums."
+        }
+      },
+      {
+        "topic": "Lyttelton Constitution and federation",
+        "lesson": "The 1954 Lyttelton Constitution followed constitutional conferences in London and Lagos in 1953 and 1954. It more clearly institutionalised a federal system and assigned a centre and regional governments distinct responsibilities.",
+        "detail": [
+          "Federalism should not be inferred only from use of the word region. Look at whether regional competence is legally assigned in relation to central competence. Independence in 1960 was a later constitutional change."
+        ],
+        "example": "Under a preceding arrangement a region could legislate in some matters, while 1954 articulated federal allocation more clearly. Draw a centre-region chart instead of describing the change only as renaming a unit.",
+        "check": {
+          "prompt": "Does a federal arrangement under colonial rule necessarily establish national independence?",
+          "answer": "No; internal allocation of powers and external sovereignty are different questions."
+        }
+      },
+      {
+        "topic": "Independence Constitution and parliamentary government",
+        "lesson": "Nigeria became independent on 1 October 1960. The 1960 constitution retained the Monarch as head of state, represented by a Governor-General, with the Prime Minister directing government. Tafawa Balewa was Prime Minister. The Judicial Committee of the Privy Council remained the final external appellate link.",
+        "detail": [
+          "The framework preserved federal division of legislative responsibilities. Distinguish exclusive, concurrent and residual matters in this historical design. Independence and becoming a republic are events in different years."
+        ],
+        "example": "An exam item asks who managed day-to-day government in 1960. Identify the Prime Minister rather than conflating this role with the Governor-General's representation of the head of state.",
+        "check": {
+          "prompt": "Can a country be independent while retaining the Monarch as head of state under its constitutional arrangements?",
+          "answer": "Yes; independence and republican headship are separate features."
+        }
+      },
+      {
+        "topic": "Republican Constitution of 1963",
+        "lesson": "The Republican Constitution came into force on 1 October 1963. The Monarch ceased to be head of state; a Nigerian President held that role. Nnamdi Azikiwe became President while the Prime Minister still led the government in the parliamentary order.",
+        "detail": [
+          "The Supreme Court became the final appellate authority in Nigeria rather than the Privy Council. Do not equate having an office called President with operating a presidential executive system."
+        ],
+        "example": "To classify 1963, note the head of state is a President, but daily government is led by the Prime Minister. To classify 1979, note the President combines both roles.",
+        "check": {
+          "prompt": "Why does a presidency alone not tell us whether the executive is parliamentary or presidential?",
+          "answer": "The allocation of governing authority and how officeholders are selected determine the system."
+        }
+      },
+      {
+        "topic": "Interrupted constitutional government and the 1979 system",
+        "lesson": "The First Republic ended in 1966 as military rule interrupted ordinary constitutional government. Analyze military constitutional disruption through legal institutions, suspension or displacement of rules and accountability, not as routine turnover of civilian office.",
+        "detail": [
+          "The 1979 Constitution restored civilian government under a presidential design. The elected President combined head of state and head of government. A bicameral federal legislature and separate elected state executives formed parts of the arrangement."
+        ],
+        "example": "A historian comparing 1963 and 1979 should examine the executive selection mechanism and allocation of duties rather than assuming both presidents occupied the same institutional role.",
+        "check": {
+          "prompt": "Why distinguish military displacement of rules from an election within established rules?",
+          "answer": "The former alters the governing order, while the latter can change only the officeholders."
+        }
+      },
+      {
+        "topic": "The 1999 framework and distribution of powers",
+        "lesson": "The 1999 Constitution framed the return to civilian government in the Fourth Republic, with a President and a bicameral National Assembly. Section 1 provides constitutional supremacy; powers are allocated to legislative, executive and judicial institutions in sections 4, 5 and 6 respectively.",
+        "detail": [
+          "Distinguish the government's branches from levels of government. For federal and state competences, consult the actual section and schedules rather than assuming every function is exclusive to one level. An institutional question differs from advice on a personal legal dispute."
+        ],
+        "example": "A proposed federal rule is justified by a general political aim. A constitutional analysis still asks whether the Constitution allocates the relevant subject to federal lawmaking and whether any restrictions apply.",
+        "check": {
+          "prompt": "Why consult the constitutional schedules as well as the main text?",
+          "answer": "They can specify legislative competences and other details not fully listed in the main section."
+        }
+      },
+      {
+        "topic": "Constitutional alteration and effective accountability",
+        "lesson": "Section 9 of the 1999 Constitution sets out constitutional alteration procedures. The ordinary alteration rule requires at least two-thirds of all members of each National Assembly chamber and resolutions of at least two-thirds of state Houses of Assembly. Alterations affecting sections 8, 9 or Chapter IV attract the higher federal threshold stated in section 9.",
+        "detail": [
+          "A proposed bill, a successful vote in one chamber and a completed constitutional alteration are not equivalent milestones. Verify authenticated instruments, votes and applicable procedural steps before treating an announcement as law."
+        ],
+        "example": "A proposal to alter a Chapter IV provision clears just over two-thirds of both federal houses. That threshold is below the special federal threshold, and the relevant state approval stage remains a separate test.",
+        "check": {
+          "prompt": "What is the relationship between constitutional adoption and implementation?",
+          "answer": "A valid formal provision still requires institutions capable and willing to implement it."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Political Science official programme table",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-political-science/"
+      },
+      {
+        "title": "Senate Committee on Constitution Review: Constitutional history",
+        "url": "https://sccr.gov.ng/?page_id=119"
+      },
+      {
+        "title": "Nigeria Independence Act 1960, as enacted",
+        "url": "https://www.legislation.gov.uk/ukpga/Eliz2/8-9/55/body/enacted"
+      },
+      {
+        "title": "National Institute for Legislative and Democratic Studies: Constitution of the Federal Republic of Nigeria 1999, updated through Fifth Alteration",
+        "url": "https://ir.nilds.gov.ng/bitstream/handle/123456789/1729/1999%20consitution.pdf?isAllowed=y&sequence=1"
+      },
+      {
+        "title": "U.S. Department of State Office of the Historian: Nigeria",
+        "url": "https://history.state.gov/countries/nigeria"
+      }
+    ],
+    "url": "/study-resources/guides/pol-105-constitutional-development-in-nigeria"
+  },
+  {
+    "code": "ENT 211",
+    "title": "ENT 211: Entrepreneurship and Innovation",
+    "slug": "ent-211-entrepreneurship-and-innovation",
+    "sections": [
+      {
+        "topic": "Opportunity, problem and value",
+        "lesson": "An opportunity combines a customer problem, a plausible way to address it and a way to sustain delivery. Ideas are hypotheses until evidence shows a real need and willingness to adopt.",
+        "detail": [
+          "Start with a defined group and current alternatives. Ask what people already do, where outcomes fail and which users experience the problem often enough to pay or switch."
+        ],
+        "example": "A group notices students waiting for printed handouts. Before buying printers, it interviews people who printed this week and examines how often the delay caused a missed class.",
+        "check": {
+          "prompt": "What makes that observation worth investigating?",
+          "answer": "It suggests a concrete recurring problem with an observable consequence."
+        }
+      },
+      {
+        "topic": "Innovation and implementation",
+        "lesson": "Invention may create an idea or prototype. Innovation involves putting a new or significantly improved product or business process into use or making the product available to users.",
+        "detail": [
+          "A change need not be new to the entire world. Determine which outcome improves relative to prior practice and whether the organisation or users have adopted the change."
+        ],
+        "example": "A café tests a faster collection system in one branch. Once the branch uses it in service and records lower average wait, the change is more than an unpublished design.",
+        "check": {
+          "prompt": "Can a purchased scheduling tool support process innovation for a firm?",
+          "answer": "Yes, if it is used in a new or substantially improved process for that firm."
+        }
+      },
+      {
+        "topic": "Discovery, experiments and minimum viable products",
+        "lesson": "Separate assumptions about the customer, proposed solution, channel and economics. Write a test with evidence and a threshold before collecting results.",
+        "detail": [
+          "A minimum viable product should be the simplest credible version that tests a major uncertainty. It is not permission to mislead users or skip essential safety, privacy or quality."
+        ],
+        "example": "A repair business wants to test booking demand. It publishes an accurate appointment trial for ten available slots, sets five completed reservations as the minimum useful signal and reviews refunds and cancellations separately.",
+        "check": {
+          "prompt": "Why define the threshold before observing results?",
+          "answer": "It reduces the risk of changing the success rule to match the result."
+        }
+      },
+      {
+        "topic": "Segments, pricing and access",
+        "lesson": "Define segments by needs, behaviours and access to the offer rather than assumptions about everyone. A launch channel helps customers discover, evaluate and receive the offering.",
+        "detail": [
+          "Pricing affects willingness to adopt and the resources available for delivery. Compare packages transparently and consider whether a discount covers variable cost and fits long-term positioning."
+        ],
+        "example": "A campus laundry offers individual pickups and a bundle of four. Measuring usage and payment by segment helps it understand whether schedule flexibility or price drives adoption.",
+        "check": {
+          "prompt": "Why compare a proposed price to current alternatives?",
+          "answer": "It places the offer against choices customers already weigh."
+        }
+      },
+      {
+        "topic": "Business models and value capture",
+        "lesson": "A business model explains who the customer is, what value is delivered, through which activities and channels, how relationships and resources support delivery, and how revenue and costs work.",
+        "detail": [
+          "Revenue streams can differ for comparable services. A one-time sale, subscription and commission allocate risk and timing differently. Expenses and collection timing do not disappear merely because revenue is forecast."
+        ],
+        "example": "A university printer service owns machines, buys supplies, uses a campus partner to accept documents, and sells orders one at a time. The machines are key resources; the partner helps the channel.",
+        "check": {
+          "prompt": "What is the difference between a value proposition and a revenue stream?",
+          "answer": "One explains customer value; the other describes how the venture receives income."
+        }
+      },
+      {
+        "topic": "Contribution, break-even and cash",
+        "lesson": "Contribution per unit is price minus variable cost per unit. In a simple single-product model with constant unit values and fixed costs, break-even units equal fixed costs divided by positive unit contribution; round up if units are indivisible.",
+        "detail": [
+          "Break-even within a working model is not a guarantee. Cash flow depends on payment timing, instalments and credit. A profitable sale can still create a short-term cash gap if expenses are paid before buyers settle."
+        ],
+        "example": "At a ₦5,000 price, ₦3,000 variable cost and ₦120,000 fixed cost, unit contribution is ₦2,000 and break-even is 60 units.",
+        "check": {
+          "prompt": "What happens to break-even units if fixed cost rises and positive contribution per unit is unchanged?",
+          "answer": "Break-even volume rises."
+        }
+      },
+      {
+        "topic": "Funding, finance and trade-offs",
+        "lesson": "Owner finance, retained cash, grants, debt and equity have different costs, rights, restrictions and risk profiles. Debt typically creates repayment obligations; equity generally exchanges ownership or agreed rights for investment.",
+        "detail": [
+          "Funding choice should fit timing and uncertainty. Estimate what resources are needed for the next milestone and prepare how work will adapt if receipts arrive later or costs rise."
+        ],
+        "example": "A venture can finance a two-week trial from earned cash, then seek larger financing only if users reorder. This reduces early dilution or repayment pressure before major risks are known.",
+        "check": {
+          "prompt": "Why not choose capital based only on the amount offered?",
+          "answer": "Repayment, ownership, controls and timing materially affect outcomes."
+        }
+      },
+      {
+        "topic": "Operations, validation and growth",
+        "lesson": "Delivering an offer requires repeatable work, adequate capacity, trained people and trustworthy suppliers. A bottleneck limits output; increasing a non-bottleneck may not raise throughput.",
+        "detail": [
+          "Growth can stress quality, cash and service arrangements. Establish useful indicators and reversible changes, track variation and adjust commitments to demonstrated capacity."
+        ],
+        "example": "If packaging handles 20 orders an hour but delivery handoff handles 12, handoff limits this two-step chain to 12 under the stated fixed-rate assumptions. Upgrading packaging alone does not remove the limit.",
+        "check": {
+          "prompt": "What should a manager verify before promising significantly faster delivery?",
+          "answer": "Whether the actual limiting step can handle the required volume and timing."
+        }
+      },
+      {
+        "topic": "Teamwork, risk and ethical practice",
+        "lesson": "A start-up team needs clear roles, complementary capabilities, ownership of decisions and agreed ways to resolve disagreement. Record commitments and avoid unnecessary collection or exposure of customer information.",
+        "detail": [
+          "A risk register names the event, likelihood, impact, response and owner. Apply proportional controls, and distinguish honest uncertainty from misleading promises. Actual legal or regulatory obligations vary and should be checked with authoritative guidance."
+        ],
+        "example": "A team sees that buyers’ addresses might appear in a shared spreadsheet. It limits access, collects only delivery data needed and plans what to do if records are exposed.",
+        "check": {
+          "prompt": "What is the value of naming an owner for a risk response?",
+          "answer": "It makes action and follow-up accountable."
+        }
+      },
+      {
+        "topic": "Planning, pitching and measuring progress",
+        "lesson": "A concise plan should connect observed need, proposed approach, evidence, business model, resources, risks and milestones. A useful pitch names the intended listener’s decision and provides an honest basis for it.",
+        "detail": [
+          "Use measures that inform action. Distinguish outputs such as number of pages shipped from outcomes such as completed orders. Reuse definitions when comparing periods; state the limits of evidence."
+        ],
+        "example": "A customer deck presents observed order delays, reports pilot orders and repeat purchases, asks for a one-month branch trial and identifies the threshold for evaluating the trial.",
+        "check": {
+          "prompt": "What is the ask in a pitch?",
+          "answer": "The specific decision or next action sought from that audience."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Business Administration curriculum (200 level, first semester)",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-business-administration/"
+      },
+      {
+        "title": "FUOYE Computing curriculum listing (200 level, first semester)",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
+      },
+      {
+        "title": "OpenStax Entrepreneurship: Designing the Business Model",
+        "url": "https://openstax.org/books/entrepreneurship/pages/11-2-designing-the-business-model"
+      },
+      {
+        "title": "OECD and Eurostat Oslo Manual: Business innovation concepts",
+        "url": "https://www.oecd.org/en/publications/oslo-manual-2018_9789264304604-en/full-report/component-9.html"
+      }
+    ],
+    "url": "/study-resources/guides/ent-211-entrepreneurship-and-innovation"
+  },
+  {
+    "code": "POL 108",
+    "title": "POL 108: Nigerian Legal System",
+    "slug": "pol-108-nigerian-legal-system",
+    "sections": [
+      {
+        "topic": "Legal sources and legal research",
+        "lesson": "A legal source can make a rule, explain a rule authoritatively, or help a reader locate and understand it. Constitutions, valid legislation and judicial decisions are primary legal materials. An explanatory article is useful for orientation but is not itself an enacted provision or judgment.",
+        "detail": [
+          "A legal researcher checks jurisdiction, effective date, amendments, judicial treatment and the part of a text that supports a proposition. Apply a finding only within the scope of its source."
+        ],
+        "example": "If a news story describes a new filing rule, identify the court, date and name of the instrument. Verify the relevant operative wording and commencement before using it in an academic answer.",
+        "check": {
+          "prompt": "Which source first confirms whether a rule was enacted: a commentary or the enacted text?",
+          "answer": "The primary enacted text is the direct evidence; commentary can help you locate it."
+        }
+      },
+      {
+        "topic": "Nigerian court structure and court roles",
+        "lesson": "A court's institutional place is distinct from its competence over a particular matter. The Constitution identifies Nigerian superior courts of record and assigns or supports powers in relation to specific cases. Other legislation and rules can supplement procedural arrangements.",
+        "detail": [
+          "The Supreme Court is the apex court, and the Court of Appeal is an intermediate appellate court with constitutionally assigned functions. Federal and state superior first-instance courts do not all have the same subject-matter jurisdiction."
+        ],
+        "example": "When comparing courts, ask which instrument establishes each one, what matters it can hear and whether it is first-instance or reviewing another decision. Do not infer all answers from the court's name.",
+        "check": {
+          "prompt": "Why is “higher court” not a complete answer to “where did this case start”?",
+          "answer": "Court rank and original jurisdiction are separate questions."
+        }
+      },
+      {
+        "topic": "Original appellate and subject-matter jurisdiction",
+        "lesson": "Jurisdiction refers to the legally conferred power to hear and determine a matter or a particular procedural step. Original jurisdiction concerns hearing a matter first; appellate jurisdiction concerns review of a decision. Subject matter, parties, relief, location and procedural requirements can affect the inquiry.",
+        "detail": [
+          "A higher court can have some original jurisdiction and some appellate jurisdiction. The Supreme Court's published overview describes constitutionally assigned original functions as well as appeals; this does not make it the first forum for every dispute."
+        ],
+        "example": "For a hypothetical dispute, identify the substance of the claim and the order sought before choosing the forum. A preferred convenience or the importance of the controversy cannot by itself confer legal power.",
+        "check": {
+          "prompt": "What is the first useful question when a hypothetical asks which court can hear a claim?",
+          "answer": "Which constitutional or statutory rule confers competence over this kind of matter and procedural posture?"
+        }
+      },
+      {
+        "topic": "Precedent ratio and judicial reasoning",
+        "lesson": "Precedent uses earlier judicial decisions as authority. The ratio decidendi is the legal reasoning necessary for the decision on its material facts; an obiter observation is not necessary to that result. Extract the issue and disposition before deciding what earlier words establish.",
+        "detail": [
+          "Precedential force depends on hierarchy and relevant legal rules, not how often a line is quoted. Distinguishing a case explains why a material difference affects application; reversing a result on appeal or overruling a legal principle is a different operation."
+        ],
+        "example": "If an earlier case turned on whether notice was actually delivered, a later problem involving a different authorised method of notice may need comparison of the governing rule and the facts that made delivery decisive.",
+        "check": {
+          "prompt": "Why should a one-line quotation be checked against the judgment as a whole?",
+          "answer": "Context shows the issue, material facts and whether those words were essential to the decision."
+        }
+      },
+      {
+        "topic": "Legislation delegated rules and interpretation",
+        "lesson": "Legislation states enacted rules and may confer narrower authority to issue delegated rules. Research delegated instruments alongside the parent enactment and any requirements for how rules are made. A circular that guides staff does not necessarily have the same legal status as legislation.",
+        "detail": [
+          "Read operative wording, definitions, exceptions, related provisions and commencement. Plain text, context and purpose help distinguish plausible readings. Interpretation is a reasoned inquiry tied to legal sources, not selecting whichever outcome sounds attractive."
+        ],
+        "example": "If a policy summary says “all applicants” but the enacted section defines a smaller eligible group, verify the definition and any exceptions before applying the broad expression. A concise summary can omit legally material limits.",
+        "check": {
+          "prompt": "What should be checked before an agency rule is treated as legally authorised?",
+          "answer": "The parent enactment and the rulemaking power and procedures it provides."
+        }
+      },
+      {
+        "topic": "Legal pluralism customary and received sources",
+        "lesson": "Nigeria's legal system includes constitutional, legislative and judicial sources as well as recognised forms of customary law and other historically received legal principles. Legal pluralism does not mean a person can select any rule irrespective of jurisdiction and validity.",
+        "detail": [
+          "Customary-law questions require attention to the relevant community or recognised practice, evidence or judicial notice, governing statutes and constitutional or other constraints. Likewise, not every foreign legal text automatically entered or remains operative in Nigerian law."
+        ],
+        "example": "When a problem describes a community rule, identify who says it is recognised, the context of application and the legal framework for its recognition. Do not infer nationwide application from the word customary.",
+        "check": {
+          "prompt": "Why is “this is a long-standing practice” not alone enough to identify a binding rule in a Nigerian court?",
+          "answer": "Its recognition, proof, relevance and legal constraints still have to be considered."
+        }
+      },
+      {
+        "topic": "Civil and criminal procedure basics",
+        "lesson": "Civil proceedings commonly address legal claims and remedies between parties; criminal proceedings concern allegations of offences and potential penalties under public law. The same underlying event can generate different proceedings with different issues and standards.",
+        "detail": [
+          "A claim, defence, charge and judgment are not interchangeable documents. They play distinct procedural roles. A procedural step provides an opportunity to present or answer issues; it does not mean those allegations have already been proved."
+        ],
+        "example": "For a hypothetical incident with both a compensation claim and public charges, map each process separately: who brings it, what issues are determined and what result the forum can make. Do not treat one result as automatically resolving the other.",
+        "check": {
+          "prompt": "What is the core difference between alleging an offence and proving it?",
+          "answer": "An allegation initiates or identifies an issue; proof requires the applicable process and evidence."
+        }
+      },
+      {
+        "topic": "Evidence and the trial record",
+        "lesson": "Evidence is material used to establish or contest propositions of fact under applicable rules. Relevance, admissibility and weight are different: a fact may matter to the issue, yet an item may face a rule of exclusion, or once admitted be weak or strong.",
+        "detail": [
+          "Witness testimony, documents and objects can serve different purposes. The record should distinguish evidence introduced, counsel's submissions and findings made by the deciding body. Burdens and standards differ by issue and proceeding."
+        ],
+        "example": "If two statements about a delivery time conflict, focus on what each witness observed, contemporaneous records and the applicable process. The fact that both accounts were heard does not mean they deserve identical weight.",
+        "check": {
+          "prompt": "What question tests weight rather than admissibility?",
+          "answer": "How convincing is this already admitted material on the particular disputed fact?"
+        }
+      },
+      {
+        "topic": "Dispute alternatives and remedies",
+        "lesson": "Remedies describe legally authorised responses to established rights or wrongs. Compensation, declarations and injunctions have different purposes. Whether a particular forum may grant one turns on applicable rules and facts rather than the drafter's wording alone.",
+        "detail": [
+          "Mediation can help parties reach a proposed agreement without imposed findings; adjudication involves a competent decision-maker. Arbitration rests on valid authority for an arbitrator to decide within defined scope. Distinguish informal process from automatic enforceability."
+        ],
+        "example": "A hypothetical asks for return of a wrongly withheld document, reimbursement of costs and confirmation of a right. Each requested outcome should be identified separately rather than described merely as “winning the case.”",
+        "check": {
+          "prompt": "Why identify the remedy requested before comparing processes?",
+          "answer": "A private arrangement, a declaration and a coercive court order answer different needs."
+        }
+      },
+      {
+        "topic": "Case reading and answer method",
+        "lesson": "A case brief usually identifies court, date, procedural posture, material facts, legal issue, decision and necessary reasoning. It separates a report of party arguments from the court's actual conclusions. Use the court's current authority and later history where material.",
+        "detail": [
+          "A problem-style academic answer identifies the issue, relevant rule, reasoned application to the supplied facts and a bounded conclusion. Distinguish things the problem establishes from things that would need evidence or more law."
+        ],
+        "example": "A note says a court “found in favour of X.” A useful brief specifies which question it decided, why, what order it made, and what questions remain unresolved. The outcome by itself does not identify the controlling principle.",
+        "check": {
+          "prompt": "What should be included when a conclusion turns on a fact the exercise does not supply?",
+          "answer": "State the uncertainty and explain the competing conditional conclusions."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Political Science 100-level curriculum",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-political-science/"
+      },
+      {
+        "title": "Federal Ministry of Justice: Constitution of Nigeria (official historical compilation)",
+        "url": "https://justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf"
+      },
+      {
+        "title": "Supreme Court of Nigeria: Court Jurisdiction",
+        "url": "https://www.website.supremecourt.gov.ng/court-jurisdiction"
+      },
+      {
+        "title": "Federal High Court of Nigeria: About and jurisdiction",
+        "url": "https://fhc.gov.ng/about-us/"
+      },
+      {
+        "title": "Court of Appeal of Nigeria",
+        "url": "https://courtofappeal.gov.ng/"
+      }
+    ],
+    "url": "/study-resources/guides/pol-108-nigerian-legal-system"
+  }
+]

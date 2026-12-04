@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Africa/Lagos",
+  "phase": "draft only",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "POL 105",
+      "exam": "7347fd5c-d238-549e-8e80-bc19a26ee8d4",
+      "resource": "27b0178a-746d-53a4-b0e7-0ca0df9a0aae",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "3ab7da71-79ce-4c7c-a682-e9b1eacb0d94"
+      ],
+      "slug": "pol-105-constitutional-development-in-nigeria",
+      "questions": 100,
+      "digest": "7143daf71951242163338c14e652ffce"
+    },
+    {
+      "lane": "0920",
+      "code": "ENT 211",
+      "exam": "025f0ab7-2fa5-535d-b695-09e99236c339",
+      "resource": "3c39bc6e-1154-593c-b463-31c8a041c8af",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "d43ac48f-5cef-4867-91e7-66040629ad6f",
+        "fb15686d-f807-45e3-825b-c0d2ec18092c",
+        "5d26a53d-9165-401b-9865-8d8e6be59780",
+        "b7dfed1f-4fb8-4594-90bb-452736bf2f85",
+        "bed436b7-cb55-4cf0-82a7-9273e578d671",
+        "6b237113-a2d2-4006-acdb-9269aa07960e"
+      ],
+      "slug": "ent-211-entrepreneurship-and-innovation",
+      "questions": 100,
+      "digest": "6cbf58f0e7da24d923fd35c883d25296"
+    },
+    {
+      "lane": "0920",
+      "code": "POL 108",
+      "exam": "c140919c-0364-5c2d-847c-52050a1d9798",
+      "resource": "5f3f47be-6e2a-5388-bdc7-0b73848b5d33",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "57e53ced-de45-4051-96a0-99caec01f116"
+      ],
+      "slug": "pol-108-nigerian-legal-system",
+      "questions": 100,
+      "digest": "4f2ab6bfa3d6e1d4961d56e081bdc007"
+    }
+  ]
+}
