@@ -42,7 +42,7 @@ const time = (s: string | null) => s ? Date.parse(s) || 0 : 0
 const showCount = (n: number, complete: boolean) => complete ? n : n ? `${n}+` : "—"
 const perPage = 20
 const sourceName = (profile: Profile) => profile.email_source?.trim() || "Unknown source"
-const displayName = (profile: Profile) => profile.name?.trim() || (profile.registered ? "Unnamed student" : "Visitor profile")
+const displayName = (profile: Profile) => profile.name?.trim() || ("Unnamed profile")
 
 function ActivityDate({ value, fallback = "Not recorded" }: { value: string | null; fallback?: string }) {
   return value && time(value) ? <time dateTime={value}>{formatter.format(time(value))}</time> : <>{fallback}</>
@@ -70,7 +70,7 @@ function Stat({ title, count, when, available = true }: { title: string; count: 
 export function UserProfilesAdmin({ initialProfiles }: { initialProfiles: Profile[] }) {
   const [view, setView] = useState<"activity" | "email">("activity")
   const [search, setSearch] = useState("")
-  const [filter, setFilter] = useState("registered")
+  const [filter, setFilter] = useState("all")
   const [level, setLevel] = useState("")
   const [sort, setSort] = useState("recent")
   const [page, setPage] = useState(0)
@@ -101,6 +101,7 @@ export function UserProfilesAdmin({ initialProfiles }: { initialProfiles: Profil
       if (view === "activity") {
         if (level && p.level !== level) return false
         if (filter === "registered" && !p.registered) return false
+        if (filter === "unlinked" && p.registered) return false
         if (filter === "submitted" && !p.activity.submitted) return false
         if (filter === "guides" && !p.activity.guideOpens) return false
         if (filter === "engaged" && (p.engagement_score ?? 0) < 10) return false
@@ -122,7 +123,7 @@ export function UserProfilesAdmin({ initialProfiles }: { initialProfiles: Profil
     if (next === view || sending) return
     setView(next)
     setSearch("")
-    setFilter(next === "email" ? "all" : "registered")
+    setFilter("all")
     setSort("recent")
     setLevel("")
     setPage(0)
@@ -175,7 +176,10 @@ export function UserProfilesAdmin({ initialProfiles }: { initialProfiles: Profil
       <button type="button" className={button + (view === "email" ? " border-cyan-500 bg-cyan-500/15 text-cyan-100" : "")} aria-pressed={view === "email"} disabled={sending} onClick={() => changeView("email")}>Email collection</button>
     </nav>
     {view === "activity" ? <>
-      <h2 className="text-lg font-semibold">Registered users <span className="text-cyan-200">{directoryStats.registered}</span></h2>
+      <div>
+        <h2 className="text-lg font-semibold">All profiles <span className="text-cyan-200">{initialProfiles.length}</span></h2>
+        <p className="mt-1 text-sm text-slate-400">{directoryStats.registered} with linked sign-in · {initialProfiles.length - directoryStats.registered} without linked sign-in</p>
+      </div>
       <p className="text-sm leading-relaxed text-slate-400">Learning counts cover the last 30 days. A submission is not a pass, and opening a guide does not show that it was read. Dates use Nigeria time.</p>
       {partial && <p role="status" className="rounded-lg border border-amber-900 bg-amber-950/40 p-3 text-sm text-amber-200">Some activity records are unavailable; a dash or + marks incomplete counts.</p>}
     </> : <>
@@ -187,7 +191,7 @@ export function UserProfilesAdmin({ initialProfiles }: { initialProfiles: Profil
       <label>Search<input type="search" className={field} value={search} onChange={e => { setSearch(e.target.value); setPage(0) }} placeholder="Name, email, faculty or level" /></label>
       <label>{view === "activity" ? "Show profiles" : "Collection source"}<select className={field} value={filter} onChange={e => { setFilter(e.target.value); setPage(0) }}>
         {view === "activity" ? <>
-          <option value="registered">Registered only</option><option value="all">All profiles incl. visitors</option><option value="submitted">Submitted CBT</option><option value="guides">Opened study guide</option><option value="engaged">Engagement score 10+</option>
+          <option value="all">All profiles</option><option value="registered">Linked sign-in</option><option value="unlinked">No linked sign-in</option><option value="submitted">Submitted CBT</option><option value="guides">Opened study guide</option><option value="engaged">Engagement score 10+</option>
         </> : <><option value="all">All sources</option>{directoryStats.sources.map(([source]) => <option key={source} value={source}>{source}</option>)}</>}
       </select></label>
       {view === "activity" && <label>Level<select className={field} value={level} onChange={e => { setLevel(e.target.value); setPage(0) }}><option value="">All levels</option>{directoryStats.levels.map(value => <option key={value} value={value}>{value}</option>)}</select></label>}
@@ -206,8 +210,8 @@ export function UserProfilesAdmin({ initialProfiles }: { initialProfiles: Profil
             <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(12rem,1.1fr)_minmax(22rem,2fr)_auto] lg:items-center">
               <div className="min-w-0">
                 <h3 className="break-words font-semibold">{displayName(p)}</h3>
-                <p className="mt-0.5 break-words text-xs text-slate-400">{[p.level, p.faculty].filter(Boolean).join(" · ") || (p.registered ? "Registered account" : "Visitor profile")}</p>
-                {!p.registered && (p.level || p.faculty) && <p className="text-xs text-slate-400">Visitor profile</p>}
+                <p className="mt-0.5 break-words text-xs text-slate-400">{[p.level, p.faculty].filter(Boolean).join(" · ")}</p>
+                <p className="text-xs text-slate-400">{p.registered ? "Linked sign-in" : "No linked sign-in"}</p>
               </div>
               <dl className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3">
                 <div className="col-span-2 min-w-0 rounded-xl border border-slate-800 bg-slate-950/60 p-2.5 sm:col-span-1 sm:p-3">
