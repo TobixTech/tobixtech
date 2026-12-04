@@ -61,16 +61,8 @@ const campusQuickLinks = [
 export function Navigation() {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const campusDialog = useRef<HTMLDialogElement>(null)
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
-    onScroll()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
 
   useEffect(() => {
     setMenuOpen(false)
@@ -130,8 +122,9 @@ export function Navigation() {
         <div className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm" onClick={() => setMenuOpen(false)} aria-hidden="true" />
       )}
 
-      <nav className="fixed left-0 right-0 top-0 z-50 pointer-events-none" aria-label="Primary navigation">
-        <div className={`campus-header mx-auto flex max-w-7xl items-center justify-between rounded-b-3xl border-x border-b border-border/60 bg-background/90 px-3 py-2.5 backdrop-blur-xl transition-shadow sm:px-8 ${scrolled ? "shadow-xl shadow-black/20" : "shadow-lg shadow-black/5"}`}>
+      {/* Keep the header in document flow so scrolling content never passes underneath it. */}
+      <nav className="pointer-events-none relative z-50 shrink-0" aria-label="Primary navigation">
+        <div className="campus-header mx-auto flex max-w-7xl items-center justify-between rounded-b-3xl border-x border-b border-border/60 bg-background/90 px-3 py-2.5 shadow-lg shadow-black/5 backdrop-blur-xl sm:px-8">
           <Link
             href="/"
             className="pointer-events-auto group flex shrink-0 items-center gap-3"
@@ -174,7 +167,7 @@ export function Navigation() {
 
         <div
           id="site-menu"
-          className={`mx-auto hidden max-w-7xl px-3 pt-2 lg:block transition-all duration-300 ${menuOpen ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"}`}
+          className={`absolute inset-x-0 top-full mx-auto hidden max-w-7xl px-3 pt-2 lg:block transition-all duration-300 ${menuOpen ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"}`}
           aria-hidden={!menuOpen}
         >
           <div className="max-h-[calc(100dvh-75px)] overflow-y-auto rounded-2xl border border-border/70 bg-background/95 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl">
