@@ -52,6 +52,21 @@
       "slug": "pol-108-nigerian-legal-system",
       "questions": 100,
       "digest": "4f2ab6bfa3d6e1d4961d56e081bdc007"
+    },
+    {
+      "lane": "0900",
+      "code": "CMS 201",
+      "exam": "cc438b86-1bec-5948-a72d-0ec7aa937bfe",
+      "resource": "74604e59-516e-592f-b3df-5f17553fd2bc",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "a27c530c-60b0-49f4-9142-7d2526e6608e"
+      ],
+      "slug": "cms-201-history-of-nigerian-media",
+      "questions": 100,
+      "digest": "4baac46a019414516fe465817e97610f"
     }
   ]
 }

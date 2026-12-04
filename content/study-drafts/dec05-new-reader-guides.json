@@ -444,5 +444,159 @@
       }
     ],
     "url": "/study-resources/guides/pol-108-nigerian-legal-system"
+  },
+  {
+    "code": "CMS 201",
+    "title": "CMS 201: History of Nigerian Media revision guide",
+    "slug": "cms-201-history-of-nigerian-media",
+    "sections": [
+      {
+        "topic": "Oral communication and historical method",
+        "lesson": "Mass media history in present-day Nigeria is not identical to the history of newspapers. Communities used organised oral, performative and visual forms before and alongside print. Technologies enter existing communication systems rather than automatically replacing them.",
+        "detail": [
+          "Separate the history of an institution from the history of a medium or a device. Compare dated artefacts, administrative records, testimony and original editions. An archive's silence can reflect loss or unequal preservation."
+        ],
+        "example": "A newspaper announced a civic gathering and local messengers helped carry the news to those who did not read it. The event illustrates how a printed source and an older oral network could work together.",
+        "check": {
+          "prompt": "Does the first surviving written record date the beginning of all public communication?",
+          "answer": "No; surviving evidence and the existence of earlier activity are different things."
+        }
+      },
+      {
+        "topic": "Iwe Irohin and the early vernacular press",
+        "lesson": "Iwe Irohin, launched in Abeokuta in 1859 by the missionary Henry Townsend, is widely identified as the first newspaper in what is now Nigeria. Its setting highlights the association of mission printing, literacy and Yoruba-language readership.",
+        "detail": [
+          "Do not infer that every reader received a paper individually or that an early title served all speakers. Distribution, literacy and language shape circulation, and oral sharing can connect readers and nonreaders."
+        ],
+        "example": "If an original Yoruba newspaper issue contains community notices, it can show that print offered a way to address local matters in Yoruba. Conclusions about exactly how many people read it need different evidence.",
+        "check": {
+          "prompt": "Why does an early press title's place and language matter for its historical interpretation?",
+          "answer": "They indicate intended audiences and institutional setting rather than nationwide reach."
+        }
+      },
+      {
+        "topic": "Political and nationalist newspapers",
+        "lesson": "Newspapers became arenas for argument over public authority, rights and political change in colonial Nigeria. Publishers, editors, city networks and political organisations influenced which issues appeared and how they were framed.",
+        "detail": [
+          "Nnamdi Azikiwe launched the West African Pilot in 1937, an important title linked with nationalist mobilisation. Treat such influence as a historical question: compare coverage, circulation and the evidence of organising rather than assuming each reader reacted alike."
+        ],
+        "example": "A paper issues a forceful editorial about representation. To show it supported a movement, inspect the coverage. To show the editorial changed political action, also seek evidence of reception and organising.",
+        "check": {
+          "prompt": "Why is press advocacy not identical to a measured political effect?",
+          "answer": "Editorial intent and actual public or institutional response need different evidence."
+        }
+      },
+      {
+        "topic": "Language circulation and media markets",
+        "lesson": "Publishing decisions about language, format and price strongly influence circulation. Newspapers with a regional or linguistic focus can have significant community roles even when their total national sales are limited. Multilingual production can create distinct coverage and readership.",
+        "detail": [
+          "Distinguish print run, sales, circulation and readership. Shared copies can expand readership, while unsold copies mean a print run may overstate actual circulation. Distribution infrastructure and advertising revenues affect sustainability."
+        ],
+        "example": "A publisher prints 2,000 copies but sells 1,200, and several readers share copies in markets. The three quantities—printed, sold and read—are different and must not be treated as one.",
+        "check": {
+          "prompt": "Why not report a newspaper's print run as its exact readership?",
+          "answer": "Copies may go unsold and one delivered copy may reach several readers."
+        }
+      },
+      {
+        "topic": "Early radio and Radio Nigeria",
+        "lesson": "Nigeria's broadcasting history includes relay arrangements, development of a domestic broadcasting service and formal public institutions. Relaying material from external sources differs from producing programmes locally or expanding independent transmission capacity.",
+        "detail": [
+          "The Nigerian Broadcasting Corporation was established in 1957. In 1978, restructuring created the Federal Radio Corporation of Nigeria, succeeding the earlier corporation. Use precise institutional names; other agencies' initials can resemble broadcasters' acronyms."
+        ],
+        "example": "A timeline may list earlier radio relay activity, later domestic programme expansion, establishment of a statutory corporation and its later reorganisation. These milestones do not all answer the question of when radio first existed.",
+        "check": {
+          "prompt": "Why distinguish the introduction of a service from its later statutory reorganisation?",
+          "answer": "They describe two stages, and the later institution did not invent the entire medium at its establishment."
+        }
+      },
+      {
+        "topic": "Regional television and the NTA",
+        "lesson": "Western Nigeria Television, associated with the Western Region, launched in Ibadan in 1959. It predated the establishment of a unified Nigerian Television Authority in 1977. Regional television history therefore must not be dated solely from creation of NTA.",
+        "detail": [
+          "The national merger changed ownership and coordination. It did not necessarily make programming, audience access or infrastructure identical across regions. Look at actual network arrangements and reception."
+        ],
+        "example": "If a producer began at a regional station in the 1960s and later worked within the NTA, both accounts can be true: the station existed before the national consolidation.",
+        "check": {
+          "prompt": "Why distinguish the first regional television service from establishment of NTA?",
+          "answer": "One began local broadcasting earlier; the other consolidated institutions at federal level."
+        }
+      },
+      {
+        "topic": "Regulation ownership and broadcast pluralism",
+        "lesson": "The National Broadcasting Commission, established in 1992, is a broadcast regulator, not a station. Broadcast liberalisation allowed a wider range of operators subject to applicable licensing and regulation. Separate the historical shift from a claim that all legal rules or ownership patterns changed identically.",
+        "detail": [
+          "More owners can widen available services, but service diversity also depends on ownership concentration, programme choices, geography and access. Read dated policy and licensing evidence rather than assuming the current regime applied throughout history."
+        ],
+        "example": "A state broadcaster, federal network and privately owned licensed station operate in one market. Their coexistence illustrates varied ownership; one must still assess programming and reach to judge pluralism.",
+        "check": {
+          "prompt": "Does having more stations automatically prove more diversity of viewpoints?",
+          "answer": "No; ownership and programme content can remain concentrated or similar."
+        }
+      },
+      {
+        "topic": "Press freedom constraints and ethical practice",
+        "lesson": "Media history includes changing conditions for publication, access to information and accountability. Separate press freedom as a legal and institutional condition from ethical practice by journalists and their organisations.",
+        "detail": [
+          "A documented closure, confiscation or access restriction is specific evidence. To claim a wider pattern, compare multiple well-sourced incidents over time. Consider legal rules, ownership pressures and financial conditions without assuming any one mechanism explains every historical episode."
+        ],
+        "example": "A newspaper stops publishing after simultaneous legal pressure and financial losses. Historical analysis checks both pressures and avoids calling one the sole cause without evidence.",
+        "check": {
+          "prompt": "Can an outlet be editorially independent while responsible for accuracy and corrections?",
+          "answer": "Yes; ethical accountability is compatible with independence."
+        }
+      },
+      {
+        "topic": "Technology audiences and digital transition",
+        "lesson": "Media technology changes the speed, format and cost of dissemination, while organisations and habits can persist. Digital publication can extend archive access, permit faster updates and create new feedback channels. It does not automatically close divides in affordability, power, language or connectivity.",
+        "detail": [
+          "Distinguish online archives of older media, digital editions of existing outlets and outlets founded as online operations. Track changes to what audiences can do, not just the availability of new devices."
+        ],
+        "example": "An old weekly publishes a web edition with daily updates while maintaining its printed publication. Digital distribution changes timing and reach without ending the institution's print history.",
+        "check": {
+          "prompt": "Does a mobile edition prove all former radio audiences switched to digital news?",
+          "answer": "No; audience participation and platform substitution require separate measurements."
+        }
+      },
+      {
+        "topic": "Using archives and comparing eras",
+        "lesson": "Organise a media timeline by documented milestones and explain what each measures: publication launch, technology adoption, organisational creation, regulation or audience change. Chronology alone does not prove causal influence.",
+        "detail": [
+          "Triangulate conflicting dates and separate contemporary evidence from retrospective accounts. Reconstruct who was represented, which outlets survive in collections and how audiences experienced the media. Method strengthens historical claims."
+        ],
+        "example": "A timeline contains Iwe Irohin 1859, West African Pilot 1937, WNTV 1959, NTA 1977, FRCN 1978 and NBC regulator 1992. The dates are comparable as milestones, but each marks a different kind of institutional or technical event.",
+        "check": {
+          "prompt": "Why explain which institution a date describes rather than simply memorising the year?",
+          "answer": "Several relevant developments may occur in one history, and similar names can be confused."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Public Relations official programme table",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+      },
+      {
+        "title": "National Open University of Nigeria: History of Nigerian Mass Media",
+        "url": "https://nou.edu.ng/coursewarecontent/MAC%20113.pdf"
+      },
+      {
+        "title": "University of Ilorin Repository: Indigenous Language Newspapers in Nigeria, 1914–2013",
+        "url": "https://uilspace.unilorin.edu.ng/items/f1a7dec9-bb38-44de-b7d5-96f8f841b0f6"
+      },
+      {
+        "title": "Federal Radio Corporation of Nigeria: historical milestones",
+        "url": "https://radionigeria.frcn.gov.ng/about"
+      },
+      {
+        "title": "Nigerian Television Authority: corporate history",
+        "url": "https://www.nta.ng/corporate"
+      },
+      {
+        "title": "National Broadcasting Commission: mandate and historical timeline",
+        "url": "https://nbc.gov.ng/about.html"
+      }
+    ],
+    "url": "/study-resources/guides/cms-201-history-of-nigerian-media"
   }
 ]
