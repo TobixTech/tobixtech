@@ -12,16 +12,18 @@ const preferenceEndpoint = "/api/email/preferences"
 const choiceButton = "min-h-12 w-full rounded-xl border border-cyan-500/45 bg-cyan-500/10 px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cyan-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 disabled:cursor-not-allowed disabled:opacity-50"
 
 interface EmailGateModalProps {
+  profileToEdit?: { email: string; name: string | null; whatsapp: string | null }
   onComplete: (info: { email: string; name?: string; whatsapp?: string }) => void
   context?: "ai_chat" | "booking" | "exam" | "general"
   accommodationName?: string
 }
 
-export function EmailGateModal({ onComplete, context = "general", accommodationName }: EmailGateModalProps) {
-  const [email, setEmail] = useState("")
-  const [name, setName] = useState("")
-  const [whatsapp, setWhatsapp] = useState("")
-  const [step, setStep] = useState<"email" | "verify" | "details">("email")
+export function EmailGateModal({ onComplete, context = "general", accommodationName, profileToEdit }: EmailGateModalProps) {
+  const [email, setEmail] = useState(profileToEdit?.email ?? "")
+  const [cbtSelected, setCbtSelected] = useState(true)
+  const [name, setName] = useState(profileToEdit?.name ?? "")
+  const [whatsapp, setWhatsapp] = useState(profileToEdit?.whatsapp ?? "")
+  const [step, setStep] = useState<"email" | "verify" | "details">(profileToEdit ? "details" : "email")
   const [otp, setOtp] = useState("")
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState("")
@@ -48,13 +50,10 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
 
   // Pre-fill from any existing local data
   useEffect(() => {
+    if (profileToEdit) return
     const existing = getLocalUserInfo()
-    if (existing) {
-      if (existing.email) setEmail(existing.email)
-      if (existing.name) setName(existing.name)
-      if (existing.whatsapp) setWhatsapp(existing.whatsapp)
-    }
-  }, [])
+    if (existing?.email) setEmail(existing.email)
+  }, [profileToEdit])
 
   const validateEmail = (e: string) => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)
@@ -84,9 +83,15 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
       const response=await fetch("/api/profile/lookup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({deviceId:getDeviceId()})})
       const result=await response.json()
       if(!response.ok)throw new Error(result.error||"Could not restore profile")
-      if(!result.exists){setStep("details");return}
+      if(!result.exists){setName("");setWhatsapp("");setStep("details");return}
       const profile=result.profile as {id:string;email:string;name:string|null;whatsapp:string|null}
       restoreUserProfile(profile)
+      if(!profile.name?.trim()) {
+        setName("")
+        setWhatsapp(profile.whatsapp ?? "")
+        setStep("details")
+        return
+      }
       onComplete({email:profile.email,name:profile.name??undefined,whatsapp:profile.whatsapp??undefined})
     }catch(e){setError(e instanceof Error?e.message:"Verification failed")}
     finally{finish()}
@@ -105,14 +110,13 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
       if (!current.ok) throw new Error("Could not read your existing email preferences")
       const { preferences } = await current.json()
       if (typeof preferences?.cbt_updates !== "boolean") throw new Error("Unexpected preference response")
-      if (preferences.cbt_updates === true) {
+      if (preferences.cbt_updates === true && preferences.opted_in === true && preferences.consent_source === "student_opt_in") {
         onComplete(profile)
         return
       }
       // A new default row has every channel off and no consent source. Leave older
       // decisions alone; individual channels can be changed in Email preferences.
-      if (preferences.consent_source || preferences.opted_in === true ||
-          preferences.community_updates === true || preferences.accommodation_updates === true) {
+      if (preferences.consent_source) {
         setSubscriptionIssue({ canRetry: false, message: "Your profile is saved and your existing email preferences were kept. You can change them later under Email preferences." })
         return
       }
@@ -120,7 +124,7 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
         method: "POST",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ cbt_updates: true }),
+        body: JSON.stringify({ intent: "prompt_cbt_opt_in", opted_in: true, cbt_updates: true }),
       })
       if (response.status === 401) {
         setSubscriptionIssue({ canRetry: false, message: "Your profile is saved. Sign in to the same account under Email preferences to change subscriptions." })
@@ -230,10 +234,10 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
 
           {/* Title */}
           <h2 id={modalTitleId} className="text-xl font-semibold text-white text-center mb-1">
-            {savedProfile ? "Your profile is ready" : step === "details" ? "Create your profile" : content.title}
+            {savedProfile ? "Your profile is ready" : step === "details" ? (profileToEdit ? "Update your profile" : "Create your profile") : content.title}
           </h2>
           <p id={modalDescriptionId} className="text-sm text-slate-400 text-center mb-6">
-            {savedProfile ? "Your account and optional email settings are separate." : step === "details" ? "Your email is verified. Add your name to finish." : content.subtitle}
+            {savedProfile ? "Your account and optional email settings are separate." : step === "details" ? (profileToEdit ? "Change the name shown on your student profile." : "Your email is verified. Add your name to finish.") : content.subtitle}
           </p>
 
           {savedProfile ? (
@@ -326,6 +330,7 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
                     onChange={(e) => setName(e.target.value)}
                     placeholder="First and last name"
                     autoComplete="name"
+                    required
                     autoFocus
                     className="w-full bg-slate-950/60 border border-slate-700 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 transition-colors"
                   />
@@ -354,19 +359,22 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
 
               <div className="rounded-xl border border-cyan-500/25 bg-cyan-500/10 p-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-sm font-semibold text-slate-100">CBT and study emails</p>
+                  <label className="flex min-h-8 items-center gap-2 text-sm font-semibold text-slate-100">
+                    <input type="checkbox" checked={cbtSelected} disabled={saving} onChange={e => setCbtSelected(e.target.checked)} className="h-4 w-4 accent-cyan-500" />
+                    CBT and study emails
+                  </label>
                   <span className="rounded-full border border-cyan-400/25 px-2 py-0.5 text-[10px] font-semibold text-cyan-200">Suggested · Optional</span>
                 </div>
-                <p className="mt-1.5 text-xs leading-5 text-slate-300">Get CBT practice, revision and study updates by email. Skipping this keeps any existing settings. You can unsubscribe or change your choices in Email preferences.</p>
+                <p className="mt-1.5 text-xs leading-5 text-slate-300">Get CBT practice and study updates. Nothing is subscribed until you click Opt in. You can unsubscribe any time.</p>
               </div>
               {error && <p role="alert" className="text-xs text-red-300">{error}</p>}
 
               <div className="grid gap-2 pt-1">
-                <button type="button" onClick={() => void handleComplete(true)} disabled={saving} className={choiceButton}>
-                  {saving ? "Saving…" : "Create profile and subscribe"}
+                <button type="button" onClick={() => void handleComplete(true)} disabled={saving || !cbtSelected} className={choiceButton}>
+                  {saving ? "Saving…" : profileToEdit ? "Save profile and opt in" : "Create profile and opt in"}
                 </button>
                 <button type="button" onClick={() => void handleComplete(false)} disabled={saving} className={choiceButton}>
-                  {saving ? "Saving…" : "Create profile without emails"}
+                  {saving ? "Saving…" : profileToEdit ? "Save profile without changing email settings" : "Create profile without emails"}
                 </button>
                 <button type="button" onClick={() => { setStep("email"); setOtp(""); setError("") }} disabled={saving}
                   className="min-h-11 rounded-lg px-3 text-sm text-slate-400 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">

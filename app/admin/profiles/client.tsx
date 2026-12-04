@@ -1,5 +1,7 @@
 "use client"
 
+import { suggestProfileName } from "@/lib/profile-display-name"
+
 import { useMemo, useState } from "react"
 import Link from "next/link"
 
@@ -42,7 +44,7 @@ const time = (s: string | null) => s ? Date.parse(s) || 0 : 0
 const showCount = (n: number, complete: boolean) => complete ? n : n ? `${n}+` : "—"
 const perPage = 20
 const sourceName = (profile: Profile) => profile.email_source?.trim() || "Unknown source"
-const displayName = (profile: Profile) => profile.name?.trim() || ("Unnamed profile")
+const displayName = (profile: Profile) => profile.name?.trim() || suggestProfileName(profile.email) || "Student profile"
 
 function ActivityDate({ value, fallback = "Not recorded" }: { value: string | null; fallback?: string }) {
   return value && time(value) ? <time dateTime={value}>{formatter.format(time(value))}</time> : <>{fallback}</>
@@ -106,7 +108,7 @@ export function UserProfilesAdmin({ initialProfiles }: { initialProfiles: Profil
         if (filter === "guides" && !p.activity.guideOpens) return false
         if (filter === "engaged" && (p.engagement_score ?? 0) < 10) return false
       }
-      return !q || [p.name, p.email, p.faculty, p.level].some(value => value?.toLowerCase().includes(q))
+      return !q || [displayName(p), p.email, p.faculty, p.level].some(value => value?.toLowerCase().includes(q))
     }).sort((a, b) => {
       if (sort === "name") return displayName(a).localeCompare(displayName(b))
       if (sort === "submitted") return b.activity.submitted - a.activity.submitted || time(b.activity.lastSubmission) - time(a.activity.lastSubmission)
@@ -210,6 +212,7 @@ export function UserProfilesAdmin({ initialProfiles }: { initialProfiles: Profil
             <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(12rem,1.1fr)_minmax(22rem,2fr)_auto] lg:items-center">
               <div className="min-w-0">
                 <h3 className="break-words font-semibold">{displayName(p)}</h3>
+                {!p.name?.trim() && suggestProfileName(p.email) && <p className="text-xs text-slate-400">Name suggested from email</p>}
                 <p className="mt-0.5 break-words text-xs text-slate-400">{[p.level, p.faculty].filter(Boolean).join(" · ")}</p>
                 <p className="text-xs text-slate-400">{p.registered ? "Linked sign-in" : "No linked sign-in"}</p>
               </div>

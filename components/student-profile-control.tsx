@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { CheckCircle2, ChevronDown, Loader2, UserRound } from "lucide-react"
 import { EmailGateModal } from "@/components/email-gate-modal"
+import { suggestProfileName } from "@/lib/profile-display-name"
 import {createClient} from "@/lib/supabase/client"
 import { ensureProfile, getDeviceId, getLocalEmail, getLocalUserInfo } from "@/lib/user-profile"
 
@@ -31,7 +32,10 @@ export function StudentProfileControl() {
         const localMatch=getLocalEmail()?.toLowerCase()===email
         setProfile({email,name:localMatch?details?.name??null:null,whatsapp:localMatch?details?.whatsapp??null:null})
         const tracked=await ensureProfile()
-        if(active&&tracked)setProfileId(tracked.id)
+        if(active&&tracked){
+          setProfileId(tracked.id)
+          setProfile(previous => previous?.email === email ? { ...previous, name: tracked.name?.trim() || previous.name } : previous)
+        }
         else if(active){
           setError("Complete profile setup to securely connect this device.")
           setModalOpen(true)
@@ -66,7 +70,8 @@ export function StudentProfileControl() {
     setProfileId(tracked.id)
   }
 
-  const initials = profile?.name?.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase()
+  const shownName = profile?.name?.trim() || suggestProfileName(profile?.email)
+  const initials = shownName?.split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase()
     || profile?.email.slice(0, 1).toUpperCase()
 
   return (
@@ -78,14 +83,14 @@ export function StudentProfileControl() {
           if (!profile) setModalOpen(true)
           else setMenuOpen(value => !value)
         }}
-        aria-label={profile ? `Student profile for ${profile.name || profile.email}` : "Create your student profile"}
+        aria-label={profile ? `Student profile for ${shownName || "Student"}` : "Create your student profile"}
         aria-expanded={menuOpen}
         className="inline-flex h-10 items-center gap-2 rounded-full border border-cyan-500/25 bg-white/90 px-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-cyan-500 hover:text-cyan-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500 dark:bg-slate-900/90 dark:text-slate-200 dark:hover:text-cyan-200"
       >
         {loading ? <Loader2 size={17} className="animate-spin text-cyan-600 dark:text-cyan-300" /> : profile ? (
           <span className="flex h-6 w-6 items-center justify-center rounded-full bg-cyan-400 text-[10px] font-bold text-slate-950">{initials}</span>
         ) : <UserRound size={17} className="text-cyan-700 dark:text-cyan-300" />}
-        <span className="hidden sm:inline">{profile?.name?.split(/\s+/)[0] || (profile ? "My profile" : "Create profile")}</span>
+        <span className="hidden sm:inline">{shownName?.split(/\s+/)[0] || (profile ? "My profile" : "Create profile")}</span>
         {profile && <ChevronDown size={14} className={`transition-transform ${menuOpen ? "rotate-180" : ""}`} />}
       </button>
 
@@ -96,7 +101,7 @@ export function StudentProfileControl() {
               {initials || <UserRound size={18} />}
             </span>
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">{profile.name || "Student profile"}</p>
+              <p className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100">{shownName || "Student profile"}</p>
               <p className="mt-0.5 break-all text-xs text-slate-500 dark:text-slate-400">{profile.email}</p>
             </div>
           </div>
@@ -129,6 +134,7 @@ export function StudentProfileControl() {
       {modalOpen && (
         <EmailGateModal
           context="general"
+          profileToEdit={profile ?? undefined}
           onComplete={details => {
             void onProfileSaved(details).catch(profileError => {
               setError(profileError instanceof Error ? profileError.message : "Unable to load your saved profile.")

@@ -32,8 +32,13 @@ export async function POST(request: Request) {
     const profile = { auth_user_id:user.id,device_fingerprint: deviceId, email, name, whatsapp, gender, level, faculty, email_collected_at: now, email_source: source, last_seen_at: now, updated_at: now }
     if (existing) {
       if(existing.auth_user_id&&existing.auth_user_id!==user.id)return NextResponse.json({error:"This student profile is linked to a different account"},{status:403})
-      const { error } = await db.from("user_profiles").update(profile).eq("id", existing.id)
+      const fields = { auth_user_id:user.id, device_fingerprint:deviceId, last_seen_at:now, updated_at:now,
+        ...(name ? {name} : {}), ...(whatsapp ? {whatsapp} : {}), ...(gender ? {gender} : {}),
+        ...(level ? {level} : {}), ...(faculty ? {faculty} : {}) }
+      const { data:updated, error } = await db.from("user_profiles").update(fields).eq("id", existing.id)
+        .or(`auth_user_id.is.null,auth_user_id.eq.${user.id}`).select("id").maybeSingle()
       if (error) return NextResponse.json({ error: "Could not update profile" }, { status: 500 })
+      if (!updated) return NextResponse.json({ error: "Profile ownership changed. Please sign in again." }, { status: 409 })
       await ensureEmailPreference(email)
       const response=NextResponse.json({ success: true, profileId: existing.id, isNew: false })
       const signed=profileCookie(existing.id); response.cookies.set(signed.name,signed.value,signed.options)

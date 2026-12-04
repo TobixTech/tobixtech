@@ -7,7 +7,8 @@ import { MessageCircleHeart, X } from "lucide-react"
 import { ReviewSupportForm, type FeedbackCategory } from "@/components/review-support-form"
 
 const LAST_PROMPT_KEY = "tobix_feedback_last_prompt_v1"
-const WEEK_MS = 7 * 24 * 60 * 60 * 1000
+const FEEDBACK_INTERVAL_MS = 30 * 24 * 60 * 60 * 1000
+const SESSION_SEEN_KEY = "tobix_site_prompt_seen_v1"
 const OPT_OUT_KEY = "tobix_feedback_prompt_opt_out_v1"
 const choices: FeedbackCategory[] = ["review", "suggestion", "problem", "contribution"]
 const titles: Record<FeedbackCategory,string> = {
@@ -30,7 +31,7 @@ export function WeeklyFeedbackPrompt() {
       /^\/exam-practice\/(test|start|result|review)(\/|$)/.test(pathname) ||
       /^\/exam-practice\/[0-9a-f-]{36}$/.test(pathname) ||
       pathname.startsWith("/review-support") || pathname.startsWith("/exam-practice/support") ||
-      pathname.startsWith("/contact")) {
+      pathname.startsWith("/contact") || pathname.startsWith("/notification-preferences")) {
       setEligible(false)
       setOpen(false)
       return
@@ -38,7 +39,7 @@ export function WeeklyFeedbackPrompt() {
     try {
       if (window.localStorage.getItem(OPT_OUT_KEY) === "1") { setEligible(false); return }
       const last = Number(window.localStorage.getItem(LAST_PROMPT_KEY) || "0")
-      setEligible(Number.isFinite(last) && Date.now() - last >= WEEK_MS)
+      setEligible(Number.isFinite(last) && Date.now() - last >= FEEDBACK_INTERVAL_MS)
     } catch {
       setEligible(false)
     }
@@ -48,21 +49,22 @@ export function WeeklyFeedbackPrompt() {
     if (!eligible || open) return
     // A quiet prompt after the user has had time to engage with the page.
     const timer = window.setTimeout(() => {
-      if (document.visibilityState !== "visible" || document.getElementById("tobix-email-opt-in")) return
+      if (document.visibilityState !== "visible" || document.querySelector('[role="dialog"], dialog[open]')) return
       try {
-        if (window.localStorage.getItem(OPT_OUT_KEY) === "1") return
+        if (window.localStorage.getItem(OPT_OUT_KEY) === "1" || sessionStorage.getItem(SESSION_SEEN_KEY)) return
         const last = Number(window.localStorage.getItem(LAST_PROMPT_KEY) || "0")
-        if (Date.now() - last < WEEK_MS) return
+        if (Date.now() - last < FEEDBACK_INTERVAL_MS) return
         const index = Math.floor(Math.random() * choices.length)
         setCategory(choices[index])
         window.localStorage.setItem(LAST_PROMPT_KEY, String(Date.now()))
+        sessionStorage.setItem(SESSION_SEEN_KEY, "feedback")
         setOpen(true)
       } catch {
         // Private browsing or blocked storage: do not repeatedly interrupt users.
       }
-    }, 14000 + Math.round(Math.random() * 18000))
+    }, 45000 + Math.round(Math.random() * 15000))
     return () => window.clearTimeout(timer)
-  }, [eligible, open])
+  }, [eligible, open, pathname])
 
   useEffect(() => {
     if (!open) return
