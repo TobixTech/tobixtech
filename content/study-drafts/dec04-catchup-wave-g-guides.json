@@ -1,0 +1,1616 @@
+[
+  {
+    "code": "MTH 201",
+    "title": "MTH 201: Mathematical Method I revision guide",
+    "slug": "mth-201-mathematical-method-i",
+    "sections": [
+      {
+        "topic": "Substitution and integration by parts",
+        "lesson": "Integration reverses differentiation by identifying a derivative pattern. Substitute when an expression and a matching derivative factor appear together; use integration by parts for products whose derivative structure is easier after one factor is differentiated.",
+        "detail": [
+          "For substitution u=g(x), replace the entire integrand together with dx and transform limits in a definite integral. For integration by parts, ∫u dv=uv−∫v du. Differentiating an answer is usually a faster check than integrating again.",
+          "Polynomials multiplied by exponentials often become simpler after repeated parts. For logarithms without an obvious second factor, take dv=dx. The integration constant appears once at the end."
+        ],
+        "example": "For ∫xe^(2x) dx, choose u=x and dv=e^(2x)dx. This gives xe^(2x)/2−e^(2x)/4+C. Its derivative leaves xe^(2x) after cancellation.",
+        "check": {
+          "prompt": "Why should new bounds be used with a definite integral rewritten in u?",
+          "answer": "The endpoints must be values of the current integration variable; otherwise the evaluated interval is not the original one."
+        }
+      },
+      {
+        "topic": "Rational functions and improper integrals",
+        "lesson": "Partial fractions split rational expressions into simpler fractions whose denominators come from factoring. If the numerator degree is at least the denominator degree, divide first.",
+        "detail": [
+          "A simple linear factor usually integrates to a logarithm with an absolute value. A repeated factor produces more powers, and an irreducible quadratic may yield logarithm or arctangent terms after completing the square.",
+          "An improper integral is evaluated as a limit, not by substituting infinity or integrating across a singularity without care. If a singularity lies inside the interval, the two one-sided integrals must both converge."
+        ],
+        "example": "For 1/[x(x+1)], write 1/x−1/(x+1) before integrating on an interval avoiding both poles. The antiderivative becomes ln(abs(x))−ln(abs(x+1))+C.",
+        "check": {
+          "prompt": "Why must an interior pole be split into two one-sided integrals?",
+          "answer": "Each side must converge separately; canceling divergent terms across the pole can give a value not defined by the ordinary improper integral."
+        }
+      },
+      {
+        "topic": "Sequences and infinite series",
+        "lesson": "A sequence has terms indexed by integers. A series concerns the sums of those terms. Convergent terms going to zero are necessary but not sufficient for the series to converge.",
+        "detail": [
+          "A geometric series with ratio r converges if its starting term is finite and abs(r)<1, and its sum is a/(1−r) for first term a. Direct comparison or limit comparison is useful for nonnegative terms, while alternating and absolute convergence need separate checks.",
+          "When applying the ratio or root test, a limit of one is inconclusive. Keep the starting index clear and distinguish the terms aₙ from partial sums Sₙ."
+        ],
+        "example": "The series 3+3/2+3/4+... has a=3 and r=1/2, so its sum is 6. The individual terms tend to zero but six is the limit of the partial sums, not of those terms.",
+        "check": {
+          "prompt": "What follows if aₙ approaches 5?",
+          "answer": "The series ∑aₙ diverges, because its terms do not approach zero."
+        }
+      },
+      {
+        "topic": "Power series and Taylor polynomials",
+        "lesson": "A power series about a point a is a series in powers (x−a)^n. Its interval of convergence has a radius and may include either, both or neither endpoint.",
+        "detail": [
+          "Inside the interval, suitable power series can be differentiated or integrated term by term; test convergence at endpoints independently. A Taylor polynomial uses derivatives at a point to match local behaviour up to a chosen order.",
+          "Taylor coefficients are f^(n)(a)/n!, not simply f^(n)(a). Analytic functions equal their Taylor series where convergence and equality hold, but not every smooth function must coincide with its full Taylor series."
+        ],
+        "example": "For e^x, all derivatives at zero equal one. The quadratic approximation is 1+x+x²/2, giving 1.105 at x=.1 and leaving a small remainder.",
+        "check": {
+          "prompt": "Does radius two about x=3 automatically include endpoints 1 and 5?",
+          "answer": "No; convergence at either endpoint requires checking separately."
+        }
+      },
+      {
+        "topic": "Parametric curves and rates",
+        "lesson": "Parametric curves describe coordinates x(t),y(t) and may pass one point more than once. Direction depends on how t increases; eliminating t can omit traversal information.",
+        "detail": [
+          "For x',y' with x'≠0, slope dy/dx=y'/x'. A horizontal tangent commonly has y'=0 and x'≠0; a vertical one commonly has x'=0 and y'≠0. A simultaneous zero requires separate analysis.",
+          "Speed is √[(x')²+(y')²]. Arc length on a parameter interval is the integral of speed, not the coordinate displacement, and repeated traversal contributes repeated distance."
+        ],
+        "example": "For x=3t,y=4t with 0≤t≤2, speed is 5 and length is 10. Its displacement vector is (6,8), whose magnitude also happens to be 10 because the traversal is a straight segment.",
+        "check": {
+          "prompt": "Can slope be found directly as y'/x' when both derivatives vanish?",
+          "answer": "No. The ratio is indeterminate and the local curve or an appropriate limit needs analysis."
+        }
+      },
+      {
+        "topic": "Polar coordinates and angular geometry",
+        "lesson": "Polar coordinates describe a point by signed distance r and angle θ: x=r cos θ and y=r sin θ. Negative r reverses the indicated ray and many pairs can represent the same point.",
+        "detail": [
+          "The radial distance satisfies r²=x²+y². Recover an angle using the correct quadrant, not a bare arctangent wherever the quotient is undefined or ambiguous.",
+          "For a nonnegative radial curve enclosing a region over an angular interval once, area is one-half the integral of r² with respect to θ. Avoid counting repeated angular sweeps twice unless it is intended."
+        ],
+        "example": "For constant r=3 and θ from 0 to π/2, the area is (1/2)·9·π/2=9π/4, a quarter of a circle of radius three.",
+        "check": {
+          "prompt": "How does a negative polar radius affect point placement?",
+          "answer": "Place the point on the opposite ray at the magnitude of the radius."
+        }
+      },
+      {
+        "topic": "Partial derivatives and local linearisation",
+        "lesson": "A partial derivative changes one coordinate while holding the others fixed. For differentiable f(x,y), its gradient stores the two first-order rates of change.",
+        "detail": [
+          "The differential approximation at (a,b) is f(a,b)+f_x(a,b)(x−a)+f_y(a,b)(y−b). It gives a tangent plane for a graph z=f(x,y) and is reliable locally for differentiable functions.",
+          "A directional derivative in unit direction u is ∇f·u when differentiability holds. The largest directional derivative is the gradient magnitude; if the gradient is zero, every first-order directional derivative is zero."
+        ],
+        "example": "For f=x²+3y, the gradient at (1,2) is (2,3). A small move by (0.1,−0.2) changes f by approximately 2·.1−3·.2=.2−.6=−.4.",
+        "check": {
+          "prompt": "When calculating f_x, what happens to y?",
+          "answer": "Treat y as fixed while differentiating with respect to x."
+        }
+      },
+      {
+        "topic": "Multiple integrals and areas",
+        "lesson": "A double integral accumulates values over a plane region. For a constant one integrand it gives the region's area. An iterated integral expresses the region using nested limits.",
+        "detail": [
+          "The inner limits may depend on the outer variable. Reversing integration involves redrawing or re-expressing the same region, not simply swapping the differentials.",
+          "Polar area elements are r dr dθ, because a small polar sector widens with distance from the origin. Include the Jacobian factor r and ensure new bounds describe the same region once."
+        ],
+        "example": "The triangle 0≤x≤1, 0≤y≤x has area ∫₀¹ x dx=1/2. With y outer, the same region is 0≤y≤1 and y≤x≤1.",
+        "check": {
+          "prompt": "Why does dx dy become r dr dθ in polar coordinates?",
+          "answer": "The local area scale of the coordinate change is r, reflecting the width r dθ of a small polar sector."
+        }
+      },
+      {
+        "topic": "Complex algebra and the complex plane",
+        "lesson": "A complex number z=a+bi records real and imaginary parts a and b, with i²=−1. Its conjugate is a−bi and its modulus is √(a²+b²).",
+        "detail": [
+          "Addition works componentwise. For multiplication use i²=−1; for division by nonzero z multiply numerator and denominator by its conjugate, making the denominator the real value modulus squared.",
+          "Conjugation commutes with addition and multiplication. Multiplication by i rotates the point through a quarter-turn counterclockwise: i(a+bi)=−b+ai."
+        ],
+        "example": "To compute (1+i)/(2−i), multiply by (2+i)/(2+i). The numerator becomes 1+3i and the denominator becomes 5, giving 1/5+3i/5.",
+        "check": {
+          "prompt": "How can you check a computed quotient of complex numbers?",
+          "answer": "Multiply the quotient by the original nonzero denominator and verify the result equals the numerator."
+        }
+      },
+      {
+        "topic": "Complex polar form, powers and roots",
+        "lesson": "A nonzero complex number has form r(cos θ+i sin θ) or re^(iθ), where r is its modulus and θ is an argument. Arguments separated by whole turns represent the same point.",
+        "detail": [
+          "Multiplying polar forms multiplies moduli and adds arguments. De Moivre's formula raises r to the integer power and multiplies the angle by that power.",
+          "The n roots of a nonzero complex number have modulus r^(1/n) and arguments (θ+2πk)/n for k=0,...,n−1. A principal argument is a chosen representative; it does not replace the full root list."
+        ],
+        "example": "The roots of z²=−4 have modulus 2 and angles π/2 and 3π/2, so they are 2i and −2i. Each squares to −4.",
+        "check": {
+          "prompt": "Why add 2πk before dividing the argument in a root calculation?",
+          "answer": "Different whole-turn representatives can become genuinely distinct angles after division, generating all roots."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Computer Science curriculum",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
+      },
+      {
+        "title": "OpenStax Calculus Volume 2",
+        "url": "https://openstax.org/books/calculus-volume-2/pages/preface"
+      },
+      {
+        "title": "OpenStax Calculus Volume 3",
+        "url": "https://openstax.org/books/calculus-volume-3/pages/preface"
+      },
+      {
+        "title": "MIT Complex Variables: Complex algebra and the complex plane",
+        "url": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/"
+      }
+    ],
+    "url": "/study-resources/guides/mth-201-mathematical-method-i"
+  },
+  {
+    "code": "POL 102",
+    "title": "POL 102: Structures and Organisation of Government revision guide",
+    "slug": "pol-102-structures-and-organisation-of-government",
+    "sections": [
+      {
+        "topic": "Constitutions and institutional design",
+        "lesson": "A constitution establishes public institutions, distributes competences and sets rules for control of public power. Institutional design concerns who may decide, how decisions are made and how they can be reviewed. A government may change office holders while its offices continue.",
+        "detail": [
+          "Distinguish a constitutional rule from an ordinary statute, an executive instruction and a convention. The legal force of each depends on the system and should be established from authoritative texts and practice."
+        ],
+        "example": "A constitution assigns legislation to a national assembly and adjudication to courts. A minister cannot reverse that allocation by writing an internal memo.",
+        "check": {
+          "prompt": "Which document should first be checked when identifying an institution's foundational competence?",
+          "answer": "The current constitution and its applicable provisions."
+        }
+      },
+      {
+        "topic": "Federal, unitary and devolved organisation",
+        "lesson": "A federation distributes authority between a central government and constituent units through constitutional rules. A unitary state may decentralise or devolve substantial responsibility while retaining different legal arrangements for central authority. The terms concern distribution of powers, not necessarily the size of government.",
+        "detail": [
+          "Examine lawmaking, administration and revenue separately. A regional office administering national rules does not itself show constitutional autonomy. Nigeria's constitutional structure is federal; exact assignments require the applicable text and schedules."
+        ],
+        "example": "A national office places field staff in all zones to deliver one centrally directed programme. This is administrative dispersal; whether the regions independently legislate cannot be inferred from the field offices.",
+        "check": {
+          "prompt": "What extra evidence would show constitutional federal competence rather than mere field offices?",
+          "answer": "A constitutional allocation of independent powers to constituent units."
+        }
+      },
+      {
+        "topic": "The Nigerian legislature and legislative organisation",
+        "lesson": "Nigeria's National Assembly is bicameral, comprising the Senate and House of Representatives. State Houses of Assembly are distinct institutions. Legislative tasks include considering bills, scrutiny and budgeting within assigned powers.",
+        "detail": [
+          "Rules of procedure and committee structures determine how proposals are examined. A committee can gather evidence or recommend changes; it should not be confused with the entire legislature or presume powers beyond its mandate."
+        ],
+        "example": "A legislative committee hears stakeholders on a budget proposal, then reports findings to the chamber responsible for deliberation and a decision under its rules.",
+        "check": {
+          "prompt": "Does a favourable committee report by itself establish that a bill has become law?",
+          "answer": "No. Remaining required legislative and other steps still matter."
+        }
+      },
+      {
+        "topic": "Executive organisation and public administration",
+        "lesson": "Executive bodies oversee policy implementation and administration under law. Political leaders set priorities within their mandates; public servants and agencies carry out functions under applicable rules. Ministers, departments and agencies do not have interchangeable powers merely because they all contribute to administration.",
+        "detail": [
+          "Trace authorisation, responsibilities and service delivery separately. A decision delegated to an officer still needs a valid legal basis and accountability. Written instructions, budgets, staffing and reporting arrangements shape implementation."
+        ],
+        "example": "A ministry authorises a lawful programme and defines service standards; a delivery agency checks applications and reports performance. Assess each body against its actual assigned responsibilities.",
+        "check": {
+          "prompt": "Why identify the programme's decision-maker and the service operator separately?",
+          "answer": "Their duties and authorities may differ within one programme."
+        }
+      },
+      {
+        "topic": "Courts, independence and jurisdiction",
+        "lesson": "Courts adjudicate disputes within assigned jurisdiction. Jurisdiction defines the matters, people or territories a court may hear and can differ by court and procedure. An appeals structure exists to review some lower decisions within defined limits, not to let any court choose any case.",
+        "detail": [
+          "Judicial independence concerns deciding cases according to law and evidence without improper pressure. It coexists with reasons, procedural safeguards and lawful review. Nigeria's apex court is the Supreme Court; exact forum rules depend on the pertinent constitutional and statutory provisions."
+        ],
+        "example": "A party wishes to challenge an administrative decision. An institutional diagram shows the original authority, the potential review body and the available appeal route. The diagram must be checked against the rules for the particular subject.",
+        "check": {
+          "prompt": "Why not choose any court based only on its convenience?",
+          "answer": "Its jurisdiction may not cover that dispute."
+        }
+      },
+      {
+        "topic": "Checks, balances and public finance oversight",
+        "lesson": "Checks and balances distribute opportunities to scrutinise or limit public power without requiring all institutions to perform the same functions. Oversight includes reporting, budget approval, external audit and questions to responsible authorities.",
+        "detail": [
+          "Financial accountability requires a trail from authorised purpose through commitment, payment and verification. An estimate, appropriation and expenditure are distinct. Independence and publication of findings matter, but controls also need response, follow-up and lawful remedies."
+        ],
+        "example": "A programme has an approved maximum of ₦15 million, signs commitments of ₦11 million and reports payments of ₦8 million. Compare all three records, including unpaid commitments and evidence of delivered work, before concluding what happened.",
+        "check": {
+          "prompt": "Is the entire approved ₦15 million the amount already paid?",
+          "answer": "No. Authorised ceiling and cash payments are distinct."
+        }
+      },
+      {
+        "topic": "Elections, representation and accountability pathways",
+        "lesson": "Representative institutions link eligible voters and office holders through elections and legal rules. Electoral systems can vary in districting, ballot design, formula and mandate. Nigeria's INEC has constitutionally established roles for specified elections; exact functions and procedure should be checked in current official texts.",
+        "detail": [
+          "Participation and representation are distinct from turnout alone. Boundaries, eligibility, choice, counting safeguards and available complaints channels matter. No electoral outcome proves everyone endorsed all later actions."
+        ],
+        "example": "A constituency elects a legislator, who subsequently sits in a federal chamber. Elections select a representative under established rules; chamber procedures and constitutional limits still govern that representative's actions.",
+        "check": {
+          "prompt": "Does winning an election grant power beyond the constitutional office?",
+          "answer": "No. The officeholder still acts within defined powers and procedures."
+        }
+      },
+      {
+        "topic": "Local institutions and intergovernmental coordination",
+        "lesson": "Local institutions can deliver or coordinate services under defined legal and funding arrangements. Their authority comes from applicable constitutional and statutory instruments, not merely from being near residents. Some tasks involve multiple levels, creating a need for agreements, referral routes and shared records.",
+        "detail": [
+          "Assess a community service by tracing responsibility for standards, financing, operations and unresolved complaints. Multiple institutions may participate without each having equal power over every stage."
+        ],
+        "example": "A waste programme involves a state environmental office, local collection teams and neighbourhood contractors. A responsibility chart shows who sets standards, funds transport, conducts collection and resolves complaints.",
+        "check": {
+          "prompt": "Why should residents not need to guess which office handles a missed pickup?",
+          "answer": "Clear responsibility and referral routes reduce unresolved handoffs."
+        }
+      },
+      {
+        "topic": "Comparative arrangements and accountability trade-offs",
+        "lesson": "Government systems can be compared along dimensions such as territorial power, executive-legislative relations and independent review. Presidential organisation and parliamentary organisation differ in typical relationships between the executive and legislature. Exact removal and confidence procedures vary across constitutions.",
+        "detail": [
+          "Do not confuse form with performance, or legislative and judicial checks with political popularity. Compare specific institutional rights and procedures in each system and use evidence on how they operate."
+        ],
+        "example": "Two systems both elect legislatures, but in one the executive's continuation depends on parliamentary confidence while the other has a separately constituted fixed-term presidency under its rules. The executive-legislative relationship differs despite elections in both.",
+        "check": {
+          "prompt": "Can the number of elections alone distinguish the systems?",
+          "answer": "No. Examine how the executive is constituted and held to account."
+        }
+      },
+      {
+        "topic": "Administrative accountability, consultation and complaints",
+        "lesson": "Administrative accountability follows decisions through transparent procedures, reasons, records and review. Consultation invites input at an identifiable stage; it does not necessarily transfer final legal authority. A complaints system should identify what it may resolve and what must go to another body.",
+        "detail": [
+          "Good administrative records distinguish draft options, final authorisation and implementation. An independent reviewer may check fairness and scope without replacing every operational decision. Assess which routes are accessible to affected residents."
+        ],
+        "example": "An agency proposes a permit form redesign, gathers submissions, and publishes which suggestions were adopted and why. Once launched, disputed decisions can use a distinct review route with its own authorised scope.",
+        "check": {
+          "prompt": "Does holding a consultation by itself establish that the resulting form is lawfully authorised?",
+          "answer": "No; the governing powers and procedure must still be verified."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Public Relations programme courses",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+      },
+      {
+        "title": "Constitution of the Federal Republic of Nigeria (PLAC legal text repository)",
+        "url": "https://lawsofnigeria.placng.org/laws/C23.pdf"
+      },
+      {
+        "title": "PLAC: Constitution of the Federal Republic of Nigeria source compilation",
+        "url": "https://placng.org/i/wp-content/uploads/2022/04/Constitution-of-the-Federal-Republic-of-Nigeria.pdf"
+      }
+    ],
+    "url": "/study-resources/guides/pol-102-structures-and-organisation-of-government"
+  },
+  {
+    "code": "ENG 103",
+    "title": "Speaking English in Practice: Clear Messages, Discussion and Review",
+    "slug": "dec04-eng103-practical-speaking-and-listening",
+    "sections": [
+      {
+        "topic": "Purpose and audience",
+        "lesson": "An effective spoken message starts with what listeners need to understand or do. The same information can be framed differently for newcomers, specialist colleagues or a general audience.",
+        "detail": [
+          "State the practical purpose in plain words. Define unfamiliar terms before relying on them and give a relevant example. Test whether a listener can restate the point without guessing."
+        ],
+        "example": "An announcement changes a tutorial room. “Today's ENG 103 class will meet in Room 12 instead of Room 5, at the usual time” gives the action before its explanation.",
+        "check": {
+          "prompt": "What should a speaker establish before drafting a one-minute campus notice?",
+          "answer": "The audience and the action or understanding the notice should produce."
+        }
+      },
+      {
+        "topic": "Sequencing and signposting",
+        "lesson": "Listeners usually cannot reread a live sentence. A preview, short section markers and a usable closing help them recover the structure without holding every detail in memory.",
+        "detail": [
+          "Organise by time, problem and solution, comparison or another structure that fits the task. State transitions aloud and group related details. End by restating the practical takeaway."
+        ],
+        "example": "“First we’ll identify the problem. Then I’ll show the two options. Finally we’ll pick the one we can test this week” previews a process the audience can follow.",
+        "check": {
+          "prompt": "What is a spoken signpost?",
+          "answer": "A short cue naming where the presentation is going or how one part relates to another."
+        }
+      },
+      {
+        "topic": "Intelligibility and spoken emphasis",
+        "lesson": "Intelligibility is how readily listeners recover intended words and information. It does not require one prestige accent. Context, volume, grouping and emphasis can all support understanding.",
+        "detail": [
+          "Chunk speech at meaningful boundaries, stress contrasts that matter, and keep information-heavy details at a manageable pace. If a critical name, figure or address may be misheard, repeat or reformulate it."
+        ],
+        "example": "“Not Room FIFteen; Room FIFty” may still be ambiguous in noise. Add “one-five” and “five-zero” or another precise confirmation of the intended room number.",
+        "check": {
+          "prompt": "Why break a long sentence into short meaning groups?",
+          "answer": "So listeners can identify relationships and recover each point before the next one."
+        }
+      },
+      {
+        "topic": "Fluency, pausing and planning",
+        "lesson": "Fluent spoken delivery is continuity and clear progress toward the message, not simply speed. Planned and responsive pauses help speakers think and listeners follow.",
+        "detail": [
+          "Use short notes or an outline rather than relying only on memorised wording. Replace habitual fillers at key points with a brief pause and restart clearly after a slip. Avoid making the pace so uniform that emphasis disappears."
+        ],
+        "example": "A speaker pauses after “there are two deadlines,” then gives them separately. The pause supports listeners rather than interrupting the flow.",
+        "check": {
+          "prompt": "Can a deliberate pause improve fluency?",
+          "answer": "Yes; it separates ideas and gives each idea room to be heard."
+        }
+      },
+      {
+        "topic": "Repair and clarification",
+        "lesson": "Spoken repair keeps communication moving after a mismatch. It may be self-repair by the original speaker or other-initiated when a listener asks for clarification.",
+        "detail": [
+          "Identify what is unclear before repeating. Clarify the reference, paraphrase the idea, separate similar details or verify the listener's interpretation. Repair is a normal interaction skill, not a reason to shame anyone."
+        ],
+        "example": "“Did you mean the Tuesday lecture or the Thursday tutorial?” requests precise clarification and makes correction quick.",
+        "check": {
+          "prompt": "What is often stronger than saying “I don't understand” without details?",
+          "answer": "Point to the word, number, reference or step that needs clarification."
+        }
+      },
+      {
+        "topic": "Turn-taking and collaborative discussion",
+        "lesson": "Conversation is organised partly by who speaks next and how turns connect. Participants can signal a wish to enter, yield the floor, invite a quieter speaker or restore someone whose turn was interrupted.",
+        "detail": [
+          "Good discussion tracks ideas, not only speaking time. Build on an earlier contribution, distinguish disagreement with a claim from rejection of the person, and return to the meeting purpose when topics drift."
+        ],
+        "example": "“I think Amina was still explaining the second option. Let's hear the end of that point, then I’ll answer” repairs interrupted turn allocation.",
+        "check": {
+          "prompt": "What does “building on that point” ideally do?",
+          "answer": "Connect a new contribution visibly to a specific prior idea."
+        }
+      },
+      {
+        "topic": "Presentation and example use",
+        "lesson": "A short presentation expresses one central claim, develops it with relevant reasons or examples, then leaves listeners with a usable conclusion.",
+        "detail": [
+          "Relate examples explicitly to the point. Speak to the audience while using slides as supporting cues. Budget time for opening, main points and close; rehearse transitions and crucial numbers at realistic pace."
+        ],
+        "example": "In a three-minute talk arguing for more revision resources, a comparison of two access patterns matters only if the speaker explains how it supports the recommendation.",
+        "check": {
+          "prompt": "What should a speaker do after giving an example?",
+          "answer": "Explain its link to the point so listeners need not infer the relevance."
+        }
+      },
+      {
+        "topic": "Questions, answers and uncertainty",
+        "lesson": "In a question period, listen to the whole question, check its scope when needed, and answer the main point first. Support the response with a reason or example.",
+        "detail": [
+          "Distinguish what you know, what is a reasonable inference and what needs checking. For multipart questions, separate the parts. If a claim is uncertain, communicate the limit instead of guessing as if certain."
+        ],
+        "example": "“If by ‘deadline’ you mean the online form, it closes Friday. Paper submission is separate; I’ll check that date before confirming it” both answers and marks uncertainty.",
+        "check": {
+          "prompt": "What should a speaker do if one part of the answer is unknown?",
+          "answer": "Say which part is known, which needs verification, and avoid inventing a confident answer."
+        }
+      },
+      {
+        "topic": "Listening and spoken paraphrase",
+        "lesson": "Effective speaking depends partly on listening: identify the overall point, follow signposts, and distinguish claims, examples and instructions. A paraphrase preserves the speaker's intended point in different words.",
+        "detail": [
+          "Check details that must remain exact, such as deadlines or quantities. Summarise more broadly when details are nonessential. Keep interpretations distinct and check uncertain references before relaying them to others."
+        ],
+        "example": "Original: “We can practise until the hall closes at four.” Accurate paraphrase: “Practice can continue, but everyone must finish by 4 p.m.”",
+        "check": {
+          "prompt": "What must a paraphrase preserve?",
+          "answer": "The relevant meaning and critical details, even if the wording changes."
+        }
+      },
+      {
+        "topic": "Recording review and improvement",
+        "lesson": "A short audio or video rehearsal makes delivery choices observable. Review a specific goal, such as a clear opening, audible dates, smooth handover or accurate repair.",
+        "detail": [
+          "Use a timestamp and quote the affected moment when taking notes. Revise one or two things, record again and compare both attempts using the same task and criteria. Get appropriate permission before recording or circulating others' speech."
+        ],
+        "example": "At 00:18, a date was rushed and difficult to recover. On the second take, the speaker separated the day and date with a brief pause and asked a listener to check both.",
+        "check": {
+          "prompt": "What is a useful self-review question about a Q&A response?",
+          "answer": "Did I answer the actual question first and identify anything I could not verify?"
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Public Relations curriculum",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+      },
+      {
+        "title": "Council of Europe: Qualitative aspects of spoken language use",
+        "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/table-3-cefr-3.3-common-reference-levels-qualitative-aspects-of-spoken-language-use"
+      },
+      {
+        "title": "Council of Europe: Phonological competence",
+        "url": "https://www.coe.int/en/web/common-european-framework-reference-languages/phonological-competence"
+      }
+    ],
+    "url": "/study-resources/guides/dec04-eng103-practical-speaking-and-listening"
+  },
+  {
+    "code": "POL 104",
+    "title": "POL 104: Introduction to African Politics revision guide",
+    "slug": "pol-104-introduction-to-african-politics",
+    "sections": [
+      {
+        "topic": "Comparing African political systems",
+        "lesson": "Africa contains many states whose institutions, economies and political histories differ. Comparative analysis explains similarities and differences rather than treating the continent as one political unit. Choose a defensible unit and period, and define the dimensions you compare.",
+        "detail": [
+          "Institutions on paper and practice need independent evidence. Two countries can both have constitutions and elected legislatures while differing in opposition access, official accountability or who can obtain services."
+        ],
+        "example": "A study compares the legal authority of two regional councils, then observes which programmes they actually control. The legal and practical findings answer related but different questions.",
+        "check": {
+          "prompt": "Why avoid judging a political system from one prominent election alone?",
+          "answer": "A single contest may not represent its institutions or practices over time."
+        }
+      },
+      {
+        "topic": "State formation and historical authority",
+        "lesson": "African polities long before European colonial rule included kingdoms, city-states and communities organised through councils and other institutions. Authority and territorial reach varied, and formal capitals were not the only centres of decision-making.",
+        "detail": [
+          "Historical evidence includes oral histories, material evidence, trade documents and local or external records. Ask whether sources describe taxation, justice, alliance or symbolic allegiance rather than assuming all signs of influence amount to uniform territorial administration."
+        ],
+        "example": "A trading town sends gifts to a distant ruler but retains local courts and leadership. Document tribute and local autonomy separately instead of assuming the town was governed in the same way as the ruler's capital.",
+        "check": {
+          "prompt": "Why distinguish influence from administration?",
+          "answer": "Influence or allegiance need not show continuous implementation of decisions."
+        }
+      },
+      {
+        "topic": "Colonial institutions and political change",
+        "lesson": "Colonial administrations reorganised authority, finance and territory in different ways across regions and periods. Some dealt with selected local officeholders; others relied more heavily on appointed agencies. Policy labels should not substitute for evidence of practices.",
+        "detail": [
+          "Compare changes in duties, appointment, revenue extraction and adjudication, not just continuities of names. Document local negotiation, adaptation and resistance rather than portraying political change as a process with only external actors."
+        ],
+        "example": "An institution still calls a local leader a chief, but gives that person new audit and collection duties accountable to a district officer. The title continues while the official chain of responsibility changes.",
+        "check": {
+          "prompt": "Does calling a system indirect rule prove officials never intervened directly?",
+          "answer": "No; the label is an interpretive shorthand and actual practice may vary."
+        }
+      },
+      {
+        "topic": "Decolonisation nationalism and sovereignty",
+        "lesson": "Decolonisation involved campaigning, negotiation and changes in international context, with pathways varying by territory and period. Nationalist movements could include workers, intellectuals, local leaders, women, youth and people across borders, not only later officeholders.",
+        "detail": [
+          "Distinguish legal independence from economic and institutional transformation. Independence can transfer authority while some administrative practices, borders and trade dependencies continue. Examine both gains and limits without treating them as identical across cases."
+        ],
+        "example": "An independent state establishes diplomatic relations but initially retains several earlier administrative laws. The legal transfer is important; retention of rules requires a separate account of implementation and reform.",
+        "check": {
+          "prompt": "Does independence mean all administrative legacies ended on the same date?",
+          "answer": "No; inherited institutions may be retained, amended or replaced over time."
+        }
+      },
+      {
+        "topic": "Post-independence regimes and transitions",
+        "lesson": "A regime is a set of rules and practices governing how power is obtained and exercised. Leadership change through ordinary rules is not necessarily regime change. Political openings may widen competition without guaranteeing enduring restraints or equal access.",
+        "detail": [
+          "Track the actual treatment of opposition, civilian control, courts and legislatures, and distinguish announcements from durable implementation. Do not infer current or past regimes for a country from the experience of another."
+        ],
+        "example": "A national charter allows independent candidates, but such candidates face unequal access to registration and media. Formal competition expanded, but practical conditions require separate assessment.",
+        "check": {
+          "prompt": "Can regular voting alone establish fair political competition?",
+          "answer": "No; nomination, campaigning, counting, dispute resolution and access also matter."
+        }
+      },
+      {
+        "topic": "Political economy and development",
+        "lesson": "Political economy examines the interaction of power, economic production, public revenue and distribution. States can differ in spending flexibility and administrative priorities depending on their revenue structures and global market positions.",
+        "detail": [
+          "Development should not be reduced to national income. Consider public services, livelihoods, inequality and durability. A resource-rich economy does not automatically experience any particular political outcome; governance and market conditions mediate consequences."
+        ],
+        "example": "A government relies heavily on a commodity's export earnings and its price falls. Revenue pressure may constrain spending, but reserves, contracts and revenue diversification can buffer the shock.",
+        "check": {
+          "prompt": "Why distinguish revenue growth from improved living standards?",
+          "answer": "Public resources can rise without improvement in how gains are distributed or converted into services."
+        }
+      },
+      {
+        "topic": "Identity representation and inclusion",
+        "lesson": "Political identities can be based on language, region, religion, class, gender or prior historical experience. People often have multiple identities; political institutions and campaigns can make one salient in a particular context.",
+        "detail": [
+          "Distinguish descriptive presence from influence over decisions, and group inclusion from claims that all people within a group share interests. Consider how rules, language, district locations and resources affect access to participation."
+        ],
+        "example": "A council reserves seats for underrepresented communities, but decisions are still set in meetings members cannot easily attend. Representation has improved numerically, while meaningful influence remains uncertain.",
+        "check": {
+          "prompt": "Does one person's statement automatically represent everyone in a named identity group?",
+          "answer": "No; members can hold different preferences and face different conditions."
+        }
+      },
+      {
+        "topic": "Territorial governance and service delivery",
+        "lesson": "Territorial governance divides tasks and authority across national, regional and local institutions. Federal, unitary and mixed arrangements vary in the legal protection of powers and in how finance and implementation work. Study documents and actual spending together.",
+        "detail": [
+          "South Africa's Constitution describes national, provincial and local spheres as distinctive, interdependent and interrelated. That example highlights both differentiation and cooperation, not a universal model for comparing every African state."
+        ],
+        "example": "A locality has responsibility for drainage, but funds and technical staff are controlled elsewhere. Examine assignment, resources and coordination separately before blaming the local level alone for delays.",
+        "check": {
+          "prompt": "Why may a legal grant of responsibility fail to produce better services?",
+          "answer": "The assigned body may lack finance, staff, authority in practice or coordination."
+        }
+      },
+      {
+        "topic": "Pan-Africanism and regional integration",
+        "lesson": "Pan-Africanism comprises ideas and organised efforts promoting solidarity and cooperation among African peoples and states, including diaspora perspectives. Continental institutions build cooperation without necessarily eliminating all national decision-making.",
+        "detail": [
+          "The AU Constitutive Act establishes a continental framework, while Regional Economic Communities work among groups of states on regional objectives. Check actual domestic implementation before treating a regional commitment as already effective in every jurisdiction."
+        ],
+        "example": "A business hears that a regional trade agreement has been signed. It still checks the applicable product, border procedure and domestic implementation before expecting lower trade costs.",
+        "check": {
+          "prompt": "Does regional integration mean all participating countries immediately become one state?",
+          "answer": "No; cooperation and common rules can deepen while states retain political independence."
+        }
+      },
+      {
+        "topic": "African governance norms and external relations",
+        "lesson": "Continental agreements can articulate shared norms on democracy and governance. They create reference points for public debate, but evidence of conformity still requires examining domestic laws and practices. Read treaty wording, status and scope rather than relying on slogans.",
+        "detail": [
+          "External relations also encompass trade, diplomacy, funding and coordinated bargaining. African governments and organisations can exercise agency while facing unequal bargaining conditions; neither complete autonomy nor powerlessness should be presumed."
+        ],
+        "example": "An intergovernmental agreement spells out election principles, but one country has weak dispute mechanisms. Compare the national rules and recorded practice against the principles without assuming the agreement automatically supplies effective remedies.",
+        "check": {
+          "prompt": "What is the difference between adopting a governance standard and meeting it?",
+          "answer": "Adoption records a commitment; meeting it requires evidence of implementation."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Public Relations official programme table",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+      },
+      {
+        "title": "UNESCO General History of Africa: historical volumes",
+        "url": "https://www.unesco.org/en/general-history-africa"
+      },
+      {
+        "title": "African Union Constitutive Act",
+        "url": "https://www.au.int/en/treaties/constitutive-act-african-union"
+      },
+      {
+        "title": "African Union Regional Economic Communities",
+        "url": "https://www.au.int/en/recs"
+      },
+      {
+        "title": "African Charter on Democracy, Elections and Governance",
+        "url": "https://au.int/en/treaties/african-charter-democracy-elections-and-governance"
+      },
+      {
+        "title": "Constitution of the Republic of South Africa, Chapter 3",
+        "url": "https://www.gov.za/sites/default/files/gcis_document/201409/act108of1996s.pdf"
+      }
+    ],
+    "url": "/study-resources/guides/pol-104-introduction-to-african-politics"
+  },
+  {
+    "code": "PCS 105",
+    "title": "PCS 105: Introduction to Conflict Resolution Processes",
+    "slug": "pcs-105-introduction-to-conflict-resolution-processes",
+    "sections": [
+      {
+        "topic": "Choosing a dispute process",
+        "lesson": "Negotiation involves parties communicating directly or through representatives to seek a decision they can accept. Mediation adds a facilitator who manages the process without imposing the substantive result. Adjudication gives an authorised decision-maker power to settle issues under applicable procedures.",
+        "detail": [
+          "A process can be appropriate for some issues but not others. Ask whether the desired outcome is a voluntary practical arrangement, a public determination, an urgent protective response, or an authoritative decision. Clarify whether any particular procedure limits alternatives."
+        ],
+        "example": "Two clubs can negotiate swaps for a shared room, invite a facilitator if discussions stall, or use the established scheduling appeal if they need an official allocation. These choices answer different needs.",
+        "check": {
+          "prompt": "Does bringing in a neutral facilitator mean that person must decide who is right?",
+          "answer": "No. The mediator assists decisions; an authorised adjudicator has a different role."
+        }
+      },
+      {
+        "topic": "Invitation intake and informed consent",
+        "lesson": "An invitation should explain the purpose of mediation, the roles of participants and facilitator, available process choices, and how to raise concerns. Agreement to attend is not agreement to terms, recording, disclosure or waiver of a separate process.",
+        "detail": [
+          "Intake lets organisers check participants' understanding, language access, timing and whether they can speak and decide freely. It is not a private trial of the dispute. Ask enough to design a suitable conversation without collecting irrelevant personal material."
+        ],
+        "example": "Before a room-allocation discussion, each club receives the same brief description of the facilitator's role, choice to attend, expected representatives and recording policy. One group requests a different time and is offered usable alternatives.",
+        "check": {
+          "prompt": "Does a participant consent to a proposed agreement by agreeing to an intake interview?",
+          "answer": "No. Intake, attendance, participation and agreement are distinguishable choices."
+        }
+      },
+      {
+        "topic": "Opening agenda and ground rules",
+        "lesson": "An opening clarifies purpose, roles and scope before substantive discussion. Ground rules are practical agreements about turns, respectful behaviour, breaks and how concerns will be raised. They govern the conversation rather than deciding who is correct.",
+        "detail": [
+          "A useful agenda lists issues in terms all participants can recognise. Sequence depends on what has to be understood first and what participants can currently discuss. The agenda should be revisable through a clear process rather than fixed secretly."
+        ],
+        "example": "A facilitator reframes “the other team is selfish” as “how room booking decisions are made and how cancellations are communicated.” The agenda becomes a topic both sides can discuss without adopting an accusation.",
+        "check": {
+          "prompt": "Why put agenda items in neutral procedural terms?",
+          "answer": "Both parties can engage without accepting the other's blame or disputed interpretation."
+        }
+      },
+      {
+        "topic": "Listening reframing and summarising",
+        "lesson": "Reflective listening checks an understanding rather than simply repeating words. A mediator can identify the concern, ask whether the interpretation is correct, and present it without validating all contested factual claims.",
+        "detail": [
+          "Reframing translates accusations into questions or needs participants can discuss. Summaries distinguish matters agreed, matters disputed and uncertainties requiring information. Neutral language should not minimise harm or omit an important concern."
+        ],
+        "example": "“Your team deliberately ignored us” can be reframed as “You want reliable notice before bookings change, and you disagree about what notice was sent.” The mediator checks whether the participant recognises the concern before moving on.",
+        "check": {
+          "prompt": "What can respectful listening acknowledge without resolving contested facts?",
+          "answer": "The impact and concern described, while leaving disputed details open."
+        }
+      },
+      {
+        "topic": "Positions interests and joint problem definition",
+        "lesson": "A position is a stated proposal or demand; an interest is a purpose or concern underlying it. Interests can be compatible even when proposed positions conflict. Separating them opens room to design alternative choices without forcing parties to abandon priorities.",
+        "detail": [
+          "Ask which interests are essential, which can be satisfied in several ways, and how to verify facts that matter. An agreed problem statement should contain the relevant objectives and constraints without assuming one solution or hiding a real disagreement."
+        ],
+        "example": "Two groups ask for Tuesday evenings. One needs access to equipment and the other needs a session before Wednesday. A replacement with the right equipment satisfies the former, while an earlier Tuesday block may satisfy the latter.",
+        "check": {
+          "prompt": "What question uncovers an interest behind a demand for one specific room?",
+          "answer": "What do you need that room to make possible, and could other arrangements provide it?"
+        }
+      },
+      {
+        "topic": "Generating options and testing feasibility",
+        "lesson": "Generating options and evaluating them are separable tasks. In the first phase, create several possible arrangements without treating suggestions as commitments. In the second, assess them against jointly understood criteria such as accessibility, cost, rules and capacity.",
+        "detail": [
+          "Parties can explore trades across issues, partial steps, trial periods or conditions, provided they understand their alternatives. A facilitator can structure evaluation but should not pressure agreement. Check practical authority, implementation resources and affected nonparticipants."
+        ],
+        "example": "For a room-sharing dispute the parties list alternate hours, backup spaces and scheduled notice windows, then check several combinations against capacity and disability access. Choice improves because requirements are tested rather than assumed.",
+        "check": {
+          "prompt": "What is the value of separating brainstorming from evaluation?",
+          "answer": "People can suggest alternatives without defending or committing to them immediately."
+        }
+      },
+      {
+        "topic": "Impartiality access and power",
+        "lesson": "Impartial facilitation concerns fairness and not favouring a party. It does not require treating unequal access or coercion as irrelevant. A facilitator can adjust procedure to let participants understand the discussion and exercise choice without secretly altering substantive commitments.",
+        "detail": [
+          "Disclose relationships or interests that could affect confidence and use an appropriate reassignment route if needed. Notice who controls documents, timing, language and freedom to decline. If fair and safe participation cannot be supported, pause or refer the issue rather than force settlement."
+        ],
+        "example": "A participant has no copy of the timetable while their counterpart does. The facilitator shares the same material with both, provides time to read and checks that each can respond before options are considered.",
+        "check": {
+          "prompt": "Does ensuring a participant has an interpreter necessarily mean taking their side?",
+          "answer": "No. Removing a participation barrier can support impartial procedure."
+        }
+      },
+      {
+        "topic": "Separate meetings confidentiality and records",
+        "lesson": "A separate meeting with one party is often called a caucus. It can clarify interests, support reflection and identify barriers, but its purpose and information rules should be explained beforehand. It should not be used to give one party covert advantage.",
+        "detail": [
+          "Distinguish information kept separate, information allowed to be conveyed and any clearly stated limits. Protect notes and collect only what is needed. Do not promise absolute secrecy if law, safeguarding or the process rules set limits."
+        ],
+        "example": "Before caucusing about a proposed shift swap, the facilitator explains what remains private, asks whether an offer may be relayed and specifies the exact message. No private reason is carried over without permission.",
+        "check": {
+          "prompt": "Can a mediator tell the other side all the details shared privately merely because a caucus occurred?",
+          "answer": "No. Use the agreed limits and specific permission for what may be shared."
+        }
+      },
+      {
+        "topic": "Agreements and implementation",
+        "lesson": "A settlement records who will do what, by when, how to communicate changes and what happens when the arrangement cannot be followed. Terms should be understandable, feasible and freely accepted by people with appropriate authority.",
+        "detail": [
+          "Separate commitments from assurances, ambitions and open issues. An implementation plan can assign a point of contact, monitoring interval and process for revision. Check whether affected agencies, groups or resources have been included without making promises on their behalf."
+        ],
+        "example": "Instead of “We will communicate better,” a plan says that each club's booking contact sends changes to the other by an agreed deadline and confirms receipt. If a room is closed, named contacts choose from an approved backup list.",
+        "check": {
+          "prompt": "Why state a process for exceptions?",
+          "answer": "Real conditions can change; parties need a fair, understandable response without inventing rules under pressure."
+        }
+      },
+      {
+        "topic": "Evaluation closure and referral",
+        "lesson": "Evaluate a resolution process and its outcomes separately. A fair process can help clarify issues even if no settlement is reached; a signed agreement may fail in practice or may have been accepted under pressure. Gather usable evidence about participation, clarity, fairness and implementation.",
+        "detail": [
+          "Closure should identify what was agreed, what remains open, where relevant written information will go and how future concerns may be raised. If referral is needed, name the appropriate process and do not imply that withdrawal from mediation removes rights."
+        ],
+        "example": "After a trial booking arrangement, both groups review attendance disruptions, notice times and their own experiences. They may keep, adjust or end the arrangement according to the plan rather than counting signatures as the only result.",
+        "check": {
+          "prompt": "Why should a feedback form distinguish fairness from satisfaction with the outcome?",
+          "answer": "A participant may perceive a fair process even if they dislike the result, or the reverse."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Public Relations 100-level curriculum",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+      },
+      {
+        "title": "United Nations Guidance for Effective Mediation",
+        "url": "https://peacemaker.un.org/en/documents/united-nations-guidance-effective-mediation-0"
+      },
+      {
+        "title": "UN Peacemaker: Mediation and Process Design",
+        "url": "https://peacemaker.un.org/en/areas-of-work/mediation-process-design"
+      }
+    ],
+    "url": "/study-resources/guides/pcs-105-introduction-to-conflict-resolution-processes"
+  },
+  {
+    "code": "ACC 210",
+    "title": "ACC 210: Elements of Tax",
+    "slug": "acc-210-elements-of-tax",
+    "sections": [
+      {
+        "topic": "Taxes, bases and classifications",
+        "lesson": "A tax is generally a compulsory payment to government without a direct, proportionate benefit to the particular payer. Classify taxes by the thing measured or taxed: income, property, payroll, a transaction or consumption.",
+        "detail": [
+          "A base, a rate and a liability are different. The base is the taxable amount or unit; the rate converts it into a gross amount payable; applicable credits and payments may affect the balance due. All numerical rates in this guide are fictitious classroom data, not Nigerian rules."
+        ],
+        "example": "At an invented 6% rate applied to a base of ₦80,000, the gross liability is ₦4,800. If the base were measured as litres instead, the rate might be a fixed amount per litre.",
+        "check": {
+          "prompt": "Can a publicly funded road benefit an individual without their payment being a road-use fee?",
+          "answer": "Yes. A general tax does not buy an individually proportionate service."
+        }
+      },
+      {
+        "topic": "Purpose, equity and design",
+        "lesson": "Taxes can raise revenue and influence behaviour. Distinguish revenue sufficiency from equity, efficiency, certainty and administrative simplicity: a change can improve one dimension while worsening another.",
+        "detail": [
+          "Horizontal equity concerns similar treatment of people with similar relevant capacity or circumstances. Vertical equity concerns differences in treatment across different capacities. The ability-to-pay and benefit approaches ask different questions about a fair burden."
+        ],
+        "example": "Two firms with equivalent taxable profits under the same rules face identical liabilities. This illustrates horizontal treatment, not necessarily that the system’s structure is vertically fair.",
+        "check": {
+          "prompt": "Why is a measure that punishes a targeted activity not automatically good revenue policy?",
+          "answer": "The activity may shrink, administration may be costly and the burden may shift to others."
+        }
+      },
+      {
+        "topic": "Flat, average and marginal rates",
+        "lesson": "Marginal rate concerns the tax on an additional amount; average rate is total liability divided by the specified income or base. A progressive schedule can produce an average rate lower than its highest applicable marginal rate.",
+        "detail": [
+          "In a bracketed schedule, split the base between ranges rather than applying the top marginal rate to the whole base. In these examples the brackets and rates are invented and have no legal significance."
+        ],
+        "example": "Suppose the first ₦100,000 is taxed at 5%, with the next ₦100,000 at 10%. An income of ₦160,000 yields ₦5,000 + ₦6,000 = ₦11,000 tax.",
+        "check": {
+          "prompt": "What is the average rate in that example?",
+          "answer": "₦11,000 divided by ₦160,000, or 6.875%."
+        }
+      },
+      {
+        "topic": "Exclusions, deductions, credits and liability",
+        "lesson": "An exclusion keeps an eligible amount out of the initial base. A deduction reduces the base, while a credit reduces the tax calculated on that base. Refundability and limitations depend on the explicitly stated rules.",
+        "detail": [
+          "Payments already made generally affect outstanding balance rather than the gross calculation. Keep a calculation ladder: initial base, permitted adjustments, taxable base, gross amount, applicable credits, and payments already made."
+        ],
+        "example": "Starting base is ₦100,000. A hypothetical deduction is ₦20,000, the rate is 10% and an allowed credit is ₦1,000. Gross tax is ₦8,000, and tax after credit is ₦7,000.",
+        "check": {
+          "prompt": "What is the saving from a ₦10,000 deduction at a flat 8% rate if fully usable?",
+          "answer": "₦800."
+        }
+      },
+      {
+        "topic": "VAT and consumption tax arithmetic",
+        "lesson": "A credit-invoice VAT generally compares output tax charged on taxable sales with eligible input tax on relevant purchases. Under simplifying assumptions, stages remit tax on additional value rather than repeatedly taxing the same entire amount.",
+        "detail": [
+          "Distinguish a standard-rated, zero-rated and exempt treatment in a stated hypothetical scheme; a zero rate can retain input credit entitlement whereas exemption commonly restricts it. Actual treatment is jurisdiction-specific."
+        ],
+        "example": "With fictitious 10% VAT, a trader charges ₦12,000 output tax and has ₦8,000 eligible input tax. Its classroom net liability is ₦4,000.",
+        "check": {
+          "prompt": "What is the net calculation assuming only eligible credits?",
+          "answer": "Output tax less eligible input tax."
+        }
+      },
+      {
+        "topic": "Incidence and behavioural responses",
+        "lesson": "Statutory incidence identifies the party legally charged or required to remit. Economic incidence concerns whose income or purchasing power falls after responses in prices, wages or returns.",
+        "detail": [
+          "In a simple competitive market, the relatively less price-responsive side often bears a greater share of a small tax. Real markets can depart from this model. Do not infer who bears all the burden from the name on a receipt."
+        ],
+        "example": "Before a fictitious tax, buyers pay ₦100 and sellers receive ₦100. After a ₦20 tax per unit, buyers pay ₦112 and sellers keep ₦92. The price shifts split the per-unit burden into ₦12 on buyers and ₦8 on sellers.",
+        "check": {
+          "prompt": "What represents the wedge in that example?",
+          "answer": "₦20, the gap between the consumer’s gross price and producer’s net receipt."
+        }
+      },
+      {
+        "topic": "Collection, withholding and reconciliations",
+        "lesson": "Tax systems may collect through withholding, instalments, self-assessment or other mechanisms. A collector or withholding agent may transfer a payment on behalf of a taxpayer without deciding the underlying final liability.",
+        "detail": [
+          "Reconcile gross obligation, recognised instalments and withholding to the final balance according to a given hypothetical scheme. Distinguish timing of receipt from status of assessed liability."
+        ],
+        "example": "Imagine a net liability of ₦36,000, two recognised instalments of ₦10,000 each and ₦9,000 credited withholding. The remaining amount is ₦7,000 under the stated assumptions.",
+        "check": {
+          "prompt": "Does an advance remittance necessarily settle the whole annual amount?",
+          "answer": "No. Compare total recognised payments with final liability under the stated scheme."
+        }
+      },
+      {
+        "topic": "Records, self-assessment and review",
+        "lesson": "For introductory study, distinguish a self-assessed computation submitted by a payer from verification, an assessment or dispute processes under a particular jurisdiction. Procedures vary; this is not a statement of current Nigerian requirements.",
+        "detail": [
+          "Good recordkeeping links source evidence, calculation and filing periods. Maintain accuracy and a traceable correction process alongside appropriate access controls."
+        ],
+        "example": "A classroom audit finds a duplicate invoice reference in the register. Preserve the original record, verify the duplicate against the source and document the corrective entry rather than silently rewriting history.",
+        "check": {
+          "prompt": "Why retain source records after making a calculation?",
+          "answer": "They support verification of the stated base, transactions and adjustments."
+        }
+      },
+      {
+        "topic": "Cross-border ideas and double taxation",
+        "lesson": "Residence and source are different grounds a system may use to allocate taxing rights. The same income can become relevant in two jurisdictions; actual treatment depends on domestic rules and applicable agreements.",
+        "detail": [
+          "As a teaching model, exemption removes a qualifying amount from an assessed base while a properly allowed foreign tax credit reduces domestic liability within stated limits. Do not assume relief or a treaty applies in practice."
+        ],
+        "example": "A fictitious scheme computes domestic tax of ₦12,000 on foreign income with a credit limited to the lower of foreign tax of ₦8,000 or that domestic amount. It leaves ₦4,000 of domestic tax.",
+        "check": {
+          "prompt": "Does the word treaty by itself establish that a specified result applies?",
+          "answer": "No. Actual coverage, definitions, conditions and current effective rules must be checked."
+        }
+      },
+      {
+        "topic": "Revenue analysis, ethics and policy interpretation",
+        "lesson": "Tax-to-GDP compares measured aggregate tax revenue to national output. It is not the effective rate on any particular household. Clarify definitions, periods and whether prices are nominal or adjusted for inflation.",
+        "detail": [
+          "In compliance analysis, distinguish legitimate interpretation or incentives from concealment or false reporting. Do not turn an educational distinction into advice on a real filing; verify current rules and seek qualified guidance where needed."
+        ],
+        "example": "A fictitious economy collects ₦90 billion in tax against GDP of ₦600 billion. Its tax-to-GDP ratio is 15%, without implying any individual household faces a 15% tax rate.",
+        "check": {
+          "prompt": "If total nominal revenue rises, what is needed before saying its real purchasing power rose?",
+          "answer": "Information about relevant price changes."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Accounting curriculum (200 level, second semester)",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-accounting/"
+      },
+      {
+        "title": "OECD Revenue Statistics: classification of taxes and interpretative guide",
+        "url": "https://www.oecd.org/en/publications/revenue-statistics-2025_3a264267-en/full-report/the-oecd-classification-of-taxes-and-interpretative-guide_c852c459.html"
+      },
+      {
+        "title": "OECD International VAT/GST Guidelines",
+        "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2017/04/international-vat-gst-guidelines_g1g75db4/9789264271401-en.pdf"
+      }
+    ],
+    "url": "/study-resources/guides/acc-210-elements-of-tax"
+  },
+  {
+    "code": "CSC 204",
+    "title": "CSC 204: System Analysis and Design revision guide",
+    "slug": "csc-204-system-analysis-and-design",
+    "sections": [
+      {
+        "topic": "Problem framing and system boundaries",
+        "lesson": "Systems analysis starts by defining the problem, setting a boundary and identifying what people expect to improve. A solution suggestion is not automatically a problem statement.",
+        "detail": [
+          "An in-scope actor, process or data set belongs to the proposed change. External actors still interact with the system and can create dependencies; external does not mean irrelevant.",
+          "Use baseline measures and observable outcomes to tell whether improvement happened. Scope, assumptions and constraints should be visible so that stakeholders can challenge them while decisions are still reversible."
+        ],
+        "example": "A records office reports six-day delays in correcting student names. The analyst records how corrections are requested, verified and completed before assuming a new identity platform is needed.",
+        "check": {
+          "prompt": "How can a team distinguish a symptom from its possible cause?",
+          "answer": "Collect evidence that traces where the problem occurs and test competing explanations rather than selecting a cause from the symptom alone."
+        }
+      },
+      {
+        "topic": "Requirements discovery and corroboration",
+        "lesson": "Discovery combines interviews, observation, document review and contextual examples to understand both the stated process and actual work. Each evidence source has limitations.",
+        "detail": [
+          "Observation can reveal exceptions hidden by official descriptions. Interviews explain motivations and conflicts. Policy and sample records provide definitions, business rules and observable evidence, subject to access controls.",
+          "Use neutral prompts and distinguish observed facts from reported beliefs. When sources disagree, record the discrepancy and investigate different roles, time periods or case types instead of merging them blindly."
+        ],
+        "example": "A written procedure says tickets are always assigned in arrival order, but direct observation reveals a priority route for safety notices. Reviewing sample tickets and speaking to dispatchers reveals when that exception applies.",
+        "check": {
+          "prompt": "Why inspect both ordinary cases and unusual cases during analysis?",
+          "answer": "Exceptions can alter roles, rules and data needs without appearing in the most frequent successful path."
+        }
+      },
+      {
+        "topic": "Testable requirements and use cases",
+        "lesson": "A functional requirement states behaviour. A quality requirement constrains characteristics such as response time or resilience. Both should specify observable results in defined conditions.",
+        "detail": [
+          "Use cases describe actor goals, trigger, preconditions, main interaction and alternative outcomes. Preconditions describe what must already be true; postconditions describe the state afterward.",
+          "Acceptance criteria connect requirements to demonstrations or tests. Avoid vague terms such as fast and intuitive unless a threshold, task, group or measurement procedure defines them."
+        ],
+        "example": "For a room request, an acceptance criterion can require that submitting a valid booking for an unreserved room creates a reservation and returns its reference. An occupied-room case specifies that no overlapping reservation is created.",
+        "check": {
+          "prompt": "What is a stronger replacement for “search must be fast”?",
+          "answer": "State a tested workload, response-time threshold, measurement interval and percentage of requests that must meet it."
+        }
+      },
+      {
+        "topic": "Feasibility and alternatives",
+        "lesson": "Feasibility evaluates whether a proposal can work in its real context. Technical feasibility concerns capabilities and integration; operational feasibility concerns fit with work, skills and use; economic feasibility concerns costs, benefits and constraints.",
+        "detail": [
+          "Compare multiple options, including improving the current process without replacing the whole system. Consider schedule, data availability, regulatory constraints and dependencies proportionate to the proposal.",
+          "Avoid comparing initial prices alone. Lifecycle costs can include hosting, support, training, integration, migration and eventual retirement. State assumptions and test sensitivity to uncertain inputs."
+        ],
+        "example": "A department compares manual cleanup, targeted automation and a full replacement. Vendor API limits make full automation technically uncertain, while manual cleanup has predictable recurring labour costs.",
+        "check": {
+          "prompt": "Why include “improve the current process” in an alternatives comparison?",
+          "answer": "It gives a realistic baseline and may meet the goals with lower disruption or cost."
+        }
+      },
+      {
+        "topic": "Context diagrams and data-flow models",
+        "lesson": "A context diagram views a system from outside: external entities exchange named flows with a single system process. More detailed data-flow diagrams decompose how data are transformed and stored.",
+        "detail": [
+          "Data-flow diagrams show movement and transformation of information, not exact execution timing or navigation order. Processes transform inputs into meaningful outputs; stores represent retained data; external entities are sources or recipients.",
+          "Balancing means external flows preserved at a parent process boundary also appear at the corresponding child boundary. Use meaningful noun phrases for data and verb phrases for processes."
+        ],
+        "example": "A context diagram shows a Student sending Booking request and receiving Confirmation. A decomposed model can separate Validate request and Record booking, but must preserve the request and confirmation across the system boundary.",
+        "check": {
+          "prompt": "Why not use a data-flow arrow to indicate that one task happens before another?",
+          "answer": "A data-flow arrow carries information; activity order belongs to a process or control-flow model."
+        }
+      },
+      {
+        "topic": "Process models, decisions and events",
+        "lesson": "A process model represents steps, events, decisions and responsibilities. Identify the trigger and possible end states before modelling variations.",
+        "detail": [
+          "In BPMN-style modelling, a lane groups activities by participant or role within a pool. Sequence flows show work order within a process; message flows show communications between distinct participant pools.",
+          "An exclusive decision selects one route according to conditions; a parallel branch starts multiple concurrent routes. Write clear guard conditions and define what happens if none are satisfied or multiple allowed routes complete."
+        ],
+        "example": "For a request, a reviewer decides whether information is complete. Complete cases proceed to approval and incomplete cases return to the submitter for correction. The two routes need explicit continuation or end states.",
+        "check": {
+          "prompt": "Why should a process include exceptional end states?",
+          "answer": "A model should say what happens for rejection, timeout or cancellation, not imply that success is the only possible completion."
+        }
+      },
+      {
+        "topic": "Entities, relationships and data definitions",
+        "lesson": "An entity represents a kind of thing about which the system must retain information. An attribute describes it; a relationship links it to another kind of thing. Do not confuse a captured field with the event that supplies it.",
+        "detail": [
+          "Cardinality specifies possible multiplicity; optionality specifies whether participation can be absent. Many-to-many relationships often become associative entities when mapped to relational tables, especially if the link has attributes.",
+          "Use stable identifiers and precise data definitions, including valid values and units. Establish rules for changes, deletion and history from business needs, not only current screen layouts."
+        ],
+        "example": "A learner can enrol in many modules and a module can have many learners. An Enrolment link can hold date and status for the specific learner-module pair.",
+        "check": {
+          "prompt": "What should be captured if each enrolment has its own grade?",
+          "answer": "Grade belongs on the enrolment relationship or associated record, not solely on either learner or module."
+        }
+      },
+      {
+        "topic": "Business rules and decision tables",
+        "lesson": "A business rule states an organisational constraint, eligibility decision or derivation that should hold in the relevant domain. Record ownership and exceptions so the design is not a collection of unexplained conditions.",
+        "detail": [
+          "Decision tables enumerate combinations of conditions and the corresponding actions. They reveal gaps, overlaps and contradictory outcomes. Some combinations can be impossible, but their impossibility should be stated rather than assumed.",
+          "Separate rules from process order where possible: an eligibility decision may remain the same whether requests come from a kiosk, online form or service desk."
+        ],
+        "example": "For a renewal, conditions are Item recalled? and Borrower within renewal limit? A standard rule allows renewal only when not recalled and still within limit; the table also shows rejection reasons for other valid combinations.",
+        "check": {
+          "prompt": "Why should an exceptional approval name who may grant it?",
+          "answer": "Otherwise implementation and auditing cannot distinguish authorised overrides from accidental bypasses."
+        }
+      },
+      {
+        "topic": "Traceability and model consistency",
+        "lesson": "System models describe one problem from different views. Terminology, actors, states and information responsibilities should align across use cases, process models, data models and acceptance criteria.",
+        "detail": [
+          "Traceability records how a goal leads to a requirement, design decision and test. It helps find orphan models, untested requirements and implementation features with no justified need.",
+          "Reviews should walk a realistic case through each model and ask where each input, transition and output is justified. Track changes when policies evolve and update their affected representations."
+        ],
+        "example": "A process allows applicants to submit a revised form, but the data model retains only the current copy and the approved rule requires a version history. The consistency review exposes a design gap before implementation.",
+        "check": {
+          "prompt": "What is a strong consistency check for a stated approval rule?",
+          "answer": "Walk an actual eligible case and an ineligible case through the requirement, process decision, stored states and acceptance tests."
+        }
+      },
+      {
+        "topic": "Improvement, piloting and operational measurement",
+        "lesson": "Process improvement starts from an observed baseline. Map queues, handoffs, repeat work and controls. Fix causes without eliminating safeguards that matter for compliance, fairness or quality.",
+        "detail": [
+          "A pilot tests a change on bounded cases before general rollout. Define success thresholds and guardrail measures, escalation and a fallback so problems are visible early.",
+          "Compare like for like where possible: same case mix, comparable demand, and clear definitions of start, end and exceptions. A faster step may not improve overall lead time if waiting elsewhere dominates."
+        ],
+        "example": "A records team finds most delay occurs in a pre-approval queue, not in the electronic signature step. It pilots clearer intake rules and balanced daily assignment, measuring lead time and missed exception rates.",
+        "check": {
+          "prompt": "Why track rework and error rates alongside speed?",
+          "answer": "A faster process that produces more errors or repeat cases may not improve the overall outcome."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Computer Science curriculum",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
+      },
+      {
+        "title": "OMG: Business Process Model and Notation",
+        "url": "https://www.omg.org/bpmn/"
+      },
+      {
+        "title": "NASA Systems Engineering Handbook: Systems Engineering Processes",
+        "url": "https://www.nasa.gov/reference/4-0-system-design-processes/"
+      }
+    ],
+    "url": "/study-resources/guides/csc-204-system-analysis-and-design"
+  },
+  {
+    "code": "SEN 202",
+    "title": "Maintaining and Releasing Software: Integration, Review and Recovery",
+    "slug": "dec04-sen202-software-maintenance-integration-release",
+    "sections": [
+      {
+        "topic": "Maintenance decisions and change impact",
+        "lesson": "Software maintenance includes correcting faults, adapting to new conditions, improving maintainability and changing capabilities. Classify a task by its main purpose, but expect a change to serve several goals.",
+        "detail": [
+          "Before editing, identify the affected feature boundary, callers, data assumptions and evidence of expected behaviour. Start from an observable problem or agreed outcome rather than assuming the first suspicious code line is the cause."
+        ],
+        "example": "A timetable import breaks when the provider renames a field. Compatibility with the changed external format is adaptive maintenance, even if a defect report triggered discovery.",
+        "check": {
+          "prompt": "What evidence helps prevent maintenance from changing an unaffected feature?",
+          "answer": "Identify what existing behaviour must stay the same and verify it with relevant checks."
+        }
+      },
+      {
+        "topic": "Modularity and stable interfaces",
+        "lesson": "A module is easier to maintain when its internal responsibilities fit together and changes rarely require coordinated edits elsewhere. High cohesion and restrained coupling help make boundaries useful.",
+        "detail": [
+          "An interface defines what callers can expect: inputs, outputs, errors and other relevant behaviour. Hiding implementation details means a module can change internally while keeping these promises."
+        ],
+        "example": "A calendar module keeps a date parser internal but exposes a function that accepts documented date formats and returns consistent error codes. Changing the parser need not change callers.",
+        "check": {
+          "prompt": "What question helps find an accidental dependency?",
+          "answer": "Does this caller rely on an undocumented detail that the provider never promised to keep?"
+        }
+      },
+      {
+        "topic": "Collaborative versioning",
+        "lesson": "Version control records coordinated changes and supports review and recovery. A commit is a recorded version with a purpose; the branch is a movable reference to development history.",
+        "detail": [
+          "Work in changes small enough to review, state why the change was made, and coordinate shared branch policies. A patch can merge textually while changing semantics in unexpected ways; test the integrated result."
+        ],
+        "example": "Two developers modify different lines in a course calculation. Git merges without conflict. An integration test still catches conflicting assumptions about units.",
+        "check": {
+          "prompt": "Does “no merge conflict” prove the combined software is correct?",
+          "answer": "No; text compatibility does not prove behaviour compatibility."
+        }
+      },
+      {
+        "topic": "Integrating components",
+        "lesson": "Integration checks whether individually working pieces cooperate through their interfaces. Integration problems can arise from incompatible representations, order, assumptions or repeated requests.",
+        "detail": [
+          "Test real boundaries with representative success, error and edge cases. A mock can make a test focused, but a mock that diverges from the actual interface can create false confidence."
+        ],
+        "example": "A frontend mock returns amounts in naira while the real service supplies minor units. Tests passing only against the mock do not prove the display is correct with the service.",
+        "check": {
+          "prompt": "What is a useful integration test for a service that sends a result through two components?",
+          "answer": "Exercise the message across both components and check how the receiver handles the actual format."
+        }
+      },
+      {
+        "topic": "Code review and shared ownership",
+        "lesson": "Review supports correctness, maintainability and knowledge sharing. A constructive review distinguishes defects, risks, suggestions and questions instead of making every comment an equal blocker.",
+        "detail": [
+          "Read the intended change and evidence before reviewing details. Ask for a focused test when the effect is plausible but uncertain. Review what was changed, what should stay stable and how the new behaviour is verified."
+        ],
+        "example": "“An empty selection may reach this branch. Could you add a test that verifies how the screen responds?” gives a concrete concern the author can investigate.",
+        "check": {
+          "prompt": "What makes a good review comment actionable?",
+          "answer": "It identifies an observed issue or scenario and explains why a particular check or change matters."
+        }
+      },
+      {
+        "topic": "Technical debt and refactoring",
+        "lesson": "Technical debt refers to future cost or reduced changeability from decisions that achieve short-term needs while making future work harder. A deliberate compromise can be reasonable if consequences are understood and revisited.",
+        "detail": [
+          "Refactoring restructures the internals while preserving observable behaviour expected by consumers. Small steps and tests reduce the chance a cleanup changes functionality unintentionally."
+        ],
+        "example": "Three timetable screens duplicate the same rule and are changed inconsistently. Moving genuinely common logic to one unit with tests can reduce future maintenance cost without adding a new user feature.",
+        "check": {
+          "prompt": "How can a team make a deliberate shortcut less likely to become an invisible permanent burden?",
+          "answer": "Describe the cost, reason, conditions for revisiting and how current behaviour is protected."
+        }
+      },
+      {
+        "topic": "Quality feedback and regression checks",
+        "lesson": "A quality process gathers evidence before and after a change. Use focused fast checks for specific rules and broader checks at the user path where they matter.",
+        "detail": [
+          "A regression check protects previously working behaviour. A new test can often be observed failing before the fix and passing afterwards. Investigate unreliable tests instead of silently accepting inconsistent signal."
+        ],
+        "example": "A mistaken rounding rule showed a wrong total on a fee statement. Capture the failing boundary case, correct the rule, then test both the reported boundary and typical cases.",
+        "check": {
+          "prompt": "Does a passing test suite prove the software has no defects?",
+          "answer": "No; it provides evidence for the behaviours and conditions it covers."
+        }
+      },
+      {
+        "topic": "Build and deployment readiness",
+        "lesson": "A build produces artifacts from a source revision and configuration. Deployment places a selected artifact in an environment. Release makes behaviour available to intended users, which can be controlled separately.",
+        "detail": [
+          "Capture version and environment provenance. Check essential workflows in a representative environment before widening availability. Keep configuration assumptions and approval gates explicit; do not equate build success with production readiness."
+        ],
+        "example": "A team builds a new reader successfully and previews it. The public listing remains unchanged until the route is verified on the production deployment and the feature is enabled.",
+        "check": {
+          "prompt": "Which condition is necessary before saying a production change is available?",
+          "answer": "Verify the intended audience can access the expected result on the production route or environment."
+        }
+      },
+      {
+        "topic": "Incremental release and recovery",
+        "lesson": "A staged rollout limits initial exposure, observes predefined signals and then expands or stops. Useful comparison metrics include error rates, completion outcomes and latency on affected journeys.",
+        "detail": [
+          "Prepare a recovery path before widening exposure. Rolling back code alone may not undo data changes. For compatible transitions, plan the order of changes and assess any irreversible step before relying on a rollback."
+        ],
+        "example": "A release starts with a small rollout group. If their completion rate drops relative to a suitable baseline, the team pauses expansion and investigates rather than waiting for all users to be affected.",
+        "check": {
+          "prompt": "What should the team know before starting a staged release?",
+          "answer": "Which signals to watch, what outcome warrants stopping, and how to recover safely."
+        }
+      },
+      {
+        "topic": "Feedback loops and maintenance handoff",
+        "lesson": "A sustainable team treats support reports, monitoring and release observations as inputs to improvement. A useful feedback loop links symptoms to decisions, measurable outcomes and later follow-up.",
+        "detail": [
+          "Handoffs identify current state, owner or team, exact evidence, limitations and next action. Incident review distinguishes chronology from conclusions and favours learning over blame."
+        ],
+        "example": "A failed import is reported with input category, deployment timing and affected organisations. The next maintainer receives a reproducible example and a clear check for success.",
+        "check": {
+          "prompt": "What should a handoff make possible without requiring the original developer to explain everything again?",
+          "answer": "Reproduce the relevant issue, understand the current evidence and take the next defined step."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Software Engineering curriculum",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-software-engineering/"
+      },
+      {
+        "title": "Pro Git: Basic Branching and Merging",
+        "url": "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging"
+      },
+      {
+        "title": "Google Site Reliability Engineering: Release Engineering",
+        "url": "https://sre.google/sre-book/release-engineering/"
+      },
+      {
+        "title": "Google Site Reliability Workbook: Canarying Releases",
+        "url": "https://sre.google/workbook/canarying-releases/"
+      }
+    ],
+    "url": "/study-resources/guides/dec04-sen202-software-maintenance-integration-release"
+  },
+  {
+    "code": "PCS 102",
+    "title": "PCS 102: Principles of Conflict Management revision guide",
+    "slug": "pcs-102-principles-of-conflict-management",
+    "sections": [
+      {
+        "topic": "Recognising and analysing disagreements",
+        "lesson": "Conflict arises when parties perceive incompatible goals, claims or ways of deciding. An incident can trigger a disagreement without explaining its longer roots. Recurring problems can follow from scarce resources, unclear responsibility, status differences or failed communication.",
+        "detail": [
+          "Define the scope, parties, issues, affected groups and timeline. Distinguish facts, interpretations and unanswered questions; a diagram is a working account, not proof of anyone's private motivation."
+        ],
+        "example": "A last-minute room booking triggers a dispute between two student clubs. Calendar access was already uneven, and no one owned exception decisions. Changing one booking may not repair the recurring process.",
+        "check": {
+          "prompt": "What would count as an underlying condition rather than the latest trigger?",
+          "answer": "The ongoing lack of an agreed access and exception procedure."
+        }
+      },
+      {
+        "topic": "Positions, interests and workable options",
+        "lesson": "A position is an expressed demand or preferred solution. Interests are the underlying concerns such as cost, predictability, fairness or preserving relationships. Asking about interests may reveal more options, but genuine incompatibilities or limited resources can remain.",
+        "detail": [
+          "Define what is negotiable, what is constrained by valid rules and what information is missing. Compare options against transparent criteria and distinguish an alternative available outside agreement from a proposal within it."
+        ],
+        "example": "Two clubs both demand the main hall. One needs a piano for practice and the other wants audience seating. Checking interests makes another piano-equipped room and a seating-equipped hall plausible instead of forcing a winner.",
+        "check": {
+          "prompt": "What should the facilitator verify before recommending the other room?",
+          "answer": "That it actually provides the needed piano and is available under the rules."
+        }
+      },
+      {
+        "topic": "Communication, listening and verified information",
+        "lesson": "Conflict can escalate when parties respond to assumptions rather than checked messages. Active listening paraphrases meaning and invites correction. An observation, effect and request can be phrased clearly without treating an accusation as established fact.",
+        "detail": [
+          "Use understandable language, accessible channels and enough time. Acknowledge the concern without automatically validating every interpretation. Document what is agreed, disputed and next to verify."
+        ],
+        "example": "A participant says a deadline announcement came too late. The facilitator paraphrases: “You received it after your booking window; is that right?” They then check dispatch and received copies before concluding when the notice became usable.",
+        "check": {
+          "prompt": "Is accurate paraphrasing an agreement to every requested remedy?",
+          "answer": "No. It checks understanding of the claim before evaluating evidence or options."
+        }
+      },
+      {
+        "topic": "Negotiation, facilitation and mediation",
+        "lesson": "Negotiation involves parties discussing possible agreement themselves. Facilitation supports the discussion process. Mediation typically uses a third party to assist consensual settlement without imposing the final outcome under an ordinary voluntary process.",
+        "detail": [
+          "Choose a procedure that suits authority, safety and willingness to participate. An adjudicator or arbitrator may determine a result under defined rules, unlike a facilitator managing a meeting. Clarify scope, confidentiality limits and the decision procedure."
+        ],
+        "example": "Two groups ask a neutral coordinator to organise discussion, structure an agenda and help identify options. The coordinator cannot commit either group; authorised participants decide whether to agree.",
+        "check": {
+          "prompt": "When would it be misleading to call the process voluntary mediation?",
+          "answer": "If the coordinator secretly has binding power to impose the outcome rather than facilitating agreement."
+        }
+      },
+      {
+        "topic": "Inclusion, representation and power",
+        "lesson": "A decision can affect people who were not invited. Representation concerns how delegates are selected, instructed and held accountable; inclusion concerns whether affected groups can meaningfully participate. Power differences can follow from resources, status, information and access to procedural options.",
+        "detail": [
+          "Design participation to reduce practical barriers: accessible materials, suitable language, enough time, safe ways to contribute and disclosure of relevant conflicts. Avoid token attendance that does not influence decisions."
+        ],
+        "example": "A campus committee invites one commuter but meets after the last bus and never circulates minutes. Attendance alone does not demonstrate effective participation by commuter students.",
+        "check": {
+          "prompt": "What could improve participation in this example?",
+          "answer": "Use feasible times or alternative input channels and show how submissions were considered."
+        }
+      },
+      {
+        "topic": "Early response and nonviolent de-escalation",
+        "lesson": "Early response aims to reduce misinterpretation and avoid deterioration. A short structured pause can create time to verify facts and set conditions for productive discussion. De-escalation is not capitulation and does not substitute for appropriate safeguarding or formal assistance when safety is at risk.",
+        "detail": [
+          "Set an achievable agenda, clarify how people can contribute and use language that does not intensify blame. If the process is unsafe, seek the appropriate institutional support rather than forcing direct contact."
+        ],
+        "example": "Two groups raise voices after finding conflicting notices. A chair pauses discussion, confirms when it will resume and assigns a neutral check of the source records. The disagreement remains but immediate pressure to decide from rumours decreases.",
+        "check": {
+          "prompt": "Why give a clear reconvening time rather than an unbounded pause?",
+          "answer": "A defined next step helps the pause support resolution instead of indefinite avoidance."
+        }
+      },
+      {
+        "topic": "Conflict management in organisations and communities",
+        "lesson": "Organisations use procedures to manage ongoing disagreement, such as grievance routes, written criteria and shared resource schedules. Formal channels can complement informal dialogue, but private resolution cannot replace duties that require authorised reporting or adjudication.",
+        "detail": [
+          "Options differ by setting: cooperative problem-solving can be appropriate for shared goals; transitional arrangements can reduce disruption; a formal decision may be needed where rights, policy or records cannot be settled by private agreement. Document choice and rationale."
+        ],
+        "example": "Two campus groups repeatedly dispute equipment allocation. Instead of renegotiating every day, they check the policy, adopt transparent booking criteria and create a documented appeal route for exceptions.",
+        "check": {
+          "prompt": "What makes the change institutional rather than a one-off compromise?",
+          "answer": "It creates recurring rules and an accountable procedure that can be used in future cases."
+        }
+      },
+      {
+        "topic": "Agreements, implementation and sustainability",
+        "lesson": "A workable agreement specifies who will do what, by when, with what resources and under what review process. People may sign an aspirational statement while disagreeing about operational steps, so test practical feasibility and authority.",
+        "detail": [
+          "Monitoring should define indicators, evidence source, reporting time, responsible party and response to concerns. A relapse in conflict can reveal unaddressed conditions, not just an individual's refusal. Give parties a safe route to follow up."
+        ],
+        "example": "Two clubs agree to rotate a hall on weeks 1–8. Their note names approved times, key custodian, storage conditions and a route for requesting calendar corrections. Review after week 4 checks whether both clubs received equivalent usable access.",
+        "check": {
+          "prompt": "Why name the contact responsible for calendar corrections?",
+          "answer": "It helps implement the agreement and resolve exceptions without reopening every issue."
+        }
+      },
+      {
+        "topic": "Ethics, process evaluation and learning",
+        "lesson": "Evaluate conflict management for legitimacy, access, fairness, feasibility and implementation, not simply whether it produced a quick signature. Outcomes can differ among stakeholders; identify who was heard, whose rights and practical constraints were considered, and what follow-up shows.",
+        "detail": [
+          "Practitioners should protect sensitive information, disclose material conflicts and avoid misstating their authority. Compare evidence across time and consider alternative reasons for observed changes. Record lessons without exposing unnecessary personal information."
+        ],
+        "example": "A committee reports that all formal grievances fell after changing a reporting platform. Check whether cases really declined or users became less able to file a complaint. Include anonymous feedback and compare accessible channels before claiming improvement.",
+        "check": {
+          "prompt": "What change could make a fall in recorded grievances misleading?",
+          "answer": "Making the filing route difficult or unsafe can suppress reports without reducing problems."
+        }
+      },
+      {
+        "topic": "Conflict prevention and collaborative design",
+        "lesson": "Prevention does not require eliminating disagreement. It can create rules, early channels and reliable information so disagreement is more manageable. Co-design involves affected people in shaping workable arrangements while preserving lawful authority and opt-out or review avenues.",
+        "detail": [
+          "When a policy will have different effects across groups, test options and check barriers before broad rollout. A prevention arrangement should specify what happens when evidence changes, when an exception arises and when dialogue is not enough."
+        ],
+        "example": "An equipment service pilots a shared booking calendar before full adoption. It asks new users and frequent users to test access, collects exception cases and sets a review date to revise rules if access is unexpectedly uneven.",
+        "check": {
+          "prompt": "What would show the pilot should be adjusted before expansion?",
+          "answer": "Verified evidence of recurring barriers or unresolved exceptions for intended users."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Public Relations programme courses",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+      },
+      {
+        "title": "United Nations Guidance for Effective Mediation",
+        "url": "https://peacemaker.un.org/en/documents/united-nations-guidance-effective-mediation-0"
+      },
+      {
+        "title": "UN Peacemaker: Mediation and Process Design",
+        "url": "https://peacemaker.un.org/en/areas-of-work/mediation-process-design"
+      }
+    ],
+    "url": "/study-resources/guides/pcs-102-principles-of-conflict-management"
+  },
+  {
+    "code": "PRS 202",
+    "title": "PRS 202: Media Relations revision guide",
+    "slug": "prs-202-media-relations",
+    "sections": [
+      {
+        "topic": "Media relations roles and editorial independence",
+        "lesson": "Media relations manages how an organisation interacts with journalists and independent outlets, largely through accurate, useful and timely information. Journalists retain editorial authority under their organisation's policies, rather than owing favourable coverage in return for access.",
+        "detail": [
+          "Distinguish earned coverage, owned channels and paid placements. An organisational announcement can appear on its own website without independent endorsement; coverage in an independent outlet can include critical context; paid material demands appropriate disclosure."
+        ],
+        "example": "A transport provider posts a schedule change on its website. A newspaper separately examines how the change affects passengers. The first is owned communication; the second is independent earned coverage, even if it discusses the same information.",
+        "check": {
+          "prompt": "Can a practitioner promise that an independent outlet will publish a positive article?",
+          "answer": "No; the outlet makes its own editorial decisions."
+        }
+      },
+      {
+        "topic": "Newsworthiness audiences and source readiness",
+        "lesson": "Match information to the audience's needs, relevant beat and publication rhythms. News value can come from consequence, timeliness, local relevance, novelty and evidence, not only the organisation's need for attention.",
+        "detail": [
+          "Maintain accurate contact roles and an authorised list of people who can verify claims. Distinguish an interesting anecdote from a representative finding, and equip reporters with context as well as source contacts."
+        ],
+        "example": "A university changes one service desk's hours. A campus outlet may find it consequential to students immediately; national relevance would require a wider verified consequence or broader pattern.",
+        "check": {
+          "prompt": "Why shouldn't one favourable anecdote be presented as the institution's measured impact?",
+          "answer": "One experience cannot establish a general pattern without suitable evidence."
+        }
+      },
+      {
+        "topic": "Receiving and triaging media inquiries",
+        "lesson": "Log who is asking, what facts or records are sought, the deadline, outlet and how to respond. Verify identities through public professional channels if uncertain. Distinguish questions requiring expert confirmation, personal information review or escalation.",
+        "detail": [
+          "A prompt acknowledgment can buy time without pretending an answer is known. If a request cannot be met by the deadline, communicate what can be provided and when, and do not make commitments beyond authority."
+        ],
+        "example": "A journalist calls for a response by 2 p.m. A team confirms the deadline, identifies the responsible technical team and replies that it can verify two facts by 1:30 while the detailed cause remains unconfirmed.",
+        "check": {
+          "prompt": "Why record the exact questions rather than only the subject label?",
+          "answer": "It prevents misunderstandings and helps route each request to the right person."
+        }
+      },
+      {
+        "topic": "Attribution embargoes and source terms",
+        "lesson": "Agree discussion terms before sharing information not meant for open quotation. On-the-record material is ordinarily attributable; off-the-record and background arrangements depend on newsroom policy and mutual prior understanding, so define the actual permitted use.",
+        "detail": [
+          "An embargo is an agreed time restriction, not a unilateral guarantee of secrecy. Time zone, exact date, subject and recipient agreement matter. Share only material you are authorised to release, and avoid making access contingent on favourable reporting."
+        ],
+        "example": "A reporter agrees to receive a report early and publish no details until 10 a.m. West Africa Time on the stated date. Both sides confirm which report contents are covered and whether the condition applies to quotation as well.",
+        "check": {
+          "prompt": "Can a source relabel an already given attributable quote as off the record by declaring it afterward?",
+          "answer": "Not unilaterally; terms should be confirmed before disclosure."
+        }
+      },
+      {
+        "topic": "Interview preparation and spokespeople",
+        "lesson": "Choose a spokesperson qualified and authorised to address the topic. Brief them on verified facts, likely questions, what is uncertain and what cannot be released. Test concise explanations that are direct and natural instead of memorising promotional slogans.",
+        "detail": [
+          "Bridging can connect an answered question to relevant context. It should not replace the answer. If facts are unknown, say so and undertake only follow-up the team can actually deliver."
+        ],
+        "example": "During an interview about a service outage, the spokesperson confirms the affected hours, states that the cause is under review and gives the time of the next verified update. They do not guess about the repair.",
+        "check": {
+          "prompt": "Does preparing key messages justify ignoring a factual question?",
+          "answer": "No; answer directly within authorisation, then add relevant context."
+        }
+      },
+      {
+        "topic": "Managing public briefings and access",
+        "lesson": "A briefing gives reporters a structured opportunity to obtain verified updates, ask questions or see approved materials. Specify purpose, speaker authority, accessible formats and timing. Give enough time for real questions and accurate note-taking.",
+        "detail": [
+          "Plan access based on relevant capacity, safety and audience considerations, not desired coverage. If space is limited, use documented neutral selection or pool arrangements that preserve access to verified information."
+        ],
+        "example": "A venue has room for only six camera operators. The organiser agrees a camera pool with participating outlets and supplies the verified fact sheet to others. It does not select operators based on expected positive stories.",
+        "check": {
+          "prompt": "What makes a press briefing valuable beyond reading from a prepared statement?",
+          "answer": "Reporters can clarify evidence, scope and uncertainties with appropriate sources."
+        }
+      },
+      {
+        "topic": "Corrections misinformation and crisis response",
+        "lesson": "During uncertainty, separate confirmed facts, unknowns and actions. Coordinate internally, prioritise affected audiences and agree the next update time. Corrections should clearly identify what was wrong and provide verified information without amplifying unsubstantiated claims unnecessarily.",
+        "detail": [
+          "Pointing out a factual error differs from trying to suppress legitimate scrutiny. Document the request and provide evidence through the appropriate newsroom channel. Be prepared to correct the organisation's own records as well."
+        ],
+        "example": "A previous statement says five clinics are closed. Operational records confirm only three. The team corrects the number, names the changed source record as appropriate, updates its own notice and informs the outlet that used it.",
+        "check": {
+          "prompt": "Should a practitioner treat every negative headline as misinformation?",
+          "answer": "No; criticism or framing can be legitimate even when an institution disagrees."
+        }
+      },
+      {
+        "topic": "Professional ethics privacy and conflicts",
+        "lesson": "Ethical media relations relies on accuracy, source attribution, transparency about relevant interests and respect for independent journalism. A persuasive role does not justify fabricated endorsements, hidden sponsorship or deception.",
+        "detail": [
+          "Limit disclosure to information necessary and authorised for the relevant purpose. When consent is required, define scope and audience rather than assuming willingness to participate equals permission to publish all associated details."
+        ],
+        "example": "A practitioner wants to offer a costly gift to a reporter evaluating the institution. Even if they call it hospitality, it can create an impression of influence and should be addressed according to professional and outlet standards.",
+        "check": {
+          "prompt": "Why should a spokesperson not use a fabricated testimonial just because the underlying policy might help people?",
+          "answer": "False evidence breaks trust and misleads audiences regardless of the intended outcome."
+        }
+      },
+      {
+        "topic": "Monitoring analysis and evaluation",
+        "lesson": "Media monitoring records publicly observable coverage and relevant conversations. Evaluation connects activity to objectives, separating outputs such as coverage volume, outcomes such as understanding or action, and wider changes for which communication is one possible contributor.",
+        "detail": [
+          "Use clear definitions, sampling and baselines. Avoid equating possible audience size with actual impact or paying advertising rates as a proxy for independent coverage's value. Combine qualitative and quantitative evidence where useful."
+        ],
+        "example": "A campaign earns 25 mentions, but only five include the registration deadline. Traffic reaches the information page, yet registrations do not rise. Report reach, message accuracy and observed action separately before drawing conclusions.",
+        "check": {
+          "prompt": "Does a higher mention count demonstrate more accurate public understanding?",
+          "answer": "No; understanding needs an appropriate outcome measure."
+        }
+      },
+      {
+        "topic": "Relationship planning and reflective practice",
+        "lesson": "Relationship planning maps relevant reporters and outlets, verifies roles and records commitments, then uses regular evaluation to improve relevance and reliability. Outreach must respect professional preferences and editorial choices rather than aim for the largest possible distribution list.",
+        "detail": [
+          "Review what was delivered, what inquiries recur and how accurate response timelines were. Use feedback to improve data availability, processes and access. Continue professional engagement even when outlets scrutinise the organisation critically."
+        ],
+        "example": "A team sees repeated questions about how monthly figures are computed. It publishes an accessible methods note, briefs technical staff and checks whether future coverage describes the denominator correctly.",
+        "check": {
+          "prompt": "What is a sign of useful relationship building rather than guaranteed favourable coverage?",
+          "answer": "Reporters can obtain timely reliable sources and verify claims without pressure."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Public Relations official programme table",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+      },
+      {
+        "title": "Reuters Journalistic Standards",
+        "url": "https://reutersagency.com/about/standards-values/"
+      },
+      {
+        "title": "Public Relations Society of America Code of Ethics",
+        "url": "https://www.prsa.org/about/ethics/prsa-code-of-ethics"
+      },
+      {
+        "title": "AMEC Integrated Evaluation Framework",
+        "url": "https://amecorg.com/amecframework/"
+      },
+      {
+        "title": "AMEC Barcelona Principles V4.0",
+        "url": "https://amecorg.com/wp-content/uploads/2025/06/Barcelona-Principles-V4.0-eBook-Finalv-compressed.pdf"
+      }
+    ],
+    "url": "/study-resources/guides/prs-202-media-relations"
+  },
+  {
+    "code": "PRS 204",
+    "title": "PRS 204: Writing for Public Relations",
+    "slug": "prs-204-writing-for-public-relations",
+    "sections": [
+      {
+        "topic": "Brief audience purpose and call to action",
+        "lesson": "A PR writing brief states which organisational action or relationship the piece supports, what readers need to know or do, and which facts and constraints govern the message. Define the audience by role and decision, not by an unhelpful label like “everyone.”",
+        "detail": [
+          "A single primary purpose makes the order and call to action clearer. Separate a reader action from an organisational goal such as public trust. The latter is evaluated over time rather than treated as a command for the reader."
+        ],
+        "example": "An exam-office email asks eligible students to choose one available slot by Friday. It includes eligibility, deadline, booking steps and help. “Improve engagement” may be a project goal but is not a usable instruction to students.",
+        "check": {
+          "prompt": "Which clarifies a brief more: “reach students” or “help first-time applicants upload one form by 4 p.m.”?",
+          "answer": "The second specifies both the relevant audience and the action."
+        }
+      },
+      {
+        "topic": "Announcement leads and release structure",
+        "lesson": "An organisational release presents a verifiable announcement in a form that others can assess or use. A strong lead explains the material change and identifies its scope, timing and responsible organisation as needed. Secondary history and context follow.",
+        "detail": [
+          "A release speaks for its issuing organisation; it is not a report from an independent newsroom. Avoid presenting institutional claims as undisputed external findings. Provide fair attribution, the current stage of the action, and required contact or use details."
+        ],
+        "example": "Instead of “In a landmark development arising out of our bold plan,” write “The library will open two evening study rooms from 6 January for registered students.” Add the location, schedule and verified context afterward.",
+        "check": {
+          "prompt": "What lead error most affects a reader trying to act on a rollout?",
+          "answer": "Burying who is affected, what changes or when it starts beneath promotional wording."
+        }
+      },
+      {
+        "topic": "Organisational voice and plain language",
+        "lesson": "Voice describes a consistent identity across messages; tone adapts to situation, audience and outcome. A friendly organisation does not use the same playful tone in an error correction that it uses in event promotion.",
+        "detail": [
+          "Plain language makes decisions and actions clear without making content less accurate. Prefer specific actors and verbs. Preserve meaningful qualifications and define technical terms only where needed rather than replacing them with inaccurate simplifications."
+        ],
+        "example": "“The office will check your booking within two working days” names the actor and action more clearly than “Your request will be subject to an applicable validation process.” If certain cases require longer, add the exact condition rather than promise all cases are identical.",
+        "check": {
+          "prompt": "How could a calm organisational voice adapt when announcing an error?",
+          "answer": "Use direct responsibility, clear correction and a respectful tone rather than celebratory language."
+        }
+      },
+      {
+        "topic": "Attribution evidence and honest claims",
+        "lesson": "Attribution links factual claims, evaluations and quotes to appropriate sources. Separate verified outcomes, estimates, plans and attributed opinions. A spokesperson can express organisational aims but that does not make future benefits certain.",
+        "detail": [
+          "Substantiate numerical claims with unit, group, period and meaningful comparison. A pilot result should be scoped to the people and times measured. Do not quote or identify someone without appropriate permission and verification of wording and role."
+        ],
+        "example": "If 60 of 80 survey respondents found a pilot useful, report 75% of those respondents, not “75% of all users.” If estimates cannot be confirmed, qualify them transparently or omit them until supported.",
+        "check": {
+          "prompt": "A quote was materially shortened so it appears to support a different conclusion. Is attribution enough to fix it?",
+          "answer": "No. The revised use misrepresents the speaker; correct the wording and context."
+        }
+      },
+      {
+        "topic": "Service notices internal memos and FAQs",
+        "lesson": "Different writing formats serve different reader decisions. A service notice prioritises changed actions and scope. An internal memo records operational decisions and responsibilities. An FAQ anticipates predictable questions and makes verified answers easy to locate.",
+        "detail": [
+          "Do not paste one format into another unchanged. An approved pattern can keep dates, links, eligibility and facts consistent across channels, while adapting order and amount of detail. Use link text that identifies where it goes or what it does."
+        ],
+        "example": "For an office relocation, a public notice names new location, opening date and routes. A staff memo adds who checks signage and who answers enquiries. An FAQ resolves appointments already made, accessibility and where to get directions.",
+        "check": {
+          "prompt": "Which format chiefly helps a team carry out newly assigned work?",
+          "answer": "An internal memo or briefing that records tasks, owners and timings."
+        }
+      },
+      {
+        "topic": "Holding statements and corrections",
+        "lesson": "A holding statement acknowledges a developing issue before every detail is available. It distinguishes confirmed facts, actions underway, currently relevant instructions and the next reliable update point. It should neither speculate nor promise outcomes beyond authority.",
+        "detail": [
+          "A correction explains what was wrong and supplies the verified replacement. It should reach the same affected audience in a reasonably visible way. Preserve the record as appropriate, but do not make readers compare multiple contradictory versions to identify current instructions."
+        ],
+        "example": "If an appointment portal is unavailable, a responsible update says what is confirmed, whether existing bookings are affected if known, which alternative is working, and when staff will check again. It does not guess the cause.",
+        "check": {
+          "prompt": "What makes an uncertainty phrase useful in a holding statement?",
+          "answer": "It names what is not yet known and provides the next reliable update route or timing."
+        }
+      },
+      {
+        "topic": "Copy editing house style and accessibility",
+        "lesson": "Copy editing tests whether wording accurately expresses the facts and whether spelling, grammar, dates and style are consistent. Distinguish a style preference from a factual correction. House style may guide formatting but must not override exact dates, names or supported meaning.",
+        "detail": [
+          "Verify numerical and time expressions, reference labels and link destinations. Use sentence structures that remove ambiguity. Accessibility choices include meaningful headings, text equivalents where appropriate and written information not conveyed by colour alone."
+        ],
+        "example": "If a notice says “Next Friday at noon,” replace it with the calendar date and time zone when readers may see it later or in a different location. Keep the actual hours right before polishing typography.",
+        "check": {
+          "prompt": "What should be checked before standardising a person's name in copy?",
+          "answer": "Their verified preferred or official spelling for the relevant context, not a guessed house-style version."
+        }
+      },
+      {
+        "topic": "Approvals versioning and ethical release",
+        "lesson": "Review workflows distinguish who supplies facts, who confirms policy or operational details, and who may approve publication. A writer should verify that material changes are checked by the appropriate owner rather than treating approval for an old version as permanent.",
+        "detail": [
+          "Versioning supports proof of what was approved and what audiences received. Name a canonical source for current facts, save the publication time, and flag superseded material. Do not announce permissions, dates, commitments or endorsements not actually secured."
+        ],
+        "example": "If a deadline changes after approval, revise the central source and all affected versions, and seek confirmation of the material change through the proper route before publication. Cosmetic edits cannot fix wrong facts.",
+        "check": {
+          "prompt": "Why record the exact copy version approved for publication?",
+          "answer": "The release team can tell whether the current text matches the decisions and the authorised factual claims."
+        }
+      },
+      {
+        "topic": "Final write QA and assessment",
+        "lesson": "Final QA follows the reader's path through the actual copy, not a promise that the draft is ready. Verify names, dates, links, eligibility, evidence and approval. Test what a person will see in each format and whether the intended task is doable.",
+        "detail": [
+          "Assessment distinguishes output, reach, comprehension, action and longer-term outcomes. Page views may not establish whether readers understood or took the correct next step. Combine relevant measurements and investigate failure points rather than reporting one flattering number."
+        ],
+        "example": "For a revised booking notice examine whether the link opens, eligible readers can identify the procedure and completed correct submissions increase without confusing people already booked. Page views alone cannot tell which group acted.",
+        "check": {
+          "prompt": "What is an important final check beyond opening the draft?",
+          "answer": "Test the published route or actual handoff with the intended audience's perspective and verify the action is usable."
+        }
+      },
+      {
+        "topic": "Speeches spokesperson notes and Q and A",
+        "lesson": "A speech is written to be heard. Its structure names a point, develops it in manageable spoken units and restates the essential takeaway or action. A spokesperson brief adds confirmed facts, commitments and anticipated questions rather than turning every answer into a memorised promotional script.",
+        "detail": [
+          "A Q and A answer should address the question, state what is verified and make any real limitation or next update clear. Separate proposed wording for a speaker from an already delivered quotation; approving one does not establish the other occurred."
+        ],
+        "example": "A library coordinator speaks at a reopening ceremony. The speech uses one example of the new service and states who can use it on Monday. Their briefing note separately answers whether previous bookings carry over. The spoken message stays clear without omitting the practical detail.",
+        "check": {
+          "prompt": "Why read a draft speech aloud during revision?",
+          "answer": "It reveals awkward rhythm, unclear references and places where listeners may need emphasis or a pause."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Public Relations 200-level curriculum",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+      },
+      {
+        "title": "Ohio State University Pressbooks: Writing for Strategic Communication Industries",
+        "url": "https://ohiostate.pressbooks.pub/stratcommwriting/"
+      },
+      {
+        "title": "GOV.UK Content Design: Writing for GOV.UK",
+        "url": "https://www.gov.uk/guidance/content-design/writing-for-gov-uk"
+      },
+      {
+        "title": "Public Relations Society of America Code of Ethics",
+        "url": "https://www.prsa.org/about/ethics/prsa-code-of-ethics"
+      }
+    ],
+    "url": "/study-resources/guides/prs-204-writing-for-public-relations"
+  }
+]
