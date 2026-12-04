@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Africa/Lagos",
+  "phase": "catch-up",
+  "sets": [
+    {
+      "lane": "0920",
+      "code": "THA 103",
+      "exam": "31debcd9-3c22-5a8b-aff5-d4c1e4a42bfc",
+      "resource": "9d2ae39b-bfc6-5c63-9e9e-2a6e8ab6f955",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "223f731a-13c0-49f8-91e9-333d8e161e83"
+      ],
+      "slug": "tha-103-beginning-theatre-design-and-technology",
+      "questions": 100,
+      "digest": "1b2157ec670bac297a5c7f8425e06bdf",
+      "packet_sha": "9ca6d979ff178c439a549d56b91dcab3ef4db2ee68cc6b4b7b36a52bd7ba6ef4"
+    },
+    {
+      "lane": "0920",
+      "code": "PRS 106",
+      "exam": "59fb93bd-d264-5138-ab33-379c420dced4",
+      "resource": "5ac4d110-1953-5360-9cf1-5e8d0628fc85",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "fd67bf76-a54a-4157-b8df-726e527b719a"
+      ],
+      "slug": "prs-106-introduction-to-communication-technologies",
+      "questions": 100,
+      "digest": "ddceb2265d273d5fbdb4ff205bba6dbb",
+      "packet_sha": "a3a20a196365c7311ca7fd384fb157f42d8a71794e78e49b80dbc02a29fdf698"
+    },
+    {
+      "lane": "0920",
+      "code": "SOC 110",
+      "exam": "6266a630-916f-57fc-ae35-b0427b69c91f",
+      "resource": "8c547e32-c928-5c6d-a860-84459a71c28a",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "472e8aab-271a-4847-a716-4df89703b0d5"
+      ],
+      "slug": "dec04-soc110-sociology-ageing-community",
+      "questions": 100,
+      "digest": "477d2cee4b0cf5e63a5df41c0322aea0",
+      "packet_sha": "156af71ef255a93e41d7f08c6be330de739872d4de8a929f691738f3a79b9621"
+    },
+    {
+      "lane": "0920",
+      "code": "SOC 103",
+      "exam": "1dc66fc0-2d89-5572-9d91-71b38baeab6d",
+      "resource": "caff80fe-358a-5602-9b5d-a3df37ba6b32",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "a456b6bc-9f7e-4fe1-a0c4-1fed1a5d88fd"
+      ],
+      "slug": "soc-103-social-anthropology",
+      "questions": 100,
+      "digest": "51d394544c9d660cc8705d8b8117c509",
+      "packet_sha": "8cf576d12e0709ebd32c0f8e87a54c088885f269d26c189cc57793388e6758f7"
+    }
+  ]
+}
