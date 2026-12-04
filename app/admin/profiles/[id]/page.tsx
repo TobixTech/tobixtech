@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { suggestProfileName } from "@/lib/profile-display-name"
 import { notFound, redirect } from "next/navigation"
 import { verifyAdminSession } from "@/lib/admin-auth"
 import { createServiceClient } from "@/lib/supabase/service"
@@ -80,7 +81,7 @@ export default async function UserActivityPage({ params, searchParams }: {
   const filter: Filter = selected === "study" || selected === "cbt" || selected === "talk" ? selected : "all"
 
   const db = createServiceClient()
-  const { data: profile, error } = await db.from("user_profiles").select("name,level,faculty,auth_user_id,last_seen_at").eq("id", id).maybeSingle()
+  const { data: profile, error } = await db.from("user_profiles").select("name,email,level,faculty,auth_user_id,last_seen_at").eq("id", id).maybeSingle()
   if (error) throw new Error("Unable to load the user activity profile.")
   if (!profile) notFound()
 
@@ -143,7 +144,8 @@ export default async function UserActivityPage({ params, searchParams }: {
   ].filter(a => Number.isFinite(timestamp(a.at)) && (filter === "all" || a.kind === filter))
     .sort((a, b) => timestamp(b.at) - timestamp(a.at)).slice(0, 45)
   const hadIncompleteData = Boolean(attempts.error || submissions.error || views.error || community?.error || examNames.error || resourceNames.error)
-  const name = profile.name?.trim() || "Unnamed profile"
+  const suggestedName = profile.name?.trim() ? null : suggestProfileName(profile.email)
+  const name = profile.name?.trim() || suggestedName || "Student profile"
   const submissionTime = usedTime(latestSubmission?.time_used_seconds)
   const submissionGrade = grade(latestSubmission?.percentage)
 
@@ -156,6 +158,7 @@ export default async function UserActivityPage({ params, searchParams }: {
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-cyan-400/70 via-sky-500/40 to-transparent" aria-hidden="true" />
         <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">Student profile · Admin only</p>
         <h1 className="mt-2 break-words text-2xl font-bold tracking-tight sm:text-3xl">{name}</h1>
+        {suggestedName && <p className="mt-1 text-xs text-slate-400">Name suggested from email</p>}
         <p className="mt-2 break-words text-sm text-slate-300">{[profile.level, profile.faculty].filter(Boolean).join(" · ") || "No level or faculty recorded"}</p>
         <p className="mt-3 text-xs text-slate-400">Last seen: <DateTime value={profile.last_seen_at} fallback="Not recorded" /> · Nigeria time</p>
       </header>
