@@ -19,7 +19,7 @@ const activityLabels: Record<string, string> = {
 const examLabels: Record<string, string> = {
   in_progress: "Started CBT",
   submitted: "Submitted CBT",
-  failed: "Submitted CBT · Below pass mark",
+  failed: "Submitted CBT · Not passed",
   expired: "CBT attempt expired",
 }
 const filters = [
