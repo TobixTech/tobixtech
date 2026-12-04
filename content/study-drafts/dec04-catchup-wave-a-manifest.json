@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-04",
+  "timezone": "Africa/Lagos",
+  "phase": "catch-up",
+  "note": "No CBT questions or keys. Verify actual database flags and public routes before counting.",
+  "sets": [
+    {
+      "lane": "0920",
+      "code": "ENT 102",
+      "exam": "fe47684d-da6a-5fc6-9bb1-c0c37f53527e",
+      "resource": "f4e76607-06d0-55e2-99f8-49db788e967e",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "57071a90-5efc-44db-a74a-5e87e0e7cfe2"
+      ],
+      "slug": "ent-102-evaluating-business-opportunities",
+      "questions": 100,
+      "digest": "375c7a6a6ee0dea34bb0e63e02657123",
+      "packet_sha": "e1cc1a96b2fda78914d3257d866a08dbdec39fe365c288b0d10685175731ed32"
+    },
+    {
+      "lane": "0900",
+      "code": "MTH 209",
+      "exam": "ae768ab1-1478-58e7-b5cb-fab271af018f",
+      "resource": "f3db204b-01a4-579c-a634-5851920f4c06",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "a237c0e4-8fe2-46e4-8c72-e9cee14383a5"
+      ],
+      "slug": "mth-209-numerical-analysis",
+      "questions": 100,
+      "digest": "762da92072077983e79c1dec4125448c",
+      "packet_sha": "e3903bcdee4d4e6199ebb670cb8797bc64aa375f7a0f057d26a5533d9502204b"
+    },
+    {
+      "lane": "0900",
+      "code": "PAD 110",
+      "exam": "8d982f78-c386-5578-b841-781ab36a4ef2",
+      "resource": "262ef088-ae3c-5d31-a198-304f5c1e7387",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "bb0e7d70-416d-4358-b8d6-bb10403e47d5"
+      ],
+      "slug": "pad-110-element-of-sociology",
+      "questions": 100,
+      "digest": "663f4a16e381bda0b165063a09a765e8",
+      "packet_sha": "ba4029c654979595eeb5ed7c2b82954d1f6b3f4b9a566b82a8a32a0d6650dfc1"
+    },
+    {
+      "lane": "0920",
+      "code": "PHY 108",
+      "exam": "50a7b445-695a-5a18-9f9e-09d9c71e0beb",
+      "resource": "16e35574-56de-521f-8216-f133fd333b06",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "2429f6cc-69e7-4fb0-8616-95ea69e18b5d"
+      ],
+      "slug": "dec04-phy108-circuits-optics-measurement",
+      "questions": 100,
+      "digest": "38f6a97a9fa9a6a20ad81440c30e569b",
+      "packet_sha": "f24dbe2a0fc646a69db38684eaf3ccc80a9255dc2b462eb03136e3b6da81fa0f"
+    },
+    {
+      "lane": "0920",
+      "code": "POL 101",
+      "exam": "b9c6aafe-0dcf-54fb-bebb-ae1040cf8191",
+      "resource": "cf417359-e9b1-588f-8dd1-dc9b2448046a",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "72f4a1d6-256b-4f69-9098-ea7ed0609650"
+      ],
+      "slug": "pol-101-introduction-to-political-science",
+      "questions": 100,
+      "digest": "b6631d1885c8f4d698a1d77e57466793",
+      "packet_sha": "ca6711ee33f1bfcbfc82199361196af701ad572e24abe897c0b4cc642312cb69"
+    },
+    {
+      "lane": "0920",
+      "code": "STA 234",
+      "exam": "e940b163-f962-5c3f-813f-37119d895f64",
+      "resource": "df4a0685-1659-5306-84ec-818e87bf86d5",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "bef9a4b4-c409-424e-9478-c0df7939742d"
+      ],
+      "slug": "sta-234-statistics-biological-agricultural-sciences",
+      "questions": 100,
+      "digest": "3ab3e4fe725f4c23b844cf1fed96130b",
+      "packet_sha": "11929284db9e5539829b87daa77d719117f7d49465db4fb443dd7a7ecf53380b"
+    },
+    {
+      "lane": "0920",
+      "code": "CSC 307",
+      "exam": "034d7d1f-162e-52a6-97d4-ed5ebc5b2d89",
+      "resource": "3be561e2-40e7-5a98-ba2e-7e0be2933211",
+      "level": 300,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "d883b97b-53b7-42f9-a6ec-5ef30ebe408b"
+      ],
+      "slug": "csc-307-operations-research",
+      "questions": 100,
+      "digest": "7149176009bc2e39353309f9588f6beb",
+      "packet_sha": "f69e13a154f6ac6580d6751fbdbac186f8eea4a2ab3d65c1e32b8b4d66a966de"
+    }
+  ]
+}
