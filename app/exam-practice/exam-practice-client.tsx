@@ -367,31 +367,9 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                         <ArrowRight aria-hidden="true" size={17} />
                       </Link>
                     </article>
-                  {((index + 1) % 3 === 0 || index === filteredExams.length - 1) && (() => {
-                    // Insert a sponsored card after roughly three exam cards.
-                    // Use each approved external publisher unit once per page,
-                    // then alternate in our own/direct-sponsored campaigns.
-                    const block = Math.floor(index / 3)
-                    // 3 external sponsored positions then 1 house/direct promotion.
-                    // Never replay the same publisher code on one catalogue page.
-                    // Four independently approved network units are available here;
-                    // remaining breaks are eligible for house/direct promotions.
-                    const externalSlot = block === 0 ? "exam_catalog" :
-                      block === 1 ? "exam_catalog_secondary" :
-                      block === 2 ? "exam_catalog_vertical" :
-                      block === 4 ? "exam_catalog_wide" : null
-                    const wide = externalSlot === "exam_catalog_wide"
-                    return <div className={`min-w-0 self-stretch ${wide ? "md:col-span-2" : ""}`} aria-label="Sponsored recommendation">
-                      {wide ? <>
-                        <div className="hidden min-w-0 md:block"><AdSlot slot="exam_catalog_wide" adIndex={block}
-                          dismissKey={`exam-catalog-wide-v5-${index}`} /></div>
-                        <div className="md:hidden"><AdSlot slot="exam_catalog_secondary" adIndex={block}
-                          source="internal" dismissKey={`exam-catalog-house-mobile-v5-${index}`} /></div>
-                      </> : <AdSlot slot={externalSlot ?? "exam_catalog_secondary"} adIndex={block}
-                        source={externalSlot ? "auto" : "internal"}
-                        dismissKey={`exam-catalog-sponsored-v5-${index}`} />}
-                    </div>
-                  })()}
+                  {index === Math.min(2, shownExams.length - 1) && (
+                    <AdSlot slot="exam_catalog" source="internal" dismissKey="exam-catalog-internal" />
+                  )}
                   </Fragment>
                 )
               })}

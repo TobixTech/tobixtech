@@ -5,12 +5,11 @@ import type {AdVariant} from "@/lib/ads/ad-policy"
 import {legacySlot,type DeliveredAd,type SlotKey} from "@/lib/ads/studio"
 import {AdCreative} from "@/components/ads/ad-creative"
 import {usePathname} from "next/navigation"
-import {isEditorialAdPath} from "@/lib/ads/editorial-policy"
+import {isInternalAdPlacement} from "@/lib/ads/editorial-policy"
 
 export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;adIndex?:number;dismissKey?:string;source?:"auto"|"internal"}){
  const pathname=usePathname() || "/"
- const isStudyGuideSlot = source === "internal" && slot === "study_resources_inline" && /^\/study-resources\/guides\/[a-z0-9-]+$/.test(pathname)
- const allowed = isEditorialAdPath(pathname) || isStudyGuideSlot
+ const allowed = isInternalAdPlacement(pathname,slot)
  const [delivery,setDelivery]=useState<DeliveredAd|null>(null)
  const [dismissed,setDismissed]=useState(false)
  const root=useRef<HTMLDivElement>(null)
@@ -36,24 +35,29 @@ export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;a
    rotation.current=Number.isSafeInteger(previous)?previous:adIndex
    sessionStorage.setItem(key,String(rotation.current+1))
   }catch{rotation.current=adIndex}
-  const url=`/api/ads/deliver?slot=${encodeURIComponent(slot)}&rotation=${rotation.current}&vw=${typeof window!=="undefined"?Math.max(320,Math.min(1920,window.innerWidth)):1024}&source=internal&avoid=${encodeURIComponent(seen.current.slice(-12).join(","))}`
-  fetch(url,{signal:controller.signal,cache:"no-store"})
-   .then(async response=>{if(!response.ok)throw new Error("Ad inventory unavailable");return response.json() as Promise<DeliveredAd>})
-   .then(result=>{
-    if(!mounted)return
-    if(result.kind==="campaign"){
-      try{
-        const views=Number(sessionStorage.getItem(`tbx-ad3-viewed-${result.campaign.id}`)||"0")
+  async function loadDelivery() {
+    const excluded=new Set<string>()
+    for(let attempts=0;attempts<5;attempts++){
+      const params=new URLSearchParams({slot,rotation:String(rotation.current),source:"internal",avoid:seen.current.slice(-12).join(","),exclude:[...excluded].join(",")})
+      const response=await fetch(`/api/ads/deliver?${params}`,{signal:controller.signal,cache:"no-store"})
+      if(!response.ok)throw new Error("Ad inventory unavailable")
+      const result=await response.json() as DeliveredAd
+      if(!mounted)return
+      if(result.kind!=="campaign") { setDelivery(result); return }
+      const id=result.campaign.id
+      if(excluded.has(id))break
+      try {
+        const views=Number(sessionStorage.getItem(`tbx-ad3-viewed-${id}`)||"0")
         const cap=Math.max(1,result.campaign.max_impressions_per_session||3)
-        if(Number.isFinite(views)&&views>=cap){setDelivery({kind:"empty",slot});return}
+        if(Number.isFinite(views)&&views>=cap){ excluded.add(id); continue }
       }catch{}
+      if(!seen.current.includes(id))seen.current=[...seen.current,id].slice(-12)
+      setDelivery(result)
+      return
     }
-    if(result.kind==="campaign"&&!seen.current.includes(result.campaign.id)){
-      seen.current=[...seen.current,result.campaign.id].slice(-12)
-    }
-    setDelivery(result)
-   })
-   .catch(()=>{})
+    if(mounted)setDelivery({kind:"empty",slot})
+  }
+  void loadDelivery().catch(()=>{})
   return()=>{mounted=false;controller.abort()}
  },[slot,dismissalKey,adIndex,source,rotationCycle,allowed,pathname])
  // Count only meaningful time while an internal card is visible.
