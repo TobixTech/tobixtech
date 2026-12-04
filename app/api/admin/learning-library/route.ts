@@ -2,6 +2,314 @@ import { hasTrustedAdminRole } from "@/lib/admin-role"
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { examReading } from "@/lib/cbt/exam-reading"
+
+
+const BULK_LIMIT = 50
+const BULK_CONCURRENCY = 5
+const QUESTION_LIMIT = 500
+const GUIDE_BYTES = 256 * 1024
+const PUBLIC_ORIGIN = "https://tobixfuoye.com.ng"
+const PUBLIC_HOSTS = new Set(["tobixfuoye.com.ng", "www.tobixfuoye.com.ng"])
+const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
+const GUIDE_PATH = /^\/study-resources\/guides\/[a-z0-9][a-z0-9-]{0,219}$/
+const MEDIA_PATH = /^\/api\/media\/([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})$/i
+const PRIVATE_FIXTURES = new Set([
+  "d7676be6-faa5-4917-87aa-ea03321b760e",
+  "bba1f08b-b787-456c-810b-901a777d9acf",
+])
+
+type BulkDatabase = ReturnType<typeof createServiceClient>
+type BulkExam = {
+  id: string
+  title: string
+  total_questions: number
+  published: boolean
+}
+type BulkResource = {
+  id: string
+  title: string
+  category: string
+  file_type: string
+  resource_url: string
+  is_published: boolean
+  updated_at: string | null
+}
+type BulkQuestion = {
+  id: string
+  question_text: string | null
+  option_a: string | null
+  option_b: string | null
+  option_c: string | null
+  option_d: string | null
+  correct_option: string | null
+}
+type BulkItem<T> = { id: string; row: T } | { id: string; reason: string }
+
+function isPrivateFixture(row: { id: string; title: string }) {
+  const name = text(row.title, 500).normalize("NFKC").toLowerCase()
+  return PRIVATE_FIXTURES.has(row.id.toLowerCase())
+    || /^(?:test|demo|sample|placeholder|dummy|fixture)(?:[\s_-]+(?:\d+|[ivxlcdm]+))?\s*$/i.test(name)
+    || /^(?:admin|system|smoke|qa|internal|temporary|staging)\s+(?:test|demo|fixture)(?:\b|[_:-])/i.test(name)
+    || /^(?:test|demo|sample|placeholder|dummy|fixture)\s*[:–—-]\s*/i.test(name)
+}
+
+function parseBulkIds(raw: unknown) {
+  if (!Array.isArray(raw) || !raw.length || raw.length > BULK_LIMIT
+    || raw.some(id => typeof id !== "string" || !UUID.test(id))) {
+    throw new ValidationError("Choose between 1 and 50 valid record IDs.")
+  }
+  return [...new Set(raw.map((id: string) => id.toLowerCase()))]
+}
+
+async function mapBounded<T, R>(items: T[], apply: (item: T) => Promise<R>): Promise<R[]> {
+  const output: R[] = []
+  for (let index = 0; index < items.length; index += BULK_CONCURRENCY) {
+    output.push(...await Promise.all(items.slice(index, index + BULK_CONCURRENCY).map(apply)))
+  }
+  return output
+}
+
+type ResourceLocation =
+  | { kind: "guide"; path: string }
+  | { kind: "media"; id: string }
+  | { kind: "external" }
+
+function resourceLocation(raw: string | null | undefined): ResourceLocation | null {
+  if (!raw || raw.length > 2000 || /[\s\\\u0000-\u001f\u007f]/.test(raw)) return null
+  const relative = raw.startsWith("/") && !raw.startsWith("//")
+  if (!relative && !raw.toLowerCase().startsWith("https://")) return null
+  let url: URL
+  try {
+    url = new URL(raw, PUBLIC_ORIGIN)
+  } catch {
+    return null
+  }
+  if (url.protocol !== "https:" || url.username || url.password || url.port) return null
+  if (PUBLIC_HOSTS.has(url.hostname)) {
+    // Verify only known reader and local media routes, never arbitrary URLs supplied by a record.
+    if (url.search || url.hash) return null
+    const path = url.pathname.replace(/\/$/, "")
+    if (GUIDE_PATH.test(path)) return { kind: "guide", path }
+    const media = MEDIA_PATH.exec(path)
+    return media ? { kind: "media", id: media[1].toLowerCase() } : null
+  }
+  // External storage links are syntax-validated only. Never request an external
+  // host server-side: following a stored URL or redirect becomes an SSRF risk.
+  const hostname = url.hostname.replace(/\.$/, "")
+  if (!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(hostname)
+    || /\.(?:localhost|local|internal|intranet|lan|home|test|invalid|example|onion|arpa)$/i.test(hostname)) return null
+  return { kind: "external" }
+}
+
+function createGuideVerifier() {
+  const saved = new Map<string, Promise<boolean>>()
+  return function verifyGuide(path: string) {
+    if (!GUIDE_PATH.test(path)) return Promise.resolve(false)
+    const existing = saved.get(path)
+    if (existing) return existing
+    const result = (async () => {
+      try {
+        // Only the hard-coded public production origin is contacted. A successful
+        // reader must render its study structure, not a 200 soft-404 or login page.
+        const response = await fetch(new URL(path, PUBLIC_ORIGIN), {
+          cache: "no-store",
+          redirect: "error",
+          signal: AbortSignal.timeout(2500),
+          headers: { Accept: "text/html" },
+        })
+        if (response.status !== 200 || !response.body || !response.headers.get("content-type")?.includes("text/html")) {
+          void response.body?.cancel().catch(() => {})
+          return false
+        }
+        const reader = response.body.getReader()
+        const decoder = new TextDecoder()
+        let bytes = 0
+        let html = ""
+        try {
+          while (bytes < GUIDE_BYTES) {
+            const { value, done } = await reader.read()
+            if (done) break
+            const allowed = value.subarray(0, GUIDE_BYTES - bytes)
+            bytes += allowed.byteLength
+            html += decoder.decode(allowed, { stream: true })
+            if (/NEXT_HTTP_ERROR_FALLBACK;404|NEXT_NOT_FOUND/.test(html)) return false
+            if (/<h1(?:\s[^>]*)?>[^<]+<\/h1>/i.test(html) && /Read on TobixFuoye/.test(html)
+              && /<h3(?:\s[^>]*)?>Worked example<\/h3>/i.test(html)) return true
+          }
+          return false
+        } finally {
+          void reader.cancel().catch(() => {})
+        }
+      } catch {
+        return false
+      }
+    })()
+    saved.set(path, result)
+    return result
+  }
+}
+
+function summarizeBulk<T>(items: BulkItem<T>[], updated: Set<string>) {
+  return NextResponse.json({
+    updated: items.filter(item => updated.has(item.id)).map(item => item.id),
+    skipped: items.filter(item => !updated.has(item.id)).map(item => ({
+      id: item.id,
+      reason: "reason" in item ? item.reason : "Record changed or publication could not be verified.",
+    })),
+  })
+}
+
+async function bulkPublishExams(db: BulkDatabase, ids: string[], verifyGuide: ReturnType<typeof createGuideVerifier>) {
+  const { data, error } = await db.from("practice_exams")
+    .select("id,title,total_questions,published")
+    .in("id", ids)
+  if (error) throw error
+  const byId = new Map((data as BulkExam[] | null ?? []).map(row => [row.id, row]))
+  const items = await mapBounded(ids, async (id): Promise<BulkItem<BulkExam>> => {
+    const row = byId.get(id)
+    if (!row) return { id, reason: "Exam not found." }
+    if (isPrivateFixture(row)) return { id, reason: "Private test or demonstration record." }
+    if (row.published) return { id, reason: "Already published." }
+    if (!text(row.title, 500)) return { id, reason: "Exam title is missing." }
+    if (!Number.isInteger(row.total_questions) || row.total_questions < 2) {
+      return { id, reason: "An exam needs at least two real questions; empty and one-question banks stay private." }
+    }
+    if (row.total_questions > QUESTION_LIMIT) return { id, reason: "This large bank requires individual review." }
+    const mappedPaths = [...new Set(examReading[id] ?? [])].filter(path => GUIDE_PATH.test(path))
+    if (!mappedPaths.length) return { id, reason: "No on-site study guide is mapped to this exam." }
+    const supportedHosts = [...PUBLIC_HOSTS].map(hostname => "https://" + hostname)
+    const mappedURLs = mappedPaths.flatMap(path => [path, ...supportedHosts.map(origin => origin + path)])
+    const companion = await db.from("student_resources")
+      .select("id,title,resource_url")
+      .eq("is_published", true)
+      .eq("file_type", "study_guide")
+      .in("resource_url", mappedURLs)
+    if (companion.error) {
+      console.error("[admin/learning-library] could not verify mapped study resources", companion.error)
+      return { id, reason: "The published companion study guide could not be verified." }
+    }
+    const guides = (companion.data as Pick<BulkResource, "id" | "title" | "resource_url">[] | null) ?? []
+    const paths = [...new Set(guides.flatMap(resource => {
+      if (isPrivateFixture(resource)) return []
+      const location = resourceLocation(resource.resource_url)
+      return location?.kind === "guide" ? [location.path] : []
+    }))]
+    if (!paths.length) return { id, reason: "Publish a mapped study guide before releasing this exam." }
+
+    // Read answer metadata only on the server as an authenticated admin.
+    // Neither options, question bodies, nor answer keys enter the response.
+    const bank = await db.from("practice_questions")
+      .select("id,question_text,option_a,option_b,option_c,option_d,correct_option", { count: "exact" })
+      .eq("exam_id", id)
+      .order("id", { ascending: true })
+      .limit(QUESTION_LIMIT)
+    if (bank.error) {
+      console.error("[admin/learning-library] could not verify a question bank", bank.error)
+      return { id, reason: "The question bank could not be verified." }
+    }
+    const questions = bank.data as BulkQuestion[] | null ?? []
+    if (bank.count !== row.total_questions || questions.length !== row.total_questions) {
+      return { id, reason: "Stored question count does not match the exam total." }
+    }
+    const invalid = questions.some(question => {
+      const options = [question.option_a, question.option_b, question.option_c, question.option_d]
+        .map(option => (option ?? "").trim().normalize("NFKC").replace(/\s+/g, " ").toLowerCase())
+      return !question.question_text?.trim() || options.some(option => !option) || new Set(options).size !== 4
+        || !/^[a-d]$/.test(question.correct_option ?? "")
+    })
+    if (invalid) return { id, reason: "One or more questions have missing, duplicate, or invalid answers." }
+
+    let guideOk = false
+    for (const path of paths) {
+      if (await verifyGuide(path)) {
+        guideOk = true
+        break
+      }
+    }
+    if (!guideOk) return { id, reason: "The mapped study guide does not resolve on the public site." }
+    return { id, row }
+  })
+  const eligible = items.flatMap(item => "row" in item ? [item.row] : [])
+  if (!eligible.length) return summarizeBulk(items, new Set())
+  const eligibleIds = eligible.map(row => row.id)
+  // Guard the declared count against a concurrent bank replacement. Freeze
+  // remains independent: the only exam column changed by this action is published.
+  const countGuard = eligible.map(row => "and(id.eq." + row.id + ",total_questions.eq." + row.total_questions + ")").join(",")
+  const write = await db.from("practice_exams")
+    .update({ published: true })
+    .eq("published", false)
+    .or(countGuard)
+    .select("id")
+  if (write.error) throw write.error
+  const changed = new Set((write.data ?? []).map(row => row.id as string))
+  const { data: confirmation, error: confirmationError } = await db.from("practice_exams")
+    .select("id,published")
+    .in("id", eligibleIds)
+  if (confirmationError) throw confirmationError
+  const confirmed = new Set((confirmation ?? []).filter(row => row.published === true && changed.has(row.id)).map(row => row.id as string))
+  return summarizeBulk(items, confirmed)
+}
+
+async function bulkPublishResources(db: BulkDatabase, ids: string[], verifyGuide: ReturnType<typeof createGuideVerifier>) {
+  const { data, error } = await db.from("student_resources")
+    .select("id,title,category,file_type,resource_url,is_published,updated_at")
+    .in("id", ids)
+  if (error) throw error
+  const byId = new Map((data as BulkResource[] | null ?? []).map(row => [row.id, row]))
+  const items = await mapBounded(ids, async (id): Promise<BulkItem<BulkResource>> => {
+    const row = byId.get(id)
+    if (!row) return { id, reason: "Study resource not found." }
+    if (isPrivateFixture(row)) return { id, reason: "Private test or demonstration record." }
+    if (row.is_published) return { id, reason: "Already published." }
+    if (!text(row.title, 500) || !text(row.category, 200)
+      || !["pdf", "document", "past_question", "study_guide", "video", "link", "other"].includes(row.file_type)) {
+      return { id, reason: "Resource title, category or type needs review." }
+    }
+    if (row.updated_at !== null && !/^[\dTtZz:.+ -]+$/.test(row.updated_at)) {
+      return { id, reason: "Resource timestamp could not be checked." }
+    }
+    const location = resourceLocation(row.resource_url)
+    if (!location) return { id, reason: "Use a valid public HTTPS resource or a supported TobixFuoye guide or media link." }
+    if (location.kind === "guide" && !await verifyGuide(location.path)) {
+      return { id, reason: "The study guide does not resolve on the public site." }
+    }
+    if (location.kind === "media") {
+      const { data: asset, error: mediaError } = await db.from("media_assets")
+        .select("id,visibility,status,r2_ready,b2_ready")
+        .eq("id", location.id)
+        .maybeSingle()
+      if (mediaError) {
+        console.error("[admin/learning-library] could not verify resource media", mediaError)
+        return { id, reason: "The media record could not be verified." }
+      }
+      if (asset?.visibility !== "public" || asset.status !== "ready" || (!asset.r2_ready && !asset.b2_ready)) {
+        return { id, reason: "The media must be publicly available and ready before publication." }
+      }
+    }
+    return { id, row }
+  })
+  const eligible = items.flatMap(item => "row" in item ? [item.row] : [])
+  if (!eligible.length) return summarizeBulk(items, new Set())
+  const eligibleIds = eligible.map(row => row.id)
+  // The timestamp is supplied by the database, checked above, and quoted for
+  // PostgREST. A concurrent ordinary edit should not publish a different link.
+  const editGuard = eligible.map(row => "and(id.eq." + row.id + ",updated_at."
+    + (row.updated_at === null ? "is.null" : 'eq."' + row.updated_at + '"') + ")").join(",")
+  const write = await db.from("student_resources")
+    .update({ is_published: true, updated_at: new Date().toISOString() })
+    .eq("is_published", false)
+    .or(editGuard)
+    .select("id")
+  if (write.error) throw write.error
+  const changed = new Set((write.data ?? []).map(row => row.id as string))
+  const { data: confirmation, error: confirmationError } = await db.from("student_resources")
+    .select("id,is_published")
+    .in("id", eligibleIds)
+  if (confirmationError) throw confirmationError
+  const confirmed = new Set((confirmation ?? []).filter(row => row.is_published === true && changed.has(row.id)).map(row => row.id as string))
+  return summarizeBulk(items, confirmed)
+}
 
 async function requireAdmin() {
   const session = await createClient()
@@ -24,11 +332,12 @@ function positiveInteger(value: unknown, label: string, maximum = 10000) {
 }
 
 /** Supabase defaults to at most 1,000 rows per query. Admin must see ALL bank questions. */
-async function loadAllQuestions(db: ReturnType<typeof createServiceClient>) {
+async function loadAllQuestions(db: ReturnType<typeof createServiceClient>, examId?: string) {
   const questions: Array<Record<string, unknown>> = []
   const pageSize = 500
   for (let offset = 0; offset < 100000; offset += pageSize) {
-    const {data,error} = await db.from("practice_questions").select("*")
+    const source = db.from("practice_questions").select("*")
+    const {data,error} = await (examId ? source.eq("exam_id", examId) : source)
       .order("created_at",{ascending:true}).order("id",{ascending:true})
       .range(offset,offset+pageSize-1)
     if (error) throw error
@@ -38,12 +347,42 @@ async function loadAllQuestions(db: ReturnType<typeof createServiceClient>) {
   throw new Error("Question bank exceeds the admin pagination safety limit")
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   if (!(await requireAdmin())) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
+  const params = new URL(request.url).searchParams
+  const scope = params.get("scope")
+  const examId = params.get("exam_id")
+  const questionId = params.get("question_id")
+  if ([scope, examId, questionId].filter(value => value !== null).length > 1
+    || ["scope", "exam_id", "question_id"].some(key => params.getAll(key).length > 1)
+    || (scope !== null && scope !== "summary")
+    || (examId !== null && !UUID.test(examId))
+    || (questionId !== null && !UUID.test(questionId))) {
+    return NextResponse.json({ error: "Choose one valid learning library scope or record ID." }, { status: 400 })
+  }
+
   const db = createServiceClient()
+  if (examId !== null) {
+    try {
+      return NextResponse.json({ questions: await loadAllQuestions(db, examId.toLowerCase()) })
+    } catch (error) {
+      console.error("[admin/learning-library] failed to load exam questions", error)
+      return NextResponse.json({ error: "Unable to load this exam’s questions." }, { status: 500 })
+    }
+  }
+  if (questionId !== null) {
+    const { data, error } = await db.from("practice_questions").select("exam_id").eq("id", questionId.toLowerCase()).maybeSingle()
+    if (error) {
+      console.error("[admin/learning-library] failed to locate question bank", error)
+      return NextResponse.json({ error: "Unable to locate this question’s exam." }, { status: 500 })
+    }
+    return NextResponse.json({ exam_id: data?.exam_id ?? null })
+  }
   const [exams, questions, resources, catalog] = await Promise.all([
     db.from("practice_exams").select("*").order("created_at", { ascending: false }),
-    loadAllQuestions(db).then(data => ({ data, error: null })).catch(error => ({ data: null, error })),
+    scope === "summary"
+      ? Promise.resolve({ data: [], error: null })
+      : loadAllQuestions(db).then(data => ({ data, error: null })).catch(error => ({ data: null, error })),
     db.from("student_resources").select("*").order("created_at", { ascending: false }),
     db.from("academic_course_catalog").select("id,school,department,course_code,course_title,level,semester,credit_units,is_general,verification_status,source_url").order("course_code",{ascending:true}),
   ])
@@ -74,7 +413,9 @@ export async function POST(request: Request) {
     if (new TextEncoder().encode(rawBody).byteLength > 5 * 1024 * 1024) {
       return NextResponse.json({ error: "The request payload is too large." }, { status: 413 })
     }
-    body = JSON.parse(rawBody) as Record<string, unknown>
+    const parsed: unknown = JSON.parse(rawBody)
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Expected a JSON object")
+    body = parsed as Record<string, unknown>
   } catch {
     return NextResponse.json({ error: "Request body must be valid JSON" }, { status: 400 })
   }
@@ -83,6 +424,14 @@ export async function POST(request: Request) {
   const action = text(body.action, 30)
 
   try {
+    if (action === "bulk_publish") {
+      const ids = parseBulkIds(body.ids)
+      const verifyGuide = createGuideVerifier()
+      if (body.kind === "exam") return await bulkPublishExams(db, ids, verifyGuide)
+      if (body.kind === "resource") return await bulkPublishResources(db, ids, verifyGuide)
+      throw new ValidationError("Choose either exams or study resources for bulk publication.")
+    }
+
     if (action === "exam") {
       const id = text(body.id, 80)
       const title = text(body.title, 180)
@@ -361,3 +710,4 @@ export async function DELETE(request: Request) {
   }
   return NextResponse.json({ ok: true })
 }
+
