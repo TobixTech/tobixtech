@@ -1,8 +1,8 @@
 [
   {
-    "slug": "lin-103-general-phonetics-speech-and-sound",
     "code": "LIN 103",
     "title": "General Phonetics: How Speech Is Made, Measured and Heard",
+    "slug": "lin-103-general-phonetics-speech-and-sound",
     "url": "/study-resources/guides/lin-103-general-phonetics-speech-and-sound",
     "sections": [
       {
@@ -152,9 +152,9 @@
     ]
   },
   {
-    "slug": "pad-211-element-of-economics",
     "code": "PAD 211",
     "title": "Element of Economics: Markets, Choices and Public Decisions",
+    "slug": "pad-211-element-of-economics",
     "url": "/study-resources/guides/pad-211-element-of-economics",
     "sections": [
       {
@@ -300,9 +300,9 @@
     ]
   },
   {
-    "slug": "hed-101-introduction-history-and-philosophy-of-health-education",
     "code": "HED 101",
     "title": "HED 101 Introduction, History and Philosophy of Health Education Study Guide",
+    "slug": "hed-101-introduction-history-and-philosophy-of-health-education",
     "url": "/study-resources/guides/hed-101-introduction-history-and-philosophy-of-health-education",
     "sections": [
       {
@@ -439,9 +439,9 @@
     "references": []
   },
   {
-    "slug": "revision-phl-101-introduction-to-philosophy",
     "code": "PHL 101",
     "title": "PHL 101 Introduction to Philosophy Study Guide",
+    "slug": "revision-phl-101-introduction-to-philosophy",
     "url": "/study-resources/guides/revision-phl-101-introduction-to-philosophy",
     "sections": [
       {
@@ -578,9 +578,9 @@
     "references": []
   },
   {
-    "slug": "revision-phy-107-general-physics-practical-i",
     "code": "PHY 107",
     "title": "PHY 107 General Physics Practical I Study Guide",
+    "slug": "revision-phy-107-general-physics-practical-i",
     "url": "/study-resources/guides/revision-phy-107-general-physics-practical-i",
     "sections": [
       {
@@ -717,9 +717,9 @@
     "references": []
   },
   {
-    "slug": "prs-101-public-relations-environment-and-stakeholders",
     "code": "PRS 101",
     "title": "PRS 101: Public Relations Environment and Stakeholders",
+    "slug": "prs-101-public-relations-environment-and-stakeholders",
     "url": "/study-resources/guides/prs-101-public-relations-environment-and-stakeholders",
     "sections": [
       {
@@ -846,9 +846,9 @@
     "references": []
   },
   {
-    "slug": "acc-212-business-communication",
     "code": "ACC 212",
     "title": "ACC 212 Business Communication Study Guide",
+    "slug": "acc-212-business-communication",
     "url": "/study-resources/guides/acc-212-business-communication",
     "sections": [
       {
@@ -979,6 +979,977 @@
         "check": {
           "prompt": "What should happen if an approver asks you to label a disputed but unverified invoice as verified?",
           "answer": "Explain the missing evidence and use the authorised review or escalation process without misrepresenting the facts."
+        }
+      }
+    ],
+    "references": []
+  },
+  {
+    "code": "CMS 102",
+    "title": "CMS 102: Writing for the Media",
+    "slug": "cms-102-writing-for-the-media",
+    "url": "/study-resources/guides/cms-102-writing-for-the-media",
+    "sections": [
+      {
+        "topic": "News judgment and story angles",
+        "lesson": "A campus item is newsworthy when a verified change matters to its intended readers. Consequence, timeliness, proximity, unusualness and public importance are tests for selecting a focus, not substitutes for evidence. A topic is broad; an angle is the specific change or question the story will explain.",
+        "detail": [
+          "Separate the organiser's preferred frame from what readers need to know. For short service pieces, identify who is affected, what action is possible and what remains unknown. An unusual image may start a report, but material consequences deserve stronger placement than novelty alone."
+        ],
+        "example": "The bursary sends a speech about innovation. The attachment says the branch will close on Fridays. For student readers the closure is the news; quote the speech only if it explains the change.",
+        "check": {
+          "prompt": "Turn “campus transport” into a reportable angle.",
+          "answer": "Check which stops lose their evening service when the new route begins."
+        }
+      },
+      {
+        "topic": "News leads and inverted pyramid",
+        "lesson": "A straight news lead delivers the most important verified development in clear words. Select the most relevant of who, what, where, when, why and how; one sentence need not carry all six. Put useful time and place details close enough that readers can act.",
+        "detail": [
+          "The inverted pyramid follows the lead with evidence, impact, reaction and background in descending practical importance. It is useful for breaking news, especially if the ending may be cut. Do not leave an important qualification for the final paragraph if the opening otherwise misleads."
+        ],
+        "example": "The notes contain four speeches, a 2015 construction date and confirmation that the bridge closes on Tuesday. Lead with the closure, then give hours or diversions, the responsible authority and supporting history.",
+        "check": {
+          "prompt": "Is “On Monday a meeting was held” necessarily suitable after a decision meeting?",
+          "answer": "No. Lead on the verified decision if it is more consequential than the fact of meeting."
+        }
+      },
+      {
+        "topic": "Sources, interviews and attribution",
+        "lesson": "Attribution tells the audience who knows or claims something. Firsthand observation establishes what was observed, not motives or unseen events. Match the source to the claim: a published register can verify a decision, an affected reader can describe experience and a relevant expert can explain implications.",
+        "detail": [
+          "A useful interview starts with open questions, uses follow-ups to ask for specifics and tests claims against independent material. Label how information was obtained. A second person who repeats the same post is not independent confirmation. Record disputed accounts without treating every assertion as equally supported."
+        ],
+        "example": "A tenant says a pump failed; the facilities office says the work was scheduled. Use attributed language for both and seek the repair log. Do not state a cause simply because the tenant spoke first.",
+        "check": {
+          "prompt": "Two blogs repeat a single anonymous post. How many independent confirmations have you gained?",
+          "answer": "None; trace them back to the origin and seek direct verification."
+        }
+      },
+      {
+        "topic": "Quotes, paraphrase and neutral wording",
+        "lesson": "Quotation marks signal the speaker's own words. Compare a quote with notes or lawful recordings, retain its meaning and avoid joining unrelated fragments into a new statement. A paraphrase restates the idea in your words without changing certainty, cause, scope or emotion; attribute both.",
+        "detail": [
+          "Neutrality is aided by descriptive verbs and concrete evidence. Prefer “said” unless another verb accurately names a documented action such as denying a claim. Do not infer fear, triumph or deception from appearances alone; explain what was seen or state how a source describes it."
+        ],
+        "example": "Source says: “The west stair could reopen if the rail passes inspection.” Paraphrase: “The supervisor said reopening the west stair depends on an inspection.” Do not convert this into “The supervisor promised the stair would reopen.”",
+        "check": {
+          "prompt": "When is a quote worth using in place of a paraphrase?",
+          "answer": "When its exact wording is verified and adds voice, specificity or meaning."
+        }
+      },
+      {
+        "topic": "Sentence craft, numbers and copy editing",
+        "lesson": "News prose values clear actors and actions. Use active construction when it shows who did what; passive voice can be suitable when the actor is unknown or the recipient is legitimately the focus. Replace needless nominalisations, unpack dense clauses and explain unfamiliar initials on their first relevant use.",
+        "detail": [
+          "Edit facts as well as grammar. Check numbers against a named source, state denominators and compare rates on a consistent basis. A change from 20% to 30% is ten percentage points, but a 50% relative rise. Titles, dates, capitalisation and spelling must follow the outlet's style."
+        ],
+        "example": "Draft: “The implementation of the reduction of charges was undertaken by the board.” Revision: “The board cut charges.” The second makes the actor and action visible. An exact amount and date still need sourcing.",
+        "check": {
+          "prompt": "Why is “Applications rose 100%” incomplete without context?",
+          "answer": "A rise from 2 to 4 and a rise from 2,000 to 4,000 are both 100%; give the base and interval."
+        }
+      },
+      {
+        "topic": "Headlines, captions and digital presentation",
+        "lesson": "A headline should give a meaningful, independently accurate summary. On phones it may appear without the standfirst or picture, so do not rely on those elements to correct its scope. Use searchable names and plain verbs naturally. Avoid overpromising, inflammatory wording and vague teaser claims.",
+        "detail": [
+          "A caption identifies people, visible action, location and when relevant the date, as verified. It distinguishes illustrative, file or staged material from documentary images when confusion is likely. Text alternatives convey purpose or content to users who cannot see an image; the caption often adds journalistic context."
+        ],
+        "example": "Replace “You won't believe what stops next week” with “East ferry pauses on Tuesday for dock work.” If using an image from last year's repairs, mark it as a file photo and give verified details.",
+        "check": {
+          "prompt": "What should a headline and a caption have in common?",
+          "answer": "Both must be accurate without relying on the reader to infer corrections from elsewhere."
+        }
+      },
+      {
+        "topic": "Writing for radio and television",
+        "lesson": "Broadcast copy is usually heard once. Write one manageable idea at a time, read it aloud, pronounce key names correctly and put attribution before a disputed statement where practical. Use familiar words and format numerical strings so the presenter can say them easily without changing meaning.",
+        "detail": [
+          "Write around, not blindly over, the available sound and pictures. Voice-over should explain what a viewer cannot infer from an image, while a short verified sound bite can provide voice or evidence. For radio, do not depend on pictures or point to something the listener cannot see."
+        ],
+        "example": "For video of passengers at a shelter, avoid “People are standing at the shelter.” Say why they are there when known: “The first bus left before dawn. Several passengers say they are waiting for the next one.”",
+        "check": {
+          "prompt": "What should a timed broadcast rehearsal test?",
+          "answer": "Read at an ordinary pace with names, pauses and actual clips; shorten copy rather than rushing."
+        }
+      },
+      {
+        "topic": "Features, profiles and explainers",
+        "lesson": "A feature can open with a verified scene or focused person rather than the most recent development. A nut paragraph soon explains what the scene illustrates, why the subject matters and sometimes why now. Reconstruct a scene only from evidence and label the basis when readers might mistake it for direct observation.",
+        "detail": [
+          "Profiles develop through specific scenes, actions, context and fair attribution, not invented dialogue or praise. Explainers start from readers' questions and move through known steps or distinctions. Chronology can support understanding when order itself explains a process."
+        ],
+        "example": "A feature begins with a student rehearsing a debate in an empty hall. Its next paragraph explains the new debate programme and how participants balance practice with travel; the opening is not just atmosphere.",
+        "check": {
+          "prompt": "How does an explainer differ from an opinion column?",
+          "answer": "The explainer clarifies evidence and how something works; the column advances an identified viewpoint."
+        }
+      },
+      {
+        "topic": "Verification, fairness and corrections",
+        "lesson": "Check identities, documents, context and numbers before publishing. Ask what a source knows and how they know it. For digital material, find the original if possible, confirm location and date independently, and check whether accompanying text overstates what an image proves. Repeated sharing is not validation.",
+        "detail": [
+          "Fairness includes presenting relevant context and seeking a timely response to serious criticism. A lack of immediate response does not prove wrongdoing. Correct significant errors promptly, clearly and in the places readers encountered them. Distinguish genuinely new information from correction of an error."
+        ],
+        "example": "A photo purportedly from today's cancellation appears in an archive three years earlier. Do not publish it as current. If already used, label the mistake and update the story and relevant social post.",
+        "check": {
+          "prompt": "What is the difference between a correction and a new development?",
+          "answer": "A correction fixes an earlier false statement; a new development changes the story without making the earlier accurate account wrong."
+        }
+      },
+      {
+        "topic": "Press releases, editorials and newsroom workflow",
+        "lesson": "A press release is attributed material from an interested organisation. Identify its claim, seek independent confirmation where appropriate and rewrite for the audience rather than acting as a promotion channel. A verified public notice may supply useful service information, even if its issuer also wants favourable publicity.",
+        "detail": [
+          "A news report conveys verified information with attribution. A labelled editorial makes the publication's reasoned case, and a signed column expresses its writer's view. All still require accurate supporting facts. In a final pass check the lead against evidence, confirm attributions and permissions and compare every headline, image, caption and update with the text."
+        ],
+        "example": "A contractor announces “the best tap project of the decade.” The news brief reports the location and planned opening from a checked notice, attributes the schedule to the contractor, and leaves out praise not supported by comparative evidence.",
+        "check": {
+          "prompt": "What must an identified opinion piece still do?",
+          "answer": "Verify its factual premises and distinguish evidence from the author's judgement."
+        }
+      }
+    ],
+    "references": []
+  },
+  {
+    "code": "PSY 101",
+    "title": "PSY 101 Introduction to Psychology Study Guide",
+    "slug": "revision-psy-101-introduction-to-psychology",
+    "url": "/study-resources/guides/revision-psy-101-introduction-to-psychology",
+    "sections": [
+      {
+        "topic": "Foundations and Scientific Reasoning",
+        "lesson": "Psychology studies behavior and mental processes by asking testable questions and comparing explanations against evidence.",
+        "detail": [
+          "A claim is falsifiable if a possible observation could contradict it. Define concepts such as persistence by specifying an observation or measure, like time spent trying a task before choosing to stop. The operational definition does not capture every aspect of persistence; it makes clear which aspect is measured. Self-reports can reveal experiences and beliefs about behavior, while task scores can reveal actual performance in a defined setting. They need not agree.",
+          "Psychology has several levels of explanation. Functionalist inquiry asked what mental activities do; behavioral approaches emphasize action and learning context; cognitive approaches examine representation and attention; biological approaches consider bodily systems. A single question can be studied from several perspectives. Independent replication and appropriately restricted claims help prevent treating a surprising result from one group as a universal rule."
+        ],
+        "example": "The claim “a reminder improves attendance” becomes checkable after defining attendance rates and a comparison period. If results come from a single club, report that club and its conditions rather than claiming that all students respond the same way.",
+        "check": {
+          "prompt": "Why does “the theory predicts every possible outcome” make poor science?",
+          "answer": "No possible outcome distinguishes it from a wrong explanation."
+        }
+      },
+      {
+        "topic": "Research Methods and Ethics",
+        "lesson": "Choose a design that fits the question, name its limitations and protect participants' choices and information.",
+        "detail": [
+          "In an experiment, the independent variable is a condition the researcher manipulates, and the dependent variable is the measured response. Random assignment helps balance differences across conditions; it does not ensure the recruited sample represents everyone. Correlation measures association, not by itself cause. Naturalistic observation describes behavior in ordinary settings; a case study provides depth without automatic generalizability.",
+          "Reliability concerns consistency; validity concerns whether a proposed interpretation or measure fits its purpose. Describe what participation involves, relevant risks and that participation is voluntary. Protect identifiable records and consider how rare categories can reveal identity even after names are removed. Aggregated reporting and minimizing collected data can reduce that risk while preserving useful evidence."
+        ],
+        "example": "Assign learners to quiet or mildly noisy study rooms and use the same comprehension test. Room condition is manipulated and comprehension measured. Sound level, instructions and test timing should otherwise remain comparable.",
+        "check": {
+          "prompt": "A survey finds more study time goes with higher marks. Can it conclude that the extra time caused the marks?",
+          "answer": "No. Another factor may influence both, and other explanations remain possible."
+        }
+      },
+      {
+        "topic": "Brain, Behavior and Sensation",
+        "lesson": "Link neural structures to introductory behavioral functions without reducing complex behavior to one region or treating the chapter as medical guidance.",
+        "detail": [
+          "Dendrites often receive input and axons convey signals away from a neuron's cell body. At a typical chemical synapse, released neurotransmitters interact with receptors across a gap. The central nervous system includes brain and spinal cord; peripheral nerves connect it with the body. The parasympathetic division contributes to many activities associated with rest and digestion, rather than acting as a single universal on-off switch.",
+          "The hippocampus is important for forming new declarative memories. The cerebellum contributes to coordination and balance. These are functional associations, not statements that every memory or movement has one isolated location. Sensory transduction converts physical energy into signals the nervous system can process. In a standard detection task, an absolute threshold is commonly the intensity detected on about half the relevant trials."
+        ],
+        "example": "A student recognizes a soft tone on half the trials at a particular loudness. That is an operational detection threshold in the task; it may vary with background noise or the student's response criterion.",
+        "check": {
+          "prompt": "Does the cochlea simply record sounds as stored memories?",
+          "answer": "No. Sensory receptors transduce sound-related vibration; forming or retaining memories involves additional systems."
+        }
+      },
+      {
+        "topic": "Perception and Attention",
+        "lesson": "Separate detecting signals from interpreting them. Explain why identical surroundings do not guarantee identical reports.",
+        "detail": [
+          "Bottom-up processing builds from available features; top-down processing uses knowledge and expectations to interpret them. People can combine both when reading handwriting: visible strokes supply evidence, while the sentence topic helps resolve uncertain letters. Shape constancy allows stable recognition across changing projections. Proximity groups nearby elements, while binocular disparity uses differences between the eyes' views.",
+          "Attention prioritizes part of the information available at any moment. Focusing on one task can make an unexpected visible event go unnoticed, an example of inattentional blindness. In signal detection, sensitivity concerns separating signal from noise; response criterion concerns when a person decides to say a signal was present. Sensory adaptation refers to reduced responsiveness during sustained stimulation, not deliberate neglect."
+        ],
+        "example": "Two reviewers see the same faint logo in an image. One says yes more readily, correctly spotting more real logos but also reporting more on blank images. Comparing hits with false alarms helps distinguish sensitivity from a willingness to answer yes.",
+        "check": {
+          "prompt": "What is the grouping principle when nearby dots look like clusters?",
+          "answer": "Proximity, because nearness is the feature driving the grouping."
+        }
+      },
+      {
+        "topic": "Learning and Conditioning",
+        "lesson": "Distinguish learning through pairing, consequences, observation and exploration without needing a reward on every trial.",
+        "detail": [
+          "Classical conditioning pairs a signal with something that naturally elicits a response. After learning, the signal is a conditioned stimulus. An acquired response can weaken when the signal repeatedly occurs without the original event. Generalization means responding to similar stimuli; discrimination means learning that some signals predict different events. These terms describe patterns, not judgments about the learner.",
+          "Operant conditioning asks how consequences change the future frequency of actions. Reinforcement increases behavior; punishment decreases it. Positive means adding something and negative means removing something. Shaping reinforces successive approximations to a new skill. Learners can also acquire methods by watching a model; latent learning is revealed later, even when no explicit reward was needed to acquire it."
+        ],
+        "example": "A reminder noise ends whenever a seat belt is fastened and fastening increases. A consequence was removed, and behavior increased, so the pattern illustrates negative reinforcement, not punishment.",
+        "check": {
+          "prompt": "What changes if removing a privilege makes an action occur less often?",
+          "answer": "That is negative punishment: a consequence was removed and behavior decreased."
+        }
+      },
+      {
+        "topic": "Memory and Retrieval",
+        "lesson": "Distinguish encoding, retention and retrieval, and compare types of memory using examples rather than treating recall as a recording.",
+        "detail": [
+          "Encoding provides a representation that may later be retained and retrieved. Working memory temporarily maintains and manipulates information during current tasks. Chunking organizes elements into meaningful units. Declarative memory includes semantic knowledge about facts and meanings and episodic memories of events. Procedural skill involves knowing how to carry out a practiced action, which can differ from explaining it.",
+          "Recognition uses supplied candidates, while free recall requires generating answers with fewer cues. Retrieval practice tests and can strengthen later access; spacing learning across sessions often supports delayed retention. New learning can interfere with older material, called retroactive interference. Memory reconstruction means suggestions or later wording can affect reports, so confidence alone does not guarantee an exact record."
+        ],
+        "example": "A student looks away from the lesson and tries to explain the steps before checking notes. Repeat the practice on later days and correct omissions. That combines retrieval, feedback and spacing rather than increasing familiarity only through rereading.",
+        "check": {
+          "prompt": "Which is semantic: knowing an event's official date or recalling your own participation?",
+          "answer": "Knowing the date is semantic; remembering the personal event is episodic."
+        }
+      },
+      {
+        "topic": "Cognition, Language and Decision Making",
+        "lesson": "Separate reliable procedures from useful shortcuts, and explain how language and framing shape judgments.",
+        "detail": [
+          "An algorithm follows defined steps to solve a specified problem when correctly applied; a heuristic can be quick without guaranteeing accuracy. Availability can make vivid examples seem common. Anchoring keeps estimates near an initial value. Confirmation bias prioritizes supporting evidence over potential counterexamples. Framing changes how equivalent information is presented, and functional fixedness makes familiar uses of an object dominate alternatives.",
+          "A phoneme distinguishes words through a sound contrast; a morpheme carries meaning or grammatical function. Syntax concerns structure and word order. Pragmatics addresses how context and intention contribute to interpretation. Different branches help explain why hearing or reading the literal sequence is not enough to determine what a speaker intended in a particular room or conversation."
+        ],
+        "example": "An advisor describes the same exam policy as a 90% pass rate or 10% fail rate. If the presentations produce different preferences despite equivalent outcomes, framing is one reasonable hypothesis. Use matched groups and hold other wording constant before attributing any difference to framing.",
+        "check": {
+          "prompt": "How is recalling a vivid event from the news different from evaluating its true frequency?",
+          "answer": "Ease of recall is availability; true frequency requires appropriate evidence about how often events occur."
+        }
+      },
+      {
+        "topic": "Development Across the Lifespan",
+        "lesson": "Examine changes and continuity across age while keeping research design and social context in view.",
+        "detail": [
+          "Longitudinal designs follow people over time; attrition can make later participants different from those originally enrolled. Cross-sectional designs compare groups at one time but may confuse age with differences in historical or educational experience. Comparing several sources of evidence helps avoid treating every group difference as a universal developmental stage or every individual's path as identical.",
+          "Developmental concepts can be assessed with tasks. Object permanence concerns understanding that an unseen object can still exist; conservation concerns unchanged quantity despite changes in appearance. Scaffolding provides temporary assistance adjusted to growing ability. Attachment describes an enduring relationship and is not a diagnosis, destiny or full explanation of a person's later life."
+        ],
+        "example": "Researchers compare twenty- and sixty-year-olds' use of digital calendars. A difference could reflect historical exposure rather than aging alone. Following the same participants or explicitly measuring experience could clarify what the original comparison cannot establish.",
+        "check": {
+          "prompt": "Does a longitudinal study eliminate all uncertainty about why a change occurred?",
+          "answer": "No. Attrition, changing contexts and exposures can still influence the results."
+        }
+      },
+      {
+        "topic": "Motivation, Emotion and Personality",
+        "lesson": "Distinguish situational interpretation, lasting tendencies and reasons for undertaking a task without making personal diagnoses.",
+        "detail": [
+          "Intrinsic motivation comes from interest or satisfaction in the activity; extrinsic motives concern a separable result such as recognition. The two can coexist. Self-efficacy is a belief about capability to perform a task; it is neither an objective skill score nor certainty of success. It can affect willingness to try or persist, but interpretation depends on the circumstance.",
+          "Cognitive appraisal is interpretation of an event. Some emotion theories combine physiological arousal with a label inferred from the setting. A personality trait describes a tendency across time, whereas a temporary state occurs in a particular context. Conscientiousness is a Big Five dimension, not a measure of moral worth. Consider methods, settings and multiple observations before describing an apparent pattern."
+        ],
+        "example": "Two volunteers hear they may give a short presentation. One sees an opportunity and another expects a difficult task. Different appraisals can help explain different emotions despite hearing the same announcement.",
+        "check": {
+          "prompt": "Does a single orderly submission establish someone has a stable personality trait?",
+          "answer": "No. One event may reflect a deadline, instructions or context rather than a consistent tendency."
+        }
+      },
+      {
+        "topic": "Social Psychology and Communication",
+        "lesson": "Use social influence concepts to interpret group behavior and evaluate communication without overstating what an audience measure proves.",
+        "detail": [
+          "Conformity involves adapting to group expectations; obedience involves following an authority directive. Normative influence concerns acceptance, while informational influence uses others as evidence. Both can matter together. In typical attribution-error examples, observers overweight dispositions and underweight situational pressures. Social loafing can occur when individual contributions are difficult to identify.",
+          "Groupthink risk can be reduced by licensing dissent and testing assumptions; neither a unanimous vote nor a lively discussion alone proves good decisions. Prejudice is an attitude; discrimination concerns treatment. In communication research, message exposure, recall, attitude and behavior are separate outcomes. Define which outcomes matter and compare groups fairly before claiming an effect."
+        ],
+        "example": "A public relations team measures recall after a campaign. A survey finding more recall among exposed respondents is evidence of association in those respondents; prior interest or unequal access can still contribute. Compare matched conditions and measure behavior separately if action is the intended outcome.",
+        "check": {
+          "prompt": "If a team member publicly agrees to avoid rejection, which influence is most directly illustrated?",
+          "answer": "Normative influence, because social acceptance is the stated reason."
+        }
+      }
+    ],
+    "references": [
+      "https://fuoye.edu.ng/rt-department/department-of-public-relations/",
+      "https://openstax.org/details/books/psychology-2e"
+    ]
+  },
+  {
+    "code": "PHL 102",
+    "title": "PHL 102 Arguments and Critical Thinking Study Guide",
+    "slug": "phl-102-arguments-and-critical-thinking",
+    "url": "/study-resources/guides/phl-102-arguments-and-critical-thinking",
+    "sections": [
+      {
+        "topic": "Reconstructing arguments",
+        "lesson": "Identify what the speaker wants you to accept and which claims do the supporting work.",
+        "detail": [
+          "An argument offers reasons for a conclusion. First put each claim in your own words, retaining qualifications such as “some,” “likely” or “this term.” Then label which claims give support and which receive it. Words like “because,” “since” and “therefore” may be clues, but they can have other functions. An instruction alone gives no reason; a causal explanation answers why something happened when the event is already accepted. The same words can play different roles when the audience disputes whether the event happened.",
+          "A premise may work alone, with another premise, or through an intermediate conclusion. Look for missing connective assumptions. Add only what is reasonably implicit and make clear that it is your reconstruction. Do not make a poor argument artificially perfect by inventing fresh evidence. A charitable reading preserves the actual scope and challenge of what was said."
+        ],
+        "example": "“The office closes at four, and the upload takes an hour; postpone the release.” These two reasons jointly matter if there is not enough time before four and the office must be available for the upload. Write that extra assumption explicitly before judging the inference.",
+        "check": {
+          "prompt": "What is the conclusion of “Because no consent form was filed, wait before quoting”?",
+          "answer": "Wait before quoting. The missing form supplies the reason."
+        }
+      },
+      {
+        "topic": "Deduction, validity and counterexamples",
+        "lesson": "Test whether true premises could coexist with a false conclusion.",
+        "detail": [
+          "Validity concerns the relationship between premises and a conclusion, not whether any individual proposition is actually true. A sound deduction is valid and has true premises. A valid deduction may contain false premises and reach a false conclusion; if every premise is true, it cannot. An invalid argument may reach a conclusion that is independently true. Examine both the form and the truth of particular premises when deciding what to accept.",
+          "For a countermodel, construct a possible situation in which every premise holds but the conclusion fails. Do not refute a premise instead of demonstrating invalidity. With categories, a small labelled diagram or a few named objects is enough. Track the direction of each subset relation rather than evaluating which labels sound similar."
+        ],
+        "example": "“All handbills are printed materials; these leaflets are printed materials; therefore these leaflets are handbills.” Imagine these particular leaflets are folded instruction inserts rather than handbills. All handbills could be printed and these leaflets could be printed, while the conclusion about the leaflets remains false.",
+        "check": {
+          "prompt": "Can a conclusion be true while the supporting argument is deductively invalid?",
+          "answer": "Yes. A true claim can be accidental relative to its alleged premises; validity requires entailment."
+        }
+      },
+      {
+        "topic": "Conditionals and sufficient or necessary conditions",
+        "lesson": "Track the direction of each conditional before reversing or negating it.",
+        "detail": [
+          "“If P, then Q” states that P is sufficient for Q and Q is necessary for P under the rule. P can be true only if Q is true. Modus ponens uses P to infer Q; modus tollens uses not Q to infer not P. The converse, “If Q then P,” is not licensed without a separate premise. The original conditional is equivalent to its contrapositive, “If not Q then not P,” in classical propositional logic.",
+          "Affirming the consequent assumes Q proves P even if Q can have other grounds. Denying the antecedent assumes not P proves not Q even if another route could produce Q. Distinguish “if” from “only if” and identify rules where two conditions are jointly needed. In a test question, never infer that a merely necessary condition is also sufficient."
+        ],
+        "example": "The press pass guarantees admission to a briefing, but staff badges also permit entry. Ada entered. It does not follow that Ada had a press pass. If Ada was not admitted and the stated rule held, then she did not have a valid press pass under that rule.",
+        "check": {
+          "prompt": "What follows from “Approval only if audited” and “Not audited”?",
+          "answer": "Not approved. Approval implies audited, so the conclusion follows by modus tollens."
+        }
+      },
+      {
+        "topic": "Connectives, scope and truth tables",
+        "lesson": "Evaluate the innermost grouped claims first and keep each connective’s truth rule explicit.",
+        "detail": [
+          "Conjunction is true only with two true parts. Inclusive disjunction is true when either or both parts are true. Exclusive disjunction adds that they cannot both be true. A classical conditional fails only for a true antecedent and false consequent. A biconditional is true when both sides have the same truth value. In ordinary conversation “or” can carry an exclusive suggestion, so distinguish the intended reading from the logic exercise’s convention.",
+          "Negation scope matters. Not both P and Q means at least one is false; it does not always mean both are false. Not(P or Q) means neither is true. Parentheses identify which expression is being negated. To test validity with a truth table, assign each atomic variable both values in every combination; search for a row where all premises are true and the conclusion false."
+        ],
+        "example": "Let P be true, Q false and R true. In ¬(P ∧ Q) ∨ R, first P ∧ Q is false. Its negation is true, and R is true, so inclusive OR gives true. Had the expression used exclusive OR at the top, two true components would give false.",
+        "check": {
+          "prompt": "What is the negation of “The form is signed or stamped,” with inclusive or?",
+          "answer": "The form is not signed and not stamped."
+        }
+      },
+      {
+        "topic": "Quantifiers, categories and categorical countermodels",
+        "lesson": "Ask how many cases a claim ranges over and whether the same case must satisfy each description.",
+        "detail": [
+          "“All A are B” rules out any A that is not B. It does not require A to exist under the modern interpretation. “Some A are B” requires at least one instance, not exactly one or more than half. “No A are B” asserts the classes have no overlap. The negation of a universal affirmative is that at least one member is an exception. The negation of “some” is “none.”",
+          "Quantifier order can change content. Everyone named a source does not mean one source was named by everyone. Two statements using “some” may describe different people even when their subject class is shared. To test a proposed conclusion, use small countermodels that name separate people. Categorical implications follow from actual inclusion or overlap, not from the similarity of category labels."
+        ],
+        "example": "Some designers edit video and some designers run campaigns. Model two people: Jo edits video only; Yemisi runs campaigns only. This makes both statements true while falsifying “Some designers do both.” The two premises do not guarantee overlap.",
+        "check": {
+          "prompt": "What contradicts “No approved post is anonymous”?",
+          "answer": "At least one approved post is anonymous."
+        }
+      },
+      {
+        "topic": "Induction, sampling and probabilities",
+        "lesson": "Evaluate how much the evidence supports the intended conclusion and whether the evidence covers its scope.",
+        "detail": [
+          "Induction can support likely conclusions without guaranteeing them. A strong inference with true premises is commonly called cogent. To generalise from a sample, define the target population, recruitment method and important groups. Volunteer data may be skewed even if there are many responses. A percentage is incomplete without the correct denominator; approval among those answering differs from approval among those invited or the whole population.",
+          "A good analogy compares similarities connected to the predicted outcome, not superficial likenesses. Independent evidence can make an inference stronger, but copies of one source cannot count as several independent observations. Consider what new finding could weaken the argument. Where a comparison relies on a percentage change, calculate from the original value and state the relevant period."
+        ],
+        "example": "A campaign invited 200 readers. Fifty answered and 40 supported the proposal. The observed approval was 80% among respondents, while 20% of invitees are known to have supported. The other 150 invitees’ opinions are unknown.",
+        "check": {
+          "prompt": "Does a large opt-in poll necessarily show what all students believe?",
+          "answer": "No. Systematic self-selection can remain even with many replies."
+        }
+      },
+      {
+        "topic": "Causation and explanatory inference",
+        "lesson": "Distinguish association, timeline and mechanism before claiming one thing caused another.",
+        "detail": [
+          "An association says two features vary together; it allows multiple explanations. A common cause can influence both. Reverse causation reverses the proposed direction. Selection can put different kinds of people in the comparison groups before an intervention. A cause generally precedes its effect, but temporal order alone does not discriminate between competing causes. Make a list of plausible alternatives that would produce the same observation.",
+          "Inference to the best explanation compares plausible accounts by fit and testability. Better evidence can include a comparable control group, random assignment where feasible and ethical, or a prediction that competitors would not make. Do not claim a universal zero effect from a small comparison that failed to detect one. Report what was measured and under what conditions."
+        ],
+        "example": "Clicks rose after a new headline was introduced, on the same day a major club began linking to the campaign. Comparing the same headline conditions among audiences receiving comparable club traffic would give better evidence about what the headline contributed.",
+        "check": {
+          "prompt": "What would make a suggested cause testable?",
+          "answer": "A prediction or measurable comparison that would give a different result under at least one competing explanation."
+        }
+      },
+      {
+        "topic": "Informal fallacies and relevance",
+        "lesson": "Name the inferential problem rather than treating a label as a complete critique.",
+        "detail": [
+          "An irrelevant personal attack does not answer the evidence. A straw man changes an opponent’s actual position. A false dilemma excludes credible intermediate alternatives. Equivocation changes the meaning of a term mid-inference. An appeal to ignorance treats lack of disproof as positive evidence, while hasty generalisation pushes a conclusion beyond the scope of observations. A slippery-slope warning becomes weak when key links in the alleged chain are unsupported.",
+          "A fallacy label should lead to a clear explanation of what would repair the problem. A speaker’s credibility can matter to testimony, expertise may legitimately support a relevant technical claim, and there really are some choices with only two options. The error is using such factors where they do not bear the suggested inferential weight. Reconstruct the argument first, then diagnose where support fails."
+        ],
+        "example": "“If we delay today’s announcement, the entire campaign will be cancelled.” Ask what deadline or irreversible dependency connects a delay to cancellation. If no intermediate link is established, a scary ending does not itself show that a short delay is harmful.",
+        "check": {
+          "prompt": "What is wrong with replying to a request for editing time as if the person demanded cancellation?",
+          "answer": "It changes the stated proposal into a more extreme one and attacks that instead."
+        }
+      },
+      {
+        "topic": "Evidence quality and public claims",
+        "lesson": "Match the wording of a public statement to what its evidence actually warrants.",
+        "detail": [
+          "Trace a claim to an original report, record or dataset and check who produced it, why, when and with what method. An original source can be biased or incomplete; it makes that evaluation possible rather than settling it. Check whether comparable measures use the same definitions, time windows, populations and scales. Reposts can be useful for finding an original but do not provide independent confirmation by themselves.",
+          "Label forecasts and observations separately. Do not use total viewers or respondents as a denominator when the figure refers to a subgroup. Look for financial or organisational conflicts and disclose them where relevant, but assess the data and method rather than assuming all sponsored evidence is either true or false. Good public explanation makes limitations specific and visible."
+        ],
+        "example": "Two years show 50 and 75 submitted complaints. If the service expanded from 500 to 1,500 transactions, rates fell from 10% to 5% even while raw counts rose. Before interpreting either trend, ask whether both years counted complaints in the same way.",
+        "check": {
+          "prompt": "What should an organisation say if its small test involved only 15 volunteers?",
+          "answer": "Describe what happened among those volunteers and avoid percentages that imply a representative population result."
+        }
+      },
+      {
+        "topic": "Writing objections and defensible recommendations",
+        "lesson": "State the claim, explain why the evidence bears on it, address objections and give revision conditions.",
+        "detail": [
+          "A defensible recommendation combines facts with a goal or decision criterion. A study may show quicker responses; the decision to expand also requires weighing quality, cost and fairness. Write the evidence, its source, the assumption connecting it to the decision and any boundary of confidence. A serious objection targets a premise, the inference or an omitted alternative, not the author’s character. Quote opponents faithfully and answer the strongest reasonable interpretation.",
+          "A qualified decision is not a sign of indecision. Make practical choices when required, stating what could change them. If a public fact claim was unsupported, correct it openly: identify the original error, replacement claim, basis for the change and uncertainty still present. Treat corrections as part of sound reasoning rather than as an excuse to hide prior wording."
+        ],
+        "example": "A pilot cut median response time, but it excluded weekend enquiries. Recommend a bounded extension, give a rationale tied to weekday results and specify weekend coverage as the next test. Avoid claiming that every user benefited or that expansion is risk-free.",
+        "check": {
+          "prompt": "What belongs in a strong reply when a critic correctly identifies missing weekend data?",
+          "answer": "Acknowledge the limitation and propose how to collect or account for that evidence before generalising."
+        }
+      }
+    ],
+    "references": []
+  },
+  {
+    "code": "CSC 206",
+    "title": "Theory of Computation: Automata, Languages and Limits",
+    "slug": "csc-206-theory-of-computation",
+    "url": "/study-resources/guides/csc-206-theory-of-computation",
+    "sections": [
+      {
+        "topic": "Alphabets and formal languages",
+        "lesson": "Alphabets, Words and Operations on Languages",
+        "detail": [
+          "Distinguish symbols, strings and sets of strings. An alphabet is a finite set of symbols in the models discussed here. A string is an ordered finite sequence drawn from that alphabet, and ε is the unique sequence of length zero. A language is a set of strings. Keep the types straight: ε is a word, {ε} is a language with one word, and ∅ is a language with no words. The length of a concatenation is the sum of lengths, but concatenation usually cannot reverse order without changing the result. Reversal changes the order of the symbols in one word.",
+          "Language concatenation AB lists all words ab with a∈A and b∈B. It is not intersection and is not the Cartesian product of ordered pairs: the resulting strings are flattened and duplicate results collapse. The zero power L⁰={ε} allows zero factors, and the star L* combines all finite concatenations including that case. Even an empty language has ε in its star. For a two-symbol alphabet there are 2ⁿ strings of fixed length n; include length zero when counting words of bounded length."
+        ],
+        "example": "Let L={xy,x} and M={ε,y}. Compute xε=x, xy=xy, xyε=xy and (xy)y=xyy. Therefore LM={x,xy,xyy}. Four choice pairs yield only three words because xy arises twice.",
+        "check": {
+          "prompt": "How many strings of length at most 2 are there over a three-symbol alphabet?",
+          "answer": "1+3+9=13, including the empty word."
+        }
+      },
+      {
+        "topic": "Deterministic finite automata",
+        "lesson": "Designing and Tracing DFAs",
+        "detail": [
+          "Make each DFA state mean something about the past that matters to the future. A deterministic finite automaton has a finite set of states, one start state, accepting states and a transition for each state and input symbol. After all symbols are consumed, acceptance depends only on the current state. Visiting an accepting state midway through the input is insufficient. On ε no transition is taken. A complete diagram specifies every state-symbol pair, often using a nonaccepting sink for prefixes that cannot become acceptable by any continuation. A sink must loop on every symbol for that interpretation.",
+          "Design a state invariant. A parity automaton can remember whether the number of 1s seen is even or odd; a remainder automaton tracks the current value modulo a fixed integer; a suffix automaton tracks the strongest matching suffix relevant to the desired ending. Prove the invariant by starting at the empty prefix and checking that each symbol preserves the intended meaning. If two prefixes reach the same state, every future suffix produces the same result on both, which is also a useful way to spot memory that is insufficient."
+        ],
+        "example": "To recognize a nonempty binary word whose number of 1s is divisible by 3, start in a separate inactive state, then enter one of three remainder states on the first bit. On 0 stay in the current remainder; on 1 increment modulo 3. Accept only remainder 0, not the inactive start. This differs from the language that accepts ε as zero 1s.",
+        "check": {
+          "prompt": "A DFA interpreting binary numbers updates residual r to (2r+b) mod 3. Where does 110 end starting at r=0?",
+          "answer": "The successive remainders are 1,0,0. The binary value is 6, which is divisible by 3."
+        }
+      },
+      {
+        "topic": "NFAs and epsilon transitions",
+        "lesson": "Nondeterminism and Subset Construction",
+        "detail": [
+          "Track all viable NFA branches without confusing them with several independent inputs. A nondeterministic finite automaton can offer zero, one or several successor states for a given state and letter. An ε-edge changes state without reading a letter. A word is accepted if at least one branch can consume the entire input and finish accepting, possibly after further ε-moves. Failed branches do not turn an otherwise successful word into a rejection. Conversely, simply touching an accepting state early does not suffice when unread input remains.",
+          "Subset construction stores the whole active set in a single DFA state. Begin at the ε-closure of the start; for each symbol take the union of symbol successors from all active states, then take ε-closure again. A subset is accepting if it intersects the NFA's accepting states. Each subset represents one state in the constructed DFA, not extra computational power. At most 2ⁿ subsets are available for n NFA states, but some may be unreachable. The empty subset behaves as a rejecting sink."
+        ],
+        "example": "Suppose q0 has ε-edges to q1 and q2, q1 goes on a to q3, q2 has no a-edge and accepting q4 is ε-reachable from q3. The initial set is {q0,q1,q2}. After a the set is {q3,q4}; the competing q2 branch cannot progress, but q4 is active and the word is accepted.",
+        "check": {
+          "prompt": "If a five-state NFA has only six reachable subsets, how many must a reachable-only subset DFA contain?",
+          "answer": "Six reachable subset states, before any further minimization; 32 is only the general upper bound."
+        }
+      },
+      {
+        "topic": "Regular expressions and constructions",
+        "lesson": "Regular Expressions, Products and Closure",
+        "detail": [
+          "Use expressions for design and DFA products for closure. A theoretical regular expression builds languages using literals, ε, ∅, union, concatenation and repetition. In the usual precedence, star binds most tightly, then concatenation, then union; use parentheses when the required grouping is important. Expressions describe entire strings here, so a substring search needs an arbitrary prefix and suffix explicitly unless a software search engine supplies that behavior. Do not assume programming regex extensions, such as unrestricted backreferences, have the same expressive limits as this basic model.",
+          "A product DFA reads the same input in two components. For intersection require both accept; for union require either; for difference require the first accept and the second reject. For complement, use a complete deterministic machine over the fixed alphabet and flip its accepting labels. Completeness matters because every word needs one run; an undefined transition is not a destination whose acceptance can be flipped. The expression and automaton characterizations agree for regular languages."
+        ],
+        "example": "To describe binary words with prefix 10 and final symbol 0, use 10(0|1)*0 for words of length at least three and separately allow the overlapping short word 10: 10 | 10(0|1)*0. Check 10, 100 and 1010 as positives and 101 as a negative. The short case exposes whether your concatenation wrongly forces two separate zeros.",
+        "check": {
+          "prompt": "Two complete automata over {0,1} represent A and B. Which pair states describe exactly one accepts?",
+          "answer": "Accept a pair if precisely one component is accepting. The product computes symmetric difference."
+        }
+      },
+      {
+        "topic": "Proving nonregularity",
+        "lesson": "Pumping and Distinguishable Prefixes",
+        "detail": [
+          "A finite machine cannot maintain arbitrarily many distinguishable memories. The regular pumping lemma is a consequence of repeated states. If a DFA has p states, a long enough accepting path repeats a state among the first p transitions. That loop contributes a nonempty y in a factorization xyz with |xy|≤p, and all xyⁱz for i≥0 still reach an accepting state. To prove nonregularity, challenge an arbitrary pumping length after assuming regularity, choose a witness word in the language of length at least p, then handle every legal split. Finding one split that pumps out is not sufficient because another split might work.",
+          "Another strategy finds a large family of prefixes that require different behavior on some common suffix. If arbitrarily many are pairwise distinguishable, no finite representation can merge them correctly. Closure can also transfer a known nonregularity to a new language: if intersecting your proposed regular language with a regular filter would give a known nonregular language, the original assumption fails. The regular-language pumping property alone is not sufficient to prove regularity; build a finite automaton or use a valid closure construction instead."
+        ],
+        "example": "Assume {aⁿbⁿ : n≥0} is regular with pumping length p. Choose aᵖbᵖ. Any legal pumped y lies entirely among the initial a symbols and has k≥1 of them. Taking exponent zero gives aᵖ⁻ᵏbᵖ, which is outside the language for every permitted split.",
+        "check": {
+          "prompt": "How do you distinguish prefixes a⁴ and a⁷ using a common suffix in that language?",
+          "answer": "Append b⁴. a⁴b⁴ is in the language, but a⁷b⁴ is not."
+        }
+      },
+      {
+        "topic": "Context-free grammars and derivations",
+        "lesson": "Context-Free Grammars and Parse Trees",
+        "detail": [
+          "Show what a grammar can generate, then show it cannot generate more. A context-free grammar starts from a nonterminal and rewrites one nonterminal at a time with a production. Terminals stay in the resulting word. A grammar may use ε to produce no terminal symbols at a step. A parse tree records nested applications of productions; its yield comes from reading terminal leaves left to right, omitting ε. A leftmost derivation always rewrites the current leftmost nonterminal, which imposes a systematic derivation order without changing the represented tree.",
+          "For a claimed grammar language, prove both directions: each completed derivation has the advertised property, and every word with the advertised property has a derivation. A grammar is ambiguous when one derived word has multiple parse trees. This is not simply the existence of different orders of rewriting independent siblings. In arithmetic syntax, separate grammar layers can enforce precedence, and recursion direction can implement associativity. Chomsky normal form generally uses single-nonterminal rules A→BC or A→a, with a controlled start-to-ε exception when needed."
+        ],
+        "example": "With S→aSb | ε, each recursive step adds one a at the left and one b at the right. Three recursive steps and then ε yield aaabbb; zero yield ε. Conversely, every n≥0 is produced by exactly n such wraps before using ε, establishing the reverse inclusion.",
+        "check": {
+          "prompt": "What language does S→0S | 1 generate?",
+          "answer": "All strings 0ⁿ1 for n≥0; any number of 0-prefix rules can be followed by exactly one terminal 1."
+        }
+      },
+      {
+        "topic": "Pushdown automata and CFL limits",
+        "lesson": "Stacks, Pushdown Automata and Their Limits",
+        "detail": [
+          "A stack remembers how to undo the most recent unmatched action. A pushdown automaton extends finite control with a last-in-first-out stack. The top symbol can influence transitions. Stacks can track nested parentheses and reverse order because the most recent opening mark is the first one to match. A complete accepting run consumes all input; whether it then tests an accepting state or an empty stack depends on the chosen convention. If counting equal runs aⁿbⁿ, use control states to enforce a-block then b-block and stack markers to enforce matched counts.",
+          "Nondeterministic PDAs recognize exactly the context-free languages. Closure under union and under intersection with a regular language are useful: a finite-state restriction can run alongside the PDA with no second stack. Arbitrary CFL intersection is not generally closed. The context-free pumping lemma repeats two substrings together, with a bounded middle region. It can show three matched blocks require more than this model: choose aᵖbᵖcᵖ, and the bounded region cannot reach all three blocks, so pumping changes at least one count while leaving another intact, or disturbs the block order."
+        ],
+        "example": "Trace input (())() with depth changing 0→1→2→1→0→1→0. Every closing mark finds a matching opener and no openers remain. Input ()) reaches depth zero and then underflows on the last closing mark. Early emptiness alone did not show acceptance.",
+        "check": {
+          "prompt": "Why does a stack naturally recognize w#wᴿ, where # is a separator?",
+          "answer": "Push the symbols of w in order. After #, compare each symbol with the stack top and pop, so checks are in reverse order."
+        }
+      },
+      {
+        "topic": "Turing machines and decision problems",
+        "lesson": "Turing Machines, Recognizers and Deciders",
+        "detail": [
+          "Classify machines by what happens to both yes and no instances. A Turing machine uses finite control, a tape capable of additional work and a head that reads or writes one cell at a time and moves. It can revisit cells and change symbols rather than merely consume the input once. For decision problems, a decider halts on all inputs and returns the right membership answer. A recognizer must accept members eventually and never accept nonmembers, but it can reject or run forever on a nonmember. Distinguish those outcomes in traces.",
+          "Machine encodings allow a universal simulator to receive a machine description and its input and imitate its steps. The Church–Turing thesis identifies effective computability with what can be captured by this formal model; it is not a theorem quantifying over an independently formalized informal notion, and it says nothing about efficiency. Extra tapes can make designs simpler but do not expand what is decidable because one machine can simulate them. If a language and its complement both have recognizers, alternate a step of each; the correct recognizer must eventually accept."
+        ],
+        "example": "To decide equal blocks on inputs over {a,b}, first reject any word not ordered a*b*. Then mark one unmarked a and one unmarked b at each pass. Accept when both blocks have no unmarked symbols; reject if only one runs out. Each successful round removes one marked pair from future consideration, so the algorithm terminates.",
+        "check": {
+          "prompt": "What would go wrong if a decision procedure first ran the recognizer for L until that simulation ended, then tried the recognizer for its complement?",
+          "answer": "The first can loop on a nonmember. Interleave the simulations so the second can eventually accept."
+        }
+      },
+      {
+        "topic": "Reductions and undecidability",
+        "lesson": "Reductions, Halting and Undecidability",
+        "detail": [
+          "A reduction transfers difficulty in one direction. The halting problem asks whether an encoded machine stops on its encoded input, including both accepting and rejecting halts. It is recognizable by simulation: accept when the machine halts. It is undecidable because assuming a universal deciding prediction permits constructing a machine that performs the opposite on self-input. If the prediction says it halts, it loops; if the prediction says it does not halt, it halts. This is a contradiction, not merely evidence that some examples need a long timeout.",
+          "A computable many-one reduction A≤ₘB computes f so that x∈A iff f(x)∈B. A decider for B yields a decider for A, and a recognizer for B yields a recognizer for A. Thus to prove B undecidable use a known undecidable A as the source, not the target. Rice's theorem covers nontrivial semantic properties of languages recognized by Turing machines. It does not classify purely syntactic properties of encodings, such as whether a description contains a particular state label."
+        ],
+        "example": "Suppose H is halting and target A asks whether a machine accepts a supplied input. From (M,w), construct a machine N that ignores its own input, simulates M on w, and accepts only when M halts, whether M accepted or rejected. Then (M,w)∈H exactly when (N,ε)∈A. A decider for A would decide H.",
+        "check": {
+          "prompt": "Does simulating a machine for at most 500 steps decide whether it ever halts?",
+          "answer": "No. It decides whether it halts within 500 steps; a later halt is still possible."
+        }
+      },
+      {
+        "topic": "Basic complexity and verification",
+        "lesson": "Polynomial Time, Certificates and NP",
+        "detail": [
+          "An efficiently checkable solution is not the same as an efficient search procedure. Complexity asks how time or space grows with input length. P consists of decision problems solvable deterministically in polynomial time. NP can be defined using a polynomial-length certificate and a deterministic polynomial-time verifier: yes-instances have some certificate that passes; no-instances have none. Verification must cover all requirements of the certificate. For a clique, for example, check distinct valid vertex identifiers and an edge between each pair. The nondeterministic interpretation of NP is equivalent, but NP does not stand for 'not polynomial'.",
+          "A deterministic polynomial algorithm can serve as a verifier that ignores any certificate, which gives P⊆NP. It is not known whether equality holds. NP-hardness says every NP problem reduces to the target in polynomial time; NP-completeness adds membership in NP. An algorithm for an NP-complete problem in polynomial time would also solve each NP problem in polynomial time by composing the reduction and algorithm. In contrast, enumerating all k-bit certificates checks up to 2ᵏ possibilities, even if each individual check is fast."
+        ],
+        "example": "For a graph encoded by an adjacency matrix, certification of a 5-clique can give 5 distinct vertices. Check 5×4/2=10 matrix entries for the unordered pairs. The analogous k-clique verification takes O(k²) adjacency checks with this encoding, but finding a clique is a different task.",
+        "check": {
+          "prompt": "Why is a certificate that is exponentially long in the input size unsuitable for the usual NP certificate definition?",
+          "answer": "The definition requires a witness bounded by a polynomial in input length, and reading an explicitly exponentially long certificate already violates a polynomial-time bound."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Computer Science programme",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
+      },
+      {
+        "title": "MIT OpenCourseWare: Michael Sipser, Theory of Computation",
+        "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/pages/syllabus/"
+      },
+      {
+        "title": "MIT OpenCourseWare: Theory of Computation readings",
+        "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/pages/readings/"
+      }
+    ]
+  },
+  {
+    "code": "SEN 304",
+    "title": "Software Testing and Quality Assurance",
+    "slug": "dec04-sen304-software-testing-and-quality-assurance",
+    "url": "/study-resources/guides/dec04-sen304-software-testing-and-quality-assurance",
+    "sections": [
+      {
+        "topic": "Assurance, testing and quality evidence",
+        "lesson": "Quality assurance improves the processes that help teams prevent and detect recurring quality problems. Testing evaluates work products and supplies evidence about risks. Static testing examines a work product without execution. Dynamic testing exercises software and observes its behaviour. Testing can reveal an issue, while debugging investigates why it happened and supports correction.",
+        "detail": [
+          "Separate a human mistake, the resulting defect in a work product, and any observed failure. A defect need not lead to a failure on every run. Verification asks whether specified requirements are fulfilled; validation asks whether software actually serves intended users and contexts. A passing suite supports only the behaviour and conditions it checked. In release discussions, label what was observed, what is inferred, and what remains unknown.",
+          "Say exactly which claim the test supports. A passed “prints receipt after payment” check does not speak to duplicate receipts after retries, whether print is accessible, or recovery after cancellation. Record excluded conditions so that the next reviewer can judge the scope."
+        ],
+        "example": "A timetable meets the specified sort order but course representatives cannot locate changed rooms. Sorting conforms to a requirement; field observation identifies a validation problem outside that narrow check.",
+        "check": {
+          "prompt": "Can a review find a defect before a runnable feature exists?",
+          "answer": "Yes. A reviewer can detect ambiguous, missing or contradictory requirements without running software."
+        }
+      },
+      {
+        "topic": "Test levels, interfaces and acceptance",
+        "lesson": "Component tests cover a unit in relative isolation. Integration tests examine interaction across component or system boundaries. System tests evaluate a complete system against its requirements. Acceptance testing addresses stakeholder needs and deployment readiness, using criteria that match the intended context.",
+        "detail": [
+          "High-value end-to-end tests complement focused lower-level checks. A stub supplies a controlled response from an absent or replaced dependency. It does not establish that the real dependency has the same format, failure behaviour or timing. When summarising an integration test, state what was real or simulated and what configuration was in use. Use synthetic records compatible with the intended workflow rather than borrowing sensitive user data.",
+          "A layered suite might run many isolated fee rules, a smaller set of interface checks, and a few full booking journeys. Failures at different layers provide different diagnostic clues. Choose a layer by the question you need answered rather than trying to assign one universal importance ranking."
+        ],
+        "example": "A booking formula passes component checks; integration later finds the configured calendar presents dates in another format. Finally a representative scheduler completes a whole booking as part of acceptance.",
+        "check": {
+          "prompt": "Can a component test using a stub prove the live service supplies the same date format?",
+          "answer": "No. That claim needs contract evidence and a representative integration check against the configured service."
+        }
+      },
+      {
+        "topic": "Partitions and boundary values",
+        "lesson": "Equivalence partitioning groups inputs or conditions expected to trigger similar behaviour. A representative can efficiently sample each relevant partition, including invalid ones. Boundary value analysis focuses on the edges between ordered partitions. Neighbouring inputs must be defined using the domain, such as whole numbers, tenths, or calendar days.",
+        "detail": [
+          "Write the applicable specification before choosing examples. If input is an integer between 1 and 8 inclusive, 0, 1, 8 and 9 check the immediate accepted/rejected edges. More extensive checks can add neighbours on both sides of each boundary value where applicable. Missing values and malformed values may deserve separate cases if different messages or actions are required. Do not infer that one passing representative mathematically proves equivalence of every input.",
+          "For a five-choice survey question, test distinct business rules rather than treating all five values as different automatically. If response labels share the same behaviour, they may need only one representative for that rule. A reporting requirement could still distinguish their stored values."
+        ],
+        "example": "A desk accepts 1–5 items. Expected results for 0, 1, 5 and 6 are reject, accept, accept and reject. Testing 3 alone never distinguishes a mistakenly exclusive upper bound.",
+        "check": {
+          "prompt": "Why is 40.1 more informative than 41 for checking an upper limit of 40.0 in tenths?",
+          "answer": "It is the first representable value beyond the boundary; 41 skips potential off-by-one-tenth faults."
+        }
+      },
+      {
+        "topic": "Decision tables and state transitions",
+        "lesson": "A decision table maps combinations of conditions to expected actions. This can expose gaps in rules involving simultaneous conditions. A state model instead describes situations and the events that change them. An action may be permitted in one state and disallowed in another; history matters when the software records previous actions.",
+        "detail": [
+          "Define the starting state, event, next state, and intended observable effect for transition scenarios. Check whether invalid events must leave state unchanged. For tables, distinguish a truly irrelevant condition from an impossible combination or an unspecified action. Counting visits to states is not equivalent to covering transitions, because the same set of states can be reached by different sequences. When two rules conflict, ask the responsible owner instead of declaring the current implementation correct.",
+          "Write a trace table with a column for precondition, event, expected next state and visible result. If an action appears to succeed but leaves the wrong persistent state, the state check exposes a defect that would escape a response-only comparison."
+        ],
+        "example": "A loan moves from Open to Returned after Return. Sending Return again when already Returned should not create a second return record. Verify both the response and the stored state.",
+        "check": {
+          "prompt": "Why is knowing that all three statuses appeared insufficient to claim transition coverage?",
+          "answer": "Coverage depends on the origin, event and destination for each required transition, not just which statuses appeared."
+        }
+      },
+      {
+        "topic": "Reviews, test oracles and structural coverage",
+        "lesson": "A review can examine requirements, designs, code or test cases before execution. An oracle is the basis for judging what the expected behaviour should be, such as an approved rule, a hand calculation or an independently validated reference. The system's actual result is not by itself the expected result.",
+        "detail": [
+          "Statement coverage measures which executable statements run. Branch coverage measures exercised transfers under the coverage model. Both describe execution, not whether assertions notice incorrect effects. A single if statement with one body can execute all of its statements while never testing the false outcome. Coverage reports should identify their denominator and build, and report untested risk rather than using a percentage as a proof of correctness.",
+          "An assertion that a returned total is merely present may detect a missing field but not a rounding defect. Tighten it with an independently derived expected result, and add separate tests for the zero case and values around the rounding boundary."
+        ],
+        "example": "When an eligible user receives a badge, the display call runs. A separate negative case should verify that an ineligible user receives no badge, even if the statement counter already looks complete.",
+        "check": {
+          "prompt": "Can a test improve statement coverage without improving correctness evidence?",
+          "answer": "Yes. It may execute the code without checking its output against any dependable oracle."
+        }
+      },
+      {
+        "topic": "Risk, planning and traceability",
+        "lesson": "Risk-based testing focuses attention where failures are more likely or more consequential. Identify product risks, then choose evidence that addresses them. A schedule problem, missing test environment or staff shortage is a project risk rather than a defect in the product. Teams may rank product risks using impact, likelihood and available controls.",
+        "detail": [
+          "A test plan defines scope, approach, resources, dependencies and decision criteria. Traceability links a requirement or risk to tests, results and relevant defects, revealing work with little evidence. An entry criterion is needed before an activity proceeds, while exit criteria guide completion decisions. Meeting every metric cannot guarantee a safe release: communicate residual risk and missing evidence, and have the accountable decision-makers judge exceptions rather than silently changing thresholds.",
+          "Use the test plan to explain trade-offs. When two risks compete for a limited timebox, record why one is tested first and what evidence would change the order. This keeps later release decisions from mistaking elapsed effort for coverage."
+        ],
+        "example": "A release affects receipt totals and dashboard colours. A defect in receipts would cause accounting errors; colour preference is lower impact unless there is evidence of an accessibility concern. Test the financial flow first, then revisit other risks.",
+        "check": {
+          "prompt": "What if every planned check passes but restoration tests were excluded due to resources?",
+          "answer": "Report the excluded risk explicitly and obtain a release decision that acknowledges the gap; do not convert absence of evidence into a pass."
+        }
+      },
+      {
+        "topic": "Defect reporting and confirmation",
+        "lesson": "A useful defect report identifies the tested build, environment, preconditions, reproducible steps, expected result and observed result. Record how frequently it occurs and attach evidence when appropriate. Use synthetic examples and remove private student identifiers, account details and unnecessary logs. A report of an observed failure need not speculate about the underlying implementation.",
+        "detail": [
+          "Severity reflects the impact of a defect, while priority reflects when it should be addressed in context. Confirmation testing verifies that the original reported defect has been corrected. Regression testing checks that a change did not create undesirable effects elsewhere. A defect can have more than one occurrence, and noisy duplicates can obscure the evidence; preserve useful case differences when linking reports.",
+          "Use one recent, well-defined example rather than a collection of unrelated logs. Include the exact build and configuration needed to interpret it. If a cause is not confirmed, label it as a hypothesis rather than presenting it as a finding."
+        ],
+        "example": "After a grade export fix, repeat the previously failing empty-class case. Then check exports for nonempty classes and the normal download workflow to look for regressions caused by the change.",
+        "check": {
+          "prompt": "If an original failure passes after repair, what remains unknown about unrelated export paths?",
+          "answer": "They could still have changed. Confirmation is evidence only for the original defect unless additional regression checks exercise other paths."
+        }
+      },
+      {
+        "topic": "Automation, reliable tests and CI",
+        "lesson": "Automation can provide repeatable checks and faster feedback, especially for stable repetitive work. Manual and exploratory work remain useful for fresh interaction and unexpected patterns. Automated checks still need useful assertions, predictable inputs, reliable setup and clear ownership. Continuous integration runs selected checks against changes and makes the outcomes visible to the team.",
+        "detail": [
+          "A flaky check alternates between outcomes without a relevant change. Investigate shared state, uncontrolled clocks, timing assumptions and dependencies. Fixed delays can slow checks without ensuring readiness; wait for a meaningful condition with a suitable timeout. Keep reusable fixtures and reset them between independent tests. Report quality gates separately from intermittent infrastructure trouble, and capture enough context to diagnose results without exposing live data.",
+          "A test can depend on timing even when it has no clock call of its own. For example, asynchronous completion may be faster on one machine. Wait on the documented state that means the work finished, and ensure the test reports what state it actually observed."
+        ],
+        "example": "A reminder test only passes before midnight because it uses the real calendar. Supply an explicit test clock and cases before and after the relevant calendar boundary; never depend on luck in the test runner's execution time.",
+        "check": {
+          "prompt": "Should unlimited retries be a substitute for fixing a flaky test?",
+          "answer": "No. Retries can disguise unreliable evidence and allow true failures to appear as passes."
+        }
+      },
+      {
+        "topic": "Performance, accessibility and recovery",
+        "lesson": "Nonfunctional checks evaluate quality attributes including performance, accessibility, reliability and recoverability. They need explicit scenarios and criteria. Performance work specifies the environment, workload, observation period and relevant metrics, such as response-time percentiles and error rate. A fast median can hide slow responses for a meaningful share of users.",
+        "detail": [
+          "For accessibility, automated rules catch some problems, not every barrier. Check representative journeys with keyboard interaction and appropriate assistive technologies and involve relevant users where possible. For recovery, restoring usable data in a nonproduction environment is stronger evidence than counting backup files. Report the limits of each scenario so a small benchmark is not mistaken for a guarantee about real traffic.",
+          "Recovery tests should include both correctness and time. A quick restoration that cannot produce complete records is not a successful result. Conversely, a complete restore can still miss an agreed maximum service interruption. Report the two outcomes separately."
+        ],
+        "example": "A dashboard is fast for most requests but a slow minority affects students at registration deadlines. Measure tail latency and failure rate under a defined representative workload, alongside usability checks for the same main workflow.",
+        "check": {
+          "prompt": "Does finding no accessibility violations in an automated scan establish that every keyboard user can submit the form?",
+          "answer": "No. Walk through the full interaction using keyboard focus, inputs, error messages and submission to gather evidence the scan cannot establish."
+        }
+      },
+      {
+        "topic": "Exploratory testing, teamwork and quality improvement",
+        "lesson": "Exploratory testing combines learning, test design and execution while investigating a defined objective. A charter describes what to explore, relevant resources and a timebox. Session notes provide a record of observations, data, unanswered questions and defects. Exploration is not random use without accountable evidence, and it complements rather than replaces well-designed scripted checks.",
+        "detail": [
+          "Quality belongs to the whole team. Developers, testers, stakeholders and operations staff contribute at different points. Retrospectives examine how work could improve, for example when unclear requirements produce similar failures repeatedly. Use trends as prompts for investigation: a rise in reported bugs can reflect new test reach rather than worse software, and lower reporting can hide unobserved issues. Prefer actionable measures aligned with product outcomes over rankings based only on ticket volume.",
+          "At the end of an exploratory session, hold a short debrief. Identify the strongest findings, the areas not reached and whether any scripted checks should be added. This converts individual observations into evidence the whole team can reuse."
+        ],
+        "example": "A team timeboxes exploration of putting incomplete submissions aside and continuing later. It records each path attempted and discovers missing confirmation. The next iteration adds a clear requirement, targeted automated regression checks and a repeat exploration of the broader draft workflow.",
+        "check": {
+          "prompt": "Why preserve notes from exploratory work even when no defect is found?",
+          "answer": "They show where the session looked, what data was used and what remains uncertain, which helps other team members plan follow-up."
+        }
+      }
+    ],
+    "references": [
+      "https://fuoye.edu.ng/rt-department/department-of-software-engineering/",
+      "https://istqb.org/wp-content/uploads/2024/11/ISTQB_CTFL_Syllabus_v4.0.1.pdf",
+      "https://www.w3.org/WAI/test-evaluate/"
+    ]
+  },
+  {
+    "code": "PAD 412",
+    "title": "PAD 412 Comparative Public Administration: Study Guide",
+    "slug": "pad-412-comparative-public-administration",
+    "url": "/study-resources/guides/pad-412-comparative-public-administration",
+    "sections": [
+      {
+        "topic": "Comparative questions and units",
+        "lesson": "A comparative study asks how or why two or more administrative cases resemble or differ from each other. Begin with an outcome that can be observed in each case: time to a lawful licence decision, for example. A country may contain many cases. Choose units that actually perform the function, such as licence agencies, districts or reform episodes. Keep years, population and service boundaries explicit. Administrative success is too vague to measure directly.",
+        "detail": [
+          "In a most-similar design, choose cases with comparable background conditions and investigate a relevant difference. In a most-different design, look for a shared mechanism in unlike cases that show a similar outcome. Neither eliminates hidden causes. Avoid choosing success cases alone: a factor present in all successes may also be present in every failure. Explain whether the cases support statistical inference or analytical lessons with clear scope."
+        ],
+        "example": "Suppose three regional licence offices use the same law. Office A resolves comparable applications in 10 days; B takes 19; C takes 18. A also has delegated final approval. Check workload and staffing first, then trace whether A actually avoids sign-off delays. If C is later found to have delegation but retains a manual identity check, add it as a contrasting case: delegation may help only when the next bottleneck is absent. Do not change the definition of decision time to hide C.",
+        "check": {
+          "prompt": "Why might comparing national average processing times hide the mechanism?",
+          "answer": "National averages combine different agencies, cases and workflows; trace the comparable units that actually perform the service."
+        }
+      },
+      {
+        "topic": "Institutions, ecology and Riggs",
+        "lesson": "An administrative ecology approach studies how administration interacts with its social, political and economic environment. Formal design alone may not explain why agencies work differently. Local networks, access to resources, inherited responsibilities, geography and political incentives may change how rules operate. Turn these factors into observable explanations rather than assuming people behave a certain way because of nationality.",
+        "detail": [
+          "Riggs used fused, prismatic and diffracted as ideal types for thinking about functional differentiation: several functions are combined in a fused arrangement, while diffracted arrangements use more specialised structures. The prismatic type helps examine mixed features. Formalism is a gap between written prescriptions and routine practice; overlapping structures perform intersecting functions; heterogeneity describes coexistence of differing features or patterns. These are analytical concepts, not a scale for rating whole countries or a prediction that every society follows one path."
+        ],
+        "example": "Consider two districts with the same written licensing rules and formally separate building and market desks. In A, residents follow those desks for distinct services. In B, a general council still handles market permits and some building approvals informally. Compare actual service paths, pending cases and reasons people seek the council. If only routine renewals bypass the formal process, bound the finding rather than classifying the entire district. Earlier investments in the council network might help explain persistence, but verify this with records or interviews.",
+        "check": {
+          "prompt": "Does publishing a new rule establish that administrative practice changed?",
+          "answer": "No. Compare practice before and after and test whether the published rule actually governs decisions."
+        }
+      },
+      {
+        "topic": "Civil services and political-administrative relations",
+        "lesson": "Comparative civil service analysis asks how different systems recruit, develop, retain and oversee officials, and how they combine professional independence with lawful political direction. A position-based system focuses applications on a particular vacancy; a career-based system often brings people into a cadre with progression rules. These are tendencies, not mutually exclusive categories, and either can combine examinations, interviews and qualified lateral recruitment.",
+        "detail": [
+          "Test merit by reading appointment files, scoring rubrics and authorised exceptions, not merely the establishing law. Political neutrality does not abolish elected authority; career officials should carry out lawful policies impartially. Delegating decisions gives front-line staff useful discretion but also creates information asymmetry. Reviewable records, independent review and proportionate audits help detect abuse without forcing all routine decisions to headquarters."
+        ],
+        "example": "Two passport agencies delegate appointment scheduling. A requires reasons for urgency overrides and audits a random sample; B keeps only daily totals. Both report fast throughput. A comparison can check whether overrides are linked to documented need, whether similar applicants receive consistent treatment and whether speed worsens for standard cases. If discussing staff numbers, match the population: comparing A’s central civil servants with B’s entire public workforce would obscure scope differences before merit or productivity were assessed.",
+        "check": {
+          "prompt": "Why does an increase in leadership training attendance offer weak evidence of competence?",
+          "answer": "Attendance counts a training input. Competence needs job-relevant evidence of applying knowledge or skills."
+        }
+      },
+      {
+        "topic": "Administrative traditions and institutional change",
+        "lesson": "Administrative traditions describe recurring arrangements involving hierarchy, legal rules, managerial discretion or inter-organisational cooperation. Weber’s bureaucratic ideal type emphasises defined office, expertise, hierarchy and impersonal rules. Output-focused managerial reforms ask what services are produced and at what cost. Network-based arrangements must coordinate parties that cannot all be directed through a single hierarchy. A real system may exhibit more than one logic simultaneously.",
+        "detail": [
+          "Comparative reforms are not always complete replacements. Layering adds a new element alongside an old one; conversion redirects existing arrangements towards a new purpose. Identical agency labels can signal visible convergence despite distinct authorities or workflows. Analyse who authorises, funds, delivers and corrects the service instead of treating official names as definitive evidence."
+        ],
+        "example": "Two governments create service agencies. In X a new operational unit joins an existing ministry approval chain, and staff still ask the ministry to sign exceptions; this is a candidate for layering. In Y an existing fee-collection agency keeps its rules but uses its service network to process refund claims; this suggests conversion. To test those interpretations, compare which mandates changed, who issues binding decisions and how often decisions are escalated. Autonomy may speed local decisions, but coordination costs and accountability remain part of the comparison.",
+        "check": {
+          "prompt": "Why might two agencies called one-stop centres perform very differently?",
+          "answer": "Compare the steps staff have power to complete, which databases they can use and whether applicants still have to visit other offices."
+        }
+      },
+      {
+        "topic": "Territorial organisation and intergovernmental finance",
+        "lesson": "Do not infer local powers from federal or unitary labels alone. Start with each service and identify who sets standards, raises revenue, funds delivery, hires staff, operates the service and resolves complaints. Deconcentration distributes central employees geographically without necessarily transferring authority. Devolution moves defined decision powers to subnational governments. Real arrangements can mix functions and give different amounts of discretion in different services.",
+        "detail": [
+          "Fiscal comparison asks whether money follows assigned responsibilities. Compare own-source revenues, shared taxes, earmarked grants and unearmarked transfers, plus conditions and uncertainty. Equalisation can address fiscal capacity or expenditure needs, depending on design. A national minimum may protect basic access under local delivery, but standards must be supported with resources, implementation capacity and verification."
+        ],
+        "example": "Region A and B each receive ₦40 million for waste collection. A has 100,000 residents and B has 200,000, giving ₦400 versus ₦200 per resident. That arithmetic does not prove which allocation is fair. B might have dense routes and lower unit costs; A may cover scattered communities that need more travel. Compare service coverage, geography, taxable capacity and costs before recommending a formula. If delegates disagree, publish the assumptions and check how the allocation would change when they vary.",
+        "check": {
+          "prompt": "A ministry opens provincial branches; headquarters still approves every purchase. Is location alone evidence of devolution?",
+          "answer": "No. It shows geographic dispersion; check whether the local government actually gained decision authority."
+        }
+      },
+      {
+        "topic": "Comparative accountability and integrity",
+        "lesson": "Transparency makes actions and information visible. Accountability goes further: an actor must explain decisions to someone authorised to scrutinise them, and there must be a way to act on findings or seek remedy where relevant. Inspectors, legislative committees, audit institutions, courts and complaint bodies differ in mandate, independence, evidence access and enforcement powers. Results matter as much as the formal organisational chart.",
+        "detail": [
+          "Use comparisons that reveal how the procedures operate. Procurement publication is more useful when criteria, decisions and explanations can be checked together. Audit counts are more informative alongside repeat findings and verified corrective actions. Complaint comparisons need common definitions, response times, filing access and resolution routes. Small-group or sensitive details should be protected when publishing results."
+        ],
+        "example": "In example agency A, a public dashboard shows 50 audit findings and reports 45 as completed following self-certification. Agency B shows 30 and independently validates 20. Do not infer which has stronger accountability merely from the reported closure percentages. Check common definitions, difficulty, whether fixes were sampled and whether findings repeat. Report validation coverage and follow-through separately from case volume, then identify who should verify closure in each arrangement.",
+        "check": {
+          "prompt": "What information gap exists when an agency posts only the names of tender winners?",
+          "answer": "Subscribers can see the winners but cannot tell whether the process followed the criteria or why the selection was justified."
+        }
+      },
+      {
+        "topic": "Measurement, evidence and causal inference",
+        "lesson": "A comparative indicator needs a stated concept, numerator, denominator, unit, period and coverage. An output is something delivered, such as permits issued. An outcome is a condition that changes, such as facility safety. Match dates and case definitions across sites, distinguish missing values from zero and inspect spread alongside averages. A medal-table ranking can disguise different weights, excluded groups and inconsistent coding.",
+        "detail": [
+          "Attribution asks what would have happened without a reform. A raw before-and-after change could reflect floods, staffing, demand or other changes. Difference-in-differences compares changes in treated and plausible comparison groups; it depends on comparable changes without the intervention and can be compromised by spillovers or changes in population mix. Pre-reform trends and context help test credibility without proving the assumption."
+        ],
+        "example": "A treated group improves from 60% to 75% and a comparison group from 55% to 65%. The raw change in the treated group is 15 percentage points; the change in the comparison group is 10 points. The difference is 5 points, not 15, before assessing causal credibility. If the treated district changed from all submissions to completed applications, fix that denominator before calling this a credible result. Compare records with frontline observations and interviews to understand why the measured changes occurred.",
+        "check": {
+          "prompt": "Why report percentiles as well as a median for waiting time?",
+          "answer": "The median describes typical cases; upper percentiles show whether applicants in the tail still face exceptional delays."
+        }
+      },
+      {
+        "topic": "Service delivery and digital inclusion",
+        "lesson": "Assess a service from the user’s starting point to final resolution. Common stages include learning about eligibility, being able to start, providing evidence, receiving a decision and using a review route. Evaluate counter, assisted and independent digital access together, locating the step where delays or exits accumulate. A quick landing page does not imply a fast final decision.",
+        "detail": [
+          "Interoperability involves usable exchange of data: systems may connect technically yet attach different meanings to a term. Legal access and purpose limitations also matter. Prevent redundant submissions only when information can be reused properly and securely. Test common and atypical cases across different devices, languages, disability access needs and valid data formats before drawing broad conclusions."
+        ],
+        "example": "Suppose 900 of the 1,000 people who start an online form finish it. The 90% rate is accurate for starters. If 500 other eligible people could not start and everybody in these groups was eligible, completion across the 1,500 identified people is 60%. Follow up across channels: a staffed assistance point may improve reach without changing the application’s technical interface. Retain a meaningful review path for wrongful rejection, monitor which groups benefit, and protect identities in published results.",
+        "check": {
+          "prompt": "Should a one-stop service be measured by the number of counters sharing one building?",
+          "answer": "No. Check how many stages applicants can actually complete there and whether any unresolved steps still require separate visits."
+        }
+      },
+      {
+        "topic": "Reform transfer, adaptation and implementation",
+        "lesson": "Policy transfer should begin with a problem and a mechanism, not an imported organisational chart. Ask what made the source reform work and whether the receiving setting has comparable capabilities, legal authority, incentives and coordination. Functional fit means the adapted reform performs the intended work in context. Adoption may occur on paper while budgets, tools, staffing or authority remain absent.",
+        "detail": [
+          "Pilot with variation in conditions, not only a well-resourced showcase site. Record both implementation fidelity and outcomes: who used the procedure, what changed, who was excluded and where the work moved. Distinguish a failure to implement from a failure of the design after implementation. Define how review evidence will lead to adaptation, continuation or cancellation."
+        ],
+        "example": "A country copies another jurisdiction’s permit portal. At two urban test offices, decisions accelerate after officials share approval authority and records. In a rural office, electronic submissions merely move a low-connectivity backlog to another queue. First test a staffed assisted route and clarify inter-office approvals. Compare end-to-end time, coverage and error rates before expanding. A recommendation that states who runs the next test, under what conditions and what evidence triggers a decision is stronger than a demand to modernise.",
+        "check": {
+          "prompt": "How would you investigate an unsuccessful pilot when personnel say the new procedure was never actually used?",
+          "answer": "Check logs and observe the workflow before judging the design; first identify why implementation did not occur."
+        }
+      },
+      {
+        "topic": "Writing and testing comparative arguments",
+        "lesson": "A comparative answer begins with a question and a defensible claim. Define outcomes, units and periods; explain why the cases are comparable; briefly identify plausible alternative explanations. Organise the analysis around shared factors rather than writing two unrelated histories. Use a small table with common indicators, specify sources and note measurement exceptions.",
+        "detail": [
+          "A mechanism explains the intermediate steps connecting a condition to an outcome. Show evidence for the steps: which rule changed, how decisions were reassigned, whether practice followed, and when outcomes changed. Address a case that contradicts the prediction; it may reveal a missing condition, reverse causation or variation the theory cannot explain. Make recommendations proportionate to the evidence and flag what cannot be established."
+        ],
+        "example": "Three regions receive the same discretion to approve permits. Two improve, but a third remains slow during computer outages. A useful conclusion is that discretion can remove one layer of waiting but may not improve service where a downstream constraint persists. Support the argument with time stamps by decision stage, workload comparisons and uptime records. Recommend testing improvements to the bottleneck in the third region, not withdrawing all discretion or claiming proof from observation alone.",
+        "check": {
+          "prompt": "What belongs under a comparison table of median completion time?",
+          "answer": "Identify data sources, dates, case inclusion rules, start and stop events and how missing values were handled."
+        }
+      }
+    ],
+    "references": [
+      "https://fuoye.edu.ng/rt-department/department-of-public-administration/",
+      "https://books.google.com/books/about/Administration_in_Developing_Countries.html?id=I9xOAQAAIAAJ",
+      "https://publicadministration.desa.un.org/sites/default/files/old-site/Images/CEPA/Principles_of_effective_governance_english.pdf",
+      "https://www.oecd.org/en/publications/government-at-a-glance-2025_0efd0bcd-en/full-report/measurement-engagement-and-improvement-of-public-administrative-services_3b589a5f.html",
+      "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0445/",
+      "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0503",
+      "https://www.worldbank.org/en/publication/wdr2017"
+    ]
+  },
+  {
+    "code": "CMS 302",
+    "title": "CMS 302: Foundation of Communication Research",
+    "slug": "cms-302-foundation-of-communication-research",
+    "url": "/study-resources/guides/cms-302-foundation-of-communication-research",
+    "sections": [
+      {
+        "topic": "Research problems, questions and evidence",
+        "lesson": "A communication problem is an uncertainty worth investigating, not simply a failing that an organisation wants fixed. Define the people, channel, timeframe and outcome. A research question asks what can be learned with evidence; an objective says what the study will do; a hypothesis predicts a testable pattern. Suitable evidence depends on the exact question.",
+        "detail": [
+          "A literature review compares findings and methods rather than collecting disconnected quotations. Look for context, measurements and unresolved disagreements. Distinguish “researchers have not studied this exact campus” from a meaningful gap, such as whether prior findings transfer where data access is limited."
+        ],
+        "example": "A council asks, “Why do residents ignore us?” A neutral question is, “How do residents in three wards describe barriers to finding flood notices issued this rainy season?” Interviews explore mechanisms; a separate probability survey would better estimate how common a barrier is.",
+        "check": {
+          "prompt": "Convert a managerial goal of higher newsletter readership into a research question.",
+          "answer": "Which factors do current subscribers report as reasons for opening or skipping the weekly newsletter?"
+        }
+      },
+      {
+        "topic": "Concepts, constructs and measurement",
+        "lesson": "A construct such as credibility or comprehension is not identical to one observable reading. Operationalisation spells out indicators, rules and scale. Distinguish exposure from attention and recall from comprehension. In a causal question, identify proposed explanatory and outcome variables without assuming the relationship exists.",
+        "detail": [
+          "Reliability concerns consistency; validity concerns how well the measure supports the intended interpretation. A consistent count of clicks can still fail to measure trust. Nominal categories have no intrinsic ranking; ordinal choices are ordered but their gaps need not be equal. Ratios use a meaningful zero."
+        ],
+        "example": "To measure comprehension of a deadline notice, ask respondents to identify the deadline and apply an exception to a scenario. Count accurate applications using a standard scoring key. Keep a separate measure of whether the notice was seen.",
+        "check": {
+          "prompt": "Why is time on a page an imperfect indicator of reading comprehension?",
+          "answer": "Visitors may leave a tab open without reading or interpreting the message."
+        }
+      },
+      {
+        "topic": "Designs, comparisons and causal limits",
+        "lesson": "A cross-sectional study measures people or messages at a defined time, whereas longitudinal designs observe change over time. A panel follows the same units; repeated cross-sections can use different sampled units each time. Compare groups, periods or media while recognising what else changed.",
+        "detail": [
+          "Random assignment to message versions strengthens internal causal inference by reducing systematic baseline differences on average. It is not random sampling. Observational association may reflect reverse direction, selection or another factor. Outcome measures, timing and consistency of delivery shape whether conclusions apply elsewhere."
+        ],
+        "example": "Assign consenting recruits at random to see an identical alert with either a text or audio version, then score the same recall test. Keeping topic, delay and instructions comparable helps isolate format; recruits drawn from one class still limit generalisation.",
+        "check": {
+          "prompt": "Can a survey finding that frequent listeners score higher establish that listening caused the difference?",
+          "answer": "No. Prior interest could drive both listening frequency and scores, and a one-time survey may not establish time order."
+        }
+      },
+      {
+        "topic": "Populations, samples and frames",
+        "lesson": "Define the target population, sampling unit, frame, and recruited or responding sample. A frame can omit eligible people or list duplicates. Probability methods use known nonzero selection chances within their design; a convenience sample is quick but does not justify probability-based generalisation to everyone.",
+        "detail": [
+          "Stratification samples within defined groups so they are represented; clustering selects natural groups such as classrooms. Purposeful qualitative selection seeks information-rich cases, not a representative population estimate. Check coverage and nonresponse separately: neither is solved merely by taking a large sample."
+        ],
+        "example": "To compare programme levels, a registrar list is split by level and a random sample drawn within each. If a small level is deliberately oversampled, a pooled population estimate usually needs suitable weights; level comparisons can be reported separately.",
+        "check": {
+          "prompt": "Why might 1,000 voluntary responses after an influencer's repost misrepresent residents?",
+          "answer": "People reached by and willing to answer that post can differ from residents who never encounter it or do not respond."
+        }
+      },
+      {
+        "topic": "Survey writing, pilot testing and fieldwork",
+        "lesson": "Survey answers depend on the question's language and context. Ask one idea at a time, avoid loaded wording, identify the period and design categories so answers do not overlap. An item appropriate for regular users may need routing so nonusers can skip it. A “don't know” option differs from disagreement.",
+        "detail": [
+          "Cognitive interviewing asks what respondents thought a question meant and how they chose an answer. A pilot also tests recruitment, survey technology, routing and coding with a small realistic group. Consistent field instructions, respectful reminders and transparent records support interpretation."
+        ],
+        "example": "Replace “Do you watch clear and helpful campus broadcasts regularly?” with separate items on how many broadcasts someone watched in the last seven days and, for viewers, how clearly a particular broadcast explained its topic.",
+        "check": {
+          "prompt": "How would you test whether “campus alert” means the same thing across groups?",
+          "answer": "Ask pilot participants to describe alerts they included and excluded, then revise definitions if necessary."
+        }
+      },
+      {
+        "topic": "Interviews, focus groups and interpretation",
+        "lesson": "A semi-structured interview uses an interview guide with flexible neutral probes. Focus groups generate interaction, comparisons and disagreement, but they are not individual polls. Dominant members and social pressure can limit what a group reveals. Sensitive subjects may be more appropriate for private interviews.",
+        "detail": [
+          "Develop interpretations by comparing segments, memos and alternative explanations. Distinguish what participants say from what the team infers. Look for disconfirming cases, give context for excerpts and describe recruitment and analytic decisions. Saturation is an analytical judgement scoped to a design, not a fixed universal sample size."
+        ],
+        "example": "In a discussion about campus bulletins, some participants prefer WhatsApp but mention inaccessible images. Follow up separately on access and preference. A low-data text user who rarely joins the chat may challenge a too-simple theme about platform popularity.",
+        "check": {
+          "prompt": "When would one-to-one interviews be preferable to a focus group?",
+          "answer": "When people might hesitate to discuss personal experiences in front of their peers."
+        }
+      },
+      {
+        "topic": "Content analysis, codebooks and agreement",
+        "lesson": "Content analysis uses rules to describe messages systematically. Specify the sampling unit, coding unit and context unit where they differ. Manifest variables record directly visible features; latent variables interpret underlying meanings and need clearer evidence rules. Define an explicit denominator for proportions.",
+        "detail": [
+          "Pilot the codebook using borderline examples and multiple coders. Compare independent coding before resolving disagreements. Raw agreement is useful but does not account for chance or category imbalance. Strong agreement demonstrates consistency under the protocol, not that a category is theoretically valid."
+        ],
+        "example": "To analyse who is cited in transport stories, sample articles, identify each quoted speaker as a coding unit, then code role using a controlled list. Count speaker mentions or articles with a student quote separately, because they answer different questions.",
+        "check": {
+          "prompt": "Why preserve both coders' first ratings before adjudication?",
+          "answer": "Ratings need to be independent to estimate agreement; the settled code is used separately in the analysis."
+        }
+      },
+      {
+        "topic": "Research ethics, consent and data handling",
+        "lesson": "Ethical communication research addresses voluntary participation, informed choice, foreseeable harm, fair recruitment and appropriate review. Explain the purpose sufficiently for consent, procedures, risks, withdrawal arrangements and how data will be used. Approval does not make a coercive recruitment process acceptable.",
+        "detail": [
+          "Anonymous means the data cannot reasonably be linked to the individual through study records; confidential means the team may know identity but protects it. Codes linked to a key are not anonymous. Minimise collection, separate keys, restrict access and check whether quoted text or small subgroup tables could re-identify someone."
+        ],
+        "example": "A lecturer delegates recruitment to someone who has no grading role and does not learn who declines. A student may become identifiable through a rare position described in an extract, so the team removes unnecessary conjunctions of details.",
+        "check": {
+          "prompt": "Can public availability of a forum post settle all ethics questions?",
+          "answer": "No. Consider expected audience, sensitivity, traceable quotations, consent or ethics review needs, and risk to the poster."
+        }
+      },
+      {
+        "topic": "Describing results and reporting uncertainty",
+        "lesson": "A proportion needs a numerator and the correct denominator. State whether the denominator is all recruited people, respondents, or valid item responses. Identify missing values, avoid comparing unlike time windows and use a consistent distinction between percentage points and relative changes. A confidence interval reflects uncertainty from the specified design/model, not all potential bias.",
+        "detail": [
+          "Distinguish numerical association from an explanation of why something happened. Interpret subgroup sizes and uncertainty, report qualitative counterexamples and explain where transfer is plausible. Include enough method detail to help readers judge what the evidence warrants."
+        ],
+        "example": "Sixty of 120 eligible respondents saw a bus notice, but only 40 of those remembered its key time. Exposure was 50% of respondents; correct recall among exposed respondents was 40/60, about 66.7%. If asked about joint exposure and recall, use 40/120, about 33.3%.",
+        "check": {
+          "prompt": "What information should accompany “34% of commuters saw the update”?",
+          "answer": "Define the commuters, timeframe, recruiting method, denominator and any key nonresponse or coverage limits."
+        }
+      },
+      {
+        "topic": "Mixed methods and transparent research reports",
+        "lesson": "Mixed methods connect qualitative and quantitative evidence to address complementary parts of a question. An exploratory sequential design may use interviews to develop a survey; an explanatory sequence may use interviews after a survey to explain a mismatch. A joint display can align estimates, themes and remaining questions. Triangulation can uncover disagreement rather than just “prove” agreement.",
+        "detail": [
+          "A credible report separates methods, results, interpretation and recommendations. Specify scope, recruitment, measurement and exclusions, and show where the evidence is incomplete. Label exploratory work, especially after looking at the data. Transparency can coexist with privacy by sharing de-identified materials or protocols rather than raw records."
+        ],
+        "example": "A survey finds commuters see few video notices. Interviews then explore low data, muted autoplay and device sharing. A joint table compares survey reach with reasons by group. The team recommends testing text-plus-video rather than claiming interviews proved the impact of that change.",
+        "check": {
+          "prompt": "What should two methods with contradictory findings prompt?",
+          "answer": "Check whether they measured the same construct, period and population, and report remaining disagreement rather than hiding it."
         }
       }
     ],
