@@ -5155,5 +5155,1017 @@
       }
     ],
     "url": "/study-resources/guides/bus-210-business-communication-and-management"
+  },
+  {
+    "code": "ACC 314",
+    "title": "ACC 314: Management Information System revision guide",
+    "slug": "acc-314-management-information-systems",
+    "sections": [
+      {
+        "topic": "Information systems and decision levels",
+        "lesson": "An information system combines people, processes, data and technology to turn observations into resources for action. Operational systems support day-to-day work, management reports summarise recurring decisions, and decision support tools explore models such as scenarios.",
+        "detail": [
+          "Decide what a user must act on before selecting the report. A strategic indicator may require both internal performance and external context; a transactional record should retain detailed source facts. Do not infer why a metric moved from its movement alone."
+        ],
+        "example": "A store records each sale in a transaction system. A manager sees last week's aggregated sales by outlet in an MIS report. An analyst models the expected margin if transport costs rise 10% in a decision-support tool.",
+        "check": {
+          "prompt": "Which tool is best for recording a single customer return at checkout?",
+          "answer": "The transaction processing system; it stores individual operational records."
+        }
+      },
+      {
+        "topic": "Data quality, relational records and integrity",
+        "lesson": "A relational model represents distinct entities as tables. A primary key uniquely identifies a row; a foreign key links a row to a valid parent. Splitting repeating values into child records can prevent update anomalies and preserve traceability.",
+        "detail": [
+          "Validate data at entry and periodically reconcile it. A field can be complete but wrong, and two records can be valid individually but inconsistent when compared. Keep required identifiers, define allowed formats, and make cross-record assumptions explicit."
+        ],
+        "example": "Customer C101 has invoices I020 and I031. The Customer table stores C101 once. The Invoice table stores each invoice under its own key and stores C101 as a foreign key on both, so a customer address update happens once.",
+        "check": {
+          "prompt": "Why can a customer ID repeat in the Invoice table?",
+          "answer": "One customer may have multiple invoices; the invoice identifier is the unique invoice key."
+        }
+      },
+      {
+        "topic": "Accounting cycles and traceable transactions",
+        "lesson": "Accounting information systems capture source events, transform them into records and post them to ledgers. Map matching, authorization and reconciliation to the relevant cycle. A three-way match compares documents for purchasing, receipt and supplier billing before approved payment.",
+        "detail": [
+          "Draw the direction of flow and identify whether a control prevents, detects or corrects an error. Different records answer different questions: the purchase order authorises terms, the receiving record evidences arrival, and the invoice is the supplier's claim."
+        ],
+        "example": "An order authorises 30 units at ₦800 each. Receiving records 28 units, while billing is ₦24,000 for 30. Pay only according to policy once the discrepancy is resolved; the visible 2-unit difference equals ₦1,600 at the authorised price.",
+        "check": {
+          "prompt": "What does an invoice alone fail to establish in this example?",
+          "answer": "That all invoiced goods were actually received."
+        }
+      },
+      {
+        "topic": "Enterprise integration and master data",
+        "lesson": "An enterprise resource planning system can connect procurement, inventory, sales, payroll and finance around shared records. This reduces manual re-entry but creates dependencies: a bad master record can spread across modules.",
+        "detail": [
+          "Master data describes persistent business entities such as customers and items; transactions describe events. Interfaces must specify identifiers, frequency and error handling. An integrated deployment succeeds only if business process responsibilities and control points are understood as well as software installation."
+        ],
+        "example": "Central finance changes approved tax treatment on the item master with authorization and an effective date. Future sales and procurement can use the governed version; old entries must remain reproducible under the policy actually applied at the time.",
+        "check": {
+          "prompt": "Why record an effective date for the revised item rule?",
+          "answer": "It separates the new rule from historical transactions that used the previous one."
+        }
+      },
+      {
+        "topic": "Management metrics, dashboards and analytics",
+        "lesson": "Reports turn records into useful measures. Define each metric's unit, population, period, numerator and denominator; distinguish counts, rates and values. Dimensions like branch and time group facts, while measures quantify them.",
+        "detail": [
+          "Avoid misleading comparisons caused by denominator changes or mixed grains. Drill from an aggregate to evidence; two differently sized regions should not be combined by averaging unweighted percentages unless that is the intended estimator."
+        ],
+        "example": "Branch A collects ₦80 of ₦100 due (80%); branch B collects ₦45 of ₦50 (90%). Combined collection rate is (80+45)/(100+50)=83.33%, not 85%, because A has a larger denominator.",
+        "check": {
+          "prompt": "What must be stated when a dashboard reports 83.33%?",
+          "answer": "The business definition, applicable period, and denominator population of amounts due."
+        }
+      },
+      {
+        "topic": "Internal controls, access and recovery",
+        "lesson": "Internal controls should align with specific risks and an accountable owner. Least privilege limits access to work duties, and separation of duties divides approval, execution and reconciliation. Audit records help reconstruct material actions, but a log only helps if it is preserved and reviewed.",
+        "detail": [
+          "Classify controls: prevention aims to stop undesired actions, detection identifies problems, and correction restores proper outcomes. Backups should be tested against recovery objectives. Policy wording without observed implementation is weak evidence of operating effectiveness."
+        ],
+        "example": "A new payroll clerk can enter employee data but cannot release payroll payments. The payroll lead authorises the run, and finance reconciles bank disbursement to the approved register. Each safeguard addresses a different failure point.",
+        "check": {
+          "prompt": "Why does a separate reviewer reconcile payroll to the bank?",
+          "answer": "It can detect differences between approved payroll and actual payment."
+        }
+      },
+      {
+        "topic": "System acquisition, delivery and change",
+        "lesson": "A system project should begin with measurable user problems, process boundaries and acceptance criteria rather than a predetermined vendor. Assess cost of ownership and operational fit; validate and reconcile migrated information before cutover.",
+        "detail": [
+          "A pilot limits initial exposure. Parallel running compares results from old and new systems for an agreed period but costs more effort. A fallback needs explicit criteria and procedures rather than a vague promise to revert."
+        ],
+        "example": "A cooperative tries a new billing system at one branch. For a pilot week, the clerk checks daily record counts and amounts against the approved existing system. The steering group decides to expand only after meeting defined acceptance thresholds.",
+        "check": {
+          "prompt": "What should happen when the pilot shows records omitted from posting totals?",
+          "answer": "Resolve the accountable cause, repeat the test, and defer expansion until it passes."
+        }
+      },
+      {
+        "topic": "Privacy, ethical reporting and data governance",
+        "lesson": "Governance establishes responsibility for data definitions, access, lifecycle, and use. Privacy-aware workflows minimise collection and access, limit reuse to stated purposes, and enforce retention rules appropriate to the records. Do not invent compliance policies; verify requirements for the context.",
+        "detail": [
+          "Anonymisation and pseudonymisation are different: reversible linkage or combination with other columns may permit identification. Ethical reporting also requires showing uncertainty, explaining approximations and avoiding intentionally selective displays that distort performance."
+        ],
+        "example": "A manager needs an overtime-hours trend by branch, not names or personal addresses. The shared report aggregates by branch while designated payroll staff keep required identified records under restricted access.",
+        "check": {
+          "prompt": "Why not export all payroll identifiers with the trend?",
+          "answer": "Unneeded personal fields increase disclosure without supporting the trend decision."
+        }
+      },
+      {
+        "topic": "Audit evidence, control tests and reconciliations",
+        "lesson": "Assurance work seeks sufficient appropriate evidence linked to risks and control objectives. Design evidence shows what a control is intended to do; operating evidence shows whether it actually worked across a relevant period. Audit trails and reconciliations should be independently reviewable.",
+        "detail": [
+          "Trace from source to recorded output to examine completeness and from recorded output to source to examine whether entries are supported. Use a defined population and selection method; unrelated documents are not evidence of the assertion under test."
+        ],
+        "example": "A ledger lists a supplier posting for ₦96,000. Comparing it with the approved order, receiving record and original invoice tests support; separately tracing every received item to a record checks for omissions.",
+        "check": {
+          "prompt": "Why check from the receiving record to the ledger to assess completeness?",
+          "answer": "It shows whether known source events were actually recorded."
+        }
+      },
+      {
+        "topic": "Spreadsheets, reporting models and scenario safeguards",
+        "lesson": "Spreadsheets can support moderate-scale analysis when assumptions, data inputs and formulas are visible and tested. Separate inputs from calculations and outputs; version reviewed files, protect important formulas from accidental edits, and independently reconcile outputs.",
+        "detail": [
+          "A sensitivity test changes one assumption while holding others fixed. A scenario changes a coherent set of inputs together. Avoid presenting forecasts as facts; recording assumptions and validating data extracts allows another reviewer to reproduce the result."
+        ],
+        "example": "A small finance team models collections on ₦200,000 billed. At 80% projected collection, expected receipts are ₦160,000; at 75% they are ₦150,000. The analyst records both assumed rates and data cutoff separately from the formula.",
+        "check": {
+          "prompt": "What is the modelled impact of a five-percentage-point fall for this fixed billed amount?",
+          "answer": "₦10,000 less in modelled expected receipts, not a guaranteed real-world change."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Accounting programme courses",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-accounting/"
+      },
+      {
+        "title": "OpenStax: Foundations of Information Systems",
+        "url": "https://openstax.org/books/foundations-information-systems/pages/1-1-introduction-to-information-systems"
+      },
+      {
+        "title": "OpenStax: Management Information Systems",
+        "url": "https://openstax.org/books/introduction-business-2e/pages/13-3-management-information-systems"
+      }
+    ],
+    "url": "/study-resources/guides/acc-314-management-information-systems"
+  },
+  {
+    "code": "PRS 102",
+    "title": "PRS 102: History of Public Relations revision guide",
+    "slug": "prs-102-history-of-public-relations",
+    "sections": [
+      {
+        "topic": "Reading the historical record",
+        "lesson": "Public relations history concerns changing ways institutions communicate with publics. A practice such as issuing a proclamation can resemble modern communication without proving that its users belonged to a modern profession. Distinguish tools, intentions, documented outcomes, and institutional continuity.",
+        "detail": [
+          "A source created during an event is primary for what its creator recorded, not automatically reliable for every claim it makes. Check provenance, purpose, missing voices and evidence from other perspectives."
+        ],
+        "example": "An association calls its fiftieth-anniversary brochure an unbroken history of success. The brochure is direct evidence of the anniversary narrative. To test early claims, compare original minutes, contemporaneous newspapers and accounts from affected groups.",
+        "check": {
+          "prompt": "Is a later commemorative brochure primary evidence for exactly how an event unfolded fifty years earlier?",
+          "answer": "Not by itself; it is primary for the later commemoration but needs corroboration for the earlier event."
+        }
+      },
+      {
+        "topic": "Publicity before professionalisation",
+        "lesson": "Long before specialist departments, rulers, merchants, reformers and community organisations used ceremonies, pamphlets, notices and public meetings to communicate. These examples show earlier methods, not one traceable line from every old technique to a present profession.",
+        "detail": [
+          "Publicity concerns getting attention. It may intersect with public relations, but sustained stakeholder relationships require more than visibility. A communication history should consider who could speak, who could receive and whether people could respond."
+        ],
+        "example": "A market guild uses printed notices, town announcements and an open meeting to explain new trading hours. Comparing these channels reveals different reach and interaction, even though a specialist PR role is not documented.",
+        "check": {
+          "prompt": "Which of these channels offers the clearest opportunity for questions in that example?",
+          "answer": "The open meeting, provided attendees are permitted to respond."
+        }
+      },
+      {
+        "topic": "Industrialisation, mass media and organisational publicity",
+        "lesson": "Industrialisation expanded the size and reach of some employers and markets; mass-circulation papers made conflict and corporate activity visible to larger audiences. Organisations developed specialised communication roles in response to changing scrutiny, competition and public expectations.",
+        "detail": [
+          "Do not collapse this history into a single cause. Trace how newsroom economics, transport, labour relationships and organisational growth shaped opportunities for publicity. Distinguish paid placement from independent editorial coverage."
+        ],
+        "example": "After criticism over working conditions appears in a mass-circulation paper, a factory first purchases an advertisement and then offers records to a reporter. The two actions use different channels and leave different degrees of editorial control.",
+        "check": {
+          "prompt": "Who ordinarily decides whether an independently selected news story is published?",
+          "answer": "The outlet's editors or relevant newsroom decision-makers, not the submitting organisation."
+        }
+      },
+      {
+        "topic": "Ivy Lee, public information and its limits",
+        "lesson": "Ivy Lee is commonly associated with an early public-information tradition. His 1906 Declaration of Principles set out a case for identifying the source and supplying timely, accurate information to the press. A stated policy is analytically distinct from proof of ethical practice across every case.",
+        "detail": [
+          "Historical analysis should distinguish facts verified independently, allegations, and interpretations. Public information can serve transparency, but one-way distribution does not alone demonstrate listening or changed conduct."
+        ],
+        "example": "After a disruption, a historical organisation sends editors a named bulletin describing what it knows and noting unresolved details. Compare that policy with practices documented later, instead of assuming every bulletin met the standard.",
+        "check": {
+          "prompt": "Why would Lee's declaration not by itself establish that every client pursued accuracy?",
+          "answer": "A declaration states principles; conduct must be tested with evidence for each case."
+        }
+      },
+      {
+        "topic": "Edward Bernays, Doris Fleischman and planned persuasion",
+        "lesson": "Edward Bernays is associated with planned persuasion, public opinion and social-science-informed campaign practice. His book Crystallizing Public Opinion appeared in 1923. Doris Fleischman was a practitioner and collaborator whose work cautions against attributing every agency contribution to one famous figure.",
+        "detail": [
+          "Research can improve understanding or be used for one-sided persuasion. Separate empirical evidence about what happened from appraisal of transparency and autonomy. A campaign's rhetorical success does not remove ethical questions."
+        ],
+        "example": "Suppose counsel collects community attitudes before selecting messengers but uses findings only to improve acceptance of an unchanged policy. The process gathers feedback, yet it remains asymmetric in whose behaviour it seeks to change.",
+        "check": {
+          "prompt": "What additional evidence would suggest mutual adaptation rather than one-sided persuasion?",
+          "answer": "Documented changes to organisational policy in response to stakeholder concerns."
+        }
+      },
+      {
+        "topic": "Government campaigns, wartime media and propaganda",
+        "lesson": "Public institutions have used organised campaigns to disseminate information, mobilise action and shape opinion. In the United States, the Committee on Public Information operated during the First World War under George Creel and used channels including public speakers known as Four Minute Men.",
+        "detail": [
+          "Propaganda should be assessed by purpose, institutional control, evidentiary framing and effects. Do not confuse successful dissemination with verification or informed consent, or assume that all public-service messages work alike."
+        ],
+        "example": "A wartime commission uses speakers at existing venues and repeats short appeals across communities. Its programme files can show coordination; determining how listeners reacted requires distinct evidence.",
+        "check": {
+          "prompt": "What can the speaker schedule establish more directly than public opinion?",
+          "answer": "Where and when talks were planned and how organisers coordinated their delivery."
+        }
+      },
+      {
+        "topic": "Corporate counsel, professional institutions and ethics",
+        "lesson": "As organisations grew, some incorporated communication counsel into senior decision-making. Arthur W. Page's work at AT&T is associated with professional corporate communication grounded in institutional behaviour and responsiveness, not just message distribution.",
+        "detail": [
+          "Professional associations contributed training, ethical standards and shared vocabulary. Formation of institutions does not prove all members behave alike; distinguish professional aspirations, formal standards and observable compliance."
+        ],
+        "example": "A company repeats a reputation slogan while customer complaints reveal a systemic problem. Communication advice would be stronger if leadership changes the underlying service and then reports meaningful corrections.",
+        "check": {
+          "prompt": "Why would a slogan alone not solve the problem described?",
+          "answer": "The communicated promise conflicts with continuing behaviour that shapes reputation."
+        }
+      },
+      {
+        "topic": "Historical development of PR in Nigeria",
+        "lesson": "Nigerian PR history should be read from local institutions, media and social context. The Lagos chapter's founding account records formal inauguration in July 1963 under the name Public Relations Association of Nigeria. Treat this as one professional milestone, not the birth of all communication in Nigeria.",
+        "detail": [
+          "Professional organisation and statutory recognition are distinct developments. Compare association records with government documents and media reporting, keeping attention to how local conditions influenced the field."
+        ],
+        "example": "A student draws three points on a timeline: earlier communication work, formal inauguration of the professional association in July 1963, and later statutory recognition. The diagram avoids merging earlier activity and later recognition into one date.",
+        "check": {
+          "prompt": "Why should an inaugural date not be used to deny earlier communication activity?",
+          "answer": "An inauguration concerns a formal association, not the first instance of all relevant practice."
+        }
+      },
+      {
+        "topic": "Retrospective models and relationship history",
+        "lesson": "Analytical models can help compare practices across eras. Press agentry emphasises attention, public information emphasises one-way factual distribution, and two-way models add feedback. The asymmetric/symmetric distinction asks whether feedback guides only persuasion or also organisational adaptation.",
+        "detail": [
+          "These are categories, not a law that each institution proceeds through fixed stages. The same campaign can combine approaches. Classify evidence for a particular activity, avoid assigning motives solely from outcomes, and test actual channels for feedback and influence."
+        ],
+        "example": "A company sends factual notices, surveys customers to test slogans, and redesigns a service with a customer panel. These acts illustrate different communication relations; no single label fully describes the organisation.",
+        "check": {
+          "prompt": "Which act best illustrates feedback leading to organisational adaptation?",
+          "answer": "The service redesign developed with the customer panel."
+        }
+      },
+      {
+        "topic": "Digital-era change and evaluating historical claims",
+        "lesson": "Broadcast and later digital channels altered speed, distribution and visibility of responses. They did not erase gatekeeping or ethics: platforms, algorithms and information inequalities can shape exposure. More visible comments can be evidence of interaction but not necessarily of representative public opinion.",
+        "detail": [
+          "Use a consistent evaluation chain across eras: output describes materials delivered, attention or understanding concerns audience reception, and outcome concerns change beyond exposure. Attribution is difficult when other events or long-term trends could explain change."
+        ],
+        "example": "A service first issues a notice by radio, then uses a public online page to update and answer questions. It documents corrections and measures inquiries using consistent dates and definitions. Counting notices alone would not establish trust gains.",
+        "check": {
+          "prompt": "What should be measured beyond outputs to test increased understanding?",
+          "answer": "Audience comprehension or other reception evidence relevant to the message."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Public Relations programme courses",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+      },
+      {
+        "title": "Museum of Public Relations: historical timeline",
+        "url": "https://www.prmuseum.org/pr-timeline"
+      },
+      {
+        "title": "Public Relations Society of America: Accreditation Study Guide",
+        "url": "https://www.prsa.org/docs/default-source/accreditation-site/apr-study-guide.pdf"
+      },
+      {
+        "title": "Lagos NIPR chapter: founding account",
+        "url": "https://lagosnipr.com/nipr-history/"
+      }
+    ],
+    "url": "/study-resources/guides/prs-102-history-of-public-relations"
+  },
+  {
+    "code": "SOC 104",
+    "title": "SOC 104: Introduction to African Society and Culture revision guide",
+    "slug": "soc-104-african-society-and-culture",
+    "sections": [
+      {
+        "topic": "Society and culture",
+        "lesson": "Society concerns organised relationships among people. Culture includes learned meanings and skills that inform those relationships, alongside the objects through which people express them.",
+        "detail": [
+          "Do not assume a continent, country or ethnic label identifies one uniform way of life. Record place, time, participants and variation. Separate what people say should happen from what actually occurs."
+        ],
+        "example": "An apprenticeship workshop uses specialist tools and shared standards. Tools are material culture; standards are nonmaterial culture; obligations between apprentices and masters concern social organisation.",
+        "check": {
+          "prompt": "Why is a list of festival objects not a complete description of the event?",
+          "answer": "It leaves out meanings, roles and expectations."
+        }
+      },
+      {
+        "topic": "Kinship households and care",
+        "lesson": "Kinship describes recognised family connections, while household membership can be defined by residence or shared resources. Relatives may live apart; a household may include people who are not relatives.",
+        "detail": [
+          "Trace descent, residence, inheritance and authority separately. Record paid and unpaid care, and distinguish who performs a task from who controls the resources it requires. A community can trace membership through one line without using that same principle for every decision about property or public leadership."
+        ],
+        "example": "Two siblings in separate towns contribute to a parent's care. They form separate residential households, yet remain kin and share an obligation across residences.",
+        "check": {
+          "prompt": "Does matrilineal descent necessarily decide who occupies political offices?",
+          "answer": "No; the descent rule and rules of office need independent evidence."
+        }
+      },
+      {
+        "topic": "Language interaction and identity",
+        "lesson": "Language use varies with audience and purpose. Speakers can shift variety, register or language within a situation to express solidarity, respect or formality. Multilingual practice does not indicate confusion by itself.",
+        "detail": [
+          "Context is essential to interpreting meanings. Collect speakers' own descriptions of labels and uses. Translation decisions should be recorded, especially if a term has no exact counterpart."
+        ],
+        "example": "A student explains an exercise formally in class and informally to a friend in another language. The two choices reflect different contexts rather than conflicting understanding.",
+        "check": {
+          "prompt": "Does the language chosen for a speech prove which language the speaker uses at home?",
+          "answer": "No; language use often differs by setting."
+        }
+      },
+      {
+        "topic": "Oral knowledge memory and archives",
+        "lesson": "Oral testimony can provide accounts of experiences, names, locations and values. Songs, proverbs and narrated stories may have distinct purposes; one does not assess them all as literal chronologies.",
+        "detail": [
+          "Compare independent records, and preserve the conditions under which accounts were produced. A written archive has its own authors, interests and gaps. Agree to how recorded material may be used."
+        ],
+        "example": "Two elders recall a flood disrupted farming but disagree about the year. Record the differing dates rather than merging them, and use dated records to check the chronology.",
+        "check": {
+          "prompt": "Why can disagreement among testimonies be useful?",
+          "answer": "Different accounts can reveal contrasting experiences or purposes."
+        }
+      },
+      {
+        "topic": "Mobility and settlement",
+        "lesson": "Rural and urban places are connected by flows of people, resources and knowledge. Migration is not necessarily permanent, and a city resident may maintain ties to another home or community.",
+        "detail": [
+          "Investigate both pressures and opportunities. Changes in reported urban population can arise from movement, natural change or redrawn boundaries. Describe the geographic units used."
+        ],
+        "example": "A seasonal trader spends several months in town, returns home between trading periods and sends money during the season. Circular mobility explains these routines better than a single permanent relocation.",
+        "check": {
+          "prompt": "Does a city address establish that rural ties ended?",
+          "answer": "No; family, economic and residence practices may span places."
+        }
+      },
+      {
+        "topic": "Livelihood and exchange",
+        "lesson": "Livelihoods commonly combine wage work, self-employment, household labour, access to shared resources and transfers. Markets, reciprocal help and public distribution may coexist.",
+        "detail": [
+          "An economic account should consider unpaid work, time and practical access, not only recorded money. Examine obligations and inequality rather than assuming every transaction is anonymous or that informal work is unimportant."
+        ],
+        "example": "A savings association pools regular payments and hands each round to a different participant. Its rules and trust matter alongside the sums exchanged.",
+        "check": {
+          "prompt": "Why can paid wage totals underestimate labour?",
+          "answer": "Unpaid care and subsistence activities may be excluded."
+        }
+      },
+      {
+        "topic": "Ritual religion and belonging",
+        "lesson": "Rituals can mark transition, create solidarity, express hierarchy or contest social boundaries. Participation may carry different meanings for people in different roles. Study interpretations and social contexts.",
+        "detail": [
+          "Religious institutions can have goals beyond worship, such as education and charity. The existence of such functions does not make belief or service identical across organisations."
+        ],
+        "example": "At a coming-of-age event, relatives offer thanks, young people talk about duties and organisers stress continuity. Different actors can share the event without having identical motives.",
+        "check": {
+          "prompt": "Does counting participants reveal why each person attended?",
+          "answer": "No; numbers establish attendance but not individual meanings."
+        }
+      },
+      {
+        "topic": "Colonial encounters and social change",
+        "lesson": "Historical change is not uniform across places. Colonial policies interacted with existing institutions, local resistance and adaptation. Formal policy and everyday implementation may differ, including within the same administrative system.",
+        "detail": [
+          "Source forms have specific purposes. Official categories can obscure local perspectives. Contrast administrative documents with independent accounts and record the time and group each source describes."
+        ],
+        "example": "An old chiefly title persists as an administration adds new collection duties. The name is continuous, but duties and who can hold a chief accountable may change substantially.",
+        "check": {
+          "prompt": "Can a preserved title prove that authority continued unchanged?",
+          "answer": "No; selection, duties and oversight may have changed."
+        }
+      },
+      {
+        "topic": "Media exchange and representation",
+        "lesson": "Forms can circulate across places and be adapted selectively. Change may produce new combinations while maintaining earlier meanings or references. Avoid assuming exchange entails either uniformity or isolated tradition.",
+        "detail": [
+          "Media represent some people and settings rather than all. Document who produced a portrayal, which parts of social life were selected, how audiences interpret it and whether permission covers a new use."
+        ],
+        "example": "A musician combines digital production with a rhythm learned locally and names older performers in the credits. The form has travelled and changed while preserving identifiable relations and references.",
+        "check": {
+          "prompt": "Why not treat an advertisement as a complete account of a town?",
+          "answer": "Persuasive selection can omit ordinary variation and inconvenient viewpoints."
+        }
+      },
+      {
+        "topic": "Fieldwork comparison and ethics",
+        "lesson": "Sound fieldwork defines its question and population clearly, examines formal claims against practice and checks interpretations across sources. Reflexivity recognises that how researchers enter a setting affects what they can observe.",
+        "detail": [
+          "Consent covers specific collection and use, and people must be free to decline. Removing names alone may not prevent identification when precise details refer to a recognisable person."
+        ],
+        "example": "A researcher visits active youth clubs to understand participation. They also need evidence from young people unable to attend if they want to explain absence.",
+        "check": {
+          "prompt": "Why can a distinctive occupation make a supposedly anonymous interview identifiable?",
+          "answer": "People may connect rare details with a particular person."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Public Relations official programme table",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+      },
+      {
+        "title": "OpenStax Introduction to Sociology: culture",
+        "url": "https://openstax.org/books/introduction-sociology-3e/pages/3-introduction"
+      },
+      {
+        "title": "OpenStax Introduction to Sociology: sociological research",
+        "url": "https://openstax.org/books/introduction-sociology-3e/pages/2-introduction"
+      },
+      {
+        "title": "UNESCO General History of Africa",
+        "url": "https://www.unesco.org/en/general-history-africa"
+      }
+    ],
+    "url": "/study-resources/guides/soc-104-african-society-and-culture"
+  },
+  {
+    "code": "BIO 108",
+    "title": "Plant Images and Field Data: An Experimental Biology Workbook",
+    "slug": "dec04-bio108-plant-microscopy-and-ecology",
+    "sections": [
+      {
+        "topic": "Microscopy image scales",
+        "lesson": "A scale bar represents its labelled actual length in the specimen. Measure the image object and bar in the same on-screen units and scale their ratio.",
+        "detail": [
+          "Magnification is image size divided by actual size when the units match. An image zoom can make features larger to view but cannot restore details the original image did not resolve. A scale bar that grows with the image remains usable after resizing."
+        ],
+        "example": "A leaf image's 50 μm bar is 20 pixels long. A marked object spans 36 pixels, so the actual width is 36/20×50=90 μm.",
+        "check": {
+          "prompt": "How many micrometres are there in 0.25 mm?",
+          "answer": "250 μm."
+        }
+      },
+      {
+        "topic": "Plant tissues in prepared images",
+        "lesson": "Plant tissues can be distinguished by location and organisation. A useful identification cites multiple visible clues instead of relying on colour alone.",
+        "detail": [
+          "An epidermal layer often lies outside. Vascular tissue provides conducting and supporting structures. Xylem and phloem function differently, and their position can vary by organ or type of plant, so inspect context rather than learning one orientation as universal."
+        ],
+        "example": "In a labelled eudicot leaf cross-section, the outer surface layers are epidermis, while a vein encloses vascular tissues. A green region by itself is not sufficient evidence that a cell is a vessel or guard cell.",
+        "check": {
+          "prompt": "What is a useful first observation when identifying a possible epidermis?",
+          "answer": "Whether it forms an outer, continuous boundary layer."
+        }
+      },
+      {
+        "topic": "Stomata and leaf surfaces",
+        "lesson": "Stomata are pores bordered by guard cells. A density estimate counts pores per observed area; it is not the same as how open those pores are.",
+        "detail": [
+          "Compare equal known physical areas or convert to density. Preset an inclusion rule for boundaries, describe which leaf surface and leaf positions were sampled, and avoid generalising one image to a whole species."
+        ],
+        "example": "Nine pores are counted in 0.30 mm². Estimated stomatal density is 9/0.30=30 stomata/mm² for that field.",
+        "check": {
+          "prompt": "Does a denser field automatically imply wider pores?",
+          "answer": "No; number per area and aperture size are different measures."
+        }
+      },
+      {
+        "topic": "Plant leaf shape and growth summaries",
+        "lesson": "Biological form can be quantified with explicit landmarks. Measure length and width along stated axes, and treat repeated measures on one plant separately from data on many plants.",
+        "detail": [
+          "Growth can be reported as raw change, percent change from baseline, or rate per unit time. State which quantity is compared. Samples starting at different sizes may support different rankings on these measures."
+        ],
+        "example": "Leaf A increases from 10 to 14 cm². Change is 4 cm² and relative increase is 40%. A 20 to 24 cm² change is also 4 cm² but only 20%.",
+        "check": {
+          "prompt": "If a leaf's area grows from 12 to 15 cm², what is percent increase?",
+          "answer": "25%."
+        }
+      },
+      {
+        "topic": "Environmental conditions and interpretation",
+        "lesson": "An environmental variable can covary with an outcome without being its cause. Record relevant conditions and use independent comparisons when interpreting differences.",
+        "detail": [
+          "Light, moisture, temperature and soil conditions can be interrelated across field sites. Similar sampling effort and timing aid comparisons. Give the units, sampling grain and likely sources of bias before making a strong ecological inference."
+        ],
+        "example": "Shade plots have larger average leaves than sunny plots, but are also wetter. These observations don't isolate the effect of sunlight from that of moisture.",
+        "check": {
+          "prompt": "What is an example of a measured abiotic variable?",
+          "answer": "Soil moisture, temperature or light level, with a stated method."
+        }
+      },
+      {
+        "topic": "Vegetation counts in area samples",
+        "lesson": "A quadrat is a defined region for recording counts or cover. Population density is counted individuals divided by area observed. Frequency is the fraction of quadrats in which a taxon is found.",
+        "detail": [
+          "Counting rules matter when individuals are hard to distinguish. With unequal quadrat sizes, total count divided by total area gives an area-weighted pooled density, not the same result as averaging per-quadrat density equally."
+        ],
+        "example": "Four 0.50 m² quadrats contain 3, 0, 2 and 5 individuals of a defined type. Pooled density is 10/2.00=5/m²; frequency is 3/4=75%.",
+        "check": {
+          "prompt": "Does a type seen in most quadrats necessarily have the largest total number of individuals?",
+          "answer": "No; frequency tracks presence, not abundance."
+        }
+      },
+      {
+        "topic": "Transects and spatial pattern",
+        "lesson": "A transect is a defined line along which observations are located. Distance from a stated origin connects each observation to a spatial gradient.",
+        "detail": [
+          "Use consistent steps and clearly recorded positions for systematic observations. One transect can describe one path and cannot automatically represent a whole landscape. A belt covers specified width and area; a line intercept counts lengths intersected along the line."
+        ],
+        "example": "Along a 20 m line, a patch occupies a total of 5 m with no overlaps in the recorded profile. Its line-intercept cover is 25%.",
+        "check": {
+          "prompt": "What location convention makes two transects easiest to compare across an edge?",
+          "answer": "Use a clearly defined comparable origin and direction."
+        }
+      },
+      {
+        "topic": "Richness, evenness and survey effort",
+        "lesson": "Richness is the number of distinct types recorded under a stated classification. Evenness concerns how evenly observed individuals or cover are distributed among those types.",
+        "detail": [
+          "Survey effort affects what types are detected, particularly rare ones. Compare sites with like effort, detection method and identification certainty. Identical richness does not imply identical composition or evenness."
+        ],
+        "example": "Groups A and B each contain four recorded species. Counts 10,10,10,10 are more even than 37,1,1,1, even though both have richness four.",
+        "check": {
+          "prompt": "Can species richness be calculated simply by adding all individuals?",
+          "answer": "No; count distinct types, not total individuals."
+        }
+      },
+      {
+        "topic": "Interpreting independent plant data",
+        "lesson": "An explanatory variable describes a condition or grouping and a response variable describes the outcome measured. A comparison requires measurement rules and independent units suited to its question.",
+        "detail": [
+          "Plants from one shared setting can have correlated responses. Separation among planted units, observer masking when feasible, and recording relevant baseline differences all help interpretation. Correlation does not by itself identify mechanism."
+        ],
+        "example": "Four measurements on each of five plants make twenty readings but still only five plants. Comparing leaf traits at plant level uses those five independent units, if other dependencies are absent.",
+        "check": {
+          "prompt": "Why use the same outlined-image measurement method for both groups?",
+          "answer": "To avoid creating a difference solely through measurement."
+        }
+      },
+      {
+        "topic": "Figure reading and reproducibility",
+        "lesson": "A good record separates an image or raw count from a computed estimate and a biological inference. State the meaning of axes, labels and units.",
+        "detail": [
+          "Include the scale, sampling positions and counting rules where appropriate. Avoid selecting only striking images without explaining how fields were chosen. If results are approximate, make assumptions and uncertainties visible."
+        ],
+        "example": "Image regions have observed cover scores 20%, 30% and 40% using the same method and comparable units. Their arithmetic mean is 30%, but that number alone doesn't communicate spread or sampling design.",
+        "check": {
+          "prompt": "What details should accompany a representative scale-calibrated leaf image?",
+          "answer": "Physical scale, anatomical region, selection method and relevant labels."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Microbiology curriculum",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-microbiology/"
+      },
+      {
+        "title": "OpenStax Biology 2e: Plant Form and Physiology",
+        "url": "https://openstax.org/books/biology-2e/pages/30-introduction"
+      },
+      {
+        "title": "OpenStax Biology 2e: The Scope of Ecology",
+        "url": "https://openstax.org/books/biology-2e/pages/44-1-the-scope-of-ecology"
+      }
+    ],
+    "url": "/study-resources/guides/dec04-bio108-plant-microscopy-and-ecology"
+  },
+  {
+    "code": "CSC 210",
+    "title": "CSC 210: Human Computer Interaction revision guide",
+    "slug": "csc-210-human-computer-interaction",
+    "sections": [
+      {
+        "topic": "Usability and human-centred design",
+        "lesson": "Human-computer interaction studies how people use interactive systems. Usability concerns achieving goals effectively, efficiently and satisfactorily in a specified context, rather than the number of available features.",
+        "detail": [
+          "Identify the users, their tasks and the context in which the work happens. Treat design as a cycle of researching, prototyping, evaluating and revising, not as a fixed sequence ending at first implementation.",
+          "Learnability, efficiency, error recovery and satisfaction can change independently. A screen may be fast for experienced staff yet difficult for a new applicant; specify who and what is being evaluated."
+        ],
+        "example": "A campus portal team observes that applicants use inexpensive phones on unstable networks. It prototypes an application that saves progress and tests whether applicants can resume after a deliberate interruption.",
+        "check": {
+          "prompt": "Why is “easy to use” an insufficient design requirement?",
+          "answer": "It leaves the user group, task, context and measurable success criterion unspecified."
+        }
+      },
+      {
+        "topic": "Mental models, cues and feedback",
+        "lesson": "A mental model is a user's expectation of how the system behaves. Users derive it from experience, interface labels and visible effects; it may differ from the implementation.",
+        "detail": [
+          "A signifier tells a person where or how to act, while an affordance concerns what actions are possible in the relationship between actor and object. A clear label can signal an available action.",
+          "Feedback tells the user what happened after an action. Mapping concerns how controls relate to effects. Consistency supports transfer, but preserving a consistent mistake is not a good design outcome."
+        ],
+        "example": "When a learner taps Save, an immediate “Saved at 10:26” label and unchanged on-screen entry confirm the result more clearly than an unexplained disappearance of the button.",
+        "check": {
+          "prompt": "What should a feedback message identify after an action that may take time?",
+          "answer": "The current state, such as whether work is pending, succeeded or failed, without claiming success prematurely."
+        }
+      },
+      {
+        "topic": "Perception, attention and memory",
+        "lesson": "People divide limited attention between interface events and their primary work. Visual hierarchy helps relevant elements stand out without treating every item as equally urgent.",
+        "detail": [
+          "Grouping supports interpretation. Proximity tends to group nearby objects, whereas similarity groups objects sharing visible features. White space, headings and alignment can reinforce useful boundaries.",
+          "Recognition is often easier than unaided recall. Preserve context and externalise remembered state with labels, examples, histories and reversible selections rather than requiring memory of hidden codes."
+        ],
+        "example": "In a form, keeping a label closer to its own input than to neighbouring fields supports proximity; displaying the actual selected course beside “Confirm” supports recognition.",
+        "check": {
+          "prompt": "How can an interface reduce recall in a course search?",
+          "answer": "Show recent course names and visible examples instead of requiring users to remember exact course codes."
+        }
+      },
+      {
+        "topic": "Interaction techniques and efficiency",
+        "lesson": "Input method matters: touch, keyboard, mouse, voice and assistive technology present different affordances and constraints. Evaluate primary tasks with the methods users actually use.",
+        "detail": [
+          "Fitts's law models pointing time as rising with distance and falling with target width, all else fixed. Generously sized and appropriately spaced touch controls can improve selection.",
+          "Shortcuts can speed repeated actions for experts but should not be the only route to an important task. Direct manipulation presents meaningful objects and can provide immediate, reversible changes."
+        ],
+        "example": "A learner frequently advances through practice questions using a thumb. Place a reasonably large, clearly labelled Next button in a stable reachable location and support keyboard navigation separately.",
+        "check": {
+          "prompt": "Why is a shortcut alone insufficient as the only means to submit?",
+          "answer": "Some people may not discover it or may not be able to perform it; provide an operable visible control."
+        }
+      },
+      {
+        "topic": "Errors, prevention and recovery",
+        "lesson": "A slip is often an unintended execution despite the right goal; a mistake can arise from an incorrect goal or interpretation. Error types guide prevention more than assigning blame.",
+        "detail": [
+          "Constraints and tolerant input prevent some errors. When errors occur, local feedback, preserving data and clear recovery instructions help users continue. Use confirmation selectively for consequential, hard-to-undo actions.",
+          "Undo is useful when action reversal is safe; destructive actions with serious irreversible consequences need additional care. Error reports should avoid leaking sensitive detail."
+        ],
+        "example": "If students commonly enter a date using several regional formats, accept unambiguous alternatives and display the interpreted date before submission rather than silently guessing an ambiguous date.",
+        "check": {
+          "prompt": "Why confirm account deletion but not each ordinary navigation click?",
+          "answer": "Confirmation may reduce serious irreversible errors, while frequent needless alerts create friction and can be ignored."
+        }
+      },
+      {
+        "topic": "Accessibility and inclusive interaction",
+        "lesson": "Accessibility includes predictable keyboard operation, perceivable information, meaningful structure and compatible names, roles and values. WCAG organises guidance around perceivable, operable, understandable and robust.",
+        "detail": [
+          "Semantic HTML offers useful defaults: use a button for an action and initialise meaningful labels and state. Test keyboard use, visible focus, assistive technology and mobile layout, rather than relying exclusively on a scanner.",
+          "WCAG 2.2 Level AA uses at least 4.5:1 text contrast for ordinary text, subject to defined exceptions, and 3:1 for large-scale text. Do not rely on contrast numbers alone; verify language, ordering and alternative ways to perceive information."
+        ],
+        "example": "For an icon-only Search button, provide an accessible name, retain the native button element, verify Enter and Space activation, and ensure the focus indicator can be seen.",
+        "check": {
+          "prompt": "Why does an automated accessibility scan not establish that the whole user journey is accessible?",
+          "answer": "Many issues depend on meaning, focus behaviour and actual task context that need manual testing."
+        }
+      },
+      {
+        "topic": "Prototyping and user research",
+        "lesson": "A prototype makes a design idea testable before committing to a full build. Choose fidelity according to the question, not how impressive the prototype looks.",
+        "detail": [
+          "User research can include observation, interviews and testing. Recruit people representing important use contexts without equating a convenient sample with everyone.",
+          "Ask neutral questions and avoid teaching the interface during testing unless investigating training itself. Protect participant information, explain what is collected and allow people to decline."
+        ],
+        "example": "Before launching a new library flow, a team uses paper cards to learn which labels students expect. It then creates an interactive prototype to test what happens after keyboard selection and a simulated network pause.",
+        "check": {
+          "prompt": "What question can a paper prototype usually answer better than a load-time question?",
+          "answer": "Whether intended users recognise content, labels and the apparent task path."
+        }
+      },
+      {
+        "topic": "Evaluation methods and evidence",
+        "lesson": "Heuristic evaluation has evaluators inspect an interface against design principles. A cognitive walkthrough steps through a task from a new user's perspective. Neither is equivalent to testing with actual users.",
+        "detail": [
+          "Usability studies observe representative users performing tasks. Capture success, errors, time where appropriate and qualitative observations. Clarify whether time includes failed attempts or facilitator help.",
+          "Comparative experiments need consistent tasks, fair assignment and attention to order effects. Correlation observed after launch does not automatically show that a UI change caused the outcome."
+        ],
+        "example": "A team randomly assigns students to two forms with the same informational demands. It records first-attempt success and reports uncertainty as well as common error patterns.",
+        "check": {
+          "prompt": "Why does an expert review not on its own confirm user behaviour?",
+          "answer": "It predicts potential issues and should be complemented by observations from intended users on real tasks."
+        }
+      },
+      {
+        "topic": "Navigation and information structure",
+        "lesson": "Information architecture organises content so people can locate tasks and understand where they are. Labels and categories should use the expected language of relevant users, not only the organisation chart.",
+        "detail": [
+          "Navigation answers where the user is, where they can go and how they can return. Stable paths and visible current state support orientation; grouping and search each serve distinct discovery needs.",
+          "Responsive navigation should adapt without removing important destinations or requiring users to rely on inaccessible gesture-only controls. Evaluate the smallest realistic screens and keyboard operation."
+        ],
+        "example": "To help learners reach a guide, the course page shows its course code, level, current tab and a labelled “Study guide” action, with a back link to the same course rather than a generic homepage.",
+        "check": {
+          "prompt": "How do breadcrumbs complement a global menu?",
+          "answer": "They show the user's location within the hierarchy and link to relevant ancestors."
+        }
+      },
+      {
+        "topic": "Ethics and design trade-offs",
+        "lesson": "Design choices affect not only speed but also trust, autonomy, privacy and exclusion. A useful choice is informed, comprehensible and easily revisited when appropriate.",
+        "detail": [
+          "Interfaces should communicate meaningful consequences before commitment. Do not describe misleading methods as proven usability improvements just because acceptance rates rise.",
+          "Balance short-term metrics with the actual user outcome. Explain limitations openly in evaluations and prioritise meaningful fixes rather than optimising one measure in isolation."
+        ],
+        "example": "An announcement preferences screen gives “Subscribe” and “Not now” clear labels and makes it easy to review settings later. The experiment measures whether people understand what was selected, not just how many accept.",
+        "check": {
+          "prompt": "Why is a high click rate for a confusing choice not automatically a success?",
+          "answer": "Clicks may be accidental or coerced; understanding and autonomy matter as well as completion metrics."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Computer Science curriculum",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
+      },
+      {
+        "title": "MIT User Interface Design and Implementation",
+        "url": "https://ocw.mit.edu/courses/6-831-user-interface-design-and-implementation-spring-2011/"
+      },
+      {
+        "title": "W3C Web Content Accessibility Guidelines 2.2",
+        "url": "https://www.w3.org/TR/WCAG22/"
+      }
+    ],
+    "url": "/study-resources/guides/csc-210-human-computer-interaction"
+  },
+  {
+    "code": "THA 108",
+    "title": "THA 108: Introduction to Acting",
+    "slug": "tha-108-introduction-to-acting",
+    "sections": [
+      {
+        "topic": "Given circumstances and script evidence",
+        "lesson": "Given circumstances are the available facts and constraints of a scene: who is present, where and when it occurs, what just happened, and what relationships and rules affect it. Mark the facts that the text states, an inference that the text supports, and a choice the actor invents to fill a gap.",
+        "detail": [
+          "Circumstances inform behaviour but do not determine one valid interpretation. A rehearsal choice should remain compatible with the text and the production. When a choice cannot be supported, test an alternative under the same lines rather than rewriting facts silently."
+        ],
+        "example": "Imagine Ama enters a quiet office holding an unsigned form. The script shows the office closes in two minutes, so time pressure is given. Ama's guess that the clerk dislikes her is an inference the actor can test, not a fact guaranteed by the script.",
+        "check": {
+          "prompt": "If the script sets a scene at midnight, what kind of information is that?",
+          "answer": "A given circumstance; the actor may infer effects but should not change the time arbitrarily."
+        }
+      },
+      {
+        "topic": "Objectives obstacles and stakes",
+        "lesson": "An objective names something the character wants to achieve, ideally with a partner. An obstacle is what resists the attempt. Stakes identify why success or failure matters now. A playable objective gives the performer something concrete to try.",
+        "detail": [
+          "Separate the scene objective from a feeling. Wanting the partner to return an application is playable; wanting to look distressed is only a description of presentation. An actor can pursue a clear objective even when the character experiences mixed emotions."
+        ],
+        "example": "Imagine Sola needs her teammate to lend a laptop before a deadline. The teammate needs it too, so the partner's competing objective supplies resistance. Missing the submission supplies immediate stakes.",
+        "check": {
+          "prompt": "What objective could drive the line “Are you leaving already?”?",
+          "answer": "Get the partner to stay long enough to hear the request; the actual objective depends on context."
+        }
+      },
+      {
+        "topic": "Tactics beats and subtext",
+        "lesson": "A tactic is a means of pursuing an objective: persuade, distract, challenge or reassure are examples. A beat is a smaller unit of scene action often marked by changing information, tactic or attention. A beat boundary need not be a pause or line break.",
+        "detail": [
+          "Subtext is meaning beneath or beyond the literal words that the circumstances and actions support. It is not a secret translation every actor must invent for every sentence. Compare plausible readings and test which one fits the partner's response and the play."
+        ],
+        "example": "A character asks “You've got time, haven't you?” after a refusal. The line may sound casual, but the practical tactic might be to pressure the partner into staying. If the partner finally listens, uncertainty may give way to pleading or explaining.",
+        "check": {
+          "prompt": "How can two deliveries of identical words carry different subtext?",
+          "answer": "Timing, emphasis, action and relationship can give the words different practical intentions."
+        }
+      },
+      {
+        "topic": "Listening and improvisation",
+        "lesson": "Actor listening means registering what a partner actually communicates through words, timing and behaviour and letting that information influence the next playable action. It is not simply silence while rehearsing the next line mentally.",
+        "detail": [
+          "Improvisation works within an agreed premise and boundaries. A playable offer introduces material a partner can use. Accepting the premise does not mean the character must agree with every statement or that performers must accept boundary violations."
+        ],
+        "example": "If your partner says “the bus is here,” you can accept that event while arguing that neither character is ready to board. You keep the shared world while creating a new problem to play.",
+        "check": {
+          "prompt": "Can partners disagree in character while accepting an offer?",
+          "answer": "Yes. They can preserve the established event or premise while resisting its implications."
+        }
+      },
+      {
+        "topic": "Voice and speech",
+        "lesson": "Voice work for performance is about communicating action and text with clarity, intention and sustainable effort, not simply maximising loudness. Breath, resonance, articulation, pace and room conditions all contribute.",
+        "detail": [
+          "Projection should be comfortably supported, using vocal efficiency and suitable space or amplification. Accent coaching should distinguish intelligibility, character choices and respect for a speaker's existing language. There is no universal theatrical requirement to erase an accent."
+        ],
+        "example": "Read a request to a partner across a room at two different paces. If meaning is clear at the slower pace with comfortable effort, choose that pace rather than straining for more volume.",
+        "check": {
+          "prompt": "If distant listeners miss essential words, what can the performer check before pushing volume?",
+          "answer": "Pace, articulation, orientation, room acoustics and whether suitable amplification is available."
+        }
+      },
+      {
+        "topic": "Physical action and space",
+        "lesson": "Physical actions clarify relationships and intentions when they engage the circumstances. Gaze, orientation, gesture, stillness and distance need not be decorative; they can help the partner understand the action and the audience follow the event.",
+        "detail": [
+          "Blocking is planned placement and movement. Upstage and downstage typically refer to farther from and nearer to the audience in an end-stage or proscenium context; stage left and stage right conventionally use the performer's viewpoint while facing out. Agree orientation in nonstandard spaces."
+        ],
+        "example": "An actor moves toward the partner when requesting help, then holds distance after a refusal. Test how distance affects communication, sightlines and meaning rather than assuming one universal proxemic rule.",
+        "check": {
+          "prompt": "Why might an actor move during a line?",
+          "answer": "The move can execute an intention or respond to a change, not just decorate the speech."
+        }
+      },
+      {
+        "topic": "Ensemble cues and rehearsal",
+        "lesson": "An ensemble coordinates attention and action in service of the scene. Text, movement, technical and entrances can all be cued; identify what is observed, who acts, and what must be confirmed rather than relying on memory alone.",
+        "detail": [
+          "Rehearsal is a structured investigation followed by repeatable choices. Stage management can record and communicate agreed blocking and cues. Performers bring difficulties early and practise agreed recoveries instead of improvising risky changes during a show."
+        ],
+        "example": "If a sound effect normally follows a closed book, the team agrees which visible action constitutes the cue and how to handle a missed cue. A cue-to-cue rehearsal then tests the transitions and coordination without requiring every scene to run.",
+        "check": {
+          "prompt": "Why give a specific cue action rather than saying “around that speech”?",
+          "answer": "A clear trigger helps colleagues coordinate consistently and identify what failed."
+        }
+      },
+      {
+        "topic": "Camera and stage performance",
+        "lesson": "Stage and screen share objectives and responsive behaviour but differ in framing, audience distance, recording and continuity. A tight camera frame can show small eye movements; a stage audience across a room may need materially different means to see an action.",
+        "detail": [
+          "A mark gives actors a position for camera, light or sound coordination. An eyeline is the direction of gaze. Continuity requires matching relevant actions and prop states across takes that will be edited together, not forcing performers to reproduce every spontaneous feeling."
+        ],
+        "example": "If a mug changes hands between close-up and wide shot at different points in the dialogue, the edit may jump visibly. Log the hand, placement and timing while still pursuing the scene objective.",
+        "check": {
+          "prompt": "Why does a close-up not require bigger facial gestures by default?",
+          "answer": "The tight frame can register small changes clearly."
+        }
+      },
+      {
+        "topic": "Professional safety and feedback",
+        "lesson": "Professional rehearsal includes explicit agreement on boundaries and safety. Real contact, intimacy or staged conflict should be handled by appropriate agreed choreography and qualified supervision where needed; no performer must surrender real consent to portray fictional choices.",
+        "detail": [
+          "Constructive feedback describes observable behaviour, connects it to the work, and proposes something testable. An actor can clarify feedback and distinguish directorial choices, partner communication and personal boundaries."
+        ],
+        "example": "If a scene calls for an embrace, agree touch and choreography before performing it and give anyone a usable way to pause. Alternatives such as a shared look or changed distance can serve the same dramatic objective if contact is not agreed.",
+        "check": {
+          "prompt": "Does a character's consent automatically authorise physical contact by the performers?",
+          "answer": "No. Performers' real consent and agreed conditions are separate."
+        }
+      },
+      {
+        "topic": "Audition and reflective practice",
+        "lesson": "An audition is a limited opportunity to communicate a role-relevant choice, instructions permitting. Preparation includes reading instructions, understanding the material, and checking the space or recording setup. The actor can make purposeful choices without predicting a panel's private preferences.",
+        "detail": [
+          "Reflective practice links evidence to adjustments. After an exercise, identify what the partner or audience actually understood, which choices had that effect, and one targeted change to try. A log should capture learning rather than only self-judgment."
+        ],
+        "example": "After a practice read, compare audience reports of the character goal with your own intended goal. If the audience heard the words but missed the practical request, test changing the emphasis and tactic rather than assuming volume was the issue.",
+        "check": {
+          "prompt": "What should an acting reflection do after describing a problem?",
+          "answer": "Propose an adjustment and a way to observe whether it helped."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Public Relations 100-level curriculum",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+      },
+      {
+        "title": "BYU Theatre Education Database: Given Circumstances",
+        "url": "https://tedb-old.byu.edu/?page_id=5136"
+      },
+      {
+        "title": "University of Florida School of Theatre and Dance: Script Analysis",
+        "url": "https://arts.ufl.edu/site/assets/files/192627/tpp_4144_spring_2021_syllabus_tailor-1.pdf"
+      }
+    ],
+    "url": "/study-resources/guides/tha-108-introduction-to-acting"
+  },
+  {
+    "code": "GST 204",
+    "title": "GST 204: Communication in French",
+    "slug": "gst-204-communication-in-french",
+    "sections": [
+      {
+        "topic": "Greetings and forms of address",
+        "lesson": "Choose a greeting for the situation. Bonjour works in ordinary daytime or formal encounters. Bonsoir greets someone in the evening; bonne soirée wishes them a good evening as you part.",
+        "detail": [
+          "Use vous for a plural audience or polite distance, and tu for one familiar person when appropriate. Courtesy formulas such as s’il vous plaît fit a formal request."
+        ],
+        "example": "At a university office during the day: « Bonjour Madame, excusez-moi. Pourriez-vous m’aider, s’il vous plaît ? » This starts politely and explains the purpose without assuming familiarity.",
+        "check": {
+          "prompt": "How can you conclude a brief office visit politely?",
+          "answer": "« Merci de votre aide. Au revoir. »"
+        }
+      },
+      {
+        "topic": "Introductions and personal information",
+        "lesson": "Use s’appeler for names, être for identity or origin, avoir for age, and habiter or venir to describe where you live or come from.",
+        "detail": [
+          "Personal questions need context. When filling a French form, prénom means given name, nom de famille means family name, and adresse électronique is the email address."
+        ],
+        "example": "« Je m’appelle Yewande Adeyemi. J’ai vingt ans. J’habite à Oye-Ekiti, mais je viens d’Ibadan. » The sentences separate identity, age, current home and origin.",
+        "check": {
+          "prompt": "How do you give your university affiliation simply?",
+          "answer": "« Je suis étudiante à l’université » or « Je suis étudiant à l’université »."
+        }
+      },
+      {
+        "topic": "Present-tense actions",
+        "lesson": "Match a conjugated form to the subject. Common forms of être, avoir, aller and faire should be learned alongside patterns such as regular -er present endings.",
+        "detail": [
+          "French normally requires an expressed subject; il y a introduces what exists. For a near-future plan, conjugate aller and follow it with the infinitive."
+        ],
+        "example": "« Nous allons visiter le campus demain. Aujourd’hui, nous étudions à la bibliothèque. » The first sentence uses near future, the second present.",
+        "check": {
+          "prompt": "How do you say There are two rooms?",
+          "answer": "« Il y a deux salles. »"
+        }
+      },
+      {
+        "topic": "Questions and negation",
+        "lesson": "Questions can use intonation, est-ce que or inversion. Use qui for a person, où for place, quand for time, pourquoi for reason, and combien for amount or count.",
+        "detail": [
+          "In standard writing, ne and pas typically enclose the conjugated verb; ne becomes n’ before a vowel or mute h. Jamais is used in ne … jamais for never."
+        ],
+        "example": "« Est-ce que vous travaillez samedi ? Non, je ne travaille pas samedi. » The question raises a yes-or-no issue and the reply gives the negative.",
+        "check": {
+          "prompt": "Which expression starts a question about the reason for a delay?",
+          "answer": "« Pourquoi… ? »"
+        }
+      },
+      {
+        "topic": "Articles, agreement and quantity",
+        "lesson": "Learn the noun with its gender and article. Un/une introduce one unspecified item; le/la/l’ identify a definite singular item; les is the definite plural and des can introduce unspecified plural items.",
+        "detail": [
+          "Adjectives often agree in gender and number. Before a simple measure or quantity, de usually links the expression and the noun, as in un kilo de riz."
+        ],
+        "example": "« Voici une petite salle et deux petits bureaux. » Petite agrees with feminine singular salle; petits agrees with plural masculine bureaux.",
+        "check": {
+          "prompt": "How would you request two kilos of rice?",
+          "answer": "« Je voudrais deux kilos de riz. »"
+        }
+      },
+      {
+        "topic": "Dates, time and appointments",
+        "lesson": "French dates commonly use the day number before month. The first of a month uses premier. Day and month names are normally lowercase in running text.",
+        "detail": [
+          "Use à for clock time in an appointment, from an hour with de or starting at with à partir de. Distinguish avant (before) and après (after), and state any updated timing unambiguously."
+        ],
+        "example": "« Le rendez-vous est mardi 7 avril à quinze heures. » A rescheduling note can say « La réunion est reportée au jeudi suivant. »",
+        "check": {
+          "prompt": "What time is « neuf heures et demie »?",
+          "answer": "9:30."
+        }
+      },
+      {
+        "topic": "Directions, transport and location",
+        "lesson": "Use direction phrases as instructions: allez tout droit, tournez à gauche or traversez. Landmarks and relative expressions such as en face de, derrière and près de support navigation.",
+        "detail": [
+          "Specify transport with en bus or à pied where appropriate, and check the platform, direction and stops when reading announcements."
+        ],
+        "example": "« Allez tout droit jusqu’à la poste, puis tournez à droite. La bibliothèque est en face de la mairie. » The turning instruction and location are both anchored to landmarks.",
+        "check": {
+          "prompt": "What does « à côté de la banque » mean?",
+          "answer": "Next to the bank."
+        }
+      },
+      {
+        "topic": "Shopping, requests and service",
+        "lesson": "Je voudrais is a useful polite way to request an item or service. Clarify quantity, price, availability, payment method and any terms before accepting.",
+        "detail": [
+          "Combien costs ask amount; trop cher indicates excessive price; en stock indicates availability. Read what is included and distinguish cost of one item from the total."
+        ],
+        "example": "« Je voudrais deux cahiers. Combien coûtent-ils ensemble ? Puis-je payer par carte ? » The customer states quantity, checks total and asks about payment.",
+        "check": {
+          "prompt": "How could you ask for a receipt politely?",
+          "answer": "« Un reçu, s’il vous plaît. »"
+        }
+      },
+      {
+        "topic": "Reading notices and messages",
+        "lesson": "Identify sender, audience, place, time and required action. Look for limiting words like seulement, sauf and jusqu’à, because they change what the reader must do.",
+        "detail": [
+          "Read a whole short message before translating isolated words. Separate the main instruction from a different time window or contact for exceptions."
+        ],
+        "example": "« Les dossiers sont reçus lundi et mardi jusqu’à midi. Mercredi, contactez le secrétariat par téléphone. » Monday and Tuesday are submission days; Wednesday uses phone contact.",
+        "check": {
+          "prompt": "A notice says « réservé aux étudiants inscrits ». Who may use the service?",
+          "answer": "Registered students."
+        }
+      },
+      {
+        "topic": "Writing short messages and connecting ideas",
+        "lesson": "State purpose early, then give needed factual details and next action. For formal requests, use vous and a courteous greeting. Short notes can contain parce que for reasons, mais for contrast, and donc for consequence.",
+        "detail": [
+          "Distinguish asking someone to act from promising action yourself. When writing an update, say which time or detail changed and what should happen next."
+        ],
+        "example": "« Bonjour Madame, je serai absent ce matin parce que j’ai un rendez-vous. Puis-je récupérer le document cet après-midi ? Merci. » It gives the reason and asks a specific question.",
+        "check": {
+          "prompt": "Which word most directly introduces a reason?",
+          "answer": "« Parce que »."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Software Engineering curriculum (200 level, second semester)",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-software-engineering/"
+      },
+      {
+        "title": "France Éducation international: DELF A1 communication level",
+        "url": "https://www.france-education-international.fr/diplome/delf-tout-public/niveau-a1?langue=en"
+      },
+      {
+        "title": "Office québécois de la langue française: written negation",
+        "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23905/la-syntaxe/la-negation-et-la-restriction/generalites-sur-la-negation"
+      }
+    ],
+    "url": "/study-resources/guides/gst-204-communication-in-french"
   }
 ]
