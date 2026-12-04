@@ -4271,5 +4271,889 @@
       }
     ],
     "url": "/study-resources/guides/csc-307-operations-research"
+  },
+  {
+    "code": "MTH 203",
+    "title": "MTH 203: Set, Logic and Algebra revision guide",
+    "slug": "mth-203-set-logic-and-algebra",
+    "sections": [
+      {
+        "topic": "Set membership and operations",
+        "lesson": "A set represents distinct objects without order. Membership and inclusion answer different questions: one concerns individual objects and the other concerns every member of a set.",
+        "detail": [
+          "A subset A⊆B means every member of A belongs to B. The power set P(A) collects all subsets of A, including the empty set and A itself. With n elements there are 2ⁿ subsets.",
+          "Intersection selects objects in both sets; union selects objects in either, including both. Difference A∖B removes elements of B from A. Complements only make sense relative to a universe U."
+        ],
+        "example": "For U={1,2,3,4} and A={1,3}, the complement is {2,4}. If B={2,3}, A∩B={3} and A∪B={1,2,3}; then A∖B={1}.",
+        "check": {
+          "prompt": "What is the difference between ∅ and {∅}?",
+          "answer": "The former has zero members and the latter has one member, the empty set."
+        }
+      },
+      {
+        "topic": "Counting, Cartesian products and relations",
+        "lesson": "A Cartesian product A×B consists of ordered pairs with first coordinate from A and second from B. For finite sets its size is the product of the two sizes.",
+        "detail": [
+          "A binary relation on A is a subset of A×A. Reflexive relations contain every diagonal pair, symmetric relations allow reversal, and transitive relations allow chaining. An equivalence relation possesses all three properties.",
+          "To count a union of two finite sets, add their sizes and subtract the overlap once. In three sets, subtract pairwise overlaps and add back the triple overlap."
+        ],
+        "example": "Out of 40 students, 25 study computing and 18 study algebra, with 12 studying both. Then 25+18−12=31 study either and 9 study neither.",
+        "check": {
+          "prompt": "How many ordered pairs belong to {a,b}×{1,2,3}?",
+          "answer": "Six, since each of two first coordinates pairs with each of three second coordinates."
+        }
+      },
+      {
+        "topic": "Functions, composition and inverses",
+        "lesson": "A function assigns exactly one output to every member of its domain. The codomain lists permitted outputs; the range lists outputs actually attained.",
+        "detail": [
+          "Injectivity means distinct inputs have distinct outputs. Surjectivity means every codomain element is attained. A two-sided inverse exists exactly when the function is both injective and surjective.",
+          "Composition f∘g evaluates g first, then f. Track domains and inverse restrictions, particularly after discarding one branch of a noninjective function."
+        ],
+        "example": "For f(x)=2x+1 and g(x)=x² on the reals, (f∘g)(3)=19 but (g∘f)(3)=49. The order changes the operation.",
+        "check": {
+          "prompt": "Why does f(x)=x² from all reals to the nonnegative reals fail to be bijective?",
+          "answer": "It is onto but not one-to-one because x and −x have equal squares."
+        }
+      },
+      {
+        "topic": "Propositions and equivalences",
+        "lesson": "A proposition is a statement with a definite true or false value. Connectives determine the truth of compound expressions from their parts.",
+        "detail": [
+          "Implication P→Q is false only when P is true and Q false. It is equivalent to ¬P∨Q and to its contrapositive ¬Q→¬P, but not generally to its converse Q→P.",
+          "A tautology is true under every truth assignment. To refute a proposed equivalence it suffices to find one row on which the two sides differ. Use parentheses to maintain the scope of connectives."
+        ],
+        "example": "For P=true and Q=false, (P→Q) is false and (Q→P) is true. This single row refutes equivalence between implication and its converse.",
+        "check": {
+          "prompt": "When is P↔Q true?",
+          "answer": "Exactly when P and Q have the same truth value."
+        }
+      },
+      {
+        "topic": "Quantifiers and mathematical proofs",
+        "lesson": "Universal statements say all domain elements satisfy a property; existential statements need at least one witness. Negating a quantifier reverses its type and negates its predicate.",
+        "detail": [
+          "Order matters when quantified variables depend on each other. The expression ∀x∃y P(x,y) allows the witness y to depend on x; ∃y∀x P(x,y) requires one y that works for all x.",
+          "A counterexample refutes a universal statement. A direct proof starts from hypotheses; contrapositive proves an equivalent reversed negated statement. Mathematical induction establishes a base and a general step."
+        ],
+        "example": "“Every integer has a larger integer” is true by taking y=x+1. “There is one integer larger than every integer” is false: for any candidate y, use x=y+1.",
+        "check": {
+          "prompt": "Negate “for every student there exists a completed task.”",
+          "answer": "There exists at least one student for whom no task is completed, with the task domain unchanged."
+        }
+      },
+      {
+        "topic": "Boolean algebra",
+        "lesson": "Boolean algebra uses values 0 and 1 with operations such as AND, OR and NOT. In this chapter + means OR, multiplication means AND, and a prime denotes NOT.",
+        "detail": [
+          "Useful identities include x+x'=1, xx'=0, x+xy=x and x(x+y)=x. De Morgan laws convert complements of products and sums into combinations of complemented factors.",
+          "You can verify a simplified Boolean formula by truth table or derive it using identities while preserving equality at each step. A Boolean + is not ordinary integer addition, so x+x=x."
+        ],
+        "example": "Simplify xy+xy'. Factor x to obtain x(y+y')=x·1=x.",
+        "check": {
+          "prompt": "What is x+x in this Boolean notation?",
+          "answer": "x, because OR-ing a value with itself does not change it."
+        }
+      },
+      {
+        "topic": "Modular arithmetic and divisibility",
+        "lesson": "The relation a≡b mod n means n divides a−b. Remainders 0 through n−1 give standard representatives for integer congruence classes.",
+        "detail": [
+          "Addition and multiplication respect congruence classes. Cancelling a factor without checking invertibility can fail; an integer has a multiplicative inverse modulo n exactly when its greatest common divisor with n is one.",
+          "Euclid's algorithm preserves the gcd when replacing (a,b) by (b,a mod b). Back substitution gives a Bézout identity and can compute inverses modulo n."
+        ],
+        "example": "To find the inverse of 7 modulo 11, note 7·8=56=5·11+1, so 8 is an inverse. Multiplying a residue equation by 8 can cancel a factor 7.",
+        "check": {
+          "prompt": "Why can you cancel 3 modulo 10 but not automatically modulo 12?",
+          "answer": "gcd(3,10)=1 so 3 is invertible modulo 10; gcd(3,12)=3 so it is not invertible modulo 12."
+        }
+      },
+      {
+        "topic": "Groups and subgroups",
+        "lesson": "A group operation assigns a member of the set to every ordered pair, is associative, has a two-sided identity and gives each member a two-sided inverse. Commutativity is an extra property of abelian groups.",
+        "detail": [
+          "A subgroup is a subset that is itself a group under the inherited operation. Checking that a nonempty subset contains xy⁻¹ for all of its members x and y is sufficient.",
+          "An element's order is the least positive repetition yielding the identity, if it exists. In multiplicative notation a^n=e; in additive notation na=0. Do not confuse the order of an element with the number of elements in the full group."
+        ],
+        "example": "In ℤ under addition the set 4ℤ is a subgroup. It contains zero and the difference 4m−4n=4(m−n) stays a multiple of four.",
+        "check": {
+          "prompt": "Why are the strictly positive integers not a group under addition?",
+          "answer": "The additive identity zero is absent, along with additive inverses of positive elements."
+        }
+      },
+      {
+        "topic": "Cyclic groups, permutations and homomorphisms",
+        "lesson": "A cyclic group is generated by repeated applications of one element or its inverse. In ℤₙ under addition, k generates the group exactly when gcd(k,n)=1.",
+        "detail": [
+          "Permutations are bijections of a finite set and form a group under composition. A cycle returns to its starting point after its cycle length; disjoint cycles act independently and determine the order through their least common multiple.",
+          "A homomorphism preserves the group operation. The kernel consists of elements that map to the target identity; an injective homomorphism has a trivial kernel. The image consists of the attained elements."
+        ],
+        "example": "Reduction modulo 5 maps ℤ under addition onto ℤ₅ and preserves sums. The kernel is 5ℤ because those and only those integers map to the residue zero.",
+        "check": {
+          "prompt": "Is every cyclic group abelian?",
+          "answer": "Yes; multiplying powers of the same generator adds exponents, and integer addition is commutative."
+        }
+      },
+      {
+        "topic": "Rings, fields and algebraic structure",
+        "lesson": "A ring has an abelian additive group, an associative multiplication and distributive laws. The examples in this chapter have a multiplicative identity; multiplication need not be commutative in general.",
+        "detail": [
+          "A unit has a multiplicative inverse. A nonzero zero divisor can multiply another nonzero element to give zero. A field is a commutative ring with distinct zero and one in which every nonzero element is a unit.",
+          "Modulo a prime p, every nonzero residue is invertible, so ℤₚ is a field. Modulo a composite, nontrivial factors give nonzero zero divisors. Similar-looking modular systems may therefore have very different cancellation rules."
+        ],
+        "example": "In ℤ₁₀, 2·5=0 even though both factors are nonzero, so cancellation of 2 can fail. By contrast, in ℤ₇ every nonzero residue has a multiplicative inverse.",
+        "check": {
+          "prompt": "Is ℤ a field under ordinary operations?",
+          "answer": "No. For example 2 has no multiplicative inverse that is an integer."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Computer Science curriculum",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
+      },
+      {
+        "title": "OpenStax Contemporary Mathematics: Sets",
+        "url": "https://openstax.org/books/contemporary-mathematics/pages/1-1-basic-set-concepts"
+      },
+      {
+        "title": "MIT Mathematics for Computer Science",
+        "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/"
+      },
+      {
+        "title": "Judson Abstract Algebra",
+        "url": "https://abstract.ups.edu/"
+      }
+    ],
+    "url": "/study-resources/guides/mth-203-set-logic-and-algebra"
+  },
+  {
+    "code": "CHM 107",
+    "title": "Working with Measurements, Solutions and Laboratory Evidence",
+    "slug": "dec04-chm107-analytical-foundations",
+    "sections": [
+      {
+        "topic": "Safety and orderly records",
+        "lesson": "A laboratory result is useful only when the procedure is recorded and can be reproduced safely. Read instructions and labels before any work.",
+        "detail": [
+          "Use eye protection, follow supervision, and keep containers labelled with identity and concentration at minimum. Report spills or breakage immediately to the demonstrator; never assume an unlabelled substance is water. Consult local rules for separated waste streams."
+        ],
+        "example": "A student sees a clear liquid in an unlabelled beaker. The correct response is to notify the supervisor, not to sniff, taste, test informally, or continue using it.",
+        "check": {
+          "prompt": "What belongs beside an unusual event in the notebook?",
+          "answer": "What changed, the time or trial, and any justified response."
+        }
+      },
+      {
+        "topic": "Balance readings and density",
+        "lesson": "A balance measures mass. For a transparent result report the tare or use mass differences and keep readings with all supported displayed digits.",
+        "detail": [
+          "Mass difference is the filled mass minus the empty mass. Density is mass divided by volume and depends on temperature for many liquids. Avoid reporting more precision than either measurement supports."
+        ],
+        "example": "An empty vessel reads 31.247 g and the vessel with a sample reads 35.943 g. Sample mass is 4.696 g.",
+        "check": {
+          "prompt": "Would weighing a sample with its unrecorded container give sample mass?",
+          "answer": "No; record or tare the empty container first."
+        }
+      },
+      {
+        "topic": "Reading and choosing glassware",
+        "lesson": "Read volume with your eye at the liquid level. For a normal concave transparent meniscus, read its bottom instead of its highest edge.",
+        "detail": [
+          "Volumetric flasks are meant to contain one specified volume; transfer pipettes deliver a specified volume. Burettes deliver the difference between a final and an initial reading. Beakers are for holding and approximate volumes."
+        ],
+        "example": "A burette reads 2.15 mL before delivery and 25.80 mL after. The delivered volume is 23.65 mL.",
+        "check": {
+          "prompt": "Which glassware is designed to make one exact final solution volume?",
+          "answer": "A volumetric flask with a marked calibration line."
+        }
+      },
+      {
+        "topic": "Formula quantities and amount",
+        "lesson": "The mole is a count-based unit. Convert mass to amount with n=m/M and use formula subscripts and balanced coefficients for different relationships.",
+        "detail": [
+          "Subscripts describe the composition of one formula unit. Coefficients relate how many formula units participate in a balanced expression. Keep analytical amounts in mol or mmol without mixing unrelated masses."
+        ],
+        "example": "For glucose with M=180 g/mol for this example, 9.00 g represents 0.0500 mol.",
+        "check": {
+          "prompt": "What factor converts the amount of Na₂CO₃ formula units to amount of sodium atoms?",
+          "answer": "Multiply by two."
+        }
+      },
+      {
+        "topic": "Concentration and dilution",
+        "lesson": "Molarity is solute amount divided by total solution volume in litres, not by the volume of solvent alone.",
+        "detail": [
+          "Use c₁V₁=c₂V₂ for dilution with the same solute and no loss or reaction. Both volume units can match for the ratio; use litres when directly calculating moles from mol/L. Mix before withdrawing an aliquot."
+        ],
+        "example": "To prepare 100.0 mL of a 0.0500 M dilution from 0.200 M stock, the required portion is 25.0 mL.",
+        "check": {
+          "prompt": "What stays constant when a fixed aliquot is diluted without loss?",
+          "answer": "The number of moles of its solute."
+        }
+      },
+      {
+        "topic": "Titration endpoints and repeatability",
+        "lesson": "Titration uses an added standard to establish an unknown amount through a known amount ratio. Record initial and final volume rather than assuming the burette starts at zero.",
+        "detail": [
+          "Equivalence is the theoretical point where quantities meet the reaction ratio. An endpoint is the observed change used to approximate it. A preliminary rough run helps locate the endpoint, but reporting averages should use runs meeting the prescribed concordance rule."
+        ],
+        "example": "A rough run gives 21.1 mL and subsequent valid replicates give 20.36 and 20.40 mL. Using just the two concordant results gives mean 20.38 mL.",
+        "check": {
+          "prompt": "Should a clearly overshot trial be silently included with concordant repeats?",
+          "answer": "No; record it with the reason for exclusion and follow the laboratory rule."
+        }
+      },
+      {
+        "topic": "Acidity and indicator records",
+        "lesson": "pH is the negative base-ten logarithm of hydrogen-ion activity. For an elementary dilute solution exercise, concentration often approximates activity.",
+        "detail": [
+          "An indicator gives a range or a shift of colour, not arbitrary decimal precision. With a calibrated meter, follow the stated measurement conditions and note relevant calibration and temperature."
+        ],
+        "example": "For an ideal dilute exercise with [H⁺]=1.0×10⁻⁴ M, pH=4.00 from −log₁₀(10⁻⁴).",
+        "check": {
+          "prompt": "Which pH represents greater hydrogen-ion activity, 3 or 5?",
+          "answer": "pH 3, by a factor of 100."
+        }
+      },
+      {
+        "topic": "Separations and qualitative observations",
+        "lesson": "Choose a separation based on the property difference that matters. Filtration separates suspended solid from liquid; an ordinary paper filter does not remove ordinary dissolved ions.",
+        "detail": [
+          "A dissolved substance may crystallise when solubility changes; gravity settling and decantation only help if the solid settles sufficiently. Qualitative identification requires enough independent evidence to distinguish plausible alternatives."
+        ],
+        "example": "A mixture contains fine sand suspended in salt water. A suitable filter can collect sand, while dissolved salt mainly remains in the filtrate.",
+        "check": {
+          "prompt": "Does clear filtrate prove a liquid is chemically pure?",
+          "answer": "No; dissolved constituents can remain invisible."
+        }
+      },
+      {
+        "topic": "Mass fractions and gravimetric reasoning",
+        "lesson": "A mass fraction compares component mass with total sample mass. To express it as a percent, multiply the fraction by 100.",
+        "detail": [
+          "A difference measurement can estimate component mass only under the assumptions of the method. Residual moisture, loss of material, incomplete separation and contamination can shift the estimated recovery."
+        ],
+        "example": "A 10.0 g mixture delivers 2.50 g of an isolated dry component. If recovery is complete and pure, the mass fraction is 0.250 and composition is 25.0%.",
+        "check": {
+          "prompt": "What does a calculated isolated yield above 100% usually signal?",
+          "answer": "Wrong assumptions, contamination, remaining moisture, transcription or weighing error."
+        }
+      },
+      {
+        "topic": "Uncertainty, tables and reporting",
+        "lesson": "Distinguish random dispersion from consistent bias. Repetition helps assess random dispersion; calibration checks can reveal consistent offsets.",
+        "detail": [
+          "State units, retain reasonable raw precision, then round the final result consistently with the uncertainty. Label each table column and record unusual conditions. A small difference does not alone establish a meaningful change."
+        ],
+        "example": "A result of 12.4±0.3 mL makes 12.6 mL compatible with its stated interval, which spans 12.1 to 12.7 mL.",
+        "check": {
+          "prompt": "Does writing extra decimal places on a measured result make it more precise?",
+          "answer": "No; precision has to be supported by the instrument and measurement procedure."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Software Engineering curriculum",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-software-engineering/"
+      },
+      {
+        "title": "OpenStax Chemistry 2e: Measurement uncertainty, accuracy and precision",
+        "url": "https://openstax.org/books/chemistry-2e/pages/1-5-measurement-uncertainty-accuracy-and-precision"
+      },
+      {
+        "title": "OpenStax Chemistry 2e",
+        "url": "https://openstax.org/details/books/chemistry-2e"
+      }
+    ],
+    "url": "/study-resources/guides/dec04-chm107-analytical-foundations"
+  },
+  {
+    "code": "PAD 106",
+    "title": "PAD 106: Citizenship and State",
+    "slug": "pad-106-citizenship-and-state",
+    "sections": [
+      {
+        "topic": "State government and nation",
+        "lesson": "A state is a durable public order organised around a territory, population, institutions and a claim to ultimate governing authority. A government is the leadership and bodies exercising authority at a given time. Governments change without necessarily dissolving the state.",
+        "detail": [
+          "A nation is a community whose members understand themselves as sharing a political or cultural identity. State borders and national identities do not always coincide. A population can contain several such communities and many ways of belonging."
+        ],
+        "example": "If elections replace a cabinet and the courts, obligations and territorial institutions continue, distinguish a change of officeholders from extinction of the state.",
+        "check": {
+          "prompt": "Does replacement of a cabinet necessarily replace the state?",
+          "answer": "No. Political officeholders change while enduring public institutions may continue."
+        }
+      },
+      {
+        "topic": "Sovereignty power and legitimacy",
+        "lesson": "Sovereignty concerns ultimate public authority in a political order. Internally it concerns authority over a territory and its inhabitants; externally it concerns independence vis-à-vis other states. It is not a promise that every desirable policy can be enforced.",
+        "detail": [
+          "Power is a capacity to influence conduct or outcomes. Authority is recognised as a right to issue decisions. Legitimacy concerns acceptance or justification of that right, depending on the analytical question."
+        ],
+        "example": "A collector who demands payment under a clear legal mandate wields authority in a way that a person who extracts payment through a private threat does not. Both may affect conduct, but the grounds differ.",
+        "check": {
+          "prompt": "Can effective enforcement and legitimate authority differ?",
+          "answer": "Yes. People may comply out of fear without recognising a right to command."
+        }
+      },
+      {
+        "topic": "Citizenship and membership",
+        "lesson": "Citizenship is a legal relationship of membership linking a person to a state. It must be distinguished from residence, citizenship documentation, cultural belonging and access to every benefit. Each has its own criteria.",
+        "detail": [
+          "Membership can arise through rules about birth, registration or naturalisation. Nigeria's constitution groups its citizenship rules in Chapter III. Specific cases require checking the actual current text and applicable procedures, rather than assuming generic principles apply."
+        ],
+        "example": "Consider a citizen who emigrates and a noncitizen authorised to reside locally. Their residence patterns differ from legal membership, so ask separately where each resides and what status each holds.",
+        "check": {
+          "prompt": "A person has lived abroad for years. Does residence abroad alone prove loss of citizenship?",
+          "answer": "No. Residence and retention of nationality are distinct legal questions."
+        }
+      },
+      {
+        "topic": "Rights duties and ordinary law",
+        "lesson": "A right is a recognised claim or protected freedom; duties are obligations to act or refrain. Distinguish legal rights from moral claims and learn which institution can interpret an asserted legal right.",
+        "detail": [
+          "Civil rights limit unjustified interference and protect legal equality; political rights concern public participation and representation. Social and economic rights relate to conditions of life and opportunity. Particular legal effects and enforcement vary across instruments and jurisdictions."
+        ],
+        "example": "A public meeting application is denied without criteria. Ask what interests are protected, which decision-maker acted, which conditions the relevant rules permit, and what remedy exists. Do not assume all rights and institutions are interchangeable.",
+        "check": {
+          "prompt": "Why not label any desired service a legally enforceable right?",
+          "answer": "Its legal source, addressee, scope and remedy still have to be shown."
+        }
+      },
+      {
+        "topic": "Constitutions and checks",
+        "lesson": "A constitution sets out foundational rules of public power. Legislative, executive and judicial functions are distinct in principle, even though institutional arrangements often require cooperation and overlap.",
+        "detail": [
+          "Checks assign mechanisms that let institutions constrain, supervise or review one another. Separate functions do not mean the branches never interact. Independence also does not mean absence of legal duties or public accountability."
+        ],
+        "example": "If a legislature enacts a spending law, an executive department administers it, and a court reviews legality in a properly brought case, each exercises a different function on the same policy.",
+        "check": {
+          "prompt": "What makes judicial review a check rather than routine policy execution?",
+          "answer": "A court reviews whether public action complies with governing law rather than administering it as policy."
+        }
+      },
+      {
+        "topic": "Federalism and decentralisation",
+        "lesson": "Federalism distributes constitutionally recognised governing authority across national and constituent units. Decentralisation is broader and can include delegating administration without constitutional protection for an independent sphere.",
+        "detail": [
+          "Shared governance can bring decisions closer to residents but also create coordination problems. Identify who acts, who funds implementation, who sets standards, and which institution resolves disagreements rather than assuming every function follows the same pattern."
+        ],
+        "example": "If a national office sets service minimums and constituent units administer delivery, assess each function separately. Budget authority may differ from responsibility for opening the facility.",
+        "check": {
+          "prompt": "Does setting up branch offices automatically create a federation?",
+          "answer": "No. Distribution of offices alone does not establish constitutionally allocated authorities."
+        }
+      },
+      {
+        "topic": "Participation and accountability",
+        "lesson": "Civic participation includes voting, deliberation, complaints, associations and collective monitoring. Mechanisms differ in who can participate, which stage of policy they affect, and whether participation changes a decision.",
+        "detail": [
+          "Transparency refers to accessible information; accountability also asks for justification and whether consequences or corrections follow. An election is one accountability channel, not a substitute for between-election scrutiny."
+        ],
+        "example": "A council publishes a draft budget and invites feedback, then explains which proposals changed and why. That shows a more visible feedback loop than a hearing that accepts comments but never reports a decision.",
+        "check": {
+          "prompt": "What turns disclosure into stronger accountability?",
+          "answer": "A way to demand reasons and seek correction or consequences, not disclosure alone."
+        }
+      },
+      {
+        "topic": "African regional governance and rights",
+        "lesson": "African regional cooperation involves institutions and treaties agreed by states. A regional arrangement can support coordination or provide review in defined fields, without implying that national institutes disappear or that all competent bodies have identical roles.",
+        "detail": [
+          "The African Charter on Human and Peoples' Rights articulates individual rights, peoples' rights and duties. It is not the same instrument as a national constitution. A study of enforcement names the instrument, competent institution and relevant procedure."
+        ],
+        "example": "A researcher comparing civic participation in two countries can identify a regional common standard, then trace the distinct domestic rules and pathways in each jurisdiction rather than assuming uniform implementation.",
+        "check": {
+          "prompt": "Why distinguish an African regional charter from a country's constitution?",
+          "answer": "They are distinct legal instruments with distinct sources, scope and implementation routes."
+        }
+      },
+      {
+        "topic": "State formation and social contract",
+        "lesson": "State formation can result from several historical processes: administration, conflict, bargaining, consolidation and externally imposed boundaries. A normative social contract asks how authority might be justified, not necessarily when states first formed.",
+        "detail": [
+          "Concentration of tax and legal authority can expand administrative capacity while changing the bargaining position of communities. Compare effects and mechanisms using evidence rather than inferring a single historical path for all societies."
+        ],
+        "example": "One account traces archives of revenue and local agreements; another asks what rules fair and free persons could reasonably accept. The first is historical inquiry, the second normative justification.",
+        "check": {
+          "prompt": "Does a hypothetical social contract establish that all ancestors signed a real agreement?",
+          "answer": "No. It can be a device for assessing justified government."
+        }
+      },
+      {
+        "topic": "Inclusion public service and remedies",
+        "lesson": "Substantive inclusion means people can exercise rights and obtain services in practice, not only qualify on paper. Administrative burdens may appear as learning costs, duplicated documentation, travel, time or fear of unfair treatment.",
+        "detail": [
+          "Public remedies can include reconsideration, oversight or review under rules. Distinguish accessibility of information, speed of processing, procedural fairness, and whether a final remedy solves the problem."
+        ],
+        "example": "A support scheme requires users to understand a leaflet, upload IDs and return for a decision. Evaluate how many fall out at each step rather than counting awards only; different problems require different fixes.",
+        "check": {
+          "prompt": "Which metric can reveal whether an online form creates a first-step barrier?",
+          "answer": "Compare the share of eligible users who can begin and submit, alongside their feedback."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Public Administration 100-level curriculum",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-public-administration/"
+      },
+      {
+        "title": "OpenStax Introduction to Political Science",
+        "url": "https://openstax.org/details/books/introduction-political-science"
+      },
+      {
+        "title": "Nigeria Senate: Constitution Chapter III - Citizenship",
+        "url": "https://sccr.gov.ng/?p=183"
+      },
+      {
+        "title": "African Commission: African Charter on Human and Peoples’ Rights",
+        "url": "https://achpr.au.int/en/charter/african-charter-human-and-peoples-rights"
+      }
+    ],
+    "url": "/study-resources/guides/pad-106-citizenship-and-state"
+  },
+  {
+    "code": "MTH 202",
+    "title": "MTH 202: Elementary Differential Equations revision guide",
+    "slug": "mth-202-elementary-differential-equations",
+    "sections": [
+      {
+        "topic": "Order, linearity and solution checking",
+        "lesson": "A differential equation relates a function and one or more derivatives. An ordinary differential equation uses one independent variable; a partial differential equation can involve more.",
+        "detail": [
+          "The order is the largest derivative order present. Linearity means the dependent function and its derivatives appear to first powers, with no products between them, and coefficients may depend on the independent variable.",
+          "A solution must satisfy the equation throughout an interval where its terms are defined. A general family is not a particular solution until constants are fixed by suitable conditions."
+        ],
+        "example": "For y=Ce^(−2x), differentiating gives y'=−2Ce^(−2x), so y'+2y=0. If y(0)=3, choose C=3 to make the initial condition hold.",
+        "check": {
+          "prompt": "How do you check whether a claimed function solves an initial-value problem?",
+          "answer": "Differentiate it as required, substitute in the equation on the interval, and test the stated initial data."
+        }
+      },
+      {
+        "topic": "Separable equations",
+        "lesson": "A separable equation has form y'=g(x)h(y). On a region where h(y) is nonzero, divide by h(y) and integrate both sides with respect to their variables.",
+        "detail": [
+          "Dividing by h(y) can discard constant solutions at its zeros. Always check those equilibria against the original equation, not the divided one.",
+          "After integration use any initial condition to determine a constant and identify a domain. An implicit relation can be a valid solution description even when y cannot conveniently be isolated."
+        ],
+        "example": "For y'=2xy and y(0)=3, integrating dy/y=2x dx gives ln(y)=x²+C on the positive branch. Thus y=3e^(x²).",
+        "check": {
+          "prompt": "For y'=x(y−3), which constant solution would division by y−3 omit?",
+          "answer": "y=3, because its derivative and the right-hand side are both zero."
+        }
+      },
+      {
+        "topic": "Linear first-order equations",
+        "lesson": "For y'+p(x)y=q(x), an integrating factor turns the left side into a product derivative. Choose a nonvanishing μ satisfying μ'=pμ, usually μ=e^(∫p dx).",
+        "detail": [
+          "Multiply every term by μ to obtain (μy)'=μq. Integrate and divide by μ. If the original derivative coefficient is not one, first divide on an interval where that coefficient is nonzero.",
+          "The homogeneous solution corresponds to the integration constant after division by μ. Initial conditions choose a particular branch by setting that constant."
+        ],
+        "example": "For y'+2y=6, μ=e^(2x). Integration gives μy=3e^(2x)+C and y=3+Ce^(−2x). This shows convergence to 3 as x increases.",
+        "check": {
+          "prompt": "Why must a non-unit derivative coefficient be divided out before using μ=e^(∫p dx)?",
+          "answer": "The coefficient p refers to y after the equation has been normalised to unit coefficient of y'."
+        }
+      },
+      {
+        "topic": "Exact equations and substitutions",
+        "lesson": "A differential form M(x,y) dx+N(x,y) dy=0 is exact if it is the differential dF of a potential. Along a solution, F(x,y)=C.",
+        "detail": [
+          "With continuous first partials on a simply connected domain, M_y=N_x is a useful exactness criterion. Integrate M with respect to x and add an unknown function of y; then match F_y=N.",
+          "A Bernoulli equation y'+p y=q yⁿ becomes linear under v=y^(1−n), where the transformation is defined, when n differs from zero and one. Check any excluded zero branches separately."
+        ],
+        "example": "For (2x+y) dx+(x+2y)dy=0, M_y=N_x=1. Integrating the first term yields x²+xy+g(y); matching F_y=x+2y gives g=y² and solutions x²+xy+y²=C.",
+        "check": {
+          "prompt": "How do you recover the function of y after integrating M over x?",
+          "answer": "Differentiate the candidate F with respect to y, equate it to N and integrate the resulting expression for g'(y)."
+        }
+      },
+      {
+        "topic": "Second-order homogeneous equations",
+        "lesson": "A constant-coefficient homogeneous equation ay''+by'+cy=0 is solved via the characteristic polynomial ar²+br+c. Its roots describe a basis of homogeneous solutions.",
+        "detail": [
+          "Distinct real roots yield two exponentials. A repeated root r yields e^(rx) and xe^(rx). Roots α±iβ yield e^(αx)cos βx and e^(αx)sin βx.",
+          "Use initial values y(0) and y'(0) to fix the two coefficients when solving on a regular interval. The shape of the characteristic roots also explains decay, oscillation and growth."
+        ],
+        "example": "For y''+4y'+4y=0 the characteristic polynomial is (r+2)², so y=(C₁+C₂x)e^(−2x). A repeated exponent alone would provide only one independent function.",
+        "check": {
+          "prompt": "Why is a second basis function required at a repeated root?",
+          "answer": "A second-order homogeneous equation needs two independent solutions; duplicating the same exponential supplies only one."
+        }
+      },
+      {
+        "topic": "Forcing and particular solutions",
+        "lesson": "For a linear equation Ly=f, the solution family is any particular solution y_p plus the full homogeneous family. Linearity makes L(y_p+y_h)=f.",
+        "detail": [
+          "Undetermined coefficients tries a family matching the type of forcing, such as a polynomial, exponential or sine/cosine. If the default trial overlaps homogeneous modes, multiply by enough powers of x to avoid resonance.",
+          "These trial forms apply to constant-coefficient equations with suitable forcing. After choosing coefficients, substitute the result into the original equation."
+        ],
+        "example": "For y''−y=e^x, e^x is homogeneous. Try y_p=Axe^x; applying L gives 2Ae^x, so A=1/2.",
+        "check": {
+          "prompt": "Why cannot Ae^x solve y''−y=e^x for any A?",
+          "answer": "It is annihilated by the homogeneous operator, leaving zero rather than the required forcing."
+        }
+      },
+      {
+        "topic": "Modelling and equilibrium",
+        "lesson": "A model translates assumptions about a rate into a differential equation. Always declare units, the sign of net flow and any simplification such as constant ambient conditions.",
+        "detail": [
+          "The equation y'=ky models exponential change when the rate is proportional to the amount. For k<0, the characteristic time is 1/|k| and the half-life is ln(2)/|k|.",
+          "An equilibrium y*=constant satisfies f(y*)=0 in an autonomous model y'=f(y). Signs on either side decide whether nearby solutions move toward or away from it."
+        ],
+        "example": "For y'=−2(y−10), the equilibrium is 10. If y starts at 14, then y−10=4e^(−2t), so y approaches 10 from above rather than crossing it.",
+        "check": {
+          "prompt": "What does a negative rate below and a positive rate above an equilibrium imply?",
+          "answer": "Nearby solutions move away on both sides, so the equilibrium is repelling in that local phase-line model."
+        }
+      },
+      {
+        "topic": "Laplace transforms",
+        "lesson": "For suitable functions, the Laplace transform converts differentiation into algebraic operations in variable s. Initial data enter through the derivative rules.",
+        "detail": [
+          "The derivative transforms as L{y'}=sY−y(0); the second derivative is s²Y−sy(0)−y'(0). Solve algebraically for Y and invert through known transform pairs or partial fractions.",
+          "The transform of 1 is 1/s and the transform of e^(at) is 1/(s−a) in the appropriate half-plane. Linearity simplifies mixed forcing and initial terms."
+        ],
+        "example": "For y'+3y=0, y(0)=5, the transformed equation is (s+3)Y−5=0, hence Y=5/(s+3) and y=5e^(−3t).",
+        "check": {
+          "prompt": "What additional term appears in L{y'} besides sY?",
+          "answer": "The initial-value contribution −y(0)."
+        }
+      },
+      {
+        "topic": "Coupled linear systems",
+        "lesson": "A first-order system tracks several dependent variables. In a constant linear system u'=Au, a real eigenvector v with eigenvalue λ gives the solution u=e^(λt)v.",
+        "detail": [
+          "A two-dimensional system with two linearly independent eigenvectors can be expressed as a combination of their associated modes. Initial vector data set the coefficients by solving a linear algebra problem.",
+          "Second-order equations can be written as first-order systems by introducing velocity as a separate variable. Equilibria of a homogeneous system satisfy Au=0."
+        ],
+        "example": "For u'=[[2,0],[0,−1]]u and u(0)=(3,4), the system decouples: the first component is 3e^(2t), the second 4e^(−t). One mode grows despite the other decaying.",
+        "check": {
+          "prompt": "How do you write y''+3y'+2y=0 as a first-order system with x₁=y and x₂=y'?",
+          "answer": "x₁'=x₂ and x₂'=−2x₁−3x₂."
+        }
+      },
+      {
+        "topic": "Existence, uniqueness and solution intervals",
+        "lesson": "An equation may have a solution without having a unique one. Standard local results for y'=f(x,y) require continuity for existence, and a local Lipschitz condition in y gives uniqueness under the usual assumptions.",
+        "detail": [
+          "A coefficient singularity, a failure of the model to be defined, or a solution becoming unbounded can limit the interval of validity. A maximal interval is connected, contains the initial point, and cannot be extended as a solution past either finite endpoint.",
+          "An initial-value problem for a regular linear equation normally has unique solutions on the connected coefficient interval. A boundary-value problem can have zero, one or many solutions even with a regular linear equation."
+        ],
+        "example": "The family y=x²+C solves y'=2x everywhere; giving y(2)=3 fixes C=−1. In contrast, y'=x/y cannot be evaluated where y=0, even if an implicit solution's formula reaches that value.",
+        "check": {
+          "prompt": "Why can't a formula by itself establish that a solution crosses a singular point?",
+          "answer": "The ODE must be satisfied and defined at the crossing; a formula valid on a punctured interval does not establish that."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Computer Science curriculum",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
+      },
+      {
+        "title": "MIT Differential Equations Readings",
+        "url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/readings/"
+      },
+      {
+        "title": "MIT Differential Equations syllabus",
+        "url": "https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/pages/syllabus/"
+      }
+    ],
+    "url": "/study-resources/guides/mth-202-elementary-differential-equations"
+  },
+  {
+    "code": "CHM 108",
+    "title": "Analysing Chemical Measurements: A Practical Workbook",
+    "slug": "dec04-chm108-chemical-measurement-workbook",
+    "sections": [
+      {
+        "topic": "Sampling and controlled comparisons",
+        "lesson": "A run answers a question only if the comparison rules address the question and the sampled material represents what is being discussed.",
+        "detail": [
+          "Independent replicates start from separate prepared units. Several readings of the same tube mainly estimate instrument repeatability. Randomising measurement order can reduce confounding with instrument drift; known standards and blanks check different parts of a measurement."
+        ],
+        "example": "For a table comparing A and B, five separately prepared portions of each are ten preparation units. Reading each portion twice yields twenty readings, not twenty independent preparations.",
+        "check": {
+          "prompt": "Why assign one coded identifier to each original sample and preserve it on portions?",
+          "answer": "To trace observations and distinguish independent samples from aliquots."
+        }
+      },
+      {
+        "topic": "Heating curves and calorimetry",
+        "lesson": "In simple calorimetry q=mcΔT relates heat to mass, specific heat and temperature change. Define what system gains or loses energy before assigning a sign.",
+        "detail": [
+          "If a surrounding solution warms, its q is positive. A process releasing that heat has negative q under a simple energy-balance model. A real calorimeter may absorb energy, and heat exchange with the room can distort results."
+        ],
+        "example": "For 50.0 g water with c=4.18 J/(g·°C) and ΔT=2.00°C, q_water=418 J. If the vessel is negligible and no energy escapes, the process released 418 J.",
+        "check": {
+          "prompt": "When ΔT is written as final temperature minus initial temperature, is it positive during cooling?",
+          "answer": "No; it is negative."
+        }
+      },
+      {
+        "topic": "Solubility and recovery",
+        "lesson": "Solubility is an equilibrium concentration or amount under stated conditions. A rate change is not the same as a changed equilibrium limit.",
+        "detail": [
+          "A sample above equilibrium solubility can contain excess solid or be temporarily supersaturated. When solution conditions change, separately track dissolved and recovered mass, remembering that some solute generally remains dissolved."
+        ],
+        "example": "If solubility changes from 40 to 15 g per 100 g water and water mass stays 100 g, a saturated hot solution can yield at most about 25 g solid when equilibrated at the lower solubility.",
+        "check": {
+          "prompt": "Can rapidly stirring an ordinary sample be used as proof the equilibrium solubility increased?",
+          "answer": "No; stirring can speed approach to the same equilibrium."
+        }
+      },
+      {
+        "topic": "Reaction rates and graph interpretation",
+        "lesson": "An average rate is a concentration change divided by elapsed time. An instantaneous rate estimates the local slope on the trace.",
+        "detail": [
+          "For reactant disappearance use the negative of its concentration slope when reporting a positive disappearance rate. Compare ideal tests that differ in one factor, and calculate rates over comparable intervals or at comparable starting times."
+        ],
+        "example": "If a reactant drops from 0.120 M to 0.090 M in 15 s, the average disappearance rate is (0.120−0.090)/15=0.0020 M/s.",
+        "check": {
+          "prompt": "What quantity estimates the rate at one point on a smooth curve?",
+          "answer": "The local tangent slope, with its sign interpreted."
+        }
+      },
+      {
+        "topic": "Chemical equilibrium from observations",
+        "lesson": "At fixed conditions, reaction quotient Q is calculated like the equilibrium constant K from current activities. Comparing Q and K indicates the direction of net change for the stated reaction.",
+        "detail": [
+          "At equilibrium forward and reverse processes can continue with equal rates. Changing a concentration or total pressure may shift the equilibrium state; at fixed temperature this doesn't by itself change K for a given reaction."
+        ],
+        "example": "For A ⇌ B with K=3 and current B/A=0.5, Q<K so the net change favours making more B until equilibrium is reached.",
+        "check": {
+          "prompt": "Does equal forward and reverse rate require equal concentrations of reactants and products?",
+          "answer": "No; it is the rates that balance."
+        }
+      },
+      {
+        "topic": "Optical concentration measurements",
+        "lesson": "Transmittance is the fraction I/I₀. Absorbance is −log₁₀ of that fraction. In an appropriate dilute linear region, absorbance is proportional to concentration at fixed wavelength and path length.",
+        "detail": [
+          "Check a blank and standards spanning the intended concentration. Avoid assuming a linear calibration applies outside its tested range. Report whether unknown was diluted and how a correction factor was applied."
+        ],
+        "example": "A blank-corrected calibration is A=0.020c with c in mg/L. A sample reading of 0.36 gives 18 mg/L within that calibrated range.",
+        "check": {
+          "prompt": "What fraction of light is transmitted if A=1.000?",
+          "answer": "0.100, or 10%."
+        }
+      },
+      {
+        "topic": "Conductivity and ion evidence",
+        "lesson": "Conductivity reflects mobile charged species in solution. Charge, mobility, concentration and temperature can all matter.",
+        "detail": [
+          "Keep temperature and calibration consistent when comparing solutions. A signal is evidence of electrical conductance, not proof of one chemical identity. A mass concentration and a conductivity are different quantities."
+        ],
+        "example": "A reference reads 1,410 μS/cm while a sample reads 700 μS/cm at the same temperature. The reference is more conductive, but the result alone does not identify either dissolved material.",
+        "check": {
+          "prompt": "How many mS/cm are 1,500 μS/cm?",
+          "answer": "1.500 mS/cm."
+        }
+      },
+      {
+        "topic": "Paper chromatography reasoning",
+        "lesson": "A moving solvent carries substances relative to a stationary paper phase. Relative mobility depends on the analyte's interactions with both phases.",
+        "detail": [
+          "Rf is the distance travelled by the spot from the start divided by solvent-front distance from the same start, under specified conditions. Mark the solvent front promptly, compare only appropriately matched runs, and treat co-migration as evidence, not proof of identity."
+        ],
+        "example": "If a spot travels 3.6 cm and the front travels 8.0 cm, Rf=0.45.",
+        "check": {
+          "prompt": "Would Rf from a run with one solvent automatically apply to a different solvent?",
+          "answer": "No; it is method-dependent."
+        }
+      },
+      {
+        "topic": "Instrument calibration and quality control",
+        "lesson": "Calibration connects observed signal with a known quantity over a stated range. A check standard separate from calibration can help assess performance.",
+        "detail": [
+          "A blank estimates background. Replicates estimate spread. A reference addition or a reference sample evaluates whether the method recovers an expected change under comparable conditions. State all corrections, assume only what evidence supports, and preserve raw readings."
+        ],
+        "example": "If an independent added reference predicts a signal increase equivalent to 5.00 mg/L and the observed increase is 4.50 mg/L, the apparent recovery is 90.0%.",
+        "check": {
+          "prompt": "Does a linear-looking plot alone prove accuracy for unknown samples with different backgrounds?",
+          "answer": "No; differences in matrix and validation range can matter."
+        }
+      },
+      {
+        "topic": "Simple quantitative data review",
+        "lesson": "When reviewing an experiment, distinguish raw observations, derived quantities and interpretive statements. Preserve evidence sufficient to recalculate.",
+        "detail": [
+          "Use plots to inspect residuals and nonlinearity. Propagate measured uncertainty through major calculations using stated assumptions. A clean graph does not by itself make a fitted model appropriate."
+        ],
+        "example": "A repeated concentration estimate of 10.0±0.4 mg/L and a second 10.2±0.4 mg/L have overlapping intervals. A difference of 0.2 mg/L does not by itself establish a real change.",
+        "check": {
+          "prompt": "Why write a reason if a reading is excluded from a reported mean?",
+          "answer": "To maintain an auditable link between the complete observations and reported result."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Microbiology curriculum",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-microbiology/"
+      },
+      {
+        "title": "OpenStax Chemistry 2e: Calorimetry",
+        "url": "https://openstax.org/books/chemistry-2e/pages/5-2-calorimetry"
+      },
+      {
+        "title": "OpenStax Chemistry 2e: Rate Laws",
+        "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
+      },
+      {
+        "title": "OpenStax Chemistry 2e: Equilibrium Constants",
+        "url": "https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants"
+      }
+    ],
+    "url": "/study-resources/guides/dec04-chm108-chemical-measurement-workbook"
+  },
+  {
+    "code": "BUS 210",
+    "title": "BUS 210: Business Communication and Management",
+    "slug": "bus-210-business-communication-and-management",
+    "sections": [
+      {
+        "topic": "Communication and feedback",
+        "lesson": "Communication begins with an intended meaning, an encoded message and a receiver’s interpretation. Agreement on terms, choices of channel and feedback can affect whether the intended action happens.",
+        "detail": [
+          "Noise can be semantic, physical, technical or organisational. Feedback revealing what someone understood is more useful than a notification confirming receipt."
+        ],
+        "example": "A warehouse supervisor replaces send it soon with upload the signed returns sheet by 10.00 tomorrow and contact Ayo if any field is blank. The time, artefact and exception are now explicit.",
+        "check": {
+          "prompt": "Why should the supervisor ask for a brief readback?",
+          "answer": "It distinguishes shared interpretation from simple delivery of the instruction."
+        }
+      },
+      {
+        "topic": "Channels, direction and records",
+        "lesson": "Match a channel to the complexity, urgency, confidentiality and record needed. Work may move downward from managers, upward from staff or horizontally among peers.",
+        "detail": [
+          "Use an accessible documented record for decisions affecting multiple shifts. For urgent or sensitive matters, use an appropriate immediate or private channel and follow with a neutral record when needed."
+        ],
+        "example": "A dispatch manager calls the accounts lead about an urgent discrepancy. They agree on the temporary fix, then enter the owner and review cutoff in the official tracker.",
+        "check": {
+          "prompt": "What is the value of written follow-up after a complex call?",
+          "answer": "It preserves the agreed decisions and next steps rather than relying on memory."
+        }
+      },
+      {
+        "topic": "Listening, questions and cues",
+        "lesson": "Active listening includes allowing the other person to speak, paraphrasing their message and checking interpretations. Open prompts elicit detail; focused questions verify specific facts.",
+        "detail": [
+          "Facial expressions and gestures are not definitive evidence of agreement, intent or honesty. Consider context and seek observable facts."
+        ],
+        "example": "An assistant reports that queues grow when a second approval is delayed. Her supervisor asks her to walk through the last delayed order, then confirms which stage needs investigation.",
+        "check": {
+          "prompt": "Which question finds more information than is this process working?",
+          "answer": "Ask for an example of when it works and one of when it gets stuck."
+        }
+      },
+      {
+        "topic": "Professional writing",
+        "lesson": "Lead with purpose, make any request explicit and write for the reader. Use concrete dates, measurable details and a professional tone appropriate to the relationship.",
+        "detail": [
+          "Check names, facts, attachments and permissions. Distinguish established facts, uncertainty and forecasts. Use structure and useful labels to help readers scan the material."
+        ],
+        "example": "Change please deal with this soon to upload the reconciled March ledger by 14.00 Thursday and notify Amaka before noon if a source record is missing.",
+        "check": {
+          "prompt": "What should a busy recipient find quickly in a routine action email?",
+          "answer": "The requested action, essential context and deadline."
+        }
+      },
+      {
+        "topic": "Reports and recommendations",
+        "lesson": "A managerial report answers a specific question. Separate observations, interpretation and recommendations, and disclose data limits.",
+        "detail": [
+          "Use comparable figures, relevant time windows and clear labels. An executive summary should state the main implication and decision, not reproduce the full attachment."
+        ],
+        "example": "A report compares delivery costs and quality. The recommended low-cost pilot comes with a minimum on-time rate and a review date, reflecting both potential savings and uncertainty.",
+        "check": {
+          "prompt": "What explains whether two rates can be compared?",
+          "answer": "Their numerator, denominator, reporting period and measurement definitions."
+        }
+      },
+      {
+        "topic": "Meetings and presentations",
+        "lesson": "A meeting is useful when participants need to discuss evidence, coordinate shared actions or make a decision together. Routine announcements often work better in a documented message.",
+        "detail": [
+          "Use an agenda, relevant attendees and prepared materials. Close with decisions, owners, due dates and unresolved issues. Choose clear evidence and check audience understanding."
+        ],
+        "example": "A branch uses a written announcement for confirmed closing hours and a meeting for a staffing conflict the hours create. The meeting records one owner for the resulting roster.",
+        "check": {
+          "prompt": "What records responsibilities reliably after a meeting?",
+          "answer": "Minutes that name each agreed action, its owner and deadline."
+        }
+      },
+      {
+        "topic": "Feedback and conflict",
+        "lesson": "Useful feedback describes a concrete action and its effect, then gives room for the recipient’s account and a specific improvement. Fix the issue rather than attack a trait.",
+        "detail": [
+          "In conflict, separate positions from underlying interests. Confirm what is agreed, what remains open and who has authority to agree."
+        ],
+        "example": "A purchaser wants a lower price, while the supplier is concerned about unpredictable payment. They check delivery, price and payment terms separately rather than treating price as the only possible solution.",
+        "check": {
+          "prompt": "What information makes a feedback conversation actionable?",
+          "answer": "An observed event, its effect, the next behaviour and a review point."
+        }
+      },
+      {
+        "topic": "Management and delegation",
+        "lesson": "Planning sets objectives and methods, organising aligns work and resources, leading supports people, and controlling compares actual progress with goals.",
+        "detail": [
+          "Delegate responsibility along with realistic authority, access, checkpoints and escalation rules. The manager still oversees results without reapproving every routine decision."
+        ],
+        "example": "A manager delegates reconciliation, arranges report access, sets a Friday milestone and defines which discrepancies the assistant should escalate. This combines clear authority with oversight.",
+        "check": {
+          "prompt": "What must be defined beyond the task name when delegating?",
+          "answer": "Expected result, limits of authority, necessary resources and escalation point."
+        }
+      },
+      {
+        "topic": "Communication during change",
+        "lesson": "Identify affected groups and tell each what will change, why, when and what they should do. Tailor detail while keeping verified facts consistent.",
+        "detail": [
+          "Use an authoritative version, a feedback route and a plan for uncertain dates. Pilot results show where communication or a service needs improvement."
+        ],
+        "example": "For new pickup hours, customers get a start date and options, staff receive roster details, and couriers receive the new collection windows. The dates agree across messages.",
+        "check": {
+          "prompt": "Why use one authoritative change record?",
+          "answer": "It helps recipients find the latest verified instructions instead of competing copies."
+        }
+      },
+      {
+        "topic": "Ethical and accessible communication",
+        "lesson": "Share accurate evidence and material limits while avoiding unnecessary exposure of personal information. Follow approved routes for reporting, approval and correction.",
+        "detail": [
+          "Clear headings, relevant text alternatives and descriptive links help readers act. Use known channels to verify sensitive requests independently before changing records."
+        ],
+        "example": "A client update shows combined performance figures without attaching staff records. A later correction labels a previously omitted category and explains the revised count.",
+        "check": {
+          "prompt": "What is wrong with identifying staff whose personal details do not affect a business decision?",
+          "answer": "It exposes unnecessary information without improving the intended decision."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Business Administration curriculum (200 level, second semester)",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-business-administration/"
+      },
+      {
+        "title": "OpenStax Principles of Management: Process of Managerial Communication",
+        "url": "https://openstax.org/books/principles-management/pages/16-1-the-process-of-managerial-communication"
+      },
+      {
+        "title": "OpenStax Principles of Management: Talking, Listening, Reading, and Writing",
+        "url": "https://openstax.org/books/principles-management/pages/16-5-the-major-channels-of-management-communication-are-talking-listening-reading-and-writing"
+      }
+    ],
+    "url": "/study-resources/guides/bus-210-business-communication-and-management"
   }
 ]
