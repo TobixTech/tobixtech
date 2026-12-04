@@ -1,10 +1,10 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { SiteBrandLogo } from "@/components/site-brand-logo"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ArrowRight, BookOpen, Building2, Home, Menu, Sparkles, X, Search } from "lucide-react"
+import { ArrowRight, BookOpen, Building2, ClipboardCheck, Home, Menu, Sparkles, X, Search } from "lucide-react"
 import { ThemeToggle } from "@/components/theme-toggle"
 
 const navSections = [
@@ -42,37 +42,73 @@ const topLinks = [
 ]
 
 
+
+const mobileStops = [
+  { href: "/", label: "Home", Icon: Home },
+  { href: "/exam-practice", label: "CBT", Icon: ClipboardCheck },
+  { href: "/study-resources", label: "Study", Icon: BookOpen },
+  { href: "/accommodation", label: "Housing", Icon: Building2 },
+]
+
+const campusQuickLinks = [
+  { href: "/admission", label: "Admission Hub", description: "Entry requirements and JAMB guidance" },
+  { href: "/accommodation/roommate", label: "Roommates", description: "Find a student to share with" },
+  { href: "/news", label: "School Updates", description: "FUOYE notices and deadlines" },
+  { href: "/talk", label: "Tobix Talk", description: "Student discussions" },
+  { href: "/review-support", label: "Help & feedback", description: "Report a problem or share feedback" },
+]
+
 export function Navigation() {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [dockHidden, setDockHidden] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const campusDialog = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
-    let previous = Math.max(0, window.scrollY)
-    const onScroll = () => {
-      const current = Math.max(0, window.scrollY)
-      setScrolled(current > 8)
-      if (current <= 48) {
-        setDockHidden(false)
-        previous = current
-      } else if (Math.abs(current - previous) >= 12) {
-        setDockHidden(current > previous)
-        previous = current
-      }
-    }
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  // NEW: close the sheet on navigation / Escape, and lock page scroll while open
-  useEffect(() => { setMenuOpen(false); setDockHidden(false) }, [pathname])
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : ""
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setMenuOpen(false) }
+    setMenuOpen(false)
+    campusDialog.current?.close()
+    setMobileMenuOpen(false)
+  }, [pathname])
+
+  useEffect(() => {
+    if (!menuOpen && !mobileMenuOpen) return
+    const original = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && menuOpen) setMenuOpen(false)
+    }
     window.addEventListener("keydown", onKey)
-    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey) }
-  }, [menuOpen])
+    return () => {
+      document.body.style.overflow = original
+      window.removeEventListener("keydown", onKey)
+    }
+  }, [menuOpen, mobileMenuOpen])
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 64rem)")
+    const onLayoutChange = () => {
+      setMenuOpen(false)
+      campusDialog.current?.close()
+      setMobileMenuOpen(false)
+    }
+    desktop.addEventListener("change", onLayoutChange)
+    return () => desktop.removeEventListener("change", onLayoutChange)
+  }, [])
+
+  function openCampusMenu() {
+    const dialog = campusDialog.current
+    if (!dialog || dialog.open) return
+    dialog.showModal()
+    setMobileMenuOpen(true)
+  }
 
   const focusAccommodationSearch = () => {
     setMenuOpen(false)
@@ -95,7 +131,7 @@ export function Navigation() {
       )}
 
       <nav className="fixed left-0 right-0 top-0 z-50 pointer-events-none" aria-label="Primary navigation">
-        <div className={`mx-auto flex max-w-7xl items-center justify-between rounded-b-3xl border-x border-b border-border/60 bg-background/90 px-3 py-2.5 backdrop-blur-xl transition-shadow sm:px-8 ${scrolled ? "shadow-xl shadow-black/20" : "shadow-lg shadow-black/5"}`}>
+        <div className={`campus-header mx-auto flex max-w-7xl items-center justify-between rounded-b-3xl border-x border-b border-border/60 bg-background/90 px-3 py-2.5 backdrop-blur-xl transition-shadow sm:px-8 ${scrolled ? "shadow-xl shadow-black/20" : "shadow-lg shadow-black/5"}`}>
           <Link
             href="/"
             className="pointer-events-auto group flex shrink-0 items-center gap-3"
@@ -104,7 +140,10 @@ export function Navigation() {
             <SiteBrandLogo size={42} priority className="rounded-xl shadow-lg shadow-black/20 transition-transform duration-300 group-hover:scale-105" />
             <span className="flex flex-col leading-none">
               <span className="text-sm font-semibold tracking-tight text-foreground">TobixFuoye Hub</span>
-              <span className="mt-1 text-[10px] font-medium tracking-[0.12em] text-muted-foreground">By Ikeh Dominion</span>
+              <span className="mt-1 text-[10px] font-medium tracking-[0.12em] text-muted-foreground">
+                <span className="lg:hidden">FUOYE STUDENT HUB</span>
+                <span className="hidden lg:inline">By Ikeh Dominion</span>
+              </span>
             </span>
           </Link>
 
@@ -120,24 +159,22 @@ export function Navigation() {
             <button type="button" onClick={focusAccommodationSearch} aria-label="Search accommodations" className="hidden rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground lg:block"><Search className="h-4 w-4" /></button>
             <ThemeToggle />
             <Link href="/accommodation/request" className="hidden rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 lg:inline-block">Request a Room</Link>
-            {/* NEW: always-visible menu button (phones + desktop) */}
             <button
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
               aria-expanded={menuOpen}
               aria-controls="site-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-border/70 text-foreground transition-colors hover:bg-muted"
+              className="hidden h-11 w-11 items-center justify-center rounded-full border border-border/70 text-foreground transition-colors hover:bg-muted lg:flex"
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
 
-        {/* NEW: menu sheet */}
         <div
           id="site-menu"
-          className={`mx-auto max-w-7xl px-3 pt-2 transition-all duration-300 ${menuOpen ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"}`}
+          className={`mx-auto hidden max-w-7xl px-3 pt-2 lg:block transition-all duration-300 ${menuOpen ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-3 opacity-0"}`}
           aria-hidden={!menuOpen}
         >
           <div className="max-h-[calc(100dvh-75px)] overflow-y-auto rounded-2xl border border-border/70 bg-background/95 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl">
@@ -162,27 +199,66 @@ export function Navigation() {
         </div>
       </nav>
 
-      <nav aria-label="Mobile shortcuts" data-scroll-hidden={dockHidden && !menuOpen} className="mobile-dock fixed inset-x-3 bottom-[calc(.75rem+env(safe-area-inset-bottom))] z-30 mx-auto max-w-sm lg:hidden">
-        <div className="mobile-dock-surface grid grid-cols-4 gap-1 rounded-[1.5rem] p-1">
-          {[
-            { href: "/", label: "Home", Icon: Home },
-            { href: "/exam-practice", label: "Study", Icon: BookOpen },
-            { href: "/accommodation", label: "Housing", Icon: Building2 },
-          ].map(({ href, label, Icon }) => {
-            const active = isActive(href) || (label === "Study" && pathname.startsWith("/study-resources"))
-            return <Link key={href} href={href} aria-current={active ? "location" : undefined}
-              className="mobile-dock-tab">
-              <Icon size={18} aria-hidden="true"/>{label}
-            </Link>
-          })}
-          <button type="button" aria-controls="site-menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(open => !open)} className="mobile-dock-tab">
-            {menuOpen ? <X size={18} aria-hidden="true"/> : <Menu size={18} aria-hidden="true"/>}Menu
+      <nav aria-label="Mobile shortcuts" className="mobile-dock fixed inset-x-0 bottom-0 z-30 lg:hidden">
+        <div className="campus-dock-inner">
+          <div className="campus-stops">
+            {mobileStops.map(({ href, label, Icon }) => {
+              const active = isActive(href) || (href === "/study-resources" && pathname.startsWith("/study-resources/"))
+              return (
+                <Link key={href} href={href} aria-current={active ? "location" : undefined} className="campus-tab">
+                  <span className="campus-icon"><Icon size={17} aria-hidden="true" /></span>
+                  {label}
+                </Link>
+              )
+            })}
+          </div>
+          <button type="button" aria-controls="campus-directory" aria-expanded={mobileMenuOpen}
+            aria-haspopup="dialog" onClick={openCampusMenu} className="campus-tab campus-ticket">
+            <Menu size={17} aria-hidden="true" />
+            More
           </button>
         </div>
       </nav>
+
+      <dialog id="campus-directory" ref={campusDialog} aria-labelledby="campus-directory-title"
+        className="campus-directory" onClose={() => setMobileMenuOpen(false)}
+        onClick={(event) => { if (event.target === event.currentTarget) campusDialog.current?.close() }}>
+        <div className="campus-directory-inner">
+          <div className="campus-directory-heading">
+            <div>
+              <p>Campus directory</p>
+              <h2 id="campus-directory-title">Quick links</h2>
+            </div>
+            <button type="button" aria-label="Close campus directory" className="campus-directory-close"
+              onClick={() => campusDialog.current?.close()} autoFocus>
+              <X size={20} aria-hidden="true" />
+            </button>
+          </div>
+          <div className="campus-quick-links">
+            {campusQuickLinks.map(({href, label, description}) => (
+              <Link key={href} href={href} onClick={() => campusDialog.current?.close()} className="campus-quick-link">
+                <span><strong>{label}</strong><small>{description}</small></span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+          <details className="campus-all-links">
+            <summary>All site links</summary>
+            {navSections.map(({ title, items }) => (
+              <section key={title}>
+                <h3>{title}</h3>
+                {items.map(({ name, href }) => (
+                  <Link key={href} href={href} onClick={() => campusDialog.current?.close()}>{name}</Link>
+                ))}
+              </section>
+            ))}
+          </details>
+        </div>
+      </dialog>
 
     </>
   )
 }
 
 export default Navigation
+
