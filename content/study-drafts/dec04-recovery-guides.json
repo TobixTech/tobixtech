@@ -3259,5 +3259,1017 @@
         "url": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
       }
     ]
+  },
+  {
+    "code": "ENT 102",
+    "title": "ENT 102: Testing a Business Opportunity",
+    "slug": "ent-102-evaluating-business-opportunities",
+    "sections": [
+      {
+        "topic": "Spotting an opportunity",
+        "lesson": "An idea becomes worth investigating when a defined customer repeatedly faces a meaningful problem and an improved solution can reach them. Opportunity discovery begins with what people already do, not how much they praise an idea.",
+        "detail": [
+          "Write down who encounters the problem, how often, what the workaround costs, and what evidence could overturn your assumption. Focus on a specific situation before widening your market."
+        ],
+        "example": "A vendor sees students taking two bus trips to print registration forms. Her opportunity is not simply 'printing'; it is serving students who need documents near campus before a deadline.",
+        "check": {
+          "prompt": "What evidence would show the printing problem is repeated?",
+          "answer": "Document separate recent deadline incidents and what each student already spent to solve them."
+        }
+      },
+      {
+        "topic": "Customer discovery",
+        "lesson": "Ask open questions about recent behaviour and concrete situations. Avoid leading questions and pitches during the interview. Compare themes across interviewees and seek evidence that challenges your preferred answer.",
+        "detail": [
+          "Interview likely buyers and users separately when their incentives differ. Record examples, not just enthusiasm. The objective is to hear what already happened rather than collect promises."
+        ],
+        "example": "Ask “What did you do the last time your assignment file was too large to upload?” The answer reveals tools, constraints and effort without suggesting what someone should say.",
+        "check": {
+          "prompt": "How could you follow up the upload question without suggesting an answer?",
+          "answer": "Ask what the student tried next and whether that worked."
+        }
+      },
+      {
+        "topic": "Customer segments and market size",
+        "lesson": "Segmentation groups customers with similar needs, behaviour or constraints. A reachable segment is narrower than total potential demand. Estimate from transparent assumptions and realistic service capacity.",
+        "detail": [
+          "Bottom-up sizing multiplies identifiable buyers by relevant frequency and price, then checks penetration and capacity. Avoid mixing unit volume with revenue or human count with purchase count."
+        ],
+        "example": "If 100 reachable customers might each purchase twice monthly at ₦500, total segment spending on the offer is ₦100,000 per month at full take-up. A realistic launch forecasts only a fraction.",
+        "check": {
+          "prompt": "In the worked example, what spending is implied if one quarter of students buy?",
+          "answer": "25 buyers × two purchases × ₦500 means ₦25,000 per month."
+        }
+      },
+      {
+        "topic": "Competitors and alternatives",
+        "lesson": "Compare direct competitors, substitutes, in-house workarounds and doing nothing. Use the purchasing criteria that matter to customers, such as reliability, time, total cost and trust.",
+        "detail": [
+          "Observe real tradeoffs. An underserved segment is not simply one where another business is absent; lack of competition may also indicate low demand or difficult economics."
+        ],
+        "example": "A student may use a nearby shop, print at home, ask a friend, or submit digitally. A new printing service competes with each viable alternative, not just other shops.",
+        "check": {
+          "prompt": "Name one competitor you might miss if you only compare printing businesses.",
+          "answer": "A friend with a printer can solve the same job without a shop visit."
+        }
+      },
+      {
+        "topic": "Value proposition and prototype",
+        "lesson": "A value proposition connects an identifiable customer and job with a reliable improvement. Build the smallest demonstration that tests a risky assumption without pretending you have capabilities you do not have.",
+        "detail": [
+          "Prototypes are learning tools. Select their fidelity for the question: a paper prototype can test understanding, while a small live pilot can test reliability or willingness to pay."
+        ],
+        "example": "To test if students can reserve a collection slot quickly, use one simple booking page with two real slots. Measure whether a first-time user completes the task without help.",
+        "check": {
+          "prompt": "What would make the 15-minute collection test harder to interpret?",
+          "answer": "Helping users complete the booking while measuring whether they can finish unaided."
+        }
+      },
+      {
+        "topic": "Validation and decision rules",
+        "lesson": "Choose a metric that corresponds to the hypothesis. Set a success criterion before seeing results and log the denominator, test conditions and uncertainty.",
+        "detail": [
+          "Consider alternatives such as an A/B comparison, observed pilot purchase or open-ended interviews. Small pilots are directional; avoid declaring universal results from a small or convenience sample."
+        ],
+        "example": "A pilot tests whether users finish setup unaided: threshold 8 of 10 first-time users. Seven succeed. Treat the result as below that preregistered target and investigate failure points.",
+        "check": {
+          "prompt": "What should you record alongside the 7 successful setups?",
+          "answer": "Record all 10 eligible attempts, the achievement definition and the reasons for failures."
+        }
+      },
+      {
+        "topic": "Cost, contribution and break-even",
+        "lesson": "Revenue is money from sales; contribution is revenue minus variable costs. Fixed costs remain within the stated capacity range. If unit contribution is positive, break-even units equal fixed cost divided by unit contribution, rounded up.",
+        "detail": [
+          "Think beyond ingredients or supplies. Include packaging, incremental delivery, payment fees and refunds where relevant. Separate accounting profit from cash timing."
+        ],
+        "example": "A ₦900 service costs ₦600 for each completion and carries ₦6,000 fixed cost. Contribution is ₦300, so 20 sales cover the fixed cost.",
+        "check": {
+          "prompt": "If the worked example saves ₦100 per job, what is the revised break-even volume?",
+          "answer": "Contribution rises to ₦400 and ₦6,000/₦400 = 15 jobs."
+        }
+      },
+      {
+        "topic": "Pricing, channels and business models",
+        "lesson": "A business model explains how value reaches users and how the business captures revenue. Price must make sense to buyers and support costs. A channel needs to reach the segment without spending more than the value the acquisition creates.",
+        "detail": [
+          "Different methods include transaction pricing, subscription, usage-based or a commission. Select based on repeat behaviour, expected support and the service promise."
+        ],
+        "example": "If a trial costs ₦4,000 to reach 20 new paying users, acquisition cost is ₦200 per user. Compare it with the contribution you can realistically earn from a user.",
+        "check": {
+          "prompt": "If each of the 20 users generates just ₦150 contribution, does it cover the advert?",
+          "answer": "No. Aggregate contribution is ₦3,000 versus ₦4,000 acquisition cost."
+        }
+      },
+      {
+        "topic": "Operations, risks and cash timing",
+        "lesson": "Feasibility means the offer can be made and delivered reliably with available people, tools and suppliers. Record likely risks, their impacts, early warning signals and a workable mitigation plan.",
+        "detail": [
+          "Profit does not mean cash is on hand. Understand when suppliers are paid, customer cash arrives and deposits are owed back. Stress-test realistic delays."
+        ],
+        "example": "A vendor pays suppliers today but gets paid by customers next month. Even profitable orders can strain cash if the vendor cannot fund materials before collection.",
+        "check": {
+          "prompt": "What evidence would help plan for the supplier/customer payment gap?",
+          "answer": "Build a cash calendar with supplier due dates, expected receipts and reserves for delays."
+        }
+      },
+      {
+        "topic": "Decision, pitch and sustainable learning",
+        "lesson": "A go/no-go decision combines evidence on customer demand, feasibility, economics and risk. State uncertainty openly. A good pitch explains the problem, offer, differentiation, evidence and next milestone without claiming proof beyond what the pilot shows.",
+        "detail": [
+          "Use measurable milestones and limits. Change direction when evidence contradicts assumptions, while retaining records of what was tested and learned."
+        ],
+        "example": "A team can meet its next milestone by serving twenty repeat customers at positive unit contribution. It need not claim a large market until demand and operations have been tested.",
+        "check": {
+          "prompt": "What should the team claim if only twelve of the twenty repeat-customer targets are met?",
+          "answer": "Report twelve actual repeat customers, show the contribution, and explain the next test."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Accounting programme course listing",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-accounting/"
+      },
+      {
+        "title": "U.S. Small Business Administration: Plan your business",
+        "url": "https://www.sba.gov/counseling/plan-your-business/"
+      }
+    ],
+    "url": "/study-resources/guides/ent-102-evaluating-business-opportunities"
+  },
+  {
+    "code": "MTH 209",
+    "title": "MTH 209: Numerical Analysis revision guide",
+    "slug": "mth-209-numerical-analysis",
+    "sections": [
+      {
+        "topic": "Error and floating-point arithmetic",
+        "lesson": "A numerical answer usually approximates an exact mathematical target. Distinguish absolute error, which carries the target's units, from relative error, which scales the discrepancy by the magnitude of the target.",
+        "detail": [
+          "For nonzero true value x and approximation a, absolute error is |x−a| and relative error is |x−a|/|x|. Relative error with respect to zero is undefined; choose a tolerance based on meaningful units instead.",
+          "Floating-point roundoff comes from finite representation. Truncation error comes from replacing a process by a finite approximation, such as keeping only a few series terms. The difference of two already rounded close numbers can lose useful significant digits even when the subtraction itself is exact."
+        ],
+        "example": "For x=80 and a=78, the absolute error is 2 and the relative error is 2/80=0.025, or 2.5%. For a value whose true magnitude is only 4, the same absolute error would instead be 50%.",
+        "check": {
+          "prompt": "When the true value is zero, how should this introductory rule report accuracy?",
+          "answer": "Use absolute error; relative error divided by the true value is undefined."
+        }
+      },
+      {
+        "topic": "Bracketing and fixed points",
+        "lesson": "A sign-changing interval for a continuous function contains a zero by the intermediate value theorem. Bisection keeps a sign-changing half at each step, providing a known uncertainty width.",
+        "detail": [
+          "In bisection, test whether f(m)=0 before updating endpoints. If not, keep the endpoint whose sign differs from f(m). Starting with width W, after n halvings the remaining width is W/2^n; its midpoint is within half that width of a contained root.",
+          "A fixed-point iteration x_next=g(x) solves x=g(x). A mapping from a closed interval into itself with a Lipschitz constant strictly less than one is a contraction there, giving convergence to its unique fixed point for starting values in that interval."
+        ],
+        "example": "For f(x)=x²−6 on [2,3], the midpoint 2.5 gives 0.25. Because f(2)=−2, keep [2,2.5]; all subsequent bisection intervals continue to contain √6.",
+        "check": {
+          "prompt": "Why is ordinary bisection not certified by opposite signs across a pole?",
+          "answer": "The intermediate value theorem requires continuity across the bracket."
+        }
+      },
+      {
+        "topic": "Newton and secant methods",
+        "lesson": "Newton's update uses the x-intercept of the tangent at a current guess. Its power comes from local slope information; it is not a guaranteed bracket-preserving procedure.",
+        "detail": [
+          "Compute x_next=x−f(x)/f'(x), provided the derivative is nonzero. Near a simple root and under smoothness assumptions, convergence can be quadratic. A multiple root or unsuitable start can reduce the rate or lead to failure.",
+          "The secant method replaces the derivative by a slope through the two latest distinct points. It avoids derivative evaluation but divides by a potentially small difference of function values. Numerical iteration should use sensible stopping and failure tests, not only a maximum step count."
+        ],
+        "example": "To approximate √10 solve x²−10=0. From x=3 we get x_next=3−(9−10)/6=19/6≈3.1667, closer to √10≈3.1623.",
+        "check": {
+          "prompt": "What data does one secant update need besides the two points?",
+          "answer": "The two corresponding function values; it does not require an analytic derivative."
+        }
+      },
+      {
+        "topic": "Linear systems and pivoting",
+        "lesson": "Gaussian elimination transforms Ax=b to an equivalent triangular system. Back substitution then solves it from the last row upward.",
+        "detail": [
+          "Adding a multiple of one row to another does not change the solution set. Swapping rows is also equivalent; partial pivoting swaps the available row whose coefficient has largest magnitude in the pivotal column into pivot position.",
+          "A small residual b−Ax measures equation satisfaction, but it does not guarantee a small forward error for an ill-conditioned matrix. Poor conditioning is a property of the problem, whereas instability is a property of an algorithm."
+        ],
+        "example": "For x+y=5 and 2x+3y=13, subtract twice the first row from the second. This gives y=3, followed by x=2.",
+        "check": {
+          "prompt": "How does partial pivoting handle a zero first pivot when another row has a nonzero coefficient there?",
+          "answer": "Swap a row with a nonzero first-column entry into the first pivot position."
+        }
+      },
+      {
+        "topic": "Iterative linear algebra",
+        "lesson": "Jacobi and Gauss–Seidel compute sequential approximations to Ax=b rather than eliminating the full matrix. Both rearrange each equation to solve for its diagonal variable.",
+        "detail": [
+          "Jacobi uses only the preceding iterate's components throughout an update. Gauss–Seidel substitutes updated components immediately. Neither is universally convergent; for example strict row diagonal dominance is a common sufficient condition.",
+          "A stopping rule should consider residual magnitude as well as changes between iterates. Iteration is especially valuable when storing and transforming a dense copy would be wasteful for a sparse matrix."
+        ],
+        "example": "For 4x+y=9 and x+3y=7, start at (0,0). Jacobi gives (9/4,7/3). Gauss–Seidel updates x to 9/4 before computing y=(7−9/4)/3=19/12.",
+        "check": {
+          "prompt": "From (0,0) in this example, why does Gauss–Seidel produce a different first y value?",
+          "answer": "It uses the new x=9/4 rather than the old x=0."
+        }
+      },
+      {
+        "topic": "Interpolation and extrapolation",
+        "lesson": "Interpolation constructs a function agreeing with specified values at the nodes. Polynomial interpolation on n distinct nodes yields a unique polynomial of degree at most n−1; equally many repeated nodes do not give the same guarantee without extra conditions.",
+        "detail": [
+          "Linear interpolation uses an interval's two neighboring endpoints. Lagrange basis polynomials equal one at their own node and zero at the others. Newton divided differences allow previous work to be reused when adding a node.",
+          "Global high-degree interpolation can oscillate, especially with equally spaced samples near their endpoints. Extrapolation outside the sample interval may be inaccurate even if the function fits every interpolation node."
+        ],
+        "example": "Between (2,5) and (6,13), the slope is 8/4=2. At x=3, the interpolated value is 5+2(3−2)=7.",
+        "check": {
+          "prompt": "What is the defining requirement of an interpolating polynomial at each observed node?",
+          "answer": "It takes that node's observed value exactly."
+        }
+      },
+      {
+        "topic": "Numerical differentiation",
+        "lesson": "Finite differences use nearby values to estimate derivatives. The forward difference uses x and x+h; the central difference averages the slope across x−h and x+h.",
+        "detail": [
+          "For smooth functions, forward difference (f(x+h)−f(x))/h usually has first-order truncation error. The central first derivative (f(x+h)−f(x−h))/(2h) typically has second-order truncation error. A second derivative can be approximated by (f(x+h)−2f(x)+f(x−h))/h².",
+          "Smaller step sizes reduce truncation error until roundoff or observation noise dominates. With noisy data, subtracting nearly equal values and dividing by tiny h can amplify the noise considerably."
+        ],
+        "example": "For f(x)=x² at x=3 with h=.2 the central first derivative is (3.2²−2.8²)/.4=6, exact for this quadratic with exact arithmetic.",
+        "check": {
+          "prompt": "What can go wrong if h is extremely small in floating-point differentiation?",
+          "answer": "Roundoff in f(x+h)−f(x) and division by tiny h can dominate the error."
+        }
+      },
+      {
+        "topic": "Numerical quadrature",
+        "lesson": "Quadrature estimates a definite integral by weighting function samples. The trapezoid rule integrates the straight line joining endpoints, while Simpson's rule uses a parabola on each two-subinterval panel.",
+        "detail": [
+          "For uniformly spaced nodes, composite trapezoid uses weights 1,2,...,2,1 times h/2. Composite Simpson needs an even number of subintervals and weights 1,4,2,4,...,2,4,1 times h/3.",
+          "Under smoothness assumptions trapezoid is typically second order globally and Simpson fourth order. Exactness for lower-degree polynomials gives a quick independent test of an implementation."
+        ],
+        "example": "For f(x)=x² on [0,2], one Simpson panel with h=1 gives (1/3)(0+4·1+4)=8/3, the exact result.",
+        "check": {
+          "prompt": "Can standard composite Simpson's 1/3 rule cover five equal subintervals without mixing rules?",
+          "answer": "No, the number of subintervals must be even."
+        }
+      },
+      {
+        "topic": "Ordinary differential equation steps",
+        "lesson": "An initial-value problem gives y'=f(t,y) and an initial value. Explicit methods move from one known point to the next by sampling the slope function.",
+        "detail": [
+          "Euler takes y_next=y+h f(t,y). The explicit midpoint scheme evaluates a predicted midpoint before using that slope for the full update. Heun's method averages the slopes at the start and the Euler-predicted endpoint.",
+          "Smaller h often improves accuracy, but stability also matters. On y'=λy, Euler multiplies each step by 1+hλ; for real λ<0 the computed values decay only when |1+hλ|<1."
+        ],
+        "example": "For y'=t+y with y(0)=2 and h=.1, Euler takes slope 2 and gives y(.1)≈2+.1·2=2.2. On the next step the slope uses both the new time and new y.",
+        "check": {
+          "prompt": "What distinguishes local truncation error from global error in stepping?",
+          "answer": "Local error concerns one step starting from exact data; global error includes accumulated effects."
+        }
+      },
+      {
+        "topic": "Algorithm diagnostics and conditioning",
+        "lesson": "Treat diagnostics as part of numerical solving. An apparently converged iteration should be checked against the original model, not just the sequence of guesses or displayed digits.",
+        "detail": [
+          "Conditioning relates sensitivity of the exact solution to input perturbations. Stability describes how numerical errors propagate in a particular computation. A stable method can still find a result sensitive to input uncertainty if the underlying problem is ill conditioned.",
+          "When exact answers are unavailable, compare refinements, check invariants, consider independent procedures, and retain units. When observed convergence rates stall under refinement, inspect conditioning, roundoff and model assumptions before claiming accuracy."
+        ],
+        "example": "Suppose a second-order approximation gives estimates 1.24 and 1.21 at h and h/2. If the leading error law applies, the finer error has estimated magnitude |1.24−1.21|/3=.01.",
+        "check": {
+          "prompt": "Does increasing working precision fix an uncertain input amplified by ill conditioning?",
+          "answer": "No; it reduces arithmetic roundoff, not uncertainty in the supplied input."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Computer Science curriculum",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
+      },
+      {
+        "title": "MIT 18.330 Introduction to Numerical Analysis",
+        "url": "https://math.mit.edu/icg/resources/teaching/18.330/"
+      },
+      {
+        "title": "MIT Numerical Analysis notes",
+        "url": "https://math.mit.edu/icg/resources/notes330.pdf"
+      }
+    ],
+    "url": "/study-resources/guides/mth-209-numerical-analysis"
+  },
+  {
+    "code": "PAD 110",
+    "title": "PAD 110: Element of Sociology",
+    "slug": "pad-110-element-of-sociology",
+    "sections": [
+      {
+        "topic": "Theory and social evidence",
+        "lesson": "Sociology uses systematic observation to assess how institutions, networks and meanings shape human conduct. Separate a claim about a pattern from a claim about why it occurs. Explanations must identify a mechanism that can be compared with alternatives.",
+        "detail": [
+          "Functional approaches examine consequences for coordinated social life; conflict approaches examine unequal resources and bargaining power; interactionist approaches attend to meanings negotiated in encounters. None licenses assuming a pattern is beneficial, inevitable or consciously intended."
+        ],
+        "example": "In a shared lecture hall the timetable helps students coordinate, but its allocation may favour departments that negotiate strongly, and the meaning of arriving late varies across groups. These are three different explanations to investigate rather than three names for the same observation.",
+        "check": {
+          "prompt": "A school badge gains meaning when students interpret it as a sign of responsibility. Which lens is closest?",
+          "answer": "Symbolic interactionism, because the explanation turns on interpreted meaning."
+        }
+      },
+      {
+        "topic": "Culture and representation",
+        "lesson": "Culture includes shared meanings, practices and possessions; it is neither inherited in a fixed form nor uniform within a community. Values are standards of desirability, while norms are more specific expectations of behaviour.",
+        "detail": [
+          "Language and symbols can carry different meanings across settings. Cultural relativism begins by interpreting a practice in context; it does not require endorsing everything observed or ignoring its consequences."
+        ],
+        "example": "A water bottle can be a material object and also a symbolic signal of membership when its design is associated with a campus group. Researchers would ask participants how they interpret it, not assume that every observer assigns the same meaning.",
+        "check": {
+          "prompt": "Which is a norm: valuing respect or greeting an elder in a locally expected way?",
+          "answer": "The specific greeting is the norm; respect is the underlying value."
+        }
+      },
+      {
+        "topic": "Families and education",
+        "lesson": "Family and education are institutions: patterned arrangements that organise care, learning, socialisation and allocation of responsibilities. Their structures vary across historical and economic settings.",
+        "detail": [
+          "Education transmits explicit curriculum and tacit lessons about punctuality, competition and authority. Family care can involve kin beyond the household, and the distribution of paid and unpaid work is socially organised rather than uniform."
+        ],
+        "example": "Two students have identical class times; one spends evenings supervising children, while the other has free study time. Comparing only their study hours misses how household responsibilities constrain the available hours.",
+        "check": {
+          "prompt": "Why distinguish households from families?",
+          "answer": "A household shares a living arrangement; family or kin ties may extend across dwellings."
+        }
+      },
+      {
+        "topic": "Class and mobility",
+        "lesson": "Stratification is durable inequality in socially valued resources and opportunities. Income is a flow measured over time; wealth is a stock of assets minus liabilities. Social class is not captured perfectly by a single amount.",
+        "detail": [
+          "Intergenerational mobility compares an individual's position with their parents'; intragenerational mobility tracks changes over one life. Absolute improvements do not necessarily change relative positions in a distribution."
+        ],
+        "example": "If all workers' pay grows by the same percentage, their real wellbeing can improve if prices are stable while their rank in the pay distribution remains the same. Specify whether the policy goal concerns rank or living standards.",
+        "check": {
+          "prompt": "An individual moves from a low-paid first job to a better-paid career. Which dimension is this?",
+          "answer": "Intragenerational mobility, as it occurs across one person's working life."
+        }
+      },
+      {
+        "topic": "Race ethnicity and gender",
+        "lesson": "Ethnicity commonly refers to shared cultural affiliation or ancestry; racial categorisation uses socially assigned distinctions often tied to perceived appearance. Categories and their consequences vary by setting.",
+        "detail": [
+          "Discrimination involves unequal treatment, while a stereotype is a generalised belief. Institutional rules may produce systematic disparities without an openly hostile actor. Intersectional inquiry examines how combined positions shape distinctive experiences."
+        ],
+        "example": "An office distributes services through a language platform that never translates notices. Compare who is reached, who responds and what other constraints exist before choosing a remedy. A formal rule and its practical distribution may differ.",
+        "check": {
+          "prompt": "Why does a disparity alone not identify its mechanism?",
+          "answer": "Several processes can yield the same pattern, so investigate the actual pathway."
+        }
+      },
+      {
+        "topic": "Work and economy",
+        "lesson": "Economic activity is embedded in networks, rules and organisations. Formal employment typically involves documented arrangements; informal work can be socially organised even when employer records or legal protections are limited.",
+        "detail": [
+          "Division of labour supports specialised expertise and interdependence but can also produce unequal control. Contract security, supervision and work practices matter alongside total employment and wages."
+        ],
+        "example": "Two vendors earn the same weekly amount. One has stable supplier credit and predictable rent; the other faces daily uncertainty. A wage comparison alone misses risk and access to support.",
+        "check": {
+          "prompt": "How may a formal employer rely on informal networks?",
+          "answer": "Workers can still share information, exchange favours and hear job openings through personal relationships."
+        }
+      },
+      {
+        "topic": "Religion and shared ritual",
+        "lesson": "The sociology of religion studies organisations, beliefs and rituals as social phenomena without deciding which beliefs are theologically true. Religion can build solidarity and provide support, but authority and access are also worth examining.",
+        "detail": [
+          "Secularisation concerns changing religious influence or participation and need not occur identically across institutions. Individual belief, organisational membership and state arrangements are separate dimensions."
+        ],
+        "example": "During floods, several congregations coordinate assistance with secular groups. This demonstrates organisational capacity but does not establish all members' beliefs, nor the level of political authority held by the leaders.",
+        "check": {
+          "prompt": "How can a ritual reinforce solidarity?",
+          "answer": "Repeated participation can strengthen mutual identification and shared expectations."
+        }
+      },
+      {
+        "topic": "Population and urbanisation",
+        "lesson": "Population change depends on births, deaths and migration. Urbanisation is growth in the share living in urban areas; urban population growth is an increase in urban resident numbers. A city can grow while the urban share changes little.",
+        "detail": [
+          "Migration decisions involve links, housing, employment and risk. Neighbourhood change is affected by rent, transport, land and public investment. Descriptive numbers are stronger when the relevant population and period are specified."
+        ],
+        "example": "An urban population grows from 40 to 48 thousand while the total grows from 100 to 120 thousand: the urban share is still 40%. Do not use this example to claim that urbanisation rose.",
+        "check": {
+          "prompt": "Which measure answers whether people became more concentrated in urban areas?",
+          "answer": "Compare the urban fraction of the total population in each period."
+        }
+      },
+      {
+        "topic": "Collective action and media",
+        "lesson": "Groups organise to change shared conditions through collective action. Common interests need not produce action if participation is costly, coordination is difficult or people can benefit without contributing.",
+        "detail": [
+          "Movements assemble resources, recruit through networks and frame problems in ways that make grievances and solutions intelligible. Visibility in media is not identical to support, participation or policy results."
+        ],
+        "example": "A tenants' group distinguishes rising rent from inaccessible complaint procedures, gathers records, and proposes a published response deadline. Framing makes the grievance and remedy easier to articulate and coordinate around.",
+        "check": {
+          "prompt": "Why is a high number of online views not a direct measure of membership?",
+          "answer": "Viewing can occur repeatedly or without joining, endorsing or acting."
+        }
+      },
+      {
+        "topic": "Social research methods and ethics",
+        "lesson": "A concept must be operationalised into indicators to be studied; validity asks whether those indicators measure the intended concept. Reliability asks whether procedures produce consistent results under comparable conditions.",
+        "detail": [
+          "Random sampling and random assignment serve different purposes. Quantitative measures help describe changes and distributions; qualitative evidence can illuminate meanings and mechanisms that fixed-response questions miss."
+        ],
+        "example": "For service satisfaction, combine a representative sample with clearly defined questions and optional interviews. A perfectly repeatable measure of queue length alone would not establish satisfaction.",
+        "check": {
+          "prompt": "Why is an interview about sensitive experiences not automatically anonymous?",
+          "answer": "If the researcher knows the participant's identity it may be confidential, but not anonymous to the researcher."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Public Administration 100-level curriculum",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-public-administration/"
+      },
+      {
+        "title": "OpenStax Introduction to Sociology 3e",
+        "url": "https://openstax.org/details/books/introduction-sociology-3e"
+      }
+    ],
+    "url": "/study-resources/guides/pad-110-element-of-sociology"
+  },
+  {
+    "code": "PHY 108",
+    "title": "Circuits, Optics and Measurement: A Practical Physics Workbook",
+    "slug": "dec04-phy108-circuits-optics-measurement",
+    "sections": [
+      {
+        "topic": "Electrical meters and range",
+        "lesson": "Meters measure differences or flows in an operating circuit, so their placement and internal resistance matter.",
+        "detail": [
+          "A voltmeter bridges two nodes and ideally draws negligible current. An ammeter is inserted in series and ideally drops negligible voltage. Choose a safe high range before narrowing it, and use the instrument's lead sockets as marked."
+        ],
+        "example": "A range displaying 0.01 V steps reads 2.46 V. Reporting 2.4600 V suggests resolution the display did not provide.",
+        "check": {
+          "prompt": "If you reverse a DC voltmeter's leads, what changes first?",
+          "answer": "The sign reverses while the magnitude stays the same for an ideal meter."
+        }
+      },
+      {
+        "topic": "Ohm's law and graph slopes",
+        "lesson": "A straight V-versus-I line through zero represents constant resistance. Its slope is in volts per ampere, or ohms.",
+        "detail": [
+          "Convert milliamperes before taking a slope or label the axis conversion explicitly. Use widely separated points on the best-fit line and compare intercept with measurement uncertainty. A filament can heat up as current rises, so its graph may curve."
+        ],
+        "example": "A line through (0.020 A,2.0 V) and (0.050 A,5.0 V) has slope 3.0/0.030 = 100 Ω.",
+        "check": {
+          "prompt": "If axes are exchanged, what is the slope for the same ideal resistor?",
+          "answer": "Conductance, 1/R."
+        }
+      },
+      {
+        "topic": "Network tests",
+        "lesson": "Series elements carry equal current; parallel elements share the same node-to-node voltage. Kirchhoff's rules express charge and energy conservation.",
+        "detail": [
+          "To analyse a junction, assign current directions and add signed currents. To analyse a closed loop at steady state, add signed source rises and passive drops. A negative adopted direction simply indicates the reverse physical direction."
+        ],
+        "example": "For 120 Ω and 180 Ω in series across 6 V, total resistance is 300 Ω and current is 0.020 A. The drops are 2.4 V and 3.6 V.",
+        "check": {
+          "prompt": "What equivalent resistance do two 100 Ω resistors have in parallel?",
+          "answer": "50 Ω."
+        }
+      },
+      {
+        "topic": "Cell emf and internal resistance",
+        "lesson": "A real cell is modelled as ideal emf E in series with internal resistance r. Its terminal voltage while delivering current is V=E−Ir.",
+        "detail": [
+          "Fit terminal voltage against delivered current. The zero-current intercept estimates E and the slope is −r. Heating and changing cell chemistry can spoil a simple constant-r fit; suspicious measurements should be repeated under consistent conditions."
+        ],
+        "example": "At 0.10 A a cell supplies 1.40 V and at 0.30 A it supplies 1.20 V. The slope is −1.0 Ω, so E=1.50 V.",
+        "check": {
+          "prompt": "What does a high-input-resistance voltmeter across an unloaded cell estimate?",
+          "answer": "Its emf, because measurement current is very small."
+        }
+      },
+      {
+        "topic": "Balance bridges",
+        "lesson": "A bridge compares two divider voltages. At zero detector response the ratios on the two sides are equal under an ideal setup.",
+        "detail": [
+          "For an explicitly labelled bridge with upper/lower arm ratios P/Q and R/X, equilibrium means P/Q=R/X. A uniform slide wire can represent a ratio of lengths. Keep the ratio orientation consistent and work near the middle of a slide wire where possible."
+        ],
+        "example": "For P=100 Ω, Q=200 Ω, R=150 Ω, solve X=RQ/P=300 Ω.",
+        "check": {
+          "prompt": "Why does supply voltage cancel from the ideal null equation?",
+          "answer": "Both divider voltages are proportional to the same nonzero supply voltage."
+        }
+      },
+      {
+        "topic": "Charging and discharging capacitors",
+        "lesson": "A capacitor stores charge Q=CV. Through a single series resistor the characteristic timescale is τ=RC, in seconds.",
+        "detail": [
+          "Discharge obeys V=V₀exp(−t/τ); after one time constant the remaining fraction is about 0.368. Charging from zero toward a constant source reaches about 0.632 of its final value after τ. A straight semilog discharge trace has slope −1/τ."
+        ],
+        "example": "For R=20 kΩ and C=100 μF, τ=(20,000)(0.000100)=2.0 s.",
+        "check": {
+          "prompt": "What remains after two time constants of discharge?",
+          "answer": "About exp(−2)=13.5% of the starting voltage."
+        }
+      },
+      {
+        "topic": "Refraction measurements",
+        "lesson": "Snell's law is n₁sinθ₁=n₂sinθ₂, with angles measured from the normal, not the surface.",
+        "detail": [
+          "For air incidence on a transparent material and a graph of sinθ_air versus sinθ_material, slope approximates the material's index. Total internal reflection is possible when light goes from greater index to smaller index and exceeds the critical angle."
+        ],
+        "example": "For sinθ_air=0.60 and sinθ_glass=0.40, the index relative to air is 1.50.",
+        "check": {
+          "prompt": "How far is a ray 20° from a flat surface inclined from the normal?",
+          "answer": "70°."
+        }
+      },
+      {
+        "topic": "Lenses and image tests",
+        "lesson": "The thin-lens relation for positive real distances here is 1/f=1/u+1/v for a converging lens forming a real image of a real object.",
+        "detail": [
+          "A real image can be projected in focus on a screen. The magnification magnitude is v/u; the projected image is inverted. Very small sharpness changes near focus make repeated focusing useful."
+        ],
+        "example": "For u=30 cm and v=60 cm, 1/f=1/30+1/60=1/20 cm⁻¹, so f=20 cm; magnification magnitude is 2.",
+        "check": {
+          "prompt": "What should the image distance approach for an object very far from a converging lens?",
+          "answer": "Its focal length."
+        }
+      },
+      {
+        "topic": "Diffraction and wavelength",
+        "lesson": "For a grating with groove spacing d and a plane wave at normal incidence, bright orders satisfy d sinθ=mλ.",
+        "detail": [
+          "The zero order is centred and carries no wavelength information from this equation alone. Compare equal nonzero orders to either side to reduce alignment error. Finite groove spacing limits order by absolute sinθ≤1."
+        ],
+        "example": "A 500 lines/mm grating has d=2.0 μm. If sinθ=0.25 in first order, λ=0.50 μm=500 nm.",
+        "check": {
+          "prompt": "Can a calculated order have sinθ=1.1?",
+          "answer": "No; a propagating geometric direction must have absolute sinθ≤1."
+        }
+      },
+      {
+        "topic": "Data, uncertainty and lab reporting",
+        "lesson": "Repeated readings estimate spread, but consistent offsets require calibration and may not disappear by taking more readings.",
+        "detail": [
+          "Keep raw units and resolution, describe the setup, distinguish independent trials from repeated reads of one trial, and report the fitted quantity alongside uncertainty and relevant assumptions. A discrepancy smaller than uncertainty is not automatically evidence of an effect."
+        ],
+        "example": "In a graphical gradient calculation, a rise of 2.00±0.04 V and run of 0.0400±0.0010 A give R≈50 Ω. For small independent uncertainties, relative slope uncertainty is roughly √(0.02²+0.025²)≈3.2%.",
+        "check": {
+          "prompt": "Can repeating readings correct a stable zero offset on its own?",
+          "answer": "No; the bias must be checked or corrected independently."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Computer Science curriculum",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
+      },
+      {
+        "title": "OpenStax University Physics Volume 2: Direct-Current Circuits",
+        "url": "https://openstax.org/books/university-physics-volume-2/pages/10-introduction"
+      },
+      {
+        "title": "OpenStax University Physics Volume 3: Light and Optics",
+        "url": "https://openstax.org/books/university-physics-volume-3/pages/1-introduction"
+      }
+    ],
+    "url": "/study-resources/guides/dec04-phy108-circuits-optics-measurement"
+  },
+  {
+    "code": "POL 101",
+    "title": "POL 101: Introduction to Political Science revision guide",
+    "slug": "pol-101-introduction-to-political-science",
+    "sections": [
+      {
+        "topic": "Political inquiry and evidence",
+        "lesson": "Political science studies how people organise collective decisions and contest their consequences. Empirical claims describe or explain observable patterns; normative claims argue for values or standards. The two can inform each other, but evidence of an effect cannot by itself tell us which values should govern a choice.",
+        "detail": [
+          "Translate broad questions into evidence that could go against your expectation. Define concepts precisely, compare rival explanations, and be honest about what a research design can establish. A result may be measured consistently while still missing the concept it claims to measure."
+        ],
+        "example": "To assess whether text reminders improve participation, randomly allocate reminders among consenting members and compare later attendance. Ask separately whether requiring such reminders would respect their privacy; this is a normative choice informed by evidence.",
+        "check": {
+          "prompt": "Why can a city-by-city correlation not by itself show that open budgets increase trust?",
+          "answer": "Cities with open budgets may differ in other ways that also influence trust."
+        }
+      },
+      {
+        "topic": "Power authority and legitimacy",
+        "lesson": "Power is the capacity to shape behaviour, agendas or outcomes. Power need not be exercised through force: budgets, institutional routines and decisions about what can be debated can shape outcomes before any visible vote.",
+        "detail": [
+          "Authority is a recognised claim to direct others. Legitimacy refers to the belief that rule is rightful, although whether rule truly deserves acceptance is a separate normative question. Distinguish compliance caused by fear from acceptance of the procedures or office that issued a rule."
+        ],
+        "example": "An elected assembly adopts fee regulations after open hearings and a lawful vote. Residents can maintain that the decision was properly made while disagreeing with the fee. Their acceptance illustrates procedural legitimacy rather than policy agreement.",
+        "check": {
+          "prompt": "A chair has the votes for reform but will not schedule a hearing. What kind of power matters here?",
+          "answer": "Agenda control determines which proposals reach a decision."
+        }
+      },
+      {
+        "topic": "States nations and government",
+        "lesson": "The state denotes enduring public institutions claiming governing authority over a population and territory. Government can refer more narrowly to the people and bodies currently directing rule. A regime is the set of rules and institutions that structures how rule is acquired and exercised.",
+        "detail": [
+          "A nation is a community understood through shared identity or belonging; it need not coincide with state borders. Distinguish sovereignty, a claim to ultimate governing authority, from state capacity, the practical ability to carry decisions out."
+        ],
+        "example": "A cabinet resigns, but courts, civil records and public agencies continue under established rules until a new cabinet is selected. The occupants of government changed; the state continued, and resignation need not alter the governing regime.",
+        "check": {
+          "prompt": "What word best describes whether an administration can reliably maintain records nationwide?",
+          "answer": "State capacity concerns the practical ability to implement decisions and provide services."
+        }
+      },
+      {
+        "topic": "Constitutions and rule of law",
+        "lesson": "A constitution structures public power, sets limits and may guarantee rights. Its rules can occupy a higher position than ordinary statutes; details vary by system. Constitutionalism asks whether limits bind the rulers in practice, not merely whether a constitutional text exists.",
+        "detail": [
+          "Rule of law emphasises public, prospective, consistently applied rules and ways of challenging unlawful decisions. Distinguish legal controls from policy preferences: reviewing whether an agency followed valid procedure is different from deciding if a programme was desirable."
+        ],
+        "example": "An agency fines a food vendor under a rule that was never published. A reviewing body asks whether public notice was legally required, rather than whether the vendor is popular. This is an inquiry into the lawfulness of administrative procedure.",
+        "check": {
+          "prompt": "Does writing rights into a constitution make them automatically effective?",
+          "answer": "No; accessible review and implementation are needed for enforcement."
+        }
+      },
+      {
+        "topic": "Institutions and accountability",
+        "lesson": "Legislatures typically make laws and scrutinise government; executives administer and direct policy; courts adjudicate legal disputes. The allocation can overlap, and institutional checks aim to prevent unchecked power rather than require total separation.",
+        "detail": [
+          "Horizontal accountability involves checks among public institutions; vertical accountability includes oversight through citizens choosing leaders. Control of appointments, hearings, budgets, audits and legal review can all support accountability, depending on the legal design and capacity."
+        ],
+        "example": "A budget committee asks why a ministry spent money differently from the approved budget. An independent auditor examines the records and gives findings that legislators may use in hearings. Each step checks a different aspect of authorisation and implementation.",
+        "check": {
+          "prompt": "Does separation of functions prohibit one branch reviewing another branch's conduct?",
+          "answer": "No; such review can be part of the checks built into the division of power."
+        }
+      },
+      {
+        "topic": "Federalism and decentralisation",
+        "lesson": "Federal systems constitutionally divide governing authority between levels; subnational authority is not simply a revocable instruction from a national ministry. A unitary state may still decentralise extensively. The decisive inquiry concerns the legal basis and protection of territorial authority.",
+        "detail": [
+          "Responsibilities may be exclusive or concurrent, and fiscal powers shape whether a level of government can fulfil them. Decentralisation can improve local responsiveness but may leave coordination problems or uneven services unless finance and standards are thought through."
+        ],
+        "example": "A state-level body must maintain local roads but has little control over revenue. Compare formal responsibility with actual financial means. An arrangement giving funds without discretion is different from one permitting substantial independent local choices.",
+        "check": {
+          "prompt": "Can a unitary state have elected local councils?",
+          "answer": "Yes; decentralised councils can operate without constitutionally entrenched federal powers."
+        }
+      },
+      {
+        "topic": "Representation and elections",
+        "lesson": "Representation connects governing choices to citizens. A delegate aims to transmit constituents' preferences; a trustee uses judgment in their interests. Descriptive representation concerns who officeholders are; substantive representation concerns what they do.",
+        "detail": [
+          "Election rules translate votes into seats. Under single-member plurality, whoever has the most votes wins without necessarily gaining 50 percent. Proportional systems try to match seat shares to vote shares, though thresholds, district size and allocation formulas influence the result."
+        ],
+        "example": "In a three-candidate single-seat election, candidates obtain 41, 37 and 22 percent. The first candidate wins by plurality but does not have a majority. See how the result would change if a runoff requiring a majority were in place.",
+        "check": {
+          "prompt": "Can a representative share a community's identity without advancing the community's stated policy interests?",
+          "answer": "Yes; descriptive resemblance and substantive action are distinct."
+        }
+      },
+      {
+        "topic": "Parties groups and collective action",
+        "lesson": "Parties seek to win or control public office and organise governing choices. Interest groups seek to influence policy, sometimes through lobbying, litigation or public advocacy, without necessarily seeking office in their own name. Civil society refers more broadly to organised social activity outside direct state administration.",
+        "detail": [
+          "Collective action can be difficult when individuals benefit regardless of contributing. Organisers may reduce costs of participation, build trust, attach selective benefits or make commitments easier to observe."
+        ],
+        "example": "Residents all benefit from flood mitigation but only a few pay membership dues for the group advocating it. The public benefit is available to non-contributors, creating an incentive to free ride.",
+        "check": {
+          "prompt": "A labour association campaigns for safety rules without nominating candidates. What is it doing?",
+          "answer": "Interest-group advocacy rather than seeking office as a party."
+        }
+      },
+      {
+        "topic": "Policy process and evaluation",
+        "lesson": "Policy is an intentional course of action involving public decisions or deliberate inaction. A useful analytic sequence distinguishes agenda setting, adoption, implementation and evaluation, but the steps overlap and often feed back into each other.",
+        "detail": [
+          "Differentiate outputs, such as services delivered, from outcomes, such as changes in wellbeing. Evaluation asks what happened and why, whether alternatives explain it, and who experienced benefits or costs. Formative assessment improves delivery while work is ongoing; summative assessment judges performance after a defined period."
+        ],
+        "example": "A council issues 2,000 bus passes and hopes that missed classes decline. Passes issued are an output. Attendance is an outcome that must be measured, with timetable changes and other factors considered before attributing any improvement to the policy.",
+        "check": {
+          "prompt": "Can a programme meet its output target but fail to improve its intended outcome?",
+          "answer": "Yes; delivering activities does not prove the desired effect occurred."
+        }
+      },
+      {
+        "topic": "Political ideas and citizenship",
+        "lesson": "Political arguments use values such as liberty, equality, justice and order. Distinguish what each value means in a concrete context. Negative liberty concerns freedom from interference; an argument about effective ability instead asks whether people have the practical means to act.",
+        "detail": [
+          "Citizenship involves membership, rights and responsibilities; meanings extend from legal status to civic participation. Equality in formal rules and equality of practical access can diverge. One should compare policies by explicitly saying which tradeoffs a proposed principle would accept."
+        ],
+        "example": "A public hearing is nominally open to everyone, but occurs only in a room many residents cannot enter. Non-exclusion on paper supports formal equality, while accessible design addresses practical participation.",
+        "check": {
+          "prompt": "Why can an identical rule produce unequal access?",
+          "answer": "People may face different constraints in meeting its requirements."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Public Relations official programme table",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+      },
+      {
+        "title": "OpenStax Introduction to Political Science — political inquiry",
+        "url": "https://openstax.org/books/introduction-political-science/pages/1-introduction"
+      },
+      {
+        "title": "OpenStax Introduction to Political Science — participation, parties, and elections",
+        "url": "https://openstax.org/books/introduction-political-science/pages/8-introduction"
+      },
+      {
+        "title": "OpenStax Introduction to Political Science — full textbook",
+        "url": "https://openstax.org/details/books/introduction-political-science"
+      }
+    ],
+    "url": "/study-resources/guides/pol-101-introduction-to-political-science"
+  },
+  {
+    "code": "STA 234",
+    "title": "STA 234: Statistics for Biological and Agricultural Sciences",
+    "slug": "sta-234-statistics-biological-agricultural-sciences",
+    "sections": [
+      {
+        "topic": "Units, sampling and bias",
+        "lesson": "Start with the population of interest, then state how units enter the sample and which unit will enter the analysis.",
+        "detail": [
+          "The experimental unit is the smallest unit independently allocated a treatment. Multiple measurements on one unit can improve that unit’s measurement but do not create independent assignments."
+        ],
+        "example": "Three watering regimes are allocated to 12 plots. Measuring ten leaves per plot gives 120 readings but only 12 treatment units. Summarising each plot first is one simple defensible analysis.",
+        "check": {
+          "prompt": "Thirty kernels are weighed from each of four independently treated plots. How many treatment units are there?",
+          "answer": "Four, because assignment occurs at the plot level."
+        }
+      },
+      {
+        "topic": "Describe and visualise data",
+        "lesson": "Describe what each row represents and distinguish measurements, counts, categories and ordered categories before choosing summaries.",
+        "detail": [
+          "Report units and an indication of spread. Mean and SD describe centre and variation when the distribution is reasonably well behaved; median and IQR often communicate a skewed distribution more clearly."
+        ],
+        "example": "For leaf lengths 4, 5, 6, 8 and 18 cm, the median is 6 cm but the mean is 8.2 cm. The larger mean reflects the unusually long upper observation.",
+        "check": {
+          "prompt": "Can changing from centimetres to millimetres change the coefficient of variation for positive ratio-scale measurements?",
+          "answer": "No, multiplying every value by ten multiplies both SD and mean by ten."
+        }
+      },
+      {
+        "topic": "Randomised comparisons and contrasts",
+        "lesson": "Random assignment balances unrelated influences in expectation; replication measures variation; blocking groups similar units so comparisons are made within those groups.",
+        "detail": [
+          "Define the contrast and sign before reading the result. For a before–after or matched plot comparison, analyse the paired differences, not two unrelated lists. Randomisation alone does not make repeated readings independent."
+        ],
+        "example": "Matched plots have differences new minus standard of 2, −1, 3 and 0 kg. Their mean difference is (2−1+3+0)/4 = 1 kg. The sample size for this contrast is four pairs.",
+        "check": {
+          "prompt": "Why is randomly assigning options within field blocks preferable to assigning one fertiliser per block?",
+          "answer": "Both options appear under comparable within-block conditions rather than being inseparable from block effects."
+        }
+      },
+      {
+        "topic": "Proportions, rates and risk",
+        "lesson": "A proportion uses a denominator of eligible units. A rate may instead divide by an amount of observation time or area, so its units are not interchangeable with percentages.",
+        "detail": [
+          "When comparing proportions, report both a difference in percentage points and, when useful and defined, a ratio. A ratio is undefined when the reference proportion is zero."
+        ],
+        "example": "If 18 of 60 sampled seedlings establish in plot group A and 12 of 60 in group B, the proportions are 0.30 and 0.20. The difference is 10 percentage points, while the ratio is 1.5.",
+        "check": {
+          "prompt": "Can 20 seedlings per square metre be written as a 20% establishment proportion?",
+          "answer": "No, density uses area as a denominator rather than the number of planted seeds."
+        }
+      },
+      {
+        "topic": "Uncertainty and sample size",
+        "lesson": "The SD describes variation among observations; the SE describes the spread of an estimate over repeated sampling. Under independent sampling, the estimated SE of a sample mean is s divided by the square root of n.",
+        "detail": [
+          "An interval expresses uncertainty in context. Small clustered samples, selection bias and incorrect measurement can undermine a standard interval. A plan should define precision and the biological effect size of practical interest before analysis."
+        ],
+        "example": "If 25 independent plots have a sample SD of 10 kg, the mean’s SE is 2 kg. Using a supplied critical multiplier of 2.06, the approximate interval around 40 kg is 40 ± 4.12 kg.",
+        "check": {
+          "prompt": "What happens to the estimated SE of a mean if independent sample size quadruples and SD remains the same?",
+          "answer": "It halves."
+        }
+      },
+      {
+        "topic": "Decisions and error types",
+        "lesson": "Write a null and a planned alternative tied to a comparison. A p-value measures how unusual data at least as extreme would be if the null and the test’s assumptions hold.",
+        "detail": [
+          "Threats include inflated false alarms after many unplanned tests, declaring a small but precise effect practically important, and arguing that nonsignificance proves no difference."
+        ],
+        "example": "Suppose a comparison gives p=0.03 against α=0.05 and an estimated increase of 1 g. This rejects the stated null under the model, but the separate question is whether one gram is a useful improvement.",
+        "check": {
+          "prompt": "Does p=0.20 mean the null hypothesis has an 80% probability of being correct?",
+          "answer": "No; p is conditional on the null, not a posterior probability of the null."
+        }
+      },
+      {
+        "topic": "ANOVA and factorial interpretation",
+        "lesson": "One-way ANOVA compares between-group variation to within-group variation. Its omnibus test does not by itself identify which groups differ.",
+        "detail": [
+          "Factorial experiments estimate main effects and possible interactions. Examine interaction when the effect of one factor differs across the levels of another. Visualise the cell means alongside uncertainty and report how comparisons were planned."
+        ],
+        "example": "Suppose compost raises mean yield by 5 kg under regular water but only 1 kg under low water. The difference of effects is 4 kg, suggesting an interaction to examine statistically.",
+        "check": {
+          "prompt": "What are the between-group degrees of freedom in one-way ANOVA with four groups?",
+          "answer": "Three."
+        }
+      },
+      {
+        "topic": "Counts and categorical comparisons",
+        "lesson": "Record categories consistently and tabulate counts with the right denominator. Under independence, the expected count in a cell equals its row total times its column total divided by the table total.",
+        "detail": [
+          "A Pearson contribution is (observed − expected)² divided by expected. A test of association does not supply causal evidence; clustering or very small expected counts can require different methods."
+        ],
+        "example": "If a row totals 30, a column totals 20 and the full table totals 100, the expected cell count is 6. With an observed count of 9 the cell’s chi-square contribution is 9/6 = 1.5.",
+        "check": {
+          "prompt": "Does a chi-square expected count have to be an integer?",
+          "answer": "No; it is a model expectation, not a realised tally."
+        }
+      },
+      {
+        "topic": "Correlation, regression and diagnostics",
+        "lesson": "Correlation describes linear association, not proof of causation. Regression describes a conditional mean; inspect a scatterplot and residuals before using it for interpretation or prediction.",
+        "detail": [
+          "A slope has response units per predictor unit. A residual is observed minus fitted. Predictions far outside the calibration range are extrapolations and can fail even for impressive in-range fit."
+        ],
+        "example": "A fitted model plots yield as 5 + 2 × rain score. At rain score 4 the estimate is 13 kg. An observed 11 kg gives a −2 kg residual.",
+        "check": {
+          "prompt": "If slope is 3 kg per unit and predictor increases by 2 units within calibration, how does the fitted mean change?",
+          "answer": "It increases by 6 kg."
+        }
+      },
+      {
+        "topic": "Reporting and reproducibility",
+        "lesson": "Keep observed data separate from transformation and summary steps. Record exclusions, response units, natural clustering, randomisation and missing data; present actual sample sizes and explain analysis limitations.",
+        "detail": [
+          "Check whether alternative reasonable choices change the conclusion. A clear report distinguishes confirmatory comparisons from later exploratory findings and observation from causation."
+        ],
+        "example": "A harvest spreadsheet stores 0 for an observed zero yield, and NA for an unweighed plot. A missing value must not enter a mean as though the plot was measured and produced zero.",
+        "check": {
+          "prompt": "How should an unexpectedly large but plausible yield be handled?",
+          "answer": "Check the record, document findings, keep it if valid, and show sensitivity where useful."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Microbiology curriculum (200 level, second semester)",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-microbiology/"
+      },
+      {
+        "title": "NIST/SEMATECH e-Handbook of Statistical Methods",
+        "url": "https://www.itl.nist.gov/div898/handbook/"
+      },
+      {
+        "title": "OpenStax Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e"
+      }
+    ],
+    "url": "/study-resources/guides/sta-234-statistics-biological-agricultural-sciences"
+  },
+  {
+    "code": "CSC 307",
+    "title": "CSC 307: Operations Research revision guide",
+    "slug": "csc-307-operations-research",
+    "sections": [
+      {
+        "topic": "Formulating optimisation models",
+        "lesson": "An optimisation model converts a decision into variables, an objective and a feasible set. State every variable with a unit and time interval. Express resource consumption in the same unit as its capacity. Profit coefficients should be incremental contributions unless the decision changes fixed costs.",
+        "detail": [
+          "Nonnegativity prohibits physically impossible negative quantities. Whole indivisible items normally need integer constraints. If a numerical output is implausible, first check units, missing constraints, sign conventions and the assumed source of demand."
+        ],
+        "example": "A shop makes x stools and y desks each week. Each stool consumes 2 labour hours, each desk 5, and 40 hours are available. The constraint is 2x+5y≤40; if contributions are ₦3,000 and ₦7,000, maximise 3,000x+7,000y.",
+        "check": {
+          "prompt": "Why use integer variables for x and y if products cannot be split?",
+          "answer": "A fractional solution may not be feasible in production."
+        }
+      },
+      {
+        "topic": "Graphical linear programmes",
+        "lesson": "A linear inequality defines a half-plane, and all valid plans lie in their intersection. For the graphical method, list intersections and axis corners, test every point for feasibility, and evaluate the objective. If an optimum exists over a nonempty bounded polygon, at least one corner is optimal.",
+        "detail": [
+          "Parallel objective contours can make an entire feasible edge optimal. Unboundedness refers to the objective being improvable without limit, not merely to the feasible set extending to infinity. Infeasibility means the constraints share no point."
+        ],
+        "example": "For x+y≤6 and x≤4 in the nonnegative quadrant, corners are (0,0), (4,0), (4,2), (0,6). Maximising 3x+2y gives 16 at (4,2), compared with 12 at both (4,0) and (0,6).",
+        "check": {
+          "prompt": "Is (4,3) feasible in the worked example?",
+          "answer": "No. x+y=7 exceeds 6."
+        }
+      },
+      {
+        "topic": "Simplex and slacks",
+        "lesson": "For a resource row a·x≤b, a nonnegative slack converts the inequality into a·x+s=b. The slack measures unused capacity. A minimum row a·x≥b uses a surplus subtraction rather than a slack addition.",
+        "detail": [
+          "Simplex moves between basic feasible solutions with improving reduced costs when possible. In the standard feasible primal maximisation convention with positive improvement coefficients, choose an improving entering variable; among strictly positive column entries, the smallest nonnegative RHS-to-entry ratio preserves feasibility."
+        ],
+        "example": "If entering variable column entries are 2 and 3 with right-hand sides 8 and 9, ratios are 4 and 3. The second row leaves first, because increasing by more than 3 would make its basic variable negative.",
+        "check": {
+          "prompt": "What does zero slack measure?",
+          "answer": "The model uses all capacity in that constraint at the current solution."
+        }
+      },
+      {
+        "topic": "Duality and sensitivity",
+        "lesson": "A maximisation LP of the form Ax≤b, x≥0 has the dual minimise bᵀy with Aᵀy≥c and y≥0. Weak duality says a feasible dual objective bounds every feasible primal objective above. Equal feasible objectives certify both solutions optimal.",
+        "detail": [
+          "In a stable sensitivity interval, a dual value is the marginal objective improvement from one additional RHS unit. It is local to the model and current basis; do not apply it to arbitrarily large changes or to a different model. A slack positive primal capacity has zero optimal shadow price by complementary slackness."
+        ],
+        "example": "For max 5x subject to 2x≤8, x≥0, x=4 gives 20. A dual y=2.5 satisfies 2y≥5, gives objective 8·2.5=20, and values one capacity unit at 2.5 within the applicable range.",
+        "check": {
+          "prompt": "Given optimal solutions on both sides, what does positive slack in a primal row imply for its dual variable?",
+          "answer": "The matched dual variable must be zero."
+        }
+      },
+      {
+        "topic": "Integer and binary decisions",
+        "lesson": "Integrality captures countable decisions. The LP relaxation drops integrality, enlarging the feasible set and giving an upper bound for a maximisation integer programme. Branch-and-bound compares bound values with the best integer incumbent and discards branches that cannot improve it.",
+        "detail": [
+          "Binary indicators model implications and logical restrictions. Use the tightest sound upper bounds in linking constraints, and verify both values of each indicator. Rounding an LP optimum is not a general integer optimisation algorithm."
+        ],
+        "example": "For project selection a,b,c∈{0,1}, require that selecting c also selects a by imposing c≤a. If finance prohibits selecting a and b together, add a+b≤1.",
+        "check": {
+          "prompt": "Does c≤a require c whenever a is selected?",
+          "answer": "No; a=1 permits either value of c."
+        }
+      },
+      {
+        "topic": "Transportation and assignment",
+        "lesson": "Transportation sends quantities from origins to destinations at unit costs. A balanced model equates total supply and demand. Assignment is a special case with unit capacities and requirements, normally one job per worker and one worker per job.",
+        "detail": [
+          "An initial allocation such as northwest corner may satisfy totals without minimising cost. To evaluate a feasible allocation, compute total cost as the sum of quantity multiplied by cell cost. Missing routes should be forbidden rather than silently assigned zero cost."
+        ],
+        "example": "Supply A=3, B=4 and demand X=2, Y=5 are balanced. Plan AX=2, AY=1, BY=4 is feasible. With costs 4, 6 and 3 respectively, total cost is 2·4+1·6+4·3=26.",
+        "check": {
+          "prompt": "Why is the northwest corner method not a certificate of optimality?",
+          "answer": "It prioritises positions and meets balances without comparing route costs."
+        }
+      },
+      {
+        "topic": "Networks and flows",
+        "lesson": "A directed network has vertices and oriented arcs. Shortest path minimises the sum of travel weights along a path. Maximum flow increases source-to-sink volume under capacities and vertex balance; minimum-cost flow minimises spending while satisfying specified net supplies or demand.",
+        "detail": [
+          "At a transshipment node with no own supply or demand, total entering flow equals total leaving flow. In max flow, any source/sink cut capacity bounds the total, and equality with a feasible flow proves optimality."
+        ],
+        "example": "If s→a capacity 4 and a→t capacity 7 form the only route, at most 4 units can pass. Sending 4 is feasible, so the bottleneck arc is sufficient evidence of optimality here.",
+        "check": {
+          "prompt": "Can shortest path and max flow return different answers on the same network?",
+          "answer": "Yes; one minimises distance per path, the other maximises transferable volume."
+        }
+      },
+      {
+        "topic": "Project networks and scheduling",
+        "lesson": "In critical path scheduling, activities follow precedence constraints. Forward calculations use maximum predecessor finish at a join; backward calculations use minimum successor start under a fixed finish target. Total float equals latest minus earliest start or finish.",
+        "detail": [
+          "A critical path is a longest-duration route through the precedence network under deterministic assumptions. A noncritical task may be shortened without changing project finish; reducing one of multiple critical paths alone may also leave finish unchanged."
+        ],
+        "example": "A starts immediately and lasts 3 days. B and C follow A and take 4 and 6 days. D follows both and takes 2 days. D starts at max(7,9)=9 and finishes at 11. A–C–D is critical, while the B lane has 2 days' float.",
+        "check": {
+          "prompt": "Why not add B and C to find D's earliest start?",
+          "answer": "They run in parallel; D waits for the later finish, not their sum."
+        }
+      },
+      {
+        "topic": "Inventory and queue trade-offs",
+        "lesson": "A basic EOQ model trades annual ordering cost D·S/Q against annual holding cost H·Q/2, giving Q*=√(2DS/H). It assumes steady known demand, fixed order cost, fixed holding rate and no quantity discounts or shortages. Reorder point is demand during lead time plus chosen safety stock.",
+        "detail": [
+          "For a stable system over a consistent customer boundary, Little's law is L=λW. In an M/M/1 model a finite steady state needs λ<μ; arrival and service rates must share a time unit."
+        ],
+        "example": "For D=1,200 units/year, order cost S=10 and holding rate H=6, EOQ=√4,000≈63.25 units. If demand is 4 units each workday and lead time is 5 workdays, deterministic reorder point without safety stock is 20 units.",
+        "check": {
+          "prompt": "Does EOQ by itself determine a reorder point?",
+          "answer": "No; reorder point depends on demand during lead time and any buffer."
+        }
+      },
+      {
+        "topic": "Decision trees and solutions under risk",
+        "lesson": "Decision trees distinguish choices from uncertain events. Work from the right toward the left: weight mutually exclusive outcomes at chance nodes, and select the best feasible option at decision nodes. All outcome values should use a consistent sign and unit, with costs included once.",
+        "detail": [
+          "Expected monetary value is a long-run average, not a deterministic result. Expected value of perfect information compares decisions informed by a state with the best uninformed expected decision; it need not describe the value of imperfect testing, and it cannot be negative."
+        ],
+        "example": "An order earns 50 if demand is high (probability 0.6), or loses 20 if it is low (0.4). Its EV is 30−8=22. If not ordering earns 10 in either state, ordering has higher EV.",
+        "check": {
+          "prompt": "Does an EV of 22 mean the business necessarily earns 22 on one order?",
+          "answer": "No. Neither outcome equals the weighted average; each still occurs with its own probability."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Computer Science programme courses",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
+      },
+      {
+        "title": "MIT OpenCourseWare: Optimization Methods in Management Science",
+        "url": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/lecture-notes/"
+      },
+      {
+        "title": "MIT OpenCourseWare: Introduction to Operations Management",
+        "url": "https://ocw.mit.edu/courses/15-760b-introduction-to-operations-management-spring-2004/pages/lecture-notes/"
+      },
+      {
+        "title": "MIT OpenCourseWare: Queueing Systems and Little’s Law",
+        "url": "https://ocw.mit.edu/courses/1-203j-logistical-and-transportation-planning-methods-fall-2006/resources/lec5/"
+      },
+      {
+        "title": "Project Management Institute: Fundamentals of Scheduling and Resource Levelling",
+        "url": "https://www.pmi.org/learning/library/2019/04/07/15/39/scheduling-resource-leveling-project-progression-8006"
+      },
+      {
+        "title": "Project Management Institute: Schedule Risk Analysis",
+        "url": "https://www.pmi.org/learning/library/schedule-risk-analysis-simplified-10573"
+      }
+    ],
+    "url": "/study-resources/guides/csc-307-operations-research"
   }
 ]
