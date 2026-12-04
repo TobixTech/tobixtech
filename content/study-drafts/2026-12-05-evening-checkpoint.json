@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Africa/Lagos",
+  "phase": "draft only",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "POL 105",
+      "exam": "7347fd5c-d238-549e-8e80-bc19a26ee8d4",
+      "resource": "27b0178a-746d-53a4-b0e7-0ca0df9a0aae",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "3ab7da71-79ce-4c7c-a682-e9b1eacb0d94"
+      ],
+      "slug": "pol-105-constitutional-development-in-nigeria",
+      "questions": 100,
+      "digest": "7143daf71951242163338c14e652ffce"
+    },
+    {
+      "lane": "0920",
+      "code": "ENT 211",
+      "exam": "025f0ab7-2fa5-535d-b695-09e99236c339",
+      "resource": "3c39bc6e-1154-593c-b463-31c8a041c8af",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "d43ac48f-5cef-4867-91e7-66040629ad6f",
+        "fb15686d-f807-45e3-825b-c0d2ec18092c",
+        "5d26a53d-9165-401b-9865-8d8e6be59780",
+        "b7dfed1f-4fb8-4594-90bb-452736bf2f85",
+        "bed436b7-cb55-4cf0-82a7-9273e578d671",
+        "6b237113-a2d2-4006-acdb-9269aa07960e"
+      ],
+      "slug": "ent-211-entrepreneurship-and-innovation",
+      "questions": 100,
+      "digest": "6cbf58f0e7da24d923fd35c883d25296"
+    },
+    {
+      "lane": "0920",
+      "code": "POL 108",
+      "exam": "c140919c-0364-5c2d-847c-52050a1d9798",
+      "resource": "5f3f47be-6e2a-5388-bdc7-0b73848b5d33",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "57e53ced-de45-4051-96a0-99caec01f116"
+      ],
+      "slug": "pol-108-nigerian-legal-system",
+      "questions": 100,
+      "digest": "4f2ab6bfa3d6e1d4961d56e081bdc007"
+    },
+    {
+      "lane": "0900",
+      "code": "CMS 201",
+      "exam": "cc438b86-1bec-5948-a72d-0ec7aa937bfe",
+      "resource": "74604e59-516e-592f-b3df-5f17553fd2bc",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "a27c530c-60b0-49f4-9142-7d2526e6608e"
+      ],
+      "slug": "cms-201-history-of-nigerian-media",
+      "questions": 100,
+      "digest": "4baac46a019414516fe465817e97610f"
+    },
+    {
+      "lane": "0920",
+      "code": "CVE 101",
+      "exam": "26fce08b-d210-49b5-9ff9-a89934bf1084",
+      "resource": "6d908a4b-2102-419a-9aa8-c6f417385e70",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "2ee0de45-232a-43af-977d-7ebd973a15fd"
+      ],
+      "slug": "cve-101-introduction-to-civil-engineering-i",
+      "questions": 100,
+      "digest": "49e588f68b7dd769cd5b1871a5d7750a",
+      "digest_method": "md5(string_agg(to_jsonb(q)::text,'|' order by q.id))",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/",
+      "review": "All 100 rows read back against private originals, keys, options, explanations and ten topics. No pre-existing exact stem match. Both listing flags false. Department had zero published direct exams at selection."
+    }
+  ],
+  "excluded_published": [
+    "STA 121 (be884cb0-98ec-5548-83bd-1a718752aaf6): production reader HTTP 200, both flags already true"
+  ],
+  "reader_pr": 274,
+  "reader_head": "b2ea9cf1b1d5768f513fe465bec09fdae8dd5e21",
+  "preview_origin": "https://v0-tobix-tech-website-dpi7b32f7-tobixtech-s-projects.vercel.app",
+  "remaining": {
+    "0900": {
+      "level100": 5,
+      "level200": 2,
+      "upper": 1
+    },
+    "0920": {
+      "level100": 28,
+      "level200": 14,
+      "upper": 5
+    }
+  }
+}
