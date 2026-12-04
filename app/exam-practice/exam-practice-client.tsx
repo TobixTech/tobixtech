@@ -344,11 +344,12 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                         </button>
                       </div>
                       <p className="break-words text-xs leading-5 text-slate-600 dark:text-slate-300">
-                        {exam.department} · {exam.level} · {exam.semester === "second" ? "Second semester" : "First semester"}
+                        {exam.shared_for_department || exam.department} · {exam.level} · {exam.semester === "second" ? "Second semester" : "First semester"}
                       </p>
                       <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-slate-600 dark:text-slate-300">
                         <span className="inline-flex items-center gap-1.5"><ListChecks aria-hidden="true" size={14} />{exam.total_questions} questions</span>
                         <span className="inline-flex items-center gap-1.5"><Clock3 aria-hidden="true" size={14} />{exam.duration_minutes} min</span>
+                        {exam.shared_for_department && <span className="rounded-full border border-cyan-500/35 px-2 text-cyan-800 dark:text-cyan-200">Shared course</span>}
                         {exam.is_frozen && <span className="inline-flex items-center gap-1.5 font-semibold"><Snowflake aria-hidden="true" size={14} /> Frozen for semester</span>}
                       </div>
                       <div className="flex flex-wrap items-center justify-between gap-1 border-t border-slate-100 pt-2 dark:border-slate-800">
