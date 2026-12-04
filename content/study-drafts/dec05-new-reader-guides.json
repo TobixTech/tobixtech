@@ -598,5 +598,171 @@
       }
     ],
     "url": "/study-resources/guides/cms-201-history-of-nigerian-media"
+  },
+  {
+    "code": "CVE 101",
+    "title": "CVE 101: Introduction to Civil Engineering I",
+    "slug": "cve-101-introduction-to-civil-engineering-i",
+    "url": "/study-resources/guides/cve-101-introduction-to-civil-engineering-i",
+    "sections": [
+      {
+        "topic": "Projects, users and service requirements",
+        "lesson": "Start with the service people need and follow the whole journey through the system. A crossing includes the approaches, the deck and the destination. Drainage links contributing ground, inlets, pipes and an outlet. Changing the boundary of the investigation can change the explanation for poor service.",
+        "detail": [
+          "A baseline records conditions before intervention. Describe an observation separately from a proposed fix. Quantify objectives such as walking distance. Record non-negotiable access constraints and compare alternatives on land use and effects on different users. Consultation helps discover obstacles missed in drawings. See FHWA Planning and Organizational Considerations."
+        ],
+        "example": "A footpath project cuts 90 metres from a walk but introduces steps at the only campus entrance. Trace the walk with a wheelchair user and measure the accessible detour. The shorter nominal route does not deliver the stated service to everyone.",
+        "check": {
+          "prompt": "Why observe an outlet before sizing a new inlet?",
+          "answer": "Downstream restrictions can prevent a larger inlet from improving service."
+        }
+      },
+      {
+        "topic": "Drawings, levels and measurement",
+        "lesson": "Read dimensions, units, orientation and revision before scaling a plan. A plan looks down; a longitudinal profile follows the alignment and a cross section cuts across it. Vertical elevations are comparable only on the same datum. Distinguish precise repeat readings from a bias against a reference.",
+        "detail": [
+          "One metre contains 1000 millimetres. A plan scale multiplies paper length by the denominator in the same units. Resizing a print breaks its nominal scale. Use annotated dimensions and check a known reference. Gradient is rise divided by horizontal run; express it as a percentage by multiplying by 100. See USACE Construction Quality Management for documentation practice."
+        ],
+        "example": "At 1 to 500, a 24 mm line represents 12 m. If a pipe invert drops 0.18 m along that horizontal run, its average downward gradient is 1.5 percent. A 50 percent photocopy still describes the same pipe, although its line is now 12 mm long.",
+        "check": {
+          "prompt": "Which drawing would show the difference in height between the road crown and gutter?",
+          "answer": "A cross section, with both elevations on a shared datum."
+        }
+      },
+      {
+        "topic": "Structural systems and load paths",
+        "lesson": "Sketch the connections between a load and its supports. Permanent actions include structural self-weight. Occupancy and passing vehicles can change. Components may carry tension, compression, shear, bending or twisting. Serviceability asks whether the structure remains usable under expected conditions, including acceptable movement.",
+        "detail": [
+          "For a stationary body, forces balance and moments balance. Moment magnitude is force times perpendicular distance from the pivot to the line of action. Equal opposite forces separated by a distance can rotate an object. A single force through a pivot produces no moment about that pivot. See OpenStax University Physics, chapter 12."
+        ],
+        "example": "A 6 kN point load sits 1 m from the left end of a simply supported 3 m beam. Taking moments about the left end gives a right reaction of 2 kN. Vertical balance leaves 4 kN at the left. The nearest support takes the larger share.",
+        "check": {
+          "prompt": "What changes if a nonstructural partition cracks from excessive beam deflection?",
+          "answer": "The evidence concerns serviceability even when the beam can still carry the load."
+        }
+      },
+      {
+        "topic": "Materials, deformation and durability",
+        "lesson": "Stress compares force with loaded area; strain compares deformation with original length. For linear elastic axial loading, higher modulus means less strain at the same stress. Elastic deformation is recoverable on unloading. Residual shape change indicates permanent deformation. Density compares mass with volume and depends on what mass is included.",
+        "detail": [
+          "Concrete contains a binder, water and aggregates. Reinforcement can carry tensile demand across cracks. A protective coating limits steel exposure, while damage can initiate local corrosion. Moisture contributes to the apparent mass of timber and soil samples. Distinguish stiffness, strength and durability when comparing materials. See OpenStax chapter 12 and FHWA Soils and Foundations."
+        ],
+        "example": "A 2 m bar extends 2 mm. Convert to consistent units to obtain strain 2/2000 = 0.001. If the load is removed and a measurable extension remains, a purely elastic model fails to describe the whole loading history.",
+        "check": {
+          "prompt": "Would doubling the length of an otherwise identical bar double its modulus?",
+          "answer": "No. Modulus describes the material; geometry affects the total extension."
+        }
+      },
+      {
+        "topic": "Ground investigation and foundations",
+        "lesson": "A ground investigation builds a model from limited observations. Record borehole locations, depth, material changes and groundwater references. Explore weaker strata below stronger surface layers. Interpolating between logs introduces uncertainty, especially in variable fill. Track water observations over time.",
+        "detail": [
+          "Foundations spread loads onto ground. Average contact pressure is load divided by contact area. Settlement and differences in settlement matter independently of average pressure. Compaction rearranges particles and reduces air voids. Water contributes to bulk density but is excluded from dry mass. Cut removes existing ground; fill raises it. See FHWA Subsurface Investigation."
+        ],
+        "example": "A 120 kN load distributed over 3 square metres gives an average of 40 kPa. Increasing the area to 4 square metres lowers the average to 30 kPa. These figures alone cannot establish settlement because deeper layers and their properties remain unknown.",
+        "check": {
+          "prompt": "Why inspect around a drainage outlet in an earth slope?",
+          "answer": "Concentrated discharge can remove soil locally and create a scour hollow."
+        }
+      },
+      {
+        "topic": "Rainfall, drainage and open-channel flow",
+        "lesson": "A catchment supplies surface water toward an outlet. Ridges can separate flow to different streams. Rain can infiltrate, collect in storage or become runoff. Timing, intensity, surface cover and wetness affect the resulting flow. Impervious surfaces commonly accelerate delivery to a drain.",
+        "detail": [
+          "Flow rate Q is volume per unit time; across a section it is area times mean normal velocity. Water level is a height, and relating it to discharge requires additional information. In still water the pressure increase with depth is density times gravitational acceleration times depth. Detention stores inflow temporarily for later release. See USGS How Streamflow Is Measured and OpenStax chapter 14."
+        ],
+        "example": "A pond receives 12 cubic metres per minute and releases 8 for 15 minutes. With no other exchanges it stores 60 extra cubic metres. An obstructed outlet may increase storage even though the rainfall has stopped.",
+        "check": {
+          "prompt": "Why can a clear pipe still fail to drain a road?",
+          "answer": "Debris may restrict entry or a high downstream water level may limit discharge."
+        }
+      },
+      {
+        "topic": "Transport demand, access and performance",
+        "lesson": "Define whether the unit being moved is a person or vehicle. Count vehicles crossing a reference line over an interval for flow; observe standing vehicles at an instant for a queue. Record occupancy to convert vehicle counts into person movements. Direction and time period matter for peaked demand.",
+        "detail": [
+          "Journey time includes specified parts of a trip. Define whether access walking, waiting, transfers and in-vehicle time are included. Dividing distance by elapsed time yields average speed. Reliability concerns variability; a mean alone hides infrequent long delays. Consider pedestrian crossings and access to stops alongside motor traffic. See FHWA Travel Time Reliability Performance Measures."
+        ],
+        "example": "On two school days a short route takes 10 and 30 minutes. Its mean is 20, the same as a route taking 20 minutes on both days. A pupil trying to arrive by a fixed time faces a different risk on each route.",
+        "check": {
+          "prompt": "Which survey would separate a brief queue from sustained congestion?",
+          "answer": "Counts of arrivals and departures through the peak, with observations before and after it."
+        }
+      },
+      {
+        "topic": "Quantities, rates and estimating",
+        "lesson": "Match each item to a measurement unit. Length suits a kerb, area a painted face and volume a trench. Divide irregular work into components, account for overlap and thickness changes, then identify allowances separately. Loose, in-place and compacted volumes correspond to different void conditions.",
+        "detail": [
+          "Multiply quantity by its unit rate for an item cost. To connect a mass price and a volume quantity, determine the appropriate density. Dividing required output by crew production gives working time under stated assumptions. Identify the drawing revision behind every measured quantity. See FHWA Life-Cycle Cost Analysis for how initial costs enter comparison."
+        ],
+        "example": "A 10 m by 4 m slab, 0.15 m thick, occupies 6 cubic metres. An integral edge adds 0.1 square metre of extra cross section over 8 m, increasing the total to 6.8 cubic metres before allowances. At 3 cubic metres per delivery, three deliveries are required if partial final loads are possible.",
+        "check": {
+          "prompt": "Why may a contractor request a corrected drawing before pricing?",
+          "answer": "Dimensions and revision status determine the quantity for which the price applies."
+        }
+      },
+      {
+        "topic": "Life-cycle decisions and maintenance",
+        "lesson": "Screen options for mandatory performance and access before financial ranking. Compare costs over the same analysis period. Consider initial work, later inspection and repairs, user disruption and remaining service value. Discount future monetary amounts consistently to compare them at one reference date.",
+        "detail": [
+          "Sensitivity analysis changes an uncertain assumption such as price or maintenance frequency and observes whether the ranking changes. Preventive maintenance acts before failure. Environmental comparisons need baseline data and consistent units; waste per unit built can be more informative than waste tonnage alone. See FHWA Life-Cycle Cost Analysis."
+        ],
+        "example": "A hypothetical repair costing 110 units in one year has present value 100 at a 10 percent annual discount rate. If a reusable form costs 240 and survives eight pours, its purchase cost averages 30 per pour before cleaning or repairs. Test fewer reuses if durability is uncertain.",
+        "check": {
+          "prompt": "Why include traffic delays for a planned inspection closure?",
+          "answer": "Inspection affects users as well as the agency paying the direct invoice."
+        }
+      },
+      {
+        "topic": "Quality records, sequencing and evidence",
+        "lesson": "A quality record should let another person reconstruct what was measured, when, where and against which reference. Retain source readings, units, instrument checks and authorised drawing revisions. Link photographs to locations and scale. As-built drawings record installations actually delivered, including approved deviations.",
+        "detail": [
+          "Distinguish evidence from a causal claim. A newly noticed crack near an excavation invites investigation of movement and earlier condition. A checklist cannot anticipate every defect. Document exceptions and follow the inspection process. Record which activity needs an earlier output, such as setting out from established reference points. See USACE Construction Quality Management, module 6."
+        ],
+        "example": "A drawing shows a pipe 1 m from a wall but a surveyed installation lies 1.4 m away. Confirm the datum and source observations; log the discrepancy and its resolution. The accepted as-built record lets future maintenance locate the pipe without relying solely on the design drawing.",
+        "check": {
+          "prompt": "What helps resolve transposed digits in a site report?",
+          "answer": "The original observation, collection time and independent check establish a traceable basis."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Civil Engineering curriculum",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/"
+      },
+      {
+        "title": "OpenStax University Physics chapter 12",
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/12-introduction"
+      },
+      {
+        "title": "OpenStax University Physics chapter 14",
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/14-key-equations"
+      },
+      {
+        "title": "FHWA Subsurface Investigation",
+        "url": "https://www.fhwa.dot.gov/engineering/geotech/subsurface/"
+      },
+      {
+        "title": "USGS How Streamflow Is Measured",
+        "url": "https://www.usgs.gov/water-science-school/science/how-streamflow-measured"
+      },
+      {
+        "title": "FHWA Planning and Organizational Considerations",
+        "url": "https://ops.fhwa.dot.gov/publications/fhwahop17056/chap2.htm"
+      },
+      {
+        "title": "FHWA Travel Time Reliability Performance Measures",
+        "url": "https://ops.fhwa.dot.gov/publications/fhwahop22086/fhwahop22086.pdf"
+      },
+      {
+        "title": "FHWA Life-Cycle Cost Analysis",
+        "url": "https://www.fhwa.dot.gov/pavement/lcca/"
+      },
+      {
+        "title": "USACE Construction Quality Management module 6",
+        "url": "https://www.swg.usace.army.mil/Portals/26/docs/Construction%20Quality%20Management/MOD6.pdf"
+      }
+    ]
   }
 ]
