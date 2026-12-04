@@ -1,8 +1,8 @@
 [
   {
-    "slug": "pad-104-individual-group-and-society",
     "code": "PAD 104",
     "title": "PAD 104: Individual, Group and Society",
+    "slug": "pad-104-individual-group-and-society",
     "url": "/study-resources/guides/pad-104-individual-group-and-society",
     "sections": [
       {
@@ -129,9 +129,9 @@
     "references": []
   },
   {
-    "slug": "dec04-pad213-gender-public-services-and-policy-evaluation",
     "code": "PAD 213",
     "title": "Gender, Public Services and Policy Evaluation",
+    "slug": "dec04-pad213-gender-public-services-and-policy-evaluation",
     "url": "/study-resources/guides/dec04-pad213-gender-public-services-and-policy-evaluation",
     "sections": [
       {
@@ -275,9 +275,9 @@
     ]
   },
   {
-    "slug": "lit-104-introduction-to-drama",
     "code": "LIT 104",
     "title": "LIT 104 Introduction to Drama Study Guide",
+    "slug": "lit-104-introduction-to-drama",
     "url": "/study-resources/guides/lit-104-introduction-to-drama",
     "sections": [
       {
@@ -419,9 +419,9 @@
     "references": []
   },
   {
-    "slug": "dec04-cos101-foundations-of-computing-and-digital-work",
     "code": "COS 101",
     "title": "Foundations of Computing and Digital Work",
+    "slug": "dec04-cos101-foundations-of-computing-and-digital-work",
     "url": "/study-resources/guides/dec04-cos101-foundations-of-computing-and-digital-work",
     "sections": [
       {
@@ -558,9 +558,9 @@
     ]
   },
   {
-    "slug": "csc-202-discrete-structures-for-computing",
     "code": "CSC 202",
     "title": "Discrete Structures: Logic, Counting and Graphs for Computing",
+    "slug": "csc-202-discrete-structures-for-computing",
     "url": "/study-resources/guides/csc-202-discrete-structures-for-computing",
     "sections": [
       {
@@ -714,9 +714,9 @@
     ]
   },
   {
-    "slug": "bus-313-entrepreneurship-studies",
     "code": "BUS 313",
     "title": "BUS 313 Entrepreneurship Studies Study Guide",
+    "slug": "bus-313-entrepreneurship-studies",
     "url": "/study-resources/guides/bus-313-entrepreneurship-studies",
     "sections": [
       {
@@ -853,9 +853,9 @@
     "references": []
   },
   {
-    "slug": "fin-104-elements-of-banking",
     "code": "FIN 104",
     "title": "FIN 104 Elements of Banking: Study Guide",
+    "slug": "fin-104-elements-of-banking",
     "url": "/study-resources/guides/fin-104-elements-of-banking",
     "sections": [
       {
@@ -988,9 +988,9 @@
     ]
   },
   {
-    "slug": "cos-201-computer-programming-i-fundamentals",
     "code": "COS 201",
     "title": "COS 201 Computer Programming I: Study Guide",
+    "slug": "cos-201-computer-programming-i-fundamentals",
     "url": "/study-resources/guides/cos-201-computer-programming-i-fundamentals",
     "sections": [
       {
@@ -1120,6 +1120,285 @@
       "https://fuoye.edu.ng/rt-department/department-of-software-engineering/",
       "https://docs.python.org/3/tutorial/",
       "https://docs.python.org/3/library/csv.html"
+    ]
+  },
+  {
+    "code": "ECN 102",
+    "title": "Macroeconomic Measures and Policy",
+    "slug": "dec04-ecn102-macroeconomic-measures-and-policy",
+    "url": "/study-resources/guides/dec04-ecn102-macroeconomic-measures-and-policy",
+    "sections": [
+      {
+        "topic": "Scarcity, trade-offs and national production",
+        "lesson": "Macroeconomics studies economy-wide production, jobs, prices and cross-border links. Scarcity means that available resources cannot serve every possible use. Opportunity cost is the value of the best alternative forgone, not the sum of all alternatives. A production possibilities frontier, or PPF, describes combinations achievable with specified resources and technology.",
+        "detail": [
+          "Distinguish a movement along the frontier from a change in productive capacity. A movement means using the same resources differently. An outward shift means the economy can produce more of at least one good without losing output of the other. A point inside can indicate underused resources or inefficient use, but the diagram alone does not identify which. Efficiency describes production possibilities; it does not establish whether the distribution is fair. State what is held constant before interpreting a graph."
+        ],
+        "example": "A district can produce 60 desks and 40 chairs, or 50 desks and 60 chairs, using the same resources efficiently. Moving between those points yields 20 more chairs at an opportunity cost of 10 desks, or half a desk per additional chair on average.",
+        "check": {
+          "prompt": "How does reopening an idle workshop differ from developing a more efficient manufacturing method?",
+          "answer": "Reopening can move production toward its existing frontier. A method that raises maximum feasible production can shift the frontier outward."
+        }
+      },
+      {
+        "topic": "GDP, income and circular flow",
+        "lesson": "Gross domestic product records the market value of final goods and services produced within a territory during a period. Final use is critical: counting intermediate inputs again on top of the finished product double-counts the same contribution. Output, income and expenditure approaches give related totals under consistent national accounting conventions.",
+        "detail": [
+          "Use GDP = C + I + G + (X − M) in introductory expenditure problems. Investment includes new capital and inventory changes; it is not just buying securities. Government purchases differ from transfers, because a transfer does not directly buy current output. Imports are subtracted to remove spending on output produced elsewhere already included in other components. GDP is not a complete measure of well-being: household unpaid work, distribution and environmental consequences are not captured by the headline number alone."
+        ],
+        "example": "A bakery buys local flour for ₦30,000 and sells the resulting bread as a final product for ₦100,000. If the flour producer's inputs are ignored for simplicity, add ₦30,000 of flour value added and ₦70,000 of bakery value added, not the two sales totals.",
+        "check": {
+          "prompt": "Does selling a used bicycle count the bicycle's price in GDP again?",
+          "answer": "No. The bicycle was counted when produced. A separately paid current brokerage service could count."
+        }
+      },
+      {
+        "topic": "Real output, growth and living standards",
+        "lesson": "Nominal output uses current prices. Real output uses an accounting method that removes price change to estimate changes in quantities or volume. In base-year exercises, apply fixed base prices to each year's quantities. Growth is the change relative to the initial real level. Real GDP per capita divides real output by population to describe production per person, not actual income received by each person.",
+        "detail": [
+          "For a textbook deflator, divide nominal GDP by real GDP and multiply by 100 if both measures use compatible units. Compare price years carefully and distinguish percentage change from an absolute difference. Real output can rise as real output per person falls when population rises faster. Other indicators may be needed to understand welfare, employment and distribution. Cyclical growth differs from improvements in productivity, which refer to output per unit of input."
+        ],
+        "example": "An economy produces 90 units priced at ₦10 in a base year. Next year it produces 100 units at ₦12. Nominal value rises from ₦900 to ₦1,200, but at the base price real output rises from ₦900 to ₦1,000, about 11.1%.",
+        "check": {
+          "prompt": "Real GDP equals 800 and population is 40 in consistent scaled units. What is production per person?",
+          "answer": "20 units of real output per population unit. This average does not describe its distribution."
+        }
+      },
+      {
+        "topic": "Consumer prices and purchasing power",
+        "lesson": "A consumer price index, or CPI, tracks changes in the cost of a representative basket. In fixed-basket exercises, calculate the base and current costs of the same quantities and set the base index to 100. Inflation is a percentage change in a price index, not the index's level or the price change of one item alone. Deflation is falling overall prices; disinflation is inflation slowing while prices may still rise.",
+        "detail": [
+          "A nominal amount is measured in money; a real amount adjusts for prices to represent purchasing power. For exact simple comparisons, divide the nominal growth factor by the price growth factor and subtract one. The approximation nominal change minus inflation works better for small rates. Different households can face different effective inflation because they buy different baskets. Avoid saying that a lower inflation rate means prices returned to earlier levels."
+        ],
+        "example": "A fixed basket costs ₦20,000 first and ₦22,000 later. Its index moves from 100 to 110. If the same index later reaches 115, inflation over that second interval equals 5 ÷ 110, about 4.55%, not 5%.",
+        "check": {
+          "prompt": "What is the effect if pay and the relevant price index both rise 8%?",
+          "answer": "Purchasing power is unchanged under the stipulated index, since 1.08 ÷ 1.08 equals one."
+        }
+      },
+      {
+        "topic": "Employment, labour force and unemployment",
+        "lesson": "The labour force consists of employed people plus unemployed people, as classified by the survey. In simple exercises, an unemployed person is without work, available and actively seeking it, with conventions specified for special cases. The unemployment rate divides unemployed people by the labour force; participation divides the labour force by the stated working-age population.",
+        "detail": [
+          "The ratios can move for different reasons. If a discouraged job seeker stops searching and leaves the labour force, fewer people may be counted as unemployed even though nobody found a job. Underemployment can persist among people who are employed but work fewer hours than they could and want. Distinguish frictional unemployment during job transitions, structural mismatch between jobs and skills or location, and cyclical unemployment tied to weak aggregate demand. Use the survey's definitions before comparing rates."
+        ],
+        "example": "Out of 1,000 working-age people, 600 have work and 50 are counted as unemployed. Participation is 650 ÷ 1,000 = 65%; unemployment is 50 ÷ 650, about 7.69%. The 350 outside the labour force are not all classified as unemployed.",
+        "check": {
+          "prompt": "If 10 active jobseekers stop looking and nobody gets a job, does the fall in recorded unemployment prove the labour market improved?",
+          "answer": "No. Employment may be unchanged while labour-force participation and the counted unemployed both decline."
+        }
+      },
+      {
+        "topic": "Aggregate demand, supply and economic fluctuations",
+        "lesson": "Aggregate demand (AD) describes total planned spending on domestic output at alternative overall price levels in the model. Short-run aggregate supply (SRAS) relates the price level to real output producers are willing to supply, given some input costs and institutional conditions. A change in the price level can move a point along one curve; a change in conditions held constant when drawing it can shift the curve.",
+        "detail": [
+          "When demand expands, the simple short-run model often predicts higher output and a higher price level. A negative supply shock can raise prices while reducing output, a different pattern from weak demand. Potential output measures sustainable productive capacity rather than an unbreakable physical ceiling. Unused capacity can exist when actual output is below potential. Interpret these as model predictions conditional on other influences, not precise forecasts for real economies."
+        ],
+        "example": "Energy input costs suddenly rise for many producers. With aggregate demand unchanged, some reduce output at each price level. SRAS shifts left; the simple model predicts higher prices and lower real output.",
+        "check": {
+          "prompt": "How would falling consumer confidence differ from rising fuel costs in this model?",
+          "answer": "Reduced confidence may shift demand left, lowering output and price pressure; a broad rise in production costs can shift short-run supply left, lowering output while raising prices."
+        }
+      },
+      {
+        "topic": "Money, banks and monetary policy",
+        "lesson": "Money serves as a medium of exchange, a unit of account and a store of value, although purchasing power changes with prices. Deposits and cash can serve monetary functions. Banks have assets such as loans and liabilities such as customer deposits. Funding liquidity and profitability are not identical: an institution can have long-term assets and still need funds to meet withdrawals.",
+        "detail": [
+          "Monetary policy changes financial conditions through actions such as policy-rate decisions and operations in financial markets. A tightening can raise borrowing costs and dampen interest-sensitive spending, while easing can work in the opposite direction, all else equal. Transmission is not automatic: lending decisions, confidence, expectations and time lags matter. Treat textbook rate examples as hypothetical rather than predictions about Nigerian market rates. Separate fiscal decisions on spending and taxation from central-bank actions."
+        ],
+        "example": "If borrowing terms become more costly, a shop may postpone borrowing to buy an oven. That is one pathway from financial conditions to spending. It need not happen in every firm or immediately.",
+        "check": {
+          "prompt": "Which monetary function is used when goods are priced in naira even before anyone buys them?",
+          "answer": "Unit of account: the currency expresses and compares values."
+        }
+      },
+      {
+        "topic": "Fiscal policy, budgets and multipliers",
+        "lesson": "Fiscal policy involves government taxation and expenditure. A budget deficit occurs when measured government outlays exceed receipts over a period; public debt is a stock of outstanding obligations at a date. Do not use the two terms interchangeably. Automatic stabilisers include arrangements under which taxes or some transfers change with economic conditions without a new policy decision each time.",
+        "detail": [
+          "In the simplest demand model without taxes, imports or price effects, the spending multiplier equals 1 ÷ (1 − marginal propensity to consume). More realistic results can differ because spending leaks abroad, capacity is limited, interest rates respond and households save or pay taxes. Government purchases directly count as spending on output; transfers affect demand indirectly through what recipients do. Identify the units, model assumptions and whether a change is automatic or discretionary."
+        ],
+        "example": "Government purchases rise by ₦10m, and a simplified model gives a marginal propensity to consume of 0.75. The multiplier is four and the predicted output change is ₦40m under restrictive assumptions, not a universal forecast.",
+        "check": {
+          "prompt": "Can debt grow even if this year's deficit is smaller than last year's?",
+          "answer": "Yes. A smaller positive deficit can still add to outstanding debt, with borrowing and other financing changes accounting for the details."
+        }
+      },
+      {
+        "topic": "Trade, comparative advantage and exchange rates",
+        "lesson": "Comparative advantage means lower opportunity cost. Absolute advantage means producing more using comparable inputs. One country may have an absolute advantage in both goods while still having comparative advantage in only one in the simple two-good example. Calculate what must be forgone per unit and keep the units in your answer.",
+        "detail": [
+          "Exchange rates compare currencies. In a naira-per-unit-of-foreign-currency quotation, an increase means more naira buys the same foreign amount, a depreciation of the naira under that quotation. Higher local-currency prices for imported goods can follow, but contracts, margins and incomplete pass-through matter. Currency movements do not guarantee a specific immediate trade-balance change. Compare spending and trade in consistent units and distinguish price changes from physical quantities."
+        ],
+        "example": "With equal resources, A can make 30 bags or 15 chairs; B can make 12 bags or 12 chairs. A gives up 0.5 chair per bag, B one chair. A has comparative advantage in bags, while B gives up fewer bags per chair.",
+        "check": {
+          "prompt": "What local-currency price results if a hypothetical import costs $20 and the exchange rate is ₦1,500 per dollar, ignoring fees?",
+          "answer": "₦30,000, obtained by multiplying the dollar price by naira per dollar."
+        }
+      },
+      {
+        "topic": "Reading economic evidence and policy choices",
+        "lesson": "Economic analysis separates measurement, causation and evaluation. A change following a policy can reflect the policy, a different simultaneous influence, seasonal changes or measurement revisions. A useful comparison tests whether a similar group or comparable period changed without the same intervention. No single GDP, inflation or employment measure supplies every answer.",
+        "detail": [
+          "Define a baseline, confirm units and timing, and inspect whether a claim refers to a stock, a flow, an index, a level or a growth rate. Policy choices often balance competing goals and distributional effects. State assumptions explicitly, evaluate who gains or bears costs, and distinguish empirical predictions from judgments about priorities. When figures disagree, identify whether definitions and dates are comparable before choosing one. Do not infer real change from nominal amounts alone."
+        ],
+        "example": "Inflation falls while unemployment rises after an unrelated external decline in spending. The sequence is consistent with the simple model of weak demand but cannot by itself prove which change initiated the process.",
+        "check": {
+          "prompt": "A rate goes from 6% to 8%. Is that two percent or two percentage points?",
+          "answer": "It is two percentage points. Relative to the starting rate, the increase is about one third."
+        }
+      }
+    ],
+    "references": [
+      "https://fuoye.edu.ng/rt-department/department-of-business-administration/",
+      "https://openstax.org/details/books/principles-macroeconomics-3e",
+      "https://fuoye.edu.ng/rt-department/department-of-accounting/"
+    ]
+  },
+  {
+    "code": "IRP 102",
+    "title": "IRP 102 Industrial Relations and Personnel Management: Study Guide",
+    "slug": "irp-102-industrial-relations-and-personnel-management",
+    "url": "/study-resources/guides/irp-102-industrial-relations-and-personnel-management",
+    "sections": [
+      {
+        "topic": "Employment relations and workplace actors",
+        "lesson": "Personnel management handles activities such as staffing, learning, records and pay administration. Industrial relations examines how the employment relationship is governed, including collective representation, dialogue, agreements and disputes. The same person may work in both: a payroll officer administers a shift premium while managers and representatives negotiate what it should be.",
+        "detail": [
+          "Social dialogue may involve sharing information, consulting or negotiating. Information alone travels one way; consultation invites contributions before a decision; negotiation seeks agreed terms. A bipartite meeting represents two sides, typically workers and employers. Tripartite dialogue adds government as a participant. Count the parties represented, not the people in the room.",
+          "Workplace voice can be individual, through a suggestion or complaint, or collective, through elected representatives or worker organisations. Employer associations represent member organisations rather than individual employees. A pluralist interpretation sees differing interests as legitimate: a manager may want stable cover while employees need predictable time off. Clear rules give those interests a place to be addressed."
+        ],
+        "example": "At a depot, management posts a new schedule, then hears representatives’ comments. Posting was information sharing; reviewing feedback was consultation. If both sides bargain over the notice period and sign agreed terms, that third step is negotiation. All these meetings are bipartite if government is not a party.",
+        "check": {
+          "prompt": "Why is a meeting of two unions and one employer not necessarily tripartite?",
+          "answer": "The two unions represent the worker side. The employer is the other side; government is absent."
+        }
+      },
+      {
+        "topic": "Collective bargaining and agreements",
+        "lesson": "Collective bargaining is negotiation between employer representatives and worker organisations about employment terms or their relationship. Start at the mandate: establish who is represented, who can make proposals, who can approve a settlement and whether wider approval is required. The number of delegates does not determine what they can commit to.",
+        "detail": [
+          "Identify the difference between a stated demand and its driving interests. “No Sunday work” may express a need for predictable rest, worship, family time or suitable transport. Check workload records and listen before assuming the cause. Compare more than one package, such as shorter shifts, advance notice and volunteer cover, against the interests and costs of both sides.",
+          "Once terms are provisionally agreed, document the approval status. A workable clause identifies coverage, eligibility, rate or benefit, effective date and a process for interpretation. Specify how a shift crossing midnight is treated if the rule depends on the day. After sign-off, give payroll and affected workers the same explanation, then check the first pay cycle."
+        ],
+        "example": "A depot offer is a ₦1,500 flat premium for an eligible Saturday shift after May 1. The union asks for the same premium on already-scheduled Sunday shifts. These are different proposals. Once they agree Saturday-only and approve it, verification compares each worked Saturday shift after the effective date with the relevant payroll item; an earlier Saturday is not payable under this example.",
+        "check": {
+          "prompt": "A signed clause covers permanent store workers. Can payroll assume it also covers every contractor?",
+          "answer": "No. Check defined coverage and applicable rules rather than extending the clause based on the shift alone."
+        }
+      },
+      {
+        "topic": "Grievances, discipline and dispute settlement",
+        "lesson": "A grievance raises an employment concern, such as alleged nonpayment under a schedule clause. Discipline addresses potential breaches of conduct or standards under the applicable procedure. Do not confuse an allegation with a finding. Determine the issue, identify applicable terms, preserve relevant evidence and provide the person a fair opportunity to respond.",
+        "detail": [
+          "A typical internal path might start with a recorded concern and initial resolution attempt, then progress to a formal hearing, reasons and review. Real procedures vary. Document facts considered, contradictions, the decision and relevant deadlines. Limit sharing to the people who need the information. Where appropriate, use a reviewer who was not responsible for the original decision.",
+          "A mediator helps parties work towards a solution they accept. An arbitrator makes a determination within the authority given, whose effect depends on the governing arrangement. A single overdue payment may be resolved directly, whereas a recurring error merits a check of the payroll or scheduling process. Correct the cause and verify the remedy reached affected staff."
+        ],
+        "example": "Eight staff say they were underpaid. The agreement and logs show weekend premiums were due for six; the other two shifts occurred on weekdays. Pay the supported amounts, explain both decisions with reference to evidence, investigate why payroll missed six records, and review the next cycle instead of accepting or rejecting the entire group’s claim without checking.",
+        "check": {
+          "prompt": "If a neutral person helps both sides design their own settlement but does not decide, what process does that resemble?",
+          "answer": "Mediation; the parties retain control of the settlement."
+        }
+      },
+      {
+        "topic": "Employment terms, equality and work records",
+        "lesson": "Employment terms explain what each party is agreeing to, such as the role, planned hours, pay and reporting arrangements. Some minimum standards may come from applicable rules; parties may negotiate stronger terms where allowed. This chapter teaches the distinction, not jurisdiction-specific legal thresholds. In a real case, verify up-to-date rules and which agreement covers the worker.",
+        "detail": [
+          "Fair treatment starts with defining the actual requirement. An applicant may need to demonstrate accurate typing, but the mouse or interview platform used to collect it is usually separate from the capability. Review barriers before the test and judge everyone against the same measurable standard. Apply the same logic to training: examine unnecessary scheduling barriers rather than assuming a uniform rule works equally for everyone.",
+          "Collect personnel information for a clear purpose, allow controlled correction of errors, and use a justified retention period. A job interviewer may need accommodation instructions without medical history. A payroll officer may need a bank record without unrelated references. Define who needs access, what they need it for and when the material should be deleted or moved."
+        ],
+        "example": "An office discovers an inaccurate address after sending a payslip. It first restricts access to the incorrectly addressed item, then verifies the corrected address through a secure route and confirms it updates each relevant system. A new email campaign is separate from payroll; access to an address to deliver payslips does not by itself justify reusing it.",
+        "check": {
+          "prompt": "How can a writing test remain comparable when one applicant needs an accessible interface?",
+          "answer": "Keep the writing task and scoring standard unchanged while removing the unrelated access barrier."
+        }
+      },
+      {
+        "topic": "Job analysis, workforce planning and recruitment",
+        "lesson": "Start staffing from demand, not vacancies. Decide what has to get done by hour, day or season; estimate productive hours and skills; compare against the workforce actually available, accounting for planned leave and supervision. Then decide whether to redeploy, cross-train, reschedule or recruit. More contracted hours do not automatically mean more skilled coverage.",
+        "detail": [
+          "Job analysis uses evidence such as observations, task records and discussions with job holders and supervisors. One output is a job description identifying the work, responsibilities and reporting line. Another is a person specification identifying capabilities needed to perform the work. Check every requirement against a task; prefer evidence of capability over years of experience unless duration itself is justified.",
+          "Recruitment is attracting applicants. Selection identifies who best meets the evidence-backed criteria. Internal recruitment may support advancement; external recruitment can broaden the pool. Compare channels on fit, not just views: a post that reaches two qualified candidates is different from one bringing a hundred applications but none who meet the core requirements."
+        ],
+        "example": "A courier office needs 160 productive hours, but its four clerks supply 35 each. That leaves 20. It can consider cross-training a person for 12 hours and advertising for 8 hours of part-time cover. If the unfilled hours require a particular certification, confirm both solutions provide that certification before counting the hours.",
+        "check": {
+          "prompt": "Which document would you consult to see whether lifting packages is a recurring duty, and which for the abilities needed?",
+          "answer": "The job description shows the duty; the person specification describes relevant abilities."
+        }
+      },
+      {
+        "topic": "Selection, onboarding and role transitions",
+        "lesson": "Design selection before seeing candidates. Specify essential criteria, a consistent shortlisting approach, relevant assessment tasks and a scoring scale that says what weak or strong evidence looks like. A stock reconciliation exercise samples actual work; an exercise about unrelated facts does not. Tell candidates what the process measures and how to request access support.",
+        "detail": [
+          "A structured interview asks comparable core questions. Panelists score evidence before discussion to reduce early influence, then discuss disagreements using notes and criteria rather than impressions. References can verify relevant claims where appropriate. A realistic preview of hours and responsibilities helps both sides make an informed decision.",
+          "Onboarding covers how to work safely and ask for support, not only account setup. Assign a person to demonstrate tasks, check understanding and provide feedback against agreed milestones. Probation evidence should show expectations, dated events and support provided. Someone transferred or promoted can need orientation even after years at the organisation."
+        ],
+        "example": "A stock clerk applicant earns 4/5 for accuracy and 3/5 for speed. If criteria weights established in advance are 60% and 40%, the score is (4 × 0.60) + (3 × 0.40) = 3.6 out of 5. If safety is an essential threshold, a strong overall score should not substitute for passing the safety requirement.",
+        "check": {
+          "prompt": "Why should a panel not add points for supporting the same football team as an interviewer?",
+          "answer": "It is not job-relevant evidence and can introduce affinity bias."
+        }
+      },
+      {
+        "topic": "Learning, development and performance",
+        "lesson": "Diagnose a performance gap before selecting training. Compare expected and observed results, check equipment, staffing, instructions and incentives, and find out whether people can demonstrate the task in workable conditions. Train for a knowledge or skill gap; fix broken tools or unclear work instructions if those are the cause.",
+        "detail": [
+          "Set learning objectives with a task and a standard, such as identifying at least nine of ten labelling faults. Evaluate immediate learning with relevant practice, then check transfer later in the job. Development is broader than short instruction for the current task; it can include mentoring, stretch assignments and succession preparation.",
+          "Performance management is a recurring cycle of expectations, observation, feedback and review. Appraisal is one formal checkpoint. Avoid recency bias by reviewing examples across the period and halo bias by scoring distinct criteria separately. Give feedback using a specific observation, explain the consequence, then agree on a next action and date."
+        ],
+        "example": "A shop’s incomplete labels rose from 2 to 10 per 80 orders after a printer change. First inspect the equipment and template; if both work but workers use the old layout, demonstrate the updated template. Test with ten sample labels and review the next 80 orders. A reduction can support the intervention but check whether the order mix also changed.",
+        "check": {
+          "prompt": "Which evidence shows training transfer more directly: good feedback forms or fewer work errors after practice?",
+          "answer": "Fewer verified errors on the real task, while checking for changes in workload or other causes."
+        }
+      },
+      {
+        "topic": "Compensation and work scheduling",
+        "lesson": "Compare the relative demands of jobs through job evaluation. Job performance evaluates what a specific person does, and market pricing compares pay for substantially similar roles in the relevant labour market. The same title can hide differences in workload, responsibility and location; compare duties before drawing conclusions.",
+        "detail": [
+          "Direct compensation includes base pay, allowances and incentives. Benefits, such as employer-provided health cover, are indirect compensation. Gross cash pay usually aggregates eligible cash earnings; net cash pay subtracts deductions. An itemized payroll statement can explain each category and help workers query mistakes. Apply only applicable rules instead of borrowing assumptions from an example.",
+          "Schedules influence compensation, service and fatigue. Review paid hours, coverage, overtime patterns, rest opportunities and eligibility for premiums. Incentives can also distort behaviour: rewarding only output might undermine quality or safety. Add appropriate safeguards and explain the formula and review process without disclosing other workers’ pay."
+        ],
+        "example": "Ama works an eligible late shift and earns ₦48,000 base plus a ₦6,000 allowance. Gross is ₦54,000; after illustrative deductions of ₦4,000, net is ₦50,000. If she says a second premium was missed, check the eligibility rule and time record before adjusting one payroll line or changing the entire pay band.",
+        "check": {
+          "prompt": "Are comparing two named clerks’ appraisal scores and comparing the demands of their jobs the same task?",
+          "answer": "No. The first compares individual performance; the second evaluates roles."
+        }
+      },
+      {
+        "topic": "Safety, wellbeing and prevention",
+        "lesson": "A hazard is something capable of harm. Risk considers the likelihood and severity of harm in actual conditions. Identify who is exposed, when, and how often. Look first to remove the hazard or change the process at source. Warning notices, individual behaviour and protective equipment may still help, but do not substitute for a feasible source-level fix.",
+        "detail": [
+          "Ask workers how tasks are actually done and record incidents and near misses. Seek multiple contributing factors rather than assuming the closest worker caused the event. Raise concerns through an accessible channel; protect sensitive reports with limited access and impartial review. A procedure should work for people on night shifts and those requiring accessible information.",
+          "Lead indicators track preventive activity, such as fixing stockroom leaks by agreed dates. Lag indicators track outcomes already recorded, such as injuries. An increase in near-miss reports may reflect improved reporting rather than more danger. Use indicators alongside site checks; give each action an owner, date and verification method."
+        ],
+        "example": "A loading bay has a loose ramp and a box falls without injury. Close the unsafe route temporarily, inspect the fixture, repair or replace it and check the route before reopening. Ask shift workers whether other ramps have the same defect. Record the near miss and check the new fixing after repeated use.",
+        "check": {
+          "prompt": "How would a sign and a repaired leaking pipe differ as controls?",
+          "answer": "The sign warns people of exposure; repair addresses the source of the wet surface."
+        }
+      },
+      {
+        "topic": "Employee participation, metrics and change",
+        "lesson": "Participation works when workers know what can be influenced, how to respond and how the decision will be explained. Consult while alternatives are still open. For a workflow or roster change, share plausible options, collect concerns from each affected shift, choose using agreed criteria and report what changed and why.",
+        "detail": [
+          "Define metrics before interpreting them. A simple turnover percentage is period departures divided by average period headcount times 100. An absence percentage by days is lost scheduled days divided by total scheduled days times 100. Compare like periods and definitions. When sharing results, combine small groups where needed to avoid identifying individuals.",
+          "Use metrics to guide investigation, not to prove causes without further evidence. If resignations rise after a roster change, consider turnover patterns before the change, workload, labour-market shifts and evidence from workers. A limited pilot with a review date and evaluation criteria lets you test and adjust a policy before rolling it out at scale."
+        ],
+        "example": "A branch records eight exits across a period with 80 staff on average, so simple turnover is 10%. If the branch also records 24 lost scheduled days out of 600, absence is 4%. The two percentages describe different events and denominators. Review affected shift patterns privately and publish only aggregate findings when teams are too small.",
+        "check": {
+          "prompt": "Why should one office counting sickness only not benchmark directly against another counting all unscheduled absence?",
+          "answer": "The numerator is defined differently, so the percentages may not represent a genuine difference in attendance."
+        }
+      }
+    ],
+    "references": [
+      "https://fuoye.edu.ng/rt-department/department-of-business-administration/",
+      "https://www.ilo.org/topics-and-sectors/social-dialogue-and-tripartism",
+      "https://www.ilo.org/resource/what-collective-bargaining",
+      "https://www.ilo.org/resource/article/acting-together-build-positive-culture-safety-and-health-0",
+      "https://openstax.org/books/introduction-business-2e/pages/8-1-achieving-high-performance-through-human-resources-management",
+      "https://openstax.org/books/principles-management/pages/11-3-performance-management"
     ]
   }
 ]
