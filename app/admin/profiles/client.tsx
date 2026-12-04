@@ -2,7 +2,8 @@
 
 import { suggestProfileName } from "@/lib/profile-display-name"
 
-import { useMemo, useState } from "react"
+import { useMemo, useState, useTransition } from "react"
+import { useRouter } from "next/navigation"
 import Link from "next/link"
 
 export type LearningSummary = {
@@ -70,6 +71,8 @@ function Stat({ title, count, when, available = true }: { title: string; count: 
 }
 
 export function UserProfilesAdmin({ initialProfiles }: { initialProfiles: Profile[] }) {
+  const router = useRouter()
+  const [refreshing, startRefresh] = useTransition()
   const [view, setView] = useState<"activity" | "email">("activity")
   const [search, setSearch] = useState("")
   const [filter, setFilter] = useState("all")
@@ -178,11 +181,14 @@ export function UserProfilesAdmin({ initialProfiles }: { initialProfiles: Profil
       <button type="button" className={button + (view === "email" ? " border-cyan-500 bg-cyan-500/15 text-cyan-100" : "")} aria-pressed={view === "email"} disabled={sending} onClick={() => changeView("email")}>Email collection</button>
     </nav>
     {view === "activity" ? <>
-      <div>
-        <h2 className="text-lg font-semibold">All profiles <span className="text-cyan-200">{initialProfiles.length}</span></h2>
-        <p className="mt-1 text-sm text-slate-400">{directoryStats.registered} with linked sign-in · {initialProfiles.length - directoryStats.registered} without linked sign-in</p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="text-lg font-semibold">All profiles <span className="text-cyan-200">{initialProfiles.length}</span></h2>
+          <p className="mt-1 text-sm text-slate-400">{directoryStats.registered} with linked sign-in · {initialProfiles.length - directoryStats.registered} without linked sign-in</p>
+        </div>
+        <button type="button" className={button} disabled={refreshing} onClick={() => startRefresh(() => router.refresh())}>{refreshing ? "Refreshing activity…" : "Refresh activity"}</button>
       </div>
-      <p className="text-sm leading-relaxed text-slate-400">Learning counts cover the last 30 days. A submission is not a pass, and opening a guide does not show that it was read. Dates use Nigeria time.</p>
+      <p className="text-sm leading-relaxed text-slate-400">Learning counts cover the last 30 days. CBT counts include submitted attempts at any score. Signed-in guide opens count once per guide per day, not as completed reading. Dates use Nigeria time.</p>
       {partial && <p role="status" className="rounded-lg border border-amber-900 bg-amber-950/40 p-3 text-sm text-amber-200">Some activity records are unavailable; a dash or + marks incomplete counts.</p>}
     </> : <>
       <h2 className="text-lg font-semibold">Email collection <span className="text-cyan-200">{emailProfiles.length}</span></h2>

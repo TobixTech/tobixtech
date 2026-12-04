@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { isFinalCbtSubmission } from "@/lib/final-cbt-submission"
 import { redirect } from "next/navigation"
 import { hasTrustedAdminRole } from "@/lib/admin-role"
 import { createClient } from "@/lib/supabase/server"
@@ -62,7 +63,7 @@ export default async function AdminUserProfilesPage() {
       pages((from, to) => db.from("exam_attempts").select("profile_id,status,started_at,submitted_at")
         .in("profile_id", ids).or(`started_at.gte.${since},submitted_at.gte.${since}`)
         .order("id").range(from, to), pageBudget),
-      pages((from, to) => db.from("student_resource_views").select("profile_id,viewed_at,student_resources!inner(file_type)")
+      pages((from, to) => db.from("study_guide_open_events").select("profile_id,viewed_at,student_resources!inner(file_type)")
         .in("profile_id", ids).gte("viewed_at", since).eq("student_resources.file_type", "study_guide")
         .order("id").range(from, to), pageBudget),
       authIds.length ? pages((from, to) => db.from("profile_community_activity").select("auth_user_id,created_at")
@@ -76,7 +77,7 @@ export default async function AdminUserProfilesPage() {
       const metric = row.profile_id ? activityByProfile.get(row.profile_id) : undefined
       if (!metric) continue
       if (row.started_at && Date.parse(row.started_at) >= Date.parse(since)) metric.lastCbtStart = later(metric.lastCbtStart, row.started_at)
-      if (row.status === "submitted" && row.submitted_at && Date.parse(row.submitted_at) >= Date.parse(since)) {
+      if (isFinalCbtSubmission(row.status, row.submitted_at) && Date.parse(row.submitted_at) >= Date.parse(since)) {
         metric.submitted++
         metric.lastSubmission = later(metric.lastSubmission, row.submitted_at)
       }

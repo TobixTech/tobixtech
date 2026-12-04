@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { FINAL_CBT_STATUSES, isFinalCbtSubmission } from "@/lib/final-cbt-submission"
 import { suggestProfileName } from "@/lib/profile-display-name"
 import { notFound, redirect } from "next/navigation"
 import { verifyAdminSession } from "@/lib/admin-auth"
@@ -18,7 +19,7 @@ const activityLabels: Record<string, string> = {
 const examLabels: Record<string, string> = {
   in_progress: "Started CBT",
   submitted: "Submitted CBT",
-  failed: "Attempt recorded as failed",
+  failed: "Submitted CBT · Not passed",
   expired: "CBT attempt expired",
 }
 const filters = [
@@ -89,8 +90,8 @@ export default async function UserActivityPage({ params, searchParams }: {
     db.from("exam_attempts").select("id,exam_id,status,percentage,started_at,submitted_at", { count: "exact" })
       .eq("profile_id", id).order("started_at", { ascending: false }).limit(30),
     db.from("exam_attempts").select("exam_id,percentage,submitted_at,time_used_seconds", { count: "exact" })
-      .eq("profile_id", id).eq("status", "submitted").order("submitted_at", { ascending: false, nullsFirst: false }).limit(1),
-    db.from("student_resource_views").select("id,resource_id,viewed_at", { count: "exact" })
+      .eq("profile_id", id).in("status", [...FINAL_CBT_STATUSES]).not("submitted_at", "is", null).order("submitted_at", { ascending: false, nullsFirst: false }).limit(1),
+    db.from("study_guide_open_events").select("id,resource_id,viewed_at", { count: "exact" })
       .eq("profile_id", id).order("viewed_at", { ascending: false }).limit(30),
     profile.auth_user_id
       ? db.from("profile_community_activity").select("id,action,created_at", { count: "exact" })
@@ -130,7 +131,7 @@ export default async function UserActivityPage({ params, searchParams }: {
   const activity: Activity[] = [
     ...recentAttempts.map((a): Activity => ({
       key: "exam-" + a.id, kind: "cbt", title: examLabels[a.status] ?? "CBT attempt",
-      summary: [textWithCourse(examById.get(a.exam_id)) || "Exam practice", a.status === "submitted" ? grade(a.percentage) : null].filter(Boolean).join(" · "),
+      summary: [textWithCourse(examById.get(a.exam_id)) || "Exam practice", isFinalCbtSubmission(a.status, a.submitted_at) ? grade(a.percentage) : null].filter(Boolean).join(" · "),
       at: a.submitted_at ?? a.started_at,
     })),
     ...recentViews.map((a): Activity => ({
@@ -169,7 +170,7 @@ export default async function UserActivityPage({ params, searchParams }: {
         <section aria-labelledby="study-heading" className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900 p-4 sm:p-5">
           <p className="text-xs font-medium uppercase tracking-wider text-cyan-300">Study Library</p>
           <h2 id="study-heading" className="mt-1 text-xl font-semibold tracking-tight">Reading activity</h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-300">This shows recorded resource opens. Pages read, time spent reading and guide completion are not tracked here.</p>
+          <p className="mt-2 text-sm leading-relaxed text-slate-300">Signed-in opens count once per guide per day. This does not measure reading time or completion.</p>
           <dl className="mt-4 grid grid-cols-2 gap-2 sm:gap-3">
             <Count label="Resource opens" value={views.error ? "Unavailable" : (views.count ?? "Unavailable")} detail="Total recorded views" />
             <Count label="Recent resources" value={views.error ? "Unavailable" : resourceGroups.size} detail="Distinct in the latest 30 view records" />
