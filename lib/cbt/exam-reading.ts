@@ -1,3 +1,4 @@
+import dec04Early from "@/content/study-drafts/dec04-0900-exams.json"
 import waveEleven from "@/content/study-drafts/dec03-cbt-wave-eleven-exams.json"
 import waveTen from "@/content/study-drafts/dec03-cbt-wave-ten-exams.json"
 import waveNine from "@/content/study-drafts/dec03-cbt-wave-nine-exams.json"
@@ -14,6 +15,7 @@ import computingExamReading from "@/content/study-drafts/dec03-computing-exam-re
 import revisionExamReading from "@/content/study-drafts/legacy-revision-exams.json"
 
 export const examReading: Record<string, string[]> = {
+  ...dec04Early,
   "a1012026-1120-4101-8101-202611200101": ["/study-resources/guides/gst-101-use-of-english"],
   ...computingExamReading,
   ...revisionExamReading,

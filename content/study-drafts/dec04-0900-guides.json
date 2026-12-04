@@ -1,0 +1,1125 @@
+[
+  {
+    "slug": "pad-104-individual-group-and-society",
+    "code": "PAD 104",
+    "title": "PAD 104: Individual, Group and Society",
+    "url": "/study-resources/guides/pad-104-individual-group-and-society",
+    "sections": [
+      {
+        "topic": "Individual action, social structure and levels of analysis",
+        "lesson": "Social analysis asks how individual actions and the conditions surrounding them affect each other. Agency is the capacity to interpret situations and act; social structure describes recurring arrangements that make some choices easier, harder or unavailable. Norms, roles, rules and resources shape options without forcing every participant to act the same way. Move between micro-level encounters, meso-level groups and organisations, and macro-level institutional or population patterns.",
+        "detail": [
+          "Begin with the unit being explained. An interaction might concern who gets a turn in one conversation. A school-level comparison asks why clubs in two schools operate differently. A national-level question might compare how educational access changes by region. Combining levels can improve an explanation, but a pattern at one level does not automatically establish how every person behaves."
+        ],
+        "example": "Suppose late attendance rises in several offices after the only nearby bus route is interrupted. A sociological analysis investigates the shared transport constraint while recognising that workers respond differently. It does not infer that each person forgot the time, or that nothing any person can do will matter.",
+        "check": {
+          "prompt": "A few residents can afford alternative transport, even though journey times rose for most neighbourhoods. Does that disprove the structural explanation?",
+          "answer": "No. A shared condition can alter opportunities for many people while access to other resources gives some individuals ways to respond."
+        }
+      },
+      {
+        "topic": "Culture, values, norms and symbols",
+        "lesson": "Culture comprises shared and contested meanings, practices and objects. A value is a broad principle such as fairness. A norm turns an expectation into recognisable conduct, such as waiting for one's turn. Material culture includes objects used by people; nonmaterial culture includes the meanings and rules people attach to them. A signal can make sense only within a shared context, and conventions can vary within a society.",
+        "detail": [
+          "Look for sanctions to understand which expectations are active. Praise, an invitation or acceptance can reinforce conduct informally. A written rule may be enforced through an authorised procedure. People can disagree about what a norm means or when it applies; distinguish claimed values from observed decisions without treating any one participant as spokesperson for everyone."
+        ],
+        "example": "A shared-room group says that every person should have a chance to speak. It adopts a five-minute limit per speaker. Fair participation is the value; the five-minute limit is the norm. A timer placed on the table is material culture, while interpreting its sound as the end of a turn is a learned symbolic convention.",
+        "check": {
+          "prompt": "A team prints posters advocating cooperation, but recognition awards go only to people who defeat colleagues. What should an analyst compare?",
+          "answer": "Compare the stated value with observed rewards and patterns of interaction, which may establish a different practical expectation."
+        }
+      },
+      {
+        "topic": "Socialisation, life course and resocialisation",
+        "lesson": "Socialisation is lifelong learning about social meanings, roles and expectations. Families, peers, schools, media, workplaces and community groups can all supply models and feedback. Messages from different settings can conflict. Observing a practice, finding out why people expect it, accepting it and actually following it are different outcomes. People learn actively and may question what they encounter.",
+        "detail": [
+          "Anticipatory socialisation describes preparation for a prospective role. Resocialisation involves learning changed expectations in a new setting, without necessarily erasing all earlier identities or skills. A formal lesson teaches announced objectives, while informal patterns of attention or reward may teach something else. Compare evidence across time rather than attributing any change to a single event automatically."
+        ],
+        "example": "A volunteer shadows a library assistant before applying, practises greeting visitors and learns which questions need referral. This is anticipatory socialisation. Later, an experienced worker moving to a new service may replace familiar routines with a new vocabulary and pattern of interaction; that illustrates resocialisation.",
+        "check": {
+          "prompt": "An employee learns why colleagues expect messages outside working hours but chooses to send messages only during scheduled hours. Does this mean the employee failed to learn the expectation?",
+          "answer": "No. Recognising and understanding an expectation does not necessarily lead to agreement or compliance with it."
+        }
+      },
+      {
+        "topic": "Status, roles and interaction",
+        "lesson": "A status is a social position, while a role consists of expectations associated with it. People often occupy several positions simultaneously, creating a status set. An achieved status depends substantially on a person's actions or recognised accomplishments. An ascribed status is assigned without requiring that kind of achievement. In practice the opportunities for achieving positions may themselves be socially shaped.",
+        "detail": [
+          "Role conflict occurs when demands across distinct roles collide; role strain involves demands within one role. Expectations and recorded performance can differ. Social interaction involves interpretation: people adjust presentation to audiences and may misread attention, silence or expressions. Check how participants understand a cue instead of treating your interpretation as a fact about their motives."
+        ],
+        "example": "An officer has a training duty on the same evening as a family responsibility. This is role conflict between separate positions. During training preparation, the same officer must deal carefully with participants' questions and finish a report very quickly. Those competing demands within the same work role illustrate role strain.",
+        "check": {
+          "prompt": "A committee member appears silent because the chair has not allocated a speaking turn. What does an observer need before calling the silence agreement?",
+          "answer": "Context or direct evidence of the member's view. Silence can arise from turn-taking rules, uncertainty or other conditions rather than consent."
+        }
+      },
+      {
+        "topic": "Groups, aggregates and reference groups",
+        "lesson": "A group usually combines interaction, recognised belonging or shared purposes. A social category groups people by a common attribute without implying they know one another. An aggregate consists of people gathered in a place or setting without necessarily forming continuing social ties. A primary group often centres on close sustained relationships; a secondary group commonly assembles around particular tasks.",
+        "detail": [
+          "A reference group provides standards for comparison and can influence people without accepting them as members. In-groups and out-groups are relational distinctions grounded in identification. Group size changes available relationships: a third person can mediate or join one party. An informal network of relationships may overlap with membership in a formal organisation without being identical to it."
+        ],
+        "example": "A district records that 70 people work overnight: this is a category, even if the individuals never meet. Some wait together for a bus one morning: initially they form an aggregate. If they repeatedly coordinate rides, recognise one another and share responsibilities, their renewed interaction can support a group.",
+        "check": {
+          "prompt": "A novice compares their writing to the published work of a workshop whose members they have never met. What analytical concept helps?",
+          "answer": "The workshop can serve as a reference group, providing a standard of comparison without requiring membership or direct contact."
+        }
+      },
+      {
+        "topic": "Group influence, cooperation and decision quality",
+        "lesson": "Group influence is not always direct coercion. People can conform to gain acceptance or because they think others have better information. Public agreement does not prove private acceptance. Shared work can combine expertise, but rewards for agreement and unobservable individual contributions can undermine careful decisions. Pressure against dissent can lead to excessive consensus, while discussion among like-minded members can make a stance more extreme.",
+        "detail": [
+          "Create procedures where evidence and reasoning matter more than rank. Collect initial views independently, invite a check of assumptions, define contributions and clarify review roles. Genuine participation means members can offer contributions that might affect the outcome. Dissent is more informative when it can be expressed without having to challenge everyone's identity or loyalty."
+        ],
+        "example": "A team approves a plan unanimously after its leader speaks first. An anonymous follow-up finds several members expected problems but felt unable to object. The public vote documented conformity, not unanimous private belief. Next time, collecting initial judgments before discussion may make exceptions and evidence visible.",
+        "check": {
+          "prompt": "Why might a new member copy colleagues when filling in an unfamiliar form even without fearing exclusion?",
+          "answer": "The colleagues' conduct may act as information about the correct procedure. This differs from conformity driven chiefly by fear of social disapproval."
+        }
+      },
+      {
+        "topic": "Social institutions and institutional change",
+        "lesson": "Social institutions are durable arrangements of roles, practices and rules addressing recurring activities such as education, work, family life or religion. An organisation is a concrete coordinated body operating within or across such arrangements. One school is an organisation; education includes patterns of training, assessment and credentials across many organisations. Institutions can influence each other and affect individuals unevenly.",
+        "detail": [
+          "Distinguish intended, recognised functions from unintended consequences. A training programme is designed to teach particular abilities but may also create unplanned networks. To study change, examine published procedures and actual implementation. New rules may matter only as staff learn them, resources become available and participants come to expect the new practice."
+        ],
+        "example": "A college adds online submission to improve convenience. Students with stable internet gain flexibility while those with weak connectivity face new difficulties. The change reflects an educational institution's practices and unequal practical access, not simply an improvement or decline experienced equally by all.",
+        "check": {
+          "prompt": "An association writes eligibility criteria that used to be agreed orally. What changed, and what might not have changed?",
+          "answer": "Some previously informal practices became formalised. Informal relationships, unwritten expectations and uneven application can remain and should be investigated separately."
+        }
+      },
+      {
+        "topic": "Identity, inequality and inclusion",
+        "lesson": "Identity involves memberships, self-understandings and others' classifications. Individuals can identify with several communities and roles at once. A stereotype assigns a generalised view of a category to a person without relevant individual evidence. Prejudice refers to evaluations or attitudes; discriminatory treatment is a separate behavioural claim. Organisational barriers may create unequal effects even when no individual intention has yet been established.",
+        "detail": [
+          "Do not infer deficiency from nonparticipation. People may face different timing, transport, information or accessibility constraints. Examine how multiple conditions interact and whether eligibility criteria genuinely serve their intended purposes. Record both formal access, such as receiving a notice, and practical access, such as being able to attend."
+        ],
+        "example": "A mentoring scheme sends the same announcement to all learners but holds sessions only while some groups are on compulsory placements. Formal information access is equal; practical participation may differ because opportunities to attend are unequal. A second session or approved alternative can help test whether scheduling was a barrier.",
+        "check": {
+          "prompt": "If a promotion board receives applications only through informal managers' networks, what should an analyst test first?",
+          "answer": "Check who learns about the opportunity and through which channels. Network access may shape the pool before individual qualifications are ever assessed."
+        }
+      },
+      {
+        "topic": "Deviance, sanctions and social change",
+        "lesson": "Deviance is conduct judged against a norm in a setting; its classification can vary between groups or change with time. A legal violation and an informal breach are not the same thing. Sanctions are responses that may be positive or negative and formal or informal. Praise from friends is informal and positive; a recognised authority imposing a written penalty provides a formal negative sanction.",
+        "detail": [
+          "Study how conduct is noticed, interpreted and responded to. A label can persist after a behaviour changes and affect opportunities independently of the original action. Compare similar situations before attributing different sanctions to unfairness or individual intent. For causes, look beyond sanctions to the pressures, resources and opportunities which shape behaviour."
+        ],
+        "example": "A team previously discourages front-desk staff from openly identifying errors. Members organise a trial of nonpunitive reporting and document that earlier warnings prevent repeat problems. Over time the group praises careful reporting. The behaviour remained similar in meaning, but collective expectations and informal responses changed.",
+        "check": {
+          "prompt": "Two students make the same procedural error but only one is sanctioned. Does observed difference alone establish why it occurred?",
+          "answer": "No. It warrants checking who observed each event, what context mattered and how sanctions are applied, while keeping the explanation open to evidence."
+        }
+      },
+      {
+        "topic": "Research, evidence and responsible inference",
+        "lesson": "Good social research defines a question, identifies the population and evidence, and states how concepts are observed or measured. Operational definitions make measures reproducible. Observation can describe conduct; interviews can explore meaning; counts or surveys can estimate patterns within an appropriate sample. Use more than one source when the strengths of each address different parts of a question.",
+        "detail": [
+          "Avoid causal overstatement. If participation rises after a rule changes, also consider new staff, timing or resources. A single convenience sample can suggest hypotheses but may not support broad claims. Distinguish directly seen conduct from inferred motive. Seek informed agreement for participation and protect confidential details, including combinations that could identify someone indirectly."
+        ],
+        "example": "A researcher compares six small class discussions and six large ones. Instructors use different turn-taking methods. Lower participation in larger classes might relate to size, facilitation or their interaction. Record both factors, specify participation as identifiable speaking turns and avoid reporting an isolated causal effect unsupported by the design.",
+        "check": {
+          "prompt": "If an observer writes that nobody spoke for 20 seconds and everyone therefore disagreed, which part is evidence and which part is inference?",
+          "answer": "The observed duration is evidence. The conclusion about everyone's private views is an interpretation requiring corroboration."
+        }
+      }
+    ],
+    "references": []
+  },
+  {
+    "slug": "dec04-pad213-gender-public-services-and-policy-evaluation",
+    "code": "PAD 213",
+    "title": "Gender, Public Services and Policy Evaluation",
+    "url": "/study-resources/guides/dec04-pad213-gender-public-services-and-policy-evaluation",
+    "sections": [
+      {
+        "topic": "Concepts, norms and institutions",
+        "lesson": "Gender analysis asks how roles, expectations and institutional practices affect people's opportunities and responsibilities. Gender norms describe expectations about behaviour; they are not reliable descriptions of every individual. A stereotype treats a whole group as if its members necessarily have the same qualities. In a research questionnaire, distinguish the specific variables being measured and avoid treating sex, gender identity, social expectations and observed behaviour as interchangeable.",
+        "detail": [
+          "To analyse a case, identify the rule, custom, or routine; trace which resources or choices it affects; then ask what evidence would establish whether the pattern is changing. Norms can be learned from peers, households, teachers, media and organisations, and people can challenge or revise them. A statement about average observed behaviour does not necessarily identify why that behaviour occurs. Expanded access can change what researchers observe without any change in individual ability."
+        ],
+        "example": "A student club has historically assigned public speaking by tradition rather than asking who wants to practise. It introduces an open sign-up rota and tracks speaking opportunities and repeat participation. A changing pattern would suggest organisational routines had contributed to the old distribution.",
+        "check": {
+          "prompt": "A cohort displays uneven participation in a task. Does this show that the less represented group lacks ability?",
+          "answer": "No. Examine allocation of opportunities, expectations, previous practice and barriers before proposing an explanation."
+        }
+      },
+      {
+        "topic": "Equality, equity and barriers",
+        "lesson": "Formal equality gives people the same stated rights or rules, while substantive equality asks whether people can actually exercise rights and access opportunities in practice. Equity refers to fair steps that address unequal starting points, needs or barriers. Identical service design can yield unequal access without any express intention to exclude.",
+        "detail": [
+          "Follow the pathway from eligibility to successful use. A service may be formally open but difficult to navigate because of cost, time, distance, accessibility, language, intimidation or documentation. Group-level differences can flag problems but need investigation, not assumptions. Compare ways of changing implementation without compromising the programme's purpose. Record who uses each alternative, who remains unable to access it, and whether corrective steps create unintended burdens."
+        ],
+        "example": "A scholarship office posts one form for all students but takes identity evidence only in person on weekdays. Interviews reveal eligible students at remote centres face higher travel costs. The office offers online verification and evaluates whether rejection errors and practical delays fall.",
+        "check": {
+          "prompt": "Can a targeted accommodation help achieve an equal goal without giving applicants lower standards?",
+          "answer": "Yes. Changing the route by which applicants demonstrate eligibility can remove barriers while keeping the eligibility standard unchanged."
+        }
+      },
+      {
+        "topic": "Intersectionality and local context",
+        "lesson": "Intersectional analysis asks how overlapping social positions and institutions produce distinct experiences. It does not merely count how many categories describe a person, rank identities, or assume every member of a group has a fixed experience. Gender may interact with disability, income, age, residence, work schedules or migration status, among other factors.",
+        "detail": [
+          "Start with a concrete service pathway and identify points where barriers combine. A rural applicant might be able to reach an office but not if travel schedules clash with service hours and the venue does not meet their accessibility needs. Use appropriately grouped quantitative evidence and qualitative accounts to understand how constraints operate, including differences within groups. Keep sensitive details confidential, and avoid publishing small identifiable cells merely to show that disaggregation was possible."
+        ],
+        "example": "A market-permit programme offers an accessible building in the district capital and evening meetings. Residents in one remote settlement have no accessible return transport after evening sessions. The barrier is not fully captured by separate counts of disability and distance.",
+        "check": {
+          "prompt": "Would measuring only gender averages reveal the experience of every participant who faces both disability-related and transport barriers?",
+          "answer": "No. Averaging can hide cross-group differences; specific evidence about relevant combinations of barriers is needed."
+        }
+      },
+      {
+        "topic": "Care, paid work and time poverty",
+        "lesson": "Care includes activities that support people's daily lives, such as caring for children, supporting an adult household member, preparing food or other household work. Care can be paid or unpaid. Time poverty concerns restricted time available for rest, learning, participation or other needs after unavoidable or demanding obligations. It is distinct from income poverty, though the two can interact.",
+        "detail": [
+          "A time-use diary can record what happened across specific intervals and capture activities conventional employment records overlook. Be clear about primary and simultaneous activities: caring for a child while preparing a meal should not be added uncritically as two full blocks of elapsed time. Ask how schedules vary on workdays, weekends or during seasonal changes. A care intervention can recognise unpaid work, reduce excessive burdens and support fairer sharing, but it should be based on local evidence and take care quality into account."
+        ],
+        "example": "A training programme offers sessions at midday while many prospective learners are occupied with unpaid care. It compares a daytime offering with an alternative schedule and child-friendly arrangements. Analysts track both improved participation and whether burdens simply move to someone else.",
+        "check": {
+          "prompt": "Is unpaid care absent simply because it does not appear as an employee wage?",
+          "answer": "No. It uses time and produces services even where carers receive no wage; use a measure suited to the work."
+        }
+      },
+      {
+        "topic": "Employment, pay and career progression",
+        "lesson": "Labour outcomes depend on recruitment, assignment, promotion, hours, working conditions and whether people can secure stable and fairly paid work. An unadjusted pay gap compares group-level average or median pay as defined in a study. It can flag uneven outcomes but is not, by itself, proof of different pay for identical work or proof that discrimination is absent.",
+        "detail": [
+          "Separate hourly earnings from total weekly or annual income, and compare roles, grades and work arrangements where appropriate. Differences in representation across jobs, access to training and availability for overtime may matter; these differences can themselves reflect earlier barriers. Track recruitment and promotion by stage and denominator, not just final headcount. A credible policy response should match the documented mechanism, preserve job-related assessment and include a fair review process."
+        ],
+        "example": "Two municipal departments report different pay gaps, but one metric uses monthly pay while the other uses hourly pay. Hours and scheduling may affect the monthly number. Harmonise the measure before comparing gaps, then investigate relevant role and progression data.",
+        "check": {
+          "prompt": "If equally graded workers have similar hourly pay but one group is concentrated in lower grades, what question should follow?",
+          "answer": "Examine recruitment, job assignment, training and promotion patterns to understand how people enter and progress through the grades."
+        }
+      },
+      {
+        "topic": "Power, representation and participation",
+        "lesson": "Descriptive representation concerns who is present in an institution. Substantive representation concerns which interests are voiced and acted upon. Presence can open participation, but a count alone does not tell whose issues enter the agenda or who has decision power. Track who can propose items, who speaks, which proposals are adopted and whether formal decisions are implemented.",
+        "detail": [
+          "Direct public consultations may privilege people who already know the procedures or have time to participate. Assess both reach and influence. A public process can invite different groups, rotate contacts and provide several accessible channels without assuming any participant personally speaks for everyone sharing a social identity. Track follow-up and clarify what suggestions can change, how a decision is reached and when reasons will be shared. Evidence of invitations is weaker than evidence that participants could contribute and see an official response."
+        ],
+        "example": "A planning board increases the variety of its membership. Separately, it measures whether members can place parking and trading concerns on the agenda and whether they receive a substantive answer. These indicators describe presence and influence, respectively.",
+        "check": {
+          "prompt": "If a town meeting was free to attend but some participants repeatedly could not speak, what extra evidence would support meaningful participation?",
+          "answer": "Examine agenda rules, opportunities to contribute, written or accessible alternatives, and whether submitted views received a documented response."
+        }
+      },
+      {
+        "topic": "Education, media and changing expectations",
+        "lesson": "Institutions and media communicate expectations through wording, imagery, examples and repeated interactions. Content analysis can examine patterns such as which people are shown speaking, deciding, supporting others or using technical skills. It cannot, by itself, establish the effect of a message on a specific audience. A study of effects needs additional evidence about interpretation, exposure and later choices or behaviour.",
+        "detail": [
+          "In a classroom or communications audit, define what counts as a role and use consistent coding. Distinguish a character's presence from their speaking time and agency. Consider how language interacts with accessibility, local context and repeated classroom practice. A revised teaching resource should provide varied examples rather than simply switching one stereotype for another. Assess whether students receive similar encouragement and practice and whether gains persist beyond an initial change to a poster or reading list."
+        ],
+        "example": "A course audit finds equal numbers of named characters but almost all examples of technical decisions feature just one group. The team codes both visibility and decision-making roles, revises examples across different topics, and observes who gets technical practice during classes.",
+        "check": {
+          "prompt": "Can a count of images alone prove why learners chose certain subjects?",
+          "answer": "No. Image content can describe repeated portrayals; studying influence would need evidence about exposure, interpretation, and other influences on choice."
+        }
+      },
+      {
+        "topic": "Gender mainstreaming and policy design",
+        "lesson": "Gender mainstreaming integrates gender analysis into ordinary public policy processes rather than leaving it only to a separate office or one-off project. It asks who has the problem, what barriers affect their choices, how an intervention might change those barriers, and what data would show progress. A targeted measure can complement mainstreaming when a specific exclusion needs a tailored response.",
+        "detail": [
+          "Use a practical sequence: diagnose the access problem, consult affected people safely, compare options, allocate responsibility and resources, and monitor results. Avoid treating service uptake as the only outcome when workflow or effect differs by user. Add a baseline and time-bound measures that can reveal differences without requiring intrusive data. Record implementation responsibilities rather than assuming staff or vendors will infer them, and give frontline feedback a path to reach decision-makers."
+        ],
+        "example": "A council planning a bus route asks who can access stops and how childcare, work hours or mobility needs affect journeys. It tests alternate routes, documents trade-offs and compares reliable arrival at work or services, not just the number of published bus schedules.",
+        "check": {
+          "prompt": "How is mainstreaming different from assigning a committee to write an inclusion statement?",
+          "answer": "Mainstreaming places analysis, budget, delivery and monitoring inside ordinary planning. A statement alone need not change any service decision."
+        }
+      },
+      {
+        "topic": "Gender-responsive budgeting and accountability",
+        "lesson": "Gender-responsive budgeting examines how public revenue and spending affect different people, and whether resources support stated equality objectives. It is not automatically a separate budget for one group, and equal nominal expenditure by group may not imply fair access. Review allocations, actual spending, beneficiary reach, time and travel costs, service quality, and outcomes when appropriate.",
+        "detail": [
+          "Budget formulation and budget execution answer different questions. A line item approved by a council does not establish that money was spent on schedule, reach was equitable, or programmes worked. Ex ante analysis anticipates effects before choices are made; monitoring observes delivery; audit and evaluation investigate expenditure, implementation and outcomes. Identify publicly responsible staff and specify what evidence a council or community should be able to inspect without disclosing private information."
+        ],
+        "example": "A council allocates ₦2m to improve market toilet access. At year-end only ₦900,000 was spent, and opening hours exclude traders working early shifts. A budget review should ask both why money was not spent and whether the work done changed practical access.",
+        "check": {
+          "prompt": "If a programme spends its entire budget, does that establish equitable benefit?",
+          "answer": "No. Expenditure establishes disbursement; equitable effects require evidence about who could use services, at what cost, and with what outcomes."
+        }
+      },
+      {
+        "topic": "Evidence, confidentiality and ethical administration",
+        "lesson": "Administrative records show interactions that made it into a system, not necessarily everyone who was eligible or needed help. A numerator counts the events of interest; a denominator defines the eligible or observed set. Disaggregate where useful, compare compatible definitions, and explain missing responses, small groups and measurement changes. Report whether a gap is measured in percentage points or as a relative percentage.",
+        "detail": [
+          "Inference should not outrun evidence. A before-after change might reflect a policy effect, seasonality, population change or a concurrent intervention. Compare credible baselines or similar comparison groups where possible and supplement figures with user experiences. Avoid claiming that every member of a group shares the cause observed in some. Sensitive information should be collected only with a defined purpose and appropriate permissions and disclosed in forms that guard against re-identification. Receiving a sensitive report is not a finding. Use approved channels, collect only relevant information, and separate public aggregate reporting from private case handling. Explain privacy limits without promising absolute confidentiality and refer any conflicts through an independent authorised pathway."
+        ],
+        "example": "One group has 40 completions among 50 eligible applicants (80%); another has 60 completions among 100 (60%). The second completes more applications in absolute terms, but the first has a higher completion rate. A fair comparison needs both counts and denominators.",
+        "check": {
+          "prompt": "What is the difference between a rise from 40% to 50% and a 10% relative increase?",
+          "answer": "The rise is 10 percentage points. Relative to 40%, the increase is 25%, because 10 divided by 40 is one quarter."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Public Administration curriculum",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-public-administration/"
+      },
+      {
+        "title": "UN Women: Gender-responsive budgeting",
+        "url": "https://wrd.unwomen.org/practice/resources/guide-gender-responsive-budgeting"
+      },
+      {
+        "title": "UN Women: Intersectionality Resource Guide and Toolkit",
+        "url": "https://wrd.unwomen.org/practice/resources/intersectionality-resource-guide-and-toolkit"
+      },
+      {
+        "title": "ILO: Unpaid care work and labour force participation",
+        "url": "https://www.ilo.org/resource/news/unpaid-care-work-prevents-708-million-women-participating-labour-market"
+      }
+    ]
+  },
+  {
+    "slug": "lit-104-introduction-to-drama",
+    "code": "LIT 104",
+    "title": "LIT 104 Introduction to Drama Study Guide",
+    "url": "/study-resources/guides/lit-104-introduction-to-drama",
+    "sections": [
+      {
+        "topic": "Plays, scripts and performance",
+        "lesson": "Read a play as words prepared for enactment, not as a transcript of one inevitable performance.",
+        "detail": [
+          "A script can identify speakers, give dialogue, describe setting and provide stage directions. A direction can name a required action yet leave timing, expression and exact movement open. The cast list identifies roles and may describe relationships. Characters belong to the represented story; actors are real performers who interpret them. An actor's biography does not automatically explain a character's motive.",
+          "Drama is collaborative. Directors work with actors, technical operators, designers and others to turn written possibilities into a particular production. When comparing the script with a production, separate what the text states from what you see, hear or infer. Try two plausible readings of a scene, changing only one performance choice to isolate its effect."
+        ],
+        "example": "Consider '[She straightens the spare chair.] MO: No one else is coming.' One actor adjusts the chair briefly and turns away, another centres it carefully and watches the doorway. The line remains the same, but the second staging suggests a hope the character does not admit.",
+        "check": {
+          "prompt": "Whose statement is 'No one else is coming': the author or the character?",
+          "answer": "It is spoken by the character Mo; authorial views need independent evidence."
+        }
+      },
+      {
+        "topic": "Dramatic structure and conflict",
+        "lesson": "Structure organises the actions and pressures that give a play momentum. Identify functional moments before assuming they fit a single formula.",
+        "detail": [
+          "Exposition might establish relationships, place, earlier events or the ordinary conditions about to change. An inciting incident starts or sharpens a conflict. Scenes group dramatic actions, and acts can group scenes. A conventional climax is a decisive high point; denouement shows what follows or clarifies loose threads. Some plays organise episodically, using jumps and parallel scenes rather than one rising arc; others end without full resolution.",
+          "Conflict can be external between people or forces, or internal between desires and obligations. Stakes specify what each side risks. A reversal redirects an expected result. The scene with the loudest delivery need not be the climax: focus on which action has the greatest consequence for the central conflict.",
+          "Try drawing the story chronology next to the order scenes are presented. A play might reveal an earlier agreement only after its breach, changing what the audience knows while leaving the chronology itself unchanged. Analyse the dramatic reason for postponing the information."
+        ],
+        "example": "A clerk plans to lock the market office by six. Discovering a second copy of disputed registration records launches the action. When the manager publicly confirms the clerk's evidence rather than suppressing it, control shifts. A later scene after the meeting can show the consequences.",
+        "check": {
+          "prompt": "Can a quiet admission be the climax?",
+          "answer": "Yes, if it decisively changes the central action or outcome."
+        }
+      },
+      {
+        "topic": "Character, objectives and relationships",
+        "lesson": "Ask what a character wants in the moment, what prevents it, and how the character tries to get past the obstacle.",
+        "detail": [
+          "An objective concerns the desired result; a tactic is the method used. A character may shift from persuasion to bargaining without changing the objective. What the character believes is at stake can explain urgency without making every tactic reasonable. Look at who grants or withholds information, occupies valuable space, asks questions or makes a decision. Those actions can reveal power more directly than rank.",
+          "Characterisation can be direct when a description supplies an explicit quality, or indirect when dialogue, choices and relationships invite inference. One scene can suggest a motive without proving a permanent trait. A foil highlights another character through contrast. Relate deductions to exact evidence and allow for ambiguity when actions support several readings."
+        ],
+        "example": "A caretaker wants the hall key returned before inspection. He jokes to ease tension, then offers to trade a later booking, and finally names the consequences of refusal. Those are different tactics; the key's return remains the objective.",
+        "check": {
+          "prompt": "What is the obstacle if the borrower insists the hall is needed for another hour?",
+          "answer": "The borrower's refusal and competing claim prevent the immediate return."
+        }
+      },
+      {
+        "topic": "Dialogue, subtext and silence",
+        "lesson": "Dramatic speech acts on other people. Ask whether a line invites, avoids, challenges, reassures, withholds or changes the direction of the exchange.",
+        "detail": [
+          "Subtext is what the interaction implies beneath literal words, including a feeling or an objective the speaker does not state. A line and gesture can support or contradict one another. A pause can delay consent or mark uncertainty; silence can deny an expected response. Interruptions can indicate competition for control, but could also reflect urgency or affection. Look for enough context to justify the reading rather than treating every silence as defiance.",
+          "Register can establish distance or familiarity through forms of address and level of formality. Repetition can change meaning each time if the speaker's tone or position changes. Delivery changes emphasis and can set up irony, particularly when literal praise contrasts with a clipped or dismissive delivery."
+        ],
+        "example": "ZAINAB: 'Take all the time you need.' [She checks her watch and pushes the folder towards him.] The statement offers patience, yet her movement and timing create pressure. A neutral line reading would not erase the gesture's evidence.",
+        "check": {
+          "prompt": "Is the line alone enough to prove sarcasm?",
+          "answer": "Not necessarily. Nearby action, voice and the situation establish the stronger reading."
+        }
+      },
+      {
+        "topic": "Dramatic conventions and audience knowledge",
+        "lesson": "Conventions tell audiences how to interpret actions that need not behave as they would outside theatre.",
+        "detail": [
+          "A soliloquy offers extended access to a character's thoughts, often when alone or treated as privately speaking. An aside is shorter and conventionally not heard by some onstage characters. A monologue is sustained individual speech and can be directed at another person. Direct address can break the imagined fourth wall. Dramatic irony arises when audiences understand something that characters do not.",
+          "Disguise may let audiences recognise somebody whom other characters misidentify. Doubling casts one performer in more than one part; it may be a practical choice or produce an interpretive link. A chorus may comment or supply collective perspective. A performance can draw attention to its own manufacture, such as when characters openly debate the acting of a play within the play.",
+          "Track knowledge using separate notes for each character and the audience. At an entrance, ask what the arriving character could have heard. At a reveal, note whose prior beliefs change. This technique clarifies how a brief private remark can shape interpretation several scenes later."
+        ],
+        "example": "The audience watches someone place a signed document inside a tin, then sees a second character search the waste basket. The earlier visible action makes the second person's confident claim ('No one signed') ironic for the audience.",
+        "check": {
+          "prompt": "Do all people onstage necessarily hear an aside?",
+          "answer": "No. The convention and staging establish who is treated as hearing it."
+        }
+      },
+      {
+        "topic": "Stage directions, blocking and gesture",
+        "lesson": "Stage directions may establish position, movement or behaviour, while blocking realises the physical pattern of the scene.",
+        "detail": [
+          "On a conventional face-on stage, upstage is farther from the audience and downstage nearer. Stage left and right are the performer's directions while facing the audience. Other layouts may use different production conventions. Blocking has practical work, such as preserving sightlines, and interpretive work, such as creating distance, alliance or isolation. Check how a gesture relates to what is spoken and when it occurs.",
+          "An explicit direction names an action. A general direction such as 'hesitates' leaves how it happens to performers and director. Infer choices grounded in the script and production conditions. Views from different seat locations can affect whether audiences see a small prop or an exchange, so stage key information where it can be perceived."
+        ],
+        "example": "Three councillors close ranks near a desk while a resident remains farther away. If a fourth councillor steps out and faces the resident during the testimony, the change in blocking can signal a break with the group without dialogue.",
+        "check": {
+          "prompt": "Is a character's exact hand movement fixed by the direction '[She hesitates]'?",
+          "answer": "No. Hesitation is required, but the means of showing it may be staged in different ways."
+        }
+      },
+      {
+        "topic": "Dramatic space, design and technical cues",
+        "lesson": "Design shapes dramatic information through what an audience can see, hear and notice at a particular moment.",
+        "detail": [
+          "A set creates or suggests the environment. Props are objects used within it; a hand prop is manipulated by performers. Costume can signal period, work or changing status. Lighting directs attention or marks shifts, and sound can suggest actions outside the stage. A cue coordinates when an effect or action begins; distinguish the cue from the resulting sound, blackout or movement.",
+          "A proscenium generally frames action from one face-on viewpoint. A thrust extends into audience space, and theatre in the round surrounds the acting area. Scenic height, placement and performer orientation affect views. Minimal staging can imply multiple settings with limited objects rather than indicate an incomplete production. Ask what each design choice contributes.",
+          "Design can supply exposition without dialogue: a nearly emptied shelf may suggest scarcity, and an out-of-date notice may imply a neglected service. Those are supported impressions rather than proven facts. Check whether later actions confirm or challenge the expectations that design creates."
+        ],
+        "example": "A dim light picks out a lone chair while footsteps approach from beyond the visible door. If the sound precedes the light, the audience may first notice an unknown presence; reversed timing could create an impression of someone waiting for a visitor.",
+        "check": {
+          "prompt": "Why might a tall wall obscure essential gestures in the round?",
+          "answer": "People watch from several sides, so wall placement can block views that are open in a front-facing arrangement."
+        }
+      },
+      {
+        "topic": "Comedy, tragedy and mixed forms",
+        "lesson": "Use genre terms to interpret patterns of action and reception, not to label a work from one isolated feeling.",
+        "detail": [
+          "Tragedy often concerns serious conflicts and irreversible consequences. Classical analyses sometimes use hamartia for an error or misjudgement; it need not be an inherent moral defect. Comedy can derive humour from social mismatch, wit, incongruity and surprising reversals. Farce often intensifies mistaken identities or objects, rapid changes and physical business. Satire uses humour or irony to expose a target such as a habit, social vice or institution.",
+          "Serious drama can include comic relief; laughter may make later tension sharper. Tragicomedy brings serious and comic effects into meaningful relationship rather than merely alternating unrelated scenes. A tableau is an arranged still image formed through positioning; it is a stage technique that can be used across genres."
+        ],
+        "example": "Two harried clerks repeatedly swap identical parcels and improvise excuses. The staging can resemble farce. If the mix-up later deprives a neighbour of important funds, the same plot can ask audiences to reconsider who pays for the jokes.",
+        "check": {
+          "prompt": "Does a single funny exchange make the entire play a comedy?",
+          "answer": "No. Assess sustained patterns, the purpose of the humour and how the action resolves."
+        }
+      },
+      {
+        "topic": "Production, audiences and adaptation",
+        "lesson": "A production is an interpretation in a place and time, and audience responses offer evidence rather than unanimous verdicts.",
+        "detail": [
+          "The same script can be performed in a studio or a large auditorium with different distances, amplification and gesture. Choice of access formats and sightlines determines who can perceive key parts of a production. A reviewer should distinguish what was observed from claims about what everyone felt. Test impressions against specific moments such as laughter, reported responses or visual changes.",
+          "Adaptation reshapes source material for another medium, time, language or context. In an audio version, visual action may need sound or changed dialogue; in a translation, wordplay and register may shift. Compare what changed, what continues and the new effect. Consult independent sources if a performance evokes historical events, as scenery and acting do not independently verify history.",
+          "When comparing productions, use the same moment and select a meaningful change. A warning delivered as a whisper may create intimacy in a small studio but require a microphone in a larger venue. Access design and acting intention can work together; accessibility is not an alternative to interpretation."
+        ],
+        "example": "A stage production shows a character silently pocketing a ring. An audio adaptation might use the small rattle of metal followed by an intentionally misleading line. It preserves audience suspicion while changing how the information is communicated.",
+        "check": {
+          "prompt": "What kind of evidence is 'several nearby people laughed'?",
+          "answer": "It is bounded reception evidence; it does not prove every spectator understood the moment in the same way."
+        }
+      },
+      {
+        "topic": "Close analysis and dramatic argument",
+        "lesson": "A strong drama analysis makes an arguable claim and demonstrates it using precisely located text and performance evidence.",
+        "detail": [
+          "Begin with a pattern or a specific contrast, not a broad statement that the play concerns life or society. Cite act and scene, or a timestamp for a particular video recording, when available. Name whether a line is scripted dialogue, a written instruction, or an observed director, actor or design choice. Keep descriptions of observed details exact and explain what they do for an audience.",
+          "Separate plot summary from analysis: summary says what happens; analysis asks how the staging or writing produces an effect. Give alternative readings fair attention and qualify a claim if important details resist it. End with why the evidence changes how one understands the play or a specific production.",
+          "A short revision exercise is to write two statements for each selected passage: first what can be observed, then what it implies. For example, distinguish the observed entrance after a long pause from the interpretation that an expected apology is being withheld. This helps keep inference traceable."
+        ],
+        "example": "An essay argues that an office loses emotional privacy as its lights widen. It compares an early narrow light during a personal confession with the full-stage illumination and visible waiting crowd after the complaint becomes public. The contrast makes the interpretation testable against observed cues.",
+        "check": {
+          "prompt": "What is missing from writing 'The scene is tense because it uses blocking'?",
+          "answer": "Explain the particular movement or arrangement and how its timing and relation to the exchange generate tension."
+        }
+      }
+    ],
+    "references": []
+  },
+  {
+    "slug": "dec04-cos101-foundations-of-computing-and-digital-work",
+    "code": "COS 101",
+    "title": "Foundations of Computing and Digital Work",
+    "url": "/study-resources/guides/dec04-cos101-foundations-of-computing-and-digital-work",
+    "sections": [
+      {
+        "topic": "Computing systems and information",
+        "lesson": "Computing combines people, procedures, data, software and hardware to solve problems. A general-purpose computer can run different programs without changing its physical design, while an embedded controller often serves a dedicated role inside a larger product. Use the input–process–output model to describe a task, then add storage, communication and feedback where the simple model would hide important steps.",
+        "detail": [
+          "Data are represented observations or values; information is data interpreted in a useful context. A broken workflow can present validly typed data and still produce an unusable result. Identify where collection, validation, interpretation and action occur. Comparing two systems by one headline statistic is risky: the limits for interactive tasks differ from those for processing large batches. Describe what changes hands and where work happens before deciding which device or programme is most important.",
+          "Exam cue: state a measurable goal before choosing a measure. The latency of one barcode scan and the number of scans completed per hour answer separate questions. Report both when responsiveness and bulk processing both matter."
+        ],
+        "example": "A library scanner captures a barcode, the system checks the item and records a loan, and a screen confirms the return date. The database record is persistent; the display merely communicates the result.",
+        "check": {
+          "prompt": "Which is information: 18, or '18 free seats out of 40 at 9 am'?",
+          "answer": "The second supplies interpretation, capacity and timing. The first is a value without adequate context."
+        }
+      },
+      {
+        "topic": "Hardware, memory and storage",
+        "lesson": "The processor executes instructions, memory holds active data and instructions, and persistent storage preserves data when ordinary power is off. Most general-purpose systems use fast CPU caches, main memory and persistent storage with different capacities and access speeds. An input or output device is classified by what it does in a particular task. A touch screen can serve both functions.",
+        "detail": [
+          "Do not infer the cause of slow performance from one symptom. A large number of open applications can increase memory pressure; repeated file reads can depend on storage; a long local calculation can tax the processor; remote waiting can involve a network or server. Compare measured use while reproducing the ordinary task. Closing applications may help a memory-bound workload, but it does not change storage capacity. A saved file and an unsaved change are not always identical."
+        ],
+        "example": "A lab computer starts slowly when many students are downloading large files, but opens the same local document immediately with its network off. This suggests inspecting network and remote access before buying processors.",
+        "check": {
+          "prompt": "What ordinarily remains after shutdown: unsaved changes held only in ordinary RAM or a saved file on a working SSD?",
+          "answer": "The saved file survives. Ordinary volatile RAM loses its contents when power is removed."
+        }
+      },
+      {
+        "topic": "Binary representation and capacity",
+        "lesson": "A bit holds one of two values. A byte is eight bits in modern standard use. In unsigned positional binary, positions from right to left represent powers of two, so 1011 is 8 + 2 + 1 = 11. Four binary digits correspond to one hexadecimal digit. A fixed group of n bits supplies 2^n distinct patterns, but a program decides how to interpret those patterns.",
+        "detail": [
+          "Separate the numerical value from its notation, and a storage quantity from a transfer rate. A format that stores unsigned integers interprets every bit differently from some signed formats. A plain count of possibilities gives their number, not their meanings. Decimal KB uses 1,000 bytes, whereas KiB expressly uses 1,024 bytes. For simple network calculations, convert bits to bytes and state whether headers, retransmissions or other overhead are included."
+        ],
+        "example": "Four bits hold 16 patterns, allowing unsigned values 0 through 15. The pattern 1101 is 8 + 4 + 1 = 13, written D in hexadecimal.",
+        "check": {
+          "prompt": "What is the ideal transfer time for 400 bits at 100 bits per second?",
+          "answer": "Four seconds, if there is no overhead or waiting."
+        }
+      },
+      {
+        "topic": "Text, images and sound",
+        "lesson": "Characters are assigned code points in Unicode. An encoding such as UTF-8 represents code points as sequences of bytes. An image can be represented as pixels, each with a stored colour or brightness value. Digital audio represents measured samples of a signal over time. Codes and labels specify how software should interpret the stored values; the bits do not describe their format by themselves.",
+        "detail": [
+          "For an uncompressed square-grid image, multiply width × height × bits per pixel for payload bits, assuming each pixel uses the stated fixed depth. Divide by eight for bytes; real formats may add metadata, headers and compression. Audio sample rate counts samples each second; bit depth describes the bits available per sample. Lossless compression can restore the exact original representation, whereas lossy compression does not promise exact reconstruction."
+        ],
+        "example": "A 4 × 5 image uses 8 bits per pixel with no overhead. Twenty pixels use 160 bits, or 20 bytes. Increasing depth to 16 bits per pixel doubles that simplified payload without adding pixels.",
+        "check": {
+          "prompt": "Why might the same text be displayed incorrectly if the receiving program assumes a different character encoding?",
+          "answer": "It interprets the same stored bytes according to the wrong mapping, producing unintended characters."
+        }
+      },
+      {
+        "topic": "Operating systems, software and files",
+        "lesson": "System software helps computers use hardware and run applications. An operating system manages resources and provides services such as process scheduling, file access and support for input/output. Firmware is software associated closely with device control, commonly stored persistently. An application helps users perform tasks such as editing documents or calculating results.",
+        "detail": [
+          "A file is a named body of stored data within a file system. Its path identifies where it is located, while a filename suffix may indicate an expected format without changing the file's actual bytes. Moving a file can change its path without changing its contents. File-saving, copying, format export and backup are distinct operations. Always distinguish what is stored locally from what is merely synchronised: an accidental deletion can propagate through syncing, whereas a tested backup can preserve an earlier state."
+        ],
+        "example": "A student changes report.txt to report.pdf. The label may confuse software, but the underlying text file now needs an actual PDF export to be read as a valid PDF.",
+        "check": {
+          "prompt": "Why would an operating system allow one programme to use the processor while another is waiting for input?",
+          "answer": "Scheduling helps share computing resources without making all progress wait on one application."
+        }
+      },
+      {
+        "topic": "Algorithms, sequence and decisions",
+        "lesson": "An algorithm is a precise method for solving a defined class of problems. A program is an implementation of that method. Begin with the inputs, expected outputs and constraints. Break the job into smaller steps and use sequence, selection and repetition intentionally. Pseudocode describes reasoning without requiring the exact grammar of a programming language.",
+        "detail": [
+          "Trace a proposed algorithm against everyday and boundary cases. An ordering rule matters whenever one action uses the result of another. A condition should specify what happens both when it succeeds and when it fails. A loop needs a state change and exit rule appropriate to its input. When the intended procedure must stop, explain why repeated steps will eventually reach the exit. A hand trace reveals faults before code is written and helps separate faulty reasoning from typing mistakes."
+        ],
+        "example": "A programme totals scores from a list. Start total at zero, add each score once, and report the final total. For an empty list this can return zero, provided that is the intended specification.",
+        "check": {
+          "prompt": "Why decide what result is expected for an empty list before implementing an average?",
+          "answer": "A zero-length list has no ordinary arithmetic average. The programme needs a defined response rather than division by zero."
+        }
+      },
+      {
+        "topic": "Variables, data types and testing",
+        "lesson": "A variable associates a name with a value in a program. The type affects what operations mean. For example, joining two text strings differs from adding two numeric values. A boolean records a true-or-false result. Assignment updates a variable; equality checks a relationship. Exact notations vary by language, so this unit explicitly states them in exercises.",
+        "detail": [
+          "Separate syntax errors from incorrect logic and runtime problems. A test should identify input, expected output and why that example matters. Include a normal case, a boundary case and invalid input where relevant. Expected outputs should come from the task specification, not from copying the same program's observed results. When reporting a fault, record the smallest reproducible example and distinguish what happened from guesses about the cause."
+        ],
+        "example": "With pseudocode `total ← 3`, `n ← total + 4`, then `total ← total + 2`, n remains 7 and total becomes 5. Updating total does not retroactively alter the earlier assigned number n in this model.",
+        "check": {
+          "prompt": "If the text strings '2' and '3' are concatenated rather than numerically added, what results?",
+          "answer": "The text '23'. The chosen operation joins the characters; numeric addition would produce 5."
+        }
+      },
+      {
+        "topic": "Networks, the internet and the web",
+        "lesson": "A network connects systems so they can exchange data. The internet connects networks using shared protocols; the web is one service commonly used over it. Clients request information or actions and servers respond. DNS can help resolve names to addresses, while a URL identifies a resource and how it should be requested. Digital transmissions often carry data in packets that can be forwarded by network devices.",
+        "detail": [
+          "Separate capacity from delay. Bandwidth describes potential transmission rate, whereas latency describes elapsed delay. A local network can work without internet access; a remote service can also be unavailable even if local Wi-Fi works. Diagnose from ordinary observations, such as whether local devices communicate, other remote services respond, or just one domain fails. Do not assume that having a fast connection guarantees every page or server will respond instantly."
+        ],
+        "example": "Two campus computers share a local printer while the building's internet connection is down. Their local network still functions. A page hosted elsewhere may remain unreachable until external access is restored.",
+        "check": {
+          "prompt": "Does a URL's path usually name the same thing as its host name?",
+          "answer": "No. The host identifies the server name, while the path refers to a resource or route on that host."
+        }
+      },
+      {
+        "topic": "Data tables, databases and spreadsheets",
+        "lesson": "A table organises records into rows and attributes into columns. A primary key uniquely identifies records in a database table. A relation between two tables can use an identifier instead of repeated descriptive text; a foreign key can require that the referenced identifier exists. Not every spreadsheet range has full database constraints even when it resembles a table.",
+        "detail": [
+          "A spreadsheet formula can derive values from cells. A relative reference adjusts when a formula is copied, whereas an absolute reference can stay fixed. Sorting changes row order and filtering shows items meeting a rule without necessarily deleting others. Select complete rows when sorting a table so fields stay associated. Distinguish blank data, zero, and not applicable before aggregating. No visual report is trustworthy solely because it has tidy labels."
+        ],
+        "example": "A stock list stores item IDs and names; a sales list refers to item IDs. A matching ID connects the records without relying on non-unique names. In a spreadsheet the cost cell for a fixed percentage could use an absolute reference to avoid drift when copying the formula down.",
+        "check": {
+          "prompt": "Why is a student's first name a weak unique key in a large database?",
+          "answer": "Two different students can share a first name, so it may not reliably identify one record."
+        }
+      },
+      {
+        "topic": "Safe computing, privacy and digital judgement",
+        "lesson": "Safe computing protects accounts, information and the ability to keep working. A strong unique passphrase and multi-factor authentication reduce dependence on one secret. Apply trusted updates, grant the least access needed, verify unusual requests through known channels and keep backups that can actually be restored. Avoid passing personal information into public or unrelated tools simply because they are convenient.",
+        "detail": [
+          "Permission, accuracy and reliability are separate questions. Publicly accessible does not mean freely reusable, and a convincing digital result can be incorrect. Check source, context, date and another suitable reference before relying on high-consequence information. When sharing a dataset, minimise identifying fields and consider rare combinations that could still identify people. If a school asks for incident reporting, use approved support channels instead of experimenting on others' accounts or attempting unapproved technical action."
+        ],
+        "example": "An email claiming to come from campus support requests a password and verification code. Ignore the supplied route and independently contact known campus support. Only provide the information that the authorised process requires.",
+        "check": {
+          "prompt": "Why try restoring a sample backup before an urgent incident?",
+          "answer": "A copy is not useful if it cannot be restored with available procedures, permissions and equipment."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Computer Science course list",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
+      },
+      {
+        "title": "FUOYE Software Engineering course list",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-software-engineering/"
+      }
+    ]
+  },
+  {
+    "slug": "csc-202-discrete-structures-for-computing",
+    "code": "CSC 202",
+    "title": "Discrete Structures: Logic, Counting and Graphs for Computing",
+    "url": "/study-resources/guides/csc-202-discrete-structures-for-computing",
+    "sections": [
+      {
+        "topic": "Propositions and quantifiers",
+        "lesson": "Propositional Logic and Quantifier Scope",
+        "detail": [
+          "Control the scope of the claim. Propositions have truth values. Inclusive OR allows both inputs to be true; exclusive OR does not. Material implication p→q fails precisely when its premise is true and conclusion false. Its contrapositive ¬q→¬p has the same truth values, but the converse q→p need not. To show formulas equivalent, you may show matching rows for all assignments; one differing row refutes equivalence. A table with n variables has 2ⁿ rows before simplification. De Morgan's laws let you negate a conjunction or disjunction without guessing.",
+          "In quantified formulas, state the domain and read the variables from left to right. In ∀x∃y R(x,y), the witness y may depend on x. In ∃y∀x R(x,y), the same y must serve everyone. Push a negation inward by switching each universal to existential and each existential to universal; negate the final condition. A negated universal seeks one counterexample, not proof that all instances fail. Identical conclusions for one convenient example do not establish equivalence between differently ordered quantifiers."
+        ],
+        "example": "Over the integers, ∀x∃y(y=x+1) holds because each x can use its own successor. In contrast, ∃y∀x(y=x+1) would demand one y equal to both 1 and 2 when x takes 0 and 1. The second statement is false even though both contain the same inner equation.",
+        "check": {
+          "prompt": "Negate ∀x∃y(y>x and y is even) over the integers.",
+          "answer": "∃x∀y(y≤x or y is not even). Both quantifiers flip, and the inner AND becomes an OR after negation."
+        }
+      },
+      {
+        "topic": "Proof and induction",
+        "lesson": "Direct Proof, Contradiction and Induction",
+        "detail": [
+          "Choose a proof form suited to the goal. To prove an implication directly, assume the premise, then use definitions and justified steps to derive the conclusion. A contrapositive starts with failure of the conclusion and derives failure of the premise. A contradiction proof temporarily assumes the desired statement false and derives an impossibility. For an existence claim, a concrete witness with the stated properties suffices. To refute a universal claim, use one counterexample in its domain. Many successful examples can suggest a theorem but not prove a general claim.",
+          "Induction starts from a verified base and a rule that transports truth to a later index. A +1 step covers consecutive integer indices; a +2 step can require separate even and odd bases. Strong induction may use all earlier cases in the stated range to establish the next. It may not assume the target case or future cases. When verifying a worked induction, ask what values the step needs: if some lie before the first available index, add appropriate base cases or change the step."
+        ],
+        "example": "For n≥1, show 1+3+⋯+(2n−1)=n². At n=1 both sides equal 1. Assume the formula for k. The next sum is k²+(2k+1)=(k+1)², so the result follows at k+1 and therefore at all positive integer indices.",
+        "check": {
+          "prompt": "A proof establishes P(2) and P(k)→P(k+3) for k≥2. What other bases allow the claim for every n≥2?",
+          "answer": "P(3) and P(4). The three starting points supply the three residue classes modulo 3."
+        }
+      },
+      {
+        "topic": "Sets, cardinality and identities",
+        "lesson": "Sets, Counting Elements and Identities",
+        "detail": [
+          "Separate membership, subset and counting. An element belongs to a set; a subset is itself a set whose elements all belong to another. The power set lists all subsets, including the empty and full sets. An n-element set has 2ⁿ subsets because each member independently contributes one choose-or-exclude decision. Nested braces matter: ∅ itself has no elements, but {∅} has one. In Cartesian products, coordinates belong to different factors and order matters, even if the two factor sets overlap.",
+          "Use membership conditions to check identities. Intersection requires both memberships, union at least one, difference membership in the first but not the second. A complement only makes sense relative to a universe. Symmetric difference is exclusive membership. To count two overlapping groups, add their sizes and subtract their intersection once. For three groups, subtract pairwise intersections and then restore the triple intersection, which otherwise has coefficient zero."
+        ],
+        "example": "With A={1,2,4} and B={2,5}, the intersection is {2}, the union is {1,2,4,5}, and the symmetric difference is {1,4,5}. In the universe {1,2,3,4,5,6}, the complement of A is {3,5,6}; changing the universe would change the complement but not A itself.",
+        "check": {
+          "prompt": "If 4 of 7 elements are compulsory in any allowed subset, how many allowed subsets remain?",
+          "answer": "The other three elements are optional, so there are 2³=8."
+        }
+      },
+      {
+        "topic": "Relations and partial orders",
+        "lesson": "Relations, Equivalence Classes and Posets",
+        "detail": [
+          "Test relation properties one at a time. A binary relation is a set of ordered pairs from an appropriate product. Reflexivity demands every self-pair. Symmetry requires a reverse pair whenever a forward pair appears. Antisymmetry allows pairs both ways only when the elements are equal. Transitivity requires the pair finishing every chain of two pairs. These properties are independent enough that a relation can be antisymmetric without being reflexive, or have both symmetry and antisymmetry when only self-pairs occur.",
+          "An equivalence relation is reflexive, symmetric and transitive. Its equivalence classes form disjoint groups covering the domain. A partial order uses antisymmetry instead of symmetry; incomparable elements can occur. Distinguish a minimal element with no strictly smaller element from a least element below or equal to all others. Draw a Hasse diagram with edges only for covers. To recover a comparison, follow an upward path rather than demanding a direct edge."
+        ],
+        "example": "For divisibility on {1,2,3,6}, the covers are 1–2, 1–3, 2–6 and 3–6. The 1-to-6 comparison follows through either middle element, so no cover 1–6 is needed. The elements 2 and 3 are incomparable; 1 is least and 6 is greatest.",
+        "check": {
+          "prompt": "For A={a,b}, relation R includes (a,b) and (b,a) but no self-pairs. Does transitivity hold?",
+          "answer": "No. The two-pair chain aRb and bRa requires aRa, which is absent."
+        }
+      },
+      {
+        "topic": "Functions, inverses and composition",
+        "lesson": "Functions, Inverses and Composition",
+        "detail": [
+          "Check domain and codomain before discussing an inverse. A function assigns each domain input exactly one output in its declared codomain. The image consists of outputs actually attained. An injection lets you recover at most one input per output. A surjection reaches every codomain value. A bijection has both properties and admits an inverse function on its codomain. For example n↦n² is injective on nonnegative integers but not surjective onto all nonnegative integers; declare its codomain to be perfect squares to get a bijection.",
+          "Composition f∘g means perform g first; its intermediate values must be valid inputs for f. The order can matter even when both functions use the same number set. A preimage f⁻¹(B) is the set of all inputs going into B and may be computed even when no inverse function exists. Distinguish notation intended as reciprocal from inverse-function notation. Finite counting also follows from the definition: when every one of m inputs can be assigned independently to n targets, there are nᵐ functions before imposing injection."
+        ],
+        "example": "On integers, use f(n)=2n and g(n)=n+1. At n=4, f(g(4))=10 while g(f(4))=9. Function f is injective yet misses odd outputs in its declared integer codomain, so it is not surjective there.",
+        "check": {
+          "prompt": "If g(f(x))=x for every input x, can two distinct inputs have the same f-output?",
+          "answer": "No. Applying g to that shared output would give both inputs as equal, so f must be injective."
+        }
+      },
+      {
+        "topic": "Divisibility and modular arithmetic",
+        "lesson": "Divisibility, Euclid and Modular Arithmetic",
+        "detail": [
+          "Use Euclid and residues without invalid cancellation. A nonzero integer a divides b when b=a times an integer. Euclid's algorithm replaces a pair (a,b) with (b,r) where r is the division remainder; the common divisors are preserved. Stop once the remainder is zero and take the last nonzero divisor. For positive integers, gcd(a,b)×lcm(a,b)=ab. To test primality of n>1, check for prime divisors no larger than √n: a composite n has at least one factor at or below that bound.",
+          "Congruence modulo m compares remainders, or equivalently declares two integers congruent when their difference is divisible by m. You may add and multiply congruences; divide by a factor only when justified. If a has an inverse modulo m, multiply both sides by it to cancel a; an inverse exists exactly when gcd(a,m)=1. Counterexamples reveal why ordinary cancellation fails modulo a composite number with a noninvertible factor. To reduce a large power, look for a repeating residue pattern and justify repeating it by multiplication."
+        ],
+        "example": "For gcd(90,24), divide 90=3×24+18, 24=1×18+6, and 18=3×6. The gcd is 6, so lcm=90×24/6=360. In contrast, 4 has inverse 3 modulo 11 because 4×3=12≡1, which permits cancellation of 4 there.",
+        "check": {
+          "prompt": "Solve 5x≡2 modulo 7 with 0≤x<7.",
+          "answer": "The inverse of 5 is 3 since 15≡1. Multiplying gives x≡6; checking 5×6=30≡2 confirms it."
+        }
+      },
+      {
+        "topic": "Counting and inclusion-exclusion",
+        "lesson": "Combinatorial Counting and Inclusion-Exclusion",
+        "detail": [
+          "Select the correct counting model before calculating. The multiplication principle counts choices made in steps when the number of valid continuations is fixed as specified. Decide whether order matters and repetition is permitted. A selection without order uses combinations; an assignment to distinguishable roles usually uses ordered choices. If objects repeat, divide out permutations of indistinguishable items. In circular arrangements of distinct people, fix one relative position if rotations count as the same; do not also identify reflections unless the question explicitly asks.",
+          "Overlapping groups can make the addition principle count some cases twice, so use inclusion-exclusion or split them into disjoint categories. In complement counting, subtract all invalid cases from a clean total. The pigeonhole principle proves a repeat when more objects than categories are assigned. For nonnegative solutions of x₁+⋯+xₖ=n, stars and bars encodes n units and k−1 separators; if the variables must be positive, give each one unit before counting the remaining allocation."
+        ],
+        "example": "A five-character binary label must contain at least one 1 and at least one 0. There are 2⁵=32 labels in all. Remove 00000 and 11111, leaving 30. A different rule, exactly two ones, chooses 2 of 5 positions and gives 10 labels; the similar wording produces a different event.",
+        "check": {
+          "prompt": "How many unordered assignments of two winners to the same prize can be chosen from seven distinct entrants?",
+          "answer": "C(7,2)=21. Choosing first and second in 7×6 ways would count each pair twice."
+        }
+      },
+      {
+        "topic": "Graphs and paths",
+        "lesson": "Graph Degrees, Paths and Traversals",
+        "detail": [
+          "Tell edges, vertices and directed paths apart. A simple undirected graph has no loops or repeated edges, and every edge contributes one degree to each endpoint. Hence degree sum equals twice the edge count. A directed edge contributes to the source outdegree and target indegree. A walk may repeat vertices; simple paths avoid such repetitions. In an unweighted graph, breadth-first search visits vertices in layers ordered by the fewest edges from a chosen start. An odd cycle prevents a bipartition because its vertices cannot be colored alternately around the entire cycle.",
+          "Euler properties concern using all edges exactly once; Hamiltonian properties concern visiting all vertices once. In a connected undirected graph, all degrees even allow an Euler circuit, while exactly two odd vertices give the endpoints of an open Euler trail. These tests do not decide whether any Hamiltonian cycle exists. In a finite directed acyclic graph some vertex has no incoming edges: following predecessors otherwise would eventually repeat a vertex. This observation supports topological ordering."
+        ],
+        "example": "Consider an undirected triangle A–B–C–A plus edge C–D. Degrees are 2, 2, 3 and 1, with sum 8 for four edges. An Euler trail is C–A–B–C–D, using all four edges. A Hamiltonian cycle is impossible here because D has only one neighbor and cannot both enter and leave along different edges.",
+        "check": {
+          "prompt": "A graph has degree sequence 3,3,2,2,2,2. How many edges must it have if the sequence is realized?",
+          "answer": "The sum is 14, so the undirected graph has 7 edges."
+        }
+      },
+      {
+        "topic": "Trees and hierarchical structures",
+        "lesson": "Trees, Forests and Hierarchy",
+        "detail": [
+          "Use unique paths to reason about trees. A tree is a connected undirected graph without cycles. Connectivity gives at least one path between each pair; a second distinct simple path would create a cycle. Deleting any tree edge disconnects its endpoints. Adding a new edge between existing nonadjacent vertices forms exactly one cycle by combining it with their old path. An n-vertex tree has n−1 edges. Sum this formula over components to obtain n−c edges for a forest with n vertices and c components.",
+          "Rooting a tree equips each nonroot vertex with a parent. Depth counts root-to-vertex edges and height is the maximum depth. A full binary tree has either two children or none at every vertex; if i vertices are internal, there are 2i edges, so the number of leaves is i+1. Full does not mean all leaves share the same depth. A spanning tree preserves every original vertex but need not preserve every edge; repeatedly removing cycle edges from a connected graph produces one without breaking connectivity."
+        ],
+        "example": "A forest has 13 vertices spread over 4 tree components, so it has 9 edges. Adding one edge between different components preserves acyclicity and now gives 10 edges and 3 components. Adding an edge within one component instead can create a cycle, because those vertices already had a unique path.",
+        "check": {
+          "prompt": "A full binary tree has 9 internal vertices. How many leaves, vertices and edges does it have?",
+          "answer": "10 leaves, 19 vertices and 18 edges. Each internal vertex supplies two outgoing child edges."
+        }
+      },
+      {
+        "topic": "Recurrences and discrete probability",
+        "lesson": "Recurrences and Discrete Probability",
+        "detail": [
+          "Write initial conditions and events explicitly. A recurrence specifies later terms using earlier ones; initial conditions supply missing starting values. A two-step recurrence generally needs two initial terms. To guess a closed form, calculate terms with their indices, identify a candidate and verify it by substitution or induction. Additive constant increments often give an arithmetic sequence, multiplicative ones a geometric sequence. Integer rounding can prevent a fractional closed form from describing the actual discrete process.",
+          "For discrete probability, define the outcome space before counting. Divide favourable by total outcomes only when the elementary outcomes are equally likely. Conditional probability restricts attention to the event observed: P(A|B)=P(A∩B)/P(B) when P(B)>0. Independence instead means P(A∩B)=P(A)P(B), and is not the same as mutual exclusivity. Without replacement, later draw probabilities generally depend on earlier results. Expected value weights each payoff by its probability and can be a value that no individual play pays."
+        ],
+        "example": "Start a₀=2 and use aₙ=3aₙ₋₁. The first terms are 2,6,18,54 and the closed form is 2×3ⁿ. In a separate draw, two reds from 3 red and 2 blue without replacement has probability (3/5)(2/4)=3/10; using 3/5 again at the second step would incorrectly treat the inventory as unchanged.",
+        "check": {
+          "prompt": "A fair die is known to have landed on an even number. What is the probability the result exceeds 3?",
+          "answer": "The conditional possibilities are 2,4,6, and 4 and 6 qualify, so the probability is 2/3."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Computer Science programme",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
+      },
+      {
+        "title": "FUOYE Software Engineering programme",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-software-engineering/"
+      },
+      {
+        "title": "MIT OpenCourseWare: Mathematics for Computer Science (2024)",
+        "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/"
+      },
+      {
+        "title": "MIT OpenCourseWare: Lehman, Leighton and Meyer, Mathematics for Computer Science",
+        "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_textbook_pdf/"
+      }
+    ]
+  },
+  {
+    "slug": "bus-313-entrepreneurship-studies",
+    "code": "BUS 313",
+    "title": "BUS 313 Entrepreneurship Studies Study Guide",
+    "url": "/study-resources/guides/bus-313-entrepreneurship-studies",
+    "sections": [
+      {
+        "topic": "Entrepreneurship and venture opportunity",
+        "lesson": "A venture idea becomes more useful when it identifies a real issue, who experiences it and a viable response.",
+        "detail": [
+          "Business opportunities are not the same as attractive objects or founder hobbies. An inexpensive machine might lower cost, but you still need evidence of demand, a workable process and a way to capture enough value to continue operating. The challenge can arise inside an existing organisation as well as in a new independent venture. In both cases, entrepreneurial action involves committing some resources under uncertainty and learning from evidence.",
+          "Describe the intended customer and their current workaround. A competitor offers a similar product, while a substitute may address the same need very differently. Social or mission-led ventures should also define who benefits and how to measure that benefit; revenue alone is not always a measure of impact. Some risks can be estimated from operating data, while novel cases may only support ranges and assumptions."
+        ],
+        "example": "A uniform repair provider compares one-day repairs for students with weekend alterations for workers. It interviews both groups about their latest urgent job and checks which turnaround its equipment and staff can reliably deliver before choosing.",
+        "check": {
+          "prompt": "Why does a list of machines not establish whether a venture opportunity exists?",
+          "answer": "It describes resources, not verified demand, customer benefit or the ability to earn enough to sustain delivery."
+        }
+      },
+      {
+        "topic": "Case study evidence and decision analysis",
+        "lesson": "Place evidence around a decision rather than summarising a founder’s career.",
+        "detail": [
+          "A decision case identifies whose choice it is, when they must decide, what they could know at that time and which options are feasible. A timeline and baseline can show what changed and how much of the story reflects hindsight. Distinguish observations, testimony, calculations, assumptions and competing explanations. Compare interview accounts with contemporaneous records where available. Keep missing data and disagreements visible rather than treating uncertainty as permission to guess.",
+          "A decision matrix can compare options on common criteria such as customer demand, capacity, cash needs and disruption risk. Set weights before looking for a preferred answer and test how results change if priorities change. Protect interviewee identities and use agreements that cover the material and its intended audience. In a case presentation, offer a defensible recommendation, supporting evidence, key risk and next verification."
+        ],
+        "example": "A bakery reports improved orders after introducing new signage. A short study also finds that a nearby festival increased overall foot traffic. The case reports the observed increase and the competing explanation; it recommends comparing similar weeks before paying for a larger installation.",
+        "check": {
+          "prompt": "What makes a decision defensible even if the later outcome is poor?",
+          "answer": "It used relevant evidence available at the time, considered alternatives and acknowledged important uncertainties."
+        }
+      },
+      {
+        "topic": "Customers, sectors and demand",
+        "lesson": "Use evidence that reflects the relevant buyer, end user, alternative and sector.",
+        "detail": [
+          "A tailored product can have different buyers and users: a school can set the specification, a parent pays and a pupil judges comfort. Discovery interviews work best when they ask what happened on an actual occasion, including current alternatives and time or money lost. Compliments, stated interests and likes often cost the respondent nothing. Repeat use under real terms provides stronger behavioural evidence, though a small sample still has limits.",
+          "Compare sectors on features that shape their decision. A bakery can lose unsold stock after a short sale window. Furniture and metal fabrication can face long lead times and specification changes. Aquaculture supply can be seasonal. A photography service may be constrained by one operator during peak dates. Compare evidence from suitable periods and expose groups underrepresented in surveys. Distinguish the overall market from the reachable share given channels, geography and capacity."
+        ],
+        "example": "A campus print shop sees interest across the university, but its pickup point and hours serve only a few faculties. Its near-term estimate uses traffic and paid orders from those faculties rather than assuming the full campus population will buy.",
+        "check": {
+          "prompt": "How can a survey with many respondents still misrepresent demand?",
+          "answer": "If respondents mostly come from one segment, other important groups may be poorly represented."
+        }
+      },
+      {
+        "topic": "Validation and simple experiments",
+        "lesson": "An informative pilot gives a decision rule, not a promise to expand.",
+        "detail": [
+          "Select an important assumption and design the smallest acceptable test. Record the observation period, participants, intended comparison and success threshold before review. Change one important factor where possible so its effect can be interpreted. If price, delivery time and message all change, increased orders cannot be credited to price alone. An early prototype or no-code service trial can test the benefit without building every feature, but do not misstate fulfilment, safety or refund terms.",
+          "Separate awareness, sign-ups, quotes, paid orders and repeat use. The number drops at each stage for different reasons. Investigate where and why, and report uncertainty honestly if the test is small. A pivot is a deliberate change to a material assumption or operating model when evidence supports a different route. Negative results can protect the venture from an expensive scaling error."
+        ],
+        "example": "A repair service makes 40 quotes under clearly stated terms and converts 8. The quote-to-sale rate is 20%. If the predetermined criterion was 30%, the team checks availability, turnaround and pricing feedback before investing in more equipment.",
+        "check": {
+          "prompt": "Why compare offers that differ only on the factor being tested?",
+          "answer": "It reduces competing explanations for any observed difference."
+        }
+      },
+      {
+        "topic": "Business models, channels and positioning",
+        "lesson": "Connect the benefit customers seek with an operating and revenue model that can deliver it.",
+        "detail": [
+          "A business model describes the offer, intended segments, channels, core activities, resources, partners, major costs and revenue streams. Its value proposition explains why a particular buyer would choose the offer over current alternatives. Positioning should be specific enough to test, not an unsupported claim of being cheapest and best at everything. Test whether the people who approve a business purchase judge value differently from those using it.",
+          "A channel can make access easier while introducing fees, fulfilment duties or a longer payment cycle. Consider direct orders and partner-led orders separately. A subscription depends on recurring service and continuing willingness to pay. A free-to-paid model depends on conversion and the cost of supporting free and paying users. Map assumptions explicitly so a business plan shows how demand and operating choices fit together rather than presenting a polished but untested story."
+        ],
+        "example": "A print shop sells direct at ₦1,200 with a ₦700 variable cost. A reseller buys at ₦1,000 and handles collection, lowering variable cost to ₦620. Contributions are ₦500 and ₦380 respectively. The lower-margin route can still be useful if reach, volume and timing justify it.",
+        "check": {
+          "prompt": "Why can two channels for an identical product produce different unit contributions?",
+          "answer": "Selling prices, commissions, packaging, support or fulfilment costs can differ."
+        }
+      },
+      {
+        "topic": "Costing, unit economics and cash",
+        "lesson": "Read price, cost, contribution and cash as related but distinct measures.",
+        "detail": [
+          "Unit contribution is selling price less unit variable cost. Multiply by volume to get total contribution available to cover fixed costs and any operating surplus. Break-even units are fixed cost divided by positive contribution per unit, rounded up when exact units are required. These textbook calculations assume the modelled cost, price and production range remain valid and do not automatically include financing, taxes or cash timing.",
+          "A cash forecast lists expected receipts and payments when they occur. A sale on credit can raise revenue before the money is collected, while materials and wages may already be payable. Test downside assumptions, including late payments, returns, rising input cost or lower volume. A forecast is not evidence that its results have happened; note the assumptions, especially when figures come from a sample."
+        ],
+        "example": "A workshop sells each item at ₦1,200 and pays ₦720 per unit in variable costs. Contribution is ₦480. Fixed cost of ₦48,000 gives a break-even volume of 100 units. If half the customers pay next month, the venture still needs to forecast the near-term gap and not count all sales as current cash.",
+        "check": {
+          "prompt": "What happens to break-even units if the variable cost rises while price and fixed cost stay the same?",
+          "answer": "Contribution falls, so more units must be sold to break even as long as contribution remains positive."
+        }
+      },
+      {
+        "topic": "Operations, suppliers and quality",
+        "lesson": "Keep promises in line with the capacity and quality of the whole process.",
+        "detail": [
+          "Map the sequence from confirmed order to fulfilment. Identify the bottleneck, where the queue length grows or output is most constrained. Increasing a non-bottleneck can add work in progress without improving delivery. Distinguish capacity, the maximum output possible under stated conditions, from throughput, actual completion over time. Track quality while work is being made as well as at final review, and record defects by source so teams can prevent recurrence.",
+          "Compare suppliers by delivered costs, lead times, reliability and how much flexibility they offer, not merely the quoted unit price. Agree a specification and date before promising priority work. Repeatable checklists help different operators apply the same acceptance rules. Monitoring on-time fulfilment requires a clear denominator of orders due rather than all orders ever received."
+        ],
+        "example": "At a carpentry shop, cutting handles 50 pieces per day and finishing 30. The team should not schedule 50 completed pieces without addressing finishing. It compares work queues and completion data first, then tests a change to the constrained process.",
+        "check": {
+          "prompt": "Why can reducing the cost of cutting leave delivery times unchanged?",
+          "answer": "If finishing remains the bottleneck, cheaper cutting does not increase completions at the constrained stage."
+        }
+      },
+      {
+        "topic": "Teams, stakeholders and advocacy",
+        "lesson": "Make roles, evidence and responsibilities explicit in collaboration and communication.",
+        "detail": [
+          "A team works better when each material decision has an owner, a due date and a record of what other people need to know. Founders, workers, customers, suppliers, community members and regulators may experience different effects of one decision. A stakeholder map helps identify who must be heard, who can influence decisions and which commitments need recording. Resolve disagreements by naming competing claims and deciding what credible evidence would distinguish them.",
+          "An entrepreneurship presentation should focus on the decision, strongest evidence, key trade-off and sought next step. Social advocacy similarly needs a specific request and accurate context. Metrics such as shares or views can show circulation but not that people completed a form, purchased an offer or changed an institutional policy. Ensure interview quotes and private information are used only in the approved context."
+        ],
+        "example": "A fabrication cooperative asks a community to support better shared workshop hours. The post presents anonymised evidence on timetable gaps and points people to one feedback form. The end report separates 1,000 shares from 45 completed submissions and does not equate either count with actual policy change.",
+        "check": {
+          "prompt": "What information should a short action note contain after a team meeting?",
+          "answer": "The decision or task, the person responsible and when it is due."
+        }
+      },
+      {
+        "topic": "Business environment, risk and resilience",
+        "lesson": "Translate uncertainty into plausible scenarios, controls and clear response triggers.",
+        "detail": [
+          "The environment may include purchasing power, infrastructure, weather, regulation, suppliers, local practices and competitor choices. Some factors have more influence in one sector than another. A risk register describes potential events, likelihood where supportable, consequence, owners and responses. A frequent inconvenience and a rare severe disruption both deserve assessment. Document a trigger so continuity plans can be used under pressure, and check that a backup is actually workable.",
+          "Be cautious with rules that vary by place, business type and time. Academic case analysis can identify questions for current authoritative guidance and qualified professionals without claiming legal or financial certainty. Resilience can include alternate suppliers, recoverable records, several customer channels and honest communication when conditions affect delivery. Review the cost of each control as well as the uncertainty it addresses."
+        ],
+        "example": "A photography service relies on one event venue. It tests a second channel with a small campaign and compares paid bookings and fulfilment cost. It also defines a trigger to contact clients if a delayed delivery becomes likely, instead of waiting for complaints.",
+        "check": {
+          "prompt": "Why do estimated probability and consequence both matter in a risk register?",
+          "answer": "Frequent low-cost setbacks and rare severe failures require different priorities and responses."
+        }
+      },
+      {
+        "topic": "Growth, financing concepts and decision integration",
+        "lesson": "Treat expansion as a test of repeatable demand, execution and financial capacity.",
+        "detail": [
+          "Growing order volume does not guarantee a stronger venture. More orders can expose inadequate staffing, quality checks or fulfilment capacity. Assess whether unit contribution is positive and stable, whether customers return, and whether the business can fund inventory or labour while waiting for payment. Working-capital pressures concern ordinary cash cycles; long-lived asset purchases have different time horizons. Debt generally requires repayment under its terms, while equity generally involves ownership. These are academic concepts, not a recommendation to use a particular product.",
+          "Compare growth options using consistent criteria and time periods. Include disadvantages, alternative uses of cash, meaningful risks and a point when the team will review the plan. Simple payback divides an initial outlay by an assumed constant cash benefit; it ignores cash after payback and does not discount time or adjust for uncertainty. Use pilot stages to test assumptions before larger commitments."
+        ],
+        "example": "A printer must decide between an extra evening shift and another branch. It estimates orders, contribution, promised delivery, cash timing and downside exposure for both. It recommends a reversible evening pilot and postpones the branch until two predefined service and earnings criteria are met.",
+        "check": {
+          "prompt": "Why might taking more orders weaken a venture even when reported sales rise?",
+          "answer": "Additional orders can add delays, refunds or cash obligations faster than effective capacity or collections grow."
+        }
+      }
+    ],
+    "references": []
+  },
+  {
+    "slug": "fin-104-elements-of-banking",
+    "code": "FIN 104",
+    "title": "FIN 104 Elements of Banking: Study Guide",
+    "url": "/study-resources/guides/fin-104-elements-of-banking",
+    "sections": [
+      {
+        "topic": "Bank balance sheets and intermediation",
+        "lesson": "Read the bank's balance sheet from the bank’s perspective. Cash, placements and performing loans are assets. Deposits are liabilities because the bank owes customers; equity is the residual. Distinguish stocks at a date from income and expense flows over a period.",
+        "detail": [
+          "A new cash deposit increases cash and liabilities by the same amount, while a new share issue increases cash and equity. Neither event is interest income. If a loan loses value while liabilities are unchanged, equity absorbs the write-down."
+        ],
+        "example": "A bank has ₦90m cash and ₦510m loans against ₦540m liabilities. Its assets are ₦600m and its equity is ₦60m. A ₦10m impairment leaves equity of ₦50m and does not by itself use ₦10m of cash.",
+        "check": {
+          "prompt": "Why is a loan asset recorded by the bank, even though the borrower calls it debt?",
+          "answer": "The bank has the repayment claim; the borrower has the obligation."
+        }
+      },
+      {
+        "topic": "Deposits and account reconciliation",
+        "lesson": "Match common accounts to the role of the money. Current accounts serve frequent payments; savings balances serve saving and can pay interest; fixed deposits commit funds for a specified period on agreed terms. Check access, costs and interest rather than relying on the product name.",
+        "detail": [
+          "Reconcile entry by entry, distinguishing items that require a cash-book adjustment from items already recorded that only await clearing. Investigate missing, duplicated or reversed entries and match a reference where available."
+        ],
+        "example": "A cash book shows ₦84,000 before a ₦1,000 fee, but includes an uncleared ₦8,000 cheque. Corrected book balance is ₦83,000; with no other differences the statement can show ₦91,000 until the cheque clears.",
+        "check": {
+          "prompt": "Can a matching ending balance rule out all statement errors?",
+          "answer": "No. Two opposite posting errors can offset each other."
+        }
+      },
+      {
+        "topic": "Credit and loan costs",
+        "lesson": "Start with the intended use and repayment source. A term loan normally disburses a set principal; a revolving line allows eligible redraws up to a limit. Compare amounts actually advanced and repaid, not just the credit limit or headline rate.",
+        "detail": [
+          "Underwriting weighs the borrower’s capacity under normal and adverse conditions. Collateral and guarantees may help recovery but do not replace income or operating cash flow. Separate principal, interest, fees and the exact payment dates."
+        ],
+        "example": "A vendor expects receipts of ₦270,000 and unavoidable expenses of ₦220,000 monthly. A proposed ₦48,000 repayment leaves only ₦2,000. If receipts fall ₦20,000, payment is not covered by the month’s surplus.",
+        "check": {
+          "prompt": "Why compare fees for two loans with the same nominal rate?",
+          "answer": "Different mandatory fees can produce different total costs."
+        }
+      },
+      {
+        "topic": "Bank income, pricing and interest",
+        "lesson": "Interest earned on loans and placements, less interest paid for funding, gives net interest income. Fees from separate eligible services are another revenue source. Operating expenses, credit charges and taxes must still be accounted for.",
+        "detail": [
+          "For simple annual interest use principal × annual rate × years. Compounding can add previously credited interest to the principal used for the next period. A fee in currency and a rate in percent are not directly comparable until put on the same basis."
+        ],
+        "example": "₦80,000 earns 10% for a year: ₦8,000. At 10% compounded once a year for two years it earns ₦16,800 in total; simple interest for the same two years gives ₦16,000.",
+        "check": {
+          "prompt": "What happens to net interest income when funding costs rise but all asset income stays fixed?",
+          "answer": "It decreases by the increase in interest expense."
+        }
+      },
+      {
+        "topic": "Payment orders and verification",
+        "lesson": "Follow initiation, verification and settlement as separate parts of a transfer. A customer’s receipt or pending status is not the same as the beneficiary having a posted credit. Reconcile references, dates, amounts and final statuses.",
+        "detail": [
+          "A standing order is an instruction set by the payer; direct debit uses the payer's mandate to allow the payee to initiate collection. Interbank payments depend on arrangements among institutions. Do not assume all channels have identical timing."
+        ],
+        "example": "A vendor receives a screenshot for ₦28,500 but sees no credit. The vendor checks its own balance and entries, identifies the reference, and seeks tracing through the bank instead of treating the image as payment.",
+        "check": {
+          "prompt": "Which party normally starts collection under an authorised direct debit?",
+          "answer": "The payee, based on the payer’s mandate."
+        }
+      },
+      {
+        "topic": "Liquidity, solvency and funding",
+        "lesson": "Liquidity is the ability to meet obligations on time. Solvency concerns whether asset values cover liabilities. Banks monitor expected inflows, due payments, funding maturity and assets that can be sold without a major loss.",
+        "detail": [
+          "A profitable bank can face a severe cash shortage, while a bank may briefly have cash and still have negative equity. Maturity and depositor concentration drive stress risk even if normal-day outflows look manageable."
+        ],
+        "example": "A bank has ₦18m available now, ₦22m of withdrawals due today and ₦60m of performing loans maturing next year. Before new funding, today’s cash shortfall is ₦4m; the future loans do not settle today’s withdrawals.",
+        "check": {
+          "prompt": "Why hold a liquidity buffer even though it may reduce return?",
+          "answer": "It provides usable funds for unexpected withdrawals and other due obligations."
+        }
+      },
+      {
+        "topic": "Credit, operational and market risks",
+        "lesson": "Identify the event before naming the risk. Nonpayment by a borrower is credit risk; losses from failed systems or controls are operational risk; changing market prices or exchange rates create market exposures.",
+        "detail": [
+          "Typical controls fit their intended purpose. Independent approval can prevent certain posting errors; reconciliation detects discrepancies afterward. Diversification limits concentration and security or recovery steps can change the loss after default."
+        ],
+        "example": "A branch employee submits the same payment twice. A second approver might stop a duplicate before release; comparing daily transaction logs can reveal an already posted duplicate. Neither control is a substitute for borrower underwriting.",
+        "check": {
+          "prompt": "Does diversification guarantee that no loan will default?",
+          "answer": "No. It reduces exposure to a shared outcome, not the possibility of any default."
+        }
+      },
+      {
+        "topic": "Central banking and deposit protection",
+        "lesson": "The Central Bank of Nigeria is the central bank and also oversees the payment system. The Nigeria Deposit Insurance Corporation administers deposit protection for eligible accounts within applicable limits and conditions. These roles differ from an individual commercial bank’s role.",
+        "detail": [
+          "Use current official CBN and NDIC information whenever a question asks for a specific rule, institution category or coverage limit. Protection of a qualifying deposit is not an investment guarantee for shares, bonds or other products."
+        ],
+        "example": "A customer holds a current account and ordinary bank shares. Compare them as distinct products: applicable deposit protection can relate to the eligible account, not the loss in market value of the shares.",
+        "check": {
+          "prompt": "What separates emergency institutional liquidity support from deposit insurance?",
+          "answer": "The first addresses a bank’s cash needs; the second protects eligible depositors subject to its rules."
+        }
+      },
+      {
+        "topic": "Consumer protection and responsible banking",
+        "lesson": "Treat secret authentication details and transaction evidence differently. A transfer reference can support tracing, while PINs and OTPs should not be shared. Use official channels independently when a message or transaction is suspicious.",
+        "detail": [
+          "Read terms and repayment disclosures before committing. For a disputed entry, record the amount, time, transaction reference and complaint reference. Provide only the information needed to identify the case."
+        ],
+        "example": "A customer receives a text with a purported refund link. The customer opens the known bank app instead, checks the original debit and opens a complaint with the transaction details if needed.",
+        "check": {
+          "prompt": "Why not give an OTP to someone who accurately quotes the transfer amount?",
+          "answer": "Knowing the amount does not verify the caller; the OTP can authorise an unrelated action."
+        }
+      },
+      {
+        "topic": "Transfer pricing cases and integrated reasoning",
+        "lesson": "Mixed problems often test the distinction between a balance, a flow, a price and a risk. Ask what the question wants first. Label all amounts and dates, then choose the evidence or calculation that answers only that question.",
+        "detail": [
+          "Separate financing costs from principal, cash from equity, and posted credit from apparent payment. Test an affordability or liquidity conclusion under changes in timing rather than assuming a healthy figure at one date settles every issue."
+        ],
+        "example": "Offer A charges ₦10,800 interest and ₦1,900 in fees; Offer B charges ₦11,300 and ₦1,000. Same principal and term: A costs ₦12,700, B ₦12,300. The lower interest figure alone favours the wrong offer.",
+        "check": {
+          "prompt": "Which cost figure should be compared if one loan lists a low rate and another lists an arrangement fee?",
+          "answer": "Compare total required payments net of the same principal over a common term."
+        }
+      }
+    ],
+    "references": [
+      "https://fuoye.edu.ng/rt-department/department-of-accounting/",
+      "https://fuoye.edu.ng/rt-department/department-of-business-administration/",
+      "https://www.cbn.gov.ng/PaymentsSystem/",
+      "https://www.ndic.gov.ng/faq",
+      "https://openstax.org/books/principles-economics-3e/pages/27-3-the-role-of-banks"
+    ]
+  },
+  {
+    "slug": "cos-201-computer-programming-i-fundamentals",
+    "code": "COS 201",
+    "title": "COS 201 Computer Programming I: Study Guide",
+    "url": "/study-resources/guides/cos-201-computer-programming-i-fundamentals",
+    "sections": [
+      {
+        "topic": "Expressions and types",
+        "lesson": "Separate representations from quantities. Convert form input to the intended type before doing arithmetic. Use floor division and remainder together when breaking a whole number into groups.",
+        "detail": [
+          "For nonnegative t, t = (t // 60) * 60 + t % 60. Python's floor division rounds toward negative infinity, so be deliberate if negative times are possible."
+        ],
+        "example": "For 149 minutes, 149 // 60 is 2 and 149 % 60 is 29. Store them separately before formatting '2 h 29 min'.",
+        "check": {
+          "prompt": "Why is int('3.5') unsuitable for a decimal field?",
+          "answer": "The string contains decimal notation; float('3.5') can parse it, while int('3.5') raises ValueError."
+        }
+      },
+      {
+        "topic": "Branching and Boolean logic",
+        "lesson": "Translate a rule into cases before writing it. Keep inclusive boundaries visible, apply shared requirements to every branch, and test the equality case.",
+        "detail": [
+          "Use parentheses to make the business rule clear even when operator precedence would give the same result. An if/elif chain evaluates later conditions only when earlier ones fail."
+        ],
+        "example": "For scores A ≥ 70, B ≥ 60, check 70 first. Score 70 then earns A, 69 reaches the B test, and 59 reaches the next category.",
+        "check": {
+          "prompt": "Can a member with an expired pass enter under active and (student or staff)?",
+          "answer": "No. An inactive pass prevents entry even if either role is true."
+        }
+      },
+      {
+        "topic": "Loops and state",
+        "lesson": "Identify the loop state, the action, and the condition that makes it stop. Initialize totals before iterating. Separate a count of qualifying rows from the sum of their values.",
+        "detail": [
+          "range ends before its stop value. Use break when a first match is enough, and continue when a row should be skipped but later rows still matter."
+        ],
+        "example": "For readings [3,-2,5], start count=0 and sum=0. After accepting positives only, the count is 2 and the sum is 8; the mean of accepted readings is 4.",
+        "check": {
+          "prompt": "A loop starts with n=3 and doubles n while n<12. What values are seen before the condition becomes false?",
+          "answer": "The body sees 3 then 6. After doubling 6, n is 12 and the next condition is false."
+        }
+      },
+      {
+        "topic": "Functions and decomposition",
+        "lesson": "Design a function around a clear input and result. Use explicit parameters for values that change. Keep printing outside a calculation unless printing is the actual responsibility.",
+        "detail": [
+          "Passing objects by name does not automatically copy them. Avoid mutable defaults for argument values intended to start empty on every new call."
+        ],
+        "example": "def fee(amount, rate=0.05): return amount*rate gives 50 for fee(1000), and 100 for fee(1000, rate=0.10). The caller can display or add either result.",
+        "check": {
+          "prompt": "Why can a function that only prints total not be used as 10 + compute_total()?",
+          "answer": "Without return, the function call gives None. A number cannot be added to None."
+        }
+      },
+      {
+        "topic": "Lists and tuples",
+        "lesson": "Lists are mutable sequences; tuples have fixed item positions. Work out index or slice boundaries on a short sequence first. Distinguish another name from another container.",
+        "detail": [
+          "A shallow copy gives a new outer list but nested objects can still be shared. To filter a list while walking it, construct a new list rather than removing elements in place."
+        ],
+        "example": "a=[9, 2, 7]. b=a.copy(); b.append(4) leaves a unchanged. sorted(a) returns [2,7,9] without altering a, unlike a.sort().",
+        "check": {
+          "prompt": "What does a[1:3] produce when a=[6,2,9,5]?",
+          "answer": "[2,9], because index 1 is included and index 3 is not."
+        }
+      },
+      {
+        "topic": "Dictionaries and sets",
+        "lesson": "Choose a dictionary when one value is associated with each key. Use a set for distinct values, membership and set operations. Neither substitutes for a sequence when duplicate positions matter.",
+        "detail": [
+          "A dictionary's get method returns a default without inserting it. Set difference is directional: A minus B and B minus A answer different questions."
+        ],
+        "example": "Paid={1,3}; registered={1,2,3,5}. registered - paid is {2,5}. Counts for referrals [2,2,5] become {2:2, 5:1} by updating counts.get(id,0)+1.",
+        "check": {
+          "prompt": "Does converting [1,1,2] to a set preserve how often each value occurred?",
+          "answer": "No. The result contains 1 and 2 once each; use a dictionary of counts if multiplicity matters."
+        }
+      },
+      {
+        "topic": "Strings and text handling",
+        "lesson": "Normalize user text deliberately. Strip boundary whitespace, choose case handling that matches the rule, and keep meaningful formatting such as leading zeros in identifiers.",
+        "detail": [
+          "Use split for simple delimiters and join to compose known string fields. Use a dedicated parser when quoting, escapes, or embedded delimiters are possible."
+        ],
+        "example": "'  gst101  '.strip().upper() yields 'GST101'. If a data source requires original casing for display, keep the original separately and compare a normalized copy.",
+        "check": {
+          "prompt": "What is the difference between 'Oye Ekiti'.strip() and .replace(' ', '')?",
+          "answer": "strip leaves the internal space; replace removes it."
+        }
+      },
+      {
+        "topic": "File input and output",
+        "lesson": "Pick file mode according to intent: read, replace, append, or create only if absent. Prefer a context manager and use the file's actual text encoding.",
+        "detail": [
+          "Write files in clearly defined records, and use the csv module for CSV. When reading a large file, iterate one line or parsed row at a time."
+        ],
+        "example": "With open('entries.csv', newline='', encoding='utf-8') as f: a csv.reader can parse a row like 2,\"Oye, Ekiti\" into two fields instead of three.",
+        "check": {
+          "prompt": "What should you use when a new output must never overwrite an existing report?",
+          "answer": "Use exclusive mode 'x', then handle FileExistsError appropriately if a report already exists."
+        }
+      },
+      {
+        "topic": "Exceptions and testing",
+        "lesson": "An exception signals a specific failure, while a logic bug can produce valid-looking wrong output. Test ordinary, boundary and invalid input; specify the exact expected result or exception.",
+        "detail": [
+          "Catch only the expected exception near its cause. Leave unrelated errors visible. Use assertions in tests to compare actual and expected behavior, not as a substitute for user-facing validation."
+        ],
+        "example": "If pass_mark(m) allows m ≥ 40, test 39, 40, and 41. A buggy greater-than test passes two of those checks but fails at 40.",
+        "check": {
+          "prompt": "Where should you catch ValueError when parsing a console mark?",
+          "answer": "Near the int conversion, so the program can explain malformed input without swallowing unrelated errors."
+        }
+      },
+      {
+        "topic": "Tracing and basic algorithms",
+        "lesson": "Pick an algorithm whose assumptions match the data. Linear search is valid on unordered data. Binary search requires ordering by the lookup key and careful maintenance of candidate bounds.",
+        "detail": [
+          "When tracing, name the state and note the invariant. Test an empty list and a one-item list in addition to typical inputs. A running sum is linear because it visits each item once."
+        ],
+        "example": "Find 9 in [2,5,9,12]: choose midpoint index 1 (value 5), discard indices 0–1, then compare index 2 (value 9). With an unsorted list, discarding based on value is not justified.",
+        "check": {
+          "prompt": "What must hold after k iterations of a counting loop?",
+          "answer": "The running count must equal the number of qualifying records among the first k records, before the next one is read."
+        }
+      }
+    ],
+    "references": [
+      "https://fuoye.edu.ng/rt-department/department-of-computer-science/",
+      "https://fuoye.edu.ng/rt-department/department-of-cyber-security/",
+      "https://fuoye.edu.ng/rt-department/department-of-software-engineering/",
+      "https://docs.python.org/3/tutorial/",
+      "https://docs.python.org/3/library/csv.html"
+    ]
+  }
+]
