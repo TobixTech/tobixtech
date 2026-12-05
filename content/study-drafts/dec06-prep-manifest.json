@@ -387,6 +387,22 @@
       "questions": 100,
       "digest": "87a73a0e0e39d5403f5098ba6932cf9d",
       "source": "https://fuoye.edu.ng/rt-department/department-of-agricultural-and-bio-resources-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "FIN 303",
+      "exam": "1c2cebe6-1905-509b-ad57-ad15a15548d5",
+      "resource": "07cfb10e-e9e9-5f0f-b72c-53c9c066be12",
+      "slug": "fin-303-financial-management",
+      "frozen": false,
+      "level": 300,
+      "semester": "first",
+      "catalog_ids": [
+        "cdfeeb85-c59e-49a6-8e2e-ccbdbb6f0908"
+      ],
+      "questions": 100,
+      "digest": "d114afa50a6a944b4fa29cc3f5a0af10",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/"
     }
   ]
 }
