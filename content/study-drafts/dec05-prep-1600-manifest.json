@@ -709,6 +709,150 @@
       "questions": 100,
       "digest": "e1db93e84b252bf46c2a21a273d24e1e",
       "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/"
+    },
+    {
+      "lane": "0920",
+      "code": "LIS 120",
+      "exam": "e0a96b3f-8c5a-5bd4-88a0-35015f681a44",
+      "resource": "62a49289-5c85-5358-a3be-5ad1df0174fd",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "63c9b6fc-7c5f-4021-953a-f8435cea0751"
+      ],
+      "slug": "lis-120-introduction-to-knowledge-management",
+      "questions": 100,
+      "digest": "233543bc7f4a017c2b523aa4e1c03bc9",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-library-and-information-science-education/"
+    },
+    {
+      "lane": "0920",
+      "code": "BIO 202",
+      "exam": "9928cc81-7421-5eee-a8c9-2ef92b9516de",
+      "resource": "c43aa320-aadc-548c-904f-9574cdccc46c",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "5d81c424-c22e-4b11-9a0b-5804a6412f20"
+      ],
+      "slug": "bio-202-general-ecology",
+      "questions": 100,
+      "digest": "0e3539bd18062d3762420974926c279c",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-microbiology/"
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-BCJ 101",
+      "exam": "a2ede9bc-fde0-5d6a-a4fd-02ea6289d2d5",
+      "resource": "41bdb2d6-1fbd-5364-a35c-ff942492d113",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ab6473d5-5051-4bee-8ee6-39a774a3637f"
+      ],
+      "slug": "fuoye-bcj-101-foundations-of-broadcasting-and-film",
+      "questions": 100,
+      "digest": "1d2af7ae7b8314733b7c882af67b5a2f",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-broadcasting/"
+    },
+    {
+      "lane": "0920",
+      "code": "LIN 105",
+      "exam": "033eefab-6dce-50c6-8624-fa4f95f74ed2",
+      "resource": "06313c90-1ed7-5c0d-89ae-f5adce10ce50",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "86e31457-21d9-42df-98b8-cca364b49476"
+      ],
+      "slug": "lin-105-elementary-grammar-i",
+      "questions": 100,
+      "digest": "34b777d9e4ac5b573792f2a24dbf7124",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/"
+    },
+    {
+      "lane": "0920",
+      "code": "PAD 209",
+      "exam": "32ebf9ee-d642-59a7-9520-4bfb84bdbfdb",
+      "resource": "8dae11d5-e247-5b3d-bc32-94dba4c064d0",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "65f265f0-0dee-467c-8312-72a7e4383e29"
+      ],
+      "slug": "pad-209-economics-and-social-development",
+      "questions": 100,
+      "digest": "5a783c6ba67109843aa2324e8e4c7eda",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/"
+    },
+    {
+      "lane": "0920",
+      "code": "THA 104",
+      "exam": "23371205-6b3b-5012-85d9-c8be9ddc66ec",
+      "resource": "bf271d68-f64d-5309-bde4-f5aba6808823",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "f1a58794-bd5b-4ad7-a930-9cdf0be09145"
+      ],
+      "slug": "tha-104-early-and-medieval-theatre-history",
+      "questions": 100,
+      "digest": "fd9fec81868d27ba05e4e78ba0ca7005",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-theatre-and-media-arts/"
+    },
+    {
+      "lane": "0920",
+      "code": "LIS 119",
+      "exam": "fad82351-4947-551d-afca-7b15f95e15e3",
+      "resource": "97e7e2f9-74f1-5c0c-b348-1a0d9fdddf87",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "8adbb80e-e83b-42ad-9d43-f042f72ffb48"
+      ],
+      "slug": "lis-119-information-and-community-development",
+      "questions": 100,
+      "digest": "e0699d9a8d35c488c6c55982d2833e87",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-library-and-information-science-education/"
+    },
+    {
+      "lane": "0920",
+      "code": "ENG 210",
+      "exam": "65512488-2f34-524c-8abb-7d46c6b7290e",
+      "resource": "68ece023-42e7-568c-a05e-8b31abee043c",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "bc8e4c42-cce7-4afd-85ac-6ea2f558bf95"
+      ],
+      "slug": "eng-210-engineering-materials",
+      "questions": 100,
+      "digest": "2bcacfda2be17026e908200f1581b239",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-BCJ 104",
+      "exam": "03488992-3c35-5e5b-98ce-9a9e74461419",
+      "resource": "f68c1a9c-d439-5a60-a219-fdf2f2302c42",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "7e3b9ec2-fc7a-4094-8bc9-e59693737f33"
+      ],
+      "slug": "fuoye-bcj-104-modern-broadcasting-trends",
+      "questions": 100,
+      "digest": "515be263ed59ded2be60c123a4d8b8da",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-broadcasting/"
     }
   ],
   "excluded_published": [

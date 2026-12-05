@@ -7141,5 +7141,1521 @@
       }
     ],
     "url": "/study-resources/guides/pad-207-introduction-to-international-relations"
+  },
+  {
+    "code": "LIS 120",
+    "title": "LIS 120: Introduction to Knowledge Management revision guide",
+    "slug": "lis-120-introduction-to-knowledge-management",
+    "references": [
+      {
+        "title": "FUOYE official course roster",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-library-and-information-science-education/"
+      },
+      {
+        "title": "APQC knowledge management cycle",
+        "url": "https://www.apqc.org/Can-You-Explain-The-Process-Of-Knowledge-Management-Cycle"
+      },
+      {
+        "title": "NASA Lessons Learned",
+        "url": "https://www.nasa.gov/learning-resources/for-professionals/appel-lessons-learned/"
+      }
+    ],
+    "sections": [
+      {
+        "topic": "Data, information and knowledge",
+        "title": "Data, information and knowledge",
+        "lesson": "Raw facts become useful information when organized with context. Knowledge additionally includes interpretation and practical judgement that support action. The distinctions depend on purpose: a table may be processed information for one person and input data for another.",
+        "detail": [
+          "Explicit knowledge can be documented; tacit knowledge includes skills and judgement that are hard to fully describe. The two often work together. A checklist can show steps while supervised practice develops an ability to notice unusual cases."
+        ],
+        "example": "A spreadsheet records 250 loans. Disaggregating loans by weekday creates information about peaks. An experienced librarian combines the pattern with local event knowledge to schedule staffing, turning evidence into a practical decision.",
+        "check": {
+          "prompt": "Does recording a number tell staff how to use it?",
+          "answer": "Not by itself; meaning, decision context and judgement still matter."
+        }
+      },
+      {
+        "topic": "Lifecycle and priority",
+        "title": "Lifecycle and priority",
+        "lesson": "A knowledge flow can include creation, identification, collection, review, sharing, access and use. Movement is not strictly one-way: application may expose errors, requiring review or revision.",
+        "detail": [
+          "Prioritize what affects service, continuity and decisions, especially where critical expertise is concentrated in one person. Collecting everything can make discovery harder; collection criteria help keep the repository useful."
+        ],
+        "example": "If a student association's only event coordinator is leaving, document deadlines and supplier boundaries, shadow the coordinator at a rehearsal, and decide whom to contact for sensitive issues rather than archive every discussion.",
+        "check": {
+          "prompt": "What makes a knowledge gap high priority?",
+          "answer": "Its absence threatens an important outcome and is hard to reconstruct when needed."
+        }
+      },
+      {
+        "topic": "Capture and transfer methods",
+        "title": "Capture and transfer methods",
+        "lesson": "Use interviews, collaborative writing, demonstrations, after-action reviews, and observation according to the knowledge being captured. Self-reports may miss automatic cues; observing real or simulated work can reveal how experts classify uncertain cases.",
+        "detail": [
+          "Capture sources, conditions, exceptions and validation status. Pair a teach-back or supervised practice with explanations to test that the recipient can apply, rather than simply repeat, the material."
+        ],
+        "example": "To transfer the ability to choose a database for an unusual topic, observe a specialist diagnosing a request, identify why certain search paths were chosen, and ask a learner to handle a new example independently.",
+        "check": {
+          "prompt": "Why combine observation with an interview?",
+          "answer": "Observation shows the work; the interview can reveal reasons, exceptions and hidden assumptions."
+        }
+      },
+      {
+        "topic": "Organizing and finding resources",
+        "title": "Organizing and finding resources",
+        "lesson": "A reliable repository makes knowledge findable using meaningful titles, summaries, owners, dates, permissions and topic tags. Classification and synonyms help people approach the same resource using different language.",
+        "detail": [
+          "A current approved document, archival reference and draft serve different purposes and should not look identical. Search designs should support actual staff tasks and route readers to the current authoritative version."
+        ],
+        "example": "A student worker searches “lost card” but an operations note is called “replacement credential.” Add useful synonyms and make the approved date and owner visible so both searches lead to the same reviewed document.",
+        "check": {
+          "prompt": "Why should a knowledge item show an owner?",
+          "answer": "Someone must answer questions, approve corrections and maintain it over time."
+        }
+      },
+      {
+        "topic": "Communities and collaboration",
+        "title": "Communities and collaboration",
+        "lesson": "A community of practice develops around recurring shared work and mutual learning. Coordination tools can support it, but useful participation, norms and reliable follow-through matter more than the chat application chosen.",
+        "detail": [
+          "Foster trust, clarify ownership, respect personal boundaries, and provide ways for quieter participants or dispersed branches to contribute. Keep lessons shareable while limiting confidential details to those authorized to see them."
+        ],
+        "example": "A group of circulation staff meets monthly and maintains an agreed list of recurring exceptions. New colleagues can ask questions, learn practical reasoning, and pass validated improvements to service owners.",
+        "check": {
+          "prompt": "When is a community of practice more than a mailing list?",
+          "answer": "When members repeatedly work on shared practice, test improvements and learn from one another."
+        }
+      },
+      {
+        "topic": "Lessons learned and reuse",
+        "title": "Lessons learned and reuse",
+        "lesson": "A lesson learned explains an observed outcome, its conditions, contributing factors and a recommended action. It differs from merely filing a chronology. Critically assess alternative explanations and establish an owner for follow-up.",
+        "detail": [
+          "A reusable lesson does not require the same sponsor or team, but it must describe transfer limits. Keep links to non-sensitive evidence, and review whether the recommendation improves outcomes in later work."
+        ],
+        "example": "A system outage delayed lending when no offline procedure was tested. A lesson identifies the untested fallback, recommends routine practice and recovery checkpoints, and assigns a manager to follow up ahead of the next busy period.",
+        "check": {
+          "prompt": "What separates a lesson learned from a simple incident description?",
+          "answer": "It records implications and a validated recommendation that can change future practice."
+        }
+      },
+      {
+        "topic": "Quality and risk assessment",
+        "title": "Quality and risk assessment",
+        "lesson": "Knowledge quality depends on accuracy, relevance, timeliness, traceability and fit to purpose. Review methods should be proportional to consequence. For sensitive advice, require accountable expertise and track revisions.",
+        "detail": [
+          "Knowledge risks include losing expertise, relying on a single outdated file, assuming a generated statement is correct, or redistributing private material. Record uncertainty and provide a clear escalation route."
+        ],
+        "example": "An automated drafting tool produces advice on service hours. Before publishing, compare it with the current approved schedule, check location and holiday exceptions, and provide the official route if the schedule changes.",
+        "check": {
+          "prompt": "Why is confidence alone not a quality criterion?",
+          "answer": "A highly confident statement can still lack accurate, current and traceable evidence."
+        }
+      },
+      {
+        "topic": "Measuring and improving",
+        "title": "Measuring and improving",
+        "lesson": "Measure whether knowledge helps staff and users do work, not only how much was accumulated. Inputs measure resources, activities measure work performed, outputs measure deliverables, and outcomes measure resulting changes.",
+        "detail": [
+          "Choose comparable windows and explain denominator, sample limits and confounders. Combine quantitative indicators with qualitative evidence and revise a process when metrics miss the desired outcomes."
+        ],
+        "example": "After introducing a new checklist, compare errors per 100 comparable requests before and after and ask staff about actual use. Note improvements as associations unless the design can support stronger causal claims.",
+        "check": {
+          "prompt": "Why not judge a knowledge base by page view count alone?",
+          "answer": "Views may indicate reach, confusion or duplicate visits, not successful application."
+        }
+      },
+      {
+        "topic": "Governance and learning culture",
+        "title": "Governance and learning culture",
+        "lesson": "Governance defines who can create, approve, access, update and retire knowledge assets and how private data are handled. Clear policy roles and technical permissions should work together rather than substitute for responsibility.",
+        "detail": [
+          "Encourage contributions, responsible peer review and continuous learning without rewarding gossip, raw volume or overconfidence. Sustainable knowledge practice depends on leadership, resourcing and cooperation across roles."
+        ],
+        "example": "A department appoints a policy owner, content curator and service reviewer. A change request passes through evidence checking and approval; the repository displays the version and due date for review, with sensitive cases restricted.",
+        "check": {
+          "prompt": "Why distinguish a content author from a policy approver?",
+          "answer": "People can contribute useful drafts without automatically gaining authority to change official practice."
+        }
+      },
+      {
+        "topic": "Choosing and implementing tools",
+        "title": "Choosing and implementing tools",
+        "lesson": "Choose a tool by the knowledge problem, security obligations, and users' access conditions. A document repository supports approved records, a discussion tool supports conversation, and a searchable expertise directory locates people. One product need not perform every function.",
+        "detail": [
+          "Pilot a tool with real information tasks, measure usability, and plan how material will transfer out when needed. Training, ownership, backups and permissions are part of implementation, not afterthoughts."
+        ],
+        "example": "A research group needs both a searchable final methodology and informal discussion while testing. Use an approved repository for the validated guide and a private team channel for drafts. Link the reviewed result rather than copying uncontrolled versions to every channel.",
+        "check": {
+          "prompt": "When is a pilot worthwhile?",
+          "answer": "When it reveals whether representative people can actually use the tool under their working constraints before adoption expands."
+        }
+      }
+    ],
+    "url": "/study-resources/guides/lis-120-introduction-to-knowledge-management"
+  },
+  {
+    "code": "BIO 202",
+    "title": "BIO 202 General Ecology",
+    "slug": "bio-202-general-ecology",
+    "sections": [
+      {
+        "topic": "Ecological organization",
+        "title": "Ecological organization",
+        "lesson": "Ecology examines relationships among organisms and their environments. Ecologists define a spatial and temporal frame so their results answer a specific question rather than claiming to describe nature everywhere.",
+        "detail": [
+          "A population is one species in a defined place and time. A community includes multiple populations, while an ecosystem adds physical conditions and processes. A landscape emphasizes how multiple ecosystem patches are arranged.",
+          "Habitat describes the place where an organism lives. A niche describes requirements, conditions and relationships with other organisms. A testable explanation should be distinguished from the observations that prompted it."
+        ],
+        "example": "For a stream study, the drainage boundary can define inflow and runoff. Observers could follow one snail population, compare all benthic communities, or add measurements of oxygen and water flow to study ecosystem processes.",
+        "check": {
+          "prompt": "The reeds, water temperature, sediment and all animals in a pond are repeatedly measured. What level is represented?",
+          "answer": "The ecosystem, because the measurements cover living and nonliving components."
+        }
+      },
+      {
+        "topic": "Terrestrial habitats",
+        "title": "Terrestrial habitats",
+        "lesson": "Terrestrial biomes broadly reflect climate and dominant vegetation, while soil, drainage and historical disturbance help explain finer differences. Weather is short-term; climate describes recurring atmospheric patterns.",
+        "detail": [
+          "Water availability depends on rainfall timing, evaporation, soil storage and plant access. Light also varies strongly at small scales under a canopy, across gaps or along differently exposed slopes.",
+          "Grass-dominated savannas commonly include scattered trees; closed forests have more continuous canopy. Plant traits such as water-resistant leaf surfaces can matter where dry intervals are long."
+        ],
+        "example": "Two sites each receive 900 mm of rain annually. One receives most rain within a few months. The other receives steady small inputs. Soil and vegetation may remain wetter longer at the second site despite equal annual totals.",
+        "check": {
+          "prompt": "Why might a tree recruit in a shaded gully but not on a nearby exposed ridge?",
+          "answer": "The gully may buffer heat and hold moisture longer, creating different establishment conditions."
+        }
+      },
+      {
+        "topic": "Aquatic habitats",
+        "title": "Aquatic habitats",
+        "lesson": "Lentic habitats have relatively standing water, while lotic habitats involve flow. Estuaries merge marine and freshwater influences; salinity can vary with tide and river discharge.",
+        "detail": [
+          "Light decreases with depth. The photic zone receives enough light to support appreciable photosynthesis; benthic habitats are at the bottom. Suspended material often reduces light penetration.",
+          "Temperature layers can limit mixing in lakes. Dissolved oxygen depends on supply and consumption and can vary with depth, time and season. Nighttime respiration may reduce oxygen when sunlight-driven production has stopped."
+        ],
+        "example": "In a turbid shallow pond, bottom light can be low despite small water depth. Clearer water allows light to reach farther, but a deep bottom can still remain dark.",
+        "check": {
+          "prompt": "What distinguishes a salinity gradient from thermal stratification?",
+          "answer": "The first describes changing dissolved salt concentrations, while the second describes layers associated with temperature-driven density differences."
+        }
+      },
+      {
+        "topic": "Energy and trophic structure",
+        "title": "Energy and trophic structure",
+        "lesson": "Primary producers capture external energy and build organic matter. Gross primary productivity is total fixation; net primary productivity subtracts producer respiration. Biomass is a stock, not a rate.",
+        "detail": [
+          "Energy moves through grazing and detrital pathways with losses during transfer, so less production is usually available at higher trophic levels. Food webs combine multiple food chains and show options available to omnivores.",
+          "Nutrients cycle among living and nonliving pools. An energy pyramid should not be confused with a standing biomass pyramid: a rapidly renewed producer stock can be small relative to consumers it supports."
+        ],
+        "example": "If producers capture 900 energy units and respire 350, their net production is 550. If the next level stores 55 units, transfer relative to producer net production is 10 percent.",
+        "check": {
+          "prompt": "Why need an ecosystem an ongoing energy supply even if nutrients are being recycled?",
+          "answer": "Conversions and metabolic processes dissipate energy as heat; recyclable matter does not replace lost useful energy."
+        }
+      },
+      {
+        "topic": "Population dynamics",
+        "title": "Population dynamics",
+        "lesson": "For a defined local population, births and immigration add individuals; deaths and emigration subtract them. Density expresses individuals per area or volume, and local abundance may change even without regional demographic growth.",
+        "detail": [
+          "Exponential growth models constant proportional increase under simplifying conditions. Logistic growth slows as abundance approaches a modeled environmental carrying capacity. Real capacities may change as resources or conditions change.",
+          "Weather events may affect sparse and dense populations alike, while competition often intensifies as densities rise. Age structure and survivorship indicate how contributions of age groups differ."
+        ],
+        "example": "An initial population of 60 records 9 births, 7 deaths, 5 arrivals and 3 departures. Net growth is 4, ending at 64. The accounting identity alone does not identify why survival changed.",
+        "check": {
+          "prompt": "Why can rising counts at one watering point fail to demonstrate regional population increase?",
+          "answer": "Animals may have moved from other locations, increasing concentration without changing regional abundance."
+        }
+      },
+      {
+        "topic": "Species interactions",
+        "title": "Species interactions",
+        "lesson": "Interaction signs summarize consequences for participants in a specified setting. Competition tends to harm both participants; an herbivore benefits while the plant loses tissue; mutualists can both gain.",
+        "detail": [
+          "Indirect effects matter. Predators may alter prey behavior or abundance and thereby change plant consumption. Resource partitioning can reduce overlap by separating time, place or resource types.",
+          "Facilitation alters conditions to aid another organism. A niche realized in a community can be smaller or otherwise different from its potential environmental range because of interactions and access."
+        ],
+        "example": "Tall grass restricts light to nearby seedlings, but a shrub can shelter a heat-sensitive species that then establishes beneath it. The sign of the relationship depends on the organisms and conditions.",
+        "check": {
+          "prompt": "What is the clearest evidence of interspecific competition over water?",
+          "answer": "Two species use that limited resource, and each performs worse when the other is present than under otherwise comparable conditions."
+        }
+      },
+      {
+        "topic": "Diversity and community structure",
+        "title": "Diversity and community structure",
+        "lesson": "Richness counts species; evenness describes balance in their abundances. Two sites with equal richness can have different dominant species, abundance distributions and overall composition.",
+        "detail": [
+          "Alpha diversity characterizes a local site. Beta diversity concerns changes in composition across sites, and gamma diversity refers to regional diversity. The definition used for numerical comparisons should be stated.",
+          "Sampling effort, spatial scale and detectability influence comparisons. Use comparable procedures and document which species or groups are difficult to observe."
+        ],
+        "example": "Plot X has counts 9, 9 and 12. Plot Y has 28, 1 and 1. Both have richness three, but X is more even. If they contain entirely different species, their richness still does not capture turnover.",
+        "check": {
+          "prompt": "Which measure should you inspect first to compare compositional differences among plots with the same richness?",
+          "answer": "A beta-diversity or species-turnover measure, using the actual species composition."
+        }
+      },
+      {
+        "topic": "Disturbance and succession",
+        "title": "Disturbance and succession",
+        "lesson": "Disturbances can alter structure, resource supply or inhabitants. Frequency, extent, severity and timing together form a regime. Organisms experience different consequences from the same event.",
+        "detail": [
+          "Primary succession starts where developed soil is absent. Secondary succession follows change where soil or biological legacies persist. Recovery can proceed differently under different conditions.",
+          "Resistance concerns how much an ecosystem changes during a disturbance. Resilience may refer to capacity or speed of recovery, depending on definition; state the intended meaning."
+        ],
+        "example": "After storms affect neighboring patches, one loses few trees but recovers slowly, while another loses many but regenerates quickly. The former shows greater resistance; the latter demonstrates faster recovery.",
+        "check": {
+          "prompt": "Why should the outcome of an ecological restoration be measured more than once?",
+          "answer": "Different attributes recover at different rates, so repeat observations reveal trajectories and persistence."
+        }
+      },
+      {
+        "topic": "Biogeochemical cycles",
+        "title": "Biogeochemical cycles",
+        "lesson": "Stocks are quantities held in reservoirs; fluxes are transfers per unit time. Net change is inputs minus outputs. Carbon moves through photosynthesis, respiration, decomposition and other pathways.",
+        "detail": [
+          "Water circulates through precipitation, infiltration, runoff, evaporation and transpiration. In phosphorus cycling, rock and sediment reservoirs are particularly important. Nitrogen fixation conceptually converts molecular nitrogen to usable forms.",
+          "Added nutrients can drive extra biomass production and later oxygen demand when material decomposes. This does not imply nutrients directly remove all oxygen nor that every water body responds identically."
+        ],
+        "example": "Water entering a soil patch over a day totals 45 units while runoff and evaporation together remove 28. Storage gains 17 if no other flux operates.",
+        "check": {
+          "prompt": "If carbon stock grows despite respiratory carbon loss, what follows about the combined carbon balance?",
+          "answer": "Over that interval, all carbon inputs exceed all losses in aggregate."
+        }
+      },
+      {
+        "topic": "Ecological evidence",
+        "title": "Ecological evidence",
+        "lesson": "Ecological inference depends on well-defined sampling units and comparable observation methods. Random placement can reduce site-choice bias, stratification can represent known groups and repeated visits help when detection varies.",
+        "detail": [
+          "Distinguish independent replicated units from repeated subsamples of the same unit. Occurrence frequency concerns presence across units, while density concerns number relative to area or volume.",
+          "Association alone does not identify a cause. Experimental assignment where feasible or comparable controls, repeated measures and explicit alternatives strengthen explanations."
+        ],
+        "example": "Four equal plots record 5, 7, 3 and 9 plants at one square metre each. Total density is 6 per square metre, while occupancy frequency is 100 percent because all plots contain plants.",
+        "check": {
+          "prompt": "Why are four measurements from one tree not four independent tree replicates?",
+          "answer": "They are subsamples of the same experimental unit and may share its unique conditions."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Microbiology programme roster",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-microbiology/"
+      },
+      {
+        "title": "FUOYE University Microbiology prospectus, BIO 202 scope",
+        "url": "https://csc.fuoye.edu.ng/wp-content/uploads/2020/07/MICROBIOLOGY.pdf#page=51"
+      },
+      {
+        "title": "OpenStax Biology 2e, Ecology section",
+        "url": "https://openstax.org/books/biology-2e/pages/44-introduction"
+      }
+    ],
+    "url": "/study-resources/guides/bio-202-general-ecology"
+  },
+  {
+    "code": "FUOYE-BCJ 101",
+    "title": "FUOYE-BCJ 101: Foundations of Broadcasting and Film revision guide",
+    "slug": "fuoye-bcj-101-foundations-of-broadcasting-and-film",
+    "sections": [
+      {
+        "topic": "Broadcasting and cinema",
+        "title": "Broadcasting and cinema",
+        "lesson": "Broadcasting distributes a programme to a dispersed public through an organised schedule or service. Cinema creates moving-image works and screens or distributes them for audiences. Some works travel across both systems; distinguish the work, its production institution and its exhibition.",
+        "detail": [
+          "Form and distribution are related but distinct categories.",
+          "Exhibition concerns presentation of a work to an audience.",
+          "A two-way conversation can sit within a one-to-many delivery service.",
+          "Moving a completed work between outlets changes access, not its editorial construction.",
+          "Production creates the material that later distribution circulates.",
+          "A shared schedule synchronises audience access to time-bound programmes.",
+          "The terms describe opposite ends of a distribution link."
+        ],
+        "example": "The same documentary screens at a festival and later airs on television. Its expressive work is unchanged, but the exhibition and audience arrangement differ: one is a screening at a venue, the other distribution through a timed broadcaster.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "The same documentary screens at a festival and later airs on television. Its expressive work is unchanged, but the exhibition and audience arrangement differ: one is a screening at a venue, the other distribution through a timed broadcaster."
+        }
+      },
+      {
+        "topic": "Formats and genres",
+        "title": "Formats and genres",
+        "lesson": "A format is the repeatable structure for a programme, such as a panel discussion or quiz. A genre names familiar storytelling or content conventions, such as drama and documentary. A single format can support multiple topics, and genre promises do not excuse false factual attribution.",
+        "detail": [
+          "Documentary has a different relationship to evidence, not an absence of craft.",
+          "Labelling helps viewers distinguish re-creation from historical records.",
+          "Narrative dependencies define the serial form.",
+          "A format structures presentation without validating arguments.",
+          "Public-service information addresses an audience need beyond promotion.",
+          "Signals of genre help viewers interpret the truth status of what they see.",
+          "Disclosure protects the audience's ability to distinguish commercial and editorial content."
+        ],
+        "example": "A station commissions six interview episodes about entrepreneurship. The format is a recurring interview, the topic is entrepreneurship, and the genre may be informative factual programming.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A station commissions six interview episodes about entrepreneurship. The format is a recurring interview, the topic is entrepreneurship, and the genre may be informative factual programming."
+        }
+      },
+      {
+        "topic": "Visual grammar and screen space",
+        "title": "Visual grammar and screen space",
+        "lesson": "Shot size, camera placement and visual sequence create meaning. Wide frames establish relationships; closer frames highlight selected detail. An axis convention can preserve predictable screen direction, but deliberate breaks should be motivated and intelligible.",
+        "detail": [
+          "Selective framing makes the relevant visual detail easy to observe.",
+          "Complementary eyelines maintain screen geography.",
+          "Screen direction carries spatial information that abrupt reversals can disturb.",
+          "Reorientation helps the viewer rebuild the spatial map.",
+          "Moving the camera changes relative viewpoint and parallax.",
+          "The surroundings and negative space can express separation.",
+          "The edit invites viewers to read the second view as what the person sees."
+        ],
+        "example": "Start a two-person interview with a wide frame that fixes their positions. Match medium close-ups so the pair looks toward each other across screen space. Return to a wide shot if the viewpoint deliberately changes.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "Start a two-person interview with a wide frame that fixes their positions. Match medium close-ups so the pair looks toward each other across screen space. Return to a wide shot if the viewpoint deliberately changes."
+        }
+      },
+      {
+        "topic": "Sound and listening",
+        "title": "Sound and listening",
+        "lesson": "Sound design distinguishes speech, recorded environment, designed effects and music. Each layer has a purpose; clarity depends on microphone choice, placement, monitoring and mix decisions. Diegetic sound belongs to the story world, while a nondiegetic score may be heard only by the audience.",
+        "detail": [
+          "Ambient continuity avoids unnatural silence or abrupt shifts.",
+          "Clipping destroys peak shape during capture; reducing playback volume cannot restore it.",
+          "Closer placement often improves direct speech relative to surrounding noise.",
+          "Foley performers create tactile scene sounds aligned to image action.",
+          "A voice-over is an audiovisual placement relationship, not a statement about truth.",
+          "Audio cues orient listeners who cannot see the scene.",
+          "The two signals may carry different content or faults."
+        ],
+        "example": "Record a dialogue take and a separate stretch of room ambience. Place the ambience under otherwise abrupt gaps during the edit, and balance it below the dialogue unless its content needs audience attention.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "Record a dialogue take and a separate stretch of room ambience. Place the ambience under otherwise abrupt gaps during the edit, and balance it below the dialogue unless its content needs audience attention."
+        }
+      },
+      {
+        "topic": "Editing and narrative time",
+        "title": "Editing and narrative time",
+        "lesson": "Editing selects, orders and connects material. Continuity editing makes action clear; alternative montage can draw comparison. A cut can move through time or between locations. Ethical factual editing avoids suggesting an unsupported sequence or meaning.",
+        "detail": [
+          "Matching movement makes the transition readable as one continuous action.",
+          "The rough edit supports economical decisions about structure.",
+          "Crosscutting can encourage a simultaneous reading when context supports it.",
+          "Juxtaposition can misrepresent meaning even when each individual clip is genuine.",
+          "A flashback reorganises story time to add context or perspective.",
+          "The insert supports the scene's information or emotion.",
+          "Timing and take labels help reconcile picture and sound sources."
+        ],
+        "example": "A sequence shows a student leave a hall and then enter a bus, omitting the walk. This is an elliptical use of editing. If factual coverage relies on the time walked, use evidence rather than implying the cut establishes it.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A sequence shows a student leave a hall and then enter a bus, omitting the walk. This is an elliptical use of editing. If factual coverage relies on the time walked, use evidence rather than implying the cut establishes it."
+        }
+      },
+      {
+        "topic": "Production workflow",
+        "title": "Production workflow",
+        "lesson": "Preproduction plans the story, people, permissions, site and resources. Production captures material; postproduction assembles and finishes it. Plans should name contingencies and dependencies, and captured material needs organised logging and backup.",
+        "detail": [
+          "A storyboard plans visual ideas; other documents handle clearance and measurement.",
+          "Preproduction handles practical constraints before capturing material.",
+          "Planning required props and timing aids continuity.",
+          "The director guides the expressive execution of the brief and performance.",
+          "The role focuses on clean, usable recorded audio.",
+          "Verified redundant copies reduce loss risk.",
+          "Coherent naming supports matching and traceability."
+        ],
+        "example": "For a three-scene short, confirm campus venue access, assign crew responsibilities, plan sound checks and prepare a weather fallback before filming. Save picture and sound copies with consistent take identifiers.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "For a three-scene short, confirm campus venue access, assign crew responsibilities, plan sound checks and prepare a weather fallback before filming. Save picture and sound copies with consistent take identifiers."
+        }
+      },
+      {
+        "topic": "Studio and control room",
+        "title": "Studio and control room",
+        "lesson": "A studio programme coordinates camera, sound, timing and presentation. A producer or director may oversee cues; a vision mixer switches picture sources, while the audio operator balances sound. Clear talkback keeps instructions separate from programme audio.",
+        "detail": [
+          "Staging cues separate preparation from execution.",
+          "Preview allows readiness checks without going live.",
+          "Mute control protects unintended release through the programme sound path.",
+          "Rehearsal helps picture, audio and speech enter in a coordinated order.",
+          "Tally shows a camera's operational status in conventional multicamera setups.",
+          "The rundown connects editorial segments to intended duration and timing.",
+          "A verified graphics cue avoids identification errors."
+        ],
+        "example": "A director calls camera two to prepare and then take. The vision switcher selects the camera only at the take cue; the presenter receives relevant timing cues separately from the outgoing signal.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A director calls camera two to prepare and then take. The vision switcher selects the camera only at the take cue; the presenter receives relevant timing cues separately from the outgoing signal."
+        }
+      },
+      {
+        "topic": "Distribution and audiences",
+        "title": "Distribution and audiences",
+        "lesson": "Distribution connects the completed programme with services or venues and defines practical access. Broadcasters make choices about timing, service area and accessibility. Audience measurement describes particular samples and events, not every viewer's interpretation.",
+        "detail": [
+          "The measures answer different questions: contact and sustained engagement.",
+          "Methods and denominator determine the scope and limits of the estimate.",
+          "Accessible subtitles must be legible and available with meaningful timing.",
+          "Available places and occupied places are different measures.",
+          "Relevance should be supported by evidence rather than stereotypes.",
+          "Scheduling increases opportunity to encounter material without ensuring exposure.",
+          "The two activities operate at different stages and answer different needs."
+        ],
+        "example": "Screening a Nigerian short at a campus cinema and licensing it to a regional broadcaster involve different delivery formats, scheduling and rights. A viewing count from one channel cannot be taken as the film's complete audience.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "Screening a Nigerian short at a campus cinema and licensing it to a regional broadcaster involve different delivery formats, scheduling and rights. A viewing count from one channel cannot be taken as the film's complete audience."
+        }
+      },
+      {
+        "topic": "Broadcast history and institutions",
+        "title": "Broadcast history and institutions",
+        "lesson": "Broadcasting evolved through changes in signal delivery, audience access and institutions. Public, commercial and community services may differ in their primary mission and funding, not simply their medium. Digital migration changes carriage but does not determine editorial quality.",
+        "detail": [
+          "Community service and participation are central rather than a single technical standard.",
+          "Commercial stations typically rely in part on business income.",
+          "Public-service aims concern audiences and can require independent oversight.",
+          "A common programme may reach stations beyond its production site.",
+          "Migration changes transmission and reception technology rather than content identity.",
+          "Recorded output directly preserves the material that went to air.",
+          "Archives preserve records while access and reuse remain separate decisions."
+        ],
+        "example": "Compare a volunteer community station focused on local language service and a private station funded mainly by advertising. Both broadcast audio, but governance, audience goals and sustainable financing create different programming incentives.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "Compare a volunteer community station focused on local language service and a private station funded mainly by advertising. Both broadcast audio, but governance, audience goals and sustainable financing create different programming incentives."
+        }
+      },
+      {
+        "topic": "Rights and professional practice",
+        "title": "Rights and professional practice",
+        "lesson": "Ethical production supports informed permission, accurate representation, role clarity and accessibility. Copyright ownership, a location release and performer consent address different permissions. Sensitive factual work requires attention to necessity and risks, and factual errors need a clear remedy.",
+        "detail": [
+          "Site permission is distinct from personal and intellectual-property rights.",
+          "Consent is contextual and should match the intended use.",
+          "Accessible captions communicate meaning and attribution, not just a word list.",
+          "Credits support traceability and can be required by a licence.",
+          "A material factual error warrants a transparent correction.",
+          "Editing should not manufacture meaning beyond the participant's actual speech.",
+          "Avoid displaying unnecessary identity in circumstances involving foreseeable harm."
+        ],
+        "example": "A film screens online after a limited campus event. Recheck music and archive clearances for the online audience, confirm consent terms for contributors, retain evidence of licences and correct credit omissions.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A film screens online after a limited campus event. Recheck music and archive clearances for the online audience, confirm consent terms for contributors, retain evidence of licences and correct credit omissions."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE course roster",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-broadcasting/"
+      },
+      {
+        "title": "OpenStax Introduction to Sociology: Media and technology",
+        "url": "https://openstax.org/books/introduction-sociology-3e/pages/8-introduction"
+      }
+    ],
+    "url": "/study-resources/guides/fuoye-bcj-101-foundations-of-broadcasting-and-film"
+  },
+  {
+    "code": "LIN 105",
+    "title": "LIN 105: Elementary Grammar I",
+    "slug": "lin-105-elementary-grammar-i",
+    "sections": [
+      {
+        "topic": "Describing grammar",
+        "title": "Describe the system you observe",
+        "lesson": "Grammar concerns the systematic organization of words and clauses. Ask which forms and interpretations speakers accept, where the forms occur, and whether alternative constructions have distinct uses. Formal style recommendations are useful in context but do not describe every systematic variety.",
+        "detail": [
+          "An asterisk before a constructed example typically signals an unacceptable string for the stated grammar and interpretation. Record who gave the judgment, in which context and register. Distinguish structural evidence from spelling conventions, momentary slips, truth and politeness."
+        ],
+        "example": "Compare 'As you know, she left' with a fragment appropriate on a note, such as 'Back soon'. Both can communicate successfully. The first is a full sentence with a subordinate clause; the second illustrates how genre permits a fragment.",
+        "check": {
+          "prompt": "Can a grammatical example be false?",
+          "answer": "Yes. Structural acceptability is not the same as factual truth."
+        }
+      },
+      {
+        "topic": "Word classes",
+        "title": "Classify words by behavior",
+        "lesson": "Categories are supported by distribution, inflection and construction type. Nouns commonly head subject or object phrases and can often be pluralized. Verbs head predicates and often carry tense. Adjectives can modify nouns or act as complements of linking verbs. Adverbs can modify verbs, adjectives or clauses.",
+        "detail": [
+          "Avoid assuming that one spelling always has one category. Closed classes include items such as many determiners, pronouns and conjunctions; they organize relations and reference. A simple meaning rule like ‘nouns are things and verbs are actions’ misses event nouns and stative verbs."
+        ],
+        "example": "In 'an empty room', empty modifies room and is adjectival. In 'empty the room', empty heads an imperative and takes an object. The article plus noun in the first and bare imperative plus object in the second are different diagnostics.",
+        "check": {
+          "prompt": "What category does quickly have in 'Ada replied quickly'?",
+          "answer": "Adverb: it modifies the manner of replying."
+        }
+      },
+      {
+        "topic": "Word structure",
+        "title": "Build a word from meaningful pieces",
+        "lesson": "A morpheme is a smallest systematic unit of form and meaning or grammatical function. A free lexical base can appear on its own; bound pieces must attach. Roots carry the core lexical meaning, bases are what affixes attach to, and the two notions can differ in a complex word.",
+        "detail": [
+          "Inflection supplies features such as number or tense within an existing lexeme. Derivation can form a new lexeme or category, and compounding combines bases. Allomorphs are alternative realizations of a morpheme under identified conditions. Syllables and morphemes need not align."
+        ],
+        "example": "Parse unhelpful as un-[help-ful], not merely as three equivalent bits. Helpful is the base for un-. Then compare helps, where inflection attaches to help without producing a new adjective.",
+        "check": {
+          "prompt": "Why is '-er' in worker derivational?",
+          "answer": "It builds the noun worker from the verb work."
+        }
+      },
+      {
+        "topic": "Phrases and heads",
+        "title": "See phrases as nested units",
+        "lesson": "Phrases have heads and dependents. A noun phrase can contain a prepositional modifier whose complement is another noun phrase. A preposition usually precedes its complement in English. The head is not necessarily the first word or the longest word.",
+        "detail": [
+          "Substitution, movement and coordination are practical constituency tests. No single test works everywhere: language-specific placement constraints and context can affect judgments. Look for converging evidence rather than naming a random string a constituent because it is adjacent."
+        ],
+        "example": "In 'The old notebook near the window disappeared', substitute it for the whole subject. Notebook heads that subject phrase, while window heads the embedded phrase after near. The whole expression and its parts have different grammatical jobs.",
+        "check": {
+          "prompt": "What heads 'very useful for revision'?",
+          "answer": "Useful heads the adjective phrase."
+        }
+      },
+      {
+        "topic": "Functions and roles",
+        "title": "Separate function from meaning role",
+        "lesson": "Subject, object, complement and adjunct describe grammatical relations. Agent, affected entity and recipient describe participants' relations to the event. A noun phrase can change grammatical function without changing its participant role.",
+        "detail": [
+          "Objects and other complements are commonly selected by lexical heads. Adjuncts add setting, time or manner without being demanded by that verb pattern. Subject complements identify or describe the subject, especially after linking verbs. Use constructional evidence, not position alone."
+        ],
+        "example": "In 'The door was opened by Bola', the door is the grammatical subject but is affected rather than acting as agent; Bola is understood as the opener. In 'Bola put the keys on a hook', the locative normally belongs with the selected complements of that sense of put.",
+        "check": {
+          "prompt": "What does ‘a nurse’ do in 'Tobi became a nurse'?",
+          "answer": "It is a subject complement that identifies Tobi's role."
+        }
+      },
+      {
+        "topic": "Clause types",
+        "title": "Locate main and subordinate clauses",
+        "lesson": "A clause normally contains a predicate and an understood or expressed subject. A finite clause has an independently tensed or finite verbal element. Infinitival and participial clauses are nonfinite. A main clause can contain smaller clauses as arguments or modifiers.",
+        "detail": [
+          "Coordination combines grammatical peers. Subordination creates a dependency such as a conditional adjunct, relative noun modifier or content-clause complement. Bare imperatives can have an understood addressee. A finite verb in a dependent clause does not turn it into the main predicate."
+        ],
+        "example": "In 'The learner who borrowed the book returned it', returned is main, borrowed is finite inside the relative clause modifying learner, and both clause boundaries can be underlined to show their jobs.",
+        "check": {
+          "prompt": "Which clause supplies the condition in 'When the bell rings, leave the room'?",
+          "answer": "When the bell rings is the subordinate time clause giving the condition-like timing; leave the room is the main imperative."
+        }
+      },
+      {
+        "topic": "Agreement and case",
+        "title": "Track agreement and pronoun forms",
+        "lesson": "In many standard English clauses, person and number on the subject affect present verb agreement, and past-be agreement has singular/plural effects. Agreement can be pulled toward a nearby noun in slips, but selecting the syntactic head explains the target pattern.",
+        "detail": [
+          "Pronoun paradigms distinguish subject she, object her, possessive determiner her and independent possessive hers. Demonstratives this/these also distinguish number. Co-reference and agreement are different: a pronoun's contextual referent and its syntactic case need separate analysis."
+        ],
+        "example": "In 'A stack of dishes is wet', stack is head of the subject, so singular is is expected despite dishes. Compare 'The dishes are wet'. When replacing the objects in 'She washed the dishes', the object pronoun is them.",
+        "check": {
+          "prompt": "Which form is expected in 'Between you and ___'?",
+          "answer": "Me, an object form, is standard after the preposition in this construction."
+        }
+      },
+      {
+        "topic": "Tense and aspect",
+        "title": "Distinguish grammatical tense and aspect",
+        "lesson": "Tense marks time relations grammatically, while aspect organizes the view of an event, such as ongoing or prior to a reference point. Progressive be plus -ing and perfect have plus a past participle combine with different tense or modal choices. A calendar-time phrase does not by itself choose the verb's morphology.",
+        "detail": [
+          "Mood and modal auxiliaries express functions such as possibility, ability and obligation. Several auxiliaries may occur, but the finite one carries the main tense or modal contrast. Examine dependency order when recognizing combinations."
+        ],
+        "example": "Compare 'They were working at noon' with 'They had worked by noon'. The first views the event as ongoing at a past point; the second views work as prior to a past point. 'They have been working' combines perfect with progressive.",
+        "check": {
+          "prompt": "What exact form marks past in 'Did they finish?'",
+          "answer": "Did carries past; finish remains bare."
+        }
+      },
+      {
+        "topic": "Negation and passives",
+        "title": "Relate voice, negation and question formation",
+        "lesson": "In the standard active/passive alternation, the active object can occupy subject position in the passive, and the agent can appear in a by-phrase or be omitted. Keep tense and aspect constant when transforming a clause. Common passives use be plus a past participle.",
+        "detail": [
+          "Place not after a finite auxiliary; if an ordinary verbal predicate lacks one, English often uses do-support. Many questions invert the finite auxiliary and subject. Subject wh-questions generally do not require that inversion. Distinguish surface movement from underlying participant meaning."
+        ],
+        "example": "Change 'They are marking the papers' to 'The papers are being marked'. The present progressive remains; the agent is not expressed. For polar question 'Are they marking?' are precedes the subject. For negation use 'They are not marking'.",
+        "check": {
+          "prompt": "What is the standard passive of 'They closed the library' without its agent?",
+          "answer": "The library was closed."
+        }
+      },
+      {
+        "topic": "Scope and ambiguity",
+        "title": "Untangle attachment, scope and reference",
+        "lesson": "Ambiguity can arise because a phrase has two plausible attachments, a quantifier interacts with negation, or a pronoun has competing antecedents. A word's independent lexical senses may also be responsible. Identify the ambiguity before trying to repair a sentence.",
+        "detail": [
+          "Use explicit syntax for instructions: place a time or location modifier near its target, name the intended antecedent, distinguish each from a collective subject, or state either ‘none’ or ‘not all’. Punctuation can help readers see intended groupings but cannot fix every semantic problem."
+        ],
+        "example": "In 'I emailed the lecturer in Abuja', in Abuja may attach to lecturer or explain where I was during emailing. 'While in Abuja, I emailed the lecturer' is one clearer version, while 'I emailed the lecturer based in Abuja' communicates the other.",
+        "check": {
+          "prompt": "Rewrite 'All students did not register' to say some might have registered.",
+          "answer": "Not all students registered."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE official programme and 100-level course roster",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/"
+      },
+      {
+        "title": "Essentials of Linguistics, 2nd edition: morphology and syntax",
+        "url": "https://openlibrary-repo.ecampusontario.ca/xmlui/bitstream/handle/123456789/1489/EssentialsLinguistics2ndEd-PDFDigital.pdf?sequence=3"
+      },
+      {
+        "title": "Essentials of Linguistics: syntax chapter",
+        "url": "https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/chapter/6-1-syntax-and-syntactic-theory/"
+      }
+    ],
+    "url": "/study-resources/guides/lin-105-elementary-grammar-i"
+  },
+  {
+    "code": "PAD 209",
+    "title": "PAD 209: Economics and Social Development",
+    "slug": "pad-209-economics-and-social-development",
+    "sections": [
+      {
+        "topic": "Growth and development",
+        "title": "Growth and development",
+        "lesson": "Separate real output, real output per person and social outcomes. A nominal series changes with prices and quantities, a real series adjusts prices, and a per-person series also adjusts population.",
+        "detail": [
+          "Look beyond totals. Access, health, learning and command over resources can change differently for different groups. An aggregate increase can mask a distributional loss or lack of access for a minority."
+        ],
+        "example": "Nominal sales rise from 200 to 231 while prices rise 5%. Real sales become 231/1.05=220 at base prices. If settlement population rose 4%, growth per person is about 5.77%.",
+        "check": {
+          "prompt": "Does higher average real production prove that the median household earns more?",
+          "answer": "No. An average can rise because gains accrue mostly above the middle and production is not itself recorded household income."
+        }
+      },
+      {
+        "topic": "Poverty and inequality",
+        "title": "Poverty and inequality",
+        "lesson": "A poverty headcount counts people below the chosen line. The poverty gap measures the magnitude of shortfalls. Distinguish fixed purchasing-power lines from thresholds that vary with the distribution.",
+        "detail": [
+          "Measure real rather than nominal resources over time and use denominators that represent the eligible population. A deprivation dashboard can add indicators of sanitation, health, school attendance and similar dimensions without treating all dimensions as interchangeable."
+        ],
+        "example": "The line is 100 and reported resources are 40, 90, 120 and 150. Half are below the line, but the two shortfalls differ: 60 and 10. Raising the first income by 20 reduces the gap without changing the headcount.",
+        "check": {
+          "prompt": "Which indicator changes if low incomes rise but nobody crosses the line?",
+          "answer": "The poverty gap falls while the headcount remains unchanged."
+        }
+      },
+      {
+        "topic": "Labor and human capital",
+        "title": "Labor and human capital",
+        "lesson": "The unemployment rate divides job seekers who satisfy the definition by the labor force, not the full population. Participation, employment and underemployment answer different questions. Human capital concerns knowledge, skills and health that let people act and work effectively.",
+        "detail": [
+          "Consider training opportunity cost, selection effects and employers’ ability to retain returns on transferable skills. Examine whether skills are applied and whether work outcomes changed relative to reasonable alternatives."
+        ],
+        "example": "A survey observes 80 employed, 20 actively searching, and 50 outside the labor force. Unemployment is 20/100=20%, not 20/150; if ten seekers stop looking, the rate drops without a new job.",
+        "check": {
+          "prompt": "Can a lower unemployment rate occur with unchanged employment?",
+          "answer": "Yes. People who stop active search can leave the labor force, changing the rate and its denominator."
+        }
+      },
+      {
+        "topic": "Structural change",
+        "title": "Structural change",
+        "lesson": "Structural change concerns shifts in the composition of output or employment. Aggregate productivity can rise through gains within sectors or through movement toward more productive activities.",
+        "detail": [
+          "Mobility depends on finance, transport, care obligations, skills, housing costs and access to buyers, among other constraints. Measure prices, earnings and working conditions separately from productive output."
+        ],
+        "example": "Sixty workers produce 2 units each and forty produce 6 units each daily, totaling 360 units. Moving ten workers to the second activity, if both productivities stay constant, adds 40 units without hiring anyone.",
+        "check": {
+          "prompt": "Does higher productivity necessarily raise wages by the same amount?",
+          "answer": "No. The increase may be shared differently according to market and institutional conditions."
+        }
+      },
+      {
+        "topic": "Public finance",
+        "title": "Public finance",
+        "lesson": "A deficit is spending in excess of revenue over a period; debt is an outstanding stock. Capital spending creates assets, whereas recurrent budgets finance ongoing operations. Distinguish legal tax payment from the economic burden people ultimately bear.",
+        "detail": [
+          "Track service delivery beyond announced allocations. Review costs over the life of a project and compare borrowing obligations with future revenues under realistic assumptions. Transparent selection rules help oversight but do not replace checking delivery."
+        ],
+        "example": "A district builds a water facility for 30 million and needs 3 million annually for inspections and repairs. Comparing proposals only on the 30 million would omit major future costs that determine whether service continues.",
+        "check": {
+          "prompt": "Why check fee burdens as a percentage of resources?",
+          "answer": "A flat nominal fee may consume much more of a poor household’s income."
+        }
+      },
+      {
+        "topic": "Social protection",
+        "title": "Social protection",
+        "lesson": "Social insurance commonly links eligibility to contributions, while assistance commonly uses general revenue and eligibility rules. Compare coverage, benefit adequacy and when recipients actually obtain support.",
+        "detail": [
+          "Screening rules can reduce some types of leakage while increasing exclusion and administrative costs. An appeals route can correct mistaken denials. Planned procedures for responding to shocks should identify eligibility, funding and operating triggers."
+        ],
+        "example": "A benefit is intended for 800 households and reaches 600 on time. On-time coverage is 75%. If some excluded families qualify, improved targeting must address omissions rather than merely raising reported spending.",
+        "check": {
+          "prompt": "Does high coverage guarantee an adequate benefit?",
+          "answer": "No. Coverage measures reach, not the amount or its purchasing power."
+        }
+      },
+      {
+        "topic": "Institutions and collective resources",
+        "title": "Institutions and collective resources",
+        "lesson": "Institutions define procedures, incentives and enforcement. An official rule can improve predictability without guaranteeing that comparable users receive comparable service. Collective resources require coordination when private gains and shared costs diverge.",
+        "detail": [
+          "Assess how authorities gather evidence, resolve complaints and monitor commitments. When transferring responsibilities to local bodies, verify whether staffing and financing also transfer. Oversight is stronger when reviewers can act independently."
+        ],
+        "example": "A water association records each intake, shares aggregate use with members and reduces quotas after a measured minimum reservoir threshold. A review meeting hears disputes rather than letting a single official quietly alter records.",
+        "check": {
+          "prompt": "Why ask who enforces and reviews a rule?",
+          "answer": "A written rule may not shape action unless enforcement and challenge procedures are credible."
+        }
+      },
+      {
+        "topic": "Inclusion and spatial access",
+        "title": "Inclusion and spatial access",
+        "lesson": "Access is the practical ability to reach and use a service. Physical proximity alone does not capture fees, opportunity cost, opening hours, disability accommodations or connectivity. Average improvements can conceal losses for specific groups.",
+        "detail": [
+          "Compute rates with relevant subgroup denominators and check whether surveys represent mobile, low-connectivity or marginalized populations. Gather account-level evidence only when needed and protect respondents’ privacy."
+        ],
+        "example": "A course enrolls 90 of 150 eligible urban students and 30 of 40 eligible rural students. Urban enrollments are higher in count, but coverage is 60% urban versus 75% rural.",
+        "check": {
+          "prompt": "Why distinguish enrolment from attendance?",
+          "answer": "A person can sign up without being able to attend; the two indicators measure different stages."
+        }
+      },
+      {
+        "topic": "Development data and evaluation",
+        "title": "Development data and evaluation",
+        "lesson": "Distinguish inputs, delivered outputs and outcomes experienced by users. An observed change alone does not show what would have happened without the intervention. Look for an appropriate comparator, plausible mechanisms and measurement uncertainty.",
+        "detail": [
+          "Check baseline comparability, missing observations, changes in survey wording and subgroup effects. Efficiency comparisons require comparable outcomes and explicitly defined cost boundaries."
+        ],
+        "example": "A reading program adds books to every classroom. Deliveries are outputs. Independently measured reading improvement is an outcome; compare with similar classrooms without the program and account for prior scores.",
+        "check": {
+          "prompt": "Do narrow confidence intervals remove bias from selective dropout?",
+          "answer": "No. Precision does not compensate for a systematic change in who remains in the sample."
+        }
+      },
+      {
+        "topic": "Sustainable development and trade-offs",
+        "title": "Sustainable development and trade-offs",
+        "lesson": "Sustainability incorporates long-run social, economic and ecological consequences. Externalities arise when a decision imposes costs or confers benefits not fully reflected in private choices. Compare lifecycle costs rather than only initial prices.",
+        "detail": [
+          "Resilience includes anticipating disruptions and recovering from shocks. Mitigation addresses underlying climate causes; adaptation reduces harms or improves capacity to cope. Consider who pays, who gains and how effects change over time."
+        ],
+        "example": "A road option costs slightly less upfront but increases flood disruption and recurring repair needs. Compare lifetime service, costs and impacts on households alongside initial construction, and record assumptions.",
+        "check": {
+          "prompt": "Why could an affordable short-run decision still harm development?",
+          "answer": "It can impose future environmental or health costs or create disproportionate losses for some groups."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Public Administration course catalogue",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-public-administration/"
+      },
+      {
+        "title": "OpenStax Principles of Economics",
+        "url": "https://openstax.org/details/books/principles-economics-3e"
+      },
+      {
+        "title": "UNDP Human Development Index",
+        "url": "https://hdr.undp.org/data-center/human-development-index"
+      }
+    ],
+    "url": "/study-resources/guides/pad-209-economics-and-social-development"
+  },
+  {
+    "code": "THA 104",
+    "title": "THA 104: History of Drama and Theatre: From the beginnings to Medieval period revision guide",
+    "slug": "tha-104-early-and-medieval-theatre-history",
+    "sections": [
+      {
+        "topic": "Historical evidence",
+        "title": "Build historically testable claims",
+        "lesson": "Identify what each source documents. A manuscript records a version, a civic account can record expenditure or responsibility, physical remains can preserve geometry, and an eyewitness source can record a situated view.",
+        "detail": [
+          "Consider transmission, dates, institutional standpoint and gaps. Distinguish a contemporary record of an event from later reconstruction. Compare genuinely independent evidence rather than counting several later copies as several eyewitnesses."
+        ],
+        "example": "A seventeenth-century note marks the stage entrance in a fifteenth-century script. Cite the note as evidence of the later reader's staging idea unless contemporary material independently supports it.",
+        "check": {
+          "prompt": "Does a script with stage directions prove that a historical staging went ahead?",
+          "answer": "No. It describes a possible enactment; corroborating performance evidence is needed."
+        }
+      },
+      {
+        "topic": "Early performance and origins",
+        "title": "Study beginnings without assuming one first theatre",
+        "lesson": "Music, oral narration, ceremony, dance and personation can operate as parts of performance without a fixed stage or preserved script. Real communities can classify practices differently from comparative scholarly categories.",
+        "detail": [
+          "Distinguish a resemblance, possible influence and supported transmission. Preservation is uneven: survival establishes some evidence at a moment rather than a universal first date."
+        ],
+        "example": "If two traditions use a drum to coordinate movement, compare its function in each setting. A shared practical solution does not prove that performers in one society learned it from the other.",
+        "check": {
+          "prompt": "Why is the earliest surviving reference not necessarily a date of invention?",
+          "answer": "The practice may have existed for generations without earlier evidence surviving."
+        }
+      },
+      {
+        "topic": "Greek civic settings",
+        "title": "Place Athenian drama in festivals and institutions",
+        "lesson": "The City Dionysia combined publicly organized Athenian observance honoring Dionysus and dramatic competition. Victory lists speak to ranked outcomes; dramatic texts and later commentary illuminate different historical questions.",
+        "detail": [
+          "A chorēgos was responsible for supporting provision of a chorus as part of a civic obligation. Institutional organization and religious character could coexist; neither explains every individual production choice or audience reaction."
+        ],
+        "example": "If an inscription records a prize and a play survives, use the first for the documented result and the latter for textual action. Do not assign particular costumes or motives to every spectator without corroboration.",
+        "check": {
+          "prompt": "Why limit a conclusion about the City Dionysia to its documented setting?",
+          "answer": "Other festivals and communities could organize performance differently."
+        }
+      },
+      {
+        "topic": "Greek theatre spaces",
+        "title": "Read Greek spaces and performance objects",
+        "lesson": "The orchestra was a playing area associated with the chorus; the skene was the stage building; the theatron was the viewing area; parodoi were side access passages. The terms describe arrangements, not identical surviving plans at every site.",
+        "detail": [
+          "Building phases matter. Durable later stone remains can overrepresent the later venue compared with earlier timber. Analyze masks as visual signs without making unsupported universal claims about acoustics."
+        ],
+        "example": "A scholar places performers in an ancient side passage on a scale model. If sightlines work, the test shows feasibility for that reconstruction, not that a given original company used that route.",
+        "check": {
+          "prompt": "What claim can a measured foundation securely support?",
+          "answer": "It can support dimensions and layout for its established archaeological phase, not the exact actions performed there."
+        }
+      },
+      {
+        "topic": "Greek dramatic forms",
+        "title": "Compare Greek forms, playwrights and ideas",
+        "lesson": "Among surviving tragic writers, Aeschylus authored the Oresteia, Sophocles wrote Antigone, and Euripides wrote Medea. Aristophanes is associated with Old Comedy; Menander's Dyskolos belongs to New Comedy.",
+        "detail": [
+          "Tragedy, comedy and the satyric mode could work through distinct devices. The chorus can have a situated voice. Aristotle's recognition describes a transformative discovery; the precise sense of catharsis is debated."
+        ],
+        "example": "In an analysis of Antigone, compare familial obligation and public authority as claims characters articulate. That is not evidence spectators all held one view or that the text is an administrative transcript.",
+        "check": {
+          "prompt": "Why compare genre tendencies instead of assigning absolute rules?",
+          "answer": "Individual works can depart from tendencies, and the surviving sample is incomplete."
+        }
+      },
+      {
+        "topic": "Roman performance and texts",
+        "title": "Trace Roman drama and the buildings that housed it",
+        "lesson": "Roman literary history conventionally associates Livius Andronicus with a 240 BCE introduction of scripted drama at Rome. Plautus and Terence survive as authors of Latin comedy; Seneca is associated with Latin tragedies.",
+        "detail": [
+          "Latin adaptations can rework Greek material for different audiences. A theatre focuses on a stage and may have a scaenae frons, whereas amphitheatres arrange spectators around an arena. The Theatre of Pompey is associated with 55 BCE."
+        ],
+        "example": "To assess whether a theatre may have housed a comic performance, combine building form, date, local records and evidence about the work. Do not substitute a generic arena image for production evidence.",
+        "check": {
+          "prompt": "Does textual survival prove that every Senecan tragedy was publicly staged?",
+          "answer": "No. Delivery and staging contexts require separate historical evidence."
+        }
+      },
+      {
+        "topic": "Beyond a single lineage",
+        "title": "Compare forms without erasing their independent histories",
+        "lesson": "Japanese Nō developed from several strands of performance and is documented from the fourteenth century. Kan'ami and Zeami are closely associated with its development; Zeami also wrote theory, and Ashikaga Yoshimitsu's patronage supported their work.",
+        "detail": [
+          "Compare one defined dimension at a time: mask use, patronage, spatial arrangement or costume. Medieval as a broad period label does not establish identical institutions or chronology across Japan and Europe."
+        ],
+        "example": "Two objects from different traditions both cover the face. Compare documentation for their specific material, role and movement. Do not infer identical symbolism or direct transmission from the similarity.",
+        "check": {
+          "prompt": "What would support a claim of theatrical influence across traditions?",
+          "answer": "Evidence of contact and transmission linked to the particular features and chronology, not resemblance alone."
+        }
+      },
+      {
+        "topic": "Medieval record and settings",
+        "title": "Locate medieval drama in several kinds of setting",
+        "lesson": "Early Easter dialogues associated with Quem quaeritis offer evidence of exchanges within particular liturgical settings. Civic festivals, courts and other local activities also supported performance.",
+        "detail": [
+          "Treat the diversity of forms and surviving evidence as a historical problem. Textual language, the identity of a sponsor and the physical arrangement in use may need different records. The precise derivation of later theatre from liturgical practices is debated."
+        ],
+        "example": "A manuscript identifies an exchange in a service, but a civic record describes a later town event. Compare who organized each and what function it served before calling one the origin of the other.",
+        "check": {
+          "prompt": "Can a dated chronicle still be partial evidence?",
+          "answer": "Yes. Its viewpoint and what it was written to record can limit what claims it supports."
+        }
+      },
+      {
+        "topic": "Civic cycles and allegory",
+        "title": "Distinguish civic pageants and personified moral action",
+        "lesson": "The York cycle includes biblical episodes organized through craft guild responsibilities. Large cycles can coordinate separate pageants across a sequence; exact staging and travel at a station need local evidence.",
+        "detail": [
+          "Morality plays can personify abstractions. Everyman uses a central representative person and figures such as Good Deeds to organize an ethical and spiritual reckoning rather than adapting a single biblical pageant episode."
+        ],
+        "example": "A guild assignment proves a named group was responsible for a pageant. To identify the performers or reconstruct a particular wagon, seek another kind of record and explain which details remain inferred.",
+        "check": {
+          "prompt": "What is allegory doing in a figure named Knowledge?",
+          "answer": "An abstraction is represented as a figure that can speak or act within the drama."
+        }
+      },
+      {
+        "topic": "Comparative historical thinking",
+        "title": "Write comparative history with clear confidence limits",
+        "lesson": "Define when and where each observation applies. Separate composition, earliest surviving copy, earliest documented staging and modern revival. Discuss what each form shares without assuming one historical lineage.",
+        "detail": [
+          "Make evidence-to-claim links specific. An archaeological plan supports spatial possibilities; a city account supports logistics; a later restaging shows a modern choice. Present competing readings if neither can yet be ruled out."
+        ],
+        "example": "A comparison of York and Athens can show public and religious performance organizations without asserting that town guilds and Athenian festival sponsorship were equivalent. State the relevant documented similarities and differences.",
+        "check": {
+          "prompt": "How should a guide describe a modern reenactment?",
+          "answer": "As a dated experiment or revival, not unmarked historical footage of original staging."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Theatre and Media Arts official course roster",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-theatre-and-media-arts/"
+      },
+      {
+        "title": "The Metropolitan Museum of Art: Theater in Ancient Greece",
+        "url": "https://www.metmuseum.org/it/essays/theater-in-ancient-greece"
+      },
+      {
+        "title": "The Metropolitan Museum of Art: Theater and Amphitheater in the Roman World",
+        "url": "https://www.metmuseum.org/ja/essays/theater-and-amphitheater-in-the-roman-world"
+      },
+      {
+        "title": "Aristotle, Poetics, Internet Classics Archive translation",
+        "url": "https://classics.mit.edu/Aristotle/poetics.1.1.html"
+      },
+      {
+        "title": "The Metropolitan Museum of Art: Nō Costume",
+        "url": "https://www.metmuseum.org/ja/essays/noh-costume"
+      },
+      {
+        "title": "British Library: York Plays manuscript catalogue",
+        "url": "https://searcharchives.bl.uk/catalog/040-002088765"
+      },
+      {
+        "title": "Goucher College: Quem quaeritis text and notes",
+        "url": "https://faculty.goucher.edu/eng211/quem_quaeritis_trope.htm"
+      }
+    ],
+    "url": "/study-resources/guides/tha-104-early-and-medieval-theatre-history"
+  },
+  {
+    "code": "LIS 119",
+    "title": "LIS 119: Information and Community Development revision guide",
+    "slug": "lis-119-information-and-community-development",
+    "references": [
+      {
+        "title": "FUOYE official course roster",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-library-and-information-science-education/"
+      },
+      {
+        "title": "IFLA–UNESCO Public Library Manifesto",
+        "url": "https://www.ifla.org/public-library-manifesto/"
+      },
+      {
+        "title": "UNESCO community media",
+        "url": "https://www.unesco.org/en/media-pluralism-diversity/community-media"
+      }
+    ],
+    "sections": [
+      {
+        "topic": "Understanding community information needs",
+        "title": "Understanding community information needs",
+        "lesson": "Community information helps people understand options, make decisions and access services. Needs emerge from lived situations and barriers, not just website search logs. Consult intended users before deciding what format and subject to prioritize.",
+        "detail": [
+          "Distinguish expressed needs from unexpressed needs and visible demand from absence of access. People who are not already using a service may provide the best evidence of why uptake is low."
+        ],
+        "example": "A library sees infrequent use of a student support page. Interviews show students need walk-in hours, but the page gives only an institutional name. Add actionable hours and directions rather than interpreting low use as low need.",
+        "check": {
+          "prompt": "Why speak to people who do not already use a service?",
+          "answer": "They can reveal access barriers that are invisible in records from current users."
+        }
+      },
+      {
+        "topic": "Participatory assessment and planning",
+        "title": "Participatory assessment and planning",
+        "lesson": "Participatory planning invites people affected by decisions to help define priorities and interpret findings. Appropriate methods include interviews, group discussion, mapping and surveys, each with strengths and limitations.",
+        "detail": [
+          "Record how people were recruited and whose views were absent. Triangulate evidence, check facilitator bias, and return findings in a form community participants can correct."
+        ],
+        "example": "A meeting draws mainly students who live on campus. Before generalizing to all students, add a mobile survey and targeted commuter interviews, and document the sample boundaries.",
+        "check": {
+          "prompt": "Why share preliminary interpretations back with participants?",
+          "answer": "They can identify errors and explain meanings researchers may have overlooked."
+        }
+      },
+      {
+        "topic": "Source verification and public trust",
+        "title": "Source verification and public trust",
+        "lesson": "Check who issues each claim, what evidence supports it, when it applies, and what direct action users can take. A message about public services should identify the authorized source and use explicit deadlines.",
+        "detail": [
+          "Separate observed facts, unverified reports, interpretations and recommendations. Correct material errors promptly through the channels where the earlier message appeared."
+        ],
+        "example": "A forwarded image says a registration deadline was extended. Check the responsible registrar's current notice, confirm the programme and cohort, then circulate the authoritative link and exact date.",
+        "check": {
+          "prompt": "Why can many reposts be weaker evidence than one official update?",
+          "answer": "Reposts can all copy the same unverified claim; a current authorized issuer is accountable for its own notice."
+        }
+      },
+      {
+        "topic": "Accessibility and language",
+        "title": "Accessibility and language",
+        "lesson": "Accessibility includes readable language, multiple modes, useful text alternatives and usable channels. Translation should preserve meaning and be checked by people competent in the local language and context.",
+        "detail": [
+          "Evaluate constraints such as device, bandwidth, literacy, disability, timing and transport. Offer channels that serve different needs without assuming that every group receives or understands a single format."
+        ],
+        "example": "A campus notice uses a large infographic. Add a clear text version with deadline, address and steps, make an accurate Yoruba version where useful, and allow students to read it without downloading the image.",
+        "check": {
+          "prompt": "Why is an image-only flyer a weak channel on its own?",
+          "answer": "Important information may be inaccessible to screen-reader users and people with slow connections."
+        }
+      },
+      {
+        "topic": "Communication channels and timing",
+        "title": "Communication channels and timing",
+        "lesson": "Choose a communication channel according to audience reach, credibility, complexity, urgency and privacy. Public notices suit group updates, while private cases should use approved direct channels and minimal personal data.",
+        "detail": [
+          "Coordinate timing and provide a route for questions. Record which version and channel carried a notice, especially when correcting an urgent public message."
+        ],
+        "example": "A workshop has room for 40. Post eligibility and registration details in approved groups, advertise one official enrolment link, and privately handle individual accommodation requests rather than asking for them under the public post.",
+        "check": {
+          "prompt": "How should a time-sensitive correction be shared?",
+          "answer": "Clearly label the correction and use the same channels that carried the original, plus other suitable channels if needed."
+        }
+      },
+      {
+        "topic": "Services, referral and follow-through",
+        "title": "Services, referral and follow-through",
+        "lesson": "An information service may provide direction, explanation and referral, but should not promise an outcome controlled by another provider. A useful directory gives verified eligibility, routes, hours, and alternative options.",
+        "detail": [
+          "Where appropriate, invite feedback on whether the referral worked. Share case details outside the originating service only where necessary and authorized. Use escalation when uncertainty or risk exceeds the service's remit."
+        ],
+        "example": "A reader asks how to access an official concession. Explain the verified eligibility and hand them the authority's direct route. Do not promise acceptance or share the person's details unsolicited.",
+        "check": {
+          "prompt": "What makes a directory entry actionable?",
+          "answer": "It states who can use the service, when and where to reach it, and how to confirm next steps."
+        }
+      },
+      {
+        "topic": "Partnerships and local capacity",
+        "title": "Partnerships and local capacity",
+        "lesson": "Partnerships combine knowledge, audience trust and resources that no single organization may hold. Define responsibilities, review procedures and what information can be shared. Community members can co-create useful content and build durable capacity.",
+        "detail": [
+          "Avoid treating partners as a single voice for the whole community. Establish transparent decision and safeguarding practices, and measure benefit across intended groups."
+        ],
+        "example": "A library works with a youth group, a transport office and a disability association to prepare an accessible campus map. Assign source validation to the office, route testing to users, and ongoing updating to a named library contact.",
+        "check": {
+          "prompt": "What should a partnership agreement clarify before a launch?",
+          "answer": "Roles, ownership, decisions, communications and safeguards for any information shared."
+        }
+      },
+      {
+        "topic": "Ethics, privacy and inclusion",
+        "title": "Ethics, privacy and inclusion",
+        "lesson": "An equitable information service respects autonomy, access and privacy. Collect only what is needed, explain the purpose and use appropriate access controls. When conditions or priorities exclude people, document and address them.",
+        "detail": [
+          "Consent should be meaningful; users should not be pressured to disclose sensitive information for ordinary assistance. Aggregated findings can support decisions while reducing the chance of identifying individuals."
+        ],
+        "example": "A team analyses requests for academic support. Report totals by broad category where safe, omit private cases, and provide a separate authorized pathway for individual help.",
+        "check": {
+          "prompt": "Why avoid tiny identifiable groups in a public report?",
+          "answer": "Even without names, a small group or unique circumstance can reveal who was involved."
+        }
+      },
+      {
+        "topic": "Monitoring, outcomes and reporting",
+        "title": "Monitoring, outcomes and reporting",
+        "lesson": "A programme's outputs reflect activities and deliverables; outcomes describe changes in knowledge, access, behaviour or service use. A large audience does not prove that people understood or could use a message.",
+        "detail": [
+          "Choose meaningful measures and specify time, population and limitations. Compare appropriate baselines, collect qualitative context, and acknowledge outcome attribution limits."
+        ],
+        "example": "A new registration guide receives 2,000 views. Verify whether eligible users complete registration and learn why some give up. Views are reach; successful completion and better understanding are closer to outcomes.",
+        "check": {
+          "prompt": "Why ask people what happened after reading a notice?",
+          "answer": "It shows comprehension or action rather than counting exposure alone."
+        }
+      },
+      {
+        "topic": "Sustainable community initiatives",
+        "title": "Sustainable community initiatives",
+        "lesson": "A sustainable project has clear ownership, resource planning, recurring source review and a route for participation and feedback. Piloting one focused service can be better than launching many unsupported channels.",
+        "detail": [
+          "Community benefits should continue beyond a single event. Plan technical and human upkeep, document roles, evaluate reach and outcomes, and learn from operational feedback."
+        ],
+        "example": "A volunteer runs a local scholarship digest. To preserve the service, start with a verified submission checklist, rotate review duties, publish a clear schedule, and train a backup before the volunteer leaves.",
+        "check": {
+          "prompt": "What is a common failure mode of one-person outreach initiatives?",
+          "answer": "Useful information can become stale or disappear when the sole maintainer leaves."
+        }
+      }
+    ],
+    "url": "/study-resources/guides/lis-119-information-and-community-development"
+  },
+  {
+    "code": "ENG 210",
+    "title": "ENG 210 Engineering Materials",
+    "slug": "eng-210-engineering-materials",
+    "sections": [
+      {
+        "topic": "Material families and selection",
+        "title": "Material families and selection",
+        "lesson": "Engineering material selection links performance, environment, fabrication and cost. Metals, polymers, ceramics and composites have different families of properties, but each actual grade needs evidence.",
+        "detail": [
+          "Strength, stiffness, hardness and toughness are not interchangeable. Material properties belong to a specimen or grade under conditions; structural behavior also depends on geometry and how the piece is supported.",
+          "Separate mandatory constraints from goals to rank. Evaluate compatibility with load, temperature and moisture before comparing mass, service cost, repair or end-of-life potential."
+        ],
+        "example": "Two stand materials meet a strength limit. For each, compare density, elastic modulus, actual section geometry and corrosion life instead of assuming the higher strength automatically gives the better stand.",
+        "check": {
+          "prompt": "Must an identical material have identical deflection when two section shapes differ?",
+          "answer": "No. Stiffness of a component depends on both material modulus and geometry."
+        }
+      },
+      {
+        "topic": "Atomic bonding and structure",
+        "title": "Atomic bonding and structure",
+        "lesson": "A crystal has long-range periodic arrangement. An amorphous material lacks that periodicity, though neighboring atoms can still have short-range arrangements and bonds.",
+        "detail": [
+          "A unit cell is an ideal repeating element. Many solids are polycrystalline, meaning grains have ordered interiors and variable orientations. Vacancies are point defects; dislocations are line defects; grain boundaries are interfaces.",
+          "Microstructure connects composition and processing to performance. Deformation can proceed by dislocation motion; strengthening mechanisms often hinder motion. Directional microstructure can make properties anisotropic."
+        ],
+        "example": "A rolled sheet shows a higher measured property along rolling than across it. A comparison must record specimen direction and should not assume composition alone explains results.",
+        "check": {
+          "prompt": "Why may two metal specimens of the same alloy and mass still show different hardness?",
+          "answer": "Processing history can alter grain and defect structure even when chemical composition is unchanged."
+        }
+      },
+      {
+        "topic": "Stress strain and stiffness",
+        "title": "Stress strain and stiffness",
+        "lesson": "Engineering stress is load divided by original area, and engineering strain is length change divided by original gauge length. For stress in N per square millimetre the numerical unit is MPa.",
+        "detail": [
+          "The slope of an initial linear elastic stress-strain region is Young's modulus. Deformation in an elastic region recovers on unloading; plastic deformation leaves a permanent part.",
+          "Yield describes a defined onset of appreciable plastic strain, ductility describes deformability before fracture, and energy per original volume under the whole curve measures tensile toughness."
+        ],
+        "example": "A test section of 80 square millimetres carries 1,600 N, so nominal stress is 20 MPa. If it extends 0.12 mm over 60 mm, nominal strain is 0.002. Check elastic conditions before using their ratio.",
+        "check": {
+          "prompt": "Does a higher elastic modulus by itself establish a higher tensile toughness?",
+          "answer": "No. Initial slope does not determine the entire area to fracture."
+        }
+      },
+      {
+        "topic": "Metals and processing",
+        "title": "Metals and processing",
+        "lesson": "Ferrous alloys are iron based; nonferrous examples include copper and aluminium alloys. Composition, forming, local heat, cooling and microstructure together determine their engineering behavior.",
+        "detail": [
+          "Casting introduces a shape through solidification; deformation-based forming changes shape through forces. Cold work can harden and strengthen metals but reduce ductility. Recrystallization can renew less-strained grains.",
+          "Equilibrium diagrams indicate phases expected at specified temperatures and compositions when equilibrium can be reached. Real processes can depart from equilibrium and require property verification."
+        ],
+        "example": "A bent copper sample springs back partly after unloading yet remains curved. The recovered change is elastic, and the remaining curve is permanent plastic deformation.",
+        "check": {
+          "prompt": "Why should a replacement part's grade and condition be checked rather than matching visual appearance?",
+          "answer": "Similar appearance may conceal different alloys, structures or heat histories that have different properties."
+        }
+      },
+      {
+        "topic": "Ceramics cement and concrete",
+        "title": "Ceramics cement and concrete",
+        "lesson": "Ceramics are often hard and can resist heat, but many have little plastic deformation at service temperatures. Cracks and surface flaws matter to brittle performance. Glass commonly has a disordered long-range structure.",
+        "detail": [
+          "Concrete is a composite of aggregate and binding paste, not the same as cement. Hydraulic cement reacts with water. Curing maintains conditions for hydration, and reinforcement can carry tension when concrete would crack.",
+          "Fresh consistency does not directly establish strength. Grading changes packing and water or paste needs; higher water-cement ratio can increase pore volume if other factors are comparable."
+        ],
+        "example": "Two mixes have similar slump but different aggregate grading, cement content and curing. Check separately prepared strength specimens rather than ascribing one strength to both from slump alone.",
+        "check": {
+          "prompt": "Why is cement not a synonym for concrete?",
+          "answer": "Cement is a binding ingredient; concrete is the hardened composite containing aggregate and paste."
+        }
+      },
+      {
+        "topic": "Polymers timber and bituminous materials",
+        "title": "Polymers timber and bituminous materials",
+        "lesson": "Thermoplastics can soften and be reshaped within appropriate temperature ranges; cured thermosets have crosslinked networks and do not typically remelt. Elastomers can show large recoverable strains.",
+        "detail": [
+          "Temperature, exposure direction, loading duration and environment influence many polymer properties. Long service under fixed load can promote creep; UV can degrade some polymers.",
+          "Timber is anisotropic and moisture-sensitive because of its cellular and grain structure. Asphalt concrete is aggregate bound with bitumen; its response is sensitive to ambient temperature and loading time."
+        ],
+        "example": "An outdoor polymer bracket and a wooden shelf both meet an initial shape criterion. For the bracket, assess prolonged stress and heat; for the shelf, record grain direction and moisture before comparing dimensional stability.",
+        "check": {
+          "prompt": "What does a glass transition tell you that a crystalline melting point does not?",
+          "answer": "It describes a temperature range where mobility in noncrystalline material changes substantially, without asserting everything melts."
+        }
+      },
+      {
+        "topic": "Composites and interfaces",
+        "title": "Composites and interfaces",
+        "lesson": "Composites combine phases to achieve a practical combination of properties. Continuous fibres can be directional; short fibres and particles have different architectures. The matrix binds reinforcement and transfers stress.",
+        "detail": [
+          "Interface quality affects the ability of constituents to work together. Laminate layer separation can degrade structural response even if the exposed face looks intact.",
+          "Simple rules of mixtures use ideal assumptions. Properties transverse to fibres or near joints need different treatment from longitudinal properties under uniform strain."
+        ],
+        "example": "An axial isostrain estimate with fibre fraction 0.3, fibre E=70 GPa and matrix E=4 GPa gives 0.3×70+0.7×4=23.8 GPa. The estimate does not directly justify a transverse design value.",
+        "check": {
+          "prompt": "Why might a strong fibre provide little useful load capacity if the interface is weak?",
+          "answer": "The matrix cannot effectively transfer stress into that fibre before the interface fails."
+        }
+      },
+      {
+        "topic": "Durability and deterioration",
+        "title": "Durability and deterioration",
+        "lesson": "Durability is retention of useful performance in the actual environment. Corrosion is a chemical or electrochemical material interaction; wear is primarily physical material removal, though they can coexist.",
+        "detail": [
+          "Fatigue develops under repeated load and can occur below a single-test failure stress. Creep is time-dependent deformation under sustained stress. Moisture, heat and chemical exposure can shift service outcomes.",
+          "Galvanic corrosion requires an electrical path and suitable electrolyte; coatings, isolation and maintenance can reduce risk in appropriate circumstances but need inspection. A service-relevant check considers interfaces and local sections that tend to remain wet."
+        ],
+        "example": "An exterior railing coating is continuous except at a moisture-retaining joint. Weak performance there can differ from dry panels even though their original material grade matches.",
+        "check": {
+          "prompt": "Would a high monotonic tensile rating prove a metal handrail is safe indefinitely under repeated small loads and moisture?",
+          "answer": "No. Fatigue and corrosion need separate consideration, including geometry and service conditions."
+        }
+      },
+      {
+        "topic": "Tests quality and uncertainty",
+        "title": "Tests quality and uncertainty",
+        "lesson": "Tests measure specified properties through defined specimen geometry, environment and protocol. Compare like with like: hardness scale, gauge length and loading conditions can affect reported findings.",
+        "detail": [
+          "Repeatability is agreement under similar conditions. Accuracy and calibration involve comparison with known references. A careful record uses units, instrument conditions, sample traceability and observed variation.",
+          "Decide acceptance criteria before seeing results. Sampling representative regions of a variable batch and examining outliers responsibly support quality decisions more than reporting a favorable number alone."
+        ],
+        "example": "A batch has measured values 30, 30 and 45 units. The mean is 35 but the range is 15, so a report of the average alone hides large observed variation.",
+        "check": {
+          "prompt": "When is an unexpected low value worth keeping rather than deleting?",
+          "answer": "When the cause is uncertain or it could be genuine; investigate traceability, specimen and measurement before documenting any exclusion."
+        }
+      },
+      {
+        "topic": "Sustainability and service decisions",
+        "title": "Sustainability and service decisions",
+        "lesson": "Lifecycle comparisons need a defined function, time frame and boundary. Energy or impacts can occur in extraction, fabrication, transport, maintenance and end of life, depending on the accounting scope.",
+        "detail": [
+          "Less dense materials are not automatically lower impact per unit service. Maintenance intervals, component replacements, repairability, transport and processing all affect the outcome.",
+          "Design for disassembly can support reuse, repair and sorting; durable construction can reduce replacements. Environmental claims are more meaningful with documented assumptions and comparable data."
+        ],
+        "example": "To compare two exterior panels, define one square metre meeting the same stiffness and weather requirements over a stated period. Record replacements and repair labor for each rather than comparing an initial mass alone.",
+        "check": {
+          "prompt": "Why could a product with greater manufacturing impacts have lower impacts across equivalent service?",
+          "answer": "Its life may be longer, its maintenance lighter, or its component repair may avoid repeated replacement, provided comparison covers those stages."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Civil Engineering programme course listing",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/"
+      },
+      {
+        "title": "MIT OpenCourseWare: introduction to solid-state chemistry",
+        "url": "https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/"
+      },
+      {
+        "title": "FHWA: materials-related distress in concrete pavements, chapter 3",
+        "url": "https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/pccp/01164/sect3b.cfm"
+      }
+    ],
+    "url": "/study-resources/guides/eng-210-engineering-materials"
+  },
+  {
+    "code": "FUOYE-BCJ 104",
+    "title": "FUOYE-BCJ 104: Trends in Modern Broadcasting revision guide",
+    "slug": "fuoye-bcj-104-modern-broadcasting-trends",
+    "sections": [
+      {
+        "topic": "Connected television and distribution",
+        "title": "Connected television and distribution",
+        "lesson": "Modern services combine terrestrial broadcast, satellite, cable and internet delivery. Connected-TV applications extend a programme beyond a scheduled channel but may introduce device and bandwidth dependencies. Resilient distribution plans distinguish the public service from each delivery path.",
+        "detail": [
+          "Parallel channels have different denominators and may share people.",
+          "Start-over uses an available earlier portion independently of the live timeline.",
+          "A programme guide is a navigation and metadata layer.",
+          "Connected platforms can expose services through applications rather than tuner positions.",
+          "Interface distribution differs from producing a programme.",
+          "Alternative formats can reduce data load and maintain access to essential information.",
+          "Online reach does not erase territorial and medium-specific rights."
+        ],
+        "example": "When an IP service goes down but terrestrial transmission remains available, communicate tuned-in access and investigate the failed dependency rather than calling the programme entirely off air.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "When an IP service goes down but terrestrial transmission remains available, communicate tuned-in access and investigate the failed dependency rather than calling the programme entirely off air."
+        }
+      },
+      {
+        "topic": "Streaming performance",
+        "title": "Streaming performance",
+        "lesson": "Streaming quality depends on capture, encoding, delivery and playback. Buffering can smooth variation at the cost of delay; adaptive bitrate changes video renditions to fit conditions. Compressing delivery is different from changing the editorial master.",
+        "detail": [
+          "Prebuffering builds a reserve but can place the player farther behind live.",
+          "Bringing bitrate closer to supportable throughput can improve continuity.",
+          "Adaptive systems may sacrifice resolution to maintain delivery.",
+          "Multiple renditions improve compatibility and use on constrained links.",
+          "Distributed caching and delivery help scale access and reduce load on origin systems.",
+          "Startup delay is measured before playback starts.",
+          "Playback testing validates the actual delivered track and synchronisation."
+        ],
+        "example": "If audiences on slower mobile links repeatedly stall, offer lower bitrate renditions and test sustained playback as well as picture quality. Keep the original clear master for alternative encodings.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "If audiences on slower mobile links repeatedly stall, offer lower bitrate renditions and test sustained playback as well as picture quality. Keep the original clear master for alternative encodings."
+        }
+      },
+      {
+        "topic": "On-demand catalogues",
+        "title": "On-demand catalogues",
+        "lesson": "A modern catalogue makes programmes findable and understandable after initial transmission. Metadata connects episode, subject, language, accessibility and availability, and rights windows define how long and where content can be played. Good summaries help people judge fit without deception.",
+        "detail": [
+          "Availability can vary by negotiated region and time rather than programme craft.",
+          "A high-quality preserved source can outlast current playback formats and rights.",
+          "Language metadata supports informed choice among versions.",
+          "Descriptive metadata supports discovery and avoids surprises.",
+          "Resume requires carrying viewing state across compatible sessions.",
+          "Search should prioritise substantive relevance rather than misleading term repetition.",
+          "Date metadata helps identify historical context and material changes."
+        ],
+        "example": "An episode is available for seven days after airing. Show the expiry date in context, give it reliable episode numbering and confirm that automated removal will not affect separate permanent archival rights.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "An episode is available for seven days after airing. Show the expiry date in context, give it reliable episode numbering and confirm that automated removal will not affect separate permanent archival rights."
+        }
+      },
+      {
+        "topic": "Cross-platform programming",
+        "title": "Cross-platform programming",
+        "lesson": "A broadcaster can adapt a verified story for radio, television, web, and vertical or short social clips. Adaptation changes pacing and affordances, not factual context. Give each format an audience purpose and include a path to fuller reporting when material is condensed.",
+        "detail": [
+          "A compressed clip must not misrepresent the source by dropping essential qualifiers.",
+          "Aspect ratio should fit the way the audience watches.",
+          "Facts remain consistent even when presentation differs.",
+          "A companion page can add optional context and evidence.",
+          "Cross-platform accuracy means correcting where the audience encountered the error.",
+          "Previewing the actual presentation catches usability problems.",
+          "Different outlets can require different edits and rights."
+        ],
+        "example": "A five-minute TV weather segment becomes a thirty-second vertical update. Retain the verified affected areas, validity period and source; move decorative shots out and point to the complete update for detail.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A five-minute TV weather segment becomes a thirty-second vertical update. Retain the verified affected areas, validity period and source; move decorative shots out and point to the complete update for detail."
+        }
+      },
+      {
+        "topic": "Live interaction and moderation",
+        "title": "Live interaction and moderation",
+        "lesson": "Online comments, call-ins and audience submissions can contribute voices, but they need clear moderation, fact checking and verification. Delay and queues can protect against inadvertently amplifying harmful material. Editorial teams remain responsible for content they incorporate.",
+        "detail": [
+          "A controlled buffer allows review before wider dissemination.",
+          "Informed consent depends on understanding planned handling.",
+          "Unknown provenance warrants independent checks and cautious labels.",
+          "Multiple accessible routes can reduce barriers to contribution.",
+          "Moderation should avoid unnecessary amplification of personal information.",
+          "Criticism can be legitimate while remaining subjective.",
+          "Screened comments protect people and programme quality."
+        ],
+        "example": "A live stream invites questions about campus transport. A moderator filters personal attacks, a producer checks the factual premise of selected questions, and the host distinguishes a participant's claim from verified facts.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A live stream invites questions about campus transport. A moderator filters personal attacks, a producer checks the factual premise of selected questions, and the host distinguishes a participant's claim from verified facts."
+        }
+      },
+      {
+        "topic": "Digital accessibility and inclusion",
+        "title": "Digital accessibility and inclusion",
+        "lesson": "Modern distribution must consider captions, transcripts, audio description, language, bandwidth and device access. Accessibility support should be functional within the delivery player and verified rather than assumed from an export setting. Local examples and translations also need inclusive editing.",
+        "detail": [
+          "Description translates relevant visual meaning into listening access.",
+          "Automation benefits from human checking for consequential mistakes.",
+          "Identification supports comprehension and attribution.",
+          "Temporal mismatch makes speech-to-text association difficult.",
+          "Efficient alternatives help viewers with constrained access.",
+          "The delivered combination determines practical usability.",
+          "Legibility depends on size, contrast and framing."
+        ],
+        "example": "Test a published interview with sound muted and a small mobile screen. Verify that captions identify speakers, stay visible, and preserve important sounds as well as spoken information.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "Test a published interview with sound muted and a small mobile screen. Verify that captions identify speakers, stay visible, and preserve important sounds as well as spoken information."
+        }
+      },
+      {
+        "topic": "Production at a distance",
+        "title": "Production at a distance",
+        "lesson": "Remote production can separate capture, control, contribution and distribution geographically. Redundant plans, reliable timing, return audio and role definition support on-air coordination. Use backups with tested switching rather than relying on a single connection.",
+        "detail": [
+          "Local capture and live contribution fail independently.",
+          "Timing alignment helps reconstruct and present simultaneous events accurately.",
+          "A transparently labelled visual can carry a live audio contribution.",
+          "A failover plan is useful only if it is operationally tested.",
+          "Delay management and planned turns reduce accidental overlap.",
+          "An isolated source remains recoverable even when a mixed programme is degraded.",
+          "Controlled versions and access improve collaboration and recoverability."
+        ],
+        "example": "A commentator works away from the studio. Test their contribution link and return audio separately, agree on a backup telephone feed, and record local copy so the signal loss does not also erase the interview.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A commentator works away from the studio. Test their contribution link and return audio separately, agree on a backup telephone feed, and record local copy so the signal loss does not also erase the interview."
+        }
+      },
+      {
+        "topic": "Audience measurement and decisions",
+        "title": "Audience measurement and decisions",
+        "lesson": "A useful metric has a defined population, time range and denominator. Reach, viewing duration, share, completion and conversion describe different events. Do not substitute platform estimates for census counts or compare incompatible sampling methods without qualification.",
+        "detail": [
+          "One audience member can initiate more than one play.",
+          "View thresholds affect comparability; metrics only mean what their definitions support.",
+          "Eight divided by 40 equals one fifth.",
+          "Counts and averages describe different dimensions of audience behaviour.",
+          "The population and time window determine which metric is appropriate.",
+          "Peak concurrency is a maximum at a time point, not cumulative unique reach.",
+          "Comparable tests improve interpretation of effects and uncertainty."
+        ],
+        "example": "A captioned short attracts 500 unique starts and 200 completions. Report the completion fraction as 40% of starts under the platform's completion definition, not 40% of all campus residents.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A captioned short attracts 500 unique starts and 200 completions. Report the completion fraction as 40% of starts under the platform's completion definition, not 40% of all campus residents."
+        }
+      },
+      {
+        "topic": "Sustainability and commercial change",
+        "title": "Sustainability and commercial change",
+        "lesson": "Streaming costs, commissions, subscription, sponsorship and public financing affect what a service can offer. A model needs transparent terms and credible measurement. Public value and accessibility can matter even when immediate revenue is limited.",
+        "detail": [
+          "Serving more media can raise usage-based distribution charges.",
+          "The payer and commercial exchange differ between models.",
+          "Sustainability and public purpose must be considered together.",
+          "Variable cost projections matter when usage grows.",
+          "A churn measure requires an explicit period and subscriber base.",
+          "A mixed model serves distinct needs without promising results.",
+          "If loads create friction, short-term revenue can conflict with long-term value."
+        ],
+        "example": "A student station considers sponsoring a workshop recording. Spell out the sponsor's financial role, retain editorial control, and report whether the programme reached its intended audience using documented measures.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A student station considers sponsoring a workshop recording. Spell out the sponsor's financial role, retain editorial control, and report whether the programme reached its intended audience using documented measures."
+        }
+      },
+      {
+        "topic": "Trust and emerging tools",
+        "title": "Trust and emerging tools",
+        "lesson": "Synthetic media, automated editing and recommendation tools can help workflow but introduce errors, misrepresentation and bias. Human review should test consequential outputs, disclose significant alterations and protect unpublished sources and private information.",
+        "detail": [
+          "The summary must not change findings or level of certainty.",
+          "Clear labelling preserves a difference between recreation and primary evidence.",
+          "Diverse testing and review can surface failures a narrow sample misses.",
+          "Sensitive recordings call for controlled handling and appropriate permissions.",
+          "Reconstruction needs disclosure so an audience can judge evidence.",
+          "Coverage gaps limit conclusions about broader users.",
+          "Retaining provenance supports audit and troubleshooting without replacing review."
+        ],
+        "example": "A newsroom tests automated subtitles and synthetic voice for accessibility. Staff compare output to source material, seek relevant permissions and label synthetic speech when audiences might otherwise believe it was spoken by a real contributor.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A newsroom tests automated subtitles and synthetic voice for accessibility. Staff compare output to source material, seek relevant permissions and label synthetic speech when audiences might otherwise believe it was spoken by a real contributor."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE course roster",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-broadcasting/"
+      },
+      {
+        "title": "EBU Technology & Innovation",
+        "url": "https://tech.ebu.ch/"
+      }
+    ],
+    "url": "/study-resources/guides/fuoye-bcj-104-modern-broadcasting-trends"
   }
 ]
