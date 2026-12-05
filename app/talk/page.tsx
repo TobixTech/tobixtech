@@ -2,10 +2,11 @@ import Link from "next/link"
 import type { Metadata } from "next"
 import { Fragment } from "react"
 import { createClient } from "@/lib/supabase/server"
-import { MessageCircle, Heart, Eye, Pin, ArrowRight, Sparkles, Flame } from "lucide-react"
+import { Heart, Eye, Pin, ArrowRight, Flame } from "lucide-react"
 import { FaqLd, BreadcrumbLd } from "@/components/seo/json-ld"
 import Script from "next/script"
 import { TalkNotificationsBell } from "@/components/talk/notifications-bell"
+import { FeedComments } from "@/components/talk/feed-comments"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
 
 const BASE_URL = "https://tobixfuoye.com.ng"
@@ -168,73 +169,48 @@ export default async function TalkIndexPage() {
               url: `${BASE_URL}/talk/${p.slug}`,
               name: p.title,
             })),
-          }),
+          }).replace(/</g, "\\u003c"),
         }}
       />
 
-      <div className="min-h-screen bg-[#080d17] text-white pt-20">
-        {/* ── Hero ── */}
-        <section className="relative px-4 md:px-12 lg:px-24 py-14 md:py-20 overflow-hidden border-b border-white/5">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-cyan-500/5 rounded-full blur-[120px] pointer-events-none" />
-          <div className="max-w-5xl mx-auto relative">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="h-px w-10 bg-cyan-400" />
-              <span className="text-cyan-400 text-xs font-semibold tracking-widest uppercase">
-                FUOYE Q&amp;A · Real student replies
-              </span>
-            </div>
-            <h1 className="text-3xl md:text-5xl font-bold leading-tight tracking-tight text-pretty mb-5">
-              Talk to{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-sky-400">
-                Tobix
-              </span>
-            </h1>
-            <p className="text-gray-400 text-sm md:text-base leading-relaxed max-w-2xl mb-6">
-              Ask anything about FUOYE — cut-off marks, JAMB 2026, post-UTME, accommodation
-              prices around Oye-Ekiti, courses, hostel life. Tobix (a current FUOYE Software
-              Engineering student) answers personally, and other students can chime in too.
-            </p>
-
-            <div className="flex items-start justify-between gap-4 flex-wrap">
-              <div className="flex flex-wrap gap-2">
-                {Object.entries(CATEGORY_META).map(([key, meta]) => (
-                  <Link
-                    key={key}
-                    href={`/talk/category/${key}`}
-                    className={`${meta.bg} ${meta.color} border ${meta.border} text-xs font-medium px-3 py-1.5 rounded-full hover:brightness-125 transition-all`}
-                  >
-                    {meta.label}
-                  </Link>
-                ))}
+      <div className="min-h-screen bg-[#080d17] text-white">
+        <div className="mx-auto max-w-5xl px-4 pb-16 pt-8 sm:px-8 sm:pt-12">
+          <section aria-labelledby="talk-heading" className="border-y border-cyan-300/25 py-5 sm:py-7">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-cyan-300">FUOYE campus bulletin</p>
+                <h1 id="talk-heading" className="text-4xl font-bold leading-none tracking-tight sm:text-6xl">Talk to Tobix</h1>
               </div>
               <TalkNotificationsBell />
             </div>
-          </div>
-        </section>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+              Real questions and answers about admission, housing and life at FUOYE.
+            </p>
+          </section>
 
-        {/* ── Posts list ── */}
-        <section className="px-4 md:px-12 lg:px-24 py-10 md:py-14">
-          <div className="max-w-5xl mx-auto">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-lg md:text-xl font-bold flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-cyan-400" />
-                {list.length} {list.length === 1 ? "discussion" : "discussions"}
-              </h2>
-              <div className="flex items-center gap-4">
-                <Link
-                  href="/talk/community-questions"
-                  className="text-amber-400 text-xs font-medium hover:text-amber-300 flex items-center gap-1"
-                >
-                  Community Questions <ArrowRight className="h-3 w-3" />
-                </Link>
-                <Link
-                  href="/faq"
-                  className="text-cyan-400 text-xs font-medium hover:text-cyan-300 flex items-center gap-1"
-                >
-                  Quick FAQ <ArrowRight className="h-3 w-3" />
-                </Link>
+          <nav aria-label="Discussion topics" className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-white/10 py-2">
+            <Link href="/talk" aria-current="page" className="inline-flex min-h-11 items-center border-b-2 border-cyan-300 text-sm font-semibold text-cyan-200">All topics</Link>
+            {Object.entries(CATEGORY_META).map(([key, meta]) => (
+              <Link key={key} href={`/talk/category/${key}`} className="inline-flex min-h-11 items-center text-sm font-medium text-slate-300 hover:text-cyan-200">
+                {meta.label}
+              </Link>
+            ))}
+          </nav>
+
+          <section aria-labelledby="talk-discussions" className="mt-5 grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_14rem] md:gap-10">
+            <aside className="rounded-xl border border-cyan-300/25 bg-cyan-300/5 p-4 md:col-start-2 md:row-start-1" aria-label="Find answers">
+              <h2 className="font-semibold text-slate-100">Looking for an answer?</h2>
+              <p className="mt-1 text-sm leading-relaxed text-slate-300">Open a discussion and tap replies to ask a follow-up.</p>
+              <div className="mt-2 flex flex-wrap gap-x-4 md:flex-col">
+                <Link href="/talk/community-questions" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-cyan-200 hover:underline">Community questions <ArrowRight aria-hidden="true" className="size-3" /></Link>
+                <Link href="/faq" className="inline-flex min-h-11 items-center text-sm font-semibold text-cyan-200 hover:underline">Quick FAQ</Link>
               </div>
-            </div>
+            </aside>
+            <div className="min-w-0 md:col-start-1 md:row-start-1">
+              <div className="mb-1 flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+                <h2 id="talk-discussions" className="text-lg font-bold">Discussions</h2>
+                <span className="text-xs text-slate-400">{list.length} {list.length === 1 ? "thread" : "threads"}</span>
+              </div>
 
             {list.length === 0 ? (
               <div className="bg-[#0f1929] border border-white/8 rounded-2xl p-12 text-center">
@@ -243,19 +219,19 @@ export default async function TalkIndexPage() {
                 </p>
               </div>
             ) : (
-              <ul className="space-y-3">
+              <ul>
                 {list.map((p, index) => {
                   const meta = CATEGORY_META[p.category] ?? CATEGORY_META.general
                   return (
                     <Fragment key={p.id}>
-                    <li>
+                    <li className="border-b border-white/10 py-3 sm:py-4">
                       <Link
                         href={`/talk/${p.slug}`}
                         data-ad-trigger={index % 3 === 2 ? "true" : undefined}
-                        className="group block bg-[#0f1929] hover:bg-[#121e30] border border-white/8 hover:border-cyan-400/30 rounded-2xl p-5 md:p-6 transition-all"
+                        className="group block rounded-md px-2 py-2 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-cyan-300 sm:px-3"
                       >
                         <div className="flex items-start gap-4">
-                          <div className="flex-1 min-w-0 space-y-3">
+                          <div className="flex-1 min-w-0 space-y-2">
                             <div className="flex flex-wrap items-center gap-2">
                               {p.is_pinned && (
                                 <span className="inline-flex items-center gap-1 text-amber-400 bg-amber-400/10 border border-amber-400/20 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
@@ -272,14 +248,14 @@ export default async function TalkIndexPage() {
                               >
                                 {meta.label}
                               </span>
-                              <span className="text-gray-600 text-xs">{timeAgo(p.created_at)}</span>
+                              <span className="text-slate-400 text-xs">{timeAgo(p.created_at)}</span>
                             </div>
 
-                            <h3 className="text-white text-base md:text-lg font-bold leading-snug group-hover:text-cyan-400 transition-colors text-pretty">
+                            <h3 className="break-words text-white text-lg sm:text-xl font-bold leading-snug group-hover:text-cyan-400 transition-colors text-pretty">
                               {p.title}
                             </h3>
 
-                            <p className="text-gray-400 text-sm leading-relaxed line-clamp-2">
+                            <p className="line-clamp-2 break-words text-sm leading-relaxed text-slate-300">
                               {p.body}
                             </p>
 
@@ -296,24 +272,15 @@ export default async function TalkIndexPage() {
                               </div>
                             )}
 
-                            <div className="flex items-center gap-5 pt-1 text-xs text-gray-500">
-                              <span className="flex items-center gap-1.5">
-                                <MessageCircle className="h-3.5 w-3.5" />
-                                {p.comment_count} {p.comment_count === 1 ? "reply" : "replies"}
-                              </span>
-                              <span className="flex items-center gap-1.5">
-                                <Heart className="h-3.5 w-3.5" />
-                                {p.like_count}
-                              </span>
-                              <span className="flex items-center gap-1.5">
-                                <Eye className="h-3.5 w-3.5" />
-                                {p.views}
-                              </span>
-                            </div>
                           </div>
                           <ArrowRight className="h-4 w-4 text-gray-600 group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-all shrink-0 mt-2" />
                         </div>
                       </Link>
+                      <div className="mt-1 flex flex-wrap items-center gap-3 pl-0 text-xs text-slate-400 sm:pl-1">
+                        <FeedComments slug={p.slug} postId={p.id} count={p.comment_count ?? 0} likes={p.like_count ?? 0} title={p.title} />
+                        <span className="inline-flex items-center gap-1.5" aria-label={`${p.like_count ?? 0} likes`}><Heart aria-hidden="true" className="size-4" /> {p.like_count ?? 0}</span>
+                        <span className="inline-flex items-center gap-1.5" aria-label={`${p.views ?? 0} views`}><Eye aria-hidden="true" className="size-4" /> {p.views ?? 0}</span>
+                      </div>
                     </li>
                     {(index + 1) % 2 === 0 && (
                       <li><IkehAdBanner variant="short" target="talk" dismissKey={`talk-list-ad-${index}`} /></li>
@@ -325,6 +292,7 @@ export default async function TalkIndexPage() {
             )}
           </div>
         </section>
+        </div>
 
         {/* ── CTA ── */}
         <section className="px-4 md:px-12 lg:px-24 py-12 border-t border-white/5">
