@@ -323,6 +323,38 @@
       "questions": 100,
       "digest": "9495715c98003e4fb9c9ee136409c31c",
       "source": "https://fuoye.edu.ng/rt-department/department-of-chemistry-education/"
+    },
+    {
+      "lane": "0920",
+      "code": "CPE 101",
+      "exam": "d64bc9e1-2f6c-59b9-ab47-f4ed5f4ddd94",
+      "resource": "a637362c-4778-597c-bb03-0b5ff5e8396c",
+      "slug": "cpe-101-computers-and-computing-for-engineers",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "c29a3efd-d733-4847-b486-9c6fdbf85156"
+      ],
+      "questions": 100,
+      "digest": "b115677d7e63bbe8257adbcea8760ada",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "ABE 201",
+      "exam": "a879ccab-5b48-5f3a-8764-144931c6a36b",
+      "resource": "2c275189-19e4-5d98-866d-627f8691d9b8",
+      "slug": "abe-201-introduction-to-farm-mechanization",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "5d5ab9af-dd1e-441f-bea8-21b16397d1a1"
+      ],
+      "questions": 100,
+      "digest": "2753165bc4c7053a235d29c9bde12559",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-agricultural-and-bio-resources-engineering/"
     }
   ]
 }
