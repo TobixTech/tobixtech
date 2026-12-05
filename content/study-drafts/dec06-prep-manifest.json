@@ -435,6 +435,22 @@
       "questions": 100,
       "digest": "bf0358e1e4a23b36db573f094e6a28eb",
       "source": "https://fuoye.edu.ng/rt-department/department-of-education-economics/"
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-BUD 108",
+      "exam": "dfe01b01-8b21-502c-85b6-ee664fa40694",
+      "resource": "3fdd32b9-fea9-599d-b143-813f8e640f4a",
+      "slug": "fuoye-bud-108-principles-of-economics-for-builders",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "88985584-c69e-448b-9294-9a6ac6addd1e"
+      ],
+      "questions": 100,
+      "digest": "6789a3fa4a954e4b6397be66040646cb",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/"
     }
   ]
 }
