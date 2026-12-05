@@ -307,6 +307,22 @@
       "questions": 100,
       "digest": "bce6c67a7ea11dc54f1cfcbb5ca5eba3",
       "source": "https://fuoye.edu.ng/rt-department/department-of-building/"
+    },
+    {
+      "lane": "0920",
+      "code": "SED 101",
+      "exam": "1c2faaf0-d8ce-5297-a27a-fa0b1cc33ad8",
+      "resource": "d6f1e560-a701-5e21-b8a6-23efc6bd9aa8",
+      "slug": "sed-101-introduction-to-science-education",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "a80505b6-d46f-4325-bb49-d0bd9ed3699a"
+      ],
+      "questions": 100,
+      "digest": "9495715c98003e4fb9c9ee136409c31c",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-chemistry-education/"
     }
   ]
 }
