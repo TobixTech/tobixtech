@@ -1,7 +1,7 @@
 {
   "date": "2026-12-05",
   "timezone": "Africa/Lagos",
-  "phase": "unpublished staging; database-backed reader pairs; this PR is an archive, not a release",
+  "phase": "December 5 handoff with verified catch-up additions; private archive, do not merge",
   "sets": [
     {
       "lane": "0900",
@@ -597,6 +597,118 @@
       "questions": 100,
       "digest": "52ce89e4fbf302866959be92b116ac75",
       "source": "https://fuoye.edu.ng/rt-department/department-of-geophysics/"
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-AGR 104",
+      "exam": "c8a126c4-aa1c-5a4e-a09b-e4a8ca661ef4",
+      "resource": "9c59a8a8-7ce3-5e12-9682-1e4362c936b0",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "18793d3a-4e1a-4623-b494-efbd3e0b0995"
+      ],
+      "slug": "fuoye-agr-104-introduction-to-ict-in-agriculture",
+      "questions": 100,
+      "digest": "0de152938a9f09faa5ff33b23b776bcf",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-food-science-and-technology/"
+    },
+    {
+      "lane": "0920",
+      "code": "LIS 125",
+      "exam": "5406a982-8744-5169-9203-3adac976e253",
+      "resource": "cf9d879c-aa7f-50ba-bc3a-bf44f727e953",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "662b95ef-1d8c-44ad-9045-582b840790e0"
+      ],
+      "slug": "lis-125-library-application-packages",
+      "questions": 100,
+      "digest": "1ce8de89e23b3fc3fcae63146116111f",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-library-and-information-science-education/"
+    },
+    {
+      "lane": "0920",
+      "code": "ACC 211",
+      "exam": "74bb8224-d38f-539c-a77e-011d9861190d",
+      "resource": "da02ee25-e297-5798-af66-7b6af5697144",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "e74ba19e-3a04-477d-b2d4-baacc9859cfb"
+      ],
+      "slug": "acc-211-elements-of-management",
+      "questions": 100,
+      "digest": "1e91d7c2607384fb80ac6380625043ff",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/"
+    },
+    {
+      "lane": "0920",
+      "code": "THA 102",
+      "exam": "2856d6a7-8462-5331-af6a-f7adc7c03613",
+      "resource": "db2829df-adb2-5da7-91fc-5deaadf7bedb",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "b44600ef-c316-4fd5-a95a-53ec55493f73"
+      ],
+      "slug": "tha-102-introduction-to-drama-and-theatre",
+      "questions": 100,
+      "digest": "18c4d72ee5de657fa15910f000357265",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-theatre-and-media-arts/"
+    },
+    {
+      "lane": "0920",
+      "code": "LIN 107",
+      "exam": "6cb26bfc-9f6a-5ffd-ba56-57d5f46b02e8",
+      "resource": "1318c54d-3877-50aa-80d0-efbe237839f8",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "7d87e25e-220b-4904-9e2d-d74706af659d"
+      ],
+      "slug": "lin-107-languages-of-the-world",
+      "questions": 100,
+      "digest": "5b2bc4a3eeb1bdfdd154c8751fa65a5d",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/"
+    },
+    {
+      "lane": "0920",
+      "code": "JMS 102",
+      "exam": "8bc80cbb-2c1e-58ab-bdf5-0c6e9fe36074",
+      "resource": "92a76efe-7ae5-5582-a191-5c6b4b7add62",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "ca4ac631-e582-4222-9fb3-3f59badbd1df"
+      ],
+      "slug": "jms-102-basic-reporting-techniques",
+      "questions": 100,
+      "digest": "f483f5ef2a53ad567f6ab5389edea7fb",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-journalism-and-media-studies/"
+    },
+    {
+      "lane": "0920",
+      "code": "PAD 207",
+      "exam": "028606fd-81cb-51f6-bab7-9b37ba4d9c66",
+      "resource": "7b2fcedd-3329-5186-8023-a06d14bdd379",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "65b814c8-2fa6-440f-a776-5b4c10a13bb6"
+      ],
+      "slug": "pad-207-introduction-to-international-relations",
+      "questions": 100,
+      "digest": "e1db93e84b252bf46c2a21a273d24e1e",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/"
     }
   ],
   "excluded_published": [

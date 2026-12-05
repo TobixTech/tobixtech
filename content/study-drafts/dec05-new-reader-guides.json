@@ -6015,5 +6015,1131 @@
       }
     ],
     "url": "/study-resources/guides/gpy-201-introduction-to-earth-physics"
+  },
+  {
+    "code": "FUOYE-AGR 104",
+    "title": "FUOYE-AGR 104: Introduction to ICT in Agriculture",
+    "slug": "fuoye-agr-104-introduction-to-ict-in-agriculture",
+    "sections": [
+      {
+        "topic": "Choosing tools",
+        "title": "Choosing tools",
+        "lesson": "Choose a channel by what users need and can access. SMS works on basic phones, a callback permits spoken questions, and a dashboard is useful for richer visual detail. Device ownership, data, language, power and offline availability all affect the choice.",
+        "detail": [
+          "Sketch the route from the original information to the recipient’s action. Determine who must see the message, what they need to do with it and what happens if the first channel fails. Pilot a small number of ordinary reports before expanding."
+        ],
+        "example": "A cooperative has ten basic-phone members and one smartphone held by a coordinator. The coordinator reads the verified local update from a web service and sends a short SMS with an optional callback. The group can receive the message without buying smartphones.",
+        "check": {
+          "prompt": "Why would a video be a poor default for this group?",
+          "answer": "Most members cannot view the video on their devices, and even supported phones may face data costs."
+        }
+      },
+      {
+        "topic": "Records and consistency",
+        "title": "Records and consistency",
+        "lesson": "Useful records have named fields, a stable identifier and a predictable format. State date, units, location, source and whether a value is observed or estimated. A known zero is not a missing value.",
+        "detail": [
+          "Use validation for allowed types or ranges and preserve corrections in a short change history. Different records can be connected by a stable shared identifier; names and other labels may change or be reused."
+        ],
+        "example": "Record parcel P-12 with a measured output of 75 kg and P-13 as unweighed. A summary can report 75 kg observed and one missing entry; it should not report the missing parcel as producing nothing.",
+        "check": {
+          "prompt": "What prevents a nickname change from breaking old records?",
+          "answer": "A stable parcel ID which is not based on the nickname."
+        }
+      },
+      {
+        "topic": "Spreadsheets for decisions",
+        "title": "Spreadsheets for decisions",
+        "lesson": "A spreadsheet is most useful when each row represents one observation and each column a defined attribute. Keep raw records and summaries separate, and state the units on charts or exported figures.",
+        "detail": [
+          "Use a filter to change what is visible and a full-row sort to change order safely. Use absolute references for a fixed shared rate. When averaging, count measured observations, not placeholders."
+        ],
+        "example": "Eight crates at ₦700 cost ₦5,600. Store the amount per crate and quantity separately so the result can be recreated. If a shared unit cost is in D1, =A2*$D$1 lets quantities vary while holding the D1 reference fixed.",
+        "check": {
+          "prompt": "What does a yield of 360 kg over 0.6 hectare equal per hectare?",
+          "answer": "600 kg/ha, calculated by dividing measured output by area."
+        }
+      },
+      {
+        "topic": "Advisory and information quality",
+        "title": "Advisory and information quality",
+        "lesson": "Before treating a forwarded message as reliable, identify issuer, date, audience, locality and the precise claim. Distinguish receipt from comprehension and from adoption. Confirm consequential claims with their responsible source.",
+        "detail": [
+          "Allow recipients to ask for clarification without a costly extra step. Preserve meaning and uncertainty when translating or shortening advice. Label revised messages so superseded versions can be recognized."
+        ],
+        "example": "If a schedule notice applies only to one district, send that district’s version with the date and official source. Invite other districts to ask for their own schedule rather than assuming it is identical.",
+        "check": {
+          "prompt": "How would you measure whether an alert reached the members who needed it?",
+          "answer": "Use the number of confirmed deliveries among the intended members rather than the number of messages drafted."
+        }
+      },
+      {
+        "topic": "Weather, sensors and units",
+        "title": "Weather, sensors and units",
+        "lesson": "A forecast estimates future conditions; a sensor records an observation, subject to accuracy and logging limits. Check timestamps, measurement unit, location and periods of missing data. Never convert a missing observation into a fabricated reading.",
+        "detail": [
+          "Use simultaneous comparisons against a suitable reference when checking instruments. Inspect flat-line or surprising records, power and data collection before treating them as representative of the environment."
+        ],
+        "example": "Three rainfall values of 5 mm, 7 mm and 0.5 cm total 17 mm after converting 0.5 cm to 5 mm. A missing fourth reading should stay marked as missing.",
+        "check": {
+          "prompt": "Why compare sensor values from the same time and place when possible?",
+          "answer": "A fair comparison reduces confusion between equipment differences and actual environmental variation."
+        }
+      },
+      {
+        "topic": "Mapping and interpretation",
+        "title": "Mapping and interpretation",
+        "lesson": "A pin marks a point; a line marks a path; a polygon can enclose a field. Use the legend, scale and orientation to interpret the symbols and distances. A map image represents its collection date, not necessarily today.",
+        "detail": [
+          "Never infer exact plot conditions from coarse regional pixels or declare a legal property boundary from a phone sketch. Use ground checks when a map signal could have several explanations. Share only necessary location detail."
+        ],
+        "example": "On a map showing 1 cm for 100 m, a 3 cm walkway represents 300 m. A line could be shown for that route, whereas a mapped field would need an enclosed boundary.",
+        "check": {
+          "prompt": "What can one location pin tell you with confidence?",
+          "answer": "The recorded location point, not the entire boundary or guaranteed positional accuracy."
+        }
+      },
+      {
+        "topic": "Markets and payments",
+        "title": "Markets and payments",
+        "lesson": "Compare market offers using the same unit, grade, collection date and delivery terms. A listing, enquiry and completed sale are distinct. Traceable order records help both buyer and seller confirm what was agreed.",
+        "detail": [
+          "Record an order’s reference, quantity, grade, price and pickup terms. Confirm payments in your own trusted account records rather than relying on a screenshot or forwarding secret credentials."
+        ],
+        "example": "A 40 kg quote at ₦12,000 is ₦300/kg. A 30 kg quote at ₦9,500 is about ₦316.67/kg, before transport and other relevant differences. The smaller upfront total is not the cheaper unit price.",
+        "check": {
+          "prompt": "What reveals whether an online listing increased actual income?",
+          "answer": "Completed sales and net receipts from comparable periods, not views alone."
+        }
+      },
+      {
+        "topic": "Consent, privacy and shared data",
+        "title": "Consent, privacy and shared data",
+        "lesson": "Collect the minimum needed for a clear purpose. Permission to receive an alert does not imply permission to publish someone’s name or location. Use revocable user access, appropriate retention and deliberate choices about what gets shared.",
+        "detail": [
+          "Aggregation often reduces risk, but a tiny group or unique combination of attributes can still identify a person. Honor opt-out choices for optional messaging and confirm what can be published when collecting a named story."
+        ],
+        "example": "To show total storage capacity, send the total rather than a registry of users, precise locations and financial data. Retain identifiable records only if needed for another justified purpose.",
+        "check": {
+          "prompt": "Does removing the name necessarily make a record anonymous?",
+          "answer": "No. Combinations of locality, plot and transaction details can still identify people."
+        }
+      },
+      {
+        "topic": "Safe and reliable operations",
+        "title": "Safe and reliable operations",
+        "lesson": "Use stable record IDs, reviewable versions and secure backups. A tested restore is more useful than a backup you have never opened. Lock devices and keep accounts individual wherever users share a handset.",
+        "detail": [
+          "Specify an offline reporting plan and a controlled way to reconcile it after network outages. Check export compatibility before retiring a tool, and do not share one-time credentials when unexpected messages ask for them."
+        ],
+        "example": "If an offline device sends ID D-108 twice, verify the two submissions and count the delivery once if they describe the same event. Keep a record of the resolution rather than deleting similar records indiscriminately.",
+        "check": {
+          "prompt": "What is the best simple test of a backup?",
+          "answer": "Try a controlled restore of sample records and verify they can actually be read."
+        }
+      },
+      {
+        "topic": "Evaluating usefulness and inclusion",
+        "title": "Evaluating usefulness and inclusion",
+        "lesson": "Decide success criteria before a pilot. Count activities such as messages drafted separately from outcomes such as fewer missed pickups. Use comparable periods and document data gaps and changes.",
+        "detail": [
+          "Examine access and comprehension across device, language and connectivity groups where feasible. Invite feedback through more than one channel. Assess total ongoing costs against measured benefits, not just number of downloads."
+        ],
+        "example": "A team wants fewer missed pickups. It compares the share of missed pickups over similar weeks before and after the reminder trial, then checks whether basic-phone users received the messages at usable times.",
+        "check": {
+          "prompt": "Why not call a pilot successful only because more texts were sent?",
+          "answer": "It is an activity measure and does not show whether the practical problem improved."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE official 100-level Food Science and Technology roster",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-food-science-and-technology/"
+      },
+      {
+        "title": "FAO: Guide on digital agricultural extension and advisory services",
+        "url": "https://www.fao.org/family-farming/detail/en/c/1641998/"
+      },
+      {
+        "title": "FAO: Digital Agriculture",
+        "url": "https://www.fao.org/investment-centre/solutions/innovative-finance/digital-agriculture/en"
+      }
+    ],
+    "url": "/study-resources/guides/fuoye-agr-104-introduction-to-ict-in-agriculture"
+  },
+  {
+    "code": "LIS 125",
+    "title": "LIS 125: Introduction to Library Application Packages revision guide",
+    "slug": "lis-125-library-application-packages",
+    "references": [
+      {
+        "title": "FUOYE official course roster",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-library-and-information-science-education/"
+      },
+      {
+        "title": "Koha integrated library system manual",
+        "url": "https://koha-community.org/manual/latest/en/html/using-koha.html"
+      }
+    ],
+    "sections": [
+      {
+        "topic": "Integrated library workflows",
+        "title": "Integrated library workflows",
+        "lesson": "An integrated library system (ILS) connects functions that would otherwise maintain separate ledgers. A bibliographic description can be linked to many physical items; borrowing changes an item transaction, not the identity of the book edition.",
+        "detail": [
+          "Choose a module by its business purpose: selection and orders belong in acquisitions, description in cataloguing, lending in circulation, public discovery in the catalogue, and counts and evaluation in reports. Distinguish a patron-facing display from staff-only operational data."
+        ],
+        "example": "A library orders three copies of a novel, receives and numbers each copy, then lends one. The order remains one financial event, the edition description remains one bibliographic record, and the three independently traceable items can have different loan statuses.",
+        "check": {
+          "prompt": "What makes centralized records valuable across modules?",
+          "answer": "They let staff refer to the same durable entities without duplicating inconsistent descriptions."
+        }
+      },
+      {
+        "topic": "Catalogue data and identifiers",
+        "title": "Catalogue data and identifiers",
+        "lesson": "A catalogue distinguishes work-level description, edition-level particulars and identifiers for individual copies. Placement, shelving and borrowing usually belong to holdings or items; titles, publication and subjects describe an edition or resource.",
+        "detail": [
+          "Standardized metadata carries meaning across systems. A personal name authority can connect variants to the intended identity, a subject heading groups related resources, an ISBN identifies a publication edition or format, and a local barcode identifies one copy."
+        ],
+        "example": "A donation includes one 2018 hardcover and one 2024 paperback with a new introduction. Compare edition, identifier and publication before deciding whether one or two bibliographic records are needed; assign a separate barcode to each physical item.",
+        "check": {
+          "prompt": "A patron wants to pick up a copy at one branch. Which data layer should answer where it lives?",
+          "answer": "The holdings or item record, not the general edition description."
+        }
+      },
+      {
+        "topic": "Acquisitions and serial control",
+        "title": "Acquisitions and serial control",
+        "lesson": "Acquisitions tracks selection, ordering, receiving, invoicing and fund use. A commitment against a budget and an actual posted expense are related but distinct; staff should reconcile quantities received and documented costs before closure.",
+        "detail": [
+          "Serials management treats subscriptions, predictions and received issues as distinct records. An expected issue can be marked late while adjacent issues are present. Publication patterns inform issue prediction, but actual publisher exceptions must be recorded."
+        ],
+        "example": "A vendor delivers four of six textbooks. Record four received against the original six-copy order, leave two outstanding, and retain the delivery and invoice references instead of marking the full order received.",
+        "check": {
+          "prompt": "When one of a journal's expected issues fails to arrive, which record is affected first?",
+          "answer": "The expected issue receipt status; it can then inform a claim to the supplier."
+        }
+      },
+      {
+        "topic": "Circulation, holds and loans",
+        "title": "Circulation, holds and loans",
+        "lesson": "Circulation controls a particular item using borrower eligibility, due dates, loan rules and current status. Reliable returns close the correct loan and reveal next actions such as branch routing, holds or quarantine of damaged copies.",
+        "detail": [
+          "A hold is a request governed by availability and queue rules; it is not automatically a checkout. Renewal eligibility can depend on pending holds, borrower limits, item type and local lending policy."
+        ],
+        "example": "A returned textbook has a pickup request at another branch. Scan it in to close the borrower loan, observe the system transit message, and route it; do not immediately shelve it as available at the desk.",
+        "check": {
+          "prompt": "How do a hold and a checkout differ?",
+          "answer": "A hold requests future access; checkout records an active loan to a borrower."
+        }
+      },
+      {
+        "topic": "Public discovery and access",
+        "title": "Public discovery and access",
+        "lesson": "A public catalogue supports discovery by fields such as author, title and subject. Facets refine an already defined result set. Availability and location guide use, but coverage depends on data quality and which collections are indexed.",
+        "detail": [
+          "Unambiguous displays separate edition, campus, item availability and access requirements. Accessible headings, plain labels and keyboard pathways can matter as much as finding the right bibliographic record."
+        ],
+        "example": "A student wants a locally available introductory geography text in print. Use a topic query to find candidates, refine format to print and branch to the accessible location, and verify the precise holdings status before a trip.",
+        "check": {
+          "prompt": "Why distinguish “online catalogue” from “online full text”?",
+          "answer": "The catalogue may describe resources whose content is print-only or access-controlled."
+        }
+      },
+      {
+        "topic": "Spreadsheet and batch records",
+        "title": "Spreadsheet and batch records",
+        "lesson": "A spreadsheet can prepare small import and inventory files, but it cannot substitute for transactional validation. Header definitions, unique keys, encoding, quoting, and field types determine whether data moves accurately.",
+        "detail": [
+          "Review a small dry run before importing a full file. Detect identifier duplicates and preserve leading zeros as text. A batch operation should have a documented source, reviewed row count and recovery path."
+        ],
+        "example": "A branch exports 030581 as a barcode. Import it as text and compare it against an item listing; rendering it as 30581 changes the key even though it has the same numeric value.",
+        "check": {
+          "prompt": "Why quote a title containing a comma in a comma-separated file?",
+          "answer": "So the comma stays inside its field instead of shifting later values into the wrong columns."
+        }
+      },
+      {
+        "topic": "Migration and interoperability",
+        "title": "Migration and interoperability",
+        "lesson": "Migration carries records and selected relationships from one environment to another. A field crosswalk documents where each source field goes, its rules, and how to handle unsupported values.",
+        "detail": [
+          "Success is not merely a nonempty destination. Reconcile counts by meaningful groups, test samples and preserve key relationships between bibliographic records, items and any lawful operating histories. Do not silently expose data transferred for private operations."
+        ],
+        "example": "An export contains 1,000 item rows under 780 descriptions. Confirm counts at both layers and select real sample titles to ensure copies remain attached to the right descriptions.",
+        "check": {
+          "prompt": "What is a field crosswalk?",
+          "answer": "A documented mapping from source fields to target fields, including relevant transformations and exceptions."
+        }
+      },
+      {
+        "topic": "Reporting and stock verification",
+        "title": "Reporting and stock verification",
+        "lesson": "Reports answer a defined question for an appropriate audience. Distinguish event counts from distinct users or items, and specify observation windows, filters and denominators. A stale report or incomplete export can conceal a problem.",
+        "detail": [
+          "Stock verification compares physical observations with system records. Missing, on-loan, damaged and in-transit items are different statuses. Reconcile exceptions before changing a large group of records."
+        ],
+        "example": "A monthly report shows 500 checkouts by 140 patrons. Both measures can be valid; neither alone shows 500 unique people, and a privacy-safe aggregate can answer planning questions.",
+        "check": {
+          "prompt": "What is the difference between checkouts and unique borrowers?",
+          "answer": "One person can create multiple checkout events, while unique borrowers are counted once within the chosen period."
+        }
+      },
+      {
+        "topic": "Roles, privacy and recovery",
+        "title": "Roles, privacy and recovery",
+        "lesson": "Role-based access grants staff the abilities required for their assigned duties. Public readers should not see staff-only fields, individual borrowing history, or administrative operations. A backup is useful only when restores and data protection are tested.",
+        "detail": [
+          "Libraries should limit personal collection, understand retention requirements, and preserve an auditable history for authorized changes. Test data use should be realistic enough to validate workflows without copying unnecessary student records."
+        ],
+        "example": "For a checkout clerk, give circulation permissions and the minimum account visibility needed. Reserve vendor banking records and account administration for authorized roles, track sensitive changes, and review rights when staff change duties.",
+        "check": {
+          "prompt": "What is least privilege?",
+          "answer": "Granting only the abilities and information needed for the person's authorized tasks."
+        }
+      },
+      {
+        "topic": "Selection, acceptance and support",
+        "title": "Selection, acceptance and support",
+        "lesson": "Software selection starts with service needs, records, languages, users, connectivity, support and recurring costs. Open-source terms concern availability and permissions, not a promise of zero operational workload.",
+        "detail": [
+          "Acceptance needs real workflow scenarios, accessibility and documented behavior under failure. A pilot can indicate training and support needs. Measure outcomes before expanding , maintain service fallback, and communicate changes in plain language."
+        ],
+        "example": "Before rollout, ask staff and students to test finding an accessible book, requesting a copy, returning it, resolving a branch transfer, and running a privacy-safe monthly report. Record what works and what needs redesign.",
+        "check": {
+          "prompt": "Which is stronger evidence of readiness: a polished vendor demonstration or a successful end-to-end test with representative staff and users?",
+          "answer": "A representative end-to-end test, because it verifies real workflows and local constraints."
+        }
+      }
+    ],
+    "url": "/study-resources/guides/lis-125-library-application-packages"
+  },
+  {
+    "code": "ACC 211",
+    "title": "ACC 211 Elements of Management",
+    "slug": "acc-211-elements-of-management",
+    "sections": [
+      {
+        "topic": "Management purpose",
+        "title": "Management purpose",
+        "lesson": "Management coordinates people and other resources toward objectives. Effectiveness asks whether the aim was met; efficiency compares output with resources used. A single indicator seldom measures both.",
+        "detail": [
+          "Planning chooses direction, organizing distributes resources, leading influences action and controlling compares results with expectations. They are recurring functions rather than four isolated jobs.",
+          "Technical skill helps with particular work; human skill allows coordination with people; conceptual skill helps explain interdependence. Managers also shift among interpersonal, informational and decisional roles."
+        ],
+        "example": "A printing unit meets its order target by spending 40 staff-hours instead of 30. It meets the objective, but orders per staff-hour fall if orders are unchanged.",
+        "check": {
+          "prompt": "If orders rise from 120 to 150 while hours rise from 30 to 50, what changed?",
+          "answer": "Output rose, while efficiency fell from four to three orders per staff-hour."
+        }
+      },
+      {
+        "topic": "Planning",
+        "title": "Planning",
+        "lesson": "Planning specifies outcomes and a route to meet them. Strategy addresses direction, tactical plans translate that direction into unit commitments, and operations organize execution close to the work.",
+        "detail": [
+          "A plan should name assumptions, responsibilities, milestones and resources. Objectives should be clear enough to tell whether they were achieved. An undated aspiration is not an execution plan.",
+          "Policies guide recurring choices; procedures prescribe steps. Contingencies define trigger conditions and backup actions without pretending they will be needed in every case."
+        ],
+        "example": "The owner wants expansion; finance budgets inventory for this year; dispatch defines tomorrow's delivery route. Those respectively illustrate strategic, tactical and operational planning.",
+        "check": {
+          "prompt": "What makes reducing a return rate from six to four percent by the next quarter a useful target?",
+          "answer": "It names a baseline, measurable outcome and deadline."
+        }
+      },
+      {
+        "topic": "Decisions",
+        "title": "Decisions",
+        "lesson": "Compare feasible alternatives against objectives, constraints and relevant evidence. Separate the decision rule from the hoped-for outcome: a sound decision can still face a bad draw.",
+        "detail": [
+          "Ignore unrecoverable costs when comparing future options. Opportunity cost is the value of the best feasible alternative forgone, not a total across every rejected option.",
+          "Scenarios show consequences under assumptions; sensitivity shows how changed assumptions alter priorities. To counter confirmation bias, deliberately test evidence against the favored choice."
+        ],
+        "example": "A second plan costs more and needs stronger demand to outperform the first. Compare both across realistic low, typical and high demand before committing.",
+        "check": {
+          "prompt": "Which past cost should influence a keep-or-replace decision if it cannot change under either option?",
+          "answer": "It is sunk and should not drive the choice; future costs and benefits matter."
+        }
+      },
+      {
+        "topic": "Organization design",
+        "title": "Organization design",
+        "lesson": "Organizing establishes reporting relationships, division of labor and decision rights. Functional structures build specialist depth; divisional structures group around a market, product or territory.",
+        "detail": [
+          "Span of control depends on task complexity, staff experience and available information. Delegation works when authority, limits and accountability are all understood.",
+          "Matrix structures can coordinate specialist and project work, but unclear priority rules create competing orders. A named decision owner and escalation path reduce ambiguity."
+        ],
+        "example": "A regional retailer transfers choice of approved local delivery slots to store managers while retaining centrally approved price limits. The arrangement decentralizes only a defined decision.",
+        "check": {
+          "prompt": "Does delegating approval authority remove the delegating manager's accountability?",
+          "answer": "No. The manager remains accountable for the delegation and reasonable supervision."
+        }
+      },
+      {
+        "topic": "Leadership",
+        "title": "Leadership",
+        "lesson": "Leadership influences coordinated behavior and purpose. Appropriate direction depends on the task and the readiness of the person or team.",
+        "detail": [
+          "Transactional leadership draws on contingent exchanges; transformational leadership builds identification with a vision and staff development. The approaches can coexist.",
+          "Power may come from authority, competence, relationships, rewards or penalties. Trust depends on fairness, predictable decisions and openness about mistakes."
+        ],
+        "example": "A new employee needs a short demonstration; an experienced one needs the objective and room to choose the method. Giving both identical instructions may waste competence or make new work unsafe.",
+        "check": {
+          "prompt": "How can a manager show that questioning a flawed assumption is welcome?",
+          "answer": "Invite evidence-based challenges and respond to them respectfully, then explain the final choice."
+        }
+      },
+      {
+        "topic": "Motivation",
+        "title": "Motivation",
+        "lesson": "Motivation is the process directing and sustaining effort. Expectancy concerns effort producing performance, instrumentality concerns performance producing an outcome, and valence concerns the value of the outcome.",
+        "detail": [
+          "Fairness perceptions depend on comparison points and on perceived inputs and outcomes. Reliable working conditions can reduce dissatisfaction without making work itself compelling.",
+          "Staff responsibilities, feedback and valued goals can improve intrinsic engagement. Incentives need quality safeguards, since rewarding a partial measure can divert attention from the actual aim."
+        ],
+        "example": "An overtime prize does not encourage all staff; some value a flexible day more. A manager first establishes what outcome staff genuinely value.",
+        "check": {
+          "prompt": "An employee knows a prize is valued and attainable if awarded, but doubts that results will be recognized. Which link is weak?",
+          "answer": "Instrumentality, because performance is not believed to produce the promised outcome."
+        }
+      },
+      {
+        "topic": "Communication",
+        "title": "Communication",
+        "lesson": "Communication is the sharing of meaning, not merely the sending of a message. The sender selects and encodes a message; the receiver interprets it, and feedback tests what was understood.",
+        "detail": [
+          "Semantic noise comes from words or symbols with different meanings. Different task risks warrant different channels: sensitive feedback needs a private setting; operating instructions benefit from durable references.",
+          "Downward, upward and horizontal communication serve different functions. Make it safe to report defects upstream, and specify actions, owners and dates at departmental interfaces."
+        ],
+        "example": "Credit tells dispatch an account is on hold. Dispatch restates the customer, required evidence, next review time and responsible people; that feedback catches a mistaken account number.",
+        "check": {
+          "prompt": "Why is repeating a message not enough to confirm understanding?",
+          "answer": "The receiver may still interpret it differently; asking them to restate required actions tests the meaning."
+        }
+      },
+      {
+        "topic": "Performance control",
+        "title": "Performance control",
+        "lesson": "A control cycle sets a standard, measures actual results, compares them and decides on explanation and correction. Comparability and reliable data matter before sanctions or changes.",
+        "detail": [
+          "Feedforward controls examine inputs; concurrent controls operate during work; feedback controls use past outcomes. Indicators can warn before failure or describe what subsequently happened.",
+          "Track quality with quantity, and base escalation thresholds on risk and tolerance. A variance is a trigger to investigate, not necessarily a diagnosis or evidence of blame."
+        ],
+        "example": "A target of three staff-days per file becomes five. The unfavorable difference is two days. Compare file complexity and queueing before assigning a cause.",
+        "check": {
+          "prompt": "Is a growing intake backlog more useful as a leading or lagging indicator of turnaround breaches?",
+          "answer": "It is a leading indicator because it appears before completed cases breach the turnaround target."
+        }
+      },
+      {
+        "topic": "Teams and conflict",
+        "title": "Teams and conflict",
+        "lesson": "Teams coordinate interdependent contributions to a shared result. Early agreement on roles, norms and how decisions are made reduces avoidable conflict.",
+        "detail": [
+          "Task disagreement can improve analysis; personal hostility can impair trust. Collaborative conflict solving compares interests and can find options better than splitting a difference.",
+          "Social loafing is more likely when individual contributions are invisible. Groupthink is more likely when disagreement seems disloyal. Assign responsibilities and make respectful challenge part of the review."
+        ],
+        "example": "Finance and sales disagree about approval time. Both want timely service and controlled losses. A clear low-risk approval threshold may satisfy both interests better than averaging their requested deadlines.",
+        "check": {
+          "prompt": "What can a leader do to avoid false consensus?",
+          "answer": "Invite people to state contrary evidence independently before deciding, and protect respectful dissent."
+        }
+      },
+      {
+        "topic": "Ethics and change",
+        "title": "Ethics and change",
+        "lesson": "Good management requires attention to duties, harm, transparency and affected stakeholders. Separate approval from custody or payment release, and disclose conflicts of interest.",
+        "detail": [
+          "A proposed change needs an explanation, feasible rollout and user feedback. Pilots with success criteria reveal obstacles before an all-or-nothing launch.",
+          "Training attendance measures exposure, not adoption. Follow actual use and outcomes alongside support readiness, harmful side effects and ability to roll back."
+        ],
+        "example": "A procurement lead receives a supplier gift during bid review. Disclosure, documentation and compliance with the recusal policy protect fair selection.",
+        "check": {
+          "prompt": "How would you distinguish an announced workflow from a sustained one?",
+          "answer": "Check that eligible transactions actually use it over time and that procedures, incentives and help channels support it."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Department of Accounting programme roster",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-accounting/"
+      },
+      {
+        "title": "OpenStax Principles of Management",
+        "url": "https://openstax.org/books/principles-management/pages/1-introduction"
+      }
+    ],
+    "url": "/study-resources/guides/acc-211-elements-of-management"
+  },
+  {
+    "code": "THA 102",
+    "title": "THA 102: Introduction to Drama and Theatre revision guide",
+    "slug": "tha-102-introduction-to-drama-and-theatre",
+    "sections": [
+      {
+        "topic": "Script and event",
+        "title": "Read a script and describe a performance",
+        "lesson": "A script offers words, directions and structures that a production realizes through performers, sound and space. The performed choices are not automatically identical to the printed directions.",
+        "detail": [
+          "Distinguish material that proposes action from evidence that records one staging. A cue sheet schedules changes, a recording preserves an audiovisual perspective, and an eyewitness account reports a particular position. State which type of claim each source supports."
+        ],
+        "example": "A printed scene says only that Ada waits by a door. One director has her pace; another has her sit. Both retain the text, but one can suggest impatience and the other deliberation. Describe both results before evaluating.",
+        "check": {
+          "prompt": "Does an actor's pause have to appear on the printed page?",
+          "answer": "No. It may be a performance choice, though a script can also prescribe a pause."
+        }
+      },
+      {
+        "topic": "Dramatic structure",
+        "title": "Trace events, revelation and turning points",
+        "lesson": "Write down what happens in fictional chronology, then write when the audience learns each event. Compare the two lists to see effects of a flashback, a delayed disclosure or a reordered scene.",
+        "detail": [
+          "Identify an action or revelation that makes a new option possible or removes an old one. Exposition makes a situation understandable, escalation raises its pressure, and the ending may settle the central action while leaving consequences open."
+        ],
+        "example": "A student representative has already withdrawn a petition before the play begins. Spectators learn that only after the group argues about submitting it. The reveal is a dramatic turning point even though the withdrawal is earlier in fictional time.",
+        "check": {
+          "prompt": "Can a subplot support the main action without copying it?",
+          "answer": "Yes. It may parallel, complicate or challenge the central issue through another line of action."
+        }
+      },
+      {
+        "topic": "Character and objective",
+        "title": "Analyze what a character is trying to do",
+        "lesson": "Name a playable objective as a concrete outcome, identify what prevents it, and track the means a character tries. Changing the means does not automatically mean changing the goal.",
+        "detail": [
+          "Name what can be gained or lost to establish stakes. Divide difficult sequences into small units around shifts of information, partner response, tactic or objective. Check your interpretation against behavior."
+        ],
+        "example": "A character wants a colleague to cover a shift. She first appeals to friendship and later offers to exchange a future shift. Both tactics target the same outcome, while the threatened loss of childcare supplies the stakes.",
+        "check": {
+          "prompt": "How is an obstacle different from a tactic?",
+          "answer": "An obstacle interferes with the goal; a tactic is the action used to pursue it."
+        }
+      },
+      {
+        "topic": "Dialogue and meaning",
+        "title": "Interpret dialogue in relation to action",
+        "lesson": "An utterance acts within a relationship and situation. Pauses, emphasis, address forms and physical behavior can make a seemingly simple line serve several purposes.",
+        "detail": [
+          "A monologue is sustained speech by one person. A soliloquy can make private reflection audible, and an aside conventionally limits who hears a remark within the scene. The labels describe distinct functions but should not replace observation."
+        ],
+        "example": "Try 'You can stay' while the performer pulls up a chair, then while the performer opens the exit and hands over a coat. The line is the same, but the two concrete actions support different readings.",
+        "check": {
+          "prompt": "How can you test a claim about subtext in rehearsal?",
+          "answer": "Change a specific cue or action and compare what the scene partner and observers understand."
+        }
+      },
+      {
+        "topic": "Space and composition",
+        "title": "Stage space and guide attention",
+        "lesson": "Sketch the audience positions first. A proscenium arrangement primarily faces one side, a thrust projects among seats on several sides, and an arena has spectators around the area.",
+        "detail": [
+          "Blocking organizes movement and position. Compare sightlines from several seats and adjust grouping, levels and orientations so key actions remain readable. Check sound coverage separately."
+        ],
+        "example": "In a traverse layout, fixed movement facing one side can screen gestures from the opposite bank. Alternate orientation at justified moments and ask observers from both banks which actions were clear.",
+        "check": {
+          "prompt": "Whose viewpoint defines stage right conventionally?",
+          "answer": "The performer facing the audience in the standard end-on orientation."
+        }
+      },
+      {
+        "topic": "Production collaboration",
+        "title": "Coordinate the production team",
+        "lesson": "A production links interpretation to schedules, materials, lighting and sound, performance behavior, and audience access. Agree who initiates and who confirms changes.",
+        "detail": [
+          "Use a prompt book for called cues, a production calendar for deadlines and a rehearsal report for issues. During a technical rehearsal, confirm practical and safe transitions rather than assuming independent work will fit together."
+        ],
+        "example": "If movement starts before a shift in light, identify the exact trigger and compare visibility from both actor and crew perspectives. Test the revised sequence before asking actors to repeat it at full performance pace.",
+        "check": {
+          "prompt": "What should a useful cue specify?",
+          "answer": "What is triggered and its agreed timing signal or action."
+        }
+      },
+      {
+        "topic": "Scenographic choices",
+        "title": "Read the contribution of design",
+        "lesson": "Scenography organizes theatrical space and its perceptual signs. Scenery, props, costume, lighting and sound can support setting, emotional atmosphere, relationships and attention.",
+        "detail": [
+          "Separate the design's idea from how its components operate at performance distance. Test access, legibility, safe movement and intelligibility as well as the intended associations."
+        ],
+        "example": "For a late-night argument, a reduced pool of light focuses attention on a kitchen bench. An understated exterior sound can suggest the wider world, provided it does not drown out the conversation.",
+        "check": {
+          "prompt": "Does a design sign have to be physically realistic?",
+          "answer": "No. A consistent convention can make a small or transformed object signify a wider setting."
+        }
+      },
+      {
+        "topic": "Genre and convention",
+        "title": "Use genre labels and conventions carefully",
+        "lesson": "Genre labels summarize shared patterns, not immutable rules for each scene. A production may mix comic technique with serious action, or use naturalistic behavior inside a stylized space.",
+        "detail": [
+          "Conventions organize what audiences are invited to assume. A direct address can acknowledge spectators; a tableau arranges a still image; a visible scene change can foreground theatrical construction. Explain what the device does in this production."
+        ],
+        "example": "A character pauses a naturalistic meal to address spectators directly. That can shift the relationship from private observation to public involvement without necessarily changing the fictional outcome.",
+        "check": {
+          "prompt": "Does a genre label settle the tone of a particular staging?",
+          "answer": "No. Delivery, timing and design can produce tones that complicate a general label."
+        }
+      },
+      {
+        "topic": "Audience and access",
+        "title": "Design for the audience as part of the event",
+        "lesson": "Spectators experience a production through specific seats, bodies, expectations and access conditions. Make participation voluntary, share meaningful advance information and plan accessible ways of receiving speech and action.",
+        "detail": [
+          "Distinguish what the production intended, what was observable and what spectators report understanding. Captioning can offer access to hearing-dependent content; audio description can provide important visual information."
+        ],
+        "example": "After adding captions, ask a range of viewers whether they could follow a quickly exchanged line while also watching the physical action. If a placement competes with visibility, test an alternative.",
+        "check": {
+          "prompt": "Why is applause not proof of agreement with the play's position?",
+          "answer": "It may signal politeness, enjoyment or appreciation of technique without endorsing the position."
+        }
+      },
+      {
+        "topic": "Analysis and evidence",
+        "title": "Build a careful analytical argument",
+        "lesson": "A synopsis says what occurred. Analysis argues how documented choices produce an effect. Identify production, date and edition where relevant; state if your evidence is a recording, photograph, rehearsal or viewing.",
+        "detail": [
+          "Connect an interpretation to observable choices and acknowledge alternatives. Avoid broad claims from a still photograph or treating a character's assertion as evidence of the author’s own belief."
+        ],
+        "example": "A review says a repeated pause shifts authority to someone who has not spoken. Cite which reply is delayed and where actors look, then explain why that arrangement draws attention to the silent person.",
+        "check": {
+          "prompt": "Why separate observation from inference in a critical paragraph?",
+          "answer": "Readers can inspect the evidence and assess whether it supports the proposed interpretation."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Theatre and Media Arts official course roster",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-theatre-and-media-arts/"
+      },
+      {
+        "title": "The Open University: Approaching plays",
+        "url": "https://www.open.edu/openlearn/mod/oucontent/view.php?id=1703&printable=1"
+      },
+      {
+        "title": "Northern Illinois University: Theatrical Roles, Gibson Alessandro Cima",
+        "url": "https://huskiecommons.lib.niu.edu/allfacultyother-bookschapters/29/"
+      }
+    ],
+    "url": "/study-resources/guides/tha-102-introduction-to-drama-and-theatre"
+  },
+  {
+    "code": "LIN 107",
+    "title": "LIN 107: Languages of the World",
+    "slug": "lin-107-languages-of-the-world",
+    "sections": [
+      {
+        "topic": "Classification basics",
+        "title": "Sort classifications by question",
+        "lesson": "Genealogical families group languages by common descent. Typology groups structural characteristics. Social and governmental labels describe patterns of use, political recognition, education or identity. A single language can have multiple labels, one for each question.",
+        "detail": [
+          "Keep claims distinct: two neighboring varieties can share features because of contact; languages in the same family can differ considerably. Mutual intelligibility can depend on exposure and is not a universal family criterion. Treat continuum boundaries and institutional language names as claims requiring context."
+        ],
+        "example": "If a table shows three countries sharing Language P as an official language, you know something about institutional status. You cannot infer from those countries' borders whether all other varieties there belong to P's family.",
+        "check": {
+          "prompt": "What must you add when reporting a generalization from one sampled variety?",
+          "answer": "Report the variety and source, and do not generalize to all varieties without evidence."
+        }
+      },
+      {
+        "topic": "Descent and evidence",
+        "title": "Evaluate evidence for shared descent",
+        "lesson": "Historical comparison distinguishes inherited patterns from borrowing and coincidence. A correspondence is a systematic relationship in aligned sounds across plausible related words, not simply a word with the same first letter.",
+        "detail": [
+          "A shared innovation can identify a subgroup if it arose in a common intermediate ancestor and passed to descendants. A characteristic inherited unchanged from an older ancestor may be shared widely and contributes less to that specific grouping. Reconstructions are hypotheses with underlying evidence."
+        ],
+        "example": "If A's word-initial p aligns with B's f across many independent inherited vocabulary items, compare positions and exceptions. In documents, write *p for the proposed earlier form if no earlier token was directly recorded; do not confuse it with an extant example.",
+        "check": {
+          "prompt": "What stronger evidence would you want besides two similar words for 'sun'?",
+          "answer": "Multiple regular correspondences across independent inherited words and compatible shared innovations."
+        }
+      },
+      {
+        "topic": "Families and names",
+        "title": "Read family labels at the right level",
+        "lesson": "A branch is nested in a broader family. Language names may have political associations, but a historical name must be applied to appropriate genealogical units. Other schemes sometimes differ where available evidence is contested.",
+        "detail": [
+          "English and Bengali illustrate Indo-European branches Germanic and Indo-Aryan. Arabic and Hebrew illustrate Semitic within Afro-Asiatic. Tamil and Telugu belong to Dravidian, Finnish and Hungarian to Uralic, and Malay and Malagasy to Austronesian. The classification does not itself predict present fluency between speakers."
+        ],
+        "example": "Explain why calling Somali and Arabic 'Afro-Asiatic' does not make both Semitic. A wider family label may be shared while branch classifications differ: Somali is Cushitic and Arabic Semitic.",
+        "check": {
+          "prompt": "If two Romance languages descend from Latin, what is their broader family affiliation?",
+          "answer": "Indo-European."
+        }
+      },
+      {
+        "topic": "African classifications",
+        "title": "Distinguish African distributions and lineages",
+        "lesson": "African languages do not constitute a single demonstrated family. At an introductory level, Yoruba and Igbo are typically grouped in Niger-Congo, Hausa is Chadic in Afro-Asiatic, and Amharic is Semitic in Afro-Asiatic. Malagasy demonstrates that geographic distributions cross continental reconstructions.",
+        "detail": [
+          "Not every published umbrella label has equal evidential weight. In particular, groupings historically called Khoisan should not be assumed to form one confirmed family. Clicks may arise or spread, and no single sound can replace systematic comparison."
+        ],
+        "example": "Imagine a class map using one color throughout Nigeria. Revise it by labeling separately documented regions and different family affiliations, adding approximate boundaries and explaining what the colored areas represent.",
+        "check": {
+          "prompt": "Which Afro-Asiatic branch includes Somali?",
+          "answer": "Cushitic."
+        }
+      },
+      {
+        "topic": "Comparing sounds",
+        "title": "Compare sound systems consistently",
+        "lesson": "Phonemic categories support meaning contrasts, while allophones are predictable realizations in a linguistic context. An analyst checks distribution, substitution and speaker evidence rather than identifying contrasts from spelling alone.",
+        "detail": [
+          "Syllables can include onset, nucleus and coda. Tone, vowel duration and consonant features may carry contrasts, but their role must be established separately in each system. A transcription scheme should state how compounds, affricates and borrowing are coded before counting inventory size."
+        ],
+        "example": "In imaginary data, má and mà name different things while all other sounds match. This supports a tone contrast. If a nasalized vowel occurs only beside nasal consonants without distinguishing meaning, automatic assimilation is an alternative analysis.",
+        "check": {
+          "prompt": "In a CVC syllable which slot is occupied by the vowel?",
+          "answer": "Usually the nucleus; the consonants occupy the onset and coda."
+        }
+      },
+      {
+        "topic": "Grammar types",
+        "title": "Explain morphological and syntactic types",
+        "lesson": "Typological patterns describe constructions. An SOV label concerns the usual relative order of overt subject, object and verb in comparable clauses, not every sentence. Likewise, analytic, agglutinative and fusional describe tendencies or patterns of exponence.",
+        "detail": [
+          "Analyze a language through examples of actual forms. Compare an invariant past particle, a chain of separable suffixes, and one ending simultaneously expressing tense and person. Distinguish inflection from word order, and remember a language can mix strategies."
+        ],
+        "example": "For the gloss 'person fish catches', neutral subject–object–verb is supported if enough comparable clauses agree. In suffixes base-PL-PAST, assuming visible separate meanings based on contrast, plural and past could be agglutinated; a single ending expressing both belongs to a different pattern.",
+        "check": {
+          "prompt": "If a marker follows its noun-phrase complement, what common label fits it?",
+          "answer": "Postposition."
+        }
+      },
+      {
+        "topic": "Contact and variation",
+        "title": "Separate borrowing, switching and convergence",
+        "lesson": "Contact can diffuse vocabulary, constructions and sounds. Borrowing introduces a form into another lexicon or constructional system; a calque translates components to reproduce a source pattern. Code-switching alternates languages or lects in interaction, often for identifiable discourse or social purposes.",
+        "detail": [
+          "Areality needs geographic and independent evidence, not simply several features among sisters. Lingua franca is a functional descriptor, no matter the family of the language or whether some speakers acquire it as their first language. Treat pidgins and creoles as systematic systems rather than broken copies."
+        ],
+        "example": "A food term appears repeatedly in local dictionaries and everyday speech, while a speaker alternates greeting and story languages in one conversation. The first supports established borrowing; the second is evidence of switching, though boundary cases need community data.",
+        "check": {
+          "prompt": "What comparison would help support a contact explanation for a construction?",
+          "answer": "Compare nearby unrelated languages and similar non-neighboring languages, considering both historical records and inheritance."
+        }
+      },
+      {
+        "topic": "Scripts and modality",
+        "title": "Keep script and modality separate",
+        "lesson": "An alphabet, syllabary or other script is a representation technology. Historical family comes from linguistic evidence rather than visual symbols. Transliteration maps a written representation to a different script; translation conveys meaning.",
+        "detail": [
+          "Speech and sign are different modalities for natural language. Signed languages have grammar and sublexical distinctions. Fingerspelling maps writing into manual letter sequences where used, but it is not the total grammar of signing. Lack of standard writing never means lack of language."
+        ],
+        "example": "Hold movement and location fixed while contrasting two documented signs by handshape. If meaning differs lexically for that community, the data illustrate contrast. A transliterated subtitle would not establish that contrast independently.",
+        "check": {
+          "prompt": "What does a syllabary typically represent with each sign?",
+          "answer": "A syllable or syllable-sized unit."
+        }
+      },
+      {
+        "topic": "Language ecology",
+        "title": "Use ecological and ethical criteria",
+        "lesson": "Language vitality concerns active use, intergenerational transmission and domains as well as population. Institutional recognition can help some goals but is not a direct measurement of transmission. Documentation captures varied evidence; revitalization aims at supporting use in desired settings.",
+        "detail": [
+          "In consent-based local fieldwork, agree who may hear or use recordings, how attribution works, what should remain private, and whether the community wants searchable transcription, teaching materials or something else. Ordinary speech, prompt responses and narratives answer different questions."
+        ],
+        "example": "If students understand a home language yet use another language at school, report exactly the domains and differences observed. Before claiming language shift, look for sustained change across generations or domains rather than a few borrowed words.",
+        "check": {
+          "prompt": "Which observation most directly addresses intergenerational transmission?",
+          "answer": "Whether children are acquiring the language from caregivers or other community members."
+        }
+      },
+      {
+        "topic": "Samples and data",
+        "title": "Read typological evidence responsibly",
+        "lesson": "An atlas sample is not a census. Clusters of closely related languages overweight inherited patterns in a global percentage. Record sample criteria, family distribution, underlying source and variable definitions. Distinguish unknown values from absence and prefer direct source review for disputed classifications.",
+        "detail": [
+          "State the relevant denominator when calculating rates and give missing counts. Annotate what a point on a language map represents. If varieties differ, report the distinction or describe a coding rule instead of forcing a claim of uniformity."
+        ],
+        "example": "If 24 of 60 observed languages have Feature F and 20 more lack records, report 40% of observed languages with F, alongside 20 unknown. Test whether one family dominates those 60 before calling the figure a worldwide rate.",
+        "check": {
+          "prompt": "Where several sources disagree on a feature, what makes the report reproducible?",
+          "answer": "Identify source editions, the relevant speakers or varieties, and how disputed observations were coded."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE official programme and 100-level course roster",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/"
+      },
+      {
+        "title": "World Atlas of Language Structures: methods and sample design",
+        "url": "https://wals.info/chapter/s1"
+      },
+      {
+        "title": "Glottolog: language, family and bibliographic catalogue",
+        "url": "https://glottolog.org/"
+      },
+      {
+        "title": "International Phonetic Association: IPA chart",
+        "url": "https://www.internationalphoneticassociation.org/content/ipa-chart"
+      }
+    ],
+    "url": "/study-resources/guides/lin-107-languages-of-the-world"
+  },
+  {
+    "code": "JMS 102",
+    "title": "JMS 102: Basic Reporting Techniques revision guide",
+    "slug": "jms-102-basic-reporting-techniques",
+    "sections": [
+      {
+        "topic": "Story selection",
+        "title": "Story selection",
+        "lesson": "A report starts with a question and a public reason to ask it. Convert an interesting observation into a claim that can be checked by naming the affected people, duration and available evidence. News value helps choose an angle, not determine what counts as proof.",
+        "detail": [
+          "The first question names a time, affected group and observable measures.",
+          "A claim of novelty requires a comparison with relevant earlier records.",
+          "A beat creates a continuing responsibility to track institutions or topics.",
+          "The approved fee change has more everyday consequence for the intended audience.",
+          "Proximity includes the practical impact on the audience.",
+          "Evidence and consequence can change the angle after reporting starts.",
+          "Consistent periods and definitions make trends assessable."
+        ],
+        "example": "A notice says lecture rooms will close on Friday. Find the signed notice, establish which buildings and hours it covers, ask what alternatives exist, and explain the consequence for students rather than merely repeating the circular.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A notice says lecture rooms will close on Friday. Find the signed notice, establish which buildings and hours it covers, ask what alternatives exist, and explain the consequence for students rather than merely repeating the circular."
+        }
+      },
+      {
+        "topic": "Sourcing and attribution",
+        "title": "Sourcing and attribution",
+        "lesson": "Sources differ by access and interest. On-the-record attribution lets readers evaluate a claim. Seek a primary record or direct observer, identify conflicts, and add an independent perspective rather than stacking people who heard the same account.",
+        "detail": [
+          "Repeating a shared origin does not provide independent corroboration.",
+          "Resolve document version and authority before stating an effective date.",
+          "Expert interpretation does not substitute for first-hand evidence.",
+          "Source terms must be agreed before disclosure; concealment needs editorial justification.",
+          "Specific attribution distinguishes an interested source's estimate from an established count.",
+          "Independent evaluation counterbalances the commercial source's interest.",
+          "The signed text directly supports exact claims about wording."
+        ],
+        "example": "A witness directly saw a gate close but heard the reason from a friend. Attribute the observation to the witness; obtain the reason from the decision-maker, a written directive or another independent source.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A witness directly saw a gate close but heard the reason from a friend. Attribute the observation to the witness; obtain the reason from the decision-maker, a written directive or another independent source."
+        }
+      },
+      {
+        "topic": "Interviews",
+        "title": "Interviews",
+        "lesson": "Start with an interview purpose, prepare neutral questions, listen for unfamiliar terms and ask focused follow-ups. Obtain recording permission when appropriate and confirm names, dates and quotes. Use respectful alternatives when a person cannot freely consent.",
+        "detail": [
+          "Times provide a checkable duration rather than subjective description.",
+          "An open invitation enables chronological detail in the source's own words.",
+          "Clarifying terminology prevents misquotation or inaccurate interpretation.",
+          "Checking wording and context determines whether the complaint warrants clarification or correction.",
+          "Advance clarification respects consent and applicable policy.",
+          "One question at a time reduces ambiguity and improves usable attribution.",
+          "Interviewees retain agency, and silence alone proves neither truth nor consent."
+        ],
+        "example": "To check a claim that buses failed twice, first ask the source to describe what happened in their own words. Then ask which routes and dates, who recorded the cancellations, and whether documents or independent witnesses are available.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "To check a claim that buses failed twice, first ask the source to describe what happened in their own words. Then ask which routes and dates, who recorded the cancellations, and whether documents or independent witnesses are available."
+        }
+      },
+      {
+        "topic": "Evidence verification",
+        "title": "Evidence verification",
+        "lesson": "Verify identity, chronology, place and original context before relying on a claim. Separate confirmed facts from unknowns; label an inference and check its premises. Time pressure changes the scope of a report, not the evidence standard.",
+        "detail": [
+          "A genuine image can be misleading when applied to the wrong place.",
+          "Provisional data can inform coverage but should not be presented as settled.",
+          "Definitions and units can explain apparent contradictions.",
+          "Ambiguous dates require resolution rather than guessing.",
+          "A name on a post is insufficient evidence of authorship.",
+          "Decoding a file or hearing its contents does not establish its provenance.",
+          "Deadline pressure never licenses misrepresentation."
+        ],
+        "example": "A clip shared as today's campus procession could be old. Locate earlier public appearances, compare fixed features with known location evidence, ask the uploader about provenance and seek a separate record of today's event.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A clip shared as today's campus procession could be old. Locate earlier public appearances, compare fixed features with known location evidence, ask the uploader about provenance and seek a separate record of today's event."
+        }
+      },
+      {
+        "topic": "Reporting in the field",
+        "title": "Reporting in the field",
+        "lesson": "Keep notes that distinguish personal observation, source claims and document facts. Record times and sensory evidence only when relevant, and avoid interpreting motives from appearances. Plan physical safety and avoid creating or staging the event.",
+        "detail": [
+          "Staged details misrepresent the actual scene when presented as documentary evidence.",
+          "Subjective observations and quantified measurements are different kinds of evidence.",
+          "Version details make later cross-checking possible.",
+          "Personal safety and non-interference support responsible reporting.",
+          "Report what was actually observed without manufacturing missing wording.",
+          "A locked entrance at a known time is observable without inferring motives.",
+          "Record decisions and outcomes separately."
+        ],
+        "example": "At a meeting, note whether the chair declares voting closed, exactly what motion was put, and what numeric result was announced. Do not treat a hallway rumour as a result.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "At a meeting, note whether the chair declares voting closed, exactly what motion was put, and what numeric result was announced. Do not treat a hallway rumour as a result."
+        }
+      },
+      {
+        "topic": "News structure",
+        "title": "News structure",
+        "lesson": "A news lead answers the strongest known questions succinctly. Put key developments and their immediate consequence first; use context, evidence, quotations and qualified unknowns to support the report. Avoid withholding vital information to manufacture suspense.",
+        "detail": [
+          "It explains what the opening scene adds up to.",
+          "The immediate event and consequence establish practical significance.",
+          "Less important context is designed to be removable from the bottom.",
+          "A report must distinguish an occurrence from an unproven explanation.",
+          "A named institutional source, action and date are informative.",
+          "Proportionate background helps readers interpret the lead without burying it.",
+          "Quotes should contribute evidence, nuance or perspective."
+        ],
+        "example": "Lead: The council extended library opening to 9 p.m. from Monday. The next paragraph can explain which campus, who announced it and how the weekend timetable differs.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "Lead: The council extended library opening to 9 p.m. from Monday. The next paragraph can explain which campus, who announced it and how the weekend timetable differs."
+        }
+      },
+      {
+        "topic": "Quotations and numbers",
+        "title": "Quotations and numbers",
+        "lesson": "Preserve a direct quote accurately and do not join words misleadingly. Verify numbers against their period, unit, denominator and source, and recompute simple comparisons. Paraphrase where clarity benefits but attribute the idea.",
+        "detail": [
+          "The difference is 15, and 15 divided by the initial 75 gives 20%.",
+          "An omission should preserve the integrity and context of the quote.",
+          "Subtract the two percentages; relative growth of 40% is a different measure.",
+          "Paraphrasing provides clarity while still requiring accurate attribution.",
+          "An omitted scope changes the apparent population represented.",
+          "Absolute change is the new value minus the old one, expressed in the original units.",
+          "Attribution must match the correct speaker."
+        ],
+        "example": "When 20 of 80 survey respondents report a problem, write 25% of respondents, not a quarter of all students. State how the sample was collected if readers need it to assess the result.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "When 20 of 80 survey respondents report a problem, write 25% of respondents, not a quarter of all students. State how the sample was collected if readers need it to assess the result."
+        }
+      },
+      {
+        "topic": "Ethics and harm",
+        "title": "Ethics and harm",
+        "lesson": "Accuracy and independence are compatible with treating people fairly. Give a fair opportunity to answer serious allegations, balance relevant public interest with privacy, and avoid conflicts or undisclosed arrangements. Correct significant errors openly.",
+        "detail": [
+          "A meaningful chance to respond supports fairness without giving control of the story.",
+          "Privacy risk should be proportionate to a relevant public interest.",
+          "Reporting on children requires heightened consideration of necessity and harm.",
+          "A correction addresses an error in earlier published information.",
+          "Independence protects accuracy and audience trust.",
+          "Unnecessary personal information creates avoidable risks.",
+          "The complaint and inquiry can be described without asserting guilt."
+        ],
+        "example": "When an allegation names an employee, verify the underlying evidence, seek a specific response with a fair deadline, avoid irrelevant personal records and note a lack of reply without treating silence as guilt.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "When an allegation names an employee, verify the underlying evidence, seek a specific response with a fair deadline, avoid irrelevant personal records and note a lack of reply without treating silence as guilt."
+        }
+      },
+      {
+        "topic": "Documents and data",
+        "title": "Documents and data",
+        "lesson": "Treat documents as evidence with provenance and scope. Check metadata against the issuer, distinguish draft and adopted versions, and read footnotes and comparison definitions. Keep a notes trail so claims can be checked or corrected.",
+        "detail": [
+          "Draft and final documents have different evidentiary statuses.",
+          "Multiply the stated value by the table's thousand-naira unit.",
+          "Using a rate adjusts for the unequal observation periods.",
+          "Missing does not necessarily mean zero.",
+          "Population definitions are essential for correct generalisation.",
+          "A total discrepancy must be resolved or explained without inventing values.",
+          "A spending authorisation is not proof of a completed payment."
+        ],
+        "example": "A proposed budget promises a spending increase. Check the approved schedule, the periods and whether the tables use naira or thousands of naira before writing that spending has risen in practice.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A proposed budget promises a spending increase. Check the approved schedule, the periods and whether the tables use naira or thousands of naira before writing that spending has risen in practice."
+        }
+      },
+      {
+        "topic": "Editing and follow-up",
+        "title": "Editing and follow-up",
+        "lesson": "Read the draft against evidence, not just for spelling. Check the headline, image caption, units, names and attribution after edits. Prepare update notes for new developments and clear correction notes for previous factual mistakes.",
+        "detail": [
+          "Consistency must come from verification, not arbitrary selection.",
+          "An update records information that became available after the initial account.",
+          "Captions explain what the documentary image shows and where it belongs.",
+          "A true quotation can still be misleading when placed in the wrong context.",
+          "Expansion makes the report understandable while preserving meaning.",
+          "A deadline and verification plan let reporters assess delivery.",
+          "Material corrections should reach audiences who received the error."
+        ],
+        "example": "If a headline says exams cancelled when the article says postponed, change the headline and any share text before publication. If already published, correct each affected version and explain the material error.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "If a headline says exams cancelled when the article says postponed, change the headline and any share text before publication. If already published, correct each affected version and explain the material error."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE course roster",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-journalism-and-media-studies/"
+      },
+      {
+        "title": "Reuters Journalistic Standards",
+        "url": "https://reutersagency.com/about/standards-values/"
+      }
+    ],
+    "url": "/study-resources/guides/jms-102-basic-reporting-techniques"
+  },
+  {
+    "code": "PAD 207",
+    "slug": "pad-207-introduction-to-international-relations",
+    "title": "PAD 207: Introduction to International Relations",
+    "sections": [
+      {
+        "topic": "Sovereignty and the international system",
+        "title": "Sovereignty and the international system",
+        "lesson": "Sovereignty allocates political and legal authority; it does not tell us which states have equal resources. Interstate anarchy means no universal superior government. Rules, agreements and established cooperation remain possible.",
+        "detail": [
+          "Disaggregate legal standing, material capacity and capacity to implement obligations. An actor such as a company, community network or international organization may influence policy without possessing the voting rights of a member state."
+        ],
+        "example": "A coastal government agrees that an independent panel can determine its contribution to a shared monitoring program. The panel controls this narrow procedure, while domestic agencies retain general authority over national policy.",
+        "check": {
+          "prompt": "Must a treaty erase statehood?",
+          "answer": "No. A state can accept defined constraints while retaining its general political authority."
+        }
+      },
+      {
+        "topic": "Levels of analysis",
+        "title": "Levels of analysis",
+        "lesson": "Ask whether the evidence concerns individual perception, domestic institutions or the international system. These levels distinguish the source of a causal explanation, not the geographical size of the reported event.",
+        "detail": [
+          "Use comparisons to distinguish causes. Similar outside pressure can produce different outcomes when domestic approval rules differ. Different choices under similar institutions may require attention to officials’ beliefs and available records."
+        ],
+        "example": "Two governments receive the same trade proposal. One constitution allows the executive to accept it, but the other requires a parliamentary vote. If the difference in outcomes follows that rule, a domestic mechanism helps explain it.",
+        "check": {
+          "prompt": "What level describes a shift in the distribution of capabilities?",
+          "answer": "The systemic level."
+        }
+      },
+      {
+        "topic": "Major theoretical lenses",
+        "title": "Major theoretical lenses",
+        "lesson": "Realist explanations emphasize power and concern about others’ relative advantages. Liberal institutionalist explanations emphasize rules, monitoring and repeated interactions. Constructivist accounts investigate how norms and identities shape the definition of interests.",
+        "detail": [
+          "These perspectives are analytical lenses, not mutually exclusive labels for whole states. One agreement may fit several predictions. Test each account by asking what evidence indicates the actual mechanism, rather than reading motives into the outcome alone."
+        ],
+        "example": "A state supports a shared reporting body after years of mutual suspicion. Inspect records to see whether transparency changed behavior, whether shifting capabilities mattered, or whether a standard of appropriate conduct became influential.",
+        "check": {
+          "prompt": "Can the presence of a treaty prove one theory?",
+          "answer": "No. Different theories can predict its adoption; evidence about mechanisms matters."
+        }
+      },
+      {
+        "topic": "Diplomacy and foreign-policy decisions",
+        "title": "Diplomacy and foreign-policy decisions",
+        "lesson": "Diplomacy organizes communication under disagreement. Bargainers may sequence disputed questions, exchange concessions across issues, or seek mediation. Mediators facilitate voluntary agreement unless given other authority.",
+        "detail": [
+          "Distinguish political statements, negotiated text and the procedures required for implementation. Domestic approval can constrain what delegates can promise credibly. Clear definitions help agencies convert words into action."
+        ],
+        "example": "Neighbors agree to share rainfall records. They record separately that no boundary claim has been conceded and designate offices to test the file format. This implements one limited agreement without asserting resolution of the larger dispute.",
+        "check": {
+          "prompt": "What should a joint statement say about unresolved matters?",
+          "answer": "Identify them clearly and distinguish them from operative commitments."
+        }
+      },
+      {
+        "topic": "Cooperation and collective action",
+        "title": "Cooperation and collective action",
+        "lesson": "Collective action problems arise when shared benefits do not align with individual incentives. Coordination can fail even when goals match, while free riding arises when a party can receive benefits without contributing.",
+        "detail": [
+          "Monitoring, predictable review and repeated exchange can make cooperation more robust. Consider not only whether total gains are positive but how gains and costs are distributed and whether every participant can carry out its commitments."
+        ],
+        "example": "Three states share flood warnings. They agree on timestamps and filing standards to solve coordination, then assign station maintenance by an approved funding formula to address contribution incentives.",
+        "check": {
+          "prompt": "Does more monitoring remove all reasons to defect?",
+          "answer": "No. It can reduce uncertainty but does not erase conflicting incentives or capacity differences."
+        }
+      },
+      {
+        "topic": "International law and institutions",
+        "title": "International law and institutions",
+        "lesson": "International law involves different sources and instruments. A treaty’s terms and applicable procedures matter; general practice accepted as law can help form custom. Not every institutional resolution is binding.",
+        "detail": [
+          "Jurisdiction asks whether a body is entitled to hear a matter. It is distinct from the eventual ruling on the merits. Read the mandate, consent basis and dispute rules before claiming authority or enforceability."
+        ],
+        "example": "Two parties choose a panel under an existing treaty. Before evaluating the evidence, the panel verifies that the dispute falls within the subject matter and timing covered by the parties’ consent.",
+        "check": {
+          "prompt": "Is refusing jurisdiction the same as approving disputed conduct?",
+          "answer": "No. A tribunal can lack authority without ruling on the merits."
+        }
+      },
+      {
+        "topic": "Global political economy",
+        "title": "Global political economy",
+        "lesson": "International political economy studies how economic exchanges, rules and political decisions interact. Comparative advantage concerns opportunity costs. Trade and currency changes also affect the distribution of welfare within countries.",
+        "detail": [
+          "Distinguish nominal from real quantities and revenue changes from distributional effects. Analyze import dependence with supplier concentration and substitution options, not just the total value of imports."
+        ],
+        "example": "An exporter’s earnings rise after a world price change. Domestic wage changes are uncertain, and export volumes barely move. A good assessment reports nominal receipts, quantities and the distribution of gains separately.",
+        "check": {
+          "prompt": "Can aggregate gains coexist with concentrated losses?",
+          "answer": "Yes. Groups can face different changes even when aggregate welfare increases."
+        }
+      },
+      {
+        "topic": "Regional cooperation and actors",
+        "title": "Regional cooperation and actors",
+        "lesson": "Regional organizations enable cooperation among neighbors, while implementation often depends on domestic agencies, firms or civil society. Participation in consultation is not equivalent to holding a formal vote.",
+        "detail": [
+          "Separate institutional mandates from evidence of delivered services. Shared definitions reduce duplicated measurement; phased timelines may address uneven capacity. Compare actual outcomes with stated objectives and plausible alternatives."
+        ],
+        "example": "A corridor scheme aims to shorten trips. Its report should compare consistent travel-time records before and after, separately checking changes such as road work that could explain improvement.",
+        "check": {
+          "prompt": "Does attendance alone show a training program worked?",
+          "answer": "No. It records activity, not whether attendees subsequently apply what they learned."
+        }
+      },
+      {
+        "topic": "Peaceful settlement and trust",
+        "title": "Peaceful settlement and trust",
+        "lesson": "Peaceful settlement tools include negotiation, mediation and adjudication. Confidence-building processes improve communication and evidence without automatically eliminating conflicting interests.",
+        "detail": [
+          "Separate an agreed contact process from proof that all disputes are settled. A useful procedure specifies offices, applicable timelines, how evidence is checked, and how disagreements go to the next stage."
+        ],
+        "example": "Two transport agencies exchange monthly records of conflicting port notices. A contact point can reconcile mistakes before ministers must address a formal complaint; irreconcilable cases follow a prior review agreement.",
+        "check": {
+          "prompt": "Why might a settlement include review dates?",
+          "answer": "They give parties a scheduled opportunity to test implementation and address discrepancies."
+        }
+      },
+      {
+        "topic": "Evidence and policy evaluation",
+        "title": "Evidence and policy evaluation",
+        "lesson": "Evaluate a policy claim by defining its intended outcomes, explaining the mechanism and looking for plausible competing causes. Good causal reasoning separates occurrence, association and causation.",
+        "detail": [
+          "Keep units and definitions consistent, account for baseline differences and avoid selecting only successes. Distinguish official promises, resources spent, activities delivered and the outcomes students or governments actually experience."
+        ],
+        "example": "A border reform claims faster clearance. Compare medians using the same definition over comparable periods, and check whether traffic volumes or new staffing changed during the same period.",
+        "check": {
+          "prompt": "What does a good conclusion acknowledge when evidence is incomplete?",
+          "answer": "State what is supported, explain limitations and distinguish unresolved questions from established findings."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Public Administration course catalogue",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-public-administration/"
+      },
+      {
+        "title": "OpenStax Introduction to Political Science: International Relations",
+        "url": "https://openstax.org/books/introduction-political-science/pages/14-introduction"
+      },
+      {
+        "title": "OpenStax: International Law and International Organizations",
+        "url": "https://openstax.org/books/introduction-political-science/pages/15-introduction"
+      }
+    ],
+    "url": "/study-resources/guides/pad-207-introduction-to-international-relations"
   }
 ]
