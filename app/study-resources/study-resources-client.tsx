@@ -1,7 +1,7 @@
 "use client"
 
 import { examReading } from "@/lib/cbt/exam-reading"
-import { useEffect, useMemo, useRef, useState } from "react"
+import { Fragment, useEffect, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import {
@@ -25,7 +25,7 @@ import {
 import type { StudentResource } from "@/lib/student-resources"
 import { getDeviceId, getLocalEmail } from "@/lib/user-profile"
 import { StudentProfileControl } from "@/components/student-profile-control"
-import { AdSlot } from "@/components/ads/ad-slot"
+import { StudyResourceAd } from "@/components/ads/study-resource-ad"
 
 function FilterDropdown({
   label,
@@ -286,10 +286,6 @@ export default function StudyResourcesClient({
               </p>
             </div>
 
-            {!loadError && filteredResources.length > 0 && (
-              <div className="my-5"><AdSlot slot="study_resources_inline" dismissKey="study-resource-sponsor-v3" /></div>
-            )}
-
             {loadError ? (
               <div role="alert" className="mt-6 border-l-2 border-rose-500 bg-rose-50 px-5 py-5 dark:bg-rose-950/25">
                 <p className="text-sm font-semibold text-rose-800 dark:text-rose-200">The archive didn’t load</p>
@@ -310,8 +306,9 @@ export default function StudyResourcesClient({
               </div>
             ) : (
               <div className="divide-y divide-slate-200 dark:divide-slate-800">
-                {filteredResources.map(resource => (
-                  <article key={resource.id} className="group grid gap-4 py-5 transition-colors sm:grid-cols-[44px_minmax(0,1fr)_auto] sm:items-center sm:gap-5">
+                {filteredResources.map((resource, index) => (
+                  <Fragment key={resource.id}>
+                  <article id={`study-resource-${resource.id}`} className="group grid gap-4 py-5 transition-colors sm:grid-cols-[44px_minmax(0,1fr)_auto] sm:items-center sm:gap-5">
                     <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-50 text-cyan-800 dark:bg-cyan-400/10 dark:text-cyan-300"><ResourceIcon fileType={resource.file_type} /></span>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
@@ -327,6 +324,8 @@ export default function StudyResourcesClient({
                       <ArrowUpRight size={14} />
                     </a>
                   </article>
+                  {(index + 1) % 3 === 0 && <StudyResourceAd afterId={`study-resource-${resource.id}`} adIndex={Math.floor(index / 3)} dismissKey={`study-library-ad-${Math.floor(index / 3)}`} className="my-4" />}
+                  </Fragment>
                 ))}
               </div>
             )}
