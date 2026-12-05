@@ -5,7 +5,7 @@ import { DropGuideOpen } from "@/components/drop-guide-open"
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { examReading } from "@/lib/cbt/exam-reading"
-import { AdSlot } from "@/components/ads/ad-slot"
+import { StudyResourceAd } from "@/components/ads/study-resource-ad"
 import guides from "./guides.json"
 import caseGuides from "./case-guides.json"
 
@@ -349,8 +349,8 @@ export default function GuideReader({ slug, additional, sourceExamId, managedExa
                 </div>
               </article>
 
-              {mode === "scroll" && sections.length >= 6 && index === Math.floor(sections.length / 2) - 1 &&
-                <div className="border-t border-stone-200 px-4 py-4 dark:border-slate-800 sm:px-8"><AdSlot source="internal" slot="study_resources_inline" dismissKey={`study-guide-${slug}`} /></div>}
+              {(index + 1) % 3 === 0 && index + 1 < sections.length &&
+                <StudyResourceAd afterId={`chapter-${index + 1}`} adIndex={Math.floor(index / 3)} dismissKey={`study-guide-${slug}-${Math.floor(index / 3)}`} className="px-4 py-4 sm:px-8" />}
             </div>)}
           </div>
 
