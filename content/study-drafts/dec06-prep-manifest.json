@@ -371,6 +371,22 @@
       "questions": 100,
       "digest": "3c00c14a07c5847c59aafc52d4fb05d5",
       "source": "https://fuoye.edu.ng/rt-department/department-of-computer-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "ABE 101",
+      "exam": "5427b8f8-234c-5070-96b7-f6dfa88fc8cd",
+      "resource": "0da8b97c-8b2b-585c-ad96-8059183609a7",
+      "slug": "abe-101-introduction-to-agricultural-and-biosystems-engineering",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "e5773801-ba83-4913-b807-36ffcddacf7b"
+      ],
+      "questions": 100,
+      "digest": "87a73a0e0e39d5403f5098ba6932cf9d",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-agricultural-and-bio-resources-engineering/"
     }
   ]
 }
