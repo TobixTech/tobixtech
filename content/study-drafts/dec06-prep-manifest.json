@@ -419,6 +419,22 @@
       "questions": 100,
       "digest": "0b5c9c875b3988e93a580b41c7fa1552",
       "source": "https://fuoye.edu.ng/rt-department/department-of-chemistry-education/"
+    },
+    {
+      "lane": "0920",
+      "code": "ECE 201",
+      "exam": "f7dd6cd8-4430-57af-a9ce-baab6d37a714",
+      "resource": "546e855b-b371-5037-a97b-06c370723f5b",
+      "slug": "ece-201-feasibility-and-business-planning",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "5932b84d-2ed0-4be0-98c5-eb5297063ccf"
+      ],
+      "questions": 100,
+      "digest": "bf0358e1e4a23b36db573f094e6a28eb",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-education-economics/"
     }
   ]
 }
