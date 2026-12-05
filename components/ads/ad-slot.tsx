@@ -2,6 +2,7 @@
 
 import {useCallback,useEffect,useRef,useState} from "react"
 import type {AdVariant} from "@/lib/ads/ad-policy"
+import {campaignCapReached} from "@/lib/ads/campaign-rotation"
 import {legacySlot,type DeliveredAd,type SlotKey} from "@/lib/ads/studio"
 import {AdCreative} from "@/components/ads/ad-creative"
 import {usePathname} from "next/navigation"
@@ -18,6 +19,7 @@ export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;a
  const seen=useRef<string[]>([])
  const [onScreen,setOnScreen]=useState(false)
  const rotation=useRef(adIndex)
+ const reserved=useRef<{requestKey:string;index:number}|null>(null)
  const dismissalKey=dismissKey||`tbx-ad3-dismissed-${slot}`
  const emit=useCallback(async(type:"impression"|"click"|"dismiss",id:string)=>{
    try{await fetch("/api/ads/events",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,slot,type}),keepalive:true})}catch{}
@@ -31,13 +33,18 @@ export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;a
   try{
    if(sessionStorage.getItem(dismissalKey)==="1")return()=>{mounted=false}
    const key=`tbx-ad3-rotation-${slot}`
-   const previous=Number(sessionStorage.getItem(key)||0)
-   rotation.current=Number.isSafeInteger(previous)?previous:adIndex
-   sessionStorage.setItem(key,String(rotation.current+1))
+   const requestKey=JSON.stringify([pathname,slot,dismissalKey,adIndex,rotationCycle])
+   if(reserved.current?.requestKey===requestKey)rotation.current=reserved.current.index
+   else {
+    const previous=Number(sessionStorage.getItem(key)||0)
+    rotation.current=Number.isSafeInteger(previous)&&previous>=0?previous:adIndex
+    reserved.current={requestKey,index:rotation.current}
+    sessionStorage.setItem(key,String((rotation.current+1)%100000))
+   }
   }catch{rotation.current=adIndex}
   async function loadDelivery() {
     const excluded=new Set<string>()
-    for(let attempts=0;attempts<5;attempts++){
+    for(let attempts=0;attempts<16;attempts++){
       const params=new URLSearchParams({slot,rotation:String(rotation.current),source:"internal",avoid:seen.current.slice(-12).join(","),exclude:[...excluded].join(",")})
       const response=await fetch(`/api/ads/deliver?${params}`,{signal:controller.signal,cache:"no-store"})
       if(!response.ok)throw new Error("Ad inventory unavailable")
@@ -48,8 +55,7 @@ export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;a
       if(excluded.has(id))break
       try {
         const views=Number(sessionStorage.getItem(`tbx-ad3-viewed-${id}`)||"0")
-        const cap=Math.max(1,result.campaign.max_impressions_per_session||3)
-        if(Number.isFinite(views)&&views>=cap){ excluded.add(id); continue }
+        if(campaignCapReached(result.campaign.max_impressions_per_session,views)){ excluded.add(id); continue }
       }catch{}
       if(!seen.current.includes(id))seen.current=[...seen.current,id].slice(-12)
       setDelivery(result)
@@ -87,8 +93,7 @@ export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;a
       try{
        const key=`tbx-ad3-viewed-${adId}`
        const views=Number(sessionStorage.getItem(key)||0)
-       const cap=Math.max(1,delivery.campaign.max_impressions_per_session||3)
-       if(Number.isFinite(views)&&views>=cap){
+       if(campaignCapReached(delivery.campaign.max_impressions_per_session,views)){
         // Another placement may have used the remaining budget after delivery.
         setDelivery(null)
         setRotationCycle(c=>c+1)
