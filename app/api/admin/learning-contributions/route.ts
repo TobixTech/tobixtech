@@ -29,7 +29,7 @@ export async function GET(req:Request){
   }
   const status=new URL(req.url).searchParams.get("status")||"new"
   if(!["new","reviewed","rejected"].includes(status))return json({error:"Invalid status"},400)
-  const {data,error}=await db.from("learning_contributions").select("id,course_code,department,kind,status,file_name,notes,created_at").eq("status",status).order("created_at",{ascending:false}).limit(200)
+  const {data,error}=await db.from("learning_contributions").select("id,course_code,department,kind,status,file_name,question_text,notes,created_at").eq("status",status).order("created_at",{ascending:false}).limit(200)
   return error?json({error:"Could not load contributions"},503):json({items:data??[]})
 }
 export async function PATCH(req:Request){

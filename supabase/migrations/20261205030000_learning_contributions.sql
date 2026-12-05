@@ -5,16 +5,19 @@ on conflict (id) do nothing;
 create table public.learning_contributions (
  id uuid primary key default gen_random_uuid(),
  student_id uuid references auth.users(id) on delete set null,
- course_code text not null check (length(course_code) between 2 and 32),
+ course_code text check (length(course_code) between 2 and 32),
  department text not null check (length(department) between 2 and 100),
- kind text not null check (kind in ('past_questions','study_guide','both','pdf')),
+ kind text not null check (kind in ('past_questions','study_guide','both','request_pdf','pdf','question_text')),
  status text not null default 'new' check (status in ('uploading','new','reviewed','rejected')),
  rights_confirmed boolean not null default false,
  file_name text,
+ question_text text check (length(question_text) between 20 and 12000),
  notes text check (length(notes) <= 500),
  created_at timestamptz not null default now(),
  check ((kind='pdf')=(file_name is not null)),
- check ((kind='pdf')=rights_confirmed),
+ check ((kind='question_text')=(question_text is not null)),
+ check ((kind in ('pdf','question_text'))=rights_confirmed),
+ check (kind not in ('pdf','question_text') or course_code is not null),
  check (status<>'uploading' or kind='pdf')
 );
 alter table public.learning_contributions enable row level security;

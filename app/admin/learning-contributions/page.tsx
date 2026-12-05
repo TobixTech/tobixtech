@@ -2,8 +2,8 @@
 import Link from "next/link"
 import { useEffect,useState } from "react"
 
-type Entry={id:string;course_code:string;department:string;kind:string;file_name:string|null;notes:string|null;created_at:string}
-const descriptions:Record<string,string>={past_questions:"Past questions request",study_guide:"Study guide request",both:"Past questions and study guide request",pdf:"PDF contribution"}
+type Entry={id:string;course_code:string|null;department:string;kind:string;file_name:string|null;question_text:string|null;notes:string|null;created_at:string}
+const descriptions:Record<string,string>={past_questions:"Past questions request",study_guide:"Study guide request",both:"Past questions and study guide request",request_pdf:"Past-paper PDF request",pdf:"PDF contribution",question_text:"Pasted past questions"}
 const endpoint="/api/admin/learning-contributions"
 export default function LearningContributionsAdmin(){
   const [list,setList]=useState<Entry[]>([]), [status,setStatus]=useState("new"), [error,setError]=useState(""), [loading,setLoading]=useState(true), [saving,setSaving]=useState("")
@@ -33,9 +33,10 @@ export default function LearningContributionsAdmin(){
     {error&&<p role="alert">{error}</p>}
     {loading?<p role="status">Loading…</p>:!list.length?<p>No contributions in this queue.</p>:<ul className="space-y-3">
       {list.map(e=><li key={e.id} className="space-y-2 rounded-xl border p-4">
-        <h2 className="font-semibold">{e.course_code} · {e.department}</h2>
+        <h2 className="font-semibold">{e.course_code ? e.course_code+" · " : ""}{e.department}</h2>
         <p className="text-sm">{descriptions[e.kind]} · <time dateTime={e.created_at}>{e.created_at.slice(0,10)}</time></p>
         {e.notes&&<p className="whitespace-pre-wrap break-words text-sm">{e.notes}</p>}
+        {e.question_text&&<details className="rounded border p-3"><summary className="cursor-pointer text-sm font-medium">Read submitted questions</summary><p className="mt-2 max-h-72 overflow-y-auto whitespace-pre-wrap break-words text-sm">{e.question_text}</p></details>}
         {e.file_name&&status!=="rejected"&&<a href={endpoint+"?download="+e.id} className="block break-all text-sm underline" download>Download {e.file_name}</a>}
         {status==="new"&&<div className="flex gap-2"><button disabled={!!saving} onClick={()=>void review(e.id,"reviewed")} className="rounded border px-3 py-2 text-sm">Mark reviewed</button><button disabled={!!saving} onClick={()=>void review(e.id,"rejected")} className="rounded border px-3 py-2 text-sm">Reject</button></div>}
       </li>)}
