@@ -151,13 +151,13 @@ function createGuideVerifier() {
 }
 
 function summarizeBulk<T>(items: BulkItem<T>[], updated: Set<string>) {
-  return NextResponse.json({
+  return {
     updated: items.filter(item => updated.has(item.id)).map(item => item.id),
     skipped: items.filter(item => !updated.has(item.id)).map(item => ({
       id: item.id,
       reason: "reason" in item ? item.reason : "Record changed or publication could not be verified.",
     })),
-  })
+  }
 }
 
 async function bulkPublishExams(db: BulkDatabase, ids: string[], verifyGuide: ReturnType<typeof createGuideVerifier>) {
@@ -311,6 +311,22 @@ async function bulkPublishResources(db: BulkDatabase, ids: string[], verifyGuide
   return summarizeBulk(items, confirmed)
 }
 
+async function ensureManagedEditDoesNotPublish(db: BulkDatabase, kind: "exam" | "resource", id: string) {
+  if (!UUID.test(id)) throw new ValidationError("Choose a valid record ID.")
+  const link = await db.from("learning_publication_pairs").select("exam_id,resource_id")
+    .eq(kind === "exam" ? "exam_id" : "resource_id", id).maybeSingle()
+  if (link.error) throw link.error
+  if (!link.data) return
+  const current = kind === "exam"
+    ? await db.from("practice_exams").select("published").eq("id", id).maybeSingle()
+    : await db.from("student_resources").select("is_published").eq("id", id).maybeSingle()
+  if (current.error) throw current.error
+  const row = current.data
+  if (!(row && ("published" in row ? row.published : row.is_published))) {
+    throw new ValidationError("Save this draft first, then use Publish to release the linked exam and guide.")
+  }
+}
+
 async function requireAdmin() {
   const session = await createClient()
   const { data: { user } } = await session.auth.getUser()
@@ -426,14 +442,42 @@ export async function POST(request: Request) {
   try {
     if (action === "bulk_publish") {
       const ids = parseBulkIds(body.ids)
+      const kind = body.kind
+      if (kind !== "exam" && kind !== "resource") {
+        throw new ValidationError("Choose either exams or study resources for bulk publication.")
+      }
+      // The stored reader and both publication flags are checked and changed in
+      // one database transaction. Do not require an unpublished guide's public URL.
+      const result = await db.rpc("publish_learning_pairs", { p_kind: kind, p_ids: ids })
+      if (result.error) throw result.error
+      const managed = (result.data ?? []) as {
+        selected_id: string; exam_id: string; resource_id: string; published: boolean; reason: string | null
+      }[]
+      const matched = new Set(managed.map(item => item.selected_id))
+      const legacyIds = ids.filter(id => !matched.has(id))
       const verifyGuide = createGuideVerifier()
-      if (body.kind === "exam") return await bulkPublishExams(db, ids, verifyGuide)
-      if (body.kind === "resource") return await bulkPublishResources(db, ids, verifyGuide)
-      throw new ValidationError("Choose either exams or study resources for bulk publication.")
+      const legacy = legacyIds.length
+        ? await (kind === "exam" ? bulkPublishExams(db, legacyIds, verifyGuide) : bulkPublishResources(db, legacyIds, verifyGuide))
+          .catch(error => {
+            console.error("[admin/learning-library] standalone publication failed", error)
+            return { updated: [], skipped: legacyIds.map(id => ({ id, reason: "Standalone publication could not be confirmed. Refresh before retrying." })) }
+          })
+        : { updated: [], skipped: [] }
+      const paired = managed.filter(item => item.published)
+      return NextResponse.json({
+        updated: [...paired.map(item => item.selected_id), ...legacy.updated],
+        paired: paired.map(({ exam_id, resource_id }) => ({ exam_id, resource_id })),
+        skipped: [...managed.filter(item => !item.published).map(item => ({
+          id: item.selected_id, reason: item.reason ?? "The linked exam and guide could not be published.",
+        })), ...legacy.skipped],
+      })
     }
 
     if (action === "exam") {
       const id = text(body.id, 80)
+      if (id && body.published === true) {
+        await ensureManagedEditDoesNotPublish(db, "exam", id)
+      }
       const title = text(body.title, 180)
       const school = text(body.school, 180)
       const department = text(body.department, 120)
@@ -629,6 +673,9 @@ export async function POST(request: Request) {
 
     if (action === "resource") {
       const id = text(body.id, 80)
+      if (id && body.is_published === true) {
+        await ensureManagedEditDoesNotPublish(db, "resource", id)
+      }
       const title = text(body.title, 180)
       const school = text(body.school, 180)
       const category = text(body.category, 80)
@@ -710,4 +757,5 @@ export async function DELETE(request: Request) {
   }
   return NextResponse.json({ ok: true })
 }
+
 

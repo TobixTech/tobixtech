@@ -121,7 +121,11 @@ const selectionLimit = 50
 type BulkKind = "exam" | "resource"
 type PublishFilter = "all" | "unpublished" | "published"
 type FreezeFilter = "all" | "frozen" | "unfrozen"
-type BulkResult = { updated: string[]; skipped: { id: string; reason: string }[] }
+type BulkResult = {
+  updated: string[]
+  skipped: { id: string; reason: string }[]
+  paired?: { exam_id: string; resource_id: string }[]
+}
 
 function canSelectResource(resource: Resource) {
   return !resource.is_published && (
@@ -158,8 +162,8 @@ function SelectionToolbar({
   onPublish: () => void
 }) {
   const description = name === "exams"
-    ? "Select drafts with at least two questions. Publishing does not change freeze status."
-    : "Select unpublished resources with a valid link."
+    ? "Publish drafts with at least two questions. Linked study guides go live with their CBTs. Freeze stays unchanged."
+    : "Publish drafts with a valid link. A paired study guide and CBT go live together."
   return (
     <div className="space-y-2 rounded-xl border border-cyan-700/40 bg-cyan-950/20 p-3" aria-label={`Bulk publish ${name}`} aria-busy={publishing}>
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -731,20 +735,33 @@ export function LearningLibraryTab() {
       const skipped = records.filter(record => !updated.has(record.id)).map(record => ({
         ...record, reason: reasons.get(record.id) || "The server did not confirm publication. Refresh before trying again.",
       }))
-      setData(current => kind === "exam" ? {
-        ...current, exams: current.exams.map(exam => updated.has(exam.id) ? { ...exam, published: true } : exam),
-      } : {
-        ...current, resources: current.resources.map(resource => updated.has(resource.id) ? { ...resource, is_published: true } : resource),
-      })
-      if (kind === "exam") {
-        setExamSelection(current => new Set([...current].filter(id => !updated.has(id))))
-        setExamForm(form => form?.id && updated.has(form.id) ? { ...form, published: true } : form)
-      } else {
-        setResourceSelection(current => new Set([...current].filter(id => !updated.has(id))))
-        setResourceForm(form => form?.id && updated.has(form.id) ? { ...form, is_published: true } : form)
+      const publishedExams = new Set<string>(kind === "exam" ? updated : [])
+      const publishedResources = new Set<string>(kind === "resource" ? updated : [])
+      const paired = new Set<string>()
+      if (Array.isArray(result.paired)) {
+        for (const pair of result.paired) {
+          if (!pair || typeof pair.exam_id !== "string" || typeof pair.resource_id !== "string"
+            || !updated.has(kind === "exam" ? pair.exam_id : pair.resource_id)) continue
+          publishedExams.add(pair.exam_id)
+          publishedResources.add(pair.resource_id)
+          paired.add(pair.exam_id + ":" + pair.resource_id)
+        }
       }
+      setData(current => ({
+        ...current,
+        exams: current.exams.map(exam => publishedExams.has(exam.id) ? { ...exam, published: true } : exam),
+        resources: current.resources.map(resource => publishedResources.has(resource.id) ? { ...resource, is_published: true } : resource),
+      }))
+      setExamSelection(current => new Set([...current].filter(id => !publishedExams.has(id))))
+      setResourceSelection(current => new Set([...current].filter(id => !publishedResources.has(id))))
+      setExamForm(form => form?.id && publishedExams.has(form.id) ? { ...form, published: true } : form)
+      setResourceForm(form => form?.id && publishedResources.has(form.id) ? { ...form, is_published: true } : form)
       if (skipped.length) setBulkSkips({ kind, items: skipped })
-      if (updated.size) setMessage(`Published ${updated.size} ${kind === "exam" ? updated.size === 1 ? "exam" : "exams" : updated.size === 1 ? "resource" : "resources"}.`)
+      if (updated.size) {
+        const label = kind === "exam" ? updated.size === 1 ? "exam" : "exams" : updated.size === 1 ? "resource" : "resources"
+        const companion = kind === "exam" ? paired.size === 1 ? "study guide" : "study guides" : paired.size === 1 ? "CBT" : "CBTs"
+        setMessage(`Published ${updated.size} ${label}${paired.size ? ` and ${paired.size} linked ${companion}` : ""}.`)
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to publish the selected items")
     } finally {
@@ -900,7 +917,7 @@ export function LearningLibraryTab() {
                 <label className="block"><span className={labelClass}>Course code (required for file imports)</span><input value={examForm.course_code ?? ""} onChange={event => setExamForm({ ...examForm, course_code: event.target.value.toUpperCase() })} maxLength={40} placeholder="e.g. CSC 101" className={inputClass} /></label>
                 <label className="block"><span className={labelClass}>Description</span><textarea rows={2} value={examForm.description ?? ""} onChange={event => setExamForm({ ...examForm, description: event.target.value })} className={inputClass} /></label>
                 <label className="block"><span className={labelClass}>Semester</span><select className={selectClass} value={examForm.semester} onChange={event => setExamForm({...examForm,semester:event.target.value as "first"|"second"})}><option value="first">First semester</option><option value="second">Second semester</option></select></label>
-                <label className="flex items-center gap-2 text-sm text-slate-300"><input type="checkbox" checked={examForm.published} onChange={event => setExamForm({ ...examForm, published: event.target.checked })} className="accent-cyan-400" />Published on exam practice page</label>
+                <p className="text-sm text-slate-300">{examForm.published ? "Published on Exam Practice" : "Draft. Save your changes, then use Publish on the exam card."}</p>
                 <button disabled={busy} className="inline-flex h-10 items-center gap-2 rounded-lg bg-cyan-400 px-4 text-sm font-bold text-slate-950 hover:bg-cyan-300 disabled:opacity-50"><Check size={15} />{saving ? "Saving…" : "Save exam"}</button>
               </form>
             )}
@@ -932,7 +949,9 @@ export function LearningLibraryTab() {
                 </button>
                 <div className="mt-3 flex flex-wrap gap-1 border-t border-slate-800 pt-2.5">
                   <button type="button" disabled={busy} onClick={() => { setMobileQuestions(false); setExamForm({ ...exam }) }} className={actionClass}><Pencil size={13} /> Edit</button>
-                  <button type="button" disabled={busy} onClick={() => void save("exam", { ...exam, published: !exam.published }, false)} className={actionClass}>{exam.published ? <EyeOff size={13} /> : <Eye size={13} />}{exam.published ? "Unpublish" : "Publish"}</button>
+                  <button type="button" disabled={busy} onClick={() => exam.published
+                    ? void save("exam", { ...exam, published: false }, false)
+                    : void publishSelected("exam", [exam])} className={actionClass}>{exam.published ? <EyeOff size={13} /> : <Eye size={13} />}{exam.published ? "Unpublish" : "Publish"}</button>
                   <button type="button" disabled={busy} onClick={() => void setFreeze({examId:exam.id},!exam.is_frozen)} className={actionClass}>{exam.is_frozen ? <Sun size={13}/> : <Snowflake size={13}/>} {exam.is_frozen ? "Unfreeze" : "Freeze"}</button>
                   <button type="button" disabled={busy} onClick={() => void remove("exam", exam.id, exam.title)} className={actionClass + " ml-auto text-rose-400 hover:text-rose-300"}><Trash2 size={13} /> Delete</button>
                 </div>
@@ -1050,7 +1069,7 @@ export function LearningLibraryTab() {
                 <label><span className={labelClass}>Department</span><input required value={resourceForm?.department ?? ""} onChange={event => setResourceForm({ ...(resourceForm ?? blankResource), department: event.target.value })} className={inputClass} /></label>
                 <label><span className={labelClass}>Level</span><input required value={resourceForm?.level ?? ""} onChange={event => setResourceForm({ ...(resourceForm ?? blankResource), level: event.target.value })} className={inputClass} /></label>
               </div>
-              <label className="flex items-center gap-2 text-sm text-slate-300"><input type="checkbox" checked={resourceForm?.is_published ?? false} onChange={event => setResourceForm({ ...(resourceForm ?? blankResource), is_published: event.target.checked })} className="accent-cyan-400" />Published in student library</label>
+              <p className="text-sm text-slate-300">{resourceForm?.is_published ? "Published in the student library" : "Draft. Save your changes, then use Publish on the resource card."}</p>
               <button disabled={busy || uploadingResource} className="inline-flex h-10 items-center gap-2 rounded-lg bg-cyan-400 px-4 text-sm font-bold text-slate-950 hover:bg-cyan-300 disabled:opacity-50"><Check size={15} />{saving||uploadingResource ? "Working…" : resourceForm?.id ? "Save changes" : "Add resource"}</button>
             </form>
           </div>
@@ -1083,7 +1102,9 @@ export function LearningLibraryTab() {
                 </div>
                 <div className="mt-3 flex flex-wrap gap-1 border-t border-slate-800 pt-2.5">
                   <button type="button" disabled={busy} onClick={() => setResourceForm({ ...resource })} className={actionClass}><Pencil size={13} /> Edit</button>
-                  <button type="button" disabled={busy} onClick={() => void save("resource", { ...resource, is_published: !resource.is_published }, false)} className={actionClass}>{resource.is_published ? <EyeOff size={13} /> : <Eye size={13} />}{resource.is_published ? "Unpublish" : "Publish"}</button>
+                  <button type="button" disabled={busy} onClick={() => resource.is_published
+                    ? void save("resource", { ...resource, is_published: false }, false)
+                    : void publishSelected("resource", [resource])} className={actionClass}>{resource.is_published ? <EyeOff size={13} /> : <Eye size={13} />}{resource.is_published ? "Unpublish" : "Publish"}</button>
                   <button type="button" disabled={busy} onClick={() => void remove("resource", resource.id, resource.title)} className={actionClass + " ml-auto text-rose-400 hover:text-rose-300"}><Trash2 size={13} /> Delete</button>
                 </div>
               </article>
@@ -1096,3 +1117,4 @@ export function LearningLibraryTab() {
     </div>
   )
 }
+

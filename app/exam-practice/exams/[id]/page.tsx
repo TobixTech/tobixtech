@@ -2,9 +2,12 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ExamShareButton } from "@/components/exam-share-button"
 import { examReading } from "@/lib/cbt/exam-reading"
+import { loadManagedExamGuide } from "@/lib/cbt/published-study-pairs"
 import { notFound } from "next/navigation"
 import { createServiceClient } from "@/lib/supabase/service"
 import { Snowflake, BookOpen, Clock3, ArrowRight } from "lucide-react"
+
+export const dynamic = "force-dynamic"
 
 type Props = { params: Promise<{ id: string }> }
 const BASE = "https://tobixfuoye.com.ng"
@@ -46,7 +49,8 @@ export default async function PublicExamPage({params}:Props) {
   const {id}=await params
   const exam=await getExam(id)
   if(!exam)notFound()
-  const guideLinks = [...new Set(examReading[id] ?? [])].filter((path) => /^\/study-resources\/guides\/[a-z0-9-]+$/.test(path))
+  const managedGuide = await loadManagedExamGuide(id)
+  const guideLinks = [...new Set(managedGuide.registered ? (managedGuide.path ? [managedGuide.path] : []) : examReading[id] ?? [])].filter((path) => /^\/study-resources\/guides\/[a-z0-9-]+$/.test(path))
   const availability=exam.is_frozen ? "Temporarily frozen" : "Available to practise"
   const href=exam.cbt ? `/exam-practice/start/${id}` : `/exam-practice/${id}`
   const jsonLd={
