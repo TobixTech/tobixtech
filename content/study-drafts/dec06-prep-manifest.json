@@ -259,6 +259,22 @@
       "questions": 100,
       "digest": "a48aea29b119e749f2f3c5297e5b1461",
       "source": "https://fuoye.edu.ng/rt-department/department-of-peace-and-conflict-studies/"
+    },
+    {
+      "lane": "0920",
+      "code": "CSC 306",
+      "exam": "53694cef-31c6-54b4-8aca-662d20d4731d",
+      "resource": "88663b4d-8465-5c99-835b-8cbd9e286e5f",
+      "slug": "csc-306-operating-systems",
+      "frozen": true,
+      "level": 300,
+      "semester": "second",
+      "catalog_ids": [
+        "e7e71020-42b2-4470-a8d3-c281d5fa16d9"
+      ],
+      "questions": 100,
+      "digest": "51d658fc62842ed35edb5be5e00933fa",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
     }
   ]
 }
