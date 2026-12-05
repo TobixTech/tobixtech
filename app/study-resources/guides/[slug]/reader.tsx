@@ -98,7 +98,7 @@ function ReadAloud({ section, activeAudio }: { section: Section; activeAudio: { 
   </details>
 }
 
-export default function GuideReader({ slug, additional, sourceExamId }: { slug: string; sourceExamId?: string; additional?: { code: string; title: string; url: string; sections: Section[] } }) {
+export default function GuideReader({ slug, additional, sourceExamId, managedExamId }: { slug: string; sourceExamId?: string; managedExamId?: string | null; additional?: { code: string; title: string; url: string; sections: Section[] } }) {
   const guide = additional ?? caseGuides.find(entry => entry.slug === slug) ?? guides.find(entry => entry.code.toLowerCase().replace(" ", "-") === slug)
   const sections: Section[] = guide?.sections ?? []
   const [page, setPage] = useState(0)
@@ -187,7 +187,7 @@ export default function GuideReader({ slug, additional, sourceExamId }: { slug: 
   const indexed = sections.map((section, index) => ({ section, index }))
   const visible = mode === "book" ? indexed.slice(page, page + 1) : indexed
   const guidePath = `/study-resources/guides/${slug}`
-  const practiceId = sourceExamId && Array.isArray(examReading[sourceExamId]) && examReading[sourceExamId].includes(guidePath)
+  const practiceId = managedExamId !== undefined ? managedExamId : sourceExamId && Array.isArray(examReading[sourceExamId]) && examReading[sourceExamId].includes(guidePath)
     ? sourceExamId
     : Object.entries(examReading).find(([, links]) => links.includes(guidePath))?.[0]
   const related = caseGuides.filter(entry => entry.code === code && entry.slug !== slug)

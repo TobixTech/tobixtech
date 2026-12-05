@@ -24,6 +24,7 @@ import readings25 from "@/content/study-drafts/dec02-reconciliation-25.json"
 import readings33 from "@/content/study-drafts/dec02-reconciliation-33.json"
 import computingGuides from "@/content/study-drafts/dec03-computing-guides.json"
 import revisionGuides from "@/content/study-drafts/legacy-revision-guides.json"
+import { loadManagedStudyGuide } from "@/lib/cbt/published-study-pairs"
 import { notFound } from "next/navigation"
 import Reader from "./reader"
 import guides from "./guides.json"
@@ -31,18 +32,25 @@ import caseGuides from "./case-guides.json"
 
 type GuidePageProps = { params: Promise<{ slug: string }>; searchParams: Promise<{ exam?: string | string[] }> }
 
-function resolveGuide(slug: string) {
+export const dynamic = "force-dynamic"
+
+async function resolveGuide(slug: string) {
+  const managed = await loadManagedStudyGuide(slug)
+  if (managed.registered) {
+    if (!managed.guide) notFound()
+    return { guide: managed.guide, additional: managed.guide, managedExamId: managed.examId }
+  }
   const additional = [sePilotDec04, csc206, dec04Recovery, dec04WaveD, dec04WaveE, dec04WaveF, dec04WaveG, readings1, readings9, readings17, readings25, readings33, computingGuides, revisionGuides, waveOne, waveTwo, waveThree, waveFour, waveFive, waveSix, waveSeven, waveEight, waveNine, waveTen, waveEleven].flat().find(entry => entry.slug === slug)
   const guide = additional
     ?? caseGuides.find(entry => entry.slug === slug)
     ?? guides.find(entry => entry.code.toLowerCase().replace(" ", "-") === slug)
   if (!guide) notFound()
-  return { guide, additional }
+  return { guide, additional, managedExamId: undefined }
 }
 
 export async function generateMetadata({ params }: GuidePageProps): Promise<Metadata> {
   const { slug } = await params
-  const { guide } = resolveGuide(slug)
+  const { guide } = await resolveGuide(slug)
   const title = `${guide.code}: ${guide.title} | TobixFuoye`
   const description = `Study ${guide.code} at FUOYE: ${guide.title}. Read the guide and follow the worked examples on TobixFuoye.`
   const url = `https://tobixfuoye.com.ng/study-resources/guides/${slug}`
@@ -58,6 +66,6 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
 
 export default async function Page({ params, searchParams }: GuidePageProps) {
   const [{ slug }, { exam }] = await Promise.all([params, searchParams])
-  const { additional } = resolveGuide(slug)
-  return <Reader key={slug} slug={slug} additional={additional} sourceExamId={typeof exam === "string" ? exam : undefined} />
+  const { additional, managedExamId } = await resolveGuide(slug)
+  return <Reader key={slug} slug={slug} additional={additional} managedExamId={managedExamId} sourceExamId={typeof exam === "string" ? exam : undefined} />
 }
