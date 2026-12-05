@@ -467,6 +467,118 @@
       "questions": 100,
       "digest": "5b01186a5e0790c2fee3d64bcea86004",
       "source": "https://fuoye.edu.ng/rt-department/department-of-sociology/"
+    },
+    {
+      "lane": "0920",
+      "code": "FIN 201",
+      "exam": "768c6365-172b-58f8-bdc6-1b9ecdc02f44",
+      "resource": "e70b87f5-a978-5d7f-915b-a7bd3d907778",
+      "slug": "fin-201-introduction-to-banking-operation",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "c26bd2a5-5af1-4694-b7c0-136c1090b3d0"
+      ],
+      "questions": 100,
+      "digest": "13aa82c0aa12a2bfa9bb0b86e0e32654",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/"
+    },
+    {
+      "lane": "0920",
+      "code": "CPE 401",
+      "exam": "f05c2855-9223-5b6f-bcf6-2240365aa7d4",
+      "resource": "530c5beb-80d4-531a-81f8-1b7fe827ea55",
+      "slug": "cpe-401-microprocessor-system-and-interfacing",
+      "frozen": false,
+      "level": 400,
+      "semester": "first",
+      "catalog_ids": [
+        "18b93ab1-c06c-47da-b1b6-ad1b6b436a2d"
+      ],
+      "questions": 100,
+      "digest": "89392c3ecd88c213a99bd8be0a88bede",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "ECO 101",
+      "exam": "72990d1e-cf91-5826-a280-75a685f0fdb7",
+      "resource": "54a20054-2774-5905-9e4e-0236eeb495ff",
+      "slug": "eco-101-principles-of-economics-i",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "adf2012f-1a7a-45d6-9a63-1f24177d26ae"
+      ],
+      "questions": 100,
+      "digest": "9f9a5daad7ca8efc53e93c84cf312117",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/"
+    },
+    {
+      "lane": "0920",
+      "code": "FSS 101",
+      "exam": "2ef157f1-65ae-5d07-940d-c6b7f89a2ec6",
+      "resource": "ba8cd0f2-1e49-593b-a726-c55eb0b74323",
+      "slug": "fss-101-mathematics-for-social-scientists",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "f0602213-43a5-473d-830a-885f96943b96"
+      ],
+      "questions": 100,
+      "digest": "ed039164ae2ee2e93980e8dadb9acc17",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
+    },
+    {
+      "lane": "0920",
+      "code": "PHL 104",
+      "exam": "1a36b15d-5014-5c32-b9af-c294bb7aed60",
+      "resource": "919a3c4f-3e1b-58ba-8a9a-4ac3ddaa206a",
+      "slug": "phl-104-history-of-philosophy",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "64980e57-e0c6-4286-979c-044c01f6a4d6"
+      ],
+      "questions": 100,
+      "digest": "632ed25d14f8a480c4eb4d9558df847e",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/"
+    },
+    {
+      "lane": "0920",
+      "code": "LIT 109",
+      "exam": "cde85b99-0a8a-5c12-8a2c-f6c34c5ceebf",
+      "resource": "dbae4bba-3e16-5519-a1d7-bb12978e6716",
+      "slug": "lit-109-literature-of-indigenous-peoples",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "79f2856f-7cc2-4953-a0ea-4517c461ff1f"
+      ],
+      "questions": 100,
+      "digest": "1373e8a44a4f892a61afe2310d275851",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-english-and-literary-studies/"
+    },
+    {
+      "lane": "0920",
+      "code": "EDM 103",
+      "exam": "b4857e3f-e87c-541f-b9a1-8fcbf341a355",
+      "resource": "3002d5a9-1949-57d1-b236-d636337d8ee4",
+      "slug": "edm-103-introduction-to-administrative-and-management-theories",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "4e6bf3b7-b1e4-4c18-be14-2881d1e2a967"
+      ],
+      "questions": 100,
+      "digest": "977ead0f53c7bf5bc5cc97d3c06dd930",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-educational-management/"
     }
   ]
 }
