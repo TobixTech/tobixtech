@@ -403,6 +403,22 @@
       "questions": 100,
       "digest": "d114afa50a6a944b4fa29cc3f5a0af10",
       "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/"
+    },
+    {
+      "lane": "0920",
+      "code": "SED 102",
+      "exam": "6847669f-90c7-5ba2-aa71-73a1466e1575",
+      "resource": "3c13c749-acee-5703-84f2-a0bec8e2b771",
+      "slug": "sed-102-learning-theories-for-chemistry-teachers",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "69ef7f6e-e462-465b-a398-a4b9f3787ad2"
+      ],
+      "questions": 100,
+      "digest": "0b5c9c875b3988e93a580b41c7fa1552",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-chemistry-education/"
     }
   ]
 }
