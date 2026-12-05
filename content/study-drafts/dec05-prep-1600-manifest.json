@@ -1,0 +1,622 @@
+{
+  "date": "2026-12-05",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished staging; database-backed reader pairs; this PR is an archive, not a release",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "POL 105",
+      "exam": "7347fd5c-d238-549e-8e80-bc19a26ee8d4",
+      "resource": "27b0178a-746d-53a4-b0e7-0ca0df9a0aae",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "3ab7da71-79ce-4c7c-a682-e9b1eacb0d94"
+      ],
+      "slug": "pol-105-constitutional-development-in-nigeria",
+      "questions": 100,
+      "digest": "7143daf71951242163338c14e652ffce"
+    },
+    {
+      "lane": "0920",
+      "code": "ENT 211",
+      "exam": "025f0ab7-2fa5-535d-b695-09e99236c339",
+      "resource": "3c39bc6e-1154-593c-b463-31c8a041c8af",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "d43ac48f-5cef-4867-91e7-66040629ad6f",
+        "fb15686d-f807-45e3-825b-c0d2ec18092c",
+        "5d26a53d-9165-401b-9865-8d8e6be59780",
+        "b7dfed1f-4fb8-4594-90bb-452736bf2f85",
+        "bed436b7-cb55-4cf0-82a7-9273e578d671",
+        "6b237113-a2d2-4006-acdb-9269aa07960e"
+      ],
+      "slug": "ent-211-entrepreneurship-and-innovation",
+      "questions": 100,
+      "digest": "6cbf58f0e7da24d923fd35c883d25296"
+    },
+    {
+      "lane": "0920",
+      "code": "POL 108",
+      "exam": "c140919c-0364-5c2d-847c-52050a1d9798",
+      "resource": "5f3f47be-6e2a-5388-bdc7-0b73848b5d33",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "57e53ced-de45-4051-96a0-99caec01f116"
+      ],
+      "slug": "pol-108-nigerian-legal-system",
+      "questions": 100,
+      "digest": "4f2ab6bfa3d6e1d4961d56e081bdc007"
+    },
+    {
+      "lane": "0900",
+      "code": "CMS 201",
+      "exam": "cc438b86-1bec-5948-a72d-0ec7aa937bfe",
+      "resource": "74604e59-516e-592f-b3df-5f17553fd2bc",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "a27c530c-60b0-49f4-9142-7d2526e6608e"
+      ],
+      "slug": "cms-201-history-of-nigerian-media",
+      "questions": 100,
+      "digest": "4baac46a019414516fe465817e97610f"
+    },
+    {
+      "lane": "0920",
+      "code": "CVE 101",
+      "exam": "26fce08b-d210-49b5-9ff9-a89934bf1084",
+      "resource": "6d908a4b-2102-419a-9aa8-c6f417385e70",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "2ee0de45-232a-43af-977d-7ebd973a15fd"
+      ],
+      "slug": "cve-101-introduction-to-civil-engineering-i",
+      "questions": 100,
+      "digest": "49e588f68b7dd769cd5b1871a5d7750a",
+      "digest_method": "md5(string_agg(to_jsonb(q)::text,'|' order by q.id))",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/",
+      "review": "All 100 rows read back against private originals, keys, options, explanations and ten topics. No pre-existing exact stem match. Both listing flags false. Department had zero published direct exams at selection."
+    },
+    {
+      "lane": "0920",
+      "code": "CVE 102",
+      "exam": "e12b810d-72d2-5a74-a5ef-a2c2ad42e0a4",
+      "resource": "b0d3fbea-72b3-51be-8053-b0c10a1ce072",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "5eec71da-5588-412b-9c4c-b900f1d9e6bd"
+      ],
+      "slug": "cve-102-carpentry-and-wood-workshop",
+      "questions": 100,
+      "digest": "8adc63a0706b4a53ef03e836dee22f2b",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "AEE 201",
+      "exam": "3afbbde8-f510-500e-938d-98b75a58594c",
+      "resource": "ff06352a-ad35-5bfe-b3f3-cabdf2935e74",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "25f42596-2ee8-46b3-8503-f9c02ba580aa"
+      ],
+      "slug": "aee-201-principles-of-agricultural-economics",
+      "questions": 100,
+      "digest": "126dc49d5f0b01e0d7749902032ae302",
+      "source": "https://aee.fuoye.edu.ng/programs/"
+    },
+    {
+      "lane": "0900",
+      "code": "GST 105",
+      "exam": "522ee923-8ec7-5c95-ae02-7ccc1bc33e0b",
+      "resource": "36f531e7-6c8f-5313-8f24-7233fb738c21",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "fd1cd548-6b33-4ae2-aa94-5a05738d9075"
+      ],
+      "slug": "gst-105-introduction-to-entrepreneurship",
+      "questions": 100,
+      "digest": "70fe6192137933a5204a0c24da0f4c54",
+      "source": "https://aee.fuoye.edu.ng/programs/"
+    },
+    {
+      "lane": "0900",
+      "code": "CMS 301",
+      "exam": "7d6650ab-3946-5679-8bfd-43854f6a2e12",
+      "resource": "13c3b0a3-8104-5ac6-a8ea-f9f8b232aa71",
+      "level": 300,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "a72c1456-be86-48de-8821-9aa9b3d1d545"
+      ],
+      "slug": "cms-301-theories-of-communication",
+      "questions": 100,
+      "digest": "1a6fc09a9da6ac04ecfc6673c7b8e635",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+    },
+    {
+      "lane": "0920",
+      "code": "POL 106",
+      "exam": "eab2fadf-6d4c-5ae8-b685-ced2f8207e3a",
+      "resource": "87cd110e-d925-5f85-a77a-888b2db5accc",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "3d1e7f77-f64d-4416-ab1f-ef48fd92b22d"
+      ],
+      "slug": "pol-106-citizens-and-state-of-africa",
+      "questions": 100,
+      "digest": "0c10b9d08adecb22c3afaf85576f4485",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-business-administration/"
+    },
+    {
+      "lane": "0920",
+      "code": "GST 112",
+      "exam": "e137d532-2f7e-534c-8e55-5d880e2612cf",
+      "resource": "dca6186b-ee17-5bbd-b7cf-0e206d94cc12",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "e9346cee-8c0d-4984-89bb-8d15da71cfb6"
+      ],
+      "slug": "gst-112-peoples-and-cultures-of-nigeria",
+      "questions": 100,
+      "digest": "e9bbc8407243d463e07f216fac923c1c",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/"
+    },
+    {
+      "lane": "0920",
+      "code": "AEE 204",
+      "exam": "389739a3-db98-5a40-af66-925e1118c30d",
+      "resource": "38329881-693b-5141-ad48-655181c65a4b",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "49e5b6cb-ec0a-45a2-95d5-a6ff46b44cd6"
+      ],
+      "slug": "aee-204-introduction-to-statistics",
+      "questions": 100,
+      "digest": "3ccd23782c090e6acf1ee36982fa7853",
+      "source": "https://aee.fuoye.edu.ng/programs/"
+    },
+    {
+      "lane": "0920",
+      "code": "PAD 301",
+      "exam": "0ec78e04-3147-5a0b-9e44-705249d2e728",
+      "resource": "68180d39-4629-55c5-b40d-837ea88982df",
+      "level": 300,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "f48049f3-005c-4af7-b8b9-9d0ade8204ac"
+      ],
+      "slug": "pad-301-administrative-theory",
+      "questions": 100,
+      "digest": "27b5a465651516bf77c29aae7ed9df93",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/"
+    },
+    {
+      "lane": "0900",
+      "code": "MEE 102",
+      "exam": "199184da-7b7b-5782-ba23-f346765b4ea3",
+      "resource": "35ba62db-c8e8-570d-8513-5ae47b5f54ff",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "bcc7ba2c-79c8-4a53-ac2e-cc72f7824562"
+      ],
+      "slug": "mee-102-engineering-graphics-and-solid-modelling-i",
+      "questions": 100,
+      "digest": "8df4f040b3e60de402c7a49333b08de1",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/"
+    },
+    {
+      "lane": "0900",
+      "code": "ENG 207",
+      "exam": "d84d12a9-1f52-5a59-96c1-ddb42be838f4",
+      "resource": "fb52d394-e40f-5446-b311-4efc99c9e8ca",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c4577828-46f1-4e7a-9e3f-e568a5b1e0fb"
+      ],
+      "slug": "eng-207-applied-mechanics",
+      "questions": 100,
+      "digest": "09fe72ddb5dc3cacfd1e0fb44b9b8832",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "STA 122",
+      "exam": "94c54f7e-e4f3-5143-8f82-6210636cf71c",
+      "resource": "4766d189-c480-5d2f-84fa-82de0590614a",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "1ed59844-a68e-4c9d-ad1e-ab2506cbe798"
+      ],
+      "slug": "sta-122-statistical-inference-i",
+      "questions": 100,
+      "digest": "c675ae3c9c7de6f29df44e67c7dfc05a",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
+    },
+    {
+      "lane": "0900",
+      "code": "GST 106",
+      "exam": "7ee5f6a9-73dc-5012-a71a-b5e80dd5ed7f",
+      "resource": "31c67418-3961-5b1b-80b0-c5e32e1df3a5",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "754dbf3a-7811-4a5e-b1e3-14e24f2017f3"
+      ],
+      "slug": "gst-106-evaluating-opportunities-business-concept",
+      "questions": 100,
+      "digest": "48d320856f21101dfa3553b9a555038d",
+      "source": "https://aee.fuoye.edu.ng/programs/"
+    },
+    {
+      "lane": "0900",
+      "code": "PHY 104",
+      "exam": "87ffb39c-dfc9-5ffb-8306-b8fb8ebf4e69",
+      "resource": "0d2c9562-26f8-5622-b7f7-59c740d41e3e",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "22959873-dbc0-4a29-bf7e-07e38f431b03"
+      ],
+      "slug": "phy-104-vibration-waves-optics-study-guide-dec05-prep",
+      "questions": 100,
+      "digest": "a1030178700dc7b343e3d65bb3e7df3c",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/"
+    },
+    {
+      "lane": "0900",
+      "code": "CVE 203",
+      "exam": "6f8dabcb-7cf6-584f-bac0-df7ec37917d1",
+      "resource": "f1311121-e8aa-5f32-a682-c59592008fa5",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "f4ce72d5-1554-448c-b33f-e9ec5b8280a1"
+      ],
+      "slug": "cve-203-bricklaying-principles-and-practice",
+      "questions": 100,
+      "digest": "3e004270a7e4a0e0feaa7af1326eabac",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "BUS 301",
+      "exam": "ffc5c672-409e-5077-a3e5-1d663f33fe26",
+      "resource": "ae7473c0-d25b-500f-9887-1f54f1d8d79c",
+      "level": 300,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ec722f51-4cc0-4a0f-b159-47d714203d96"
+      ],
+      "slug": "bus-301-management-theory",
+      "questions": 100,
+      "digest": "55613d8ddc6cc587fe5105f9c1a412d6",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-business-administration/"
+    },
+    {
+      "lane": "0920",
+      "code": "ACC 302",
+      "exam": "5ecad330-f747-5459-8335-9b3521d33343",
+      "resource": "8eb1c247-bf7a-5ff7-afe3-87b7ca060bc1",
+      "level": 300,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "8ed68ede-5aa9-4c2f-bce0-0c8556c7e615"
+      ],
+      "slug": "acc-302-intermediate-financial-accounting-and-reporting-ii",
+      "questions": 100,
+      "digest": "67388fab1cc50352ccfad2351500fb06",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/"
+    },
+    {
+      "lane": "0900",
+      "code": "FUOYE-PRS 103",
+      "exam": "875e58f3-cf96-54fe-af53-29573a2bb28f",
+      "resource": "fe6d9fd0-03a6-57e2-8e68-774cd29b7851",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "4aff542a-86f2-4bf0-9e7f-b4606f9926a6"
+      ],
+      "slug": "fuoye-prs-103-english-for-media-studies",
+      "questions": 100,
+      "digest": "88f2d8e637e642aec8713ea95ec1f7ba",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-PRS 104",
+      "exam": "c7ffb5d0-b7ee-590c-a15d-627c62834548",
+      "resource": "623d285c-e9dc-561e-966d-d717d7884c20",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "4f1031ad-a2fc-4417-a414-8c730a0c4f88"
+      ],
+      "slug": "fuoye-prs-104-human-relations-in-public-relations",
+      "questions": 100,
+      "digest": "fc1a835efc9f4617bd2de64f92c1497c",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+    },
+    {
+      "lane": "0920",
+      "code": "AEE 206",
+      "exam": "f38006e4-ccf2-5cd6-8288-2ccf0fc8fc88",
+      "resource": "df620670-aeaa-5bf4-9156-e222f3272daf",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "af1d0ae0-ad02-47cc-afb8-61947ecd17e9"
+      ],
+      "slug": "aee-206-introduction-to-home-economics",
+      "questions": 100,
+      "digest": "716249fae6c7b72de5715a7a48eaf722",
+      "source": "https://aee.fuoye.edu.ng/programs/"
+    },
+    {
+      "lane": "0920",
+      "code": "ENG 208",
+      "exam": "f609afb7-b9ea-5c10-acd3-ea959d78c859",
+      "resource": "74906705-23c5-504d-b197-96f13f4e4e25",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "e3b7d484-469d-486d-ac73-7f0440ed2319"
+      ],
+      "slug": "eng-208-strength-of-materials-study-guide-dec05-prep",
+      "questions": 100,
+      "digest": "bf6bbc2d27a9143f4ad87660d282c785",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "BCJ 308",
+      "exam": "1dd68eea-ea1b-5318-b9a9-55ca2d604b9f",
+      "resource": "b1b52b6d-fe3d-500b-8824-13d9f22d224f",
+      "level": 300,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "b1308884-e6ff-4157-8822-791c5e849064"
+      ],
+      "slug": "bcj-308-techniques-of-radio-news-writing-reporting-and-production",
+      "questions": 100,
+      "digest": "23c2a8fd8c3950d33c0ab8d771ccbcdb",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+    },
+    {
+      "lane": "0920",
+      "code": "CYB 203",
+      "exam": "b6436757-aa51-58a9-a01b-f809a5d5323f",
+      "resource": "481b1cf3-5d3c-5fab-ba18-09929f3ad26a",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "614d4ece-a6fb-4b19-95da-45404ab5d5a8"
+      ],
+      "slug": "cyb-203-cybercrime-law-and-counter-measures",
+      "questions": 100,
+      "digest": "3da3f9a5447115ae84f2c4cd98d0b442",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-software-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "COS 320",
+      "exam": "2bf88a65-41ad-5ffb-926d-a9b14ae4f094",
+      "resource": "900f554b-f526-519e-8d25-d6cc45832551",
+      "level": 300,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "10277f40-a84f-44bc-9a74-e776d607b743"
+      ],
+      "slug": "cos-320-software-laboratory",
+      "questions": 100,
+      "digest": "671d8be93c63495fff861b1b7d9b9708",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
+    },
+    {
+      "lane": "0920",
+      "code": "JMS 101",
+      "exam": "ec117b24-cd79-5dcf-a6eb-afeb37aa0c86",
+      "resource": "308bce3f-f393-5838-b639-97662070414f",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "bf6a723d-ea46-477a-b402-42b873b6a265"
+      ],
+      "slug": "jms-101-introduction-to-journalism-and-media-studies",
+      "questions": 100,
+      "digest": "27df8d3e0261248cacdba84fee131667",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-journalism-and-media-studies/"
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-PRS 105",
+      "exam": "6a55b740-9753-52f8-a3ed-cf03cd19e11e",
+      "resource": "ea164d1c-1101-5f62-a33d-6e4400ad4e54",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "6da49c1e-3fbb-4771-bc9a-852fb7cfc29e"
+      ],
+      "slug": "fuoye-prs-105-traditional-african-communication-systems",
+      "questions": 100,
+      "digest": "a4515deb2a2352271d03957893d98059",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+    },
+    {
+      "lane": "0920",
+      "code": "MEE 101",
+      "exam": "1b0eebad-04ca-5c71-9c25-d78054a74c82",
+      "resource": "eacab83d-a187-5c67-a4d0-8cc49140feb0",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "83755f03-1c3f-49e9-be93-d57c50bb5ccc"
+      ],
+      "slug": "mee-101-introduction-to-mechanical-engineering",
+      "questions": 100,
+      "digest": "0a53ca9cf0e83b9ac0e762bb3ae6cb5f",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-mechanical-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "WMA 203",
+      "exam": "15633162-70d8-504a-bd2c-ab20c58ebd0b",
+      "resource": "09e9c1e4-306d-5d81-91aa-d7f5a61dc192",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c94b70db-8e45-42a3-bf57-e257db5c8a69"
+      ],
+      "slug": "wma-203-introduction-to-climatology-and-biogeography",
+      "questions": 100,
+      "digest": "9b8518029553a1dda8270a9af7ccec41",
+      "source": "https://aee.fuoye.edu.ng/programs/"
+    },
+    {
+      "lane": "0920",
+      "code": "BUS 214",
+      "exam": "5b0ff958-0ccf-517e-b60b-5db11c8618db",
+      "resource": "09ebdc99-9d33-5a5f-839e-91e15178e507",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "62afc361-4572-42ca-a3d5-b5696cec0d7c"
+      ],
+      "slug": "bus-214-nigerian-economy",
+      "questions": 100,
+      "digest": "44739c38ecf52e6cd593af3aadcec3c4",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-business-administration/"
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-MCM 108",
+      "exam": "42324e64-0437-56d1-916f-c1491ab62b9a",
+      "resource": "f532a47d-b042-52e3-808c-ebbd74ce17f1",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "7da2eaef-aa22-453a-bcab-5326ec2b6817"
+      ],
+      "slug": "fuoye-mcm-108-media-literacy",
+      "questions": 100,
+      "digest": "9fe3a9f22ea597b115f383a6e16b0e03",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-mass-communication/"
+    },
+    {
+      "lane": "0920",
+      "code": "LIS 117",
+      "exam": "2f348eed-4ee5-54ac-b23b-084235431585",
+      "resource": "4290bf05-90eb-5d3c-bbbc-c7776e169aff",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "e249d7f1-bf4f-4ea4-806c-6032e3eef2bd"
+      ],
+      "slug": "lis-117-information-literacy",
+      "questions": 100,
+      "digest": "3cfc646ed5be58f88c3fd154e48e6f18",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-library-and-information-science-education/"
+    },
+    {
+      "lane": "0920",
+      "code": "THA 105",
+      "exam": "e8b4c504-f38a-57cb-82f5-a5f156257333",
+      "resource": "504e2a95-454c-5857-b091-2c9fe9423861",
+      "slug": "tha-105-basic-communication-theory",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "b1b382b9-7918-45a9-9d6d-685952522cda"
+      ],
+      "questions": 100,
+      "digest": "fe32861c29a72e9f5f516242b8142f20",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-theatre-and-media-arts/"
+    },
+    {
+      "lane": "0920",
+      "code": "GPY 201",
+      "exam": "4fdcfeb7-ca9b-5674-8fcf-e8ab35915a75",
+      "resource": "3e9df474-f6f3-5060-812e-895648d45153",
+      "slug": "gpy-201-introduction-to-earth-physics",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "8b481a36-d832-482f-ab0d-92554b81f686"
+      ],
+      "questions": 100,
+      "digest": "52ce89e4fbf302866959be92b116ac75",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-geophysics/"
+    }
+  ],
+  "excluded_published": [
+    "STA 121 (be884cb0-98ec-5548-83bd-1a718752aaf6): production reader HTTP 200, both flags already true"
+  ],
+  "last_preparation_window": "December 5, 00:00 WAT",
+  "lane_counts": {
+    "0900": {
+      "100": 6,
+      "200": 3,
+      "300": 1,
+      "400": 0
+    },
+    "0920": {
+      "100": 7,
+      "200": 6,
+      "300": 5,
+      "400": 0
+    }
+  },
+  "reader_mode": "learning_publication_pairs",
+  "publication_code_commit": "22e564da9c11c5aa8f9526511dfbdd7e6eb035f2"
+}
