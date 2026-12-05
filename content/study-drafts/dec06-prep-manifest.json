@@ -451,6 +451,22 @@
       "questions": 100,
       "digest": "6789a3fa4a954e4b6397be66040646cb",
       "source": "https://fuoye.edu.ng/rt-department/department-of-building/"
+    },
+    {
+      "lane": "0920",
+      "code": "SOC 107",
+      "exam": "0ee309fb-b44e-5b68-a249-76c4d138b05d",
+      "resource": "537b2da7-a33f-552e-9f20-30157c1c8070",
+      "slug": "soc-107-element-of-scientific-thoughts-i",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "f913f199-d14a-4fc9-97aa-737e51839b7e"
+      ],
+      "questions": 100,
+      "digest": "5b01186a5e0790c2fee3d64bcea86004",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-sociology/"
     }
   ]
 }
