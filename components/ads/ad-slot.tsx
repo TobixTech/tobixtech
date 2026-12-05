@@ -87,6 +87,13 @@ export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;a
       try{
        const key=`tbx-ad3-viewed-${adId}`
        const views=Number(sessionStorage.getItem(key)||0)
+       const cap=Math.max(1,delivery.campaign.max_impressions_per_session||3)
+       if(Number.isFinite(views)&&views>=cap){
+        // Another placement may have used the remaining budget after delivery.
+        setDelivery(null)
+        setRotationCycle(c=>c+1)
+        return
+       }
        sessionStorage.setItem(key,String((Number.isFinite(views)?views:0)+1))
       }catch{}
       void emit("impression",adId)

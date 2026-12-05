@@ -28,6 +28,29 @@ import { ExamShareButton } from "@/components/exam-share-button"
 import { getSavedExams, toggleSavedExam } from "@/lib/cbt/legacy-library"
 
 
+function CatalogueAd({ afterId, adIndex }: { afterId: string; adIndex: number }) {
+  const [ready, setReady] = useState(false)
+  useEffect(() => {
+    const anchor = document.getElementById(afterId)
+    if (!anchor) return
+    if (typeof IntersectionObserver === "undefined") {
+      setReady(true)
+      return
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setReady(true)
+        observer.disconnect()
+      }
+    }, { rootMargin: "300px 0px" })
+    observer.observe(anchor)
+    return () => observer.disconnect()
+  }, [afterId])
+  return ready ? (
+    <AdSlot slot="exam_catalog" source="internal" adIndex={adIndex} dismissKey={`exam-catalog-internal-${adIndex}`} />
+  ) : null
+}
+
 async function fetchExams(url: string): Promise<PracticeExam[]> {
   const response = await fetch(url)
   const body = await response.json()
@@ -328,7 +351,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                 const reading = examReading[exam.id]
                 return (
                   <Fragment key={exam.id}>
-                    <article className="flex min-w-0 flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+                    <article id={`practice-card-${exam.id}`} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
                       <div className="flex min-w-0 items-start justify-between gap-3">
                         <div className="min-w-0">
                           <p className="text-xs font-bold tracking-wide text-blue-700 dark:text-sky-300">{exam.course_code || exam.subject}</p>
@@ -368,8 +391,8 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                         <ArrowRight aria-hidden="true" size={17} />
                       </Link>
                     </article>
-                  {index === Math.min(2, shownExams.length - 1) && (
-                    <AdSlot slot="exam_catalog" source="internal" dismissKey="exam-catalog-internal" />
+                  {(index + 1) % 3 === 0 && (
+                    <CatalogueAd afterId={`practice-card-${exam.id}`} adIndex={Math.floor(index / 3)} />
                   )}
                   </Fragment>
                 )

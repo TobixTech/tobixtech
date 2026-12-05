@@ -8,6 +8,11 @@ import {isInterstitialSafePath,INTERSTITIAL_FIRST_SHOW_DELAY_MS,INTERSTITIAL_SKI
 import type {AdCampaign,DeliveredAd} from "@/lib/ads/studio"
 import {AdCreative} from "@/components/ads/ad-creative"
 
+// Match the dialog selectors used by the other site prompts, ignoring our own.
+function hasCompetingDialog() {
+ return Array.from(document.querySelectorAll('[role="dialog"], [role="alertdialog"], dialog[open]')).some(dialog=>dialog.id!=="tbx-ad-interstitial-dialog")
+}
+
 const ONCE="tbx-ad-interstitial-shown-v3"
 const LAST="tbx-ad-interstitial-last-v3"
 const ROTATION="tbx-ad-interstitial-rotation-v3"
@@ -42,7 +47,7 @@ export function InterstitialAdManager(){
    if(last>0 && Number.isFinite(last) && Date.now()-last<INTERSTITIAL_COOLDOWN_MS)return()=>{alive=false}
   }catch{return()=>{alive=false}}
   timer=setTimeout(async()=>{
-   if(!alive||document.visibilityState!=="visible")return
+   if(!alive||document.visibilityState!=="visible"||hasCompetingDialog())return
    try{
     // Runtime settings are owned by Ad Studio. A failed fetch must not show
     // an unconfigured overlay or trap a visitor.
@@ -57,7 +62,7 @@ export function InterstitialAdManager(){
     const r=await fetch(`/api/ads/deliver?slot=interstitial_global&rotation=${index}`,{cache:"no-store",signal:controller.signal})
     if(!r.ok)throw new Error("Ad delivery unavailable")
     const data:DeliveredAd=await r.json()
-    if(!alive||document.visibilityState!=="visible"||!isInterstitialSafePath(window.location.pathname))return
+    if(!alive||document.visibilityState!=="visible"||!isInterstitialSafePath(window.location.pathname)||hasCompetingDialog())return
     if(data.kind!=="campaign")return // Never burn the visitor's cap when nothing rendered.
     try{
       if(sessionStorage.getItem(ONCE)==="1")return
@@ -74,6 +79,9 @@ export function InterstitialAdManager(){
  },[pathname,emit])
  useEffect(()=>{
   if(!open||!campaign)return
+  if(hasCompetingDialog()){setOpen(false);return}
+  const competing=new MutationObserver(()=>{if(hasCompetingDialog())setOpen(false)})
+  competing.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["open","role"]})
   const started=Date.now()
   focusBefore.current=document.activeElement as HTMLElement|null
   const oldOverflow=document.body.style.overflow
@@ -101,7 +109,8 @@ export function InterstitialAdManager(){
    clearInterval(tick);clearTimeout(timeout);window.removeEventListener("keydown",onKey)
    document.body.style.overflow=oldOverflow
    document.body.style.paddingRight=oldPadding
-   focusBefore.current?.focus()
+   competing.disconnect()
+   if(!hasCompetingDialog())focusBefore.current?.focus()
   }
  },[open,campaign,dismiss,autoCloseMs])
  if(!mounted||!open||!campaign||!isInterstitialSafePath(pathname))return null

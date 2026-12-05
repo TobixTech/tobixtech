@@ -10,6 +10,7 @@ import { Toaster } from "@/components/ui/toaster"
 import { TobixEducationalOrgLd } from "@/components/seo/json-ld"
 import { ScreeningCalculatorProvider } from "@/components/screening-calculator"
 import { UserTrackingProvider } from "@/components/user-tracking-provider"
+import { InterstitialAdManager } from "@/components/interstitial-ad-manager"
 import { SitewideAdPlacements } from "@/components/ads/sitewide-ad-placements"
 import { EmailOptInPrompt } from "@/components/email-opt-in-prompt"
 import { WeeklyFeedbackPrompt } from "@/components/weekly-feedback-prompt"
@@ -293,6 +294,7 @@ export default function RootLayout({
               <main className="flex-1">{children}</main>
               <DropNotification />
               <SitewideAdPlacements />
+              <InterstitialAdManager />
                <Footer />
             </div>
           </ScreeningCalculatorProvider>
