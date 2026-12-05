@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server"
+import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { recordProfileCommunityActivity } from "@/lib/profile-community-activity"
 import { pingIndexNow } from "@/lib/indexnow"
@@ -83,4 +84,34 @@ export async function POST(req: Request) {
 
   await recordProfileCommunityActivity("comment_posted")
   return NextResponse.json({ comment: inserted })
+}
+
+/** Public-only quick discussion reader. Never include account or visitor IDs. */
+export async function GET(req: Request) {
+  const slug = new URL(req.url).searchParams.get("slug")
+  if (!slug || slug.length > 240) {
+    return NextResponse.json({ error: "A post slug is required" }, { status: 400 })
+  }
+
+  const supabase = await createClient()
+  const { data: post, error: postError } = await supabase
+    .from("talk_posts")
+    .select("id")
+    .eq("slug", slug)
+    .eq("is_published", true)
+    .maybeSingle()
+  if (postError) return NextResponse.json({ error: "Comments unavailable" }, { status: 503 })
+  if (!post) return NextResponse.json({ error: "Post not found" }, { status: 404 })
+
+  const { data, error } = await supabase
+    .from("talk_comments")
+    .select("id, post_id, parent_comment_id, display_name, body, is_tobix_reply, like_count, created_at")
+    .eq("post_id", post.id)
+    .eq("is_hidden", false)
+    .order("created_at", { ascending: true })
+    .order("id", { ascending: true })
+    .limit(500)
+
+  if (error) return NextResponse.json({ error: "Comments unavailable" }, { status: 503 })
+  return NextResponse.json({ comments: data ?? [] }, { headers: { "Cache-Control": "private, no-store" } })
 }

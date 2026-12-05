@@ -12,7 +12,7 @@
  * looks broken on mobile and adds complexity for marginal value.
  */
 
-import { useState, useTransition, useMemo, useEffect } from "react"
+import { useState, useTransition, useMemo, useEffect, useId, useRef } from "react"
 import { useRouter } from "next/navigation"
 import {
   MessageCircle,
@@ -69,6 +69,8 @@ interface CommentSectionProps {
   initialLikedPost: boolean
   initialLikedComments: string[]
   initialPostLikeCount: number
+  variant?: "page" | "sheet"
+  onCommentPosted?: () => void
 }
 
 function timeAgo(iso: string) {
@@ -90,8 +92,13 @@ export function CommentSection({
   initialLikedPost,
   initialLikedComments,
   initialPostLikeCount,
+  variant = "page",
+  onCommentPosted,
 }: CommentSectionProps) {
   const router = useRouter()
+  const formId = useId()
+  const editor = useRef<HTMLTextAreaElement>(null)
+  const isSheet = variant === "sheet"
   const [visitorId, setVisitorId] = useState("")
   const [comments, setComments] = useState<TalkCommentRow[]>(initialComments)
   const [likedPost, setLikedPost] = useState(initialLikedPost)
@@ -207,7 +214,8 @@ export function CommentSection({
         setBody("")
         setReplyTo(null)
         // refresh route so SSR + sitemap see the new content quickly
-        router.refresh()
+        if (isSheet) onCommentPosted?.()
+        else router.refresh()
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to post comment")
       }
@@ -279,32 +287,10 @@ export function CommentSection({
     ? `Replying to ${replyTo.is_tobix_reply ? "Tobix" : replyTo.display_name}`
     : "Share your thoughts, ask a question, or drop your JAMB score"
 
-  return (
-    <section className="space-y-6">
-      {/* ── Engagement bar ── */}
-      <div className="flex items-center justify-between gap-3 bg-[#0f1929] border border-white/8 rounded-2xl px-5 py-3">
-        <button
-          onClick={togglePostLike}
-          className={`flex items-center gap-2 text-sm font-medium transition-colors ${
-            likedPost ? "text-pink-400" : "text-gray-400 hover:text-pink-400"
-          }`}
-          aria-pressed={likedPost}
-          aria-label={likedPost ? "Unlike post" : "Like post"}
-        >
-          <Heart className={`h-4 w-4 ${likedPost ? "fill-current" : ""}`} />
-          <span>{postLikeCount}</span>
-          <span className="hidden sm:inline">{likedPost ? "Liked" : "Like this"}</span>
-        </button>
-        <span className="flex items-center gap-2 text-sm text-gray-400">
-          <MessageCircle className="h-4 w-4" />
-          {comments.length} {comments.length === 1 ? "reply" : "replies"}
-        </span>
-      </div>
-
-      {/* ── Composer ── */}
+  const composer = (
       <form
         onSubmit={handleSubmit}
-        className="bg-[#0f1929] border border-white/8 rounded-2xl p-4 md:p-5 space-y-3"
+        className={isSheet ? "border-t border-slate-700 pt-3 space-y-2" : "bg-[#0f1929] border border-white/8 rounded-2xl p-4 md:p-5 space-y-3"}
       >
         {replyTo && (
           <div className="flex items-center justify-between bg-cyan-400/5 border border-cyan-400/20 rounded-xl px-3 py-2 text-xs">
@@ -323,10 +309,11 @@ export function CommentSection({
         )}
 
         <div>
-          <label className="block text-gray-500 text-[11px] uppercase tracking-widest mb-1.5">
+          <label htmlFor={`${formId}-name`} className="block text-gray-500 text-[11px] uppercase tracking-widest mb-1.5">
             Display name
           </label>
           <input
+            id={`${formId}-name`}
             type="text"
             value={displayName}
             onChange={(e) => setDisplayName(e.target.value)}
@@ -337,10 +324,12 @@ export function CommentSection({
         </div>
 
         <div>
-          <label className="block text-gray-500 text-[11px] uppercase tracking-widest mb-1.5">
+          <label htmlFor={`${formId}-reply`} className="block text-gray-500 text-[11px] uppercase tracking-widest mb-1.5">
             {composerLabel}
           </label>
           <textarea
+            ref={editor}
+            id={`${formId}-reply`}
             value={body}
             onChange={(e) => setBody(e.target.value)}
             placeholder={
@@ -348,7 +337,7 @@ export function CommentSection({
                 ? `Reply to ${replyTo.display_name}...`
                 : "I scored 245 in JAMB. Can I get Software Engineering at FUOYE?"
             }
-            rows={4}
+            rows={isSheet ? 2 : 4}
             maxLength={2000}
             className="w-full bg-slate-800/60 border border-white/8 text-white placeholder-slate-500 rounded-xl px-3.5 py-3 text-sm focus:outline-none focus:border-cyan-400/60 resize-y"
           />
@@ -382,6 +371,32 @@ export function CommentSection({
           </button>
         </div>
       </form>
+  )
+
+  return (
+    <section className={isSheet ? "space-y-4" : "space-y-6"}>
+      {/* ── Engagement bar ── */}
+      {!isSheet && <div className="flex items-center justify-between gap-3 bg-[#0f1929] border border-white/8 rounded-2xl px-5 py-3">
+        <button
+          onClick={togglePostLike}
+          className={`flex items-center gap-2 text-sm font-medium transition-colors ${
+            likedPost ? "text-pink-400" : "text-gray-400 hover:text-pink-400"
+          }`}
+          aria-pressed={likedPost}
+          aria-label={likedPost ? "Unlike post" : "Like post"}
+        >
+          <Heart className={`h-4 w-4 ${likedPost ? "fill-current" : ""}`} />
+          <span>{postLikeCount}</span>
+          <span className="hidden sm:inline">{likedPost ? "Liked" : "Like this"}</span>
+        </button>
+        <span className="flex items-center gap-2 text-sm text-gray-400">
+          <MessageCircle className="h-4 w-4" />
+          {comments.length} {comments.length === 1 ? "reply" : "replies"}
+        </span>
+      </div>}
+
+      {/* ── Composer ── */}
+      {!isSheet && composer}
 
       {/* ── Sort + count bar ── */}
       {topLevel.length > 0 && (
@@ -451,9 +466,8 @@ export function CommentSection({
               onReply={(target) => {
                 setReplyTo(target)
                 setTimeout(() => {
-                  document
-                    .querySelector("textarea")
-                    ?.scrollIntoView({ behavior: "smooth", block: "center" })
+                  editor.current?.focus({ preventScroll: true })
+                  editor.current?.scrollIntoView({ block: "nearest" })
                 }, 50)
               }}
             />
@@ -478,6 +492,7 @@ export function CommentSection({
           </button>
         </div>
       )}
+      {isSheet && composer}
     </section>
   )
 }
