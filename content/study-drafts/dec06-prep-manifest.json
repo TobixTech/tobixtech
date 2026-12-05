@@ -355,6 +355,22 @@
       "questions": 100,
       "digest": "2753165bc4c7053a235d29c9bde12559",
       "source": "https://fuoye.edu.ng/rt-department/department-of-agricultural-and-bio-resources-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "CPE 202",
+      "exam": "4c65dcd7-d91c-56d6-afbf-ff6cf5a688dc",
+      "resource": "18a24eea-f136-5043-925b-a3ece2c69233",
+      "slug": "cpe-202-introduction-to-computer-engineering",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "9fc8644b-00bd-4f3f-b91b-586f97327afe"
+      ],
+      "questions": 100,
+      "digest": "3c00c14a07c5847c59aafc52d4fb05d5",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-engineering/"
     }
   ]
 }
