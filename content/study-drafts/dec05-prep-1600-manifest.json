@@ -853,6 +853,118 @@
       "questions": 100,
       "digest": "515be263ed59ded2be60c123a4d8b8da",
       "source": "https://fuoye.edu.ng/rt-department/department-of-broadcasting/"
+    },
+    {
+      "lane": "0920",
+      "code": "CSC 212",
+      "exam": "411f020b-297e-52a3-b0bd-dbbf794d2d98",
+      "resource": "46f78158-9fb8-5be7-8f2c-de84f00f8930",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "94401555-0a15-48c0-90b5-96ef35158637"
+      ],
+      "slug": "csc-212-computer-architecture-and-organisation",
+      "questions": 100,
+      "digest": "ff7a37431927b4cca20f1f07505499f9",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-software-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "FRN 103",
+      "exam": "13b9c1d6-3af4-533c-9d31-726b81b49102",
+      "resource": "4516e80b-7ddd-52c6-a5e6-8baf99bda189",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "2a706016-78c7-4095-a744-9905322751e7"
+      ],
+      "slug": "frn-103-french-alphabets-and-orthography-i",
+      "questions": 100,
+      "digest": "44b60a9762f510bcdd892746c5c64dd6",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/"
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-THA 107",
+      "exam": "b22ecbe2-9ef7-5152-8510-1d5e25fc1b37",
+      "resource": "5fef10d5-e213-5a90-b9cb-d142e77033bc",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "5bff043d-3f8c-45be-bcaf-ca305ad496d4"
+      ],
+      "slug": "fuoye-tha-107-introduction-to-media-arts",
+      "questions": 100,
+      "digest": "234c53c0d1febbc58b934b5adf901ea0",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-theatre-and-media-arts/"
+    },
+    {
+      "lane": "0920",
+      "code": "LIS 115",
+      "exam": "d7620cd8-e184-59d4-a90a-c1fdc2f2317e",
+      "resource": "c1852fe8-57f7-533e-9037-464f0910c4aa",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "db43ae7b-ef2e-4ba1-984b-b0e96c0fb75d"
+      ],
+      "slug": "lis-115-foundations-of-library-and-information-science",
+      "questions": 100,
+      "digest": "db1562fabb3a25c3b6fd3b79c5b073e0",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-library-and-information-science-education/"
+    },
+    {
+      "lane": "0920",
+      "code": "MCM 103",
+      "exam": "7560cdba-ff6e-5a11-b041-1f0fcbc7ee46",
+      "resource": "1eaa9e51-d6b6-555b-a5db-aabaa2eca097",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "1da11779-4088-4acb-ad15-fba733a08d90"
+      ],
+      "slug": "mcm-103-introduction-to-advertising",
+      "questions": 100,
+      "digest": "d065d641f3bc85c896ee1843b3482680",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-mass-communication/"
+    },
+    {
+      "lane": "0920",
+      "code": "YOR 101",
+      "exam": "e4588586-340a-5940-899a-c65667d89ad8",
+      "resource": "6be95e9d-948b-51c5-9085-933351343849",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "250b82d6-5532-45cf-959f-c6cf14ca6be9"
+      ],
+      "slug": "yor-101-introduction-to-yoruba-language-and-orthography",
+      "questions": 100,
+      "digest": "c82248eebd158f8f6f61ee8ccf10263e",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/"
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-THA 109",
+      "exam": "e7f445bb-04b7-542b-b469-8ee83c1c7b3e",
+      "resource": "09c9d942-6d0d-544d-93c9-f24343330214",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "e76fa890-8e6f-479c-b92d-8bc1e98bbd99"
+      ],
+      "slug": "fuoye-tha-109-practical-production-workshop-1",
+      "questions": 100,
+      "digest": "c4a40cd1909b5c11ad34420dbf03d69b",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-theatre-and-media-arts/"
     }
   ],
   "excluded_published": [

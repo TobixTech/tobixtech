@@ -8657,5 +8657,1133 @@
       }
     ],
     "url": "/study-resources/guides/fuoye-bcj-104-modern-broadcasting-trends"
+  },
+  {
+    "code": "CSC 212",
+    "title": "CSC 212: Computer Architecture and Organisation",
+    "slug": "csc-212-computer-architecture-and-organisation",
+    "sections": [
+      {
+        "topic": "Number representation",
+        "title": "Number representation",
+        "lesson": "Read binary positions as powers of two. For an unsigned word every position has a nonnegative weight; in two’s complement the highest place contributes a negative weight. A bit pattern must be interpreted with its encoding and width.",
+        "detail": [
+          "Sign extension duplicates the old sign bit; zero extension is appropriate for unsigned values. Carry-out and signed overflow are different observations. Hex groups four bits at a time, and binary fractional positions contribute one-half, one-quarter, and so on."
+        ],
+        "example": "Eight-bit 11110110 has unsigned value 246. Its signed value is 246−256=−10. Extending to 16 bits by copying leading ones still represents −10.",
+        "check": {
+          "prompt": "Can signed overflow occur when there is no carry-out?",
+          "answer": "Yes. Four-bit 0111+0001 gives 1000 without carry-out, outside the signed mathematical range."
+        }
+      },
+      {
+        "topic": "Combinational and sequential logic",
+        "title": "Combinational and sequential logic",
+        "lesson": "Combinational circuits map current inputs to outputs; sequential circuits add state that affects future behavior. Selectors choose among values, and gates implement Boolean functions. A finite-state model describes states, conditions and outputs.",
+        "detail": [
+          "A register needs valid data around its sampling event. Gate delays and carry propagation matter on timing paths. Treat asynchronous reset separately from ordinary clock-controlled updates."
+        ],
+        "example": "In a half-adder with both inputs high, XOR gives sum zero and AND gives carry one. The resulting two-bit representation is 10, exactly two in unsigned binary.",
+        "check": {
+          "prompt": "How many selects distinguish four multiplexer inputs?",
+          "answer": "Two bits give four combinations; the circuit uses them to select an input."
+        }
+      },
+      {
+        "topic": "Instruction sets",
+        "title": "Instruction sets",
+        "lesson": "An ISA is the programmer-visible contract: instruction effects, registers and conventions about memory and control flow. Microarchitecture implements that interface, and implementations can differ while preserving visible behavior.",
+        "detail": [
+          "Instruction fields can identify operations, register operands or embedded literals. A decoder identifies the operation and the operands. Ordinary fall-through advances the program counter by the instruction length in a fixed-width design."
+        ],
+        "example": "A fictional instruction format uses six bits of opcode and three five-bit register fields. Five bits encode 32 registers, and the four stated fields together occupy 21 bits.",
+        "check": {
+          "prompt": "Must every processor using an ISA use the same pipeline?",
+          "answer": "No. Pipelines are implementation choices unless a specific effect is architecturally visible."
+        }
+      },
+      {
+        "topic": "Data paths and control",
+        "title": "Data paths and control",
+        "lesson": "A datapath moves and transforms values using registers, selectors, an arithmetic unit and memory interfaces. Control logic enables changes needed by the active instruction. Register-file read ports support observing multiple source operands.",
+        "detail": [
+          "Reuse common logic by choosing the appropriate source for each operation. Multicycle designs can retain intermediate values over several clocks. Clock period depends on register timing and the longest relevant logic path."
+        ],
+        "example": "For a simple load with base 200 and displacement 12, the ALU generates 212, memory supplies the data from that address, and writeback sends it to the selected destination register.",
+        "check": {
+          "prompt": "Why should a basic store disable register-file writeback?",
+          "answer": "Its architectural effect is an addressed memory write, not a change to an unrelated register."
+        }
+      },
+      {
+        "topic": "Memory addressing and layout",
+        "title": "Memory addressing and layout",
+        "lesson": "On a byte-addressed machine, the location of an array element is base plus index times stride. Alignment asks whether the starting address satisfies a required multiple. Endianness specifies the ordering of bytes of a multibyte value.",
+        "detail": [
+          "Distinguish addresses from contents and byte offset from element index. Padding may insert unused space to place the next field at a required physical alignment. The size of an address space follows from the address bit width."
+        ],
+        "example": "For a contiguous array with base byte address 80 and six-byte elements, index 5 begins at 80+30=110. This is divisible by two but not four.",
+        "check": {
+          "prompt": "Does little-endian ordering reverse the binary digits inside each byte?",
+          "answer": "No. It puts the least significant byte at the lower address without inverting or reversing the bits of a byte."
+        }
+      },
+      {
+        "topic": "Cache hierarchy",
+        "title": "Cache hierarchy",
+        "lesson": "A cache holds recently or nearby used blocks, exploiting temporal and spatial locality. A line groups bytes, and the offset selects the byte within a line. Index and tag help locate and identify the candidate block.",
+        "detail": [
+          "A miss may be cold, conflict-related, or caused by insufficient capacity. More ways within a set can reduce some conflicts. In write-back designs dirty blocks can have newer contents than the next level until writeback."
+        ],
+        "example": "A 32-byte line uses five byte-offset bits. If hit time is 1 ns and the additional miss penalty is 50 ns at a 2% miss rate, average access is 1+0.02×50=2 ns.",
+        "check": {
+          "prompt": "Can fewer conflicts still leave compulsory misses?",
+          "answer": "Yes. Better placement cannot erase a first demand for a block that has not already arrived."
+        }
+      },
+      {
+        "topic": "Pipelining and hazards",
+        "title": "Pipelining and hazards",
+        "lesson": "A pipeline overlaps stage work from different instructions to improve throughput. Each instruction still has stage latency. Resource contention, data dependencies and uncertain control flow can reduce ideal throughput.",
+        "detail": [
+          "Forwarding can supply an available intermediate result without waiting for normal register writes. If a result is not yet available, a stall may still be required. A wrong-path instruction must not modify architectural state."
+        ],
+        "example": "A six-stage pipeline with nine instructions and no hazards completes the first after six cycles and the remaining eight in eight more cycles, for 14 total.",
+        "check": {
+          "prompt": "Why can a faster individual stage leave the clock period unchanged?",
+          "answer": "Another stage can still dominate the longest timing path."
+        }
+      },
+      {
+        "topic": "Input output and interrupts",
+        "title": "Input output and interrupts",
+        "lesson": "Devices expose data, status and control registers. Polling checks status explicitly; an interrupt signals an event. A DMA engine can transfer configured blocks without requiring software to move each byte.",
+        "detail": [
+          "A device can be slower than the producer, so buffers manage bounded bursts rather than making the device faster. Context preservation enables return after interrupt service. Errors, timeouts and shared bandwidth still need to be handled."
+        ],
+        "example": "A controller receives a configured transfer and signals completion. Software can process unrelated work during transfer, then check the device result and either consume the buffer or handle a reported failure.",
+        "check": {
+          "prompt": "Why can interrupt-heavy workloads lose effective CPU time?",
+          "answer": "Each interrupt may require service and context overhead, reducing the time available for other work."
+        }
+      },
+      {
+        "topic": "Performance and energy",
+        "title": "Performance and energy",
+        "lesson": "CPU time equals instruction count times average cycles per instruction divided by clock frequency. Wall-clock time may also include waiting. Compare throughput, latency, and energy as separate metrics.",
+        "detail": [
+          "Amdahl’s reasoning weights a speedup by the fraction of original time it affects. Energy integrates power over time; constant power makes the product convenient. Fair benchmarks disclose inputs, implementation settings and repeated measurement variability."
+        ],
+        "example": "At 2 GHz, a 400-million-instruction program with CPI 2 requires 0.4 seconds of CPU time. Doubling only one-quarter of the original execution yields relative time 0.875, not 0.5.",
+        "check": {
+          "prompt": "Can a lower-power setup consume more energy?",
+          "answer": "Yes. It can run for sufficiently longer that the product of power and time rises."
+        }
+      },
+      {
+        "topic": "Reliability and system boundaries",
+        "title": "Reliability and system boundaries",
+        "lesson": "Architectural correctness and reliability are distinct from speed. Verification compares expected and actual outputs under typical and boundary conditions. Memory protection concepts separate virtual mappings and physical storage, and exceptions report events needing defined handling.",
+        "detail": [
+          "Redundancy is designed for stated error patterns. Single parity reports odd-count bit changes, not the location or every even pattern. Interconnect arbitration coordinates competing requesters without changing architectural semantics."
+        ],
+        "example": "A protected four-bit data group with even parity starts at 1010 plus parity zero. One flip changes its parity, while two flips can leave parity even and go unnoticed.",
+        "check": {
+          "prompt": "Why test address-alignment boundaries and representable extremes?",
+          "answer": "These exercise changes in invariants and can reveal defects that ordinary middle values miss."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Software Engineering course catalogue",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-software-engineering/"
+      },
+      {
+        "title": "MIT OpenCourseWare: Computation Structures",
+        "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+      }
+    ],
+    "url": "/study-resources/guides/csc-212-computer-architecture-and-organisation"
+  },
+  {
+    "code": "FRN 103",
+    "title": "FRN 103: French Alphabets and Orthography I",
+    "slug": "frn-103-french-alphabets-and-orthography-i",
+    "sections": [
+      {
+        "topic": "Letters and ordering",
+        "title": "Know the alphabet and its units",
+        "lesson": "French uses the 26-letter Latin base alphabet. A letter may have an accented written form, and a spelling unit can contain more than one letter. When spelling aloud, distinguish the conventional letter name, its position in the word and any attached mark.",
+        "detail": [
+          "Alphabetical ordering primarily follows the base letters from left to right. If all the early letters agree, compare the first position where the spellings differ. If a word begins identically to another but ends sooner, the shorter prefix normally comes first; dictionaries may separately handle marks and ligatures."
+        ],
+        "example": "In cœur, œ is a written ligature, not a separate base alphabet position. In étude the base sequence is E-T-U-D-E, yet formally typed copies retain the initial acute accent.",
+        "check": {
+          "prompt": "Would ou necessarily represent two independent vowel sounds in a word?",
+          "answer": "No. The two letters can act as one grapheme, often /u/."
+        }
+      },
+      {
+        "topic": "Acute and grave",
+        "title": "Choose accent aigu and accent grave",
+        "lesson": "Accent aigu marks é. Accent grave marks è, à or ù in the standard words discussed here. On large letters accents remain meaningful. Learn a word's exact spelling and identify grammatical contrasts when sound alone is insufficient.",
+        "detail": [
+          "Compare a 'has' with à 'to/at' and ou 'or' with où 'where'. É often signals /e/ and È often signals /ɛ/, but surrounding spelling and established word forms also matter. Do not change an accent solely because another speaker's realization sounds different."
+        ],
+        "example": "Analyze 'Où est Léa ?' as an interrogative où with a grave accent, verb est and proper name Léa with acute accent. In 'Léa a un livre', a has no accent because it is the verb form.",
+        "check": {
+          "prompt": "Which form joins the alternatives in 'un livre ___ un cahier'?",
+          "answer": "Ou, without the grave accent."
+        }
+      },
+      {
+        "topic": "Circumflex and diaeresis",
+        "title": "Distinguish circumflex and tréma",
+        "lesson": "The circumflex looks like a small roof: â, ê, î, ô, û. Its functions are word dependent and include historical or lexical distinctions. The tréma has two dots and in many beginner examples signals that adjacent vowel letters are not read as their ordinary group.",
+        "detail": [
+          "Compare mur 'wall' with mûr 'ripe', and mais 'but' with maïs 'corn'. Orthographic reforms allow alternative spellings in some words, so avoid declaring a general rule that every circumflex may be removed. Preserve known contrasts and verify lexical forms."
+        ],
+        "example": "Mark a dictation sentence 'Le fruit est mûr, mais le maïs pousse encore.' The circumflex identifies the ripeness adjective; mais joins clauses, while maïs names the grain and has a tréma.",
+        "check": {
+          "prompt": "Which mark differentiates naïf from an unaccented transcription?",
+          "answer": "The tréma on i."
+        }
+      },
+      {
+        "topic": "C, G and consonant spelling",
+        "title": "Check contextual consonant values",
+        "lesson": "C before e, i or y is frequently soft /s/, while before a, o or u it ordinarily has a hard /k/ reading. Ç preserves /s/ before a back vowel letter in spellings such as garçon. G can likewise alternate between hard /g/ and soft /ʒ/.",
+        "detail": [
+          "GU before E or I can secure hard /g/. Adding E before a back vowel may preserve soft G, as in mangeons. These are explanations of regular contexts rather than substitutes for dictionary checking of less common lexical exceptions."
+        ],
+        "example": "Compare gare, girafe and guerre. Gare has hard G before A, girafe has soft G before I, and the U in guerre helps G stay hard before E. In 'nous mangeons', the inserted E preserves soft G before O.",
+        "check": {
+          "prompt": "Why does citron normally start /s/ without a cedilla?",
+          "answer": "The following I creates the regular soft-C context."
+        }
+      },
+      {
+        "topic": "Letter combinations",
+        "title": "Read common spelling groups",
+        "lesson": "Spelling groups can represent sounds not predicted by reading each letter alone. Examples include ou /u/, eau /o/, ph /f/ and gn /ɲ/ in familiar words. Nasal vowel spellings often use N or M as part of the graphic pattern rather than an independently heard final consonant.",
+        "detail": [
+          "From sound back to spelling, several written groupings may compete. Meaning and lexical knowledge distinguish seau 'bucket' from saut 'jump'. Treat examples as documented patterns rather than claims that all groups behave identically in every environment."
+        ],
+        "example": "For 'Le bateau transportait un seau', EAU supplies the ordinary vowel in bateau and seau. If the sentence instead describes a jump, select saut rather than reproducing the spelling of seau simply because they rhyme.",
+        "check": {
+          "prompt": "Which spelling group marks the palatal nasal sound in ligne?",
+          "answer": "Gn."
+        }
+      },
+      {
+        "topic": "Elision and contractions",
+        "title": "Apply elision and contractions",
+        "lesson": "Common forms such as le, la, je, ne and que may lose a final vowel before an appropriate vowel-initial word or h muet. The apostrophe marks the omitted vowel. H aspiré blocks this in otherwise similar contexts, so check which H-initial nouns behave which way.",
+        "detail": [
+          "Separate elision from article contractions: à + le → au, à + les → aux, de + le → du, de + les → des. Before l’, retain à l’ or de l’. A hyphen in question inversion is not an apostrophe marking deletion."
+        ],
+        "example": "Compare l’homme with le héros, and au musée with à l’école. The first contrast illustrates H behavior; the second separates a contraction involving le from an elided article.",
+        "check": {
+          "prompt": "How would you write ne before arrive?",
+          "answer": "N’arrive; retain the apostrophe and write the form connected to arrive."
+        }
+      },
+      {
+        "topic": "Homophones in writing",
+        "title": "Use grammar to choose a homophone",
+        "lesson": "Find the grammatical job and sentence meaning. Ont is a form of avoir, on is a pronoun, sont is a form of être, and son is a possessive determiner. Et coordinates; est is a verb form. Ces points to items; ses indicates possession.",
+        "detail": [
+          "Use replacement probes rather than sound alone: replace the suspected a with avait; replace et with the idea ‘and also’; identify whether the noun is the speaker's or merely being pointed out. Context can leave a genuine ambiguity, in which case ask for clarification."
+        ],
+        "example": "In 'Ils ont rangé leurs livres et leur salle est propre', ont anchors the first verb phrase, et connects propositions, and est expresses a state. None can be chosen correctly from isolated sound alone.",
+        "check": {
+          "prompt": "Which spelling fits 'Je me demande ___ est le cahier'?",
+          "answer": "Où, because the missing element asks about location."
+        }
+      },
+      {
+        "topic": "Number and endings",
+        "title": "Mark number and agreement in writing",
+        "lesson": "Written plural marking may remain silent or produce liaison only in some contexts. Regular nouns often add S, nouns ending in -eau typically add X, and many -al nouns form -aux. Existing final S, X or Z usually stays unchanged in the plural.",
+        "detail": [
+          "Adjectives ordinarily agree in gender and number with their head nouns. Verify irregular adjective forms and exceptions separately. To edit, mark the noun's features, inspect the determiner and then propagate agreement to the adjective."
+        ],
+        "example": "Edit 'les petit bateaus' to 'les petits bateaux'. Bateaux uses -eaux, while petits takes written plural S. In 'une porte ouverte' the feminine adjective matches porte.",
+        "check": {
+          "prompt": "How do you write plural 'a small newspaper' as 'small newspapers'?",
+          "answer": "De petits journaux; journal takes -aux and petit takes plural S."
+        }
+      },
+      {
+        "topic": "Capitals punctuation and typography",
+        "title": "Keep marks under capitalization and punctuation",
+        "lesson": "A capital does not erase an acute, grave, circumflex, diaeresis or cedilla. Proper names normally carry their initial capital and exact marks. In ordinary running French, month names are generally lowercase except where positional or formatting rules apply.",
+        "detail": [
+          "Distinguish the apostrophe, hyphen, direct question mark and guillemets. France French typography typically uses appropriate spacing around guillemets and before high punctuation, but digital tools and local style manuals vary. Preserve spelling regardless of device typography."
+        ],
+        "example": "Compare 'Où va-t-elle ?' with 'L’école ouvre.' The linking T in the first has two hyphens, while l’ in the second contains an apostrophe. Capital É in ÉTUDE retains the acute.",
+        "check": {
+          "prompt": "Which mark should remain when garçon is written GARÇON?",
+          "answer": "The cedilla should remain on Ç."
+        }
+      },
+      {
+        "topic": "Editing and dictation",
+        "title": "Check spelling against meaning in editing",
+        "lesson": "Edit in passes: inspect the intended word and grammatical function, then accents, apostrophes, contextual consonants, written agreement, punctuation and capitalization. Clear pronunciation is not enough to reconstruct a reliable text when several spellings sound alike.",
+        "detail": [
+          "Use institutional advice for common typography and a reliable dictionary for specific forms. Treat dictation as a context task: understand the sentence before deciding a homophone and preserve names and variants as supplied when correct."
+        ],
+        "example": "Edit 'Ils on visite le ecole' to 'Ils ont visité l’école'. Auxiliary ont belongs with ils; visité marks the past participle; vowel-initial école retains its acute and accepts the elided article.",
+        "check": {
+          "prompt": "How do you write 'Léa bought corn'?",
+          "answer": "Léa a acheté du maïs."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE official programme and 100-level course roster",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/"
+      },
+      {
+        "title": "Académie française: questions de langue, including capitalization and accent marks",
+        "url": "https://www.academie-francaise.fr/questions-de-langue"
+      },
+      {
+        "title": "Académie française: l’apostrophe",
+        "url": "https://www.academie-francaise.fr/lapostrophe"
+      },
+      {
+        "title": "Académie française: question inversion and hyphenation",
+        "url": "https://www.academie-francaise.fr/y-til"
+      },
+      {
+        "title": "Dictionnaire de l’Académie française",
+        "url": "https://www.dictionnaire-academie.fr/"
+      }
+    ],
+    "url": "/study-resources/guides/frn-103-french-alphabets-and-orthography-i"
+  },
+  {
+    "code": "FUOYE-THA 107",
+    "title": "FUOYE-THA 107: Introduction to Media Arts revision guide",
+    "slug": "fuoye-tha-107-introduction-to-media-arts",
+    "sections": [
+      {
+        "topic": "Media forms",
+        "title": "Start from what the medium makes available",
+        "lesson": "A still, a recorded voice, a projected video and an interactive work give audiences different kinds of access. A photographer selects one frame, a radio producer composes sound over time, and an installation can respond to a visitor.",
+        "detail": [
+          "A change from one medium to another requires redesign rather than transcription alone. Consider what carries location, chronology, emphasis, emotion and instructions in each form."
+        ],
+        "example": "A poster tells a route through a colored floor plan. To adapt it as an audio guide, give landmarks and sequence the directions instead of simply saying 'follow the red path'.",
+        "check": {
+          "prompt": "How does a recording of a live show differ from the live event?",
+          "answer": "Viewers see and hear what the recording's choices captured, not every viewpoint available in the original space."
+        }
+      },
+      {
+        "topic": "Composition and mise-en-scene",
+        "title": "Read a frame as visible organization",
+        "lesson": "Mise-en-scène covers staged visual material: setting, objects, actor placement, costume, makeup and how the space is lit. Balance, lines, negative space and color relationships guide attention.",
+        "detail": [
+          "Do not reduce each choice to a universal meaning. Consider what the environment and sequence establish and check how practical conditions change what the camera sees."
+        ],
+        "example": "A yellow envelope becomes the only high-chroma object in a gray interior. Test whether its contrast attracts attention without obscuring the actor's gesture nearby.",
+        "check": {
+          "prompt": "How might emptiness in a frame operate as design?",
+          "answer": "It can direct attention, suggest distance or tension, and support a relationship to what fills the space."
+        }
+      },
+      {
+        "topic": "Camera framing and viewpoint",
+        "title": "Choose and interpret viewpoint",
+        "lesson": "Shot scales range from wider contextual views to close details. A pan rotates left or right, a tilt rotates vertically, and a traveling camera changes physical point of observation. Zoom changes framing without necessarily moving the camera.",
+        "detail": [
+          "Evaluate framing, angle, depth of field and movement together. A viewer can be invited to share a character's view through surrounding shots, not merely through the camera's focal length."
+        ],
+        "example": "Open with a wide view of two figures across a platform, then use a closer framing for an exchange of glances. The opening identifies geography; the cut selects detail for emphasis.",
+        "check": {
+          "prompt": "Why would a traveling approach alter relations between near and far objects differently from zoom?",
+          "answer": "Physical translation changes the vantage point and relative perspective, while zoom primarily changes framing from the same position."
+        }
+      },
+      {
+        "topic": "Editing and continuity",
+        "title": "Build relations between shots",
+        "lesson": "A cut immediately replaces one shot with another, while a dissolve overlaps images during a transition. An editor can cross-cut actions, preserve ordinary continuity or make discontinuity apparent on purpose.",
+        "detail": [
+          "Match on action and consistent screen direction help orientation. Eyeline matches can connect looking and what is seen. In documentary work, edits that imply relationships or reactions must remain ethically defensible."
+        ],
+        "example": "An actor begins turning a handle in a wide shot and completes the turn in a closer shot. If timing and screen direction agree, the viewer reads one continuous action.",
+        "check": {
+          "prompt": "What is the risk of placing a separately recorded reaction shot after a statement?",
+          "answer": "It can falsely imply that the behavior was an immediate reaction to that statement."
+        }
+      },
+      {
+        "topic": "Sound and perspective",
+        "title": "Listen for source, distance and timing",
+        "lesson": "Diegetic sounds belong to the represented story world. A score heard only by viewers is ordinarily nondiegetic. A sound can be diegetic without its source being visible.",
+        "detail": [
+          "Production and postproduction combine recorded dialogue, ambient tone, sound effects, Foley and music. Build intelligibility through level and spectrum checks and use captions for relevant speech and sound."
+        ],
+        "example": "Bridge to a new room by letting its familiar alarm begin in the previous picture. The sound invites viewers to connect the adjoining moments before they see the new place.",
+        "check": {
+          "prompt": "Why would an editor record a location's room tone?",
+          "answer": "It supplies ambient sound that can smooth changes between edited dialogue takes."
+        }
+      },
+      {
+        "topic": "Narrative and viewpoint",
+        "title": "Separate story events from their delivery",
+        "lesson": "Chronology and presentation need not match. A flashback returns to an earlier event; ellipsis omits a span; restricted viewpoint can delay what viewers learn. Compare what the narrative shows with what its narrator says.",
+        "detail": [
+          "Goals, choices and obstacles can be expressed without explanation. Recurrence can establish motifs, and dramatic irony can emerge when viewers know something a character does not."
+        ],
+        "example": "A student enters a meeting after viewers already saw the cancellation message. The audience can anticipate the mistake while the student cannot. That gap is a source of dramatic irony.",
+        "check": {
+          "prompt": "If a film jumps from a request to the next day's response, must the omitted events have happened in no time?",
+          "answer": "No. An ellipsis leaves fictional time unshown, not necessarily nonexistent."
+        }
+      },
+      {
+        "topic": "Production workflow",
+        "title": "Plan, shoot and preserve editable materials",
+        "lesson": "Preproduction organizes rights, schedules, casting, location and the shots or scenes needed. Storyboards communicate visual ideas; shot lists help track coverage. During shooting label takes and document continuity.",
+        "detail": [
+          "After recording, verify and back up original assets; organize versions and preserve editable working files, captions and a master. Review test exports on intended devices rather than trusting a single workstation."
+        ],
+        "example": "The same mug appears in two dialogue angles recorded on separate days. A continuity photo and record keep its position and fill level consistent if the changing level is not part of the story.",
+        "check": {
+          "prompt": "Why back up sources before clearing a card?",
+          "answer": "A verified separate copy protects footage and audio against irreversible data loss."
+        }
+      },
+      {
+        "topic": "Digital media and distribution",
+        "title": "Understand practical digital delivery",
+        "lesson": "Resolution counts image pixels; aspect ratio describes the frame's proportions; frame rate counts images per second. Delivery bitrate and compression affect file size and visual or audio fidelity.",
+        "detail": [
+          "Shape important titles with margins that survive the planned crop, and test device legibility. Preserve a high-quality master and make platform-specific exports with accessible text and useful metadata."
+        ],
+        "example": "A 1920-by-1080 frame has a 16:9 ratio. A square crop can remove horizontal signs near the edges; move essential information into a safe central area or make a dedicated composition.",
+        "check": {
+          "prompt": "Does a high view count prove people completed the intended action?",
+          "answer": "No. Measure exposure separately from behavior, such as opening a guide or starting practice."
+        }
+      },
+      {
+        "topic": "Representation and ethics",
+        "title": "Treat representation and permissions as artistic responsibilities",
+        "lesson": "Audiovisual works select whose viewpoints and experiences become visible. Criticism can analyze patterns of agency, framing and omission without claiming one example speaks for everyone.",
+        "detail": [
+          "Credit is not the same as permission. Validate licence terms and purpose-specific agreements before reuse. Mark editorial reconstructions and guard against changes that distort interview meaning or disclose vulnerable participants unnecessarily."
+        ],
+        "example": "An interviewee approves a class screening. Before using their image in a commercial advertisement, obtain authorization for that distinct use or select different footage.",
+        "check": {
+          "prompt": "When can a reenacted scene appear responsibly in documentary work?",
+          "answer": "When its nature as a reconstruction is made clear rather than presented as unmediated eyewitness material."
+        }
+      },
+      {
+        "topic": "Viewing and criticism",
+        "title": "Make a defensible argument from viewing evidence",
+        "lesson": "Record time stamps, version and description before interpreting. Formal analysis explains how framing, rhythm, staging or sound produces an effect; synopsis describes events more generally.",
+        "detail": [
+          "Support claims with concrete details and compare alternatives. Audience reactions are separate evidence from intended effects. Use bounded claims when views, comments or observations represent only part of an audience."
+        ],
+        "example": "The ending holds on an empty bench for twelve seconds. You may argue that the duration puts weight on absence, but that is a reasoned interpretation, not a documented fact about the filmmaker's private motive.",
+        "check": {
+          "prompt": "Why specify the version of an edited work?",
+          "answer": "Timing, context and sequence can differ across versions and affect the evidence for a claim."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Theatre and Media Arts official course roster",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-theatre-and-media-arts/"
+      },
+      {
+        "title": "Russell Leigh Sharman, University of Arkansas: Moving Pictures",
+        "url": "https://uark.pressbooks.pub/movingpictures/"
+      }
+    ],
+    "url": "/study-resources/guides/fuoye-tha-107-introduction-to-media-arts"
+  },
+  {
+    "code": "LIS 115",
+    "title": "LIS 115: Foundations of Library & Information Science revision guide",
+    "slug": "lis-115-foundations-of-library-and-information-science",
+    "references": [
+      {
+        "title": "FUOYE official course roster",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-library-and-information-science-education/"
+      },
+      {
+        "title": "IFLA–UNESCO Public Library Manifesto",
+        "url": "https://www.ifla.org/public-library-manifesto/"
+      },
+      {
+        "title": "Library of Congress MARC formats",
+        "url": "https://www.loc.gov/marc/"
+      }
+    ],
+    "sections": [
+      {
+        "topic": "Library types and mandates",
+        "title": "Library types and mandates",
+        "lesson": "A library's mandate shapes its users, collections and services. Public libraries serve communities broadly, academic libraries support research and learning, school libraries serve their school communities, and special libraries serve narrower professional or institutional purposes.",
+        "detail": [
+          "One institution can contribute to public education and research simultaneously. Classify it by its primary responsibility and governance rather than by a single service such as providing computers."
+        ],
+        "example": "A hospital library prioritizes evidence resources and staff information needs. A local public library may also offer health information, but it serves a wider audience and range of goals.",
+        "check": {
+          "prompt": "Why do academic and public libraries sometimes hold the same book?",
+          "answer": "Their respective audiences may both benefit from it, even though the institutions have different primary mandates."
+        }
+      },
+      {
+        "topic": "Collections and development",
+        "title": "Collections and development",
+        "lesson": "Collection development is a continuing cycle of selection, acquisition, evaluation, retention and withdrawal. A written policy connects subject scope, language, formats and budget to institutional purpose and user needs.",
+        "detail": [
+          "Demand is one input rather than the only measure of value. Consider barriers to access, curriculum needs, diverse perspectives, heritage requirements, condition, duplication and sustainability."
+        ],
+        "example": "Three old textbooks carry outdated safety guidance, while a local history collection includes fragile rare material. Recency has different weight in each case; update outdated practical guidance while considering preservation of valuable historical records.",
+        "check": {
+          "prompt": "What does a collection policy make explicit?",
+          "answer": "Selection, access, retention and review criteria tied to the library's mission and resources."
+        }
+      },
+      {
+        "topic": "Bibliographic description and controlled access",
+        "title": "Bibliographic description and controlled access",
+        "lesson": "Bibliographic description identifies and distinguishes resources. A functional record may contain title, responsibility statement, edition, publication, identifiers, subjects, and notes. Holdings answer practical availability and location questions.",
+        "detail": [
+          "Controlled access points improve consistency for names or concepts. Variant forms and aliases can redirect searches without changing what was printed on the source. More specific entries should reflect the resource, not merely convenient search terms."
+        ],
+        "example": "Two newspapers share a title but had different cities of publication. Record the correct place and dates and establish distinct access points if needed so readers can select the right publication.",
+        "check": {
+          "prompt": "How is a subject access point different from a title?",
+          "answer": "A subject represents aboutness; the title identifies how the work is named."
+        }
+      },
+      {
+        "topic": "Classification and searching",
+        "title": "Classification and searching",
+        "lesson": "Classification arranges materials using structured relationships among topics; indexing supplies searchable terms, which may be drawn from controlled vocabularies or text. Physical shelf order is not the same as the order of search relevance.",
+        "detail": [
+          "Retrieval trades off precision, which concerns how many found items are relevant, and recall, which concerns how much relevant material was retrieved. Boolean operators and facets may help, but their behavior should be verified in the actual tool."
+        ],
+        "example": "A course query retrieves 10 articles, of which six are relevant; later review finds two further relevant articles were missed. Precision is 6/10; recall is 6/8 relative to that judged pool.",
+        "check": {
+          "prompt": "When can an OR query be valuable?",
+          "answer": "When alternatives express the same concept and authors use different terms."
+        }
+      },
+      {
+        "topic": "Reference and reader services",
+        "title": "Reference and reader services",
+        "lesson": "Reference work helps users formulate questions, identify resources, and use evidence. A reference interview clarifies the task, time constraints, audience and level before the librarian recommends a reasonable information path.",
+        "detail": [
+          "Good reader services promote independence and equitable access. A staff member can support a user without doing their assessed work or disclosing private information; when specialist decisions exceed the service remit, refer appropriately."
+        ],
+        "example": "A student asks for a source on “development.” Ask about discipline, geography and assignment expectations, suggest a starting index, and demonstrate how to narrow results instead of dumping dozens of links.",
+        "check": {
+          "prompt": "What makes a clarification useful in reference work?",
+          "answer": "It reveals a constraint or intention that changes what sources would be appropriate."
+        }
+      },
+      {
+        "topic": "Preservation, conservation and access",
+        "title": "Preservation, conservation and access",
+        "lesson": "Preservation policies protect the usability of collections over time; conservation may focus on treating physical deterioration. Choices should reflect risk, significance, professional skill and how an intervention affects the object.",
+        "detail": [
+          "Digital preservation is more than keeping a file somewhere. Sustainable practice includes verified copies, integrity checks, useful metadata, recovery planning and periodic attention to formats and access."
+        ],
+        "example": "A unique local leaflet is fragile. Use safe storage and handling, record its provenance, and check access rights before producing a reading copy. A scan can reduce handling without becoming a reason to neglect the original.",
+        "check": {
+          "prompt": "Why may a digital access copy and a master differ?",
+          "answer": "A master preserves fidelity and completeness, while the access copy may be optimized for delivery."
+        }
+      },
+      {
+        "topic": "Archives, records and provenance",
+        "title": "Archives, records and provenance",
+        "lesson": "Records document actions or decisions; an archive may retain selected records for lasting evidentiary, historical or institutional value. Provenance describes origin and context. Original order can support interpretation where a meaningful order has survived.",
+        "detail": [
+          "An archival finding aid identifies groups, series and context rather than necessarily describing every item separately. Rights, privacy and retention rules affect access and disposal decisions."
+        ],
+        "example": "A university retains several boxes from a project office. Record the creating office and preserve the original meaningful series structure instead of mixing unrelated projects by individual keyword.",
+        "check": {
+          "prompt": "Why preserve provenance in an archive?",
+          "answer": "It helps users understand who created records, why they exist, and how to interpret relationships."
+        }
+      },
+      {
+        "topic": "Access, equity and information ethics",
+        "title": "Access, equity and information ethics",
+        "lesson": "A library's public mission includes equitable access and appropriate protection of private information. Intellectual freedom invites diverse perspectives; professionally administered selection does not guarantee that every available work will be acquired.",
+        "detail": [
+          "Privacy, copyright, permissions and accessibility can affect how information is shared. Separate ability to access an item from a legal or ethical right to republish it. Use authorized policy rather than assumptions where duties conflict."
+        ],
+        "example": "A donor asks to remove a lawful book solely because they dislike an argument. Staff should use the documented collection and review criteria while respecting the reader's right to choose what to read.",
+        "check": {
+          "prompt": "What is one difference between equal and equitable service?",
+          "answer": "Equal service can mean the same inputs; equitable service addresses differing barriers to meaningful access."
+        }
+      },
+      {
+        "topic": "Information organizations and professional roles",
+        "title": "Information organizations and professional roles",
+        "lesson": "Library and information work can involve acquisitions, description, reference, classroom support, technical services, archival care and administration. Roles often overlap, but specialist decisions should follow relevant responsibilities and competence.",
+        "detail": [
+          "Professional principles include accuracy, confidentiality, responsible stewardship, collaboration and commitment to continued learning. Institutional policy and reliable documentation let teams coordinate across units."
+        ],
+        "example": "At a small branch, one librarian may conduct reference, assign metadata and inspect stock. Declare which responsibility applies to each problem so record design does not become confused with advice or finance.",
+        "check": {
+          "prompt": "Who should approve a policy decision requiring formal authority?",
+          "answer": "The appropriate accountable institutional role under the governing procedure, informed by professional advice and evidence."
+        }
+      },
+      {
+        "topic": "Evaluation and future directions",
+        "title": "Evaluation and future directions",
+        "lesson": "Evaluation asks whether resources and services meet defined needs. Loan events, attendance, successful tasks, satisfaction and equitable reach illuminate different parts of the service.",
+        "detail": [
+          "Libraries adapt to new formats, platforms and user expectations while retaining durable principles such as accuracy, privacy and stewardship. Pilot changes and compare meaningful outcomes and burdens before wide rollout."
+        ],
+        "example": "A library pilots SMS pickup notifications after users miss reservation windows. Compare timely pickups among consenting participants, review privacy and message failures, and keep viable alternatives for students without phones.",
+        "check": {
+          "prompt": "Why are physical visitor totals insufficient for assessing a modern library?",
+          "answer": "They exclude digital services and do not show equitably completed information tasks."
+        }
+      }
+    ],
+    "url": "/study-resources/guides/lis-115-foundations-of-library-and-information-science"
+  },
+  {
+    "code": "MCM 103",
+    "title": "MCM 103: Introduction to Advertising revision guide",
+    "slug": "mcm-103-introduction-to-advertising",
+    "sections": [
+      {
+        "topic": "Advertising and related communication",
+        "title": "Advertising and related communication",
+        "lesson": "Advertising is organised communication placed to bring an identifiable message to an audience, typically with paid media exposure. Distinguish it from PR, unpaid editorial coverage, selling conversations and promotions. A campaign may use several instruments without blurring the commercial relationship.",
+        "detail": [
+          "The discount is a temporary sales inducement, even when it is advertised.",
+          "The company did not buy or control the editorial placement.",
+          "The business controls the site as a communication channel.",
+          "Individual interaction distinguishes personal selling from one-to-many exposure.",
+          "Brand perceptions extend beyond one creative asset or placement.",
+          "Sponsor identification supports transparency and accountability.",
+          "Advertising techniques can support public awareness objectives as well as sales."
+        ],
+        "example": "A bookshop pays a station to run an announcement, provides interview access to a reporter and offers a limited discount. The slot is advertising, the journalist's independent interview is coverage, and the discount is a sales promotion.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A bookshop pays a station to run an announcement, provides interview access to a reporter and offers a limited discount. The slot is advertising, the journalist's independent interview is coverage, and the discount is a sales promotion."
+        }
+      },
+      {
+        "topic": "Objectives and the campaign brief",
+        "title": "Objectives and the campaign brief",
+        "lesson": "A brief defines the problem, audience, measurable objective, message, proof, constraints and deliverables. Distinguish communications objectives from commercial outcomes influenced by design, price and product. Clear success criteria reduce retrospective rationalisation.",
+        "detail": [
+          "Budget is a constraint that shapes choices without establishing effectiveness.",
+          "Deliverables are outputs, whereas objectives state intended effects.",
+          "The desired audience response gives direction to subsequent choices.",
+          "Feasibility depends on evidence, available means and timing.",
+          "Knowledge of the option evaluates the stated awareness goal.",
+          "A constraint sets a requirement; a concept offers an expressive approach.",
+          "Diagnosis helps avoid spending on a message that cannot address the underlying problem."
+        ],
+        "example": "A laundromat wants students to recognise its new collection hours. The brief asks for a six-week campaign with truthful location and hours, a timed awareness target and a separate count of bookings.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A laundromat wants students to recognise its new collection hours. The brief asks for a six-week campaign with truthful location and hours, a timed awareness target and a separate count of bookings."
+        }
+      },
+      {
+        "topic": "Audience evidence and segmentation",
+        "title": "Audience evidence and segmentation",
+        "lesson": "Segmentation describes relevant differences in need, behaviour or access, not immutable stereotypes. Use observations, interviews and data proportionately and acknowledge limitations. Choose a primary group for a campaign with a specific useful message, without collecting unnecessary personal data.",
+        "detail": [
+          "Current customers may differ from prospective or unaware audiences.",
+          "Actionable insights connect a specific need to a communication decision.",
+          "Primary and secondary roles reflect campaign priority rather than absolute access.",
+          "Connectivity affects whether a message can be received.",
+          "The observation directly measures use in the intended context.",
+          "Transparent sampling information prevents overstated claims.",
+          "Qualitative evidence can explain why measured behaviours occur."
+        ],
+        "example": "A survey suggests commuting students often miss late closings. Verify the pattern using a wider sample and plan clear daytime pickup information rather than treating all students as having identical schedules.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A survey suggests commuting students often miss late closings. Verify the pattern using a wider sample and plan clear daytime pickup information rather than treating all students as having identical schedules."
+        }
+      },
+      {
+        "topic": "Positioning and value proposition",
+        "title": "Positioning and value proposition",
+        "lesson": "Positioning is the place an offer aims to occupy relative to alternatives in an audience's mind. A useful proposition states who it serves, what benefit matters and why it is credible. Product features become meaningful when connected to a real audience need.",
+        "detail": [
+          "Comparative claims require relevant comparable evidence.",
+          "Positioning rests on fit between audience need and differentiated value.",
+          "Defensible differentiation can be narrower and backed by facts.",
+          "Vague superlatives do not tell the audience what practical value to expect.",
+          "Support lets the audience assess why the promise is credible.",
+          "Specific verified conditions avoid a universal unsupported promise.",
+          "Reference alternatives should reflect the audience's actual choices."
+        ],
+        "example": "A laundry service operating near classes might promise predictable same-day pickup for eligible loads. State cut-off and capacity rather than calling the service fastest in town without comparable evidence.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A laundry service operating near classes might promise predictable same-day pickup for eligible loads. State cut-off and capacity rather than calling the service fastest in town without comparable evidence."
+        }
+      },
+      {
+        "topic": "Copy and creative choices",
+        "title": "Copy and creative choices",
+        "lesson": "Good creative work combines a clear message, recognizable sponsor and intended action with the medium's constraints. A headline invites attention but cannot contradict supporting terms. Human editing verifies information, reading order, accessibility and consistency across placements.",
+        "detail": [
+          "An unavoidable fee materially changes what the offer costs.",
+          "Hierarchy helps readers find the most important information quickly.",
+          "Responsive format changes can hide required details.",
+          "Specific reliable details reduce interpretation burden.",
+          "Individual testimony does not establish typical outcomes.",
+          "Brief exposures benefit from one memorable, relevant message.",
+          "Scarcity claims should reflect verifiable constraints."
+        ],
+        "example": "On a phone-first workshop poster, lead with the session title and who it is for. Put time, venue and accessible sign-up details directly below. Check the final exported dimensions rather than judging in a design editor alone.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "On a phone-first workshop poster, lead with the session title and who it is for. Put time, venue and accessible sign-up details directly below. Check the final exported dimensions rather than judging in a design editor alone."
+        }
+      },
+      {
+        "topic": "Media choice and planning",
+        "title": "Media choice and planning",
+        "lesson": "Media selection combines audience habits, geography, context, format and cost. Reach counts distinct exposure; frequency measures repeated contact. Compare channels against a shared objective and account for overlap and uncertain metrics.",
+        "detail": [
+          "Subtract overlap once from the sum: 100 plus 100 minus 40 equals 160.",
+          "Frequency equals impressions divided by unique people reached in the same measurement.",
+          "Media context limits how audiences can receive and act on a message.",
+          "Context and foot traffic can affect useful exposure but do not prove outcomes.",
+          "Clear booking records allow placement verification against the media plan.",
+          "Audio is usable in contexts where a screen is unavailable.",
+          "Available proxy counts should not silently replace meaningful success criteria."
+        ],
+        "example": "A weekly market wants local traders to announce opening hours. Choose channels people can access nearby, include legible days and location, and measure useful awareness rather than merely counting printed copies.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A weekly market wants local traders to announce opening hours. Choose channels people can access nearby, include legible days and location, and measure useful awareness rather than merely counting printed copies."
+        }
+      },
+      {
+        "topic": "Advertising economics and metrics",
+        "title": "Advertising economics and metrics",
+        "lesson": "Clear costs require the unit and denominator: per thousand impressions, per click, per valid lead or per sale. Exposures are not guaranteed actions. Numerical evidence is strongest when tracking definitions, attribution coverage and baseline limitations are explicit.",
+        "detail": [
+          "80 divided by 4,000 equals 0.02.",
+          "Divide the verified spend by the number of counted enquiries.",
+          "The same person can generate multiple counted impressions.",
+          "The relevant ratio is 20 divided by 200.",
+          "Concurrent changes limit causal claims without additional design or evidence.",
+          "Tags assist source tracking but do not observe every outcome or replace safe data handling.",
+          "Gross revenue divided by advertising spend equals four; this is not net profit."
+        ],
+        "example": "A campaign spends ₦12,000 and records 6,000 verified impressions. CPM is ₦2,000. If 120 visitors click, CTR is two per cent and cost per click is ₦100, assuming metrics cover the same campaign period.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A campaign spends ₦12,000 and records 6,000 verified impressions. CPM is ₦2,000. If 120 visitors click, CTR is two per cent and cost per click is ₦100, assuming metrics cover the same campaign period."
+        }
+      },
+      {
+        "topic": "Ethics and consumer protection",
+        "title": "Ethics and consumer protection",
+        "lesson": "Honest advertising makes material terms visible, distinguishes sponsored material, respects privacy, and supports objective claims with sound evidence. Consider foreseeable harm, compatibility with applicable standards, and fair access. Correct known material mistakes instead of quietly letting users rely on them.",
+        "detail": [
+          "Consumers need a relevant, defensible basis for a savings comparison.",
+          "Data minimisation and informed choice reduce unnecessary risk.",
+          "Claims need substantive support from all relevant information, not cherry-picking.",
+          "People need accurate conditions to decide if participation is worthwhile.",
+          "A visible disclosure supports recognition of commercial influence.",
+          "Safety and truthfulness require evidence and review before release.",
+          "Corrections should reach audiences who could otherwise rely on misinformation."
+        ],
+        "example": "If a promotion says all refills are included but only one refill is included, revise the claim and inform people who received the misleading version. Preserve a record of corrected terms.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "If a promotion says all refills are included but only one refill is included, revise the claim and inform people who received the misleading version. Preserve a record of corrected terms."
+        }
+      },
+      {
+        "topic": "Research and evaluation design",
+        "title": "Research and evaluation design",
+        "lesson": "Evaluate with a stated goal, comparable baseline and suitable time window. Test a limited change and examine uncertainties, not just apparent differences. Qualitative checks inform clarity; outcome measures track observed actions or attitudes without alone proving causation.",
+        "detail": [
+          "Proportions account for different group sizes, though sampling limitations still matter.",
+          "Predefinition reduces selective interpretation and clarifies priorities.",
+          "Engagement metrics should not substitute for the intended outcome.",
+          "Paraphrasing exposes interpretation errors early.",
+          "A documented stimulus links outcomes to the tested material.",
+          "Suspicious event patterns warrant checking traffic quality, not immediate causal conclusions.",
+          "Reliable comparison requires measurement equivalence or clear caveats."
+        ],
+        "example": "Compare two truthful first lines on otherwise similar flyers shown to comparable audiences. Predefine guide visits as the main measure, then consider whether different events or placements interfered.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "Compare two truthful first lines on otherwise similar flyers shown to comparable audiences. Predefine guide visits as the main measure, then consider whether different events or placements interfered."
+        }
+      },
+      {
+        "topic": "Integrated delivery and campaign review",
+        "title": "Integrated delivery and campaign review",
+        "lesson": "Coordinate offer, copy, visual assets, placement, booking and fulfillment. Keep a shared message and source of truth for changes, while tailoring executions to channel and audience needs. Review the campaign's outputs and results, record what changed, and retain only information needed for purpose.",
+        "detail": [
+          "Version control and explicit sign-off protect accuracy across channels.",
+          "Actual delivery evidence should be separate from the booked plan.",
+          "Campaign completion requires real functionality on the destination.",
+          "Delivering what was advertised protects people and the sponsor's credibility.",
+          "Common proposition and tailored presentation are compatible parts of integration.",
+          "Material customer-impacting errors require intervention.",
+          "Retrospectives turn evidence and limits into actionable learning."
+        ],
+        "example": "A café's weekend event is rescheduled. Update posters, owned pages and booked announcements before sending another invite. Check that sign-up and venue capacity reflect the new date, then record any unresolved old placements.",
+        "check": {
+          "prompt": "Explain the main decision in the worked example and name the evidence that would change it.",
+          "answer": "A café's weekend event is rescheduled. Update posters, owned pages and booked announcements before sending another invite. Check that sign-up and venue capacity reflect the new date, then record any unresolved old placements."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE course roster",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-mass-communication/"
+      },
+      {
+        "title": "OpenStax Principles of Marketing",
+        "url": "https://openstax.org/details/books/principles-marketing"
+      }
+    ],
+    "url": "/study-resources/guides/mcm-103-introduction-to-advertising"
+  },
+  {
+    "code": "YOR 101",
+    "title": "YOR 101: Introduction to Yoruba Language and Orthography",
+    "slug": "yor-101-introduction-to-yoruba-language-and-orthography",
+    "sections": [
+      {
+        "topic": "Alphabet and script",
+        "title": "Read the Standard Yorùbá alphabet",
+        "lesson": "Standard Yorùbá uses a Latin-based alphabet conventionally taught with 25 entries: a, b, d, e, ẹ, f, g, gb, h, i, j, k, l, m, n, o, ọ, p, r, s, ṣ, t, u, w, y. Gb is treated as one consonant unit even though it has two typed letters.",
+        "detail": [
+          "Retain distinctive underdots in both uppercase and lowercase. Ẹ and Ọ contrast with plain E and O; ṣ contrasts with s. The underdot is part of the letter, not a tone accent. Foreign names may retain spellings that do not follow the native inventory."
+        ],
+        "example": "Sort a copied list into three columns: base letter entries, accented tone-bearing forms, and foreign-name exceptions. Put gb with the base letters, ì with accented forms, and do not replace ṣ by generic English sh in normal Yorùbá text.",
+        "check": {
+          "prompt": "How is uppercase ọ written?",
+          "answer": "Ọ, still with the underdot."
+        }
+      },
+      {
+        "topic": "Oral vowels",
+        "title": "Identify oral vowel quality",
+        "lesson": "The seven standard oral vowel categories are written a, e, ẹ, i, o, ọ and u. In a broad phonetic analysis, e/ẹ and o/ọ contrast a closer and a more open vowel. The acute and grave above vowels indicate a distinct dimension of pitch, not those category distinctions.",
+        "detail": [
+          "Use a comparison matrix with columns for vowel quality, mark above and meaning; listen to the relevant standard variety rather than assuming English examples are exact equivalents. Keep marks below and above independently when editing."
+        ],
+        "example": "In ẹ́ and ẹ̀, vowel quality stays constant while tone changes. In ẹ́ and é, the acute stays constant while vowel quality changes. In ọ́ and ó the underdot again separates the two vowel categories.",
+        "check": {
+          "prompt": "Does dropping the dot from ọ́ merely change the tone?",
+          "answer": "No. The high accent can remain identical while the vowel category changes."
+        }
+      },
+      {
+        "topic": "Consonant contrasts",
+        "title": "Recognize distinctive consonants",
+        "lesson": "Yorùbá ordinary p and gb are commonly described as voiceless and voiced labial-velar stops respectively. Compare them with plain g and k using audio rather than single-letter English analogies. Ṣ broadly corresponds to /ʃ/, whereas plain s is a different category.",
+        "detail": [
+          "Broad IPA symbols provide general values; a recorded pronunciation can show variety and individual context. In exercises, use tongue position and voicing as comparative descriptions, not as replacements for listening. Y represents /j/ rather than the English name of the letter Y."
+        ],
+        "example": "Compare p, g, and gb in a chart. P is labial-velar and voiceless, g velar and voiced, and gb labial-velar and voiced. This shows why two strings beginning with G need not have the same onset.",
+        "check": {
+          "prompt": "Which letter represents the voiced labial-velar unit?",
+          "answer": "Gb."
+        }
+      },
+      {
+        "topic": "Tones and marks",
+        "title": "Mark and interpret the three tones",
+        "lesson": "The teaching convention distinguishes high with acute, low with grave, and mid usually without an accent. Treat a syllabic nasal as tone-bearing when that is the analysis. Keep lexical tone separate from loudness and phrase-level pitch effects.",
+        "detail": [
+          "Read a full word rather than merely scanning one diacritic. Context and pitch patterns interact; a word can retain its lexical marking even if pronunciation within a phrase shows a changed realization. In plain chat, high and low marks may be missing as well as mid being conventionally unmarked."
+        ],
+        "example": "In Yorùbá, the first o has no accent, ù has low tone, and á has high tone. In a teaching syllable comparison, bá versus bà changes the pitch mark but preserves B and A.",
+        "check": {
+          "prompt": "What tone is normally written on unaccented a in explicitly fully marked teaching text?",
+          "answer": "Mid; distinguish that case from casual text in which marks may simply have been skipped."
+        }
+      },
+      {
+        "topic": "Nasality and letter n",
+        "title": "Distinguish nasality and the functions of n",
+        "lesson": "Vowels can contrast in oral versus nasal quality. The IPA may mark nasalization with a tilde, while standard spelling commonly uses a following N in nasal vowel spellings. Letter N also occurs as a consonant and can represent a separate syllabic nasal in a different construction.",
+        "detail": [
+          "Do not count every printed N after a vowel as a coda or a separate syllable. Use the specific variety, recording and word analysis. Distinguish vowel nasalization from pitch, and avoid confusing straightforward orthographic conventions with competing analyses of inventories across variants."
+        ],
+        "example": "Compare IPA [a] and [ã] for an abstract oral/nasal distinction, then inspect the independent pedagogical marker ń. In that second form, the nasal itself carries the acute mark and functions as a syllabic element rather than a vowel-nasalization letter.",
+        "check": {
+          "prompt": "What two distinct properties would a nasal vowel with high tone exhibit?",
+          "answer": "Nasal airflow and a high pitch category."
+        }
+      },
+      {
+        "topic": "Syllable patterns",
+        "title": "Group sounds into syllables",
+        "lesson": "Introduce vowel-only V, consonant plus vowel CV, and syllabic nasal patterns. Standard Yorùbá native syllables often have an open shape. Count nuclei rather than letters. An orthographic digraph is not necessarily two onsets, and an accent cannot create a syllable by itself.",
+        "detail": [
+          "Analyze cited forms rather than declaring that all borrowed spellings or dialect forms share one surface structure. Adjacent vowel letters can be considered in context; connected speech may show processes different from careful isolated readings."
+        ],
+        "example": "In gbà, the letter group gb represents one onset and à the nucleus carrying low tone. In the classroom segmentation à-go, the first written syllable has only a vowel; the second has onset g and nucleus o.",
+        "check": {
+          "prompt": "Does the underdot plus accent in ọ̀ represent two syllables?",
+          "answer": "No. It represents one vowel nucleus with specified quality and tone."
+        }
+      },
+      {
+        "topic": "Familiar spelling and meaning",
+        "title": "Spell familiar words and everyday phrases",
+        "lesson": "Use high-frequency items to practice accurate reading: ìwé 'book', ọmọ 'child', ilé 'house', ilẹ̀ 'land/ground', ẹja 'fish', ọwọ́ 'hand' and owó 'money'. Each new entry should show precise marks and a context or example rather than one ambiguous translation alone.",
+        "detail": [
+          "Greeting and thanks expressions are meaningful social actions, not just vocabulary. Ẹ káàárọ̀ is a morning greeting, Ẹ káalẹ́ is a conventional evening greeting, Ẹ ṣé expresses thanks, and Ó dàbọ̀ works as a parting expression. Respectful or plural forms depend on the relationship and setting."
+        ],
+        "example": "A list containing 'I took owó' and 'Raise ọwọ́' makes the plain versus underdotted vowels useful in practice. Then annotate what the included verbs and context tell you about the intended meaning without assuming writing is the sole source of understanding.",
+        "check": {
+          "prompt": "Which word carries the dot distinction between ọ and o in the hand/money comparison?",
+          "answer": "Ọwọ́, hand, has underdotted vowels; owó, money, has plain o."
+        }
+      },
+      {
+        "topic": "Orthography in use",
+        "title": "Separate standard writing from regional use",
+        "lesson": "Standard orthography supports shared reading, but it does not define correct speech for every locality. A transcript can preserve what a speaker says, while an edited learning guide may choose normalized spelling and explicitly explain that choice.",
+        "detail": [
+          "Use sources and relevant speaker competence to check examples. Ask who may access recordings and how to credit contributors. Keep preferred names and culturally sensitive usages as provided when appropriate, and distinguish attributed data from examples composed for a lesson."
+        ],
+        "example": "For a conversation excerpt, prepare two rows: a transcription tracking the recorded delivery and a classroom spelling row labeled ‘standardized for practice’. Briefly note the differences and do not redraw accents unless the intended form is established.",
+        "check": {
+          "prompt": "Does one orthographic convention prove all regional accents pronounce the same words alike?",
+          "answer": "No. A shared written convention can coexist with varied speech."
+        }
+      },
+      {
+        "topic": "Typing and preservation",
+        "title": "Type and display diacritics carefully",
+        "lesson": "A learner may need both a dot below and a tone mark above the same vowel. Unicode allows such combinations; software can encode mechanically equivalent sequences differently. Canonical normalization preserves linguistic marks while making many equivalent representations comparable.",
+        "detail": [
+          "Keep exact spelling in teaching data and exact displayed results. If word search accepts an unmarked form for convenience, keep that folded representation separate from the authority text. Test accent placement on mobile devices with supported fonts and readable sizes."
+        ],
+        "example": "Compare ọ̀, ọ́ and ọ. A tolerant query may find candidate forms from o, but a result should display the exact word. If two copies of ọ́ look identical yet compare unequal, check canonical representation rather than erasing the diacritics.",
+        "check": {
+          "prompt": "Which detail should be kept when uppercasing ṣ?",
+          "answer": "Use Ṣ: preserve the underdot."
+        }
+      },
+      {
+        "topic": "Applying orthographic reasoning",
+        "title": "Proofread by layers",
+        "lesson": "Proofread in this order: identify context and meaning, confirm the intended base letters and segment distinctions, apply tone marking to the right syllable, then review word boundaries and digital rendering. Use audio and reliable annotation when a lexical contrast remains unclear.",
+        "detail": [
+          "Track raw and edited versions when working with a transcript. Explain decisions if the same unaccented sequence could lead to different words. Keep corrections specific, such as ‘underdot restored, acute unchanged’ rather than describing an unrelated change in tone."
+        ],
+        "example": "For printed 'ile', decide meaning from context: a house can require ilé, while land or ground takes ilẹ̀. Compare vowel quality and written pitch; then check that the underdot and accent display correctly on the student's device.",
+        "check": {
+          "prompt": "What changes if ó is corrected to ọ́?",
+          "answer": "The segmental vowel quality changes; both forms retain high tone."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE official programme and 100-level course roster",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/"
+      },
+      {
+        "title": "University of Georgia Yoruba Online: phonology and standard orthography",
+        "url": "https://africa.uga.edu/Yoruba/phonology.html"
+      },
+      {
+        "title": "University of Texas Center for Open Educational Resources and Language Learning, Yorùbá Yé Mi textbook",
+        "url": "https://coerll.utexas.edu/yemi/pdfs/YorubaYeMi-textbook.pdf"
+      },
+      {
+        "title": "University of Minnesota Press, a note on Yorùbá orthography",
+        "url": "https://www.degruyterbrill.com/document/doi/10.5749/9780816685905-003/pdf"
+      },
+      {
+        "title": "The Phonemes of Yoruba: phonological analysis of oral vowel distinctions",
+        "url": "https://www.tandfonline.com/doi/pdf/10.1080/00437956.1951.11659409"
+      }
+    ],
+    "url": "/study-resources/guides/yor-101-introduction-to-yoruba-language-and-orthography"
+  },
+  {
+    "code": "FUOYE-THA 109",
+    "title": "FUOYE-THA 109: Practical Production Workshop 1 revision guide",
+    "slug": "fuoye-tha-109-practical-production-workshop-1",
+    "sections": [
+      {
+        "topic": "Workshop brief and deliverables",
+        "title": "Define the workshop's viable scope",
+        "lesson": "Write a brief listing the intended audience experience, concrete time and resource limits, required deliverables and the lead for each decision. Start design with what is available and approved, not what may materialize later.",
+        "detail": [
+          "Separate proposals from committed choices. Change the brief intentionally when priorities move, and review effects on technicians, performers and venue. An apparently small artistic change can add a substantial rehearsal dependency."
+        ],
+        "example": "For an eight-minute workshop about overhearing a conversation, use two chairs and a deliberate separation of performer positions rather than a camera feed that the venue cannot supply. Ask novice viewers whether the intended difference in information is still clear.",
+        "check": {
+          "prompt": "Why specify a reception goal instead of aiming for a brilliant performance?",
+          "answer": "A specific goal can be observed and compared in rehearsal."
+        }
+      },
+      {
+        "topic": "Roles and handoffs",
+        "title": "Assign responsibility for handoffs",
+        "lesson": "A production distributes work among stage management, performers, venue, design and front-of-house personnel. Define which tasks each person performs, which changes they can authorize, who covers absences and how an update reaches the group.",
+        "detail": [
+          "Handoffs should name trigger, time, location, current condition and next owner. A call sheet tells people when and where to arrive; the cue caller or agreed lead handles timing through the working system."
+        ],
+        "example": "At the end of a scene, Tola places a letter on the marked table. River takes it only after the agreed light change and returns it to a labeled pouch. Record the handoff and rehearse it before assuming operators know the trigger.",
+        "check": {
+          "prompt": "What information makes a note actionable?",
+          "answer": "The specific action, owner and time when the change should be completed and checked."
+        }
+      },
+      {
+        "topic": "Schedule and dependencies",
+        "title": "Schedule dependencies explicitly",
+        "lesson": "Plan backward from venue opening and performance, allowing time for setup, checks, access and transitions. If activities share a crew member or a needed object, include that dependency instead of placing them in parallel unrealistically.",
+        "detail": [
+          "Protect buffers for ordinary uncertainty. Fix issues affecting comprehension and safety before nonessential decoration. Use an approved stand-in only with a later check against the real object and conditions."
+        ],
+        "example": "If setup takes 20 minutes and checks then take 15, a 60-minute access window leaves 25 minutes. Count changeover separately if another group must clear the room before you enter.",
+        "check": {
+          "prompt": "Why can two differently equipped spaces still produce a scheduling conflict?",
+          "answer": "They may rely on the same people or a scarce shared piece of equipment."
+        }
+      },
+      {
+        "topic": "Stage management records",
+        "title": "Keep one reliable production record",
+        "lesson": "The prompt book organizes cues, timing triggers and responsible operators around a working script or run sequence. Adopt the same distinct cue labels across all plots and agree when the caller issues preparation and execution signals.",
+        "detail": [
+          "Version the master and communicate updates. If a cue depends on movement rather than words, describe the observable action and acceptable fallback. Record preset, reset and changes in a way another authorized crew member can follow."
+        ],
+        "example": "List the cue as Sound 4, standby on the visitor's entrance, go as the letter is down on the table. Confirm the actor’s movement is visible to the caller and document what should happen if the letter never lands.",
+        "check": {
+          "prompt": "Why keep a master change log even when updates are sent by text?",
+          "answer": "It gives crew a single shared reference for the current agreed change and its timing."
+        }
+      },
+      {
+        "topic": "Rehearsal methods",
+        "title": "Rehearse from isolated cues to full integration",
+        "lesson": "A read-through develops common understanding of the material. Cue-to-cue isolates transitions and equipment work; dress rehearsals integrate costumes, movement and crew operation under performance-like conditions.",
+        "detail": [
+          "When problems arise, name what should happen, isolate the relevant section and compare results after a specific change. Re-test with the final route, equipment and crew rather than assuming an isolated trial settles it."
+        ],
+        "example": "If the handoff between a sound stop and scene change fails, test the final dialogue–handoff–sound sequence twice with both operators, then include it in a full run.",
+        "check": {
+          "prompt": "What is stronger evidence than one successful repair?",
+          "answer": "Repeatable success under the conditions in which the production will actually run."
+        }
+      },
+      {
+        "topic": "Layout access and safety",
+        "title": "Plan safe and accessible use of the venue",
+        "lesson": "Work only inside approved venue arrangements and levels of competence. Keep exits and signs clear, plan safe movement and cable routes, and stop when an unsafe condition is identified. Seek qualified oversight for unfamiliar effects.",
+        "detail": [
+          "Access includes usable entry, seating, sightlines and intelligibility. Plan captions and communication at the beginning rather than bolting them on after blocking. Respect participants' consent and specific needs."
+        ],
+        "example": "If a scenery element blocks a sightline from an allocated wheelchair location, test an approved placement that improves the view while keeping the same route and exits clear.",
+        "check": {
+          "prompt": "Is an accessible entrance enough to establish an accessible audience experience?",
+          "answer": "No. Consider what the spectator can safely reach, see, hear and use inside."
+        }
+      },
+      {
+        "topic": "Properties and physical resources",
+        "title": "Account for the objects and spaces you use",
+        "lesson": "Track each borrowed item's condition, owner, present holder, preset and return deadline. Label working positions and prepare expendable copies in advance. Include access and practical handling when replacing an item.",
+        "detail": [
+          "Test approved equipment in its actual use and tell affected crew about changes in weight, size, connector requirements or timing. Do not modify venue infrastructure or substitute incompatible electrical items without permission and oversight."
+        ],
+        "example": "Put three equivalent paper letters in a preset folder for three runs and keep the master design as an editable file. If a borrowed decorative envelope has to be returned intact, rehearse using a consumable insert.",
+        "check": {
+          "prompt": "When should a changed prop be discussed with performers?",
+          "answer": "Before they need to handle it at speed or tie cues to its old shape or position."
+        }
+      },
+      {
+        "topic": "Sound light and transitions",
+        "title": "Coordinate technical transitions rather than hiding them",
+        "lesson": "Audio and lighting cues can share a trigger but need individual timing checks. Test intelligibility at intended viewer positions and observe changes from the actor's real route. Preserve a usable prior version and approved fallbacks.",
+        "detail": [
+          "Scope must fit training and venue permissions. A visible changeover may support expression while allowing safer movement; not every transition should be hidden in complete darkness."
+        ],
+        "example": "If music continues under a crucial sentence, rehearse with the final speaker settings from several seats. Test an agreed reduced level under the sentence rather than raising overall volume and hoping it solves masking.",
+        "check": {
+          "prompt": "What does a shared cue trigger achieve?",
+          "answer": "It lets several operators coordinate the relationship between their actions."
+        }
+      },
+      {
+        "topic": "Front-of-house and show decisions",
+        "title": "Prepare the audience's side of the event",
+        "lesson": "Before opening the doors verify instructions, signs, exits, agreed late-entry policies and assistance routes. Give relevant sensory information in advance and communicate production delays without unnecessary personal details.",
+        "detail": [
+          "Public admission does not automatically grant recording or reuse permission. Participation must have sensible boundaries. Document relevant incidents through the venue procedure and protect unrelated details."
+        ],
+        "example": "When a guest identifies an unusable planned route, work with the venue lead on an approved alternative and give directions that accommodate the guest's own decisions. Check usability before relying on it next time.",
+        "check": {
+          "prompt": "Why measure front-of-house success directly instead of relying on applause?",
+          "answer": "Entry, access and safe assistance are different outcomes from apparent audience appreciation."
+        }
+      },
+      {
+        "topic": "Strike reflection and improvement",
+        "title": "Strike responsibly and turn evidence into improvements",
+        "lesson": "Reset prepares another presentation; strike dismantles and clears an ended use. Confirm receipt of borrowed items, condition and current inventory. Retain authorized copies of final instructions and records.",
+        "detail": [
+          "A debrief should compare goals, actual conditions, observable results and specific next actions. Record who can check the improvement next time. Do not treat schedule gains as success if they create a new risk."
+        ],
+        "example": "A quick reset took two minutes less but put a chest across a required path. Record the timing fact and unsafe consequence, then test a placement that protects egress rather than endorsing the shortcut.",
+        "check": {
+          "prompt": "What can be left out of a workshop debrief about a crew member's absence?",
+          "answer": "Private reasons unrelated to staffing, responsibilities and the practical facts needed for improvement."
+        }
+      }
+    ],
+    "references": [
+      {
+        "title": "FUOYE Theatre and Media Arts official course roster",
+        "url": "https://fuoye.edu.ng/rt-department/department-of-theatre-and-media-arts/"
+      },
+      {
+        "title": "Midwestern State University Texas: Theatre Department Student Handbook",
+        "url": "https://msutexas.edu/academics/finearts/theatre/_assets/files/about-us-resources/theatre-student-handbook.pdf"
+      },
+      {
+        "title": "Northern Illinois University: Theatrical Roles, Gibson Alessandro Cima",
+        "url": "https://huskiecommons.lib.niu.edu/allfacultyother-bookschapters/29/"
+      }
+    ],
+    "url": "/study-resources/guides/fuoye-tha-109-practical-production-workshop-1"
   }
 ]
