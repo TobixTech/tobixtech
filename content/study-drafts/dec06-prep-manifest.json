@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-06",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished private prep, do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "GLY 101",
+      "exam": "e68d244a-baea-5132-a40d-addd8b1cb79a",
+      "resource": "8feb858a-93ae-525d-a963-b39707f1bbaf",
+      "slug": "gly-101-introduction-to-geology-i",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "57cd9097-1c11-43ca-a750-325af6ae78b6"
+      ],
+      "questions": 100,
+      "digest": "4fe3df1e88fb103a54fafa854a0dd617",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-geology/"
+    },
+    {
+      "lane": "0900",
+      "code": "CSC 203",
+      "exam": "04aa9400-16d9-59d2-b300-f35d2745eeb2",
+      "resource": "a1c24811-38e9-5e71-b16a-e1a9db00c668",
+      "slug": "csc-203-computer-hardware-and-maintenance",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "79bd4306-8e1f-4b97-b405-d49b43781dcb"
+      ],
+      "questions": 100,
+      "digest": "16acdc91c6ca33d7332c17d2ff8a8444",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
+    },
+    {
+      "lane": "0900",
+      "code": "BUA 202",
+      "exam": "0de9a2be-37c7-5510-9002-bd202b6e2e05",
+      "resource": "f076644b-7867-5298-95cb-4836cd3a95e2",
+      "slug": "bua-202-principles-of-business-administration-ii",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "608df926-a755-46dc-a284-2730b61ccc3c"
+      ],
+      "questions": 100,
+      "digest": "5f7c6743dfc44204c44ce24a59b7cb6d",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-business-administration/"
+    },
+    {
+      "lane": "0900",
+      "code": "FUOYE-AGR 101",
+      "exam": "8d8f0d95-c48d-54e1-a277-2e7c1fbc948a",
+      "resource": "56ecd615-23eb-55eb-b621-bb75b685d894",
+      "slug": "fuoye-agr-101-introduction-to-agriculture-i",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "f77426b6-b142-40c6-868b-1fc319ec8494"
+      ],
+      "questions": 100,
+      "digest": "0b8e9a05657f280c59edcadb67ebd745",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-fisheries-and-aquaculture/"
+    },
+    {
+      "lane": "0900",
+      "code": "CSC 301",
+      "exam": "d7a1993f-71c1-5f26-a3a4-281bb6cc316c",
+      "resource": "cb169597-b5fa-5f87-8a7f-399a97803ce2",
+      "slug": "csc-301-object-oriented-programming-with-java",
+      "frozen": false,
+      "level": 300,
+      "semester": "first",
+      "catalog_ids": [
+        "2dbb2b2c-93fe-4bb4-aef5-a8e8e295413e"
+      ],
+      "questions": 100,
+      "digest": "a74e8ab1569619b6426b0ff39bfbdf2b",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-software-engineering/"
+    },
+    {
+      "lane": "0900",
+      "code": "LIN 108",
+      "exam": "d14e29bd-9b8d-5606-b94b-61945913dd17",
+      "resource": "f4fd2b3d-d285-56d6-8826-3e85d1bc5ba2",
+      "slug": "lin-108-language-use-and-language-attitude",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "f45c2c22-f1db-463c-9bba-3aba70267f2e"
+      ],
+      "questions": 100,
+      "digest": "b5e5055df585038e0e004e6cedb68ebb",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/"
+    }
+  ]
+}
