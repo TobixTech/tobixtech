@@ -19,6 +19,7 @@ export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;a
  const seen=useRef<string[]>([])
  const [onScreen,setOnScreen]=useState(false)
  const rotation=useRef(adIndex)
+ const reserved=useRef<{requestKey:string;index:number}|null>(null)
  const dismissalKey=dismissKey||`tbx-ad3-dismissed-${slot}`
  const emit=useCallback(async(type:"impression"|"click"|"dismiss",id:string)=>{
    try{await fetch("/api/ads/events",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,slot,type}),keepalive:true})}catch{}
@@ -32,9 +33,14 @@ export function AdSlot({slot,adIndex=0,dismissKey,source="auto"}:{slot:SlotKey;a
   try{
    if(sessionStorage.getItem(dismissalKey)==="1")return()=>{mounted=false}
    const key=`tbx-ad3-rotation-${slot}`
-   const previous=Number(sessionStorage.getItem(key)||0)
-   rotation.current=Number.isSafeInteger(previous)?previous:adIndex
-   sessionStorage.setItem(key,String(rotation.current+1))
+   const requestKey=JSON.stringify([pathname,slot,dismissalKey,adIndex,rotationCycle])
+   if(reserved.current?.requestKey===requestKey)rotation.current=reserved.current.index
+   else {
+    const previous=Number(sessionStorage.getItem(key)||0)
+    rotation.current=Number.isSafeInteger(previous)&&previous>=0?previous:adIndex
+    reserved.current={requestKey,index:rotation.current}
+    sessionStorage.setItem(key,String((rotation.current+1)%100000))
+   }
   }catch{rotation.current=adIndex}
   async function loadDelivery() {
     const excluded=new Set<string>()
