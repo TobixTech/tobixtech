@@ -368,8 +368,8 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                         <ArrowRight aria-hidden="true" size={17} />
                       </Link>
                     </article>
-                  {index === Math.min(2, shownExams.length - 1) && (
-                    <AdSlot slot="exam_catalog" source="internal" dismissKey="exam-catalog-internal" />
+                  {(index + 1) % 3 === 0 && (
+                    <AdSlot slot="exam_catalog" source="internal" adIndex={Math.floor(index / 3)} dismissKey={`exam-catalog-internal-${Math.floor(index / 3)}`} />
                   )}
                   </Fragment>
                 )
