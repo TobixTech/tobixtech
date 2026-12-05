@@ -275,6 +275,38 @@
       "questions": 100,
       "digest": "51d658fc62842ed35edb5be5e00933fa",
       "source": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
+    },
+    {
+      "lane": "0920",
+      "code": "PCS 103",
+      "exam": "39c538a1-ca85-591d-a23c-c0c805891939",
+      "resource": "7731e3ce-0a60-5c5d-8f23-720a966e4765",
+      "slug": "pcs-103-introduction-to-peace-education",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "5f7a789e-cde0-4521-91de-12eaefab9b2f"
+      ],
+      "questions": 100,
+      "digest": "bdc69e5936e6caf4f1429d60412c83a3",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-peace-and-conflict-studies/"
+    },
+    {
+      "lane": "0920",
+      "code": "BUD 101",
+      "exam": "a68a2618-9c56-5acc-883e-8a381bb6b9ac",
+      "resource": "0d067c8b-8251-5dff-bc7a-6a730b5a204f",
+      "slug": "bud-101-introduction-to-building",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "b4a12bf8-e684-4c46-ab5f-a19b5cfe3ef5"
+      ],
+      "questions": 100,
+      "digest": "bce6c67a7ea11dc54f1cfcbb5ca5eba3",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/"
     }
   ]
 }
