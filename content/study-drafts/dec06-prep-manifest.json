@@ -227,6 +227,38 @@
       "questions": 100,
       "digest": "ffafb283477d031f8d3469b507eea570",
       "source": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/"
+    },
+    {
+      "lane": "0920",
+      "code": "ENG 206",
+      "exam": "76a7b801-4b61-5c7c-92d2-30b542a1efff",
+      "resource": "a2bd1c44-5da1-53f8-9b1c-c58b99fa048d",
+      "slug": "eng-206-fundamental-of-thermodynamics",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "8869bcf4-425d-47c4-b4ac-9dd554e202e0"
+      ],
+      "questions": 100,
+      "digest": "0c57806a5e65a50629e9fe4a60b7393a",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "PCS 106",
+      "exam": "8152bcac-5c2c-51a8-9a82-9810dca0e987",
+      "resource": "f0959b78-c6a2-5091-9d92-3681db180039",
+      "slug": "pcs-106-language-and-information-management",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "8ad1c0fd-7c24-56fc-96bb-c2d7f3bb0aeb"
+      ],
+      "questions": 100,
+      "digest": "a48aea29b119e749f2f3c5297e5b1461",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-peace-and-conflict-studies/"
     }
   ]
 }
