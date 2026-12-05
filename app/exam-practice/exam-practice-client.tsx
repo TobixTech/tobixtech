@@ -24,6 +24,7 @@ import {
 } from "lucide-react"
 import type { PracticeExam } from "@/lib/exam-practice"
 import { StudentProfileControl } from "@/components/student-profile-control"
+import { LearningContributionCard } from "@/components/learning-contribution-card"
 import { ExamShareButton } from "@/components/exam-share-button"
 import { getSavedExams, toggleSavedExam } from "@/lib/cbt/legacy-library"
 
@@ -190,7 +191,7 @@ function FilterSelect({
 const PAGE_SIZE = 12
 const compactCode = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "")
  
-export default function ExamPracticeClient({ initialExams, departmentOptions = [] }: { initialExams: PracticeExam[]; departmentOptions?: string[] }) {
+export default function ExamPracticeClient({ initialExams, departmentOptions = [], contributionsEnabled = false }: { initialExams: PracticeExam[]; departmentOptions?: string[]; contributionsEnabled?: boolean }) {
   const [school, setSchool] = useState("")
   const [department, setDepartment] = useState("")
   const [level, setLevel] = useState("")
@@ -410,6 +411,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
             </>
           )}
         </div>
+        {contributionsEnabled && <LearningContributionCard />}
         <nav aria-label="More study tools" className="mt-8 flex flex-wrap gap-4 border-t pt-4">
           <Link className="study-action" href="/study-resources/revision">Smart revision</Link>
           <Link className="study-action" href="/review-support">Review &amp; support</Link>

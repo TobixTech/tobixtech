@@ -40,5 +40,5 @@ export const dynamic = "force-dynamic"
 
 export default async function Page() {
   const [exams, departmentOptions] = await Promise.all([listPublishedExams(), listDepartmentNames()])
-  return <ExamPracticeClient initialExams={exams} departmentOptions={departmentOptions} />
+  return <ExamPracticeClient initialExams={exams} departmentOptions={departmentOptions} contributionsEnabled={process.env.LEARNING_CONTRIBUTIONS_ENABLED === "true"} />
 }

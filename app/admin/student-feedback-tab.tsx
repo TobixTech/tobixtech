@@ -1,5 +1,7 @@
 "use client"
 
+import Link from "next/link"
+
 import {useEffect,useState,useCallback} from "react"
 import {RefreshCw,Check,ShieldAlert,ChevronDown,ChevronUp} from "lucide-react"
 
@@ -48,6 +50,7 @@ export function StudentFeedbackTab(){
  const cbtReports=items.filter(x=>x.category==="problem"&&x.area==="exam-practice").length
  return <div className="min-w-0 space-y-4">
   <header className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-cyan-400">Student voices</p><h2 className="mt-1 text-xl font-bold text-white">Review & Support Inbox</h2><p className="mt-2 text-xs text-slate-400">{items.length-spamCount} inbox messages · {pending} new · {spamCount} spam</p></div><button type="button" onClick={()=>void load()} className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-700 px-4 text-sm text-slate-200"><RefreshCw size={15}/> Refresh</button></header>
+  <Link href="/admin/learning-contributions" className="inline-flex rounded-xl border border-cyan-500/35 px-4 py-2 text-sm text-cyan-200">CBT requests &amp; contributions</Link>
   {error&&<p role="alert" className="rounded-xl border border-rose-900 bg-rose-950/30 p-3 text-sm text-rose-300">{error}</p>}
   {message&&<p role="status" className="rounded-xl border border-emerald-900 bg-emerald-950/30 p-3 text-sm text-emerald-300">{message}</p>}
   <div className="flex flex-wrap gap-2">{["all","cbt_reports","category:contact","category:contribution","category:suggestion","category:problem",...statuses].map(s=><button key={s} type="button" onClick={()=>setFilter(s)} className={`rounded-full border px-3 py-2 text-xs font-semibold capitalize ${filter===s?"border-cyan-400 bg-cyan-500/15 text-cyan-200":"border-slate-700 text-slate-400 hover:text-white"}`}>{s==="cbt_reports"?`CBT reports (${cbtReports})`:s.startsWith("category:")?s.slice(9):s.replaceAll("_"," ")}</button>)}</div>
