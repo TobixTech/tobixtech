@@ -20,11 +20,11 @@ type Page="campaigns"|"placements"|"networks"|"analytics"|"inquiries"
 type Draft={
  id?:string;advertiser_kind:AdSource;advertiser_name:string;booked_amount_ngn:string;slot_key:SlotKey|null;
  title:string;subtitle:string;cta_text:string;cta_link:string;image_url:string;badge_text:string;
- variant:AdVariant;page_target:AdTarget;priority:number;is_active:boolean;starts_at:string;ends_at:string
+ variant:AdVariant;page_target:AdTarget;priority:number;is_active:boolean;starts_at:string;ends_at:string;max_impressions_per_session:string
 }
 const blank:Draft={advertiser_kind:"house",advertiser_name:"",booked_amount_ngn:"",slot_key:null,
  title:"",subtitle:"",cta_text:"Learn more",cta_link:"",image_url:"",badge_text:"",
- variant:"card",page_target:"all",priority:5,is_active:false,starts_at:"",ends_at:""}
+ variant:"card",page_target:"all",priority:5,is_active:false,starts_at:"",ends_at:"",max_impressions_per_session:"3"}
 const variantLabels:Record<AdVariant,string>={
  card:"Sponsored card",banner:"Slim banner",short:"Short recommendation",
  large:"Featured promotion",floating:"Floating corner",interstitial:"Welcome pop-up"
@@ -44,7 +44,7 @@ function fromCampaign(c:FullCampaign):Draft{return{
  id:c.id,advertiser_kind:c.advertiser_kind==="direct"?"direct":"house",advertiser_name:c.advertiser_name||"",slot_key:c.slot_key||null,
  booked_amount_ngn:c.booked_amount_ngn===null||c.booked_amount_ngn===undefined?"":String(c.booked_amount_ngn),
  title:c.title,subtitle:c.subtitle||"",cta_text:c.cta_text,cta_link:c.cta_link,image_url:c.image_url||"",badge_text:c.badge_text||"",
- variant:c.variant,page_target:c.page_target||"all",priority:c.priority,is_active:c.is_active,
+ variant:c.variant,page_target:c.page_target||"all",priority:c.priority,is_active:c.is_active,max_impressions_per_session:String(c.max_impressions_per_session??3),
  starts_at:c.starts_at?c.starts_at.slice(0,16):"",ends_at:c.ends_at?c.ends_at.slice(0,16):""
 }}
 function toApi(d:Draft){
@@ -55,7 +55,7 @@ function toApi(d:Draft){
  starts_at:d.starts_at?new Date(d.starts_at).toISOString():null,
  ends_at:d.ends_at?new Date(d.ends_at).toISOString():null,
  placement:d.variant==="interstitial"?"interstitial":d.variant==="card"?"after_two_cards":"inline",
- frequency:0,max_impressions_per_session:d.variant==="interstitial"?1:3,
+ frequency:0,max_impressions_per_session:d.variant==="interstitial"?1:(d.max_impressions_per_session===""?3:Number(d.max_impressions_per_session)),
  interstitial_delay_seconds:0
  }
 }
@@ -278,6 +278,7 @@ export function AdStudio(){
          <option value="">Any matching slot (legacy)</option>
          {Object.entries(SLOT_INFO).filter(([,info])=>info.variant===draft.variant).map(([key,info])=><option key={key} value={key}>{info.label}</option>)}
         </select></Field>
+        {draft.variant!=="interstitial"&&<Field title="Views per session (0 = no limit)"><input className={input} type="number" min={0} max={10} step={1} value={draft.max_impressions_per_session} onChange={e=>change("max_impressions_per_session",e.target.value)} /></Field>}
         <Field title="Eligible pages"><select className={input} value={draft.page_target} disabled={Boolean(draft.slot_key)} onChange={e=>change("page_target",e.target.value as AdTarget)}>
          {targets.map(t=><option key={t.id} value={t.id}>{t.label}</option>)}</select></Field>
         <Field title="Priority (0–100)"><input className={input} type="number" min={0} max={100} value={draft.priority} onChange={e=>change("priority",Number(e.target.value))}/></Field>

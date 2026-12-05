@@ -1,6 +1,7 @@
 import {NextRequest,NextResponse} from "next/server"
 import {createServiceClient} from "@/lib/supabase/service"
 import {safeAdHref} from "@/lib/ads/ad-policy"
+import {chooseRotatingCampaign} from "@/lib/ads/campaign-rotation"
 import {isSlotKey,SLOT_INFO,type AdCampaign,type DeliveredAd} from "@/lib/ads/studio"
 export const dynamic="force-dynamic"
 
@@ -29,7 +30,8 @@ export async function GET(request:NextRequest){
   .or(spec.target==="all"?"page_target.eq.all":`page_target.eq.all,page_target.eq.${spec.target}`)
   .or(`starts_at.is.null,starts_at.lte.${now}`)
   .or(`ends_at.is.null,ends_at.gte.${now}`)
-  .order("priority",{ascending:false}).limit(50)
+  .or(`slot_key.is.null,slot_key.eq.${key}`)
+ .order("priority",{ascending:false}).order("created_at",{ascending:true}).order("id",{ascending:true}).limit(50)
  if(error){console.error("[ads/deliver] campaigns",error.code);return NextResponse.json({error:"Ad service unavailable"},{status:503})}
  const possible=(campaigns??[]).filter(ad=>(!ad.slot_key||ad.slot_key===key)&&Boolean(safeAdHref(ad.cta_link))&&Boolean(ad.title?.trim()))
  // The legacy 'frequency' number used to silently suppress every pop-up:
@@ -37,10 +39,11 @@ export async function GET(request:NextRequest){
  // Interstitial timing/exposure is now globally controlled, not campaign frequency.
  const available=possible.filter(ad=>!excluded.has(ad.id))
  const exact=available.filter(ad=>ad.variant===spec.variant)
- const eligible=exact.length?exact:adaptHouseCard?available.filter(ad=>ad.variant==="card"&&ad.advertiser_kind==="house"&&ad.page_target==="all"&&!ad.slot_key&&ad.placement==="inline"):[]
- const fresh=eligible.filter(ad=>!avoid.has(ad.id))
- const selectable=fresh.length?fresh:eligible
- const chosen=selectable.length?selectable[rotation%selectable.length]:null
+ // Keep sponsor targeting and explicit placements intact. Unpinned house
+ // cards can fill an otherwise empty internal banner, including Studio's
+ // current after_two_cards style and a Study-targeted house card in Study.
+ const eligible=exact.length?exact:adaptHouseCard?available.filter(ad=>ad.variant==="card"&&ad.advertiser_kind==="house"&&!ad.slot_key&&["inline","after_two_cards"].includes(ad.placement)):[]
+ const chosen=chooseRotatingCampaign(eligible,rotation,avoid)
  let network:Extract<DeliveredAd,{kind:"network"}>|null=null
  if(!internalOnly && !network&&spec.networkAllowed&&slot.network_enabled&&/^\d{5,30}$/.test(slot.network_slot_id||"")){
    const {data:config}=await db.from("ad_network_settings").select("publisher_id,enabled").eq("provider","adsense").maybeSingle()
