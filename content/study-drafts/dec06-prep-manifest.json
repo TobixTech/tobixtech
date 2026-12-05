@@ -99,6 +99,134 @@
       "questions": 100,
       "digest": "b5e5055df585038e0e004e6cedb68ebb",
       "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/"
+    },
+    {
+      "lane": "0920",
+      "code": "HIS 104",
+      "exam": "dc3ab042-2a4f-557f-8b32-568e58fafe5f",
+      "resource": "868f2feb-749e-51b4-8390-53c403c453b5",
+      "slug": "his-104-introduction-to-economic-history",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "15133f2e-2f63-416c-98ec-fd4d629ffa0b"
+      ],
+      "questions": 100,
+      "digest": "18eb13f765970409736c93a9e0929cb8",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/"
+    },
+    {
+      "lane": "0920",
+      "code": "PAD 304",
+      "exam": "7f3eb430-da4c-5a1e-8902-dc537753894e",
+      "resource": "a33af22c-592e-5808-9c41-0f914d453565",
+      "slug": "pad-304-industrial-and-labour-relations",
+      "frozen": true,
+      "level": 300,
+      "semester": "second",
+      "catalog_ids": [
+        "35af4000-c7ae-456c-af18-83c2b677d5f9"
+      ],
+      "questions": 100,
+      "digest": "bda5419a0128a4c8d28aea418644caef",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/"
+    },
+    {
+      "lane": "0920",
+      "code": "DCS 303",
+      "exam": "3c956099-eab4-5560-ab6f-997d7cedcf77",
+      "resource": "1a04d6ff-c9b2-5abb-9452-a7bedcb12979",
+      "slug": "dcs-303-development-communication-strategies",
+      "frozen": false,
+      "level": 300,
+      "semester": "first",
+      "catalog_ids": [
+        "9a4b5c3d-f11e-46c0-8585-e6dfc7ceeb48"
+      ],
+      "questions": 100,
+      "digest": "928927a76d8d87a1d1a52b29212031c5",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+    },
+    {
+      "lane": "0900",
+      "code": "LPU 101",
+      "exam": "96bce31e-89a1-541d-a1ee-4603bbc73526",
+      "resource": "66d7aa04-2469-5812-b649-9a1d9485ba53",
+      "slug": "lpu-101-legal-methods-i",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "90cebe0c-3c1f-4742-acc1-2ca5aa43fcfc"
+      ],
+      "questions": 100,
+      "digest": "1524a7842245f54f3be8be203f875d24",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-law/"
+    },
+    {
+      "lane": "0900",
+      "code": "ACC 218",
+      "exam": "b25bdd87-c7f6-56b0-9789-df7d334c87ed",
+      "resource": "ebd00014-be28-590d-9f50-e213437e80c6",
+      "slug": "acc-218-accounting-laboratory",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "87ab7485-0578-44eb-a62f-daf0dd9ff8d5"
+      ],
+      "questions": 100,
+      "digest": "6e9ee548a6a6204582b164feb352cebe",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/"
+    },
+    {
+      "lane": "0900",
+      "code": "LIN 104",
+      "exam": "9fb1813a-e683-5c5d-8e93-f9960875ac15",
+      "resource": "9439d628-ca16-55d8-a119-531580cfd7bc",
+      "slug": "lin-104-history-of-linguistics",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "2385fa48-f2d5-4218-8f8f-fea66e2744cf"
+      ],
+      "questions": 100,
+      "digest": "22107d718fe14db9845d94f387ddb61b",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/"
+    },
+    {
+      "lane": "0900",
+      "code": "PHL 103",
+      "exam": "db7a423c-f4b4-51cb-bea4-08f2b9f6a1f9",
+      "resource": "d5c5b223-1b4a-58df-a257-25d1771dfc2a",
+      "slug": "phl-103-elementary-ethics",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "298c6858-e941-46b9-95c8-590cedc85eb6"
+      ],
+      "questions": 100,
+      "digest": "2cbe32c4be0585911b279a6ed3423e8e",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/"
+    },
+    {
+      "lane": "0920",
+      "code": "HIS 102",
+      "exam": "e032410a-9c08-571d-a0e5-50cfa4a64cb0",
+      "resource": "c434a87f-6f47-54eb-ae20-ce04cd2b0b5f",
+      "slug": "his-102-west-africa-1000-to-1500",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "b648b76a-4ff0-40d9-9266-a5faf08a24d5"
+      ],
+      "questions": 100,
+      "digest": "ffafb283477d031f8d3469b507eea570",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/"
     }
   ]
 }
