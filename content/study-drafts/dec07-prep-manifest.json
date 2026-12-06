@@ -53,6 +53,23 @@
       "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
     },
     {
+      "lane": "0900",
+      "code": "FUOYE-CYB 205",
+      "exam": "9589ebc4-e9e0-44c3-92a8-82ff5e05dbdb",
+      "resource": "bf07d9f0-1f46-4c6b-a03e-dc943019c0c0",
+      "slug": "fuoye-cyb-205-fundamental-of-computer-networks",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "744401eb-9c37-4d2f-8c7f-ee268af85020"
+      ],
+      "questions": 100,
+      "digest": "798cefe804336b603c0d31339fb634fe",
+      "reader_md5": "fb5bb4d7df0fe19d194f0566b81912e4",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-cyber-security/"
+    },
+    {
       "lane": "0920",
       "code": "MTH 104",
       "exam": "17440beb-e46b-4a94-b346-e04b68841b7f",
