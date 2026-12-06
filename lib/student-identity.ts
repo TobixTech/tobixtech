@@ -1,9 +1,12 @@
 import "server-only"
 import {createClient} from "@/lib/supabase/server"
 import {createServiceClient} from "@/lib/supabase/service"
+import {mobileClassicStudent} from "@/lib/unibix/identity"
 
 // Browser fingerprints and posted emails are never credentials.
 export async function verifiedStudentProfile(db:ReturnType<typeof createServiceClient>){
+  const appProfile=mobileClassicStudent()
+  if(appProfile)return {profile:appProfile,error:null}
   const auth=await createClient()
   const {data:{user},error:authError}=await auth.auth.getUser()
   if(authError||!user?.email||!user.email_confirmed_at)return {profile:null,error:null}
