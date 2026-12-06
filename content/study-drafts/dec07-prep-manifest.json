@@ -19,6 +19,22 @@
       "questions": 100,
       "digest": "d9fdc0f94fb6b007c45e63c40126fe61",
       "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
+    },
+    {
+      "lane": "0900",
+      "code": "BCH 201",
+      "exam": "07bc2010-74ec-4f65-9f44-904d20cbac0d",
+      "resource": "07bc2011-eaeb-49e3-bf92-9fa61ce78424",
+      "slug": "bch-201-general-biochemistry-i",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "48ec693e-935b-4a1c-b202-c2ef12ec92b8"
+      ],
+      "questions": 100,
+      "digest": "1cf5a16ac3500fd8bac8408dbe22df03",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-biochemistry/"
     }
   ]
 }
