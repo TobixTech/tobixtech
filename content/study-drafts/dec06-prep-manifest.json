@@ -691,6 +691,118 @@
       "questions": 100,
       "digest": "e3a628ce0f1e97d460f18926d92996b7",
       "source": "https://fuoye.edu.ng/rt-department/department-of-religious-studies/"
+    },
+    {
+      "lane": "0920",
+      "code": "MME 101",
+      "exam": "4780cf9b-d721-5ff3-9341-f9ecb2ec2d2e",
+      "resource": "c0586a48-6f5e-535a-946c-f61aec98b8f3",
+      "slug": "mme-101-introduction-to-materials-revolution",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "9c60b383-9a7d-425c-8944-1fe0153daa15"
+      ],
+      "questions": 100,
+      "digest": "8a6bf602ec3c0f48061014bb0cb4ddff",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-materials-and-metallurgical-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "EMT 206",
+      "exam": "b16dcd3e-c66b-54bb-bdb9-b38e8aafc664",
+      "resource": "b336b9bc-f43e-57df-ba75-ea646fbecd14",
+      "slug": "emt-206-introductory-gis",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "4e585c67-7410-4fd3-9101-3f1306b01ffb"
+      ],
+      "questions": 100,
+      "digest": "bad75193964065e11644989c26db1dda",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-environmental-management-and-toxicology/"
+    },
+    {
+      "lane": "0920",
+      "code": "SED 104",
+      "exam": "335233b4-bda0-50f4-b346-d6e9847f66b5",
+      "resource": "9a3cc669-bd87-5832-8da7-506a9ada5b9a",
+      "slug": "sed-104-sociological-theories-for-physics-teachers",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "b8db7759-f38c-48a0-a5b8-696af69af8d0"
+      ],
+      "questions": 100,
+      "digest": "4e5137e4f8c97e1f16eda8bc91621b11",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-education-physics/"
+    },
+    {
+      "lane": "0920",
+      "code": "HTM 105",
+      "exam": "ba5d19b8-ca8a-5fcd-bd38-af90844fe792",
+      "resource": "6da6d0c8-67be-5a32-9814-ced41978a055",
+      "slug": "htm-105-tourism-movement-and-historical-development",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "78fa2707-1fdf-426b-b3a3-f25d1bf4cbb0"
+      ],
+      "questions": 100,
+      "digest": "377170e3dbabdd97396408fec311e988",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/"
+    },
+    {
+      "lane": "0920",
+      "code": "PHL 105",
+      "exam": "b9c3bfa8-534d-5bc3-9fa5-08e39de27b24",
+      "resource": "d48cf21b-7997-5a0f-99f3-df7539629d10",
+      "slug": "phl-105-introduction-to-social-and-political-philosophy",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "c7eae226-5021-4ec9-9fec-9679bcd348a8"
+      ],
+      "questions": 100,
+      "digest": "4d3c7b6e189b4fe3164a9853fdcb6253",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/"
+    },
+    {
+      "lane": "0920",
+      "code": "REL 112",
+      "exam": "09956a4d-b2fa-53f7-988a-7d414c6edb61",
+      "resource": "59450543-be5a-536b-a30d-0393539ec774",
+      "slug": "rel-112-religion-and-hospitality",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "0b90a8ab-d33f-4dab-89ea-f9446f5909b4"
+      ],
+      "questions": 100,
+      "digest": "2a7586ecc5ccd9c1d02f14db5dac6309",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-religious-studies/"
+    },
+    {
+      "lane": "0920",
+      "code": "PHY 209",
+      "exam": "51610bb8-5a5a-5d1d-887f-7392514be434",
+      "resource": "c02a9df7-2e5c-5ef8-ba16-0a5e424affe6",
+      "slug": "phy-209-solid-earth-physics",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "feb8800a-ce33-43b1-be0d-4707f3c8ed0a"
+      ],
+      "questions": 100,
+      "digest": "3a4e9822f5b3207ee46ff4329b5c28f6",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-physics/"
     }
   ]
 }
