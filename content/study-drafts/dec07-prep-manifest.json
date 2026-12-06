@@ -84,6 +84,23 @@
       "questions": 100,
       "digest": "3cc3ba3084fd4f7c8148aefb85a13c8d",
       "source": "https://fuoye.edu.ng/rt-department/department-of-computer-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "ECO 102",
+      "exam": "0adf2fd4-f6dd-4f3a-9f48-4f371fe5afb4",
+      "resource": "6083e9e0-a9bb-4e21-a28c-95a37bedd619",
+      "slug": "eco-102-principles-of-economics-ii",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "8dddb098-962a-4dfa-a244-46f7a75bb7c8"
+      ],
+      "questions": 100,
+      "digest": "8b484b3cac27683c211ee2eb7970512f",
+      "reader_md5": "377e9ac9bfb83600b5e0a8d3dab885e1",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/"
     }
   ]
 }
