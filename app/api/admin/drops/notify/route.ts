@@ -75,7 +75,7 @@ function readConfig(): MailConfig | null {
   const reviewKey = createHmac("sha256", claimKey).update("tobix:drops:email-review-key:v1").digest()
   const providerKey = process.env.RESEND_API_KEY
   const suppressionKey = process.env.DROPS_RESEND_SUPPRESSIONS_API_KEY || providerKey
-  const from = process.env.RESEND_FROM_EMAIL || "Tobix Technology <noreply@tobixfuoye.com.ng>"
+  const from = process.env.RESEND_FROM_EMAIL || "TobixFuoye <noreply@tobixfuoye.com.ng>"
   const replyTo = (process.env.RESEND_REPLY_TO || "support@tobixfuoye.com.ng").trim()
   if (!providerKey || !suppressionKey ||
       !from.trim() || from.length > 320 || /[\r\n]/.test(from) || !validEmail(replyTo)) return null
