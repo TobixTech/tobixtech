@@ -883,6 +883,22 @@
       "questions": 100,
       "digest": "cb25c1e55de0665dd377cf5a47170e9b",
       "source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/"
+    },
+    {
+      "lane": "0920",
+      "code": "MME 204",
+      "exam": "3b84eb90-17b5-5fbf-ab42-4bc155cc9046",
+      "resource": "620c1f53-2ad7-58d9-ba4f-8f3ef2596939",
+      "slug": "mme-204-engineering-metallurgy",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "6646cf7b-6fef-470f-b7b1-05f65129ce40"
+      ],
+      "questions": 100,
+      "digest": "2a45deed1148fa0b05917acb033222ab",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-materials-and-metallurgical-engineering/"
     }
   ]
 }
