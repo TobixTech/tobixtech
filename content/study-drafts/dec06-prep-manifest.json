@@ -819,6 +819,70 @@
       "questions": 100,
       "digest": "9d9a8f0d172db53c8251ae58adbb3a2f",
       "source": "https://fuoye.edu.ng/rt-department/department-of-building/"
+    },
+    {
+      "lane": "0920",
+      "code": "HED 106",
+      "exam": "d4ed0191-17d4-5fd6-a8e2-1066a1c1a6aa",
+      "resource": "eb595342-6a94-53a5-899f-a0a8f488bd6c",
+      "slug": "hed-106-organization-administration-of-school-health-programme",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "188422f8-3993-4feb-a40a-22e826092a2e"
+      ],
+      "questions": 100,
+      "digest": "13cde3dbcf555e101a4a98cd8226dc10",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-health-education/"
+    },
+    {
+      "lane": "0920",
+      "code": "EMT 204",
+      "exam": "f5998e05-df11-5c95-894f-892eaa4437a0",
+      "resource": "8250d2f2-dfe3-5dd7-a62f-01f376d2fc97",
+      "slug": "emt-204-elements-of-hydrology",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "2f396d71-3752-464c-866c-87d6d8437d8d"
+      ],
+      "questions": 100,
+      "digest": "4e4fd4d2ea6ba1aa3297a8932aa3bf0b",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-environmental-management-and-toxicology/"
+    },
+    {
+      "lane": "0920",
+      "code": "THA 204",
+      "exam": "35b2e5b4-e506-5594-8e00-18eace980bef",
+      "resource": "7b275500-0c18-5310-98db-532211f1587a",
+      "slug": "tha-204-introduction-to-directing",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "3a0796ad-64bb-4d39-8555-7f9b8f399760"
+      ],
+      "questions": 100,
+      "digest": "abce1063d3b768d53472279cc45cd541",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-theatre-and-media-arts/"
+    },
+    {
+      "lane": "0920",
+      "code": "HTM 104",
+      "exam": "2bff0238-ccc5-5e48-b668-26eb21e6e9c9",
+      "resource": "36afc41b-7fb8-5673-a557-fbe8720913c6",
+      "slug": "htm-104-fundamental-of-leisure-and-recreation",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "ea0c2dd3-991b-40f1-94fa-85450a736c03"
+      ],
+      "questions": 100,
+      "digest": "cb25c1e55de0665dd377cf5a47170e9b",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/"
     }
   ]
 }
