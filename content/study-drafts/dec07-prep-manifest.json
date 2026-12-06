@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished private prep, do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "ECN 103",
+      "exam": "32a05312-d4ef-41e1-a62a-bba411a225c3",
+      "resource": "8949a11f-7f88-44c3-9fd4-0a567c09bfef",
+      "slug": "ecn-103-introductory-mathematics-for-economists-i",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "248674d8-ba3c-41cb-90a1-561a76e53251"
+      ],
+      "questions": 100,
+      "digest": "d9fdc0f94fb6b007c45e63c40126fe61",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
+    }
+  ]
+}
