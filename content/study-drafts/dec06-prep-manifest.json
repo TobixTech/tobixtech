@@ -579,6 +579,102 @@
       "questions": 100,
       "digest": "977ead0f53c7bf5bc5cc97d3c06dd930",
       "source": "https://fuoye.edu.ng/rt-department/department-of-educational-management/"
+    },
+    {
+      "lane": "0920",
+      "code": "PHY 103",
+      "exam": "b4259374-68d1-57dd-a506-640761bcf7d1",
+      "resource": "b24f6906-dd09-5db9-9faa-d60f15c7b91c",
+      "slug": "phy-103-general-physics-iii",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "2d586d92-d7f7-48b5-b1f1-dd234741d296"
+      ],
+      "questions": 100,
+      "digest": "70456524c3715ba287986600f70a8ba5",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-physics/"
+    },
+    {
+      "lane": "0920",
+      "code": "PHY 203",
+      "exam": "88edb0fd-45ef-5e51-8898-d7143616d4bf",
+      "resource": "d8710651-3cf4-51f1-b816-9c2e1a88f22c",
+      "slug": "phy-203-introduction-to-space-science",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "31fef042-9ea1-4a0b-8a41-875acaaa1727"
+      ],
+      "questions": 100,
+      "digest": "a90c478d9f8b794ee71ff7f8a0b11189",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-physics/"
+    },
+    {
+      "lane": "0920",
+      "code": "HED 109",
+      "exam": "e5770ebb-776f-5507-88d6-7fd909f33e07",
+      "resource": "f9e3d915-6740-5793-a417-511c62e71bfd",
+      "slug": "hed-109-introduction-to-health-literacy-and-communication",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "200021ec-968e-4d02-9ff5-47db12a2569e"
+      ],
+      "questions": 100,
+      "digest": "cbbc81b106cf473b8ed2adb5ad3b3300",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-health-education/"
+    },
+    {
+      "lane": "0920",
+      "code": "GCE 108",
+      "exam": "11c73217-6ada-5701-8b67-a871a1005121",
+      "resource": "2fe08194-96fc-5e25-a9c5-41efe4951430",
+      "slug": "gce-108-concept-of-career",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "fff4f511-2ca5-4a99-b1f8-05babfdf6867"
+      ],
+      "questions": 100,
+      "digest": "4b8f613a6544ff42d34e129978a3782d",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-guidance-and-counselling-education/"
+    },
+    {
+      "lane": "0920",
+      "code": "BED 206",
+      "exam": "1f74fe8a-8aa9-5b20-8035-18698b233180",
+      "resource": "3a6c5e65-d828-5708-8eda-08c833e3603a",
+      "slug": "bed-206-record-keeping-and-management",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "e50fb399-b12a-46e7-ac18-d7ad7a72c8ea"
+      ],
+      "questions": 100,
+      "digest": "017cdcbda5f153e78ada6fe46de6e143",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-business-education/"
+    },
+    {
+      "lane": "0920",
+      "code": "FST 204",
+      "exam": "541465c5-e187-58e4-a511-2ad917a6d670",
+      "resource": "62ad7033-623d-5c19-9eec-1e62e5695a8b",
+      "slug": "fst-204-fluid-mechanics-and-transport-phenomena-in-food-processing",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "1c7f1984-8c0f-4de0-8ee2-d20a92ad948f"
+      ],
+      "questions": 100,
+      "digest": "d9038d09d11690738b542d7ebf1316a6",
+      "source": "https://fst.fuoye.edu.ng/programs/"
     }
   ]
 }
