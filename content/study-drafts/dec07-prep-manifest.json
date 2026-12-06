@@ -35,6 +35,22 @@
       "questions": 100,
       "digest": "1cf5a16ac3500fd8bac8408dbe22df03",
       "source": "https://fuoye.edu.ng/rt-department/department-of-biochemistry/"
+    },
+    {
+      "lane": "0920",
+      "code": "MTH 104",
+      "exam": "17440beb-e46b-4a94-b346-e04b68841b7f",
+      "resource": "acd98aac-e3e9-4c61-8114-bf15117341e9",
+      "slug": "mth-104-elementary-mathematics-iv",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "fad3a65e-a796-4428-8635-ff0069203d60"
+      ],
+      "questions": 100,
+      "digest": "3cc3ba3084fd4f7c8148aefb85a13c8d",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-engineering/"
     }
   ]
 }
