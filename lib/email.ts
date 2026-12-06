@@ -14,7 +14,7 @@ function getResend(): Resend {
 
 // Resend requires the sender domain to be verified. Keep the current domain as
 // the safe fallback, but allow production to select the exact verified address.
-const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "Tobix Technology <noreply@tobixfuoye.com.ng>"
+const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || "TobixFuoye <noreply@tobixfuoye.com.ng>"
 const SUPPORT_EMAIL = process.env.RESEND_REPLY_TO || "support@tobixfuoye.com.ng"
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
