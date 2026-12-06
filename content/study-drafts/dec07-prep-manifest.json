@@ -37,6 +37,22 @@
       "source": "https://fuoye.edu.ng/rt-department/department-of-biochemistry/"
     },
     {
+      "lane": "0900",
+      "code": "BUS 101",
+      "exam": "3cbaa0f4-0a1a-5504-b8d1-0d32d4307829",
+      "resource": "dca87216-7cff-5877-a09f-ad63cd0c06f2",
+      "slug": "bus-101-introduction-to-business-i",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "58ea49b1-ec39-4915-a681-e3c9c1486277"
+      ],
+      "questions": 100,
+      "digest": "22640124b2b33acc630520b96d1f49ad",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
+    },
+    {
       "lane": "0920",
       "code": "MTH 104",
       "exam": "17440beb-e46b-4a94-b346-e04b68841b7f",
