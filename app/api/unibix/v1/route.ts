@@ -1,3 +1,4 @@
+import { isPushAction,pushApi } from "@/lib/unibix/push-api"
 import { createServiceClient } from "@/lib/supabase/service"
 import { guideApi } from "@/lib/unibix/study-v11"
 import { examCataloguePage } from "@/lib/unibix/exam-list-v11"
@@ -46,6 +47,7 @@ export async function POST(request:Request){
       if(!["news","talk","housing"].includes(String(v.p_section))||(action==="campus-detail"&&!uuid(v.p_id)))return bad()
       return mobileReply(await campus(db,v.p_section as "news"|"talk"|"housing",action==="campus-detail"?String(v.p_id):undefined))
     }
+    if(isPushAction(action))return await pushApi(db,id.userId,action,v)
     if(isTalkAction(action)) return await talkApi(db,id,owner,action,v)
     if(action==="guide-list"||action==="guide"||action==="guide-page") return await guideApi(db,action,v)
     if(action==="exam-page"){

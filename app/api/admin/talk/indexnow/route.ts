@@ -1,48 +1,17 @@
 import { NextResponse } from "next/server"
-import { createClient } from "@/lib/supabase/server"
+import { verifyAdminSession } from "@/lib/admin-auth"
 import { pingIndexNow } from "@/lib/indexnow"
-
-/**
- * POST /api/admin/talk/indexnow
- *
- * Triggered client-side from the admin Talk tab right after a new post
- * is inserted (or updated), so search engines learn about the new
- * /talk/[slug] URL within seconds. Authenticated only — same gate the
- * rest of the admin dashboard uses.
- *
- * Body: { slug: string } — the slug of the talk_posts row that changed.
- */
-export async function POST(req: Request) {
-  const supabase = await createClient()
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-  if (!user) {
-    return NextResponse.json({ error: "Not authenticated" }, { status: 401 })
-  }
-
-  let payload: { slug?: string; slugs?: string[] }
-  try {
-    payload = await req.json()
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 })
-  }
-
-  const slugs = [
-    ...(payload.slug ? [payload.slug] : []),
-    ...(Array.isArray(payload.slugs) ? payload.slugs : []),
-  ]
-    .map((s) => s.toString().trim())
-    .filter(Boolean)
-    .slice(0, 50)
-
-  if (slugs.length === 0) {
-    return NextResponse.json({ error: "No slugs provided" }, { status: 400 })
-  }
-
-  // Always include the index page too — its post list just changed.
-  const urls = ["/talk", ...slugs.map((s) => `/talk/${s}`)]
-  void pingIndexNow(urls)
-
-  return NextResponse.json({ ok: true, pinged: urls.length })
+const pattern=/^[a-z0-9][a-z0-9-]{0,119}$/
+export async function POST(req:Request){
+ const origin=req.headers.get("origin")
+ if(req.headers.get("sec-fetch-site")==="cross-site"||(origin&&origin!==new URL(req.url).origin))return NextResponse.json({error:"Forbidden"},{status:403})
+ if(!(await verifyAdminSession()).valid)return NextResponse.json({error:"Forbidden"},{status:403})
+ const body:unknown=await req.json().catch(()=>null)
+ if(!body||typeof body!=="object"||Array.isArray(body))return NextResponse.json({error:"Invalid request"},{status:400})
+ const {slug,slugs}=body as Record<string,unknown>
+ const list=[...new Set([slug,...(Array.isArray(slugs)?slugs.slice(0,49):[])])].filter((s):s is string=>typeof s==="string"&&pattern.test(s))
+ if(!list.length)return NextResponse.json({error:"No valid slugs provided"},{status:400})
+ const urls=["/talk",...list.map(s=>"/talk/"+s)]
+ void pingIndexNow(urls)
+ return NextResponse.json({ok:true,pinged:urls.length})
 }
