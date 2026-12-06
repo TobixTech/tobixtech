@@ -43,7 +43,7 @@ export function makeFcmSender(fetcher:typeof fetch=fetch,now=Date.now){
     if(pending===used)pending=null
     return cache?.token??null
   }
-  return async(device:string,notice:Notice,validateOnly=false):Promise<Result>=>{
+  const send=async(device:string,notice:Notice,validateOnly=false):Promise<Result>=>{
     if(!/^[A-Za-z0-9_:-]{40,512}$/.test(device))return {status:"rejected"}
     const title=notice.title.trim(),body=notice.body.trim(),route=notice.route??"home"
     if(!title||title.length>120||!body||body.length>400||/[\u0000-\u001f\u007f]/.test(title+body)||!["home","settings"].includes(route))return {status:"rejected"}
@@ -59,4 +59,5 @@ export function makeFcmSender(fetcher:typeof fetch=fetch,now=Date.now){
       return {status:r.status===403?"misconfigured":r.status===429||r.status>=500?"retry":"rejected"}
     }catch{return {status:"retry"}}
   }
+  return Object.assign(send,{canAuthenticate:async()=>!!await token()})
 }

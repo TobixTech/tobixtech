@@ -3,7 +3,7 @@ create table if not exists public.unibix_fcm_devices(
   id uuid primary key default gen_random_uuid(),
   owner_uid uuid not null references auth.users(id) on delete cascade,
   installation text not null check (installation ~ '^[a-f0-9]{16}$'),
-  fcm_token text not null unique check (fcm_token ~ '^[A-Za-z0-9_:-]{40,512}$'),
+  fcm_token text not null unique check (length(fcm_token) between 40 and 512 and fcm_token ~ '^[A-Za-z0-9_:-]+$'),
   updated_at timestamptz not null default now(),
   unique(owner_uid,installation)
 );
@@ -17,7 +17,7 @@ as $$
 declare existing_at timestamptz; existing_token text;
 begin
   if p_owner is null or p_installation is null or p_installation !~ '^[a-f0-9]{16}$'
-    or p_token is null or p_token !~ '^[A-Za-z0-9_:-]{40,512}$' then return 'invalid'; end if;
+    or p_token is null or length(p_token) not between 40 and 512 or p_token !~ '^[A-Za-z0-9_:-]+$' then return 'invalid'; end if;
   perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(p_owner::text, 91042));
   select updated_at,fcm_token into existing_at,existing_token from public.unibix_fcm_devices where owner_uid=p_owner and installation=p_installation;
   if existing_at>now()-interval '20 minutes' and existing_token=p_token then return 'ok'; end if;
