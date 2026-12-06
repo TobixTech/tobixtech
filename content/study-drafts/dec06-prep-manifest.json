@@ -947,6 +947,22 @@
       "questions": 100,
       "digest": "74568f4d6e477769b0bd7836dcb55efc",
       "source": "https://fuoye.edu.ng/rt-department/department-of-soil-science-and-land-management/"
+    },
+    {
+      "lane": "0920",
+      "code": "GCE 105",
+      "exam": "0e2b8a0d-a8b3-58bb-acad-c4d64bfaa564",
+      "resource": "37209e2b-fe3e-522d-8f5f-8cd47dc9bf0d",
+      "slug": "gce-105-historical-development-of-guidance-and-counselling",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "59e09807-9469-461b-a098-d2049c558f46"
+      ],
+      "questions": 100,
+      "digest": "08d606ae5fd0281e6ab373089cc0938a",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-guidance-and-counselling-education/"
     }
   ]
 }
