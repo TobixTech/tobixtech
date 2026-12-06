@@ -1,5 +1,7 @@
 import { createServiceClient } from "@/lib/supabase/service"
-import { loadManagedStudyGuide } from "@/lib/cbt/published-study-pairs"
+import { guideApi } from "@/lib/unibix/study-v11"
+import { examCataloguePage } from "@/lib/unibix/exam-list-v11"
+import { isTalkAction,talkApi } from "@/lib/unibix/talk-v11"
 import { PATCH as classicSubmit, POST as classicStart, PUT as classicSave } from "@/app/api/exam-practice/[id]/attempt/route"
 import { POST as classicResume } from "@/app/api/exam-practice/[id]/attempt/resume/route"
 import { mobileIdentity,officialSchool,uidPattern,withMobileClassicStudent } from "@/lib/unibix/identity"
@@ -44,30 +46,11 @@ export async function POST(request:Request){
       if(!["news","talk","housing"].includes(String(v.p_section))||(action==="campus-detail"&&!uuid(v.p_id)))return bad()
       return mobileReply(await campus(db,v.p_section as "news"|"talk"|"housing",action==="campus-detail"?String(v.p_id):undefined))
     }
-    if(action==="guide-list"){
-      const {data,error}=await db.from("learning_publication_pairs")
-        .select("slug,resource:student_resources!inner(is_published,school,course_code,title,description,file_type)")
-        .eq("resource.is_published",true).eq("resource.school",officialSchool)
-        .eq("resource.file_type","study_guide").order("created_at",{ascending:false}).limit(50)
-      if(error)throw error
-      return mobileReply((data??[]).flatMap(row=>{
-        const r=Array.isArray(row.resource)?row.resource[0]:row.resource
-        return r&&/^[a-z0-9-]{1,90}$/.test(row.slug)?[{id:row.slug,title:String(r.title).slice(0,200),
-          code:String(r.course_code||"Study"),summary:String(r.description||"Read the campus study guide.").slice(0,300)}]:[]
-      }))
-    }
-    if(action==="guide"){
-      if(typeof v.p_id!=="string"||!/^[a-z0-9-]{1,90}$/.test(v.p_id))return bad()
-      const {data,error}=await db.from("learning_publication_pairs").select("slug,resource:student_resources!inner(school,is_published)")
-        .eq("slug",v.p_id).eq("resource.school",officialSchool).eq("resource.is_published",true).maybeSingle()
-      if(error)throw error
-      if(!data)return bad(404)
-      const loaded=await loadManagedStudyGuide(v.p_id)
-      if(!loaded.registered||!loaded.guide)return bad(404)
-      const {guide}=loaded
-      return mobileReply({id:v.p_id,code:guide.code,title:guide.title,summary:"Read the campus study guide.",
-        chapters:guide.sections.slice(0,45).map(s=>({title:s.topic,body:[s.lesson,...(s.detail??[]),s.example,
-          ...(s.check?["Check yourself: "+s.check.prompt,"Answer: "+s.check.answer]:[])].join("\n\n")}))})
+    if(isTalkAction(action)) return await talkApi(db,id,owner,action,v)
+    if(action==="guide-list"||action==="guide"||action==="guide-page") return await guideApi(db,action,v)
+    if(action==="exam-page"){
+      const page=await examCataloguePage(db,v)
+      return page?mobileReply(page):bad()
     }
     if(action==="exam-list"){
       const {data,error}=await db.from("practice_exams").select("id,title,course_code,is_frozen").eq("school",officialSchool)
