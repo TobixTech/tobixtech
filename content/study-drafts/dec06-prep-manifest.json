@@ -899,6 +899,54 @@
       "questions": 100,
       "digest": "2a45deed1148fa0b05917acb033222ab",
       "source": "https://fuoye.edu.ng/rt-department/department-of-materials-and-metallurgical-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "POL 206",
+      "exam": "6a287040-aa84-5a3c-becd-a690cdc2c5df",
+      "resource": "a56f5539-c087-55a4-ad28-77666650ce65",
+      "slug": "pol-206-migration-studies",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "d92d2d42-a9de-405c-9f67-9448e4fbe23b"
+      ],
+      "questions": 100,
+      "digest": "ee24124d793fc81edaceb88e8d6cea2a",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-political-science/"
+    },
+    {
+      "lane": "0920",
+      "code": "EDM 111",
+      "exam": "38311933-c6bf-56f7-bc79-866b284f8937",
+      "resource": "36a6d371-4a55-5e1c-b361-1c8ae0e055cf",
+      "slug": "edm-111-introduction-to-educational-policies-in-nigeria",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "bf3994a0-5eb8-4ced-93ff-6aeaee23ef36"
+      ],
+      "questions": 100,
+      "digest": "da1a9df16ff76450b14f6b4664561968",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-educational-management/"
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-SLM 211",
+      "exam": "c3f3e661-59b9-52d1-b994-de00a82da0f0",
+      "resource": "02c6b14f-ad90-5863-8a86-3f8643c5b0e9",
+      "slug": "fuoye-slm-211-principles-of-soil-science",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "02a6a990-8a39-41db-ab94-a6ee9ef96633"
+      ],
+      "questions": 100,
+      "digest": "74568f4d6e477769b0bd7836dcb55efc",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-soil-science-and-land-management/"
     }
   ]
 }
