@@ -803,6 +803,22 @@
       "questions": 100,
       "digest": "3a4e9822f5b3207ee46ff4329b5c28f6",
       "source": "https://fuoye.edu.ng/rt-department/department-of-physics/"
+    },
+    {
+      "lane": "0920",
+      "code": "BUD 103",
+      "exam": "af4503d2-edbe-5547-b310-6a56225f4dee",
+      "resource": "7064bc0f-bb66-5e82-aab1-3ad6aeeb9755",
+      "slug": "bud-103-structural-mechanics-i",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "fa7cc82d-cf29-4d80-96e9-4a268b56c642"
+      ],
+      "questions": 100,
+      "digest": "9d9a8f0d172db53c8251ae58adbb3a2f",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/"
     }
   ]
 }
