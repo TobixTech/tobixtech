@@ -675,6 +675,22 @@
       "questions": 100,
       "digest": "d9038d09d11690738b542d7ebf1316a6",
       "source": "https://fst.fuoye.edu.ng/programs/"
+    },
+    {
+      "lane": "0920",
+      "code": "REL 104",
+      "exam": "759e7082-5b1a-5b3a-b1ec-ac00e4b2d95f",
+      "resource": "057575c0-070e-51e7-934a-0f46482d6c13",
+      "slug": "rel-104-introduction-to-social-anthropology-of-religion",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "587c4cd7-8b6c-4665-aea5-35674db4ae07"
+      ],
+      "questions": 100,
+      "digest": "e3a628ce0f1e97d460f18926d92996b7",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-religious-studies/"
     }
   ]
 }
