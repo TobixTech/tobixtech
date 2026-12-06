@@ -1,6 +1,7 @@
 import "server-only"
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto"
 import { signedObjectUrl } from "@/lib/media/s3"
+import { verifyOfficialApk } from "./apk-signature"
 import { assetKey, getBuild, getState, maxSize, MIME, pointerKey, filename, type Build, type State } from "./release-model"
 
 const MAX_META=32_768
@@ -81,6 +82,7 @@ export async function sealUpload(t:Ticket){
  if(Number(res.headers.get("content-length"))!==t.b.size||t.b.size>maxSize)throw new ReleaseFailure("The uploaded APK size does not match.",422)
  const body=await boundedBody(res,t.b.size)
  if(body.length!==t.b.size||body.subarray(0,4).toString("hex")!=="504b0304"||createHash("sha256").update(body).digest("hex")!==t.b.sha256)throw new ReleaseFailure("The uploaded APK or its SHA-256 does not match.",422)
+ if(!verifyOfficialApk(body,t.b))throw new ReleaseFailure("APK signature, official package, build number, or version does not match the release requirements.",422)
  const put=await request("PUT",assetKey(t.b),{headers:{"Content-Type":MIME,"Content-Disposition":'attachment; filename="'+filename(t.b)+'"',"If-None-Match":"*"},body:new Uint8Array(body)})
  if(put.status===412){
    const existing=await request("GET",assetKey(t.b))
