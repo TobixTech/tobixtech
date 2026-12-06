@@ -1,36 +1,28 @@
 import Link from "next/link"
 import type { Metadata } from "next"
+import { ArrowRight, CalendarDays, ExternalLink, GraduationCap, Newspaper } from "lucide-react"
 import { createClient } from "@/lib/supabase/server"
-import { getAdmissionConfig } from "@/lib/site-config"
-import { PostUtmeCountdown } from "@/components/post-utme-countdown"
 import { BreadcrumbLd } from "@/components/seo/json-ld"
-import { Calendar, ArrowRight, Banknote, GraduationCap, CheckCircle2, ExternalLink, Newspaper } from "lucide-react"
-import Script from "next/script"
 
 const BASE_URL = "https://tobixfuoye.com.ng"
+const OFFICIAL_NEWS = "https://news.fuoye.edu.ng/"
+const CALENDAR_SOURCE = `${OFFICIAL_NEWS}fuoye-closes-december-16-adopts-erp-lms-for-three-week-online-teaching/`
+const ADMISSIONS_PORTAL = "https://casaps.fuoye.edu.ng/"
+const CUT_OFF_SOURCE = "https://fuoye.edu.ng/programme-minimum-entry-score-for-2026-2027-admission/"
+const LMS_PORTAL = "https://erp.fuoye.edu.ng/"
+const RESUMPTION_DAY = "2027-02-09"
+const ARCHIVE_BEFORE = "2026-11-26T00:00:00+01:00"
 
 export const metadata: Metadata = {
-  title: "FUOYE News & Updates 2026/2027 — Post-UTME, Fees, CAPS Dates",
-  description:
-    "Latest FUOYE updates for the 2026/2027 session: Post-UTME screening registration deadline, school fees, JAMB CAPS admission timeline and key dates. Verified and kept current by Tobix Technology.",
-  keywords: [
-    "FUOYE news 2026",
-    "FUOYE updates 2026 2027",
-    "FUOYE post UTME deadline",
-    "FUOYE school fees 2026",
-    "FUOYE CAPS admission date",
-    "FUOYE screening registration",
-    "Federal University Oye-Ekiti news",
-  ],
+  title: "FUOYE News & School Updates 2026/2027",
+  description: "Find official-source FUOYE academic calendar updates, resumption dates, online class notices and admissions information for 2026/2027.",
   alternates: { canonical: `${BASE_URL}/news` },
   openGraph: {
-    title: "FUOYE News & Updates 2026/2027",
-    description:
-      "Post-UTME deadline, school fees and JAMB CAPS dates for FUOYE 2026/2027 — verified and updated by a current FUOYE student.",
+    title: "FUOYE News & School Updates 2026/2027",
+    description: "Key campus dates, learning notices and admissions updates, with links to official FUOYE sources.",
     url: `${BASE_URL}/news`,
     type: "website",
   },
-  robots: { index: true, follow: true },
 }
 
 export const dynamic = "force-dynamic"
@@ -39,246 +31,156 @@ interface NewsRow {
   id: string
   slug: string
   title: string
-  body: string
   created_at: string
-  is_pinned: boolean
 }
 
-function timeAgo(iso: string) {
-  const diff = Date.now() - new Date(iso).getTime()
-  const d = Math.floor(diff / 86_400_000)
-  if (d < 1) return "today"
-  if (d === 1) return "yesterday"
-  if (d < 7) return `${d}d ago`
-  return new Date(iso).toLocaleDateString("en-NG", { day: "numeric", month: "short" })
+const displayDate = new Intl.DateTimeFormat("en-NG", {
+  timeZone: "Africa/Lagos", day: "numeric", month: "short", year: "numeric",
+})
+const isoLagosDate = new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit",
+})
+const officialLink = "inline-flex min-h-11 items-center gap-2 rounded-lg font-semibold text-cyan-800 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-cyan-600 dark:text-cyan-300"
+const calendarDates = [
+  { label: "Campus closes", start: "2026-12-16", text: "16 December 2026" },
+  { label: "Online classes", start: "2027-01-18", end: "2027-02-08", text: "18 January to 8 February 2027" },
+  { label: "In-person classes resume", start: RESUMPTION_DAY, text: "9 February 2027" },
+]
+
+function PostList({ posts }: { posts: NewsRow[] }) {
+  return (
+    <ul className="divide-y divide-border">
+      {posts.map((post) => (
+        <li key={post.id}>
+          <Link href={`/talk/${encodeURIComponent(post.slug)}`} className="group flex min-h-14 items-center justify-between gap-3 py-3.5 hover:text-cyan-800 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-cyan-600 dark:hover:text-cyan-300">
+            <span className="min-w-0">
+              <time dateTime={post.created_at} className="block text-xs text-muted-foreground">
+                {displayDate.format(new Date(post.created_at))}
+              </time>
+              <span className="block break-words font-semibold group-hover:underline">{post.title}</span>
+            </span>
+            <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
 }
 
-function naira(n: number) {
-  return "₦" + n.toLocaleString("en-NG")
+function CalendarNotice({ current }: { current: boolean }) {
+  return (
+    <article id="academic-calendar" className="space-y-5 rounded-2xl border border-cyan-300/70 bg-cyan-50/70 p-5 sm:p-7 dark:border-cyan-800 dark:bg-cyan-950/30">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-100 px-3 py-1.5 text-cyan-950 dark:bg-cyan-900 dark:text-cyan-100">
+          <CalendarDays className="size-3.5" aria-hidden="true" /> {current ? "Pinned · Academic calendar" : "Past · Academic calendar"}
+        </span>
+        <time dateTime="2026-11-26" className="text-muted-foreground">26 November 2026</time>
+      </div>
+      <div>
+        <h2 className="text-balance text-2xl font-bold tracking-tight sm:text-3xl">December break, online classes and return to campus</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+          FUOYE will use its official learning platform for the three-week online teaching period.
+        </p>
+      </div>
+      <dl className="grid gap-2 sm:grid-cols-3">
+        {calendarDates.map(({ label, start, end, text }) => (
+          <div key={start} className="rounded-xl border border-border bg-background/80 p-3.5">
+            <dt className="text-xs font-medium text-muted-foreground">{label}</dt>
+            <dd className="mt-1 text-sm font-bold">
+              {end ? <><time dateTime={start}>18 January</time>{" to "}<time dateTime={end}>8 February 2027</time></> : <time dateTime={start}>{text}</time>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div className="flex flex-wrap gap-x-5 gap-y-1">
+        <a href={CALENDAR_SOURCE} className={officialLink}>Read the official notice <ExternalLink className="size-4" aria-hidden="true" /></a>
+        <a href={LMS_PORTAL} className={officialLink}>Open the FUOYE learning portal <ExternalLink className="size-4" aria-hidden="true" /></a>
+      </div>
+    </article>
+  )
 }
 
 export default async function NewsPage() {
   const supabase = await createClient()
-  const [{ data: posts }, cfg] = await Promise.all([
-    supabase
-      .from("talk_posts")
-      .select("id, slug, title, body, created_at, is_pinned")
-      .eq("is_published", true)
-      .eq("category", "admission")
-      .order("is_pinned", { ascending: false })
-      .order("created_at", { ascending: false })
-      .limit(20),
-    getAdmissionConfig(),
-  ])
+  const { data, error } = await supabase
+    .from("talk_posts")
+    .select("id, slug, title, created_at")
+    .eq("is_published", true)
+    .in("category", ["admission", "admissions", "campus"])
+    .not("slug", "is", null)
+    .order("created_at", { ascending: false })
+    .limit(30)
 
-  const list = (posts ?? []) as NewsRow[]
-
-  const keyDates = [
-    {
-      label: "Post-UTME / screening registration deadline",
-      date: cfg.postUtmeDeadline,
-      icon: <Calendar className="h-4 w-4" />,
-    },
-    {
-      label: "JAMB CAPS admission opens",
-      date: cfg.capsStartDate,
-      icon: <GraduationCap className="h-4 w-4" />,
-    },
-    {
-      label: "Admission exercise closes",
-      date: cfg.capsEndDate,
-      icon: <CheckCircle2 className="h-4 w-4" />,
-    },
-  ]
-
-  const fmtDate = (iso: string) =>
-    new Date(iso).toLocaleDateString("en-NG", { day: "numeric", month: "long", year: "numeric" })
+  const posts = (data ?? []) as NewsRow[]
+  const recent = posts.filter((post) => Date.parse(post.created_at) >= Date.parse(ARCHIVE_BEFORE))
+  const archive = posts.filter((post) => Date.parse(post.created_at) < Date.parse(ARCHIVE_BEFORE))
+  const calendarIsCurrent = isoLagosDate.format(new Date()) <= RESUMPTION_DAY
 
   return (
     <>
-      <BreadcrumbLd
-        items={[
-          { name: "Home", url: BASE_URL },
-          { name: "News & Updates", url: `${BASE_URL}/news` },
-        ]}
-      />
-      <Script
-        id="schema-news-itemlist"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            name: `FUOYE News & Updates ${cfg.academicYear}`,
-            url: `${BASE_URL}/news`,
-            numberOfItems: list.length,
-            itemListElement: list.map((p, i) => ({
-              "@type": "ListItem",
-              position: i + 1,
-              url: `${BASE_URL}/talk/${p.slug}`,
-              name: p.title,
-            })),
-          }),
-        }}
-      />
-
-      <div className="min-h-screen bg-[#080d17] text-white pt-20">
-        {/* Hero */}
-        <section className="relative px-4 md:px-12 lg:px-24 py-12 md:py-16 border-b border-white/5 overflow-hidden">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-cyan-500/5 rounded-full blur-[120px] pointer-events-none" />
-          <div className="max-w-5xl mx-auto relative">
-            <div className="flex items-center gap-3 mb-5">
-              <div className="h-px w-10 bg-cyan-400" />
-              <span className="text-cyan-400 text-xs font-semibold tracking-widest uppercase flex items-center gap-2">
-                <Newspaper className="h-3.5 w-3.5" /> FUOYE Updates · {cfg.academicYear}
-              </span>
-            </div>
-            <h1 className="text-3xl md:text-5xl font-bold leading-tight tracking-tight text-pretty mb-5">
-              FUOYE News &amp;{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-sky-400">
-                Updates
-              </span>
-            </h1>
-            <p className="text-gray-400 text-sm md:text-base leading-relaxed max-w-2xl">
-              Everything happening with FUOYE admission right now — Post-UTME deadlines, school
-              fees, and the JAMB CAPS timeline. Verified and kept current by a real FUOYE student.
+      <BreadcrumbLd items={[{ name: "Home", url: BASE_URL }, { name: "School Updates", url: `${BASE_URL}/news` }]} />
+      <div className="min-h-screen bg-background text-foreground">
+        <div className="mx-auto max-w-5xl space-y-7 px-4 pb-16 pt-8 sm:space-y-9 sm:px-8 sm:pt-12">
+          <header>
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-cyan-800 dark:text-cyan-300">
+              <Newspaper className="size-4" aria-hidden="true" /> TobixFuoye · 2026/2027
             </p>
-          </div>
-        </section>
+            <h1 className="mt-3 text-balance text-3xl font-bold tracking-tight sm:text-5xl">FUOYE News &amp; School Updates</h1>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              Campus dates, online classes and admissions notices, with links to the university sources.
+              TobixFuoye is an independent student hub, not the university.
+            </p>
+          </header>
 
-        {/* Countdown + key facts */}
-        <section className="px-4 md:px-12 lg:px-24 py-10">
-          <div className="max-w-5xl mx-auto grid gap-6 md:grid-cols-2">
-            <PostUtmeCountdown
-              postUtmeDeadline={cfg.postUtmeDeadline}
-              capsStartDate={cfg.capsStartDate}
-              capsEndDate={cfg.capsEndDate}
-              portalUrl={cfg.putmePortal}
-            />
+          {calendarIsCurrent && <CalendarNotice current />}
 
-            {/* Quick facts */}
-            <div className="bg-[#0f1929] border border-white/10 rounded-2xl p-5 space-y-4">
-              <h2 className="text-sm font-bold text-white flex items-center gap-2">
-                <Banknote className="h-4 w-4 text-cyan-400" /> Key figures
-              </h2>
-              <dl className="space-y-3 text-sm">
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="text-gray-400">Screening fee</dt>
-                  <dd className="text-white font-semibold">{naira(cfg.screeningFee)}</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="text-gray-400">Minimum UTME score</dt>
-                  <dd className="text-white font-semibold">{cfg.minUtmeScore}</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="text-gray-400">School fees (new)</dt>
-                  <dd className="text-white font-semibold">~{naira(cfg.schoolFeeNew)}</dd>
-                </div>
-                <div className="flex items-center justify-between gap-3">
-                  <dt className="text-gray-400">School fees (returning)</dt>
-                  <dd className="text-white font-semibold">~{naira(cfg.schoolFeeReturning)}</dd>
-                </div>
-              </dl>
-              <div className="flex flex-wrap gap-2 pt-1">
-                <Link
-                  href="/admission/eligibility"
-                  className="text-xs font-semibold bg-cyan-400/10 text-cyan-400 border border-cyan-400/20 px-3 py-1.5 rounded-full hover:bg-cyan-400/20 transition-colors"
-                >
-                  Check eligibility
-                </Link>
-                <Link
-                  href="/admission/fees"
-                  className="text-xs font-semibold bg-cyan-400/10 text-cyan-400 border border-cyan-400/20 px-3 py-1.5 rounded-full hover:bg-cyan-400/20 transition-colors"
-                >
-                  Fees calculator
-                </Link>
-              </div>
+          <section aria-labelledby="latest-updates" className="space-y-3">
+            <h2 id="latest-updates" className="text-xl font-bold tracking-tight">Latest updates</h2>
+            <article id="part-time-admission" className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+              <p className="flex flex-wrap items-center gap-2 text-xs font-semibold text-muted-foreground">
+                <GraduationCap className="size-4 text-cyan-700 dark:text-cyan-300" aria-hidden="true" />
+                Admissions <span aria-hidden="true">·</span> <time dateTime="2026-12-04">4 December 2026</time>
+              </p>
+              <h3 className="mt-2 text-lg font-bold">FUOYE part-time admission results released</h3>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+                FUOYE’s admissions portal lists the release as of 4 December. If you applied, open the official portal,
+                select Admission Status and follow the part-time instructions.
+              </p>
+              <a href={ADMISSIONS_PORTAL} className={officialLink + " mt-2"}>Check admission status on CASAPS <ExternalLink className="size-4" aria-hidden="true" /></a>
+            </article>
+          </section>
+
+          {recent.length > 0 && (
+            <section aria-labelledby="community-updates" className="rounded-2xl border border-border bg-card px-5 pt-4 sm:px-6">
+              <h2 id="community-updates" className="text-lg font-bold">Recent posts from Tobix Talk</h2>
+              <PostList posts={recent} />
+            </section>
+          )}
+
+          <section aria-labelledby="official-quick-links" className="rounded-2xl border border-border bg-card p-5 sm:p-6">
+            <h2 id="official-quick-links" className="text-lg font-bold">Official links</h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              Check your programme’s fees and cut-off directly with FUOYE before paying or applying.
+            </p>
+            <div className="mt-2 flex flex-col items-start gap-x-5 sm:flex-row sm:flex-wrap">
+              <a href={ADMISSIONS_PORTAL} className={officialLink}>Admissions &amp; payments <ExternalLink className="size-4" aria-hidden="true" /></a>
+              <a href={CUT_OFF_SOURCE} className={officialLink}>Programme cut-offs <ExternalLink className="size-4" aria-hidden="true" /></a>
+              <a href={OFFICIAL_NEWS} className={officialLink}>FUOYE news desk <ExternalLink className="size-4" aria-hidden="true" /></a>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Key dates timeline */}
-        <section className="px-4 md:px-12 lg:px-24 pb-4">
-          <div className="max-w-5xl mx-auto">
-            <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
-              <Calendar className="h-4 w-4 text-cyan-400" /> Important dates
-            </h2>
-            <ol className="grid gap-3 sm:grid-cols-3">
-              {keyDates.map((d) => (
-                <li
-                  key={d.label}
-                  className="bg-[#0f1929] border border-white/10 rounded-2xl p-4 flex flex-col gap-2"
-                >
-                  <span className="text-cyan-400">{d.icon}</span>
-                  <span className="text-white font-bold text-sm">{fmtDate(d.date)}</span>
-                  <span className="text-gray-400 text-xs leading-snug">{d.label}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* Latest updates list */}
-        <section className="px-4 md:px-12 lg:px-24 py-10">
-          <div className="max-w-5xl mx-auto">
-            <h2 className="text-lg font-bold mb-5 flex items-center gap-2">
-              <Newspaper className="h-4 w-4 text-cyan-400" /> Latest updates
-            </h2>
-            {list.length === 0 ? (
-              <div className="bg-[#0f1929] border border-white/10 rounded-2xl p-12 text-center">
-                <p className="text-gray-400 text-sm">No updates published yet.</p>
-              </div>
-            ) : (
-              <ul className="space-y-3">
-                {list.map((p) => (
-                  <li key={p.id}>
-                    <Link
-                      href={`/talk/${p.slug}`}
-                      className="group block bg-[#0f1929] hover:bg-[#121e30] border border-white/8 hover:border-cyan-400/30 rounded-2xl p-5 transition-all"
-                    >
-                      <div className="flex items-start gap-4">
-                        <div className="flex-1 min-w-0 space-y-2">
-                          <div className="flex items-center gap-2">
-                            {p.is_pinned && (
-                              <span className="text-amber-400 bg-amber-400/10 border border-amber-400/20 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full">
-                                Important
-                              </span>
-                            )}
-                            <span className="text-gray-600 text-xs">{timeAgo(p.created_at)}</span>
-                          </div>
-                          <h3 className="text-white text-base font-bold leading-snug group-hover:text-cyan-400 transition-colors text-pretty">
-                            {p.title}
-                          </h3>
-                          <p className="text-gray-400 text-sm leading-relaxed line-clamp-2">
-                            {p.body}
-                          </p>
-                        </div>
-                        <ArrowRight className="h-4 w-4 text-gray-600 group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
-                      </div>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <div className="mt-6 flex flex-wrap items-center gap-4 text-sm">
-              <a
-                href={cfg.putmePortal}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 font-medium"
-              >
-                FUOYE screening portal <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-              <Link
-                href="/admission"
-                className="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 font-medium"
-              >
-                All cut-off marks <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </div>
-        </section>
+          <section aria-labelledby="updates-archive" className="space-y-3">
+            <h2 id="updates-archive" className="text-xl font-bold tracking-tight">Archive</h2>
+            {!calendarIsCurrent && <CalendarNotice current={false} />}
+            <details className="rounded-2xl border border-border bg-card px-5 sm:px-6">
+              <summary className="min-h-12 cursor-pointer py-3.5 font-semibold focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-cyan-600">Older admissions and campus posts</summary>
+              <p className="pb-2 text-sm text-muted-foreground">These are kept for reference. Dates, fees and requirements in older posts may no longer apply.</p>
+              {archive.length > 0 ? <PostList posts={archive} /> : (
+                <p className="pb-3 text-sm text-muted-foreground">{error ? "Older posts couldn’t load right now." : "There are no older posts to show."}</p>
+              )}
+            </details>
+          </section>
+        </div>
       </div>
     </>
   )
