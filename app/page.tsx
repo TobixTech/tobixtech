@@ -12,6 +12,7 @@ import {
   UserPlus,
   FileQuestion,
   LibraryBig,
+  Smartphone,
 } from "lucide-react"
 import type { Metadata } from "next"
 
@@ -158,19 +159,49 @@ export default function HomePage() {
                 <Link href="/study-resources">Explore Study Resources</Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="rounded-xl border-cyan-300/40 bg-transparent text-cyan-200 hover:bg-cyan-400/10">
-                <Link href="/unibix">UniBix for Android</Link>
+                <Link href="#meet-unibix">Meet UniBix <Smartphone aria-hidden="true" className="ml-2 h-4 w-4" /></Link>
               </Button>
             </div>
 
             
           </div>
 
-          <aside className="rounded-3xl border border-cyan-400/20 bg-[#0c1525] p-6 sm:p-8 space-y-5">
-            <h2 className="text-xl font-bold">Start with a student guide</h2>
-            <p className="text-sm text-gray-300 leading-relaxed">New to FUOYE? Learn how to organize your admission documents, plan your semester and inspect accommodation before paying. Our guides are free to read without an account.</p>
-            <Link href="/guides" className="inline-flex items-center gap-2 text-cyan-300 font-semibold">Read student guides <ArrowRight className="h-4 w-4" /></Link>
-            <p className="text-sm text-gray-400">TobixFuoye is an independent student resource, not an official university portal. Confirm deadlines, fees and admission decisions with FUOYE.</p>
-          </aside>
+          <div className="grid gap-4">
+            <section
+              id="meet-unibix"
+              aria-labelledby="meet-unibix-title"
+              className="relative scroll-mt-32 overflow-hidden rounded-3xl border border-cyan-300/25 bg-[#0d1928] p-5 shadow-xl shadow-[#020611]/30 sm:p-7"
+            >
+              <div aria-hidden="true" className="pointer-events-none absolute -right-14 -top-20 h-44 w-44 rounded-full bg-cyan-400/10 blur-3xl" />
+              <div className="relative">
+                <div className="mb-4 flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-cyan-300 px-3 py-1 text-xs font-bold text-[#06202a]">
+                    <Smartphone aria-hidden="true" className="h-3.5 w-3.5" /> Now on Android
+                  </span>
+                  <span className="text-xs font-semibold text-slate-300">By Tobix Tech</span>
+                </div>
+                <h2 id="meet-unibix-title" className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                  Meet <span className="text-cyan-200">UniBix</span>
+                </h2>
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-300 sm:text-base">
+                  UniBix is the campus app by Tobix Tech. TobixFuoye is your FUOYE student hub inside it.
+                </p>
+                <p className="mt-2 max-w-md text-sm leading-relaxed text-slate-300">
+                  Choose FUOYE in the app to practise CBT, find study resources, join campus discussions and browse accommodation.
+                  You can still use TobixFuoye in your browser.
+                </p>
+                <Link href="/unibix" className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-cyan-300 px-4 py-3 text-sm font-bold text-[#06202a] transition-colors hover:bg-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200 sm:w-auto">
+                  Get UniBix for Android <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                </Link>
+              </div>
+            </section>
+            <aside className="space-y-3 rounded-3xl border border-white/10 bg-[#0c1525] p-5 sm:p-6">
+              <h2 className="text-lg font-bold">Start with a student guide</h2>
+              <p className="text-sm leading-relaxed text-gray-300">New to FUOYE? Learn how to organize your admission documents, plan your semester and inspect accommodation before paying. Our guides are free to read without an account.</p>
+              <Link href="/guides" className="inline-flex items-center gap-2 font-semibold text-cyan-300">Read student guides <ArrowRight className="h-4 w-4" /></Link>
+              <p className="text-sm text-gray-400">TobixFuoye is an independent student resource, not an official university portal. Confirm deadlines, fees and admission decisions with FUOYE.</p>
+            </aside>
+          </div>
         </div>
       </section>
 
