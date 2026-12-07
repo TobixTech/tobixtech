@@ -20,6 +20,12 @@ const strip=(v:string)=>v.replace(/<\/?(?:p|br|div|li|h[1-6])\b[^>]*>/gi,"\n").r
 const page=(rows:unknown[],offset:number)=>rows.length>size?offset+size:null
 const postCard=(r:Post,liked:boolean,full=false)=>({id:r.id,slug:r.slug,title:r.title,body:strip(r.body).slice(0,full?12000:240),category:r.category,pinned:r.is_pinned,createdAt:r.created_at,likeCount:r.like_count,commentCount:r.comment_count,liked})
 const commentCard=(r:Comment,liked:boolean)=>({id:r.id,parent:r.parent_comment_id,body:r.body,name:r.display_name,staff:r.is_tobix_reply,createdAt:r.created_at,likeCount:r.like_count,liked})
+async function takeTalkWrite(db:Db,uid:string){
+  const quota=await db.rpc("unibix_talk_take",{p_owner:uid})
+  if(quota.error||typeof quota.data!=="boolean")return unavailable()
+  if(!quota.data)return send({error:"You’ve made several discussion updates. Wait a minute and try again."},429)
+  return null
+}
 export async function talkApi(db:Db,identity:MobileIdentity,owner:Owner,action:TalkAction,payload:Record<string,unknown>):Promise<Response>{
   if(!uuid(identity.userId)||owner.auth_user_id!==identity.userId)return send({error:"Sign in to your campus account."},403)
   const uid=identity.userId,writes=process.env.UNIBIX_TALK_NATIVE_WRITES==="1"
@@ -72,6 +78,8 @@ export async function talkApi(db:Db,identity:MobileIdentity,owner:Owner,action:T
   }
   if(action==="talk-like"){
     if(typeof payload.p_liked!=="boolean")return invalid()
+    const limited=await takeTalkWrite(db,uid)
+    if(limited)return limited
     const key=target!=null?"comment_id":"post_id",value=target??pid
     if(payload.p_liked){
       const q=await db.from("talk_likes").insert({user_id:uid,[key]:value})
@@ -89,6 +97,8 @@ export async function talkApi(db:Db,identity:MobileIdentity,owner:Owner,action:T
   }
   const body=typeof payload.p_body==="string"?payload.p_body.trim():"",request=payload.p_request
   if(!body||body.length>2000||!uuid(request))return invalid()
+  const limited=await takeTalkWrite(db,uid)
+  if(limited)return limited
   const display=(owner.name??"").replace(/[\u0000-\u001f\u007f]/g,"").trim().slice(0,70)||"Campus member"
   const insert=await db.from("talk_comments").insert({id:request,post_id:pid,parent_comment_id:target??null,user_id:uid,display_name:display,body})
   if(insert.error&&insert.error.code!=="23505")return unavailable()
