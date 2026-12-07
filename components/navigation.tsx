@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { SiteBrandLogo } from "@/components/site-brand-logo"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { ArrowRight, BookOpen, Building2, ClipboardCheck, Home, Menu, Sparkles, X, Search } from "lucide-react"
@@ -124,25 +125,36 @@ export function Navigation() {
 
       {/* Keep the header in document flow so scrolling content never passes underneath it. */}
       <nav className="pointer-events-none relative z-50 shrink-0" aria-label="Primary navigation">
-        <div className="campus-header mx-auto flex max-w-7xl items-center justify-between rounded-b-3xl border-x border-b border-border/60 bg-background/90 px-3 py-2.5 shadow-lg shadow-black/5 backdrop-blur-xl sm:px-8">
-          <Link
-            href="/"
-            className="pointer-events-auto group flex shrink-0 items-center gap-3"
-            aria-label="TobixFuoye Hub by Ikeh Dominion home"
-          >
-            <SiteBrandLogo size={42} priority className="rounded-xl shadow-lg shadow-black/20 transition-transform duration-300 group-hover:scale-105" />
-            <span className="flex flex-col leading-none">
-              <span className="text-sm font-semibold tracking-tight text-foreground">TobixFuoye Hub</span>
-              <span className="mt-1 text-[10px] font-medium tracking-[0.12em] text-muted-foreground">
-                <span className="lg:hidden">FUOYE STUDENT HUB</span>
-                <span className="hidden lg:inline">By Ikeh Dominion</span>
+        <div className="campus-header mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-b-3xl border-x border-b border-border/60 bg-background/90 px-3 py-2.5 shadow-lg shadow-black/5 backdrop-blur-xl sm:px-6 lg:px-4 xl:px-8">
+          <div className="pointer-events-auto flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
+            <Link
+              href="/"
+              className="group flex shrink-0 items-center gap-1.5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary min-[360px]:gap-2 sm:gap-3"
+              aria-label="TobixFuoye Hub by Ikeh Dominion home"
+            >
+              <SiteBrandLogo size={42} priority className="max-w-12 rounded-xl shadow-lg shadow-black/20 transition-transform duration-300 group-hover:scale-105 min-[360px]:max-w-none" />
+              <span className="flex flex-col whitespace-nowrap leading-none">
+                <span className="text-xs font-semibold tracking-tight text-foreground min-[360px]:text-sm">TobixFuoye Hub</span>
+                <span className="mt-1 text-[9px] font-medium tracking-wide text-muted-foreground min-[360px]:text-[10px] min-[360px]:tracking-[0.12em]">
+                  <span className="lg:hidden">FUOYE STUDENT HUB</span>
+                  <span className="hidden lg:inline">By Ikeh Dominion</span>
+                </span>
               </span>
-            </span>
-          </Link>
+            </Link>
+            <Link
+              href="/unibix"
+              aria-label="UniBix student app for Android"
+              aria-current={pathname === "/unibix" ? "page" : undefined}
+              className={`inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl border px-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-1.5 sm:px-2.5 ${pathname === "/unibix" ? "border-primary/50 bg-primary/15 text-primary" : "border-primary/25 bg-primary/5 text-foreground hover:border-primary/50 hover:bg-primary/10"}`}
+            >
+              <Image src="/unibix-store/app-icon.webp" alt="" width={24} height={24} className="h-6 w-6 shrink-0 rounded-lg" />
+              <span className="whitespace-nowrap">UniBix app</span>
+            </Link>
+          </div>
 
           <div className="pointer-events-auto hidden items-center gap-1 lg:flex">
             {topLinks.map((item) => (
-              <Link key={item.name} href={item.href} className={`rounded-full px-3 py-2 text-xs font-medium transition-colors ${isActive(item.href) ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
+              <Link key={item.name} href={item.href} className={`whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-medium transition-colors xl:px-3 ${isActive(item.href) ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
                 {item.name}
               </Link>
             ))}
@@ -151,7 +163,7 @@ export function Navigation() {
           <div className="pointer-events-auto flex items-center gap-2">
             <button type="button" onClick={focusAccommodationSearch} aria-label="Search accommodations" className="hidden rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground lg:block"><Search className="h-4 w-4" /></button>
             <ThemeToggle />
-            <Link href="/accommodation/request" className="hidden rounded-full bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 lg:inline-block">Request a Room</Link>
+            <Link href="/accommodation/request" className="hidden rounded-full bg-primary whitespace-nowrap px-3 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 lg:inline-block xl:px-4">Request a Room</Link>
             <button
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
