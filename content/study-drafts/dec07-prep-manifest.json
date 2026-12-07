@@ -237,6 +237,57 @@
       "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/",
       "digest": "2ff66e424e2b1919f811572e6adf6dd7",
       "reader_md5": "3fc59a3ce7644727b7e1bbc07d3137c1"
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-JMS 312",
+      "exam": "51f49257-1b29-444a-967a-172df5245984",
+      "resource": "e27ce95f-70e7-4cb2-96ac-e685762a60b2",
+      "slug": "fuoye-jms-312-new-media-applications-in-journalism-practice",
+      "frozen": true,
+      "level": 300,
+      "semester": "second",
+      "catalog_ids": [
+        "6c363635-c886-4c74-ae03-0e0c644bb882"
+      ],
+      "questions": 100,
+      "digest": "90fe59c27d16c91e28b5bd13067a703c",
+      "reader_md5": "0e2c177607fa46b32123b0943443425a",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-ADV 115",
+      "exam": "59d282ad-5886-4abb-94a9-3f18a046a867",
+      "resource": "a191dd7a-ade2-40eb-a693-482f422e46cd",
+      "slug": "fuoye-adv-115-affiliate-marketing",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "bdc24572-e728-4ede-9113-ca710cb9a49c"
+      ],
+      "questions": 100,
+      "digest": "133978f5703cca3930fc9d5b4509e4ea",
+      "reader_md5": "1c4a74fe76a611704703e1660b92c88a",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+    },
+    {
+      "lane": "0920",
+      "code": "PHY 101",
+      "exam": "36037b2f-c3c0-48ca-bcc2-85779f21c101",
+      "resource": "480b485f-684f-4e27-b1de-446637787101",
+      "slug": "phy-101-vectors-rotation-and-thermal-physics",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "107785fe-a0e3-4ba9-aeba-70ab6a35b323"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-physics/",
+      "digest": "7f2e200b6b57255ba1931d29d0bf368b",
+      "reader_md5": "f04535e81e8fd36cb44c3cf04b02c088"
     }
   ]
 }
