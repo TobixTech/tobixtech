@@ -1,11 +1,12 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { pushImageUrl } from "@/lib/unibix/push-image"
 
 const storage="unibix.push.active-campaign"
 const uuid=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i
-type Draft={id:string;eligibleCount:number}
-type Report={enabled:boolean;status?:"draft"|"queued";title?:string;body?:string;eligibleCount?:number;counts?:Record<string,number>}
+type Draft={id:string;eligibleCount:number;imageAssetId?:string|null}
+type Report={enabled:boolean;status?:"draft"|"queued";title?:string;body?:string;imageAssetId?:string|null;eligibleCount?:number;counts?:Record<string,number>}
 async function api<T>(params:Record<string,unknown>):Promise<T>{
   const r=await fetch("/api/admin/unibix/push",{method:"POST",redirect:"error",cache:"no-store",
     headers:{"Content-Type":"application/json"},body:JSON.stringify(params)})
@@ -15,6 +16,8 @@ async function api<T>(params:Record<string,unknown>):Promise<T>{
 }
 export function UnibixPushPanel(){
   const [title,setTitle]=useState(""),[body,setBody]=useState(""),[draft,setDraft]=useState<Draft|null>(null)
+  const [image,setImage]=useState("")
+  const imagePreview=draft?.imageAssetId?pushImageUrl(draft.imageAssetId):null
   const [report,setReport]=useState<Report|null>(null),[busy,setBusy]=useState(false),[note,setNote]=useState("")
   useEffect(()=>{
     let id:string|null=null
@@ -22,8 +25,8 @@ export function UnibixPushPanel(){
     if(id&&uuid.test(id)){
       const saved=id
       void api<Report>({action:"status",id:saved}).then(r=>{
-        setReport(r);setDraft({id:saved,eligibleCount:r.eligibleCount??0})
-        setTitle(r.title??"");setBody(r.body??"")
+        setReport(r);setDraft({id:saved,eligibleCount:r.eligibleCount??0,imageAssetId:r.imageAssetId})
+        setTitle(r.title??"");setBody(r.body??"");setImage(r.imageAssetId?pushImageUrl(r.imageAssetId)??"":"")
       }).catch(()=>{void api<Report>({action:"status"}).then(setReport).catch(()=>{})})
     }else void api<Report>({action:"status"}).then(setReport).catch(()=>{})
   },[])
@@ -41,8 +44,11 @@ export function UnibixPushPanel(){
     {!report?.enabled&&<p role="status" className="text-sm">Push sending is not available right now. No messages will be dispatched.</p>}
     <label className="block text-sm">Title<input value={title} maxLength={120} disabled={busy||!!draft} onChange={e=>setTitle(e.target.value)} className="block w-full rounded-lg border bg-transparent p-2"/></label>
     <label className="block text-sm">Message<textarea value={body} maxLength={400} disabled={busy||!!draft} onChange={e=>setBody(e.target.value)} className="block w-full rounded-lg border bg-transparent p-2"/></label>
+    <label className="block text-sm">Notification image (optional)<input value={image} maxLength={160} disabled={busy||!!draft} onChange={e=>setImage(e.target.value)} placeholder="Paste a public Media Storage link or asset ID" aria-describedby="unibix-image-help" className="block w-full rounded-lg border bg-transparent p-2"/></label>
+    <p id="unibix-image-help" className="text-xs">Use a public General or Advert JPG, PNG or WebP up to 1 MB. Supported Android notifications can show it when expanded.</p>
+    {imagePreview&&<figure className="space-y-1"><figcaption className="text-sm">Reviewed image</figcaption>{/* A verified first-party storage asset only. */}{/* eslint-disable-next-line @next/next/no-img-element */}<img src={imagePreview} alt="Announcement image preview" referrerPolicy="no-referrer" className="max-h-48 w-auto rounded-lg object-contain"/></figure>}
     {!draft&&action("Preview audience",()=>void run(async()=>{
-      const d=await api<Draft>({action:"preview",title,body})
+      const d=await api<Draft>({action:"preview",title,body,image})
       setDraft(d);setReport(r=>({...r,enabled:true,status:"draft"}))
     }),!report?.enabled||!title.trim()||!body.trim())}
     {!!draft&&<p className="text-sm">Reviewed audience: <strong>{draft.eligibleCount}</strong> devices. Recent opt-outs will be skipped.</p>}
@@ -71,7 +77,7 @@ export function UnibixPushPanel(){
         {action("Refresh status",()=>void run(async()=>setReport(await api<Report>({action:"status",id:draft.id}))))}
         {!report.counts?.queued&&!report.counts?.sending&&action("New announcement",()=>{
           try{localStorage.removeItem(storage)}catch{}
-          setDraft(null);setTitle("");setBody("");setReport({enabled:report.enabled})
+          setDraft(null);setTitle("");setBody("");setImage("");setReport({enabled:report.enabled})
         })}
       </div>
     </div>}

@@ -1,6 +1,7 @@
 import "server-only"
 import {createPrivateKey,sign} from "node:crypto"
 import {headers} from "next/headers"
+import {pushImageUrl} from "./push-image"
 const project="unibix-to4184"
 const oauth="https://oauth2.googleapis.com/token"
 const messagingScope="https://www.googleapis.com/auth/firebase.messaging"
@@ -13,7 +14,7 @@ const workloadSubject=`owner:${vercelTeam}:project:${vercelProject}:environment:
 const sender=`unibix-push-sender@${project}.iam.gserviceaccount.com`
 const iamUrl=`https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/${sender}:generateAccessToken`
 const sendUrl=`https://fcm.googleapis.com/v1/projects/${project}/messages:send`
-type Notice={title:string;body:string;route?:"home"|"settings"|"cbt"}
+type Notice={title:string;body:string;route?:"home"|"settings"|"cbt";imageAssetId?:string}
 type Result={status:"accepted"|"unregistered"|"retry"|"misconfigured"|"rejected"}
 function credentials(){
   const email=process.env.UNIBIX_FCM_CLIENT_EMAIL?.trim(),pem=process.env.UNIBIX_FCM_PRIVATE_KEY?.trim()?.replace(/\\n/g,"\n")
@@ -106,11 +107,13 @@ export function makeFcmSender(fetcher:typeof fetch=fetch,now=Date.now,oidc=readO
     if(!/^[A-Za-z0-9_:-]{40,512}$/.test(device))return {status:"rejected"}
     const title=notice.title.trim(),body=notice.body.trim(),route=notice.route??"home"
     if(!title||title.length>120||!body||body.length>400||/[\u0000-\u001f\u007f]/.test(title+body)||!["home","settings","cbt"].includes(route))return {status:"rejected"}
+    const image=notice.imageAssetId===undefined?null:pushImageUrl(notice.imageAssetId)
+    if(notice.imageAssetId!==undefined&&(!image||route==="cbt"))return {status:"rejected"}
     const bearer=await token();if(!bearer)return {status:"misconfigured"}
     try{
       const r=await fetcher(sendUrl,{method:"POST",redirect:"error",signal:AbortSignal.timeout(10000),headers:{"Content-Type":"application/json",Authorization:`Bearer ${bearer}`},
         body:JSON.stringify({validate_only:validateOnly,message:{token:device,notification:{title,body},data:{route},
-          android:{ttl:"86400s",priority:"HIGH",notification:{channel_id:"unibix-fuoye-announcements"}}}})})
+          android:{ttl:"86400s",priority:"HIGH",notification:{channel_id:"unibix-fuoye-announcements",...(image?{image}:{})}}}})})
       if(r.ok)return {status:"accepted"}
       if(r.status===401){cache=null;return {status:"misconfigured"}}
       const v=await r.json().catch(()=>({}))
