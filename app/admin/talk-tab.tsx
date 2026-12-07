@@ -7,14 +7,10 @@
  *   3. Reply to any comment as Tobix (gets the verified Tobix badge)
  *   4. Hide / unhide / delete comments for moderation
  *
- * Uses the same Supabase client pattern as other tabs in /admin. Posts
- * are managed through direct Supabase calls (RLS permits authenticated
- * users), and admin replies go through /api/admin/talk/reply which
- * force-sets `is_tobix_reply = true`.
+ * Moderation is handled by trusted admin endpoints.
  */
 
 import { useEffect, useMemo, useState } from "react"
-import { createClient } from "@/lib/supabase/client"
 import {
   Plus,
   Pencil,
@@ -99,7 +95,6 @@ function timeAgo(iso: string) {
 }
 
 export function TalkTab() {
-  const supabase = createClient()
   const [view, setView] = useState<"posts" | "comments">("posts")
   const [posts, setPosts] = useState<TalkPost[]>([])
   const [comments, setComments] = useState<TalkComment[]>([])
@@ -118,23 +113,28 @@ export function TalkTab() {
     setTimeout(() => setFlash(""), 3000)
   }
 
+  async function manage(payload: Record<string, unknown>) {
+    try {
+      const res = await fetch("/api/admin/talk/manage", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      })
+      if (res.ok) return { error: null }
+      const json = await res.json().catch(() => ({}))
+      return { error: { message: json.error ?? "Request failed." } }
+    } catch { return { error: { message: "Connection lost. Try again." } } }
+  }
+
   async function loadAll() {
     setLoading(true)
-    const [{ data: postRows }, { data: commentRows }] = await Promise.all([
-      supabase
-        .from("talk_posts")
-        .select("*")
-        .order("is_pinned", { ascending: false })
-        .order("created_at", { ascending: false }),
-      supabase
-        .from("talk_comments")
-        .select("*")
-        .order("created_at", { ascending: false })
-        .limit(500),
-    ])
-    setPosts((postRows as TalkPost[]) ?? [])
-    setComments((commentRows as TalkComment[]) ?? [])
-    setLoading(false)
+    try {
+      const res = await fetch("/api/admin/talk/manage", {cache:"no-store"})
+      if (!res.ok) throw Error("No access")
+      const rows = await res.json()
+      setPosts(rows.posts ?? [])
+      setComments(rows.comments ?? [])
+    } catch { showFlash("Could not load Talk moderation.") }
+    finally { setLoading(false) }
   }
 
   useEffect(() => {
@@ -162,14 +162,7 @@ export function TalkTab() {
       is_published: editing.is_published ?? true,
       updated_at: new Date().toISOString(),
     }
-    let error
-    if (editing.id) {
-      const res = await supabase.from("talk_posts").update(payload).eq("id", editing.id)
-      error = res.error
-    } else {
-      const res = await supabase.from("talk_posts").insert(payload)
-      error = res.error
-    }
+    const { error } = await manage({action:"save-post",id:editing.id,...payload})
     setSaving(false)
     if (error) {
       showFlash(`Error: ${error.message}`)
@@ -192,36 +185,27 @@ export function TalkTab() {
 
   async function deletePost(post: TalkPost) {
     if (!confirm(`Delete "${post.title}"? All comments will also be removed.`)) return
-    const { error } = await supabase.from("talk_posts").delete().eq("id", post.id)
+    const { error } = await manage({action:"delete-post",id:post.id})
     if (error) return showFlash(`Error: ${error.message}`)
     await loadAll()
     showFlash("Post deleted.")
   }
 
   async function togglePinned(post: TalkPost) {
-    const { error } = await supabase
-      .from("talk_posts")
-      .update({ is_pinned: !post.is_pinned, updated_at: new Date().toISOString() })
-      .eq("id", post.id)
+    const { error } = await manage({action:"pin-post",id:post.id,value:!post.is_pinned})
     if (error) return showFlash(`Error: ${error.message}`)
     await loadAll()
   }
 
   async function togglePublished(post: TalkPost) {
-    const { error } = await supabase
-      .from("talk_posts")
-      .update({ is_published: !post.is_published, updated_at: new Date().toISOString() })
-      .eq("id", post.id)
+    const { error } = await manage({action:"publish-post",id:post.id,value:!post.is_published})
     if (error) return showFlash(`Error: ${error.message}`)
     await loadAll()
   }
 
   // ── COMMENTS ─────────────────────────────────────────────────────
   async function toggleHideComment(c: TalkComment) {
-    const { error } = await supabase
-      .from("talk_comments")
-      .update({ is_hidden: !c.is_hidden, updated_at: new Date().toISOString() })
-      .eq("id", c.id)
+    const { error } = await manage({action:"hide-comment",id:c.id,value:!c.is_hidden})
     if (error) return showFlash(`Error: ${error.message}`)
     await loadAll()
   }
@@ -787,3 +771,4 @@ export function TalkTab() {
     </div>
   )
 }
+

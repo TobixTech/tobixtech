@@ -50,3 +50,4 @@ export function reminderDue(previous:string|null,build:number,now:number) {
   const [code,at]=previous.split(":").map(Number)
   return code!==build || !Number.isFinite(at) || at>now || now-at>=DAY
 }
+
