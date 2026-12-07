@@ -28,6 +28,13 @@ export default async function UniBixDownload() {
   const current = release && await apkAvailable(release).catch(() => false) ? release : null
   const size = current ? (current.size / 1_000_000).toFixed(1) + " MB" : null
   const date = current ? new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "Africa/Lagos" }).format(new Date(current.releasedAt)) : null
+  const breadcrumb = {
+    "@context": "https://schema.org", "@type": "BreadcrumbList", "@id": canonical + "#breadcrumb",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "TobixFuoye", item: "https://tobixfuoye.com.ng/" },
+      { "@type": "ListItem", position: 2, name: "UniBix", item: canonical },
+    ],
+  }
   const schema = current ? {
     "@context": "https://schema.org", "@type": "SoftwareApplication", "@id": canonical + "#app",
     name: "UniBix", url: canonical, description, applicationCategory: "EducationalApplication",
@@ -38,6 +45,13 @@ export default async function UniBixDownload() {
 
   return (
     <main className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-8 sm:pt-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c") }} />
+      <nav aria-label="Breadcrumb" className="mb-4 text-sm font-medium text-muted-foreground">
+        <ol className="flex flex-wrap items-center gap-2">
+          <li><a href="/" className="rounded-sm underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">TobixFuoye</a></li>
+          <li className="flex items-center gap-2"><span aria-hidden="true">›</span><span aria-current="page" className="font-semibold text-foreground">UniBix</span></li>
+        </ol>
+      </nav>
       {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />}
       <Link href="/" className="mb-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground/75 hover:text-foreground">
         <ArrowLeft className="size-4" aria-hidden="true" /> TobixFuoye
