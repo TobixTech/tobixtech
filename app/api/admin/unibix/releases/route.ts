@@ -35,7 +35,7 @@ export async function POST(req:Request){
   if(!p||typeof p!=="object"||Array.isArray(p))return response({error:"Invalid release request."},400)
  }catch{return response({error:"Invalid release request."},400)}
  try{
-  const {state,etag}=await readState()
+  const {state,etag}=await readState(true)
   const newer=(build:number)=>!state||build>state.current.build
   if(p.action==="stage"){
    const b=getBuild(p.build)

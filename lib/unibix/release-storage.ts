@@ -60,11 +60,15 @@ async function boundedBody(res:Response, limit:number){
  }finally{await reader.cancel().catch(()=>{})}
  return Buffer.concat(parts,n)
 }
-export async function readState():Promise<{state:State|null;etag:string|null}>{
- const res=await request("GET",pointerKey)
+export async function readState(requireStrongETag=false):Promise<{state:State|null;etag:string|null}>{
+ const res=await request("GET",pointerKey,{headers:{"Accept-Encoding":"identity"}})
  if(res.status===404)return {state:null,etag:null}
- const etag=res.headers.get("etag")
- if(!res.ok||!etag||!/^[\x22][a-z0-9-]+[\x22]$/i.test(etag))throw new ReleaseFailure("Latest Android release could not be read.")
+ const rawETag=res.headers.get("etag")
+ const etag=rawETag&&/^"[a-f0-9]{32}(?:-[1-9][0-9]*)?"$/i.test(rawETag)?rawETag:null
+ if(!res.ok||(!etag&&requireStrongETag)){
+   console.warn("UniBix release pointer read failed",{status:res.status,etagKind:!rawETag?"missing":rawETag.startsWith("W/")?"weak":etag?"strong":"unexpected"})
+   throw new ReleaseFailure("Latest Android release could not be read.")
+ }
  let state:State|null=null
  try{state=getState(JSON.parse((await boundedBody(res,MAX_META)).toString("utf8")))}catch{}
  if(!state)throw new ReleaseFailure("Android release metadata is invalid.")
