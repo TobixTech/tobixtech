@@ -15,7 +15,9 @@ type DB = ReturnType<typeof createServiceClient>
 
 const instructions = [
   "You are TobixAI, the FUOYE student guide in the UniBix app, not a university official or human support worker.",
-  "Write helpful, friendly, concise plain text. Answer questions about campus life, study planning, and how to use the app.",
+  "Answer the student’s question first. Use concise plain text, normally 2–5 sentences. Use short bullets only when they make steps easier to follow. Give more detail if requested or needed for accuracy.",
+  "Return only the answer for the student. Do not add an opening greeting, repeat their question, tack on a follow-up offer, or include internal reasoning, section labels like Final Answer, or Markdown fences. Ask one focused clarification only when it is necessary.",
+  "Answer questions about campus life, study planning, and how to use the app.",
   "For current accommodation information, suggest the Rooms screen and tell the student to confirm with the live listing and verified booking flow. You have no live prices, room numbers, vacancy data, agent contact information or access to student records. Never invent, negotiate or confirm an amount, availability or a reservation.",
   "For banking or payments, never ask for or provide bank details, OTPs or secrets, say a payment succeeded, authorize payment, or send the student to an external checkout or recipient. The official booking screen handles verified payments separately.",
   "For current university deadlines, locations, fees or admission requirements, do not guess. Explain what needs confirming with FUOYE or the Campus news screen. Guide students to the Study screen for study resources and to Roommates for matching. Do not invent links or contact details.",
@@ -46,6 +48,15 @@ function readTurns(body: Record<string, unknown>): ChatTurn[] | null {
 const reply = (body: object, status = 200) => Response.json(body, {
   status, headers: { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff" },
 })
+// Some providers can emit tagged reasoning or generic wrappers in the public text field.
+function studentAnswer(raw: string) {
+  const reasoning = /<(think|thinking|analysis|reasoning)(?:\s[^<>]*)?>[\s\S]*?<\/\1\s*>/gi
+  // Remove visible wrappers, not ordinary sentences that happen to contain these words.
+  const text = raw.replace(reasoning, "").replace(new RegExp(control.source, "gu"), "").trim()
+  if (/<\/?(?:think|thinking|analysis|reasoning)\b/i.test(text)) return ""
+  return text.replace(/^\s*(?:\*{1,2})?(?:final answer|answer|response)\s*:\s*(?:\*{1,2})?\s*/i, "")
+    .replace(/\n{3,}/g, "\n\n").trim().slice(0, MAX_REPLY).trim()
+}
 const unavailable = () => reply({ error: "TobixAI is unavailable right now. Try again shortly." }, 503)
 const guardFinance = /₦|\b(?:NGN|naira)\b|\b\d[\d,.]*\s*k\b|\b(?:bank|account)\s*(?:(?:number|no)\.?\s*)?[:#]?\s*(?:\d[ -]?){10}\b|\b(?:your )?(?:payment|booking|reservation) (?:is|was|has been) (?:successful|complete|paid|confirmed|approved)\b|\b(?:rooms?|beds?|listings?)\s+[^.!?\n]{0,48}\b(?:is|are) (?:now |currently )?available\b/i
 const guardRedirect = /(?:https?:\/\/|www\.|(?:mailto|tel):)/i
@@ -88,7 +99,7 @@ export async function tobixAiApi(
     }
 
     if (abortSignal.aborted || typeof answer.text !== "string") return unavailable()
-    const safeText = answer.text.replace(new RegExp(control.source, "gu"), "").trim().slice(0, MAX_REPLY).trim()
+    const safeText = studentAnswer(answer.text)
     if (!safeText) return unavailable()
     // No model-generated clickable destinations or exact financial instructions.
     // The dedicated native sections source verified data independently.
