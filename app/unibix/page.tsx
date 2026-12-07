@@ -1,4 +1,7 @@
 import type { Metadata } from "next"
+import { headers } from "next/headers"
+import { isDownloadPageView } from "@/lib/unibix/analytics-filters"
+import { trackUniBix } from "@/lib/unibix/analytics"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowDownToLine, ArrowUpRight, BookOpen, Building2, Check, ChevronDown, GraduationCap, MessageCircle, ShieldCheck, Smartphone } from "lucide-react"
@@ -43,6 +46,7 @@ export default async function UniBixDownload() {
     publisher: { "@type": "Organization", "@id": "https://tobixfuoye.com.ng#educational-organization", name: "Tobix Tech" }, inLanguage: "en-NG",
   } : null
 
+  if (isDownloadPageView(await headers())) trackUniBix("page_view")
   return (
     <main className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-8 sm:pt-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c") }} />
@@ -139,6 +143,7 @@ export default async function UniBixDownload() {
         </ol>
         <p className="mt-4 flex items-start gap-2 text-sm font-medium"><Check className="mt-0.5 size-4 shrink-0 text-cyan-700 dark:text-cyan-300" aria-hidden="true" /> Already have the official UniBix app? Install the update over it without uninstalling.</p>
       </section>}
+      <p className="mt-8 text-center text-xs text-muted-foreground">UniBix counts visits and download starts in aggregate, without tracking cookies.</p>
     </main>
   )
 }

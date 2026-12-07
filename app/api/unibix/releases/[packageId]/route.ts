@@ -1,5 +1,7 @@
 // Deployment source for Next's app/api/unibix/releases/[packageId]/route.ts.
 // Copy the shared policy beside this route as policy.ts in the website repo.
+import { trackUniBix } from "@/lib/unibix/analytics"
+import { isSpeculative } from "@/lib/unibix/analytics-filters"
 import { readState, apkAvailable } from "@/lib/unibix/release-storage"
 import { parseFeed, updatePackages } from "./policy"
 
@@ -8,7 +10,7 @@ const keys:Record<string,string> = {
   "com.tobixtech.unibix":"UNIBIX_OFFICIAL_ANDROID_RELEASE",
   "com.tobixtech.unibix.test":"UNIBIX_TEST_ANDROID_RELEASE",
 }
-export async function GET(_request:Request, {params}:{params:Promise<{packageId:string}>}) {
+export async function GET(request:Request, {params}:{params:Promise<{packageId:string}>}) {
   const {packageId}=await params
   const now=Date.now()
   const headers={"Cache-Control":"no-store, max-age=0",Date:new Date(now).toUTCString()}
@@ -26,6 +28,7 @@ export async function GET(_request:Request, {params}:{params:Promise<{packageId:
     }
     const feed={schema:1,packageId,release}
     parseFeed(feed,packageId,now)
+    if (packageId==="com.tobixtech.unibix" && !isSpeculative(request.headers)) trackUniBix("update_check")
     return Response.json(feed,{headers})
   } catch {
     // Broken configuration cannot block installed versions.

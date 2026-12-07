@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
 import { hasTrustedAdminRole } from "@/lib/admin-role"
+import AnalyticsPanel from "./analytics-panel"
 import ReleasePanel from "./release-panel"
 import { UnibixPushPanel } from "./push-panel"
 import { AccommodationBookingsPanel } from "./accommodation-bookings-panel"
@@ -31,8 +32,9 @@ export default async function UniBixAdmin(){
      </div>
     </header>
 
-    <nav aria-label="UniBix admin sections" className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+    <nav aria-label="UniBix admin sections" className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
      {[
+      { href:"#analytics", title:"Analytics", detail:"Downloads & usage" },
       { href:"#notifications", title:"Notifications", detail:"Compose and track" },
       { href:"#android-releases", title:"Android releases", detail:"Upload and publish" },
       { href:"#student-support", title:"Reviews & support", detail:"Open private inbox" },
@@ -41,6 +43,8 @@ export default async function UniBixAdmin(){
       <span className="block text-sm font-semibold text-slate-50">{item.title}</span><span className="mt-0.5 block text-xs text-slate-300">{item.detail}</span>
      </a>)}
     </nav>
+
+    <AnalyticsPanel/>
 
     <section id="notifications" aria-labelledby="uni-admin-announcements" className="scroll-mt-5 space-y-3">
      <div className="flex flex-wrap items-end justify-between gap-2">
