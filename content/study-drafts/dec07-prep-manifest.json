@@ -104,6 +104,23 @@
       "reader_md5": "9435c3f588ad4bb1df2c5b1b6f3a1401"
     },
     {
+      "lane": "0900",
+      "code": "COS 409",
+      "exam": "4a54d085-f8f8-4191-aa07-5546ca34a409",
+      "resource": "d707a2f7-c17d-493f-ab64-295928d7c409",
+      "slug": "cos-409-research-methodology-and-technical-report-writing",
+      "frozen": false,
+      "level": 400,
+      "semester": "first",
+      "catalog_ids": [
+        "25a3a0ae-7128-4d03-b977-c3d8166bd35c"
+      ],
+      "questions": 100,
+      "digest": "e7be7f3938246345c0241f8b6a991dd2",
+      "reader_md5": "8ae308b352e765e0f94d0aad7ce75272",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-software-engineering/"
+    },
+    {
       "lane": "0920",
       "code": "MTH 104",
       "exam": "17440beb-e46b-4a94-b346-e04b68841b7f",
@@ -152,6 +169,23 @@
       "digest": "f0ecf913f967a4c88517b9a331b174cd",
       "reader_md5": "aa20cd38bb57cc2e24b8a9af56dfaf7a",
       "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "PAD 302",
+      "exam": "9026e1d0-3607-43c1-9154-7530513c6c20",
+      "resource": "fd8baf65-befd-4ad3-9871-f04736f74c7c",
+      "slug": "pad-302-administrative-behaviour",
+      "frozen": true,
+      "level": 300,
+      "semester": "second",
+      "catalog_ids": [
+        "61178d7b-7e42-4ec5-952d-028f9793f0f7"
+      ],
+      "questions": 100,
+      "digest": "db5a1a2c2fa00d65076bba35ca0591cd",
+      "reader_md5": "869584360d24ed7ce8b963415be56476",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/"
     }
   ]
 }
