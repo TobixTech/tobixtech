@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished private prep, do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "ANA 203",
+      "exam": "e48d3d93-c5f2-4f2a-aebd-f5305e887d03",
+      "resource": "1766a3d2-ffc7-4a27-b499-93e0074389a7",
+      "slug": "ana-203-histology-of-basic-tissues",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "8a380634-2a91-4405-b272-a5a34cea29c9"
+      ],
+      "questions": 100,
+      "digest": "1aead4b0776243918f6b362f87ce1e0c",
+      "reader_md5": "ce8d9b3fb446163ebaefe30d98ad591c",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-anatomy/"
+    }
+  ]
+}
