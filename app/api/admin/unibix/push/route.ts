@@ -12,6 +12,19 @@ const notReady=()=>out({error:"Could not confirm the operation; check the queue 
 type Job={device_id:string;claim_id:string;title:string;body:string;route:"home"|"settings"}
 const states=["queued","sending","accepted","unregistered","not_sent","unknown","skipped"] as const
 
+const verifyConnection=makeFcmSender()
+export async function GET(req:Request){
+  if(req.headers.get("sec-fetch-site")==="cross-site"||new URL(req.url).searchParams.get("action")!=="connection")
+    return out({error:"Not found"},404)
+  try {
+    const normal=await createClient()
+    const {data:{user},error}=await normal.auth.getUser()
+    if(error||!user||user.is_anonymous||!user.email_confirmed_at||!hasTrustedAdminRole(user))return out({error:"Forbidden"},403)
+    const connected=hasFcmConfig()&&await verifyConnection.canAuthenticate()
+    return out({connected,sendingEnabled:process.env.UNIBIX_PUSH_SEND_ENABLED==="1"},connected?200:503)
+  }catch{return out({connected:false},503)}
+}
+
 export async function POST(req:Request){
   if(req.headers.get("sec-fetch-site")==="cross-site"||req.headers.get("origin")!==new URL(req.url).origin)
     return out({error:"Forbidden"},403)
