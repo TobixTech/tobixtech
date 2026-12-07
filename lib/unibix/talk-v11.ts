@@ -25,7 +25,7 @@ export async function talkApi(db:Db,identity:MobileIdentity,owner:Owner,action:T
   const uid=identity.userId,writes=process.env.UNIBIX_TALK_NATIVE_WRITES==="1"
   const offset=payload.p_offset??0
   if(typeof offset!=="number"||!Number.isSafeInteger(offset)||offset<0||offset>20_000)return invalid()
-  if((action==="talk-comment"||action==="talk-like")&&!writes)return send({error:"Continue on TobixFUOYE to participate."},403)
+  if((action==="talk-comment"||action==="talk-like")&&!writes)return send({error:"Comments and likes are temporarily read-only in UniBix."},403)
   if(action==="talk-feed"){
     const q=await db.from("talk_posts").select(postFields).eq("is_published",true).order("is_pinned",{ascending:false}).order("created_at",{ascending:false}).order("id",{ascending:false}).range(offset,offset+size)
     if(q.error)return unavailable()
@@ -38,11 +38,13 @@ export async function talkApi(db:Db,identity:MobileIdentity,owner:Owner,action:T
     }
     return send({items:rows.slice(0,size).map(r=>postCard(r,active.has(r.id))),nextOffset:page(rows,offset),writes})
   }
-  const pid=payload.p_post
-  if(!uuid(pid))return invalid()
-  const post=await db.from("talk_posts").select(postFields).eq("id",pid).eq("is_published",true).maybeSingle()
+  const postId=payload.p_post,slug=payload.p_slug
+  const bySlug=action==="talk-thread"&&postId==null&&typeof slug==="string"&&/^[a-z0-9][a-z0-9-]{0,119}$/.test(slug)
+  if(!uuid(postId)&&!bySlug)return invalid()
+  const post=await db.from("talk_posts").select(postFields).eq(bySlug?"slug":"id",bySlug?slug:postId).eq("is_published",true).maybeSingle()
   if(post.error)return unavailable()
   if(!post.data)return missing()
+  const pid=post.data.id
   if(action==="talk-thread"){
     const q=await db.from("talk_comments").select(commentFields).eq("post_id",pid).eq("is_hidden",false).order("created_at",{ascending:true}).order("id",{ascending:true}).range(offset,offset+size)
     if(q.error)return unavailable()

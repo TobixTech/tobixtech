@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { UniBixInstallPrompt } from "@/components/unibix/install-prompt"
 import { Button } from "@/components/ui/button"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
 import { Reveal } from "@/components/reveal"
@@ -156,6 +157,9 @@ export default function HomePage() {
               >
                 <Link href="/study-resources">Explore Study Resources</Link>
               </Button>
+              <Button asChild size="lg" variant="outline" className="rounded-xl border-cyan-300/40 bg-transparent text-cyan-200 hover:bg-cyan-400/10">
+                <Link href="/unibix">UniBix for Android</Link>
+              </Button>
             </div>
 
             
@@ -260,6 +264,7 @@ export default function HomePage() {
       <div className="mx-auto max-w-6xl px-3 pb-5 sm:px-6"><IkehAdBanner slot="home_inline" variant="banner" target="home" dismissKey="home-feature-v3" /></div>
 
 
+      <UniBixInstallPrompt />
     </div>
   )
 }

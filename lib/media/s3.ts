@@ -42,6 +42,7 @@ export function matchesAccessToken(token: string, expected: string): boolean {
 
 export function signedObjectUrl(
   provider: StorageProvider, method: "PUT" | "GET" | "HEAD", key: string, expiresIn = 300,
+  put?: {size:number;type:string;once?:boolean},
 ): string | null {
   const cfg = configuration(provider)
   if (!cfg || !key || key.startsWith("/") || key.includes("..") || key.includes("\\") || key.length > 512) return null
@@ -52,15 +53,19 @@ export function signedObjectUrl(
   const scope = `${day}/${cfg.region}/s3/aws4_request`
   const endpoint = new URL(cfg.endpoint)
   const uri = "/" + [cfg.bucket, ...key.split("/")].map(encode).join("/")
+  if(put&&(method!=="PUT"||!Number.isSafeInteger(put.size)||put.size<1||put.size>128*1024*1024||!/^[a-z0-9.+-]+\/[a-z0-9.+-]+$/i.test(put.type)))return null
+  const signed=put?[["content-length",String(put.size)],["content-type",put.type],["host",endpoint.host],...(put.once?[["if-none-match","*"]]:[])]:[["host",endpoint.host]]
+  const signedNames=signed.map(([k])=>k).join(";")
+  const canonHeaders=signed.map(([k,v])=>k+":"+v+"\n").join("")
   const entries = [
     ["X-Amz-Algorithm", "AWS4-HMAC-SHA256"],
     ["X-Amz-Credential", `${cfg.keyId}/${scope}`],
     ["X-Amz-Date", timestamp],
     ["X-Amz-Expires", String(expiresIn)],
-    ["X-Amz-SignedHeaders", "host"],
+    ["X-Amz-SignedHeaders", signedNames],
   ] as const
   const query = entries.map(([k,v]) => `${encode(k)}=${encode(v)}`).sort().join("&")
-  const canonical = [method,uri,query,`host:${endpoint.host}\n`,"host","UNSIGNED-PAYLOAD"].join("\n")
+  const canonical = [method,uri,query,canonHeaders,signedNames,"UNSIGNED-PAYLOAD"].join("\n")
   const payload = ["AWS4-HMAC-SHA256",timestamp,scope,hex(canonical)].join("\n")
   const secretDate = hmac("AWS4" + cfg.secret,day)
   const secretRegion = hmac(secretDate,cfg.region)
@@ -90,3 +95,4 @@ export async function uploadServerObject(key:string,bytes:Uint8Array,mime:string
   const [r2,b2]=await Promise.all([upload("r2"),upload("b2")])
   return {r2,b2}
 }
+
