@@ -288,6 +288,23 @@
       "source": "https://fuoye.edu.ng/rt-department/department-of-physics/",
       "digest": "7f2e200b6b57255ba1931d29d0bf368b",
       "reader_md5": "f04535e81e8fd36cb44c3cf04b02c088"
+    },
+    {
+      "lane": "0920",
+      "code": "CHM 101",
+      "exam": "873c56d2-4450-43b3-9fc5-58e6552ad1a4",
+      "resource": "751ba651-37e0-493e-b098-d943e5b862a0",
+      "slug": "chm-101-quantitative-general-chemistry-i",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "cd13d53c-07b3-4622-b3d9-6504736cad96"
+      ],
+      "questions": 100,
+      "digest": "aaa2b9bb38dedcd2e38efb7a4d86a9b4",
+      "reader_md5": "41f9229311184efd4b3b447575338d28",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-software-engineering/"
     }
   ]
 }
