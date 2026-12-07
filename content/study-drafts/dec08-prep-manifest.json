@@ -20,6 +20,26 @@
       "digest": "1aead4b0776243918f6b362f87ce1e0c",
       "reader_md5": "ce8d9b3fb446163ebaefe30d98ad591c",
       "source": "https://fuoye.edu.ng/rt-department/department-of-anatomy/"
+    },
+    {
+      "lane": "0900",
+      "code": "ACC 313",
+      "department": "Accounting",
+      "exam": "acc31308-1208-4ac3-8a13-000000000001",
+      "resource": "acc31308-1208-4ac3-8a13-000000000002",
+      "slug": "acc-313-research-methodology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/acc-313-research-methodology",
+      "frozen": false,
+      "level": 300,
+      "semester": "first",
+      "catalog_ids": [
+        "452335ae-a21f-4ebc-8cc5-153acccb8499"
+      ],
+      "questions": 100,
+      "digest": "44dd0075388431f00c52624cb2117f9f",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "5e81258bb3cda44d47c29a8e93276fd5",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/"
     }
   ]
 }
