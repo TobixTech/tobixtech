@@ -13,7 +13,7 @@ const tokenPattern = /^[A-Za-z0-9_:-]{40,512}$/
 // Generic lock-screen text. No score, student's name, account ID or attempt ID.
 // Titles are fixed to avoid injecting user-supplied post text into a push alert.
 const notices: Record<Kind, Notice> = {
-  set: { title: "New CBT practice set", body: "A new practice set is available in UniBix.", route: "cbt" },
+  set: { title: "New CBT practice sets", body: "Open UniBix to see the latest practice sets.", route: "cbt" },
   post: { title: "New CBT announcement", body: "Open UniBix to read the latest CBT announcement.", route: "cbt" },
   result: { title: "Your CBT result is ready", body: "Sign in to UniBix to review your result.", route: "cbt" },
 }
