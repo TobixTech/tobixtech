@@ -1,4 +1,4 @@
-# UniBix CBT push release checklist (staged, not live)
+# UniBix CBT push operations and release checklist
 
 Purpose: Android app push for newly published FUOYE CBT sets, published CBT posts and completed CBT results. The existing general in-app notifications view and manual admin push remain unchanged. No email or messaging connector is used.
 
@@ -11,17 +11,18 @@ Purpose: Android app push for newly published FUOYE CBT sets, published CBT post
 - Only trusted site/backend writes can capture events. Registration, source checks and delivery state are in security-definer-free, RLS tables/routines not granted to client roles. The queue never exposes answer keys or copies them. The worker rechecks source and active installation ownership immediately before send. As with any external delivery, a notification already accepted by Firebase cannot be recalled.
 - Source events and delivery identities are unique. Interrupted or ambiguous sends resolve to `unknown` and are not automatically replayed. Events expire for delivery at 24 hours. The batch endpoint claims up to 12 deliveries per call and returns only aggregate counts. There is no historical backfill.
 
-## Install in the staging environment before approval for production
+## Production operation
 
-1. Confirm the dedicated Firebase sender identity, production app channel, server environment and actual official APK `cbt` route work against a controlled opted-in staging device. Never test with a public broadcast audience.
-2. Apply existing push migration 300, then 306, in an isolated staging database. Verify anon/authenticated cannot read tables or call their functions, then run:
+The verified launch uses the existing Supabase Cron service, once a minute, via the job `unibix_cbt_push_production`. It calls `public.unibix_cbt_scheduler_tick('dispatch')`, which issues a short-lived signed request to the live site's existing CBT push route. No reusable bearer is stored in the outbound request queue. The route atomically consumes the one-use nonce before accessing the outbox. The nonce issuer is not granted to student or service API roles; the server role may consume but cannot issue or read nonce rows.
 
-   ```sh
-   UNIBIX_PGLITE_PATH=/path/to/@electric-sql/pglite node --test tests/unibix-cbt-push.test.cjs
-   ```
+Keep the production Vault secret and Vercel `UNIBIX_CBT_CRON_SECRET` in approved secret stores. Do not export or share them. The push feature switches are `UNIBIX_PUSH_ENABLED`, `UNIBIX_PUSH_SEND_ENABLED`, and `UNIBIX_CBT_PUSH_ENABLED`. Firebase uses the dedicated production-only keyless identity. Do not change manual settings when adjusting automatic alerts. UniBix Test is separate.
 
-3. Staging: create one public tagged post, one newly published unfrozen eligible set, one frozen published set that must not send, and submit a result under one of two opted-in test accounts. Confirm the other account only gets the eligible public notices. Repeat the same source update and invoke concurrently; opt out before dispatch and confirm no later delivery. Confirm app opens CBT and that a locked screen shows no grades.
-4. Leave production `UNIBIX_CBT_PUSH_ENABLED` unset and do not add a production scheduler until the checked release is approved. Then apply reviewed 306 after 300, configure existing Firebase server variables plus `UNIBIX_PUSH_ENABLED=1`, `UNIBIX_PUSH_SEND_ENABLED=1`, and an independently protected production `CRON_SECRET` (>=16 chars). Only after staging verification choose a trusted once-a-minute scheduler for the HTTPS GET `/api/cron/unibix-cbt-push` with Authorization: Bearer (the exact secret), then enable `UNIBIX_CBT_PUSH_ENABLED=1` during rollout.
-5. Check the actual provider plan before adding any Vercel cron config. [Vercel's cadence limits](https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing) can make once per minute unavailable. If the present plan cannot run promptly, keep the feature disabled pending an approved scheduler rather than promising immediate student alerts. Validate aggregate throughput before enabling larger enrollment. No existing Vercel schedule was edited by this change.
+Verify healthy runs using aggregate job and response counts. An authorized `unibix_cbt_scheduler_tick('probe')` request checks the Firebase credential path but cannot dispatch or reserve deliveries. An actual timer run can succeed with zero deliveries when nothing qualifies. Do not broadcast as a smoke test.
 
-To stop delivery, disable the dedicated feature switch and scheduler. It does not turn off general app announcements or change exam publishing/marking. Keep the queue/source dedupe records until a reviewed retention policy preserves replay protection.
+At initial activation only, suppress preexisting events before starting the timer so rollout does not send stale notices. To pause these alerts, disable `UNIBIX_CBT_PUSH_ENABLED` and redeploy, or unschedule only the named CBT job. Do not delete source deduplication records, reset ambiguous deliveries, or automatically backfill while restoring the worker.
+
+## Staging checks for future changes
+
+- Run `UNIBIX_PGLITE_PATH=/path/to/@electric-sql/pglite node --test tests/unibix-cbt-push.test.cjs` against isolated PostgreSQL. Verify the student roles have no direct access to send or outbox tables.
+- Test an eligible published set, a frozen set, an explicitly tagged CBT post, and an owner-only result with controlled accounts. Confirm opt-out, request replay rejection, repeat-publication deduplication, and no grades or student identity on the lock screen.
+- If changing scheduler or platform, verify the actual allowed cadence and cost without subscribing or broadcasting. Continue to use a single authorized scheduler on the official production app only.
