@@ -44,7 +44,6 @@ interface TalkCommentRow {
   id: string
   post_id: string
   parent_comment_id: string | null
-  user_id: string
   display_name: string
   body: string
   is_tobix_reply: boolean
@@ -178,7 +177,7 @@ export default async function TalkPostPage({
     const { data: rawComments } = await supabase
       .from("talk_comments")
       .select(
-        "id, post_id, parent_comment_id, user_id, display_name, body, is_tobix_reply, like_count, created_at",
+        "id, post_id, parent_comment_id, display_name, body, is_tobix_reply, like_count, created_at",
       )
       .eq("post_id", post.id)
       .eq("is_hidden", false)
