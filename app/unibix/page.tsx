@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowDownToLine, ArrowLeft, ArrowUpRight, BookOpen, Building2, Check, ChevronDown, GraduationCap, MessageCircle, ShieldCheck, Smartphone } from "lucide-react"
+import { ArrowDownToLine, ArrowUpRight, BookOpen, Building2, Check, ChevronDown, GraduationCap, MessageCircle, ShieldCheck, Smartphone } from "lucide-react"
 import { apkAvailable, readState } from "@/lib/unibix/release-storage"
 
 export const dynamic = "force-dynamic"
@@ -53,9 +53,6 @@ export default async function UniBixDownload() {
         </ol>
       </nav>
       {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />}
-      <Link href="/" className="mb-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground/75 hover:text-foreground">
-        <ArrowLeft className="size-4" aria-hidden="true" /> TobixFuoye
-      </Link>
 
       <section className="relative isolate overflow-hidden rounded-[2rem] border border-cyan-900/15 bg-[#0c1a25] p-5 text-white sm:p-10 lg:p-12" aria-labelledby="unibix-title">
         <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-[54%] opacity-50" style={{ background: "radial-gradient(ellipse at 85% 30%, #145463 0, transparent 67%), repeating-linear-gradient(135deg, transparent 0px 28px, #ffffff11 29px 30px)" }} />
