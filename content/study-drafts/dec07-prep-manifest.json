@@ -155,6 +155,23 @@
       "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/"
     },
     {
+      "lane": "0900",
+      "code": "ENT 101",
+      "exam": "c746b271-6754-418d-a34c-51bfb97d4101",
+      "resource": "2204e75b-079b-4b6f-a87e-6983c40bd101",
+      "slug": "ent-101-applied-campus-venture-validation",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "46fa9ca8-7044-4d0e-8409-61050683e0b2"
+      ],
+      "questions": 100,
+      "reader_md5": "ef008db64cd850880afbb28c2141bba1",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-software-engineering/",
+      "digest": "1d74309ce1a5077595832160b89b0f35"
+    },
+    {
       "lane": "0920",
       "code": "MTH 104",
       "exam": "17440beb-e46b-4a94-b346-e04b68841b7f",
