@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowDownToLine, ArrowLeft, ArrowUpRight, BookOpen, Building2, Check, ChevronDown, GraduationCap, MessageCircle, ShieldCheck, Smartphone } from "lucide-react"
+import { ArrowDownToLine, ArrowUpRight, BookOpen, Building2, Check, ChevronDown, GraduationCap, MessageCircle, ShieldCheck, Smartphone } from "lucide-react"
 import { apkAvailable, readState } from "@/lib/unibix/release-storage"
 
 export const dynamic = "force-dynamic"
@@ -28,20 +28,31 @@ export default async function UniBixDownload() {
   const current = release && await apkAvailable(release).catch(() => false) ? release : null
   const size = current ? (current.size / 1_000_000).toFixed(1) + " MB" : null
   const date = current ? new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "Africa/Lagos" }).format(new Date(current.releasedAt)) : null
+  const breadcrumb = {
+    "@context": "https://schema.org", "@type": "BreadcrumbList", "@id": canonical + "#breadcrumb",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "TobixFuoye", item: "https://tobixfuoye.com.ng/" },
+      { "@type": "ListItem", position: 2, name: "UniBix", item: canonical },
+    ],
+  }
   const schema = current ? {
     "@context": "https://schema.org", "@type": "SoftwareApplication", "@id": canonical + "#app",
     name: "UniBix", url: canonical, description, applicationCategory: "EducationalApplication",
     operatingSystem: "Android", softwareVersion: current.version, fileSize: size,
     downloadUrl: current.url, image: "https://tobixfuoye.com.ng" + icon,
-    publisher: { "@type": "Organization", name: "Tobix Tech" }, inLanguage: "en-NG",
+    publisher: { "@type": "Organization", "@id": "https://tobixfuoye.com.ng#educational-organization", name: "Tobix Tech" }, inLanguage: "en-NG",
   } : null
 
   return (
     <main className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-8 sm:pt-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c") }} />
+      <nav aria-label="Breadcrumb" className="mb-4 text-sm font-medium text-muted-foreground">
+        <ol className="flex flex-wrap items-center gap-2">
+          <li><a href="/" className="rounded-sm underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">TobixFuoye</a></li>
+          <li className="flex items-center gap-2"><span aria-hidden="true">›</span><span aria-current="page" className="font-semibold text-foreground">UniBix</span></li>
+        </ol>
+      </nav>
       {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />}
-      <Link href="/" className="mb-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground/75 hover:text-foreground">
-        <ArrowLeft className="size-4" aria-hidden="true" /> TobixFuoye
-      </Link>
 
       <section className="relative isolate overflow-hidden rounded-[2rem] border border-cyan-900/15 bg-[#0c1a25] p-5 text-white sm:p-10 lg:p-12" aria-labelledby="unibix-title">
         <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-[54%] opacity-50" style={{ background: "radial-gradient(ellipse at 85% 30%, #145463 0, transparent 67%), repeating-linear-gradient(135deg, transparent 0px 28px, #ffffff11 29px 30px)" }} />
