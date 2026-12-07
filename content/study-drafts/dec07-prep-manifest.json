@@ -70,6 +70,40 @@
       "source": "https://fuoye.edu.ng/rt-department/department-of-cyber-security/"
     },
     {
+      "lane": "0900",
+      "code": "FSS 102",
+      "exam": "bf58fc73-4ff7-48aa-8266-a68387c00075",
+      "resource": "14684c08-b003-46f9-876d-f1ab0f99f391",
+      "slug": "fss-102-mathematics-for-social-scientists",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "b837186f-5029-441d-b892-760580acbc5b"
+      ],
+      "questions": 100,
+      "digest": "a9bf929f0c9293b57d64e689e19f7ed8",
+      "reader_md5": "9e1eaf21133c8a86c1dace167146acf0",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
+    },
+    {
+      "lane": "0900",
+      "code": "MCB 102",
+      "exam": "5aea467b-dd7a-4ec6-a633-94e698e8dd36",
+      "resource": "93047b0b-bd1a-4194-9b5b-7fe61b513eaf",
+      "slug": "mcb-102-introductory-microbiology",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "848488af-cda9-4a10-83bf-376e984cfb24"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-microbiology/",
+      "digest": "2120d240fbab4a3ff2281e70ca4d98d7",
+      "reader_md5": "9435c3f588ad4bb1df2c5b1b6f3a1401"
+    },
+    {
       "lane": "0920",
       "code": "MTH 104",
       "exam": "17440beb-e46b-4a94-b346-e04b68841b7f",
@@ -101,6 +135,23 @@
       "digest": "8b484b3cac27683c211ee2eb7970512f",
       "reader_md5": "377e9ac9bfb83600b5e0a8d3dab885e1",
       "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/"
+    },
+    {
+      "lane": "0920",
+      "code": "ENG 217",
+      "exam": "61b56e89-b998-4831-8b13-2ef60c25db60",
+      "resource": "e86630c9-4568-462a-ac7c-db0ac1ef837a",
+      "slug": "eng-217-fundamentals-of-fluid-mechanics",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "16216a2f-1777-43c6-8613-24abe433fb47"
+      ],
+      "questions": 100,
+      "digest": "f0ecf913f967a4c88517b9a331b174cd",
+      "reader_md5": "aa20cd38bb57cc2e24b8a9af56dfaf7a",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/"
     }
   ]
 }
