@@ -1545,6 +1545,7 @@ export default function AdminPage() {
             }} aria-label="Feedback inbox" title="Feedback inbox" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-2.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/20">
               <MessageCircle size={16}/><span className="hidden sm:inline">Feedback</span>
             </a>
+            <a href="/admin/unibix" className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-cyan-200 transition hover:bg-slate-800">UniBix</a>
             <a href="/admin/profiles" aria-label="User profiles" title="User profiles" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2 text-slate-300 transition hover:bg-slate-800 hover:text-cyan-300"><Users size={16}/><span className="hidden md:inline text-xs">Profiles</span></a>
             <button type="button" onClick={signOut} aria-label="Sign out" title="Sign out" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2 text-slate-300 transition hover:bg-slate-800 hover:text-rose-300"><LogOut size={16}/><span className="hidden md:inline text-xs">Sign out</span></button>
           </div>

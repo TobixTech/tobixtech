@@ -223,39 +223,49 @@ export async function initializeKorapayCharge(
   }
 }
 
-/**
- * Verify Korapay webhook signature.
- *
- * Keep KORAPAY_WEBHOOK_SECRET if you have one configured.
- * Otherwise falls back to KORAPAY_SECRET_KEY for backwards compatibility.
- */
+/** Kora signs JSON.stringify(data), not the event envelope. */
 export function verifyKorapaySignature(
-  rawBody: string,
+  data: unknown,
   signature: string | null,
+  secret = process.env.KORAPAY_WEBHOOK_SECRET || process.env.KORAPAY_SECRET_KEY,
 ) {
-  const secret =
-    process.env.KORAPAY_WEBHOOK_SECRET ||
-    process.env.KORAPAY_SECRET_KEY
+  if (!secret || !signature || !/^[a-f0-9]{64}$/i.test(signature) ||
+      !data || typeof data !== "object" || Array.isArray(data)) return false
+  const expected = crypto.createHmac("sha256", secret).update(JSON.stringify(data)).digest()
+  return crypto.timingSafeEqual(expected, Buffer.from(signature, "hex"))
+}
 
-  if (!secret || !signature) return false
+export function korapayNairaAmount(value: unknown) {
+  if (typeof value === "string" && !/^[0-9]{1,10}(?:\.0{1,2})?$/.test(value)) return null
+  if (typeof value !== "number" && typeof value !== "string") return null
+  const result = Number(value)
+  return Number.isSafeInteger(result) && result > 0 && result <= 2_147_483_647 ? result : null
+}
 
-  const expected = crypto
-    .createHmac("sha256", secret)
-    .update(rawBody)
-    .digest("hex")
+export type VerifiedKorapayBooking = "confirmed" | "not-confirmed" | "mismatch"
 
-  const received = signature.trim().toLowerCase()
-
-  if (received.length !== expected.length) {
-    return false
-  }
-
+/** Server-origin verification for known booking references only. Never consumes redirect parameters. */
+export async function verifyKorapayBookingCharge(
+  reference: string, amount: number, currency: "NGN", fetcher: typeof fetch = fetch,
+): Promise<VerifiedKorapayBooking> {
+  const secret = process.env.KORAPAY_SECRET_KEY
+  if (!secret || !/^TBX-KORA-[0-9a-f-]{36}$/i.test(reference) ||
+      korapayNairaAmount(amount) !== amount || currency !== "NGN") return "not-confirmed"
   try {
-    return crypto.timingSafeEqual(
-      Buffer.from(expected, "utf8"),
-      Buffer.from(received, "utf8"),
-    )
+    const response = await fetcher(BASE_URL + "/charges/" + encodeURIComponent(reference), {
+      method:"GET", headers:{Authorization:"Bearer "+secret,Accept:"application/json"}, redirect:"error",
+      signal:AbortSignal.timeout(8000), cache:"no-store",
+    })
+    if (!response.ok) return "not-confirmed"
+    const raw = await response.text()
+    if (raw.length>32_768) return "not-confirmed"
+    const reply = JSON.parse(raw)
+    if (reply?.status !== true || reply?.data?.status !== "success") return "not-confirmed"
+    const verified = reply.data
+    return verified.reference === reference && verified.currency === currency &&
+      korapayNairaAmount(verified.amount) === amount && korapayNairaAmount(verified.amount_paid) === amount
+      ? "confirmed" : "mismatch"
   } catch {
-    return false
+    return "not-confirmed"
   }
 }

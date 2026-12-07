@@ -1,7 +1,17 @@
+import { isPushAction,pushApi } from "@/lib/unibix/push-api"
 import { createServiceClient } from "@/lib/supabase/service"
 import { guideApi } from "@/lib/unibix/study-v11"
 import { examCataloguePage } from "@/lib/unibix/exam-list-v11"
 import { isTalkAction,talkApi } from "@/lib/unibix/talk-v11"
+import { isRoommatesAction, roommatesApi } from "@/lib/unibix/roommates-v12"
+import { isAccommodationPaymentsAction, accommodationPaymentsApi } from "@/lib/unibix/accommodation-payments-v12"
+import { isAccommodationBookingAction, accommodationBookingApi } from "@/lib/unibix/accommodation-booking-v12"
+import { isTobixAiAction, tobixAiApi } from "@/lib/unibix/tobix-ai-v12"
+import { isOfflineCbtAction, offlineCbtApi } from "@/lib/unibix/offline-cbt-v12"
+import { cbtHistory } from "@/lib/unibix/cbt-history-v12"
+import { isHostelReportAction, hostelReportApi } from "@/lib/unibix/hostel-report-v12"
+import { isRoomReviewAction, roomReviewsApi } from "@/lib/unibix/room-reviews-v12"
+import { isAppSupportAction, appSupportApi } from "@/lib/unibix/app-support-v12"
 import { PATCH as classicSubmit, POST as classicStart, PUT as classicSave } from "@/app/api/exam-practice/[id]/attempt/route"
 import { POST as classicResume } from "@/app/api/exam-practice/[id]/attempt/resume/route"
 import { mobileIdentity,officialSchool,uidPattern,withMobileClassicStudent } from "@/lib/unibix/identity"
@@ -46,7 +56,17 @@ export async function POST(request:Request){
       if(!["news","talk","housing"].includes(String(v.p_section))||(action==="campus-detail"&&!uuid(v.p_id)))return bad()
       return mobileReply(await campus(db,v.p_section as "news"|"talk"|"housing",action==="campus-detail"?String(v.p_id):undefined))
     }
+    if(isPushAction(action))return await pushApi(db,id.userId,action,v)
     if(isTalkAction(action)) return await talkApi(db,id,owner,action,v)
+    if(isRoommatesAction(action)) return await roommatesApi(db,id,owner,action,v)
+    if(isAccommodationPaymentsAction(action)) return await accommodationPaymentsApi(db,id,owner,action,v)
+    if(isAccommodationBookingAction(action)) return await accommodationBookingApi(db,id,owner,action,v)
+    if(isTobixAiAction(action)) return await tobixAiApi(db,id,owner,action,v,request.signal)
+    if(isOfflineCbtAction(action)) return await offlineCbtApi(db,id,owner,action,v)
+    if(action==="cbt-history")return mobileReply(await cbtHistory(db,owner.id))
+    if(isHostelReportAction(action))return await hostelReportApi(db,id,owner,action,v)
+    if(isRoomReviewAction(action))return await roomReviewsApi(db,id,owner,action,v)
+    if(isAppSupportAction(action))return await appSupportApi(db,id,owner,action,v)
     if(action==="guide-list"||action==="guide"||action==="guide-page") return await guideApi(db,action,v)
     if(action==="exam-page"){
       const page=await examCataloguePage(db,v)
@@ -79,9 +99,12 @@ export async function POST(request:Request){
       const resume=(attemptId?:string)=>classicResume(wrap("POST",attemptId?{attemptId}:{}),context)
       if(action==="start"){
         // Resume a previously saved attempt before creating a new one.
-        let result:Response=await resume()
+        const explicit=v.p_attempt
+        if(explicit!==undefined&&!uuid(explicit))return bad()
+        let result:Response=await resume(typeof explicit==="string"?explicit:undefined)
         if(!result.ok)return bad(result.status)
         let payload=await result.json()
+        if(typeof explicit==="string"&&(!payload?.attempt||payload.attempt.id!==explicit||payload.attempt.status!=="in_progress"))return bad(409)
         if(!payload?.attempt){
           if(exam.is_frozen)return bad(423)
           result=await classicStart(wrap("POST",{}),context)

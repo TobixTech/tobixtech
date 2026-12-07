@@ -1,5 +1,6 @@
 // Deployment source for Next's app/api/unibix/releases/[packageId]/route.ts.
 // Copy the shared policy beside this route as policy.ts in the website repo.
+import { readState, apkAvailable } from "@/lib/unibix/release-storage"
 import { parseFeed, updatePackages } from "./policy"
 
 export const dynamic="force-dynamic"
@@ -13,8 +14,17 @@ export async function GET(_request:Request, {params}:{params:Promise<{packageId:
   const headers={"Cache-Control":"no-store, max-age=0",Date:new Date(now).toUTCString()}
   if(!updatePackages.some(p=>p===packageId))return Response.json({error:"Unknown app"},{status:404,headers})
   try {
+    const managed=packageId==="com.tobixtech.unibix"&&process.env.UNIBIX_RELEASE_MANAGEMENT==="1"
     const source=process.env[keys[packageId]]?.trim()
-    const feed={schema:1,packageId,release:source?JSON.parse(source):null}
+    let release=managed?null:source?JSON.parse(source):null
+    if(managed){
+      const {state}=await readState()
+      if(state&&!state.paused&&await apkAvailable(state.current)){
+        const {sha256,size,...manifest}=state.current
+        release=manifest
+      }
+    }
+    const feed={schema:1,packageId,release}
     parseFeed(feed,packageId,now)
     return Response.json(feed,{headers})
   } catch {
@@ -22,3 +32,4 @@ export async function GET(_request:Request, {params}:{params:Promise<{packageId:
     return Response.json({error:"Release status unavailable"},{status:503,headers})
   }
 }
+

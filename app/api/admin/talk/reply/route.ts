@@ -1,3 +1,4 @@
+import { hasTrustedAdminRole } from "@/lib/admin-role"
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
@@ -7,9 +8,7 @@ import { pingIndexNow } from "@/lib/indexnow"
  * POST /api/admin/talk/reply
  *
  * Posts a reply on behalf of Tobix (always badged with `is_tobix_reply = true`).
- * Any authenticated user reaching this endpoint is treated as admin —
- * matches the existing /admin tabs pattern in this app where every
- * authenticated session has full RLS write access to admin tables.
+ * Only an explicitly trusted admin can post a verified Tobix reply.
  *
  * Body: { post_id, parent_comment_id, body }
  */
@@ -35,7 +34,16 @@ export async function POST(req: Request) {
   } = await supabase.auth.getUser()
   if (!user) return NextResponse.json({ error: "Not authenticated" }, { status: 401 })
 
+  if (user.is_anonymous || !hasTrustedAdminRole(user)) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+  }
+
   const svc = createServiceClient()
+  if (parent_comment_id) {
+    const { data: parent, error: parentError } = await svc.from("talk_comments").select("id")
+      .eq("id", parent_comment_id).eq("post_id", post_id).eq("is_hidden", false).maybeSingle()
+    if (parentError || !parent) return NextResponse.json({ error: "Reply target unavailable" }, { status: 404 })
+  }
   const { data: inserted, error } = await svc
     .from("talk_comments")
     .insert({
@@ -97,3 +105,4 @@ export async function POST(req: Request) {
 
   return NextResponse.json({ comment: inserted, notified: uniqueUserIds.length })
 }
+
