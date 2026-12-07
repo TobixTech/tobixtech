@@ -121,6 +121,40 @@
       "source": "https://fuoye.edu.ng/rt-department/department-of-software-engineering/"
     },
     {
+      "lane": "0900",
+      "code": "SOC 102",
+      "exam": "c835e8ab-2949-4610-a0cc-58361840009c",
+      "resource": "59a3a0a9-096d-4e20-8a42-381cb59d12c6",
+      "slug": "soc-102-introduction-to-sociology-ii",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "30d845ad-1f91-4251-8e2b-7a24890ce8dd"
+      ],
+      "questions": 100,
+      "digest": "39d1332a5d0ad85f3b7053255a5bb25a",
+      "reader_md5": "eb59d66edae740ae029a7e998ade5e70",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
+    },
+    {
+      "lane": "0900",
+      "code": "ACC 214",
+      "exam": "ea6cbedb-430c-4c4f-9486-a116c9cd2fb8",
+      "resource": "362a0e88-f1f8-4e74-bfbc-b5953d5dbb92",
+      "slug": "acc-214-business-regulations-and-control",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "92c810ba-1466-430e-8d62-eb66b77cb6e6"
+      ],
+      "questions": 100,
+      "digest": "9f77183fae95c7f0099caa2d496cfff4",
+      "reader_md5": "55cba5c2ea3bb4e100cfc45aa875b9b7",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/"
+    },
+    {
       "lane": "0920",
       "code": "MTH 104",
       "exam": "17440beb-e46b-4a94-b346-e04b68841b7f",
@@ -186,6 +220,23 @@
       "digest": "db5a1a2c2fa00d65076bba35ca0591cd",
       "reader_md5": "869584360d24ed7ce8b963415be56476",
       "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/"
+    },
+    {
+      "lane": "0920",
+      "code": "ACC 305",
+      "exam": "334ae580-55fc-4a5d-9f3a-5a515a8eb305",
+      "resource": "7327d9be-5d82-428e-ada8-4f5e15bf8305",
+      "slug": "acc-305-auditing-assurance-and-investigation-i",
+      "frozen": false,
+      "level": 300,
+      "semester": "first",
+      "catalog_ids": [
+        "f9d1870f-89fe-46a7-b985-fb0646b7880f"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/",
+      "digest": "2ff66e424e2b1919f811572e6adf6dd7",
+      "reader_md5": "3fc59a3ce7644727b7e1bbc07d3137c1"
     }
   ]
 }
