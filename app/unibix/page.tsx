@@ -12,8 +12,8 @@ const icon = "/unibix-store/app-icon.webp"
 
 export const metadata: Metadata = {
   title: { absolute: title }, description, alternates: { canonical },
-  openGraph: { type: "website", url: canonical, title, description, siteName: "TobixFuoye" },
-  twitter: { card: "summary", title, description },
+  openGraph: { type: "website", url: canonical, title, description, siteName: "TobixFuoye", images: [{ url: "https://tobixfuoye.com.ng" + icon, width: 164, height: 164, alt: "UniBix app icon" }] },
+  twitter: { card: "summary", title, description, images: ["https://tobixfuoye.com.ng" + icon] },
 }
 
 const previews = [
@@ -49,7 +49,7 @@ export default async function UniBixDownload() {
           <div>
             <div className="mb-6 flex items-center gap-4 sm:gap-6">
               <span className="grid size-20 shrink-0 place-items-center overflow-hidden rounded-[1.5rem] border border-cyan-300/30 bg-[#07151d] shadow-xl sm:size-28 sm:rounded-[1.9rem]">
-                <Image src={icon} width={164} height={164} alt="" preload className="size-full object-contain" />
+                <Image src={icon} width={164} height={164} alt="" priority className="size-full object-contain" />
               </span>
               <div>
                 <p className="mb-1 text-xs font-bold uppercase tracking-[0.2em] text-cyan-200">Tobix Tech</p>
