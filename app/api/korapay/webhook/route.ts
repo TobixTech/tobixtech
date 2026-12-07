@@ -1,267 +1,61 @@
-import crypto from "node:crypto"
-import { NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
-import { verifyKorapaySignature } from "@/lib/korapay"
+import { korapayNairaAmount, verifyKorapayBookingCharge, verifyKorapaySignature } from "@/lib/korapay"
 
 export const runtime = "nodejs"
+export const dynamic = "force-dynamic"
+export const maxDuration = 20
+const reply = (status:number, received = false) => Response.json({received},{status,headers:{
+  "Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff",
+}})
+const object = (value:unknown): value is Record<string,unknown> => !!value && typeof value === "object" && !Array.isArray(value)
+const uuid = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i
+const knownKind = /^TBX-KORA-[0-9a-f-]{36}$/
 
-type KorapayWebhook = {
-  event?: string
-  data?: {
-    id?: string
-    reference?: string
-    payment_reference?: string
-    status?: string
-    transaction_status?: string
-    amount?: number | string
-    amount_expected?: number | string
-    currency?: string
-    metadata?: Record<string, unknown>
-  }
-}
-
-export async function POST(req: NextRequest) {
-  const raw = await req.text()
-
-  let payload: KorapayWebhook
+/** Treat Kora's signed notification as a hint; settle only a known booking verified directly with Kora. */
+export async function POST(req:Request) {
+  if (Number(req.headers.get("content-length")) > 32_768) return reply(413)
+  let payload:unknown
+  try {
+    const raw = await req.text()
+    if (raw.length > 32_768) return reply(413)
+    payload = JSON.parse(raw)
+  } catch { return reply(400) }
+  if (!object(payload) || !object(payload.data)) return reply(400)
+  const data = payload.data
+  if (!verifyKorapaySignature(data,req.headers.get("x-korapay-signature"))) return reply(401)
+  if (payload.event !== "charge.success" || data.status !== "success") return reply(200,true)
+  // The deprecated name is accepted only as an alias, not an alternative
+  // reference that can disagree with the signed merchant reference.
+  const reference = typeof data.reference === "string" ? data.reference : data.payment_reference
+  if (typeof reference !== "string" ||
+      (data.payment_reference !== undefined && data.payment_reference !== reference)) return reply(400)
+  if (!knownKind.test(reference)) return reply(200,true)
+  const amount = korapayNairaAmount(data.amount)
+  if (amount === null || data.currency !== "NGN" ||
+      (data.amount_expected !== undefined && korapayNairaAmount(data.amount_expected) !== amount)) return reply(400)
 
   try {
-    payload = JSON.parse(raw)
+    const db = createServiceClient()
+    const row = await db.from("booking_payments").select("id,agreement_code_id,status,provider,paystack_reference,amount,currency")
+      .eq("provider","korapay").eq("paystack_reference",reference).maybeSingle()
+    if (row.error) return reply(503)
+    const payment = row.data
+    if (!payment) return reply(200,true) // Charge does not belong to this booking system.
+    if (!uuid.test(payment.id) || !uuid.test(payment.agreement_code_id ?? "") ||
+        payment.provider !== "korapay" || payment.paystack_reference !== reference ||
+        payment.currency !== "NGN" || korapayNairaAmount(payment.amount) !== amount) return reply(409)
+    if (!["pending","paid","released"].includes(payment.status)) return reply(409)
+    const verified = await verifyKorapayBookingCharge(reference,amount,"NGN")
+    if (verified === "mismatch") return reply(409)
+    if (verified !== "confirmed") return reply(503) // Retry without consuming the event.
+    const settlement = await db.rpc("unibix_reconcile_korapay_booking",{
+      p_payment:payment.id,p_reference:reference,p_amount:amount,p_currency:"NGN",
+    })
+    if (settlement.error) return reply(503)
+    if (settlement.data === "paid" || settlement.data === "already") return reply(200,true)
+    if (settlement.data === "mismatch" || settlement.data === "conflict") return reply(409)
+    return reply(503)
   } catch {
-    return NextResponse.json(
-      { error: "Invalid JSON" },
-      { status: 400 },
-    )
+    return reply(503)
   }
-
-  const data = payload.data
-
-  if (!data) {
-    return NextResponse.json(
-      { error: "Missing webhook data" },
-      { status: 400 },
-    )
-  }
-
-  const signature = req.headers.get("x-korapay-signature")
-
-  // Korapay signs ONLY payload.data
-  if (!verifyKorapaySignature(data, signature)) {
-    console.error("[korapay-webhook] Invalid signature")
-    return NextResponse.json(
-      { error: "Invalid signature" },
-      { status: 401 },
-    )
-  }
-
-  const db = createServiceClient()
-
-  /*
-   * Use the merchant reference where possible.
-   *
-   * Your generated references look like:
-   * TBX-KORA-xxxxxxxx
-   */
-  const merchantReference =
-    String(data.payment_reference || data.reference || "").trim()
-
-  const eventId = String(
-    data.id ||
-      merchantReference ||
-      crypto.randomUUID(),
-  )
-
-  // Store webhook event for idempotency / audit
-  const { error: eventError } = await db
-    .from("payment_webhook_events")
-    .insert({
-      provider: "korapay",
-      event_id: eventId,
-      reference: merchantReference || null,
-      payload,
-      processed_at: new Date().toISOString(),
-    })
-
-  // Already processed
-  if (eventError?.code === "23505") {
-    return NextResponse.json({ received: true })
-  }
-
-  if (eventError) {
-    console.error(
-      "[korapay-webhook] Event persistence failed:",
-      eventError,
-    )
-
-    return NextResponse.json(
-      { error: "Webhook persistence failed" },
-      { status: 500 },
-    )
-  }
-
-  /*
-   * Only process successful charge events.
-   */
-  const event = String(payload.event || "").toLowerCase()
-  const status = String(data.status || "").toLowerCase()
-  const transactionStatus = String(
-    data.transaction_status || "",
-  ).toLowerCase()
-
-  const isSuccessful =
-    event === "charge.success" &&
-    status === "success" &&
-    (!transactionStatus ||
-      transactionStatus === "success")
-
-  if (!isSuccessful) {
-    console.log("[korapay-webhook] Non-success event:", {
-      event,
-      status,
-      transactionStatus,
-      reference: merchantReference,
-    })
-
-    return NextResponse.json({ received: true })
-  }
-
-  if (!merchantReference) {
-    console.error(
-      "[korapay-webhook] Successful payment has no reference",
-    )
-
-    return NextResponse.json({ received: true })
-  }
-
-  /*
-   * Find the Tobix payment.
-   *
-   * We normally create:
-   * TBX-KORA-xxxxxxxx
-   */
-  const { data: payment, error: paymentError } = await db
-    .from("booking_payments")
-    .select(
-      "id, agreement_code_id, group_id, amount, currency, status, paystack_reference",
-    )
-    .eq("provider", "korapay")
-    .eq("paystack_reference", merchantReference)
-    .maybeSingle()
-
-  if (paymentError) {
-    console.error(
-      "[korapay-webhook] Payment lookup failed:",
-      paymentError,
-    )
-
-    return NextResponse.json(
-      { error: "Payment lookup failed" },
-      { status: 500 },
-    )
-  }
-
-  if (!payment) {
-    console.error(
-      "[korapay-webhook] Payment not found:",
-      merchantReference,
-    )
-
-    // Return 200 so Korapay doesn't endlessly retry a valid webhook
-    return NextResponse.json({ received: true })
-  }
-
-  /*
-   * Safety check:
-   * Make sure Korapay confirms the expected amount.
-   */
-  const webhookAmount = Number(
-    data.amount_expected ?? data.amount ?? 0,
-  )
-
-  const expectedAmount = Number(payment.amount)
-
-  if (
-    Number.isFinite(webhookAmount) &&
-    webhookAmount > 0 &&
-    webhookAmount !== expectedAmount
-  ) {
-    console.error(
-      "[korapay-webhook] Amount mismatch:",
-      {
-        reference: merchantReference,
-        expected: expectedAmount,
-        received: webhookAmount,
-      },
-    )
-
-    return NextResponse.json(
-      { error: "Amount mismatch" },
-      { status: 400 },
-    )
-  }
-
-  /*
-   * Already paid.
-   */
-  if (payment.status === "paid") {
-    return NextResponse.json({ received: true })
-  }
-
-  const paidAt = new Date().toISOString()
-
-  /*
-   * Mark booking payment as paid.
-   */
-  const { error: paymentUpdateError } = await db
-    .from("booking_payments")
-    .update({
-      status: "paid",
-      paid_at: paidAt,
-    })
-    .eq("id", payment.id)
-
-  if (paymentUpdateError) {
-    console.error(
-      "[korapay-webhook] Failed to update booking payment:",
-      paymentUpdateError,
-    )
-
-    return NextResponse.json(
-      { error: "Payment update failed" },
-      { status: 500 },
-    )
-  }
-
-  /*
-   * Mark agreement code as paid.
-   */
-  if (payment.agreement_code_id) {
-    const { error: agreementUpdateError } = await db
-      .from("agreement_codes")
-      .update({
-        payment_status: "paid",
-        paid_at: paidAt,
-        total_paid: expectedAmount,
-      })
-      .eq("id", payment.agreement_code_id)
-
-    if (agreementUpdateError) {
-      console.error(
-        "[korapay-webhook] Failed to update agreement code:",
-        agreementUpdateError,
-      )
-
-      return NextResponse.json(
-        { error: "Agreement update failed" },
-        { status: 500 },
-      )
-    }
-  }
-
-  console.log(
-    "[korapay-webhook] Payment marked as PAID:",
-    merchantReference,
-  )
-
-  return NextResponse.json({ received: true })
 }

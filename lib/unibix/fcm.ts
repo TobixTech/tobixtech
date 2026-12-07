@@ -3,7 +3,7 @@ import {createPrivateKey,sign} from "node:crypto"
 const project="unibix-to4184"
 const oauth="https://oauth2.googleapis.com/token"
 const sendUrl=`https://fcm.googleapis.com/v1/projects/${project}/messages:send`
-type Notice={title:string;body:string;route?:"home"|"settings"}
+type Notice={title:string;body:string;route?:"home"|"settings"|"cbt"}
 type Result={status:"accepted"|"unregistered"|"retry"|"misconfigured"|"rejected"}
 function credentials(){
   const email=process.env.UNIBIX_FCM_CLIENT_EMAIL?.trim(),pem=process.env.UNIBIX_FCM_PRIVATE_KEY?.trim()?.replace(/\\n/g,"\n")
@@ -46,7 +46,7 @@ export function makeFcmSender(fetcher:typeof fetch=fetch,now=Date.now){
   const send=async(device:string,notice:Notice,validateOnly=false):Promise<Result>=>{
     if(!/^[A-Za-z0-9_:-]{40,512}$/.test(device))return {status:"rejected"}
     const title=notice.title.trim(),body=notice.body.trim(),route=notice.route??"home"
-    if(!title||title.length>120||!body||body.length>400||/[\u0000-\u001f\u007f]/.test(title+body)||!["home","settings"].includes(route))return {status:"rejected"}
+    if(!title||title.length>120||!body||body.length>400||/[\u0000-\u001f\u007f]/.test(title+body)||!["home","settings","cbt"].includes(route))return {status:"rejected"}
     const bearer=await token();if(!bearer)return {status:"misconfigured"}
     try{
       const r=await fetcher(sendUrl,{method:"POST",redirect:"error",signal:AbortSignal.timeout(10000),headers:{"Content-Type":"application/json",Authorization:`Bearer ${bearer}`},
