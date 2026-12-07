@@ -58,6 +58,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Post not found" }, { status: 404 })
   }
 
+  if (parent_comment_id) {
+    const { data: parent, error: parentError } = await svc.from("talk_comments").select("id")
+      .eq("id", parent_comment_id).eq("post_id", post_id).eq("is_hidden", false).maybeSingle()
+    if (parentError) return NextResponse.json({ error: "Could not verify the reply target" }, { status: 503 })
+    if (!parent) return NextResponse.json({ error: "That comment is no longer available on this post" }, { status: 404 })
+  }
+
   const { data: inserted, error } = await svc
     .from("talk_comments")
     .insert({
