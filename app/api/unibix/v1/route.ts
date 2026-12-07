@@ -1,3 +1,4 @@
+import { trackUniBix } from "@/lib/unibix/analytics"
 import { isPushAction,pushApi } from "@/lib/unibix/push-api"
 import { createServiceClient } from "@/lib/supabase/service"
 import { guideApi } from "@/lib/unibix/study-v11"
@@ -67,7 +68,11 @@ export async function POST(request:Request){
     if(isHostelReportAction(action))return await hostelReportApi(db,id,owner,action,v)
     if(isRoomReviewAction(action))return await roomReviewsApi(db,id,owner,action,v)
     if(isAppSupportAction(action))return await appSupportApi(db,id,owner,action,v)
-    if(action==="guide-list"||action==="guide"||action==="guide-page") return await guideApi(db,action,v)
+    if(action==="guide-list"||action==="guide"||action==="guide-page"){
+      const response=await guideApi(db,action,v)
+      if(action==="guide"&&response.ok)trackUniBix("guide_open")
+      return response
+    }
     if(action==="exam-page"){
       const page=await examCataloguePage(db,v)
       return page?mobileReply(page):bad()
@@ -104,6 +109,7 @@ export async function POST(request:Request){
         let result:Response=await resume(typeof explicit==="string"?explicit:undefined)
         if(!result.ok)return bad(result.status)
         let payload=await result.json()
+        let created=false
         if(typeof explicit==="string"&&(!payload?.attempt||payload.attempt.id!==explicit||payload.attempt.status!=="in_progress"))return bad(409)
         if(!payload?.attempt){
           if(exam.is_frozen)return bad(423)
@@ -111,11 +117,14 @@ export async function POST(request:Request){
           if(!result.ok)return bad(result.status)
           payload=await result.json()
           if(!uuid(payload?.attempt?.id))return bad(503)
+          created=result.status===201
           result=await resume(payload.attempt.id)
           if(!result.ok)return bad(result.status)
           payload=await result.json()
         }
-        return mobileReply(toActiveAttempt(examId,payload,questions))
+        const reply=mobileReply(toActiveAttempt(examId,payload,questions))
+        if(created)trackUniBix("cbt_start")
+        return reply
       }
       if(!uuid(v.p_attempt))return bad()
       const attemptId=v.p_attempt
@@ -139,7 +148,9 @@ export async function POST(request:Request){
       if(!finished.ok)return bad(finished.status)
       const review=await finished.json()
       if(review?.attempt?.status==="in_progress"||!review?.result)return bad(409)
-      return mobileReply(toResult(attemptId,review.result))
+      const reply=mobileReply(toResult(attemptId,review.result))
+      if(submitted.ok)trackUniBix("cbt_submit")
+      return reply
     })
   }catch{return bad(503)}
 }
