@@ -4,6 +4,9 @@ import { hasTrustedAdminRole } from "@/lib/admin-role"
 import ReleasePanel from "./release-panel"
 import { UnibixPushPanel } from "./push-panel"
 import { AccommodationBookingsPanel } from "./accommodation-bookings-panel"
+import HostelReportsPanel from "./hostel-reports-panel"
+import { RoomReviewsModeration } from "./room-reviews-panel"
+import { AppSupportPanel } from "./app-support-panel"
 
 export const dynamic="force-dynamic"
 export default async function UniBixAdmin(){
@@ -18,6 +21,9 @@ export default async function UniBixAdmin(){
    <ReleasePanel/>
    <UnibixPushPanel/>
    <AccommodationBookingsPanel/>
+   <HostelReportsPanel/>
+   <RoomReviewsModeration/>
+   <AppSupportPanel/>
   </div>
  </main>
 }

@@ -9,6 +9,9 @@ import { isAccommodationBookingAction, accommodationBookingApi } from "@/lib/uni
 import { isTobixAiAction, tobixAiApi } from "@/lib/unibix/tobix-ai-v12"
 import { isOfflineCbtAction, offlineCbtApi } from "@/lib/unibix/offline-cbt-v12"
 import { cbtHistory } from "@/lib/unibix/cbt-history-v12"
+import { isHostelReportAction, hostelReportApi } from "@/lib/unibix/hostel-report-v12"
+import { isRoomReviewAction, roomReviewsApi } from "@/lib/unibix/room-reviews-v12"
+import { isAppSupportAction, appSupportApi } from "@/lib/unibix/app-support-v12"
 import { PATCH as classicSubmit, POST as classicStart, PUT as classicSave } from "@/app/api/exam-practice/[id]/attempt/route"
 import { POST as classicResume } from "@/app/api/exam-practice/[id]/attempt/resume/route"
 import { mobileIdentity,officialSchool,uidPattern,withMobileClassicStudent } from "@/lib/unibix/identity"
@@ -61,6 +64,9 @@ export async function POST(request:Request){
     if(isTobixAiAction(action)) return await tobixAiApi(db,id,owner,action,v,request.signal)
     if(isOfflineCbtAction(action)) return await offlineCbtApi(db,id,owner,action,v)
     if(action==="cbt-history")return mobileReply(await cbtHistory(db,owner.id))
+    if(isHostelReportAction(action))return await hostelReportApi(db,id,owner,action,v)
+    if(isRoomReviewAction(action))return await roomReviewsApi(db,id,owner,action,v)
+    if(isAppSupportAction(action))return await appSupportApi(db,id,owner,action,v)
     if(action==="guide-list"||action==="guide"||action==="guide-page") return await guideApi(db,action,v)
     if(action==="exam-page"){
       const page=await examCataloguePage(db,v)
