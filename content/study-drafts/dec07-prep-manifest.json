@@ -305,6 +305,23 @@
       "digest": "aaa2b9bb38dedcd2e38efb7a4d86a9b4",
       "reader_md5": "41f9229311184efd4b3b447575338d28",
       "source": "https://fuoye.edu.ng/rt-department/department-of-software-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "AGR 201",
+      "exam": "7a3b163a-6113-4a71-bc2d-062f6dcf6370",
+      "resource": "e4786b2f-df82-4497-8868-103af94c0b9c",
+      "slug": "agr-201-general-agriculture",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "126059d8-0f33-4f97-9a11-aa2c2fffdd59"
+      ],
+      "questions": 100,
+      "digest": "5dd8a8ec978e6ba58f3081f77a329fcb",
+      "reader_md5": "02e84c285915c57b6996756cec6c802f",
+      "source": "https://aee.fuoye.edu.ng/programs/"
     }
   ]
 }
