@@ -322,6 +322,23 @@
       "digest": "5dd8a8ec978e6ba58f3081f77a329fcb",
       "reader_md5": "02e84c285915c57b6996756cec6c802f",
       "source": "https://aee.fuoye.edu.ng/programs/"
+    },
+    {
+      "lane": "0920",
+      "code": "CVE 212",
+      "exam": "5e4aa8fe-8fbc-4301-bfde-c41de90ab8f2",
+      "resource": "e88e8fb6-7325-425f-86fc-8bd59f332d3c",
+      "slug": "cve-212-concrete-and-concrete-works",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "b4aef376-84ce-4036-9b34-f4bcae6ee585"
+      ],
+      "questions": 100,
+      "reader_md5": "e93924965028efda6a10dab00f7f7cca",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/",
+      "digest": "e236b2964b4ef5db2ee7b6ab79fe713d"
     }
   ]
 }
