@@ -38,6 +38,11 @@ const ready=async(r)=>{
  eq(await send(secret,id(1),id(2)),"existing");
  eq(await send(secret,id(1),id(3)),"used");
  eq(await get(secret,id(1)),null);
+ eq((await q("select state,answer,quick_child,quick_child_message from public.unibix_ai_reply_jobs where request_id=$1",[id(1)])).rows[0],
+    {state:"ready",answer:"synthetic result",quick_child:id(2),quick_child_message:"follow up"});
+ await q("update public.unibix_ai_reply_jobs set acknowledged=true,state='failed',answer=null where request_id=$1",[id(1)]);
+ eq(await v("select quick_child_message from public.unibix_ai_reply_jobs where request_id=$1",[id(1)]),null);
+ eq(await send(secret,id(1),id(2)),"existing");
  eq(await v("select count(*)::int from public.test_quota"),2);
  const j=(await q("select * from public.unibix_ai_reply_claim($1)",[uid])).rows[0];
  eq(j.request_id,id(2));eq(j.foreground,false);
