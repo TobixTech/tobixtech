@@ -5,7 +5,7 @@ import { trackUniBix } from "@/lib/unibix/analytics"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowDownToLine, ArrowUpRight, BookOpen, Building2, Check, ChevronDown, GraduationCap, MessageCircle, ShieldCheck, Smartphone } from "lucide-react"
-import { apkAvailable, readState } from "@/lib/unibix/release-storage"
+import { apkAvailable, readPublicReleaseState } from "@/lib/unibix/release-storage"
 
 export const dynamic = "force-dynamic"
 const canonical = "https://tobixfuoye.com.ng/unibix"
@@ -26,7 +26,7 @@ const previews = [
 ]
 
 export default async function UniBixDownload() {
-  const result = process.env.UNIBIX_RELEASE_MANAGEMENT === "1" ? await readState().catch(() => null) : null
+  const result = process.env.UNIBIX_RELEASE_MANAGEMENT === "1" ? await readPublicReleaseState().catch(() => null) : null
   const release = result?.state && !result.state.paused ? result.state.current : null
   const current = release && await apkAvailable(release).catch(() => false) ? release : null
   const size = current ? (current.size / 1_000_000).toFixed(1) + " MB" : null

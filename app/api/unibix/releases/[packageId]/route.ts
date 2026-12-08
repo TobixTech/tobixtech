@@ -2,7 +2,7 @@
 // Copy the shared policy beside this route as policy.ts in the website repo.
 import { trackUniBix } from "@/lib/unibix/analytics"
 import { isSpeculative } from "@/lib/unibix/analytics-filters"
-import { readState, apkAvailable } from "@/lib/unibix/release-storage"
+import { readPublicReleaseState, apkAvailable } from "@/lib/unibix/release-storage"
 import { parseFeed, updatePackages } from "./policy"
 
 export const dynamic="force-dynamic"
@@ -20,7 +20,7 @@ export async function GET(request:Request, {params}:{params:Promise<{packageId:s
     const source=process.env[keys[packageId]]?.trim()
     let release=managed?null:source?JSON.parse(source):null
     if(managed){
-      const {state}=await readState()
+      const {state}=await readPublicReleaseState()
       if(state&&!state.paused&&await apkAvailable(state.current)){
         const {sha256,size,...manifest}=state.current
         release=manifest

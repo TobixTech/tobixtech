@@ -1,5 +1,5 @@
 import { filename, MIME } from "@/lib/unibix/release-model"
-import { apkAvailable, downloadObjectUrl, readState } from "@/lib/unibix/release-storage"
+import { apkAvailable, downloadObjectUrl, readPublicReleaseState } from "@/lib/unibix/release-storage"
 import { isInitialApkRequest } from "@/lib/unibix/analytics-filters"
 import { trackUniBix } from "@/lib/unibix/analytics"
 export const runtime="nodejs"
@@ -11,7 +11,7 @@ async function download(req:Request,{params}:{params:Promise<{filename:string}>}
  const {filename:name}=await params
  if(process.env.UNIBIX_RELEASE_MANAGEMENT!=="1"||!name||!/^[a-zA-Z0-9._-]{12,120}\.apk$/.test(name))return missing()
  try{
-  const {state}=await readState()
+  const {state}=await readPublicReleaseState()
   if(!state||state.paused)return missing()
   const release=[state.current,...state.history].find(v=>filename(v)===name)
   if(!release)return missing()

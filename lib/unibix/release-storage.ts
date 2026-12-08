@@ -100,3 +100,13 @@ export async function apkAvailable(v:{sha256:string,size:number}){
 export function downloadObjectUrl(v:{sha256:string}){
  return objectUrl("GET",assetKey(v),900)
 }
+
+// Build 12 crashes before the initial sign-in screen. Keep it out of public
+// update checks and download routes while preserving the admin release history.
+export async function readPublicReleaseState(){
+ const {state}=await readState()
+ if(!state)return {state:null}
+ const visible=[state.current,...state.history].filter(release=>release.build!==12).sort((a,b)=>b.build-a.build)
+ const [current,...history]=visible
+ return {state:current?{current,history,paused:state.paused}:null}
+}
