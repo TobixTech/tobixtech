@@ -2,6 +2,7 @@ import "server-only"
 import {createHash,randomBytes} from "node:crypto"
 import {uidPattern} from "./identity"
 import type {createServiceClient} from "@/lib/supabase/service"
+import {aiNotificationAllowed,aiNotificationScope} from "./ai-notification-scope.mjs"
 import {aiReplyAllowed,aiReplyRollout} from "./ai-reply-rollout.mjs"
 import {parseAiReply} from "./ai-reply-contract.mjs"
 import {parseNotificationAccess,parseNotificationCredential,parseNotificationProvision} from "./ai-notification-contract.mjs"
@@ -12,7 +13,6 @@ const unavailable=()=>out({error:"Notification replies are unavailable."},503)
 const missing=()=>out({error:"Notification reply not found."},404)
 const hash=(secret:string)=>createHash("sha256").update(secret,"utf8").digest("hex")
 const schemaReady=()=>process.env.UNIBIX_AI_NOTIFICATION_SCHEMA_READY==="1"
-const previewReady=()=>schemaReady()&&process.env.UNIBIX_AI_NOTIFICATION_PREVIEW_ENABLED==="1"
 const quickReady=()=>process.env.UNIBIX_AI_NOTIFICATION_QUICK_REPLY_ENABLED==="1"
 
 function verifiedSession(request:Request,owner:string):string|null {
@@ -26,17 +26,19 @@ function verifiedSession(request:Request,owner:string):string|null {
 
 // Only called after the existing mobile getUser bearer and profile ownership checks.
 export async function aiNotificationProvision(db:DB,request:Request,owner:string,body:unknown) {
-  if(!schemaReady()||!aiReplyAllowed(aiReplyRollout(process.env),owner))return unavailable()
+  const base=aiReplyRollout(process.env)
+  if(!schemaReady()||!aiReplyAllowed(base,owner))return unavailable()
+  const scope=aiNotificationScope(process.env,base)
   const p=parseNotificationProvision(body)
   if(!p)return out({error:"Invalid notification capability."},400)
-  if(p.preview&&!previewReady()||p.quickReply&&!quickReady())return unavailable()
+  if((p.preview&&!aiNotificationAllowed(scope,owner))||(p.quickReply&&!quickReady()))return unavailable()
   const session=verifiedSession(request,owner)
   if(!session)return missing()
   const secret=p.preview?randomBytes(32).toString("hex"):null
   try {
     const {data,error}=await db.rpc("unibix_ai_notification_provision",{
       p_owner:owner,p_installation:p.installationId,p_session:session,p_revision:p.revision,
-      p_hash:secret?hash(secret):null,p_quick:p.quickReply
+      p_hash:secret?hash(secret):null,p_quick:p.quickReply,p_tag:p.preview?scope?.tag??null:null
     })
     if(error)return unavailable()
     if(typeof data!=="string"||!uidPattern.test(data))return out({error:"Device not registered or credential revision already used."},409)
@@ -45,8 +47,8 @@ export async function aiNotificationProvision(db:DB,request:Request,owner:string
 }
 
 export async function aiNotificationNativeAccess(db:DB,request:Request) {
-  const rollout=aiReplyRollout(process.env)
-  if(!rollout||!previewReady())return unavailable()
+  const scope=aiNotificationScope(process.env,aiReplyRollout(process.env))
+  if(!scope)return unavailable()
   if(request.headers.has("origin")||Number(request.headers.get("content-length"))>32768)return missing()
   const auth=parseNotificationCredential(request.headers.get("authorization"))
   if(!auth)return missing()
@@ -55,7 +57,7 @@ export async function aiNotificationNativeAccess(db:DB,request:Request) {
     if(raw.length>32768)return missing()
     const input=parseNotificationAccess(JSON.parse(raw),parseAiReply)
     if(!input)return out({error:"Invalid notification action."},400)
-    const scoped={p_device:auth.deviceId,p_installation:input.installationId,p_hash:hash(auth.secret),p_scope:rollout.scopedOwner}
+    const scoped={p_device:auth.deviceId,p_installation:input.installationId,p_hash:hash(auth.secret),p_scope:scope.owner,p_tag:scope.tag}
     if(input.action==="preview"){
       const {data,error}=await db.rpc("unibix_ai_notification_preview",{...scoped,p_request:input.requestId})
       if(error)return unavailable()
