@@ -98,7 +98,7 @@
       "questions": 100,
       "digest": "d6dc192af1aadf640faf44eafcbe7b2f",
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
-      "reader_md5": "58b9a77ec4ef86eb3e61427505b3ef34",
+      "reader_md5": "f34e6c1a6052dc493a5630a7cea05c4f",
       "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
     }
   ]
