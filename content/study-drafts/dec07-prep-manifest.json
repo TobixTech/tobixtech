@@ -356,6 +356,25 @@
       "reader_md5": "e93924965028efda6a10dab00f7f7cca",
       "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/",
       "digest": "e236b2964b4ef5db2ee7b6ab79fe713d"
+    },
+    {
+      "lane": "0920",
+      "code": "FIN 205",
+      "department": "Banking And Finance",
+      "exam": "f205ac07-1207-46f2-8205-000000000001",
+      "resource": "f205ac07-1207-46f2-8205-000000000002",
+      "slug": "fin-205-business-statistics-original-practice",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "ea2623b1-4fb5-46b7-8fab-2a637d60b524"
+      ],
+      "questions": 100,
+      "digest": "9fc5aefcedd4fffad6245d175706c17f",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "70613302eafb13fd9b286e57283f0b65",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/"
     }
   ]
 }
