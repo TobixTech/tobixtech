@@ -5,7 +5,7 @@ import Link from "next/link"
 import { ArrowRight, CheckCircle2, ExternalLink, Loader2, Upload, Users, X } from "lucide-react"
 import { KorapayAccommodationPayment } from "@/components/korapay-accommodation-payment"
 import { EmailGateModal } from "@/components/email-gate-modal"
-import { getDeviceId, getLocalEmail, getLocalUserInfo } from "@/lib/user-profile"
+import { getLocalEmail, getLocalUserInfo } from "@/lib/user-profile"
 
 type Listing = {
   id: string
@@ -55,7 +55,6 @@ function isBookingCode(value: unknown): value is BookingCode {
 
 export function AccommodationManualBookingDialog({
   listing,
-  roommateSessionId,
   matchedRoommate,
   onClose,
 }: {
@@ -66,6 +65,7 @@ export function AccommodationManualBookingDialog({
 }) {
   const storageKey = `tobix:manual-booking:${listing.id}`
   const [bookingSessionId, setBookingSessionId] = useState("")
+  const [sessionRetry, setSessionRetry] = useState(0)
   const [studentEmail, setStudentEmail] = useState(() => getLocalEmail() ?? "")
   const [studentName, setStudentName] = useState(() => getLocalUserInfo()?.name ?? "")
   const [showProfileGate, setShowProfileGate] = useState(false)
@@ -87,30 +87,32 @@ export function AccommodationManualBookingDialog({
   const listedRent = listing.max_price
 
   useEffect(() => {
-    let sessionId = crypto.randomUUID()
-    let resumedExistingSession = false
-    try {
-      const savedSessionId = sessionStorage.getItem(storageKey)
-      resumedExistingSession = Boolean(savedSessionId && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(savedSessionId))
-      if (resumedExistingSession && savedSessionId) sessionId = savedSessionId
-      if (sessionId !== savedSessionId) sessionStorage.setItem(storageKey, sessionId)
-    } catch {
-      setBookingSessionId(sessionId)
-      setError("This browser could not save your booking progress. Keep this tab open until your code is created.")
-      return
-    }
-    setBookingSessionId(sessionId)
-    if (!resumedExistingSession) {
-      setPhotoUrl("")
-      setShareWithRoommate(listing.occupancy_mode === "shared" && hasMutualMatch && !singleOccupantOnly)
-      return
-    }
-    try {
-      const savedPhotoUrl = sessionStorage.getItem(`${storageKey}:photo`)
-      if (savedPhotoUrl?.startsWith("https://")) setPhotoUrl(savedPhotoUrl)
-    } catch {
-      setError("Your saved verification photo could not be restored. Please upload it again.")
-    }
+    const controller = new AbortController()
+    setBookingSessionId("")
+    setPhotoUrl("")
+    setError("")
+    let previous: string | null = null
+    try { previous = sessionStorage.getItem(storageKey) } catch { /* Browser storage is optional. */ }
+    void (async () => {
+      try {
+        const response = await fetch("/api/accommodation/manual-booking/session", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ accommodationId: listing.id, sessionId: previous }),
+          signal: controller.signal,
+        })
+        const result = await response.json()
+        if (controller.signal.aborted) return
+        if (response.status === 401) setShowProfileGate(true)
+        if (!response.ok || typeof result.sessionId !== "string") {
+          throw new Error(result.error || "Could not prepare your booking session.")
+        }
+        setBookingSessionId(result.sessionId)
+        setPhotoUrl(typeof result.photoUrl === "string" ? result.photoUrl : "")
+        try { sessionStorage.setItem(storageKey, result.sessionId) } catch { /* This tab can continue. */ }
+      } catch (sessionError) {
+        if (!controller.signal.aborted) setError(sessionError instanceof Error ? sessionError.message : "Could not prepare your booking session.")
+      }
+    })()
     try {
       const savedSharingChoice = sessionStorage.getItem(`${storageKey}:sharing`)
       if (savedSharingChoice === "true" || savedSharingChoice === "false") {
@@ -123,7 +125,8 @@ export function AccommodationManualBookingDialog({
     } catch {
       setError("Your roommate selection could not be restored. Please review it before continuing.")
     }
-  }, [hasMutualMatch, listing.occupancy_mode, singleOccupantOnly, storageKey])
+    return () => controller.abort()
+  }, [listing.id, storageKey, hasMutualMatch, singleOccupantOnly, sessionRetry])
 
   async function uploadPhoto(file: File) {
     setError("")
@@ -135,8 +138,8 @@ export function AccommodationManualBookingDialog({
       setError("Choose an image file for booking verification.")
       return
     }
-    if (file.size > 8 * 1024 * 1024) {
-      setError("Your image must be smaller than 8 MB.")
+    if (file.size > 4 * 1024 * 1024) {
+      setError("Your image must be smaller than 4 MB.")
       return
     }
     setPhotoUploading(true)
@@ -151,11 +154,6 @@ export function AccommodationManualBookingDialog({
         throw new Error(typeof result.error === "string" ? result.error : "The verification photo could not be uploaded.")
       }
       setPhotoUrl(result.url)
-      try {
-        sessionStorage.setItem(`${storageKey}:photo`, result.url)
-      } catch {
-        setError("Photo uploaded, but your browser could not save the resume state. Keep this tab open until your booking code is created.")
-      }
     } catch (uploadError) {
       setError(uploadError instanceof Error ? uploadError.message : "The verification photo could not be uploaded.")
     } finally {
@@ -185,10 +183,7 @@ export function AccommodationManualBookingDialog({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           sessionId: bookingSessionId,
-          roommateSessionId,
           accommodationId: listing.id,
-          deviceId: getDeviceId(),
-          email: studentEmail,
           shareWithMatchedRoommate: shareWithRoommate,
         }),
       })
@@ -329,6 +324,7 @@ export function AccommodationManualBookingDialog({
             setStudentEmail(info.email)
             setStudentName(info.name ?? getLocalUserInfo()?.name ?? "")
             setShowProfileGate(false)
+            setSessionRetry(value => value + 1)
           }}
         />
       )}

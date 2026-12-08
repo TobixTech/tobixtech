@@ -380,16 +380,23 @@ export async function getOrMintCodeForSession(
   db: DB,
   sessionId: string,
   accommodationId: string,
-  options: { roommateSessionId?: string; profileName?: string | null } = {},
+  options: { roommateSessionId?: string; profileName?: string | null; authUserId?: string } = {},
 ): Promise<CodeStatus> {
   const roommateSessionId = options.roommateSessionId ?? sessionId
+  // Legacy code status must never act on a server-owned session.
+  const { data: sessionOwner, error: ownerError } = await db.from("chat_histories")
+    .select("auth_user_id, booking_flow").eq("session_id", sessionId).eq("accommodation_id", accommodationId).maybeSingle()
+  if (ownerError || (sessionOwner?.auth_user_id ?? null) !== (options.authUserId ?? null) ||
+      (options.authUserId && sessionOwner?.booking_flow !== "manual")) {
+    return { status: "error", error: "Booking session could not be verified" }
+  }
   // 1) Already minted? Return it. We DO NOT filter out expired rows — we
   // surface them as "expired" status so the sticker can show a clear notice
   // instead of silently re-minting a fresh code on top of a killed booking.
   const { data: existingRows, error: existingErr } = await db
     .from("agreement_codes")
     .select(
-      "id, code, share_amount, negotiated_price, status, payment_status, group_id, slot_number, occupant_name, occupant_email",
+      "id, code, share_amount, negotiated_price, status, payment_status, group_id, slot_number, occupant_name, occupant_email, auth_user_id",
     )
     .eq("session_id", sessionId)
     .eq("accommodation_id", accommodationId)
@@ -403,6 +410,7 @@ export async function getOrMintCodeForSession(
 
   if (existingRows && existingRows.length > 0) {
     const row = existingRows[0]
+    if ((row.auth_user_id ?? null) !== (options.authUserId ?? null)) return { status: "error", error: "Booking session could not be verified" }
     // Treat expired OR refunded codes as "expired" — the student needs to
     // start fresh. A refunded booking is effectively cancelled.
     if (row.status === "expired" || row.payment_status === "expired" || row.payment_status === "refunded") {
@@ -505,7 +513,7 @@ export async function getOrMintCodeForSession(
   // Look up this seeker's group_id and any matched partner's group_id, so
   // shared bookings join the partner's existing group instead of creating
   // a duplicate.
-  const { data: mySeeker } = await db
+  const { data: mySeeker } = options.authUserId ? { data: null } : await db
     .from("roommate_seekers")
     .select("id, group_id, slot_number, matched_with")
     .eq("session_id", roommateSessionId)
@@ -629,6 +637,7 @@ export async function getOrMintCodeForSession(
     .insert({
       code: personCode,
       session_id: sessionId,
+      auth_user_id: options.authUserId ?? null,
       accommodation_id: accommodationId,
       accommodation_name: listing.name,
       negotiated_price: totalPrice,
@@ -660,7 +669,7 @@ export async function getOrMintCodeForSession(
       const { data: winner } = await db
         .from("agreement_codes")
         .select(
-          "id, code, share_amount, negotiated_price, status, payment_status, group_id, occupant_name, occupant_email",
+          "id, code, share_amount, negotiated_price, status, payment_status, group_id, occupant_name, occupant_email, auth_user_id",
         )
         .eq("session_id", sessionId)
         .eq("accommodation_id", accommodationId)
@@ -669,7 +678,7 @@ export async function getOrMintCodeForSession(
         .order("created_at", { ascending: false })
         .limit(1)
         .maybeSingle()
-      if (winner) {
+      if (winner && (winner.auth_user_id ?? null) === (options.authUserId ?? null)) {
         let winnerGroupCode = winner.code
         let winnerMaxOccupants = 1
         if (winner.group_id) {

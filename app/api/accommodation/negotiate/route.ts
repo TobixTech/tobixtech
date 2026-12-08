@@ -129,6 +129,14 @@ export async function POST(req: Request) {
   const messages: UIMessage[] = body.messages ?? []
   const accommodationId: string | undefined = body.accommodationId
   const sessionId: string | undefined = body.sessionId
+  // The legacy negotiation flow must not read or overwrite a manual booking.
+  if (typeof sessionId === "string" && typeof accommodationId === "string") {
+    const { data: owned, error } = await getAgreementServiceClient().from("chat_histories")
+      .select("id").eq("session_id", sessionId).eq("accommodation_id", accommodationId)
+      .not("auth_user_id", "is", null).maybeSingle()
+    if (error) return Response.json({ error: "Could not verify this booking session." }, { status: 503 })
+    if (owned) return Response.json({ error: "Open this booking in the manual booking form." }, { status: 403 })
+  }
   const profileName = typeof body.profileName === "string" ? body.profileName.trim().slice(0, 120) : ""
 
   // ── Rate limiting ────────────────────────────────────────────────────────
