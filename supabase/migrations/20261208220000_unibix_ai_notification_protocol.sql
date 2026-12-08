@@ -11,6 +11,7 @@ create table public.unibix_ai_notification_caps(
 alter table public.unibix_ai_notification_caps enable row level security;
 revoke all on public.unibix_ai_notification_caps from public, anon, authenticated, service_role;
 alter table public.unibix_ai_reply_jobs add column notification_cap_revision integer,add column quick_child uuid,
+ add column quick_child_message text check (char_length(quick_child_message)<=900),
  add column quick_question text check (char_length(quick_question)<=900),add column quick_context_revision integer;
 
 create function public.unibix_ai_notification_provision(p_owner uuid,p_installation text,p_session uuid,p_revision integer,p_hash text,p_quick boolean)
@@ -108,6 +109,7 @@ grant execute on function public.unibix_ai_notification_finish(uuid,text,uuid,uu
 create function public.unibix_ai_notification_scrub_job()
 returns trigger language plpgsql set search_path='' as $$
 begin
+ if new.acknowledged or new.state<>'ready' then new.quick_child_message:=null; end if;
  if new.acknowledged or new.state<>'ready' or new.foreground then
   new.quick_question:=null; new.quick_context_revision:=null;
  end if;
@@ -168,7 +170,7 @@ begin
  ));
  if result='existing' then return 'used'; end if;
  if result<>'pending' then return result; end if;
- update public.unibix_ai_reply_jobs set quick_child=p_child,acknowledged=true,foreground=true,state='failed',answer=null
+ update public.unibix_ai_reply_jobs set quick_child=p_child,quick_child_message=p_message,foreground=true
  where owner_uid=a.owner_uid and installation=p_installation and request_id=p_parent;
  -- Native submit itself is an explicit action from the background notification.
  update public.unibix_ai_reply_jobs set foreground=false,revision=1
