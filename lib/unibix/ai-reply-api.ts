@@ -1,4 +1,5 @@
 import "server-only"
+import { aiReplyAllowed, aiReplyRollout } from "./ai-reply-rollout.mjs"
 import type { createServiceClient } from "@/lib/supabase/service"
 import { isAiReplyAction, parseAiReply } from "./ai-reply-contract.mjs"
 export { isAiReplyAction }
@@ -8,8 +9,8 @@ const out = (data:object,status=200) => Response.json(data,{status,headers:{"Cac
 const unavailable = () => out({error:"Reply alerts are not available right now."},503)
 const missing = () => out({error:"Reply not found."},404)
 export async function aiReplyApi(db:DB,verifiedUid:string,body:Record<string,unknown>) {
-  // A separate worker-ready flag is intentionally not in any checked-in environment config.
-  if(process.env.UNIBIX_AI_REPLY_JOBS_ENABLED!=="1" || process.env.UNIBIX_TOBIX_AI_ENABLED!=="1") return unavailable()
+  // The verified identity comes from the gateway, never request JSON.
+  if(!aiReplyAllowed(aiReplyRollout(process.env),verifiedUid)) return unavailable()
   const input=parseAiReply(body)
   if(!input) return out({error:"Invalid reply request."},400)
   const {requestId,installationId,action}=input
