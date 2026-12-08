@@ -100,6 +100,48 @@
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "reader_md5": "f34e6c1a6052dc493a5630a7cea05c4f",
       "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
+    },
+    {
+      "lane": "0900",
+      "code": "STA 111",
+      "department": "Software Engineering",
+      "exam": "129c0ef6-3f38-5165-b7c2-c3b18f1cb78a",
+      "resource": "ac3c5c53-3ac9-5317-93a2-c2f41f0e1c6a",
+      "slug": "sta-111-descriptive-statistics-data-analysis-lab",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/sta-111-descriptive-statistics-data-analysis-lab",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "e5bda8a8-b6c5-4297-9554-d3213cb05cf9"
+      ],
+      "questions": 100,
+      "digest": "cd30418d9d2babebbbdea7ef601ceb19",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "49a8d23439c358f6902dedd366c965d0",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-software-engineering/",
+      "prior_exam_untouched": "a1112026-1120-4111-8111-202611200111",
+      "scope": "New empirical analysis practice: data quality, conditional shares, unequal bins, grouped quantiles, combined summaries, transformations, time-series and reporting; old broad 50-question bank not counted."
+    },
+    {
+      "lane": "0920",
+      "code": "PRS 207",
+      "department": "Public Relations",
+      "exam": "d8207208-1208-4920-a207-000000000001",
+      "resource": "d8207208-1208-4920-a207-000000000002",
+      "slug": "prs-207-marketing-and-advertising-in-public-relations",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/prs-207-marketing-and-advertising-in-public-relations",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "706b0ca4-02f6-4060-b305-30ef4cd2a1eb"
+      ],
+      "questions": 100,
+      "digest": "bf0d481643204cfc277a634fd9bc96a1",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "5e68a7ba77de5ed2f0bf9a044209cb36",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
     }
   ]
 }
