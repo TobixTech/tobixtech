@@ -203,6 +203,27 @@
       "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/",
       "scope_reference": "https://fuoye.edu.ng/rt-faculty/faculty-of-template/",
       "scope": "Separate practical documents, accessibility, spreadsheets and work scenarios. The older broad bank and zero-item row are excluded."
+    },
+    {
+      "lane": "0900",
+      "code": "GST 102",
+      "department": "Computer Engineering",
+      "exam": "b2af6135-cf34-5776-8e50-2215d2b621f5",
+      "resource": "d463d97c-3f0e-5670-a92f-537f62eeb95a",
+      "slug": "gst-102-literary-appreciation-and-critical-writing",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/gst-102-literary-appreciation-and-critical-writing",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "7da3ae37-30db-4db4-9c84-1d5d09ec4a5b"
+      ],
+      "questions": 100,
+      "digest": "a5d4eb39b9b86c68868fb9a133245a1a",
+      "reader_md5": "94e5d10f069a7f024851fcd8dd2a0371",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-engineering/",
+      "scope_reference": "https://vc.fuoye.edu.ng/wp-content/uploads/2020/07/Geology.pdf#page=39",
+      "scope": "Distinct literary appreciation and applied critical writing across prose, poetry and drama. Older banks were preserved and excluded."
     }
   ]
 }
