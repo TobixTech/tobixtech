@@ -41,6 +41,14 @@ export async function aiReplyApi(db:DB,verifiedUid:string,body:Record<string,unk
   const {data,error}=await current()
   if(error) return unavailable()
   if(!data) return missing()
-  const payload={requestId,status:data.state,...(data.state==="ready"?{reply:data.answer}:{})}
+  let continuation: {requestId:string; message:string}|undefined
+  if(action==="ai-reply-get" && data.state==="ready" && process.env.UNIBIX_AI_NOTIFICATION_SCHEMA_READY==="1"){
+    const related=await selection().select("quick_child,quick_child_message").match(where)
+      .gt("expires_at",new Date().toISOString()).maybeSingle()
+    if(related.error)return unavailable()
+    if(typeof related.data?.quick_child==="string"&&typeof related.data.quick_child_message==="string")
+      continuation={requestId:related.data.quick_child,message:related.data.quick_child_message}
+  }
+  const payload={requestId,status:data.state,...(data.state==="ready"?{reply:data.answer}:{}),...(continuation?{continuation}:{})}
   return out(payload,action==="ai-reply-start" && data.state==="pending"?202:200)
 }

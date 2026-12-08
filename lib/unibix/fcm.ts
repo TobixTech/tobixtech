@@ -125,12 +125,12 @@ export function makeFcmSender(fetcher:typeof fetch=fetch,now=Date.now,oidc=readO
       android:{ttl:"86400s",priority:"HIGH",notification:{channel_id:"unibix-fuoye-announcements",...(image?{image}:{})}}}})
   }
   // Authenticate first; claim the current opted-in device only after any token refresh.
-  const sendAiReply=async(claim:()=>Promise<{requestId:string;device:string}|null>,validateOnly=false):Promise<Result|null>=>{
+  const sendAiReply=async(claim:()=>Promise<{requestId:string;device:string;preview?:boolean}|null>,validateOnly=false):Promise<Result|null>=>{
     const bearer=await token()
     if(!bearer)return {status:"misconfigured"}
     const target=await claim()
     if(!target)return null
-    const payload=aiReplyPushPayload(target.device,target.requestId,validateOnly)
+    const payload=aiReplyPushPayload(target.device,target.requestId,validateOnly,target.preview===true)
     return payload?submit(bearer,payload):{status:"rejected"}
   }
   return Object.assign(send,{sendAiReply,canAuthenticate:async()=>!!await token()})
