@@ -1,4 +1,5 @@
 import { createServiceClient } from "@/lib/supabase/service"
+import { verifiedBookingUser } from "@/lib/booking-owner"
 import {
   calculateSharedPricing,
   calculatePricing,
@@ -73,6 +74,9 @@ export async function initializePaystackPayment(
     .select(
       [
         "id",
+        "auth_user_id",
+        "is_verified",
+        "status",
         "code",
         "session_id",
         "group_id",
@@ -113,6 +117,16 @@ export async function initializePaystackPayment(
     }
   }
 
+  // Owned bookings are not bearer-code checkout links. Always resolve the
+  // signed-in student on the server, including for legacy adapter callers.
+  const bookingUser = ac.auth_user_id ? await verifiedBookingUser() : null
+  if (ac.auth_user_id && bookingUser?.id !== ac.auth_user_id) {
+    return { ok: false, error: "code_not_found", status: 404 }
+  }
+  if (ac.auth_user_id && (ac.status !== "active" || ac.is_verified !== true)) {
+    return { ok: false, error: "booking_not_payable", status: 409 }
+  }
+
   if (ac.payment_status === "paid") {
     return {
       ok: false,
@@ -140,7 +154,8 @@ export async function initializePaystackPayment(
    * internal email so the checkout can still be initialized.
    */
   const email = String(
-    params.payerEmail ||
+    bookingUser?.email ||
+      params.payerEmail ||
       ac.occupant_email ||
       `${code.toLowerCase().replace(/[^a-z0-9]/g, "")}@tobixfuoye.com.ng`,
   )
