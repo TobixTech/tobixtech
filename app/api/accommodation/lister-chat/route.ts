@@ -26,10 +26,13 @@ export async function GET(req: NextRequest) {
     .from("chat_histories")
     .select("phase, agreed_price, agreement_code, agent_joined_at, accommodation_name, lister_application_id")
     .eq("session_id", sessionId)
+    .is("auth_user_id", null)
+    .is("booking_flow", null)
     .eq("accommodation_id", accommodationId)
     .maybeSingle()
 
-  const agentJoined = chat?.phase === "agent"
+  if (!chat) return Response.json({ error: "Chat unavailable" }, { status: 404 })
+  const agentJoined = chat.phase === "agent"
 
   // Resolve a friendly lister/agent name for the header.
   let listerName = "Agent"
@@ -54,6 +57,8 @@ export async function GET(req: NextRequest) {
     .from("chat_histories")
     .update({ student_unread: 0 })
     .eq("session_id", sessionId)
+    .is("auth_user_id", null)
+    .is("booking_flow", null)
     .eq("accommodation_id", accommodationId)
 
   return Response.json({
@@ -84,6 +89,8 @@ export async function POST(req: NextRequest) {
     .from("chat_histories")
     .select("phase, lister_application_id")
     .eq("session_id", sessionId)
+    .is("auth_user_id", null)
+    .is("booking_flow", null)
     .eq("accommodation_id", accommodationId)
     .maybeSingle()
 
@@ -125,6 +132,8 @@ export async function POST(req: NextRequest) {
     .from("chat_histories")
     .update({ lister_unread: 1, updated_at: new Date().toISOString() })
     .eq("session_id", sessionId)
+    .is("auth_user_id", null)
+    .is("booking_flow", null)
     .eq("accommodation_id", accommodationId)
 
   return Response.json({ ok: true, message: inserted })

@@ -112,6 +112,8 @@ export async function POST(req: Request) {
           .from("chat_histories")
           .select("id, messages")
           .eq("session_id", row.session_id)
+          .is("auth_user_id", null)
+          .is("booking_flow", null)
           .eq("accommodation_id", acId)
           .maybeSingle()
         if (chatRow) {
@@ -119,7 +121,7 @@ export async function POST(req: Request) {
           await supabase.from("chat_histories").update({
             messages: [...msgs, msgObj],
             updated_at: new Date().toISOString(),
-          }).eq("id", chatRow.id)
+          }).eq("id", chatRow.id).is("auth_user_id", null).is("booking_flow", null)
         }
       }
     }
@@ -289,6 +291,8 @@ export async function POST(req: Request) {
                 .from("chat_histories")
                 .select("id, messages")
                 .eq("session_id", sessId)
+                .is("auth_user_id", null)
+                .is("booking_flow", null)
                 .eq("accommodation_id", acId)
                 .maybeSingle()
               if (chatRow?.id) {
@@ -297,6 +301,8 @@ export async function POST(req: Request) {
                   .from("chat_histories")
                   .update({ messages: [...msgs, msg], updated_at: new Date().toISOString() })
                   .eq("id", chatRow.id)
+                  .is("auth_user_id", null)
+                  .is("booking_flow", null)
               }
             }
           }
@@ -316,6 +322,8 @@ export async function POST(req: Request) {
         .from("chat_histories")
         .select("id, messages")
         .eq("session_id", partner.session_id)
+        .is("auth_user_id", null)
+        .is("booking_flow", null)
         .eq("accommodation_id", partner.accommodation_id ?? accommodationId)
         .maybeSingle()
 
@@ -324,7 +332,7 @@ export async function POST(req: Request) {
         await supabase.from("chat_histories").update({
           messages: [...msgs, partnerConfirmMsg],
           updated_at: new Date().toISOString(),
-        }).eq("id", partnerChatRow.id)
+        }).eq("id", partnerChatRow.id).is("auth_user_id", null).is("booking_flow", null)
       }
     } else {
       outcome = "waiting"
@@ -340,6 +348,8 @@ export async function POST(req: Request) {
         .from("chat_histories")
         .select("id, messages")
         .eq("session_id", partner.session_id)
+        .is("auth_user_id", null)
+        .is("booking_flow", null)
         .eq("accommodation_id", partner.accommodation_id ?? accommodationId)
         .maybeSingle()
 
@@ -353,7 +363,7 @@ export async function POST(req: Request) {
           await supabase.from("chat_histories").update({
             messages: [...msgs, partnerProposalMsg],
             updated_at: new Date().toISOString(),
-          }).eq("id", partnerChatRow.id)
+          }).eq("id", partnerChatRow.id).is("auth_user_id", null).is("booking_flow", null)
         }
       }
     }
