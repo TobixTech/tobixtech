@@ -204,18 +204,35 @@ export async function initializePaystackPayment(
    * totalAmount is what goes to Korapay.
    */
   let pricing: ReturnType<typeof calculatePricing>
-  let group: { total_price: number | null; max_occupants: number | null } | null = null
+  let group: { total_price: number | null; max_occupants: number | null; accommodation_id: string | null; status: string; expires_at: string | null } | null = null
 
   try {
     const settings = await getActiveFeeSettings()
     if (ac.group_id) {
       const { data: groupData, error: groupError } = await db
         .from("booking_groups")
-        .select("total_price, max_occupants")
+        .select("total_price, max_occupants, accommodation_id, status, expires_at")
         .eq("id", ac.group_id)
         .maybeSingle()
       if (groupError) throw new Error(`Unable to load shared booking details: ${groupError.message}`)
       group = groupData
+    }
+
+    if (bookingUser && ac.group_id) {
+      if (!group || group.accommodation_id !== ac.accommodation_id || group.status !== "complete" ||
+          !group.expires_at || !(Date.parse(group.expires_at) > Date.now())) {
+        return { ok: false, error: "booking_not_payable", status: 409 }
+      }
+      if (Number(group.max_occupants) > 1) {
+        if (process.env.UNIBIX_SHARED_BOOKING_ISSUANCE_ENABLED !== "1") {
+          return { ok: false, error: "shared_checkout_not_enabled", status: 503 }
+        }
+        const { data: issuance, error: issuanceError } = await db.from("verified_shared_booking_issuances")
+          .select("requester_agreement,recipient_agreement").eq("group_id", ac.group_id).maybeSingle()
+        if (issuanceError || !issuance || ![issuance.requester_agreement, issuance.recipient_agreement].includes(ac.id)) {
+          return { ok: false, error: "booking_not_payable", status: 409 }
+        }
+      }
     }
 
     if (ac.session_id && Number(group?.max_occupants ?? 1) === 1) {
