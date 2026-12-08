@@ -55,6 +55,16 @@ export async function POST(req: NextRequest) {
     .maybeSingle()
   if (codeErr || !code) return NextResponse.json({ error: "code not found" }, { status: 404 })
 
+  // Verified shared bookings can settle only through verified provider reconciliation.
+  if (code.group_id) {
+    const { data: issuance, error } = await db
+      .from("verified_shared_booking_issuances")
+      .select("group_id")
+      .eq("group_id", code.group_id)
+      .maybeSingle()
+    if (error) return NextResponse.json({ error: "Could not verify booking settlement mode" }, { status: 503 })
+    if (issuance) return NextResponse.json({ error: "Verified shared bookings require provider reconciliation" }, { status: 409 })
+  }
   if (code.payment_status === "paid") {
     return NextResponse.json({ ok: true, alreadyPaid: true, code: code.code })
   }
