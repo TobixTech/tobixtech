@@ -31,6 +31,35 @@
         "digest": "b9fcae9d6767965f6be5bd5c244d6790",
         "scope": "ACC415 | 400L first semester | Business Policy and Strategy; independent representative offline practice"
       }
+    },
+    {
+      "lane": "0920",
+      "code": "GST 111",
+      "department": "Economics and Development Studies",
+      "exam": "da49e151-2c1c-4731-80f7-fd730df66a59",
+      "resource": "87c2f36a-6cdb-45e0-9388-893d91c24c5f",
+      "slug": "gst-111-speaking-evidence-and-technical-reports",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/gst-111-speaking-evidence-and-technical-reports",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "82e3fbe9-81c3-4bb8-a64d-d8f1976659e7"
+      ],
+      "questions": 100,
+      "digest": "7f02c80a032ceeba1f57c934d7820dc9",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "a2b7bff75b15c405b3f50ae7887c372d",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "supplemental_source": "https://fuoye.edu.ng/distance-learning/",
+      "offline": {
+        "id": "gst-111-speaking-and-technical-reports-practice-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "9463882a6160d44183d59683f2c94437",
+        "status": "verified_unpublished",
+        "scope": "100L first-semester GST 111 applied pronunciation, language, evidence, listening, public speaking and short technical reports"
+      }
     }
   ]
 }
