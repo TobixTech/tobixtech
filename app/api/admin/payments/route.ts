@@ -33,6 +33,15 @@ export async function PATCH(req: NextRequest) {
   if (body.kind === "review") {
     const status = body.status === "approved" ? "approved" : body.status === "rejected" ? "rejected" : null
     if (!status || !body.paymentId) return NextResponse.json({ error: "A valid review status is required" }, { status: 400 })
+    const { data: candidate, error: candidateError } = await db.from("booking_payments")
+      .select("group_id").eq("id",body.paymentId).eq("payment_method","bank_transfer").maybeSingle()
+    if (candidateError) return NextResponse.json({ error: "Could not verify the booking." }, { status: 503 })
+    if (candidate?.group_id) {
+      const { data: issuance, error: issuanceError } = await db.from("verified_shared_booking_issuances")
+        .select("group_id").eq("group_id",candidate.group_id).maybeSingle()
+      if (issuanceError) return NextResponse.json({ error: "Could not verify the booking." }, { status: 503 })
+      if (issuance) return NextResponse.json({ error: "Verified shared rooms require reconciled Kora payments." }, { status: 409 })
+    }
     const update = { receipt_status: status, receipt_note: String(body.note || "").slice(0, 1000), verified_at: new Date().toISOString(), verified_by: auth.user.id, ...(status === "approved" ? { status: "success" } : {}) }
     const { data: payment, error } = await db.from("booking_payments").update(update).eq("id", body.paymentId).eq("payment_method", "bank_transfer").eq("receipt_status", "pending").select("id, person_code, payer_name, payer_email, amount, receipt_url").maybeSingle()
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
