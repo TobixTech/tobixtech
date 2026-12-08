@@ -5,7 +5,7 @@ import {
   calculatePricing,
   getActiveFeeSettings,
 } from "@/lib/payment-pricing"
-import { initializeKorapayCharge } from "@/lib/korapay"
+import { initializeKorapayCharge, korapayConfigured } from "@/lib/korapay"
 import crypto from "node:crypto"
 import { resolvePaymentRoute } from "@/lib/payment-routing"
 import { detectAgreedRent } from "@/lib/agreement-code"
@@ -393,6 +393,7 @@ export async function initializePaystackPayment(
   } catch (err) {
     const details = err instanceof Error ? err.message : String(err)
     console.error("[korapay-init] Payment routing failed:", { code, details })
+    if (bookingUser) return { ok: false, error: "payment_route_unavailable", status: 503 }
     if (pricing.totalAmount > 200_000 && !ac.group_id) {
       return { ok: false, error: "bank_payment_unavailable", status: 503, details }
     }
@@ -453,6 +454,7 @@ export async function initializePaystackPayment(
   if (bookingUser) {
     const bank = paymentRoute.provider === "bank_transfer"
     const p = paymentRoute.pricing
+    if (!bank && !korapayConfigured()) return { ok: false, error: "checkout_not_enabled", status: 503 }
     if (p.currency !== "NGN" || p.totalAmount !== amount || (bank && !paymentRoute.bankAccount?.id)) {
       return { ok: false, error: "booking_amount_needs_review", status: 409 }
     }
