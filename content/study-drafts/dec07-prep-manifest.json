@@ -415,6 +415,27 @@
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "reader_md5": "70ae29371f5e5bcc986f257390f4aae6",
       "source": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
+    },
+    {
+      "lane": "0920",
+      "code": "PHY 102",
+      "department": "Physics",
+      "exam": "a102af07-1207-46f2-8102-000000000001",
+      "resource": "a102af07-1207-46f2-8102-000000000002",
+      "slug": "phy-102-electricity-magnetism-and-measurement-applied-practice",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "fa8e1735-2393-4e21-825d-1a4de5596975"
+      ],
+      "questions": 100,
+      "previous_bank_excluded": "f1022026-1120-4120-8120-202611200102",
+      "previous_question_count": 50,
+      "digest": "417cc790a32d1893ecfe134e2415f23e",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "3f7d2026443bd17a55c14928bcdd09b0",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-physics/"
     }
   ]
 }
