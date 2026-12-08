@@ -375,6 +375,25 @@
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "reader_md5": "70613302eafb13fd9b286e57283f0b65",
       "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/"
+    },
+    {
+      "lane": "0920",
+      "code": "ENG 202",
+      "department": "Civil Engineering",
+      "exam": "e202ce07-1207-46f2-8202-000000000001",
+      "resource": "e202ce07-1207-46f2-8202-000000000002",
+      "slug": "eng-202-engineering-mathematics-ii-civil-original-practice",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "9b7c3336-6c22-4a85-a784-94e15674c5a7"
+      ],
+      "questions": 100,
+      "digest": "f352457738cc2933ea9ad447bba17e61",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "9b79ae5af761c1ca1cde978c8f20c5ad",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/"
     }
   ]
 }
