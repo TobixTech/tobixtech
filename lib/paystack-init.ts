@@ -417,6 +417,11 @@ export async function initializePaystackPayment(
     paymentRoute = { provider: "korapay", reason: "Safe Korapay fallback", pricing, bankAccount: null }
   }
 
+  const verifiedShared = Boolean(bookingUser && ac.group_id && Number(group?.max_occupants) > 1)
+  if (verifiedShared && paymentRoute.provider !== "korapay") {
+    return { ok: false, error: "shared_bank_checkout_not_enabled", status: 409 }
+  }
+
   const { data: activeAttempts, error: activeAttemptsError } = await db
     .from("booking_payments")
     .select("id, provider, payment_method, paystack_reference, authorization_url, amount, status")
@@ -431,6 +436,9 @@ export async function initializePaystackPayment(
 
   const activeAttempt = activeAttempts?.[0]
   if (activeAttempt) {
+    if (verifiedShared && activeAttempt.provider !== "korapay") {
+      return { ok: false, error: "shared_bank_checkout_not_enabled", status: 409 }
+    }
     if (Number(activeAttempt.amount) !== pricing.totalAmount) {
       return {
         ok: false,
