@@ -821,8 +821,10 @@ interface UnmatchNotice {
 
 export default function AccommodationClient({
   accommodations,
+  sharedBookingEnabled = false,
 }: {
   accommodations: Accommodation[]
+  sharedBookingEnabled?: boolean
 }) {
   const [liveListings, setLiveListings] = useState<Accommodation[]>(accommodations)
   const [selectedListing, setSelectedListing] = useState<Accommodation | null>(null)
@@ -1361,6 +1363,11 @@ export default function AccommodationClient({
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-muted-foreground md:text-base">
             Browse on your own, get picks based on what matters to you, or ask TobixAI to help compare and negotiate. Choose the path that works for you.
           </p>
+          {sharedBookingEnabled && (
+            <Link href="/accommodation/shared" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl border border-cyan-500/30 px-4 text-sm font-semibold text-cyan-400 hover:bg-cyan-500/10">
+              <Users size={16} /> Book with your UniBix roommate
+            </Link>
+          )}
 
           <div className="mx-auto mt-6 grid max-w-5xl gap-2 text-left sm:grid-cols-2 lg:grid-cols-5">
             <a href="#listings" className="group flex min-h-[72px] items-center gap-3 rounded-xl border border-slate-700/70 bg-slate-900/65 p-3 transition duration-200 hover:border-cyan-400/40 hover:bg-slate-900 motion-reduce:transition-none">
@@ -1861,12 +1868,17 @@ export default function AccommodationClient({
                     <button type="button" onClick={() => { setDetailsListing(listing); setDetailsMediaIndex(0) }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-3 text-xs font-semibold text-slate-200 transition hover:border-cyan-300/35 hover:text-cyan-100">
                       <Images size={15} /> View details
                     </button>
-                    <button type="button" onClick={() => openChat(listing)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-3 text-xs font-bold text-slate-950 transition hover:bg-cyan-300">
-                      <MessageCircle size={15} /> Negotiate with AI
-                    </button>
-                    <button type="button" onClick={() => setManualBookingListing(listing)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-300/[0.08] px-3 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-300/[0.14]">
-                      <CheckCircle2 size={15} /> Rent this
-                    </button>
+                    {listing.occupancy_mode !== "shared" && (
+                      <button type="button" onClick={() => openChat(listing)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-3 text-xs font-bold text-slate-950 transition hover:bg-cyan-300">
+                        <MessageCircle size={15} /> Negotiate with AI
+                      </button>
+                    )}
+                    {listing.occupancy_mode !== "shared" && (
+                      <button type="button" onClick={() => setManualBookingListing(listing)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-300/[0.08] px-3 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-300/[0.14]">
+                        <CheckCircle2 size={15} /> Rent this
+                      </button>
+                    )}
+                    {sharedBookingEnabled && listing.occupancy_mode !== "solo" && (listing.max_roommates ?? 0) >= 2 && <Link href={`/accommodation/shared?listing=${encodeURIComponent(listing.id)}`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-cyan-300/30 bg-cyan-300/[0.07] px-3 text-xs font-semibold text-cyan-100 hover:bg-cyan-300/[0.14]"><Users size={15} /> Book with a roommate</Link>}
                   </div>
                 </div>
               </article>
@@ -1933,8 +1945,11 @@ export default function AccommodationClient({
                   {detailsListing.amenities?.length ? <div className="mt-3 flex flex-wrap gap-2">{detailsListing.amenities.map(amenity => <span key={amenity} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-slate-300">{amenityIcons[amenity] ?? null}{amenity}</span>)}</div> : <p className="mt-2 text-xs text-slate-500">No amenities listed yet.</p>}
                 </div>
                 <div className="mt-auto grid gap-2 pt-6 sm:grid-cols-3">
+                  {detailsListing.occupancy_mode !== "shared" && <>
                   <button type="button" onClick={() => { setManualBookingListing(detailsListing); setDetailsListing(null) }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-300/[0.08] px-4 text-sm font-semibold text-emerald-100 transition hover:bg-emerald-300/[0.14]"><CheckCircle2 size={16} /> Rent this</button>
                   <button type="button" onClick={() => { const listing = detailsListing; setDetailsListing(null); openChat(listing) }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 text-sm font-bold text-slate-950 transition hover:bg-cyan-300"><MessageCircle size={16} /> Ask TobixAI</button>
+                  </>}
+                  {sharedBookingEnabled && detailsListing.occupancy_mode !== "solo" && (detailsListing.max_roommates ?? 0) >= 2 && <Link href={`/accommodation/shared?listing=${encodeURIComponent(detailsListing.id)}`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-cyan-300/30 bg-cyan-300/[0.07] px-3 text-xs font-semibold text-cyan-100 hover:bg-cyan-300/[0.14]"><Users size={15} /> Book with a roommate</Link>}
                   <Link href="/accommodation/request" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-700 px-4 text-sm font-semibold text-slate-200 transition hover:border-cyan-300/35 hover:text-cyan-100"><Megaphone size={16} /> Request a place</Link>
                 </div>
               </div>
