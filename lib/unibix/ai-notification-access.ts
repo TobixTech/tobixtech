@@ -11,7 +11,8 @@ const out=(data:object,status=200)=>Response.json(data,{status,headers:{"Cache-C
 const unavailable=()=>out({error:"Notification replies are unavailable."},503)
 const missing=()=>out({error:"Notification reply not found."},404)
 const hash=(secret:string)=>createHash("sha256").update(secret,"utf8").digest("hex")
-const previewReady=()=>process.env.UNIBIX_AI_NOTIFICATION_PREVIEW_ENABLED==="1"
+const schemaReady=()=>process.env.UNIBIX_AI_NOTIFICATION_SCHEMA_READY==="1"
+const previewReady=()=>schemaReady()&&process.env.UNIBIX_AI_NOTIFICATION_PREVIEW_ENABLED==="1"
 const quickReady=()=>process.env.UNIBIX_AI_NOTIFICATION_QUICK_REPLY_ENABLED==="1"
 
 function verifiedSession(request:Request,owner:string):string|null {
@@ -25,7 +26,7 @@ function verifiedSession(request:Request,owner:string):string|null {
 
 // Only called after the existing mobile getUser bearer and profile ownership checks.
 export async function aiNotificationProvision(db:DB,request:Request,owner:string,body:unknown) {
-  if(!aiReplyAllowed(aiReplyRollout(process.env),owner))return unavailable()
+  if(!schemaReady()||!aiReplyAllowed(aiReplyRollout(process.env),owner))return unavailable()
   const p=parseNotificationProvision(body)
   if(!p)return out({error:"Invalid notification capability."},400)
   if(p.preview&&!previewReady()||p.quickReply&&!quickReady())return unavailable()
