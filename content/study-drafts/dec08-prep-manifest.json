@@ -40,6 +40,26 @@
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "reader_md5": "5e81258bb3cda44d47c29a8e93276fd5",
       "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/"
+    },
+    {
+      "lane": "0900",
+      "code": "SOS 201",
+      "department": "Agricultural Economics And Extension",
+      "exam": "50520108-1208-4ac3-8a13-000000000001",
+      "resource": "50520108-1208-4ac3-8a13-000000000002",
+      "slug": "sos-201-principles-of-soil-science-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/sos-201-principles-of-soil-science-i",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "1d5f1288-79f1-4556-95a2-975c75ce80aa"
+      ],
+      "questions": 100,
+      "digest": "36747538aabb2fcad3c76f5dc388ea9c",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "5d6a05352c67b281d117155ce0ed7093",
+      "source": "https://aee.fuoye.edu.ng/programs/"
     }
   ]
 }
