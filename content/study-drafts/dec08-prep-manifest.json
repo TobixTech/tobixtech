@@ -60,6 +60,46 @@
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "reader_md5": "5d6a05352c67b281d117155ce0ed7093",
       "source": "https://aee.fuoye.edu.ng/programs/"
+    },
+    {
+      "lane": "0900",
+      "code": "ECN 203",
+      "department": "Economics and Development Studies",
+      "exam": "7b72172d-af26-5ba3-9c52-c33255e7d204",
+      "resource": "6be8872d-92de-5f09-bfaf-f55180ef16ca",
+      "slug": "ecn-203-introduction-to-macroeconomics-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ecn-203-introduction-to-macroeconomics-i",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "cdff22b3-5665-4b05-aacd-e34c031573d4"
+      ],
+      "questions": 100,
+      "digest": "127dad8cb9541b41900dc4dbfda777dc",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "571ec6530c0d2a3ffea131972fe33f01",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
+    },
+    {
+      "lane": "0920",
+      "code": "ECN 202",
+      "department": "Economics and Development Studies",
+      "exam": "d8202208-1208-4920-a202-000000000001",
+      "resource": "d8202208-1208-4920-a202-000000000002",
+      "slug": "ecn-202-introduction-to-microeconomics-ii",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ecn-202-introduction-to-microeconomics-ii",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "6a72da88-dcfb-41b6-bdb4-28766a0af072"
+      ],
+      "questions": 100,
+      "digest": "d6dc192af1aadf640faf44eafcbe7b2f",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "58b9a77ec4ef86eb3e61427505b3ef34",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
     }
   ]
 }
