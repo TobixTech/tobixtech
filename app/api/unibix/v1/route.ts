@@ -1,3 +1,4 @@
+import { aiReplyApi, isAiReplyAction } from "@/lib/unibix/ai-reply-api"
 import { trackUniBix } from "@/lib/unibix/analytics"
 import { isPushAction,pushApi } from "@/lib/unibix/push-api"
 import { createServiceClient } from "@/lib/supabase/service"
@@ -62,6 +63,7 @@ export async function POST(request:Request){
     if(isRoommatesAction(action)) return await roommatesApi(db,id,owner,action,v)
     if(isAccommodationPaymentsAction(action)) return await accommodationPaymentsApi(db,id,owner,action,v)
     if(isAccommodationBookingAction(action)) return await accommodationBookingApi(db,id,owner,action,v)
+    if(isAiReplyAction(action)) return await aiReplyApi(db,id.userId,v)
     if(isTobixAiAction(action)) return await tobixAiApi(db,id,owner,action,v,request.signal)
     if(isOfflineCbtAction(action)) return await offlineCbtApi(db,id,owner,action,v)
     if(action==="cbt-history")return mobileReply(await cbtHistory(db,owner.id))
