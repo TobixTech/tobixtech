@@ -202,7 +202,19 @@
       "reader_md5": "5bfe01c56e37851b089f8ba1b16f9749",
       "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/",
       "scope_reference": "https://fuoye.edu.ng/rt-faculty/faculty-of-template/",
-      "scope": "Separate practical documents, accessibility, spreadsheets and work scenarios. The older broad bank and zero-item row are excluded."
+      "scope": "Separate practical documents, accessibility, spreadsheets and work scenarios. The older broad bank and zero-item row are excluded.",
+      "offline": {
+        "pack_id": "ams-103-applied-office-documents-and-data-workflows-practice-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "digest": "b80032994c6e439c5c163dbfdfc3afa2",
+        "scope": "Original office scenarios across all ten applied documents, accessibility, workflows and spreadsheet topics.",
+        "content_sources": [
+          "https://www.w3.org/WAI/tutorials/tables/",
+          "https://www.w3.org/WAI/tutorials/forms/labels/"
+        ]
+      }
     },
     {
       "lane": "0900",
