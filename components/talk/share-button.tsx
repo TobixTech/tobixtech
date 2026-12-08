@@ -27,9 +27,18 @@ export function ShareButton({ title, url, text }: ShareButtonProps) {
   const [copied, setCopied] = useState(false)
 
   async function handleShare() {
+    let link=url
+    if(process.env.NEXT_PUBLIC_UNIBIX_SHARE_LINKS==="1")try{
+      const parsed=new URL(url,window.location.origin)
+      if(parsed.origin==="https://tobixfuoye.com.ng"&&/^\/talk\/[a-z0-9][a-z0-9-]{0,89}$/.test(parsed.pathname)){
+        parsed.hostname="app.tobixfuoye.com.ng"
+        link=parsed.toString()
+      }
+    }catch{}
+
     const shareData = {
       title,
-      url,
+      url:link,
       text: text ?? `${title} — Talk to Tobix on Tobix Tech`,
     }
 
@@ -45,12 +54,12 @@ export function ShareButton({ title, url, text }: ShareButtonProps) {
 
     // Clipboard fallback.
     try {
-      await navigator.clipboard.writeText(url)
+      await navigator.clipboard.writeText(link)
       setCopied(true)
       window.setTimeout(() => setCopied(false), 1800)
     } catch {
       // Last-ditch fallback: prompt-style fallback. Rare path.
-      window.prompt("Copy this link", url)
+      window.prompt("Copy this link", link)
     }
   }
 
