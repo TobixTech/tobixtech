@@ -436,6 +436,38 @@
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "reader_md5": "3f7d2026443bd17a55c14928bcdd09b0",
       "source": "https://fuoye.edu.ng/rt-department/department-of-physics/"
+    },
+    {
+      "lane": "0920",
+      "code": "GST 104",
+      "department": "Computer Engineering",
+      "exam": "a104ca07-1207-46f2-8104-000000000001",
+      "resource": "a104ca07-1207-46f2-8104-000000000002",
+      "slug": "gst-104-nigerian-heritage-evidence-and-stewardship",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "712adf9f-7354-4216-8541-50d0f19dae33"
+      ],
+      "questions": 100,
+      "previous_banks_excluded": [
+        "2c1779d3-b0f2-638d-7c6e-84e084046709",
+        "433ce9b5-ffdb-a533-4fda-b3732d1d9661",
+        "a1042026-1120-4104-8104-202611200204"
+      ],
+      "previous_question_count": 117,
+      "digest": "e3b8dd5610144070337a9efc209ff7bf",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "1e8648ed909741a167c18034f50138db",
+      "offline_pack": {
+        "id": "gst-104-heritage-evidence-and-stewardship-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "0bb6a431284e63cb2bad52f7e780af35",
+        "provenance": "independently-authored-offline-practice"
+      },
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-engineering/"
     }
   ]
 }
