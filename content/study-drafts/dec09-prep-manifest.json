@@ -60,6 +60,35 @@
         "status": "verified_unpublished",
         "scope": "100L first-semester GST 111 applied pronunciation, language, evidence, listening, public speaking and short technical reports"
       }
+    },
+    {
+      "lane": "0900",
+      "code": "GST 202",
+      "department": "Anatomy",
+      "exam": "6caeb1d2-d0ad-50eb-b8d2-5a25e3bae202",
+      "resource": "30e50d4f-690e-5288-8b4c-19edcfc9e202",
+      "slug": "gst-202-peace-studies-and-conflict-resolution",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/gst-202-peace-studies-and-conflict-resolution",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "8adb9b40-3129-45fe-bd8f-b58b0c95b745"
+      ],
+      "questions": 100,
+      "digest": "3a30e1fbfebe3d2fd366431322aa3816",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "37ff3e03c9953c17c59a464307be09ee",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-anatomy/",
+      "supplemental_source": "https://digitallibrary.un.org/record/4026222",
+      "offline": {
+        "id": "gst-202-peace-studies-conflict-resolution-practice-v1",
+        "version": 1,
+        "question_count": 16,
+        "digest": "193f3fdbf2d55aa3f9c3571a5f917433",
+        "status": "verified_unpublished",
+        "scope": "GST 202 | Anatomy | 200L second semester | representative applied conflict diagnosis, negotiation, mediation and agreement practice"
+      }
     }
   ]
 }
