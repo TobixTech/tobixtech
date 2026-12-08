@@ -223,7 +223,16 @@
       "reader_md5": "94e5d10f069a7f024851fcd8dd2a0371",
       "source": "https://fuoye.edu.ng/rt-department/department-of-computer-engineering/",
       "scope_reference": "https://vc.fuoye.edu.ng/wp-content/uploads/2020/07/Geology.pdf#page=39",
-      "scope": "Distinct literary appreciation and applied critical writing across prose, poetry and drama. Older banks were preserved and excluded."
+      "scope": "Distinct literary appreciation and applied critical writing across prose, poetry and drama. Older banks were preserved and excluded.",
+      "offline": {
+        "pack_id": "gst-102-literary-appreciation-and-critical-writing-practice-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-semester-frozen",
+        "digest": "926165ea82626bf46e3069bec64ca02c",
+        "scope": "Independent original applications spanning all ten exact literary-appreciation and critical-writing topics.",
+        "content_source": "https://openstax.org/books/writing-guide/pages/16-1-an-authors-choices-what-text-says-and-how-it-says-it"
+      }
     }
   ]
 }
