@@ -16,9 +16,9 @@ const v=async(sql,args)=>Object.values((await q(sql,args)).rows[0]??{})[0];
 const as=async(role,fn)=>{await db.exec("set role "+role);try{return await fn()}finally{await db.exec("reset role")}};
 const start=(id,device=ins,owner=uid)=>v("select public.unibix_ai_reply_enqueue($1,$2,$3,$4)",[owner,device,id,msg]);
 const present=(id,state,rev)=>q("update public.unibix_ai_reply_jobs set foreground=$1,revision=$2 where owner_uid=$3 and installation=$4 and request_id=$5 and revision<$2 and not acknowledged and expires_at>now()",[state,rev,uid,ins,id]);
-const claim=async()=> (await q("select * from public.unibix_ai_reply_claim()")).rows[0];
+const claim=async(owner=null)=> (await q("select * from public.unibix_ai_reply_claim($1)",[owner])).rows[0];
 const finish=(r,ans,lease=r.lease)=>v("select public.unibix_ai_reply_finish($1,$2,$3,$4,$5)",[r.owner_uid,r.installation,r.request_id,lease,ans]);
-const push=async()=> (await q("select * from public.unibix_ai_reply_claim_push()")).rows;
+const push=async(owner=null)=> (await q("select * from public.unibix_ai_reply_claim_push($1)",[owner])).rows;
 (async()=>{
  await db.exec(setup);
  await db.exec(migration);
@@ -26,7 +26,7 @@ const push=async()=> (await q("select * from public.unibix_ai_reply_claim_push()
  await q("insert into public.user_profiles values ('one@sample.test',$1),('two@sample.test',$2)",[uid,other]);
  await q("insert into public.unibix_fcm_devices(owner_uid,installation,fcm_token) values($1,$2,'origin-token'),($1,$3,'other-install'),($4,$2,'other-account')",[uid,ins,ins2,other]);
  for(const role of ["anon","authenticated"]){
-  for(const query of ["select * from public.unibix_ai_reply_jobs","select * from public.unibix_ai_reply_claim_push()","select * from public.unibix_ai_reply_scheduler_runs"]){
+  for(const query of ["select * from public.unibix_ai_reply_jobs","select * from public.unibix_ai_reply_claim_push(null)","select * from public.unibix_ai_reply_scheduler_runs"]){
    await assert.rejects(as(role,()=>q(query)),/permission denied/);checks++;
   }
  }
@@ -69,6 +69,19 @@ const push=async()=> (await q("select * from public.unibix_ai_reply_claim_push()
  await as("service_role",async()=>{
   eq(await v("select public.unibix_ai_reply_scheduler_consume($1)",[matches[2]]),true);
   eq(await v("select public.unibix_ai_reply_scheduler_consume($1)",[matches[2]]),false);
+ });
+ await as("service_role",async()=>{
+  const outside=await claim(other);
+  eq(outside,undefined); // Pending work belongs to the pilot only.
+  await start(req(7),ins,other);
+  const scoped=await claim(other);
+  eq(scoped.owner_uid,other);
+  eq(scoped.request_id,req(7));
+  await q("update public.unibix_ai_reply_jobs set foreground=false,revision=1 where owner_uid=$1 and request_id=$2",[other,req(7)]);
+  eq(await finish(scoped,"synthetic outside pilot answer"),true);
+  eq(await push(uid),[]);
+  eq(await push(null),[{request_id:req(7),fcm_token:"other-account"}]);
+  eq((await claim(uid)).request_id,req(6));
  });
  await q("delete from public.unibix_fcm_devices where installation=$1 and owner_uid=$2",[ins,uid]);
  eq(await v("select count(*)::int from public.unibix_ai_reply_jobs where owner_uid=$1",[uid]),0);
