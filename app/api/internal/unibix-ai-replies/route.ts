@@ -1,4 +1,5 @@
 import "server-only"
+import {aiReplyRollout} from "@/lib/unibix/ai-reply-rollout.mjs"
 import {createHmac,timingSafeEqual} from "node:crypto"
 import {createServiceClient} from "@/lib/supabase/service"
 import {generateTobixAiReply} from "@/lib/unibix/tobix-ai-v12"
@@ -24,13 +25,15 @@ function trusted(req:Request) {
 export async function GET(req:Request) {
   const nonce=trusted(req)
   if(!nonce) return out({error:"Not found."},404)
-  if(process.env.UNIBIX_AI_REPLY_JOBS_ENABLED!=="1" || process.env.UNIBIX_TOBIX_AI_ENABLED!=="1") return out({error:"Not available."},503)
+  const rollout=aiReplyRollout(process.env)
+  if(!rollout) return out({error:"Not available."},503)
+  const scope={p_owner:rollout.scopedOwner}
   try {
     const db=createServiceClient()
     const proof=await db.rpc("unibix_ai_reply_scheduler_consume",{p_nonce:nonce})
     if(proof.error) return out({error:"Unavailable."},503)
     if(proof.data!==true) return out({error:"Not found."},404)
-    const claim=await db.rpc("unibix_ai_reply_claim")
+    const claim=await db.rpc("unibix_ai_reply_claim",scope)
     if(claim.error || !Array.isArray(claim.data)) return out({error:"Unavailable."},503)
     const row=claim.data[0]
     if(row) {
@@ -45,7 +48,7 @@ export async function GET(req:Request) {
     if(process.env.UNIBIX_AI_REPLY_PUSH_ENABLED==="1" && process.env.UNIBIX_PUSH_ENABLED==="1"
         && process.env.UNIBIX_PUSH_SEND_ENABLED==="1" && hasFcmConfig()){
       await sender.sendAiReply(async()=>{
-        const selected=await db.rpc("unibix_ai_reply_claim_push")
+        const selected=await db.rpc("unibix_ai_reply_claim_push",scope)
         if(selected.error || !Array.isArray(selected.data))throw Error("Dispatch unavailable")
         const target=selected.data[0]
         return target ? {requestId:target.request_id,device:target.fcm_token} : null
