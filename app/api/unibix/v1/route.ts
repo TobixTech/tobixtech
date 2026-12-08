@@ -1,3 +1,4 @@
+import { markAndroidSignIn } from "@/lib/unibix/android-signin-analytics"
 import { aiReplyApi, isAiReplyAction } from "@/lib/unibix/ai-reply-api"
 import { trackUniBix } from "@/lib/unibix/analytics"
 import { isPushAction,pushApi } from "@/lib/unibix/push-api"
@@ -53,6 +54,7 @@ export async function POST(request:Request){
     }
     const owner=await ownedProfile(db,id)
     if(!owner||owner.auth_user_id!==id.userId)return bad(403)
+    if(action==="record-android-sign-in")return await markAndroidSignIn(db,request,id.userId,v)
 
     if(action==="campus-list"||action==="campus-detail"){
       if(!["news","talk","housing"].includes(String(v.p_section))||(action==="campus-detail"&&!uuid(v.p_id)))return bad()
