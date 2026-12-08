@@ -28,6 +28,7 @@ export async function GET(req:Request) {
   const rollout=aiReplyRollout(process.env)
   if(!rollout) return out({error:"Not available."},503)
   const scope={p_owner:rollout.scopedOwner}
+  const previewReady=process.env.UNIBIX_AI_NOTIFICATION_SCHEMA_READY==="1" && process.env.UNIBIX_AI_NOTIFICATION_PREVIEW_ENABLED==="1"
   try {
     const db=createServiceClient()
     const proof=await db.rpc("unibix_ai_reply_scheduler_consume",{p_nonce:nonce})
@@ -40,7 +41,7 @@ export async function GET(req:Request) {
       const answer=await generateTobixAiReply(row.messages)
       if(answer || row.attempts>=3) {
         const params={p_uid:row.owner_uid,p_installation:row.installation,p_request:row.request_id,p_lease:row.lease,p_answer:answer}
-        const quickReady=process.env.UNIBIX_AI_NOTIFICATION_PREVIEW_ENABLED==="1"&&process.env.UNIBIX_AI_NOTIFICATION_QUICK_REPLY_ENABLED==="1"
+        const quickReady=previewReady&&process.env.UNIBIX_AI_NOTIFICATION_QUICK_REPLY_ENABLED==="1"
         const finish=quickReady ? await db.rpc("unibix_ai_notification_finish",{...params,p_quick_ready:true})
           : await db.rpc("unibix_ai_reply_finish",params)
         if(finish.error) return out({error:"Unavailable."},503)
@@ -49,7 +50,7 @@ export async function GET(req:Request) {
     if(process.env.UNIBIX_AI_REPLY_PUSH_ENABLED==="1" && process.env.UNIBIX_PUSH_ENABLED==="1"
         && process.env.UNIBIX_PUSH_SEND_ENABLED==="1" && hasFcmConfig()){
       await sender.sendAiReply(async()=>{
-        const preview=process.env.UNIBIX_AI_NOTIFICATION_PREVIEW_ENABLED==="1"
+        const preview=previewReady
         const selected=preview ? await db.rpc("unibix_ai_notification_claim",{p_scope:rollout.scopedOwner})
           : await db.rpc("unibix_ai_reply_claim_push",scope)
         if(selected.error || !Array.isArray(selected.data))throw Error("Dispatch unavailable")
