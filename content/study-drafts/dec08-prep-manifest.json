@@ -245,6 +245,40 @@
         "scope": "Independent original applications spanning all ten exact literary-appreciation and critical-writing topics.",
         "content_source": "https://openstax.org/books/writing-guide/pages/16-1-an-authors-choices-what-text-says-and-how-it-says-it"
       }
+    },
+    {
+      "lane": "0900",
+      "code": "GST 103",
+      "department": "Journalism",
+      "exam": "a5103108-1208-4900-a103-000000000001",
+      "resource": "a5103108-1208-4900-a103-000000000002",
+      "slug": "gst-103-applied-document-evidence-audit",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/gst-103-applied-document-evidence-audit",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "74bd4b6a-abd0-4f12-b308-3f61f60f9705"
+      ],
+      "questions": 100,
+      "digest": "ded6382c00d80a55d3ac597ecd84f6d4",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "31850064f37022f8dce33215eca130db",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-journalism-and-media-studies/",
+      "scope": "Applied Use of Library and ICT evidence auditing: archival locators, identifier matching, corrections, claim provenance, accessible handoff and reproducibility. General GST 103 bank unchanged and excluded.",
+      "offline": {
+        "pack_id": "gst-103-applied-document-evidence-audit-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "digest": "2f95e2052df6b15ac8549b92e543e0f3",
+        "scope": "Independent application scenarios across all ten matched evidence-audit topics.",
+        "content_sources": [
+          "https://www.loc.gov/programs/teachers/getting-started-with-primary-sources/guides/",
+          "https://www.crossref.org/documentation/crossmark/version-control-corrections-and-retractions/",
+          "https://www.w3.org/WAI/tutorials/images/decision-tree/"
+        ]
+      }
     }
   ]
 }
