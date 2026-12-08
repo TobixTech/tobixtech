@@ -72,17 +72,29 @@ export async function tobixAiApi(
     return reply({ error: "Sign in to use TobixAI." }, 403)
   const messages = readTurns(body)
   if (!messages) return reply({ error: "Enter a message up to 900 characters." }, 400)
-  const key = process.env.GROQ_API_KEY?.trim()
-  if (process.env.UNIBIX_TOBIX_AI_ENABLED !== "1" || !key || callerSignal?.aborted) return unavailable()
-
+  if (process.env.UNIBIX_TOBIX_AI_ENABLED !== "1" || !process.env.GROQ_API_KEY?.trim() || callerSignal?.aborted) return unavailable()
   try {
     const quota = await db.rpc("unibix_ai_take", { p_owner: identity.userId })
     if (quota.error || typeof quota.data !== "boolean") return unavailable()
     if (!quota.data) return reply({ error: "You’ve reached the TobixAI message limit. Try again later." }, 429)
+    const answer = await generateTobixAiReply(messages, callerSignal)
+    return answer ? reply({ reply: answer }) : unavailable()
+  } catch {
+    return unavailable()
+  }
+}
 
+// Only trusted server callers. Reuses the exact message limits and filtering for queued jobs.
+export async function generateTobixAiReply(input: unknown, callerSignal?: AbortSignal): Promise<string | null> {
+  const messages = readTurns({ p_messages: input })
+  if (!messages) return null
+  const key = process.env.GROQ_API_KEY?.trim()
+  if (process.env.UNIBIX_TOBIX_AI_ENABLED !== "1" || !key || callerSignal?.aborted) return null
+
+  try {
     const limit = AbortSignal.timeout(20_000)
     const abortSignal = callerSignal ? AbortSignal.any([limit, callerSignal]) : limit
-    if (abortSignal.aborted) return unavailable()
+    if (abortSignal.aborted) return null
     const groq = createGroq({ apiKey: key })
     const ask = (model: "openai/gpt-oss-120b" | "openai/gpt-oss-20b") => generateText({
       model: groq(model), system: instructions, messages,
@@ -94,19 +106,19 @@ export async function tobixAiApi(
       // Same provider and current production model used by the site's shared AI helper.
       answer = await ask("openai/gpt-oss-120b")
     } catch (error) {
-      if (!isGroqQuotaError(error) || abortSignal.aborted) return unavailable()
+      if (!isGroqQuotaError(error) || abortSignal.aborted) return null
       answer = await ask("openai/gpt-oss-20b")
     }
 
-    if (abortSignal.aborted || typeof answer.text !== "string") return unavailable()
+    if (abortSignal.aborted || typeof answer.text !== "string") return null
     const safeText = studentAnswer(answer.text)
-    if (!safeText) return unavailable()
+    if (!safeText) return null
     // No model-generated clickable destinations or exact financial instructions.
     // The dedicated native sections source verified data independently.
-    return reply({ reply: guardFinance.test(safeText) ? verifiedFlow : guardRedirect.test(safeText)
-      ? "Check the relevant UniBix screen or the official FUOYE portal for current information. I can help explain what to look for." : safeText })
+    return guardFinance.test(safeText) ? verifiedFlow : guardRedirect.test(safeText)
+      ? "Check the relevant UniBix screen or the official FUOYE portal for current information. I can help explain what to look for." : safeText
   } catch {
     // No prompt, token, model/provider error, email or account ID in responses/logs.
-    return unavailable()
+    return null
   }
 }
