@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.tobixtech.unibix",
+      "sha256_cert_fingerprints": [
+        "92:56:66:27:45:84:3D:EB:6B:47:42:EC:FB:49:55:26:40:8F:DA:DE:F9:C1:FB:45:C6:7E:98:29:85:C8:FE:12"
+      ]
+    }
+  }
+]
