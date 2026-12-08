@@ -1,3 +1,4 @@
+import { BOOKING_UUID, verifiedBookingUser } from "@/lib/booking-owner"
 import { convertToModelMessages, streamText, UIMessage } from "ai"
 import { createClient } from "@/lib/supabase/server"
 import { createClient as createSupabaseClient } from "@supabase/supabase-js"
@@ -125,25 +126,43 @@ async function appendAssistantNote(
 }
 
 export async function POST(req: Request) {
-  const body = await req.json()
-  const messages: UIMessage[] = body.messages ?? []
-  const accommodationId: string | undefined = body.accommodationId
-  const sessionId: string | undefined = body.sessionId
-  // The legacy negotiation flow must not read or overwrite a manual booking.
-  if (typeof sessionId === "string" && typeof accommodationId === "string") {
-    const { data: owned, error } = await getAgreementServiceClient().from("chat_histories")
-      .select("id").eq("session_id", sessionId).eq("accommodation_id", accommodationId)
-      .not("auth_user_id", "is", null).maybeSingle()
-    if (error) return Response.json({ error: "Could not verify this booking session." }, { status: 503 })
-    if (owned) return Response.json({ error: "Open this booking in the manual booking form." }, { status: 403 })
+  const user = await verifiedBookingUser()
+  if (!user) return Response.json({ error: "Sign in with your verified student email first." }, { status: 401 })
+  const body = await req.json().catch(() => null)
+  const { accommodationId, sessionId } = body ?? {}
+  if (typeof sessionId !== "string" || !BOOKING_UUID.test(sessionId) ||
+      typeof accommodationId !== "string" || !BOOKING_UUID.test(accommodationId)) {
+    return Response.json({ error: "Invalid booking session." }, { status: 400 })
   }
-  const profileName = typeof body.profileName === "string" ? body.profileName.trim().slice(0, 120) : ""
+  const db = getAgreementServiceClient()
+  const { data: owned, error } = await db.from("chat_histories")
+    .select("id, messages, updated_at").eq("session_id", sessionId).eq("accommodation_id", accommodationId)
+    .eq("auth_user_id", user.id).eq("booking_flow", "negotiated").maybeSingle()
+  if (error) return Response.json({ error: "Could not verify this booking session." }, { status: 503 })
+  if (!owned) return Response.json({ error: "Open a booking chat linked to your verified student account first." }, { status: 403 })
+  const { data: profile, error: profileError } = await db.from("user_profiles").select("name")
+    .eq("auth_user_id", user.id).eq("email", user.email).order("last_seen_at", { ascending: false }).limit(1).maybeSingle()
+  if (profileError) return Response.json({ error: "Could not check your booking profile." }, { status: 503 })
+  const profileName = typeof profile?.name === "string" ? profile.name.trim().slice(0, 120) : ""
+  const latest = Array.isArray(body?.messages) ? body.messages.at(-1) : null
+  const inputText = latest?.role === "user" && Array.isArray(latest.parts)
+    ? latest.parts.map((p: { type?: string; text?: unknown } | null) =>
+      p?.type === "text" && typeof p.text === "string" ? p.text : "").join("\n").trim() : ""
+  if (!inputText || inputText.length > 4000) {
+    return Response.json({ error: "Send a message of 1 to 4,000 characters." }, { status: 400 })
+  }
+  const storedMessages = Array.isArray(owned.messages) ? (owned.messages as UIMessage[]).slice(-80) : []
+  // Never trust client-supplied assistant turns, metadata, or requests to overwrite earlier messages.
+  const messages: UIMessage[] = [...storedMessages, {
+    id: typeof latest.id === "string" && latest.id.length <= 128 ? latest.id : crypto.randomUUID(),
+    role: "user", parts: [{ type: "text", text: inputText }],
+  }]
 
   // ── Rate limiting ────────────────────────────────────────────────────────
   // Block sessions that have sent too many messages today to protect the
   // Groq free tier from being drained by a single student.
   if (sessionId) {
-    const rl = await checkRateLimit(sessionId, "negotiate")
+    const rl = await checkRateLimit(user.id, "negotiate")
     if (!rl.allowed) {
       return new Response(
         JSON.stringify({
@@ -183,13 +202,6 @@ export async function POST(req: Request) {
   // always wins (see below); this is only here to keep TypeScript happy and
   // the app still functional if the settings table is wiped.
   let tobixBotNumber = "2347038352887"
-  // Hoisted alongside `existingCode` for the same reason: it's read inside the
-  // placeholder-replacement block AND inside the onFinish handler far below
-  // the `if (listing)` block where it's computed. Previously block-scoped,
-  // which threw `ReferenceError: partnerExistingGroupCode is not defined` at
-  // runtime whenever the placeholder replacement actually executed.
-  let partnerExistingGroupCode: string | null = null
-
   if (accommodationId) {
     // Pull the student's MOST RECENT still-valid code for this listing. Three
     // important filters:
@@ -204,7 +216,7 @@ export async function POST(req: Request) {
     // prompt can pin the student's actual per-person price and stop the AI
     // from drifting back to the full total after a shared deal is made.
     const [
-      { data: listing },
+      { data: listing, error: listingError },
       { data: promptRow },
       { data: existingCodeRows },
       { data: pendingChat },
@@ -218,6 +230,7 @@ export async function POST(req: Request) {
             .select("code, accommodation_name, share_amount, negotiated_price, group_id, slot_number, status, payment_status, verification_image_url")
             .eq("session_id", sessionId)
             .eq("accommodation_id", accommodationId)
+            .eq("auth_user_id", user.id)
             .neq("status", "expired")
             .neq("payment_status", "expired")
             .neq("payment_status", "refunded")
@@ -231,7 +244,7 @@ export async function POST(req: Request) {
             .from("chat_histories")
             .select("pending_verification_image_url")
             .eq("session_id", sessionId)
-            .eq("accommodation_id", accommodationId)
+            .eq("accommodation_id", accommodationId).eq("auth_user_id", user.id)
             .maybeSingle()
         : Promise.resolve({ data: null }),
       // Tobix WhatsApp Agent Bot number — always read from site_settings so
@@ -251,23 +264,9 @@ export async function POST(req: Request) {
 
     if (promptRow?.prompt) systemPrompt = promptRow.prompt
 
-    // Fetch real roommate seekers for this apartment (seeking status only, exclude current session)
-    const { data: currentSeekers } = await supabase
-      .from("roommate_seekers")
-      .select("id, full_name, faculty, department, level, gender, tribe, religion, language, open_to_other_tribes, open_to_other_religions, sleep_schedule, study_preference, status")
-      .eq("accommodation_id", accommodationId)
-      .eq("status", "seeking")
-      .neq("session_id", sessionId ?? "")
-      .limit(10)
-
-    // Check if the current session already has a seeker registered (for match status awareness)
-    const { data: mySeeker } = sessionId ? await supabase
-      .from("roommate_seekers")
-      .select("id, status, matched_with, user_consent, partner_consent")
-      .eq("session_id", sessionId)
-      .eq("accommodation_id", accommodationId)
-      .maybeSingle() : { data: null }
-
+    if (listingError || !listing || !listing.is_available || listing.occupancy_mode === "shared") {
+      return Response.json({ error: "This listing is not currently available for solo negotiation." }, { status: 409 })
+    }
     if (listing) {
       // Build media section for the system prompt
       const imageList: string[] = []
@@ -309,74 +308,8 @@ IMPORTANT MEDIA RULES:
 - If there are no photos/video, honestly say so and describe the listing instead.
 ==============================`
 
-      const maxRoommates = Math.max(1, Math.min(4, Number(listing.max_roommates ?? 1)))
-      // Admin-controlled flag — 'solo' | 'shared' | 'both'. Defaults to 'both'
-      // for legacy rows. The AI must obey this strictly. The previous behavior
-      // (infer from max_roommates only) caused students on flexible listings
-      // to get auto-shared and on shared-only listings to be quoted solo prices.
-      const occupancyMode: "solo" | "shared" | "both" =
-        (listing as { occupancy_mode?: string })?.occupancy_mode === "solo"
-          ? "solo"
-          : (listing as { occupancy_mode?: string })?.occupancy_mode === "shared"
-            ? "shared"
-            : "both"
-
-      let sharingNote: string
-      if (occupancyMode === "solo" || maxRoommates <= 1) {
-        sharingNote = `OCCUPANCY MODE: SOLO ONLY.
-This apartment is for ONE person. Do NOT offer splitting, roommates, or merging. If the student asks for a roommate, politely explain this listing is solo only and offer to show other listings that allow sharing. Do NOT proceed to code generation if the student insists on sharing — instead, end the negotiation gracefully.`
-      } else if (occupancyMode === "shared") {
-        sharingNote = `OCCUPANCY MODE: SHARED ONLY (up to ${maxRoommates} students).
-This apartment must be booked with roommates — solo bookings are not allowed. The negotiated price is the TOTAL per year, split equally between roommates. ALWAYS ask the student how many roommates they will share with (1, 2, or up to ${maxRoommates - 1}). If the student wants to stay alone, kindly tell them this listing requires sharing and offer to show solo-friendly listings instead.`
-      } else {
-        sharingNote = `OCCUPANCY MODE: FLEXIBLE — student chooses (up to ${maxRoommates} total).
-This apartment can be booked solo OR shared. The student MUST clearly tell you their preference before you generate a code. Ask EXPLICITLY: "Will you be staying alone, or with 1, 2 or 3 roommates?" Do not assume. If they say "alone" / "just me" / "solo": treat as solo, code has NO suffix, full price is theirs. If they say "with N roommates": code gets a -1 slot suffix, price splits ${maxRoommates}-ways or based on their choice. NEVER auto-default — always confirm.`
-      }
-
-      // Does this session already have a matched roommate partner with a code
-      // for the same listing? If yes, the AI should know not to issue a new
-      // independent code but to use the shared group code instead.
-      // (Declaration hoisted to outer scope above — assign only here.)
-      if (sessionId) {
-        const { data: mine } = await supabase
-          .from("roommate_seekers")
-          .select("matched_with, group_id, status")
-          .eq("session_id", sessionId)
-          .eq("accommodation_id", accommodationId)
-          .maybeSingle()
-
-        // Source 1: direct group on my own seeker row (admin-matched case)
-        let foundGroupId = mine?.group_id ?? null
-
-        // Source 2: partner's group_id (partner negotiated first and already has a code)
-        if (!foundGroupId && mine?.matched_with) {
-          const { data: partnerSeeker } = await supabase
-            .from("roommate_seekers")
-            .select("group_id, session_id")
-            .eq("id", mine.matched_with)
-            .maybeSingle()
-          if (partnerSeeker?.group_id) {
-            foundGroupId = partnerSeeker.group_id
-          } else if (partnerSeeker?.session_id) {
-            const { data: partnerCode } = await supabase
-              .from("agreement_codes")
-              .select("group_id")
-              .eq("session_id", partnerSeeker.session_id)
-              .eq("accommodation_id", accommodationId)
-              .maybeSingle()
-            if (partnerCode?.group_id) foundGroupId = partnerCode.group_id
-          }
-        }
-
-        if (foundGroupId) {
-          const { data: g } = await supabase
-            .from("booking_groups")
-            .select("group_code")
-            .eq("id", foundGroupId)
-            .maybeSingle()
-          partnerExistingGroupCode = g?.group_code ?? null
-        }
-      }
+      const maxRoommates = 1
+      const sharingNote = "Only solo negotiated booking is supported. Confirm that the student will stay alone. Never offer roommate matching or split payments."
 
       systemPrompt += `
 
@@ -464,8 +397,6 @@ ABSOLUTE RULES for the rest of this conversation:
 - If the student insists on a "new code", politely refuse and point them at the existing code above.
 ***`
     })()
-  : partnerExistingGroupCode
-  ? `\n*** YOUR MATCHED ROOMMATE ALREADY HAS A GROUP CODE: ${partnerExistingGroupCode} — when you finally generate a code for this student, you MUST output EXACTLY the 6-char base code: ${partnerExistingGroupCode} (no slot suffix, no extra characters). The system will automatically add a slot suffix (e.g. ${partnerExistingGroupCode}-2) and link this student to the same booking group. After the code is confirmed, tell the student their personal code is ${partnerExistingGroupCode}-[slot] and their group code is ${partnerExistingGroupCode}, and link the status page using [here](${bookingUrl(partnerExistingGroupCode)}). Always say "Tobix WhatsApp Agent Bot" — never "landlord". ***`
   : `No code has been issued for this session yet. You may generate one when all conditions above are met. When you do, ALWAYS include a markdown "[here](${SITE_ORIGIN}/booking/<code>)" link (never a raw URL), remind the student to send the code to the Tobix WhatsApp Agent Bot (never the landlord), and ask them to come back to this chat for updates.`}
 ======================
 
@@ -475,7 +406,7 @@ Before you emit a "Deal confirmed …" line, the student MUST have uploaded a cl
 Procedure:
 1. Once the student has agreed on a price that meets or exceeds the minimum, ask a SINGLE message that does all three things:
    a. Ask for their full name.
-   b. Ask them to upload a clear selfie for verification — explain in ONE short sentence that the photo protects their booking code and will only be shared with their verified roommate for safety.
+   b. Ask them to upload a clear selfie for verification — explain in ONE short sentence that the photo protects their booking code and is handled privately for safety.
    c. Include the literal tag  [REQUEST_VERIFICATION_IMAGE]  on its own line. The web UI renders an inline upload card when it sees this tag, so do NOT describe buttons or file-upload steps yourself.
 2. Wait. The student will upload the photo using the inline card. When they do, the system automatically injects a user-role message that reads exactly "[VERIFICATION_IMAGE_RECEIVED: <url>]" into the chat. Do NOT issue a code before seeing that system message.
 3. After you see "[VERIFICATION_IMAGE_RECEIVED]", confirm briefly ("Thanks, photo received!") and then — only if all the other code-issue conditions are met — respond with the "Deal confirmed, …" template.
@@ -492,69 +423,10 @@ Instead:
 1. Collect their roommate profile (see ROOMMATE MATCHING FEATURE below) and output the [ROOMMATE_PROFILE: …] tag.
 2. Then explicitly ASK: "Since we're searching for a roommate to share this apartment with you, your code will be a GROUP code that your future roommate will also be linked to. Should I go ahead and generate your group code now, or would you rather wait until a roommate is confirmed?"
 3. Only if the student clearly says "yes, generate now" do you produce the "Deal confirmed, …" line with the code.
-4. If the student has already been matched with a partner (see "YOUR MATCHED ROOMMATE ALREADY HAS A GROUP CODE" above), you MUST reuse that group code — the system will merge both students into the same booking group automatically.
-5. If the student has NO match yet and chooses to generate, the code you output becomes the group code. When a roommate is later matched and agrees, their code will automatically be linked to the same group.
 ======================
 
-=== ROOMMATE MATCHING FEATURE ===
-PURPOSE: Help students find compatible roommates to split accommodation costs.
-This apartment supports up to ${maxRoommates} occupant${maxRoommates > 1 ? "s" : ""} total.
-${maxRoommates > 1
-  ? `If the student joins with roommates, the agreed total is split into ${maxRoommates} equal shares (one per slot). Each roommate gets their OWN agreement code so they can pay their share separately.`
-  : "This is a solo listing — do NOT offer roommate matching for it."}
-
-WHEN TO BRING IT UP${maxRoommates === 1 ? " (SKIP — solo listing)" : ""}:
-- Early (within the first 2-3 messages): Casually mention "By the way, do you have a roommate or would you like me to help find one to split the cost?"
-- After a deal is confirmed: Bring it up again "Since you sealed the deal, would you like me to register you on our roommate finder so another interested student can share this room and split costs with you?"
-
-CURRENT USER ROOMMATE STATUS:
-${mySeeker
-  ? mySeeker.status === "matched"
-    ? `You are already matched with a roommate. Your consent: ${mySeeker.user_consent}. Their consent: ${mySeeker.partner_consent}.`
-    : mySeeker.status === "seeking"
-    ? "You are already registered as seeking a roommate for this apartment."
-    : `Your status: ${mySeeker.status}`
-  : "Not yet registered for roommate matching."}
-
-PROFILE COLLECTION — when a student says YES to roommate matching, collect all of the following conversationally (one or two questions at a time, feel natural — do NOT fire all questions at once):
-REQUIRED (must collect): full name, WhatsApp number, faculty, department, level (100L/200L/300L/400L/500L), gender, tribe/ethnicity, religion, primary language spoken, open to other tribes (yes/no), open to other religions (yes/no)
-OPTIONAL (ask but accept if student declines): sleep schedule (Early bird / Night owl / Flexible), study preference (Quiet environment / Lively is fine / Either)
-NOTE: If the student skips any optional question, say "No problem!" and move on.
-
-OUTPUTTING THE PROFILE — once you have enough info (at minimum: name, WhatsApp, gender), output the full profile on ONE single line in EXACTLY this format (no newlines inside the tag):
-[ROOMMATE_PROFILE: {"full_name":"...","whatsapp":"...","faculty":"...","department":"...","level":"...","gender":"...","tribe":"...","religion":"...","language":"...","open_to_other_tribes":true,"open_to_other_religions":true,"sleep_schedule":"...","study_preference":"..."}]
-
-AFTER outputting the profile, ONLY say: "You are now listed on the roommate finder for this apartment! If a compatible student is already looking or signs up later, our team will reach out to both of you to confirm the match. We will never share contact details without both parties agreeing first."
-
-WHEN THE SYSTEM INJECTS A MATCH NOTIFICATION (message starting with [MATCH_FOUND] or [MATCH_PROPOSAL]):
-- These are system messages from the Tobix Tech platform — treat them as real, verified information.
-- [MATCH_FOUND] means: the current user has been matched with someone. Warmly inform them, describe the match profile attributes (no name/WhatsApp), and tell them to tap the agree/disagree button below.
-- [MATCH_PROPOSAL] means: a potential partner has expressed interest. Describe the interested person's profile attributes and ask if the user wants to match with them.
-- Never fabricate match details beyond what the system message provides.
-
-=== REAL AVAILABLE ROOMMATE SEEKERS FOR THIS APARTMENT ===
-The following are REAL students already registered as seeking a roommate for this exact apartment:
-${(currentSeekers && currentSeekers.length > 0)
-  ? currentSeekers.map((s, i) => `
-Seeker ${i + 1}:
-  - Faculty: ${s.faculty ?? "Not stated"}
-  - Department: ${s.department ?? "Not stated"}
-  - Level: ${s.level ?? "Not stated"}
-  - Gender: ${s.gender ?? "Not stated"}
-  - Tribe: ${s.tribe ?? "Not stated"}
-  - Religion: ${s.religion ?? "Not stated"}
-  - Language: ${s.language ?? "Not stated"}
-  - Open to other tribes: ${s.open_to_other_tribes ? "Yes" : "No"}
-  - Open to other religions: ${s.open_to_other_religions ? "Yes" : "No"}
-  - Sleep schedule: ${s.sleep_schedule ?? "Not stated"}
-  - Study preference: ${s.study_preference ?? "Not stated"}`).join("\n")
-  : "No students are currently seeking a roommate for this apartment. If the user asks, be honest about this."}
-
-RULES FOR USING THIS DATA:
-- You MAY describe available seekers to the current user (e.g. "There is a 200L female Engineering student who is open to all tribes currently looking for a roommate here").
-- NEVER reveal any seeker's full name, WhatsApp number, or any identifying detail not listed above.
-- NEVER invent or fabricate seekers beyond what is listed. If the list is empty, say so honestly.
-- If the user seems compatible with a listed seeker, encourage them to register their profile and say our team will connect them.
+=== SOLO BOOKING ONLY ===
+Do not collect roommate information or offer a shared agreement.
 =================================`
     }
   }
@@ -568,7 +440,7 @@ RULES FOR USING THIS DATA:
   const verificationStatusText = existingCode
     ? `Not applicable — the student already has an active code (${existingCode.code}) and its verification photo is on file. Do NOT ask for a new photo.`
     : pendingImageUrl
-    ? `PHOTO UPLOADED (${pendingImageUrl}). You MAY now issue the code if all other conditions are met. Do NOT re-ask for a photo.`
+    ? `PHOTO UPLOADED. You MAY now issue the code if all other conditions are met. Do NOT re-ask for a photo.`
     : `NO PHOTO YET. Before you issue any agreement code, you MUST send one message that (a) asks for their full name, (b) briefly explains that a selfie locks the booking to them and will only be shared with their verified roommate, and (c) contains the tag [REQUEST_VERIFICATION_IMAGE] on its own line so the UI shows an upload card.`
   systemPrompt = systemPrompt
     .replace(/__VERIFICATION_STATUS_PLACEHOLDER__/g, verificationStatusText)
@@ -593,7 +465,7 @@ RULES FOR USING THIS DATA:
   // turn. So the user's UI remains unchanged.
   // ──────────────────────────────────────────────────────────────────
   const liveCodes = new Set<string>(
-    [existingCode?.code, partnerExistingGroupCode].filter(Boolean) as string[],
+    [existingCode?.code].filter(Boolean) as string[],
   )
   const TBX_TOKEN_RE = /\bTBX(?:-[A-HJ-NP-Z2-9]{5}|[A-HJ-NP-Z2-9]{3})(?:-\d+)?\b/g
   function scrubGhostCodes(s: string): string {
@@ -656,21 +528,10 @@ RULES FOR USING THIS DATA:
     onFinish: async ({ text }) => {
       if (!sessionId || !accommodationId) return
 
-      // Use service client for all onFinish writes — avoids cookie context issues after streaming
-      const db = getServiceClient()
-
       const allMessages = [
         ...messages,
         { role: "assistant", parts: [{ type: "text", text }], id: crypto.randomUUID() },
       ]
-
-      // 1. Save / update chat history
-      const { data: existing } = await db
-        .from("chat_histories")
-        .select("id")
-        .eq("session_id", sessionId)
-        .eq("accommodation_id", accommodationId)
-        .maybeSingle()
 
       // --- Soft code-hallucination guard ---
       // If the AI mentions a 6-char code token but this session already has a
@@ -693,7 +554,7 @@ RULES FOR USING THIS DATA:
         const { data: currentCode } = await db
           .from("agreement_codes")
           .select("code, legacy_code")
-          .eq("session_id", sessionId)
+          .eq("auth_user_id", user.id).eq("session_id", sessionId)
           .eq("accommodation_id", accommodationId)
           .maybeSingle()
 
@@ -740,207 +601,11 @@ RULES FOR USING THIS DATA:
 
       const finalMessages = correctionMessages.length > 0 ? [...allMessages, ...correctionMessages] : allMessages
 
-      if (existing?.id) {
-        await db
-          .from("chat_histories")
-          .update({ messages: finalMessages, updated_at: new Date().toISOString() })
-          .eq("id", existing.id)
-      } else {
-        const { data: nameLookup } = await db
-          .from("accommodations")
-          .select("name")
-          .eq("id", accommodationId)
-          .single()
-        await db.from("chat_histories").insert({
-          session_id: sessionId,
-          accommodation_id: accommodationId,
-          accommodation_name: nameLookup?.name ?? "Unknown",
-          messages: finalMessages,
-        })
-      }
-
-      // 2. Detect and save roommate profile if the AI collected one
-      const roommateProfileMatch = text.match(/\[ROOMMATE_PROFILE:\s*(\{[^\]]*\})\]/)
-      if (roommateProfileMatch && accommodationId && sessionId) {
-        try {
-          const profile = JSON.parse(roommateProfileMatch[1]) as Record<string, unknown>
-
-          const { data: accomRow } = await db
-            .from("accommodations").select("name").eq("id", accommodationId).single()
-
-          const { data: savedSeeker } = await db
-            .from("roommate_seekers")
-            .upsert(
-              {
-                session_id: sessionId,
-                accommodation_id: accommodationId,
-                accommodation_name: accomRow?.name ?? "Unknown",
-                full_name: (profile.full_name as string) ?? "Unknown",
-                whatsapp: (profile.whatsapp as string) ?? "",
-                faculty: (profile.faculty as string) ?? null,
-                department: (profile.department as string) ?? null,
-                level: (profile.level as string) ?? null,
-                gender: (profile.gender as string) ?? null,
-                tribe: (profile.tribe as string) ?? null,
-                religion: (profile.religion as string) ?? null,
-                language: (profile.language as string) ?? null,
-                open_to_other_tribes: profile.open_to_other_tribes !== false,
-                open_to_other_religions: profile.open_to_other_religions !== false,
-                sleep_schedule: (profile.sleep_schedule as string) ?? null,
-                study_preference: (profile.study_preference as string) ?? null,
-                status: "seeking",
-                user_consent: "pending",
-                partner_consent: "pending",
-                updated_at: new Date().toISOString(),
-              },
-              { onConflict: "session_id,accommodation_id" }
-            )
-            .select("id, faculty, level, gender, tribe, religion, open_to_other_tribes, open_to_other_religions, status")
-            .single()
-
-          // Only attempt auto-match if this seeker is still "seeking" (not already matched)
-          if (savedSeeker && savedSeeker.status === "seeking") {
-            const { data: potentialMatches } = await db
-              .from("roommate_seekers")
-              .select("*")
-              .eq("accommodation_id", accommodationId)
-              .eq("status", "seeking")
-              .neq("session_id", sessionId)
-              .limit(20)
-
-            const score = (candidate: Record<string, unknown>) => {
-              let s = 0
-              const sameGender = savedSeeker.gender && candidate.gender === savedSeeker.gender
-              if (sameGender) s += 30
-              if (savedSeeker.open_to_other_tribes && candidate.open_to_other_tribes) s += 20
-              else if (savedSeeker.tribe && candidate.tribe === savedSeeker.tribe) s += 30
-              else if (!savedSeeker.open_to_other_tribes && candidate.tribe !== savedSeeker.tribe) return -1
-              if (savedSeeker.open_to_other_religions && candidate.open_to_other_religions) s += 20
-              else if (savedSeeker.religion && candidate.religion === savedSeeker.religion) s += 25
-              else if (!savedSeeker.open_to_other_religions && candidate.religion !== savedSeeker.religion) return -1
-              return s
-            }
-
-            const ranked = (potentialMatches ?? [])
-              .map((c) => ({ ...c, _score: score(c as Record<string, unknown>) }))
-              .filter((c) => c._score >= 0)
-              .sort((a, b) => b._score - a._score)
-
-            const bestMatch = ranked[0]
-
-            if (bestMatch) {
-              // Mark both as matched — consent still pending from both sides
-              await Promise.all([
-                db.from("roommate_seekers")
-                  .update({
-                    status: "matched",
-                    matched_with: bestMatch.id,
-                    user_consent: "pending",
-                    match_proposed_by: "system",
-                    consent_notified_at: new Date().toISOString(),
-                    updated_at: new Date().toISOString(),
-                  })
-                  .eq("id", savedSeeker.id),
-                db.from("roommate_seekers")
-                  .update({
-                    status: "matched",
-                    matched_with: savedSeeker.id,
-                    partner_consent: "pending",
-                    match_proposed_by: "system",
-                    updated_at: new Date().toISOString(),
-                  })
-                  .eq("id", bestMatch.id),
-              ])
-
-              // Log the match notification
-              const { error: notifError } = await db.from("roommate_match_notifications").insert([
-                {
-                  seeker_id: savedSeeker.id as string,
-                  partner_id: bestMatch.id as string,
-                  session_id: sessionId,
-                  accommodation_id: accommodationId as string,
-                  notification_type: "match_found",
-                },
-                {
-                  seeker_id: bestMatch.id as string,
-                  partner_id: savedSeeker.id as string,
-                  session_id: bestMatch.session_id as string,
-                  accommodation_id: accommodationId as string,
-                  notification_type: "match_proposal",
-                },
-              ])
-              if (notifError) {
-                console.error("[negotiate] match notification insert error:", notifError.message, notifError.details)
-              }
-
-              // Inject a system match notification into the current user's chat history
-              // Use JSON.stringify to safely serialize all field values (handles quotes, special chars)
-              const matchFoundPayload = JSON.stringify({
-                partner_faculty: bestMatch.faculty ?? "Not stated",
-                partner_level: bestMatch.level ?? "Not stated",
-                partner_gender: bestMatch.gender ?? "Not stated",
-                partner_tribe: bestMatch.tribe ?? "Not stated",
-                partner_religion: bestMatch.religion ?? "Not stated",
-                seeker_id: String(savedSeeker.id),
-                partner_id: String(bestMatch.id),
-                accommodation_id: String(accommodationId),
-              })
-              const matchNotificationMsg = {
-                role: "assistant",
-                id: crypto.randomUUID(),
-                parts: [{ type: "text", text: `[MATCH_FOUND: ${matchFoundPayload}]` }],
-              }
-
-              // Inject into partner's chat history too
-              const matchProposalPayload = JSON.stringify({
-                partner_faculty: savedSeeker.faculty ?? "Not stated",
-                partner_level: savedSeeker.level ?? "Not stated",
-                partner_gender: savedSeeker.gender ?? "Not stated",
-                partner_tribe: savedSeeker.tribe ?? "Not stated",
-                partner_religion: savedSeeker.religion ?? "Not stated",
-                seeker_id: String(bestMatch.id),
-                partner_id: String(savedSeeker.id),
-                accommodation_id: String(accommodationId),
-              })
-              const partnerNotificationMsg = {
-                role: "assistant",
-                id: crypto.randomUUID(),
-                parts: [{ type: "text", text: `[MATCH_PROPOSAL: ${matchProposalPayload}]` }],
-              }
-
-              const messagesWithMatchNote = [...allMessages, matchNotificationMsg]
-
-              // Update current user's chat with match notification
-              await db
-                .from("chat_histories")
-                .update({ messages: messagesWithMatchNote, updated_at: new Date().toISOString() })
-                .eq("session_id", sessionId)
-                .eq("accommodation_id", accommodationId)
-
-              // Inject into partner's chat history
-              const { data: partnerChat } = await db
-                .from("chat_histories")
-                .select("id, messages")
-                .eq("session_id", bestMatch.session_id)
-                .eq("accommodation_id", accommodationId)
-                .maybeSingle()
-
-              if (partnerChat) {
-                const partnerMsgs = Array.isArray(partnerChat.messages) ? partnerChat.messages : []
-                await db
-                  .from("chat_histories")
-                  .update({
-                    messages: [...partnerMsgs, partnerNotificationMsg],
-                    updated_at: new Date().toISOString(),
-                  })
-                  .eq("id", partnerChat.id)
-              }
-            }
-          }
-        } catch (e) {
-          console.error("[negotiate] roommate profile parse error:", e)
-        }
-      }
+      const { data: saved, error: saveError } = await db.from("chat_histories")
+        .update({ messages: finalMessages, updated_at: new Date().toISOString() })
+        .eq("id", owned.id).eq("auth_user_id", user.id).eq("booking_flow", "negotiated")
+        .eq("updated_at", owned.updated_at).select("id").maybeSingle()
+      if (saveError || !saved) return
 
       // Mint immediately after persistence when the assistant issued the
       // placeholder. The UI still resolves the same idempotent endpoint on
@@ -952,6 +617,7 @@ RULES FOR USING THIS DATA:
             getAgreementServiceClient(),
             sessionId,
             accommodationId,
+            { authUserId: user.id, bookingFlow: "negotiated", profileName, payerEmail: user.email },
           )
           if (codeStatus.status === "error") {
             console.error("[negotiate] durable agreement code generation failed:", codeStatus.error)

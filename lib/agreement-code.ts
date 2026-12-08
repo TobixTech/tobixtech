@@ -380,14 +380,14 @@ export async function getOrMintCodeForSession(
   db: DB,
   sessionId: string,
   accommodationId: string,
-  options: { roommateSessionId?: string; profileName?: string | null; authUserId?: string } = {},
+  options: { roommateSessionId?: string; profileName?: string | null; authUserId?: string; bookingFlow?: "manual" | "negotiated"; payerEmail?: string } = {},
 ): Promise<CodeStatus> {
   const roommateSessionId = options.roommateSessionId ?? sessionId
   // Legacy code status must never act on a server-owned session.
   const { data: sessionOwner, error: ownerError } = await db.from("chat_histories")
     .select("auth_user_id, booking_flow").eq("session_id", sessionId).eq("accommodation_id", accommodationId).maybeSingle()
   if (ownerError || (sessionOwner?.auth_user_id ?? null) !== (options.authUserId ?? null) ||
-      (options.authUserId && sessionOwner?.booking_flow !== "manual")) {
+      (options.authUserId && sessionOwner?.booking_flow !== (options.bookingFlow ?? "manual"))) {
     return { status: "error", error: "Booking session could not be verified" }
   }
   // 1) Already minted? Return it. We DO NOT filter out expired rows — we
@@ -450,7 +450,7 @@ export async function getOrMintCodeForSession(
   // 2) Load listing rules + chat history for prereq extraction.
   const { data: listing, error: listErr } = await db
     .from("accommodations")
-    .select("id, name, max_roommates, occupancy_mode, min_price")
+    .select("id, name, max_roommates, occupancy_mode, min_price, max_price, is_available, rooms_available")
     .eq("id", accommodationId)
     .single()
 
@@ -458,6 +458,10 @@ export async function getOrMintCodeForSession(
     return { status: "error", error: "Listing not found" }
   }
 
+  if (options.bookingFlow === "negotiated" &&
+      (listing.occupancy_mode === "shared" || !listing.is_available || Number(listing.rooms_available ?? 0) < 1)) {
+    return { status: "error", error: "This listing is not currently available for solo negotiation" }
+  }
   const listingMode = (listing.occupancy_mode ?? "both") as "solo" | "shared" | "both"
   const listingMaxRoommates = Math.max(1, Math.min(4, Number(listing.max_roommates ?? 1)))
   const listingMinPrice = Number(listing.min_price ?? 0)
@@ -488,6 +492,15 @@ export async function getOrMintCodeForSession(
     options.profileName,
   )
 
+  if (options.authUserId && !chat.pending_verification_image_url) {
+    return { status: "pending", missing: ["a verification selfie uploaded to this booking session"] }
+  }
+  if (options.bookingFlow === "negotiated" && prereqs.occupancy !== null && prereqs.occupancy !== 1) {
+    return { status: "pending", missing: ["confirmation you are booking for one person"] }
+  }
+  if (options.bookingFlow === "negotiated" && Number(listing.max_price) < (prereqs.agreedPrice ?? 0)) {
+    return { status: "pending", missing: ["an agreed rent within the advertised price range"] }
+  }
   if (prereqs.missing.length > 0) {
     return { status: "pending", missing: prereqs.missing }
   }
@@ -648,6 +661,7 @@ export async function getOrMintCodeForSession(
       share_amount: shareAmount,
       payment_status: "unpaid",
       occupant_name: verifiedByName,
+      ...(options.payerEmail ? { occupant_email: options.payerEmail } : {}),
       verification_image_url: prereqs.imageUrl,
     })
     .select("id")
@@ -765,7 +779,7 @@ export async function getOrMintCodeForSession(
     totalPrice,
     maxOccupants,
     verifiedByName,
-    payerEmail: "",
+    payerEmail: options.payerEmail ?? "",
     bookingId: insertedCode.id,
     paymentStatus: "unpaid",
   }
