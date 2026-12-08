@@ -1,0 +1,11 @@
+# TobixFuoye Cloudflare Workers preview
+
+This branch starts at the known Netlify recovery deployment. It must not be merged, assigned a custom domain, or used with production secrets until the Worker preview passes. It does not change nameservers, Netlify, production URLs, or app/API client settings.
+
+- Use Node 22+ and pnpm. Install from the committed lockfile (`pnpm install --frozen-lockfile`), then run `pnpm run cf:build`. Validate the bundled Worker and size without uploading via `pnpm exec wrangler deploy --dry-run`; run `pnpm run cf:preview` to serve on workerd locally.
+- Use a separate Cloudflare project/Worker named `tobixfuoye-cloudflare-preview`, the branch `recovery/cloudflare-workers-preview`, no custom routes or cron triggers, and `pnpm exec opennextjs-cloudflare deploy` only after validating the build. Protect the workers.dev hostname with Cloudflare Access before connecting existing student data.
+- Build environment: `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` for a test project. These are public browser configuration, not server credentials. Runtime secrets such as `SUPABASE_SERVICE_ROLE_KEY` must not be in the build variables, committed files, logs, or a public preview.
+- Verify homepage, public admission catalogue, CBT catalogue and study guides, then authenticated sign-in and isolated CBT attempt. Verify the UniBix release feed and the APK via a read-only R2 credential scoped to the relevant bucket. Refer to [Netlify recovery checks](netlify-recovery-checks.md) for existing live behavior to preserve.
+- Use placeholder/test variables initially. Set `UNIBIX_PUSH_ENABLED=false`; do not add payment, mass mail, push dispatch, AI gateway, or release write keys to the first preview. Validate integrations independently before production, including webhook/cron duplication and identity-token portability.
+- Confirm compressed script size is within the chosen plan and inspect CPU on representative requests. Review Next ISR/revalidation separately; no incremental-cache R2 bucket is provisioned in this baseline.
+- Before production cutover, compare live DNS records and preserve email, verification, and app-link records. Check public routes and canonical URLs, robots and sitemap, Android deep links, authentication and APK download on the candidate, and keep rollback ready.

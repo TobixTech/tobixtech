@@ -25,3 +25,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Cloudflare local secrets and generated output
+.dev.vars*
+.open-next/
+.wrangler/
