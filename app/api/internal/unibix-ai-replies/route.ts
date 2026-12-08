@@ -1,4 +1,5 @@
 import "server-only"
+import {aiNotificationAllowed,aiNotificationScope} from "@/lib/unibix/ai-notification-scope.mjs"
 import {aiReplyRollout} from "@/lib/unibix/ai-reply-rollout.mjs"
 import {createHmac,timingSafeEqual} from "node:crypto"
 import {createServiceClient} from "@/lib/supabase/service"
@@ -28,7 +29,7 @@ export async function GET(req:Request) {
   const rollout=aiReplyRollout(process.env)
   if(!rollout) return out({error:"Not available."},503)
   const scope={p_owner:rollout.scopedOwner}
-  const previewReady=process.env.UNIBIX_AI_NOTIFICATION_SCHEMA_READY==="1" && process.env.UNIBIX_AI_NOTIFICATION_PREVIEW_ENABLED==="1"
+  const v2=aiNotificationScope(process.env,rollout)
   try {
     const db=createServiceClient()
     const proof=await db.rpc("unibix_ai_reply_scheduler_consume",{p_nonce:nonce})
@@ -41,8 +42,8 @@ export async function GET(req:Request) {
       const answer=await generateTobixAiReply(row.messages)
       if(answer || row.attempts>=3) {
         const params={p_uid:row.owner_uid,p_installation:row.installation,p_request:row.request_id,p_lease:row.lease,p_answer:answer}
-        const quickReady=previewReady&&process.env.UNIBIX_AI_NOTIFICATION_QUICK_REPLY_ENABLED==="1"
-        const finish=quickReady ? await db.rpc("unibix_ai_notification_finish",{...params,p_quick_ready:true})
+        const quickReady=v2!==null&&aiNotificationAllowed(v2,row.owner_uid)&&process.env.UNIBIX_AI_NOTIFICATION_QUICK_REPLY_ENABLED==="1"
+        const finish=quickReady && v2 ? await db.rpc("unibix_ai_notification_finish",{...params,p_quick_ready:true,p_tag:v2.tag})
           : await db.rpc("unibix_ai_reply_finish",params)
         if(finish.error) return out({error:"Unavailable."},503)
       }
@@ -50,12 +51,11 @@ export async function GET(req:Request) {
     if(process.env.UNIBIX_AI_REPLY_PUSH_ENABLED==="1" && process.env.UNIBIX_PUSH_ENABLED==="1"
         && process.env.UNIBIX_PUSH_SEND_ENABLED==="1" && hasFcmConfig()){
       await sender.sendAiReply(async()=>{
-        const preview=previewReady
-        const selected=preview ? await db.rpc("unibix_ai_notification_claim",{p_scope:rollout.scopedOwner})
+        const selected=v2 ? await db.rpc("unibix_ai_notification_claim",{p_scope:rollout.scopedOwner,p_v2_scope:v2.owner,p_tag:v2.tag})
           : await db.rpc("unibix_ai_reply_claim_push",scope)
         if(selected.error || !Array.isArray(selected.data))throw Error("Dispatch unavailable")
         const target=selected.data[0]
-        return target ? {requestId:target.request_id,device:target.fcm_token,preview:preview && target.preview===true} : null
+        return target ? {requestId:target.request_id,device:target.fcm_token,preview:v2!==null && target.preview===true} : null
       })
       // An ambiguous provider response is never automatically re-sent. Reply stays available in Get.
     }
