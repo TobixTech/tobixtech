@@ -78,7 +78,7 @@ alter table public.unibix_ai_reply_jobs
  add column ready_at timestamptz;
 
 create function public.unibix_ai_reply_finish(p_uid uuid,p_installation text,p_request uuid,p_lease uuid,p_answer text)
-returns boolean language plpgsql set search_path='' as $
+returns boolean language plpgsql set search_path='' as $$
 begin
  update public.unibix_ai_reply_jobs
  set state = case when p_answer is null then 'failed' else 'ready' end,
@@ -89,14 +89,14 @@ begin
    and state='pending' and not acknowledged and expires_at>clock_timestamp();
  return found;
 end;
-$;
+$$;
 revoke all on function public.unibix_ai_reply_finish(uuid,text,uuid,uuid,text) from public, anon, authenticated;
 grant execute on function public.unibix_ai_reply_finish(uuid,text,uuid,uuid,text) to service_role;
 
 -- Call only after FCM authentication, immediately before provider submission.
 -- A short window and immutable revision cancel foreground -> background reentry too.
 create function public.unibix_ai_reply_claim_push()
-returns table(request_id uuid,fcm_token text) language sql security definer set search_path='' as $
+returns table(request_id uuid,fcm_token text) language sql security definer set search_path='' as $$
  update public.unibix_ai_reply_jobs j set push_claimed=true
  from (
   select x.owner_uid,x.installation,x.request_id,d.fcm_token
@@ -114,7 +114,7 @@ returns table(request_id uuid,fcm_token text) language sql security definer set 
  ) c
  where (j.owner_uid,j.installation,j.request_id)=(c.owner_uid,c.installation,c.request_id)
  returning j.request_id,c.fcm_token;
-$;
+$$;
 revoke all on function public.unibix_ai_reply_claim_push() from public, anon, authenticated, service_role;
 grant execute on function public.unibix_ai_reply_claim_push() to service_role;
 
@@ -124,18 +124,18 @@ create table public.unibix_ai_reply_scheduler_runs(nonce uuid primary key,expire
 alter table public.unibix_ai_reply_scheduler_runs enable row level security;
 revoke all on public.unibix_ai_reply_scheduler_runs from public, anon, authenticated, service_role;
 create function public.unibix_ai_reply_scheduler_consume(p_nonce uuid)
-returns boolean language plpgsql security definer set search_path='' as $
+returns boolean language plpgsql security definer set search_path='' as $$
 begin
  update public.unibix_ai_reply_scheduler_runs set consumed_at=clock_timestamp()
  where nonce=p_nonce and consumed_at is null and expires_at>=clock_timestamp();
  return found;
 end;
-$;
+$$;
 revoke all on function public.unibix_ai_reply_scheduler_consume(uuid) from public, anon, authenticated, service_role;
 grant execute on function public.unibix_ai_reply_scheduler_consume(uuid) to service_role;
 
 create function public.unibix_ai_reply_scheduler_tick()
-returns bigint language plpgsql security invoker set search_path='' as $
+returns bigint language plpgsql security invoker set search_path='' as $$
 declare
  k text;
  n uuid := gen_random_uuid();
@@ -150,8 +150,7 @@ begin
        and revision=ready_background_revision and not push_claimed and not acknowledged and not foreground)
  ) then return null; end if;
  select decrypted_secret into strict k from vault.decrypted_secrets where name='unibix_ai_reply_cron_production_v1';
- if k !~ '^[a-f0-9]{64}
- then raise exception 'AI reply scheduler key is not configured'; end if;
+ if k !~ '^[a-f0-9]{64}$' then raise exception 'AI reply scheduler key is not configured'; end if;
  insert into public.unibix_ai_reply_scheduler_runs(nonce,expires_at) values(n,to_timestamp(ts+90));
  sig := encode(extensions.hmac('unibix-ai-reply-v1:'||ts||':'||n,k,'sha256'),'hex');
  return net.http_get(
@@ -160,7 +159,7 @@ begin
    timeout_milliseconds := 55000
  );
 end;
-$;
+$$;
 revoke all on function public.unibix_ai_reply_scheduler_tick() from public, anon, authenticated, service_role;
 
 commit;
