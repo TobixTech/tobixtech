@@ -3,6 +3,8 @@ import { createServiceClient } from "@/lib/supabase/service"
 import { hasTrustedAdminRole } from "@/lib/admin-role"
 import { BOOKING_UUID } from "@/lib/booking-owner"
 import { mintUniqueCodeBase } from "@/lib/agreement-code"
+import { calculateSharedPricing, getActiveFeeSettings } from "@/lib/payment-pricing"
+import { resolvePaymentRoute } from "@/lib/payment-routing"
 
 const verificationCase = /^TBX-VERIFY-[A-Z0-9]{8,40}$/
 const validId = (value: unknown): value is string => typeof value === "string" && BOOKING_UUID.test(value)
@@ -69,6 +71,22 @@ export async function POST(request: Request) {
     return reply({ error: "Confirm two separate documented identity checks and the agreed rent before issuing." }, 400)
   }
   const db = createServiceClient()
+  try {
+    const { data: listing, error } = await db.from("accommodations")
+      .select("id,max_price,lister_commission_amount")
+      .eq("id",accommodationId).eq("is_available",true).maybeSingle()
+    if (error || !listing || listing.max_price !== annualRent) return reply({ error: "The listing or advertised rent changed." },409)
+    const settings = await getActiveFeeSettings()
+    for (const slotNumber of [1,2]) {
+      const pricing = calculateSharedPricing({ rentAmount:annualRent, occupantCount:2, slotNumber,
+        listerCommissionAmount:listing.lister_commission_amount, settings })
+      const route = await resolvePaymentRoute({ accommodationId, rentAmount:pricing.rentAmount,
+        isShared:true, listerCommissionAmount:listing.lister_commission_amount,pricingOverride:pricing })
+      if (route.provider !== "korapay") return reply({
+        error:"This shared booking requires bank settlement. No room or payment slot was issued.",
+      },409)
+    }
+  } catch { return reply({ error:"Could not confirm checkout for both slots. Nothing was issued." },503) }
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const code = await mintUniqueCodeBase(db)
