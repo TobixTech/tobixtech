@@ -468,6 +468,35 @@
         "provenance": "independently-authored-offline-practice"
       },
       "source": "https://fuoye.edu.ng/rt-department/department-of-computer-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "BIO 204",
+      "department": "Anatomy",
+      "exam": "204b10ca-1207-4204-8204-000000000001",
+      "resource": "204b10ca-1207-4204-8204-000000000002",
+      "slug": "bio-204-biostatistics-working-with-evidence",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/bio-204-biostatistics-working-with-evidence",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "8299f1bc-4738-48c3-ba44-872817da6a32"
+      ],
+      "questions": 100,
+      "digest": "0ed9a11e8ebdf142334ca98385c487d3",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "0cf84db9e0880c53098e9a1c5154b08e",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-anatomy/",
+      "scope_reference": "https://openstax.org/books/introductory-statistics-2e/pages/1-introduction",
+      "offline": {
+        "pack_id": "bio-204-biostatistics-evidence-practice-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-semester-frozen",
+        "digest": "389f9ef8661679de10dcfa82d5bbbb55",
+        "scope": "BIO 204 | Anatomy 200L second semester | independent applied sampling, risk, inference and reporting practice"
+      }
     }
   ]
 }
