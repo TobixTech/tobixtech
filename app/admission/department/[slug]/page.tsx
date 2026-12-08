@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/server"
-import { createServiceClient } from "@/lib/supabase/service"
+import { createClient as createPublicClient } from "@supabase/supabase-js"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Link from "next/link"
@@ -30,9 +30,14 @@ interface Faculty {
   border_class: string
 }
 
-// Generate static slugs - use service client (no cookies needed at build time)
+// Enumerate public slugs at build time with the same RLS boundary as public pages.
 export async function generateStaticParams() {
-  const supabase = createServiceClient()
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  if (!url || !key) return []
+  const supabase = createPublicClient(url, key, {
+    auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+  })
   const { data: departments } = await supabase.from("departments").select("name")
   
   return (departments ?? []).map((d) => ({
