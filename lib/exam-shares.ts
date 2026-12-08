@@ -9,7 +9,7 @@ export const CODE=/^[A-Za-z0-9_-]{8}$/
 const secret=()=>process.env.SUPABASE_SERVICE_ROLE_KEY||""
 export function hmac(value:string){return createHmac("sha256",secret()).update(value).digest("hex")}
 export const newCode=()=>randomBytes(6).toString("base64url")
-export const shortUrl=(code:string)=>`${BASE}/s/${code}`
+export const shortUrl=(code:string)=>`${process.env.NEXT_PUBLIC_UNIBIX_SHARE_LINKS==="1"?"https://app.tobixfuoye.com.ng":BASE}/s/${code}`
 
 export async function verifiedOwner():Promise<string|null>{
   const jar=await cookies()

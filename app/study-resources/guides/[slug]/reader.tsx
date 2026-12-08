@@ -1,4 +1,5 @@
 "use client"
+import {ShareButton} from "@/components/talk/share-button"
 
 import { DropGuideOpen } from "@/components/drop-guide-open"
 
@@ -279,6 +280,7 @@ export default function GuideReader({ slug, additional, sourceExamId, managedExa
         <p className="mt-2 text-xs font-semibold uppercase tracking-[0.15em] text-teal-800 dark:text-teal-200">{code} · Study guide</p>
         <h1 className="mt-2 max-w-[25ch] break-words font-serif text-[clamp(2rem,5vw,3.5rem)] leading-tight tracking-tight">{title}</h1>
         <p className="mt-2 text-sm text-stone-600 dark:text-slate-300">{sections.length} {sections.length === 1 ? "chapter" : "chapters"} · Read on TobixFuoye</p>
+        <div className="mt-3"><ShareButton title={title} url={"https://tobixfuoye.com.ng/study-resources/guides/"+slug} label="Share this study guide"/></div>
         <DropGuideOpen slug={slug} />
       </header>
 

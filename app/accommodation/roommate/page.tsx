@@ -1,4 +1,5 @@
 "use client"
+import {ShareButton} from "@/components/talk/share-button"
 
 import { AccommodationStudyLink } from "@/components/accommodation-study-link"
 
@@ -875,6 +876,7 @@ export default function RoommateFinderPage() {
             </div>
             <div>
               <h1 className="text-2xl md:text-3xl font-bold">Roommate Finder</h1>
+              <div className="my-2"><ShareButton title="FUOYE Roommate Finder" url="https://tobixfuoye.com.ng/accommodation/roommate" label="Share Roommate Finder"/></div>
               <p className="text-slate-400 text-sm">Find compatible roommates for FUOYE accommodation</p>
               <p className="mt-2 max-w-2xl text-xs leading-relaxed text-slate-500">Flow: create your profile → accept a match → chat privately → either roommate sends a hostel proposal from the accommodation chat. The proposal appears here for the other roommate to accept or decline; accommodation is only shared after both agree.</p>
             </div>

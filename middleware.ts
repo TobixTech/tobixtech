@@ -55,6 +55,16 @@ function bypassMaintenance(path:string):boolean {
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
+  // Use the canonical web host for fallback, including legacy /s analytics and cookies.
+  if(request.nextUrl.hostname==="app.tobixfuoye.com.ng"){
+    if(pathname==="/.well-known/assetlinks.json")return NextResponse.next()
+    if(request.method!=="GET"&&request.method!=="HEAD")return new NextResponse(null,{status:405})
+    const canonical=new URL("https://tobixfuoye.com.ng")
+    canonical.pathname=pathname
+    canonical.search=request.nextUrl.search
+    return NextResponse.redirect(canonical,302)
+  }
+
   // Third-party webhooks must bypass all auth/session logic so Meta and
   // Paystack get an instant response well under their verification timeouts.
   if (

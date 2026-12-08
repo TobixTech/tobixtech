@@ -21,16 +21,26 @@ interface ShareButtonProps {
   title: string
   url: string
   text?: string
+  label?: string
 }
 
-export function ShareButton({ title, url, text }: ShareButtonProps) {
+export function ShareButton({ title, url, text, label="Share this thread" }: ShareButtonProps) {
   const [copied, setCopied] = useState(false)
 
   async function handleShare() {
+    let link=url
+    if(process.env.NEXT_PUBLIC_UNIBIX_SHARE_LINKS==="1")try{
+      const parsed=new URL(url,window.location.origin)
+      if(parsed.origin==="https://tobixfuoye.com.ng"&&(/^\/(?:talk\/|study-resources\/guides\/)[a-z0-9][a-z0-9-]{0,89}$/.test(parsed.pathname)||["/news","/accommodation","/accommodation/roommate","/study-resources","/exam-practice","/talk"].includes(parsed.pathname))){
+        parsed.hostname="app.tobixfuoye.com.ng"
+        link=parsed.toString()
+      }
+    }catch{}
+
     const shareData = {
       title,
-      url,
-      text: text ?? `${title} — Talk to Tobix on Tobix Tech`,
+      url:link,
+      text: text ?? title,
     }
 
     // Prefer the native share sheet — far better UX on mobile.
@@ -38,19 +48,20 @@ export function ShareButton({ title, url, text }: ShareButtonProps) {
       try {
         await navigator.share(shareData)
         return
-      } catch {
-        // User cancelled or share failed — fall through to clipboard.
+      } catch (error) {
+        if(error instanceof DOMException&&error.name==="AbortError")return
+        // Share failed: fall through to clipboard.
       }
     }
 
     // Clipboard fallback.
     try {
-      await navigator.clipboard.writeText(url)
+      await navigator.clipboard.writeText(link)
       setCopied(true)
       window.setTimeout(() => setCopied(false), 1800)
     } catch {
       // Last-ditch fallback: prompt-style fallback. Rare path.
-      window.prompt("Copy this link", url)
+      window.prompt("Copy this link", link)
     }
   }
 
@@ -59,7 +70,7 @@ export function ShareButton({ title, url, text }: ShareButtonProps) {
       type="button"
       onClick={handleShare}
       className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-400 hover:text-cyan-400 bg-white/5 hover:bg-cyan-400/10 border border-white/10 hover:border-cyan-400/30 px-3 py-1.5 rounded-full transition-colors"
-      aria-label="Share this thread"
+      aria-label={label}
     >
       {copied ? (
         <>

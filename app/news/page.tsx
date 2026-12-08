@@ -1,3 +1,4 @@
+import {ShareButton} from "@/components/talk/share-button"
 import Link from "next/link"
 import type { Metadata } from "next"
 import { ArrowRight, CalendarDays, ExternalLink, GraduationCap, Newspaper } from "lucide-react"
@@ -130,6 +131,7 @@ export default async function NewsPage() {
               Campus dates, online classes and admissions notices, with links to the university sources.
               TobixFuoye is an independent student hub, not the university.
             </p>
+            <div className="mt-3"><ShareButton title="FUOYE News & School Updates" url="https://tobixfuoye.com.ng/news" label="Share campus news"/></div>
           </header>
 
           {calendarIsCurrent && <CalendarNotice current />}
