@@ -394,6 +394,27 @@
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "reader_md5": "9b79ae5af761c1ca1cde978c8f20c5ad",
       "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "COS 102",
+      "department": "Computer Science",
+      "exam": "c102ca07-1207-46f2-8102-000000000001",
+      "resource": "c102ca07-1207-46f2-8102-000000000002",
+      "slug": "cos-102-applied-problem-solving-and-program-tracing",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "a172cd09-5421-4def-8438-8609af2518bf"
+      ],
+      "questions": 100,
+      "previous_bank_excluded": "c0522026-1120-4102-8102-202611200102",
+      "previous_question_count": 50,
+      "digest": "2130ce13aca3b2173acfff16a451f6f9",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "70ae29371f5e5bcc986f257390f4aae6",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
     }
   ]
 }
