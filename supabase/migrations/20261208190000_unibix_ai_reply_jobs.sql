@@ -51,17 +51,17 @@ $$;
 revoke all on function public.unibix_ai_reply_enqueue(uuid,text,uuid,jsonb) from public, anon, authenticated;
 grant execute on function public.unibix_ai_reply_enqueue(uuid,text,uuid,jsonb) to service_role;
 
-create function public.unibix_ai_reply_claim()
+create function public.unibix_ai_reply_claim(p_owner uuid)
 returns setof public.unibix_ai_reply_jobs language sql set search_path = '' as $$
   update public.unibix_ai_reply_jobs as j set attempts=j.attempts+1,lease=gen_random_uuid(),available_at=now()+interval '90 seconds'
   from (select owner_uid,installation,request_id from public.unibix_ai_reply_jobs
-    where state='pending' and attempts<3 and expires_at>now() and available_at<=now()
+    where (p_owner is null or owner_uid=p_owner) and state='pending' and attempts<3 and expires_at>now() and available_at<=now()
     order by available_at limit 1 for update skip locked) as c
   where (j.owner_uid,j.installation,j.request_id)=(c.owner_uid,c.installation,c.request_id)
   returning j.*;
 $$;
-revoke all on function public.unibix_ai_reply_claim() from public, anon, authenticated;
-grant execute on function public.unibix_ai_reply_claim() to service_role;
+revoke all on function public.unibix_ai_reply_claim(uuid) from public, anon, authenticated;
+grant execute on function public.unibix_ai_reply_claim(uuid) to service_role;
 
 create function public.unibix_ai_reply_cleanup()
 returns void language sql set search_path = '' as $$
@@ -95,7 +95,7 @@ grant execute on function public.unibix_ai_reply_finish(uuid,text,uuid,uuid,text
 
 -- Call only after FCM authentication, immediately before provider submission.
 -- A short window and immutable revision cancel foreground -> background reentry too.
-create function public.unibix_ai_reply_claim_push()
+create function public.unibix_ai_reply_claim_push(p_owner uuid)
 returns table(request_id uuid,fcm_token text) language sql security definer set search_path='' as $$
  update public.unibix_ai_reply_jobs j set push_claimed=true
  from (
@@ -103,7 +103,7 @@ returns table(request_id uuid,fcm_token text) language sql security definer set 
   from public.unibix_ai_reply_jobs x
   join public.unibix_fcm_devices d on d.id=x.device_id and d.owner_uid=x.owner_uid and d.installation=x.installation
   join auth.users u on u.id=x.owner_uid
-  where x.state='ready' and not x.foreground and not x.acknowledged and not x.push_claimed
+  where (p_owner is null or x.owner_uid=p_owner) and x.state='ready' and not x.foreground and not x.acknowledged and not x.push_claimed
     and x.revision=x.ready_background_revision and x.expires_at>clock_timestamp()
     and x.ready_at>clock_timestamp()-interval '2 minutes'
     and u.email_confirmed_at is not null and not coalesce(u.is_anonymous,false)
@@ -115,8 +115,8 @@ returns table(request_id uuid,fcm_token text) language sql security definer set 
  where (j.owner_uid,j.installation,j.request_id)=(c.owner_uid,c.installation,c.request_id)
  returning j.request_id,c.fcm_token;
 $$;
-revoke all on function public.unibix_ai_reply_claim_push() from public, anon, authenticated, service_role;
-grant execute on function public.unibix_ai_reply_claim_push() to service_role;
+revoke all on function public.unibix_ai_reply_claim_push(uuid) from public, anon, authenticated, service_role;
+grant execute on function public.unibix_ai_reply_claim_push(uuid) to service_role;
 
 -- Signed pg_cron / pg_net adapter, modeled on scripts/314_unibix_cbt_scheduler.sql.
 -- No secret, extension install, registration, or requests occur during this migration.
