@@ -182,6 +182,27 @@
       "digest": "39b40e89eb68f7ea78419e667c878d8c",
       "reader_md5": "660c0a657395ae0f983d1e96a9dbffaa",
       "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/"
+    },
+    {
+      "lane": "0900",
+      "code": "AMS 103",
+      "department": "Public Administration",
+      "exam": "a8103090-1208-4900-a103-000000000001",
+      "resource": "a8103090-1208-4900-a103-000000000002",
+      "slug": "ams-103-applied-office-documents-and-data-workflows",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ams-103-applied-office-documents-and-data-workflows",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "338181d0-8ee7-4733-829b-e00224a5be1b"
+      ],
+      "questions": 100,
+      "digest": "d8505ffe17e43288616ccd2702016dc6",
+      "reader_md5": "5bfe01c56e37851b089f8ba1b16f9749",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/",
+      "scope_reference": "https://fuoye.edu.ng/rt-faculty/faculty-of-template/",
+      "scope": "Separate practical documents, accessibility, spreadsheets and work scenarios. The older broad bank and zero-item row are excluded."
     }
   ]
 }
