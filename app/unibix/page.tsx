@@ -77,7 +77,7 @@ export default async function UniBixDownload() {
           <div className="w-full lg:w-64">
             {current ? (
               <>
-                <a href={current.url} className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-cyan-300 px-6 font-bold text-[#09202a] shadow-lg hover:bg-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200">
+                <a href={new URL(current.url).pathname} className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-cyan-300 px-6 font-bold text-[#09202a] shadow-lg hover:bg-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200">
                   <ArrowDownToLine className="size-5" aria-hidden="true" /> Install for Android
                 </a>
                 <p className="mt-3 text-center text-xs font-medium text-slate-300">Direct APK · {size}</p>
