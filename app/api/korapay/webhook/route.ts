@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
 
   const data = payload.data
 
-  if (!data) {
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
     return NextResponse.json(
       { error: "Missing webhook data" },
       { status: 400 },
@@ -45,8 +45,8 @@ export async function POST(req: NextRequest) {
 
   const signature = req.headers.get("x-korapay-signature")
 
-  // Korapay signs ONLY payload.data
-  if (!verifyKorapaySignature(data, signature)) {
+  // Kora signs the compact JSON serialization of payload.data, not the envelope.
+  if (!verifyKorapaySignature(JSON.stringify(data), signature)) {
     console.error("[korapay-webhook] Invalid signature")
     return NextResponse.json(
       { error: "Invalid signature" },
