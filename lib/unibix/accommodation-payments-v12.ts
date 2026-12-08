@@ -156,6 +156,13 @@ export async function accommodationPaymentsApi(db: DB, who: MobileIdentity, owne
   if (action !== "accommodation-payment-checkout" || input.confirm !== true || !positive(input.expectedTotal))
     return fail("confirmation-required",400)
   if (!isOn()) return fail("checkout-not-enabled",503)
+  if (booking.group_id && "basis" in review && Number(review.basis.occupants) > 1) {
+    if (process.env.UNIBIX_SHARED_BOOKING_ISSUANCE_ENABLED !== "1") return fail("shared-checkout-not-enabled",503)
+    const { data: issuance, error } = await db.from("verified_shared_booking_issuances")
+      .select("requester_agreement,recipient_agreement").eq("group_id",booking.group_id).maybeSingle()
+    if (error || !issuance || ![issuance.requester_agreement,issuance.recipient_agreement].includes(booking.id))
+      return fail("booking-not-payable",409)
+  }
   if (!("pricing" in review) || review.pricing.totalAmount !== input.expectedTotal) return fail("refresh-price-or-status",409)
   if (review.outstanding) {
     const url = review.route === "bank_transfer"
