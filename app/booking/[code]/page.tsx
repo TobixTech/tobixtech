@@ -1,4 +1,6 @@
 import { createClient } from "@/lib/supabase/server"
+import { createServiceClient } from "@/lib/supabase/service"
+import { verifiedBookingUser } from "@/lib/booking-owner"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import BookingStatusClient from "./booking-status-client"
@@ -94,7 +96,7 @@ function parseCode(input: string): { groupCode: string; slotNumber: number | nul
  *   - a slot code   ("TBX-EWFDB-2") — normalised to the group code
  *   - a legacy bare agreement_code that has no group_id yet
  */
-async function lookupGroup(input: string): Promise<BookingGroup | null> {
+async function lookupGroupUnchecked(input: string): Promise<BookingGroup | null> {
   const supabase = await createClient()
   const { groupCode, slotNumber: _slot } = parseCode(input)
 
@@ -124,6 +126,22 @@ async function lookupGroup(input: string): Promise<BookingGroup | null> {
   }
 
   return null
+}
+
+async function lookupGroup(input: string): Promise<BookingGroup | null> {
+  const group = await lookupGroupUnchecked(input)
+  if (!group || group.max_occupants < 2) return group
+  const db = createServiceClient()
+  const { data: issued, error } = await db.from("verified_shared_booking_issuances")
+    .select("requester_agreement,recipient_agreement").eq("group_id",group.id).maybeSingle()
+  if (error) return null
+  if (!issued) return group
+  const user = await verifiedBookingUser()
+  if (!user) return null
+  const { data: ownSlot, error: slotError } = await db.from("agreement_codes").select("id")
+    .in("id",[issued.requester_agreement,issued.recipient_agreement]).eq("group_id",group.id)
+    .eq("auth_user_id",user.id).eq("code",input.trim().toUpperCase()).maybeSingle()
+  return !slotError && ownSlot ? group : null
 }
 
 export async function generateMetadata({
