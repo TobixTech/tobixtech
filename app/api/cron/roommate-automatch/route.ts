@@ -121,6 +121,8 @@ async function injectMatchMessages(
     .from("chat_histories")
     .select("id, messages")
     .eq("session_id", current.session_id)
+    .is("auth_user_id", null)
+    .is("booking_flow", null)
     .eq("accommodation_id", current.accommodation_id)
     .order("updated_at", { ascending: false })
     .limit(1)
@@ -131,7 +133,7 @@ async function injectMatchMessages(
     await db.from("chat_histories").update({
       messages: [...msgs, foundMsg],
       updated_at: new Date().toISOString(),
-    }).eq("id", chatCurrent.id)
+    }).eq("id", chatCurrent.id).is("auth_user_id", null).is("booking_flow", null)
   }
 
   // Partner's chat — inject [MATCH_PROPOSAL]
@@ -139,6 +141,8 @@ async function injectMatchMessages(
     .from("chat_histories")
     .select("id, messages")
     .eq("session_id", partner.session_id)
+    .is("auth_user_id", null)
+    .is("booking_flow", null)
     .eq("accommodation_id", partner.accommodation_id)
     .order("updated_at", { ascending: false })
     .limit(1)
@@ -149,7 +153,7 @@ async function injectMatchMessages(
     await db.from("chat_histories").update({
       messages: [...msgs, proposalMsg],
       updated_at: new Date().toISOString(),
-    }).eq("id", chatPartner.id)
+    }).eq("id", chatPartner.id).is("auth_user_id", null).is("booking_flow", null)
   }
 }
 

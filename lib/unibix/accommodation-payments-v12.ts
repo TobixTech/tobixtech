@@ -156,8 +156,17 @@ export async function accommodationPaymentsApi(db: DB, who: MobileIdentity, owne
   if (action !== "accommodation-payment-checkout" || input.confirm !== true || !positive(input.expectedTotal))
     return fail("confirmation-required",400)
   if (!isOn()) return fail("checkout-not-enabled",503)
+  const verifiedShared = Boolean(booking.group_id && "basis" in review && Number(review.basis.occupants) > 1)
+  if (verifiedShared) {
+    if (process.env.UNIBIX_SHARED_BOOKING_ISSUANCE_ENABLED !== "1") return fail("shared-checkout-not-enabled",503)
+    const { data: issuance, error } = await db.from("verified_shared_booking_issuances")
+      .select("requester_agreement,recipient_agreement").eq("group_id",booking.group_id).maybeSingle()
+    if (error || !issuance || ![issuance.requester_agreement,issuance.recipient_agreement].includes(booking.id))
+      return fail("booking-not-payable",409)
+  }
   if (!("pricing" in review) || review.pricing.totalAmount !== input.expectedTotal) return fail("refresh-price-or-status",409)
   if (review.outstanding) {
+    if (verifiedShared && review.route !== "korapay") return fail("shared-bank-checkout-not-enabled",409)
     const url = review.route === "bank_transfer"
       ? accommodationHostedUrl(SITE+"/payment/bank/"+review.outstanding.id,review.outstanding.id)
       : accommodationHostedUrl(review.outstanding.authorization_url)
@@ -169,6 +178,7 @@ export async function accommodationPaymentsApi(db: DB, who: MobileIdentity, owne
     isShared:Boolean(booking.group_id),listerCommissionAmount:review.commission,pricingOverride:p})
   if (route.pricing.currency !== "NGN" || route.pricing.totalAmount !== input.expectedTotal ||
       (route.provider !== "korapay" && route.provider !== "bank_transfer")) return fail("refresh-price-or-status",409)
+  if (verifiedShared && route.provider !== "korapay") return fail("shared-bank-checkout-not-enabled",409)
   if (route.provider === "korapay" && !korapayConfigured()) return fail("checkout-not-enabled",503)
   const reference = route.provider === "korapay" ? "TBX-KORA-"+randomUUID() : null
   const reservation = await db.rpc("unibix_reserve_accommodation_payment",{

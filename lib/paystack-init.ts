@@ -1,13 +1,15 @@
 import { createServiceClient } from "@/lib/supabase/service"
+import { verifiedBookingUser } from "@/lib/booking-owner"
 import {
   calculateSharedPricing,
   calculatePricing,
   getActiveFeeSettings,
 } from "@/lib/payment-pricing"
-import { initializeKorapayCharge } from "@/lib/korapay"
+import { initializeKorapayCharge, korapayConfigured } from "@/lib/korapay"
 import crypto from "node:crypto"
 import { resolvePaymentRoute } from "@/lib/payment-routing"
 import { detectAgreedRent } from "@/lib/agreement-code"
+import { accommodationHostedUrl } from "@/lib/unibix/accommodation-payments-v12"
 
 export interface PaystackInitParams {
   personCode: string
@@ -73,6 +75,9 @@ export async function initializePaystackPayment(
     .select(
       [
         "id",
+        "auth_user_id",
+        "is_verified",
+        "status",
         "code",
         "session_id",
         "group_id",
@@ -113,6 +118,20 @@ export async function initializePaystackPayment(
     }
   }
 
+  // Owned bookings are not bearer-code checkout links. Always resolve the
+  // signed-in student on the server, including for legacy adapter callers.
+  const bookingUser = ac.auth_user_id ? await verifiedBookingUser() : null
+  if (ac.auth_user_id && bookingUser?.id !== ac.auth_user_id) {
+    return { ok: false, error: "code_not_found", status: 404 }
+  }
+  if (ac.auth_user_id && (ac.status !== "active" || ac.is_verified !== true)) {
+    return { ok: false, error: "booking_not_payable", status: 409 }
+  }
+
+  if (bookingUser && process.env.UNIBIX_ACCOMMODATION_PAYMENTS_ENABLED !== "1") {
+    return { ok: false, error: "checkout_not_enabled", status: 503 }
+  }
+
   if (ac.payment_status === "paid") {
     return {
       ok: false,
@@ -140,7 +159,8 @@ export async function initializePaystackPayment(
    * internal email so the checkout can still be initialized.
    */
   const email = String(
-    params.payerEmail ||
+    bookingUser?.email ||
+      params.payerEmail ||
       ac.occupant_email ||
       `${code.toLowerCase().replace(/[^a-z0-9]/g, "")}@tobixfuoye.com.ng`,
   )
@@ -184,18 +204,35 @@ export async function initializePaystackPayment(
    * totalAmount is what goes to Korapay.
    */
   let pricing: ReturnType<typeof calculatePricing>
+  let group: { total_price: number | null; max_occupants: number | null; accommodation_id: string | null; status: string; expires_at: string | null } | null = null
 
   try {
     const settings = await getActiveFeeSettings()
-    let group: { total_price: number | null; max_occupants: number | null } | null = null
     if (ac.group_id) {
       const { data: groupData, error: groupError } = await db
         .from("booking_groups")
-        .select("total_price, max_occupants")
+        .select("total_price, max_occupants, accommodation_id, status, expires_at")
         .eq("id", ac.group_id)
         .maybeSingle()
       if (groupError) throw new Error(`Unable to load shared booking details: ${groupError.message}`)
       group = groupData
+    }
+
+    if (bookingUser && ac.group_id) {
+      if (!group || group.accommodation_id !== ac.accommodation_id || group.status !== "complete" ||
+          !group.expires_at || !(Date.parse(group.expires_at) > Date.now())) {
+        return { ok: false, error: "booking_not_payable", status: 409 }
+      }
+      if (Number(group.max_occupants) > 1) {
+        if (process.env.UNIBIX_SHARED_BOOKING_ISSUANCE_ENABLED !== "1") {
+          return { ok: false, error: "shared_checkout_not_enabled", status: 503 }
+        }
+        const { data: issuance, error: issuanceError } = await db.from("verified_shared_booking_issuances")
+          .select("requester_agreement,recipient_agreement").eq("group_id", ac.group_id).maybeSingle()
+        if (issuanceError || !issuance || ![issuance.requester_agreement, issuance.recipient_agreement].includes(ac.id)) {
+          return { ok: false, error: "booking_not_payable", status: 409 }
+        }
+      }
     }
 
     if (ac.session_id && Number(group?.max_occupants ?? 1) === 1) {
@@ -216,6 +253,7 @@ export async function initializePaystackPayment(
           settings,
         }).totalAmount
         if (storedRent === expectedInclusiveTotal) {
+          if (bookingUser) return { ok: false, error: "booking_amount_needs_review", status: 409 }
           const { data: attempts, error: attemptsError } = await db
             .from("booking_payments")
             .select("id, provider, payment_method, status, receipt_status, receipt_url, metadata")
@@ -372,10 +410,16 @@ export async function initializePaystackPayment(
   } catch (err) {
     const details = err instanceof Error ? err.message : String(err)
     console.error("[korapay-init] Payment routing failed:", { code, details })
+    if (bookingUser) return { ok: false, error: "payment_route_unavailable", status: 503 }
     if (pricing.totalAmount > 200_000 && !ac.group_id) {
       return { ok: false, error: "bank_payment_unavailable", status: 503, details }
     }
     paymentRoute = { provider: "korapay", reason: "Safe Korapay fallback", pricing, bankAccount: null }
+  }
+
+  const verifiedShared = Boolean(bookingUser && ac.group_id && Number(group?.max_occupants) > 1)
+  if (verifiedShared && paymentRoute.provider !== "korapay") {
+    return { ok: false, error: "shared_bank_checkout_not_enabled", status: 409 }
   }
 
   const { data: activeAttempts, error: activeAttemptsError } = await db
@@ -392,6 +436,9 @@ export async function initializePaystackPayment(
 
   const activeAttempt = activeAttempts?.[0]
   if (activeAttempt) {
+    if (verifiedShared && activeAttempt.provider !== "korapay") {
+      return { ok: false, error: "shared_bank_checkout_not_enabled", status: 409 }
+    }
     if (Number(activeAttempt.amount) !== pricing.totalAmount) {
       return {
         ok: false,
@@ -414,9 +461,11 @@ export async function initializePaystackPayment(
       }
     }
     if (activeAttempt.provider === "korapay" && activeAttempt.authorization_url) {
+      const activeUrl = bookingUser ? accommodationHostedUrl(activeAttempt.authorization_url) : activeAttempt.authorization_url
+      if (!activeUrl) return { ok: false, error: "payment_pending_confirmation", status: 409 }
       return {
         ok: true,
-        authorization_url: activeAttempt.authorization_url,
+        authorization_url: activeUrl,
         access_code: "",
         reference: activeAttempt.paystack_reference ?? "",
         amount: pricing.totalAmount,
@@ -424,6 +473,57 @@ export async function initializePaystackPayment(
         person_code: code,
         pricing,
       }
+    }
+  }
+
+  if (bookingUser) {
+    const bank = paymentRoute.provider === "bank_transfer"
+    const p = paymentRoute.pricing
+    if (!bank && !korapayConfigured()) return { ok: false, error: "checkout_not_enabled", status: 503 }
+    if (p.currency !== "NGN" || p.totalAmount !== amount || (bank && !paymentRoute.bankAccount?.id)) {
+      return { ok: false, error: "booking_amount_needs_review", status: 409 }
+    }
+    const reference = bank ? null : `TBX-KORA-${crypto.randomUUID()}`
+    const pending = { ok: false, error: "payment_pending_confirmation", status: 409 } as const
+    const { data, error } = await db.rpc("unibix_reserve_accommodation_payment", {
+      p_owner: bookingUser.id, p_agreement: ac.id, p_amount: amount, p_rent: p.rentAmount,
+      p_platform: p.platformFee, p_vat: p.vat, p_processing: p.processingFee,
+      p_lister_commission: p.listerCommission, p_lister_payout: p.listerPayout,
+      p_provider: paymentRoute.provider, p_bank: bank ? paymentRoute.bankAccount?.id : null, p_reference: reference,
+      p_pricing: p.snapshot, p_basis: {
+        accommodation: ac.accommodation_id, group: ac.group_id, share: ac.share_amount,
+        agreed: ac.agreed_price, negotiated: ac.negotiated_price, slot: ac.slot_number,
+        groupTotal: group?.total_price ?? null, occupants: group?.max_occupants ?? null,
+      },
+      p_email: bookingUser.email, p_name: ac.occupant_name ?? null,
+    })
+    if (error) return { ok: false, error: "payment_reservation_unavailable", status: 503 }
+    if (data?.state !== "reserved" || typeof data.id !== "string") return pending
+    const paymentId: string = data.id
+    if (!reference) {
+      return { ok: true, authorization_url: `${getOrigin()}/payment/bank/${paymentId}`,
+        access_code: "", reference: paymentId, amount, share_amount: p.rentAmount, person_code: code, pricing: p }
+    }
+    try {
+      const origin = getOrigin()
+      const charge = await initializeKorapayCharge({
+        reference, amount, email: bookingUser.email, name: ac.occupant_name ?? undefined,
+        notificationUrl: `${origin}/api/korapay/webhook`, redirectUrl: `${origin}/payment/success`,
+        metadata: { "person-code": code, "agreement-id": String(ac.id), source: "owned-web" },
+      })
+      const url = accommodationHostedUrl(charge.checkout_url || charge.authorization_url)
+      if (!url || charge.reference !== reference || charge.currency !== "NGN" ||
+          (charge.amount !== undefined && Number(charge.amount) !== amount)) return pending
+      const { data: saved, error: saveError } = await db.from("booking_payments").update({ authorization_url: url })
+        .eq("id", paymentId).eq("agreement_code_id", ac.id).eq("paystack_reference", reference)
+        .eq("status", "pending").is("authorization_url", null).select("id").maybeSingle()
+      if (saveError || saved?.id !== paymentId) return pending
+      return { ok: true, authorization_url: url, access_code: charge.access_code || "", reference,
+        amount, share_amount: p.rentAmount, person_code: code, pricing: p }
+    } catch {
+      // Kora may have accepted a timed-out request. Keep the slot reserved
+      // until its provider reference is resolved instead of opening a second.
+      return pending
     }
   }
 

@@ -80,6 +80,8 @@ export async function GET(req: Request) {
     .from("chat_histories")
     .select("id, messages, accommodation_id")
     .eq("session_id", sessionId)
+    .is("auth_user_id", null)
+    .is("booking_flow", null)
     .order("updated_at", { ascending: false })
     .limit(1)
     .maybeSingle()

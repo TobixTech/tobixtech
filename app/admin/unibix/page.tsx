@@ -66,6 +66,9 @@ export default async function UniBixAdmin(){
 
     <section id="housing" aria-labelledby="uni-admin-housing" className="scroll-mt-5 space-y-3">
      <div><p className="font-mono text-[11px] uppercase tracking-wider text-cyan-200">04 · Housing operations</p><h2 id="uni-admin-housing" className="mt-1 text-xl font-bold tracking-tight">Bookings, safety and reviews</h2></div>
+     {process.env.UNIBIX_SHARED_BOOKING_INTAKE_ENABLED === "1" && (
+      <a className="inline-flex min-h-11 items-center rounded-xl border border-cyan-700 px-4 font-semibold text-cyan-100" href="/admin/unibix/shared-bookings">Review shared room bookings</a>
+     )}
      <AccommodationBookingsPanel/>
      <div className="grid min-w-0 items-start gap-4 lg:grid-cols-2">
       <div className="min-w-0"><HostelReportsPanel/></div>

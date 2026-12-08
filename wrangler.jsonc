@@ -14,6 +14,12 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
+  "r2_buckets": [
+    {
+      "binding": "PRIVATE_BOOKING_PHOTOS",
+      "bucket_name": "tobixfuoye-private-booking-photos"
+    }
+  ],
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
@@ -37,6 +43,9 @@
     "UNIBIX_OFFLINE_CBT_ENABLED": "1",
     "UNIBIX_ROOMMATES_ENABLED": "1",
     "UNIBIX_APP_SUPPORT_ENABLED": "1",
-    "UNIBIX_TALK_NATIVE_WRITES": "1"
+    "UNIBIX_TALK_NATIVE_WRITES": "1",
+    "UNIBIX_AUTOMATIC_PUSH_NOT_BEFORE": "pending-cutover",
+    "UNIBIX_SHARED_BOOKING_INTAKE_ENABLED": "0",
+    "UNIBIX_SHARED_BOOKING_ISSUANCE_ENABLED": "0"
   }
 }
