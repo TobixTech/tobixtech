@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
     )
   }
 
-  const data = payload.data
+  const data = payload?.data
 
   if (!data || typeof data !== "object" || Array.isArray(data)) {
     return NextResponse.json(
