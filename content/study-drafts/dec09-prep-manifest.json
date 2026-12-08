@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished private prep, do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "ACC 415",
+      "department": "Accounting",
+      "exam": "acc41509-1209-4900-8415-000000000001",
+      "resource": "acc41509-1209-4900-8415-000000000002",
+      "slug": "acc-415-business-policy-and-strategy",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/acc-415-business-policy-and-strategy",
+      "frozen": false,
+      "level": 400,
+      "semester": "first",
+      "catalog_ids": [
+        "fa926edf-3833-4832-9413-813cb6f62666"
+      ],
+      "questions": 100,
+      "digest": "7f1b9143a1d8118cb3b827c7700fa0e8",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "a32f34cdfe5bcfd3947a093ae8c236f8",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/",
+      "offline": {
+        "id": "acc-415-business-policy-strategy-practice-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "verified_unpublished",
+        "digest": "b9fcae9d6767965f6be5bd5c244d6790",
+        "scope": "ACC415 | 400L first semester | Business Policy and Strategy; independent representative offline practice"
+      }
+    }
+  ]
+}
