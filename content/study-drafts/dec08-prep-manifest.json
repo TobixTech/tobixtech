@@ -142,6 +142,27 @@
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "reader_md5": "5e68a7ba77de5ed2f0bf9a044209cb36",
       "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+    },
+    {
+      "lane": "0920",
+      "code": "MTH 102",
+      "department": "Agricultural Economics And Extension",
+      "exam": "d8102208-1208-4920-a102-000000000001",
+      "resource": "d8102208-1208-4920-a102-000000000002",
+      "slug": "mth-102-calculus-applications-and-numerical-integration",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/mth-102-calculus-applications-and-numerical-integration",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "db747836-bd29-42a6-acd7-e54f7aeea1a2"
+      ],
+      "questions": 100,
+      "digest": "14b97a7287ba8ecfe2a9e3ebef43511c",
+      "reader_md5": "8820421798be0a4f4232d62fc5f8170f",
+      "source": "https://aee.fuoye.edu.ng/programs/",
+      "scope_reference": "https://vc.fuoye.edu.ng/wp-content/uploads/2020/07/Mathematics.pdf#page=37",
+      "scope": "Separate calculus applications and numerical integration; previous 50-item bank not counted."
     }
   ]
 }
