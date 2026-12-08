@@ -38,8 +38,13 @@ export async function generateStaticParams() {
   const supabase = createPublicClient(url, key, {
     auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
   })
-  const { data: departments } = await supabase.from("departments").select("name")
-  
+  const { data: departments, error } = await supabase.from("departments").select("name")
+  // Slugs remain available on demand if the public catalogue is temporarily unavailable at build time.
+  if (error) {
+    console.warn("Admissions catalogue unavailable during prebuild; rendering departments on demand.")
+    return []
+  }
+
   return (departments ?? []).map((d) => ({
     slug: d.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, ""),
   }))
