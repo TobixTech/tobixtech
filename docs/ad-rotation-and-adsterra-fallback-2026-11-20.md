@@ -1,9 +1,0 @@
-# Ad rotation and Adsterra blank-frame fallback
-- One active card-format house campaign currently exists for CBT; two or more active eligible campaigns are required to see real sponsor rotation. Creating a second card-format business ad in Ad Studio and choosing Study or All pages is the admin action to take.
-- Inline sponsor candidates now rotate with per-placement interval Off / 30 / 45 / 60 / 90 / 120 / 180 seconds, default 45 (only when there are multiple eligible campaigns and the ad is visible). Adsterra scripts are **never** automatically reloaded.
-- A bounded avoid-list lets one slot request a different eligible card, and rolls over when exhausted.
-- The sandboxed Adsterra publisher tag can render nothing, leaving a white box. A script within the restricted iframe detects an inserted creative and notifies the parent; if no creative is detected in 10s **while the unit is visible**, the placement requests an eligible *internal-only* sponsor card. If no internal card exists, the ad slot is omitted; provider fill cannot be guaranteed. We do not count blank frames as network impressions.
-- The iframe may itself be incompatible with the provider's tag or policies. Request Adsterra support guidance/permission for embedded frames before changing this architecture to a direct non-sandboxed publisher script. Third-party script tags can contain document.write behavior and should not be blindly executed on the main application page.
-- Database: added ad_placements.rotation_seconds integer NOT NULL DEFAULT 45 CHECK (rotation_seconds=0 OR 30..180); disabled for floating and pop-up slots.
-- Keep all existing campaigns, analytics and CBT attempts; no destructive operations.
-- Test script CSP/errors, blank external fallback, multiple active internal ads, admin control persistence, mode alternation, session caps, mobile responsiveness and no ads during timed CBT before merging.
