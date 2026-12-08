@@ -163,6 +163,25 @@
       "source": "https://aee.fuoye.edu.ng/programs/",
       "scope_reference": "https://vc.fuoye.edu.ng/wp-content/uploads/2020/07/Mathematics.pdf#page=37",
       "scope": "Separate calculus applications and numerical integration; previous 50-item bank not counted."
+    },
+    {
+      "lane": "0920",
+      "code": "PAD 208",
+      "department": "Public Administration",
+      "exam": "d8208208-1208-4920-a208-000000000001",
+      "resource": "d8208208-1208-4920-a208-000000000002",
+      "slug": "pad-208-introduction-to-local-government-administration",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/pad-208-introduction-to-local-government-administration",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "e3cf2249-6e1d-4b87-b7bf-72c2db72bee4"
+      ],
+      "questions": 100,
+      "digest": "39b40e89eb68f7ea78419e667c878d8c",
+      "reader_md5": "660c0a657395ae0f983d1e96a9dbffaa",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/"
     }
   ]
 }
