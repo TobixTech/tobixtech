@@ -1,5 +1,6 @@
 import type { createServiceClient } from "@/lib/supabase/service"
 import { officialSchool } from "./identity"
+import { catalogueSearch } from "./catalogue-search"
 
 const pageSize=30
 const searchPattern=/^[\p{L}\p{N} &'.-]*$/u
@@ -19,10 +20,9 @@ export async function examCataloguePage(db:ReturnType<typeof createServiceClient
   if(query.semester)request=request.eq("semester",query.semester)
   if(query.department)request=request.ilike("department","%"+query.department+"%")
   if(query.search){
-    // OR only receives characters restricted by the pattern above (no PostgREST grammar or wildcards).
-    const code=query.search.replace(/^([A-Z]{2,8})\s*[- ]?\s*(\d{2,4})$/i,"$1 $2")
-    const variants=[...new Set([query.search,code,code.replace(/\s+/g,"")])]
-    request=request.or(["title.ilike.%"+query.search+"%",...variants.map(v=>"course_code.ilike.%"+v+"%")].join(","))
+    const expression=catalogueSearch(query.search)
+    if(!expression)return { rows:[], nextOffset:null }
+    request=request.or(expression)
   }
   if(query.sort==="course")request=request.order("course_code",{ascending:true,nullsFirst:false}).order("title",{ascending:true})
   else if(query.sort==="questions")request=request.order("total_questions",{ascending:false})
