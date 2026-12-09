@@ -1,13 +1,13 @@
 "use client"
 import { useCallback,useEffect,useRef,useState, type FormEvent } from "react"
 
-type Item={id:string;title:string;description:string;category:string;campus:string;condition:string;price_naira:number;state?:string;revision?:number;moderation_note?:string|null}
+type Item={id:string;title:string;description:string;category:string;campus:string;condition:string;price_naira:number;move_out_sale?:boolean;state?:string;revision?:number;moderation_note?:string|null}
 type Inquiry={id:string;listing_id:string;initial_message:string;seller_reply:string|null;unibix_marketplace_listings:{title:string;state:string}}
 type Report={id:string;listing_id:string;reason:string;unibix_marketplace_listings:Item}
 type Mode="browse"|"mine"|"buyer"|"seller"|"moderation-queue"
-type Form={title:string;description:string;category:string;campus:string;condition:string;price:string}
+type Form={title:string;description:string;category:string;campus:string;condition:string;price:string;moveOutSale:boolean}
 type Args={action:string;[key:string]:unknown}
-const initial:Form={title:"",description:"",category:"textbooks",campus:"oye",condition:"good",price:""}
+const initial:Form={title:"",description:"",category:"textbooks",campus:"oye",condition:"good",price:"",moveOutSale:false}
 const categoryNames={"textbooks":"Textbooks","room-essentials":"Room essentials","electronics":"Electronics","other":"Other"}
 const conditionNames={"like-new":"Like new","good":"Good","fair":"Fair"}
 const campusNames={"oye":"Oye","ikole":"Ikole"}
@@ -31,7 +31,7 @@ export function MarketplaceClient({admin}:{admin:boolean}){
  const [rows,setRows]=useState<Item[]>([]),[inbox,setInbox]=useState<Inquiry[]>([]),[reports,setReports]=useState<Report[]>([])
  const [form,setForm]=useState(initial),[editing,setEditing]=useState<Item|null>(null)
  const [error,setError]=useState(""),[feedback,setFeedback]=useState(""),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[refresh,setRefresh]=useState(0)
- const [category,setCategory]=useState(""),[campus,setCampus]=useState("")
+ const [category,setCategory]=useState(""),[campus,setCampus]=useState(""),[moveOut,setMoveOut]=useState(false)
  const [text,setText]=useState<Record<string,string>>({}),[reason,setReason]=useState<Record<string,string>>({})
  const flight=useRef(false),draftId=useRef<string|null>(null)
  const formEdit=(field:keyof Form,value:string)=>setForm(f=>({...f,[field]:value}))
@@ -42,12 +42,12 @@ export function MarketplaceClient({admin}:{admin:boolean}){
    setLoading(true);setError("")
    void post<{items:Item[]|Inquiry[];reports?:Report[];hasMore:boolean}>({action,page,
      ...(action==="inbox"?{as:mode}:{}),
-     ...(action==="browse"?{...(category?{category}:{}),...(campus?{campus}:{})}:{})},stop.signal)
+     ...(action==="browse"?{...(category?{category}:{}),...(campus?{campus}:{}),...(moveOut?{moveOut:true}:{})}:{})},stop.signal)
      .then(r=>{if(stop.signal.aborted)return;setMore(r.hasMore);setRows(action==="inbox"?[]:r.items as Item[]);setInbox(action==="inbox"?r.items as Inquiry[]:[]);setReports(r.reports??[])})
      .catch(e=>{if(!stop.signal.aborted){setRows([]);setInbox([]);setReports([]);setError(message(e));setMore(false)}})
      .finally(()=>{if(!stop.signal.aborted)setLoading(false)})
    return()=>stop.abort()
- },[mode,page,category,campus,refresh])
+ },[mode,page,category,campus,moveOut,refresh])
  async function run(args:Args,success:string,onDone?:()=>void){
    if(flight.current)return
    flight.current=true;setBusy(true);setError("");setFeedback("")
@@ -61,7 +61,7 @@ export function MarketplaceClient({admin}:{admin:boolean}){
   void run({...args,...form,priceNaira:Number(form.price)},editing?"Draft updated.":"Draft saved. Submit it for review when you’re ready.",()=>{setForm(initial);setEditing(null);draftId.current=null;setPage(0)})
  }
  function loadDraft(x:Item){
-  setEditing(x);setForm({title:x.title,description:x.description,category:x.category,campus:x.campus,condition:x.condition,price:String(x.price_naira)})
+  setEditing(x);setForm({title:x.title,description:x.description,category:x.category,campus:x.campus,condition:x.condition,price:String(x.price_naira),moveOutSale:x.move_out_sale===true})
  }
  const btn=(label:string,fn:()=>void)=> <button className={button} disabled={busy||loading} onClick={fn}>{label}</button>
  const note=(key:string,hint:string)=><input className={control} value={text[key]??""} aria-label={hint} placeholder={hint} maxLength={240} onChange={e=>setText(t=>({...t,[key]:e.target.value}))}/>
@@ -72,6 +72,7 @@ export function MarketplaceClient({admin}:{admin:boolean}){
    </div>
    <nav aria-label="Marketplace sections" className="flex flex-wrap gap-2">{(Object.keys(labels) as Mode[]).filter(x=>admin||x!=="moderation-queue").map(x=><button key={x} className={`${button} min-h-11 data-[selected=true]:border-cyan-500 data-[selected=true]:font-semibold`} type="button" disabled={busy} aria-pressed={mode===x} data-selected={mode===x} onClick={()=>select(x)}>{labels[x]}</button>)}</nav>
    {mode==="browse"&&<div className="flex flex-wrap gap-2">
+     <label><input type="checkbox" checked={moveOut} onChange={e=>{setMoveOut(e.target.checked);setPage(0)}}/> Move-out sales · lowest price first</label>
      <label>Category <select className={control} value={category} onChange={e=>{setCategory(e.target.value);setPage(0)}}><option value="">All</option>{options(categoryNames)}</select></label>
      <label>Campus <select className={control} value={campus} onChange={e=>{setCampus(e.target.value);setPage(0)}}><option value="">All</option>{options(campusNames)}</select></label>
    </div>}
@@ -83,19 +84,20 @@ export function MarketplaceClient({admin}:{admin:boolean}){
      <label>Price (₦) <input className={control} required type="number" min={1} max={1000000} step={1} value={form.price} onChange={e=>formEdit("price",e.target.value)}/></label>
      <label>Category <select className={control} value={form.category} onChange={e=>formEdit("category",e.target.value)}>{options(categoryNames)}</select></label>
      <label>Campus <select className={control} value={form.campus} onChange={e=>formEdit("campus",e.target.value)}>{options(campusNames)}</select></label>
+     <label><input type="checkbox" checked={form.moveOutSale} onChange={e=>setForm(f=>({...f,moveOutSale:e.target.checked}))}/> I’m selling this as I move out</label>
      <label>Condition <select className={control} value={form.condition} onChange={e=>formEdit("condition",e.target.value)}>{options(conditionNames)}</select></label>
      <div className="flex flex-wrap gap-2"><button className={button} disabled={busy} type="submit">Save draft</button>{editing&&<button type="button" className={button} disabled={busy} onClick={()=>{setForm(initial);setEditing(null);draftId.current=null}}>Cancel edit</button>}</div>
    </form>}
    {loading&&<p role="status">Loading marketplace…</p>}
    {error&&<div role="alert" className="space-y-2 rounded-xl border border-red-500/30 p-4"><p>{error}</p><button type="button" className={`${button} min-h-11`} disabled={busy||loading} onClick={()=>setRefresh(n=>n+1)}>Try again</button></div>}{feedback&&<p role="status">{feedback}</p>}
    {!loading&&!error&&!rows.length&&!inbox.length&&!reports.length&&<div className="space-y-2 rounded-xl border border-dashed p-5">
-     <h2 className="font-semibold">{mode==="browse"?(category||campus?"No matching listings":"No approved listings yet"):mode==="mine"?"You haven’t listed anything yet":mode==="buyer"?"No enquiries sent":mode==="seller"?"No buyer enquiries yet":"Nothing waiting for staff review"}</h2>
-     <p className="text-sm text-muted-foreground">{mode==="browse"?(category||campus?"Try clearing the filters to see more items.":"New listings appear here after staff approve them. Have something to sell? Start with Sell an item above."):mode==="mine"?"Create a draft below, then submit it for review.":mode==="buyer"?"Open a listing to send a private enquiry.":mode==="seller"?"Messages from interested buyers will appear here.":"New submissions and reports will appear here."}</p>
-     {mode==="browse"&&(category||campus)&&<button type="button" className={`${button} min-h-11`} onClick={()=>{setCategory("");setCampus("");setPage(0)}}>Clear filters</button>}
+     <h2 className="font-semibold">{mode==="browse"?(category||campus||moveOut?"No matching listings":"No approved listings yet"):mode==="mine"?"You haven’t listed anything yet":mode==="buyer"?"No enquiries sent":mode==="seller"?"No buyer enquiries yet":"Nothing waiting for staff review"}</h2>
+     <p className="text-sm text-muted-foreground">{mode==="browse"?(category||campus||moveOut?"Try clearing the filters to see more items.":"New listings appear here after staff approve them. Have something to sell? Start with Sell an item above."):mode==="mine"?"Create a draft below, then submit it for review.":mode==="buyer"?"Open a listing to send a private enquiry.":mode==="seller"?"Messages from interested buyers will appear here.":"New submissions and reports will appear here."}</p>
+     {mode==="browse"&&(category||campus||moveOut)&&<button type="button" className={`${button} min-h-11`} onClick={()=>{setCategory("");setCampus("");setMoveOut(false);setPage(0)}}>Clear filters</button>}
    </div>}
    {!loading&&rows.map(x=><article key={x.id} className="space-y-2 rounded-xl border p-4">
      <h2 className="text-lg font-semibold">{x.title} · {amount.format(x.price_naira)}</h2>
-     <p>{names(categoryNames,x.category)} · {names(campusNames,x.campus)} · {names(conditionNames,x.condition)}{x.state?" · "+x.state:""}</p>
+     <p>{x.move_out_sale?"Move-out sale · ":""}{names(categoryNames,x.category)} · {names(campusNames,x.campus)} · {names(conditionNames,x.condition)}{x.state?" · "+x.state:""}</p>
      <p>{x.description}</p>{x.moderation_note&&<p>Review note: {x.moderation_note}</p>}
      {mode==="mine"&&<div className="flex flex-wrap gap-2">
        {(x.state==="draft"||x.state==="rejected")&&btn("Edit draft",()=>loadDraft(x))}
