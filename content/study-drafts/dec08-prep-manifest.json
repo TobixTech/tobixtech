@@ -170,7 +170,19 @@
       "reader_md5": "8820421798be0a4f4232d62fc5f8170f",
       "source": "https://aee.fuoye.edu.ng/programs/",
       "scope_reference": "https://vc.fuoye.edu.ng/wp-content/uploads/2020/07/Mathematics.pdf#page=37",
-      "scope": "Separate calculus applications and numerical integration; previous 50-item bank not counted."
+      "scope": "Separate calculus applications and numerical integration; previous 50-item bank not counted.",
+      "offline": {
+        "pack_id": "mth-102-areas-volumes-numerical-integration-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-semester-frozen",
+        "digest": "4ec470976f1cc0318c1d66e7a60ae4dc",
+        "scope": "Two independently authored questions per exact topic for the frozen Agricultural Economics and Extension 100L second-semester calculus applications set.",
+        "content_sources": [
+          "https://openstax.org/books/calculus-volume-2/pages/2-introduction",
+          "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration"
+        ]
+      }
     },
     {
       "lane": "0920",
