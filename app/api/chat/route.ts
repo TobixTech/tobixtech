@@ -292,12 +292,12 @@ export async function POST(request: NextRequest) {
     }
 
     try {
-      const result = await attemptStream(groq("llama-3.3-70b-versatile"))
+      const result = await attemptStream(groq("openai/gpt-oss-120b"))
       return result.toUIMessageStreamResponse()
     } catch (err) {
       if (isGroqQuotaError(err)) {
-        console.warn("[ttxf chat] Groq 70b quota — falling back to 8b")
-        const result = await attemptStream(groq("llama-3.1-8b-instant"))
+        console.warn("[ttxf chat] Groq GPT-OSS 120b quota; falling back to GPT-OSS 20b")
+        const result = await attemptStream(groq("openai/gpt-oss-20b"))
         return result.toUIMessageStreamResponse()
       }
       throw err
