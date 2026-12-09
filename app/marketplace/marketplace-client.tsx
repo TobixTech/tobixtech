@@ -66,7 +66,11 @@ export function MarketplaceClient({admin}:{admin:boolean}){
  const btn=(label:string,fn:()=>void)=> <button className={button} disabled={busy||loading} onClick={fn}>{label}</button>
  const note=(key:string,hint:string)=><input className={control} value={text[key]??""} aria-label={hint} placeholder={hint} maxLength={240} onChange={e=>setText(t=>({...t,[key]:e.target.value}))}/>
  return <section className="space-y-5">
-   <nav aria-label="Marketplace sections" className="flex flex-wrap gap-2">{(Object.keys(labels) as Mode[]).filter(x=>admin||x!=="moderation-queue").map(x=><button key={x} className={button} type="button" disabled={busy} aria-pressed={mode===x} onClick={()=>select(x)}>{labels[x]}</button>)}</nav>
+   <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-cyan-500/20 bg-cyan-500/5 p-4 sm:p-6">
+     <div><h2 className="text-lg font-semibold">Buy and sell on campus</h2><p className="mt-1 text-sm text-muted-foreground">List an item you no longer need or contact a seller privately.</p></div>
+     <button type="button" disabled={busy} className="min-h-11 rounded-xl bg-cyan-300 px-4 py-2 font-semibold text-slate-950 disabled:opacity-50" onClick={()=>{setEditing(null);setForm(initial);select("mine")}}>Sell an item</button>
+   </div>
+   <nav aria-label="Marketplace sections" className="flex flex-wrap gap-2">{(Object.keys(labels) as Mode[]).filter(x=>admin||x!=="moderation-queue").map(x=><button key={x} className={`${button} min-h-11 data-[selected=true]:border-cyan-500 data-[selected=true]:font-semibold`} type="button" disabled={busy} aria-pressed={mode===x} data-selected={mode===x} onClick={()=>select(x)}>{labels[x]}</button>)}</nav>
    {mode==="browse"&&<div className="flex flex-wrap gap-2">
      <label>Category <select className={control} value={category} onChange={e=>{setCategory(e.target.value);setPage(0)}}><option value="">All</option>{options(categoryNames)}</select></label>
      <label>Campus <select className={control} value={campus} onChange={e=>{setCampus(e.target.value);setPage(0)}}><option value="">All</option>{options(campusNames)}</select></label>
@@ -83,8 +87,12 @@ export function MarketplaceClient({admin}:{admin:boolean}){
      <div className="flex flex-wrap gap-2"><button className={button} disabled={busy} type="submit">Save draft</button>{editing&&<button type="button" className={button} disabled={busy} onClick={()=>{setForm(initial);setEditing(null);draftId.current=null}}>Cancel edit</button>}</div>
    </form>}
    {loading&&<p role="status">Loading marketplace…</p>}
-   {error&&<p role="alert">{error}</p>}{feedback&&<p role="status">{feedback}</p>}
-   {!loading&&!error&&!rows.length&&!inbox.length&&!reports.length&&<p>No items in this section yet.</p>}
+   {error&&<div role="alert" className="space-y-2 rounded-xl border border-red-500/30 p-4"><p>{error}</p><button type="button" className={`${button} min-h-11`} disabled={busy||loading} onClick={()=>setRefresh(n=>n+1)}>Try again</button></div>}{feedback&&<p role="status">{feedback}</p>}
+   {!loading&&!error&&!rows.length&&!inbox.length&&!reports.length&&<div className="space-y-2 rounded-xl border border-dashed p-5">
+     <h2 className="font-semibold">{mode==="browse"?(category||campus?"No matching listings":"No approved listings yet"):mode==="mine"?"You haven’t listed anything yet":mode==="buyer"?"No enquiries sent":mode==="seller"?"No buyer enquiries yet":"Nothing waiting for staff review"}</h2>
+     <p className="text-sm text-muted-foreground">{mode==="browse"?(category||campus?"Try clearing the filters to see more items.":"New listings appear here after staff approve them. Have something to sell? Start with Sell an item above."):mode==="mine"?"Create a draft below, then submit it for review.":mode==="buyer"?"Open a listing to send a private enquiry.":mode==="seller"?"Messages from interested buyers will appear here.":"New submissions and reports will appear here."}</p>
+     {mode==="browse"&&(category||campus)&&<button type="button" className={`${button} min-h-11`} onClick={()=>{setCategory("");setCampus("");setPage(0)}}>Clear filters</button>}
+   </div>}
    {!loading&&rows.map(x=><article key={x.id} className="space-y-2 rounded-xl border p-4">
      <h2 className="text-lg font-semibold">{x.title} · {amount.format(x.price_naira)}</h2>
      <p>{names(categoryNames,x.category)} · {names(campusNames,x.campus)} · {names(conditionNames,x.condition)}{x.state?" · "+x.state:""}</p>
