@@ -1,4 +1,5 @@
 import "server-only"
+import { firstOfficialFuoyeSource } from "./urgent-campus-payload.mjs"
 import type { createServiceClient } from "@/lib/supabase/service"
 type DB=ReturnType<typeof createServiceClient>
 const text=(x:unknown,n:number)=>String(x??"").replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi,"").replace(/<\/?(?:p|br|li|div)\b[^>]*>/gi,"\n")
@@ -87,6 +88,6 @@ export async function campus(db:DB,section:"news"|"talk"|"housing",id?:string){
   const {data,error}=await q
   if(error)throw error
   const values=(data??[]).map(x=>({id:x.id,title:text(x.title,245)||"Campus update",label:text(x.category,100),
-    summary:text(x.body,260)||"Read the campus post.",...(id?{body:text(x.body,29000)||"See this post on TobixFuoye."}:{})}))
+    summary:text(x.body,260)||"Read the campus post.",...(id?{body:text(x.body,29000)||"See this post on TobixFuoye.",...(section==="news"?{officialSource:firstOfficialFuoyeSource(x.body)}:{})}:{})}))
   return id?values[0]??null:values
 }

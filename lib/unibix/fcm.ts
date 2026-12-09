@@ -1,3 +1,4 @@
+import {urgentCampusPayload} from "./urgent-campus-payload.mjs"
 import {aiReplyPushPayload} from "./ai-reply-push-payload.mjs"
 import "server-only"
 import {createPrivateKey,sign} from "node:crypto"
@@ -133,5 +134,13 @@ export function makeFcmSender(fetcher:typeof fetch=fetch,now=Date.now,oidc=readO
     const payload=aiReplyPushPayload(target.device,target.requestId,validateOnly)
     return payload?submit(bearer,payload):{status:"rejected"}
   }
-  return Object.assign(send,{sendAiReply,canAuthenticate:async()=>!!await token()})
+  const sendUrgentCampusNotice=async(current:()=>Promise<{device:string;id:string;title:string;expiresAt:string}|null>):Promise<Result|null>=>{
+    const bearer=await token()
+    if(!bearer)return {status:"misconfigured"}
+    const target=await current()
+    if(!target)return null
+    const payload=urgentCampusPayload(target,now())
+    return payload?submit(bearer,payload):{status:"rejected"}
+  }
+  return Object.assign(send,{sendAiReply,sendUrgentCampusNotice,canAuthenticate:async()=>!!await token()})
 }
