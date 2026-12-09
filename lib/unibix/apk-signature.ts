@@ -2,6 +2,7 @@ import "server-only"
 import { constants, createHash, timingSafeEqual, verify, X509Certificate } from "node:crypto"
 import { verifyManifest } from "./apk-manifest"
 // Narrow official UniBix verification policy; no debug, multisigner, or rotated releases.
+// Keep the certificate pin and package metadata checks identical on Node and Workers.
 const pin="9256662745843deb6b4742ecfb495526408fdadef9c1fb45c67e982985c8fe12"
 const magic=Buffer.from("APK Sig Block 42")
 const V2=0x7109871a,V3=0xf05368c0,PAD=0x42726577,CHUNK=1024*1024,MAX=128*CHUNK
