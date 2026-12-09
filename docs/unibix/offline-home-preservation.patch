@@ -1,0 +1,66 @@
+--- a/src/official/hub.tsx
++++ b/src/official/hub.tsx
+@@ -51,6 +51,8 @@
+   const [busy,setBusy]=useState(false)
+   const [restoring,setRestoring]=useState(true)
+   const [restoreTry,setRestoreTry]=useState(0)
++  const [offlineHomeAccount,setOfflineHomeAccount]=useState<string|null>(null)
++  const [offlineHomeDismissed,setOfflineHomeDismissed]=useState(false)
+   const [error,setError]=useState("")
+   const [hasDownloads,setHasDownloads]=useState(false)
+   const [offlineView,setOfflineView]=useState(false)
+@@ -76,9 +78,13 @@
+   useEffect(()=>{
+     if(!client){setRestoring(false);return}
+     let active=true
+-    setRestoring(true);setError("")
+-    void client.restore().then(p=>{if(active)setProfile(p)},()=>{
+-      if(active)setError("Couldn’t reconnect. Check your network and try restoring sign-in.")
++    setRestoring(true);setError("");setOfflineHomeAccount(null);setOfflineHomeDismissed(false)
++    void client.restore().then(p=>{if(active)setProfile(p)},async()=>{
++      if(!active)return
++      setError("Couldn’t reconnect. Check your network and try restoring sign-in.")
++      // Storage is a returning-device hint, never an authenticated campus session.
++      const account=await readOfflineCbtAccount().catch(()=>null)
++      if(active&&account)setOfflineHomeAccount(account)
+     }).finally(()=>{if(active)setRestoring(false)})
+     return()=>{active=false}
+   },[client,restoreTry])
+@@ -111,7 +117,7 @@
+     try{await cancelReply().catch(()=>false);await disablePush?.(true).catch(()=>{});await client.signOut()}
+     finally{
+       await clearPractice
+-      setProfile(null);setEmail("");setCodeFor("");setCode("");setName("");setNeedsName(false)
++      setProfile(null);setOfflineHomeAccount(null);setOfflineHomeDismissed(true);setEmail("");setCodeFor("");setCode("");setName("");setNeedsName(false)
+       await Promise.allSettled([removeValue(db,savedGuideKey),removeValue(db,studyProgressKey),removeValue(db,campusStorageKey)])
+       setHasDownloads(false);setOfflineView(false);setOfflineCbtView(false);setOfflineCbtAccount(null)
+       onReset()
+@@ -156,6 +162,19 @@
+   if(offlineCbtView&&offlineCbtAccount)return <SafeAreaView style={s.safe}>
+     <OfflineCbtScreen accountKey={offlineCbtAccount} offlineOnly onBack={()=>setOfflineCbtView(false)}/>
+   </SafeAreaView>
++  if(!profile&&!restoring&&!offlineHomeDismissed&&offlineHomeAccount&&
++     (offlineCbtAccount===offlineHomeAccount||hasDownloads))return <SafeAreaView style={s.safe}>
++    <ScrollView contentContainerStyle={s.body}>
++      <View style={s.downloads}>
++        <Text accessibilityRole="header" style={s.downloadsTitle}>You’re offline</Text>
++        <Text style={s.muted}>Keep studying with what’s saved on this phone. Reconnect to open your full campus dashboard.</Text>
++        {offlineCbtAccount===offlineHomeAccount&&<Action label="Open offline CBT" onPress={()=>setOfflineCbtView(true)}/>}
++        {hasDownloads&&<Action label="Read downloaded guides" onPress={()=>setOfflineView(true)}/>}
++        <Action label="Reconnect" onPress={()=>setRestoreTry(n=>n+1)}/>
++        <Action label="Go to sign-in" onPress={()=>setOfflineHomeDismissed(true)}/>
++      </View>
++    </ScrollView>
++  </SafeAreaView>
+   if(!client)return <SafeAreaView style={s.safe}><Text style={s.muted}>The FUOYE connection is unavailable in this build.</Text></SafeAreaView>
+   if(profile&&profileActions)return <SafeAreaView style={s.safe}><CampusWorkspace
+     key={profile.email} profile={profile} delivery={delivery} onAiChatVisibility={onAiChatVisibility} openAiReply={openAiReply} profileActions={profileActions} exams={exams} study={study} content={content} talk={talk}
+@@ -177,7 +196,7 @@
+       {!!error&&<Text style={s.muted} accessibilityLiveRegion="polite">{error}</Text>}
+       {!!error&&!needsName&&!codeFor&&<Action label="Restore saved sign-in" disabled={busy} onPress={()=>setRestoreTry(n=>n+1)}/>}
+       </View>}
+-      {(hasDownloads||offlineCbtAccount)&&<View style={s.downloads}>
++      {offlineHomeAccount&&(hasDownloads||offlineCbtAccount===offlineHomeAccount)&&<View style={s.downloads}>
+         <Text style={s.downloadsTitle}>On this phone</Text>
+         {offlineCbtAccount&&<Action label="Open offline CBT" onPress={()=>setOfflineCbtView(true)}/>}
+         {hasDownloads&&<Action label="Read downloaded guides" onPress={()=>setOfflineView(true)}/>}
