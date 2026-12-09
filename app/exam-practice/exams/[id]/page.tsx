@@ -1,8 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ExamShareButton } from "@/components/exam-share-button"
-import { examReading } from "@/lib/cbt/exam-reading"
-import { loadManagedExamGuide } from "@/lib/cbt/published-study-pairs"
+import { publishedExamGuideLinks } from "@/lib/cbt/companion-guide-links"
 import { notFound } from "next/navigation"
 import { createServiceClient } from "@/lib/supabase/service"
 import { Snowflake, BookOpen, Clock3, ArrowRight } from "lucide-react"
@@ -49,8 +48,7 @@ export default async function PublicExamPage({params}:Props) {
   const {id}=await params
   const exam=await getExam(id)
   if(!exam)notFound()
-  const managedGuide = await loadManagedExamGuide(id)
-  const guideLinks = [...new Set(managedGuide.registered ? (managedGuide.path ? [managedGuide.path] : []) : examReading[id] ?? [])].filter((path) => /^\/study-resources\/guides\/[a-z0-9-]+$/.test(path))
+  const guideLinks = (await publishedExamGuideLinks(createServiceClient(), [id]).catch(() => null))?.get(id) ?? []
   const availability=exam.is_frozen ? "Temporarily frozen" : "Available to practise"
   const href=exam.cbt ? `/exam-practice/start/${id}` : `/exam-practice/${id}`
   const jsonLd={
@@ -75,9 +73,9 @@ export default async function PublicExamPage({params}:Props) {
           {guideLinks.length > 0 && <section className="mt-7 rounded-2xl border border-cyan-300/25 bg-cyan-400/10 p-4 sm:p-5" aria-labelledby="exam-study-guide">
             <h2 id="exam-study-guide" className="flex items-center gap-2 font-semibold text-cyan-100"><BookOpen size={18} aria-hidden="true"/> Study before you practise</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
-              {guideLinks.map((path) => <li key={path}>
+              {guideLinks.map(({path,title}) => <li key={path}>
                 <Link href={`${path}?exam=${id}`} className="inline-flex min-h-11 items-center justify-center rounded-lg border border-cyan-200/40 px-3 py-2 text-sm font-semibold text-cyan-100 hover:bg-cyan-300/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-200">
-                  {guideLinks.length === 1 ? "Read study guide" : path.split("/").pop()!.replace(/-/g, " ")}
+                  {guideLinks.length === 1 ? "Read study guide" : title}
                 </Link>
               </li>)}
             </ul>

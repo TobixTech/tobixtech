@@ -214,9 +214,11 @@ function QuestionIssueReport({ exam, question }: { exam: Exam; question: Questio
 export default function ExamAttemptClient({
   exam,
   questions,
+  studyGuides = [],
 }: {
   exam: Exam
   questions: Question[]
+  studyGuides?: {href:string;title:string}[]
 }) {
   const [profileIdentity, setProfileIdentity] = useState<ProfileIdentity | null>(null)
   const [profileLoading, setProfileLoading] = useState(true)
@@ -562,6 +564,10 @@ export default function ExamAttemptClient({
 
         {error && <p role="alert" className="mt-5 rounded-xl border border-rose-900 bg-rose-950/50 px-4 py-3 text-sm text-rose-200">{error}</p>}
 
+        {(result || (!restoring && !attemptId)) && studyGuides.length > 0 && <section aria-label="Companion study guides" className="mt-5 rounded-xl border border-cyan-400/30 p-4">
+          <p className="text-sm text-slate-300">{result ? "Review the topics you missed in the companion guide." : "Read the companion guide before starting the timer."}</p>
+          <ul className="mt-2 flex flex-wrap gap-2">{studyGuides.map(({href,title})=><li key={href}><Link className="inline-flex min-h-11 items-center rounded-lg px-3 font-semibold text-cyan-200 underline" href={href}>{studyGuides.length===1?"Read study guide":title}</Link></li>)}</ul>
+        </section>}
         {!result && !restoring && !attemptId && <div className="mt-5"><AdSlot slot="exam_intro" dismissKey="cbt-intro-sponsor" /></div>}
         {result ? (
           <section className="classic-cbt-rise mt-6">
@@ -629,7 +635,7 @@ export default function ExamAttemptClient({
                     <button type="button" aria-expanded={showExplanation} onClick={()=>setShowExplanation(v=>!v)} className="mt-2 min-h-11 rounded-lg border border-cyan-500/40 px-4 text-sm font-semibold text-cyan-200">{showExplanation?"Hide explanation":"Learn the solution"}</button>
                     {showExplanation&&<div className="mt-3 space-y-2 border-t border-slate-700 pt-3 text-sm leading-6">
                       <p><strong>Correct option:</strong> {item?.correct_option?.toUpperCase()}. {item?.correct_option?options[item.correct_option as keyof typeof options]:""}</p>
-                      <p className="text-slate-300">{item?.explanation||"Review this topic in your notes and try solving it again before checking the answer."}</p>
+                      <p className="text-slate-300">{item?.explanation?.trim() || (studyGuides.length ? "No explanation is available for this question yet. Read the companion guide above, then try the question again." : "No explanation is available for this question yet. Review your notes, then try the question again.")}</p>
                     </div>}
                   </div>
                   <div className="mt-4 flex gap-2">
