@@ -5,7 +5,7 @@
      const timer=setTimeout(()=>controller.abort(),timeout)
      try {
 -      const isSchool=path==="/api/unibix/v1"
-+      const isSchool=path==="/api/unibix/v1"||path==="/api/unibix/weekly-cbt"||path==="/api/drops"
++      const isSchool=path==="/api/unibix/v1"||path==="/api/unibix/weekly-cbt"||path==="/api/drops"||path==="/api/unibix/anonymous-talk"||path==="/api/unibix/marketplace"
        const destination=(isSchool?schoolOrigin:authOrigin)+path
        const response=await this.runner(destination,{
 -        method:"POST",redirect:"error",signal:controller.signal,
@@ -13,7 +13,7 @@
          headers:{Accept:"application/json","Content-Type":"application/json",...(!isSchool?{apikey:this.publicKey}:{}),...(bearer?{Authorization:`Bearer ${bearer}`}:{})},
          body:body===undefined?undefined:JSON.stringify(body),
        })
-@@ -200,6 +200,20 @@
+@@ -200,6 +200,34 @@
      if(g!==this.generation)throw new Error("Sign-in required")
      return response
    }
@@ -31,12 +31,31 @@
 +    if(g!==this.generation)throw new Error("Sign-in required")
 +    return r
 +  }
++  async anonymousTalk(action:"list"|"mine"|"submit"|"report",args:Record<string,unknown>,signal?:AbortSignal){
++    const g=this.generation,token=await this.access()
++    if(g!==this.generation)throw new Error("Sign-in required")
++    const result=await this.send("/api/unibix/anonymous-talk",{...args,action},token,signal)
++    if(g!==this.generation)throw new Error("Sign-in required")
++    return result
++  }
++  async marketplace(input:Record<string,unknown>,signal?:AbortSignal){
++    const g=this.generation,token=await this.access()
++    if(g!==this.generation)throw new Error("Sign-in required")
++    const result=await this.send("/api/unibix/marketplace",input,token,signal)
++    if(g!==this.generation)throw new Error("Sign-in required")
++    return result
++  }
    private readProfile(v:unknown):CampusProfile{
      if(!object(v)||v.campus!=="fuoye"||!str(v.email)||!v.email.includes("@")||!str(v.displayName)
         ||!normalizedDisplayName(v.displayName))throw new Error("FUOYE account profile not found")
 --- a/src/campus/workspace.tsx
 +++ b/src/campus/workspace.tsx
-@@ -7,11 +7,12 @@
+@@ -1,3 +1,4 @@
++import { CampusBatchEntry } from "./batch-entry"
+ import {useResume} from "./use-resume"
+ import type {ResumeRow} from "./resume-model"
+ import type {SharedTarget} from "../share/model"
+@@ -7,11 +8,12 @@
  import { BackHandler, Pressable, StyleSheet, Text, View } from "react-native"
  import { useFocusEffect, router } from "expo-router"
  import { ProfileSettings, type ProfileActions } from "../account/profile-settings"
@@ -50,15 +69,18 @@
  import type { OpenCbtFromPush } from "../cbt/push-destination"
  import type { StudyTransport } from "../study/model"
  import { StudyLibrary } from "../study/screen"
-@@ -124,6 +125,7 @@
+@@ -123,7 +125,10 @@
+        {([["news","News"],["housing","Rooms"],["talk","Chat"]] as const).map(([id,label])=><Pressable key={id} accessibilityRole="tab" accessibilityState={{selected:view===id}} onPress={()=>navigate(id)} style={[s.segmentButton,view===id&&s.segmentActive]}><Text style={view===id?s.segmentOn:s.segmentLabel}>{label}</Text></Pressable>)}
       </View>}
       {view==="home"&&<CampusDashboard displayName={profile.displayName} onNavigate={navigate} available={available} resume={resume} onResume={onResume}/>} 
++     {!alerts&&!contentHeld&&profile.campus==="fuoye"&&payments&&view==="campus"&&<CampusBatchEntry key="market" gateway={payments} feature="marketplace"/>}
++     {!alerts&&!contentHeld&&profile.campus==="fuoye"&&payments&&view==="talk"&&<CampusBatchEntry key="anon" gateway={payments} feature="anonymous-talk"/>}
       {view==="campus"&&<CampusOverview onNavigate={navigate} available={available}/>}
 +     {showCatalogue&&payments&&<WeeklyCbt gateway={payments}/>}
       {showCatalogue&&(offlineCbt||cbtHistory)&&<View style={s.cbtTools}>
         {offlineCbt&&<Button label="Offline practice" icon="download-outline" onPress={()=>navigate("offline-cbt")}/>}
         {cbtHistory&&<Button label="My attempts" icon="history" onPress={()=>navigate("cbt-history")}/>}
-@@ -154,7 +156,7 @@
+@@ -154,7 +159,7 @@
       {view==="profile"&&<CampusPage>
         <ScreenHeading overline="TOBIXFUOYE ACCOUNT" title="Me" copy="Manage your campus profile and app preferences." icon="account-outline"/>
         <ProfileSettings profile={profile} actions={profileActions}/>
@@ -242,4 +264,43 @@
 +card:{backgroundColor:colors.panel,borderRadius:22,padding:14,gap:9,borderWidth:1,borderColor:colors.line},
 +title:{fontSize:20,color:colors.ink,fontWeight:"800"},copy:{fontSize:14,color:colors.muted,lineHeight:21},
 +input:{padding:10,color:colors.ink,borderWidth:1,borderColor:colors.line,borderRadius:10}})
++
+--- /dev/null
++++ b/src/campus/batch-entry.tsx
+@@ -0,0 +1,36 @@
++
++import {useCallback,useEffect,useState} from "react"
++import { Modal } from "react-native"
++import { SafeAreaView } from "react-native-safe-area-context"
++import { Button } from "../ui"
++import { colors } from "../theme"
++import type { SchoolGateway } from "../official/gateway"
++import { AnonymousTalkScreen,type AnonymousTalkRequest } from "./anonymous-talk"
++import { MarketplaceScreen,type MarketplaceRequest } from "../marketplace/screen"
++
++export function CampusBatchEntry({gateway,feature}:{gateway:SchoolGateway;feature:"anonymous-talk"|"marketplace"}){
++ const [available,setAvailable]=useState(false),[open,setOpen]=useState(false)
++ const talk=useCallback<AnonymousTalkRequest>((action,args,signal)=>gateway.anonymousTalk(action,args,signal),[gateway])
++ const market=useCallback<MarketplaceRequest>((input,signal)=>gateway.marketplace(input,signal),[gateway])
++ const newDraftId=useCallback(async()=>{
++   const r=await market({action:"draft-id"}) as {id?:string}
++   if(!r?.id||!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(r.id))throw new Error("Could not prepare a new listing.")
++   return r.id
++ },[market])
++ useEffect(()=>{
++   const control=new AbortController()
++   const job=feature==="anonymous-talk"?talk("list",{offset:0},control.signal):market({action:"browse",page:0},control.signal)
++   void job.then(()=>{if(!control.signal.aborted)setAvailable(true)},()=>{})
++   return ()=>control.abort()
++ },[feature,talk,market])
++ if(!available)return null
++ return <>
++   <Button label={feature==="anonymous-talk"?"Anonymous Tobix Talk":"Buy/Sell marketplace"} onPress={()=>setOpen(true)}/>
++   <Modal visible={open} onRequestClose={()=>setOpen(false)} animationType="slide">
++     <SafeAreaView style={{flex:1,backgroundColor:colors.bg}}>
++       {open&&(feature==="anonymous-talk"?<AnonymousTalkScreen request={talk} onBack={()=>setOpen(false)}/>:<MarketplaceScreen request={market} onBack={()=>setOpen(false)} newDraftId={newDraftId}/>)}
++     </SafeAreaView>
++   </Modal>
++ </>
++}
 +
