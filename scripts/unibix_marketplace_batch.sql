@@ -22,15 +22,16 @@ create index unibix_marketplace_listings_browse on public.unibix_marketplace_lis
 create index unibix_marketplace_listings_review on public.unibix_marketplace_listings (updated_at asc,id asc) where state='pending';
 
 create table public.unibix_marketplace_reports (
+  id uuid primary key default gen_random_uuid(),
   listing_id uuid not null references public.unibix_marketplace_listings(id) on delete cascade,
   reporter_id uuid not null references auth.users(id) on delete cascade,
   reason text not null check (reason in ('scam','prohibited','contact-info','misleading','other')),
   created_at timestamptz not null default now(),
   resolved_at timestamptz,
   resolved_by uuid references auth.users(id) on delete set null,
-  primary key (listing_id,reporter_id)
+  unique (listing_id,reporter_id)
 );
-create index unibix_marketplace_open_reports on public.unibix_marketplace_reports (created_at,listing_id) where resolved_at is null;
+create index unibix_marketplace_open_reports on public.unibix_marketplace_reports (created_at,id) where resolved_at is null;
 
 create table public.unibix_marketplace_inquiries (
   id uuid primary key default gen_random_uuid(),
