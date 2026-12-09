@@ -1,0 +1,146 @@
+--- /dev/null
++++ b/src/marketplace/screen.tsx
+@@ -0,0 +1,143 @@
++import {useEffect,useRef,useState} from "react"
++import {ActivityIndicator,Pressable,ScrollView,StyleSheet,Text,TextInput,View} from "react-native"
++
++type Payload={action:string;[key:string]:unknown}
++export type MarketplaceRequest=(input:Payload,signal?:AbortSignal)=>Promise<unknown>
++type Item={id:string;title:string;description:string;category:string;campus:string;condition:string;price_naira:number;state?:string;revision?:number;moderation_note?:string|null}
++type Inquiry={id:string;listing_id:string;initial_message:string;seller_reply:string|null;unibix_marketplace_listings:{title:string;state:string}}
++type Mode="browse"|"mine"|"buyer"|"seller"
++type Form={title:string;description:string;category:string;campus:string;condition:string;price:string}
++const blank:Form={title:"",description:"",category:"textbooks",campus:"oye",condition:"good",price:""}
++const sections={browse:"Browse",mine:"My listings",buyer:"My inquiries",seller:"Seller inbox"}
++const categories={textbooks:"Textbooks","room-essentials":"Room essentials",electronics:"Electronics",other:"Other"}
++const campuses={oye:"Oye",ikole:"Ikole"}
++const conditions={"like-new":"Like new",good:"Good",fair:"Fair"}
++const reasons={scam:"Possible scam",prohibited:"Prohibited item","contact-info":"Contact information",misleading:"Misleading",other:"Other"}
++const message=(e:unknown)=>e instanceof Error?e.message:"Marketplace request failed. Try again."
++const label=(items:Record<string,string>,key:string)=>items[key]??key
++
++export function MarketplaceScreen({request,onBack,newDraftId}:{request:MarketplaceRequest;onBack:()=>void;newDraftId:()=>string|Promise<string>}){
++ const [mode,setMode]=useState<Mode>("browse"),[page,setPage]=useState(0),[more,setMore]=useState(false),[revision,setRevision]=useState(0)
++ const [items,setItems]=useState<Item[]>([]),[inbox,setInbox]=useState<Inquiry[]>([]),[selected,setSelected]=useState<string|null>(null)
++ const [filter,setFilter]=useState(""),[campus,setCampus]=useState("")
++ const [form,setForm]=useState(blank),[edit,setEdit]=useState<Item|null>(null)
++ const [text,setText]=useState(""),[reason,setReason]=useState("scam")
++ const [notice,setNotice]=useState(""),[error,setError]=useState(""),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false)
++ const flight=useRef(false),draftId=useRef<string|null>(null),mounted=useRef(false)
++ useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[])
++ useEffect(()=>{
++   const stop=new AbortController()
++   const action=mode==="buyer"||mode==="seller"?"inbox":mode
++   setLoading(true);setError("")
++   void Promise.resolve().then(()=>request({
++     action,page,...(action==="inbox"?{as:mode}:{}),
++     ...(action==="browse"?{...(filter?{category:filter}:{}),...(campus?{campus}:{})}:{})
++   },stop.signal)).then(raw=>{
++     if(stop.signal.aborted)return
++     const data=raw as {items:Item[]|Inquiry[];hasMore:boolean}
++     if(!Array.isArray(data?.items))throw new Error("Could not read marketplace data.")
++     setMore(data.hasMore===true);setItems(action==="inbox"?[]:data.items as Item[]);setInbox(action==="inbox"?data.items as Inquiry[]:[])
++   }).catch(e=>{if(!stop.signal.aborted){setItems([]);setInbox([]);setMore(false);setError(message(e))}})
++     .finally(()=>{if(!stop.signal.aborted)setLoading(false)})
++   return()=>stop.abort()
++ },[request,mode,page,filter,campus,revision])
++ const resetInput=()=>{setSelected(null);setText("");setReason("scam")}
++ const updateForm=(key:keyof Form,value:string)=>setForm(base=>({...base,[key]:value}))
++ const switchMode=(value:Mode)=>{setMode(value);setPage(0);setItems([]);setInbox([]);setNotice("");setError("");resetInput()}
++ async function write(build:()=>Payload|Promise<Payload>,done:string,success?:()=>void){
++   if(flight.current)return
++   flight.current=true;setBusy(true);setError("");setNotice("")
++   try{
++     await request(await build())
++     if(mounted.current){success?.();setNotice(done);setRevision(n=>n+1)}
++   }catch(e){if(mounted.current)setError(message(e))}
++   finally{flight.current=false;if(mounted.current)setBusy(false)}
++ }
++ const save=()=>void write(async()=>{
++   const id=edit?.id??draftId.current??(draftId.current=await newDraftId())
++   return {...form,action:edit?"edit":"create",id,revision:edit?.revision,priceNaira:Number(form.price)}
++ },"Draft saved. Submit it for review when ready.",()=>{setForm(blank);setEdit(null);draftId.current=null;setPage(0)})
++ const listingAction=(action:string,x:Item,done:string)=>void write(()=>({action,id:x.id,revision:x.revision}),done)
++ const beginEdit=(x:Item)=>{
++   setEdit(x);setForm({title:x.title,description:x.description,category:x.category,campus:x.campus,condition:x.condition,price:String(x.price_naira)})
++ }
++ const keySelect=(key:string)=>{setSelected(selected===key?null:key);setText("");setReason("scam")}
++ const formChoices=(key:keyof Form,values:Record<string,string>)=><Choices values={values} selected={form[key]} choose={value=>updateForm(key,value)} disabled={busy}/>
++ return <ScrollView keyboardShouldPersistTaps="handled" style={s.screen} contentContainerStyle={s.body}>
++   <Button title="Back" onPress={onBack} disabled={busy}/>
++   <Text style={s.title} accessibilityRole="header">Campus marketplace</Text>
++   <Text style={s.copy}>Buy and sell used items in Oye and Ikole. Meet in a public place and inspect items before paying. UniBix does not handle payments.</Text>
++   <Choices values={sections} selected={mode} choose={value=>switchMode(value as Mode)} disabled={busy}/>
++   {mode==="browse"&&<>
++     <Choices values={{"":"All categories",...categories}} selected={filter} choose={value=>{setFilter(value);setPage(0);resetInput()}} disabled={busy}/>
++     <Choices values={{"":"All campuses",...campuses}} selected={campus} choose={value=>{setCampus(value);setPage(0);resetInput()}} disabled={busy}/>
++   </>}
++   {mode==="mine"&&<View style={s.card}>
++     <Text style={s.heading} accessibilityRole="header">{edit?"Edit listing draft":"Create a listing"}</Text>
++     <Text style={s.copy}>No phone numbers, links, home addresses, or payment details. A staff member must approve the listing.</Text>
++     <TextInput style={s.input} accessibilityLabel="Title" placeholder="Title" placeholderTextColor="#8babba" value={form.title} onChangeText={t=>updateForm("title",t)} maxLength={80} editable={!busy}/>
++     <TextInput style={s.input} accessibilityLabel="Description" placeholder="Description" placeholderTextColor="#8babba" value={form.description} onChangeText={t=>updateForm("description",t)} maxLength={600} multiline editable={!busy}/>
++     <TextInput style={s.input} accessibilityLabel="Price in naira" placeholder="Price in naira" placeholderTextColor="#8babba" value={form.price} onChangeText={t=>updateForm("price",t)} keyboardType="number-pad" maxLength={7} editable={!busy}/>
++     {formChoices("category",categories)}{formChoices("campus",campuses)}{formChoices("condition",conditions)}
++     <Button title="Save draft" onPress={save} disabled={busy||form.title.trim().length<5||form.description.trim().length<10||!/^\d+$/.test(form.price)}/>
++     {edit&&<Button title="Cancel edit" onPress={()=>{setEdit(null);setForm(blank);draftId.current=null}} disabled={busy}/>}
++   </View>}
++   {loading&&<ActivityIndicator color="#64E5F1" accessibilityLabel="Loading marketplace"/>}
++   {!!notice&&<Text style={s.copy} accessibilityLiveRegion="polite">{notice}</Text>}
++   {!!error&&<Text style={s.error} accessibilityLiveRegion="polite">{error}</Text>}
++   {!loading&&!error&&!items.length&&!inbox.length&&<Text style={s.copy}>Nothing here yet.</Text>}
++   {!loading&&items.map(x=><View key={x.id} style={s.card}>
++     <Text style={s.heading}>{x.title} · ₦{x.price_naira.toLocaleString("en-NG")}</Text>
++     <Text style={s.copy}>{label(categories,x.category)} · {label(campuses,x.campus)} · {label(conditions,x.condition)}{x.state?" · "+x.state:""}</Text>
++     <Text style={s.copy}>{x.description}</Text>
++     {!!x.moderation_note&&<Text style={s.copy}>Review note: {x.moderation_note}</Text>}
++     {mode==="mine"&&<View style={s.row}>
++       {(x.state==="draft"||x.state==="rejected")&&<Button title="Edit draft" onPress={()=>beginEdit(x)} disabled={busy}/>}
++       {x.state==="draft"&&<Button title="Submit for review" onPress={()=>listingAction("submit",x,"Submitted for staff review.")} disabled={busy}/>}
++       {x.state==="published"&&<Button title="Mark sold" onPress={()=>listingAction("sold",x,"Marked sold.")} disabled={busy}/>}
++       {["draft","pending","published","rejected"].includes(x.state??"")&&<Button title="Withdraw" onPress={()=>listingAction("withdraw",x,"Listing withdrawn.")} disabled={busy}/>}
++     </View>}
++     {mode==="browse"&&<>
++       <Button title={selected===x.id?"Close inquiry or report":"Inquire or report"} onPress={()=>keySelect(x.id)} disabled={busy}/>
++       {selected===x.id&&<>
++         <Compose value={text} change={setText} title="Private inquiry" disabled={busy}/>
++         <Button title="Send inquiry" onPress={()=>void write(()=>({action:"inquire",id:x.id,message:text}),"Inquiry sent. See My inquiries for the reply.",resetInput)} disabled={busy||text.trim().length<5}/>
++         <Text style={s.copy}>Report a concern</Text><Choices values={reasons} selected={reason} choose={setReason} disabled={busy}/>
++         <Button title="Submit private report" onPress={()=>void write(()=>({action:"report",id:x.id,reason}),"Report submitted privately.",resetInput)} disabled={busy}/>
++       </>}
++     </>}
++   </View>)}
++   {!loading&&inbox.map(x=><View key={x.id} style={s.card}>
++     <Text style={s.heading}>{x.unibix_marketplace_listings.title}</Text>
++     <Text style={s.copy}>Inquiry: {x.initial_message}</Text>
++     {x.seller_reply?<Text style={s.copy}>Seller: {x.seller_reply}</Text>:mode==="seller"?<>
++       <Button title={selected===x.id?"Cancel reply":"Write a reply"} onPress={()=>keySelect(x.id)} disabled={busy}/>
++       {selected===x.id&&<>
++         <Compose value={text} change={setText} title="Private reply" disabled={busy}/>
++         <Button title="Reply privately" onPress={()=>void write(()=>({action:"reply",id:x.id,message:text}),"Reply sent privately.",resetInput)} disabled={busy||text.trim().length<5}/>
++       </>}
++     </>:<Text style={s.copy}>Waiting for the seller’s reply.</Text>}
++   </View>)}
++   <View style={s.row}>
++     {page>0&&<Button title="Previous page" onPress={()=>{setPage(n=>n-1);resetInput()}} disabled={busy||loading}/>}
++     {more&&<Button title="Next page" onPress={()=>{setPage(n=>n+1);resetInput()}} disabled={busy||loading}/>}
++     <Button title="Refresh" onPress={()=>setRevision(n=>n+1)} disabled={busy||loading}/>
++   </View>
++ </ScrollView>
++}
++
++const Compose=({value,change,title,disabled}:{value:string;change:(s:string)=>void;title:string;disabled:boolean})=><TextInput value={value} onChangeText={change} editable={!disabled} maxLength={240} placeholder={title} placeholderTextColor="#8babba" accessibilityLabel={title} style={s.input} multiline/>
++const Button=({title,onPress,disabled=false,selected=false}:{title:string;onPress:()=>void;disabled?:boolean;selected?:boolean})=>
++ <Pressable accessibilityRole="button" accessibilityState={{disabled,selected}} disabled={disabled} onPress={onPress} style={[s.button,selected&&s.active,disabled&&s.disabled]}><Text style={s.buttonText}>{title}</Text></Pressable>
++const Choices=({values,selected,choose,disabled}:{values:Record<string,string>;selected:string;choose:(v:string)=>void;disabled?:boolean})=>
++ <View style={s.row}>{Object.entries(values).map(([key,title])=><Button key={key} title={title} onPress={()=>choose(key)} selected={selected===key} disabled={disabled}/>)}</View>
++const s=StyleSheet.create({
++ screen:{flex:1,backgroundColor:"#08141D"},body:{padding:18,gap:13,paddingBottom:36},
++ title:{color:"#F0F8FA",fontSize:28,fontWeight:"900"},heading:{color:"#F0F8FA",fontSize:18,fontWeight:"800"},
++ copy:{color:"#B9CDD4",fontSize:15,lineHeight:21},error:{color:"#FAD887",fontSize:15},
++ row:{flexDirection:"row",flexWrap:"wrap",gap:8},
++ card:{gap:10,padding:14,borderRadius:18,borderWidth:1,borderColor:"#2B4854",backgroundColor:"#10232E"},
++ input:{color:"#F0F8FA",backgroundColor:"#08141D",borderWidth:1,borderColor:"#2B4854",padding:10,borderRadius:12},
++ button:{minHeight:44,borderWidth:1,borderColor:"#2B4854",backgroundColor:"#10232E",padding:10,borderRadius:14,alignSelf:"flex-start",justifyContent:"center"},
++ buttonText:{color:"#64E5F1",fontWeight:"700"},active:{borderColor:"#64E5F1",backgroundColor:"#163B45"},disabled:{opacity:0.5},
++})

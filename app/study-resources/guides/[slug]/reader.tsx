@@ -364,7 +364,7 @@ export default function GuideReader({ slug, additional, sourceExamId, managedExa
 
           <footer className="mt-7 space-y-5 border-t border-stone-300 pt-5 dark:border-slate-800">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-              <Link href={practiceId ? `/exam-practice/exams/${practiceId}` : "/exam-practice"} className={strongControl}>{practiceId ? "Practise these topics" : "Find a practice exam"}</Link>
+              <Link href={practiceId ? `/exam-practice/exams/${practiceId}` : "/exam-practice"} className={strongControl}>{practiceId ? sourceExamId === practiceId ? "Back to this exam" : "Practise these topics" : "Find a practice exam"}</Link>
               <a className={textLink} href={sourceUrl}>Academic reference</a>
             </div>
             {related.length > 0 && <nav aria-label="Related lessons">

@@ -40,5 +40,8 @@ export const dynamic = "force-dynamic"
 
 export default async function Page() {
   const [exams, departmentOptions] = await Promise.all([listPublishedExams(), listDepartmentNames()])
-  return <ExamPracticeClient initialExams={exams} departmentOptions={departmentOptions} contributionsEnabled={process.env.LEARNING_CONTRIBUTIONS_ENABLED === "true"} />
+  return <>
+    {process.env.UNIBIX_WEEKLY_CBT_ENABLED === "1" && <div className="mx-auto max-w-5xl px-4 py-3"><a href="/weekly-cbt" className="font-semibold underline">Weekly CBT challenge</a></div>}
+    <ExamPracticeClient initialExams={exams} departmentOptions={departmentOptions} contributionsEnabled={process.env.LEARNING_CONTRIBUTIONS_ENABLED === "true"} />
+  </>
 }

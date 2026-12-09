@@ -1,0 +1,306 @@
+--- a/src/official/gateway.ts
++++ b/src/official/gateway.ts
+@@ -60,10 +60,10 @@
+     const timeout=path==="/api/unibix/v1"&&body?.action==="tobix-ai-chat"?30000:12000
+     const timer=setTimeout(()=>controller.abort(),timeout)
+     try {
+-      const isSchool=path==="/api/unibix/v1"
++      const isSchool=path==="/api/unibix/v1"||path==="/api/unibix/weekly-cbt"||path==="/api/drops"||path==="/api/unibix/anonymous-talk"||path==="/api/unibix/marketplace"
+       const destination=(isSchool?schoolOrigin:authOrigin)+path
+       const response=await this.runner(destination,{
+-        method:"POST",redirect:"error",signal:controller.signal,
++        method:path==="/api/drops"&&body===undefined?"GET":"POST",redirect:"error",signal:controller.signal,
+         headers:{Accept:"application/json","Content-Type":"application/json",...(!isSchool?{apikey:this.publicKey}:{}),...(bearer?{Authorization:`Bearer ${bearer}`}:{})},
+         body:body===undefined?undefined:JSON.stringify(body),
+       })
+@@ -200,6 +200,34 @@
+     if(g!==this.generation)throw new Error("Sign-in required")
+     return response
+   }
++  async weeklyCbt(action:"status"|"start"|"submit"|"leaderboard",args:Record<string,unknown>,signal?:AbortSignal){
++    const g=this.generation, token=await this.access()
++    if(g!==this.generation)throw new Error("Sign-in required")
++    const response=await this.send("/api/unibix/weekly-cbt",{...args,action},token,signal)
++    if(g!==this.generation)throw new Error("Sign-in required")
++    return response
++  }
++  async nativeDrops(action:"inbox"|"claim",args:Record<string,unknown>,signal?:AbortSignal){
++    const g=this.generation, token=await this.access()
++    if(g!==this.generation)throw new Error("Sign-in required")
++    const r=await this.send("/api/drops",action==="inbox"?undefined:args,token,signal)
++    if(g!==this.generation)throw new Error("Sign-in required")
++    return r
++  }
++  async anonymousTalk(action:"list"|"mine"|"submit"|"report",args:Record<string,unknown>,signal?:AbortSignal){
++    const g=this.generation,token=await this.access()
++    if(g!==this.generation)throw new Error("Sign-in required")
++    const result=await this.send("/api/unibix/anonymous-talk",{...args,action},token,signal)
++    if(g!==this.generation)throw new Error("Sign-in required")
++    return result
++  }
++  async marketplace(input:Record<string,unknown>,signal?:AbortSignal){
++    const g=this.generation,token=await this.access()
++    if(g!==this.generation)throw new Error("Sign-in required")
++    const result=await this.send("/api/unibix/marketplace",input,token,signal)
++    if(g!==this.generation)throw new Error("Sign-in required")
++    return result
++  }
+   private readProfile(v:unknown):CampusProfile{
+     if(!object(v)||v.campus!=="fuoye"||!str(v.email)||!v.email.includes("@")||!str(v.displayName)
+        ||!normalizedDisplayName(v.displayName))throw new Error("FUOYE account profile not found")
+--- a/src/campus/workspace.tsx
++++ b/src/campus/workspace.tsx
+@@ -1,3 +1,4 @@
++import { CampusBatchEntry } from "./batch-entry"
+ import {useResume} from "./use-resume"
+ import type {ResumeRow} from "./resume-model"
+ import type {SharedTarget} from "../share/model"
+@@ -7,11 +8,12 @@
+ import { BackHandler, Pressable, StyleSheet, Text, View } from "react-native"
+ import { useFocusEffect, router } from "expo-router"
+ import { ProfileSettings, type ProfileActions } from "../account/profile-settings"
+-import { DropsCard } from "../drops/card"
++import { NativeDrops } from "../drops/native"
+ import { OfficialExams, type ExamCatalog } from "../official/exams"
+ import type { CampusProfile } from "../account/profile-model"
+ import { NativeAttempt, type AttemptTransport } from "../cbt/screen"
+ import { CbtNoticeScreen } from "../cbt/notice-screen"
++import { WeeklyCbt } from "../cbt/weekly-pilot"
+ import type { OpenCbtFromPush } from "../cbt/push-destination"
+ import type { StudyTransport } from "../study/model"
+ import { StudyLibrary } from "../study/screen"
+@@ -123,7 +125,10 @@
+        {([["news","News"],["housing","Rooms"],["talk","Chat"]] as const).map(([id,label])=><Pressable key={id} accessibilityRole="tab" accessibilityState={{selected:view===id}} onPress={()=>navigate(id)} style={[s.segmentButton,view===id&&s.segmentActive]}><Text style={view===id?s.segmentOn:s.segmentLabel}>{label}</Text></Pressable>)}
+      </View>}
+      {view==="home"&&<CampusDashboard displayName={profile.displayName} onNavigate={navigate} available={available} resume={resume} onResume={onResume}/>} 
++     {!alerts&&!contentHeld&&profile.campus==="fuoye"&&payments&&view==="campus"&&<CampusBatchEntry key="market" gateway={payments} feature="marketplace"/>}
++     {!alerts&&!contentHeld&&profile.campus==="fuoye"&&payments&&view==="talk"&&<CampusBatchEntry key="anon" gateway={payments} feature="anonymous-talk"/>}
+      {view==="campus"&&<CampusOverview onNavigate={navigate} available={available}/>}
++     {showCatalogue&&payments&&<WeeklyCbt gateway={payments}/>}
+      {showCatalogue&&(offlineCbt||cbtHistory)&&<View style={s.cbtTools}>
+        {offlineCbt&&<Button label="Offline practice" icon="download-outline" onPress={()=>navigate("offline-cbt")}/>}
+        {cbtHistory&&<Button label="My attempts" icon="history" onPress={()=>navigate("cbt-history")}/>}
+@@ -154,7 +159,7 @@
+      {view==="profile"&&<CampusPage>
+        <ScreenHeading overline="TOBIXFUOYE ACCOUNT" title="Me" copy="Manage your campus profile and app preferences." icon="account-outline"/>
+        <ProfileSettings profile={profile} actions={profileActions}/>
+-       {profile.campus==="fuoye"&&<DropsCard/>}
++       {profile.campus==="fuoye"&&payments&&<NativeDrops gateway={payments}/>}
+        {appSupport&&<Pressable style={({pressed})=>[s.settings,pressed&&{opacity:.72}]} accessibilityRole="button" onPress={()=>navigate("app-support")}>
+          <View style={s.settingsIcon}><Icon size={22} name="help-circle-outline" color={colors.cyan}/></View>
+          <View style={s.settingsBody}><Text style={s.settingsTitle}>Review &amp; Support</Text><Text style={s.settingsCopy}>Rate UniBix or get help with an issue</Text></View>
+--- /dev/null
++++ b/src/cbt/weekly-pilot.tsx
+@@ -0,0 +1,106 @@
++import { useEffect, useRef, useState } from "react"
++import { Alert, Modal, ScrollView, StyleSheet, Text, View } from "react-native"
++import { SafeAreaView } from "react-native-safe-area-context"
++import type { SchoolGateway } from "../official/gateway"
++import { colors } from "../theme"
++import { Button } from "../ui"
++
++type Question={position:number;prompt:string;options:string[]}
++type Round={title:string;state:string;opens_at:string;closes_at:string;duration_seconds:number}
++type Status={round:Round;attempt:{deadline:string;submitted_at:string|null}|null;serverNow:string}
++type Attempt={attemptId:string;deadline:string;questions:Question[];serverNow:string}
++type Receipt={submittedAt:string}
++const countdown=(n:number)=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0")
++
++export function WeeklyCbt({ gateway }: { gateway:SchoolGateway }) {
++ const [status,setStatus]=useState<Status|null>(null),[visible,setVisible]=useState(false)
++ const [attempt,setAttempt]=useState<Attempt|null>(null),[receipt,setReceipt]=useState<Receipt|null>(null)
++ const [answers,setAnswers]=useState<Record<number,number>>({}),[error,setError]=useState("")
++ const [busy,setBusy]=useState(false),[now,setNow]=useState(Date.now()),[offset,setOffset]=useState(0)
++ const flight=useRef(false)
++ const [board,setBoard]=useState<{place:number;label:string;score:number}[]|null>(null)
++ const loadBoard=async()=>{
++   if(flight.current)return
++   flight.current=true;setBusy(true);setError("")
++   try {
++     const r=await gateway.weeklyCbt("leaderboard",{}) as {standings:typeof board}
++     if(Array.isArray(r.standings))setBoard(r.standings)
++     else setError("Standings have not been released yet.")
++   }catch{setError("Could not load standings. Try again.")}
++   finally{flight.current=false;setBusy(false)}
++ }
++ useEffect(()=>{
++   const controller=new AbortController()
++   void gateway.weeklyCbt("status",{},controller.signal).then(raw=>{
++     if(!controller.signal.aborted && raw && typeof raw==="object" && "round" in raw) {
++       const value=raw as Status
++       if(Number.isFinite(Date.parse(value.serverNow)))setOffset(Date.parse(value.serverNow)-Date.now())
++       setStatus(value)
++     }
++   },()=>{})
++   return ()=>controller.abort()
++ },[gateway])
++ useEffect(()=>{
++   if(!visible)return
++   setNow(Date.now())
++   const id=setInterval(()=>setNow(Date.now()),500)
++   return()=>clearInterval(id)
++ },[visible])
++ const start=async()=>{
++   if(flight.current)return
++   flight.current=true;setBusy(true);setError("")
++   try{
++     const raw=await gateway.weeklyCbt("start",{}) as Attempt
++     if(!raw?.attemptId||!Number.isFinite(Date.parse(raw.deadline))||!Array.isArray(raw.questions))throw new Error("Could not load this attempt.")
++     if(Number.isFinite(Date.parse(raw.serverNow)))setOffset(Date.parse(raw.serverNow)-Date.now())
++     setNow(Date.now())
++     setAttempt(raw)
++   }catch(e){setError(e instanceof Error?e.message:"Could not start the challenge. Try again.")}
++   finally{flight.current=false;setBusy(false)}
++ }
++ const submit=async()=>{
++   if(!attempt||flight.current)return
++   flight.current=true;setBusy(true);setError("")
++   try{
++     const raw=await gateway.weeklyCbt("submit",{attemptId:attempt.attemptId,answers}) as Receipt
++     if(!raw?.submittedAt)throw new Error("Submission not confirmed. Retry before the deadline.")
++     setReceipt(raw)
++   }catch(e){setError(e instanceof Error?e.message:"Submission not confirmed. Try again.")}
++   finally{flight.current=false;setBusy(false)}
++ }
++ if(!status)return null
++ const end=Date.parse(attempt?.deadline??status.attempt?.deadline??status.round.closes_at)
++ const seconds=Math.max(0,Math.ceil((end-now-offset)/1000))
++ const submitted=Boolean(receipt||status.attempt?.submitted_at)
++ const entryEnd=Date.parse(status.round.closes_at)-(status.attempt ? 0 : status.round.duration_seconds*1000)
++ const entryOpen=status.round.state==="open"&&now+offset>=Date.parse(status.round.opens_at)&&now+offset<=entryEnd&&seconds>0
++ const close=()=>{if(!busy)setVisible(false)}
++ return <>
++  <Button label="Weekly CBT challenge" onPress={()=>setVisible(true)}/>
++  <Modal visible={visible} onRequestClose={close} animationType="slide">
++    <SafeAreaView style={s.safe}>
++      <ScrollView contentContainerStyle={s.body}>
++        <Button label="Back to practice" onPress={close} disabled={busy}/>
++        <Text style={s.title} accessibilityRole="header">{status.round.title}</Text>
++        {submitted?<Text style={s.copy}>Submitted. Results will be reviewed after the round.</Text>:!attempt?<View style={s.panel}>
++          <Text style={s.copy}>One online attempt. You have {Math.ceil(status.round.duration_seconds/60)} minutes. The timer keeps running if you leave.</Text>
++          {!entryOpen&&<Text style={s.copy}>Entry is not open right now.</Text>}
++          <Button solid label={status.attempt?"Resume challenge":"Start challenge"} disabled={busy||!entryOpen} onPress={()=>void start()}/>
++        </View>:<>
++          <Text style={s.copy}>{seconds?countdown(seconds)+" remaining":"Time is up. If you already submitted, you can retry to check the receipt."}</Text>
++          {attempt.questions.map((q,i)=><View key={q.position} style={s.panel}>
++            <Text style={s.copy}>{i+1}. {q.prompt}</Text>
++            {q.options.map((option,j)=><Button key={j} label={option} solid={answers[q.position]===j+1} disabled={busy||!seconds} onPress={()=>setAnswers(a=>({...a,[q.position]:j+1}))}/>)}
++          </View>)}
++          <Button solid disabled={busy} label={busy?"Submitting…":seconds?"Submit answers":"Check submission"} onPress={()=>seconds?Alert.alert("Submit your attempt?","You can’t change answers after submitting.",[{text:"Keep working",style:"cancel"},{text:"Submit",onPress:()=>void submit()}]):void submit()}/>
++        </>}
++        <Button label="View weekly standings" disabled={busy} onPress={()=>void loadBoard()}/>
++        {board&&<Text style={s.copy}>{board.length?board.map(row=>row.place+". "+row.label+": "+row.score).join("\n"):"No ranked submissions."}</Text>}
++        {!!error&&<Text style={s.copy} accessibilityLiveRegion="polite">{error}</Text>}
++      </ScrollView>
++    </SafeAreaView>
++  </Modal>
++ </>
++}
++const s=StyleSheet.create({safe:{flex:1,backgroundColor:colors.bg},body:{padding:18,gap:12},panel:{gap:10,paddingVertical:12},copy:{color:colors.ink,fontSize:16,lineHeight:22},title:{fontSize:24,fontWeight:"800",color:colors.ink}})
++
+--- /dev/null
++++ b/src/drops/native.tsx
+@@ -0,0 +1,64 @@
++import { useRef,useState } from "react"
++import { Modal,ScrollView,StyleSheet,Text,TextInput,View } from "react-native"
++import { SafeAreaView } from "react-native-safe-area-context"
++import type { SchoolGateway } from "../official/gateway"
++import { Button,Icon } from "../ui"
++import { colors } from "../theme"
++import { useAppUpdates } from "../updates/runtime"
++
++type Kind="cash"|"airtime"|"data"|"delivery"|"sponsored"
++type Award={id:string;title:string;description:string;kind:Kind;sponsor:string|null;status:"assigned"|"claimed"|"fulfilled"}
++const allowed={cash:[["bank_name","Bank name"],["account_name","Account holder name"],["account_number","10-digit account number"]],airtime:[["phone","Phone number"]],data:[["phone","Phone number"]],delivery:[["phone","Phone number"],["address","Delivery address"]],sponsored:[]} as const
++export function NativeDrops({gateway}:{gateway:SchoolGateway}) {
++  const [open,setOpen]=useState(false),[busy,setBusy]=useState(false),[loaded,setLoaded]=useState(false)
++  const [award,setAward]=useState<Award|null>(null),[details,setDetails]=useState<Record<string,string>>({})
++  const [error,setError]=useState("")
++  const flight=useRef(false)
++  const protect=useAppUpdates()?.setProtected
++  async function run(action:"inbox"|"claim"){
++    if(flight.current)return
++    flight.current=true;setBusy(true);setError("")
++    if(action==="claim")protect?.("fuoye-drops-claim",true)
++    try{
++      const r=await gateway.nativeDrops(action,action==="claim"?{...details,award_id:award?.id}:{}) as {award?:Award}
++      if(action==="claim"){
++        if(r?.award?.status!=="claimed")throw new Error("Unconfirmed claim")
++        setAward(a=>a?{...a,status:"claimed"}:null);setDetails({})
++      }else{setAward(r?.award??null);setLoaded(true)}
++    }catch{
++      setError(action==="claim"?"We couldn’t confirm your claim. Check your inbox before retrying.":"Couldn’t open your Drops. Try again.")
++    }finally{flight.current=false;setBusy(false);if(action==="claim")protect?.("fuoye-drops-claim",false)}
++  }
++  function close(){if(!flight.current){setOpen(false);setDetails({});setError("");setAward(null);setLoaded(false)}}
++  const fields=award&&Object.hasOwn(allowed,award.kind)?allowed[award.kind]:null
++  return <View style={s.card}>
++    <Icon name="gift-outline" color={colors.cyan} size={23}/>
++    <Text accessibilityRole="header" style={s.title}>Tobix Fuoye Drops</Text>
++    <Text style={s.copy}>View gifts assigned to your FUOYE account and claim them inside UniBix.</Text>
++    <Button label="Open my Drops" onPress={()=>{setOpen(true);void run("inbox")}}/>
++    <Modal visible={open} onRequestClose={close} animationType="slide">
++      <SafeAreaView style={s.safe}><ScrollView contentContainerStyle={s.body} keyboardShouldPersistTaps="handled">
++        <Button label="Back" onPress={close} disabled={busy}/>
++        <Text accessibilityRole="header" style={s.title}>My Drops</Text>
++        {busy&&<Text style={s.copy}>{loaded?"Saving your claim…":"Loading your inbox…"}</Text>}
++        {error!==""&&<Text accessibilityRole="alert" style={s.copy}>{error}</Text>}
++        {loaded&&!award&&<Text style={s.copy}>No gift is waiting for this account.</Text>}
++        {award&&<View style={s.card}>
++          <Text style={s.title}>{award.title}</Text><Text style={s.copy}>{award.description}</Text>
++          {award.sponsor&&<Text style={s.copy}>From: {award.sponsor}</Text>}
++          {award.status==="assigned"&&fields?<><Text style={s.copy}>{fields.length?"Only enter the details needed to fulfill this gift. Never share a PIN, OTP or password.":"No private details are needed for this gift."}</Text>
++          {fields.map(([name,label])=><View key={name}><Text style={s.copy}>{label}</Text>
++            <TextInput accessibilityLabel={label} value={details[name]??""} editable={!busy} onChangeText={v=>setDetails(d=>({...d,[name]:v}))} maxLength={name==="address"?450:name==="account_number"?10:120}
++              keyboardType={name==="account_number"?"number-pad":name==="phone"?"phone-pad":"default"} autoCorrect={false} style={s.input}/></View>)}
++          <Button solid label="Submit claim" disabled={busy||fields.some(([k])=>!details[k]?.trim())} onPress={()=>void run("claim")}/></>:<Text style={s.copy}>{award.status==="fulfilled"?"Fulfilled":award.status==="claimed"?"Claim received":"This gift type isn’t available in this build."}</Text>}
++        </View>}
++        <Button label="Refresh inbox" disabled={busy} onPress={()=>{setDetails({});void run("inbox")}}/>
++      </ScrollView></SafeAreaView>
++    </Modal>
++  </View>
++}
++const s=StyleSheet.create({safe:{flex:1,backgroundColor:colors.bg},body:{padding:18,gap:14},
++card:{backgroundColor:colors.panel,borderRadius:22,padding:14,gap:9,borderWidth:1,borderColor:colors.line},
++title:{fontSize:20,color:colors.ink,fontWeight:"800"},copy:{fontSize:14,color:colors.muted,lineHeight:21},
++input:{padding:10,color:colors.ink,borderWidth:1,borderColor:colors.line,borderRadius:10}})
++
+--- /dev/null
++++ b/src/campus/batch-entry.tsx
+@@ -0,0 +1,36 @@
++
++import {useCallback,useEffect,useState} from "react"
++import { Modal } from "react-native"
++import { SafeAreaView } from "react-native-safe-area-context"
++import { Button } from "../ui"
++import { colors } from "../theme"
++import type { SchoolGateway } from "../official/gateway"
++import { AnonymousTalkScreen,type AnonymousTalkRequest } from "./anonymous-talk"
++import { MarketplaceScreen,type MarketplaceRequest } from "../marketplace/screen"
++
++export function CampusBatchEntry({gateway,feature}:{gateway:SchoolGateway;feature:"anonymous-talk"|"marketplace"}){
++ const [available,setAvailable]=useState(false),[open,setOpen]=useState(false)
++ const talk=useCallback<AnonymousTalkRequest>((action,args,signal)=>gateway.anonymousTalk(action,args,signal),[gateway])
++ const market=useCallback<MarketplaceRequest>((input,signal)=>gateway.marketplace(input,signal),[gateway])
++ const newDraftId=useCallback(async()=>{
++   const r=await market({action:"draft-id"}) as {id?:string}
++   if(!r?.id||!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(r.id))throw new Error("Could not prepare a new listing.")
++   return r.id
++ },[market])
++ useEffect(()=>{
++   const control=new AbortController()
++   const job=feature==="anonymous-talk"?talk("list",{offset:0},control.signal):market({action:"browse",page:0},control.signal)
++   void job.then(()=>{if(!control.signal.aborted)setAvailable(true)},()=>{})
++   return ()=>control.abort()
++ },[feature,talk,market])
++ if(!available)return null
++ return <>
++   <Button label={feature==="anonymous-talk"?"Anonymous Tobix Talk":"Buy/Sell marketplace"} onPress={()=>setOpen(true)}/>
++   <Modal visible={open} onRequestClose={()=>setOpen(false)} animationType="slide">
++     <SafeAreaView style={{flex:1,backgroundColor:colors.bg}}>
++       {open&&(feature==="anonymous-talk"?<AnonymousTalkScreen request={talk} onBack={()=>setOpen(false)}/>:<MarketplaceScreen request={market} onBack={()=>setOpen(false)} newDraftId={newDraftId}/>)}
++     </SafeAreaView>
++   </Modal>
++ </>
++}
++

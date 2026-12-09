@@ -1,0 +1,156 @@
+diff --git a/src/cbt/catalogue.ts b/src/cbt/catalogue.ts
+--- a/src/cbt/catalogue.ts
++++ b/src/cbt/catalogue.ts
+@@ -1,6 +1,6 @@
+ export type ExamCatalogueSort="newest"|"course"|"questions"
+ export type ExamCatalogueQuery={search?:string;level?:string;semester?:string;department?:string;sort?:ExamCatalogueSort;offset?:number}
+-export type ExamCatalogueRow={id:string;title:string;code:string;frozen:boolean;visual:boolean;level:string;semester:string;department:string;questions:number;minutes:number}
++export type ExamCatalogueRow={id:string;title:string;code:string;frozen:boolean;visual:boolean;level:string;semester:string;department:string;questions:number;minutes:number;studyGuides?:{id:string;title:string}[]}
+ export type ExamCataloguePage={rows:ExamCatalogueRow[];nextOffset:number|null}
+ function object(value:unknown):value is Record<string,unknown>{return typeof value==="object"&&value!==null}
+ export function parseExamCataloguePage(input:unknown):ExamCataloguePage|null{
+@@ -10,7 +10,10 @@
+   const rows:ExamCatalogueRow[]=[]
+   for(const r of input.rows){
+     if(!object(r)||typeof r.id!=="string"||!r.id||typeof r.title!=="string"||typeof r.code!=="string"||typeof r.frozen!=="boolean"||typeof r.visual!=="boolean"||typeof r.level!=="string"||typeof r.semester!=="string"||typeof r.department!=="string"||typeof r.questions!=="number"||!Number.isSafeInteger(r.questions)||r.questions<1||typeof r.minutes!=="number"||!Number.isSafeInteger(r.minutes)||r.minutes<0)return null
+-    rows.push({id:r.id,title:r.title,code:r.code,frozen:r.frozen,visual:r.visual,level:r.level,semester:r.semester,department:r.department,questions:r.questions,minutes:r.minutes})
++    const studyGuides=Array.isArray(r.studyGuides)?r.studyGuides.slice(0,10).flatMap(g=>
++      object(g)&&typeof g.id==="string"&&/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(g.id)&&typeof g.title==="string"&&g.title.trim()&&g.title.length<=250
++        ?[{id:g.id,title:g.title}]:[]):[]
++    rows.push({id:r.id,title:r.title,code:r.code,frozen:r.frozen,visual:r.visual,level:r.level,semester:r.semester,department:r.department,questions:r.questions,minutes:r.minutes,...(studyGuides.length?{studyGuides}:{})})
+   }
+   return {rows,nextOffset:offset as number|null}
+ }
+diff --git a/src/cbt/screen.tsx b/src/cbt/screen.tsx
+--- a/src/cbt/screen.tsx
++++ b/src/cbt/screen.tsx
+@@ -14,7 +14,7 @@
+   submit(attemptId:string): Promise<ExamResult>
+ }
+ 
+-export function NativeAttempt({transport,title,onOpenWebsite,shared=false,resumeExisting=false}:{transport:AttemptTransport;title?:string;onOpenWebsite?:()=>void;shared?:boolean;resumeExisting?:boolean}) {
++export function NativeAttempt({transport,title,onOpenWebsite,studyActions,shared=false,resumeExisting=false}:{transport:AttemptTransport;title?:string;onOpenWebsite?:()=>void;studyActions?:import("react").ReactNode;shared?:boolean;resumeExisting?:boolean}) {
+   const [sheet,setSheet]=useState<"jump"|"submit"|null>(null)
+   const [flags,setFlags]=useState<ReadonlySet<string>>(()=>new Set())
+   const [filter,setFilter]=useState<QuestionFilter>("all")
+@@ -135,6 +135,7 @@
+       <View style={s.chip}><Icon size={16} name="timer-outline" color={colors.cyan}/><Text style={s.kicker}>TIMED PRACTICE</Text></View>
+       <Text style={s.prompt}>{shared?"You’re opening the shared questions":"Start a new attempt or resume"}</Text>
+       <Text style={s.muted}>{shared?"Tap below to start or resume this exact CBT. The timer does not start from tapping the shared link.":"Timed practice needs a connection. Your choices save as you go, and the timer keeps running if you leave this screen."}</Text>
++      {studyActions}
+       <Action label={busy?"Opening…":shared?"Open questions":resumeExisting?"Retry resume":"Start or resume"} disabled={busy} call={()=>void start()}/>
+       {startError&&onOpenWebsite&&<Action secondary label="Open this set on TobixFuoye" disabled={false} call={onOpenWebsite}/>}
+     </View>}
+@@ -166,6 +167,7 @@
+     {!!status&&<Text accessibilityLiveRegion="polite" style={s.muted}>{status}</Text>}
+     {attempt&&result&&<>
+       <View style={s.intro}><Text style={s.kicker}>SCORE</Text><Text accessibilityRole="header" style={s.score}>{result.score} / {result.total}</Text><Text style={s.muted}>Review your answers below.</Text>{skipped>0&&<Text style={s.pendingText}>{skipped} pending {skipped===1?"choice wasn’t":"choices weren’t"} included in this result.</Text>}</View>
++      {studyActions}
+       {result.review.map(row=>{
+         const q=attempt.questions.find(q=>q.id===row.questionId)
+         if(!q)return null
+@@ -174,7 +176,8 @@
+         if(!correct)return null
+         return <View key={row.questionId} style={s.card}>
+           <Text style={s.prompt}>{q.text}</Text><Text style={s.muted}>Your answer: {given??"Not answered"}</Text>
+-          <Text style={s.ink}>Correct answer: {correct}</Text><Text style={s.muted}>{row.explanation}</Text>
++          <Text style={s.ink}>Correct answer: {correct}</Text><Text style={s.kicker}>EXPLANATION</Text>
++          <Text style={s.muted}>{row.explanation?.trim()||(studyActions?"No explanation is available yet. Read the companion guide above and try the question again.":"No explanation is available for this question yet.")}</Text>
+         </View>
+       })}
+     </>}
+diff --git a/src/official/exams.tsx b/src/official/exams.tsx
+--- a/src/official/exams.tsx
++++ b/src/official/exams.tsx
+@@ -1,7 +1,10 @@
+ import {ExamActions} from "../share/exam-actions"
+ import type {OfflineCbtRequest} from "../offline-cbt/model"
+ import { useEffect,useRef,useState } from "react"
+-import { FlatList,Linking,Pressable,StyleSheet,Text,TextInput,View } from "react-native"
++import { FlatList,Linking,Modal,Pressable,StyleSheet,Text,TextInput,View } from "react-native"
++import { SafeAreaView } from "react-native-safe-area-context"
++import { StudyLibrary } from "../study/screen"
++import type { StudyTransport } from "../study/model"
+ import { UnibixLoader } from "../unibix-loader"
+ import { Button } from "../ui"
+ import { colors, surface, type } from "../theme"
+@@ -12,11 +15,12 @@
+ import type { SchoolExam } from "./gateway"
+ import { schoolOrigin } from "./gateway"
+ 
+-export type ExamCatalog={list:(signal:AbortSignal)=>Promise<SchoolExam[]>;page?:(query:ExamCatalogueQuery,signal:AbortSignal)=>Promise<ExamCataloguePage>;attempt:(id:string)=>AttemptTransport}
++export type ExamCatalog={list:(signal:AbortSignal)=>Promise<SchoolExam[]>;page?:(query:ExamCatalogueQuery,signal:AbortSignal)=>Promise<ExamCataloguePage>;attempt:(id:string)=>AttemptTransport;study?:StudyTransport}
+ type DisplayExam=SchoolExam|ExamCatalogueRow
+ const safeText=(value:string)=>value.replace(/[^\p{L}\p{N} &'.-]/gu,"")
+ const sorts:ReadonlyArray<{id:ExamCatalogueSort;label:string}>=[{id:"newest",label:"Newest"},{id:"course",label:"Course A–Z"},{id:"questions",label:"Most questions"}]
+ export function OfficialExams({catalog,account,offline}:{catalog:ExamCatalog;account?:string;offline?:OfflineCbtRequest}){
++  const [guideId,setGuideId]=useState<string|null>(null)
+   const [rows,setRows]=useState<DisplayExam[]|null>(null),[choice,setChoice]=useState<{exam:DisplayExam;transport:AttemptTransport}|null>(null)
+   const [failed,setFailed]=useState(false),[moreFailed,setMoreFailed]=useState(false),[tryCount,retry]=useState(0)
+   const [search,setSearch]=useState(""),[department,setDepartment]=useState(""),[level,setLevel]=useState(""),[semester,setSemester]=useState("")
+@@ -49,13 +53,25 @@
+     finally{if(more.current===ctrl){more.current=null;setLoadingMore(false)}}
+   }
+   const openSite=(id="")=>void Linking.openURL(schoolOrigin+"/exam-practice"+(id?"/exams/"+encodeURIComponent(id):"")).catch(()=>{})
++  const guideButtons=(exam:DisplayExam)=>{
++    if(!catalog.study||!("studyGuides" in exam)||!exam.studyGuides?.length)return undefined
++    const guides=exam.studyGuides
++    return <View style={s.stack}>{guides.map(guide=><Button key={guide.id} label={guides.length===1?"Read study guide":guide.title} onPress={()=>setGuideId(guide.id)}/>)}</View>
++  }
++  const reader=catalog.study&&guideId?<Modal animationType="slide" visible onRequestClose={()=>setGuideId(null)}>
++    <SafeAreaView style={s.reader}>
++      <View style={s.back}><Button label="Back to CBT" onPress={()=>setGuideId(null)}/></View>
++      <StudyLibrary key={guideId} transport={catalog.study} initialId={guideId}/>
++    </SafeAreaView>
++  </Modal>:null
+   if(choice)return <View style={s.flex}>
+     <View style={s.back}><Button label="Back to exam catalogue" onPress={()=>setChoice(null)}/></View>
+-    <NativeAttempt key={choice.exam.id} transport={choice.transport} title={choice.exam.title} onOpenWebsite={()=>openSite(choice.exam.id)}/>
++    <NativeAttempt key={choice.exam.id} transport={choice.transport} title={choice.exam.title} onOpenWebsite={()=>openSite(choice.exam.id)} studyActions={guideButtons(choice.exam)}/>
++    {reader}
+   </View>
+   const key=search.trim().toLowerCase().replace(/\s+/g,"")
+   const visible=remote?rows:(rows??[]).filter(r=>(r.code+r.title).toLowerCase().replace(/\s+/g,"").includes(key))
+-  return <FlatList data={visible??[]} keyExtractor={exam=>exam.id} keyboardShouldPersistTaps="handled" initialNumToRender={8} contentContainerStyle={s.list}
++  return <><FlatList data={visible??[]} keyExtractor={exam=>exam.id} keyboardShouldPersistTaps="handled" initialNumToRender={8} contentContainerStyle={s.list}
+     ListHeaderComponent={<View style={s.stack}>
+       <ScreenHeading overline="TOBIXFUOYE · STUDY" title="Exam practice" copy="Find a published set by course, level or semester." icon="clipboard-text-outline"/>
+       <TextInput accessibilityLabel="Search exam sets" autoCorrect={false} value={search} maxLength={75} onChangeText={v=>setSearch(safeText(v))} placeholder="Search course code or name" style={s.search} placeholderTextColor={colors.muted}/>
+@@ -78,6 +94,7 @@
+       {"department" in exam&&!!exam.department&&<Text style={s.muted}>{exam.department}</Text>}
+       {exam.frozen?<Text style={s.muted}>No new attempts. You can resume an existing attempt.</Text>:null}
+       {account&&<ExamActions key={exam.id} examId={exam.id} courseCode={exam.code} account={account} request={offline}/>}
++      {guideButtons(exam)}
+       <Button solid={!exam.frozen} label={exam.frozen?"Resume existing attempt":exam.visual?"Open figures on TobixFuoye":"Open exam"} onPress={()=>exam.visual?openSite(exam.id):setChoice({exam,transport:catalog.attempt(exam.id)})}/>
+     </View>}
+     ListEmptyComponent={failed?<View style={s.stack}><Text style={s.muted}>Couldn’t load the exam catalogue.</Text><Button label="Try again" onPress={()=>retry(n=>n+1)}/></View>:rows===null?<UnibixLoader compact label="Loading exam practice…"/>:<Text style={s.muted}>No published sets match this search.</Text>}
+@@ -86,7 +103,7 @@
+       {next!==null&&<Button label={loadingMore?"Loading…":moreFailed?"Retry loading more":"Load more sets"} disabled={loadingMore} onPress={()=>void loadMore()}/>}
+       <Button label="See exam practice on TobixFuoye" onPress={()=>openSite()}/>
+     </View>}
+-  />
++  />{reader}</>
+ }
+ function Pill({label,active=false,onPress}:{label:string;active?:boolean;onPress:()=>void}){
+   return <Pressable accessibilityRole="button" accessibilityState={{selected:active}} onPress={onPress} style={[s.pill,active&&s.selected]}>
+@@ -94,7 +111,7 @@
+   </Pressable>
+ }
+ const s=StyleSheet.create({
+-  flex:{flex:1},back:{paddingHorizontal:18,paddingTop:8},list:{width:"100%",maxWidth:620,alignSelf:"center",padding:18,gap:12},
++  reader:{flex:1,backgroundColor:colors.bg},flex:{flex:1},back:{paddingHorizontal:18,paddingTop:8},list:{width:"100%",maxWidth:620,alignSelf:"center",padding:18,gap:12},
+   stack:{gap:12},wrap:{flexDirection:"row",flexWrap:"wrap",gap:7,alignItems:"center"},
+   filter:{padding:12,borderRadius:20,borderWidth:1,borderColor:colors.line,gap:8},
+   pill:{minHeight:44,borderRadius:999,paddingHorizontal:13,justifyContent:"center",borderColor:colors.line,borderWidth:1,alignSelf:"flex-start"},
+diff --git a/src/official/hub.tsx b/src/official/hub.tsx
+--- a/src/official/hub.tsx
++++ b/src/official/hub.tsx
+@@ -88,7 +88,7 @@
+   },[openShare,restoring])
+   const content=useMemo(()=>client?.content(),[client])
+   const study=useMemo(()=>client?.study(),[client])
+-  const exams=useMemo(()=>client?{list:(signal:AbortSignal)=>client.exams(signal),page:(...args:Parameters<SchoolGateway["examsPage"]>)=>client.examsPage(...args),attempt:(id:string)=>client.attempt(id)}:null,[client])
++  const exams=useMemo(()=>client?{list:(signal:AbortSignal)=>client.exams(signal),page:(...args:Parameters<SchoolGateway["examsPage"]>)=>client.examsPage(...args),attempt:(id:string)=>client.attempt(id),study:client.study()}:null,[client])
+   const talk=useMemo<TalkRequest|undefined>(()=>client?(action,payload,signal)=>client.request(action,payload,signal):undefined,[client])
+   const roommates=useMemo<RoommatesRequest|undefined>(()=>client?(action,payload,signal)=>client.request(action,payload,signal):undefined,[client])
+   const tobixAi=useMemo<TobixAiRequest|undefined>(()=>client?(action,payload,signal)=>client.request(action,payload,signal):undefined,[client])

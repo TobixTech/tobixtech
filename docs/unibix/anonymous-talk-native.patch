@@ -1,0 +1,135 @@
+diff --git a/src/campus/anonymous-talk.tsx b/src/campus/anonymous-talk.tsx
+new file mode 100644
+--- /dev/null
++++ b/src/campus/anonymous-talk.tsx
+@@ -0,0 +1,130 @@
++import { useEffect, useRef, useState } from "react"
++import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native"
++import { Button } from "../ui"
++import { colors } from "../theme"
++
++type Post = { id: string; parentId: string | null; body: string; createdAt: string }
++type OwnPost = Post & { state: "pending" | "approved" | "rejected" | "removed" }
++type Feed = { posts: Post[]; thread?: Post; nextOffset: number | null }
++export type AnonymousTalkRequest = (
++  action: "list" | "mine" | "submit" | "report", params: Record<string, unknown>, signal?: AbortSignal,
++) => Promise<unknown>
++
++const reasons = [
++  ["harassment", "Harassment or bullying"], ["personal-info", "Personal information"],
++  ["spam", "Spam or promotion"], ["other", "Something else"],
++] as const
++type Reason = (typeof reasons)[number][0]
++const errorText = (error: unknown) => error instanceof Error ? error.message : "Couldn’t complete this request."
++const date = (value: string) => new Date(value).toLocaleDateString("en-NG", { dateStyle: "medium", timeZone: "Africa/Lagos" })
++
++export function AnonymousTalkScreen({ request, onBack }: { request: AnonymousTalkRequest; onBack: () => void }) {
++  const [section, setSection] = useState<"feed" | "mine">("feed")
++  const [parentId, setParent] = useState<string | null>(null)
++  const [feed, setFeed] = useState<Feed | null>(null)
++  const [mine, setMine] = useState<OwnPost[] | null>(null)
++  const [body, setBody] = useState("")
++  const [reporting, setReporting] = useState<string | null>(null)
++  const [reason, setReason] = useState<Reason | null>(null)
++  const [error, setError] = useState("")
++  const [info, setInfo] = useState("")
++  const [busy, setBusy] = useState(false)
++  const [refresh, setRefresh] = useState(0)
++  const flight = useRef(false)
++  useEffect(() => {
++    const ctrl = new AbortController()
++    setError(""); setFeed(null); setMine(null)
++    const operation = section === "mine" ? request("mine", {}, ctrl.signal) : request("list", { parentId }, ctrl.signal)
++    void operation.then(raw => {
++      if (ctrl.signal.aborted) return
++      if (!raw || typeof raw !== "object" || !("posts" in raw) || !Array.isArray(raw.posts))
++        throw new Error("Couldn’t load Anonymous Talk.")
++      if (section === "mine") setMine(raw.posts as OwnPost[])
++      else setFeed(raw as Feed)
++    }).catch(e => { if (!ctrl.signal.aborted) setError(errorText(e)) })
++    return () => ctrl.abort()
++  }, [request, section, parentId, refresh])
++
++  function navigate(tab: "feed" | "mine", thread: string | null = null) {
++    setSection(tab); setParent(thread); setBody(""); setReporting(null); setReason(null); setInfo("")
++  }
++  async function run(work: () => Promise<void>) {
++    if (flight.current) return
++    flight.current = true; setBusy(true); setInfo(""); setError("")
++    try { await work() } catch (e) { setError(errorText(e)) }
++    finally { flight.current = false; setBusy(false) }
++  }
++  function post(value: Post, open: boolean, state?: OwnPost["state"]) {
++    return <View key={value.id} style={s.card}>
++      <Text style={s.label}>Anonymous student{state ? " · "+state : ""}</Text>
++      <Text style={s.muted}>{date(value.createdAt)}</Text>
++      <Text selectable style={s.copy}>{value.body}</Text>
++      {!state && <View style={s.actions}>
++        {open && <Button label="Read or reply" disabled={busy} onPress={() => navigate("feed", value.id)}/>}
++        <Button label="Report" disabled={busy} onPress={() => { setReporting(value.id); setReason(null) }}/>
++      </View>}
++      {reporting === value.id && <View style={s.stack}>
++        <Text style={s.label}>Why are you reporting this?</Text>
++        {reasons.map(([id, title]) => <Button key={id} label={title} solid={reason === id} disabled={busy} onPress={() => setReason(id)}/>)}
++        <Button label="Send report" solid disabled={busy || !reason} onPress={() => {
++          if (!reason) return
++          void run(async () => {
++            await request("report", { postId: value.id, reason })
++            setReporting(null); setReason(null); setInfo("Report sent for staff review.")
++          })
++        }}/>
++        <Button label="Cancel" disabled={busy} onPress={() => { setReporting(null); setReason(null) }}/>
++      </View>}
++    </View>
++  }
++  return <ScrollView style={s.root} contentContainerStyle={s.body} keyboardShouldPersistTaps="handled">
++    <Button label="Back to Tobix Talk" disabled={busy} onPress={onBack}/>
++    <Text style={s.title} accessibilityRole="header">Anonymous Tobix Talk</Text>
++    <Text style={s.copy}>Your name is hidden from other students. Your signed-in account is recorded privately for abuse prevention.</Text>
++    <Text style={s.muted}>Be kind. Don’t identify yourself or anyone else, name people in accusations, or share contact details or links. Every post and reply needs staff approval.</Text>
++    <View style={s.actions}>
++      <Button label="Discussions" solid={section === "feed"} disabled={busy} onPress={() => navigate("feed")}/>
++      <Button label="My submissions" solid={section === "mine"} disabled={busy} onPress={() => navigate("mine")}/>
++    </View>
++    {!!error && <View style={s.card}>
++      <Text accessibilityLiveRegion="polite" style={s.copy}>{error}</Text>
++      <Button label="Refresh" disabled={busy} onPress={() => setRefresh(n => n + 1)}/>
++    </View>}
++    {!!info && <Text accessibilityLiveRegion="polite" style={s.copy}>{info}</Text>}
++    {section === "mine" && (mine ? mine.length ? mine.map(item => post(item, false, item.state))
++      : <Text style={s.muted}>No submissions yet.</Text> : !error && <Text style={s.muted}>Loading your submissions…</Text>)}
++    {section === "feed" && (feed ? <>
++      {feed.thread && <><Button label="Back to discussions" disabled={busy} onPress={() => navigate("feed")}/>{post(feed.thread,false)}</>}
++      <View style={s.card}>
++        <Text style={s.label}>{feed.thread ? "Write an anonymous reply" : "Start an anonymous discussion"}</Text>
++        <TextInput accessibilityLabel="Anonymous message" value={body} onChangeText={setBody} editable={!busy}
++          multiline maxLength={800} placeholder="Write your message…" placeholderTextColor={colors.muted} style={s.input}/>
++        <Text style={s.muted}>{body.length}/800 characters</Text>
++        <Button label="Send for review" solid disabled={busy || body.trim().length < 8} onPress={() => void run(async () => {
++          await request("submit", { body, parentId }); setBody("")
++          setInfo("Sent for staff review. Check My submissions for its status.")
++        })}/>
++      </View>
++      {feed.posts.length ? feed.posts.map(item => post(item, !feed.thread))
++        : <Text style={s.muted}>{feed.thread ? "No approved replies yet." : "No approved discussions yet."}</Text>}
++      {feed.nextOffset !== null && <Button label="Load more" disabled={busy} onPress={() => void run(async () => {
++        const next = await request("list", { parentId, offset: feed.nextOffset }) as Feed
++        if (!next || !Array.isArray(next.posts)) throw new Error("Couldn’t load more discussions.")
++        setFeed({ ...next, posts: [...new Map([...feed.posts,...next.posts].map(item => [item.id,item])).values()] })
++      })}/>}
++    </> : !error && <Text style={s.muted}>Loading discussions…</Text>)}
++  </ScrollView>
++}
++
++const s = StyleSheet.create({
++  root: { flex: 1, backgroundColor: colors.bg }, body: { padding: 18, gap: 14 },
++  title: { color: colors.ink, fontSize: 27, fontWeight: "800" },
++  label: { color: colors.ink, fontSize: 16, fontWeight: "700" },
++  copy: { color: colors.ink, fontSize: 15, lineHeight: 22 },
++  muted: { color: colors.muted, fontSize: 13, lineHeight: 20 },
++  card: { gap: 10, padding: 14, borderColor: colors.line, borderWidth: 1, borderRadius: 18, backgroundColor: colors.panel },
++  input: { minHeight: 120, borderRadius: 12, borderWidth: 1, borderColor: colors.line,
++    padding: 12, color: colors.ink, textAlignVertical: "top" },
++  actions: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
++  stack: { gap: 8 },
++})

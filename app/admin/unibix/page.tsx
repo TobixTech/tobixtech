@@ -35,6 +35,9 @@ export default async function UniBixAdmin(){
 
     <nav aria-label="UniBix admin sections" className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
      {[
+      ...(process.env.UNIBIX_WEEKLY_CBT_ENABLED === "1" ? [{ href:"/admin/unibix/weekly-cbt", title:"Weekly CBT", detail:"Review and release standings" }] : []),
+      ...(process.env.UNIBIX_ANONYMOUS_TALK_ENABLED === "1" ? [{ href:"/admin/unibix/anonymous-talk", title:"Anonymous Talk", detail:"Review submissions and reports" }] : []),
+      ...(process.env.UNIBIX_MARKETPLACE_ENABLED === "1" ? [{ href:"/marketplace", title:"Marketplace", detail:"Review listings and reports" }] : []),
       { href:"#analytics", title:"Analytics", detail:"Downloads & usage" },
       { href:"#notifications", title:"Notifications", detail:"Compose and track" },
       { href:"#android-releases", title:"Android releases", detail:"Upload and publish" },
