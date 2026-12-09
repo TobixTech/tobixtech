@@ -37,5 +37,33 @@
         ]
       }
     }
+  ],
+  "incomplete_candidates": [
+    {
+      "lane": "0900",
+      "code": "LIN 109",
+      "department": "Linguistics and Languages",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c73b1090-1210-4a20-8109-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "status": "offline-staged-online-exam-and-guide-pending",
+      "offline": {
+        "pack_id": "lin-109-advanced-english-grammar-in-context-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "46e4cc7a8ec18a430180194fb420b707",
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "scope": "Original advanced application of clefts, negative fronting and inversion, modifier attachment, parallelism, reported speech, relative clauses, comparison clarity, conditionals, cohesion and register. Distinct applied scope from introductory LIN 105; representative content, not official past questions.",
+        "content_sources": [
+          "https://dictionary.cambridge.org/grammar/british-grammar/cleft-sentences",
+          "https://dictionary.cambridge.org/uk/grammar/british-grammar/reported-speech-indirect-speech",
+          "https://owl.purdue.edu/owl/general_writing/mechanics/sentence_clarity.html"
+        ]
+      }
+    }
   ]
 }
