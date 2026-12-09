@@ -42,8 +42,8 @@ export function UrgentCampusNoticePanel(){
     <h2 className="text-lg font-semibold">Verified urgent FUOYE alerts</h2>
     <p className="text-sm">Use for time-sensitive, university-wide notices. Publishing a post won’t send push. Only active Android installations with FUOYE notifications enabled and the supported app version are eligible.</p>
     <p className="text-sm">Department, level, or single-campus-location changes should stay in School Updates until targeting is supported.</p>
-    {!enabled&&<p role="status" className="text-sm">Urgent sending is off. No notices can dispatch.</p>}
-    {!draft&&<fieldset disabled={!enabled||busy} className="space-y-3">
+    {!enabled&&<p role="status" className="text-sm">Urgent sending is off. You can review the audience, but nothing can be queued or sent.</p>}
+    {!draft&&<fieldset disabled={busy} className="space-y-3">
       <legend className="sr-only">Prepare a notice</legend>
       <label className="block text-sm">Published School Updates slug<input value={slug} onChange={e=>setSlug(e.target.value)} maxLength={140} placeholder="fuoye-exam-timetable-change" className={input}/></label>
       <label className="block text-sm">Official FUOYE source link<input type="url" value={source} onChange={e=>{setSource(e.target.value);setVerified(false)}} maxLength={512} className={input}/></label>
