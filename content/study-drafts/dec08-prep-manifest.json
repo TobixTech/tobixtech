@@ -141,7 +141,15 @@
       "digest": "bf0d481643204cfc277a634fd9bc96a1",
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "reader_md5": "5e68a7ba77de5ed2f0bf9a044209cb36",
-      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/",
+      "offline": {
+        "pack_id": "prs-207-marketing-and-advertising-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "digest": "8c621a7e66fa4417d8923d26fd030a6d",
+        "scope": "Two independently authored questions per topic across the exact ten PRS 207 Marketing and Advertising in Public Relations topics; FUOYE Public Relations 200L first semester."
+      }
     },
     {
       "lane": "0920",
