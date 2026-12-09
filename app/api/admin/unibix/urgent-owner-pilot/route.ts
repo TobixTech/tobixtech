@@ -8,7 +8,7 @@ export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
 const PATH = "/api/admin/unibix/urgent-owner-pilot"
 const PILOT = "unibix-urgent-owner-2026-12-09"
-const OWNER = "6dd64151b218999de524e01967cf23daa7dfb615bdfd4278001c5429cf07bd02"
+const OPERATOR = "3059a72e0648d3ada0deefc57e6b1aa7bab40f0302321b19ab9ccf6350e326ca"
 const NOTICE = "1bd1a98a-a8fc-40c9-aaaa-36ec4c973299"
 const TITLE = "PRIVATE UNIBIX TEST — no action required"
 const UNTIL = Date.parse("2026-12-09T16:00:00Z")
@@ -28,7 +28,9 @@ async function owner(req: Request) {
   const { data: { user }, error } = await supabase.auth.getUser()
   if (error || !user || user.is_anonymous || !user.email_confirmed_at || !user.email || !hasTrustedAdminRole(user)) return null
   const hash = createHash("sha256").update(user.email.trim().toLowerCase()).digest("hex")
-  return hash === OWNER ? user.id : null
+  if (hash !== OPERATOR) return null
+  const target = await createServiceClient().rpc("unibix_urgent_owner_pilot_target")
+  return !target.error && typeof target.data === "string" && /^[a-f0-9-]{36}$/i.test(target.data) ? target.data : null
 }
 const devices = (db: ReturnType<typeof createServiceClient>, uid: string) => db.from("unibix_fcm_devices")
   .select("id,fcm_token").eq("owner_uid", uid).gt("updated_at", cutoff()).limit(2)
