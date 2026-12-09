@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-10",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished private prep, do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0920",
+      "code": "BST 201",
+      "department": "Nursing",
+      "exam": "b5720100-1210-4a20-8201-000000000001",
+      "resource": "b5720100-1210-4a20-8201-000000000002",
+      "slug": "bst-201-biostatistics-and-demography-working-with-campus-and-clinic-data",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/bst-201-biostatistics-and-demography-working-with-campus-and-clinic-data",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "e7fcffcb-762c-4fdc-8e19-43e7e50e8064"
+      ],
+      "questions": 100,
+      "digest": "68f36c7992604130f0994e47ce96b9d2",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "8efb4f78e81acc733642d7f838c9a218",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-nursing/",
+      "scope": "Original representative practice for FUOYE Nursing; not official past questions or a claim of full official syllabus coverage.",
+      "offline": {
+        "pack_id": "bst-201-biostatistics-demography-offline-v1",
+        "version": 1,
+        "question_count": 32,
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "digest": "1ede2af9399b21a7c445342c1e4cbe5c",
+        "scope": "Independent original applied practice covering data quality, summaries, sampling, frequency, comparisons, uncertainty, population change, vital rates, probability, and disclosure-aware reporting.",
+        "content_sources": [
+          "https://www.cdc.gov/field-epi-manual/php/chapters/describing-epi-data.html",
+          "https://www.census.gov/programs-surveys/popest/about/glossary.html"
+        ]
+      }
+    }
+  ]
+}
