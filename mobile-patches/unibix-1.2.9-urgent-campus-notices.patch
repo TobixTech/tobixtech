@@ -1,0 +1,289 @@
+--- /dev/null
++++ b/src/push/urgent-campus.ts
+@@ -0,0 +1,18 @@
++const idPattern=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
++export const urgentChannelId="unibix-fuoye-urgent-notices"
++export function campusNoticeFromPush(value:unknown):string|undefined {
++  if(!value||typeof value!=="object"||!Object.hasOwn(value,"route")||!Object.hasOwn(value,"noticeId"))return
++  const {route,noticeId}=value as Record<string,unknown>
++  if(route==="campus-notice"&&typeof noticeId==="string"&&idPattern.test(noticeId))return noticeId.toLowerCase()
++}
++export function officialCampusSource(raw:unknown):string|undefined {
++  if(typeof raw!=="string"||raw.length>512||!/^https:\/\//i.test(raw)||/[\u0000-\u0020\\]/.test(raw))return
++  try{
++    const u=new URL(raw)
++    if(u.protocol==="https:"&&!u.port&&!u.username&&!u.password&&!u.search&&!u.hash&&
++      /^(?:[a-z0-9-]+\.)*fuoye\.edu\.ng$/.test(u.hostname)&&/^\/[a-z0-9][a-z0-9._/-]*[a-z0-9/]$/i.test(u.pathname))return u.toString()
++  }catch{}
++}
++export function urgentNoticeScope(importance:number|undefined,blocked:number):"fuoye"|false {
++  return typeof importance==="number"&&Number.isFinite(importance)&&importance>blocked?"fuoye":false
++}
+--- a/src/push/model.ts
++++ b/src/push/model.ts
+@@ -1,5 +1,6 @@
+ import {replyRequestId} from "../tobix-ai/reply-job-model.ts"
+-export type PushRoute = "home" | "settings" | "guide" | "cbt" | "tobix-ai"
++import {campusNoticeFromPush} from "./urgent-campus.ts"
++export type PushRoute = "home" | "settings" | "guide" | "cbt" | "tobix-ai" | "campus-notice"
+ 
+ export const channelId = "unibix-test-announcements"
+ 
+@@ -11,6 +12,7 @@
+     case "guide": return "guide"
+     case "cbt": return "cbt"
+     case "tobix-ai": return replyRequestId(data)?"tobix-ai":null
++    case "campus-notice": return campusNoticeFromPush(data)?"campus-notice":null
+     default: return null
+   }
+ }
+--- a/src/push/index.tsx
++++ b/src/push/index.tsx
+@@ -8,6 +8,7 @@
+ import { colors } from "../theme"
+ import { parsePushRoute, type PushRoute } from "./model"
+ import { cbtEventFromPush } from "../cbt/push-destination"
++import {campusNoticeFromPush,urgentChannelId,urgentNoticeScope} from "./urgent-campus"
+ import { chooseLaunchNotifications, launchPermissionKey } from "./launch-permission"
+ import {aiReplyAlertsEnabled,launchReplyDisclosureKey,replyChannelId,replyConsentKey,replyDisclosure,sharedReplyConsent,shouldPresentPush} from "./notification-policy"
+ export type { PushRoute } from "./model"
+@@ -30,7 +31,7 @@
+   return {shouldShowBanner:visible,shouldShowList:visible,shouldPlaySound:visible,shouldSetBadge:false}
+ }})
+ type Status="unsupported"|"signedOut"|"checking"|"ready"|"blocked"|"working"|"active"|"error"|"offPending"
+-export function usePushNotifications(onNavigate:(route:PushRoute,cbtEvent?:string,replyId?:string)=>void,launchReady=false){
++export function usePushNotifications(onNavigate:(route:PushRoute,cbtEvent?:string,replyId?:string,noticeId?:string)=>void,launchReady=false){
+   const db=useSQLiteContext()
+   const [launchOffer,setLaunchOffer]=useState(false)
+   const launchDecision=useRef(false)
+@@ -40,7 +41,7 @@
+   const account=useRef<PushAccount|null>(null)
+   const current=useRef<AbortController|null>(null)
+   const queue=useRef<Promise<unknown>>(Promise.resolve())
+-  const last=useRef<{token:string;at:number}|null>(null)
++  const last=useRef<{token:string;at:number;urgent:"fuoye"|false}|null>(null)
+   const enqueue=useCallback((fn:()=>Promise<void>)=>{
+     const task=queue.current.then(fn,fn)
+     queue.current=task.catch(()=>{})
+@@ -104,15 +105,22 @@
+         if(mode==="enable"||(launchAccepted&&!pending))await writeValue(db,optKey,a.email)
+         if(launchAccepted){await writeValue(db,launchPermissionKey,"asked");await writeValue(db,launchReplyDisclosureKey,"")}
+         if(!still())return
+-        if(mode==="resume"&&last.current&&Date.now()-last.current.at<1200_000){mark("active");return}
++        let urgent:"fuoye"|false=false
++        try{
++          const channel=await Notifications.getNotificationChannelAsync(urgentChannelId)??
++            await Notifications.setNotificationChannelAsync(urgentChannelId,{name:"Urgent FUOYE notices",importance:Notifications.AndroidImportance.HIGH,lightColor:colors.cyan})
++          urgent=urgentNoticeScope(channel?.importance,Notifications.AndroidImportance.NONE)
++        }catch{}
++        if(!still())return
++        if(mode==="resume"&&last.current?.urgent===urgent&&Date.now()-last.current.at<1200_000){mark("active");return}
+         if(mode!=="rotate")mark("working")
+         const t=newToken??await Notifications.getDevicePushTokenAsync()
+         if(!still())return
+         if(t.type!=="android"||typeof t.data!=="string"||!/^[A-Za-z0-9_:-]{40,512}$/.test(t.data))throw Error("Firebase unavailable")
+-        if(mode==="rotate"&&last.current?.token===t.data)return
+-        const r=await a.request("push-register",{installation:id,token:t.data},c.signal)
++        if(mode==="rotate"&&last.current?.token===t.data&&last.current.urgent===urgent)return
++        const r=await a.request("push-register",{installation:id,token:t.data,urgentNoticeScope:urgent},c.signal)
+         if(!r||typeof r!=="object"||!("registered" in r)||r.registered!==true)throw Error("Push registration not confirmed")
+-        if(still())last.current={token:t.data,at:Date.now()}
++        if(still())last.current={token:t.data,at:Date.now(),urgent}
+         mark("active")
+       }catch{mark("error")}
+       finally{if(current.current===c)current.current=null}
+@@ -157,7 +165,7 @@
+       const {identifier,content}=r.notification.request
+       if(recent===identifier)return
+       recent=identifier;Notifications.clearLastNotificationResponse()
+-      const route=parsePushRoute(content.data);if(route)navigate.current(route,cbtEventFromPush(content.data),replyRequestId(content.data)??undefined)
++      const route=parsePushRoute(content.data);if(route)navigate.current(route,cbtEventFromPush(content.data),replyRequestId(content.data)??undefined,campusNoticeFromPush(content.data))
+     }
+     const tap=Notifications.addNotificationResponseReceivedListener(response)
+     const initial=Notifications.getLastNotificationResponse();if(initial)response(initial)
+--- a/src/push-runtime.tsx
++++ b/src/push-runtime.tsx
+@@ -8,11 +8,15 @@
+ 
+ type PushState = ReturnType<typeof usePushNotifications>
+ const PushContext = createContext<PushState | null>(null)
++const CampusNoticeContext=createContext<{id:string|null;consume:(id:string)=>void}|null>(null)
++export const useCampusNoticeTap=()=>useContext(CampusNoticeContext)
+ 
+ export function PushRuntime({ children }: {children: ReactNode}) {
+   const nav = useRootNavigationState()
+-  const [pending,setPending] = useState<{route:PushRoute;cbtEvent?:string;replyId?:string}|null>(null)
+-  const selectPush=useCallback((route:PushRoute,cbtEvent?:string,replyId?:string)=>setPending({route,cbtEvent,replyId}),[])
++  const [pending,setPending] = useState<{route:PushRoute;cbtEvent?:string;replyId?:string;noticeId?:string}|null>(null)
++  const [noticeId,setNoticeId]=useState<string|null>(null)
++  const consume=useCallback((id:string)=>setNoticeId(previous=>previous===id?null:previous),[])
++  const selectPush=useCallback((route:PushRoute,cbtEvent?:string,replyId?:string,noticeId?:string)=>setPending({route,cbtEvent,replyId,noticeId}),[])
+   const push = usePushNotifications(selectPush,Boolean(nav?.key))
+   useEffect(() => {
+     if (!nav?.key || !pending) return
+@@ -20,10 +24,11 @@
+     setPending(null)
+     if(pending.route==="cbt")router.navigate({pathname:"/",params:{focus:"cbt",pushAt:String(Date.now()),cbtEvent:pending.cbtEvent??""}})
+     else if(pending.route==="tobix-ai")router.navigate({pathname:"/",params:{focus:"tobix-ai",replyId:pending.replyId??""}})
++    else if(pending.route==="campus-notice"&&pending.noticeId){setNoticeId(pending.noticeId);router.navigate("/")}
+     else router.navigate(target)
+   },[nav?.key,pending])
+   return <PushContext.Provider value={push}>
+-    {children}
++    <CampusNoticeContext.Provider value={{id:noticeId,consume}}>{children}</CampusNoticeContext.Provider>
+     {push.launchOffer&&<Modal transparent visible animationType="fade" onRequestClose={()=>push.chooseLaunch(false)}>
+       <View style={s.overlay}>
+         <View accessibilityViewIsModal style={s.sheet}>
+--- a/src/campus/workspace.tsx
++++ b/src/campus/workspace.tsx
+@@ -19,6 +19,7 @@
+ import { colors } from "../theme"
+ import { CampusContentScreen, type CampusContentTransport } from "./content-screen"
+ import { OfficialNotifications } from "../official/notifications"
++import { useCampusNoticeTap } from "../push-runtime"
+ import { RoomsV11 } from "./rooms-v11"
+ import { TalkScreen, type TalkRequest } from "./talk-v11"
+ import { RoommatesScreen, type RoommatesRequest } from "../roommates"
+@@ -43,6 +44,8 @@
+  const seenShare=useRef<typeof openShare>(openShare)
+  const contentHeld=useAppUpdates()?.contentHeld
+  const [alerts,setAlerts]=useState(false)
++ const campusNoticeTap=useCampusNoticeTap()
++ const [openingNotice,setOpeningNotice]=useState<{id:string;tap:number}>()
+  const [view,setView]=useState<CampusView>(openShare?.target.view??"home")
+  const resume=useResume(profile.email,view==="home",cbtHistory)
+  const [resumeOffline,setResumeOffline]=useState<string>()
+@@ -80,6 +83,12 @@
+    seenAi.current=openAiReply
+    setSelectedAiReply(openAiReply);setAlerts(false);navigate("tobix-ai")
+  },[openAiReply,delivery?.available,delivery?.job?.id,delivery?.receipt?.replyId,contentHeld,navigate])
++ useEffect(()=>{
++   if(!campusNoticeTap?.id||!content||contentHeld)return
++   const id=campusNoticeTap.id
++   navigate("campus");setOpeningNotice({id,tap:Date.now()});setAlerts(true)
++   campusNoticeTap.consume(id)
++ },[campusNoticeTap,content,contentHeld,navigate])
+  useFocusEffect(useCallback(()=>{
+    const listener=BackHandler.addEventListener("hardwareBackPress",()=>{
+      if(alerts){setAlerts(false);return true}
+@@ -107,8 +116,8 @@
+  if(view==="tobix-ai"&&tobixAi) return <TobixAiScreen key={profile.email.trim().toLowerCase()} accountEmail={profile.email} memoryProfile={{displayName:profile.displayName,campus:profile.campus}} request={tobixAi} delivery={delivery} onChatVisibility={onAiChatVisibility} selectedReplyId={selectedAiReply}
+    onBack={()=>navigate("campus")} onOpenSection={section=>navigate(section==="rooms"?"housing":section)}/>
+  return <>
+-   <CampusHeader onSettings={openSettings} onNotifications={content?()=>setAlerts(true):undefined}/>
+-   {alerts&&content&&<OfficialNotifications transport={content} accountKey={profile.email.trim().toLowerCase()} onBack={()=>setAlerts(false)}/>}
++   <CampusHeader onSettings={openSettings} onNotifications={content?()=>{setOpeningNotice(undefined);setAlerts(true)}:undefined}/>
++   {alerts&&content&&<OfficialNotifications openingNotice={openingNotice} transport={content} accountKey={profile.email.trim().toLowerCase()} onBack={()=>setAlerts(false)}/>}
+    <CampusScreenMotion scene={view} visible={!alerts} accessibilityElementsHidden={alerts} importantForAccessibility={alerts?"no-hide-descendants":"auto"} style={alerts?s.hidden:s.content}>
+      {(view==="campus"||subview)&&<View accessibilityRole="tabbar" style={s.segment}>
+        {([["news","News"],["housing","Rooms"],["talk","Chat"]] as const).map(([id,label])=><Pressable key={id} accessibilityRole="tab" accessibilityState={{selected:view===id}} onPress={()=>navigate(id)} style={[s.segmentButton,view===id&&s.segmentActive]}><Text style={view===id?s.segmentOn:s.segmentLabel}>{label}</Text></Pressable>)}
+--- a/src/official/notifications.tsx
++++ b/src/official/notifications.tsx
+@@ -1,13 +1,13 @@
+ import type { ComponentProps } from "react"
+ import { useEffect, useState } from "react"
+-import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native"
++import { ActivityIndicator, Linking, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native"
+ import { useSQLiteContext } from "expo-sqlite"
+ import type { CampusContentTransport, CampusDetail, CampusSummary } from "../campus/content-screen"
+ import { colors, surface, type } from "../theme"
+ import { Icon } from "../ui"
+ import { persistNoticeIds, readNoticeIds } from "./notice-store"
+ 
+-type Props = { transport: CampusContentTransport; accountKey: string; onBack: () => void }
++type Props = { transport: CampusContentTransport; accountKey: string; onBack: () => void; openingNotice?:{id:string;tap:number} }
+ type Load = "loading" | "ready" | "error"
+ type Tab = "all" | "unread"
+ 
+@@ -15,7 +15,7 @@
+   return <Inbox key={props.accountKey} {...props} />
+ }
+ 
+-function Inbox({ transport, accountKey, onBack }: Props) {
++function Inbox({ transport, accountKey, onBack, openingNotice }: Props) {
+   const db = useSQLiteContext()
+   const [rows, setRows] = useState<CampusSummary[]>([])
+   const [read, setRead] = useState(new Set<string>())
+@@ -23,12 +23,16 @@
+   const [state, setState] = useState<Load>("loading")
+   const [tab, setTab] = useState<Tab>("all")
+   const [reload, setReload] = useState(0)
+-  const [selected, select] = useState<string | null>(null)
++  const [selected, select] = useState<string | null>(openingNotice?.id??null)
+   const [detail, setDetail] = useState<CampusDetail | null>(null)
+   const [detailState, setDetailState] = useState<Load>("loading")
+   const [detailReload, setDetailReload] = useState(0)
+   const [saveError, setSaveError] = useState(false)
+   const [saving, setSaving] = useState(false)
++
++  useEffect(() => {
++    if(openingNotice?.id){select(openingNotice.id);setDetail(null);setDetailState("loading");setDetailReload(n=>n+1)}
++  },[openingNotice])
+ 
+   useEffect(() => {
+     let active = true
+@@ -96,6 +100,9 @@
+         {!!detail.label && <Text style={s.kicker}>{detail.label}</Text>}
+         <Text accessibilityRole="header" selectable style={s.title}>{detail.title}</Text>
+         <Text selectable style={s.copy}>{detail.body || detail.summary || "No additional details."}</Text>
++        {!!detail.officialSource&&<Pressable accessibilityRole="link" onPress={()=>void Linking.openURL(detail.officialSource!).catch(()=>{})} style={s.action}>
++          <Text style={s.link}>Read the official FUOYE notice</Text>
++        </Pressable>}
+       </View>}
+     </> : <>
+       <Text style={s.muted}>Published campus announcements appear here. This inbox works independently of phone push alerts.</Text>
+--- a/src/campus/content-screen.tsx
++++ b/src/campus/content-screen.tsx
+@@ -9,7 +9,7 @@
+ export const sectionNames = {talk:"Talk to Tobix",news:"School news",housing:"Accommodation"} as const
+ export type CampusSection=keyof typeof sectionNames
+ export type CampusSummary={id:string;title:string;summary:string;label?:string}
+-export type CampusDetail=CampusSummary&{body:string}
++export type CampusDetail=CampusSummary&{body:string;officialSource?:string}
+ export type CampusContentTransport={
+   list(section:CampusSection,signal:AbortSignal):Promise<CampusSummary[]>
+   detail(section:CampusSection,id:string,signal:AbortSignal):Promise<CampusDetail>
+--- a/src/official/gateway.ts
++++ b/src/official/gateway.ts
+@@ -13,6 +13,8 @@
+ const authOrigin = "https://hvilzrdcdcgtbxkkbjag.supabase.co"
+ export const schoolOrigin = "https://tobixfuoye.com.ng"
+ const api = schoolOrigin + "/api/unibix/v1"
++import {officialCampusSource} from "../push/urgent-campus"
++
+ const verifiedKey = (value:string) => /^sb_publishable_[A-Za-z0-9_-]{12,200}$/.test(value)
+ const actions = {
+   ub_beta_profile:"profile", ub_beta_complete_profile:"complete-profile", ub_beta_update_profile:"update-profile",
+@@ -301,7 +303,7 @@
+         const v=await this.rpc("ub_beta_content_detail",{p_section:section,p_id:id},signal)
+         const item=summary(v)
+         if(!object(v)||!str(v.body)||v.body.length>30000||item.id!==id)throw new Error("Invalid content")
+-        const detail:CampusDetail={...item,body:v.body,...parseRoomsExtras(v)}
++        const detail:CampusDetail={...item,body:v.body,...parseRoomsExtras(v),officialSource:section==="news"?officialCampusSource(v.officialSource):undefined}
+         return detail
+       },
+     }
+--- /dev/null
++++ b/src/push/urgent-campus.test.mjs
+@@ -0,0 +1,21 @@
++import assert from "node:assert/strict"
++import {test} from "node:test"
++import {campusNoticeFromPush,officialCampusSource,urgentNoticeScope} from "./urgent-campus.ts"
++import {parsePushRoute} from "./model.ts"
++const id="866341bc-52fb-4fcd-93dc-67d7d4d4016a"
++test("only validated notice payloads enter exact native notice path",()=>{
++  assert.equal(parsePushRoute({route:"campus-notice",noticeId:id}),"campus-notice")
++  assert.equal(campusNoticeFromPush({route:"campus-notice",noticeId:id}),id)
++  for(const value of ["/news", "https://evil.example/notice", null, 4])assert.equal(parsePushRoute({route:"campus-notice",noticeId:value}),null)
++  assert.equal(parsePushRoute({route:"cbt",noticeId:id}),"cbt")
++  assert.equal(campusNoticeFromPush({route:"cbt",noticeId:id}),undefined)
++})
++test("external reference constrained to official public URLs",()=>{
++  assert.equal(officialCampusSource("https://news.fuoye.edu.ng/exam-change"),"https://news.fuoye.edu.ng/exam-change")
++  for(const value of ["https://news.fuoye.edu.ng.example.com/exam", "https://fuoye.edu.ng@ex.org/exam", "http://fuoye.edu.ng/exam", "https://fuoye.edu.ng/exam?to=elsewhere", "https://fuoye.edu.ng/"])assert.equal(officialCampusSource(value),undefined)
++})
++test("blocked or unavailable Android alert channel never opts a device in",()=>{
++  assert.equal(urgentNoticeScope(undefined,0),false)
++  assert.equal(urgentNoticeScope(0,0),false)
++  assert.equal(urgentNoticeScope(4,0),"fuoye")
++})

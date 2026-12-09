@@ -4,6 +4,7 @@ import { hasTrustedAdminRole } from "@/lib/admin-role"
 import AnalyticsPanel from "./analytics-panel"
 import ReleasePanel from "./release-panel"
 import { UnibixPushPanel } from "./push-panel"
+import { UrgentCampusNoticePanel } from "./urgent-campus-notice-panel"
 import { AccommodationBookingsPanel } from "./accommodation-bookings-panel"
 import HostelReportsPanel from "./hostel-reports-panel"
 import { RoomReviewsModeration } from "./room-reviews-panel"
@@ -51,7 +52,8 @@ export default async function UniBixAdmin(){
       <div><p className="font-mono text-[11px] uppercase tracking-wider text-cyan-200">01 · Communications</p><h2 id="uni-admin-announcements" className="mt-1 text-xl font-bold tracking-tight">Campus announcements</h2></div>
       <p className="text-sm text-slate-300">Manual sends go only to eligible devices.</p>
      </div>
-     <UnibixPushPanel/>
+     <UnibixPushPanel />
+     <UrgentCampusNoticePanel />
     </section>
 
     <section id="android-releases" aria-labelledby="uni-admin-android" className="scroll-mt-5 space-y-3">
