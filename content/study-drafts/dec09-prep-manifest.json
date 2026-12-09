@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-09",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished private prep, do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "ACC 415",
+      "department": "Accounting",
+      "exam": "acc41509-1209-4900-8415-000000000001",
+      "resource": "acc41509-1209-4900-8415-000000000002",
+      "slug": "acc-415-business-policy-and-strategy",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/acc-415-business-policy-and-strategy",
+      "frozen": false,
+      "level": 400,
+      "semester": "first",
+      "catalog_ids": [
+        "fa926edf-3833-4832-9413-813cb6f62666"
+      ],
+      "questions": 100,
+      "digest": "7f1b9143a1d8118cb3b827c7700fa0e8",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "a32f34cdfe5bcfd3947a093ae8c236f8",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/",
+      "offline": {
+        "id": "acc-415-business-policy-strategy-practice-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "verified_unpublished",
+        "digest": "b9fcae9d6767965f6be5bd5c244d6790",
+        "scope": "ACC415 | 400L first semester | Business Policy and Strategy; independent representative offline practice"
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "GST 111",
+      "department": "Economics and Development Studies",
+      "exam": "da49e151-2c1c-4731-80f7-fd730df66a59",
+      "resource": "87c2f36a-6cdb-45e0-9388-893d91c24c5f",
+      "slug": "gst-111-speaking-evidence-and-technical-reports",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/gst-111-speaking-evidence-and-technical-reports",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "82e3fbe9-81c3-4bb8-a64d-d8f1976659e7"
+      ],
+      "questions": 100,
+      "digest": "7f02c80a032ceeba1f57c934d7820dc9",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "a2b7bff75b15c405b3f50ae7887c372d",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "supplemental_source": "https://fuoye.edu.ng/distance-learning/",
+      "offline": {
+        "id": "gst-111-speaking-and-technical-reports-practice-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "9463882a6160d44183d59683f2c94437",
+        "status": "verified_unpublished",
+        "scope": "100L first-semester GST 111 applied pronunciation, language, evidence, listening, public speaking and short technical reports"
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "GST 202",
+      "department": "Anatomy",
+      "exam": "6caeb1d2-d0ad-50eb-b8d2-5a25e3bae202",
+      "resource": "30e50d4f-690e-5288-8b4c-19edcfc9e202",
+      "slug": "gst-202-peace-studies-and-conflict-resolution",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/gst-202-peace-studies-and-conflict-resolution",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "8adb9b40-3129-45fe-bd8f-b58b0c95b745"
+      ],
+      "questions": 100,
+      "digest": "3a30e1fbfebe3d2fd366431322aa3816",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "37ff3e03c9953c17c59a464307be09ee",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-anatomy/",
+      "supplemental_source": "https://digitallibrary.un.org/record/4026222",
+      "offline": {
+        "id": "gst-202-peace-studies-conflict-resolution-practice-v1",
+        "version": 1,
+        "question_count": 16,
+        "digest": "193f3fdbf2d55aa3f9c3571a5f917433",
+        "status": "verified_unpublished",
+        "scope": "GST 202 | Anatomy | 200L second semester | representative applied conflict diagnosis, negotiation, mediation and agreement practice"
+      }
+    }
+  ],
+  "historical_offline_repairs": [
+    {
+      "code": "FSS 101",
+      "department": "Economics and Development Studies",
+      "level": 100,
+      "semester": "first",
+      "catalog_id": "f0602213-43a5-473d-830a-885f96943b96",
+      "exam": "2ef157f1-65ae-5d07-940d-c6b7f89a2ec6",
+      "resource": "ba8cd0f2-1e49-593b-a726-c55eb0b74323",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fss-101-mathematics-for-social-scientists",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "offline": {
+        "id": "fss-101-mathematics-for-social-scientists-practice-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "595744e866f0d559c82df460a1ae4349",
+        "status": "verified_unpublished",
+        "scope": "100L first-semester Mathematics for Social Scientists; 10 mapped topics, 2 independently authored questions per topic"
+      },
+      "counts_toward_release_lane": false
+    }
+  ],
+  "incomplete_candidates": [
+    {
+      "code": "GST 203",
+      "course_title": "Government, Society and Economy",
+      "department": "Accounting",
+      "catalog_id": "d2d5f9c4-35b8-49f8-b75f-d962a689261a",
+      "level": 200,
+      "semester": "first",
+      "target_lane": "0900",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/",
+      "supplemental_sources": [
+        "https://justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf",
+        "https://openstax.org/books/principles-economics-3e/pages/preface"
+      ],
+      "scope_note": "Do not map the separate same-code Feasibility Plan and Investment Decision-Making course. No official detailed syllabus was found; use representative original topics and do not label them past questions.",
+      "offline": {
+        "id": "gst-203-government-society-economy-practice-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "4fb3cfb430dfbd3a39a89dd5becdc020",
+        "status": "verified_unpublished",
+        "scope": "Accounting 200L first semester, 10 representative themes"
+      },
+      "counts_toward_release_lane": false,
+      "online_status": "not_staged"
+    }
+  ]
+}
