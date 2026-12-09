@@ -57,7 +57,7 @@ export async function POST(request: Request) {
     return reply({ error: "Forbidden." }, 403)
   try {
     const body = await readBody(request)
-    if (!body || !["status", "start", "submit"].includes(String(body.action))) return invalid()
+    if (!body || !["status", "start", "submit", "leaderboard"].includes(typeof body.action === "string" ? body.action : "")) return invalid()
     const who = await identity(request)
     if (!who) return reply({ error: "Sign in to your FUOYE student account." }, 401)
     const db = createServiceClient()
@@ -69,6 +69,11 @@ export async function POST(request: Request) {
       .map(value => value.trim().toLowerCase()).filter(value => uidPattern.test(value)))
     if (!roster.has(who.userId.toLowerCase()))
       return reply({ error: "Your account is not enrolled in this pilot." }, 403)
+    if (body.action === "leaderboard") {
+      const { data, error } = await db.rpc("unibix_cbt_leaderboard", { p_round: roundId })
+      if (error) return unavailable()
+      return reply({ standings: data })
+    }
     if (body.action === "status") {
       const { data, error } = await db.from("unibix_cbt_rounds")
         .select("title,state,opens_at,closes_at,duration_seconds").eq("id", roundId).maybeSingle()
@@ -92,7 +97,7 @@ export async function POST(request: Request) {
       })
     }
     if (result.error || !result.data) {
-      const known = result.error?.code === "P0001" ? errors[result.error.message] : null
+      const known = result.error?.code === "P0001" ? (Object.hasOwn(errors, result.error.message) ? errors[result.error.message] : null) : null
       return known ? reply({ error: known[0] }, known[1]) : unavailable()
     }
     return reply({ ...result.data, serverNow: new Date().toISOString() })
