@@ -498,5 +498,33 @@
         "scope": "BIO 204 | Anatomy 200L second semester | independent applied sampling, risk, inference and reporting practice"
       }
     }
+  ],
+  "incomplete_candidates": [
+    {
+      "lane": "0920",
+      "code": "ECN 207",
+      "department": "Economics and Development Studies",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "b28f3eef-dadf-49ac-ab48-130e9c4c77d6"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "status": "offline-staged-online-exam-and-guide-pending",
+      "offline": {
+        "pack_id": "ecn-207-structure-of-nigerian-economy-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "f1d9caf52064454e367cc9dcdc8c7594",
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "scope": "Original practice in value added, growth and rebasing, sector composition, farming and distribution, informal activity and labour, trade and currency, public accounts, and interpretation. Representative coverage; not official past questions.",
+        "content_sources": [
+          "https://www.nigerianstat.gov.ng/page/gdp-methodology",
+          "https://www.nigerianstat.gov.ng/page/nlfs-faq",
+          "https://microdata.nigerianstat.gov.ng/index.php/catalog/147/download/1256/GDP_Rebasing_2025_%20Final.pdf"
+        ]
+      }
+    }
   ]
 }
