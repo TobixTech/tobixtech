@@ -71,12 +71,15 @@ export async function guideApi(db:Database,action:StudyAction,payload:Params):Pr
  // An unpublished/invalid managed guide must never fall through to old bundled content.
  const guide=managed.registered?managed.guide:findBundledStudyGuide(slug)?.guide
  if(!guide)return fail(404)
- const chapters=guide.sections.map(section=>{
-   const detail="detail" in section&&Array.isArray(section.detail)?section.detail:[]
-   const check="check" in section?section.check:null
-   return {title:section.topic.trim().slice(0,200),body:[section.lesson,...detail,section.example,
-     ...(check?["Check yourself: "+check.prompt,"Answer: "+check.answer]:[])].join("\n\n")}
- })
+ const sections: ReadonlyArray<{
+   topic:string; lesson:string; example:string; detail?:readonly string[];
+   check?:{prompt:string;answer:string};
+ }> = guide.sections
+ const chapters=sections.map(({topic,lesson,example,detail,check})=>({
+   title:topic.trim().slice(0,200),
+   body:[lesson,...(detail??[]),example,
+     ...(check?["Check yourself: "+check.prompt,"Answer: "+check.answer]:[])].join("\n\n"),
+ }))
  // Never claim a download succeeded with partial/truncated course content.
  if(!chapters.length||chapters.length>100||chapters.some(c=>!c.title||!c.body.trim()||c.body.length>20_000)||chapters.reduce((n,c)=>n+c.title.length+c.body.length,0)>180_000)return fail(422)
  return reply({...item,id,chapters})
