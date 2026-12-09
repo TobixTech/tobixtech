@@ -112,5 +112,32 @@
       },
       "counts_toward_release_lane": false
     }
+  ],
+  "incomplete_candidates": [
+    {
+      "code": "GST 203",
+      "course_title": "Government, Society and Economy",
+      "department": "Accounting",
+      "catalog_id": "d2d5f9c4-35b8-49f8-b75f-d962a689261a",
+      "level": 200,
+      "semester": "first",
+      "target_lane": "0900",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/",
+      "supplemental_sources": [
+        "https://justice.gov.ng/wp-content/uploads/2020/09/Nigerian-Constitution.pdf",
+        "https://openstax.org/books/principles-economics-3e/pages/preface"
+      ],
+      "scope_note": "Do not map the separate same-code Feasibility Plan and Investment Decision-Making course. No official detailed syllabus was found; use representative original topics and do not label them past questions.",
+      "offline": {
+        "id": "gst-203-government-society-economy-practice-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "4fb3cfb430dfbd3a39a89dd5becdc020",
+        "status": "verified_unpublished",
+        "scope": "Accounting 200L first semester, 10 representative themes"
+      },
+      "counts_toward_release_lane": false,
+      "online_status": "not_staged"
+    }
   ]
 }
