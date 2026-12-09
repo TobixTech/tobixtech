@@ -90,5 +90,27 @@
         "scope": "GST 202 | Anatomy | 200L second semester | representative applied conflict diagnosis, negotiation, mediation and agreement practice"
       }
     }
+  ],
+  "historical_offline_repairs": [
+    {
+      "code": "FSS 101",
+      "department": "Economics and Development Studies",
+      "level": 100,
+      "semester": "first",
+      "catalog_id": "f0602213-43a5-473d-830a-885f96943b96",
+      "exam": "2ef157f1-65ae-5d07-940d-c6b7f89a2ec6",
+      "resource": "ba8cd0f2-1e49-593b-a726-c55eb0b74323",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fss-101-mathematics-for-social-scientists",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "offline": {
+        "id": "fss-101-mathematics-for-social-scientists-practice-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "595744e866f0d559c82df460a1ae4349",
+        "status": "verified_unpublished",
+        "scope": "100L first-semester Mathematics for Social Scientists; 10 mapped topics, 2 independently authored questions per topic"
+      },
+      "counts_toward_release_lane": false
+    }
   ]
 }
