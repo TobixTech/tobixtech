@@ -497,9 +497,7 @@
         "digest": "389f9ef8661679de10dcfa82d5bbbb55",
         "scope": "BIO 204 | Anatomy 200L second semester | independent applied sampling, risk, inference and reporting practice"
       }
-    }
-  ],
-  "incomplete_candidates": [
+    },
     {
       "lane": "0920",
       "code": "ECN 207",
@@ -511,7 +509,6 @@
         "b28f3eef-dadf-49ac-ab48-130e9c4c77d6"
       ],
       "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
-      "status": "offline-staged-online-exam-and-guide-pending",
       "offline": {
         "pack_id": "ecn-207-structure-of-nigerian-economy-i-offline-v1",
         "version": 1,
@@ -524,7 +521,17 @@
           "https://www.nigerianstat.gov.ng/page/nlfs-faq",
           "https://microdata.nigerianstat.gov.ng/index.php/catalog/147/download/1256/GDP_Rebasing_2025_%20Final.pdf"
         ]
-      }
+      },
+      "exam": "ec0207a0-1207-4a20-8207-000000000001",
+      "resource": "ec0207a0-1207-4a20-8207-000000000002",
+      "slug": "ecn-207-structure-of-nigerian-economy-i-reading-economic-evidence",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ecn-207-structure-of-nigerian-economy-i-reading-economic-evidence",
+      "questions": 100,
+      "digest": "11ae6deeec0355e65dfda834a0eb8f05",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "8bc92368d36633f16186466ad8166659",
+      "scope": "Original representative applications and analysis for the verified FUOYE course; not official past questions."
     }
-  ]
+  ],
+  "incomplete_candidates": []
 }
