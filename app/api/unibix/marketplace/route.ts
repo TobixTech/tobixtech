@@ -89,6 +89,7 @@ export async function POST(request:Request){
     const page=pageNumber(v.page)
     if(page===null)return invalid()
     const offset=page*limit, more=(length:number)=>length>limit&&page<49
+    if(action==="draft-id")return reply({id:crypto.randomUUID()})
     if(action==="browse"){
       const category=v.category===undefined?null:stringIn(v.category,categories)
       const campus=v.campus===undefined?null:stringIn(v.campus,campuses)
