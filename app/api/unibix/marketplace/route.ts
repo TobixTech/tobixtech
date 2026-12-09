@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { hasTrustedAdminRole } from "@/lib/admin-role"
-import { mobileIdentity, uidPattern } from "@/lib/unibix/identity"
+import { authOrigin,mobileIdentity,uidPattern } from "@/lib/unibix/identity"
 import { ownedProfile } from "@/lib/unibix/profile"
 
 export const runtime = "nodejs"
@@ -58,6 +58,9 @@ async function authenticate(request:Request){
     const who=await mobileIdentity(request)
     return who?{who,admin:false}:null
   }
+  const authUrl=process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/,"")
+  const dbUrl=(process.env.SUPABASE_URL??authUrl)?.replace(/\/$/,"")
+  if(authUrl!==authOrigin||dbUrl!==authOrigin)return null
   const auth=await createClient()
   const {data:{user},error}=await auth.auth.getUser()
   const email=user?.email?.trim().toLowerCase()
@@ -112,8 +115,8 @@ export async function POST(request:Request){
     if(action==="moderation-queue"){
       const [pending,open]=await Promise.all([
         db.from(listings).select(ownCards).eq("state","pending").order("updated_at").order("id").range(offset,offset+limit),
-        db.from(reports).select("listing_id,reason,created_at,unibix_marketplace_listings!inner("+ownCards+")")
-          .is("resolved_at",null).order("created_at").order("listing_id").order("reporter_id").range(offset,offset+limit),
+        db.from(reports).select("id,listing_id,reason,created_at,unibix_marketplace_listings!inner("+ownCards+")")
+          .is("resolved_at",null).order("created_at").order("id").range(offset,offset+limit),
       ])
       if(pending.error||open.error)return unavailable()
       return reply({items:pending.data.slice(0,limit),reports:open.data.slice(0,limit),hasMore:more(Math.max(pending.data.length,open.data.length))})
@@ -163,9 +166,9 @@ export async function POST(request:Request){
       return error?unavailable():data?reply({item:data}):changed()
     }
     if(action==="resolve-reports"){
-      const {error}=await db.from(reports).update({resolved_at:new Date().toISOString(),resolved_by:actor})
-        .eq("listing_id",id).is("resolved_at",null)
-      return error?unavailable():reply({ok:true})
+      const {data,error}=await db.from(reports).update({resolved_at:new Date().toISOString(),resolved_by:actor})
+        .eq("id",id).is("resolved_at",null).select("id").maybeSingle()
+      return error?unavailable():data?reply({ok:true}):changed()
     }
     if(action==="report"){
       const reason=stringIn(v.reason,reasons)
