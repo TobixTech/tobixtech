@@ -3,7 +3,7 @@ import { useCallback,useEffect,useRef,useState, type FormEvent } from "react"
 
 type Item={id:string;title:string;description:string;category:string;campus:string;condition:string;price_naira:number;state?:string;revision?:number;moderation_note?:string|null}
 type Inquiry={id:string;listing_id:string;initial_message:string;seller_reply:string|null;unibix_marketplace_listings:{title:string;state:string}}
-type Report={listing_id:string;reason:string;unibix_marketplace_listings:Item}
+type Report={id:string;listing_id:string;reason:string;unibix_marketplace_listings:Item}
 type Mode="browse"|"mine"|"buyer"|"seller"|"moderation-queue"
 type Form={title:string;description:string;category:string;campus:string;condition:string;price:string}
 type Args={action:string;[key:string]:unknown}
@@ -73,7 +73,7 @@ export function MarketplaceClient({admin}:{admin:boolean}){
    </div>}
    {mode==="mine"&&<form onSubmit={save} className="grid gap-3 rounded-xl border p-4">
      <h2 className="text-lg font-bold">{editing?"Edit listing draft":"Create a listing"}</h2>
-     <p className="text-sm text-muted-foreground">Leave out contact details, payment information, and links. Only approved listings become visible to other students.</p>
+     <p className="text-sm text-muted-foreground">Leave out contact details, payment information, and links. Only approved listings become visible to other students. Do not list dangerous or regulated items.</p>
      <label>Title <input className={control} required minLength={5} maxLength={80} value={form.title} onChange={e=>formEdit("title",e.target.value)}/></label>
      <label className="grid gap-1">Description <textarea className={control} required minLength={10} maxLength={600} value={form.description} onChange={e=>formEdit("description",e.target.value)}/></label>
      <label>Price (₦) <input className={control} required type="number" min={1} max={1000000} step={1} value={form.price} onChange={e=>formEdit("price",e.target.value)}/></label>
@@ -112,13 +112,13 @@ export function MarketplaceClient({admin}:{admin:boolean}){
        {note(x.id,"Private reply")}{btn("Reply",()=>void run({action:"reply",id:x.id,message:text[x.id]},"Private reply sent."))}
      </div>:<p>Waiting for the seller to respond.</p>}
    </article>)}
-   {!loading&&reports.map((r,i)=>{
+   {!loading&&reports.map(r=>{
      const x=r.unibix_marketplace_listings
-     return <article key={r.listing_id+":"+i} className="space-y-2 rounded-xl border p-4">
+     return <article key={r.id} className="space-y-2 rounded-xl border p-4">
        <h2 className="font-semibold">Reported listing: {x.title}</h2><p>{names(reasonNames,r.reason)} · {x.state}</p><p>{x.description}</p>
        <div className="flex flex-wrap gap-2">{note("report-"+x.id,"Reason for hiding")}
          {["published","sold"].includes(x.state??"")&&btn("Hide listing",()=>void run({action:"moderate",decision:"hide",id:x.id,revision:x.revision,note:text["report-"+x.id]},"Listing hidden."))}
-         {btn("Resolve reports",()=>void run({action:"resolve-reports",id:x.id},"Open reports for this listing were resolved."))}
+         {btn("Resolve this report",()=>void run({action:"resolve-reports",id:r.id},"This report was resolved."))}
        </div>
      </article>
    })}
