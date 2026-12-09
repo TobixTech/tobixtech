@@ -27,7 +27,8 @@ export async function POST(req:Request) {
     try{v=JSON.parse(raw)}catch{return reply({error:"Invalid request"},400)}
     if(!v||typeof v!=="object"||Array.isArray(v))return reply({error:"Invalid request"},400)
     if(v.action==="status"&&!v.id)return reply({enabled:enabled()})
-    if(!enabled()&&v.action!=="status")return reply({error:"Urgent FUOYE sending is disabled."},503)
+    // Reviewing eligible devices does not queue or send an alert.
+    if(!enabled()&&v.action!=="status"&&v.action!=="preview")return reply({error:"Urgent FUOYE sending is disabled."},503)
     const db=createServiceClient(),actor=user.id
     if(v.action==="preview") {
       const slug=typeof v.slug==="string"?v.slug.trim():"",source=officialFuoyeSource(v.source)
