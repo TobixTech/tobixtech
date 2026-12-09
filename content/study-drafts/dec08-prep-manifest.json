@@ -189,7 +189,15 @@
       "questions": 100,
       "digest": "39b40e89eb68f7ea78419e667c878d8c",
       "reader_md5": "660c0a657395ae0f983d1e96a9dbffaa",
-      "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/"
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/",
+      "offline": {
+        "pack_id": "pad-208-local-government-operations-practice-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "digest": "d1bd84d9ba06ba3b23b3563788b8ab93",
+        "scope": "Two independently authored questions per topic across the ten exact PAD 208 Introduction to Local Government Administration guide topics; FUOYE Public Administration 200L second semester."
+      }
     },
     {
       "lane": "0900",
