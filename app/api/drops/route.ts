@@ -2,6 +2,7 @@ import { createCipheriv, randomBytes } from "node:crypto"
 import { NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { mobileIdentity } from "@/lib/unibix/identity"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -18,7 +19,12 @@ function json(body: unknown, status = 200) {
   return NextResponse.json(body, { status, headers: HEADERS })
 }
 
-async function signedIn() {
+async function signedIn(request: Request) {
+  if (request.headers.has("authorization")) {
+    if (process.env.UNIBIX_NATIVE_DROPS_ENABLED !== "1") return null
+    const identity = await mobileIdentity(request)
+    return identity ? { id: identity.userId } : null
+  }
   const session = await createClient()
   const { data: { user }, error } = await session.auth.getUser()
   return error || !user || user.is_anonymous || !user.email_confirmed_at ? null : user
@@ -95,7 +101,7 @@ function claimError(error: { message?: string }) {
 
 export async function GET(request: Request) {
   try {
-    const user = await signedIn()
+    const user = await signedIn(request)
     if (!user) return json({ error: "Sign in to check your drop." }, 401)
     const params = new URL(request.url).searchParams
     const explicit = params.get("award")
@@ -124,9 +130,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  if (!validOrigin(request)) return json({ error: "Invalid request origin." }, 403)
+  if (!request.headers.has("authorization") && !validOrigin(request)) return json({ error: "Invalid request origin." }, 403)
   try {
-    const user = await signedIn()
+    const user = await signedIn(request)
     if (!user) return json({ error: "Sign in to claim your drop." }, 401)
     const body = await bodyObject(request)
     const uuid = body?.award_id
