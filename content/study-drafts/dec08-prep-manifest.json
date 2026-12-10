@@ -335,6 +335,34 @@
         "status": "staged-unpublished",
         "scope": "Guest charges, folios, recognition, inventory, card settlement, reconciliation, room indicators, contribution, budgets, controls and adjustments."
       }
+    },
+    {
+      "lane": "0900",
+      "code": "YOR 105",
+      "department": "Linguistics And Languages",
+      "exam": "c7310500-1208-4a20-8105-000000000002",
+      "resource": "c7310500-1208-4a20-8105-000000000003",
+      "slug": "yor-105-introduction-to-yoruba-sociolinguistics-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/yor-105-introduction-to-yoruba-sociolinguistics-i",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "c7310500-1208-4a20-8105-000000000001"
+      ],
+      "questions": 100,
+      "digest": "29ad8e8805009519662adaceeb9192ae",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "f3f167a255645ca3341c2a9c59599d5b",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "scope": "Yoruba stream, representative introductory sociolinguistics applications; no claim of an official syllabus or past questions.",
+      "offline": {
+        "pack_id": "yor-105-yoruba-sociolinguistics-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "6e3fc3e378df9590eeb11456a854cda1",
+        "status": "staged-unpublished-awaiting-app-delivery-check"
+      }
     }
   ],
   "incomplete_candidates": []
