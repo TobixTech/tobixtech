@@ -308,5 +308,24 @@
         ]
       }
     }
+  ],
+  "incomplete_candidates": [
+    {
+      "lane": "0900",
+      "code": "FUOYE-HTM-111",
+      "department": "Hospitality and Tourism Management",
+      "level": 100,
+      "semester": "first",
+      "official_course_source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+      "status": "offline draft only; catalog mapping and paired online CBT/reader not yet created",
+      "offline": {
+        "pack_id": "fuoye-htm-111-hospitality-accounting-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "b0e4f3eb507d5388f0d8122275ec7506",
+        "status": "staged-unpublished",
+        "scope": "Guest charges, folios, recognition, inventory, card settlement, reconciliation, room indicators, contribution, budgets, controls and adjustments."
+      }
+    }
   ]
 }
