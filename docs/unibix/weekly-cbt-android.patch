@@ -267,10 +267,10 @@
 +
 --- /dev/null
 +++ b/src/campus/batch-entry.tsx
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,41 @@
 +
 +import {useCallback,useEffect,useState} from "react"
-+import { Modal } from "react-native"
++import { Modal, Text, View } from "react-native"
 +import { SafeAreaView } from "react-native-safe-area-context"
 +import { Button } from "../ui"
 +import { colors } from "../theme"
@@ -279,7 +279,8 @@
 +import { MarketplaceScreen,type MarketplaceRequest } from "../marketplace/screen"
 +
 +export function CampusBatchEntry({gateway,feature}:{gateway:SchoolGateway;feature:"anonymous-talk"|"marketplace"}){
-+ const [available,setAvailable]=useState(false),[open,setOpen]=useState(false)
++ const [status,setStatus]=useState<"loading"|"ready"|"unavailable">("loading"),[open,setOpen]=useState(false)
++ const [retry,setRetry]=useState(0)
 + const talk=useCallback<AnonymousTalkRequest>((action,args,signal)=>gateway.anonymousTalk(action,args,signal),[gateway])
 + const market=useCallback<MarketplaceRequest>((input,signal)=>gateway.marketplace(input,signal),[gateway])
 + const newDraftId=useCallback(async()=>{
@@ -289,13 +290,17 @@
 + },[market])
 + useEffect(()=>{
 +   const control=new AbortController()
++   setStatus("loading")
 +   const job=feature==="anonymous-talk"?talk("list",{offset:0},control.signal):market({action:"browse",page:0},control.signal)
-+   void job.then(()=>{if(!control.signal.aborted)setAvailable(true)},()=>{})
++   void job.then(()=>{if(!control.signal.aborted)setStatus("ready")},()=>{if(!control.signal.aborted)setStatus("unavailable")})
 +   return ()=>control.abort()
-+ },[feature,talk,market])
-+ if(!available)return null
++ },[feature,talk,market,retry])
++ const label=feature==="anonymous-talk"?"Anonymous Tobix Talk":"Buy/Sell marketplace"
 + return <>
-+   <Button label={feature==="anonymous-talk"?"Anonymous Tobix Talk":"Buy/Sell marketplace"} onPress={()=>setOpen(true)}/>
++   <View style={{gap:8}}>
++     <Button label={status==="loading"?`Checking ${label}…`:label} onPress={()=>setOpen(true)} disabled={status!=="ready"}/>
++     {status==="unavailable"&&<><Text accessibilityRole="alert" style={{color:colors.muted}}>This feature couldn’t load. Check your connection and try again.</Text><Button label="Try again" onPress={()=>setRetry(x=>x+1)}/></>}
++   </View>
 +   <Modal visible={open} onRequestClose={()=>setOpen(false)} animationType="slide">
 +     <SafeAreaView style={{flex:1,backgroundColor:colors.bg}}>
 +       {open&&(feature==="anonymous-talk"?<AnonymousTalkScreen request={talk} onBack={()=>setOpen(false)}/>:<MarketplaceScreen request={market} onBack={()=>setOpen(false)} newDraftId={newDraftId}/>)}
