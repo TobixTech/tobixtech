@@ -36,9 +36,7 @@
           "https://www.census.gov/programs-surveys/popest/about/glossary.html"
         ]
       }
-    }
-  ],
-  "incomplete_candidates": [
+    },
     {
       "lane": "0900",
       "code": "LIN 109",
@@ -50,7 +48,6 @@
         "c73b1090-1210-4a20-8109-000000000001"
       ],
       "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
-      "status": "offline-staged-online-exam-and-guide-pending",
       "offline": {
         "pack_id": "lin-109-advanced-english-grammar-in-context-offline-v1",
         "version": 1,
@@ -63,7 +60,17 @@
           "https://dictionary.cambridge.org/uk/grammar/british-grammar/reported-speech-indirect-speech",
           "https://owl.purdue.edu/owl/general_writing/mechanics/sentence_clarity.html"
         ]
-      }
+      },
+      "exam": "c73b1090-1210-4a20-8109-000000000002",
+      "resource": "c73b1090-1210-4a20-8109-000000000003",
+      "slug": "lin-109-advanced-english-grammar-in-context",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/lin-109-advanced-english-grammar-in-context",
+      "questions": 100,
+      "digest": "70bcf11174302d376333bf05f1c39157",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "763ce901c155bca22ec9624b2c31b9fc",
+      "scope": "Exact FUOYE course mapping; original representative applications, not official past questions or comprehensive syllabus claim."
     }
-  ]
+  ],
+  "incomplete_candidates": []
 }
