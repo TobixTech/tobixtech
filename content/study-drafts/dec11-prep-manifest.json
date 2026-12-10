@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-11",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished private prep, do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0920",
+      "code": "FUOYE-HTM 211",
+      "department": "Hospitality And Tourism Management",
+      "exam": "c7312110-1211-4a20-8211-000000000002",
+      "resource": "c7312110-1211-4a20-8211-000000000003",
+      "slug": "fuoye-htm-211-event-management",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-htm-211-event-management",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c7312110-1211-4a20-8211-000000000001"
+      ],
+      "questions": 100,
+      "digest": "0348cfd123f6fd616d07c30ef7b49800",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "bank_json_md5": "3ca7cc53c362fba19081a916d8b033e2",
+      "reader_md5": "69c46662f4c819edc02df82dbc652c3d",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+      "scope": "Original representative practice, not official past questions or a full official syllabus. Course identity verified; event operations references are not Nigerian law.",
+      "offline": {
+        "pack_id": "fuoye-htm-211-event-management-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "digest": "6e91a4a89df3d828e849c2ab4e252dc6",
+        "scope": "Independent event management practice across ten topics.",
+        "content_sources": [
+          "https://www.hse.gov.uk/event-safety/getting-started.htm",
+          "https://www.hse.gov.uk/event-safety/venue-site-design.htm",
+          "https://www.hse.gov.uk/event-safety/managing-an-event.htm",
+          "https://www.hse.gov.uk/event-safety/incidents-and-emergencies.htm"
+        ]
+      }
+    }
+  ],
+  "incomplete_candidates": []
+}
