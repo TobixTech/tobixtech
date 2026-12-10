@@ -374,7 +374,18 @@
       "digest": "9fc5aefcedd4fffad6245d175706c17f",
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "reader_md5": "70613302eafb13fd9b286e57283f0b65",
-      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/"
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/",
+      "offline": {
+        "pack_id": "fin-205-business-statistics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "ce6aa4a5d5f25cc986fe4ee8632df4be",
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "scope": "Exact FIN 205 200L first-semester Banking and Finance bank's ten topics, independent business examples.",
+        "content_sources": [
+          "https://openstax.org/books/introductory-business-statistics-2e/pages/1-introduction"
+        ]
+      }
     },
     {
       "lane": "0920",
