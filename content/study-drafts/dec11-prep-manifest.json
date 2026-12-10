@@ -41,5 +41,32 @@
       }
     }
   ],
-  "incomplete_candidates": []
+  "incomplete_candidates": [
+    {
+      "lane": "0900",
+      "code": "FRN 105",
+      "department": "Linguistics And Languages",
+      "official_title": "Introduction to French Phonetics I",
+      "catalog_ids": [
+        "c7310500-1211-4a20-8105-000000000001"
+      ],
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "scope": "Representative introductory French phonetics, not official past questions or a detailed FUOYE syllabus.",
+      "status": "protected-offline-pack-and-key-free-reader-draft-online-bank-pending",
+      "offline": {
+        "pack_id": "frn-105-french-phonetics-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished",
+        "digest": "c4ad885cc7dc877215b23643a84408dd",
+        "content_sources": [
+          "https://www.internationalphoneticassociation.org/content/ipa-chart",
+          "https://liberalarts.utexas.edu/eue/courses/slavic-course-spotlights.html"
+        ]
+      }
+    }
+  ]
 }
