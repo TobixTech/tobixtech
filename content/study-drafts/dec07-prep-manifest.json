@@ -531,6 +531,33 @@
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "reader_md5": "8bc92368d36633f16186466ad8166659",
       "scope": "Original representative applications and analysis for the verified FUOYE course; not official past questions."
+    },
+    {
+      "lane": "0920",
+      "code": "MLS 101",
+      "exam": "c7310100-1207-4a20-8101-000000000002",
+      "resource": "c7310100-1207-4a20-8101-000000000003",
+      "slug": "mls-101-scope-and-applications-of-medical-laboratory-science",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/mls-101-scope-and-applications-of-medical-laboratory-science",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "c7310100-1207-4a20-8101-000000000001"
+      ],
+      "questions": 100,
+      "digest": "c6ab93ed4caf6993ca9996d08bf0f4ce",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "cf31fb449c2b6adc71eed8cdefcb626a",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-medical-laboratory-science/",
+      "scope": "Medical Laboratory Science, original introductory applications and quality systems; not official past questions.",
+      "offline": {
+        "pack_id": "mls-101-laboratory-scope-and-quality-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "f63b3dac25e897e62790dd28a2d1828c",
+        "status": "staged-unpublished-awaiting-app-delivery-check"
+      }
     }
   ],
   "incomplete_candidates": []
