@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic"
 const listings = "unibix_marketplace_listings"
 const inquiries = "unibix_marketplace_inquiries"
 const reports = "unibix_marketplace_reports"
-const cards = "id,category,campus,title,description,condition,price_naira,published_at"
+const cards = "id,category,campus,title,description,condition,price_naira,published_at,move_out_sale"
 const ownCards = cards + ",state,revision,updated_at,moderation_note"
 const inquirySelect = "id,listing_id,initial_message,seller_reply,created_at,replied_at,unibix_marketplace_listings!inner(title,state)"
 const categories = ["textbooks","room-essentials","electronics","other"] as const
@@ -93,12 +93,13 @@ export async function POST(request:Request){
     if(action==="browse"){
       const category=v.category===undefined?null:stringIn(v.category,categories)
       const campus=v.campus===undefined?null:stringIn(v.campus,campuses)
-      if(v.category!==undefined&&!category||v.campus!==undefined&&!campus)return invalid()
+      if(v.category!==undefined&&!category||v.campus!==undefined&&!campus||v.moveOut!==undefined&&typeof v.moveOut!=="boolean")return invalid()
       let query=db.from(listings).select(cards).eq("state","published")
       if(category)query=query.eq("category",category)
       if(campus)query=query.eq("campus",campus)
+      if(v.moveOut===true)query=query.eq("move_out_sale",true).order("price_naira")
       const {data,error}=await query.order("published_at",{ascending:false}).order("id",{ascending:false}).range(offset,offset+limit)
-      return error?unavailable():reply({items:data.slice(0,limit),hasMore:more(data.length)})
+      return error?unavailable():reply({items:data.slice(0,limit),hasMore:more(data.length),moveOutAvailable:true})
     }
     if(action==="mine"){
       const {data,error}=await db.from(listings).select(ownCards).eq("seller_id",actor)
@@ -131,7 +132,8 @@ export async function POST(request:Request){
       const price=v.priceNaira
       if(!title||!description||!category||!campus||!condition||typeof price!=="number"||!Number.isInteger(price)||price<1||price>1000000)
         return reply({error:"Use a title, description, category, condition, and a whole-naira price. Leave out phone numbers, links, and payment details."},400)
-      const fields={title,description,category,campus,condition,price_naira:price}
+      if(v.moveOutSale!==undefined&&typeof v.moveOutSale!=="boolean")return invalid()
+      const fields={title,description,category,campus,condition,price_naira:price,...(typeof v.moveOutSale==="boolean"?{move_out_sale:v.moveOutSale}:{})}
       if(action==="create"){
         const {data,error}=await db.from(listings).insert({id,seller_id:actor,...fields}).select(ownCards).single()
         if(error?.code==="23505"){
