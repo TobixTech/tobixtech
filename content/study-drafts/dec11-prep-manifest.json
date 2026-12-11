@@ -145,6 +145,56 @@
           "https://plato.stanford.edu/entries/skepticism-ancient/"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "AGG 101",
+      "department": "Animal Production And Health",
+      "exam": "fc93074c-dc72-48d1-9a78-e95ba70fe6e0",
+      "resource": "29b65544-cd44-4690-9942-80c85a010ccd",
+      "slug": "agg-101-introduction-to-agriculture-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/agg-101-introduction-to-agriculture-i",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "7fe92621-903e-4fdb-9b4f-116277802269"
+      ],
+      "questions": 100,
+      "digest": "c2ce122598fba182e46c9694907df047",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "6eb0e755d9bdf665f9b420e673c2464e",
+      "topics": [
+        "Farm systems",
+        "Soil",
+        "Establishment",
+        "Water",
+        "Crop husbandry",
+        "Pest management",
+        "Livestock systems",
+        "Harvest and storage",
+        "Farm records and economics",
+        "Sustainability and evidence"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-production-and-health/",
+      "scope": "Representative original first-semester introductory agriculture practice; official FUOYE course identity with general extension sources for the topic selection.",
+      "offline": {
+        "pack_id": "agg-101-introduction-to-agriculture-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "b49878c514474016e99a5219a4c09101",
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "scope": "Independent introductory agriculture practice matched to the ten guide topics.",
+        "content_sources": [
+          "https://extension.psu.edu/business-and-operations/starting-a-farm/introduction-to-agronomy",
+          "https://www.fao.org/conservation-agriculture/en/",
+          "https://extension.umn.edu/agriculture/crop-production/small-grains/soil-crusting-and-emergence-problems",
+          "https://ag.purdue.edu/department/hla/extension/extension-publications-library/ext-pubs/ho-341-w.html",
+          "https://cropsandsoils.extension.wisc.edu/files/2024/03/025-2024-FS-Carrying-Capacity-2.pdf",
+          "https://extension.psu.edu/keeping-produce-fresh-best-practices-for-producers",
+          "https://www.fao.org/4/w7365e/w7365e07.htm"
+        ]
+      }
     }
   ],
   "incomplete_candidates": []
