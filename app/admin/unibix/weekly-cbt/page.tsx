@@ -1,15 +1,27 @@
-import { notFound } from "next/navigation"
-import { createClient } from "@/lib/supabase/server"
-import { hasTrustedAdminRole } from "@/lib/admin-role"
+import Link from "next/link"
+import { requireUniBixAdmin } from "../admin-access"
+import { createServiceClient } from "@/lib/supabase/service"
+import { readWeeklyLaunch } from "@/lib/unibix/launch-controls"
+import { WeeklyChallengeEditor } from "./editor"
 import { WeeklyStandingsAdmin } from "./standings"
 
 export const dynamic = "force-dynamic"
-export default async function Page(){
-  if(process.env.UNIBIX_WEEKLY_CBT_ENABLED!=="1")notFound()
-  const auth=await createClient()
-  const {data:{user},error}=await auth.auth.getUser()
-  if(error||!user||user.is_anonymous||!user.email_confirmed_at||!hasTrustedAdminRole(user))notFound()
+
+export default async function Page() {
+  await requireUniBixAdmin()
+  const db = createServiceClient()
+  const [rounds, launch] = await Promise.all([
+    db.from("unibix_cbt_rounds").select("id,title,state,opens_at,closes_at,duration_seconds").order("opens_at", { ascending: false }).limit(75),
+    readWeeklyLaunch(db),
+  ])
   return <main className="space-y-5">
-    <WeeklyStandingsAdmin/>
+    <header className="space-y-2 rounded-2xl border border-slate-700 bg-slate-900 p-5">
+      <h1 className="text-2xl font-bold">Weekly CBT challenges</h1>
+      <p className="text-slate-300">Save a draft, schedule it, then open it to students from feature controls.</p>
+      <Link href="/admin/unibix/features" className="text-cyan-200 underline">Student access is {launch.enabled ? "active" : "paused"}</Link>
+    </header>
+    {rounds.error ? <p role="alert">Couldn’t load challenges.</p>
+      : <WeeklyChallengeEditor rounds={rounds.data} selected={launch.roundId}/>}
+    <WeeklyStandingsAdmin key={launch.roundId}/>
   </main>
 }

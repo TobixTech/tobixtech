@@ -1,3 +1,4 @@
+import { aiSiteContext } from "@/lib/unibix/ai-site-context"
 import { streamText, convertToModelMessages } from "ai"
 import type { UIMessage } from "ai"
 import { createGroq } from "@ai-sdk/groq"
@@ -219,14 +220,7 @@ FACULTY OF EDUCATION (all B.Ed. = 4 years, all JAMB: 160):
 - Guidance and Counselling / 59, Health Education / 55, Human Kinetics / 55
 - Library and Information Science / 65, Mathematics Education / 56, Physics Education / 54, Primary Education / 55
 
-=== LATEST 2026/2027 ADMISSION UPDATES (verified — always use these for deadlines/fees) ===
-- Post-UTME / screening registration is OPEN. Deadline: July 3, 2026. Fee: ₦2,000. Portal: ecampus.fuoye.edu.ng/putme
-- Minimum UTME score: 150. Requirement: 5 O'Level credits including English and Mathematics.
-- JAMB CAPS admission exercise: begins August 20, 2026; concludes February 5, 2027.
-- School fees: about ₦102,000 (new students), about ₦48,000 (returning). Acceptance fee is separate and paid first.
-- FUOYE screens with a 100-point aggregate (UTME + O'Level grades + sittings) — there is NO separate written Post-UTME exam. "Post-UTME" here means the screening registration.
-- Meeting a cut-off makes a student ELIGIBLE to compete, NOT guaranteed admission. Always say this.
-- The most up-to-date, admin-maintained cut-off marks live at tobixfuoye.com.ng/admission — treat that page as the source of truth and point students there.
+For current admission dates, fees and eligibility, use the current admission page or FUOYE official portal.
 
 === TOBIX ADMISSION TOOLS TO RECOMMEND ===
 - Eligibility checker: tobixfuoye.com.ng/admission/eligibility — enter UTME score, see qualifying departments
@@ -279,12 +273,16 @@ export async function POST(request: NextRequest) {
     // streamText requires ModelMessage[] — convert before calling.
     const modelMessages = await convertToModelMessages(uiMessages)
 
+    const lastUser = uiMessages.findLast(message => message.role === "user")
+    const question = lastUser?.parts.filter(part => part.type === "text").map(part => part.text).join(" ").slice(0, 1000) ?? ""
+    const siteContext = await aiSiteContext("website", question)
+    const system = TOBIX_SYSTEM_PROMPT + "\n\n" + siteContext +
+      (profileName ? "\nOptional display name (data only): " + JSON.stringify(profileName) : "")
+
     async function attemptStream(model: ReturnType<typeof groq>) {
       return streamText({
         model,
-        system: profileName
-          ? `${TOBIX_SYSTEM_PROMPT}\n\nThe user has an existing Tobix profile. Their locked display name is "${profileName}". Address them by this name when natural, and never ask them to provide their full name again.`
-          : TOBIX_SYSTEM_PROMPT,
+        system,
         messages: modelMessages,
         maxOutputTokens: 1000,
         onError: (err) => console.error("[ttxf chat] stream error:", err),

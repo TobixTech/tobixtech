@@ -1,3 +1,4 @@
+import { readWeeklyLaunch } from "@/lib/unibix/launch-controls"
 import { hasTrustedAdminRole } from "@/lib/admin-role"
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
@@ -9,9 +10,6 @@ const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:{"Cach
 export async function POST(request:Request){
   if(request.headers.get("origin")!==new URL(request.url).origin ||
      request.headers.get("sec-fetch-site")==="cross-site")return reply({error:"Forbidden."},403)
-  if(process.env.UNIBIX_WEEKLY_CBT_ENABLED!=="1")return reply({error:"Weekly CBT is disabled."},404)
-  const roundId=process.env.UNIBIX_WEEKLY_CBT_ROUND_ID??""
-  if(!uidPattern.test(roundId))return reply({error:"No pilot round configured."},404)
   const action=new URL(request.url).searchParams.get("action")
   if(action!=="status"&&action!=="publish"&&action!=="unpublish"&&action!=="award-airtime")return reply({error:"Invalid action."},400)
   try{
@@ -19,6 +17,8 @@ export async function POST(request:Request){
     const {data:{user},error}=await auth.auth.getUser()
     if(error||!user||user.is_anonymous||!user.email_confirmed_at||!hasTrustedAdminRole(user))return reply({error:"Forbidden."},403)
     const db=createServiceClient()
+    const { roundId }=await readWeeklyLaunch(db)
+    if(!roundId)return reply({error:"No challenge has been scheduled."},404)
     const giftId=process.env.UNIBIX_WEEKLY_CBT_AIRTIME_GIFT_ID??""
     const maxWinners=Number(process.env.UNIBIX_WEEKLY_CBT_AIRTIME_MAX_WINNERS)
     const rewardEnabled=uidPattern.test(giftId)&&Number.isInteger(maxWinners)&&maxWinners>=1&&maxWinners<=30

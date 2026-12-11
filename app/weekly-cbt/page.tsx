@@ -1,3 +1,4 @@
+import { launchEnabled } from "@/lib/unibix/launch-controls"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { WeeklyCbtWeb } from "./weekly-cbt-web"
@@ -5,8 +6,8 @@ import { WeeklyCbtWeb } from "./weekly-cbt-web"
 export const dynamic = "force-dynamic"
 export const metadata: Metadata = { title: "Weekly CBT challenge | Tobix Fuoye", robots: { index: false, follow: false } }
 
-export default function WeeklyCbtPage() {
-  if (process.env.UNIBIX_WEEKLY_CBT_ENABLED !== "1") return <main className="mx-auto max-w-3xl px-4 py-12">
+export default async function WeeklyCbtPage() {
+  if (!await launchEnabled("weeklyCbt").catch(() => false)) return <main className="mx-auto max-w-3xl px-4 py-12">
     <section className="space-y-4 rounded-2xl border border-cyan-500/20 bg-cyan-500/5 p-6 sm:p-8">
       <p className="text-sm font-semibold text-muted-foreground">FUOYE exam practice</p>
       <h1 className="text-3xl font-bold">Weekly CBT challenge</h1>

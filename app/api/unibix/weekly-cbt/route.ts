@@ -1,3 +1,4 @@
+import { readWeeklyLaunch } from "@/lib/unibix/launch-controls"
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { mobileIdentity, uidPattern, type MobileIdentity } from "@/lib/unibix/identity"
@@ -47,9 +48,6 @@ async function readBody(request: Request): Promise<Record<string, unknown> | nul
 }
 
 export async function POST(request: Request) {
-  const roundId = process.env.UNIBIX_WEEKLY_CBT_ROUND_ID ?? ""
-  if (process.env.UNIBIX_WEEKLY_CBT_ENABLED !== "1" || !uidPattern.test(roundId))
-    return reply({ error: "No weekly challenge is available." }, 404)
   // Browser cookies are accepted only on same-origin requests. The app uses a verified bearer.
   if (!request.headers.has("authorization") &&
       (request.headers.get("sec-fetch-site") === "cross-site" ||
@@ -61,13 +59,15 @@ export async function POST(request: Request) {
     const who = await identity(request)
     if (!who) return reply({ error: "Sign in to your FUOYE student account." }, 401)
     const db = createServiceClient()
+    const { enabled, roundId } = await readWeeklyLaunch(db)
+    if (!enabled || !roundId) return reply({ error: "No weekly challenge is available." }, 404)
     const profile = await ownedProfile(db, who)
     if (!profile || profile.auth_user_id !== who.userId)
       return reply({ error: "Connect your FUOYE profile first." }, 403)
-    // Profile ownership is not proof of enrollment. The pilot uses a staff-approved roster.
+    // If a pilot roster is configured, it further limits access to this challenge.
     const roster = new Set((process.env.UNIBIX_WEEKLY_CBT_PILOT_ROSTER ?? "").split(",")
       .map(value => value.trim().toLowerCase()).filter(value => uidPattern.test(value)))
-    if (!roster.has(who.userId.toLowerCase()))
+    if (roster.size > 0 && !roster.has(who.userId.toLowerCase()))
       return reply({ error: "Your account is not enrolled in this pilot." }, 403)
     if (body.action === "leaderboard") {
       const { data, error } = await db.rpc("unibix_cbt_leaderboard", { p_round: roundId })

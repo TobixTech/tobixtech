@@ -1,3 +1,4 @@
+import { UniBixStudyRecommendation } from "@/components/unibix-study-recommendation"
 import type { Metadata } from "next"
 import { listDepartmentNames, listPublishedStudentResources } from "@/lib/student-resources"
 import { loadCourseDirectory } from "@/lib/cbt/course-directory"
@@ -43,7 +44,7 @@ export default async function Page() {
     .map(({ code, slug }) => ({ code, slug }))).catch(() => [])
   try {
     const [resources, departmentOptions, practiceCourses] = await Promise.all([listPublishedStudentResources(), listDepartmentNames(), courseLinks])
-    return <StudyResourcesClient resources={resources} departmentOptions={departmentOptions} practiceCourses={practiceCourses} />
+    return <><div className="px-4"><UniBixStudyRecommendation activity="reading"/></div><StudyResourcesClient resources={resources} departmentOptions={departmentOptions} practiceCourses={practiceCourses} /></>
   } catch (error) {
     console.error("[study-resources] failed to render resource library", error)
     return <StudyResourcesClient resources={[]} departmentOptions={[]} practiceCourses={await courseLinks} loadError="Study resources could not be loaded. Please try again." />

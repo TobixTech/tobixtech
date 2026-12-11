@@ -1,4 +1,5 @@
 import "server-only"
+import { aiSiteContext } from "@/lib/unibix/ai-site-context"
 import { generateText } from "ai"
 import { createGroq } from "@ai-sdk/groq"
 import { isGroqQuotaError } from "@/lib/ai-utils"
@@ -60,7 +61,7 @@ function studentAnswer(raw: string) {
 const unavailable = () => reply({ error: "TobixAI is unavailable right now. Try again shortly." }, 503)
 const guardFinance = /₦|\b(?:NGN|naira)\b|\b\d[\d,.]*\s*k\b|\b(?:bank|account)\s*(?:(?:number|no)\.?\s*)?[:#]?\s*(?:\d[ -]?){10}\b|\b(?:your )?(?:payment|booking|reservation) (?:is|was|has been) (?:successful|complete|paid|confirmed|approved)\b|\b(?:rooms?|beds?|listings?)\s+[^.!?\n]{0,48}\b(?:is|are) (?:now |currently )?available\b/i
 const guardRedirect = /(?:https?:\/\/|www\.|(?:mailto|tel):)/i
-const verifiedFlow = "For current prices, availability or payment status, open the listing or booking screen in UniBix. I can help you compare what to look for, but I can’t confirm quotes or take payments here."
+const verifiedFlow = "For prices, availability or payment status, check the relevant listing or booking directly on TobixFuoye. I can explain what to look for."
 
 export async function tobixAiApi(
   db: DB, identity: MobileIdentity, owner: { auth_user_id?: string | null },
@@ -96,8 +97,9 @@ export async function generateTobixAiReply(input: unknown, callerSignal?: AbortS
     const abortSignal = callerSignal ? AbortSignal.any([limit, callerSignal]) : limit
     if (abortSignal.aborted) return null
     const groq = createGroq({ apiKey: key })
+    const siteContext = await aiSiteContext("app", messages[messages.length - 1].content)
     const ask = (model: "openai/gpt-oss-120b" | "openai/gpt-oss-20b") => generateText({
-      model: groq(model), system: instructions, messages,
+      model: groq(model), system: instructions + "\n\n" + siteContext, messages,
       maxOutputTokens: 700, maxRetries: 0, abortSignal,
     })
 

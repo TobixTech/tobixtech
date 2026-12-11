@@ -1,3 +1,4 @@
+import { launchEnabled } from "@/lib/unibix/launch-controls"
 import { createServiceClient } from "@/lib/supabase/service"
 import { roomVideo } from "@/lib/unibix/campus"
 
@@ -20,7 +21,7 @@ export async function GET(request:Request,{params}:{params:Promise<{id:string}>}
   const inline=new URL(request.url).searchParams.get("inline")==="1"
   const {id}=await params
   let entry:Awaited<ReturnType<typeof roomVideo>>=null
-  try{entry=await roomVideo(createServiceClient(),id)}catch{/* Default to a generic unavailable screen. */}
+  try{const db=createServiceClient(); if(await launchEnabled("accommodations",db)) entry=await roomVideo(db,id)}catch{/* Default to a generic unavailable screen. */}
   const title=entry?safe(entry.name)+" · Video tour":"Video unavailable"
   const media=entry?.embed?
     `<iframe src="${safe(entry.embed)}" title="${title}" referrerpolicy="strict-origin-when-cross-origin" allow="${inline?"encrypted-media":"encrypted-media; picture-in-picture; fullscreen"}"${inline?"":" allowfullscreen"} sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>`:

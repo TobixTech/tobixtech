@@ -6,21 +6,22 @@ export const sectionGroups = [
     items: [
       { id: "student-support", title: "Student support", description: "Read app feedback and respond to support requests.", icon: "support" },
       { id: "housing", title: "Housing", description: "Review booking requests, hostel reports and room reviews.", icon: "housing" },
-      { id: "marketplace", title: "Marketplace", description: "Approve listings and review reports.", icon: "marketplace", flag: "UNIBIX_MARKETPLACE_ENABLED" },
-      { id: "anonymous-talk", title: "Anonymous Talk", description: "Moderate submissions and student reports.", icon: "talk", flag: "UNIBIX_ANONYMOUS_TALK_ENABLED" },
+      { id: "marketplace", title: "Marketplace", description: "Approve listings and review reports.", icon: "marketplace" },
+      { id: "anonymous-talk", title: "Anonymous Talk", description: "Moderate submissions and student reports.", icon: "talk" },
     ],
   },
   {
     label: "Study and rewards",
     items: [
       { id: "offline-practice", title: "Offline practice", description: "Find published packs and courses that still need downloads.", icon: "study" },
-      { id: "weekly-cbt", title: "Weekly CBT", description: "Review challenge standings and airtime rewards.", icon: "cbt", flag: "UNIBIX_WEEKLY_CBT_ENABLED" },
+      { id: "weekly-cbt", title: "Weekly CBT", description: "Draft and schedule challenges, review standings and manage optional airtime rewards.", icon: "cbt" },
       { id: "drops", title: "Drops", description: "Manage gifts, claims and fulfillment.", icon: "drops", href: "/admin/drops" },
     ],
   },
   {
     label: "App operations",
     items: [
+      { id: "features", title: "Feature controls", description: "Pause or launch student features individually.", icon: "support" },
       { id: "android-releases", title: "Android releases", description: "Stage a signed APK and track the public download.", icon: "android" },
       { id: "notifications", title: "Notifications", description: "Draft, queue and review campus messages.", icon: "notifications" },
       { id: "analytics", title: "Analytics", description: "See download and app usage metrics.", icon: "analytics" },
@@ -38,6 +39,6 @@ export function sectionHref(item: AdminSection) {
 export function visibleSections() {
   return sectionGroups.map(group => ({
     label: group.label,
-    items: group.items.filter(item => !("flag" in item) || process.env[item.flag] === "1"),
+    items: group.items,
   }))
 }

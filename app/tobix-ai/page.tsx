@@ -35,7 +35,7 @@ function getMsgText(message: UIMessage): string {
       .map((p) => p.text)
       .join("")
   }
-  return typeof message.content === "string" ? message.content : ""
+  return ""
 }
 
 // ── Data ──────────────────────────────────────────────────────────────────────
@@ -174,11 +174,10 @@ export default function TTXFPage() {
 
   const { messages, sendMessage, status } = useChat({
     transport: new DefaultChatTransport({ api: "/api/chat" }),
-    initialMessages: [
+    messages: [
       {
         id: "ttxf-welcome",
         role: "assistant",
-        content: WELCOME_TEXT,
         parts: [{ type: "text", text: WELCOME_TEXT }],
       } as UIMessage,
     ],

@@ -1,3 +1,4 @@
+import { launchEnabled } from "@/lib/unibix/launch-controls"
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { hasTrustedAdminRole } from "@/lib/admin-role"
@@ -69,7 +70,6 @@ async function authenticate(request:Request){
 }
 
 export async function POST(request:Request){
-  if(process.env.UNIBIX_MARKETPLACE_ENABLED!=="1")return reply({error:"The marketplace is not open."},404)
   if(!request.headers.has("authorization")&&
       (request.headers.get("origin")!==new URL(request.url).origin||request.headers.get("sec-fetch-site")==="cross-site"))
     return reply({error:"Forbidden."},403)
@@ -82,6 +82,7 @@ export async function POST(request:Request){
     const staff=["moderation-queue","moderate","resolve-reports"].includes(action)
     if(staff&&!admin)return reply({error:"Forbidden."},403)
     if(!staff){
+      if(!await launchEnabled("marketplace",db))return reply({error:"Marketplace is paused."},404)
       const profile=await ownedProfile(db,who)
       if(!profile||profile.auth_user_id!==actor)return reply({error:"Connect your FUOYE profile first."},403)
     }

@@ -7,7 +7,6 @@ export const dynamic = "force-dynamic"
 export const metadata = { title: "Anonymous Talk Moderation", robots: { index: false, follow: false } }
 
 export default async function Page() {
-  if (process.env.UNIBIX_ANONYMOUS_TALK_ENABLED !== "1") notFound()
   const auth = await createClient()
   const { data: { user }, error } = await auth.auth.getUser()
   if (error || !user || user.is_anonymous || !user.email_confirmed_at || !hasTrustedAdminRole(user)) notFound()

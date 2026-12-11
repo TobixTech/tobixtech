@@ -1,3 +1,4 @@
+import { FeatureControls } from "../feature-controls"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { requireUniBixAdmin } from "../admin-access"
@@ -19,6 +20,7 @@ export default async function UniBixSection({ params }: { params: Promise<{ sect
   if (!item) notFound()
   let panel: React.ReactNode
   switch (section) {
+    case "features": panel = <FeatureControls/>; break
     case "analytics": panel = <AnalyticsPanel/>; break
     case "android-releases": panel = <ReleasePanel/>; break
     case "notifications": panel = <><UnibixPushPanel/><UrgentCampusNoticePanel/></>; break

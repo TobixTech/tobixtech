@@ -1,3 +1,4 @@
+import { UniBixStudyRecommendation } from "@/components/unibix-study-recommendation"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { createServiceClient } from "@/lib/supabase/service"
@@ -93,11 +94,12 @@ export default async function ExamAttemptPage({ params }: PageProps) {
   const visualQuestions=(questions??[]).map(question=>({
     ...question,figures:figureMap.get(question.id)??[],
   }))
-  return (
+  return (<>
     <ExamAttemptClient
       exam={exam}
       questions={visualQuestions}
       studyGuides={studyGuides.map(({path,title})=>({href:`${path}?exam=${id}`,title}))}
     />
-  )
+    <div className="px-4"><UniBixStudyRecommendation activity="practice"/></div>
+  </>)
 }

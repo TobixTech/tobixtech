@@ -1,3 +1,4 @@
+import { launchEnabled } from "@/lib/unibix/launch-controls"
 import { aiReplyApi, isAiReplyAction } from "@/lib/unibix/ai-reply-api"
 import { trackUniBix } from "@/lib/unibix/analytics"
 import { isPushAction,pushApi } from "@/lib/unibix/push-api"
@@ -53,6 +54,12 @@ export async function POST(request:Request){
     }
     const owner=await ownedProfile(db,id)
     if(!owner||owner.auth_user_id!==id.userId)return bad(403)
+
+    const campusHousing=(action==="campus-list"||action==="campus-detail")&&v.p_section==="housing"
+    const housingAction=campusHousing||isRoommatesAction(action)||isAccommodationPaymentsAction(action)||
+      isAccommodationBookingAction(action)||isHostelReportAction(action)||isRoomReviewAction(action)
+    if(housingAction&&!await launchEnabled("accommodations",db))
+      return mobileReply({error:"Accommodation in UniBix is paused."},404)
 
     if(action==="campus-list"||action==="campus-detail"){
       if(!["news","talk","housing"].includes(String(v.p_section))||(action==="campus-detail"&&!uuid(v.p_id)))return bad()

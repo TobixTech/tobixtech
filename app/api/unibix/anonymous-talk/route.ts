@@ -1,3 +1,4 @@
+import { launchEnabled } from "@/lib/unibix/launch-controls"
 import { hasTrustedAdminRole } from "@/lib/admin-role"
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
@@ -54,8 +55,6 @@ async function readBody(request: Request): Promise<Record<string, unknown> | nul
 }
 
 export async function POST(request: Request) {
-  if (process.env.UNIBIX_ANONYMOUS_TALK_ENABLED !== "1")
-    return fail(404, "Anonymous Talk is not available.")
   const native = request.headers.has("authorization")
   const origin = request.headers.get("origin")
   if (native ? origin !== null : origin !== new URL(request.url).origin ||
@@ -85,6 +84,7 @@ export async function POST(request: Request) {
     if (!who) return fail(401, "Sign in with your Tobix Fuoye account.")
     const db = createServiceClient()
     if (!adminAction) {
+      if (!await launchEnabled("anonymousTalk", db)) return fail(404, "Anonymous Talk is paused.")
       const owner = await ownedProfile(db, who)
       if (!owner || owner.auth_user_id !== who.userId) return fail(403, "Connect your Tobix Fuoye profile first.")
     }

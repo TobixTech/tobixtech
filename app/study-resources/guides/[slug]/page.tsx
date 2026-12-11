@@ -1,3 +1,4 @@
+import { UniBixStudyRecommendation } from "@/components/unibix-study-recommendation"
 import type { Metadata } from "next"
 import { findBundledStudyGuide } from "@/lib/cbt/bundled-study-guides"
 import { loadManagedStudyGuide } from "@/lib/cbt/published-study-pairs"
@@ -38,5 +39,5 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
 export default async function Page({ params, searchParams }: GuidePageProps) {
   const [{ slug }, { exam }] = await Promise.all([params, searchParams])
   const { additional, managedExamId } = await resolveGuide(slug)
-  return <Reader key={slug} slug={slug} additional={additional} managedExamId={managedExamId} sourceExamId={typeof exam === "string" ? exam : undefined} />
+  return <><Reader key={slug} slug={slug} additional={additional} managedExamId={managedExamId} sourceExamId={typeof exam === "string" ? exam : undefined} /><div className="px-4"><UniBixStudyRecommendation activity="reading"/></div></>
 }

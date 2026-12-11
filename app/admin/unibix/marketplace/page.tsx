@@ -7,7 +7,6 @@ export const dynamic = "force-dynamic"
 export const metadata = { title: "Marketplace moderation", robots: { index: false, follow: false } }
 
 export default async function MarketplaceModerationPage() {
-  if (process.env.UNIBIX_MARKETPLACE_ENABLED !== "1") notFound()
   const auth = await createClient()
   const { data: { user }, error } = await auth.auth.getUser()
   if (error || !user || user.is_anonymous || !user.email_confirmed_at || !hasTrustedAdminRole(user)) notFound()
