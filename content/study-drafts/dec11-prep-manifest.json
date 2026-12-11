@@ -195,7 +195,64 @@
           "https://www.fao.org/4/w7365e/w7365e07.htm"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-HTM 113",
+      "department": "Hospitality And Tourism Management",
+      "exam": "93b78073-6d12-4a6d-ad4f-e89e4ab6da40",
+      "resource": "83a02522-4227-4458-b0fc-3b2f1fafb964",
+      "slug": "fuoye-htm-113-front-office-and-housekeeping-operations",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-htm-113-front-office-and-housekeeping-operations",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c73b1130-1210-4a20-8113-000000000001"
+      ],
+      "questions": 100,
+      "digest": "3d84928945517c7d99db315abd8cd960",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "619fd218e8100bbe78c5945f5f895e63",
+      "topics": [
+        "Reservation records",
+        "Arrival and room assignment",
+        "Room status and discrepancies",
+        "Housekeeping workflow",
+        "Linen and supplies",
+        "Folio and checkout",
+        "Service recovery and communication",
+        "Safety, privacy and property",
+        "Night audit and room metrics",
+        "Coordination, quality and continuity"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+      "scope": "Original representative practice for FUOYE 100L first-semester rooms division operations, using official course identity and non-FUOYE sources for contextual topic selection. No claim of official past questions or full syllabus coverage.",
+      "offline": {
+        "pack_id": "fuoye-htm-113-front-office-housekeeping-offline-v1",
+        "version": 2,
+        "question_count": 28,
+        "digest": "f13a40bba9f8f9d6a5dc84d7f14ef3b5",
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "scope": "Exact 100L course. Retained 20 independent questions, added eight to cover service recovery, metrics, reconciliation and handovers, and aligned private item IDs with the app format.",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+          "https://opentextbc.ca/introtourism/chapter/chapter-3-accommodation/",
+          "https://docs.oracle.com/en/industries/hospitality/opera-cloud/25.2/ocsuh/c_housekeeping_room_management.htm",
+          "https://docs.oracle.com/en/industries/hospitality/opera-cloud/24.1/ocsuh/t_checking_out_reservations.htm",
+          "https://docs.oracle.com/en/industries/hospitality/opera-cloud/26.4/ocsuh/c_endofday_procedures.htm",
+          "https://vco-bucket.s3.us-west-2.amazonaws.com/20240829143035/Lodging-Reports-July2024.pdf#page=2",
+          "https://www.osha.gov/sites/default/files/publications/OSHA3512.pdf"
+        ]
+      }
     }
   ],
-  "incomplete_candidates": []
+  "incomplete_candidates": [],
+  "0920_catch_up_allocation": {
+    "applies_to_remaining_sets_at_instruction": 48,
+    "first_semester_100L": 29,
+    "second_semester_100L": 10,
+    "level_200": 9,
+    "rounding": "Equal remainders resolved in favour of 100L."
+  }
 }
