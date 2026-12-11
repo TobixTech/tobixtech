@@ -6,7 +6,7 @@ import { adminRoot, type AdminSection } from "./sections"
 type NavigationGroup = { label: string; items: readonly AdminSection[] }
 
 export function AdminWorkspace({ children, groups }: { children: React.ReactNode; groups: NavigationGroup[] }) {
-  return <div className="min-h-screen bg-[#0b1220] text-slate-100">
+  return <div className="dark min-h-screen bg-[#0b1220] text-slate-100 [color-scheme:dark]">
     <div className="mx-auto w-full max-w-[90rem] px-4 pb-12 sm:px-7">
       <header className="flex flex-wrap items-center justify-between gap-y-2 border-b border-slate-700/75 py-4">
         <div className="flex flex-wrap items-center gap-x-4">
