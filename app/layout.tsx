@@ -218,7 +218,7 @@ export default function RootLayout({
         })}} />
 
         {/* WebSite Schema with SearchAction */}
-        <Script id="schema-website" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        <script id="schema-website" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
           "@id": `${BASE_URL}/#website`,
