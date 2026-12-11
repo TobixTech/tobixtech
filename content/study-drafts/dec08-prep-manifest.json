@@ -435,6 +435,38 @@
           "https://www.iranicaonline.org/articles/ataskada/"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "LIN 110",
+      "official_title": "Styles in Communication",
+      "department": "Linguistics And Languages",
+      "exam": "11010400-1208-4a20-8110-000000000002",
+      "resource": "11010400-1208-4a20-8110-000000000003",
+      "slug": "lin-110-styles-in-communication",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/lin-110-styles-in-communication",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "11010400-1208-4a20-8110-000000000001"
+      ],
+      "questions": 100,
+      "digest": "77ac545a3b1ea927fa788ebadf19743b",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "ca193659ae4a52ea4e830826978647ce",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "scope": "Original applied style, register and communication practice, not official past questions or a verified detailed syllabus.",
+      "offline": {
+        "pack_id": "lin-110-styles-in-communication-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "3b9c5b5c86c34358114bb70d26c02e33",
+        "status": "staged-unpublished-awaiting-semester-release-and-app-delivery-check",
+        "content_sources": [
+          "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/business_writing_for_administrative_and_clerical_staff/general_guidelines.html"
+        ]
+      }
     }
   ],
   "incomplete_candidates": []
