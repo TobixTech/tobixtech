@@ -72,6 +72,41 @@
       "digest": "05e82798d41b5c5b2435939ddb67566f",
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "reader_md5": "6a6e0fa47737898c876e1c7102a2c151"
+    },
+    {
+      "lane": "0900",
+      "code": "CRS 101",
+      "official_title": "Sources of Christianity",
+      "department": "Religious Studies",
+      "exam": "c7410100-1211-4a20-8101-000000000002",
+      "resource": "c7410100-1211-4a20-8101-000000000003",
+      "slug": "crs-101-sources-of-christianity",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/crs-101-sources-of-christianity",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c7410100-1211-4a20-8101-000000000001"
+      ],
+      "questions": 100,
+      "digest": "807e6f1d210facba9beb90328b34a006",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "bank_json_md5": "8dd4691dada58bca1180bb60c004f118",
+      "reader_md5": "04ce848f4e79f2ee5a55f7be8b577608",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
+      "scope": "Representative historical study of early Christian source types; not official past questions or a detailed FUOYE syllabus.",
+      "offline": {
+        "pack_id": "crs-101-sources-of-christianity-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "digest": "b44987ecffcc3bb9b08a30ff8879914c",
+        "content_sources": [
+          "https://oyc.yale.edu/religious-studies/rlst-152",
+          "https://www.yorku.ca/pswarney/Texts/pliny-10-96-97.htm",
+          "https://dcc.dickinson.edu/tacitus-annals/15-44"
+        ]
+      }
     }
   ],
   "incomplete_candidates": []
