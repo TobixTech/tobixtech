@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-12",
+  "timezone": "Africa/Lagos",
+  "phase": "private prep",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "FUOYE-AEF 201",
+      "department": "Animal Production And Health",
+      "exam": "aef20112-1212-4a20-8201-000000000002",
+      "resource": "aef20112-1212-4a20-8201-000000000003",
+      "slug": "fuoye-aef-201-basic-mathematics-and-statistics-for-students-of-agriculture",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-aef-201-basic-mathematics-and-statistics-for-students-of-agriculture",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "7e992d79-bb78-4204-a558-3d1e26678a41"
+      ],
+      "questions": 100,
+      "digest": "1b6811f1818bbe8f3ab25351862a64a7",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "74b16ae0a773599aad739bc4b054e6de",
+      "topics": [
+        "Units and rates",
+        "Proportions and changes",
+        "Algebra and farm calculations",
+        "Central tendency",
+        "Variability",
+        "Tables and graphs",
+        "Sampling from a farm register",
+        "Probability for inspections",
+        "Association and interpretation",
+        "Field comparisons and trustworthy reports"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-production-and-health/",
+      "provenance": "Existing private pair recovered from production and assigned to the December 12 09:00 200L allocation. No prior lane handoff found.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "explained_aligned_distinct": 100,
+        "normalized_cross_bank_matches": 0,
+        "public_guide_preview": "404 as expected for private paired reader",
+        "checked_at_lagos": "2026-12-11 20:03:52.035625"
+      },
+      "offline": {
+        "pack_id": "fuoye-aef-201-basic-agricultural-mathematics-and-statistics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "35978923e57214b6ea4e87ed5b7df989",
+        "status": "previously-published-in-database-download-unverified",
+        "scope": "Basic Mathematics and Statistics for Students of Agriculture"
+      }
+    }
+  ],
+  "lane_counts": {
+    "0900": {
+      "sets": 1,
+      "questions": 100,
+      "guides": 1,
+      "by_level": {
+        "100": 0,
+        "200": 1,
+        "upper": 0
+      },
+      "remaining": 9
+    },
+    "0920": {
+      "sets": 0,
+      "questions": 0,
+      "guides": 0,
+      "by_level": {
+        "100": 0,
+        "200": 0,
+        "upper": 0
+      },
+      "remaining": 50
+    }
+  }
+}
