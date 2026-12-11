@@ -352,6 +352,57 @@
         "offline_catalogue_query_includes_pack": true,
         "offline_authenticated_student_download": "unverified"
       }
+    },
+    {
+      "lane": "0920",
+      "code": "EVS 101",
+      "department": "Building",
+      "exam": "32f5fc46-0c96-4e79-9418-6a730a6b96f3",
+      "resource": "a03a1b42-e03a-4bc7-8d00-76df78e68e55",
+      "slug": "evs-101-nature-of-environmental-science",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/evs-101-nature-of-environmental-science",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "f2562278-f47b-458e-aa71-a95b3328903f"
+      ],
+      "questions": 100,
+      "digest": "f6f22806362f5400142afd23aba6b494",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "a4e41ab7d511ba421fc28eae419eacaf",
+      "topics": [
+        "Evidence and inference",
+        "Systems and boundaries",
+        "Ecosystems and energy",
+        "Water and nutrient cycles",
+        "Population and biodiversity",
+        "Pollution and indicators",
+        "Climate concepts",
+        "Resources and waste",
+        "Land use and conservation",
+        "Decision-making and sustainability"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
+      "scope": "FUOYE-verified course identity with representative introductory study scope based on cited academic sources.",
+      "offline": {
+        "pack_id": "evs-101-environmental-science-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "057ef42c1314024dae536c2994e3271f",
+        "status": "staged-private-verified",
+        "scope": "Independently authored representative questions for the guide concepts.",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-building/",
+          "https://oer.galileo.usg.edu/biology-textbooks/4/",
+          "https://ircommons.uwf.edu/esploro/outputs/textbook/Introduction-to-Environmental-Sciences-and-Sustainability/99380455196806600",
+          "https://www.ipcc.ch/report/ar6/syr/"
+        ]
+      },
+      "release_verification": {
+        "online": "private-verified",
+        "checked_at_lagos": "2026-12-11 10:19:32.068507"
+      }
     }
   ],
   "incomplete_candidates": [],
