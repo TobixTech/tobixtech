@@ -581,6 +581,38 @@
         "digest": "f63b3dac25e897e62790dd28a2d1828c",
         "status": "staged-unpublished-awaiting-app-delivery-check"
       }
+    },
+    {
+      "lane": "0920",
+      "code": "FST 201",
+      "official_title": "Introduction to Food Science & Technology",
+      "department": "Agricultural Economics And Extension",
+      "exam": "f5720100-1207-4a20-8201-000000000002",
+      "resource": "f5720100-1207-4a20-8201-000000000003",
+      "slug": "fst-201-introduction-to-food-science-and-technology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fst-201-introduction-to-food-science-and-technology",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "04d5e340-714d-4541-b1a5-13f0a64ad042"
+      ],
+      "questions": 100,
+      "digest": "431b047ea4788f9062847b9a3a65474c",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "a1c4dfc2850ca2032ad3a1e6371886c8",
+      "source": "https://aee.fuoye.edu.ng/programs/",
+      "scope": "Original representative introductory food-science practice, not official past questions or an official full syllabus.",
+      "offline": {
+        "pack_id": "fst-201-introduction-to-food-science-and-technology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "c884af7ea40507f9ebbb756637e0f6ff",
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "content_sources": [
+          "https://www.fao.org/fao-who-codexalimentarius/codex-texts/codes-of-practice/en/"
+        ]
+      }
     }
   ],
   "incomplete_candidates": []
