@@ -11,10 +11,8 @@ export default async function Page() {
   const auth = await createClient()
   const { data: { user }, error } = await auth.auth.getUser()
   if (error || !user || user.is_anonymous || !user.email_confirmed_at || !hasTrustedAdminRole(user)) notFound()
-  return <main className="mx-auto max-w-3xl space-y-6 px-4 py-10">
-    <a href="/admin/unibix" className="underline">Back to UniBix admin</a>
-    <header className="space-y-2">
-      <p className="font-medium text-muted-foreground">Tobix Fuoye Admin</p>
+  return <main className="space-y-5">
+    <header className="space-y-2 rounded-2xl border border-slate-700/75 bg-slate-900 p-5 sm:p-6">
       <h1 className="text-3xl font-bold">Anonymous Talk moderation</h1>
       <p>Review submissions before they appear and handle reports on approved posts.</p>
     </header>

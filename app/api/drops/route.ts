@@ -21,13 +21,16 @@ function json(body: unknown, status = 200) {
 
 async function signedIn(request: Request) {
   if (request.headers.has("authorization")) {
-    if (process.env.UNIBIX_NATIVE_DROPS_ENABLED !== "1") return null
     const identity = await mobileIdentity(request)
     return identity ? { id: identity.userId } : null
   }
   const session = await createClient()
   const { data: { user }, error } = await session.auth.getUser()
   return error || !user || user.is_anonymous || !user.email_confirmed_at ? null : user
+}
+
+function nativeDropsUnavailable(request: Request) {
+  return request.headers.has("authorization") && process.env.UNIBIX_NATIVE_DROPS_ENABLED !== "1"
 }
 
 function validOrigin(request: Request) {
@@ -103,6 +106,7 @@ export async function GET(request: Request) {
   try {
     const user = await signedIn(request)
     if (!user) return json({ error: "Sign in to check your drop." }, 401)
+    if (nativeDropsUnavailable(request)) return json({ award: null, availability: "paused" })
     const params = new URL(request.url).searchParams
     const explicit = params.get("award")
     if (params.getAll("award").length > 1 || (explicit !== null && !UUID.test(explicit))) {
@@ -111,7 +115,7 @@ export async function GET(request: Request) {
     const db = createServiceClient()
     const gate = await db.from("drops_settings").select("enabled").eq("id", 1).maybeSingle()
     if (gate.error) return json({ error: "Drops are not available right now." }, 503)
-    if (!gate.data?.enabled) return json({ award: null })
+    if (!gate.data?.enabled) return json({ award: null, availability: "paused" })
     const source = db.from("drops_awards").select("id,gift_id,status").eq("user_id", user.id)
     const selection = explicit ? source.eq("id", explicit.toLowerCase()) : source.order("status", { ascending: true }).order("assigned_at", { ascending: false }).limit(1)
     const { data, error } = await selection.maybeSingle()
@@ -134,13 +138,15 @@ export async function POST(request: Request) {
   try {
     const user = await signedIn(request)
     if (!user) return json({ error: "Sign in to claim your drop." }, 401)
+    if (nativeDropsUnavailable(request)) return json({ error: "Claims in the app are paused." }, 503)
     const body = await bodyObject(request)
     const uuid = body?.award_id
     if (!body || typeof uuid !== "string" || !UUID.test(uuid)) return json({ error: "Invalid claim request." }, 400)
     const awardId = uuid.toLowerCase()
     const db = createServiceClient()
     const gate = await db.from("drops_settings").select("enabled").eq("id", 1).maybeSingle()
-    if (gate.error || !gate.data?.enabled) return json({ error: "Drops are not available right now." }, 409)
+    if (gate.error) return json({ error: "Drops are not available right now." }, 503)
+    if (!gate.data?.enabled) return json({ error: "Drops are paused." }, 409)
     const owner = await db.from("drops_awards").select("id,gift_id,status")
       .eq("id", awardId).eq("user_id", user.id).maybeSingle()
     if (owner.error) return json({ error: "This drop could not be verified." }, 500)

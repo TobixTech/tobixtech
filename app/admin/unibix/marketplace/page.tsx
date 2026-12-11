@@ -12,11 +12,10 @@ export default async function MarketplaceModerationPage() {
   const { data: { user }, error } = await auth.auth.getUser()
   if (error || !user || user.is_anonymous || !user.email_confirmed_at || !hasTrustedAdminRole(user)) notFound()
 
-  return <main className="mx-auto max-w-4xl space-y-5 px-4 py-8">
-    <a href="/admin/unibix" className="underline">Back to UniBix admin</a>
-    <header className="rounded-2xl border bg-card p-5">
+  return <main className="space-y-5">
+    <header className="rounded-2xl border border-slate-700/75 bg-slate-900 p-5 sm:p-6">
       <h1 className="text-2xl font-bold">Marketplace moderation</h1>
-      <p className="mt-2 text-muted-foreground">Review pending listings and reports from students.</p>
+      <p className="mt-2 text-slate-300">Review pending listings and reports from students.</p>
     </header>
     <MarketplaceClient admin staffOnly/>
   </main>
