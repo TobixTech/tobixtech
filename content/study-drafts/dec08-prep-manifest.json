@@ -363,6 +363,41 @@
         "digest": "6e3fc3e378df9590eeb11456a854cda1",
         "status": "staged-unpublished-awaiting-app-delivery-check"
       }
+    },
+    {
+      "lane": "0920",
+      "code": "REL 101",
+      "official_title": "Hebrew Grammar",
+      "department": "Religious Studies",
+      "exam": "c7410110-1208-4a20-8101-000000000002",
+      "resource": "c7410110-1208-4a20-8101-000000000003",
+      "slug": "rel-101-hebrew-grammar",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/rel-101-hebrew-grammar",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c7410110-1208-4a20-8101-000000000001"
+      ],
+      "questions": 100,
+      "digest": "bc2fc819ec03ff05cfcd64b7a806ace7",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "bank_json_md5": "e93b32fa7cda4586bc153c0d654f01f8",
+      "reader_md5": "21be972398d70c0920855beecc31c31d",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
+      "scope": "Representative introductory Biblical Hebrew grammar, not official past questions or a detailed FUOYE syllabus.",
+      "offline": {
+        "pack_id": "rel-101-hebrew-grammar-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "digest": "0482e434386ae32ebe96f2ea3d5e0413",
+        "content_sources": [
+          "https://assets.cambridge.org/97805217/12842/excerpt/9780521712842_excerpt.pdf",
+          "https://hebrew.laits.utexas.edu/drupal/themes/hebrewgrid/bh/bhonline/grammar/agreement.pdf",
+          "https://uhg.readthedocs.io/en/latest/"
+        ]
+      }
     }
   ],
   "incomplete_candidates": []
