@@ -337,7 +337,7 @@
         "version": 1,
         "question_count": 20,
         "digest": "fe3138a7f7178503feed9c47215c375f",
-        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "status": "published-database-confirmed-student-download-unverified",
         "scope": "Independent representative practice matched to all ten study sections.",
         "content_sources": [
           "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
@@ -345,6 +345,12 @@
           "https://orca.cardiff.ac.uk/id/eprint/149936/1/10.4324_9781003044659-4_chapterpdf.pdf",
           "https://drjonathanbrown.com/wp-content/uploads/2011/08/How-We-Know-Early-Hadith-Critics-Did-Matn-Criticism-and-Why-Its-So-Hard-to-Find.pdf"
         ]
+      },
+      "release_verification": {
+        "online": "published-and-verified-bidirectional-200",
+        "checked_at_lagos": "2026-12-11 09:49:00.760497",
+        "offline_catalogue_query_includes_pack": true,
+        "offline_authenticated_student_download": "unverified"
       }
     }
   ],
