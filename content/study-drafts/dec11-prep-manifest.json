@@ -390,7 +390,7 @@
         "version": 1,
         "question_count": 20,
         "digest": "057ef42c1314024dae536c2994e3271f",
-        "status": "staged-private-verified",
+        "status": "published-database-confirmed-student-download-unverified",
         "scope": "Independently authored representative questions for the guide concepts.",
         "content_sources": [
           "https://fuoye.edu.ng/rt-department/department-of-building/",
@@ -400,8 +400,8 @@
         ]
       },
       "release_verification": {
-        "online": "private-verified",
-        "checked_at_lagos": "2026-12-11 10:19:32.068507"
+        "online": "published-and-verified-bidirectional-200",
+        "checked_at_lagos": "2026-12-11 10:21:07.398331"
       }
     }
   ],
