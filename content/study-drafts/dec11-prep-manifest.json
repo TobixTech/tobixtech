@@ -1,0 +1,416 @@
+{
+  "date": "2026-12-11",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished private prep, do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0920",
+      "code": "FUOYE-HTM 211",
+      "department": "Hospitality And Tourism Management",
+      "exam": "c7312110-1211-4a20-8211-000000000002",
+      "resource": "c7312110-1211-4a20-8211-000000000003",
+      "slug": "fuoye-htm-211-event-management",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-htm-211-event-management",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c7312110-1211-4a20-8211-000000000001"
+      ],
+      "questions": 100,
+      "digest": "0348cfd123f6fd616d07c30ef7b49800",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "bank_json_md5": "3ca7cc53c362fba19081a916d8b033e2",
+      "reader_md5": "69c46662f4c819edc02df82dbc652c3d",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+      "scope": "Original representative practice, not official past questions or a full official syllabus. Course identity verified; event operations references are not Nigerian law.",
+      "offline": {
+        "pack_id": "fuoye-htm-211-event-management-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "digest": "6e91a4a89df3d828e849c2ab4e252dc6",
+        "scope": "Independent event management practice across ten topics.",
+        "content_sources": [
+          "https://www.hse.gov.uk/event-safety/getting-started.htm",
+          "https://www.hse.gov.uk/event-safety/venue-site-design.htm",
+          "https://www.hse.gov.uk/event-safety/managing-an-event.htm",
+          "https://www.hse.gov.uk/event-safety/incidents-and-emergencies.htm"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "FRN 105",
+      "department": "Linguistics And Languages",
+      "official_title": "Introduction to French Phonetics I",
+      "catalog_ids": [
+        "c7310500-1211-4a20-8105-000000000001"
+      ],
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "scope": "Representative introductory French phonetics, not official past questions or a detailed FUOYE syllabus.",
+      "offline": {
+        "pack_id": "frn-105-french-phonetics-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "digest": "c4ad885cc7dc877215b23643a84408dd",
+        "content_sources": [
+          "https://www.internationalphoneticassociation.org/content/ipa-chart",
+          "https://liberalarts.utexas.edu/eue/courses/slavic-course-spotlights.html"
+        ]
+      },
+      "exam": "c7310500-1211-4a20-8105-000000000002",
+      "resource": "c7310500-1211-4a20-8105-000000000003",
+      "slug": "frn-105-introduction-to-french-phonetics-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/frn-105-introduction-to-french-phonetics-i",
+      "questions": 100,
+      "digest": "05e82798d41b5c5b2435939ddb67566f",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "6a6e0fa47737898c876e1c7102a2c151"
+    },
+    {
+      "lane": "0900",
+      "code": "CRS 101",
+      "official_title": "Sources of Christianity",
+      "department": "Religious Studies",
+      "exam": "c7410100-1211-4a20-8101-000000000002",
+      "resource": "c7410100-1211-4a20-8101-000000000003",
+      "slug": "crs-101-sources-of-christianity",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/crs-101-sources-of-christianity",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c7410100-1211-4a20-8101-000000000001"
+      ],
+      "questions": 100,
+      "digest": "807e6f1d210facba9beb90328b34a006",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "bank_json_md5": "8dd4691dada58bca1180bb60c004f118",
+      "reader_md5": "04ce848f4e79f2ee5a55f7be8b577608",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
+      "scope": "Representative historical study of early Christian source types; not official past questions or a detailed FUOYE syllabus.",
+      "offline": {
+        "pack_id": "crs-101-sources-of-christianity-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "digest": "b44987ecffcc3bb9b08a30ff8879914c",
+        "content_sources": [
+          "https://oyc.yale.edu/religious-studies/rlst-152",
+          "https://www.yorku.ca/pswarney/Texts/pliny-10-96-97.htm",
+          "https://dcc.dickinson.edu/tacitus-annals/15-44"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "PHL 107",
+      "official_title": "Ancient Philosophy",
+      "department": "Philosophy",
+      "exam": "c7510700-1211-4a20-8107-000000000002",
+      "resource": "c7510700-1211-4a20-8107-000000000003",
+      "slug": "phl-107-ancient-philosophy",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/phl-107-ancient-philosophy",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c7510700-1211-4a20-8107-000000000001"
+      ],
+      "questions": 100,
+      "digest": "0719d47120ad500def66b5a54bada321",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "bank_json_md5": "92492a99607f780307a6a2b96f926957",
+      "reader_md5": "b4f0a88e8a050ec20b5b5e0a222e2b20",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/",
+      "scope": "Representative Mediterranean ancient philosophy in an introductory course; not official past questions or a detailed FUOYE syllabus.",
+      "offline": {
+        "pack_id": "phl-107-ancient-philosophy-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "digest": "f4e8213db2771603efc0e20446dd0aeb",
+        "content_sources": [
+          "https://openstax.org/books/introduction-philosophy/pages/4-2-classical-philosophy",
+          "https://classics.mit.edu/Plato/republic.html",
+          "https://classics.mit.edu/Aristotle/nicomachaen.html",
+          "https://classics.mit.edu/Epicurus/menoec.html",
+          "https://classics.mit.edu/Epictetus/epicench.html",
+          "https://plato.stanford.edu/entries/skepticism-ancient/"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "AGG 101",
+      "department": "Animal Production And Health",
+      "exam": "fc93074c-dc72-48d1-9a78-e95ba70fe6e0",
+      "resource": "29b65544-cd44-4690-9942-80c85a010ccd",
+      "slug": "agg-101-introduction-to-agriculture-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/agg-101-introduction-to-agriculture-i",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "7fe92621-903e-4fdb-9b4f-116277802269"
+      ],
+      "questions": 100,
+      "digest": "c2ce122598fba182e46c9694907df047",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "6eb0e755d9bdf665f9b420e673c2464e",
+      "topics": [
+        "Farm systems",
+        "Soil",
+        "Establishment",
+        "Water",
+        "Crop husbandry",
+        "Pest management",
+        "Livestock systems",
+        "Harvest and storage",
+        "Farm records and economics",
+        "Sustainability and evidence"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-production-and-health/",
+      "scope": "Representative original first-semester introductory agriculture practice; official FUOYE course identity with general extension sources for the topic selection.",
+      "offline": {
+        "pack_id": "agg-101-introduction-to-agriculture-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "b49878c514474016e99a5219a4c09101",
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "scope": "Independent introductory agriculture practice matched to the ten guide topics.",
+        "content_sources": [
+          "https://extension.psu.edu/business-and-operations/starting-a-farm/introduction-to-agronomy",
+          "https://www.fao.org/conservation-agriculture/en/",
+          "https://extension.umn.edu/agriculture/crop-production/small-grains/soil-crusting-and-emergence-problems",
+          "https://ag.purdue.edu/department/hla/extension/extension-publications-library/ext-pubs/ho-341-w.html",
+          "https://cropsandsoils.extension.wisc.edu/files/2024/03/025-2024-FS-Carrying-Capacity-2.pdf",
+          "https://extension.psu.edu/keeping-produce-fresh-best-practices-for-producers",
+          "https://www.fao.org/4/w7365e/w7365e07.htm"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-HTM 113",
+      "department": "Hospitality And Tourism Management",
+      "exam": "93b78073-6d12-4a6d-ad4f-e89e4ab6da40",
+      "resource": "83a02522-4227-4458-b0fc-3b2f1fafb964",
+      "slug": "fuoye-htm-113-front-office-and-housekeeping-operations",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-htm-113-front-office-and-housekeeping-operations",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c73b1130-1210-4a20-8113-000000000001"
+      ],
+      "questions": 100,
+      "digest": "3d84928945517c7d99db315abd8cd960",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "619fd218e8100bbe78c5945f5f895e63",
+      "topics": [
+        "Reservation records",
+        "Arrival and room assignment",
+        "Room status and discrepancies",
+        "Housekeeping workflow",
+        "Linen and supplies",
+        "Folio and checkout",
+        "Service recovery and communication",
+        "Safety, privacy and property",
+        "Night audit and room metrics",
+        "Coordination, quality and continuity"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+      "scope": "Original representative practice for FUOYE 100L first-semester rooms division operations, using official course identity and non-FUOYE sources for contextual topic selection. No claim of official past questions or full syllabus coverage.",
+      "offline": {
+        "pack_id": "fuoye-htm-113-front-office-housekeeping-offline-v1",
+        "version": 2,
+        "question_count": 28,
+        "digest": "f13a40bba9f8f9d6a5dc84d7f14ef3b5",
+        "status": "published-database-confirmed-student-download-unverified",
+        "scope": "Exact 100L course. Retained 20 independent questions, added eight to cover service recovery, metrics, reconciliation and handovers, and aligned private item IDs with the app format.",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+          "https://opentextbc.ca/introtourism/chapter/chapter-3-accommodation/",
+          "https://docs.oracle.com/en/industries/hospitality/opera-cloud/25.2/ocsuh/c_housekeeping_room_management.htm",
+          "https://docs.oracle.com/en/industries/hospitality/opera-cloud/24.1/ocsuh/t_checking_out_reservations.htm",
+          "https://docs.oracle.com/en/industries/hospitality/opera-cloud/26.4/ocsuh/c_endofday_procedures.htm",
+          "https://vco-bucket.s3.us-west-2.amazonaws.com/20240829143035/Lodging-Reports-July2024.pdf#page=2",
+          "https://www.osha.gov/sites/default/files/publications/OSHA3512.pdf"
+        ]
+      },
+      "release_verification": {
+        "online": "published-and-verified-bidirectional-200",
+        "checked_at_lagos": "2026-12-11 09:27:57.6765",
+        "offline_catalogue_query_includes_pack": true,
+        "offline_authenticated_student_download": "unverified"
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "GLY 102",
+      "department": "Geology",
+      "exam": "534c98a8-c37a-4adb-a1f5-38e48cd7101b",
+      "resource": "59e2fe1f-8152-4238-8d7e-b08e23b86493",
+      "slug": "gly-102-introduction-to-geology-ii",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/gly-102-introduction-to-geology-ii",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "d4177cb2-4dfd-4e5a-9531-d579f4008a5d"
+      ],
+      "questions": 100,
+      "digest": "c7dcdac0c338a446f4a66d14c7db6db5",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "db1d40445eab48ed30c22478f345abcb",
+      "topics": [
+        "Weathering",
+        "Erosion and slope processes",
+        "Transport and deposition",
+        "Sedimentary rocks",
+        "Relative time and stratigraphy",
+        "Fossils and correlation",
+        "Stress and folds",
+        "Faults and maps",
+        "Ancient climates and environments",
+        "Palaeomagnetism and evidence"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-geology/",
+      "scope": "Original representative second-semester Geology practice. Current official code, semester and title confirmed. The older same-title syllabus supplies topic context without implying equivalence of the prior course code.",
+      "offline": {
+        "pack_id": "gly-102-geology-ii-sediments-and-earth-history-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "2850094ec12be6fdea6030dba5e5528a",
+        "status": "staged-unpublished-semester-freeze-student-download-unverified",
+        "scope": "Independent complementary practice across all ten current guide sections.",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-geology/",
+          "https://edm.fuoye.edu.ng/wp-content/uploads/2020/07/Geology.pdf#page=42",
+          "https://collection.bccampus.ca/textbook/LWnyAr3H/",
+          "https://www.ncei.noaa.gov/news/what-are-proxy-data",
+          "https://www.usgs.gov/faqs/it-true-earths-magnetic-field-occasionally-reverses-its-polarity"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "ISS 107",
+      "department": "Religious Studies",
+      "exam": "78454f65-847c-4987-8f73-b7b56f58ec5b",
+      "resource": "ad1133af-bb78-402c-99ca-94925a95eeec",
+      "slug": "iss-107-sunnah-and-hadith-of-the-prophet",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/iss-107-sunnah-and-hadith-of-the-prophet",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "4ba5b8ea-a5fa-4c2f-8442-7a6c8a2ca58c"
+      ],
+      "questions": 100,
+      "digest": "d60c498a57e865fcf777b806cffc1b55",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "88ff88254169a85bf19ebd16ed9d4039",
+      "topics": [
+        "Sunnah and hadith",
+        "Isnad and matn",
+        "Continuity and transmission",
+        "Narrator assessment",
+        "Grading reports",
+        "Multiplicity and corroboration",
+        "Matan criticism and interpretation",
+        "Collection genres",
+        "Evidence in interpretation and law",
+        "Source literacy and verification"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
+      "scope": "Original representative first-semester practice. Course identity confirmed from FUOYE's current programme listing and topics guided by scholarly introductory references.",
+      "offline": {
+        "pack_id": "iss-107-sunnah-and-hadith-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "fe3138a7f7178503feed9c47215c375f",
+        "status": "published-database-confirmed-student-download-unverified",
+        "scope": "Independent representative practice matched to all ten study sections.",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
+          "https://icjs.org/wp-content/uploads/2024/09/Sayilgan_Legacy-of-Muhammad_Sunna.pdf",
+          "https://orca.cardiff.ac.uk/id/eprint/149936/1/10.4324_9781003044659-4_chapterpdf.pdf",
+          "https://drjonathanbrown.com/wp-content/uploads/2011/08/How-We-Know-Early-Hadith-Critics-Did-Matn-Criticism-and-Why-Its-So-Hard-to-Find.pdf"
+        ]
+      },
+      "release_verification": {
+        "online": "published-and-verified-bidirectional-200",
+        "checked_at_lagos": "2026-12-11 09:49:00.760497",
+        "offline_catalogue_query_includes_pack": true,
+        "offline_authenticated_student_download": "unverified"
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "EVS 101",
+      "department": "Building",
+      "exam": "32f5fc46-0c96-4e79-9418-6a730a6b96f3",
+      "resource": "a03a1b42-e03a-4bc7-8d00-76df78e68e55",
+      "slug": "evs-101-nature-of-environmental-science",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/evs-101-nature-of-environmental-science",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "f2562278-f47b-458e-aa71-a95b3328903f"
+      ],
+      "questions": 100,
+      "digest": "f6f22806362f5400142afd23aba6b494",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "a4e41ab7d511ba421fc28eae419eacaf",
+      "topics": [
+        "Evidence and inference",
+        "Systems and boundaries",
+        "Ecosystems and energy",
+        "Water and nutrient cycles",
+        "Population and biodiversity",
+        "Pollution and indicators",
+        "Climate concepts",
+        "Resources and waste",
+        "Land use and conservation",
+        "Decision-making and sustainability"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
+      "scope": "FUOYE-verified course identity with representative introductory study scope based on cited academic sources.",
+      "offline": {
+        "pack_id": "evs-101-environmental-science-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "057ef42c1314024dae536c2994e3271f",
+        "status": "published-database-confirmed-student-download-unverified",
+        "scope": "Independently authored representative questions for the guide concepts.",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-building/",
+          "https://oer.galileo.usg.edu/biology-textbooks/4/",
+          "https://ircommons.uwf.edu/esploro/outputs/textbook/Introduction-to-Environmental-Sciences-and-Sustainability/99380455196806600",
+          "https://www.ipcc.ch/report/ar6/syr/"
+        ]
+      },
+      "release_verification": {
+        "online": "published-and-verified-bidirectional-200",
+        "checked_at_lagos": "2026-12-11 10:21:07.398331"
+      }
+    }
+  ],
+  "incomplete_candidates": [],
+  "0920_catch_up_allocation": {
+    "applies_to_remaining_sets_at_instruction": 48,
+    "first_semester_100L": 29,
+    "second_semester_100L": 10,
+    "level_200": 9,
+    "rounding": "Equal remainders resolved in favour of 100L."
+  }
+}
