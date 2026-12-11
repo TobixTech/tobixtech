@@ -398,6 +398,43 @@
           "https://uhg.readthedocs.io/en/latest/"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "RES 108",
+      "official_title": "Introducing Asian Religions",
+      "department": "Religious Studies",
+      "exam": "c7410800-1208-4a20-8108-000000000002",
+      "resource": "c7410800-1208-4a20-8108-000000000003",
+      "slug": "res-108-introducing-asian-religions",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/res-108-introducing-asian-religions",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "c7410800-1208-4a20-8108-000000000001"
+      ],
+      "questions": 100,
+      "digest": "5fed64a550da5a5e72cd74d71c556fe1",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "9bf0bd549c1c8caac859fc6957855902",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
+      "scope": "Original representative Religious Studies practice, not official past questions or a detailed FUOYE syllabus.",
+      "offline": {
+        "pack_id": "res-108-introducing-asian-religions-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "515277274390a86d302aa3ebdf14d208",
+        "status": "staged-unpublished-awaiting-semester-release-and-app-delivery-check",
+        "content_sources": [
+          "https://openstax.org/books/introduction-sociology-3e/pages/15-2-world-religions",
+          "https://asia.si.edu/education/educator-resources/encountering-religion-in-asian-art/",
+          "https://pluralism.org/jainism",
+          "https://pluralism.org/sikhism",
+          "https://www.metmuseum.org/essays/shinto",
+          "https://www.iranicaonline.org/articles/ataskada/"
+        ]
+      }
     }
   ],
   "incomplete_candidates": []
