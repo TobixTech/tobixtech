@@ -34,3 +34,16 @@ export async function readUniBixAnalytics() {
   if (error) throw error
   return { today, rows: (data ?? []) as { day: string; metric: Metric; build: number; total: number }[] }
 }
+
+export async function readAndroidSignIns(): Promise<number | null> {
+  if (process.env.VERCEL_ENV !== "production") return null
+  try {
+    const { data, error } = await createServiceClient().rpc("unibix_android_signin_count")
+      .abortSignal(AbortSignal.timeout(2500))
+    if (error || !["number","string"].includes(typeof data)) return null
+    const total = Number(data)
+    return Number.isSafeInteger(total) && total>=0 ? total : null
+  } catch {
+    return null
+  }
+}
