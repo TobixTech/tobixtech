@@ -304,7 +304,19 @@
       "questions": 100,
       "source": "https://fuoye.edu.ng/rt-department/department-of-physics/",
       "digest": "7f2e200b6b57255ba1931d29d0bf368b",
-      "reader_md5": "f04535e81e8fd36cb44c3cf04b02c088"
+      "reader_md5": "f04535e81e8fd36cb44c3cf04b02c088",
+      "offline": {
+        "pack_id": "phy-101-vectors-rotation-and-thermal-physics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "9c9c6931ef61cfd10bf5708bfbf1b5c9",
+        "status": "staged-unpublished",
+        "scope": "Independent 100-level mechanics, fluids, oscillations and thermal physics practice matching the exact published Physics set.",
+        "content_sources": [
+          "https://openstax.org/details/books/university-physics-volume-1",
+          "https://openstax.org/details/books/university-physics-volume-2"
+        ]
+      }
     },
     {
       "lane": "0920",
