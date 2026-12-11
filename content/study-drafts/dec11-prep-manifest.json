@@ -107,6 +107,44 @@
           "https://dcc.dickinson.edu/tacitus-annals/15-44"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "PHL 107",
+      "official_title": "Ancient Philosophy",
+      "department": "Philosophy",
+      "exam": "c7510700-1211-4a20-8107-000000000002",
+      "resource": "c7510700-1211-4a20-8107-000000000003",
+      "slug": "phl-107-ancient-philosophy",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/phl-107-ancient-philosophy",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c7510700-1211-4a20-8107-000000000001"
+      ],
+      "questions": 100,
+      "digest": "0719d47120ad500def66b5a54bada321",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "bank_json_md5": "92492a99607f780307a6a2b96f926957",
+      "reader_md5": "b4f0a88e8a050ec20b5b5e0a222e2b20",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/",
+      "scope": "Representative Mediterranean ancient philosophy in an introductory course; not official past questions or a detailed FUOYE syllabus.",
+      "offline": {
+        "pack_id": "phl-107-ancient-philosophy-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "digest": "f4e8213db2771603efc0e20446dd0aeb",
+        "content_sources": [
+          "https://openstax.org/books/introduction-philosophy/pages/4-2-classical-philosophy",
+          "https://classics.mit.edu/Plato/republic.html",
+          "https://classics.mit.edu/Aristotle/nicomachaen.html",
+          "https://classics.mit.edu/Epicurus/menoec.html",
+          "https://classics.mit.edu/Epictetus/epicench.html",
+          "https://plato.stanford.edu/entries/skepticism-ancient/"
+        ]
+      }
     }
   ],
   "incomplete_candidates": []
