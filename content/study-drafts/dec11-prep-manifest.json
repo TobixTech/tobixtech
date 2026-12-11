@@ -233,7 +233,7 @@
         "version": 2,
         "question_count": 28,
         "digest": "f13a40bba9f8f9d6a5dc84d7f14ef3b5",
-        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "status": "published-database-confirmed-student-download-unverified",
         "scope": "Exact 100L course. Retained 20 independent questions, added eight to cover service recovery, metrics, reconciliation and handovers, and aligned private item IDs with the app format.",
         "content_sources": [
           "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
@@ -244,6 +244,12 @@
           "https://vco-bucket.s3.us-west-2.amazonaws.com/20240829143035/Lodging-Reports-July2024.pdf#page=2",
           "https://www.osha.gov/sites/default/files/publications/OSHA3512.pdf"
         ]
+      },
+      "release_verification": {
+        "online": "published-and-verified-bidirectional-200",
+        "checked_at_lagos": "2026-12-11 09:27:57.6765",
+        "offline_catalogue_query_includes_pack": true,
+        "offline_authenticated_student_download": "unverified"
       }
     }
   ],
