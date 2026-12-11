@@ -107,6 +107,66 @@
           "https://open.lib.umn.edu/commpractice/open/download?type=pdf"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "FIN 203",
+      "department": "Banking And Finance",
+      "exam": "0bcbd34d-1b66-4929-8728-658065d3aa60",
+      "resource": "cc26e168-8229-4d1c-8905-591b5ed5bec6",
+      "slug": "fin-203-introduction-to-financial-system",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fin-203-introduction-to-financial-system",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "b181aac5-58a9-41e9-911e-1b61160b8815"
+      ],
+      "questions": 100,
+      "digest": "c54e9a8be7a6e5caa5603ed26cf23bb7",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "2d2ff2f9a9b20602986c18e2b776cc9f",
+      "topics": [
+        "Flows of funds",
+        "Financial institutions",
+        "Financial instruments",
+        "Markets and issuance",
+        "Rates, value and yield",
+        "Risk and resilience",
+        "Nigeria's financial architecture",
+        "Monetary transmission",
+        "Payments and foreign exchange",
+        "Applied system cases"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/",
+      "provenance": "FUOYE verified the course identity. Original questions and representative introductory guide using institutional and academic sources.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "explained_aligned_distinct": 100,
+        "stored_rows_matching_reviewed_payload": 100,
+        "normalized_stem_matches_against_production_and_offline": 0,
+        "public_guide_preview": "404 as expected for private paired reader",
+        "checked_at_lagos": "2026-12-11 20:13:45.26567"
+      },
+      "offline": {
+        "pack_id": "fin-203-introduction-to-financial-system-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "8ae848d3c0815787fe9c7ed9de1fc14d",
+        "status": "private-staged-readback-verified",
+        "scope": "Independent representative practice spanning all ten guide sections.",
+        "sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/",
+          "https://www.cbn.gov.ng/Out/2017/CCD/THE%20NIGERIAN%20FINANCIAL%20SYSTEM.pdf",
+          "https://openstax.org/books/principles-finance-2e/pages/7-1-now-versus-later-concepts",
+          "https://sec.gov.ng/about/our-role/",
+          "https://ndic.gov.ng/our-mandate?section=deposit-guarantee",
+          "https://naicom.gov.ng/wp-content/uploads/2026/10/NAICOM-SERVICE-CHARTER-1.pdf",
+          "https://www.pencom.gov.ng/functions-of-the-commission/",
+          "https://www.bis.org/publications/facilitating-increased-adoption-payment-versus-payment-pvp-final-report"
+        ]
+      }
     }
   ],
   "lane_counts": {
@@ -122,15 +182,15 @@
       "remaining": 8
     },
     "0920": {
-      "sets": 0,
-      "questions": 0,
-      "guides": 0,
+      "sets": 1,
+      "questions": 100,
+      "guides": 1,
       "by_level": {
         "100": 0,
-        "200": 0,
+        "200": 1,
         "upper": 0
       },
-      "remaining": 50
+      "remaining": 49
     }
   }
 }
