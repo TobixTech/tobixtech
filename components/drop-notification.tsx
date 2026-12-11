@@ -300,14 +300,16 @@ const claimCopy: Record<Kind, string> = {
   sponsored: "This gift doesn’t need any extra details from you.",
 }
 
-function ClaimForm({ award, onStatus, onUnauthorized }: {
+function ClaimForm({ award, onStatus, onUnauthorized, onRefresh }: {
   award: Award
   onStatus: (status: "claimed" | "fulfilled") => void
   onUnauthorized: () => void
+  onRefresh: () => void
 }) {
   const [editing, setEditing] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState("")
+  const [needsRefresh, setNeedsRefresh] = useState(false)
   const working = useRef(false)
   const controller = useRef<AbortController | null>(null)
   const firstField = useRef<HTMLInputElement | HTMLButtonElement | null>(null)
@@ -319,7 +321,7 @@ function ClaimForm({ award, onStatus, onUnauthorized }: {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (working.current) return
+    if (working.current || needsRefresh) return
     const form = event.currentTarget
     const fields = new FormData(form)
     const payload: Record<string, string> = { award_id: award.id }
@@ -333,6 +335,7 @@ function ClaimForm({ award, onStatus, onUnauthorized }: {
         setError("Enter a valid phone number with 10 to 15 digits."); return
       }
     }
+    if (!window.confirm("Submit your claim for " + award.title + "? Check your details before continuing.")) return
     working.current = true
     setSubmitting(true)
     setError("")
@@ -364,8 +367,10 @@ function ClaimForm({ award, onStatus, onUnauthorized }: {
         setError("Please check your details and try again.")
       } else if (status === 404 || status === 409) {
         form.reset()
+        setNeedsRefresh(true)
         setError("This Drop changed or is no longer available to claim. Refresh the inbox to check its status.")
       } else {
+        setNeedsRefresh(true)
         setError("We couldn’t confirm the claim. Check your inbox status before trying again.")
       }
     } finally {
@@ -392,10 +397,11 @@ function ClaimForm({ award, onStatus, onUnauthorized }: {
       )}
       {error && <p role="alert" className="text-sm leading-snug text-red-700 dark:text-red-300">{error}</p>}
       <div className="flex flex-wrap gap-2">
-        <button ref={award.kind === "sponsored" ? element => { firstField.current = element } : undefined} type="submit" className={button} disabled={submitting}>
+        <button ref={award.kind === "sponsored" ? element => { firstField.current = element } : undefined} type="submit" className={button} disabled={submitting || needsRefresh}>
           {submitting && <Loader2 aria-hidden="true" className="size-4 motion-safe:animate-spin" />}
           {submitting ? "Submitting…" : "Submit claim"}
         </button>
+        {needsRefresh && <button type="button" className={secondary} onClick={onRefresh}>Refresh inbox</button>}
         <button type="button" className={secondary} disabled={submitting} onClick={() => {
           setEditing(false)
           setError("")
@@ -464,6 +470,7 @@ export function DropsInbox({ awardId, invalidLink = false }: { awardId: string |
       </div>
       {award.status === "assigned"
         ? <ClaimForm key={`${identity}:${award.id}`} award={award}
+            onRefresh={() => { setResult(null); setRetry(value => value + 1) }}
             onUnauthorized={() => { setIdentity(null); setResult(null) }}
             onStatus={status => {
               setResult({ owner: identity, award: { ...award, status }, error: null })

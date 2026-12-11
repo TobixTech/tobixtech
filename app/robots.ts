@@ -25,6 +25,7 @@ export default function robots(): MetadataRoute.Robots {
     "/s/",
     "/study-resources",
     "/student-tools",
+    "/unibix",
     "/about",
     "/about-authority",
     "/skills",

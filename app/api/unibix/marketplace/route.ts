@@ -94,7 +94,12 @@ export async function POST(request:Request){
       const category=v.category===undefined?null:stringIn(v.category,categories)
       const campus=v.campus===undefined?null:stringIn(v.campus,campuses)
       if(v.category!==undefined&&!category||v.campus!==undefined&&!campus||v.moveOut!==undefined&&typeof v.moveOut!=="boolean")return invalid()
+      const search=typeof v.search==="string"?v.search.trim().normalize("NFC"):""
+      if(v.search!==undefined&&(typeof v.search!=="string"||search.length>60||/[\p{Cc}\p{Cf}]/u.test(search)))return invalid()
       let query=db.from(listings).select(cards).eq("state","published")
+      const titleSearch=search.replace(/[^\p{L}\p{N}\p{M} .'-]/gu," ").replace(/ +/g," ").trim()
+      if(search&&!titleSearch)return reply({items:[],hasMore:false,moveOutAvailable:true})
+      if(titleSearch)query=query.ilike("title","%"+titleSearch+"%")
       if(category)query=query.eq("category",category)
       if(campus)query=query.eq("campus",campus)
       if(v.moveOut===true)query=query.eq("move_out_sale",true).order("price_naira")

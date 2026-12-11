@@ -17,17 +17,21 @@ async function actor(){
   const {data:{user},error}=await client.auth.getUser()
   return !error&&user?.email_confirmed_at&&!user.is_anonymous&&hasTrustedAdminRole(user)&&uuid(user.id)?user.id:null
 }
-export async function GET(){
+const pageSize=50
+export async function GET(request:Request){
   try{
     if(!await actor())return reply({error:"forbidden"},403)
     if(!intakeOn())return reply({items:[],intakeEnabled:false,issuanceEnabled:false})
+    const page=Number(new URL(request.url).searchParams.get("page")??"0")
+    if(!Number.isSafeInteger(page)||page<0||page>10000)return reply({error:"invalid-page"},400)
+    const offset=page*pageSize
     const db=createServiceClient()
     const list=await db.from("unibix_owned_booking_requests")
       .select("id,owner_uid,student_name,listing_name,accepted_rent,state,requested_at").eq("state","pending")
-      .order("requested_at",{ascending:true}).limit(50)
+      .order("requested_at",{ascending:true}).order("id",{ascending:true}).range(offset,offset+pageSize)
     if(list.error)return reply({error:"unavailable"},503)
-    return reply({items:(list.data??[]).map(x=>({id:x.id,ownerId:x.owner_uid,student:x.student_name,title:x.listing_name,rent:x.accepted_rent,requestedAt:x.requested_at})),
-      intakeEnabled:true,issuanceEnabled:issueOn()})
+    return reply({items:(list.data??[]).slice(0,pageSize).map(x=>({id:x.id,ownerId:x.owner_uid,student:x.student_name,title:x.listing_name,rent:x.accepted_rent,requestedAt:x.requested_at})),
+      intakeEnabled:true,issuanceEnabled:issueOn(),hasMore:(list.data?.length??0)>pageSize})
   }catch{return reply({error:"unavailable"},503)}
 }
 export async function POST(req:Request){

@@ -43,6 +43,7 @@ export function AnonymousTalkWeb() {
   const [parentId, setParentId] = useState<string | null>(null)
   const [feed, setFeed] = useState<Feed | null>(null)
   const [mine, setMine] = useState<AnonymousTalkEntry[] | null>(null)
+  const [compose, setCompose] = useState(false)
   const [body, setBody] = useState("")
   const [reporting, setReporting] = useState<string | null>(null)
   const [reportReason, setReportReason] = useState<AnonymousTalkReason>("harassment")
@@ -62,7 +63,7 @@ export function AnonymousTalkWeb() {
   }, [section, parentId, refresh])
 
   function navigate(target: "feed" | "mine", thread: string | null = null) {
-    setSection(target); setParentId(thread); setBody(""); setReporting(null); setMessage("")
+    setSection(target); setParentId(thread); setBody(""); setCompose(false); setReporting(null); setMessage("")
   }
   async function run(work: () => Promise<void>) {
     setBusy(true); setError(""); setMessage("")
@@ -72,7 +73,7 @@ export function AnonymousTalkWeb() {
     e.preventDefault()
     void run(async () => {
       await api("submit", { body, parentId })
-      setBody("")
+      setBody(""); setCompose(false)
       setMessage("Sent for staff review. It won’t appear until approved. Check My submissions for its status.")
     })
   }
@@ -111,21 +112,25 @@ export function AnonymousTalkWeb() {
     </div>
     {error && <p role="alert" className={panel}>{error} {error.startsWith("Sign in") && <Link href="/talk" className="underline">Go to Tobix Talk to sign in</Link>}{" "}
       <button className={btn} disabled={busy} onClick={() => setRefresh(n => n + 1)}>Refresh</button></p>}
-    {messageText && <p role="status" className={panel}>{messageText}</p>}
+    {messageText && <div className={panel}><p role="status">{messageText}</p>
+      {messageText.startsWith("Sent for staff review")&&<button className={btn} onClick={()=>navigate("mine")}>Check my submissions</button>}
+    </div>}
     {section === "mine" && (mine ? mine.length ? <div className="space-y-4">
       {mine.map(value => <article key={value.id} className={panel}>
-        <p className="font-semibold capitalize">{value.state}</p><PostBody value={value}/>
+        <p className="font-semibold">{{pending:"Awaiting staff review",approved:"Published",rejected:"Not approved",removed:"Removed"}[value.state]}</p><PostBody value={value}/>
       </article>)}
     </div> : <p>No submissions yet.</p> : !error && <p role="status">Loading your submissions…</p>)}
     {section === "feed" && (feed ? <div className="space-y-5">
       {feed.thread && <><button className={btn} disabled={busy} onClick={() => navigate("feed")}>Back to discussions</button>{card(feed.thread)}</>}
-      <form onSubmit={submit} className={panel}>
+      {!compose&&<button className={main} type="button" disabled={busy} onClick={()=>setCompose(true)}>{feed.thread?"Write a reply":"Start a discussion"}</button>}
+      {compose&&<form onSubmit={submit} className={panel}>
         <label className="block font-semibold" htmlFor="anonymous-body">{feed.thread ? "Write an anonymous reply" : "Start an anonymous discussion"}</label>
-        <textarea id="anonymous-body" className="min-h-28 w-full rounded-xl border border-border bg-background p-3"
+        <textarea id="anonymous-body" autoFocus className="min-h-28 w-full rounded-xl border border-border bg-background p-3"
           value={body} onChange={e => setBody(e.target.value)} minLength={8} maxLength={800} required disabled={busy}/>
         <p className="text-xs text-muted-foreground">{body.length}/800 characters</p>
         <button className={main} type="submit" disabled={busy || body.trim().length < 8}>Send for review</button>
-      </form>
+        <button className={btn+" ml-2"} type="button" disabled={busy} onClick={()=>setCompose(false)}>Cancel writing</button>
+      </form>}
       {feed.posts.length ? feed.posts.map(x => card(x, !feed.thread)) : <p>{feed.thread ? "No approved replies yet." : "No approved discussions yet."}</p>}
       {feed.nextOffset !== null && <button className={btn} disabled={busy} onClick={() => void run(async () => {
         const next = await api<Feed>("list", { parentId, offset: feed.nextOffset })

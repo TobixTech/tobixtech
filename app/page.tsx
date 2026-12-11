@@ -1,3 +1,4 @@
+import { AskYourAi } from "@/components/unibix/ask-your-ai"
 import Link from "next/link"
 import { UniBixInstallPrompt } from "@/components/unibix/install-prompt"
 import { Button } from "@/components/ui/button"
@@ -295,6 +296,7 @@ export default function HomePage() {
       <div className="mx-auto max-w-6xl px-3 pb-5 sm:px-6"><IkehAdBanner slot="home_inline" variant="banner" target="home" dismissKey="home-feature-v3" /></div>
 
 
+      <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-8"><AskYourAi /></div>
       <UniBixInstallPrompt />
     </div>
   )
