@@ -251,6 +251,54 @@
         "offline_catalogue_query_includes_pack": true,
         "offline_authenticated_student_download": "unverified"
       }
+    },
+    {
+      "lane": "0920",
+      "code": "GLY 102",
+      "department": "Geology",
+      "exam": "534c98a8-c37a-4adb-a1f5-38e48cd7101b",
+      "resource": "59e2fe1f-8152-4238-8d7e-b08e23b86493",
+      "slug": "gly-102-introduction-to-geology-ii",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/gly-102-introduction-to-geology-ii",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "d4177cb2-4dfd-4e5a-9531-d579f4008a5d"
+      ],
+      "questions": 100,
+      "digest": "c7dcdac0c338a446f4a66d14c7db6db5",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "db1d40445eab48ed30c22478f345abcb",
+      "topics": [
+        "Weathering",
+        "Erosion and slope processes",
+        "Transport and deposition",
+        "Sedimentary rocks",
+        "Relative time and stratigraphy",
+        "Fossils and correlation",
+        "Stress and folds",
+        "Faults and maps",
+        "Ancient climates and environments",
+        "Palaeomagnetism and evidence"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-geology/",
+      "scope": "Original representative second-semester Geology practice. Current official code, semester and title confirmed. The older same-title syllabus supplies topic context without implying equivalence of the prior course code.",
+      "offline": {
+        "pack_id": "gly-102-geology-ii-sediments-and-earth-history-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "2850094ec12be6fdea6030dba5e5528a",
+        "status": "staged-unpublished-semester-freeze-student-download-unverified",
+        "scope": "Independent complementary practice across all ten current guide sections.",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-geology/",
+          "https://edm.fuoye.edu.ng/wp-content/uploads/2020/07/Geology.pdf#page=42",
+          "https://collection.bccampus.ca/textbook/LWnyAr3H/",
+          "https://www.ncei.noaa.gov/news/what-are-proxy-data",
+          "https://www.usgs.gov/faqs/it-true-earths-magnetic-field-occasionally-reverses-its-polarity"
+        ]
+      }
     }
   ],
   "incomplete_candidates": [],
