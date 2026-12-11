@@ -52,19 +52,74 @@
         "status": "previously-published-in-database-download-unverified",
         "scope": "Basic Mathematics and Statistics for Students of Agriculture"
       }
+    },
+    {
+      "lane": "0900",
+      "code": "ELS 101",
+      "department": "English And Literary Studies",
+      "exam": "dadc8cd5-80c3-4ad2-813c-cdded2b60b68",
+      "resource": "025e60a7-0743-4466-8e5d-be3ee98d412d",
+      "slug": "els-101-language-linguistics-and-communication",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/els-101-language-linguistics-and-communication",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "3f7fb484-7c0f-4df2-9158-3940cb5b165a"
+      ],
+      "questions": 100,
+      "digest": "74228214a831d2f73f9d2cfcb27cc7ad",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "0da70e44a5a98befcca2b43c6186b014",
+      "topics": [
+        "Language and evidence",
+        "Speech production",
+        "Sound patterns",
+        "Building words",
+        "Phrases and sentences",
+        "Meaning relations",
+        "Language in context",
+        "Language and society",
+        "Communication and feedback",
+        "Interaction and repair"
+      ],
+      "source": "https://eng.fuoye.edu.ng/programs/",
+      "provenance": "FUOYE verified the course identity. Representative introductory scope, original question writing and worked examples based on cited academic texts.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "explained_aligned_distinct": 100,
+        "stored_rows_matching_reviewed_payload": 100,
+        "normalized_stem_matches_against_production_and_offline": 0,
+        "public_guide_preview": "404 as expected for private paired reader",
+        "checked_at_lagos": "2026-12-11 20:08:31.467321"
+      },
+      "offline": {
+        "pack_id": "els-101-language-linguistics-and-communication-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "05f85d76964e2ca691b56bad1efc8066",
+        "status": "private-staged-readback-verified",
+        "scope": "Independent representative practice spanning all ten guide sections.",
+        "sources": [
+          "https://eng.fuoye.edu.ng/programs/",
+          "https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/",
+          "https://open.lib.umn.edu/commpractice/open/download?type=pdf"
+        ]
+      }
     }
   ],
   "lane_counts": {
     "0900": {
-      "sets": 1,
-      "questions": 100,
-      "guides": 1,
+      "sets": 2,
+      "questions": 200,
+      "guides": 2,
       "by_level": {
-        "100": 0,
+        "100": 1,
         "200": 1,
         "upper": 0
       },
-      "remaining": 9
+      "remaining": 8
     },
     "0920": {
       "sets": 0,
