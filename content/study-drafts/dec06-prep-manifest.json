@@ -1,0 +1,968 @@
+{
+  "date": "2026-12-06",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished private prep, do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "GLY 101",
+      "exam": "e68d244a-baea-5132-a40d-addd8b1cb79a",
+      "resource": "8feb858a-93ae-525d-a963-b39707f1bbaf",
+      "slug": "gly-101-introduction-to-geology-i",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "57cd9097-1c11-43ca-a750-325af6ae78b6"
+      ],
+      "questions": 100,
+      "digest": "4fe3df1e88fb103a54fafa854a0dd617",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-geology/"
+    },
+    {
+      "lane": "0900",
+      "code": "CSC 203",
+      "exam": "04aa9400-16d9-59d2-b300-f35d2745eeb2",
+      "resource": "a1c24811-38e9-5e71-b16a-e1a9db00c668",
+      "slug": "csc-203-computer-hardware-and-maintenance",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "79bd4306-8e1f-4b97-b405-d49b43781dcb"
+      ],
+      "questions": 100,
+      "digest": "16acdc91c6ca33d7332c17d2ff8a8444",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
+    },
+    {
+      "lane": "0900",
+      "code": "BUA 202",
+      "exam": "0de9a2be-37c7-5510-9002-bd202b6e2e05",
+      "resource": "f076644b-7867-5298-95cb-4836cd3a95e2",
+      "slug": "bua-202-principles-of-business-administration-ii",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "608df926-a755-46dc-a284-2730b61ccc3c"
+      ],
+      "questions": 100,
+      "digest": "5f7c6743dfc44204c44ce24a59b7cb6d",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-business-administration/"
+    },
+    {
+      "lane": "0900",
+      "code": "FUOYE-AGR 101",
+      "exam": "8d8f0d95-c48d-54e1-a277-2e7c1fbc948a",
+      "resource": "56ecd615-23eb-55eb-b621-bb75b685d894",
+      "slug": "fuoye-agr-101-introduction-to-agriculture-i",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "f77426b6-b142-40c6-868b-1fc319ec8494"
+      ],
+      "questions": 100,
+      "digest": "0b8e9a05657f280c59edcadb67ebd745",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-fisheries-and-aquaculture/"
+    },
+    {
+      "lane": "0900",
+      "code": "CSC 301",
+      "exam": "d7a1993f-71c1-5f26-a3a4-281bb6cc316c",
+      "resource": "cb169597-b5fa-5f87-8a7f-399a97803ce2",
+      "slug": "csc-301-object-oriented-programming-with-java",
+      "frozen": false,
+      "level": 300,
+      "semester": "first",
+      "catalog_ids": [
+        "2dbb2b2c-93fe-4bb4-aef5-a8e8e295413e"
+      ],
+      "questions": 100,
+      "digest": "a74e8ab1569619b6426b0ff39bfbdf2b",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-software-engineering/"
+    },
+    {
+      "lane": "0900",
+      "code": "LIN 108",
+      "exam": "d14e29bd-9b8d-5606-b94b-61945913dd17",
+      "resource": "f4fd2b3d-d285-56d6-8826-3e85d1bc5ba2",
+      "slug": "lin-108-language-use-and-language-attitude",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "f45c2c22-f1db-463c-9bba-3aba70267f2e"
+      ],
+      "questions": 100,
+      "digest": "b5e5055df585038e0e004e6cedb68ebb",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/"
+    },
+    {
+      "lane": "0920",
+      "code": "HIS 104",
+      "exam": "dc3ab042-2a4f-557f-8b32-568e58fafe5f",
+      "resource": "868f2feb-749e-51b4-8390-53c403c453b5",
+      "slug": "his-104-introduction-to-economic-history",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "15133f2e-2f63-416c-98ec-fd4d629ffa0b"
+      ],
+      "questions": 100,
+      "digest": "18eb13f765970409736c93a9e0929cb8",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/"
+    },
+    {
+      "lane": "0920",
+      "code": "PAD 304",
+      "exam": "7f3eb430-da4c-5a1e-8902-dc537753894e",
+      "resource": "a33af22c-592e-5808-9c41-0f914d453565",
+      "slug": "pad-304-industrial-and-labour-relations",
+      "frozen": true,
+      "level": 300,
+      "semester": "second",
+      "catalog_ids": [
+        "35af4000-c7ae-456c-af18-83c2b677d5f9"
+      ],
+      "questions": 100,
+      "digest": "bda5419a0128a4c8d28aea418644caef",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/"
+    },
+    {
+      "lane": "0920",
+      "code": "DCS 303",
+      "exam": "3c956099-eab4-5560-ab6f-997d7cedcf77",
+      "resource": "1a04d6ff-c9b2-5abb-9452-a7bedcb12979",
+      "slug": "dcs-303-development-communication-strategies",
+      "frozen": false,
+      "level": 300,
+      "semester": "first",
+      "catalog_ids": [
+        "9a4b5c3d-f11e-46c0-8585-e6dfc7ceeb48"
+      ],
+      "questions": 100,
+      "digest": "928927a76d8d87a1d1a52b29212031c5",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+    },
+    {
+      "lane": "0900",
+      "code": "LPU 101",
+      "exam": "96bce31e-89a1-541d-a1ee-4603bbc73526",
+      "resource": "66d7aa04-2469-5812-b649-9a1d9485ba53",
+      "slug": "lpu-101-legal-methods-i",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "90cebe0c-3c1f-4742-acc1-2ca5aa43fcfc"
+      ],
+      "questions": 100,
+      "digest": "1524a7842245f54f3be8be203f875d24",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-law/"
+    },
+    {
+      "lane": "0900",
+      "code": "ACC 218",
+      "exam": "b25bdd87-c7f6-56b0-9789-df7d334c87ed",
+      "resource": "ebd00014-be28-590d-9f50-e213437e80c6",
+      "slug": "acc-218-accounting-laboratory",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "87ab7485-0578-44eb-a62f-daf0dd9ff8d5"
+      ],
+      "questions": 100,
+      "digest": "6e9ee548a6a6204582b164feb352cebe",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/"
+    },
+    {
+      "lane": "0900",
+      "code": "LIN 104",
+      "exam": "9fb1813a-e683-5c5d-8e93-f9960875ac15",
+      "resource": "9439d628-ca16-55d8-a119-531580cfd7bc",
+      "slug": "lin-104-history-of-linguistics",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "2385fa48-f2d5-4218-8f8f-fea66e2744cf"
+      ],
+      "questions": 100,
+      "digest": "22107d718fe14db9845d94f387ddb61b",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/"
+    },
+    {
+      "lane": "0900",
+      "code": "PHL 103",
+      "exam": "db7a423c-f4b4-51cb-bea4-08f2b9f6a1f9",
+      "resource": "d5c5b223-1b4a-58df-a257-25d1771dfc2a",
+      "slug": "phl-103-elementary-ethics",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "298c6858-e941-46b9-95c8-590cedc85eb6"
+      ],
+      "questions": 100,
+      "digest": "2cbe32c4be0585911b279a6ed3423e8e",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/"
+    },
+    {
+      "lane": "0920",
+      "code": "HIS 102",
+      "exam": "e032410a-9c08-571d-a0e5-50cfa4a64cb0",
+      "resource": "c434a87f-6f47-54eb-ae20-ce04cd2b0b5f",
+      "slug": "his-102-west-africa-1000-to-1500",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "b648b76a-4ff0-40d9-9266-a5faf08a24d5"
+      ],
+      "questions": 100,
+      "digest": "ffafb283477d031f8d3469b507eea570",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/"
+    },
+    {
+      "lane": "0920",
+      "code": "ENG 206",
+      "exam": "76a7b801-4b61-5c7c-92d2-30b542a1efff",
+      "resource": "a2bd1c44-5da1-53f8-9b1c-c58b99fa048d",
+      "slug": "eng-206-fundamental-of-thermodynamics",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "8869bcf4-425d-47c4-b4ac-9dd554e202e0"
+      ],
+      "questions": 100,
+      "digest": "0c57806a5e65a50629e9fe4a60b7393a",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "PCS 106",
+      "exam": "8152bcac-5c2c-51a8-9a82-9810dca0e987",
+      "resource": "f0959b78-c6a2-5091-9d92-3681db180039",
+      "slug": "pcs-106-language-and-information-management",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "8ad1c0fd-7c24-56fc-96bb-c2d7f3bb0aeb"
+      ],
+      "questions": 100,
+      "digest": "a48aea29b119e749f2f3c5297e5b1461",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-peace-and-conflict-studies/"
+    },
+    {
+      "lane": "0920",
+      "code": "CSC 306",
+      "exam": "53694cef-31c6-54b4-8aca-662d20d4731d",
+      "resource": "88663b4d-8465-5c99-835b-8cbd9e286e5f",
+      "slug": "csc-306-operating-systems",
+      "frozen": true,
+      "level": 300,
+      "semester": "second",
+      "catalog_ids": [
+        "e7e71020-42b2-4470-a8d3-c281d5fa16d9"
+      ],
+      "questions": 100,
+      "digest": "51d658fc62842ed35edb5be5e00933fa",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
+    },
+    {
+      "lane": "0920",
+      "code": "PCS 103",
+      "exam": "39c538a1-ca85-591d-a23c-c0c805891939",
+      "resource": "7731e3ce-0a60-5c5d-8f23-720a966e4765",
+      "slug": "pcs-103-introduction-to-peace-education",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "5f7a789e-cde0-4521-91de-12eaefab9b2f"
+      ],
+      "questions": 100,
+      "digest": "bdc69e5936e6caf4f1429d60412c83a3",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-peace-and-conflict-studies/"
+    },
+    {
+      "lane": "0920",
+      "code": "BUD 101",
+      "exam": "a68a2618-9c56-5acc-883e-8a381bb6b9ac",
+      "resource": "0d067c8b-8251-5dff-bc7a-6a730b5a204f",
+      "slug": "bud-101-introduction-to-building",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "b4a12bf8-e684-4c46-ab5f-a19b5cfe3ef5"
+      ],
+      "questions": 100,
+      "digest": "bce6c67a7ea11dc54f1cfcbb5ca5eba3",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/"
+    },
+    {
+      "lane": "0920",
+      "code": "SED 101",
+      "exam": "1c2faaf0-d8ce-5297-a27a-fa0b1cc33ad8",
+      "resource": "d6f1e560-a701-5e21-b8a6-23efc6bd9aa8",
+      "slug": "sed-101-introduction-to-science-education",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "a80505b6-d46f-4325-bb49-d0bd9ed3699a"
+      ],
+      "questions": 100,
+      "digest": "9495715c98003e4fb9c9ee136409c31c",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-chemistry-education/"
+    },
+    {
+      "lane": "0920",
+      "code": "CPE 101",
+      "exam": "d64bc9e1-2f6c-59b9-ab47-f4ed5f4ddd94",
+      "resource": "a637362c-4778-597c-bb03-0b5ff5e8396c",
+      "slug": "cpe-101-computers-and-computing-for-engineers",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "c29a3efd-d733-4847-b486-9c6fdbf85156"
+      ],
+      "questions": 100,
+      "digest": "b115677d7e63bbe8257adbcea8760ada",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "ABE 201",
+      "exam": "a879ccab-5b48-5f3a-8764-144931c6a36b",
+      "resource": "2c275189-19e4-5d98-866d-627f8691d9b8",
+      "slug": "abe-201-introduction-to-farm-mechanization",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "5d5ab9af-dd1e-441f-bea8-21b16397d1a1"
+      ],
+      "questions": 100,
+      "digest": "2753165bc4c7053a235d29c9bde12559",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-agricultural-and-bio-resources-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "CPE 202",
+      "exam": "4c65dcd7-d91c-56d6-afbf-ff6cf5a688dc",
+      "resource": "18a24eea-f136-5043-925b-a3ece2c69233",
+      "slug": "cpe-202-introduction-to-computer-engineering",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "9fc8644b-00bd-4f3f-b91b-586f97327afe"
+      ],
+      "questions": 100,
+      "digest": "3c00c14a07c5847c59aafc52d4fb05d5",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "ABE 101",
+      "exam": "5427b8f8-234c-5070-96b7-f6dfa88fc8cd",
+      "resource": "0da8b97c-8b2b-585c-ad96-8059183609a7",
+      "slug": "abe-101-introduction-to-agricultural-and-biosystems-engineering",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "e5773801-ba83-4913-b807-36ffcddacf7b"
+      ],
+      "questions": 100,
+      "digest": "87a73a0e0e39d5403f5098ba6932cf9d",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-agricultural-and-bio-resources-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "FIN 303",
+      "exam": "1c2cebe6-1905-509b-ad57-ad15a15548d5",
+      "resource": "07cfb10e-e9e9-5f0f-b72c-53c9c066be12",
+      "slug": "fin-303-financial-management",
+      "frozen": false,
+      "level": 300,
+      "semester": "first",
+      "catalog_ids": [
+        "cdfeeb85-c59e-49a6-8e2e-ccbdbb6f0908"
+      ],
+      "questions": 100,
+      "digest": "d114afa50a6a944b4fa29cc3f5a0af10",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/"
+    },
+    {
+      "lane": "0920",
+      "code": "SED 102",
+      "exam": "6847669f-90c7-5ba2-aa71-73a1466e1575",
+      "resource": "3c13c749-acee-5703-84f2-a0bec8e2b771",
+      "slug": "sed-102-learning-theories-for-chemistry-teachers",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "69ef7f6e-e462-465b-a398-a4b9f3787ad2"
+      ],
+      "questions": 100,
+      "digest": "0b5c9c875b3988e93a580b41c7fa1552",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-chemistry-education/"
+    },
+    {
+      "lane": "0920",
+      "code": "ECE 201",
+      "exam": "f7dd6cd8-4430-57af-a9ce-baab6d37a714",
+      "resource": "546e855b-b371-5037-a97b-06c370723f5b",
+      "slug": "ece-201-feasibility-and-business-planning",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "5932b84d-2ed0-4be0-98c5-eb5297063ccf"
+      ],
+      "questions": 100,
+      "digest": "bf0358e1e4a23b36db573f094e6a28eb",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-education-economics/"
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-BUD 108",
+      "exam": "dfe01b01-8b21-502c-85b6-ee664fa40694",
+      "resource": "3fdd32b9-fea9-599d-b143-813f8e640f4a",
+      "slug": "fuoye-bud-108-principles-of-economics-for-builders",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "88985584-c69e-448b-9294-9a6ac6addd1e"
+      ],
+      "questions": 100,
+      "digest": "6789a3fa4a954e4b6397be66040646cb",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/"
+    },
+    {
+      "lane": "0920",
+      "code": "SOC 107",
+      "exam": "0ee309fb-b44e-5b68-a249-76c4d138b05d",
+      "resource": "537b2da7-a33f-552e-9f20-30157c1c8070",
+      "slug": "soc-107-element-of-scientific-thoughts-i",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "f913f199-d14a-4fc9-97aa-737e51839b7e"
+      ],
+      "questions": 100,
+      "digest": "5b01186a5e0790c2fee3d64bcea86004",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-sociology/"
+    },
+    {
+      "lane": "0920",
+      "code": "FIN 201",
+      "exam": "768c6365-172b-58f8-bdc6-1b9ecdc02f44",
+      "resource": "e70b87f5-a978-5d7f-915b-a7bd3d907778",
+      "slug": "fin-201-introduction-to-banking-operation",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "c26bd2a5-5af1-4694-b7c0-136c1090b3d0"
+      ],
+      "questions": 100,
+      "digest": "13aa82c0aa12a2bfa9bb0b86e0e32654",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/"
+    },
+    {
+      "lane": "0920",
+      "code": "CPE 401",
+      "exam": "f05c2855-9223-5b6f-bcf6-2240365aa7d4",
+      "resource": "530c5beb-80d4-531a-81f8-1b7fe827ea55",
+      "slug": "cpe-401-microprocessor-system-and-interfacing",
+      "frozen": false,
+      "level": 400,
+      "semester": "first",
+      "catalog_ids": [
+        "18b93ab1-c06c-47da-b1b6-ad1b6b436a2d"
+      ],
+      "questions": 100,
+      "digest": "89392c3ecd88c213a99bd8be0a88bede",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "ECO 101",
+      "exam": "72990d1e-cf91-5826-a280-75a685f0fdb7",
+      "resource": "54a20054-2774-5905-9e4e-0236eeb495ff",
+      "slug": "eco-101-principles-of-economics-i",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "adf2012f-1a7a-45d6-9a63-1f24177d26ae"
+      ],
+      "questions": 100,
+      "digest": "9f9a5daad7ca8efc53e93c84cf312117",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/"
+    },
+    {
+      "lane": "0920",
+      "code": "FSS 101",
+      "exam": "2ef157f1-65ae-5d07-940d-c6b7f89a2ec6",
+      "resource": "ba8cd0f2-1e49-593b-a726-c55eb0b74323",
+      "slug": "fss-101-mathematics-for-social-scientists",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "f0602213-43a5-473d-830a-885f96943b96"
+      ],
+      "questions": 100,
+      "digest": "ed039164ae2ee2e93980e8dadb9acc17",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
+    },
+    {
+      "lane": "0920",
+      "code": "PHL 104",
+      "exam": "1a36b15d-5014-5c32-b9af-c294bb7aed60",
+      "resource": "919a3c4f-3e1b-58ba-8a9a-4ac3ddaa206a",
+      "slug": "phl-104-history-of-philosophy",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "64980e57-e0c6-4286-979c-044c01f6a4d6"
+      ],
+      "questions": 100,
+      "digest": "632ed25d14f8a480c4eb4d9558df847e",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/"
+    },
+    {
+      "lane": "0920",
+      "code": "LIT 109",
+      "exam": "cde85b99-0a8a-5c12-8a2c-f6c34c5ceebf",
+      "resource": "dbae4bba-3e16-5519-a1d7-bb12978e6716",
+      "slug": "lit-109-literature-of-indigenous-peoples",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "79f2856f-7cc2-4953-a0ea-4517c461ff1f"
+      ],
+      "questions": 100,
+      "digest": "1373e8a44a4f892a61afe2310d275851",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-english-and-literary-studies/"
+    },
+    {
+      "lane": "0920",
+      "code": "EDM 103",
+      "exam": "b4857e3f-e87c-541f-b9a1-8fcbf341a355",
+      "resource": "3002d5a9-1949-57d1-b236-d636337d8ee4",
+      "slug": "edm-103-introduction-to-administrative-and-management-theories",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "4e6bf3b7-b1e4-4c18-be14-2881d1e2a967"
+      ],
+      "questions": 100,
+      "digest": "977ead0f53c7bf5bc5cc97d3c06dd930",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-educational-management/"
+    },
+    {
+      "lane": "0920",
+      "code": "PHY 103",
+      "exam": "b4259374-68d1-57dd-a506-640761bcf7d1",
+      "resource": "b24f6906-dd09-5db9-9faa-d60f15c7b91c",
+      "slug": "phy-103-general-physics-iii",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "2d586d92-d7f7-48b5-b1f1-dd234741d296"
+      ],
+      "questions": 100,
+      "digest": "70456524c3715ba287986600f70a8ba5",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-physics/"
+    },
+    {
+      "lane": "0920",
+      "code": "PHY 203",
+      "exam": "88edb0fd-45ef-5e51-8898-d7143616d4bf",
+      "resource": "d8710651-3cf4-51f1-b816-9c2e1a88f22c",
+      "slug": "phy-203-introduction-to-space-science",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "31fef042-9ea1-4a0b-8a41-875acaaa1727"
+      ],
+      "questions": 100,
+      "digest": "a90c478d9f8b794ee71ff7f8a0b11189",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-physics/"
+    },
+    {
+      "lane": "0920",
+      "code": "HED 109",
+      "exam": "e5770ebb-776f-5507-88d6-7fd909f33e07",
+      "resource": "f9e3d915-6740-5793-a417-511c62e71bfd",
+      "slug": "hed-109-introduction-to-health-literacy-and-communication",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "200021ec-968e-4d02-9ff5-47db12a2569e"
+      ],
+      "questions": 100,
+      "digest": "cbbc81b106cf473b8ed2adb5ad3b3300",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-health-education/"
+    },
+    {
+      "lane": "0920",
+      "code": "GCE 108",
+      "exam": "11c73217-6ada-5701-8b67-a871a1005121",
+      "resource": "2fe08194-96fc-5e25-a9c5-41efe4951430",
+      "slug": "gce-108-concept-of-career",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "fff4f511-2ca5-4a99-b1f8-05babfdf6867"
+      ],
+      "questions": 100,
+      "digest": "4b8f613a6544ff42d34e129978a3782d",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-guidance-and-counselling-education/"
+    },
+    {
+      "lane": "0920",
+      "code": "BED 206",
+      "exam": "1f74fe8a-8aa9-5b20-8035-18698b233180",
+      "resource": "3a6c5e65-d828-5708-8eda-08c833e3603a",
+      "slug": "bed-206-record-keeping-and-management",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "e50fb399-b12a-46e7-ac18-d7ad7a72c8ea"
+      ],
+      "questions": 100,
+      "digest": "017cdcbda5f153e78ada6fe46de6e143",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-business-education/"
+    },
+    {
+      "lane": "0920",
+      "code": "FST 204",
+      "exam": "541465c5-e187-58e4-a511-2ad917a6d670",
+      "resource": "62ad7033-623d-5c19-9eec-1e62e5695a8b",
+      "slug": "fst-204-fluid-mechanics-and-transport-phenomena-in-food-processing",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "1c7f1984-8c0f-4de0-8ee2-d20a92ad948f"
+      ],
+      "questions": 100,
+      "digest": "d9038d09d11690738b542d7ebf1316a6",
+      "source": "https://fst.fuoye.edu.ng/programs/"
+    },
+    {
+      "lane": "0920",
+      "code": "REL 104",
+      "exam": "759e7082-5b1a-5b3a-b1ec-ac00e4b2d95f",
+      "resource": "057575c0-070e-51e7-934a-0f46482d6c13",
+      "slug": "rel-104-introduction-to-social-anthropology-of-religion",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "587c4cd7-8b6c-4665-aea5-35674db4ae07"
+      ],
+      "questions": 100,
+      "digest": "e3a628ce0f1e97d460f18926d92996b7",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-religious-studies/"
+    },
+    {
+      "lane": "0920",
+      "code": "MME 101",
+      "exam": "4780cf9b-d721-5ff3-9341-f9ecb2ec2d2e",
+      "resource": "c0586a48-6f5e-535a-946c-f61aec98b8f3",
+      "slug": "mme-101-introduction-to-materials-revolution",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "9c60b383-9a7d-425c-8944-1fe0153daa15"
+      ],
+      "questions": 100,
+      "digest": "8a6bf602ec3c0f48061014bb0cb4ddff",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-materials-and-metallurgical-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "EMT 206",
+      "exam": "b16dcd3e-c66b-54bb-bdb9-b38e8aafc664",
+      "resource": "b336b9bc-f43e-57df-ba75-ea646fbecd14",
+      "slug": "emt-206-introductory-gis",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "4e585c67-7410-4fd3-9101-3f1306b01ffb"
+      ],
+      "questions": 100,
+      "digest": "bad75193964065e11644989c26db1dda",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-environmental-management-and-toxicology/"
+    },
+    {
+      "lane": "0920",
+      "code": "SED 104",
+      "exam": "335233b4-bda0-50f4-b346-d6e9847f66b5",
+      "resource": "9a3cc669-bd87-5832-8da7-506a9ada5b9a",
+      "slug": "sed-104-sociological-theories-for-physics-teachers",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "b8db7759-f38c-48a0-a5b8-696af69af8d0"
+      ],
+      "questions": 100,
+      "digest": "4e5137e4f8c97e1f16eda8bc91621b11",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-education-physics/"
+    },
+    {
+      "lane": "0920",
+      "code": "HTM 105",
+      "exam": "ba5d19b8-ca8a-5fcd-bd38-af90844fe792",
+      "resource": "6da6d0c8-67be-5a32-9814-ced41978a055",
+      "slug": "htm-105-tourism-movement-and-historical-development",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "78fa2707-1fdf-426b-b3a3-f25d1bf4cbb0"
+      ],
+      "questions": 100,
+      "digest": "377170e3dbabdd97396408fec311e988",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/"
+    },
+    {
+      "lane": "0920",
+      "code": "PHL 105",
+      "exam": "b9c3bfa8-534d-5bc3-9fa5-08e39de27b24",
+      "resource": "d48cf21b-7997-5a0f-99f3-df7539629d10",
+      "slug": "phl-105-introduction-to-social-and-political-philosophy",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "c7eae226-5021-4ec9-9fec-9679bcd348a8"
+      ],
+      "questions": 100,
+      "digest": "4d3c7b6e189b4fe3164a9853fdcb6253",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/"
+    },
+    {
+      "lane": "0920",
+      "code": "REL 112",
+      "exam": "09956a4d-b2fa-53f7-988a-7d414c6edb61",
+      "resource": "59450543-be5a-536b-a30d-0393539ec774",
+      "slug": "rel-112-religion-and-hospitality",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "0b90a8ab-d33f-4dab-89ea-f9446f5909b4"
+      ],
+      "questions": 100,
+      "digest": "2a7586ecc5ccd9c1d02f14db5dac6309",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-religious-studies/"
+    },
+    {
+      "lane": "0920",
+      "code": "PHY 209",
+      "exam": "51610bb8-5a5a-5d1d-887f-7392514be434",
+      "resource": "c02a9df7-2e5c-5ef8-ba16-0a5e424affe6",
+      "slug": "phy-209-solid-earth-physics",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "feb8800a-ce33-43b1-be0d-4707f3c8ed0a"
+      ],
+      "questions": 100,
+      "digest": "3a4e9822f5b3207ee46ff4329b5c28f6",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-physics/"
+    },
+    {
+      "lane": "0920",
+      "code": "BUD 103",
+      "exam": "af4503d2-edbe-5547-b310-6a56225f4dee",
+      "resource": "7064bc0f-bb66-5e82-aab1-3ad6aeeb9755",
+      "slug": "bud-103-structural-mechanics-i",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "fa7cc82d-cf29-4d80-96e9-4a268b56c642"
+      ],
+      "questions": 100,
+      "digest": "9d9a8f0d172db53c8251ae58adbb3a2f",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/"
+    },
+    {
+      "lane": "0920",
+      "code": "HED 106",
+      "exam": "d4ed0191-17d4-5fd6-a8e2-1066a1c1a6aa",
+      "resource": "eb595342-6a94-53a5-899f-a0a8f488bd6c",
+      "slug": "hed-106-organization-administration-of-school-health-programme",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "188422f8-3993-4feb-a40a-22e826092a2e"
+      ],
+      "questions": 100,
+      "digest": "13cde3dbcf555e101a4a98cd8226dc10",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-health-education/"
+    },
+    {
+      "lane": "0920",
+      "code": "EMT 204",
+      "exam": "f5998e05-df11-5c95-894f-892eaa4437a0",
+      "resource": "8250d2f2-dfe3-5dd7-a62f-01f376d2fc97",
+      "slug": "emt-204-elements-of-hydrology",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "2f396d71-3752-464c-866c-87d6d8437d8d"
+      ],
+      "questions": 100,
+      "digest": "4e4fd4d2ea6ba1aa3297a8932aa3bf0b",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-environmental-management-and-toxicology/"
+    },
+    {
+      "lane": "0920",
+      "code": "THA 204",
+      "exam": "35b2e5b4-e506-5594-8e00-18eace980bef",
+      "resource": "7b275500-0c18-5310-98db-532211f1587a",
+      "slug": "tha-204-introduction-to-directing",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "3a0796ad-64bb-4d39-8555-7f9b8f399760"
+      ],
+      "questions": 100,
+      "digest": "abce1063d3b768d53472279cc45cd541",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-theatre-and-media-arts/"
+    },
+    {
+      "lane": "0920",
+      "code": "HTM 104",
+      "exam": "2bff0238-ccc5-5e48-b668-26eb21e6e9c9",
+      "resource": "36afc41b-7fb8-5673-a557-fbe8720913c6",
+      "slug": "htm-104-fundamental-of-leisure-and-recreation",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "ea0c2dd3-991b-40f1-94fa-85450a736c03"
+      ],
+      "questions": 100,
+      "digest": "cb25c1e55de0665dd377cf5a47170e9b",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/"
+    },
+    {
+      "lane": "0920",
+      "code": "MME 204",
+      "exam": "3b84eb90-17b5-5fbf-ab42-4bc155cc9046",
+      "resource": "620c1f53-2ad7-58d9-ba4f-8f3ef2596939",
+      "slug": "mme-204-engineering-metallurgy",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "6646cf7b-6fef-470f-b7b1-05f65129ce40"
+      ],
+      "questions": 100,
+      "digest": "2a45deed1148fa0b05917acb033222ab",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-materials-and-metallurgical-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "POL 206",
+      "exam": "6a287040-aa84-5a3c-becd-a690cdc2c5df",
+      "resource": "a56f5539-c087-55a4-ad28-77666650ce65",
+      "slug": "pol-206-migration-studies",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "d92d2d42-a9de-405c-9f67-9448e4fbe23b"
+      ],
+      "questions": 100,
+      "digest": "ee24124d793fc81edaceb88e8d6cea2a",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-political-science/"
+    },
+    {
+      "lane": "0920",
+      "code": "EDM 111",
+      "exam": "38311933-c6bf-56f7-bc79-866b284f8937",
+      "resource": "36a6d371-4a55-5e1c-b361-1c8ae0e055cf",
+      "slug": "edm-111-introduction-to-educational-policies-in-nigeria",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "bf3994a0-5eb8-4ced-93ff-6aeaee23ef36"
+      ],
+      "questions": 100,
+      "digest": "da1a9df16ff76450b14f6b4664561968",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-educational-management/"
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-SLM 211",
+      "exam": "c3f3e661-59b9-52d1-b994-de00a82da0f0",
+      "resource": "02c6b14f-ad90-5863-8a86-3f8643c5b0e9",
+      "slug": "fuoye-slm-211-principles-of-soil-science",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "02a6a990-8a39-41db-ab94-a6ee9ef96633"
+      ],
+      "questions": 100,
+      "digest": "74568f4d6e477769b0bd7836dcb55efc",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-soil-science-and-land-management/"
+    },
+    {
+      "lane": "0920",
+      "code": "GCE 105",
+      "exam": "0e2b8a0d-a8b3-58bb-acad-c4d64bfaa564",
+      "resource": "37209e2b-fe3e-522d-8f5f-8cd47dc9bf0d",
+      "slug": "gce-105-historical-development-of-guidance-and-counselling",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "59e09807-9469-461b-a098-d2049c558f46"
+      ],
+      "questions": 100,
+      "digest": "08d606ae5fd0281e6ab373089cc0938a",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-guidance-and-counselling-education/"
+    }
+  ]
+}
