@@ -167,19 +167,65 @@
           "https://www.bis.org/publications/facilitating-increased-adoption-payment-versus-payment-pvp-final-report"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "REL 109",
+      "official_title": "The early Christian Church up to 451AD",
+      "department": "Religious Studies",
+      "exam": "c7410900-1212-4a20-8109-000000000002",
+      "resource": "c7410900-1212-4a20-8109-000000000003",
+      "slug": "rel-109-the-early-christian-church-up-to-451ad",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/rel-109-the-early-christian-church-up-to-451ad",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c7410900-1212-4a20-8109-000000000001"
+      ],
+      "questions": 100,
+      "digest": "ad675afb98946655aee7e1be7d33d985",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "cd638a3aa15541d20962c5347b592e11",
+      "topics": [
+        "Sources and chronology",
+        "Jewish setting and the earliest followers",
+        "Paul and gentile communities",
+        "Worship, leadership and community",
+        "Christianity under Roman rule",
+        "Texts, teaching and the developing canon",
+        "Constantine and imperial patronage",
+        "Nicaea and fourth-century disputes",
+        "Ephesus and Christological controversy",
+        "Chalcedon and reception through 451"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
+      "scope": "Original representative historical study, not official past questions or a verified detailed syllabus.",
+      "offline": {
+        "pack_id": "rel-109-the-early-christian-church-up-to-451ad-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "164a10898b7b057d2e5e83746603e2ba",
+        "status": "private-staged-readback-verified",
+        "sources": [
+          "https://oyc.yale.edu/religious-studies/rlst-152",
+          "https://oyc.yale.edu/history/hist-210/lecture-3",
+          "https://sourcebooks.fordham.edu/basis/chalcedon.asp"
+        ]
+      }
     }
   ],
   "lane_counts": {
     "0900": {
-      "sets": 2,
-      "questions": 200,
-      "guides": 2,
+      "sets": 3,
+      "questions": 300,
+      "guides": 3,
       "by_level": {
-        "100": 1,
+        "100": 2,
         "200": 1,
         "upper": 0
       },
-      "remaining": 8
+      "remaining": 7
     },
     "0920": {
       "sets": 1,
