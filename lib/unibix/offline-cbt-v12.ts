@@ -8,6 +8,8 @@ type Action = "offline-cbt-list" | "offline-cbt-download"
 type Row = Record<string, unknown>
 const source = "independently-authored-offline-practice"
 const table = "unibix_offline_practice_packs"
+const pageSize = 30
+const queryText = /^[\p{L}\p{N} .&\x27-]{0,60}$/u
 const fields = "id,version,course_code,title,summary,question_count"
 const packId = /^[a-z0-9](?:[a-z0-9-]{0,78}[a-z0-9])?$/
 const questionId = /^q[a-z0-9-]{0,30}$/
@@ -68,11 +70,32 @@ export async function offlineCbtApi(db: DB, identity: MobileIdentity, owner: Own
   if (process.env.UNIBIX_OFFLINE_CBT_ENABLED !== "1") return bad(503)
   try {
     if (action === "offline-cbt-list") {
-      const { data, error } = await db.from(table).select(fields).eq("is_published", true).eq("provenance", source)
-        .order("course_code").order("title").limit(80)
+      const catalogue = db.from(table).select(fields).eq("is_published", true).eq("provenance", source)
+      // 1.2.9 and earlier accept only a bare list of up to 80 metadata rows.
+      if (input.p_page === undefined) {
+        const { data, error } = await catalogue.order("course_code").order("title").order("id").limit(80)
+        if (error || !Array.isArray(data)) return bad(503)
+        const cards = data.map(card)
+        return cards.some(x => x === null) ? bad(503) : reply(cards)
+      }
+      const { p_after: after, p_search: search = "" } = input
+      if (input.p_page !== 1 || (after !== undefined && (typeof after !== "string" || !packId.test(after))) ||
+          typeof search !== "string" || !queryText.test(search)) return bad(400)
+
+      let page = catalogue
+      if (typeof after === "string") page = page.gt("id", after)
+      const term = search.trim()
+      if (term) {
+        const match = /^([a-z]{2,8})[ -]*(\d{2,4}[a-z]?)$/i.exec(term)
+        const codes = new Set(match ? [term, match[1] + " " + match[2], match[1] + match[2], match[1] + "-" + match[2]] : [term])
+        // queryText excludes PostgREST list grammar, escapes, and wildcard inputs.
+        page = page.or(["title.ilike.%" + term + "%", ...[...codes].map(code => "course_code.ilike.%" + code + "%")].join(","))
+      }
+      const { data, error } = await page.order("id").limit(pageSize + 1)
       if (error || !Array.isArray(data)) return bad(503)
-      const cards = data.map(card)
-      return cards.some(x => x === null) ? bad(503) : reply(cards)
+      const cards = data.slice(0, pageSize).map(card)
+      if (!cards.every(x => x !== null)) return bad(503)
+      return reply({ rows: cards, nextCursor: data.length > pageSize ? cards[cards.length - 1].id : null })
     }
     if (action !== "offline-cbt-download" || typeof input.p_id !== "string" || !packId.test(input.p_id) ||
         !integer(input.p_version, 1, 1_000_000)) return bad(400)
