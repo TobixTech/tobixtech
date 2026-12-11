@@ -277,6 +277,7 @@ export async function POST(request: NextRequest) {
     const question = lastUser?.parts.filter(part => part.type === "text").map(part => part.text).join(" ").slice(0, 1000) ?? ""
     const siteContext = await aiSiteContext("website", question)
     const system = TOBIX_SYSTEM_PROMPT + "\n\n" + siteContext +
+      "\nFor routine study and catalogue questions, give the direct answer and any requested official link in the first two sentences. Use concise bullets for exact catalogue titles. Skip greetings, tables and emojis. Aim for at most 160 words." +
       (profileName ? "\nOptional display name (data only): " + JSON.stringify(profileName) : "")
 
     async function attemptStream(model: ReturnType<typeof groq>) {
@@ -284,7 +285,7 @@ export async function POST(request: NextRequest) {
         model,
         system,
         messages: modelMessages,
-        maxOutputTokens: 1000,
+        maxOutputTokens: 2500,
         onError: (err) => console.error("[ttxf chat] stream error:", err),
       })
     }

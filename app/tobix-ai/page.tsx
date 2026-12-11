@@ -278,6 +278,8 @@ export default function TTXFPage() {
   }, [isRecording, startRecording, stopRecording])
 
   const showQuickActions = messages.length <= 1
+  const lastQuestion = messages.findLast(message => message.role === "user")
+  const showUniBixLink = lastQuestion && /\b(unibix|android|cbt|offline|exam|reading|study|revision|[a-z]{2,8} ?[0-9]{3})\b/i.test(getMsgText(lastQuestion))
 
   return (
     <div className="min-h-screen bg-[#060c18] text-white flex flex-col">
@@ -334,6 +336,12 @@ export default function TTXFPage() {
             {isStreaming && <TypingDots />}
             <div ref={messagesEndRef} />
           </div>
+
+          {showUniBixLink && <div className="border-t border-white/10 px-5 py-3">
+            <Link href="/unibix" className="inline-flex min-h-11 items-center text-sm font-semibold text-cyan-200 underline underline-offset-4">
+              Get UniBix for Android
+            </Link>
+          </div>}
 
           {/* Quick actions — visible only on fresh load */}
           {showQuickActions && (
