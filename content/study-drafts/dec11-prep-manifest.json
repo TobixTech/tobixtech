@@ -299,6 +299,53 @@
           "https://www.usgs.gov/faqs/it-true-earths-magnetic-field-occasionally-reverses-its-polarity"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "ISS 107",
+      "department": "Religious Studies",
+      "exam": "78454f65-847c-4987-8f73-b7b56f58ec5b",
+      "resource": "ad1133af-bb78-402c-99ca-94925a95eeec",
+      "slug": "iss-107-sunnah-and-hadith-of-the-prophet",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/iss-107-sunnah-and-hadith-of-the-prophet",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "4ba5b8ea-a5fa-4c2f-8442-7a6c8a2ca58c"
+      ],
+      "questions": 100,
+      "digest": "d60c498a57e865fcf777b806cffc1b55",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "88ff88254169a85bf19ebd16ed9d4039",
+      "topics": [
+        "Sunnah and hadith",
+        "Isnad and matn",
+        "Continuity and transmission",
+        "Narrator assessment",
+        "Grading reports",
+        "Multiplicity and corroboration",
+        "Matan criticism and interpretation",
+        "Collection genres",
+        "Evidence in interpretation and law",
+        "Source literacy and verification"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
+      "scope": "Original representative first-semester practice. Course identity confirmed from FUOYE's current programme listing and topics guided by scholarly introductory references.",
+      "offline": {
+        "pack_id": "iss-107-sunnah-and-hadith-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "fe3138a7f7178503feed9c47215c375f",
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "scope": "Independent representative practice matched to all ten study sections.",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
+          "https://icjs.org/wp-content/uploads/2024/09/Sayilgan_Legacy-of-Muhammad_Sunna.pdf",
+          "https://orca.cardiff.ac.uk/id/eprint/149936/1/10.4324_9781003044659-4_chapterpdf.pdf",
+          "https://drjonathanbrown.com/wp-content/uploads/2011/08/How-We-Know-Early-Hadith-Critics-Did-Matn-Criticism-and-Why-Its-So-Hard-to-Find.pdf"
+        ]
+      }
     }
   ],
   "incomplete_candidates": [],
