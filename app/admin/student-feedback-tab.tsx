@@ -3,7 +3,7 @@
 import Link from "next/link"
 
 import {useEffect,useState,useCallback} from "react"
-import {RefreshCw,Check,ShieldAlert,ChevronDown,ChevronUp} from "lucide-react"
+import {RefreshCw,Check,ShieldAlert,ChevronDown,ChevronUp,Mail} from "lucide-react"
 
 type Item={
  id:string;category:string;area:string;display_name:string;email:string|null;subject:string;message:string;
@@ -11,6 +11,43 @@ type Item={
  admin_note:string|null;created_at:string
 }
 const statuses=["new","in_review","resolved","rejected","spam"] as const
+// One-to-one support replies use the email on the selected request, not campaign recipients.
+function supportReplyHref(email:string,subject:string,body:string) {
+ const address=email.trim()
+ if (address.length>254 || !/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(address)) return ""
+ const line=subject.replace(/[\r\n]+/g," ").trim()
+ if(!line||!body.trim())return ""
+ // Percent-encode all header delimiters; the original form address is untrusted.
+ return "mailto:"+encodeURIComponent(address).replace(/%40/g,"@")+"?subject="+encodeURIComponent(line)+"&body="+encodeURIComponent(body.trim())
+}
+
+function DirectSupportReply({email,originalSubject}:{email:string;originalSubject:string}){
+ const [open,setOpen]=useState(false)
+ const [subject,setSubject]=useState(()=>("Re: "+originalSubject.replace(/[\r\n]+/g," ")).slice(0,180))
+ const [body,setBody]=useState("")
+ const [review,setReview]=useState(false)
+ const href=supportReplyHref(email,subject,body)
+ if(!supportReplyHref(email,"Support reply","Check"))return null
+ const field="mt-2 min-w-0 w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-base text-white sm:text-sm"
+ return <div className="mt-3 min-w-0">
+  <button type="button" aria-expanded={open} onClick={()=>{setOpen(!open);setReview(false)}} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-cyan-500/40 px-3 text-xs font-bold text-cyan-200"><Mail size={15} aria-hidden/>{open?"Close direct reply":"Draft direct reply"}</button>
+  {open&&<section aria-label="Direct support reply" className="mt-2 grid gap-3 rounded-xl border border-slate-700 bg-slate-950/40 p-3 sm:p-4">
+   <div><h4 className="text-sm font-bold text-white">Direct support reply</h4><p className="mt-1 text-xs leading-5 text-slate-400">One reply about this request. It opens as a draft in your email app and isn’t sent automatically.</p></div>
+   <p className="text-xs text-slate-300"><span className="font-bold">To:</span> <span className="break-all">{email}</span></p>
+   {review?<div aria-label="Reply preview" className="min-w-0 rounded-lg border border-slate-700 p-3">
+    <p className="break-words text-sm font-semibold text-white">{subject}</p>
+    <p className="mt-2 whitespace-pre-wrap break-words text-sm text-slate-300">{body}</p>
+   </div>:<>
+    <label className="min-w-0 text-xs text-slate-300">Subject<input value={subject} onChange={e=>setSubject(e.target.value)} maxLength={180} className={field}/></label>
+    <label className="min-w-0 text-xs text-slate-300">Reply<textarea rows={5} value={body} onChange={e=>setBody(e.target.value)} maxLength={1600} className={field} placeholder="Reply to the issue this student raised."/></label>
+   </>}
+   <div className="flex flex-wrap items-center gap-2">
+    {review?<><button type="button" onClick={()=>setReview(false)} className="min-h-10 rounded-lg border border-slate-600 px-3 text-xs font-bold text-slate-200">Edit reply</button>{href&&<a href={href} className="inline-flex min-h-10 items-center rounded-lg bg-cyan-300 px-3 text-xs font-bold text-slate-950">Open draft in email app</a>}</>:<button type="button" disabled={!href} onClick={()=>setReview(true)} className="min-h-10 rounded-lg bg-cyan-300 px-3 text-xs font-bold text-slate-950 disabled:opacity-40">Review reply</button>}
+   </div>
+  </section>}
+ </div>
+}
+
 export function StudentFeedbackTab(){
  const [items,setItems]=useState<Item[]>([])
  const [loading,setLoading]=useState(true)
@@ -71,6 +108,7 @@ export function StudentFeedbackTab(){
     {item.status!=="spam"?<button type="button" disabled={saving===item.id} onClick={()=>void update(item.id,{status:"spam"})} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-rose-500/30 px-3 text-xs font-semibold text-rose-300 hover:bg-rose-500/10 disabled:opacity-50"><ShieldAlert size={14}/> Mark as spam</button>:<button type="button" disabled={saving===item.id} onClick={()=>void update(item.id,{status:"in_review"})} className="inline-flex min-h-9 items-center rounded-lg border border-cyan-500/30 px-3 text-xs font-semibold text-cyan-300">Restore to inbox</button>}
     <button type="button" aria-expanded={Boolean(editingNote[item.id])} onClick={()=>setEditingNote(v=>({...v,[item.id]:!v[item.id]}))} className="inline-flex min-h-9 items-center rounded-lg border border-slate-700 px-3 text-xs font-semibold text-slate-300">{editingNote[item.id]?"Close note":"Internal note"}{item.admin_note&&!editingNote[item.id]?" · Saved":""}</button>
    </div>
+   {item.email&&(item.category==="contact"||item.category==="problem")&&item.status!=="rejected"&&item.status!=="spam"&&<DirectSupportReply email={item.email} originalSubject={item.subject}/>}
    {editingNote[item.id]&&<div className="mt-3 flex min-w-0 flex-col items-stretch gap-2 rounded-xl border border-slate-700/70 bg-slate-950/40 p-3"><label className="min-w-0 w-full text-xs text-slate-400">Private note<textarea rows={2} value={notes[item.id]??""} onChange={e=>setNotes(v=>({...v,[item.id]:e.target.value}))} maxLength={2000} className="mt-2 min-w-0 w-full resize-y rounded-xl border border-slate-700 bg-slate-950 p-3 text-base text-white sm:text-sm" placeholder="Follow-up details..."/></label><button type="button" disabled={saving===item.id} onClick={()=>void update(item.id,{admin_note:notes[item.id]??""})} className="inline-flex min-h-10 items-center justify-center gap-2 self-end rounded-xl bg-cyan-400 px-4 text-xs font-bold text-slate-950 disabled:opacity-40"><Check size={15}/> Save note</button></div>}
   </article>)}</div>}
  </div>
