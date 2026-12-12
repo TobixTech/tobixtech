@@ -16,3 +16,7 @@ Verified at 2026-12-12 13:04:40.519281 Lagos, against manifest revision 8dbb7e14
 - 0900 REL 109 (100L) | exam c7410900-1212-4a20-8109-000000000002 | guide c7410900-1212-4a20-8109-000000000003 | 100 questions | offline rel-109-the-early-christian-church-up-to-451ad-offline-v1 v1 in catalogue query
 
 Four sets, 400 questions, four guides. Three offline packs newly published in the database, one was already published. Authenticated student downloads remain unverified. The owner raised the manual target to 30 complete sets by 15:00 Lagos on December 12. The four verified releases leave a gap of 26 additional CBT and guide pairs. Four offline download paths still need signed-in verification.
+
+## ELS 103 catch-up release
+
+December 12 manifest 99a23212e27de9823a19d3c41fda8c1a0cf35520. ELS 103 exam a83540b8-61bb-40d5-9170-9982c6680446 and resource ff3d513c-7da2-40d3-bc09-878e8ab6de22 published. Verified 100 distinct keyed and explained rows, ten guide topics and both HTTP 200 backlinks. First semester, 100 level, unfrozen. UniBix els-103-practical-english-grammar-offline-v1 has 20 independently authored questions in the catalogue query. Signed-in download unverified. Five online pairs in the manual target of 30, 25 outstanding.
