@@ -469,5 +469,30 @@
       }
     }
   ],
-  "incomplete_candidates": []
+  "incomplete_candidates": [
+    {
+      "lane": "0920",
+      "code": "FRN 104",
+      "official_title": "French Alphabets and Orthography II",
+      "department": "Linguistics and Languages",
+      "level": 100,
+      "semester": "second",
+      "credits": 2,
+      "frozen_on_import": true,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "status": "offline companion staged; online exam and guide not yet authored or counted",
+      "offline": {
+        "pack_id": "frn-104-french-orthography-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "a05fa93b1db818d807554ad369c37721",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://www.academie-francaise.fr/questions-de-langue",
+          "https://vitrinelinguistique.oqlf.gouv.qc.ca/21745/lorthographe/elision-et-apostrophe/elision-interdite",
+          "https://vitrinelinguistique.oqlf.gouv.qc.ca/21438/la-typographie/majuscules/regles-generales-demploi-de-la-majuscule/accents-tremas-et-cedilles-aux-lettres-majuscules"
+        ]
+      }
+    }
+  ]
 }
