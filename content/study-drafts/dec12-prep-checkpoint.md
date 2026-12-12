@@ -5,3 +5,14 @@
 All three exam/guide pairs remain private. ELS 101 and FIN 203 each have a private 20-question offline pack with exact read-back. FUOYE-AEF 201 has an already-published 20-question offline pack in the database, with student download unverified. Public guide URLs correctly return 404 for all private pairs. Authenticated preview remains unverified. No merge or deploy is required.
 
 Remaining 09:00 allocation: five 100L, two 200L and one 300–400L. Remaining 09:20 allocation: 30 at 100L, 14 at 200L and five at 300–400L, with one of the target 30 departments represented.
+
+## December 12 manual release receipt
+
+Verified at 2026-12-12 13:04:40.519281 Lagos, against manifest revision 8dbb7e14db258c8b6c9480db4e72b03b4618e939. Both publication flags and both student-facing links were verified for all four pairs.
+
+- 0900 FUOYE-AEF 201 (200L) | exam aef20112-1212-4a20-8201-000000000002 | guide aef20112-1212-4a20-8201-000000000003 | 100 questions | offline fuoye-aef-201-basic-agricultural-mathematics-and-statistics-offline-v1 v1 in catalogue query
+- 0900 ELS 101 (100L) | exam dadc8cd5-80c3-4ad2-813c-cdded2b60b68 | guide 025e60a7-0743-4466-8e5d-be3ee98d412d | 100 questions | offline els-101-language-linguistics-and-communication-offline-v1 v1 in catalogue query
+- 0920 FIN 203 (200L) | exam 0bcbd34d-1b66-4929-8728-658065d3aa60 | guide cc26e168-8229-4d1c-8905-591b5ed5bec6 | 100 questions | offline fin-203-introduction-to-financial-system-offline-v1 v1 in catalogue query
+- 0900 REL 109 (100L) | exam c7410900-1212-4a20-8109-000000000002 | guide c7410900-1212-4a20-8109-000000000003 | 100 questions | offline rel-109-the-early-christian-church-up-to-451ad-offline-v1 v1 in catalogue query
+
+Four sets, 400 questions, four guides. Three offline packs newly published in the database, one was already published. Authenticated student downloads remain unverified. This receipt is for the manual 20-set request. Sixteen more complete sets are still needed.
