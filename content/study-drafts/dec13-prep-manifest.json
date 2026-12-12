@@ -25,15 +25,15 @@
       "reader_md5": "59ceb1d864c48d6aebf67534c6752c16",
       "topics": [
         "Objects and types",
-        "Import and inspection",
         "Vectors and arithmetic",
-        "Transforming and joining",
-        "Lists, factors and tables",
-        "Control flow and iteration",
-        "Summaries and missing data",
-        "Graphics and interpretation",
         "Indexing and logical filters",
-        "Functions and reproducibility"
+        "Lists, factors and tables",
+        "Import and inspection",
+        "Transforming and joining",
+        "Summaries and missing data",
+        "Control flow and iteration",
+        "Functions and reproducibility",
+        "Graphics and interpretation"
       ],
       "source": "https://fuoye.edu.ng/rt-department/department-of-data-science-and-analytic/",
       "scope": "Official course identity; representative original material supported by R Core documentation, not official past questions. All drafts unpublished.",
@@ -44,7 +44,9 @@
         "distinct_prompt_count": 100,
         "explained_keyed_items": 100,
         "reader_sections": 10,
-        "complete_triplet_public": false
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-12 20:07:52.794462",
+        "preview_pr": 331
       },
       "offline": {
         "pack_id": "dts-211-introduction-to-r-programming-offline-v1",
@@ -97,7 +99,8 @@
         "explained_keyed_items": 100,
         "reader_sections": 10,
         "normalized_cross_bank_matches": 0,
-        "checked_at_lagos": "2026-12-12 20:07:52.783509"
+        "checked_at_lagos": "2026-12-12 20:07:52.783509",
+        "preview_pr": 331
       },
       "offline": {
         "pack_id": "els-205-understanding-poetry-offline-v1",
