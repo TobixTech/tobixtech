@@ -113,11 +113,11 @@ export async function POST(request: Request) {
         nextOffset: list.length > pageSize && offset + pageSize <= 2000 ? offset + pageSize : null })
     }
     if (v.action === "mine") {
-      const { data, error } = await db.from("unibix_anonymous_talk_posts").select("id,parent_id,body,created_at,state")
+      const { data, error } = await db.from("unibix_anonymous_talk_posts").select("id,parent_id,body,created_at,state,withdrawn_at")
         .eq("author_uid", who.userId).order("created_at", { ascending: false }).limit(40)
       if (error) return unavailable()
       return reply({ posts: (data ?? []).filter(row => states.has(row.state))
-        .map(row => ({ ...post(row), state: row.state as AnonymousTalkState })) })
+        .map(row => ({ ...post(row), state: row.state as AnonymousTalkState, withdrawn: Boolean(row.withdrawn_at) })) })
     }
     if (v.action === "moderation") {
       const [pending, reports] = await Promise.all([
@@ -146,15 +146,25 @@ export async function POST(request: Request) {
     }
     if (v.action === "submit") {
       const body = cleanedText(v.body)
-      if (!body || (v.parentId != null && !isId(v.parentId)))
+      if (!body || (v.parentId != null && !isId(v.parentId)) || (v.requestId !== undefined && !isId(v.requestId)))
         return fail(400, "Use 8–800 characters without contact details or links.")
-      const { data, error } = await db.rpc("unibix_anonymous_talk_submit", {
-        p_actor: who.userId, p_parent: v.parentId ?? null, p_body: body,
-      })
+      const args = { p_actor: who.userId, p_parent: v.parentId ?? null, p_body: body }
+      const { data, error } = isId(v.requestId)
+        ? await db.rpc("unibix_anonymous_talk_submit_once", { ...args, p_request: v.requestId })
+        : await db.rpc("unibix_anonymous_talk_submit", args)
       if (error) return unavailable()
       if (data === "limited") return fail(429, "You’ve reached today’s submission limit.")
       if (data === "not_found") return fail(404, "This discussion is unavailable.")
-      return data === "pending" ? reply({ state: "pending" }, 201) : unavailable()
+      if (data === "conflict") return fail(409, "A different message already used this submission reference.")
+      if (data === "pending") return reply({ state: "pending" }, 201)
+      return typeof data === "string" && (states.has(data) || data === "withdrawn")
+        ? reply({ state: data }) : unavailable()
+    }
+    if (v.action === "withdraw") {
+      if (!isId(v.postId)) return fail(400, "Choose a valid submission.")
+      const { data, error } = await db.rpc("unibix_anonymous_talk_withdraw", { p_actor: who.userId, p_post: v.postId })
+      if (error) return unavailable()
+      return data === true ? reply({ withdrawn: true }) : fail(409, "Only an unreviewed submission can be withdrawn.")
     }
     if (v.action === "report") {
       if (!isId(v.postId) || !reason(v.reason)) return fail(400, "Choose a valid report reason.")

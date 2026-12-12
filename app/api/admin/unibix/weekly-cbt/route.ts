@@ -12,12 +12,16 @@ const question = z.object({
     .refine(options => new Set(options.map(option => option.normalize("NFKC").toLowerCase())).size === 4),
   correctOption: z.number().int().min(1).max(4),
 }).strict()
+const draft = z.object({ title: z.string().trim().min(3).max(120),
+  opensAt: z.string().datetime(), closesAt: z.string().datetime(), durationMinutes: z.number().int().min(1).max(60),
+  questions: z.array(question).min(15).max(30),
+})
+const id = z.string().regex(uidPattern)
 const payload = z.discriminatedUnion("action", [
-  z.object({ action: z.literal("create"), title: z.string().trim().min(3).max(120),
-    opensAt: z.string().datetime(), closesAt: z.string().datetime(), durationMinutes: z.number().int().min(1).max(60),
-    questions: z.array(question).min(15).max(30),
-  }).strict(),
-  z.object({ action: z.literal("schedule"), id: z.string().regex(uidPattern) }).strict(),
+  draft.extend({ action: z.literal("create") }).strict(),
+  draft.extend({ action: z.literal("edit"), id, revision: z.number().int().min(1).max(1_000_000) }).strict(),
+  z.object({ action: z.literal("read"), id }).strict(),
+  z.object({ action: z.literal("schedule"), id }).strict(),
 ])
 
 export async function POST(request: Request) {
@@ -43,13 +47,32 @@ export async function POST(request: Request) {
       return result.data === true ? reply({ scheduled: true })
         : reply({ error: "Choose a future draft. A scheduled challenge must finish before you can replace it." }, 409)
     }
+    if (input.action === "read") {
+      const round = await db.from("unibix_cbt_rounds")
+        .select("id,title,opens_at,closes_at,duration_seconds,draft_revision").eq("id", input.id).eq("state", "draft").maybeSingle()
+      if (round.error) throw round.error
+      if (!round.data) return reply({ error: "Only draft challenges can be edited." }, 409)
+      const bank = await db.from("unibix_cbt_round_questions")
+        .select("prompt,options,correct_option").eq("round_id", input.id).order("position").limit(30)
+      if (bank.error) throw bank.error
+      return reply({ draft: { ...round.data, questions: bank.data.map(item => ({
+        prompt: item.prompt, options: item.options, correctOption: item.correct_option,
+      })) } })
+    }
     const opens = Date.parse(input.opensAt)
     const closes = Date.parse(input.closesAt)
     const prompts = new Set(input.questions.map(item => item.prompt.normalize("NFKC").toLowerCase().replace(/[\p{P}\s]/gu, "")))
     if (opens <= Date.now() || closes < opens + input.durationMinutes * 60_000 || prompts.has("") || prompts.size !== input.questions.length)
       return reply({ error: "Choose a future opening time, allow enough time to finish, and remove duplicate questions." }, 400)
-    const result = await db.rpc("unibix_create_weekly_draft", { p_title: input.title, p_opens: input.opensAt,
-      p_closes: input.closesAt, p_duration: input.durationMinutes * 60, p_questions: input.questions })
+    const args = { p_title: input.title, p_opens: input.opensAt,
+      p_closes: input.closesAt, p_duration: input.durationMinutes * 60, p_questions: input.questions }
+    if (input.action === "edit") {
+      const result = await db.rpc("unibix_update_weekly_draft", { ...args, p_round: input.id, p_revision: input.revision })
+      if (result.error) throw result.error
+      return result.data === true ? reply({ id: input.id })
+        : reply({ error: "This draft changed or was scheduled. Open it again before editing." }, 409)
+    }
+    const result = await db.rpc("unibix_create_weekly_draft", args)
     if (result.error) throw result.error
     return reply({ id: result.data }, 201)
   } catch {

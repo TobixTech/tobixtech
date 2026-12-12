@@ -1,4 +1,4 @@
-import { launchEnabled } from "@/lib/unibix/launch-controls"
+import { launchEnabled, readLaunchState } from "@/lib/unibix/launch-controls"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { WeeklyCbtWeb } from "./weekly-cbt-web"
@@ -18,8 +18,9 @@ export default async function WeeklyCbtPage() {
       </div>
     </section>
   </main>
+  const features = await readLaunchState().catch(() => null)
   return <main className="mx-auto max-w-3xl space-y-6 px-4 py-12">
     <a href="/exam-practice" className="text-sm underline">Back to exam practice</a>
-    <WeeklyCbtWeb />
+    <WeeklyCbtWeb dropsEnabled={features?.drops}/>
   </main>
 }

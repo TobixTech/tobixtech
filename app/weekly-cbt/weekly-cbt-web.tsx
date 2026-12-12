@@ -1,8 +1,8 @@
 "use client"
 import { useEffect, useRef, useState } from "react"
 
-type Round={title:string;state:string;opens_at:string;closes_at:string;duration_seconds:number}
-type Status={round:Round;attempt:{deadline:string;submitted_at:string|null}|null}
+type Round={id?:string;title:string;state:string;opens_at:string;closes_at:string;duration_seconds:number}
+type Status={round:Round;attempt:{deadline:string;submitted_at:string|null}|null;leaderboardReleased?:boolean;result?:{score:number;total:number}|null}
 type Attempt={attemptId:string;deadline:string;questions:{position:number;prompt:string;options:string[]}[]}
 type Standing={place:number;label:string;score:number}
 
@@ -13,18 +13,26 @@ async function request(action:string, payload:Record<string,unknown>={}, signal?
   return body
 }
 
-export function WeeklyCbtWeb(){
+export function WeeklyCbtWeb({dropsEnabled=false}:{dropsEnabled?:boolean}){
   const [status,setStatus]=useState<Status|null>(null),[attempt,setAttempt]=useState<Attempt|null>(null)
   const [answers,setAnswers]=useState<Record<number,number>>({}),[standings,setStandings]=useState<Standing[]|null>(null)
   const [questionIndex,setQuestionIndex]=useState(0),[refresh,setRefresh]=useState(0)
   const [submitted,setSubmitted]=useState(false),[error,setError]=useState(""),[loading,setLoading]=useState(true)
   const [busy,setBusy]=useState(false),[now,setNow]=useState(Date.now()),[offset,setOffset]=useState(0)
   const flight=useRef(false)
+  const previousRound=useRef<string|null>(null)
   function sync(v:unknown){if(typeof v==="string"&&Number.isFinite(Date.parse(v)))setOffset(Date.parse(v)-Date.now())}
   useEffect(()=>{
     const c=new AbortController()
     setLoading(true);setError("")
-    void request("status",{},c.signal).then(d=>{if(!c.signal.aborted){sync(d.serverNow);setStatus(d);setSubmitted(Boolean(d.attempt?.submitted_at))}},e=>{if(!c.signal.aborted)setError(e instanceof Error?e.message:"Could not load the challenge.")})
+    void request("status",{},c.signal).then(d=>{
+      if(c.signal.aborted)return
+      if(!d?.round)throw new Error("Could not load the challenge.")
+      const identity=d.round.id??d.round.opens_at
+      if(previousRound.current&&identity!==previousRound.current){setAttempt(null);setAnswers({});setStandings(null);setQuestionIndex(0)}
+      previousRound.current=identity
+      sync(d.serverNow);setStatus(d);setSubmitted(Boolean(d.attempt?.submitted_at))
+    }).catch(e=>{if(!c.signal.aborted)setError(e instanceof Error?e.message:"Could not load the challenge.")})
       .finally(()=>{if(!c.signal.aborted)setLoading(false)})
     const tick=setInterval(()=>setNow(Date.now()),500)
     return()=>{c.abort();clearInterval(tick)}
@@ -62,6 +70,8 @@ export function WeeklyCbtWeb(){
   const seconds=Math.max(0,Math.ceil((deadline-now-offset)/1000))
   const entryEnd=Date.parse(status?.round.closes_at??"")-(status?.attempt?0:(status?.round.duration_seconds??0)*1000)
   const canEnter=status?.round.state==="open"&&seconds>0&&now+offset>=Date.parse(status.round.opens_at)&&now+offset<=entryEnd
+  const expired=!submitted&&Boolean(attempt||status?.attempt)&&seconds===0
+  const canViewBoard=status?.leaderboardReleased??status?.round.state==="closed"
   const question=attempt?.questions[questionIndex]
   const total=attempt?.questions.length??0
   const answered=attempt?.questions.filter(q=>answers[q.position]!==undefined).length??0
@@ -83,15 +93,18 @@ export function WeeklyCbtWeb(){
       {!status&&<button type="button" className={button} disabled={loading} onClick={()=>setRefresh(n=>n+1)}>Check again</button>}
     </div>}
     {submitted&&<section className="rounded-2xl border bg-card p-5" role="status">
-      <h2 className="font-bold">Attempt submitted</h2>
-      <p className="mt-1 text-muted-foreground">Results will be available once staff release the weekly standings.</p>
+      <h2 className="font-bold">{status?.result?"Your challenge result":"Attempt submitted"}</h2>
+      <p className="mt-1 text-muted-foreground">{status?.result?"Your score is "+status.result.score+" of "+status.result.total+".":"Your answers were received. Check here after staff release the standings."}</p>
     </section>}
-    {status&&!submitted&&!attempt&&<section className="space-y-3 rounded-2xl border bg-card p-5">
+    {expired&&<section className="rounded-2xl border bg-card p-5">
+      <h2 className="font-bold">Time expired</h2><p>No submission has been recorded. Refresh status if you pressed Submit before the deadline.</p>
+    </section>}
+    {status&&!submitted&&!expired&&!attempt&&<section className="space-y-3 rounded-2xl border bg-card p-5">
       <p>The timer keeps running if you leave. Resume in this tab to recover answers saved here.</p>
       {!canEnter&&<p className="text-muted-foreground">Entry is not open right now.</p>}
       <button className={button} disabled={busy||!canEnter} onClick={()=>void run("start")}>{busy?"Opening attempt…":status.attempt?"Resume challenge":"Start challenge"}</button>
     </section>}
-    {attempt&&!submitted&&<section className="space-y-4">
+    {attempt&&!submitted&&!expired&&<section className="space-y-4">
       <div className="flex flex-wrap justify-between gap-2 tabular-nums">
         <p>{answered} of {total} answered</p>
         <p>{seconds?"Time left: "+Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0"):"Time is up."}</p>
@@ -109,15 +122,16 @@ export function WeeklyCbtWeb(){
         <button className={button} disabled={busy||questionIndex>=total-1} onClick={()=>setQuestionIndex(i=>i+1)}>Next question</button>
         {answered<total&&<button className={button} disabled={busy} onClick={()=>setQuestionIndex(attempt.questions.findIndex(q=>answers[q.position]===undefined))}>First unanswered</button>}
       </div>
-      <button className={button+" bg-cyan-700 text-white hover:bg-cyan-800"} disabled={busy} onClick={()=>{
-        if(!seconds||window.confirm(`${answered} of ${total} answered. Submit your attempt? You cannot change answers after submitting.`))void run("submit")
-      }}>{busy?"Checking…":seconds?"Submit answers":"Check submission"}</button>
+      <button className={button+" bg-cyan-700 text-white hover:bg-cyan-800"} disabled={busy||!seconds} onClick={()=>{
+        if(seconds&&window.confirm(`${answered} of ${total} answered. Submit your attempt? You cannot change answers after submitting.`))void run("submit")
+      }}>{busy?"Submitting…":"Submit answers"}</button>
     </section>}
     {status&&<div className="flex flex-wrap gap-2">
-      <button className={button} disabled={busy} onClick={()=>void run("leaderboard")}>View weekly standings</button>
-      <a href="/drops" className={button}>My Drops</a>
+      <button className={button} disabled={busy||loading} onClick={()=>setRefresh(n=>n+1)}>Refresh challenge status</button>
+      {canViewBoard&&<button className={button} disabled={busy} onClick={()=>void run("leaderboard")}>View weekly standings</button>}
+      {submitted&&canViewBoard&&dropsEnabled&&<a href="/drops" className={button}>My Drops</a>}
     </div>}
-    {standings&&<section className="rounded-2xl border bg-card p-5">
+    {canViewBoard&&standings&&<section className="rounded-2xl border bg-card p-5">
       <h2 className="text-xl font-bold">Weekly standings</h2>
       {standings.length?<ol className="mt-3 divide-y">{standings.map((x,i)=><li key={i} className="flex justify-between gap-3 py-3"><span>#{x.place} · {x.label}</span><span className="font-semibold tabular-nums">{x.score}</span></li>)}</ol>:<p>No ranked submissions.</p>}
     </section>}

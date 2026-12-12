@@ -76,12 +76,27 @@ export async function POST(request: Request) {
     }
     if (body.action === "status") {
       const { data, error } = await db.from("unibix_cbt_rounds")
-        .select("title,state,opens_at,closes_at,duration_seconds").eq("id", roundId).maybeSingle()
+        .select("id,title,state,opens_at,closes_at,duration_seconds").eq("id", roundId).maybeSingle()
       if (error) return unavailable()
       if (!data || data.state === "draft") return reply({ error: "No weekly challenge is available." }, 404)
-      const attempt = await db.from("unibix_cbt_round_attempts")
-        .select("deadline,submitted_at").eq("round_id", roundId).eq("user_id", who.userId).maybeSingle()
-      return attempt.error ? unavailable() : reply({ round: data, attempt: attempt.data, serverNow: new Date().toISOString() })
+      const now = new Date()
+      const [attempt, released] = await Promise.all([
+        db.from("unibix_cbt_round_attempts").select("deadline,submitted_at,score").eq("round_id", roundId).eq("user_id", who.userId).maybeSingle(),
+        data.state === "closed" && Date.parse(data.closes_at) <= now.getTime()
+          ? db.from("unibix_cbt_leaderboard_releases").select("round_id").eq("round_id", roundId).lte("released_at", now.toISOString()).maybeSingle()
+          : Promise.resolve({ data: null, error: null }),
+      ])
+      if (attempt.error || released.error) return unavailable()
+      const leaderboardReleased = Boolean(released.data)
+      const ownerAttempt = attempt.data
+      let result = null
+      if (leaderboardReleased && ownerAttempt?.submitted_at && Number.isInteger(ownerAttempt.score)) {
+        const bank = await db.from("unibix_cbt_round_questions").select("position", { count: "exact", head: true }).eq("round_id", roundId)
+        if (bank.error || !bank.count) return unavailable()
+        result = { score: ownerAttempt.score, total: bank.count }
+      }
+      return reply({ round: data, attempt: ownerAttempt ? { deadline: ownerAttempt.deadline, submitted_at: ownerAttempt.submitted_at } : null,
+        leaderboardReleased, result, serverNow: now.toISOString() })
     }
     let result
     if (body.action === "start") {

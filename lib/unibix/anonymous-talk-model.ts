@@ -13,7 +13,7 @@ export type AnonymousTalkPost = {
   body: string
   createdAt: string
 }
-export type AnonymousTalkEntry = AnonymousTalkPost & { state: AnonymousTalkState }
+export type AnonymousTalkEntry = AnonymousTalkPost & { state: AnonymousTalkState; withdrawn?: boolean }
 export type AnonymousModerationEntry = AnonymousTalkEntry & { reasons: AnonymousTalkReason[] }
 
 export const anonymousTalkRules =

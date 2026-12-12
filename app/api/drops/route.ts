@@ -108,7 +108,14 @@ export async function GET(request: Request) {
     if (!user) return json({ error: "Sign in to check your drop." }, 401)
     if (nativeDropsUnavailable(request)) return json({ award: null, availability: "paused" })
     const params = new URL(request.url).searchParams
+    const view = params.get("view")
     const explicit = params.get("award")
+    const offset = params.get("offset")
+    if (params.getAll("view").length > 1 || params.getAll("offset").length > 1 ||
+      (view !== null && (view !== "inbox" || explicit !== null)) ||
+      (offset !== null && (view !== "inbox" || !/^(?:0|[1-9][0-9]{0,2})$/.test(offset) || Number(offset) % 20 !== 0 || Number(offset) > 500))) {
+      return json({ error: "Invalid inbox page." }, 400)
+    }
     if (params.getAll("award").length > 1 || (explicit !== null && !UUID.test(explicit))) {
       return json({ error: "Invalid drop ID." }, 400)
     }
@@ -116,6 +123,25 @@ export async function GET(request: Request) {
     const gate = await db.from("drops_settings").select("enabled").eq("id", 1).maybeSingle()
     if (gate.error) return json({ error: "Drops are not available right now." }, 503)
     if (!gate.data?.enabled) return json({ award: null, availability: "paused" })
+    if (view === "inbox") {
+      const start = Number(offset ?? 0)
+      const result = await db.from("drops_awards").select("id,gift_id,status,assigned_at,claimed_at,fulfilled_at")
+        .eq("user_id", user.id).order("assigned_at", { ascending: false }).order("id", { ascending: false }).range(start, start + 20)
+      if (result.error) return json({ error: "The Drops inbox could not be loaded." }, 503)
+      const entries = result.data.slice(0, 20)
+      const nextOffset = result.data.length > 20 && start < 500 ? start + 20 : null
+      if (!entries.length) return json({ awards: [], nextOffset })
+      const gifts = await db.from("drops_gifts").select("id,title,description,kind,sponsor,is_active")
+        .in("id", Array.from(new Set(entries.map(entry => entry.gift_id))))
+      if (gifts.error) return json({ error: "The Drops inbox could not be loaded." }, 503)
+      const byId = new Map(gifts.data.map(gift => [gift.id, gift]))
+      return json({ awards: entries.flatMap(entry => {
+        const gift = byId.get(entry.gift_id)
+        return gift ? [{ id: entry.id, title: gift.title, description: gift.description, kind: gift.kind, sponsor: gift.sponsor,
+          status: entry.status, assignedAt: entry.assigned_at, claimedAt: entry.claimed_at, fulfilledAt: entry.fulfilled_at,
+          claimAvailable: entry.status === "assigned" && gift.is_active }] : []
+      }), nextOffset })
+    }
     const source = db.from("drops_awards").select("id,gift_id,status").eq("user_id", user.id)
     const selection = explicit ? source.eq("id", explicit.toLowerCase()) : source.order("status", { ascending: true }).order("assigned_at", { ascending: false }).limit(1)
     const { data, error } = await selection.maybeSingle()

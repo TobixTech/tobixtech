@@ -1,7 +1,7 @@
 "use client"
 import { useCallback,useEffect,useRef,useState, type FormEvent } from "react"
 
-type Item={id:string;title:string;description:string;category:string;campus:string;condition:string;price_naira:number;move_out_sale?:boolean;state?:string;revision?:number;moderation_note?:string|null}
+type Item={id:string;title:string;description:string;category:string;campus:string;condition:string;price_naira:number;move_out_sale?:boolean;owned?:boolean;state?:string;revision?:number;moderation_note?:string|null}
 type Inquiry={id:string;listing_id:string;initial_message:string;seller_reply:string|null;unibix_marketplace_listings:{title:string;state:string}}
 type Report={id:string;listing_id:string;reason:string;unibix_marketplace_listings:Item}
 type Mode="browse"|"mine"|"buyer"|"seller"|"moderation-queue"
@@ -29,7 +29,7 @@ async function post<T>(args:Args,signal?:AbortSignal):Promise<T>{
 export function MarketplaceClient({admin,staffOnly=false}:{admin:boolean;staffOnly?:boolean}){
  const [mode,setMode]=useState<Mode>(staffOnly?"moderation-queue":"browse"),[page,setPage]=useState(0),[more,setMore]=useState(false)
  const [rows,setRows]=useState<Item[]>([]),[inbox,setInbox]=useState<Inquiry[]>([]),[reports,setReports]=useState<Report[]>([])
- const [form,setForm]=useState(initial),[editing,setEditing]=useState<Item|null>(null)
+ const [form,setForm]=useState(initial),[editing,setEditing]=useState<Item|null>(null),[formOpen,setFormOpen]=useState(false)
  const [error,setError]=useState(""),[feedback,setFeedback]=useState(""),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true),[refresh,setRefresh]=useState(0)
  const [searchInput,setSearchInput]=useState(""),[search,setSearch]=useState("")
  const [category,setCategory]=useState(""),[campus,setCampus]=useState(""),[moveOut,setMoveOut]=useState(false)
@@ -58,23 +58,26 @@ export function MarketplaceClient({admin,staffOnly=false}:{admin:boolean;staffOn
  }
  function save(e:FormEvent){
   e.preventDefault()
+  const submitForReview=(e.nativeEvent as SubmitEvent).submitter?.getAttribute("value")==="review"
   const value=form.price.trim()
   const priceNaira=Number(value.replace(/,/g,""))
   if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(value)||!Number.isInteger(priceNaira)||priceNaira<1||priceNaira>1000000){
     setError("Enter a whole-naira price from ₦1 to ₦1,000,000.");return
   }
   const args:Args=editing?detail(editing):{action:"create",id:(draftId.current??=globalThis.crypto.randomUUID())}
-  void run({...args,...form,priceNaira},editing?"Draft updated.":"Draft saved. Submit it for review when you’re ready.",()=>{setForm(initial);setEditing(null);draftId.current=null;setPage(0)})
+  void run({...args,...form,priceNaira,submitForReview},submitForReview?"Sent to staff. Check My listings for its review status.":"Draft saved.",()=>{
+    setForm(initial);setEditing(null);setFormOpen(false);draftId.current=null;setPage(0)
+  })
  }
  function loadDraft(x:Item){
-  setEditing(x);setForm({title:x.title,description:x.description,category:x.category,campus:x.campus,condition:x.condition,price:String(x.price_naira),moveOutSale:x.move_out_sale===true})
+  setEditing(x);setFormOpen(true);setForm({title:x.title,description:x.description,category:x.category,campus:x.campus,condition:x.condition,price:String(x.price_naira),moveOutSale:x.move_out_sale===true})
  }
  const btn=(label:string,fn:()=>void)=> <button className={button} disabled={busy||loading} onClick={fn}>{label}</button>
  const note=(key:string,hint:string)=><input className={control+" max-w-full"} value={text[key]??""} aria-label={hint} placeholder={hint} maxLength={240} onChange={e=>setText(t=>({...t,[key]:e.target.value}))}/>
  return <section className="space-y-5">
    {!staffOnly&&<div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-cyan-500/20 bg-cyan-500/5 p-4 sm:p-6">
      <div><h2 className="text-lg font-semibold">Buy and sell on campus</h2><p className="mt-1 text-sm text-muted-foreground">List an item you no longer need or contact a seller privately.</p></div>
-     <button type="button" disabled={busy} className="min-h-11 rounded-xl bg-cyan-300 px-4 py-2 font-semibold text-slate-950 disabled:opacity-50" onClick={()=>select("mine")}>Sell an item</button>
+     <button type="button" disabled={busy} className="min-h-11 rounded-xl bg-cyan-300 px-4 py-2 font-semibold text-slate-950 disabled:opacity-50" onClick={()=>{select("mine");setFormOpen(true)}}>Sell an item</button>
    </div>}
    {!staffOnly&&<nav aria-label="Marketplace sections" className="flex flex-wrap gap-2">{(Object.keys(labels) as Mode[]).filter(x=>admin||x!=="moderation-queue").map(x=><button key={x} className={`${button} min-h-11 data-[selected=true]:border-cyan-500 data-[selected=true]:font-semibold`} type="button" disabled={busy} aria-pressed={mode===x} data-selected={mode===x} onClick={()=>select(x)}>{labels[x]}</button>)}</nav>}
    {mode==="browse"&&<div className="grid gap-3 rounded-2xl border bg-card p-4">
@@ -89,7 +92,7 @@ export function MarketplaceClient({admin,staffOnly=false}:{admin:boolean;staffOn
      {(category||campus||moveOut||search)&&<button type="button" className={button} onClick={()=>{setCategory("");setCampus("");setMoveOut(false);setSearch("");setSearchInput("");setPage(0)}}>Clear filters</button>}
      </div>
    </div>}
-   {mode==="mine"&&<form onSubmit={save} className="grid gap-3 rounded-xl border p-4">
+   {mode==="mine"&&formOpen&&<form onSubmit={save} className="grid gap-3 rounded-xl border p-4">
      <h2 className="text-lg font-bold">{editing?"Edit listing draft":"Create a listing"}</h2>
      <p className="text-sm text-muted-foreground">Leave out contact details, payment information, and links. Only approved listings become visible to other students. Do not list dangerous or regulated items.</p>
      <label>Title <input className={control} required minLength={5} maxLength={80} value={form.title} onChange={e=>formEdit("title",e.target.value)}/></label>
@@ -99,13 +102,17 @@ export function MarketplaceClient({admin,staffOnly=false}:{admin:boolean;staffOn
      <label>Campus <select className={control} value={form.campus} onChange={e=>formEdit("campus",e.target.value)}>{options(campusNames)}</select></label>
      <label><input type="checkbox" checked={form.moveOutSale} onChange={e=>setForm(f=>({...f,moveOutSale:e.target.checked}))}/> I’m selling this as I move out</label>
      <label>Condition <select className={control} value={form.condition} onChange={e=>formEdit("condition",e.target.value)}>{options(conditionNames)}</select></label>
-     <div className="flex flex-wrap gap-2"><button className={button} disabled={busy} type="submit">Save draft</button>{editing&&<button type="button" className={button} disabled={busy} onClick={()=>{setForm(initial);setEditing(null);draftId.current=null}}>Cancel edit</button>}</div>
+     <div className="flex flex-wrap gap-2">
+       <button className={button+" bg-cyan-300 text-slate-950"} disabled={busy} type="submit" value="review">Submit for review</button>
+       <button className={button} disabled={busy} type="submit" value="draft">Save draft</button>
+       <button type="button" className={button} disabled={busy} onClick={()=>setFormOpen(false)}>Close form</button>
+     </div>
    </form>}
    {loading&&<p role="status">Loading marketplace…</p>}
    {error&&<div role="alert" className="space-y-2 rounded-xl border border-red-500/30 p-4"><p>{error}</p><button type="button" className={`${button} min-h-11`} disabled={busy||loading} onClick={()=>setRefresh(n=>n+1)}>Try again</button></div>}{feedback&&<p role="status">{feedback}</p>}
    {!loading&&!error&&!rows.length&&!inbox.length&&!reports.length&&<div className="space-y-2 rounded-xl border border-dashed p-5">
      <h2 className="font-semibold">{mode==="browse"?(category||campus||moveOut||search?"No matching listings":"No approved listings yet"):mode==="mine"?"You haven’t listed anything yet":mode==="buyer"?"No enquiries sent":mode==="seller"?"No buyer enquiries yet":"Nothing waiting for staff review"}</h2>
-     <p className="text-sm text-muted-foreground">{mode==="browse"?(category||campus||moveOut||search?"Try clearing the filters to see more items.":"New listings appear here after staff approve them. Have something to sell? Start with Sell an item above."):mode==="mine"?"Create a draft below, then submit it for review.":mode==="buyer"?"Open a listing to send a private enquiry.":mode==="seller"?"Messages from interested buyers will appear here.":"New submissions and reports will appear here."}</p>
+     <p className="text-sm text-muted-foreground">{mode==="browse"?(category||campus||moveOut||search?"Try clearing the filters to see more items.":"New listings appear here after staff approve them. Have something to sell? Start with Sell an item above."):mode==="mine"?"Use Sell an item to submit a listing for review or save it as a draft.":mode==="buyer"?"Open a listing to send a private enquiry.":mode==="seller"?"Messages from interested buyers will appear here.":"New submissions and reports will appear here."}</p>
    </div>}
    {!loading&&rows.map(x=><article key={x.id} className="space-y-2 rounded-xl border p-4">
      <div className="flex flex-wrap items-baseline justify-between gap-2"><h2 className="text-lg font-semibold">{x.title}</h2><p className="font-bold tabular-nums text-cyan-700 dark:text-cyan-300">{amount.format(x.price_naira)}</p></div>
@@ -117,7 +124,8 @@ export function MarketplaceClient({admin,staffOnly=false}:{admin:boolean;staffOn
        {x.state==="published"&&btn("Mark sold",()=>void run({action:"sold",id:x.id,revision:x.revision},"Marked sold and removed from browse."))}
        {["draft","rejected","published","pending"].includes(x.state??"")&&btn("Withdraw",()=>void run({action:"withdraw",id:x.id,revision:x.revision},"Listing withdrawn."))}
      </div>}
-     {mode==="browse"&&<details><summary>Inquire or report</summary><div className="mt-2 flex flex-wrap gap-2">
+     {mode==="browse"&&x.owned&&btn("Manage your listing",()=>select("mine"))}
+     {mode==="browse"&&!x.owned&&<details><summary>Inquire or report</summary><div className="mt-2 flex flex-wrap gap-2">
        {note(x.id,"Private inquiry")}
        {btn("Send to seller",()=>void run({action:"inquire",id:x.id,message:text[x.id]},"Inquiry sent privately. Check My inquiries for a reply."))}
        <select aria-label="Report reason" className={control} value={reason[x.id]??"scam"} onChange={e=>setReason(t=>({...t,[x.id]:e.target.value}))}>{options(reasonNames)}</select>

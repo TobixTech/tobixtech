@@ -10,7 +10,7 @@ const code = ts.transpileModule(fs.readFileSync("app/api/drops/route.ts", "utf8"
 const url = "https://tobixfuoye.com.ng/api/drops"
 const verifiedStudent = { userId: "11111111-1111-4111-8111-111111111111" }
 
-function fixture({ native = true, active = true, mobile = verifiedStudent } = {}) {
+function fixture({ native = true, active = true, mobile = verifiedStudent, awards = [], gifts = [] } = {}) {
   const exports = {}
   const reads = []
   const filters = []
@@ -29,6 +29,8 @@ function fixture({ native = true, active = true, mobile = verifiedStudent } = {}
           reads.push(table)
           const query = {
             select: () => query, order: () => query, limit: () => query,
+            async range(start, end) { return { data: awards.slice(start, end + 1) } },
+            async in(_key, values) { return { data: gifts.filter(gift => values.includes(gift.id)) } },
             eq(key, value) { filters.push([table, key, value]); return query },
             async maybeSingle() { return { data: table === "drops_settings" ? { enabled: active } : null } },
           }
@@ -71,6 +73,34 @@ test("an open Drops inbox still scopes award reads to the verified owner", async
   const f = fixture()
   const result = await f.GET(f.bearer)
   assert.deepEqual(await result.json(), { award: null })
+  assert.ok(f.filters.some(([table, name, value]) =>
+    table === "drops_awards" && name === "user_id" && value === verifiedStudent.userId))
+})
+
+
+test("the inbox returns a page of the owner’s gifts with separate claim availability and no claim details", async () => {
+  const gifts = [
+    { id: "gift-one", title: "Active gift", kind: "airtime", is_active: true },
+    { id: "gift-two", title: "Archived gift", kind: "cash", is_active: false },
+  ]
+  const awards = Array.from({ length: 21 }, (_, i) => ({
+    id: "award-" + i, gift_id: i === 0 ? "gift-two" : "gift-one",
+    status: i === 0 ? "fulfilled" : "assigned", assigned_at: "2026-12-11", claim_payload: "private",
+  }))
+  const f = fixture({ awards, gifts })
+  const inbox = offset => new Request(url + "?view=inbox&offset=" + offset, { headers: f.bearer.headers })
+  const page = await (await f.GET(inbox(0))).json()
+  assert.equal(page.awards.length, 20)
+  assert.equal(page.nextOffset, 20)
+  assert.equal(page.awards[0].status, "fulfilled")
+  assert.equal(page.awards[0].claimAvailable, false)
+  assert.equal(page.awards[1].claimAvailable, true)
+  assert.equal(page.awards[0].claim_payload, undefined)
+  assert.equal(page.awards[0].gift_id, undefined)
+  const next = await (await f.GET(inbox(20))).json()
+  assert.equal(next.awards.length, 1)
+  assert.equal(next.nextOffset, null)
+  assert.equal((await f.GET(inbox(2))).status, 400)
   assert.ok(f.filters.some(([table, name, value]) =>
     table === "drops_awards" && name === "user_id" && value === verifiedStudent.userId))
 })

@@ -97,7 +97,7 @@ export async function POST(request:Request){
       if(v.category!==undefined&&!category||v.campus!==undefined&&!campus||v.moveOut!==undefined&&typeof v.moveOut!=="boolean")return invalid()
       const search=typeof v.search==="string"?v.search.trim().normalize("NFC"):""
       if(v.search!==undefined&&(typeof v.search!=="string"||search.length>60||/[\p{Cc}\p{Cf}]/u.test(search)))return invalid()
-      let query=db.from(listings).select(cards).eq("state","published")
+      let query=db.from(listings).select(cards+",seller_id").eq("state","published")
       const titleSearch=search.replace(/[^\p{L}\p{N}\p{M} .'-]/gu," ").replace(/ +/g," ").trim()
       if(search&&!titleSearch)return reply({items:[],hasMore:false,moveOutAvailable:true})
       if(titleSearch)query=query.ilike("title","%"+titleSearch+"%")
@@ -105,7 +105,10 @@ export async function POST(request:Request){
       if(campus)query=query.eq("campus",campus)
       if(v.moveOut===true)query=query.eq("move_out_sale",true).order("price_naira")
       const {data,error}=await query.order("published_at",{ascending:false}).order("id",{ascending:false}).range(offset,offset+limit)
-      return error?unavailable():reply({items:data.slice(0,limit),hasMore:more(data.length),moveOutAvailable:true})
+      if(error)return unavailable()
+      const items=(data as unknown as (Record<string,unknown>&{seller_id:string})[]).slice(0,limit)
+        .map(({seller_id,...item})=>({...item,owned:seller_id===actor}))
+      return reply({items,hasMore:more(data.length),moveOutAvailable:true})
     }
     if(action==="mine"){
       const {data,error}=await db.from(listings).select(ownCards).eq("seller_id",actor)
@@ -138,18 +141,26 @@ export async function POST(request:Request){
       const price=v.priceNaira
       if(!title||!description||!category||!campus||!condition||typeof price!=="number"||!Number.isInteger(price)||price<1||price>1000000)
         return reply({error:"Use a title, description, category, condition, and a whole-naira price. Leave out phone numbers, links, and payment details."},400)
-      if(v.moveOutSale!==undefined&&typeof v.moveOutSale!=="boolean")return invalid()
+      if((v.moveOutSale!==undefined&&typeof v.moveOutSale!=="boolean")||
+        (v.submitForReview!==undefined&&typeof v.submitForReview!=="boolean"))return invalid()
+      const nextState=v.submitForReview===true?"pending":"draft"
       const fields={title,description,category,campus,condition,price_naira:price,...(typeof v.moveOutSale==="boolean"?{move_out_sale:v.moveOutSale}:{})}
       if(action==="create"){
-        const {data,error}=await db.from(listings).insert({id,seller_id:actor,...fields}).select(ownCards).single()
+        const {data,error}=await db.from(listings).insert({id,seller_id:actor,...fields,state:nextState}).select(ownCards).single()
         if(error?.code==="23505"){
           const prior=await db.from(listings).select(ownCards).eq("id",id).eq("seller_id",actor).maybeSingle()
-          return prior.error?unavailable():prior.data?reply({item:prior.data}):changed()
+          if(prior.error)return unavailable()
+          if(!prior.data)return changed()
+          if(v.submitForReview===undefined)return reply({item:prior.data})
+          const existing=prior.data as unknown as Record<string,unknown>
+          const matches=Object.entries(fields).every(([key,value])=>existing[key]===value)
+          return matches&&(existing.state===nextState||(nextState==="pending"&&existing.state==="published"))
+            ?reply({item:prior.data}):changed()
         }
         return error?unavailable():reply({item:data},201)
       }
       if(!version(v.revision))return invalid()
-      const {data,error}=await db.from(listings).update({...fields,state:"draft",revision:v.revision+1,updated_at:new Date().toISOString(),moderation_note:null})
+      const {data,error}=await db.from(listings).update({...fields,state:nextState,revision:v.revision+1,updated_at:new Date().toISOString(),moderation_note:null})
         .eq("id",id).eq("seller_id",actor).eq("revision",v.revision).in("state",["draft","rejected"]).select(ownCards).maybeSingle()
       return error?unavailable():data?reply({item:data}):changed()
     }

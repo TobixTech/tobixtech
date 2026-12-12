@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useState, type FormEvent } from "react"
+import { useEffect, useRef, useState, type FormEvent } from "react"
 import {
   anonymousTalkPrivacy, anonymousTalkReasons, anonymousTalkRules, type AnonymousModerationEntry,
   type AnonymousTalkEntry, type AnonymousTalkPost, type AnonymousTalkReason,
@@ -51,6 +51,8 @@ export function AnonymousTalkWeb() {
   const [error, setError] = useState("")
   const [busy, setBusy] = useState(false)
   const [refresh, setRefresh] = useState(0)
+  const flight = useRef(false)
+  const submission = useRef<{ id: string; body: string; parentId: string | null } | null>(null)
 
   useEffect(() => {
     const ctrl = new AbortController()
@@ -63,18 +65,29 @@ export function AnonymousTalkWeb() {
   }, [section, parentId, refresh])
 
   function navigate(target: "feed" | "mine", thread: string | null = null) {
-    setSection(target); setParentId(thread); setBody(""); setCompose(false); setReporting(null); setMessage("")
+    setSection(target); setParentId(thread); setCompose(false); setReporting(null); setMessage("")
+    if (thread !== parentId) { setBody(""); submission.current = null }
   }
   async function run(work: () => Promise<void>) {
-    setBusy(true); setError(""); setMessage("")
-    try { await work() } catch (e) { setError(message(e)) } finally { setBusy(false) }
+    if (flight.current) return
+    flight.current = true; setBusy(true); setError(""); setMessage("")
+    try { await work() } catch (e) { setError(message(e)) }
+    finally { flight.current = false; setBusy(false) }
   }
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     void run(async () => {
-      await api("submit", { body, parentId })
-      setBody(""); setCompose(false)
-      setMessage("Sent for staff review. It won’t appear until approved. Check My submissions for its status.")
+      const text = body.trim()
+      const previous = submission.current
+      const current = previous?.body === text && previous.parentId === parentId
+        ? previous : { id: globalThis.crypto.randomUUID(), body: text, parentId }
+      submission.current = current
+      const result = await api<{ state: AnonymousTalkEntry["state"] | "withdrawn" }>("submit", { body: text, parentId, requestId: current.id })
+      if (!result?.state) throw new Error("Submission was not confirmed.")
+      submission.current = null
+      navigate("mine")
+      setBody(""); setRefresh(value=>value+1)
+      setMessage(result.state==="pending"?"Sent for staff review.":"Submission found. Its current status is shown below.")
     })
   }
 
@@ -112,12 +125,18 @@ export function AnonymousTalkWeb() {
     </div>
     {error && <p role="alert" className={panel}>{error} {error.startsWith("Sign in") && <Link href="/talk" className="underline">Go to Tobix Talk to sign in</Link>}{" "}
       <button className={btn} disabled={busy} onClick={() => setRefresh(n => n + 1)}>Refresh</button></p>}
-    {messageText && <div className={panel}><p role="status">{messageText}</p>
-      {messageText.startsWith("Sent for staff review")&&<button className={btn} onClick={()=>navigate("mine")}>Check my submissions</button>}
-    </div>}
+    {messageText && <div className={panel}><p role="status">{messageText}</p></div>}
     {section === "mine" && (mine ? mine.length ? <div className="space-y-4">
       {mine.map(value => <article key={value.id} className={panel}>
-        <p className="font-semibold">{{pending:"Awaiting staff review",approved:"Published",rejected:"Not approved",removed:"Removed"}[value.state]}</p><PostBody value={value}/>
+        <p className="font-semibold">{value.withdrawn?"Withdrawn by you":{pending:"Awaiting staff review",approved:"Published",rejected:"Not approved",removed:"Removed"}[value.state]}</p><PostBody value={value}/>
+        {value.state==="pending"&&<button className={btn} disabled={busy} onClick={()=>{
+          if (!window.confirm("Withdraw this submission from staff review?")) return
+          void run(async()=>{
+            await api("withdraw",{postId:value.id})
+            setMine(current=>current?.map(item=>item.id===value.id?{...item,state:"removed",withdrawn:true}:item)??null)
+            setMessage("Submission withdrawn.")
+          })
+        }}>Withdraw submission</button>}
       </article>)}
     </div> : <p>No submissions yet.</p> : !error && <p role="status">Loading your submissions…</p>)}
     {section === "feed" && (feed ? <div className="space-y-5">

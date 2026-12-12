@@ -26,3 +26,11 @@ export async function readWeeklyLaunch(db = createServiceClient()) {
   const { data } = await db.from("unibix_launch_controls").select("enabled,active_round_id").eq("feature", "weeklyCbt").maybeSingle()
   return { enabled: data?.enabled === true, roundId: typeof data?.active_round_id === "string" ? data.active_round_id : null }
 }
+
+
+export async function readAccommodationIntake(db = createServiceClient()) {
+  const { data, error } = await db.from("unibix_launch_controls").select("booking_intake_open")
+    .eq("feature", "accommodations").single()
+  if (error) throw error
+  return data.booking_intake_open ?? (process.env.UNIBIX_OWNED_BOOKING_REQUESTS_ENABLED === "1")
+}
