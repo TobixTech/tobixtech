@@ -55,6 +55,62 @@
         "scope": "Separately authored representative practice across all ten topics; production download not verified.",
         "source": "https://cran.r-project.org/doc/manuals/r-release/R-intro.html"
       }
+    },
+    {
+      "lane": "0920",
+      "department": "English And Literary Studies",
+      "code": "ELS 205",
+      "official_title": "Understanding Poetry",
+      "level": 200,
+      "semester": "first",
+      "exam": "6170e423-4b85-4f6e-a2cd-f0d27aeb371a",
+      "resource": "770246a4-3732-4334-9f95-0a9c40f05ccd",
+      "slug": "els-205-understanding-poetry",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/els-205-understanding-poetry",
+      "frozen": false,
+      "catalog_ids": [
+        "8dcba7ba-4cae-4faf-8f82-e0ff1483b228"
+      ],
+      "questions": 100,
+      "digest": "ac2d373ba9e14b294c9b9efbc1b168ec",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "c9532d100d517292846a6f67f7659281",
+      "topics": [
+        "Speaker and situation",
+        "Imagery and figurative language",
+        "Sound and pattern",
+        "Rhythm and meter",
+        "Lineation and stanza",
+        "Poetic forms",
+        "Diction syntax and repetition",
+        "Theme tone and argument",
+        "Genre performance and context",
+        "Close reading and evidence"
+      ],
+      "source": "https://eng.fuoye.edu.ng/programs/",
+      "scope": "Official course identity. Original representative poetry analysis with worked close readings.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "normalized_cross_bank_matches": 0,
+        "checked_at_lagos": "2026-12-12 20:07:52.783509"
+      },
+      "offline": {
+        "pack_id": "els-205-understanding-poetry-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "48fc0dc3b900f45e03f95bc9cf4f3345",
+        "status": "private-staged-readback-verified",
+        "sources": [
+          "https://eng.fuoye.edu.ng/programs/",
+          "https://www.open.edu/openlearn/history-the-arts/literature/approaching-poetry",
+          "https://www.poetryfoundation.org/education/glossary"
+        ]
+      }
     }
   ],
   "lane_counts": {
@@ -68,19 +124,21 @@
         "200": 1,
         "upper": 0
       },
+      "release_verified": 1,
       "remaining": 9
     },
     "0920": {
-      "sets": 0,
-      "questions": 0,
-      "guides": 0,
-      "offline_drafts": 0,
+      "sets": 1,
+      "questions": 100,
+      "guides": 1,
+      "offline_drafts": 1,
       "by_level": {
         "100": 0,
-        "200": 0,
+        "200": 1,
         "upper": 0
       },
-      "remaining": 50
+      "release_verified": 1,
+      "remaining": 49
     }
   }
 }
