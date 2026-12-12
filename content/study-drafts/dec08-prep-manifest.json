@@ -467,20 +467,47 @@
           "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/business_writing_for_administrative_and_clerical_staff/general_guidelines.html"
         ]
       }
-    }
-  ],
-  "incomplete_candidates": [
+    },
     {
       "lane": "0920",
       "code": "FRN 104",
       "official_title": "French Alphabets and Orthography II",
       "department": "Linguistics and Languages",
+      "exam": "f7210400-1208-4a20-8104-000000000002",
+      "resource": "f7210400-1208-4a20-8104-000000000003",
+      "slug": "frn-104-french-alphabets-and-orthography-ii",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/frn-104-french-alphabets-and-orthography-ii",
       "level": 100,
       "semester": "second",
-      "credits": 2,
-      "frozen_on_import": true,
+      "frozen": true,
+      "catalog_ids": [
+        "f7210400-1208-4a20-8104-000000000001"
+      ],
+      "questions": 100,
+      "digest": "ca8fff3721528a847ddf507e06940d33",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "4cab5eee762656c0d1c535d70d824419",
+      "topics": [
+        "Accents",
+        "Consonants",
+        "Tréma and ligatures",
+        "Elision",
+        "Initial h",
+        "Hyphens",
+        "Capitals and punctuation",
+        "Agreement",
+        "Homophones",
+        "Proofreading"
+      ],
       "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
-      "status": "offline companion staged; online exam and guide not yet authored or counted",
+      "scope": "Official FUOYE course identity; independent applied practice, not official past questions or a verified detailed syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "reader_sections": 10
+      },
       "offline": {
         "pack_id": "frn-104-french-orthography-ii-offline-v1",
         "version": 1,
@@ -494,5 +521,6 @@
         ]
       }
     }
-  ]
+  ],
+  "incomplete_candidates": []
 }
