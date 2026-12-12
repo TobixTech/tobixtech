@@ -66,8 +66,8 @@ async function readAgreement(db: DB, uid: string, key: string) {
   return a?.auth_user_id === uid && a.id === key ? a : null
 }
 
-async function readPayment(db: DB, agreement: string, states: string[]) {
-  const q = await db.from("booking_payments").select(fieldsPayment).eq("agreement_code_id",agreement)
+async function readPayment(db: DB, agreement: Agreement, states: string[]) {
+  const q = await db.from("booking_payments").select(fieldsPayment).eq("agreement_code_id",agreement.id).eq("person_code",agreement.code)
     .in("status",states).order("created_at",{ascending:false}).limit(2)
   if (q.error) throw q.error
   // Multiple active links are an ambiguity, never select one for payment.
@@ -79,9 +79,10 @@ async function reviewBooking(db: DB, a: Agreement) {
   const base = {id:a.id,code:safeCode(a),title:title(a)} as const
   if (a.payment_status === "refunded") return {...base,status:"refunded"} as const
   // Only a scoped reconciled provider/payment record can mark settlement in the app.
-  const paid = await readPayment(db,a.id,settled)
+  const paid = await readPayment(db,a,settled)
   if (a.payment_status === "paid" && paid && settled.includes(paid.status)
-      && paid.currency === "NGN" && positive(paid.amount) && (paid.verified_at || paid.paid_at)) {
+      && paid.currency === "NGN" && positive(paid.amount) &&
+      [paid.verified_at, paid.paid_at].some(stamp => stamp && Number.isFinite(Date.parse(stamp)))) {
     return {...base,status:"paid",paidAmount:paid.amount} as const
   }
   if (paid || a.payment_status === "paid") return {...base,status:"verifying"} as const
@@ -120,7 +121,7 @@ async function reviewBooking(db: DB, a: Agreement) {
         listerCommissionAmount:commission, settings, occupantCount:count, slotNumber:a.slot_number ?? 1})
     : calculatePricing({rentAmount:rent,listerCommissionAmount:commission,settings})
   if (!validPricing(pricing)) return {...base,status:"needs-review"} as const
-  const outstanding = await readPayment(db,a.id,active)
+  const outstanding = await readPayment(db,a,active)
   if (outstanding && (outstanding.amount !== pricing.totalAmount || outstanding.currency !== "NGN"))
     return {...base,status:"needs-review"} as const
   const route = outstanding
