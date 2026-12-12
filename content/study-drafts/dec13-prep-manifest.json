@@ -22,7 +22,7 @@
       "questions": 100,
       "digest": "54739af292287bda7153e8e78842f11e",
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
-      "reader_md5": "a37f78da573ded8ec252b3c2c47ee22d",
+      "reader_md5": "59ceb1d864c48d6aebf67534c6752c16",
       "topics": [
         "Objects and types",
         "Import and inspection",
