@@ -13,6 +13,7 @@ export const sectionGroups = [
   {
     label: "Study and rewards",
     items: [
+      { id: "word-of-the-day", title: "Word of the Day", description: "Write, schedule and publish daily reflections and verses.", icon: "study" },
       { id: "offline-practice", title: "Offline practice", description: "Find published packs and courses that still need downloads.", icon: "study" },
       { id: "weekly-cbt", title: "Weekly CBT", description: "Draft and schedule challenges, review standings and manage optional airtime rewards.", icon: "cbt" },
       { id: "drops", title: "Drops", description: "Manage gifts, claims and fulfillment.", icon: "drops", href: "/admin/drops" },

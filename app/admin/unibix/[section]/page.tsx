@@ -1,3 +1,4 @@
+import { DailyWordEditor } from "../daily-word-editor"
 import { FeatureControls } from "../feature-controls"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -25,6 +26,7 @@ export default async function UniBixSection({ params }: { params: Promise<{ sect
     case "android-releases": panel = <ReleasePanel/>; break
     case "notifications": panel = <><UnibixPushPanel/><UrgentCampusNoticePanel/></>; break
     case "student-support": panel = <AppSupportPanel/>; break
+    case "word-of-the-day": panel = <DailyWordEditor/>; break
     case "offline-practice": panel = <OfflinePracticePanel/>; break
     case "housing": panel = <>
       {process.env.UNIBIX_SHARED_BOOKING_INTAKE_ENABLED === "1" && <Link
