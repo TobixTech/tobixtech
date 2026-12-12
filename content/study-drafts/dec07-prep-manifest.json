@@ -623,6 +623,54 @@
           "https://www.fao.org/fao-who-codexalimentarius/codex-texts/codes-of-practice/en/"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "FRN 102",
+      "official_title": "History of French Language in Nigeria",
+      "department": "Linguistics and Languages",
+      "exam": "f7210200-1207-4a20-8102-000000000002",
+      "resource": "f7210200-1207-4a20-8102-000000000003",
+      "slug": "frn-102-history-of-french-in-nigeria",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/frn-102-history-of-french-in-nigeria",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "f7210200-1207-4a20-8102-000000000001"
+      ],
+      "questions": 100,
+      "digest": "ddc474d6d2d38565e32fa872641b99c3",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "f851e31342ede50e0e397b1051643068",
+      "topics": [
+        "Chronology and source dates",
+        "Evidence of school provision",
+        "Immersion design and assessment",
+        "The Badagry institutional model",
+        "Domestic policy and implementation",
+        "Historical synthesis and arguments",
+        "Early Lagos and comparative history",
+        "Contact, mobility and multilingualism",
+        "Regional cooperation and treaty evidence",
+        "Access, staffing and institutional change"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "scope": "FUOYE verified course identity; independently authored representative historic practice, not official past questions. Exact paired reader registration.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "reader_sections": 10,
+        "second_semester_frozen": true
+      },
+      "offline": {
+        "pack_id": "frn-102-history-of-french-in-nigeria-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "72654eca3af1a96a89aa4fab7248acf6",
+        "status": "private-staged-readback-verified"
+      }
     }
   ],
   "incomplete_candidates": []
