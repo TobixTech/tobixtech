@@ -213,6 +213,51 @@
           "https://sourcebooks.fordham.edu/basis/chalcedon.asp"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "ELS 103",
+      "department": "English And Literary Studies",
+      "exam": "a83540b8-61bb-40d5-9170-9982c6680446",
+      "resource": "ff3d513c-7da2-40d3-bc09-878e8ab6de22",
+      "slug": "els-103-practical-english-grammar",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/els-103-practical-english-grammar",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ea01a615-5088-4632-b8bf-48b2a74af602"
+      ],
+      "questions": 100,
+      "digest": "7bbde4e4c6f71e5a809446bc4e68d5fb",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "f3c3136b57c8661d713b4f2ea0c23e80",
+      "topics": [
+        "Articles and quantity",
+        "Agreement in context",
+        "Pronouns and reference",
+        "Tense and aspect",
+        "Modals and conditions",
+        "Verb complements",
+        "Dependent clauses",
+        "Voice and reported speech",
+        "Modification and comparison",
+        "Editing whole sentences"
+      ],
+      "source": "https://eng.fuoye.edu.ng/programs/",
+      "scope": "December 12 catch-up, original practical editing exercises",
+      "offline": {
+        "pack_id": "els-103-practical-english-grammar-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "c29e9df3e50f60dfe0a39cffd5155b6c",
+        "status": "private-staged-readback-verified",
+        "sources": [
+          "https://eng.fuoye.edu.ng/programs/",
+          "https://dictionary.cambridge.org/us/grammar/british-grammar/English",
+          "https://owl.purdue.edu/owl/general_writing/grammar/index.html"
+        ]
+      }
     }
   ],
   "lane_counts": {
@@ -228,15 +273,15 @@
       "remaining": 7
     },
     "0920": {
-      "sets": 1,
-      "questions": 100,
-      "guides": 1,
+      "sets": 2,
+      "questions": 200,
+      "guides": 2,
       "by_level": {
-        "100": 0,
+        "100": 1,
         "200": 1,
         "upper": 0
       },
-      "remaining": 49
+      "remaining": 48
     }
   }
 }
