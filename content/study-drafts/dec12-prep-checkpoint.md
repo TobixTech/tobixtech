@@ -15,4 +15,4 @@ Verified at 2026-12-12 13:04:40.519281 Lagos, against manifest revision 8dbb7e14
 - 0920 FIN 203 (200L) | exam 0bcbd34d-1b66-4929-8728-658065d3aa60 | guide cc26e168-8229-4d1c-8905-591b5ed5bec6 | 100 questions | offline fin-203-introduction-to-financial-system-offline-v1 v1 in catalogue query
 - 0900 REL 109 (100L) | exam c7410900-1212-4a20-8109-000000000002 | guide c7410900-1212-4a20-8109-000000000003 | 100 questions | offline rel-109-the-early-christian-church-up-to-451ad-offline-v1 v1 in catalogue query
 
-Four sets, 400 questions, four guides. Three offline packs newly published in the database, one was already published. Authenticated student downloads remain unverified. This receipt is for the manual 20-set request. Sixteen more complete sets are still needed.
+Four sets, 400 questions, four guides. Three offline packs newly published in the database, one was already published. Authenticated student downloads remain unverified. The owner raised the manual target to 30 complete sets by 15:00 Lagos on December 12. The four verified releases leave a gap of 26 additional CBT and guide pairs. Four offline download paths still need signed-in verification.
