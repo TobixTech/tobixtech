@@ -34,7 +34,8 @@ export async function PATCH(req: NextRequest) {
     const status = body.status === "approved" ? "approved" : body.status === "rejected" ? "rejected" : null
     if (!status || !body.paymentId) return NextResponse.json({ error: "A valid review status is required" }, { status: 400 })
     const { data: candidate, error: candidateError } = await db.from("booking_payments")
-      .select("group_id").eq("id",body.paymentId).eq("payment_method","bank_transfer").maybeSingle()
+      .select("id, group_id, person_code, payer_name, payer_email, amount, receipt_url, metadata")
+      .eq("id",body.paymentId).eq("payment_method","bank_transfer").maybeSingle()
     if (candidateError) return NextResponse.json({ error: "Could not verify the booking." }, { status: 503 })
     if (candidate?.group_id) {
       const { data: issuance, error: issuanceError } = await db.from("verified_shared_booking_issuances")
@@ -42,10 +43,23 @@ export async function PATCH(req: NextRequest) {
       if (issuanceError) return NextResponse.json({ error: "Could not verify the booking." }, { status: 503 })
       if (issuance) return NextResponse.json({ error: "Verified shared rooms require reconciled Kora payments." }, { status: 409 })
     }
-    const update = { receipt_status: status, receipt_note: String(body.note || "").slice(0, 1000), verified_at: new Date().toISOString(), verified_by: auth.user.id, ...(status === "approved" ? { status: "success" } : {}) }
-    const { data: payment, error } = await db.from("booking_payments").update(update).eq("id", body.paymentId).eq("payment_method", "bank_transfer").eq("receipt_status", "pending").select("id, person_code, payer_name, payer_email, amount, receipt_url").maybeSingle()
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-    if (!payment) return NextResponse.json({ error: "Payment was already reviewed or could not be found" }, { status: 409 })
+    const note = String(body.note || "").slice(0, 1000)
+    let payment: Pick<NonNullable<typeof candidate>, "id" | "person_code" | "payer_name" | "payer_email" | "amount" | "receipt_url"> | null
+    if (status === "approved" && candidate?.metadata?.source === "unibix") {
+      const { data: outcome, error } = await db.rpc("unibix_reconcile_solo_bank_payment", {
+        p_payment: candidate.id, p_staff: auth.user.id, p_note: note,
+      })
+      if (error) return NextResponse.json({ error: "Could not reconcile the payment." }, { status: 503 })
+      if (outcome === "already") return NextResponse.json({ ok: true, notified: false })
+      if (outcome !== "paid") return NextResponse.json({ error: "Could not settle this booking. Check the receipt and confirm room availability." }, { status: 409 })
+      payment = candidate
+    } else {
+      const update = { receipt_status: status, receipt_note: note, verified_at: new Date().toISOString(), verified_by: auth.user.id, ...(status === "approved" ? { status: "success" } : {}) }
+      const { data, error } = await db.from("booking_payments").update(update).eq("id", body.paymentId).eq("payment_method", "bank_transfer").eq("receipt_status", "pending").select("id, person_code, payer_name, payer_email, amount, receipt_url").maybeSingle()
+      if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+      if (!data) return NextResponse.json({ error: "Payment was already reviewed or could not be found" }, { status: 409 })
+      payment = data
+    }
 
     if (status === "approved") {
       const { data: booking } = await db.from("chat_histories").select("session_id, accommodation_id, accommodation_name, agreement_code").eq("agreement_code", payment.person_code).maybeSingle()
