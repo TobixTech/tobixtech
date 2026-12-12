@@ -14,7 +14,9 @@ const paths = {
 }
 const clean = (value: unknown, length = 140) => typeof value === "string" ? value.replace(/[\p{Cc}\p{Cf}]/gu, " ").trim().slice(0, length) : ""
 
-export async function aiSiteContext(surface: "website" | "app", question: string): Promise<string> {
+type SiteContext = { prompt: string; courseAnswer?: string }
+
+export async function aiSiteContext(surface: "website" | "app", question: string): Promise<SiteContext> {
   const directions = [
     "You are speaking inside " + (surface === "website" ? "the TobixFuoye website." : "the UniBix Android app."),
     "TobixFuoye is a FUOYE student website. UniBix is its companion Android app with timed CBT practice, a study library and downloadable practice packs for supported courses.",
@@ -26,8 +28,9 @@ export async function aiSiteContext(surface: "website" | "app", question: string
   ]
   try {
     const db = createServiceClient()
-    const match = /\b([a-z]{2,8})[ -]?(\d{3,4}[a-z]?)\b/i.exec(question)
-    const code = match ? match[1].toUpperCase() + " " + match[2].toUpperCase() : ""
+    const courseCodes = [...new Set([...question.matchAll(/\b([a-z]{2,8})[ -]?(\d{3,4}[a-z]?)\b/gi)]
+      .map(match => match[1].toUpperCase() + " " + match[2].toUpperCase()))]
+    const code = courseCodes[0] ?? ""
     const codes = code ? [code, code.replace(" ", ""), code.replace(" ", "-")] : []
     const examQuery = db.from("practice_exams").select("id,title,course_code").eq("school", officialSchool)
       .eq("published", true).eq("is_frozen", false).gt("total_questions", 0)
@@ -59,8 +62,34 @@ export async function aiSiteContext(surface: "website" | "app", question: string
       offlinePractice: offline?.error || !offline ? null : offline.data.map(row => ({ title: clean(row.title), courseCode: clean(row.course_code, 30) })),
     }
     directions.push("Live TobixFuoye catalogue data (JSON): " + JSON.stringify(evidence))
+    let courseAnswer: string | undefined
+    const availabilityQuestion = /\b(available|where|which|find|list|download|current|can I)\b/i.test(question)
+    const asksOffline = /\boffline\b/i.test(question)
+    const asksOnline = /\b(online|cbt|practice sets?)\b/i.test(question)
+    const asksGuides = /\b(study guides?|reading|notes)\b/i.test(question)
+    if (surface === "website" && courseCodes.length === 1 && availabilityQuestion && (asksOffline || asksOnline || asksGuides)) {
+      const facts: string[] = []
+      if (asksOffline && evidence.offlinePractice) {
+        const pack = evidence.offlinePractice[0]
+        facts.push(pack ? "Offline in UniBix: download “" + pack.title + "” from CBT → Offline practice."
+          : "I didn’t find a published offline practice pack for " + code + ".")
+      }
+      if (asksOnline && evidence.cbt) {
+        const limit = /\bone\b/i.test(question) ? 1 : 3
+        facts.push(evidence.cbt.length ? "Open online CBT for " + code + ":\n" + evidence.cbt.slice(0, limit)
+          .map(exam => "• " + exam.title + "\n" + exam.website).join("\n")
+          : "I didn’t find an open " + code + " CBT in the live catalogue.")
+      }
+      if (asksGuides && evidence.guides) {
+        facts.push(evidence.guides.length ? "Study guides for " + code + ":\n" + evidence.guides.slice(0, 2)
+          .map(guide => "• " + guide.title + "\n" + guide.website).join("\n")
+          : "I didn’t find a linked study guide for " + code + " in the live catalogue.")
+      }
+      if (facts.length) courseAnswer = ["Get UniBix for Android: " + paths.download, ...facts].join("\n\n")
+    }
+    return { prompt: directions.join("\n"), courseAnswer }
   } catch {
     directions.push("Live catalogue data is temporarily unavailable. Link to the relevant official page with no claims about what is currently listed or enabled.")
   }
-  return directions.join("\n")
+  return { prompt: directions.join("\n") }
 }

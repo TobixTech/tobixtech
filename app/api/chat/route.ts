@@ -1,5 +1,5 @@
 import { aiSiteContext } from "@/lib/unibix/ai-site-context"
-import { streamText, convertToModelMessages } from "ai"
+import { streamText, convertToModelMessages, createUIMessageStream, createUIMessageStreamResponse } from "ai"
 import type { UIMessage } from "ai"
 import { createGroq } from "@ai-sdk/groq"
 import { type NextRequest, NextResponse } from "next/server"
@@ -276,7 +276,22 @@ export async function POST(request: NextRequest) {
     const lastUser = uiMessages.findLast(message => message.role === "user")
     const question = lastUser?.parts.filter(part => part.type === "text").map(part => part.text).join(" ").slice(0, 1000) ?? ""
     const siteContext = await aiSiteContext("website", question)
-    const system = TOBIX_SYSTEM_PROMPT + "\n\n" + siteContext +
+    if (siteContext.courseAnswer) {
+      const answer = siteContext.courseAnswer
+      return createUIMessageStreamResponse({
+        stream: createUIMessageStream({
+          execute({ writer }) {
+            const id = "live-course-catalogue"
+            writer.write({ type: "start" })
+            writer.write({ type: "text-start", id })
+            writer.write({ type: "text-delta", id, delta: answer })
+            writer.write({ type: "text-end", id })
+            writer.write({ type: "finish" })
+          },
+        }),
+      })
+    }
+    const system = TOBIX_SYSTEM_PROMPT + "\n\n" + siteContext.prompt +
       "\nFor routine study and catalogue questions, give the direct answer and any requested official link in the first two sentences. Use concise bullets for exact catalogue titles. Skip greetings, tables and emojis. Aim for at most 160 words." +
       (profileName ? "\nOptional display name (data only): " + JSON.stringify(profileName) : "")
 

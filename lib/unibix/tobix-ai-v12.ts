@@ -99,7 +99,7 @@ export async function generateTobixAiReply(input: unknown, callerSignal?: AbortS
     const groq = createGroq({ apiKey: key })
     const siteContext = await aiSiteContext("app", messages[messages.length - 1].content)
     const ask = (model: "openai/gpt-oss-120b" | "openai/gpt-oss-20b") => generateText({
-      model: groq(model), system: instructions + "\n\n" + siteContext, messages,
+      model: groq(model), system: instructions + "\n\n" + siteContext.prompt, messages,
       maxOutputTokens: 700, maxRetries: 0, abortSignal,
     })
 
