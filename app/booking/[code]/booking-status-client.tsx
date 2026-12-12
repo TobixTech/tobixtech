@@ -1,4 +1,6 @@
 "use client"
+import { HousingReceipt } from "@/components/housing-receipt"
+import { refreshPrivateReceipt } from "./private-receipt"
 
 import { AccommodationStudyLink } from "@/components/accommodation-study-link"
 
@@ -58,19 +60,7 @@ type Accommodation = {
   image_url: string | null
 } | null
 
-type PaymentReceipt = {
-  reference: string | null
-  amount: number
-  currency: string
-  status: string
-  paid_at: string | null
-  rent_amount: number | null
-  platform_fee_amount: number | null
-  vat_amount: number | null
-  processing_fee_amount: number | null
-  lister_commission_amount: number | null
-  lister_payout_amount: number | null
-}
+type PaymentReceipt = NonNullable<Awaited<ReturnType<typeof refreshPrivateReceipt>>>
 
 interface Props {
   initialGroup: BookingGroup
@@ -91,9 +81,6 @@ interface Props {
   mergedFromCode?: string
   paymentReceipt: PaymentReceipt | null
 }
-
-const formatReceiptAmount = (amount: number | null | undefined) =>
-  `₦${Math.max(0, Number(amount ?? 0)).toLocaleString("en-NG")}`
 
 const STATUS_LABEL: Record<string, string> = {
   forming: "Finding roommates",
@@ -770,38 +757,45 @@ export default function BookingStatusClient({
                   : `Your share: ₦${(personalSlot.share_amount ?? 0).toLocaleString()} — pending confirmation.`}
               </p>
             </div>
-            {personalSlot.payment_status === "paid" && (
-              <button
-                onClick={() => downloadReceipt("personal")}
-                disabled={generatingPdf !== null}
-                className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white font-medium text-sm px-4 py-2.5 rounded-xl transition-colors disabled:opacity-60 shrink-0"
-              >
-                <Download size={15} />
-                {generatingPdf === "personal" ? "Generating…" : "Download receipt"}
-              </button>
-            )}
+
           </div>
         )}
 
-        {paymentReceipt && (
-          <section className="mb-6 rounded-2xl border border-border bg-card p-5" aria-label="Payment receipt summary">
-            <div className="flex items-center justify-between gap-3 mb-4">
-              <div>
-                <p className="text-xs uppercase tracking-wider text-muted-foreground">Payment receipt</p>
-                <h2 className="text-lg font-semibold">Itemized booking total</h2>
-              </div>
-              <FileText size={20} className="text-primary" aria-hidden="true" />
-            </div>
-            <div className="space-y-2 text-sm">
-              <div className="flex justify-between gap-4"><span className="text-muted-foreground">Rent amount</span><span>{formatReceiptAmount(paymentReceipt.rent_amount)}</span></div>
-              <div className="flex justify-between gap-4"><span className="text-muted-foreground">Platform fee</span><span>{formatReceiptAmount(paymentReceipt.platform_fee_amount)}</span></div>
-              <div className="flex justify-between gap-4"><span className="text-muted-foreground">VAT</span><span>{formatReceiptAmount(paymentReceipt.vat_amount)}</span></div>
-              <div className="flex justify-between gap-4"><span className="text-muted-foreground">Processing fee</span><span>{formatReceiptAmount(paymentReceipt.processing_fee_amount)}</span></div>
-              <div className="flex justify-between gap-4 border-t border-border pt-3 mt-3 font-semibold"><span>Total paid</span><span className="text-primary">{formatReceiptAmount(paymentReceipt.amount)}</span></div>
-            </div>
-            {paymentReceipt.reference && <p className="mt-4 text-xs text-muted-foreground">Reference: <span className="font-mono">{paymentReceipt.reference}</span></p>}
-          </section>
-        )}
+        {paymentReceipt && <HousingReceipt payment={paymentReceipt} hostel={paymentReceipt.hostel || "Accommodation"}
+          bookingCode={paymentReceipt.bookingCode} saving={generatingPdf !== null}
+          savePrivateReceipt={async () => {
+            setGeneratingPdf("personal")
+            try {
+              const receipt = await refreshPrivateReceipt(paymentReceipt.agreementId, paymentReceipt.id)
+              if (!receipt || receipt.status !== "paid") throw Error("Receipt unavailable")
+              const { jsPDF } = await import("jspdf")
+              const pdf = new jsPDF({unit:"pt", format:"a4"})
+              const money = (value: number | null) => typeof value === "number" ? "NGN " + value.toLocaleString("en-NG") : "Unavailable"
+              const rows = [
+                "UniBix | TobixFuoye Housing", "Payment confirmed", "Total paid: " + money(receipt.amount),
+                receipt.hostel || "Accommodation", "Booking code: " + receipt.bookingCode,
+                "Payment reference: " + (receipt.reference || "Unavailable"),
+                "Payment date: " + ([receipt.paid_at,receipt.verified_at].find(v=>v && Number.isFinite(Date.parse(v))) || "Unavailable"),
+                "Rent: " + money(receipt.rent_amount), "Platform fee: " + money(receipt.platform_fee_amount),
+                "Processing fee: " + money(receipt.processing_fee_amount), "VAT: " + money(receipt.vat_amount)
+              ]
+              let y = 48
+              for (const [index,row] of rows.entries()) {
+                pdf.setTextColor(16,60,55)
+                pdf.setFontSize(index === 2 ? 24 : 12)
+                const lines = pdf.splitTextToSize(row,500)
+                for (const line of lines) {
+                  if (y > 780) { pdf.addPage(); y = 48 }
+                  pdf.text(line,44,y)
+                  y += index === 2 ? 32 : 18
+                }
+                y += 6
+              }
+              pdf.save("housing-receipt-" + receipt.id + ".pdf")
+            } catch {
+              alert("Your receipt could not be downloaded. Refresh the booking and try again.")
+            } finally { setGeneratingPdf(null) }
+          }} />}
 
         {/* Header */}
         <div className="bg-card border border-border rounded-2xl p-6 md:p-8 mb-6 shadow-sm">
