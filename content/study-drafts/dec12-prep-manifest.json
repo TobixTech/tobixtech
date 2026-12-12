@@ -1,0 +1,287 @@
+{
+  "date": "2026-12-12",
+  "timezone": "Africa/Lagos",
+  "phase": "private prep",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "FUOYE-AEF 201",
+      "department": "Animal Production And Health",
+      "exam": "aef20112-1212-4a20-8201-000000000002",
+      "resource": "aef20112-1212-4a20-8201-000000000003",
+      "slug": "fuoye-aef-201-basic-mathematics-and-statistics-for-students-of-agriculture",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-aef-201-basic-mathematics-and-statistics-for-students-of-agriculture",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "7e992d79-bb78-4204-a558-3d1e26678a41"
+      ],
+      "questions": 100,
+      "digest": "1b6811f1818bbe8f3ab25351862a64a7",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "74b16ae0a773599aad739bc4b054e6de",
+      "topics": [
+        "Units and rates",
+        "Proportions and changes",
+        "Algebra and farm calculations",
+        "Central tendency",
+        "Variability",
+        "Tables and graphs",
+        "Sampling from a farm register",
+        "Probability for inspections",
+        "Association and interpretation",
+        "Field comparisons and trustworthy reports"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-production-and-health/",
+      "provenance": "Existing private pair recovered from production and assigned to the December 12 09:00 200L allocation. No prior lane handoff found.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "explained_aligned_distinct": 100,
+        "normalized_cross_bank_matches": 0,
+        "public_guide_preview": "404 as expected for private paired reader",
+        "checked_at_lagos": "2026-12-11 20:03:52.035625"
+      },
+      "offline": {
+        "pack_id": "fuoye-aef-201-basic-agricultural-mathematics-and-statistics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "35978923e57214b6ea4e87ed5b7df989",
+        "status": "previously-published-in-database-download-unverified",
+        "scope": "Basic Mathematics and Statistics for Students of Agriculture"
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "ELS 101",
+      "department": "English And Literary Studies",
+      "exam": "dadc8cd5-80c3-4ad2-813c-cdded2b60b68",
+      "resource": "025e60a7-0743-4466-8e5d-be3ee98d412d",
+      "slug": "els-101-language-linguistics-and-communication",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/els-101-language-linguistics-and-communication",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "3f7fb484-7c0f-4df2-9158-3940cb5b165a"
+      ],
+      "questions": 100,
+      "digest": "74228214a831d2f73f9d2cfcb27cc7ad",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "0da70e44a5a98befcca2b43c6186b014",
+      "topics": [
+        "Language and evidence",
+        "Speech production",
+        "Sound patterns",
+        "Building words",
+        "Phrases and sentences",
+        "Meaning relations",
+        "Language in context",
+        "Language and society",
+        "Communication and feedback",
+        "Interaction and repair"
+      ],
+      "source": "https://eng.fuoye.edu.ng/programs/",
+      "provenance": "FUOYE verified the course identity. Representative introductory scope, original question writing and worked examples based on cited academic texts.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "explained_aligned_distinct": 100,
+        "stored_rows_matching_reviewed_payload": 100,
+        "normalized_stem_matches_against_production_and_offline": 0,
+        "public_guide_preview": "404 as expected for private paired reader",
+        "checked_at_lagos": "2026-12-11 20:08:31.467321"
+      },
+      "offline": {
+        "pack_id": "els-101-language-linguistics-and-communication-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "05f85d76964e2ca691b56bad1efc8066",
+        "status": "private-staged-readback-verified",
+        "scope": "Independent representative practice spanning all ten guide sections.",
+        "sources": [
+          "https://eng.fuoye.edu.ng/programs/",
+          "https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/",
+          "https://open.lib.umn.edu/commpractice/open/download?type=pdf"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "FIN 203",
+      "department": "Banking And Finance",
+      "exam": "0bcbd34d-1b66-4929-8728-658065d3aa60",
+      "resource": "cc26e168-8229-4d1c-8905-591b5ed5bec6",
+      "slug": "fin-203-introduction-to-financial-system",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fin-203-introduction-to-financial-system",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "b181aac5-58a9-41e9-911e-1b61160b8815"
+      ],
+      "questions": 100,
+      "digest": "c54e9a8be7a6e5caa5603ed26cf23bb7",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "2d2ff2f9a9b20602986c18e2b776cc9f",
+      "topics": [
+        "Flows of funds",
+        "Financial institutions",
+        "Financial instruments",
+        "Markets and issuance",
+        "Rates, value and yield",
+        "Risk and resilience",
+        "Nigeria's financial architecture",
+        "Monetary transmission",
+        "Payments and foreign exchange",
+        "Applied system cases"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/",
+      "provenance": "FUOYE verified the course identity. Original questions and representative introductory guide using institutional and academic sources.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "explained_aligned_distinct": 100,
+        "stored_rows_matching_reviewed_payload": 100,
+        "normalized_stem_matches_against_production_and_offline": 0,
+        "public_guide_preview": "404 as expected for private paired reader",
+        "checked_at_lagos": "2026-12-11 20:13:45.26567"
+      },
+      "offline": {
+        "pack_id": "fin-203-introduction-to-financial-system-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "8ae848d3c0815787fe9c7ed9de1fc14d",
+        "status": "private-staged-readback-verified",
+        "scope": "Independent representative practice spanning all ten guide sections.",
+        "sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/",
+          "https://www.cbn.gov.ng/Out/2017/CCD/THE%20NIGERIAN%20FINANCIAL%20SYSTEM.pdf",
+          "https://openstax.org/books/principles-finance-2e/pages/7-1-now-versus-later-concepts",
+          "https://sec.gov.ng/about/our-role/",
+          "https://ndic.gov.ng/our-mandate?section=deposit-guarantee",
+          "https://naicom.gov.ng/wp-content/uploads/2026/10/NAICOM-SERVICE-CHARTER-1.pdf",
+          "https://www.pencom.gov.ng/functions-of-the-commission/",
+          "https://www.bis.org/publications/facilitating-increased-adoption-payment-versus-payment-pvp-final-report"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "REL 109",
+      "official_title": "The early Christian Church up to 451AD",
+      "department": "Religious Studies",
+      "exam": "c7410900-1212-4a20-8109-000000000002",
+      "resource": "c7410900-1212-4a20-8109-000000000003",
+      "slug": "rel-109-the-early-christian-church-up-to-451ad",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/rel-109-the-early-christian-church-up-to-451ad",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c7410900-1212-4a20-8109-000000000001"
+      ],
+      "questions": 100,
+      "digest": "ad675afb98946655aee7e1be7d33d985",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "cd638a3aa15541d20962c5347b592e11",
+      "topics": [
+        "Sources and chronology",
+        "Jewish setting and the earliest followers",
+        "Paul and gentile communities",
+        "Worship, leadership and community",
+        "Christianity under Roman rule",
+        "Texts, teaching and the developing canon",
+        "Constantine and imperial patronage",
+        "Nicaea and fourth-century disputes",
+        "Ephesus and Christological controversy",
+        "Chalcedon and reception through 451"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
+      "scope": "Original representative historical study, not official past questions or a verified detailed syllabus.",
+      "offline": {
+        "pack_id": "rel-109-the-early-christian-church-up-to-451ad-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "164a10898b7b057d2e5e83746603e2ba",
+        "status": "private-staged-readback-verified",
+        "sources": [
+          "https://oyc.yale.edu/religious-studies/rlst-152",
+          "https://oyc.yale.edu/history/hist-210/lecture-3",
+          "https://sourcebooks.fordham.edu/basis/chalcedon.asp"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "ELS 103",
+      "department": "English And Literary Studies",
+      "exam": "a83540b8-61bb-40d5-9170-9982c6680446",
+      "resource": "ff3d513c-7da2-40d3-bc09-878e8ab6de22",
+      "slug": "els-103-practical-english-grammar",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/els-103-practical-english-grammar",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ea01a615-5088-4632-b8bf-48b2a74af602"
+      ],
+      "questions": 100,
+      "digest": "7bbde4e4c6f71e5a809446bc4e68d5fb",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "f3c3136b57c8661d713b4f2ea0c23e80",
+      "topics": [
+        "Articles and quantity",
+        "Agreement in context",
+        "Pronouns and reference",
+        "Tense and aspect",
+        "Modals and conditions",
+        "Verb complements",
+        "Dependent clauses",
+        "Voice and reported speech",
+        "Modification and comparison",
+        "Editing whole sentences"
+      ],
+      "source": "https://eng.fuoye.edu.ng/programs/",
+      "scope": "December 12 catch-up, original practical editing exercises",
+      "offline": {
+        "pack_id": "els-103-practical-english-grammar-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "c29e9df3e50f60dfe0a39cffd5155b6c",
+        "status": "private-staged-readback-verified",
+        "sources": [
+          "https://eng.fuoye.edu.ng/programs/",
+          "https://dictionary.cambridge.org/us/grammar/british-grammar/English",
+          "https://owl.purdue.edu/owl/general_writing/grammar/index.html"
+        ]
+      }
+    }
+  ],
+  "lane_counts": {
+    "0900": {
+      "sets": 3,
+      "questions": 300,
+      "guides": 3,
+      "by_level": {
+        "100": 2,
+        "200": 1,
+        "upper": 0
+      },
+      "remaining": 7
+    },
+    "0920": {
+      "sets": 2,
+      "questions": 200,
+      "guides": 2,
+      "by_level": {
+        "100": 1,
+        "200": 1,
+        "upper": 0
+      },
+      "remaining": 48
+    }
+  }
+}
