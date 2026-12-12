@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-13",
+  "timezone": "Africa/Lagos",
+  "phase": "private prep",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "DTS 211",
+      "official_title": "Introduction to R Programming",
+      "department": "Data Science And Analytics",
+      "exam": "d7521100-1213-4a20-8211-000000000002",
+      "resource": "d7521100-1213-4a20-8211-000000000003",
+      "slug": "dts-211-introduction-to-r-programming",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/dts-211-introduction-to-r-programming",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ef8a7eae-075f-46f1-ab32-1e0fa6f03a06"
+      ],
+      "questions": 100,
+      "digest": "54739af292287bda7153e8e78842f11e",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "a37f78da573ded8ec252b3c2c47ee22d",
+      "topics": [
+        "Objects and types",
+        "Import and inspection",
+        "Vectors and arithmetic",
+        "Transforming and joining",
+        "Lists, factors and tables",
+        "Control flow and iteration",
+        "Summaries and missing data",
+        "Graphics and interpretation",
+        "Indexing and logical filters",
+        "Functions and reproducibility"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-data-science-and-analytic/",
+      "scope": "Official course identity; representative original material supported by R Core documentation, not official past questions. All drafts unpublished.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "complete_triplet_public": false
+      },
+      "offline": {
+        "pack_id": "dts-211-introduction-to-r-programming-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "f18652b8c8cffc5a649a6c59d3c6c72e",
+        "status": "private-staged-readback-verified",
+        "scope": "Separately authored representative practice across all ten topics; production download not verified.",
+        "source": "https://cran.r-project.org/doc/manuals/r-release/R-intro.html"
+      }
+    }
+  ],
+  "lane_counts": {
+    "0900": {
+      "sets": 1,
+      "questions": 100,
+      "guides": 1,
+      "offline_drafts": 1,
+      "by_level": {
+        "100": 0,
+        "200": 1,
+        "upper": 0
+      },
+      "remaining": 9
+    },
+    "0920": {
+      "sets": 0,
+      "questions": 0,
+      "guides": 0,
+      "offline_drafts": 0,
+      "by_level": {
+        "100": 0,
+        "200": 0,
+        "upper": 0
+      },
+      "remaining": 50
+    }
+  }
+}
