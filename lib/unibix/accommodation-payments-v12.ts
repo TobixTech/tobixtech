@@ -1,4 +1,5 @@
 import "server-only"
+import { readHousingReceipt } from "./housing-receipt"
 import { randomUUID } from "node:crypto"
 import type { createServiceClient } from "@/lib/supabase/service"
 import { detectAgreedRent } from "@/lib/agreement-code"
@@ -9,7 +10,7 @@ import { uidPattern, type MobileIdentity } from "./identity"
 
 type DB = ReturnType<typeof createServiceClient>
 type OwnedProfile = { id: string; auth_user_id: string | null; name: string | null }
-type PaymentAction = "accommodation-payment-list" | "accommodation-payment-review" | "accommodation-payment-checkout"
+type PaymentAction = "accommodation-payment-receipt" | "accommodation-payment-list" | "accommodation-payment-review" | "accommodation-payment-checkout"
 type Agreement = {
   id: string; auth_user_id: string; code: string; accommodation_id: string; accommodation_name: string | null
   group_id: string | null; session_id: string | null; slot_number: number | null
@@ -37,7 +38,7 @@ const title = (a: Agreement) => a.accommodation_name?.trim().slice(0,160) || "Ac
 const safeCode = (a: Agreement) => /^[A-Z0-9-]{4,40}$/.test(a.code) ? a.code : null
 
 export function isAccommodationPaymentsAction(value: string): value is PaymentAction {
-  return value === "accommodation-payment-list" || value === "accommodation-payment-review" || value === "accommodation-payment-checkout"
+  return value === "accommodation-payment-receipt" || value === "accommodation-payment-list" || value === "accommodation-payment-review" || value === "accommodation-payment-checkout"
 }
 
 // Never send arbitrary, lookalike-host, non-HTTPS or userinfo URLs to the app.
@@ -147,6 +148,11 @@ export async function accommodationPaymentsApi(db: DB, who: MobileIdentity, owne
   if (!uuid(input.bookingId)) return fail("bad-booking",400)
   const booking = await readAgreement(db,who.userId,input.bookingId)
   if (!booking) return fail("booking-not-found",404)
+  if (action === "accommodation-payment-receipt") {
+    if (input.paymentId !== undefined && !uuid(input.paymentId)) return fail("bad-payment",400)
+    const receipt = await readHousingReceipt(db,who.userId,booking.id,typeof input.paymentId === "string" ? input.paymentId : undefined)
+    return receipt ? out({receipt}) : fail("receipt-not-found",404)
+  }
   const review = await reviewBooking(db,booking)
   if (action === "accommodation-payment-review") {
     const {id,title,code,status} = review
