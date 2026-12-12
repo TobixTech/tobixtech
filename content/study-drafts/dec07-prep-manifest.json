@@ -50,7 +50,17 @@
       ],
       "questions": 100,
       "digest": "22640124b2b33acc630520b96d1f49ad",
-      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "offline": {
+        "pack_id": "bus-101-introduction-to-business-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "20f33fd33c2a4bbc07102e5c58b2fdc5",
+        "status": "published-in-database-app-delivery-unverified",
+        "content_sources": [
+          "https://openstax.org/books/introduction-business/pages/preface"
+        ]
+      }
     },
     {
       "lane": "0900",
@@ -608,7 +618,7 @@
         "version": 1,
         "question_count": 20,
         "digest": "c884af7ea40507f9ebbb756637e0f6ff",
-        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "status": "published-in-database-app-delivery-unverified",
         "content_sources": [
           "https://www.fao.org/fao-who-codexalimentarius/codex-texts/codes-of-practice/en/"
         ]
