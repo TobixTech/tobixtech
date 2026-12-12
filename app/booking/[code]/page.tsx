@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { readHousingReceipt } from "@/lib/unibix/housing-receipt"
 import { verifiedBookingUser } from "@/lib/booking-owner"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
@@ -39,19 +40,6 @@ type Slot = {
   paid_at: string | null
 }
 
-type PaymentReceipt = {
-  reference: string | null
-  amount: number
-  currency: string
-  status: string
-  paid_at: string | null
-  rent_amount: number | null
-  platform_fee_amount: number | null
-  vat_amount: number | null
-  processing_fee_amount: number | null
-  lister_commission_amount: number | null
-  lister_payout_amount: number | null
-}
 
 type Accommodation = {
   id: string
@@ -175,7 +163,7 @@ export default async function BookingStatusPage({
 
   const supabase = await createClient()
 
-  const [{ data: slots }, { data: accommodation }, { data: botSetting }, { data: paymentReceipt }] = await Promise.all([
+  const [{ data: slots }, { data: accommodation }, { data: botSetting }] = await Promise.all([
     supabase
       .from("agreement_codes")
       .select(
@@ -194,14 +182,6 @@ export default async function BookingStatusPage({
       .from("site_settings")
       .select("value")
       .eq("key", "tobix_bot_whatsapp")
-      .maybeSingle(),
-    supabase
-      .from("booking_payments")
-      .select("reference, amount, currency, status, paid_at, rent_amount, platform_fee_amount, vat_amount, processing_fee_amount, lister_commission_amount, lister_payout_amount")
-      .eq("group_id", group.id)
-      .in("status", ["paid", "successful", "completed"])
-      .order("paid_at", { ascending: false })
-      .limit(1)
       .maybeSingle(),
   ])
 
@@ -235,6 +215,9 @@ export default async function BookingStatusPage({
     return legacyMatch ?? null
   })()
 
+  const viewer = personalSlot && personalSlot.code === enteredCode ? await verifiedBookingUser() : null
+  const paymentReceipt = viewer && personalSlot ? await readHousingReceipt(createServiceClient(),viewer.id,personalSlot.id) : null
+
   // Effective listing constraints. Legacy listings without occupancy_mode
   // default to 'both' so existing bookings keep working.
   const listingMaxRoommates = Math.max(
@@ -263,7 +246,7 @@ export default async function BookingStatusPage({
         personalSlotNumber={personalSlotNumber}
         tobixBotWhatsapp={tobixBotWhatsapp}
         mergedFromCode={wasMerged ? parsedGroupCode : undefined}
-        paymentReceipt={(paymentReceipt as PaymentReceipt | null) ?? null}
+        paymentReceipt={paymentReceipt}
       />
       <BookingExtrasPanel
         groupId={group.id}
