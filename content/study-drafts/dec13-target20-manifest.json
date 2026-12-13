@@ -156,5 +156,31 @@
       }
     }
   ],
-  "incomplete_candidates": []
+  "incomplete_candidates": [
+    {
+      "code": "PHL 111",
+      "title": "Philosophical Issues in Psychology",
+      "department": "Philosophy",
+      "level": 100,
+      "semester": "first",
+      "credits": 2,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/",
+      "reader": {
+        "status": "private-draft",
+        "sections": 10,
+        "path": "content/study-drafts/dec13-phl111-reader-private.json",
+        "blob": "7b7d8acdc5bcdac9a9bb347d55954e765cb80c39"
+      },
+      "offline": {
+        "pack_id": "phl-111-philosophical-issues-in-psychology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "cb5fb53bd3cb7bcdabd4d54d32ee75c7",
+        "status": "private-staged-readback-verified"
+      },
+      "bank": {
+        "status": "not created"
+      }
+    }
+  ]
 }
