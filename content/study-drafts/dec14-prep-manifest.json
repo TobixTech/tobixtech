@@ -181,21 +181,79 @@
           "https://www.cdc.gov/evaluation/php/evaluation-framework/index.html"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "ICE 221",
+      "official_title": "Electronics I: Physical and analogue",
+      "department": "Information and Communication Engineering",
+      "exam": "1ce22100-1214-4a20-8221-000000000002",
+      "resource": "1ce22100-1214-4a20-8221-000000000003",
+      "slug": "ice-221-electronics-i-physical-and-analogue",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ice-221-electronics-i-physical-and-analogue",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "2027b1cb-c351-4b3f-84a4-11c746d531b9"
+      ],
+      "questions": 100,
+      "digest": "acb78370af4a64bcf6bd97d74c5aef26",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "5cfb9db9ca689bd2f9dc51308a7eb7ae",
+      "topics": [
+        "Physical carriers and PN junctions",
+        "Diode models and wave shaping",
+        "Rectification, ripple and regulation",
+        "BJT regions and DC bias",
+        "BJT small signals, gain and loading",
+        "Field-effect devices and MOSFET regions",
+        "Op amps, feedback and real limits",
+        "RC response, phase and frequency",
+        "Bench measurements and interpretation",
+        "Putting analogue stages together"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-information-and-communication-engineering/",
+      "scope": "Official FUOYE course identity; independently authored representative low-voltage analogue electronics practice, not official past questions or faculty-issued topic limits.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "unmapped_topics": 0,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-14 00:01:47.992296",
+        "preview_pr": 332
+      },
+      "offline": {
+        "pack_id": "ice-221-electronics-i-physical-and-analogue-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "654c68e4b70d6f85f25e82554cd9c58a",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-information-and-communication-engineering/",
+          "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Semiconductor_Devices_-_Theory_and_Application_%28Fiore%29",
+          "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_%28Fiore%29/05%253A_Practical_Limitations_of_Op_Amp_Circuits/5.03%253A_Gain-Bandwidth_Product"
+        ]
+      }
     }
   ],
   "incomplete_candidates": [],
   "lane_counts": {
     "0900": {
-      "sets": 2,
-      "questions": 200,
-      "guides": 2,
-      "offline_drafts": 2,
+      "sets": 3,
+      "questions": 300,
+      "guides": 3,
+      "offline_drafts": 3,
       "by_level": {
         "100": 1,
-        "200": 0,
+        "200": 1,
         "upper": 1
       },
-      "remaining": 8
+      "remaining": 7
     },
     "0920": {
       "sets": 1,
