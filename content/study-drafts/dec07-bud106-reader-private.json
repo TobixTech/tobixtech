@@ -1,0 +1,68 @@
+{
+  "code": "FUOYE-BUD 106",
+  "title": "Building Graphics. Letters and Modelling I",
+  "slug": "fuoye-bud-106-building-graphics-letters-and-modelling-i",
+  "url": "/study-resources/guides/fuoye-bud-106-building-graphics-letters-and-modelling-i",
+  "sections": [
+    {
+      "topic": "Sheet identity and information hierarchy",
+      "lesson": "A drawing is interpreted in its issue context. Record the sheet identifier, view name and revision before copying instructions from it. A general view establishes arrangement while a detail can expand the treatment of a small part; they need explicit references. A note is usable only when it clearly identifies the feature and the view concerned.",
+      "example": "A sheet register lists B104 revision C whereas a shared PDF says B104 revision B. Mark B as superseded for the classroom coordination exercise and compare its changes with C before using dimensions."
+    },
+    {
+      "topic": "Scale and units",
+      "lesson": "A ratio expresses drawing length relative to real length after putting both in the same units. To obtain a real length at 1:n, multiply the drawing length by n. To draw a known real length, divide it by n. Scaling a photocopy changes the numerical ratio; a graphic bar reproduced with it can diagnose this change. Use written dimensions when instructions require them.",
+      "example": "A 7.2 m classroom wall drawn at 1:60 occupies 120 mm. At 1:120 it occupies 60 mm. The wall is unchanged; only the drawing representation differs."
+    },
+    {
+      "topic": "Line conventions and graphic weight",
+      "lesson": "A drawing uses lines of different purpose: visible edges, concealed features, cutting marks, reference grids and dimensions. Conventions should be communicated consistently and explained in the legend when needed. Make the dominant geometry easy to see without making dimension strings or hidden information unreadable.",
+      "example": "Sketch a cabinet backed by a partition. Use the visible outline to define its front edge; only show a shelf behind it as hidden where that shelf carries necessary information."
+    },
+    {
+      "topic": "Lettering, notes and leaders",
+      "lesson": "Lettering should remain readable in the issued print. Group related notes, leave clearance around geometry, and use a leader when a note refers to a particular element. A general instruction can apply to a sheet, but an exception should identify its exact location. Verify that the font, line spacing and contrast work at output size.",
+      "example": "A note saying 'finish changes at grid B' is more useful with a leader to the boundary and a legend identifying the two finish codes. Test it in greyscale at the intended print size."
+    },
+    {
+      "topic": "Plans and orientation",
+      "lesson": "A typical building floor plan is a horizontal representation organized with a chosen cut, orientation and reference grid. It communicates horizontal relationships and shows selected features below or above the cut as the drawing convention permits. Floor levels, view names and orientation signs keep similar plans from being confused.",
+      "example": "Two nominally identical floor plans share room numbers but differ at the accessible entrance. Check their level labels, grids and the applicable door schedule rather than borrowing an opening from the wrong level."
+    },
+    {
+      "topic": "Elevations and cross-view alignment",
+      "lesson": "An elevation presents a vertical view of a face; it helps locate heights and exterior arrangements. Align features using common reference points and vertical datums when comparing an elevation with a plan. Distinguish an elevation from a sectional view that cuts through the building.",
+      "example": "A window spans between grids 2 and 3 on a plan. Use those grids to find it in the side elevation, then read the sill and head levels from that view where stated."
+    },
+    {
+      "topic": "Sections and cut graphics",
+      "lesson": "A section shows what is intersected by a notional cutting plane and relevant features visible beyond it. Section symbols connect the parent view to the derived view and indicate orientation. A drawing legend may differentiate material hatching; blank space and hatched material should not be confused.",
+      "example": "To explain a level change between rooms, pass the cutting line through both floor surfaces and show the finished floor datums. Keep the cut lines visually distinct from objects in the distance."
+    },
+    {
+      "topic": "Dimensioning and datums",
+      "lesson": "A useful dimension answers a definite question: size, position, elevation or angle. Choose clear origins and avoid redundant dimensions that can conflict after revision. A shared grid or datum keeps measurements consistent across views. Check arithmetic and written units instead of taking an unverified reading from a screen.",
+      "example": "If coordinates measured from grid A to two jambs are 1,220 and 2,050 mm, their separation is 830 mm. Compare this value with the written opening width; flag any inconsistency rather than silently selecting one."
+    },
+    {
+      "topic": "Pictorial views and simplified models",
+      "lesson": "Pictorial images and simple models communicate spatial relationships that can be harder to picture from separate orthographic views. They do not necessarily show all hidden conditions or provide verified construction dimensions. A physical model and a virtual model both need a stated scope, level of detail and viewing convention.",
+      "example": "An isometric building corner shows how two wings meet around an entrance. To verify the entrance width, cross-check the dimensioned plan or detail rather than measuring a screenshot of the model."
+    },
+    {
+      "topic": "Coordination and revision checks",
+      "lesson": "Cross-reference sheet numbers, feature identifiers, issue revisions and scales. Then compare corresponding geometry, dimensions and symbols across views and schedules. Record what conflicts, and distinguish an issue needing clarification from a simple outdated sheet that can be replaced. Do not infer an unlabelled change as accepted.",
+      "example": "If door D07 has one width in the schedule and another on the current plan, log the door identifier, document revisions and both dimensions. Ask for a coordinated answer before using either value in the exercise."
+    }
+  ],
+  "references": [
+    {
+      "title": "FUOYE Department of Building curriculum",
+      "url": "https://fuoye.edu.ng/rt-department/department-of-building/"
+    },
+    {
+      "title": "MIT OpenCourseWare Drawing and Sketching",
+      "url": "https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/pages/related-resources/drawing_and_sketching/"
+    }
+  ]
+}
