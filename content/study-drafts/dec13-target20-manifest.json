@@ -340,5 +340,32 @@
       }
     }
   ],
-  "incomplete_candidates": []
+  "incomplete_candidates": [
+    {
+      "code": "ECN 213",
+      "title": "Labour Economics",
+      "department": "Economics and Development Studies",
+      "level": 200,
+      "semester": "first",
+      "credits": 2,
+      "verified_catalog_id": "e84bb71f-7ac8-4b86-b5f1-80cf36090d79",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "reader": {
+        "status": "private-draft",
+        "sections": 10,
+        "path": "content/study-drafts/dec13-ecn213-reader-private.json",
+        "blob": "6832bff65aa9cbadd811ea0718651c6e4fb2aebb"
+      },
+      "offline": {
+        "pack_id": "ecn-213-labour-economics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "67dd36a53541c98548fb09c09d6dbe7c",
+        "status": "private-staged-readback-verified"
+      },
+      "bank": {
+        "status": "not created"
+      }
+    }
+  ]
 }
