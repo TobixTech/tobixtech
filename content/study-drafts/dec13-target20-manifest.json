@@ -478,5 +478,32 @@
       }
     }
   ],
-  "incomplete_candidates": []
+  "incomplete_candidates": [
+    {
+      "code": "FUOYE-AER 203",
+      "title": "Introduction to Communication and Journalism Agricultural Practices",
+      "department": "Animal Production And Health",
+      "level": 200,
+      "semester": "first",
+      "credits": 2,
+      "verified_catalog_id": "36593727-c4e3-45ff-9fd8-033b9f33f319",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-production-and-health/",
+      "reader": {
+        "status": "private-draft",
+        "sections": 10,
+        "path": "content/study-drafts/dec13-aer203-reader-private.json",
+        "blob": "c2cc65000cf07e2f71cd52db039b30d77e2d1972"
+      },
+      "offline": {
+        "pack_id": "fuoye-aer-203-communication-and-journalism-agricultural-practices-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "5d2eafe73c6441f6ca2fa76903edd2dc",
+        "status": "private-staged-readback-verified"
+      },
+      "bank": {
+        "status": "not created"
+      }
+    }
+  ]
 }
