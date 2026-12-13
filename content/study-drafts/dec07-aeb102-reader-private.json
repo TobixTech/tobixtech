@@ -1,0 +1,84 @@
+{
+  "code": "AEB 102",
+  "title": "The Mammalian Body",
+  "slug": "aeb-102-the-mammalian-body",
+  "url": "/study-resources/guides/aeb-102-the-mammalian-body",
+  "sections": [
+    {
+      "topic": "Mammalian traits and organization",
+      "lesson": "Hair and mammary glands help identify living mammals. Orders and lineages differ in reproduction and habit; a whale and a bat remain mammals despite different locomotion. Cells, tissues, organs and systems provide progressively broader organizational levels.",
+      "example": "Trace the hierarchy for the heart: muscle cells contribute to cardiac tissue, cardiac tissue works with other tissues in the heart, and the heart participates in circulation."
+    },
+    {
+      "topic": "Tissues, skin and thermoregulation",
+      "lesson": "Epithelia form barriers and exchange surfaces; connective tissues support or link structures; muscle shortens to do work and nervous tissue carries signals. Fur, skin blood flow and evaporative cooling influence heat exchange. Species rely on different combinations.",
+      "example": "A warm furred mammal can send more blood through skin vessels and reduce the insulating air trapped in the fur; the changes favour heat loss rather than increasing heat production."
+    },
+    {
+      "topic": "Skeleton, joints and skeletal muscle",
+      "lesson": "Bone supports and protects, joints allow or limit movement, and tendons transmit muscle pull. Ligaments link bones and can stabilize joints. Opposing muscles coordinate movements that a single actively pulling muscle cannot perform alone.",
+      "example": "Bending an elbow involves contraction of a flexor while the opposing extensor can lengthen. Extending takes a different contraction; the flexor does not actively push the bone back."
+    },
+    {
+      "topic": "Digestion and absorption",
+      "lesson": "Mechanical breakdown changes food size without breaking chemical bonds; chemical digestion reduces large molecules to absorbable products. The small intestine provides a large absorptive surface; the large intestine recovers water and contributes to waste formation.",
+      "example": "Bile disperses fat into smaller droplets, increasing available area for digestive enzymes. Emulsification is not itself hydrolysis."
+    },
+    {
+      "topic": "Breathing and gas exchange",
+      "lesson": "Ventilation moves air; diffusion exchanges gases across thin surfaces; circulation distributes gases. A contracting diaphragm enlarges the chest cavity in quiet inhalation. Gas diffusion depends on partial-pressure gradients and exchange geometry.",
+      "example": "When the diaphragm contracts at rest, thoracic volume rises, internal pressure briefly falls relative to outside and air enters. Oxygen exchange then occurs at alveolar surfaces."
+    },
+    {
+      "topic": "Heart, blood and circulation",
+      "lesson": "A mammalian heart moves blood through pulmonary and systemic circuits. Arteries carry blood away from the heart; veins return it. Capillaries provide exchange, and hemoglobin binds much of the oxygen transported in blood.",
+      "example": "Trace blood leaving the right ventricle: it travels toward the lungs through a pulmonary artery, becomes oxygenated if exchange is effective, then returns through pulmonary veins."
+    },
+    {
+      "topic": "Kidneys, water balance and excretion",
+      "lesson": "Nephrons use filtration, selective reabsorption and secretion. Urine carries metabolic wastes and regulated solute and water quantities. Compare materials filtered, reclaimed and finally excreted rather than assuming these amounts are equal.",
+      "example": "After greater water loss, a typical mammalian response conserves water by increasing reabsorption. A smaller, more concentrated output can follow without ceasing waste excretion."
+    },
+    {
+      "topic": "Nervous and endocrine coordination",
+      "lesson": "Neural communication can be fast and locally targeted; endocrine signals travel through blood and act on responsive cells. Receptors and effectors form feedback pathways that adjust regulated variables.",
+      "example": "If body temperature rises, temperature-sensing pathways can trigger heat-loss responses. The response opposing the change illustrates negative feedback, not amplification."
+    },
+    {
+      "topic": "Mammalian reproduction and development",
+      "lesson": "Mammals include egg-laying monotremes and live-bearing lineages with differing development patterns. In placental mammals, the placenta mediates exchange between maternal and fetal systems without requiring their blood to mix directly.",
+      "example": "A platypus lays eggs and provides milk to its young. The reproductive difference does not remove it from Mammalia."
+    },
+    {
+      "topic": "Coordinating systems and comparative adaptations",
+      "lesson": "Activity, diet and environment engage several systems simultaneously. Compare homologous structures and functions with explicit assumptions; avoid inferring that all mammals use the same relative organ sizes or strategies.",
+      "example": "During sustained movement, ventilation and circulation supply active tissues while heat-loss responses limit temperature rise. No one organ system alone explains the overall adjustment."
+    }
+  ],
+  "references": [
+    {
+      "title": "FUOYE Animal and Environmental Biology programme",
+      "url": "https://fuoye.edu.ng/rt-department/department-of-animal-and-environmental-biology/"
+    },
+    {
+      "title": "OpenStax Biology 2e: Mammals",
+      "url": "https://openstax.org/books/biology-2e/pages/29-6-mammals"
+    },
+    {
+      "title": "OpenStax Biology 2e: Animal Primary Tissues",
+      "url": "https://openstax.org/books/biology-2e/pages/33-2-animal-primary-tissues"
+    },
+    {
+      "title": "OpenStax Biology 2e: Homeostasis",
+      "url": "https://openstax.org/books/biology-2e/pages/33-3-homeostasis"
+    },
+    {
+      "title": "OpenStax Biology 2e: Digestive System Processes",
+      "url": "https://openstax.org/books/biology-2e/pages/34-3-digestive-system-processes"
+    },
+    {
+      "title": "OpenStax Biology 2e: Circulatory System Overview",
+      "url": "https://openstax.org/books/biology-2e/pages/40-1-overview-of-the-circulatory-system"
+    }
+  ]
+}
