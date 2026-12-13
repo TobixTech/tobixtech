@@ -3,21 +3,51 @@
   "timezone": "Africa/Lagos",
   "phase": "private prep",
   "reader_mode": "learning_publication_pairs",
-  "sets": [],
-  "incomplete_candidates": [
+  "sets": [
     {
       "lane": "0900",
       "code": "HIS 109",
       "official_title": "History of Ekiti",
-      "department": "History and International Studies",
+      "department": "History And International Studies",
+      "exam": "b7340109-1214-4a20-8109-000000000002",
+      "resource": "b7340109-1214-4a20-8109-000000000003",
+      "slug": "his-109-history-of-ekiti",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/his-109-history-of-ekiti",
       "level": 100,
       "semester": "first",
-      "credits": 3,
-      "frozen_on_import": false,
+      "frozen": false,
+      "catalog_ids": [
+        "b7340109-1214-4a20-8109-000000000001"
+      ],
+      "questions": 100,
+      "digest": "12c6642074aed85081eaa156f2dd0bd6",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "692e53c4420d9bc5fd6f503f16fe0569",
+      "topics": [
+        "Place names, territory and time",
+        "Historical evidence and oral tradition",
+        "Town polities and traditional titles",
+        "Settlement, social organization and heritage",
+        "Markets, livelihoods and movement",
+        "Regional coalitions and political change",
+        "Colonial administration and chronology",
+        "Schools, religion and social transformations",
+        "State creation and continuity",
+        "Building and testing a historical argument"
+      ],
       "source": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
-      "status": "private reader and offline companion verified; online bank and paired production registration pending",
-      "reader_draft_path": "content/study-drafts/dec14-his109-reader-private.json",
-      "reader_sections": 10,
+      "scope": "Official FUOYE course identity; representative original history questions and independently authored practice. Not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-13 16:07:17.212711",
+        "preview_pr": 332
+      },
       "offline": {
         "pack_id": "his-109-history-of-ekiti-offline-v1",
         "version": 1,
@@ -35,18 +65,19 @@
       }
     }
   ],
+  "incomplete_candidates": [],
   "lane_counts": {
     "0900": {
-      "sets": 0,
-      "questions": 0,
-      "guides": 0,
-      "offline_drafts": 0,
+      "sets": 1,
+      "questions": 100,
+      "guides": 1,
+      "offline_drafts": 1,
       "by_level": {
-        "100": 0,
+        "100": 1,
         "200": 0,
         "upper": 0
       },
-      "remaining": 10
+      "remaining": 9
     },
     "0920": {
       "sets": 0,
