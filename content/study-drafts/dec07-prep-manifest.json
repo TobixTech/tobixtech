@@ -722,25 +722,45 @@
           "https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/pages/related-resources/drawing_and_sketching/"
         ]
       }
-    }
-  ],
-  "incomplete_candidates": [
+    },
     {
       "lane": "0920",
       "code": "AEB 102",
-      "title": "The Mammalian Body",
+      "official_title": "The Mammalian Body",
       "department": "Animal and Environmental Biology",
       "level": 100,
       "semester": "second",
+      "exam": "ae821020-1207-4a20-8102-000000000002",
+      "resource": "ae821020-1207-4a20-8102-000000000003",
+      "slug": "aeb-102-the-mammalian-body",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/aeb-102-the-mammalian-body",
       "frozen": true,
       "catalog_ids": [
         "bab23527-6533-49f6-968a-4ca64eedf35f"
       ],
+      "questions": 100,
+      "digest": "70486898abf41cead18e592de83b75cd",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "6a49d687a4c939834d00b31ae6407b85",
+      "topics": [
+        "Mammalian traits and organization",
+        "Tissues, skin and thermoregulation",
+        "Skeleton, joints and skeletal muscle",
+        "Digestion and absorption",
+        "Breathing and gas exchange",
+        "Heart, blood and circulation",
+        "Kidneys, water balance and excretion",
+        "Nervous and endocrine coordination",
+        "Mammalian reproduction and development",
+        "Coordinating systems and comparative adaptations"
+      ],
       "source": "https://fuoye.edu.ng/rt-department/department-of-animal-and-environmental-biology/",
-      "reader": {
-        "path": "content/study-drafts/dec07-aeb102-reader-private.json",
-        "sections": 10,
-        "blob": "11f97cfc7a754e67684a415dd450f04b9ed3a96e"
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
       },
       "offline": {
         "pack_id": "aeb-102-the-mammalian-body-offline-v1",
@@ -748,10 +768,8 @@
         "question_count": 20,
         "digest": "46a4583817c102357904633615ea56a6",
         "status": "private-staged-readback-verified"
-      },
-      "bank": {
-        "status": "not created"
       }
     }
-  ]
+  ],
+  "incomplete_candidates": []
 }
