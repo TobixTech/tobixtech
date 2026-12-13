@@ -1,0 +1,76 @@
+{
+  "code": "PSB 201",
+  "title": "Seedless plants",
+  "slug": "psb-201-seedless-plants",
+  "url": "/study-resources/guides/psb-201-seedless-plants",
+  "sections": [
+    {
+      "topic": "Recognizing seedless land plants",
+      "lesson": "Seedless land plants do not form seeds. Bryophytes lack the true vascular tissues of tracheophytes, whereas ferns, lycophytes and their relatives have vascular tissue and reproduce by spores. A spore is a reproductive cell, unlike a seed, which contains a multicellular embryo and other tissues.",
+      "example": "Compare a fern and a small flowering plant from a photograph: leaf shape alone is inconclusive; a lower-frond cluster of sporangia supports fern identification, while a verified fruit with seeds supports a flowering plant."
+    },
+    {
+      "topic": "Land adaptations and comparative evidence",
+      "lesson": "Desiccation, support and gas exchange affect land plants. Cuticles reduce water loss where present, and stomata regulate exchange in many lineages or phases. A branching tree of ancestry does not rank living plants by perfection.",
+      "example": "A moss and a fern both occupy a wet wall. The shared habitat does not erase anatomical differences: examine vascular tissue and which generation forms the dominant visible body."
+    },
+    {
+      "topic": "Alternation of generations",
+      "lesson": "The multicellular sporophyte is diploid and makes haploid spores by meiosis. Spores grow into haploid gametophytes, which make gametes by mitosis. Fertilization restores diploidy in the zygote.",
+      "example": "Starting with a diploid fern in a diagram, label the spores produced in sporangia n, the prothallus n, and the first cell after fertilization 2n."
+    },
+    {
+      "topic": "Bryophyte body plans",
+      "lesson": "Living bryophytes include mosses, liverworts and hornworts. The gametophyte is the prominent generation. Rhizoids chiefly anchor it and are not true vascular roots. Moss capsules are part of the sporophyte.",
+      "example": "A moss sample has leafy shoots and a stalk with a capsule. Assign the leafy shoot to the gametophyte and the stalk and capsule to the attached sporophyte."
+    },
+    {
+      "topic": "Comparing mosses, liverworts and hornworts",
+      "lesson": "Bryophytes vary in gametophyte architecture, sporophyte form and dispersal structures. A flat thallus can occur in liverworts and hornworts; a character combination is more reliable than flatness alone.",
+      "example": "A flat green body and a long horn-shaped sporophyte support a hornwort interpretation. Without the sporophyte or other diagnostic features, keep a flat sterile sample undecided."
+    },
+    {
+      "topic": "Vascular anatomy without seeds",
+      "lesson": "Xylem transports much of the water and mineral supply and contributes support; phloem transports organic solutes from sources to sinks. Roots and shoots can be structurally differentiated despite reproduction without seeds.",
+      "example": "A climbing fern and a moss both look green, but the fern's root and vascular bundle distinguish its transport organization from the moss's rhizoids and simpler tissues."
+    },
+    {
+      "topic": "Lycophytes, ferns and horsetails",
+      "lesson": "Lycophytes characteristically bear microphylls, while ferns generally have megaphylls with more complex venation. Horsetails are within the fern lineage in modern classification and often have conspicuously jointed stems.",
+      "example": "Use the jointed shoots and spore-bearing strobilus to narrow a specimen toward a horsetail; check additional traits before identifying a species."
+    },
+    {
+      "topic": "Fern fronds and reproductive structures",
+      "lesson": "A typical fern's conspicuous frond is sporophyte tissue. Sori are clusters of sporangia, often on frond undersides; they are not seeds. A gametophyte is generally much smaller and can differ greatly from the frond.",
+      "example": "A student sees dark dots on the underside of a mature frond. Check whether they are organized sori and compare their locations rather than treating all dots as infection."
+    },
+    {
+      "topic": "Spore strategies and habitats",
+      "lesson": "Homosporous plants make one functional spore type; heterosporous plants make microspores and megaspores associated with different gametophyte types. Heterospory does not automatically imply seed formation. Water availability can matter at fertilization.",
+      "example": "A Selaginella specimen with distinct microspores and megaspores illustrates heterospory without producing a seed. Distinguish spores from the gametes produced by their gametophytes."
+    },
+    {
+      "topic": "Ecology, evidence and identification",
+      "lesson": "Moisture, shade and substrate influence which plants are observed. A field identification should record the date, site conditions and observed structures, distinguishing true absence from missing stages or damaged specimens.",
+      "example": "Compare moss occurrence in ten shaded and ten sunny quadrats with comparable search effort. Report the sample frequencies and avoid claiming shade alone caused the pattern without evaluating moisture or substrate."
+    }
+  ],
+  "references": [
+    {
+      "title": "FUOYE Animal and Environmental Biology curriculum",
+      "url": "https://fuoye.edu.ng/rt-department/department-of-animal-and-environmental-biology/"
+    },
+    {
+      "title": "OpenStax Biology 2e: Early Plant Life",
+      "url": "https://openstax.org/books/biology-2e/pages/25-1-early-plant-life"
+    },
+    {
+      "title": "OpenStax Biology 2e: Bryophytes",
+      "url": "https://openstax.org/books/biology-2e/pages/25-3-bryophytes"
+    },
+    {
+      "title": "OpenStax Biology 2e: Seedless Vascular Plants",
+      "url": "https://openstax.org/books/biology-2e/pages/25-4-seedless-vascular-plants"
+    }
+  ]
+}
