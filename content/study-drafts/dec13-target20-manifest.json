@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-13",
+  "timezone": "Africa/Lagos",
+  "phase": "private manual target handoff, never merge",
+  "sets": [
+    {
+      "code": "HTM 101",
+      "title": "The Travel Concept",
+      "department": "Hospitality And Tourism Management",
+      "level": 100,
+      "semester": "first",
+      "exam": "a7310100-1213-4a20-8101-000000000002",
+      "resource": "a7310100-1213-4a20-8101-000000000003",
+      "slug": "htm-101-the-travel-concept",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/htm-101-the-travel-concept",
+      "frozen": false,
+      "catalog_ids": [
+        "a7310100-1213-4a20-8101-000000000001"
+      ],
+      "questions": 100,
+      "digest": "9ff2dcfa690eb200f5660285a4ec0901",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "ac61499c5e5c8e8863ff5d3e4e60bfe0",
+      "topics": [
+        "Travel and usual environment",
+        "Visitor eligibility",
+        "Tourism flows",
+        "Same-day and overnight visits",
+        "Trip purpose and destination",
+        "Trips, persons and stages",
+        "Travel services and organization",
+        "Itinerary and access",
+        "Expenditure and accommodation measures",
+        "Evidence and visitor impacts"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
+      },
+      "offline": {
+        "pack_id": "htm-101-travel-concept-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "fbc7de6b59e64b71c717bb13194116ec",
+        "status": "private-staged-readback-verified",
+        "sources": [
+          "https://www.untourism.int/glossary-tourism-terms",
+          "https://unstats.un.org/unsd/publication/seriesm/seriesm_83rev1e.pdf",
+          "https://unstats.un.org/unsd/tourism/"
+        ]
+      }
+    }
+  ]
+}
