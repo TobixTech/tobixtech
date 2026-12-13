@@ -671,22 +671,47 @@
         "digest": "72654eca3af1a96a89aa4fab7248acf6",
         "status": "private-staged-readback-verified"
       }
-    }
-  ],
-  "incomplete_candidates": [
+    },
     {
       "lane": "0920",
       "code": "FUOYE-BUD 106",
       "official_title": "Building Graphics. Letters and Modelling I",
       "department": "Building",
+      "exam": "b7210600-1207-4a20-8106-000000000002",
+      "resource": "b7210600-1207-4a20-8106-000000000003",
+      "slug": "fuoye-bud-106-building-graphics-letters-and-modelling-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-bud-106-building-graphics-letters-and-modelling-i",
       "level": 100,
       "semester": "second",
-      "credits": 2,
-      "frozen_on_import": true,
+      "frozen": true,
+      "catalog_ids": [
+        "b7210600-1207-4a20-8106-000000000001"
+      ],
+      "questions": 100,
+      "digest": "8f0332d59366e3487c13948f8ee4b786",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "1905a10ac0bff7140b4eff29f7e4baa3",
+      "topics": [
+        "Sheet identity and information hierarchy",
+        "Scale and units",
+        "Line conventions and graphic weight",
+        "Lettering, notes and leaders",
+        "Plans and orientation",
+        "Elevations and cross-view alignment",
+        "Sections and cut graphics",
+        "Dimensioning and datums",
+        "Pictorial views and simplified models",
+        "Coordination and revision checks"
+      ],
       "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
-      "status": "private reader and offline companion verified; no online bank or paired registration yet",
-      "reader_draft_path": "content/study-drafts/dec07-bud106-reader-private.json",
-      "reader_sections": 10,
+      "scope": "Verified FUOYE course identity; independent representative building drawing and modelling practice, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "reader_sections": 10
+      },
       "offline": {
         "pack_id": "fuoye-bud-106-building-graphics-offline-v1",
         "version": 1,
@@ -698,5 +723,6 @@
         ]
       }
     }
-  ]
+  ],
+  "incomplete_candidates": []
 }
