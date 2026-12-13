@@ -120,21 +120,82 @@
           "https://openstax.org/books/biology-2e/pages/29-chapter-summary"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "PAD 307",
+      "official_title": "Research Methods",
+      "department": "Public Administration",
+      "exam": "1efb74b9-7a5b-9fbf-8d5c-23791dc2da03",
+      "resource": "d63a19a1-591f-1935-3396-d0261b0b0b21",
+      "slug": "pad-307-research-methods",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/pad-307-research-methods",
+      "level": 300,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "a975b2f6-19e1-45ec-8ea9-db2f393dc123"
+      ],
+      "questions": 100,
+      "digest": "fcf192ae4c23c2798894b12c3415ef1c",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "cad99379e5ae1b3ac9125a21626b38e6",
+      "topics": [
+        "Research questions and constructs",
+        "Study designs and causal reasoning",
+        "Sampling and coverage",
+        "Measurement reliability and validity",
+        "Survey and interview fieldwork",
+        "Qualitative methods and integration",
+        "Descriptive data analysis",
+        "Inference and uncertainty",
+        "Research ethics and data stewardship",
+        "Evaluation reporting and use"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/",
+      "scope": "Official FUOYE course identity. Original representative public administration research and evaluation methods. The full departmental exam scope has not been verified.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "unmapped_topics": 0,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-13 20:05:12.934152",
+        "preview_pr": 332
+      },
+      "offline": {
+        "pack_id": "pad-307-research-methods-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "034b2ed78811e5cf63d8cee75b2ea4f3",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-public-administration/",
+          "https://openstax.org/books/introduction-sociology-3e/pages/2-introduction-to-sociological-research",
+          "https://aapor.org/standards-and-ethics/",
+          "https://aapor.org/standards-and-ethics/disclosure-standards/",
+          "https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html",
+          "https://www.cdc.gov/evaluation/php/evaluation-framework/index.html"
+        ]
+      }
     }
   ],
   "incomplete_candidates": [],
   "lane_counts": {
     "0900": {
-      "sets": 1,
-      "questions": 100,
-      "guides": 1,
-      "offline_drafts": 1,
+      "sets": 2,
+      "questions": 200,
+      "guides": 2,
+      "offline_drafts": 2,
       "by_level": {
         "100": 1,
         "200": 0,
-        "upper": 0
+        "upper": 1
       },
-      "remaining": 9
+      "remaining": 8
     },
     "0920": {
       "sets": 1,
