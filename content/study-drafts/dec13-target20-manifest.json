@@ -52,6 +52,62 @@
           "https://unstats.un.org/unsd/tourism/"
         ]
       }
+    },
+    {
+      "code": "HTM 103",
+      "title": "Earth and Environment",
+      "department": "Hospitality And Tourism Management",
+      "level": 100,
+      "semester": "first",
+      "exam": "a7310300-1213-4a20-8103-000000000002",
+      "resource": "a7310300-1213-4a20-8103-000000000003",
+      "slug": "htm-103-earth-and-environment",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/htm-103-earth-and-environment",
+      "frozen": false,
+      "catalog_ids": [
+        "a7310300-1213-4a20-8103-000000000001"
+      ],
+      "questions": 100,
+      "digest": "0ff000e19579748b359500749e6f7c47",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "2fb8dc1f987adf68f6ae322146dca206",
+      "topics": [
+        "Earth systems and location",
+        "Rocks, relief and earth processes",
+        "Water cycle and watersheds",
+        "Soil, vegetation and erosion",
+        "Weather and climate",
+        "Coasts, rivers and wetlands",
+        "Ecosystems and biodiversity",
+        "Pollution and resource flows",
+        "Climate risk and visitor safety",
+        "Environmental decisions for destinations"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
+      },
+      "offline": {
+        "pack_id": "htm-103-earth-and-environment-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "8a20abc3e086120030b4c6f42158829c",
+        "status": "private-staged-readback-verified",
+        "sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+          "https://www.usgs.gov/educational-resources/middle-and-high-school-geology",
+          "https://www.usgs.gov/water-science-school/science/infiltration-and-water-cycle",
+          "https://www.usgs.gov/water-science-school/science/streamflow-and-water-cycle",
+          "https://www.fao.org/4/a0100e/a0100e08.htm",
+          "https://www.nhc.noaa.gov/surge/",
+          "https://www.ipcc.ch/report/ar6/wg2/chapter/technical-summary/",
+          "https://www.unep.org/en/explore-topics/resource-efficiency/what-we-do/responsible-industry/tourism"
+        ]
+      }
     }
   ]
 }
