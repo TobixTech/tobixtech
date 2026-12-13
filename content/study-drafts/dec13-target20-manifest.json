@@ -292,22 +292,44 @@
         "digest": "a5796b0690f112f4f307cfa46cae5584",
         "status": "private-staged-readback-verified"
       }
-    }
-  ],
-  "incomplete_candidates": [
+    },
     {
       "code": "HIS 105",
       "title": "Major World Civilizations",
       "department": "History And International Studies",
       "level": 100,
       "semester": "first",
-      "credits": 2,
+      "exam": "d7310500-1213-4a20-8105-000000000002",
+      "resource": "d7310500-1213-4a20-8105-000000000003",
+      "slug": "his-105-major-world-civilizations",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/his-105-major-world-civilizations",
+      "frozen": false,
+      "catalog_ids": [
+        "d7310500-1213-4a20-8105-000000000001"
+      ],
+      "questions": 100,
+      "digest": "ccf054ed27451a96687c806f7d6a086c",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "5159b65de7f0995b563f23910e235f8e",
+      "topics": [
+        "Civilizations, periodization and evidence",
+        "Food production, cities and specialization",
+        "Mesopotamia and city-states",
+        "Egypt, Nubia and the Nile",
+        "Indus cities and archaeological interpretation",
+        "Early China and dynastic evidence",
+        "Mediterranean cities, citizenship and exchange",
+        "African states and exchange networks",
+        "Civilizations of the Americas",
+        "Comparative networks and historical claims"
+      ],
       "source": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
-      "reader": {
-        "status": "private-draft",
-        "sections": 10,
-        "path": "content/study-drafts/dec13-his105-reader-private.json",
-        "blob": "ad61b0426676a8e9be99ee79aac57e0290a1bc33"
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
       },
       "offline": {
         "pack_id": "his-105-major-world-civilizations-offline-v1",
@@ -315,10 +337,8 @@
         "question_count": 20,
         "digest": "a86e30623f77b7eec88363723ba8112d",
         "status": "private-staged-readback-verified"
-      },
-      "bank": {
-        "status": "not created"
       }
     }
-  ]
+  ],
+  "incomplete_candidates": []
 }
