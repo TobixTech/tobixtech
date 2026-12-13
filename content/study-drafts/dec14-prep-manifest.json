@@ -63,6 +63,63 @@
           "https://www.ekitistate.gov.ng/wp-content/uploads/2023/FACTS_FIGURES_2023.pdf"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "AEB 101",
+      "official_title": "Animal Diversity",
+      "department": "Animal and Environmental Biology",
+      "exam": "a7340101-1214-4a20-8101-000000000002",
+      "resource": "a7340101-1214-4a20-8101-000000000003",
+      "slug": "aeb-101-animal-diversity",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/aeb-101-animal-diversity",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "79e15bc1-5f24-4a2a-b49c-a0b484986c07"
+      ],
+      "questions": 100,
+      "digest": "e26080a0fa175c3ed8665db46181c0fd",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "72e10f14d083608ad7c519dfc81aafe4",
+      "topics": [
+        "Recognizing animals and body plans",
+        "Reading phylogenetic trees",
+        "Sponges and cnidarians",
+        "Bilateral animals and development",
+        "Flatworms and roundworms",
+        "Molluscan diversity",
+        "Echinoderms",
+        "Chordate features and invertebrate chordates",
+        "Vertebrate branches and adaptations",
+        "Comparative evidence and classification keys"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-and-environmental-biology/",
+      "scope": "Independently authored comparative animal body plans and phylogeny practice for AEB 101. Separate from the BIO 102 annelid and arthropod bank. Not official past questions or faculty-issued scope.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-13 19:59:46.03949",
+        "preview_pr": 332
+      },
+      "offline": {
+        "pack_id": "aeb-101-animal-diversity-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "ac7c7d7eae5a8c0d78b8cb754f6f90dc",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://openstax.org/books/biology-2e/pages/27-chapter-summary",
+          "https://openstax.org/books/biology-2e/pages/28-chapter-summary",
+          "https://openstax.org/books/biology-2e/pages/29-chapter-summary"
+        ]
+      }
     }
   ],
   "incomplete_candidates": [],
@@ -80,16 +137,16 @@
       "remaining": 9
     },
     "0920": {
-      "sets": 0,
-      "questions": 0,
-      "guides": 0,
-      "offline_drafts": 0,
+      "sets": 1,
+      "questions": 100,
+      "guides": 1,
+      "offline_drafts": 1,
       "by_level": {
-        "100": 0,
+        "100": 1,
         "200": 0,
         "upper": 0
       },
-      "remaining": 50
+      "remaining": 49
     }
   }
 }
