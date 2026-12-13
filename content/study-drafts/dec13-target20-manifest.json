@@ -476,23 +476,44 @@
         "digest": "ad5fcd853dcee84a0488c1d432ffc16d",
         "status": "private-staged-readback-verified"
       }
-    }
-  ],
-  "incomplete_candidates": [
+    },
     {
       "code": "FUOYE-AER 203",
       "title": "Introduction to Communication and Journalism Agricultural Practices",
       "department": "Animal Production And Health",
       "level": 200,
       "semester": "first",
-      "credits": 2,
-      "verified_catalog_id": "36593727-c4e3-45ff-9fd8-033b9f33f319",
+      "exam": "ae732030-1213-4a20-8203-000000000002",
+      "resource": "ae732030-1213-4a20-8203-000000000003",
+      "slug": "fuoye-aer-203-communication-and-journalism-agricultural-practices",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-aer-203-communication-and-journalism-agricultural-practices",
+      "frozen": false,
+      "catalog_ids": [
+        "36593727-c4e3-45ff-9fd8-033b9f33f319"
+      ],
+      "questions": 100,
+      "digest": "8d1244deae7895cb0c65d0f3b00f2ed3",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "240eada5ba3ff68d63bb24713ee62584",
+      "topics": [
+        "Communication, listening and feedback",
+        "Audience analysis and participatory extension",
+        "News values and story angles",
+        "Source verification and interviewing",
+        "Leads, structure and editing",
+        "Reporting economic and farm data",
+        "Radio, mobile and community channels",
+        "Ethics, consent and correction",
+        "Communicating uncertainty and public advisories",
+        "Planning and evaluating a communication campaign"
+      ],
       "source": "https://fuoye.edu.ng/rt-department/department-of-animal-production-and-health/",
-      "reader": {
-        "status": "private-draft",
-        "sections": 10,
-        "path": "content/study-drafts/dec13-aer203-reader-private.json",
-        "blob": "c2cc65000cf07e2f71cd52db039b30d77e2d1972"
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
       },
       "offline": {
         "pack_id": "fuoye-aer-203-communication-and-journalism-agricultural-practices-offline-v1",
@@ -500,10 +521,8 @@
         "question_count": 20,
         "digest": "5d2eafe73c6441f6ca2fa76903edd2dc",
         "status": "private-staged-readback-verified"
-      },
-      "bank": {
-        "status": "not created"
       }
     }
-  ]
+  ],
+  "incomplete_candidates": []
 }
