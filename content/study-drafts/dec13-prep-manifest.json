@@ -114,21 +114,75 @@
           "https://www.poetryfoundation.org/education/glossary"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "AGR 207",
+      "official_title": "Principles of Agronomy",
+      "department": "Animal Production And Health",
+      "exam": "a6720700-1213-4a20-8207-000000000002",
+      "resource": "a6720700-1213-4a20-8207-000000000003",
+      "slug": "agr-207-principles-of-agronomy",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/agr-207-principles-of-agronomy",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "329080ad-f16d-496d-a7fd-744b20a1b711"
+      ],
+      "questions": 100,
+      "digest": "e8a7a9b0dcb7e86e333cf60ea33ec4de",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "8b6154771ea6b88396f36ec3f8cf4673",
+      "topics": [
+        "Crop choice and field diagnosis",
+        "Seed, emergence and stand counts",
+        "Rooting and soil physical conditions",
+        "Nutrients, acidity and sampling",
+        "Soil cover, runoff and erosion",
+        "Rotations and mixed cropping",
+        "Weed competition and scouting",
+        "Water budgets and field distribution",
+        "Field comparisons and interpretation",
+        "Harvest, grading and area-based yield"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-production-and-health/",
+      "scope": "FUOYE verified course identity; representative original introductory agronomy. Not official past questions or an official syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "complete_triplet_public": false
+      },
+      "offline": {
+        "pack_id": "agr-207-principles-of-agronomy-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "fdae5558265f94c64d41bd4178a7bef5",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://www.fao.org/conservation-agriculture/overview/conservation-agriculture-principles/en",
+          "https://biblio.iita.org/documents/U18BkOmoiguiGuideNothomDev.pdf-e8e868ef1c4a99866b82f5c387311694.pdf"
+        ],
+        "scope": "Separately authored agronomy field practice; production download not verified."
+      }
     }
   ],
   "lane_counts": {
     "0900": {
-      "sets": 1,
-      "questions": 100,
-      "guides": 1,
-      "offline_drafts": 1,
+      "sets": 2,
+      "questions": 200,
+      "guides": 2,
+      "offline_drafts": 2,
       "by_level": {
         "100": 0,
-        "200": 1,
+        "200": 2,
         "upper": 0
       },
-      "release_verified": 1,
-      "remaining": 9
+      "remaining": 8
     },
     "0920": {
       "sets": 1,
@@ -144,35 +198,5 @@
       "remaining": 49
     }
   },
-  "incomplete_candidates": [
-    {
-      "lane": "0900",
-      "code": "AGR 207",
-      "title": "Principles of Agronomy",
-      "department": "Animal Production And Health",
-      "level": 200,
-      "semester": "first",
-      "credits": 2,
-      "catalog_ids": [
-        "329080ad-f16d-496d-a7fd-744b20a1b711"
-      ],
-      "slug": "agr-207-principles-of-agronomy",
-      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-production-and-health/",
-      "guide_route": "/study-resources/guides/agr-207-principles-of-agronomy",
-      "reader_draft_path": "content/study-drafts/dec13-agr-207-reader-private.json",
-      "reader_sections": 10,
-      "status": "offline and reader prepared privately; online bank and paired database registration pending; not counted",
-      "offline": {
-        "pack_id": "agr-207-principles-of-agronomy-offline-v1",
-        "version": 1,
-        "question_count": 20,
-        "digest": "fdae5558265f94c64d41bd4178a7bef5",
-        "status": "private-staged-readback-verified",
-        "content_sources": [
-          "https://www.fao.org/conservation-agriculture/overview/conservation-agriculture-principles/en",
-          "https://biblio.iita.org/documents/U18BkOmoiguiGuideNothomDev.pdf-e8e868ef1c4a99866b82f5c387311694.pdf"
-        ]
-      }
-    }
-  ]
+  "incomplete_candidates": []
 }
