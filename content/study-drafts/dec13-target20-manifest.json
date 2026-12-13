@@ -338,23 +338,44 @@
         "digest": "a86e30623f77b7eec88363723ba8112d",
         "status": "private-staged-readback-verified"
       }
-    }
-  ],
-  "incomplete_candidates": [
+    },
     {
       "code": "ECN 213",
       "title": "Labour Economics",
       "department": "Economics and Development Studies",
       "level": 200,
       "semester": "first",
-      "credits": 2,
-      "verified_catalog_id": "e84bb71f-7ac8-4b86-b5f1-80cf36090d79",
+      "exam": "ec132130-1213-4a20-8213-000000000002",
+      "resource": "ec132130-1213-4a20-8213-000000000003",
+      "slug": "ecn-213-labour-economics",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ecn-213-labour-economics",
+      "frozen": false,
+      "catalog_ids": [
+        "e84bb71f-7ac8-4b86-b5f1-80cf36090d79"
+      ],
+      "questions": 100,
+      "digest": "1f27379078d0c6ee2b59db3277683dc6",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "dec148a5b5588b49c4d0f86711b86cd5",
+      "topics": [
+        "How economists measure work",
+        "Derived demand and marginal revenue product",
+        "Labour supply, participation and hours",
+        "Competitive equilibrium and elasticities",
+        "Human capital, selection and earnings",
+        "Wage differentials and discrimination",
+        "Unemployment, matching and job search",
+        "Minimum wages and payroll policy",
+        "Employer market power and collective bargaining",
+        "Mobility, informality and policy evaluation"
+      ],
       "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
-      "reader": {
-        "status": "private-draft",
-        "sections": 10,
-        "path": "content/study-drafts/dec13-ecn213-reader-private.json",
-        "blob": "6832bff65aa9cbadd811ea0718651c6e4fb2aebb"
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
       },
       "offline": {
         "pack_id": "ecn-213-labour-economics-offline-v1",
@@ -362,10 +383,8 @@
         "question_count": 20,
         "digest": "67dd36a53541c98548fb09c09d6dbe7c",
         "status": "private-staged-readback-verified"
-      },
-      "bank": {
-        "status": "not created"
       }
     }
-  ]
+  ],
+  "incomplete_candidates": []
 }
