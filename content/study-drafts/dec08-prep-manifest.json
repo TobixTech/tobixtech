@@ -576,6 +576,63 @@
           "https://plato.stanford.edu/entries/collective-responsibility/"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "HIS 116",
+      "official_title": "Archaeology of Nigeria (Theory)",
+      "department": "History And International Studies",
+      "exam": "d7311600-1208-4a20-8116-000000000002",
+      "resource": "d7311600-1208-4a20-8116-000000000003",
+      "slug": "his-116-archaeology-of-nigeria-theory",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/his-116-archaeology-of-nigeria-theory",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "d7311600-1208-4a20-8116-000000000001"
+      ],
+      "questions": 100,
+      "digest": "46dc221f8b7372952823cd3b02620a9b",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "9f2a94c0868bc72e79af2ea07a8087b1",
+      "topics": [
+        "Evidence, context and association",
+        "Stratigraphy and formation processes",
+        "Relative and calendar dating",
+        "Ceramics, classification and circulation",
+        "Metal and craft sequences",
+        "Nok, chronology and cultural labels",
+        "Ile-Ife and glass-working",
+        "Igbo-Ukwu and comparisons",
+        "Environmental evidence and sampling",
+        "Literature, heritage and accountable interpretation"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
+      "scope": "Original evidence and interpretation practice for the officially listed 100-level theory course, not HIS 106 practical, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-14 00:43:31.434148"
+      },
+      "offline": {
+        "pack_id": "his-116-archaeology-of-nigeria-theory-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "5762cd28e1b5301e4dbc3defcd31b0c7",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
+          "https://doi.org/10.3213/2191-5784-10297",
+          "https://link.springer.com/article/10.1007/s00334-022-00902-0",
+          "https://www.cambridge.org/core/journals/antiquity/article/abs/ileife-and-igbo-olokun-in-the-history-of-glass-in-west-africa/271A101DC136996C91364464ED61A258",
+          "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/dating-problems-at-igoboukwu/2033B9D190CAB0F47E4E0A1F59ADEA81",
+          "https://www.nps.gov/subjects/archeology/index.htm"
+        ]
+      }
     }
   ],
   "incomplete_candidates": []
