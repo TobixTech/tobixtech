@@ -673,5 +673,30 @@
       }
     }
   ],
-  "incomplete_candidates": []
+  "incomplete_candidates": [
+    {
+      "lane": "0920",
+      "code": "FUOYE-BUD 106",
+      "official_title": "Building Graphics. Letters and Modelling I",
+      "department": "Building",
+      "level": 100,
+      "semester": "second",
+      "credits": 2,
+      "frozen_on_import": true,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
+      "status": "private reader and offline companion verified; no online bank or paired registration yet",
+      "reader_draft_path": "content/study-drafts/dec07-bud106-reader-private.json",
+      "reader_sections": 10,
+      "offline": {
+        "pack_id": "fuoye-bud-106-building-graphics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "ab6e7e1d73295cf0b6f8e312d79b2d3b",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/pages/related-resources/drawing_and_sketching/"
+        ]
+      }
+    }
+  ]
 }
