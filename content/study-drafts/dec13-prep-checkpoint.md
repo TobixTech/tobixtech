@@ -16,3 +16,14 @@ FRN 106 (100L) remains private. Both listing flags were false and its freeze was
 Target 10 sets, 1,000 questions, 10 guides. Already live at start 0. Newly live 2 sets, 200 questions and 2 guides, all at 200L. Verified private but blocked 1 set, 100 questions and 1 guide at 100L. Missing verified drafts 7 sets (five at 100L, one at 200L and one at 300–400L). Remaining target gap 8 sets, 800 questions and 8 guides.
 
 Both released packs are listed by the production catalogue query. The production mobile catalogue requires sign-in and authenticated downloads remain unverified.
+
+## December 13 09:20 release receipt
+
+2026-12-13 09:20:27 Lagos | content/study-drafts/dec13-prep-manifest.json at 5fc8050df803e291405bdb680272d6e8a0ec5205 (same manifest as 33aa45b9a638d45e412f9c038cc01b79c9ccc760). Shared index and offline checkpoint unavailable in release workspace. Used this dated handoff and production contract.
+
+ELS 205 Understanding Poetry | English And Literary Studies | 200L first semester | https://eng.fuoye.edu.ng/programs/ | Official course identity. Original representative poetry analysis with worked close readings.
+Exam 6170e423-4b85-4f6e-a2cd-f0d27aeb371a | resource 770246a4-3732-4334-9f95-0a9c40f05ccd | https://tobixfuoye.com.ng/study-resources/guides/els-205-understanding-poetry
+Both flags false before paired RPC and true after. Unfrozen throughout. 100 distinct keyed/explained rows matched reviewed digest before and after, no normalized cross-bank matches. Reader digest and ten topics matched. Both HTTP 200, reciprocal links and Start CBT verified.
+els-205-understanding-poetry-offline-v1 v1 | 20 independent questions | published and included in production catalogue query. Both unauthenticated app actions returned 401. Signed-in download unverified. Zero fully verified triplets.
+
+09:20 only. Target 50. Already live 0. Newly released 1 set, 100 questions, 1 guide at 200L. Verified private remaining 0. Missing from handoff 49 sets, 4900 questions, 49 guides (30 at 100L, 14 at 200L, 5 upper). 1 of 30 departments. Reconcile any later additions before catch-up.
