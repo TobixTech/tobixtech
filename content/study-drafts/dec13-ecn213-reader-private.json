@@ -1,0 +1,76 @@
+{
+  "slug": "ecn-213-labour-economics",
+  "code": "ECN 213",
+  "title": "Labour Economics",
+  "url": "/study-resources/guides/ecn-213-labour-economics",
+  "sections": [
+    {
+      "topic": "How economists measure work",
+      "lesson": "Separate employment, unemployment and being outside the labour force using the reference period and survey definitions. Labour force is employed plus unemployed; the unemployment rate divides unemployed by the labour force, while the participation rate divides the labour force by the working-age population. Informal paid work can count as employment.",
+      "example": "Of 1,000 working-age adults, 600 are employed and 50 unemployed. Unemployment is 50/650, or 7.69%; participation is 650/1,000, or 65%. Dividing 50 by 1,000 answers a different question."
+    },
+    {
+      "topic": "Derived demand and marginal revenue product",
+      "lesson": "A firm demands labour for the output workers help produce. At a constant product price, marginal revenue product equals the worker's marginal physical product times product price. In a general market it is marginal physical product times marginal revenue. Compare incremental revenue with incremental employment cost.",
+      "example": "At a constant output price of ₦300, the next worker adds 14 units and brings ₦4,200 additional revenue. If their incremental cost is ₦4,700, hiring this worker at that cost reduces profit under the stated assumptions."
+    },
+    {
+      "topic": "Labour supply, participation and hours",
+      "lesson": "Distinguish the extensive margin, whether someone works, from the intensive margin, how many hours they work. A higher wage increases the price of non-work time, but may also let a worker afford more of it. Commuting or childcare costs affect the net reward from accepting a job.",
+      "example": "Someone can earn ₦12,000 a day but would spend ₦4,000 on travel and childcare. With those costs at ₦6,000 they take home ₦6,000 instead of ₦8,000 before other expenses; participation may change even if the posted wage is unchanged."
+    },
+    {
+      "topic": "Competitive equilibrium and elasticities",
+      "lesson": "In a simple competitive model the equilibrium wage equates labour demanded and supplied. A change in wages is a movement along curves, while output demand, amenities and alternative earnings can shift curves. Elasticity measures relative rather than absolute response.",
+      "example": "With hours demanded falling from 100 to 88 as wages rise from ₦2,000 to ₦2,400, midpoint elasticity is (−12/94)/(400/2,200), about −0.70. The response is inelastic over this interval."
+    },
+    {
+      "topic": "Human capital, selection and earnings",
+      "lesson": "Education, training and experience may build productive knowledge. An earnings difference by qualification is not automatically a causal return: prior skills, location and networks may affect both schooling and wages. Include foregone earnings and costs when deciding if training is financially worthwhile.",
+      "example": "A short course costs ₦50,000 and requires giving up ₦30,000 earnings. An expected ₦10,000 monthly increase gives a simple eight-month break-even if the increase is certain and discounting, taxes and other costs are ignored."
+    },
+    {
+      "topic": "Wage differentials and discrimination",
+      "lesson": "Jobs differ in risk, flexibility, location, schedules and benefits. A wage premium might compensate workers for a less attractive feature; a wage gap by group can also reflect unequal opportunities or treatment. A statistical residual alone does not identify a specific cause.",
+      "example": "Two employers offer equal wages and health benefits, but one offers a variable night schedule. An audit study may send paired applications that differ in just the signal being studied, checking how that affects callbacks rather than explaining every later pay outcome."
+    },
+    {
+      "topic": "Unemployment, matching and job search",
+      "lesson": "Frictional unemployment arises while searching and matching; structural unemployment reflects more persistent mismatches; cyclical unemployment moves with demand conditions. Vacancy counts alone do not settle which mechanisms dominate. Compare periods, occupations and locations.",
+      "example": "Vacancies for technicians coexist with job seekers trained for clerical work. The skills mismatch is consistent with a structural explanation. A brief wait between two clerical jobs is more consistent with ordinary search."
+    },
+    {
+      "topic": "Minimum wages and payroll policy",
+      "lesson": "A binding wage floor exceeds the competitive equilibrium wage in the basic model. A floor below the equilibrium does not bind there. The employment effect can differ if employers have wage-setting power; coverage, enforcement and hours responses matter in applied evaluation.",
+      "example": "If the competitive equilibrium is ₦900 per hour, a floor of ₦800 leaves that equilibrium unchanged in the simple model. A ₦1,000 floor requires comparing hours supplied and demanded there, not assuming everybody gets hired at the new rate."
+    },
+    {
+      "topic": "Employer market power and collective bargaining",
+      "lesson": "A monopsonistic employer faces an upward-sloping labour supply and may face a marginal cost of hiring above the current wage. Mobility frictions can create wage-setting power even with several employers. Unions may bargain over pay, hours and conditions; outcomes depend on bargaining power and alternatives.",
+      "example": "To employ nine people the firm pays ₦5,000 each; employing ten requires ₦5,200 for all ten. Total labour cost increases from ₦45,000 to ₦52,000, so the tenth hire adds ₦7,000 to total cost in this example."
+    },
+    {
+      "topic": "Mobility, informality and policy evaluation",
+      "lesson": "Migration and commuting depend on expected net earnings, housing, information and constraints. Separate informal work from unemployment and economy-wide shocks from policy effects. When comparing changes across affected and comparison workers, discuss pre-policy trends and credible alternative explanations.",
+      "example": "Employment increases by 6 percentage points in districts adopting a programme and by 4 points in comparison districts. The difference in changes is 2 points, but a causal reading needs justification that the groups would have followed comparable trends without the programme."
+    }
+  ],
+  "references": [
+    {
+      "title": "FUOYE Economics and Development Studies curriculum",
+      "url": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
+    },
+    {
+      "title": "ILO: Labour force statistics concepts and definitions",
+      "url": "https://ilostat.ilo.org/methods/concepts-and-definitions/description-labour-force-statistics/"
+    },
+    {
+      "title": "OpenStax: Demand and Supply at Work in Labor Markets",
+      "url": "https://openstax.org/books/principles-economics-3e/pages/4-1-demand-and-supply-at-work-in-labor-markets"
+    },
+    {
+      "title": "OpenStax: Labor Markets and Income",
+      "url": "https://openstax.org/books/principles-economics-3e/pages/14-key-concepts-and-summary"
+    }
+  ]
+}
