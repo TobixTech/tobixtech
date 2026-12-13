@@ -520,6 +520,62 @@
           "https://vitrinelinguistique.oqlf.gouv.qc.ca/21438/la-typographie/majuscules/regles-generales-demploi-de-la-majuscule/accents-tremas-et-cedilles-aux-lettres-majuscules"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "PHL 109",
+      "official_title": "Philosophy and Society",
+      "department": "Philosophy",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "exam": "d7310900-1208-4a20-8109-000000000002",
+      "resource": "d7310900-1208-4a20-8109-000000000003",
+      "slug": "phl-109-philosophy-and-society",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/phl-109-philosophy-and-society",
+      "catalog_ids": [
+        "d7310900-1208-4a20-8109-000000000001"
+      ],
+      "questions": 100,
+      "digest": "60360377d49b77ee42920f590d226fdb",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "6f78e0233e52eff8cb54b64d203de498",
+      "topics": [
+        "Social facts and kinds of questions",
+        "Social norms and conventions",
+        "Roles, rules and institutions",
+        "Agency and social constraint",
+        "Testimony, trust and expertise",
+        "Credibility and epistemic exclusion",
+        "Collective action and cooperation",
+        "Collective responsibility and repair",
+        "Custom, social criticism and revision",
+        "Public reasoning and disagreement"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/",
+      "scope": "Distinct original applied social philosophy on social norms and institutions, testimony, cooperation and group responsibility, not an official past-question bank.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true
+      },
+      "offline": {
+        "pack_id": "phl-109-philosophy-and-society-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "341fda6416df3d880d48bfb10bb6acc6",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-philosophy/",
+          "https://plato.stanford.edu/entries/social-norms/",
+          "https://plato.stanford.edu/entries/social-institutions/",
+          "https://plato.stanford.edu/entries/epistemology-social/",
+          "https://plato.stanford.edu/entries/testimony-episprob/",
+          "https://plato.stanford.edu/entries/collective-responsibility/"
+        ]
+      }
     }
   ],
   "incomplete_candidates": []
