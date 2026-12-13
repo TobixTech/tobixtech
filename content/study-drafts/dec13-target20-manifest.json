@@ -294,5 +294,31 @@
       }
     }
   ],
-  "incomplete_candidates": []
+  "incomplete_candidates": [
+    {
+      "code": "HIS 105",
+      "title": "Major World Civilizations",
+      "department": "History And International Studies",
+      "level": 100,
+      "semester": "first",
+      "credits": 2,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
+      "reader": {
+        "status": "private-draft",
+        "sections": 10,
+        "path": "content/study-drafts/dec13-his105-reader-private.json",
+        "blob": "ad61b0426676a8e9be99ee79aac57e0290a1bc33"
+      },
+      "offline": {
+        "pack_id": "his-105-major-world-civilizations-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "a86e30623f77b7eec88363723ba8112d",
+        "status": "private-staged-readback-verified"
+      },
+      "bank": {
+        "status": "not created"
+      }
+    }
+  ]
 }
