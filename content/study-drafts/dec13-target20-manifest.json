@@ -384,23 +384,44 @@
         "digest": "67dd36a53541c98548fb09c09d6dbe7c",
         "status": "private-staged-readback-verified"
       }
-    }
-  ],
-  "incomplete_candidates": [
+    },
     {
       "code": "ECN 209",
       "title": "Basic Statistics for Economists I",
       "department": "Economics and Development Studies",
       "level": 200,
       "semester": "first",
-      "credits": 2,
-      "verified_catalog_id": "c872e030-1161-4030-a4cf-c02c1e7facac",
+      "exam": "ec132090-1213-4a20-8209-000000000002",
+      "resource": "ec132090-1213-4a20-8209-000000000003",
+      "slug": "ecn-209-basic-statistics-for-economists-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ecn-209-basic-statistics-for-economists-i",
+      "frozen": false,
+      "catalog_ids": [
+        "c872e030-1161-4030-a4cf-c02c1e7facac"
+      ],
+      "questions": 100,
+      "digest": "392e408640f72207909b5a64d7fb0dc0",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "c36efe5b3ef6aed0e38969085831971f",
+      "topics": [
+        "Economic data, variables and units",
+        "Sampling and survey error",
+        "Frequency distributions and graphics",
+        "Mean, median and weighted averages",
+        "Spread and relative variability",
+        "Probability rules and counting events",
+        "Conditional probability and independence",
+        "Random variables and expected value",
+        "Correlation and economic scatterplots",
+        "Rates, index numbers and interpretation"
+      ],
       "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
-      "reader": {
-        "status": "private-draft",
-        "sections": 10,
-        "path": "content/study-drafts/dec13-ecn209-reader-private.json",
-        "blob": "393434e3147282017aba7097e9fb7009126603b7"
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
       },
       "offline": {
         "pack_id": "ecn-209-basic-statistics-for-economists-i-offline-v1",
@@ -408,10 +429,8 @@
         "question_count": 20,
         "digest": "e87e49cd47301c918ac29e6dddd8ce7c",
         "status": "private-staged-readback-verified"
-      },
-      "bank": {
-        "status": "not created"
       }
     }
-  ]
+  ],
+  "incomplete_candidates": []
 }
