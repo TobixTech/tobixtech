@@ -169,20 +169,76 @@
         ],
         "scope": "Separately authored agronomy field practice; production download not verified."
       }
+    },
+    {
+      "lane": "0900",
+      "code": "FRN 106",
+      "official_title": "Introduction to French Phonetics II",
+      "department": "Linguistics and Languages",
+      "exam": "f7310600-1213-4a20-8106-000000000002",
+      "resource": "f7310600-1213-4a20-8106-000000000003",
+      "slug": "frn-106-introduction-to-french-phonetics-ii",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/frn-106-introduction-to-french-phonetics-ii",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "f7310600-1213-4a20-8106-000000000001"
+      ],
+      "questions": 100,
+      "digest": "8ea34b7beed3b8398b7feabecd38a253",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "08643a1677bcb22d8ab52e2fdb3388a2",
+      "topics": [
+        "IPA and evidence",
+        "Vowels and nasalization",
+        "Consonants and glides",
+        "Syllable structure",
+        "Liaison contexts",
+        "Other boundary processes",
+        "Schwa and reduction",
+        "Accentual grouping",
+        "Variation and method",
+        "Integrated listening analysis"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "scope": "Verified FUOYE course identity; original representative phonetic analysis and connected-speech practice, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "complete_triplet_public": false
+      },
+      "offline": {
+        "pack_id": "frn-106-french-phonetics-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "50e1c39e5b2121f300b0e298ef844fa5",
+        "status": "private-staged-readback-verified",
+        "scope": "Independent practice; no matching production app download verified.",
+        "content_sources": [
+          "https://vitrinelinguistique.oqlf.gouv.qc.ca/23541/la-prononciation/liaisons/la-liaison",
+          "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/26503319/schwa",
+          "https://doi.org/10.1017/S0959269516000430"
+        ]
+      }
     }
   ],
   "lane_counts": {
     "0900": {
-      "sets": 2,
-      "questions": 200,
-      "guides": 2,
-      "offline_drafts": 2,
+      "sets": 3,
+      "questions": 300,
+      "guides": 3,
+      "offline_drafts": 3,
       "by_level": {
-        "100": 0,
+        "100": 1,
         "200": 2,
         "upper": 0
       },
-      "remaining": 8
+      "remaining": 7
     },
     "0920": {
       "sets": 1,
@@ -194,7 +250,6 @@
         "200": 1,
         "upper": 0
       },
-      "release_verified": 1,
       "remaining": 49
     }
   },
