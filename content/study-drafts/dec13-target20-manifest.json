@@ -524,5 +524,32 @@
       }
     }
   ],
-  "incomplete_candidates": []
+  "incomplete_candidates": [
+    {
+      "code": "PSB 201",
+      "title": "Seedless plants",
+      "department": "Animal and Environmental Biology",
+      "level": 200,
+      "semester": "first",
+      "credits": 2,
+      "verified_catalog_id": "2f7cb937-f974-4abd-80cf-bcbdd7fac691",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-and-environmental-biology/",
+      "reader": {
+        "status": "private-draft",
+        "sections": 10,
+        "path": "content/study-drafts/dec13-psb201-reader-private.json",
+        "blob": "8ae56ef09a5c267c53fad159fd539e5ff9ae4ece"
+      },
+      "offline": {
+        "pack_id": "psb-201-seedless-plants-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "25a033aa28df82a9f6d8360d645fed4a",
+        "status": "private-staged-readback-verified"
+      },
+      "bank": {
+        "status": "not created"
+      }
+    }
+  ]
 }
