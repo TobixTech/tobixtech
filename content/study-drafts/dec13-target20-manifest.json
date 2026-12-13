@@ -430,23 +430,44 @@
         "digest": "e87e49cd47301c918ac29e6dddd8ce7c",
         "status": "private-staged-readback-verified"
       }
-    }
-  ],
-  "incomplete_candidates": [
+    },
     {
       "code": "ECN 211",
       "title": "Introduction to Finance",
       "department": "Economics and Development Studies",
       "level": 200,
       "semester": "first",
-      "credits": 2,
-      "verified_catalog_id": "dc089b82-9ef7-4d4c-9736-ed300225f588",
+      "exam": "ec132110-1213-4a20-8211-000000000002",
+      "resource": "ec132110-1213-4a20-8211-000000000003",
+      "slug": "ecn-211-introduction-to-finance",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ecn-211-introduction-to-finance",
+      "frozen": false,
+      "catalog_ids": [
+        "dc089b82-9ef7-4d4c-9736-ed300225f588"
+      ],
+      "questions": 100,
+      "digest": "1c76b42e30059838fbfe9e9f541c79bb",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "1e0bd4d743c39d874f65917561b00d8c",
+      "topics": [
+        "Finance decisions and cash flows",
+        "Simple interest, compounding and timing",
+        "Discounting and annuity logic",
+        "Effective rates and inflation",
+        "Debt cash flows and fixed-income valuation",
+        "Equity cash flows and basic valuation",
+        "Return, risk and diversification",
+        "Incremental cash flow and capital budgeting",
+        "Financial statements and working capital",
+        "Financing choices and sensitivity analysis"
+      ],
       "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
-      "reader": {
-        "status": "private-draft",
-        "sections": 10,
-        "path": "content/study-drafts/dec13-ecn211-reader-private.json",
-        "blob": "fe57afb9c3ce04483f01b7bc8a64546e4f997d1d"
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
       },
       "offline": {
         "pack_id": "ecn-211-introduction-to-finance-offline-v1",
@@ -454,10 +475,8 @@
         "question_count": 20,
         "digest": "ad5fcd853dcee84a0488c1d432ffc16d",
         "status": "private-staged-readback-verified"
-      },
-      "bank": {
-        "status": "not created"
       }
     }
-  ]
+  ],
+  "incomplete_candidates": []
 }
