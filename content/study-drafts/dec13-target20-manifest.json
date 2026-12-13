@@ -522,23 +522,44 @@
         "digest": "5d2eafe73c6441f6ca2fa76903edd2dc",
         "status": "private-staged-readback-verified"
       }
-    }
-  ],
-  "incomplete_candidates": [
+    },
     {
       "code": "PSB 201",
       "title": "Seedless plants",
       "department": "Animal and Environmental Biology",
       "level": 200,
       "semester": "first",
-      "credits": 2,
-      "verified_catalog_id": "2f7cb937-f974-4abd-80cf-bcbdd7fac691",
+      "exam": "b5320100-1213-4a20-8201-000000000002",
+      "resource": "b5320100-1213-4a20-8201-000000000003",
+      "slug": "psb-201-seedless-plants",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/psb-201-seedless-plants",
+      "frozen": false,
+      "catalog_ids": [
+        "2f7cb937-f974-4abd-80cf-bcbdd7fac691"
+      ],
+      "questions": 100,
+      "digest": "2ef613017b58b88a53fe5ffa4a6634a9",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "9a6d6692ee5fd362f2686547a2891263",
+      "topics": [
+        "Recognizing seedless land plants",
+        "Land adaptations and comparative evidence",
+        "Alternation of generations",
+        "Bryophyte body plans",
+        "Comparing mosses, liverworts and hornworts",
+        "Vascular anatomy without seeds",
+        "Lycophytes, ferns and horsetails",
+        "Fern fronds and reproductive structures",
+        "Spore strategies and habitats",
+        "Ecology, evidence and identification"
+      ],
       "source": "https://fuoye.edu.ng/rt-department/department-of-animal-and-environmental-biology/",
-      "reader": {
-        "status": "private-draft",
-        "sections": 10,
-        "path": "content/study-drafts/dec13-psb201-reader-private.json",
-        "blob": "8ae56ef09a5c267c53fad159fd539e5ff9ae4ece"
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
       },
       "offline": {
         "pack_id": "psb-201-seedless-plants-offline-v1",
@@ -546,10 +567,8 @@
         "question_count": 20,
         "digest": "25a033aa28df82a9f6d8360d645fed4a",
         "status": "private-staged-readback-verified"
-      },
-      "bank": {
-        "status": "not created"
       }
     }
-  ]
+  ],
+  "incomplete_candidates": []
 }
