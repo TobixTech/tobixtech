@@ -1,0 +1,64 @@
+{
+  "slug": "agr-207-principles-of-agronomy",
+  "code": "AGR 207",
+  "title": "Principles of Agronomy",
+  "url": "/study-resources/guides/agr-207-principles-of-agronomy",
+  "sources": [
+    "https://fuoye.edu.ng/rt-department/department-of-animal-production-and-health/",
+    "https://www.fao.org/conservation-agriculture/overview/conservation-agriculture-principles/en",
+    "https://biblio.iita.org/documents/U18BkOmoiguiGuideNothomDev.pdf-e8e868ef1c4a99866b82f5c387311694.pdf"
+  ],
+  "summary": "Representative original revision material, not an official FUOYE syllabus or past questions. Worked field examples are instructional and do not prescribe site-specific inputs.",
+  "sections": [
+    {
+      "topic": "Crop choice and field diagnosis",
+      "lesson": "Start from the constraints that actually limit a field: the length and reliability of the rainy season, rooting depth, drainage, available labour and the market or household goal. Variety trials test performance in a stated environment; a ranking from an irrigated station is not automatically the ranking on a rainfed farm. Record establishment, flowering, harvest date and grade separately so that a yield difference can be traced to its stage.",
+      "example": "A 105-day variety outyields a 90-day one at a well-watered station. On a farm with roughly 95 reliably moist days, trial both in paired strips; compare harvestable grain, not just potential yield."
+    },
+    {
+      "topic": "Seed, emergence and stand counts",
+      "lesson": "Germination under favourable conditions estimates the ability to produce normal seedlings. Emergence adds field limits such as crusting, timing and poor placement. Count live plants in measured strip lengths across representative field zones. Keep intended spacing, actual stand and gaps as separate variables; the same average stand can hide different distributions.",
+      "example": "Four 5 m samples at 0.5 m row spacing represent 10 m². If they contain 64 live plants, stand is 6.4 plants/m² or 64,000 plants/ha. Record whether losses cluster in particular strips."
+    },
+    {
+      "topic": "Rooting and soil physical conditions",
+      "lesson": "Texture describes proportions of sand, silt and clay; structure describes how particles aggregate into units. Compaction and waterlogging can restrict roots even when chemical fertility is adequate. Inspect spade pits at matched growth stages; compare root depth, signs of prolonged saturation, and abrupt resistance changes rather than inferring root health from surface colour.",
+      "example": "Plants on a footpath edge are shorter, with roots turning sideways at 12 cm. Compare a nearby undisturbed zone at equal moisture and excavate both before attributing the symptom to fertilizer deficiency."
+    },
+    {
+      "topic": "Nutrients, acidity and sampling",
+      "lesson": "Group fields into comparable soil and management zones before combining cores. Use a consistent depth that fits the crop and laboratory recommendation. Report fertilizer product mass separately from guaranteed nutrient mass. A pH measurement informs an acidity diagnosis but is not by itself a lime-rate recommendation; crop sensitivity and buffering matter.",
+      "example": "Suppose an exercise specifies 30 kg nitrogen/ha from a product containing 25% nitrogen. The arithmetic gives 120 kg product/ha. This assumes the stated rate is already justified, rather than prescribing it from the calculation."
+    },
+    {
+      "topic": "Soil cover, runoff and erosion",
+      "lesson": "Residue and living cover intercept rain and can help protect infiltration. Surface protection is not interchangeable with minimum disturbance or rotation, even though conservation agriculture combines these principles. On sloping land, assess concentrated flow separately from sheet erosion and avoid solutions that simply transfer runoff damage downhill.",
+      "example": "After a storm, the uncovered entrance has sediment deposits but residue-covered rows largely do not. Compare slope and traffic in both areas before deciding whether residue alone explains the pattern."
+    },
+    {
+      "topic": "Rotations and mixed cropping",
+      "lesson": "Rotation changes crops over time; intercropping grows more than one crop together in a defined arrangement. Plan around maturity, canopy competition, labour and the live root and residue effects of each crop. The sum of each crop’s intercropped yield divided by its corresponding sole yield is the land equivalent ratio; it measures relative land productivity, not revenue.",
+      "example": "If intercropped millet yields 0.9 t/ha versus 1.5 sole, and the legume yields 0.5 versus 1.0 sole, the ratio is 0.60 + 0.50 = 1.10. Check prices and labour separately."
+    },
+    {
+      "topic": "Weed competition and scouting",
+      "lesson": "Identify when and where weeds compete, which life cycles are present, and how control affects future seed or propagule pressure. Early seedlings can compete strongly with a slow crop. A field plan should combine observation with cultural or physical prevention where appropriate rather than interpreting a one-time count as proof of durable control.",
+      "example": "Map weeds at two dates on the same transects. If a border is clean immediately after hoeing but regrowth emerges in the same patches, investigate roots and underground stems rather than judging solely from fresh seedling counts."
+    },
+    {
+      "topic": "Water budgets and field distribution",
+      "lesson": "Effective rain is the part that reaches and remains useful to the crop’s root-zone budget. Inputs, depletion and losses should be compared over the same interval. Net crop-water replacement and the gross water applied are different; report units clearly and check position-to-position uniformity before adjusting a whole field.",
+      "example": "If the root-zone replacement target is 24 mm and the application efficiency used in a classroom exercise is 0.80, the gross depth is 30 mm. Compare actual readings along the irrigation line to check whether the average conceals dry areas."
+    },
+    {
+      "topic": "Field comparisons and interpretation",
+      "lesson": "Choose a response measure before collecting data. Include fair comparisons, repeat them in several blocks, and randomize the comparison within each block when practical. Keep treatment effects distinct from slope, fertility or planting-order effects. A failure to detect a difference is not proof that two options are identical.",
+      "example": "Divide a field into four moisture bands. Randomize two cultivars separately within each band and compare their within-band yield differences. Do not plant one cultivar only next to the drain."
+    },
+    {
+      "topic": "Harvest, grading and area-based yield",
+      "lesson": "Define the harvested area, measure harvested mass consistently, and report moisture basis or grade when comparing batches. Marketable yield adds a quality criterion rather than replacing biological yield. Compare stored lots with representative samples instead of appearance alone.",
+      "example": "From one 40 m² sample, 16 kg is harvested and 12 kg grades as marketable. That is 4.0 t/ha total and 3.0 t/ha marketable; report both and the grading rule."
+    }
+  ]
+}

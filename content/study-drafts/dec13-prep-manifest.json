@@ -1,0 +1,257 @@
+{
+  "date": "2026-12-13",
+  "timezone": "Africa/Lagos",
+  "phase": "private prep",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "DTS 211",
+      "official_title": "Introduction to R Programming",
+      "department": "Data Science And Analytics",
+      "exam": "d7521100-1213-4a20-8211-000000000002",
+      "resource": "d7521100-1213-4a20-8211-000000000003",
+      "slug": "dts-211-introduction-to-r-programming",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/dts-211-introduction-to-r-programming",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ef8a7eae-075f-46f1-ab32-1e0fa6f03a06"
+      ],
+      "questions": 100,
+      "digest": "54739af292287bda7153e8e78842f11e",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "59ceb1d864c48d6aebf67534c6752c16",
+      "topics": [
+        "Objects and types",
+        "Vectors and arithmetic",
+        "Indexing and logical filters",
+        "Lists, factors and tables",
+        "Import and inspection",
+        "Transforming and joining",
+        "Summaries and missing data",
+        "Control flow and iteration",
+        "Functions and reproducibility",
+        "Graphics and interpretation"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-data-science-and-analytic/",
+      "scope": "Official course identity; representative original material supported by R Core documentation, not official past questions. All drafts unpublished.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-12 20:07:52.794462",
+        "preview_pr": 331
+      },
+      "offline": {
+        "pack_id": "dts-211-introduction-to-r-programming-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "f18652b8c8cffc5a649a6c59d3c6c72e",
+        "status": "private-staged-readback-verified",
+        "scope": "Separately authored representative practice across all ten topics; production download not verified.",
+        "source": "https://cran.r-project.org/doc/manuals/r-release/R-intro.html"
+      }
+    },
+    {
+      "lane": "0920",
+      "department": "English And Literary Studies",
+      "code": "ELS 205",
+      "official_title": "Understanding Poetry",
+      "level": 200,
+      "semester": "first",
+      "exam": "6170e423-4b85-4f6e-a2cd-f0d27aeb371a",
+      "resource": "770246a4-3732-4334-9f95-0a9c40f05ccd",
+      "slug": "els-205-understanding-poetry",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/els-205-understanding-poetry",
+      "frozen": false,
+      "catalog_ids": [
+        "8dcba7ba-4cae-4faf-8f82-e0ff1483b228"
+      ],
+      "questions": 100,
+      "digest": "ac2d373ba9e14b294c9b9efbc1b168ec",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "c9532d100d517292846a6f67f7659281",
+      "topics": [
+        "Speaker and situation",
+        "Imagery and figurative language",
+        "Sound and pattern",
+        "Rhythm and meter",
+        "Lineation and stanza",
+        "Poetic forms",
+        "Diction syntax and repetition",
+        "Theme tone and argument",
+        "Genre performance and context",
+        "Close reading and evidence"
+      ],
+      "source": "https://eng.fuoye.edu.ng/programs/",
+      "scope": "Official course identity. Original representative poetry analysis with worked close readings.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "normalized_cross_bank_matches": 0,
+        "checked_at_lagos": "2026-12-12 20:07:52.783509",
+        "preview_pr": 331
+      },
+      "offline": {
+        "pack_id": "els-205-understanding-poetry-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "48fc0dc3b900f45e03f95bc9cf4f3345",
+        "status": "private-staged-readback-verified",
+        "sources": [
+          "https://eng.fuoye.edu.ng/programs/",
+          "https://www.open.edu/openlearn/history-the-arts/literature/approaching-poetry",
+          "https://www.poetryfoundation.org/education/glossary"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "AGR 207",
+      "official_title": "Principles of Agronomy",
+      "department": "Animal Production And Health",
+      "exam": "a6720700-1213-4a20-8207-000000000002",
+      "resource": "a6720700-1213-4a20-8207-000000000003",
+      "slug": "agr-207-principles-of-agronomy",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/agr-207-principles-of-agronomy",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "329080ad-f16d-496d-a7fd-744b20a1b711"
+      ],
+      "questions": 100,
+      "digest": "e8a7a9b0dcb7e86e333cf60ea33ec4de",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "8b6154771ea6b88396f36ec3f8cf4673",
+      "topics": [
+        "Crop choice and field diagnosis",
+        "Seed, emergence and stand counts",
+        "Rooting and soil physical conditions",
+        "Nutrients, acidity and sampling",
+        "Soil cover, runoff and erosion",
+        "Rotations and mixed cropping",
+        "Weed competition and scouting",
+        "Water budgets and field distribution",
+        "Field comparisons and interpretation",
+        "Harvest, grading and area-based yield"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-production-and-health/",
+      "scope": "FUOYE verified course identity; representative original introductory agronomy. Not official past questions or an official syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "complete_triplet_public": false
+      },
+      "offline": {
+        "pack_id": "agr-207-principles-of-agronomy-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "fdae5558265f94c64d41bd4178a7bef5",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://www.fao.org/conservation-agriculture/overview/conservation-agriculture-principles/en",
+          "https://biblio.iita.org/documents/U18BkOmoiguiGuideNothomDev.pdf-e8e868ef1c4a99866b82f5c387311694.pdf"
+        ],
+        "scope": "Separately authored agronomy field practice; production download not verified."
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "FRN 106",
+      "official_title": "Introduction to French Phonetics II",
+      "department": "Linguistics and Languages",
+      "exam": "f7310600-1213-4a20-8106-000000000002",
+      "resource": "f7310600-1213-4a20-8106-000000000003",
+      "slug": "frn-106-introduction-to-french-phonetics-ii",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/frn-106-introduction-to-french-phonetics-ii",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "f7310600-1213-4a20-8106-000000000001"
+      ],
+      "questions": 100,
+      "digest": "8ea34b7beed3b8398b7feabecd38a253",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "08643a1677bcb22d8ab52e2fdb3388a2",
+      "topics": [
+        "IPA and evidence",
+        "Vowels and nasalization",
+        "Consonants and glides",
+        "Syllable structure",
+        "Liaison contexts",
+        "Other boundary processes",
+        "Schwa and reduction",
+        "Accentual grouping",
+        "Variation and method",
+        "Integrated listening analysis"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "scope": "Verified FUOYE course identity; original representative phonetic analysis and connected-speech practice, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "complete_triplet_public": false
+      },
+      "offline": {
+        "pack_id": "frn-106-french-phonetics-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "50e1c39e5b2121f300b0e298ef844fa5",
+        "status": "private-staged-readback-verified",
+        "scope": "Independent practice; no matching production app download verified.",
+        "content_sources": [
+          "https://vitrinelinguistique.oqlf.gouv.qc.ca/23541/la-prononciation/liaisons/la-liaison",
+          "https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/26503319/schwa",
+          "https://doi.org/10.1017/S0959269516000430"
+        ]
+      }
+    }
+  ],
+  "lane_counts": {
+    "0900": {
+      "sets": 3,
+      "questions": 300,
+      "guides": 3,
+      "offline_drafts": 3,
+      "by_level": {
+        "100": 1,
+        "200": 2,
+        "upper": 0
+      },
+      "remaining": 7
+    },
+    "0920": {
+      "sets": 1,
+      "questions": 100,
+      "guides": 1,
+      "offline_drafts": 1,
+      "by_level": {
+        "100": 0,
+        "200": 1,
+        "upper": 0
+      },
+      "remaining": 49
+    }
+  },
+  "incomplete_candidates": []
+}
