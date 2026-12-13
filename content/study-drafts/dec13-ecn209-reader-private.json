@@ -1,0 +1,84 @@
+{
+  "code": "ECN 209",
+  "title": "Basic Statistics for Economists I",
+  "slug": "ecn-209-basic-statistics-for-economists-i",
+  "url": "/study-resources/guides/ecn-209-basic-statistics-for-economists-i",
+  "sections": [
+    {
+      "topic": "Economic data, variables and units",
+      "lesson": "Economic data describe a unit such as a household, firm, product, or period. Identify whether a variable is categorical or quantitative, distinguish naira from thousands of naira, and check whether sample information is cross-sectional, a time series, or a panel.",
+      "example": "Monthly prices for rice in one market form a time series. Prices for 20 markets in the same month are cross-sectional. Repeated observations on those same 20 markets form a panel."
+    },
+    {
+      "topic": "Sampling and survey error",
+      "lesson": "A probability sample uses a documented random selection mechanism; a sampling frame should cover the target population. Stratification splits units into relevant groups before sampling, and nonresponse can create bias even when the initial draw was random.",
+      "example": "To estimate mean rent across two districts, draw randomly within both. If high-rent households respond less often, report response rates and consider defensible weighting rather than assuming randomness solved nonresponse."
+    },
+    {
+      "topic": "Frequency distributions and graphics",
+      "lesson": "Relative frequency is frequency divided by the relevant total. Bar charts suit categories; histograms show numerical intervals with frequency represented by area when intervals differ in width. A graph should state the population, units and time frame.",
+      "example": "In a sample of 40 payments, 12 fall in [₦10,000, ₦20,000). The relative frequency is 12/40=0.30. A ₦20,000 observation belongs in the next interval if the upper bound is excluded."
+    },
+    {
+      "topic": "Mean, median and weighted averages",
+      "lesson": "The mean uses every value and shifts when an extreme value changes. The median depends on order and is resistant to extremes. When aggregating subgroup means, weight by relevant subgroup counts or the denominator defined by the target measure.",
+      "example": "District A reports a mean of ₦30,000 for 20 units, and B reports ₦45,000 for 80. The pooled mean is (20×30,000 + 80×45,000)/100 = ₦42,000."
+    },
+    {
+      "topic": "Spread and relative variability",
+      "lesson": "The range is maximum minus minimum; IQR measures the gap between upper and lower quartiles. Sample standard deviation uses squared deviations and returns to the original unit. Coefficient of variation compares relative spread for positive ratio-scale quantities with suitable nonzero means.",
+      "example": "Two prices average ₦200 and ₦600, with standard deviations of ₦20 and ₦45. Their CVs are 10% and 7.5%; the second has larger absolute SD but smaller relative dispersion."
+    },
+    {
+      "topic": "Probability rules and counting events",
+      "lesson": "Define the experiment and events before applying probability rules. A union means either or both; subtract intersections to avoid counting overlaps twice. Probability of a complement is one minus the event probability.",
+      "example": "Among 100 shops, 35 accept cards, 50 accept transfers and 20 accept both. The proportion accepting at least one is (35+50−20)/100 = 0.65."
+    },
+    {
+      "topic": "Conditional probability and independence",
+      "lesson": "A conditional probability restricts attention to the stated subgroup. Independence means one event does not change the chance of the other; mutually exclusive events with nonzero probabilities are not independent.",
+      "example": "Of 100 businesses, 40 are large and 16 are both large and exporters. P(exporter given large)=16/40=0.40; compare it with the overall exporter share before claiming independence."
+    },
+    {
+      "topic": "Random variables and expected value",
+      "lesson": "A discrete distribution pairs possible values with probabilities that sum to one. Expected value is a long-run probability-weighted average, which need not be a possible observed outcome. For a binomial model, check trial count, two outcomes, constant success probability and independence.",
+      "example": "A stall earns a net ₦0 with probability 0.25 and ₦4,000 with probability 0.75. Its expected net earnings are ₦3,000, even though neither daily outcome equals ₦3,000."
+    },
+    {
+      "topic": "Correlation and economic scatterplots",
+      "lesson": "The sign of correlation describes the direction of a linear relationship; its magnitude describes strength. Zero linear correlation can coexist with a nonlinear association. Association alone does not identify the effect of one variable on the other.",
+      "example": "Ice sales and bottled drinks may both rise on hot days. Their scatterplot could show positive association even if neither category directly causes the other to sell more."
+    },
+    {
+      "topic": "Rates, index numbers and interpretation",
+      "lesson": "Percentage changes use the old level as the base; changes between rates can be reported in percentage points. A simple base-100 price index divides current price by base price and multiplies by 100. Averages across price items require a clearly stated weighting scheme.",
+      "example": "A price rises from ₦800 to ₦920, giving a base-100 index of 115 and a 15% increase. If unemployment instead moves from 8% to 10%, the difference is 2 percentage points and the relative increase is 25%."
+    }
+  ],
+  "references": [
+    {
+      "title": "FUOYE Economics and Development Studies curriculum",
+      "url": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
+    },
+    {
+      "title": "OpenStax Introductory Business Statistics 2e: Sampling and Data",
+      "url": "https://openstax.org/books/introductory-business-statistics-2e/pages/1-introduction"
+    },
+    {
+      "title": "OpenStax Introductory Business Statistics 2e: Descriptive Statistics",
+      "url": "https://openstax.org/books/introductory-business-statistics-2e/pages/2-introduction"
+    },
+    {
+      "title": "OpenStax Introductory Business Statistics 2e: Probability Topics",
+      "url": "https://openstax.org/books/introductory-business-statistics-2e/pages/3-introduction"
+    },
+    {
+      "title": "OpenStax Introductory Business Statistics 2e: Discrete Random Variables",
+      "url": "https://openstax.org/books/introductory-business-statistics-2e/pages/4-introduction"
+    },
+    {
+      "title": "OpenStax Introductory Business Statistics 2e: The Correlation Coefficient",
+      "url": "https://openstax.org/books/introductory-business-statistics-2e/pages/13-2-the-correlation-coefficient-r"
+    }
+  ]
+}
