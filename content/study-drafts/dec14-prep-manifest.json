@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-14",
+  "timezone": "Africa/Lagos",
+  "phase": "private prep",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [],
+  "incomplete_candidates": [
+    {
+      "lane": "0900",
+      "code": "HIS 109",
+      "official_title": "History of Ekiti",
+      "department": "History and International Studies",
+      "level": 100,
+      "semester": "first",
+      "credits": 3,
+      "frozen_on_import": false,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
+      "status": "private reader and offline companion verified; online bank and paired production registration pending",
+      "reader_draft_path": "content/study-drafts/dec14-his109-reader-private.json",
+      "reader_sections": 10,
+      "offline": {
+        "pack_id": "his-109-history-of-ekiti-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "50c86c41b99d2c77f62814f5d246f78c",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://www.cambridge.org/core/journals/history-in-africa/article/abs/history-and-historiography-in-precolonial-nigerian-societies-the-case-of-the-ekiti/12B190AC33FF20D3C4A04D25E9E566E7",
+          "https://www.ekitistate.gov.ng/about-ekiti/past-governors",
+          "https://www.ekitistate.gov.ng/about-ekiti/local-government/ado-ekiti",
+          "https://www.cambridge.org/core/journals/africa/article/j-f-ade-ajayi-a-memorial/DE2CE2DCC12743F3BC22E65A489A5E5E",
+          "https://jatr.unn.edu.ng/wp-content/uploads/sites/309/2022/10/Oloidi-A.J.-Okonkwo-E.E.-87-105-1.pdf",
+          "https://www.ekitistate.gov.ng/wp-content/uploads/2023/FACTS_FIGURES_2023.pdf"
+        ]
+      }
+    }
+  ],
+  "lane_counts": {
+    "0900": {
+      "sets": 0,
+      "questions": 0,
+      "guides": 0,
+      "offline_drafts": 0,
+      "by_level": {
+        "100": 0,
+        "200": 0,
+        "upper": 0
+      },
+      "remaining": 10
+    },
+    "0920": {
+      "sets": 0,
+      "questions": 0,
+      "guides": 0,
+      "offline_drafts": 0,
+      "by_level": {
+        "100": 0,
+        "200": 0,
+        "upper": 0
+      },
+      "remaining": 50
+    }
+  }
+}
