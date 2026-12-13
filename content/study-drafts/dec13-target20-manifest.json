@@ -200,23 +200,44 @@
         "digest": "cb5fb53bd3cb7bcdabd4d54d32ee75c7",
         "status": "private-staged-readback-verified"
       }
-    }
-  ],
-  "incomplete_candidates": [
+    },
     {
       "code": "FUOYE-PRS 211",
       "title": "Scenario Planning",
       "department": "Public Relations",
       "level": 200,
       "semester": "first",
-      "credits": 2,
-      "catalog_id": "1224720e-c676-4add-9268-32a3ad9fc576",
+      "exam": "a7340211-1213-4a20-8211-000000000002",
+      "resource": "a7340211-1213-4a20-8211-000000000003",
+      "slug": "fuoye-prs-211-scenario-planning",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-prs-211-scenario-planning",
+      "frozen": false,
+      "catalog_ids": [
+        "1224720e-c676-4add-9268-32a3ad9fc576"
+      ],
+      "questions": 100,
+      "digest": "6d136c97bb4044c49351b2d4abcf78e5",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "f3f691b2a127949daf75b20350997c2f",
+      "topics": [
+        "Focal question and planning horizon",
+        "Environmental scanning and evidence",
+        "Drivers, uncertainties and prioritization",
+        "Stakeholders and affected groups",
+        "Scenario frames and internal consistency",
+        "Narratives, assumptions and consequences",
+        "Stress-testing communications decisions",
+        "No-regret actions and contingencies",
+        "Indicators, triggers and review cadence",
+        "Ethics, public trust and presenting results"
+      ],
       "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/",
-      "reader": {
-        "status": "private-draft",
-        "sections": 10,
-        "path": "content/study-drafts/dec13-prs211-reader-private.json",
-        "blob": "4b4763498e0aef33533e7a19914761805720bfbc"
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
       },
       "offline": {
         "pack_id": "fuoye-prs-211-scenario-planning-offline-v1",
@@ -224,10 +245,8 @@
         "question_count": 20,
         "digest": "a4f06a4015a07db774df3762a1961f95",
         "status": "private-staged-readback-verified"
-      },
-      "bank": {
-        "status": "not created"
       }
     }
-  ]
+  ],
+  "incomplete_candidates": []
 }
