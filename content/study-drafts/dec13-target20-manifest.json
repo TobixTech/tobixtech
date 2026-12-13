@@ -154,22 +154,44 @@
         "digest": "bc63bd5af05c7006f44a11256f9a5a62",
         "status": "private-staged-readback-verified"
       }
-    }
-  ],
-  "incomplete_candidates": [
+    },
     {
       "code": "PHL 111",
       "title": "Philosophical Issues in Psychology",
       "department": "Philosophy",
       "level": 100,
       "semester": "first",
-      "credits": 2,
+      "exam": "f7311100-1213-4a20-8111-000000000002",
+      "resource": "f7311100-1213-4a20-8111-000000000003",
+      "slug": "phl-111-philosophical-issues-in-psychology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/phl-111-philosophical-issues-in-psychology",
+      "frozen": false,
+      "catalog_ids": [
+        "f7311100-1213-4a20-8111-000000000001"
+      ],
+      "questions": 100,
+      "digest": "0c2371c472785fda06b57e2e57e1ca43",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "8ec94bd6c3cd6b66ae4f07c50d2b86e8",
+      "topics": [
+        "Conceptual and empirical questions",
+        "Mind and body",
+        "Functional roles and multiple realization",
+        "Behaviour and evidence for minds",
+        "Consciousness and reports",
+        "Intentionality and mental content",
+        "Perception and inference",
+        "Reasons, causes and levels of explanation",
+        "Measurement, models and competing explanations",
+        "Agency, interpretation and responsibility"
+      ],
       "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/",
-      "reader": {
-        "status": "private-draft",
-        "sections": 10,
-        "path": "content/study-drafts/dec13-phl111-reader-private.json",
-        "blob": "7b7d8acdc5bcdac9a9bb347d55954e765cb80c39"
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
       },
       "offline": {
         "pack_id": "phl-111-philosophical-issues-in-psychology-offline-v1",
@@ -177,10 +199,8 @@
         "question_count": 20,
         "digest": "cb5fb53bd3cb7bcdabd4d54d32ee75c7",
         "status": "private-staged-readback-verified"
-      },
-      "bank": {
-        "status": "not created"
       }
     }
-  ]
+  ],
+  "incomplete_candidates": []
 }
