@@ -202,5 +202,32 @@
       }
     }
   ],
-  "incomplete_candidates": []
+  "incomplete_candidates": [
+    {
+      "code": "FUOYE-PRS 211",
+      "title": "Scenario Planning",
+      "department": "Public Relations",
+      "level": 200,
+      "semester": "first",
+      "credits": 2,
+      "catalog_id": "1224720e-c676-4add-9268-32a3ad9fc576",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/",
+      "reader": {
+        "status": "private-draft",
+        "sections": 10,
+        "path": "content/study-drafts/dec13-prs211-reader-private.json",
+        "blob": "4b4763498e0aef33533e7a19914761805720bfbc"
+      },
+      "offline": {
+        "pack_id": "fuoye-prs-211-scenario-planning-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "a4f06a4015a07db774df3762a1961f95",
+        "status": "private-staged-readback-verified"
+      },
+      "bank": {
+        "status": "not created"
+      }
+    }
+  ]
 }
