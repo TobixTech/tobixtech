@@ -386,5 +386,32 @@
       }
     }
   ],
-  "incomplete_candidates": []
+  "incomplete_candidates": [
+    {
+      "code": "ECN 209",
+      "title": "Basic Statistics for Economists I",
+      "department": "Economics and Development Studies",
+      "level": 200,
+      "semester": "first",
+      "credits": 2,
+      "verified_catalog_id": "c872e030-1161-4030-a4cf-c02c1e7facac",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "reader": {
+        "status": "private-draft",
+        "sections": 10,
+        "path": "content/study-drafts/dec13-ecn209-reader-private.json",
+        "blob": "393434e3147282017aba7097e9fb7009126603b7"
+      },
+      "offline": {
+        "pack_id": "ecn-209-basic-statistics-for-economists-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "e87e49cd47301c918ac29e6dddd8ce7c",
+        "status": "private-staged-readback-verified"
+      },
+      "bank": {
+        "status": "not created"
+      }
+    }
+  ]
 }
