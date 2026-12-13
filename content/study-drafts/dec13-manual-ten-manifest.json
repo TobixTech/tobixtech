@@ -266,5 +266,18 @@
       "offline_exact": true,
       "reader_exact": true
     }
-  ]
+  ],
+  "remaining_work": [
+    {
+      "code": "FUOYE-AGR 101",
+      "title": "Introduction to Computer",
+      "department": "Animal Production and Health",
+      "level": 100,
+      "semester": "first",
+      "catalog_course_id": "58ffd469-23c6-4e5b-bfe6-ca07c020b407",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-production-and-health/",
+      "status": "Draft staging interrupted. Verified no protected pair or catalog link was stored. Another department uses the same code for a different subject."
+    }
+  ],
+  "pending_slots_without_selected_course": 3
 }
