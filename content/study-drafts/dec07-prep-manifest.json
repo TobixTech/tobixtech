@@ -724,5 +724,34 @@
       }
     }
   ],
-  "incomplete_candidates": []
+  "incomplete_candidates": [
+    {
+      "lane": "0920",
+      "code": "AEB 102",
+      "title": "The Mammalian Body",
+      "department": "Animal and Environmental Biology",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "bab23527-6533-49f6-968a-4ca64eedf35f"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-and-environmental-biology/",
+      "reader": {
+        "path": "content/study-drafts/dec07-aeb102-reader-private.json",
+        "sections": 10,
+        "blob": "11f97cfc7a754e67684a415dd450f04b9ed3a96e"
+      },
+      "offline": {
+        "pack_id": "aeb-102-the-mammalian-body-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "46a4583817c102357904633615ea56a6",
+        "status": "private-staged-readback-verified"
+      },
+      "bank": {
+        "status": "not created"
+      }
+    }
+  ]
 }
