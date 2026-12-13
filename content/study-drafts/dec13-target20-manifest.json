@@ -108,22 +108,44 @@
           "https://www.unep.org/en/explore-topics/resource-efficiency/what-we-do/responsible-industry/tourism"
         ]
       }
-    }
-  ],
-  "incomplete_candidates": [
+    },
     {
       "code": "HIS 103",
       "title": "History of Human Evolution",
       "department": "History And International Studies",
       "level": 100,
       "semester": "first",
-      "credits": 2,
+      "exam": "b7330103-1213-4a20-8103-000000000002",
+      "resource": "b7330103-1213-4a20-8103-000000000003",
+      "slug": "his-103-history-of-human-evolution",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/his-103-history-of-human-evolution",
+      "frozen": false,
+      "catalog_ids": [
+        "b7330103-1213-4a20-8103-000000000001"
+      ],
+      "questions": 100,
+      "digest": "845915128a5f6e11a655ae17a3365e5c",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "3e76c208e954f873cd65304608d9f577",
+      "topics": [
+        "Branches, not a ladder",
+        "Fossils, artefacts and contexts",
+        "Stratigraphy and time estimates",
+        "Walking upright",
+        "Australopith diversity",
+        "Early Homo and changing ranges",
+        "Stone tools and archaeological inference",
+        "Homo sapiens and African origins",
+        "Dispersal and ancient DNA evidence",
+        "Climate, behaviour and evaluating claims"
+      ],
       "source": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
-      "reader": {
-        "status": "private-draft",
-        "sections": 10,
-        "path": "content/study-drafts/dec13-his103-reader-private.json",
-        "blob": "b3d37fabc3fb6948a8f7a109fbc8ba04e6eebd10"
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
       },
       "offline": {
         "pack_id": "his-103-history-of-human-evolution-offline-v1",
@@ -131,10 +153,8 @@
         "question_count": 20,
         "digest": "bc63bd5af05c7006f44a11256f9a5a62",
         "status": "private-staged-readback-verified"
-      },
-      "bank": {
-        "status": "not created"
       }
     }
-  ]
+  ],
+  "incomplete_candidates": []
 }
