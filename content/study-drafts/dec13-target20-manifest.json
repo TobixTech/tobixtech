@@ -109,5 +109,32 @@
         ]
       }
     }
+  ],
+  "incomplete_candidates": [
+    {
+      "code": "HIS 103",
+      "title": "History of Human Evolution",
+      "department": "History And International Studies",
+      "level": 100,
+      "semester": "first",
+      "credits": 2,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
+      "reader": {
+        "status": "private-draft",
+        "sections": 10,
+        "path": "content/study-drafts/dec13-his103-reader-private.json",
+        "blob": "b3d37fabc3fb6948a8f7a109fbc8ba04e6eebd10"
+      },
+      "offline": {
+        "pack_id": "his-103-history-of-human-evolution-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "bc63bd5af05c7006f44a11256f9a5a62",
+        "status": "private-staged-readback-verified"
+      },
+      "bank": {
+        "status": "not created"
+      }
+    }
   ]
 }
