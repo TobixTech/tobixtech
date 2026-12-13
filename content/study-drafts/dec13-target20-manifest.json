@@ -248,5 +248,32 @@
       }
     }
   ],
-  "incomplete_candidates": []
+  "incomplete_candidates": [
+    {
+      "code": "FUOYE-CSH 201",
+      "title": "Crop Anatomy, taxonomy and Physiology",
+      "department": "Crop Science and Horticulture",
+      "level": 200,
+      "semester": "first",
+      "credits": 2,
+      "catalog_id": "db6322ce-e874-4208-b578-bfe0937f2d30",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-crop-science-and-horticulture/",
+      "reader": {
+        "status": "private-draft",
+        "sections": 10,
+        "path": "content/study-drafts/dec13-csh201-reader-private.json",
+        "blob": "62f7a5319c29afde7363da51bd9a373dd7f0afe0"
+      },
+      "offline": {
+        "pack_id": "fuoye-csh-201-crop-anatomy-taxonomy-and-physiology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "a5796b0690f112f4f307cfa46cae5584",
+        "status": "private-staged-readback-verified"
+      },
+      "bank": {
+        "status": "not created"
+      }
+    }
+  ]
 }
