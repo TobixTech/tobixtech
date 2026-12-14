@@ -177,6 +177,95 @@
           "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "RDG 102",
+      "official_title": "Fundamentals of Radiation",
+      "department": "Radiography and Radiation Science",
+      "exam": "6d610200-1215-4a20-8102-000000000002",
+      "resource": "6d610200-1215-4a20-8102-000000000003",
+      "slug": "rdg-102-fundamentals-of-radiation",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/rdg-102-fundamentals-of-radiation",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "5143552d-d0dc-4bb6-b1cb-7b845f6ed062"
+      ],
+      "questions": 100,
+      "digest": "1c29e59b26e7610ca696041d0bf267ec",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "1b7a72b5644b92a9698112a026751fb7",
+      "topics": [
+        "Radiation and ionization",
+        "Wavelength, frequency and photon energy",
+        "Atomic and nuclear notation",
+        "Decay modes and emissions",
+        "Half-life, activity and counting statistics",
+        "Distance and beam geometry",
+        "Photon interactions and attenuation",
+        "Measurement and dose quantities",
+        "Sources, exposure and protection concepts",
+        "Interpreting radiation measurements"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-radiography-and-radiation-science/",
+      "scope": "FUOYE Year One second semester, Radiography and Radiation Science, two credits. Independently authored representative radiation physics, nuclear change, measurement and protection.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "unmapped_topics": 0,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-14 20:07:59.457379",
+        "preview_pr": 334
+      },
+      "offline": {
+        "pack_id": "rdg-102-fundamentals-of-radiation-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "acccd45121e214df3e5bb9a55ad2cecf",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-radiography-and-radiation-science/",
+          "https://openstax.org/books/college-physics/pages/29-3-photon-energies-and-the-electromagnetic-spectrum",
+          "https://openstax.org/books/college-physics/pages/31-4-nuclear-decay-and-conservation-laws",
+          "https://openstax.org/books/college-physics/pages/31-5-half-life-and-activity",
+          "https://gnssn.iaea.org/main/bptc/BPTC%20Module%20Documents/Module02%20Radiation%20protection%20in%20nuclear%20facilities.pdf",
+          "https://openstax.org/books/college-physics/pages/32-2-biological-effects-of-ionizing-radiation"
+        ]
+      }
     }
-  ]
+  ],
+  "lane_counts": {
+    "0900": {
+      "sets": 2,
+      "questions": 200,
+      "guides": 2,
+      "offline_drafts": 2,
+      "departments": 2,
+      "by_level": {
+        "100": 1,
+        "200": 1,
+        "upper": 0
+      },
+      "remaining": 8
+    },
+    "0920": {
+      "sets": 2,
+      "questions": 200,
+      "guides": 2,
+      "offline_drafts": 2,
+      "departments": 1,
+      "by_level": {
+        "100": 1,
+        "200": 1,
+        "upper": 0
+      },
+      "remaining": 48
+    }
+  }
 }
