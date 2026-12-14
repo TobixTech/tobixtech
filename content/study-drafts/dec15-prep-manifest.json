@@ -119,6 +119,64 @@
           "https://www.hcpc-uk.org/standards/meeting-our-standards/confidentiality/guidance-on-confidentiality/consent-and-confidentiality/"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "ECN 205",
+      "official_title": "Mathematics for Economists I",
+      "department": "Economics and Development Studies",
+      "exam": "e6a20500-1215-4a20-8205-000000000002",
+      "resource": "e6a20500-1215-4a20-8205-000000000003",
+      "slug": "ecn-205-mathematics-for-economists-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ecn-205-mathematics-for-economists-i",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ac05f1f4-d7b9-419b-a80e-97e628847749"
+      ],
+      "questions": 100,
+      "digest": "779da282833446eac5c4ab365c97a423",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "bfa281cd2f98245130fe1dde6db1ff0d",
+      "topics": [
+        "Models, functions and domains",
+        "Equilibrium and comparative statics",
+        "Linear systems and matrices",
+        "Derivatives and marginal magnitudes",
+        "Elasticity, units and local change",
+        "Single-variable optimisation",
+        "Partials and constrained choice",
+        "Exponentials, logarithms and time",
+        "Accumulation and surplus",
+        "Assumptions and economic interpretation"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "scope": "Official FUOYE course identity; original representative 200-level work including matrix methods, calculus, comparative statics, constrained choice and accumulation. Separate from introductory ECN 103. Not past questions or an official detailed FUOYE syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-14 20:07",
+        "preview_pr": 334
+      },
+      "offline": {
+        "pack_id": "ecn-205-mathematics-for-economists-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "a19b56e57ad6f33fdfc61405f11fef37",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+          "https://staff.fuoye.edu.ng/staff/profile/334/dr-tochukwu-timothy-okoli",
+          "https://fss.oauife.edu.ng/wp-content/uploads/2019/10/New-Economics-HAND-BOOK.pdf",
+          "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
+        ]
+      }
     }
   ]
 }
