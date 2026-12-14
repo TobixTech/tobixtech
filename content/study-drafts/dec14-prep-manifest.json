@@ -301,21 +301,82 @@
           "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "PSY 107",
+      "official_title": "History of Psychology",
+      "department": "Psychology",
+      "exam": "c5a10700-1214-4a20-8107-000000000002",
+      "resource": "c5a10700-1214-4a20-8107-000000000003",
+      "slug": "psy-107-history-of-psychology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/psy-107-history-of-psychology",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c5a10700-1214-4a20-8107-000000000001"
+      ],
+      "questions": 100,
+      "digest": "d39c96f98d557ba64de7e86554577139",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "49f0181b4a8ecf5641a4ac9b62a47dbd",
+      "topics": [
+        "From philosophy to measurement",
+        "Wundt, laboratories and structuralism",
+        "James and adaptive function",
+        "Gestalt perception and organization",
+        "Psychoanalysis and its reception",
+        "Learning and behavioral approaches",
+        "Humanistic approaches and personhood",
+        "Cognitive research and its precedents",
+        "Access, culture and alternative histories",
+        "Historical method and ethics"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-psychology/",
+      "scope": "Representative original introductory history of psychology practice. Not official past questions or a claim of exact faculty topic coverage.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "unmapped_topics": 0,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-14 07:07:18.661706",
+        "preview_pr": 332
+      },
+      "offline": {
+        "pack_id": "psy-107-history-of-psychology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "f52054d11e5e1278b2b4d68ce5f9453d",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-psychology/",
+          "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology",
+          "https://psychclassics.yorku.ca/Watson/views",
+          "https://www.apa.org/pi/oema/resources/ethnicity-health/psychologists/sumner-prosser",
+          "https://guides.loc.gov/african-american-innovation/kenneth-bancroft-clark",
+          "https://doi.org/10.1080/00207590544000077"
+        ]
+      }
     }
   ],
   "incomplete_candidates": [],
   "lane_counts": {
     "0900": {
-      "sets": 3,
-      "questions": 300,
-      "guides": 3,
-      "offline_drafts": 3,
+      "sets": 4,
+      "questions": 400,
+      "guides": 4,
+      "offline_drafts": 4,
       "by_level": {
-        "100": 1,
+        "100": 2,
         "200": 1,
         "upper": 1
       },
-      "remaining": 7
+      "remaining": 6
     },
     "0920": {
       "sets": 2,
