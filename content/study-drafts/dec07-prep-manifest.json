@@ -769,6 +769,68 @@
         "digest": "46a4583817c102357904633615ea56a6",
         "status": "private-staged-readback-verified"
       }
+    },
+    {
+      "lane": "0920",
+      "code": "HIS 108",
+      "official_title": "Africans in the Diaspora from antiquity",
+      "department": "History And International Studies",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "exam": "d7310800-1207-4a20-8108-000000000002",
+      "resource": "d7310800-1207-4a20-8108-000000000003",
+      "slug": "his-108-africans-in-the-diaspora-from-antiquity",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/his-108-africans-in-the-diaspora-from-antiquity",
+      "catalog_ids": [
+        "d7310800-1207-4a20-8108-000000000001"
+      ],
+      "questions": 100,
+      "digest": "9ca72fd9f7f241d88edc9b6c59aee20a",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "c50c4391def70ab5b4cc9f6d383c57c0",
+      "topics": [
+        "Diaspora, mobility and evidence",
+        "Ancient African and Red Sea exchange",
+        "Indian Ocean routes and African-descended communities",
+        "Atlantic trafficking and voyage records",
+        "Slavery, legal status and emancipation",
+        "Resistance, marronage and Haiti",
+        "Creolization, culture and community",
+        "Return, resettlement and later movements",
+        "Historical sources, uncertainty and mapping",
+        "Writing a long-period diaspora comparison"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
+      "scope": "Representative African diaspora history from antiquity through later mobility; independently authored practice, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-14 05:40:55.847995"
+      },
+      "offline": {
+        "pack_id": "his-108-africans-in-the-diaspora-from-antiquity-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "8a9f5fb234036ab34b2f6b6a1755e64a",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
+          "https://whc.unesco.org/en/list/15",
+          "https://www.jstor.org/stable/j.ctvh1dpst",
+          "https://www.si.edu/object/african-communities-karnataka-south-india-live-ie-life-stories-six-siddis-pashington-obeng%3Asiris_sil_1089808",
+          "https://www.slavevoyages.org/blog/faqs/179",
+          "https://history.state.gov/milestones/1784-1800/haitian-rev",
+          "https://www.nps.gov/articles/gullahgeechee.htm",
+          "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/canadas-history.html",
+          "https://www.archives.gov/research/african-americans/migrations/great-migration",
+          "https://informationwanted.org/",
+          "https://historicengland.org.uk/research/inclusive-heritage/the-slave-trade-and-abolition/sites-of-memory/ending-slavery/slavery-after-1807/"
+        ]
+      }
     }
   ],
   "incomplete_candidates": []
