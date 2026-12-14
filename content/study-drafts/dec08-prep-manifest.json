@@ -688,6 +688,61 @@
           "https://www.unesco.org/en/quality-physical-education"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "ENG 215",
+      "official_title": "Engineering Graphics and Solid Modelling",
+      "department": "Civil Engineering",
+      "exam": "e6a21500-1208-4a20-8215-000000000002",
+      "resource": "e6a21500-1208-4a20-8215-000000000003",
+      "slug": "eng-215-engineering-graphics-and-solid-modelling",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/eng-215-engineering-graphics-and-solid-modelling",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "97741953-5edf-42f4-aa28-8465e99d4e82"
+      ],
+      "questions": 100,
+      "digest": "82ff5f498f967ab33fc3bb8ebbfcd38c",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "c270e54d6e1520190d78fa2a2ff41c8a",
+      "topics": [
+        "Orthographic views and projection",
+        "Pictorial representation and scale",
+        "Line conventions and sections",
+        "Dimensioning and tolerances",
+        "Sketch constraints and intent",
+        "Solid features and construction methods",
+        "Dimensions, feature history and references",
+        "Assembly representation and reconciliation",
+        "Model checks, drawing sheets and revision",
+        "Applied spatial reasoning and feature decisions"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/",
+      "scope": "FUOYE Civil Engineering Year Two first semester, 2 credits. Original engineering graphics and CAD model practice focused on constraints, part and assembly operations, and validation, not official past questions. Not mapped to Computer Engineering ENG 215 or Civil Engineering MEE 102.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-14 21:41"
+      },
+      "offline": {
+        "pack_id": "eng-215-civil-engineering-graphics-and-solid-modelling-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "5f66df3b7d304ef40c35e80ec9047ee2",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/",
+          "https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/pages/related-resources/drawing_and_sketching/",
+          "https://help.autodesk.com/cloudhelp/ENU/Fusion-Model/files/SLD-CREATE-SOLID-FROM-SKETCH.htm",
+          "https://help.autodesk.com/cloudhelp/ENU/Fusion-Sketch/files/GUID-420D81EA-80DF-431D-8386-9AF31698005B.htm"
+        ]
+      }
     }
   ],
   "incomplete_candidates": []
