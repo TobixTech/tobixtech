@@ -633,6 +633,61 @@
           "https://www.nps.gov/subjects/archeology/index.htm"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "KHE 107",
+      "official_title": "Skill Development and Techniques of Sports and Games",
+      "department": "Health Education",
+      "exam": "d7e10700-1208-4a20-8107-000000000002",
+      "resource": "d7e10700-1208-4a20-8107-000000000003",
+      "slug": "khe-107-skill-development-and-techniques-of-sports-and-games",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/khe-107-skill-development-and-techniques-of-sports-and-games",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "d7e10700-1208-4a20-8107-000000000001"
+      ],
+      "questions": 100,
+      "digest": "f1f2dba0dc702c0656ac8a3ac8cf36c5",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "8b0473203783823343177ca1883fc0bc",
+      "topics": [
+        "Movement foundations",
+        "Balance and coordination",
+        "Sending skills",
+        "Receiving and controlling objects",
+        "Target, net and striking games",
+        "Invasion games and teamwork",
+        "Learning progression and practice design",
+        "Feedback and assessment",
+        "Inclusion and fair participation",
+        "Safe organisation and session planning"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-health-education/",
+      "scope": "FUOYE Health Education Year One first semester, 2 credits. Independent original representative sport skills and games pedagogy, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-14 12:40"
+      },
+      "offline": {
+        "pack_id": "khe-107-skill-development-and-techniques-of-sports-and-games-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "7fdcaa24e358b8a491d031e6b695712b",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-health-education/",
+          "https://www.ausport.gov.au/schools/resource-hub/p4l",
+          "https://www.ausport.gov.au/schools/resource-hub/p4l/how-to-use-the-cards",
+          "https://www.unesco.org/en/quality-physical-education"
+        ]
+      }
     }
   ],
   "incomplete_candidates": []
