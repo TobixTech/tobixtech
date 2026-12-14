@@ -1,6 +1,6 @@
 # December 15 TobixFuoye private prep checkpoint
 
-Release date 2026-12-15 in Africa/Lagos. [Manifest at 99a52ae](https://github.com/TobixTech/tobixtech/blob/99a52ae3da841c4a45718b92105f2e903731b3fa/content/study-drafts/dec15-prep-manifest.json) in draft PR #334.
+Release date 2026-12-15 in Africa/Lagos. [Pinned full manifest](https://github.com/TobixTech/tobixtech/blob/61cae12a0d81b1039385bfc90dcfb8da310576af/content/study-drafts/dec15-prep-manifest.json) in draft PR #334. Reconciled 2026-12-14 20:14:50.667236 Lagos.
 
 | Lane | Course | Level | Exam ID | Resource ID | Reader | Offline pack |
 |---|---|---:|---|---|---|---|
@@ -8,11 +8,229 @@ Release date 2026-12-15 in Africa/Lagos. [Manifest at 99a52ae](https://github.co
 | 09:20 | RDG 205 | 200 | 6d620500-1215-4a20-8205-000000000002 | 6d620500-1215-4a20-8205-000000000003 | [Reader](https://tobixfuoye.com.ng/study-resources/guides/rdg-205-basic-care-of-patient-and-professional-ethics) | rdg-205-basic-care-of-patient-and-professional-ethics-offline-v1 v1 |
 | 09:00 | ECN 205 | 200 | e6a20500-1215-4a20-8205-000000000002 | e6a20500-1215-4a20-8205-000000000003 | [Reader](https://tobixfuoye.com.ng/study-resources/guides/ecn-205-mathematics-for-economists-i) | ecn-205-mathematics-for-economists-i-offline-v1 v1 |
 | 09:20 | RDG 102 | 100 | 6d610200-1215-4a20-8102-000000000002 | 6d610200-1215-4a20-8102-000000000003 | [Reader](https://tobixfuoye.com.ng/study-resources/guides/rdg-102-fundamentals-of-radiation) | rdg-102-fundamentals-of-radiation-offline-v1 v1 |
+| 09:20 | PHS 212 | 200 | a4521200-1215-4a20-8212-000000000002 | a4521200-1215-4a20-8212-000000000003 | [Reader](https://tobixfuoye.com.ng/study-resources/guides/phs-212-renal-and-body-fluids-physiology) | phs-212-renal-and-body-fluids-physiology-offline-v1 v1 |
 
-09:00 holds 2 sets, 200 questions, 2 guides, and 2 offline packs. Remaining split 5 at 100L, 2 at 200L, and 1 upper-level set.
+09:00 holds 2 sets, 200 questions, 2 guides and 2 offline packs. Level split 1/1/0. Remaining 8 sets, 800 questions and 8 guides, split 5/2/1.
 
-09:20 holds 2 sets, 200 questions, 2 guides, and 2 offline packs across 1 department. Remaining split 29 at 100L, 14 at 200L, and 5 upper-level sets. A further 29 distinct departments are needed for the coverage target.
+09:20 holds 3 sets, 300 questions, 3 guides and 3 offline packs across 2 departments. Level split 1/2/0. Remaining 47 sets, 4,700 questions and 47 guides, split 29/13/5. Coverage needs 28 further verified departments.
 
-Protected readback matched both listing flags, freezes, guide associations, question counts and reviewed digests for all four sets. RDG 102 was added this run, with 100 exact keyed and explained rows, 10 mapped guide sections and 20 separately authored offline records. Its exam and reader intentionally returned HTTP 404 while private. No draft publication or production deployment. Verify signed-in UniBix download after release through the approved app workflow and recheck the catalogue capacity then.
+Protected Supabase readback matched listing flags, freezes, associations and digests for all five sets. RDG 102 and PHS 212 were written this run. Each has 100 unique keyed and explained records mapped to 10 guide sections plus 20 independently authored offline records. Both are second-semester frozen. Their registered public routes are private until release. UniBix had 69 published packs out of 80 catalogue entries at readback. Recheck capacity and verify signed-in downloads at release.
 
-December 4 recovery check. All 24 exact exam IDs in PR #259 and PR #260 already list 100 stored questions. COS 101 and its mapped reader returned HTTP 200 and linked both ways. No repeat publication or credit to the December 15 lanes. No offline availability claim for the old set.
+December 4 recovery check. All 24 exact exam IDs in PR #259 and PR #260 already list 100 stored questions. COS 101 and its mapped reader returned HTTP 200 and linked both ways. No repeat publication or credit to the December 15 lanes. STA 121 remains live and frozen outside the lanes.
+
+## Key-free reader previews
+
+### RDG 102 · Fundamentals of Radiation
+
+#### Radiation and ionization
+
+Ionization is governed by the energy transferred in a single interaction and by the material's binding energies. An excited electron remains bound. A freed electron leaves an ion behind. Photons have no electric charge. Charged particles transfer energy by interacting with electrons and nuclei, and uncharged neutrons can produce charged recoils that then ionize matter. Nonionizing radiation can still transfer energy and cause heating. Power measures total energy transferred per unit time.
+
+**Worked example**
+
+A target requires 11 eV to free a bound electron. A 7 eV photon cannot do so alone. It might be absorbed if a permitted smaller energy transition matches, whereas a 14 eV photon can be sufficient for single-photon ionization.
+
+[Reading](https://openstax.org/books/college-physics/pages/29-3-photon-energies-and-the-electromagnetic-spectrum)
+
+#### Wavelength, frequency and photon energy
+
+In a vacuum, c = fλ. A photon has energy E = hf = hc/λ. Separate the energy of each photon from the total beam power and photon count rate. Radio waves, infrared, visible light, ultraviolet, X-rays and gamma rays occupy frequency ranges along the same spectrum. Characteristic X-rays come from electronic transitions and gamma rays commonly come from nuclear transitions. Their energies can overlap. At a stationary boundary, frequency is preserved even when the wavelength and speed change.
+
+**Worked example**
+
+One beam has 300 nm photons and another 450 nm photons. The photon energy ratio is 450/300 = 1.5. If the total beam powers agree, the shorter-wavelength beam carries two thirds as many photons per second.
+
+[Reading](https://openstax.org/books/college-physics/pages/29-3-photon-energies-and-the-electromagnetic-spectrum)
+
+#### Atomic and nuclear notation
+
+The atomic number Z is the proton count and defines the element. Mass number A is the number of protons plus neutrons. Isotopes share Z and differ in neutron count. Isobars share A and differ in Z. Electrons determine ion charge together with protons. Removing electrons alters the electric charge without changing nuclear identity. An unstable isotope can be radioactive even when its atoms are electrically neutral.
+
+**Worked example**
+
+A nucleus with A=39 and Z=19 has 20 neutrons. Its singly positive ion has 18 electrons. An A=41 isotope still has 19 protons, with two extra neutrons.
+
+[Reading](https://openstax.org/books/college-physics/pages/31-4-nuclear-decay-and-conservation-laws)
+
+#### Decay modes and emissions
+
+Alpha decay removes a helium nucleus, changing A by −4 and Z by −2. Beta minus converts a neutron to a proton, raising Z by one. Beta plus and electron capture lower Z by one at fixed A. In beta decay energy is divided among several products. A daughter nucleus can emit a gamma photon as it moves to a lower nuclear energy state. A positron can annihilate with an electron and yield photons.
+
+**Worked example**
+
+If Z=45 and A=106, beta minus produces Z=46 and A=106. A later gamma emission leaves those values intact. Track A and Z explicitly before naming a daughter.
+
+[Reading](https://openstax.org/books/college-physics/pages/31-4-nuclear-decay-and-conservation-laws)
+
+#### Half-life, activity and counting statistics
+
+Each parent nucleus has a constant decay probability per unit time for a single decay process. Population activity follows A(t) = A0 exp(−λt), with half-life ln(2)/λ. One becquerel is one transformation per second. A detector sees only a fraction of transformations and can also record background. Subtract comparable background rates, accounting for different count times. For a Poisson count, its standard deviation is approximately the square root of the count, so relative random uncertainty falls as acquisition length increases.
+
+**Worked example**
+
+A sample run records 150 counts in 50 s, and a background run records 60 counts in 100 s. Rates are 3.0 and 0.6 counts/s, so the estimated net count rate is 2.4 counts/s.
+
+[Reading](https://openstax.org/books/college-physics/pages/31-5-half-life-and-activity)
+
+#### Distance and beam geometry
+
+From an isotropic point source the same emission flows through spheres with area 4πr². Fluence rate in empty space therefore scales as 1/r². A detector with a small face perpendicular to the radial direction intercepts a fraction of these emissions. Solid angle measures the fraction of directions intercepted. A collimated parallel beam and a nearby extended source need different geometry models. Absorbers create additional attenuation, which should be kept constant when testing the distance relation.
+
+**Worked example**
+
+At 2 m the reading is 36 units. At 3 m the model gives 36(2/3)² = 16 units. Check that the ratio uses the original distance in the numerator before interpreting a lower measurement.
+
+[Reading](https://gnssn.iaea.org/main/bptc/BPTC%20Module%20Documents/Module02%20Radiation%20protection%20in%20nuclear%20facilities.pdf)
+
+#### Photon interactions and attenuation
+
+Photons can be absorbed, scattered or transformed into particle pairs at sufficiently high energy. Photoelectric absorption removes a photon, while Compton scattering leaves a photon with reduced energy and changed direction. A monoenergetic narrow beam follows I = I0 exp(−μx) for uncollided photons in a uniform absorber. A half-value layer is ln(2)/μ. A mixed-energy spectrum can harden because softer photons are preferentially removed. A broad detector may include some scattered radiation.
+
+**Worked example**
+
+With μ = 0.20 cm⁻¹ and x = 5 cm, μx = 1. Primary transmission is about 37%. This estimate assumes a narrow detector geometry that rejects most scatter.
+
+[Reading](https://gnssn.iaea.org/main/bptc/BPTC%20Module%20Documents/Module02%20Radiation%20protection%20in%20nuclear%20facilities.pdf)
+
+#### Measurement and dose quantities
+
+Activity describes decay rate at a source. A detector reports counts or an instrument-specific signal. Absorbed dose in gray describes energy deposited per kilogram. Equivalent dose in sievert applies a radiation weighting to absorbed dose for a tissue. Detection involves converting deposited energy into a measurable signal, such as scintillation light. Efficiency, calibration and dead time determine how raw counts relate to the quantity of interest.
+
+**Worked example**
+
+A sample of mass 0.25 kg absorbs 0.015 J. The mean absorbed dose is 0.06 Gy. A detector nearby can have a separate rate in counts/s, which cannot be converted to the dose without a response model.
+
+[Reading](https://openstax.org/books/college-physics/pages/32-2-biological-effects-of-ionizing-radiation)
+
+#### Sources, exposure and protection concepts
+
+Background comes from multiple natural and human-made sources. External exposure can occur without material transfer. Contamination means radioactive material is present where it is unwanted, potentially continuing exposure away from the original location. Planned uses should be justified and exposures optimized. In a steady field, shorter time lowers accumulated dose. Distance can reduce exposure in a diverging field. Shielding is chosen for the type and energy of radiation. Procedures should follow approved local safety requirements.
+
+**Worked example**
+
+A fixed reading of 3 μSv/h over 20 minutes corresponds to 1 μSv in that period. Reducing time to 10 minutes at that rate halves the accumulated value. This is a classroom calculation, not a clinical limit or instruction.
+
+[Reading](https://gnssn.iaea.org/main/bptc/BPTC%20Module%20Documents/Module02%20Radiation%20protection%20in%20nuclear%20facilities.pdf)
+
+#### Interpreting radiation measurements
+
+Interpret radiation data by stating the units, geometry, detector settings, counting period and uncertainty. Keep control conditions matched. Stochastic variation produces scatter between repeats. Systematic bias shifts measurements in one direction and is not removed simply by averaging. A reading below the detection capability supports a qualified statement about observed signal. A negative background-subtracted estimate is possible if the underlying true excess is small and counts fluctuate.
+
+**Worked example**
+
+A net result is 2 counts/s with uncertainty around 5 counts/s. It does not establish a positive excess. Record the counting conditions and uncertainty, and distinguish this outcome from an exact activity of zero.
+
+[Reading](https://openstax.org/books/college-physics/pages/31-5-half-life-and-activity)
+
+- [FUOYE Radiography programme](https://fuoye.edu.ng/rt-department/department-of-radiography-and-radiation-science/)
+- [OpenStax Photon Energies and the Electromagnetic Spectrum](https://openstax.org/books/college-physics/pages/29-3-photon-energies-and-the-electromagnetic-spectrum)
+- [OpenStax Nuclear Decay and Conservation Laws](https://openstax.org/books/college-physics/pages/31-4-nuclear-decay-and-conservation-laws)
+- [OpenStax Half-Life and Activity](https://openstax.org/books/college-physics/pages/31-5-half-life-and-activity)
+- [IAEA Radiation Protection](https://gnssn.iaea.org/main/bptc/BPTC%20Module%20Documents/Module02%20Radiation%20protection%20in%20nuclear%20facilities.pdf)
+- [OpenStax Biological Effects of Ionizing Radiation](https://openstax.org/books/college-physics/pages/32-2-biological-effects-of-ionizing-radiation)
+
+### PHS 212 · Renal & Body fluids Physiology
+
+#### Water compartments and tonicity
+
+Start by locating water within cells, between cells and within blood vessels. The last two compartments make up most extracellular water. Osmolality counts dissolved particles per mass of water. Tonicity predicts the lasting effect of a solution on cell volume because membrane-permeant solutes can redistribute. Plasma sodium often tracks the ratio of extracellular solute to water. It cannot by itself measure the amount of sodium in the body.
+
+**Worked example**
+
+In a teaching model, 36 L of body water includes 24 L inside cells and 3 L of plasma. Extracellular volume is 12 L and the remaining 9 L in this simplified calculation is interstitial fluid.
+
+[Reading](https://openstax.org/books/anatomy-and-physiology-2e/pages/26-chapter-review)
+
+#### Renal circulation and filtration barrier
+
+The renal artery branches deliver blood to afferent arterioles. The glomerulus is a capillary bed between arterioles. The filtrate crosses fenestrated endothelium, basement membrane and slit diaphragms between podocyte processes. Blood leaves through the efferent arteriole. Postglomerular capillaries accept returned solutes and water. Juxtamedullary vessels also serve the deep medulla.
+
+**Worked example**
+
+Trace a filtered sodium ion from glomerular capillary plasma into Bowman's space and then proximal tubular fluid. If it is reabsorbed, it subsequently crosses the tubule epithelium toward a neighboring peritubular capillary.
+
+[Reading](https://openstax.org/books/anatomy-and-physiology-2e/pages/25-chapter-review)
+
+#### Filtration forces and autoregulation
+
+Filtration depends on the balance of hydrostatic and oncotic forces and the filtration coefficient. Glomerular capillary pressure is the main outward drive and capsular pressure and plasma proteins oppose it. Afferent myogenic regulation and distal salt feedback stabilize filtration over a range of pressures. Filtration fraction is the share of renal plasma flow that becomes filtrate. Changes in plasma flow and capillary pressure need to be considered together.
+
+**Worked example**
+
+If net outward pressure is 12 mmHg and the filtration coefficient is 9 mL/min/mmHg, the model GFR is 108 mL/min. At plasma flow of 540 mL/min, one fifth of delivered plasma is filtered per pass.
+
+[Reading](https://openstax.org/books/anatomy-and-physiology-2e/pages/25-chapter-review)
+
+#### Tubular transport and mass balance
+
+A filtered substance may be returned to blood or supplemented by movement from blood into the lumen. Compute filtered load, net tubular handling and urinary excretion in matching units. Many apical carriers depend on the sodium gradient maintained by ATP-driven basolateral pumps. Water often follows osmotic gradients. Carriers have finite capacity, so more substrate can reach distal segments as filtered load rises.
+
+**Worked example**
+
+With a plasma concentration of 2 mg/mL and GFR of 80 mL/min, filtered load is 160 mg/min. If urinary excretion is 40 mg/min and secretion is negligible, reabsorption is 120 mg/min.
+
+[Reading](https://openstax.org/books/anatomy-and-physiology-2e/pages/25-chapter-review)
+
+#### Loop of Henle and medullary gradient
+
+Opposite directions of flow along the loop allow small local gradients to build a larger axial gradient. The descending limb is permeable to water. The thick ascending limb removes NaCl while remaining relatively impermeable to water. Vasa recta exchange conserves medullary solutes while returning blood from the medulla. Urea contributes to deep medullary concentration. Distinguish creating the local osmotic conditions from allowing a collecting duct to use them.
+
+**Worked example**
+
+At the same medullary depth, a water-permeable segment can lose water and concentrate its lumen. A salt-transporting but water-impermeable segment can instead dilute its lumen immediately adjacent to it.
+
+[Reading](https://openstax.org/books/anatomy-and-physiology-2e/pages/25-chapter-review)
+
+#### ADH and water handling
+
+Vasopressin responds to osmolality and effective circulating volume. V2 receptors on principal cells promote water-channel insertion in the apical membrane. The interstitial gradient then provides a passive driving force. High water permeability and an intact gradient together help conserve water. Osmolar and free water clearance describe how measured urine output compares with its plasma concentration reference.
+
+**Worked example**
+
+Urine flow is 1 mL/min, urine osmolality is 600 and plasma osmolality is 300 in the same units. Osmolar clearance is 2 mL/min and free water clearance is −1 mL/min, indicating water conservation relative to iso-osmotic excretion.
+
+[Reading](https://openstax.org/books/anatomy-and-physiology-2e/pages/25-chapter-review)
+
+#### Volume regulation and electrolytes
+
+Low effective circulating volume can increase renin and aldosterone, supporting sodium conservation. Angiotensin II participates in vascular regulation and stimulates aldosterone. Aldosterone regulates principal-cell sodium uptake and potassium secretion. The driving voltages and distal solute delivery matter. Atrial stretch signals can oppose sodium retention. Extracellular potassium also regulates aldosterone directly.
+
+**Worked example**
+
+If distal sodium uptake removes positive charge from the lumen, the lumen becomes relatively negative. With permissive potassium channels and a supply of intracellular potassium, this electrical change supports potassium secretion.
+
+[Reading](https://openstax.org/books/anatomy-and-physiology-2e/pages/26-chapter-review)
+
+#### Acid-base physiology
+
+The bicarbonate system is regulated across kidneys and lungs. Lungs control CO₂ through ventilation. Kidneys reclaim filtered bicarbonate and add new bicarbonate when excreting acid equivalents. Ammonium and phosphate buffer hydrogen in urine. Classify the primary disturbance before describing compensatory responses. Urinary pH is a measure of free hydrogen ion activity and is distinct from total acid excreted.
+
+**Worked example**
+
+If two samples have the same pH but one contains more excreted ammonium, the second can carry more acid equivalents. Urine pH alone would miss that difference.
+
+[Reading](https://openstax.org/books/anatomy-and-physiology-2e/pages/26-chapter-review)
+
+#### Clearance and urine measurements
+
+Clearance normalizes urinary mass excretion to plasma concentration. Use measured urine flow V in the expression UV/P. A freely filtered substance unaffected by tubular transport can estimate GFR. Net secretion can elevate a marker's clearance, and net reabsorption can reduce it. Timed specimen loss and inconsistent units bias the result.
+
+**Worked example**
+
+A urine volume of 240 mL collected over 120 minutes equals 2 mL/min. If urine concentration is 25 times the plasma concentration, the calculated clearance is 50 mL/min.
+
+[Reading](https://openstax.org/books/anatomy-and-physiology-2e/pages/25-chapter-review)
+
+#### Integrated renal responses
+
+Interpret whole-body responses by identifying the primary disturbance and then predicting sensors, signals and renal output. Water deficit raises osmolality, while isotonic extracellular loss chiefly changes volume. Effective arterial filling can diverge from total extracellular water. Renal functions also include erythropoietin secretion and vitamin D activation. In a multi-step response, distinguish predicted directions from an actual clinical diagnosis.
+
+**Worked example**
+
+Compare two ideal models before compensation. Losing a liter of isotonic extracellular fluid mainly reduces extracellular volume. Losing water alone increases extracellular osmolality, and subsequent water shifts from cells shrink the intracellular compartment as well.
+
+[Reading](https://openstax.org/books/anatomy-and-physiology-2e/pages/26-chapter-review)
+
+- [FUOYE Physiology programme](https://fuoye.edu.ng/rt-department/department-of-physiology/)
+- [OpenStax The Urinary System](https://openstax.org/books/anatomy-and-physiology-2e/pages/25-chapter-review)
+- [OpenStax Fluid, Electrolyte, and Acid-Base Balance](https://openstax.org/books/anatomy-and-physiology-2e/pages/26-chapter-review)
