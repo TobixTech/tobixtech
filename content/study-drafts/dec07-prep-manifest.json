@@ -888,6 +888,60 @@
           "https://pubmed.ncbi.nlm.nih.gov/16719566/"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "PSY 105",
+      "official_title": "Ethics in Psychology",
+      "department": "Psychology",
+      "exam": "c5a10500-1207-4a20-8105-000000000002",
+      "resource": "c5a10500-1207-4a20-8105-000000000003",
+      "slug": "psy-105-ethics-in-psychology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/psy-105-ethics-in-psychology",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c5a10500-1207-4a20-8105-000000000001"
+      ],
+      "questions": 100,
+      "digest": "abfcf6fc002b3d0fceb967f4e4294236",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "b1f3c3ea98a07277358408e626fe788b",
+      "topics": [
+        "Ethical principles and reasoning",
+        "Consent, comprehension and withdrawal",
+        "Fair participation and power",
+        "Privacy and responsible records",
+        "Risk, benefit and review",
+        "Deception and debriefing",
+        "Competence, measurement and feedback",
+        "Professional roles and conflicts",
+        "Research and publication integrity",
+        "Ethical decision records and accountability"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-psychology/",
+      "scope": "FUOYE Psychology Year One first semester, two credits. Supplementary original case-based practice using comparative academic professional and research ethics sources, not past questions or a statement of Nigerian law.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-15 00:44"
+      },
+      "offline": {
+        "pack_id": "psy-105-ethics-in-psychology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "ed446c7a48fe8858a9a4a34c396b098f",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-psychology/",
+          "https://www.apa.org/ethics/code",
+          "https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html"
+        ]
+      }
     }
   ],
   "incomplete_candidates": []
