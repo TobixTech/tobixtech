@@ -831,6 +831,63 @@
           "https://historicengland.org.uk/research/inclusive-heritage/the-slave-trade-and-abolition/sites-of-memory/ending-slavery/slavery-after-1807/"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "PSY 103",
+      "official_title": "Learning Processes",
+      "department": "Psychology",
+      "exam": "c5a10300-1207-4a20-8103-000000000002",
+      "resource": "c5a10300-1207-4a20-8103-000000000003",
+      "slug": "psy-103-learning-processes",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/psy-103-learning-processes",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c5a10300-1207-4a20-8103-000000000001"
+      ],
+      "questions": 100,
+      "digest": "5e26b8605108dbd7981f7caab458ff58",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "c5117d82a3d6abe11d957a6a6c3faa16",
+      "topics": [
+        "Learning, performance and evidence",
+        "Habituation, sensitisation and exposure",
+        "Classical conditioning",
+        "Extinction, generalisation and discrimination",
+        "Operant reinforcement and punishment",
+        "Schedules and shaping",
+        "Observational learning and modelling",
+        "Practice, feedback and retrieval",
+        "Research design, ethics and interpretation",
+        "Motivation, goals and self-regulation"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-psychology/",
+      "scope": "FUOYE Psychology Year One first semester, 2 credits. Representative original psychology of learning, not verified past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-14 17:42"
+      },
+      "offline": {
+        "pack_id": "psy-103-learning-processes-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "f60b5331ec77584b429d37be882fada9",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-psychology/",
+          "https://openstax.org/books/psychology-2e/pages/6-1-what-is-learning",
+          "https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning",
+          "https://openstax.org/books/psychology-2e/pages/6-4-observational-learning-modeling",
+          "https://pubmed.ncbi.nlm.nih.gov/16507066/",
+          "https://pubmed.ncbi.nlm.nih.gov/16719566/"
+        ]
+      }
     }
   ],
   "incomplete_candidates": []
