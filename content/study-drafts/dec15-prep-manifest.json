@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-15",
+  "timezone": "Africa/Lagos",
+  "phase": "private prep",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "HED 108",
+      "official_title": "Healthful School Environment",
+      "department": "Health Education",
+      "exam": "5ed10800-1215-4a20-8108-000000000002",
+      "resource": "5ed10800-1215-4a20-8108-000000000003",
+      "slug": "hed-108-healthful-school-environment",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/hed-108-healthful-school-environment",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "5ed10800-1215-4a20-8108-000000000001"
+      ],
+      "questions": 100,
+      "digest": "6b766c3be88a75d90dc7a3e73c3e5281",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "222bd8fcc24739daa3f6d91328cfae50",
+      "topics": [
+        "Whole-school planning",
+        "Safe and reliable water",
+        "Usable sanitation",
+        "Hand hygiene and dignity",
+        "Air, light and classroom comfort",
+        "Waste, drainage and food areas",
+        "Injury prevention and emergency readiness",
+        "Accessibility and participation",
+        "School climate and protection",
+        "Monitoring and improvement"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-health-education/",
+      "scope": "FUOYE Year One second semester, Health Education, 2 credits. Original representative practice, not past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-14 12:08"
+      },
+      "offline": {
+        "pack_id": "hed-108-healthful-school-environment-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "936ef8aa402284d4455fe0b3145bbf66",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-health-education/",
+          "https://www.who.int/publications/i/item/9789240025059",
+          "https://www.who.int/publications/i/item/9789240064799",
+          "https://www.who.int/europe/publications/i/item/9789289054508"
+        ]
+      }
+    }
+  ]
+}
