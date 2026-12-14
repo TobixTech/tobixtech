@@ -45,7 +45,8 @@
         "explained_keyed_items": 100,
         "reader_sections": 10,
         "complete_triplet_public": false,
-        "checked_at_lagos": "2026-12-14 12:08"
+        "checked_at_lagos": "2026-12-14 12:08",
+        "preview_pr": 334
       },
       "offline": {
         "pack_id": "hed-108-healthful-school-environment-offline-v1",
