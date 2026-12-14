@@ -61,6 +61,64 @@
           "https://www.who.int/europe/publications/i/item/9789289054508"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "RDG 205",
+      "official_title": "Basic Care of Patient and Professional Ethics",
+      "department": "Radiography and Radiation Science",
+      "exam": "6d620500-1215-4a20-8205-000000000002",
+      "resource": "6d620500-1215-4a20-8205-000000000003",
+      "slug": "rdg-205-basic-care-of-patient-and-professional-ethics",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/rdg-205-basic-care-of-patient-and-professional-ethics",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "0afccbc7-4edc-4455-adc7-5471d313f5a8"
+      ],
+      "questions": 100,
+      "digest": "438bc24f2f4ec6b0b4aa490942469e50",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "3073696c411e4e12cc39ac8f872fa9dc",
+      "topics": [
+        "Dignity, roles and professional boundaries",
+        "Consent and voluntary decisions",
+        "Accessible communication",
+        "Identity and information reconciliation",
+        "Confidentiality and data stewardship",
+        "Boundaries, consent concerns and speaking up",
+        "Records and communication between teams",
+        "Incidents, near misses and accountability",
+        "Equity, autonomy and professional judgement",
+        "Care environment and continuous improvement"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-radiography-and-radiation-science/",
+      "scope": "Official course identity; independent representative ethics, accessible communication and patient-safety practice. Not official past questions, clinical procedures or jurisdiction-specific legal advice.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-14 15:59",
+        "preview_pr": 334
+      },
+      "offline": {
+        "pack_id": "rdg-205-basic-care-of-patient-and-professional-ethics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "e40b0a31067c82d77e3af19bd32d950b",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-radiography-and-radiation-science/",
+          "https://www.who.int/publications/i/item/9789240093249",
+          "https://www.hcpc-uk.org/standards/standards-of-proficiency/radiographers/",
+          "https://www.hcpc-uk.org/standards/meeting-our-standards/confidentiality/guidance-on-confidentiality/consent-and-confidentiality/"
+        ]
+      }
     }
   ]
 }
