@@ -238,6 +238,64 @@
           "https://openstax.org/books/college-physics/pages/32-2-biological-effects-of-ionizing-radiation"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "PHS 212",
+      "official_title": "Renal & Body fluids Physiology",
+      "department": "Physiology",
+      "exam": "a4521200-1215-4a20-8212-000000000002",
+      "resource": "a4521200-1215-4a20-8212-000000000003",
+      "slug": "phs-212-renal-and-body-fluids-physiology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/phs-212-renal-and-body-fluids-physiology",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "609c1559-86f2-45e5-87e6-6df01217253c"
+      ],
+      "questions": 100,
+      "digest": "b4447383fb607f8b74bc5a1499ad46c2",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "a811826ca06d62b32e673083748de402",
+      "topics": [
+        "Water compartments and tonicity",
+        "Renal circulation and filtration barrier",
+        "Filtration forces and autoregulation",
+        "Tubular transport and mass balance",
+        "Loop of Henle and medullary gradient",
+        "ADH and water handling",
+        "Volume regulation and electrolytes",
+        "Acid-base physiology",
+        "Clearance and urine measurements",
+        "Integrated renal responses"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-physiology/",
+      "scope": "FUOYE Year Two second semester, Physiology, two credits. Original representative renal and body-fluid physiology practice.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "unmapped_topics": 0,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-14 20:14:50.667236",
+        "preview_pr": 334
+      },
+      "offline": {
+        "pack_id": "phs-212-renal-and-body-fluids-physiology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "25716e07f29870c68ef0e45242065b81",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-physiology/",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-chapter-review",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-chapter-review"
+        ]
+      }
     }
   ],
   "lane_counts": {
@@ -255,17 +313,17 @@
       "remaining": 8
     },
     "0920": {
-      "sets": 2,
-      "questions": 200,
-      "guides": 2,
-      "offline_drafts": 2,
-      "departments": 1,
+      "sets": 3,
+      "questions": 300,
+      "guides": 3,
+      "offline_drafts": 3,
+      "departments": 2,
       "by_level": {
         "100": 1,
-        "200": 1,
+        "200": 2,
         "upper": 0
       },
-      "remaining": 48
+      "remaining": 47
     }
   }
 }
