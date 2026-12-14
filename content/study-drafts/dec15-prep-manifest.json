@@ -296,6 +296,65 @@
           "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-chapter-review"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "FUOYE-PRS 311",
+      "official_title": "Media Monitoring and Evaluation in Public Relations",
+      "department": "Public Relations",
+      "exam": "a7531100-1215-4a20-8311-000000000002",
+      "resource": "a7531100-1215-4a20-8311-000000000003",
+      "slug": "fuoye-prs-311-media-monitoring-and-evaluation-in-public-relations",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-prs-311-media-monitoring-and-evaluation-in-public-relations",
+      "level": 300,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ad670560-6bf9-4e98-bae1-18ef2ae3ac1a"
+      ],
+      "questions": 100,
+      "digest": "79e14030a61e083151320edcf3e12714",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "40db35a8aba556aa4e80d7f56e05f07c",
+      "topics": [
+        "Objectives and evaluation logic",
+        "Collection scope and query design",
+        "Cleaning and sampling",
+        "Codebooks and coding reliability",
+        "Outputs, reach and share",
+        "Audience outtakes and outcomes",
+        "Attribution and comparison",
+        "Qualitative analysis and sentiment",
+        "Ethics, privacy and governance",
+        "Reporting, decisions and learning"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/",
+      "scope": "Verified official FUOYE 300-level scope; independent representative formative work in responsible source coverage, coding, reliability, outputs/outcomes and attribution. Not past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-15 00:08",
+        "preview_pr": 334
+      },
+      "offline": {
+        "pack_id": "fuoye-prs-311-media-monitoring-and-evaluation-in-public-relations-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "805513c0facb0cc4f0e8c1c7657cbc10",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-public-relations/",
+          "https://amecorg.com/amecframework/",
+          "https://amecorg.com/amecframework/home/supporting-material/taxonomy/",
+          "https://amecorg.com/wp-content/uploads/2025/06/Barcelona-Principles-V4.0-Ebook-FINAL-Compressed.pdf",
+          "https://www.oecd.org/en/publications/oecd-report-on-public-communication_22f8031c-en/full-report/evaluating-public-communication_4d251956.html"
+        ]
+      }
     }
   ],
   "lane_counts": {
