@@ -239,6 +239,68 @@
           "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_%28Fiore%29/05%253A_Practical_Limitations_of_Op_Amp_Circuits/5.03%253A_Gain-Bandwidth_Product"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "ANA 201",
+      "official_title": "Gross Anatomy of Upper and lower limbs",
+      "department": "Anatomy",
+      "exam": "a7a20100-1214-4a20-8201-000000000002",
+      "resource": "a7a20100-1214-4a20-8201-000000000003",
+      "slug": "ana-201-gross-anatomy-of-upper-and-lower-limbs",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ana-201-gross-anatomy-of-upper-and-lower-limbs",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "5cf17300-5414-4981-aae0-b1456eb3d2f8"
+      ],
+      "questions": 100,
+      "digest": "e4a3bc3e6090e08866321f457abfeebe",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "2a1fea9b7020f171729b2be18b0a1cfd",
+      "topics": [
+        "Upper limb bones and landmarks",
+        "Shoulder and scapular movement",
+        "Elbow and forearm compartments",
+        "Wrist, hand and precision grip",
+        "Upper limb nerves and vessels",
+        "Lower limb bones and landmarks",
+        "Hip, thigh and pelvic stabilization",
+        "Knee and ankle joint mechanics",
+        "Leg compartments, foot and gait",
+        "Lower limb nerves and blood supply"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-anatomy/",
+      "scope": "Original representative gross limb anatomy and anatomical reasoning, not an official past-question bank or a claim of full faculty coverage.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "unmapped_topics": 0,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-14 04:07:44.861539",
+        "preview_pr": 332
+      },
+      "offline": {
+        "pack_id": "ana-201-gross-anatomy-of-upper-and-lower-limbs-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "9c601056fd33faab8a2e879d2b41aff2",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-anatomy/",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-introduction",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways"
+        ]
+      }
     }
   ],
   "incomplete_candidates": [],
@@ -256,16 +318,16 @@
       "remaining": 7
     },
     "0920": {
-      "sets": 1,
-      "questions": 100,
-      "guides": 1,
-      "offline_drafts": 1,
+      "sets": 2,
+      "questions": 200,
+      "guides": 2,
+      "offline_drafts": 2,
       "by_level": {
         "100": 1,
-        "200": 0,
+        "200": 1,
         "upper": 0
       },
-      "remaining": 49
+      "remaining": 48
     }
   }
 }
