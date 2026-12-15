@@ -528,21 +528,83 @@
           "https://iucn.org/content/guidelines-applying-protected-area-management-categories"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "catch_up": true,
+      "code": "NSC 208",
+      "official_title": "Introduction to Medical Sociology",
+      "department": "Nursing",
+      "exam": "a5208000-1215-4a20-8208-000000000002",
+      "resource": "a5208000-1215-4a20-8208-000000000003",
+      "slug": "nsc-208-introduction-to-medical-sociology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/nsc-208-introduction-to-medical-sociology",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "80300de8-4e0c-47f5-aa48-55b47ae508e4"
+      ],
+      "questions": 100,
+      "digest": "6dc9a65239d44af13bc6b2b8d90d8bd2",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "859970193fdf4a62d275f6be72b4bd5a",
+      "topics": [
+        "Medical sociology and meanings of illness",
+        "Determinants, inequality and equity",
+        "Sociological perspectives",
+        "Stigma, labels and medicalization",
+        "Culture, communication and help-seeking",
+        "Professions, organizations and care work",
+        "Access, utilization and barriers",
+        "Life course, disability and social support",
+        "Evidence and ethics in social research",
+        "Services, policy and evaluation"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-nursing/",
+      "scope": "Original representative practice for the verified FUOYE curriculum entry.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "unmapped_topics": 0,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-15 09:17:29.381997",
+        "preview_pr": 334
+      },
+      "offline": {
+        "pack_id": "nsc-208-introduction-to-medical-sociology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "788c710dd6afcc00801b93d935634dd0",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-nursing/",
+          "https://openstax.org/books/introduction-sociology-3e/pages/19-1-the-social-construction-of-health",
+          "https://www.who.int/publications/i/item/9789240107588",
+          "https://openstax.org/books/introduction-sociology-3e/pages/19-5-theoretical-perspectives-on-health-and-medicine",
+          "https://openstax.org/books/introduction-sociology-3e/pages/2-introduction-to-sociological-research",
+          "https://openstax.org/books/introduction-sociology-3e/pages/19-section-summary"
+        ]
+      }
     }
   ],
   "lane_counts": {
     "0900": {
-      "sets": 4,
-      "questions": 400,
-      "guides": 4,
-      "offline_drafts": 4,
-      "departments": 4,
+      "sets": 5,
+      "questions": 500,
+      "guides": 5,
+      "offline_drafts": 5,
+      "departments": 5,
       "by_level": {
         "100": 1,
-        "200": 2,
+        "200": 3,
         "upper": 1
       },
-      "remaining": 6
+      "remaining": 5
     },
     "0920": {
       "sets": 5,
