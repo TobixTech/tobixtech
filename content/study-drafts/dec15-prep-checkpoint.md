@@ -234,3 +234,17 @@ Compare two ideal models before compensation. Losing a liter of isotonic extrace
 - [FUOYE Physiology programme](https://fuoye.edu.ng/rt-department/department-of-physiology/)
 - [OpenStax The Urinary System](https://openstax.org/books/anatomy-and-physiology-2e/pages/25-chapter-review)
 - [OpenStax Fluid, Electrolyte, and Acid-Base Balance](https://openstax.org/books/anatomy-and-physiology-2e/pages/26-chapter-review)
+
+## December 15 · 09:00 release receipt
+
+[Verified dated manifest](https://github.com/TobixTech/tobixtech/blob/eb05ea20189d75b81709545ac385943f59302380/content/study-drafts/dec15-prep-manifest.json) in PR #334. The newer manifest set entries superseded the earlier index and summary counts. All three 09:00 entries reconciled to exact protected production IDs and reviewed digests.
+
+- HED 108 (100L), 100 questions. Exam 5ed10800-1215-4a20-8108-000000000002. Resource 5ed10800-1215-4a20-8108-000000000003. [Guide](https://tobixfuoye.com.ng/study-resources/guides/hed-108-healthful-school-environment). Offline pack hed-108-healthful-school-environment-offline-v1 v1, 20 questions.
+- ECN 205 (200L), 100 questions. Exam e6a20500-1215-4a20-8205-000000000002. Resource e6a20500-1215-4a20-8205-000000000003. [Guide](https://tobixfuoye.com.ng/study-resources/guides/ecn-205-mathematics-for-economists-i). Offline pack ecn-205-mathematics-for-economists-i-offline-v1 v1, 20 questions.
+- FUOYE-PRS 311 (300L), 100 questions. Exam a7531100-1215-4a20-8311-000000000002. Resource a7531100-1215-4a20-8311-000000000003. [Guide](https://tobixfuoye.com.ng/study-resources/guides/fuoye-prs-311-media-monitoring-and-evaluation-in-public-relations). Offline pack fuoye-prs-311-media-monitoring-and-evaluation-in-public-relations-offline-v1 v1, 20 questions.
+
+Before release, all three pairs were private. One scoped paired publication call published all three. Both flags are public for each set, all question counts and digests match, and all six public routes returned HTTP 200 with correct reciprocal links. HED 108 shows its retained freeze. ECN 205 and FUOYE-PRS 311 show Start CBT.
+
+Three independent offline packs published and match the catalogue query at 72 of 80 published entries. Anonymous catalogue and download checks returned HTTP 401. Signed-in app downloads remain unverified. Fully verified triplets 0.
+
+Target 10 sets, 1,000 questions, 10 guides. Already live 0. Newly live 3 sets, 300 questions, 3 guides, with one set each at 100L, 200L and 300L. Verified private but blocked 0. Missing from the dated 09:00 handoff 7 sets, 700 questions and 7 guides, including 5 at 100L and 2 at 200L. The 09:20 and backlog entries were excluded.
