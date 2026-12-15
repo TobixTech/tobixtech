@@ -248,3 +248,14 @@ Before release, all three pairs were private. One scoped paired publication call
 Three independent offline packs published and match the catalogue query at 72 of 80 published entries. Anonymous catalogue and download checks returned HTTP 401. Signed-in app downloads remain unverified. Fully verified triplets 0.
 
 Target 10 sets, 1,000 questions, 10 guides. Already live 0. Newly live 3 sets, 300 questions, 3 guides, with one set each at 100L, 200L and 300L. Verified private but blocked 0. Missing from the dated 09:00 handoff 7 sets, 700 questions and 7 guides, including 5 at 100L and 2 at 200L. The 09:20 and backlog entries were excluded.
+
+## December 15 · 09:00 catch-up · FWL 202
+
+[Verified additive manifest](https://github.com/TobixTech/tobixtech/blob/f63cefd4de60d1ac428b34df187a79fa58a09cc4/content/study-drafts/dec15-prep-manifest.json). FWL 202 is a 200-level second-semester FUOYE course in Agricultural Economics and Extension.
+
+- Exam f2020000-1215-4a20-8202-000000000002. Guide f2020000-1215-4a20-8202-000000000003. [Reader](https://tobixfuoye.com.ng/study-resources/guides/fwl-202-principles-of-forestry-and-wildlife-conservation).
+- 100 unique, keyed, explained, section-mapped questions. Exact persisted bank, guide and independent offline pack matched readback.
+- Both publication flags are public. Both student routes returned HTTP 200 with reciprocal links. Second-semester freeze retained.
+- Offline pack fwl-202-principles-of-forestry-and-wildlife-conservation-offline-v1 v1, 20 questions, is published and matched the catalogue query. Signed-in download remains unverified.
+
+09:00 running total 4 sets and 400 questions. Remaining 5 at 100 level and 1 at 200 level. The 09:20 lane is separate.
