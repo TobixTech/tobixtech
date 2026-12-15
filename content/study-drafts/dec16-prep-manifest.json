@@ -112,6 +112,63 @@
           "https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "AGR 202",
+      "official_title": "Introduction to Agricultural Economics, Extension and Rural Sociology",
+      "department": "Crop Science and Horticulture",
+      "exam": "a6220200-1216-4a20-8202-000000000002",
+      "resource": "a6220200-1216-4a20-8202-000000000003",
+      "slug": "agr-202-agricultural-economics-extension-rural-sociology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/agr-202-agricultural-economics-extension-rural-sociology",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "531bf759-bfce-4a34-9071-910a232049bb"
+      ],
+      "questions": 100,
+      "digest": "90b7bd2d81a9f49cf56fb74ac8937e15",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "728bf39df381ae8ae0bb99cb35a50fa6",
+      "topics": [
+        "Scarcity, trade-offs and opportunity cost",
+        "Demand, supply and market changes",
+        "Enterprise budgets and decision measures",
+        "Risk, seasonality and market choices",
+        "Advisory services and adult learning",
+        "Demonstrations and farmer field schools",
+        "Adoption, adaptation and evidence of uptake",
+        "Rural households, networks and institutions",
+        "Participation, inclusion and group governance",
+        "Monitoring, evaluation and decisions"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-crop-science-and-horticulture/",
+      "scope": "FUOYE Crop Science and Horticulture Year Two second semester, three credits, official course table line 437. Independently authored farm economics, extension and rural sociology. Do not infer equivalence with the separate Animal Production and Health catalogue entry; only Crop Science is linked. Not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-16 00:07"
+      },
+      "offline": {
+        "pack_id": "agr-202-agricultural-economics-extension-rural-sociology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "afc73e0de13d0ae993af275996eedaeb",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-crop-science-and-horticulture/",
+          "https://www.fao.org/4/i3228e/i3228e.pdf#page=30",
+          "https://www.fao.org/uploads/media/A%20decision%20guide.pdf",
+          "https://www.fao.org/farmer-field-schools/overview/en/",
+          "https://openstax.org/books/principles-economics-3e/pages/3-key-concepts-and-summary",
+          "https://openstax.org/books/principles-economics-3e/pages/5-3-elasticity-and-pricing"
+        ]
+      }
     }
   ],
   "incomplete_candidates": []
