@@ -410,6 +410,60 @@
           "https://worldathletics.org/kids-athletics"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "PSY 106",
+      "official_title": "Basic Concepts in Experimental Psychology",
+      "department": "Psychology",
+      "exam": "c5a10600-1215-4a20-8106-000000000002",
+      "resource": "c5a10600-1215-4a20-8106-000000000003",
+      "slug": "psy-106-basic-concepts-in-experimental-psychology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/psy-106-basic-concepts-in-experimental-psychology",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "c5a10600-1215-4a20-8106-000000000001"
+      ],
+      "questions": 100,
+      "digest": "04c3fd92cfd76156de80c738b3b2e56d",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "a0c188e73763cf61db3de16cfc68a5e0",
+      "topics": [
+        "Variables, operational definitions and predictions",
+        "Control conditions, confounding and masking",
+        "Sampling, allocation and baseline differences",
+        "Between, within and mixed designs",
+        "Validity, bias and rival explanations",
+        "Measurement, scoring and reliability",
+        "Factors, main effects and interactions",
+        "Participant protections in experimental procedures",
+        "Effects, uncertainty and reporting",
+        "Piloting, preregistration and replication"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-psychology/",
+      "scope": "FUOYE Psychology Year One second semester, two credits. Introductory experiments, design, controls and interpretation; distinct from PSY 105 Ethics and PSY 107 History. Original practice, not past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-15 06:59"
+      },
+      "offline": {
+        "pack_id": "psy-106-basic-concepts-in-experimental-psychology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "389f7e8844b35f2acc6762873da44b81",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-psychology/",
+          "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings",
+          "https://opentextbc.ca/researchmethods/chapter/experimental-design/"
+        ]
+      }
     }
   ],
   "lane_counts": {
