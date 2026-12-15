@@ -355,6 +355,61 @@
           "https://www.oecd.org/en/publications/oecd-report-on-public-communication_22f8031c-en/full-report/evaluating-public-communication_4d251956.html"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "KHE 102",
+      "official_title": "Skill Development and Techniques of Track and Field Events",
+      "department": "Human Kinetics Education",
+      "exam": "d7e10200-1215-4a20-8102-000000000002",
+      "resource": "d7e10200-1215-4a20-8102-000000000003",
+      "slug": "khe-102-skill-development-and-techniques-of-track-and-field-events",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/khe-102-skill-development-and-techniques-of-track-and-field-events",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "d7e10200-1215-4a20-8102-000000000001"
+      ],
+      "questions": 100,
+      "digest": "6252b6c242dc7c5fa29169ec2492c42a",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "e44e70be918d7ea198c790abc38904bd",
+      "topics": [
+        "Athletics events and the learning environment",
+        "Sprint starts, acceleration and finishing",
+        "Running rhythm, splits and pacing",
+        "Hurdle clearance and controlled approaches",
+        "Relay handover, teamwork and rules",
+        "Horizontal jumps and controlled landings",
+        "Vertical jumping and facilities",
+        "Throwing and putting as supervised field skills",
+        "Rules, measurement and interpreting practice data",
+        "Planning, inclusion and skill assessment"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-human-kinetics-education/",
+      "scope": "FUOYE Human Kinetics Education Year One second semester, two credits. Original supervised introductory track-and-field skills and rules. Not KHE 107 Baseball and Volleyball or past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-15 04:00"
+      },
+      "offline": {
+        "pack_id": "khe-102-skill-development-and-techniques-of-track-and-field-events-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "08c9afdfdbd236223f055c03e3de9d82",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-human-kinetics-education/",
+          "https://staff.fuoye.edu.ng/staff/profile/649/dr-folajimi-adebolu-adekoya",
+          "https://worldathletics.org/about-iaaf/documents/book-of-rules",
+          "https://worldathletics.org/kids-athletics"
+        ]
+      }
     }
   ],
   "lane_counts": {
