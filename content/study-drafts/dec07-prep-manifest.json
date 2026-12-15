@@ -942,6 +942,33 @@
           "https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "MDH 201",
+      "department": "Medicine and Surgery",
+      "exam": "d7d20100-1207-4a20-8201-000000000002",
+      "resource": "d7d20100-1207-4a20-8201-000000000003",
+      "slug": "mdh-201-history-of-medicine",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/mdh-201-history-of-medicine",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "d61ee45e-e656-4497-9940-7362870005b1"
+      ],
+      "questions": 100,
+      "digest": "a157eec208cf165b69ddcfc72f2d73a2",
+      "reader_md5": "ecb4244ffdf3a42ca4f59c10b23dd133",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-medicine-and-surgery/",
+      "source_notes": "Verified FUOYE 200L first semester Community Orientation/Psychology listing, 1 unit, line 445. Independent history practice, not official past questions.",
+      "offline_pack": {
+        "id": "mdh-201-history-of-medicine-offline-v1",
+        "version": 1,
+        "questions": 20,
+        "digest": "6f9421253411d82ba6a40965350a21dd",
+        "status": "private"
+      }
     }
   ],
   "incomplete_candidates": []
