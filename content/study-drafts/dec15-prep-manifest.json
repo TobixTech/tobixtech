@@ -641,8 +641,8 @@
         "pack_id": "pcs-101-introduction-to-peace-studies-offline-v1",
         "version": 1,
         "question_count": 20,
-        "digest": "279f106363a22b08a2bb8332c2b4c1d4",
-        "status": "private-staged-readback-verified",
+        "digest": "55c32652ae69f13888629e16e40da397",
+        "status": "published-db-verified-signed-in-download-unverified",
         "content_sources": [
           "https://fuoye.edu.ng/rt-department/department-of-peace-and-conflict-studies/",
           "https://doi.org/10.1177/002234336900600301",
@@ -653,7 +653,8 @@
           "https://unstats.un.org/sdgs/metadata/?Goal=16",
           "https://peacemaker.un.org/en/documents/united-nations-guidance-effective-mediation",
           "https://peacekeeping.un.org/en/principles-of-peacekeeping"
-        ]
+        ],
+        "checked_at_lagos": "2026-12-15 09:39:55"
       }
     }
   ],
