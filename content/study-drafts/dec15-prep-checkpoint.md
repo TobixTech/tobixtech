@@ -281,3 +281,19 @@ FUOYE's public tables list several candidates with no exact exam code or verifie
 - THA 106 Practical Production, second semester. Review overlap with the published FUOYE-THA 109 workshop before confirming a separate bank. [FUOYE Theatre and Media Arts](https://fuoye.edu.ng/rt-department/department-of-theatre-and-media-arts/)
 
 Unused entrepreneurship aliases require a shared-scope review against existing ENT 101/102 and GST 105/106 banks. No new content credit for existing rows or aliases.
+
+## December 15 · 09:20 release receipt
+
+[Verified manifest](https://github.com/TobixTech/tobixtech/blob/5d06238cd99ef38211c8cb42dd6dbde811eb7a35/content/study-drafts/dec15-prep-manifest.json) in PR #334. Checked 2026-12-15 08:22:05 UTC. The complete dated 09:20 lane contained five exact sets.
+
+- RDG 205, 200L, Radiography and Radiation Science. 100 questions. Exam 6d620500-1215-4a20-8205-000000000002. Resource 6d620500-1215-4a20-8205-000000000003. [Guide](https://tobixfuoye.com.ng/study-resources/guides/rdg-205-basic-care-of-patient-and-professional-ethics). Offline pack rdg-205-basic-care-of-patient-and-professional-ethics-offline-v1 v1, 20 questions.
+- RDG 102, 100L, Radiography and Radiation Science. 100 questions. Exam 6d610200-1215-4a20-8102-000000000002. Resource 6d610200-1215-4a20-8102-000000000003. [Guide](https://tobixfuoye.com.ng/study-resources/guides/rdg-102-fundamentals-of-radiation). Offline pack rdg-102-fundamentals-of-radiation-offline-v1 v1, 20 questions.
+- PHS 212, 200L, Physiology. 100 questions. Exam a4521200-1215-4a20-8212-000000000002. Resource a4521200-1215-4a20-8212-000000000003. [Guide](https://tobixfuoye.com.ng/study-resources/guides/phs-212-renal-and-body-fluids-physiology). Offline pack phs-212-renal-and-body-fluids-physiology-offline-v1 v1, 20 questions.
+- KHE 102, 100L, Human Kinetics Education. 100 questions. Exam d7e10200-1215-4a20-8102-000000000002. Resource d7e10200-1215-4a20-8102-000000000003. [Guide](https://tobixfuoye.com.ng/study-resources/guides/khe-102-skill-development-and-techniques-of-track-and-field-events). Offline pack khe-102-skill-development-and-techniques-of-track-and-field-events-offline-v1 v1, 20 questions.
+- PSY 106, 100L, Psychology. 100 questions. Exam c5a10600-1215-4a20-8106-000000000002. Resource c5a10600-1215-4a20-8106-000000000003. [Guide](https://tobixfuoye.com.ng/study-resources/guides/psy-106-basic-concepts-in-experimental-psychology). Offline pack psy-106-basic-concepts-in-experimental-psychology-offline-v1 v1, 20 questions.
+
+All five pairs were private at the start. One scoped paired publication call made both flags public on every pair. Every bank retained 100 distinct keyed and explained rows, exact manifest digests and section mappings. All ten public routes returned HTTP 200 and linked to their corresponding exam or reader. RDG 205 shows Start CBT. RDG 102, PHS 212, KHE 102 and PSY 106 show their retained semester freeze.
+
+All five independent offline packs were published and matched the catalogue query, at 79 of 80 published entries. Anonymous list and download checks returned HTTP 401. Signed-in app downloads remain unverified, so zero full triplets are verified. Recheck capacity before releasing more packs.
+
+Target 50 sets, 5,000 questions and 50 guides across 30 departments. Already live 0. Newly released 5 sets, 500 questions and 5 guides across 4 departments. By level, 100L 3 sets and 300 questions, 200L 2 sets and 200 questions, upper 0. Verified private blocked 0. Missing from handoff 45 sets, 4,500 questions and 45 guides, split 27 at 100L, 13 at 200L and 5 upper. Department gap 26. Excludes the 09:00 lane, both 09:00 catch-up releases, and backlog.
