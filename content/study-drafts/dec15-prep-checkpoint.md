@@ -297,3 +297,11 @@ All five pairs were private at the start. One scoped paired publication call mad
 All five independent offline packs were published and matched the catalogue query, at 79 of 80 published entries. Anonymous list and download checks returned HTTP 401. Signed-in app downloads remain unverified, so zero full triplets are verified. Recheck capacity before releasing more packs.
 
 Target 50 sets, 5,000 questions and 50 guides across 30 departments. Already live 0. Newly released 5 sets, 500 questions and 5 guides across 4 departments. By level, 100L 3 sets and 300 questions, 200L 2 sets and 200 questions, upper 0. Verified private blocked 0. Missing from handoff 45 sets, 4,500 questions and 45 guides, split 27 at 100L, 13 at 200L and 5 upper. Department gap 26. Excludes the 09:00 lane, both 09:00 catch-up releases, and backlog.
+
+## December 15 · 09:00 catch-up · 09:39 Lagos
+
+Manifest 06e285f2adc79bedb7dc2f71f63384fb7ca2ae4e on PR #334. PCS 101, Introduction to Peace Studies, 100 level first semester. Official listing https://fuoye.edu.ng/rt-department/department-of-peace-and-conflict-studies/. Exam 330fc7fd-5f8f-42cf-a31d-5fcfc57b6133, resource 7ef28291-f1bd-4008-965d-4d4ff8026cb1, catalogue c604dfe3-9e0d-4ef1-8284-2d039f18699b. Private readback matched 100 distinct keyed and explained rows, ten topics and the entire reader. Scoped paired publication succeeded, both flags true, freeze false. HTTP 200 with Start CBT, guide and reciprocal exam link, including the exam-specific URL. https://tobixfuoye.com.ng/study-resources/guides/pcs-101-introduction-to-peace-studies
+
+Independent pack pcs-101-introduction-to-peace-studies-offline-v1 v1, 20 items, private readback matched before release. Published and present in database selection, 80/80. Signed-in app download unverified. Stage subsequent offline packs privately until catalogue capacity allows release.
+
+09:00 now 6/10 (2/3/1), missing 4 first-year sets. 09:20 unchanged 5/50 (3/2/0), missing 27/13/5. Total 49 sets, 4900 new questions and 49 guides outstanding. No other date counted.
