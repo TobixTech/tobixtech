@@ -1,0 +1,832 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished private prep, do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "ANA 203",
+      "exam": "e48d3d93-c5f2-4f2a-aebd-f5305e887d03",
+      "resource": "1766a3d2-ffc7-4a27-b499-93e0074389a7",
+      "slug": "ana-203-histology-of-basic-tissues",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "8a380634-2a91-4405-b272-a5a34cea29c9"
+      ],
+      "questions": 100,
+      "digest": "1aead4b0776243918f6b362f87ce1e0c",
+      "reader_md5": "ce8d9b3fb446163ebaefe30d98ad591c",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-anatomy/"
+    },
+    {
+      "lane": "0900",
+      "code": "ACC 313",
+      "department": "Accounting",
+      "exam": "acc31308-1208-4ac3-8a13-000000000001",
+      "resource": "acc31308-1208-4ac3-8a13-000000000002",
+      "slug": "acc-313-research-methodology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/acc-313-research-methodology",
+      "frozen": false,
+      "level": 300,
+      "semester": "first",
+      "catalog_ids": [
+        "452335ae-a21f-4ebc-8cc5-153acccb8499"
+      ],
+      "questions": 100,
+      "digest": "44dd0075388431f00c52624cb2117f9f",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "5e81258bb3cda44d47c29a8e93276fd5",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/"
+    },
+    {
+      "lane": "0900",
+      "code": "SOS 201",
+      "department": "Agricultural Economics And Extension",
+      "exam": "50520108-1208-4ac3-8a13-000000000001",
+      "resource": "50520108-1208-4ac3-8a13-000000000002",
+      "slug": "sos-201-principles-of-soil-science-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/sos-201-principles-of-soil-science-i",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "1d5f1288-79f1-4556-95a2-975c75ce80aa"
+      ],
+      "questions": 100,
+      "digest": "36747538aabb2fcad3c76f5dc388ea9c",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "5d6a05352c67b281d117155ce0ed7093",
+      "source": "https://aee.fuoye.edu.ng/programs/"
+    },
+    {
+      "lane": "0900",
+      "code": "ECN 203",
+      "department": "Economics and Development Studies",
+      "exam": "7b72172d-af26-5ba3-9c52-c33255e7d204",
+      "resource": "6be8872d-92de-5f09-bfaf-f55180ef16ca",
+      "slug": "ecn-203-introduction-to-macroeconomics-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ecn-203-introduction-to-macroeconomics-i",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "cdff22b3-5665-4b05-aacd-e34c031573d4"
+      ],
+      "questions": 100,
+      "digest": "127dad8cb9541b41900dc4dbfda777dc",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "571ec6530c0d2a3ffea131972fe33f01",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
+    },
+    {
+      "lane": "0920",
+      "code": "ECN 202",
+      "department": "Economics and Development Studies",
+      "exam": "d8202208-1208-4920-a202-000000000001",
+      "resource": "d8202208-1208-4920-a202-000000000002",
+      "slug": "ecn-202-introduction-to-microeconomics-ii",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ecn-202-introduction-to-microeconomics-ii",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "6a72da88-dcfb-41b6-bdb4-28766a0af072"
+      ],
+      "questions": 100,
+      "digest": "d6dc192af1aadf640faf44eafcbe7b2f",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "f34e6c1a6052dc493a5630a7cea05c4f",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
+    },
+    {
+      "lane": "0900",
+      "code": "STA 111",
+      "department": "Software Engineering",
+      "exam": "129c0ef6-3f38-5165-b7c2-c3b18f1cb78a",
+      "resource": "ac3c5c53-3ac9-5317-93a2-c2f41f0e1c6a",
+      "slug": "sta-111-descriptive-statistics-data-analysis-lab",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/sta-111-descriptive-statistics-data-analysis-lab",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "e5bda8a8-b6c5-4297-9554-d3213cb05cf9"
+      ],
+      "questions": 100,
+      "digest": "cd30418d9d2babebbbdea7ef601ceb19",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "49a8d23439c358f6902dedd366c965d0",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-software-engineering/",
+      "prior_exam_untouched": "a1112026-1120-4111-8111-202611200111",
+      "scope": "New empirical analysis practice: data quality, conditional shares, unequal bins, grouped quantiles, combined summaries, transformations, time-series and reporting; old broad 50-question bank not counted."
+    },
+    {
+      "lane": "0920",
+      "code": "PRS 207",
+      "department": "Public Relations",
+      "exam": "d8207208-1208-4920-a207-000000000001",
+      "resource": "d8207208-1208-4920-a207-000000000002",
+      "slug": "prs-207-marketing-and-advertising-in-public-relations",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/prs-207-marketing-and-advertising-in-public-relations",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "706b0ca4-02f6-4060-b305-30ef4cd2a1eb"
+      ],
+      "questions": 100,
+      "digest": "bf0d481643204cfc277a634fd9bc96a1",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "5e68a7ba77de5ed2f0bf9a044209cb36",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/",
+      "offline": {
+        "pack_id": "prs-207-marketing-and-advertising-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "digest": "8c621a7e66fa4417d8923d26fd030a6d",
+        "scope": "Two independently authored questions per topic across the exact ten PRS 207 Marketing and Advertising in Public Relations topics; FUOYE Public Relations 200L first semester."
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "MTH 102",
+      "department": "Agricultural Economics And Extension",
+      "exam": "d8102208-1208-4920-a102-000000000001",
+      "resource": "d8102208-1208-4920-a102-000000000002",
+      "slug": "mth-102-calculus-applications-and-numerical-integration",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/mth-102-calculus-applications-and-numerical-integration",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "db747836-bd29-42a6-acd7-e54f7aeea1a2"
+      ],
+      "questions": 100,
+      "digest": "14b97a7287ba8ecfe2a9e3ebef43511c",
+      "reader_md5": "8820421798be0a4f4232d62fc5f8170f",
+      "source": "https://aee.fuoye.edu.ng/programs/",
+      "scope_reference": "https://vc.fuoye.edu.ng/wp-content/uploads/2020/07/Mathematics.pdf#page=37",
+      "scope": "Separate calculus applications and numerical integration; previous 50-item bank not counted.",
+      "offline": {
+        "pack_id": "mth-102-areas-volumes-numerical-integration-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-semester-frozen",
+        "digest": "4ec470976f1cc0318c1d66e7a60ae4dc",
+        "scope": "Two independently authored questions per exact topic for the frozen Agricultural Economics and Extension 100L second-semester calculus applications set.",
+        "content_sources": [
+          "https://openstax.org/books/calculus-volume-2/pages/2-introduction",
+          "https://openstax.org/books/calculus-volume-2/pages/3-6-numerical-integration"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "PAD 208",
+      "department": "Public Administration",
+      "exam": "d8208208-1208-4920-a208-000000000001",
+      "resource": "d8208208-1208-4920-a208-000000000002",
+      "slug": "pad-208-introduction-to-local-government-administration",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/pad-208-introduction-to-local-government-administration",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "e3cf2249-6e1d-4b87-b7bf-72c2db72bee4"
+      ],
+      "questions": 100,
+      "digest": "39b40e89eb68f7ea78419e667c878d8c",
+      "reader_md5": "660c0a657395ae0f983d1e96a9dbffaa",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/",
+      "offline": {
+        "pack_id": "pad-208-local-government-operations-practice-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "digest": "d1bd84d9ba06ba3b23b3563788b8ab93",
+        "scope": "Two independently authored questions per topic across the ten exact PAD 208 Introduction to Local Government Administration guide topics; FUOYE Public Administration 200L second semester."
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "AMS 103",
+      "department": "Public Administration",
+      "exam": "a8103090-1208-4900-a103-000000000001",
+      "resource": "a8103090-1208-4900-a103-000000000002",
+      "slug": "ams-103-applied-office-documents-and-data-workflows",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ams-103-applied-office-documents-and-data-workflows",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "338181d0-8ee7-4733-829b-e00224a5be1b"
+      ],
+      "questions": 100,
+      "digest": "d8505ffe17e43288616ccd2702016dc6",
+      "reader_md5": "5bfe01c56e37851b089f8ba1b16f9749",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/",
+      "scope_reference": "https://fuoye.edu.ng/rt-faculty/faculty-of-template/",
+      "scope": "Separate practical documents, accessibility, spreadsheets and work scenarios. The older broad bank and zero-item row are excluded.",
+      "offline": {
+        "pack_id": "ams-103-applied-office-documents-and-data-workflows-practice-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "digest": "b80032994c6e439c5c163dbfdfc3afa2",
+        "scope": "Original office scenarios across all ten applied documents, accessibility, workflows and spreadsheet topics.",
+        "content_sources": [
+          "https://www.w3.org/WAI/tutorials/tables/",
+          "https://www.w3.org/WAI/tutorials/forms/labels/"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "GST 102",
+      "department": "Computer Engineering",
+      "exam": "b2af6135-cf34-5776-8e50-2215d2b621f5",
+      "resource": "d463d97c-3f0e-5670-a92f-537f62eeb95a",
+      "slug": "gst-102-literary-appreciation-and-critical-writing",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/gst-102-literary-appreciation-and-critical-writing",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "7da3ae37-30db-4db4-9c84-1d5d09ec4a5b"
+      ],
+      "questions": 100,
+      "digest": "a5d4eb39b9b86c68868fb9a133245a1a",
+      "reader_md5": "94e5d10f069a7f024851fcd8dd2a0371",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-engineering/",
+      "scope_reference": "https://vc.fuoye.edu.ng/wp-content/uploads/2020/07/Geology.pdf#page=39",
+      "scope": "Distinct literary appreciation and applied critical writing across prose, poetry and drama. Older banks were preserved and excluded.",
+      "offline": {
+        "pack_id": "gst-102-literary-appreciation-and-critical-writing-practice-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-semester-frozen",
+        "digest": "926165ea82626bf46e3069bec64ca02c",
+        "scope": "Independent original applications spanning all ten exact literary-appreciation and critical-writing topics.",
+        "content_source": "https://openstax.org/books/writing-guide/pages/16-1-an-authors-choices-what-text-says-and-how-it-says-it"
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "GST 103",
+      "department": "Journalism",
+      "exam": "a5103108-1208-4900-a103-000000000001",
+      "resource": "a5103108-1208-4900-a103-000000000002",
+      "slug": "gst-103-applied-document-evidence-audit",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/gst-103-applied-document-evidence-audit",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "74bd4b6a-abd0-4f12-b308-3f61f60f9705"
+      ],
+      "questions": 100,
+      "digest": "ded6382c00d80a55d3ac597ecd84f6d4",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "31850064f37022f8dce33215eca130db",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-journalism-and-media-studies/",
+      "scope": "Applied Use of Library and ICT evidence auditing: archival locators, identifier matching, corrections, claim provenance, accessible handoff and reproducibility. General GST 103 bank unchanged and excluded.",
+      "offline": {
+        "pack_id": "gst-103-applied-document-evidence-audit-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "digest": "2f95e2052df6b15ac8549b92e543e0f3",
+        "scope": "Independent application scenarios across all ten matched evidence-audit topics.",
+        "content_sources": [
+          "https://www.loc.gov/programs/teachers/getting-started-with-primary-sources/guides/",
+          "https://www.crossref.org/documentation/crossmark/version-control-corrections-and-retractions/",
+          "https://www.w3.org/WAI/tutorials/images/decision-tree/"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "FUOYE-HTM 111",
+      "department": "Hospitality And Tourism Management",
+      "exam": "c7311110-1208-4a20-8111-000000000002",
+      "resource": "c7311110-1208-4a20-8111-000000000003",
+      "slug": "fuoye-htm-111-hospitality-accounting",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-htm-111-hospitality-accounting",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "c7311110-1208-4a20-8111-000000000001"
+      ],
+      "questions": 100,
+      "digest": "4f48021d921b558e3506ef131c4713ce",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "4c9d99a5857c8965ee165802828def5c",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+      "offline": {
+        "pack_id": "fuoye-htm-111-hospitality-accounting-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "b0e4f3eb507d5388f0d8122275ec7506",
+        "status": "staged-unpublished",
+        "scope": "Guest charges, folios, recognition, inventory, card settlement, reconciliation, room indicators, contribution, budgets, controls and adjustments."
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "YOR 105",
+      "department": "Linguistics And Languages",
+      "exam": "c7310500-1208-4a20-8105-000000000002",
+      "resource": "c7310500-1208-4a20-8105-000000000003",
+      "slug": "yor-105-introduction-to-yoruba-sociolinguistics-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/yor-105-introduction-to-yoruba-sociolinguistics-i",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "c7310500-1208-4a20-8105-000000000001"
+      ],
+      "questions": 100,
+      "digest": "29ad8e8805009519662adaceeb9192ae",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "f3f167a255645ca3341c2a9c59599d5b",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "scope": "Yoruba stream, representative introductory sociolinguistics applications; no claim of an official syllabus or past questions.",
+      "offline": {
+        "pack_id": "yor-105-yoruba-sociolinguistics-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "6e3fc3e378df9590eeb11456a854cda1",
+        "status": "staged-unpublished-awaiting-app-delivery-check"
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "REL 101",
+      "official_title": "Hebrew Grammar",
+      "department": "Religious Studies",
+      "exam": "c7410110-1208-4a20-8101-000000000002",
+      "resource": "c7410110-1208-4a20-8101-000000000003",
+      "slug": "rel-101-hebrew-grammar",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/rel-101-hebrew-grammar",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c7410110-1208-4a20-8101-000000000001"
+      ],
+      "questions": 100,
+      "digest": "bc2fc819ec03ff05cfcd64b7a806ace7",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "bank_json_md5": "e93b32fa7cda4586bc153c0d654f01f8",
+      "reader_md5": "21be972398d70c0920855beecc31c31d",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
+      "scope": "Representative introductory Biblical Hebrew grammar, not official past questions or a detailed FUOYE syllabus.",
+      "offline": {
+        "pack_id": "rel-101-hebrew-grammar-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "digest": "0482e434386ae32ebe96f2ea3d5e0413",
+        "content_sources": [
+          "https://assets.cambridge.org/97805217/12842/excerpt/9780521712842_excerpt.pdf",
+          "https://hebrew.laits.utexas.edu/drupal/themes/hebrewgrid/bh/bhonline/grammar/agreement.pdf",
+          "https://uhg.readthedocs.io/en/latest/"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "RES 108",
+      "official_title": "Introducing Asian Religions",
+      "department": "Religious Studies",
+      "exam": "c7410800-1208-4a20-8108-000000000002",
+      "resource": "c7410800-1208-4a20-8108-000000000003",
+      "slug": "res-108-introducing-asian-religions",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/res-108-introducing-asian-religions",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "c7410800-1208-4a20-8108-000000000001"
+      ],
+      "questions": 100,
+      "digest": "5fed64a550da5a5e72cd74d71c556fe1",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "9bf0bd549c1c8caac859fc6957855902",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
+      "scope": "Original representative Religious Studies practice, not official past questions or a detailed FUOYE syllabus.",
+      "offline": {
+        "pack_id": "res-108-introducing-asian-religions-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "515277274390a86d302aa3ebdf14d208",
+        "status": "staged-unpublished-awaiting-semester-release-and-app-delivery-check",
+        "content_sources": [
+          "https://openstax.org/books/introduction-sociology-3e/pages/15-2-world-religions",
+          "https://asia.si.edu/education/educator-resources/encountering-religion-in-asian-art/",
+          "https://pluralism.org/jainism",
+          "https://pluralism.org/sikhism",
+          "https://www.metmuseum.org/essays/shinto",
+          "https://www.iranicaonline.org/articles/ataskada/"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "LIN 110",
+      "official_title": "Styles in Communication",
+      "department": "Linguistics And Languages",
+      "exam": "11010400-1208-4a20-8110-000000000002",
+      "resource": "11010400-1208-4a20-8110-000000000003",
+      "slug": "lin-110-styles-in-communication",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/lin-110-styles-in-communication",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "11010400-1208-4a20-8110-000000000001"
+      ],
+      "questions": 100,
+      "digest": "77ac545a3b1ea927fa788ebadf19743b",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "ca193659ae4a52ea4e830826978647ce",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "scope": "Original applied style, register and communication practice, not official past questions or a verified detailed syllabus.",
+      "offline": {
+        "pack_id": "lin-110-styles-in-communication-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "3b9c5b5c86c34358114bb70d26c02e33",
+        "status": "staged-unpublished-awaiting-semester-release-and-app-delivery-check",
+        "content_sources": [
+          "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/business_writing_for_administrative_and_clerical_staff/general_guidelines.html"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "FRN 104",
+      "official_title": "French Alphabets and Orthography II",
+      "department": "Linguistics and Languages",
+      "exam": "f7210400-1208-4a20-8104-000000000002",
+      "resource": "f7210400-1208-4a20-8104-000000000003",
+      "slug": "frn-104-french-alphabets-and-orthography-ii",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/frn-104-french-alphabets-and-orthography-ii",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "f7210400-1208-4a20-8104-000000000001"
+      ],
+      "questions": 100,
+      "digest": "ca8fff3721528a847ddf507e06940d33",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "4cab5eee762656c0d1c535d70d824419",
+      "topics": [
+        "Accents",
+        "Consonants",
+        "Tréma and ligatures",
+        "Elision",
+        "Initial h",
+        "Hyphens",
+        "Capitals and punctuation",
+        "Agreement",
+        "Homophones",
+        "Proofreading"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "scope": "Official FUOYE course identity; independent applied practice, not official past questions or a verified detailed syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "reader_sections": 10
+      },
+      "offline": {
+        "pack_id": "frn-104-french-orthography-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "a05fa93b1db818d807554ad369c37721",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://www.academie-francaise.fr/questions-de-langue",
+          "https://vitrinelinguistique.oqlf.gouv.qc.ca/21745/lorthographe/elision-et-apostrophe/elision-interdite",
+          "https://vitrinelinguistique.oqlf.gouv.qc.ca/21438/la-typographie/majuscules/regles-generales-demploi-de-la-majuscule/accents-tremas-et-cedilles-aux-lettres-majuscules"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "PHL 109",
+      "official_title": "Philosophy and Society",
+      "department": "Philosophy",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "exam": "d7310900-1208-4a20-8109-000000000002",
+      "resource": "d7310900-1208-4a20-8109-000000000003",
+      "slug": "phl-109-philosophy-and-society",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/phl-109-philosophy-and-society",
+      "catalog_ids": [
+        "d7310900-1208-4a20-8109-000000000001"
+      ],
+      "questions": 100,
+      "digest": "60360377d49b77ee42920f590d226fdb",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "6f78e0233e52eff8cb54b64d203de498",
+      "topics": [
+        "Social facts and kinds of questions",
+        "Social norms and conventions",
+        "Roles, rules and institutions",
+        "Agency and social constraint",
+        "Testimony, trust and expertise",
+        "Credibility and epistemic exclusion",
+        "Collective action and cooperation",
+        "Collective responsibility and repair",
+        "Custom, social criticism and revision",
+        "Public reasoning and disagreement"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/",
+      "scope": "Distinct original applied social philosophy on social norms and institutions, testimony, cooperation and group responsibility, not an official past-question bank.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true
+      },
+      "offline": {
+        "pack_id": "phl-109-philosophy-and-society-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "341fda6416df3d880d48bfb10bb6acc6",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-philosophy/",
+          "https://plato.stanford.edu/entries/social-norms/",
+          "https://plato.stanford.edu/entries/social-institutions/",
+          "https://plato.stanford.edu/entries/epistemology-social/",
+          "https://plato.stanford.edu/entries/testimony-episprob/",
+          "https://plato.stanford.edu/entries/collective-responsibility/"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "HIS 116",
+      "official_title": "Archaeology of Nigeria (Theory)",
+      "department": "History And International Studies",
+      "exam": "d7311600-1208-4a20-8116-000000000002",
+      "resource": "d7311600-1208-4a20-8116-000000000003",
+      "slug": "his-116-archaeology-of-nigeria-theory",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/his-116-archaeology-of-nigeria-theory",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "d7311600-1208-4a20-8116-000000000001"
+      ],
+      "questions": 100,
+      "digest": "46dc221f8b7372952823cd3b02620a9b",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "9f2a94c0868bc72e79af2ea07a8087b1",
+      "topics": [
+        "Evidence, context and association",
+        "Stratigraphy and formation processes",
+        "Relative and calendar dating",
+        "Ceramics, classification and circulation",
+        "Metal and craft sequences",
+        "Nok, chronology and cultural labels",
+        "Ile-Ife and glass-working",
+        "Igbo-Ukwu and comparisons",
+        "Environmental evidence and sampling",
+        "Literature, heritage and accountable interpretation"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
+      "scope": "Original evidence and interpretation practice for the officially listed 100-level theory course, not HIS 106 practical, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-14 00:43:31.434148"
+      },
+      "offline": {
+        "pack_id": "his-116-archaeology-of-nigeria-theory-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "5762cd28e1b5301e4dbc3defcd31b0c7",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
+          "https://doi.org/10.3213/2191-5784-10297",
+          "https://link.springer.com/article/10.1007/s00334-022-00902-0",
+          "https://www.cambridge.org/core/journals/antiquity/article/abs/ileife-and-igbo-olokun-in-the-history-of-glass-in-west-africa/271A101DC136996C91364464ED61A258",
+          "https://www.cambridge.org/core/journals/journal-of-african-history/article/abs/dating-problems-at-igoboukwu/2033B9D190CAB0F47E4E0A1F59ADEA81",
+          "https://www.nps.gov/subjects/archeology/index.htm"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "KHE 107",
+      "official_title": "Skill Development and Techniques of Sports and Games",
+      "department": "Health Education",
+      "exam": "d7e10700-1208-4a20-8107-000000000002",
+      "resource": "d7e10700-1208-4a20-8107-000000000003",
+      "slug": "khe-107-skill-development-and-techniques-of-sports-and-games",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/khe-107-skill-development-and-techniques-of-sports-and-games",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "d7e10700-1208-4a20-8107-000000000001"
+      ],
+      "questions": 100,
+      "digest": "f1f2dba0dc702c0656ac8a3ac8cf36c5",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "8b0473203783823343177ca1883fc0bc",
+      "topics": [
+        "Movement foundations",
+        "Balance and coordination",
+        "Sending skills",
+        "Receiving and controlling objects",
+        "Target, net and striking games",
+        "Invasion games and teamwork",
+        "Learning progression and practice design",
+        "Feedback and assessment",
+        "Inclusion and fair participation",
+        "Safe organisation and session planning"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-health-education/",
+      "scope": "FUOYE Health Education Year One first semester, 2 credits. Independent original representative sport skills and games pedagogy, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-14 12:40"
+      },
+      "offline": {
+        "pack_id": "khe-107-skill-development-and-techniques-of-sports-and-games-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "7fdcaa24e358b8a491d031e6b695712b",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-health-education/",
+          "https://www.ausport.gov.au/schools/resource-hub/p4l",
+          "https://www.ausport.gov.au/schools/resource-hub/p4l/how-to-use-the-cards",
+          "https://www.unesco.org/en/quality-physical-education"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "ENG 215",
+      "official_title": "Engineering Graphics and Solid Modelling",
+      "department": "Civil Engineering",
+      "exam": "e6a21500-1208-4a20-8215-000000000002",
+      "resource": "e6a21500-1208-4a20-8215-000000000003",
+      "slug": "eng-215-engineering-graphics-and-solid-modelling",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/eng-215-engineering-graphics-and-solid-modelling",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "97741953-5edf-42f4-aa28-8465e99d4e82"
+      ],
+      "questions": 100,
+      "digest": "82ff5f498f967ab33fc3bb8ebbfcd38c",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "c270e54d6e1520190d78fa2a2ff41c8a",
+      "topics": [
+        "Orthographic views and projection",
+        "Pictorial representation and scale",
+        "Line conventions and sections",
+        "Dimensioning and tolerances",
+        "Sketch constraints and intent",
+        "Solid features and construction methods",
+        "Dimensions, feature history and references",
+        "Assembly representation and reconciliation",
+        "Model checks, drawing sheets and revision",
+        "Applied spatial reasoning and feature decisions"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/",
+      "scope": "FUOYE Civil Engineering Year Two first semester, 2 credits. Original engineering graphics and CAD model practice focused on constraints, part and assembly operations, and validation, not official past questions. Not mapped to Computer Engineering ENG 215 or Civil Engineering MEE 102.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-14 21:41"
+      },
+      "offline": {
+        "pack_id": "eng-215-civil-engineering-graphics-and-solid-modelling-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "5f66df3b7d304ef40c35e80ec9047ee2",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/",
+          "https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/pages/related-resources/drawing_and_sketching/",
+          "https://help.autodesk.com/cloudhelp/ENU/Fusion-Model/files/SLD-CREATE-SOLID-FROM-SKETCH.htm",
+          "https://help.autodesk.com/cloudhelp/ENU/Fusion-Sketch/files/GUID-420D81EA-80DF-431D-8386-9AF31698005B.htm"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "HIS 106",
+      "official_title": "Archaeology of Nigeria (Practical)",
+      "department": "History and International Studies",
+      "exam": "d7310600-1208-4a20-8106-000000000002",
+      "resource": "d7310600-1208-4a20-8106-000000000003",
+      "slug": "his-106-archaeology-of-nigeria-practical",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/his-106-archaeology-of-nigeria-practical",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "d7310600-1208-4a20-8106-000000000001"
+      ],
+      "questions": 100,
+      "digest": "bf4ac8d3b77138b0e6f06d6e59f2930a",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "f83facc9a3de082500a8821ed42deb9c",
+      "topics": [
+        "Context, questions and practical evidence",
+        "Plans, sections and photographic records",
+        "Stratigraphy and formation processes",
+        "Survey, visibility and selection bias",
+        "Context records, labels and data chains",
+        "Handling and classifying material",
+        "Sample integrity and chronological interpretation",
+        "Counting, proportions and comparison",
+        "Heritage care, community and access",
+        "A defensible report and retrievable archive"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
+      "scope": "FUOYE History and International Studies Year One second semester, two credits. Original simulated practical records and approved collections, distinct from HIS 116 Theory; not past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-15 05:41"
+      },
+      "offline": {
+        "pack_id": "his-106-archaeology-of-nigeria-practical-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "1191d66e54bfe252c124374099539147",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
+          "https://historicengland.org.uk/content/docs/research/historic-england-archaeological-recording-manual-2018",
+          "https://historicengland.org.uk/images-books/publications/radiocarbon-dating-chronological-modelling/",
+          "https://www.archaeologists.net/work/standards"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "PHL 112",
+      "official_title": "Philosophy and Culture",
+      "department": "Philosophy",
+      "exam": "d7f11200-1208-4a20-8112-000000000002",
+      "resource": "d7f11200-1208-4a20-8112-000000000003",
+      "slug": "phl-112-philosophy-and-culture",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/phl-112-philosophy-and-culture",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "d7f11200-1208-4a20-8112-000000000001"
+      ],
+      "questions": 100,
+      "digest": "d46121b41cf8e0edee4bc2bf18108f7f",
+      "reader_md5": "eec5aa4083f19e2b04a49b45f153c54f",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/",
+      "source_notes": "Official FUOYE Philosophy course table line 419, 100L second semester, 2 units. Independent applied practice, not official past questions; different subject from PHL 114 Methods of Rational Inquiry.",
+      "offline_pack": {
+        "id": "phl-112-philosophy-and-culture-offline-v1",
+        "version": 1,
+        "questions": 20,
+        "digest": "37a83be980580fe8b6f3b84fa5676f9b",
+        "status": "private"
+      }
+    }
+  ],
+  "incomplete_candidates": []
+}
