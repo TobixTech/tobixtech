@@ -1,0 +1,975 @@
+{
+  "date": "2026-12-07",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished private prep, do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "ECN 103",
+      "exam": "32a05312-d4ef-41e1-a62a-bba411a225c3",
+      "resource": "8949a11f-7f88-44c3-9fd4-0a567c09bfef",
+      "slug": "ecn-103-introductory-mathematics-for-economists-i",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "248674d8-ba3c-41cb-90a1-561a76e53251"
+      ],
+      "questions": 100,
+      "digest": "d9fdc0f94fb6b007c45e63c40126fe61",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
+    },
+    {
+      "lane": "0900",
+      "code": "BCH 201",
+      "exam": "07bc2010-74ec-4f65-9f44-904d20cbac0d",
+      "resource": "07bc2011-eaeb-49e3-bf92-9fa61ce78424",
+      "slug": "bch-201-general-biochemistry-i",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "48ec693e-935b-4a1c-b202-c2ef12ec92b8"
+      ],
+      "questions": 100,
+      "digest": "1cf5a16ac3500fd8bac8408dbe22df03",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-biochemistry/"
+    },
+    {
+      "lane": "0900",
+      "code": "BUS 101",
+      "exam": "3cbaa0f4-0a1a-5504-b8d1-0d32d4307829",
+      "resource": "dca87216-7cff-5877-a09f-ad63cd0c06f2",
+      "slug": "bus-101-introduction-to-business-i",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "58ea49b1-ec39-4915-a681-e3c9c1486277"
+      ],
+      "questions": 100,
+      "digest": "22640124b2b33acc630520b96d1f49ad",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "offline": {
+        "pack_id": "bus-101-introduction-to-business-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "20f33fd33c2a4bbc07102e5c58b2fdc5",
+        "status": "published-in-database-app-delivery-unverified",
+        "content_sources": [
+          "https://openstax.org/books/introduction-business/pages/preface"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "FUOYE-CYB 205",
+      "exam": "9589ebc4-e9e0-44c3-92a8-82ff5e05dbdb",
+      "resource": "bf07d9f0-1f46-4c6b-a03e-dc943019c0c0",
+      "slug": "fuoye-cyb-205-fundamental-of-computer-networks",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "744401eb-9c37-4d2f-8c7f-ee268af85020"
+      ],
+      "questions": 100,
+      "digest": "798cefe804336b603c0d31339fb634fe",
+      "reader_md5": "fb5bb4d7df0fe19d194f0566b81912e4",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-cyber-security/"
+    },
+    {
+      "lane": "0900",
+      "code": "FSS 102",
+      "exam": "bf58fc73-4ff7-48aa-8266-a68387c00075",
+      "resource": "14684c08-b003-46f9-876d-f1ab0f99f391",
+      "slug": "fss-102-mathematics-for-social-scientists",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "b837186f-5029-441d-b892-760580acbc5b"
+      ],
+      "questions": 100,
+      "digest": "a9bf929f0c9293b57d64e689e19f7ed8",
+      "reader_md5": "9e1eaf21133c8a86c1dace167146acf0",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
+    },
+    {
+      "lane": "0900",
+      "code": "MCB 102",
+      "exam": "5aea467b-dd7a-4ec6-a633-94e698e8dd36",
+      "resource": "93047b0b-bd1a-4194-9b5b-7fe61b513eaf",
+      "slug": "mcb-102-introductory-microbiology",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "848488af-cda9-4a10-83bf-376e984cfb24"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-microbiology/",
+      "digest": "2120d240fbab4a3ff2281e70ca4d98d7",
+      "reader_md5": "9435c3f588ad4bb1df2c5b1b6f3a1401"
+    },
+    {
+      "lane": "0900",
+      "code": "COS 409",
+      "exam": "4a54d085-f8f8-4191-aa07-5546ca34a409",
+      "resource": "d707a2f7-c17d-493f-ab64-295928d7c409",
+      "slug": "cos-409-research-methodology-and-technical-report-writing",
+      "frozen": false,
+      "level": 400,
+      "semester": "first",
+      "catalog_ids": [
+        "25a3a0ae-7128-4d03-b977-c3d8166bd35c"
+      ],
+      "questions": 100,
+      "digest": "e7be7f3938246345c0241f8b6a991dd2",
+      "reader_md5": "8ae308b352e765e0f94d0aad7ce75272",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-software-engineering/"
+    },
+    {
+      "lane": "0900",
+      "code": "SOC 102",
+      "exam": "c835e8ab-2949-4610-a0cc-58361840009c",
+      "resource": "59a3a0a9-096d-4e20-8a42-381cb59d12c6",
+      "slug": "soc-102-introduction-to-sociology-ii",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "30d845ad-1f91-4251-8e2b-7a24890ce8dd"
+      ],
+      "questions": 100,
+      "digest": "39d1332a5d0ad85f3b7053255a5bb25a",
+      "reader_md5": "eb59d66edae740ae029a7e998ade5e70",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
+    },
+    {
+      "lane": "0900",
+      "code": "ACC 214",
+      "exam": "ea6cbedb-430c-4c4f-9486-a116c9cd2fb8",
+      "resource": "362a0e88-f1f8-4e74-bfbc-b5953d5dbb92",
+      "slug": "acc-214-business-regulations-and-control",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "92c810ba-1466-430e-8d62-eb66b77cb6e6"
+      ],
+      "questions": 100,
+      "digest": "9f77183fae95c7f0099caa2d496cfff4",
+      "reader_md5": "55cba5c2ea3bb4e100cfc45aa875b9b7",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/"
+    },
+    {
+      "lane": "0900",
+      "code": "ENT 101",
+      "exam": "c746b271-6754-418d-a34c-51bfb97d4101",
+      "resource": "2204e75b-079b-4b6f-a87e-6983c40bd101",
+      "slug": "ent-101-applied-campus-venture-validation",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "46fa9ca8-7044-4d0e-8409-61050683e0b2"
+      ],
+      "questions": 100,
+      "reader_md5": "ef008db64cd850880afbb28c2141bba1",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-software-engineering/",
+      "digest": "1d74309ce1a5077595832160b89b0f35"
+    },
+    {
+      "lane": "0920",
+      "code": "MTH 104",
+      "exam": "17440beb-e46b-4a94-b346-e04b68841b7f",
+      "resource": "acd98aac-e3e9-4c61-8114-bf15117341e9",
+      "slug": "mth-104-elementary-mathematics-iv",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "fad3a65e-a796-4428-8635-ff0069203d60"
+      ],
+      "questions": 100,
+      "digest": "3cc3ba3084fd4f7c8148aefb85a13c8d",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "ECO 102",
+      "exam": "0adf2fd4-f6dd-4f3a-9f48-4f371fe5afb4",
+      "resource": "6083e9e0-a9bb-4e21-a28c-95a37bedd619",
+      "slug": "eco-102-principles-of-economics-ii",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "8dddb098-962a-4dfa-a244-46f7a75bb7c8"
+      ],
+      "questions": 100,
+      "digest": "8b484b3cac27683c211ee2eb7970512f",
+      "reader_md5": "377e9ac9bfb83600b5e0a8d3dab885e1",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/"
+    },
+    {
+      "lane": "0920",
+      "code": "ENG 217",
+      "exam": "61b56e89-b998-4831-8b13-2ef60c25db60",
+      "resource": "e86630c9-4568-462a-ac7c-db0ac1ef837a",
+      "slug": "eng-217-fundamentals-of-fluid-mechanics",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "16216a2f-1777-43c6-8613-24abe433fb47"
+      ],
+      "questions": 100,
+      "digest": "f0ecf913f967a4c88517b9a331b174cd",
+      "reader_md5": "aa20cd38bb57cc2e24b8a9af56dfaf7a",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "PAD 302",
+      "exam": "9026e1d0-3607-43c1-9154-7530513c6c20",
+      "resource": "fd8baf65-befd-4ad3-9871-f04736f74c7c",
+      "slug": "pad-302-administrative-behaviour",
+      "frozen": true,
+      "level": 300,
+      "semester": "second",
+      "catalog_ids": [
+        "61178d7b-7e42-4ec5-952d-028f9793f0f7"
+      ],
+      "questions": 100,
+      "digest": "db5a1a2c2fa00d65076bba35ca0591cd",
+      "reader_md5": "869584360d24ed7ce8b963415be56476",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/"
+    },
+    {
+      "lane": "0920",
+      "code": "ACC 305",
+      "exam": "334ae580-55fc-4a5d-9f3a-5a515a8eb305",
+      "resource": "7327d9be-5d82-428e-ada8-4f5e15bf8305",
+      "slug": "acc-305-auditing-assurance-and-investigation-i",
+      "frozen": false,
+      "level": 300,
+      "semester": "first",
+      "catalog_ids": [
+        "f9d1870f-89fe-46a7-b985-fb0646b7880f"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/",
+      "digest": "2ff66e424e2b1919f811572e6adf6dd7",
+      "reader_md5": "3fc59a3ce7644727b7e1bbc07d3137c1"
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-JMS 312",
+      "exam": "51f49257-1b29-444a-967a-172df5245984",
+      "resource": "e27ce95f-70e7-4cb2-96ac-e685762a60b2",
+      "slug": "fuoye-jms-312-new-media-applications-in-journalism-practice",
+      "frozen": true,
+      "level": 300,
+      "semester": "second",
+      "catalog_ids": [
+        "6c363635-c886-4c74-ae03-0e0c644bb882"
+      ],
+      "questions": 100,
+      "digest": "90fe59c27d16c91e28b5bd13067a703c",
+      "reader_md5": "0e2c177607fa46b32123b0943443425a",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-ADV 115",
+      "exam": "59d282ad-5886-4abb-94a9-3f18a046a867",
+      "resource": "a191dd7a-ade2-40eb-a693-482f422e46cd",
+      "slug": "fuoye-adv-115-affiliate-marketing",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "bdc24572-e728-4ede-9113-ca710cb9a49c"
+      ],
+      "questions": 100,
+      "digest": "133978f5703cca3930fc9d5b4509e4ea",
+      "reader_md5": "1c4a74fe76a611704703e1660b92c88a",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+    },
+    {
+      "lane": "0920",
+      "code": "PHY 101",
+      "exam": "36037b2f-c3c0-48ca-bcc2-85779f21c101",
+      "resource": "480b485f-684f-4e27-b1de-446637787101",
+      "slug": "phy-101-vectors-rotation-and-thermal-physics",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "107785fe-a0e3-4ba9-aeba-70ab6a35b323"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-physics/",
+      "digest": "7f2e200b6b57255ba1931d29d0bf368b",
+      "reader_md5": "f04535e81e8fd36cb44c3cf04b02c088",
+      "offline": {
+        "pack_id": "phy-101-vectors-rotation-and-thermal-physics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "9c9c6931ef61cfd10bf5708bfbf1b5c9",
+        "status": "staged-unpublished",
+        "scope": "Independent 100-level mechanics, fluids, oscillations and thermal physics practice matching the exact published Physics set.",
+        "content_sources": [
+          "https://openstax.org/details/books/university-physics-volume-1",
+          "https://openstax.org/details/books/university-physics-volume-2"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "CHM 101",
+      "exam": "873c56d2-4450-43b3-9fc5-58e6552ad1a4",
+      "resource": "751ba651-37e0-493e-b098-d943e5b862a0",
+      "slug": "chm-101-quantitative-general-chemistry-i",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "cd13d53c-07b3-4622-b3d9-6504736cad96"
+      ],
+      "questions": 100,
+      "digest": "aaa2b9bb38dedcd2e38efb7a4d86a9b4",
+      "reader_md5": "41f9229311184efd4b3b447575338d28",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-software-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "AGR 201",
+      "exam": "7a3b163a-6113-4a71-bc2d-062f6dcf6370",
+      "resource": "e4786b2f-df82-4497-8868-103af94c0b9c",
+      "slug": "agr-201-general-agriculture",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "126059d8-0f33-4f97-9a11-aa2c2fffdd59"
+      ],
+      "questions": 100,
+      "digest": "5dd8a8ec978e6ba58f3081f77a329fcb",
+      "reader_md5": "02e84c285915c57b6996756cec6c802f",
+      "source": "https://aee.fuoye.edu.ng/programs/"
+    },
+    {
+      "lane": "0920",
+      "code": "CVE 212",
+      "exam": "5e4aa8fe-8fbc-4301-bfde-c41de90ab8f2",
+      "resource": "e88e8fb6-7325-425f-86fc-8bd59f332d3c",
+      "slug": "cve-212-concrete-and-concrete-works",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "b4aef376-84ce-4036-9b34-f4bcae6ee585"
+      ],
+      "questions": 100,
+      "reader_md5": "e93924965028efda6a10dab00f7f7cca",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/",
+      "digest": "e236b2964b4ef5db2ee7b6ab79fe713d"
+    },
+    {
+      "lane": "0920",
+      "code": "FIN 205",
+      "department": "Banking And Finance",
+      "exam": "f205ac07-1207-46f2-8205-000000000001",
+      "resource": "f205ac07-1207-46f2-8205-000000000002",
+      "slug": "fin-205-business-statistics-original-practice",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "ea2623b1-4fb5-46b7-8fab-2a637d60b524"
+      ],
+      "questions": 100,
+      "digest": "9fc5aefcedd4fffad6245d175706c17f",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "70613302eafb13fd9b286e57283f0b65",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/",
+      "offline": {
+        "pack_id": "fin-205-business-statistics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "ce6aa4a5d5f25cc986fe4ee8632df4be",
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "scope": "Exact FIN 205 200L first-semester Banking and Finance bank's ten topics, independent business examples.",
+        "content_sources": [
+          "https://openstax.org/books/introductory-business-statistics-2e/pages/1-introduction"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "ENG 202",
+      "department": "Civil Engineering",
+      "exam": "e202ce07-1207-46f2-8202-000000000001",
+      "resource": "e202ce07-1207-46f2-8202-000000000002",
+      "slug": "eng-202-engineering-mathematics-ii-civil-original-practice",
+      "frozen": true,
+      "level": 200,
+      "semester": "second",
+      "catalog_ids": [
+        "9b7c3336-6c22-4a85-a784-94e15674c5a7"
+      ],
+      "questions": 100,
+      "digest": "f352457738cc2933ea9ad447bba17e61",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "9b79ae5af761c1ca1cde978c8f20c5ad",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-civil-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "COS 102",
+      "department": "Computer Science",
+      "exam": "c102ca07-1207-46f2-8102-000000000001",
+      "resource": "c102ca07-1207-46f2-8102-000000000002",
+      "slug": "cos-102-applied-problem-solving-and-program-tracing",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "a172cd09-5421-4def-8438-8609af2518bf"
+      ],
+      "questions": 100,
+      "previous_bank_excluded": "c0522026-1120-4102-8102-202611200102",
+      "previous_question_count": 50,
+      "digest": "2130ce13aca3b2173acfff16a451f6f9",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "70ae29371f5e5bcc986f257390f4aae6",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-science/"
+    },
+    {
+      "lane": "0920",
+      "code": "PHY 102",
+      "department": "Physics",
+      "exam": "a102af07-1207-46f2-8102-000000000001",
+      "resource": "a102af07-1207-46f2-8102-000000000002",
+      "slug": "phy-102-electricity-magnetism-and-measurement-applied-practice",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "fa8e1735-2393-4e21-825d-1a4de5596975"
+      ],
+      "questions": 100,
+      "previous_bank_excluded": "f1022026-1120-4120-8120-202611200102",
+      "previous_question_count": 50,
+      "digest": "417cc790a32d1893ecfe134e2415f23e",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "3f7d2026443bd17a55c14928bcdd09b0",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-physics/"
+    },
+    {
+      "lane": "0920",
+      "code": "GST 104",
+      "department": "Computer Engineering",
+      "exam": "a104ca07-1207-46f2-8104-000000000001",
+      "resource": "a104ca07-1207-46f2-8104-000000000002",
+      "slug": "gst-104-nigerian-heritage-evidence-and-stewardship",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "712adf9f-7354-4216-8541-50d0f19dae33"
+      ],
+      "questions": 100,
+      "previous_banks_excluded": [
+        "2c1779d3-b0f2-638d-7c6e-84e084046709",
+        "433ce9b5-ffdb-a533-4fda-b3732d1d9661",
+        "a1042026-1120-4104-8104-202611200204"
+      ],
+      "previous_question_count": 117,
+      "digest": "e3b8dd5610144070337a9efc209ff7bf",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "1e8648ed909741a167c18034f50138db",
+      "offline_pack": {
+        "id": "gst-104-heritage-evidence-and-stewardship-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "0bb6a431284e63cb2bad52f7e780af35",
+        "provenance": "independently-authored-offline-practice"
+      },
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-engineering/"
+    },
+    {
+      "lane": "0920",
+      "code": "BIO 204",
+      "department": "Anatomy",
+      "exam": "204b10ca-1207-4204-8204-000000000001",
+      "resource": "204b10ca-1207-4204-8204-000000000002",
+      "slug": "bio-204-biostatistics-working-with-evidence",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/bio-204-biostatistics-working-with-evidence",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "8299f1bc-4738-48c3-ba44-872817da6a32"
+      ],
+      "questions": 100,
+      "digest": "0ed9a11e8ebdf142334ca98385c487d3",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "0cf84db9e0880c53098e9a1c5154b08e",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-anatomy/",
+      "scope_reference": "https://openstax.org/books/introductory-statistics-2e/pages/1-introduction",
+      "offline": {
+        "pack_id": "bio-204-biostatistics-evidence-practice-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "staged-unpublished-semester-frozen",
+        "digest": "389f9ef8661679de10dcfa82d5bbbb55",
+        "scope": "BIO 204 | Anatomy 200L second semester | independent applied sampling, risk, inference and reporting practice"
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "ECN 207",
+      "department": "Economics and Development Studies",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "b28f3eef-dadf-49ac-ab48-130e9c4c77d6"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "offline": {
+        "pack_id": "ecn-207-structure-of-nigerian-economy-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "f1d9caf52064454e367cc9dcdc8c7594",
+        "status": "staged-unpublished-awaiting-app-delivery-check",
+        "scope": "Original practice in value added, growth and rebasing, sector composition, farming and distribution, informal activity and labour, trade and currency, public accounts, and interpretation. Representative coverage; not official past questions.",
+        "content_sources": [
+          "https://www.nigerianstat.gov.ng/page/gdp-methodology",
+          "https://www.nigerianstat.gov.ng/page/nlfs-faq",
+          "https://microdata.nigerianstat.gov.ng/index.php/catalog/147/download/1256/GDP_Rebasing_2025_%20Final.pdf"
+        ]
+      },
+      "exam": "ec0207a0-1207-4a20-8207-000000000001",
+      "resource": "ec0207a0-1207-4a20-8207-000000000002",
+      "slug": "ecn-207-structure-of-nigerian-economy-i-reading-economic-evidence",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ecn-207-structure-of-nigerian-economy-i-reading-economic-evidence",
+      "questions": 100,
+      "digest": "11ae6deeec0355e65dfda834a0eb8f05",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "8bc92368d36633f16186466ad8166659",
+      "scope": "Original representative applications and analysis for the verified FUOYE course; not official past questions."
+    },
+    {
+      "lane": "0920",
+      "code": "MLS 101",
+      "exam": "c7310100-1207-4a20-8101-000000000002",
+      "resource": "c7310100-1207-4a20-8101-000000000003",
+      "slug": "mls-101-scope-and-applications-of-medical-laboratory-science",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/mls-101-scope-and-applications-of-medical-laboratory-science",
+      "frozen": false,
+      "level": 100,
+      "semester": "first",
+      "catalog_ids": [
+        "c7310100-1207-4a20-8101-000000000001"
+      ],
+      "questions": 100,
+      "digest": "c6ab93ed4caf6993ca9996d08bf0f4ce",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "cf31fb449c2b6adc71eed8cdefcb626a",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-medical-laboratory-science/",
+      "scope": "Medical Laboratory Science, original introductory applications and quality systems; not official past questions.",
+      "offline": {
+        "pack_id": "mls-101-laboratory-scope-and-quality-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "f63b3dac25e897e62790dd28a2d1828c",
+        "status": "staged-unpublished-awaiting-app-delivery-check"
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "FST 201",
+      "official_title": "Introduction to Food Science & Technology",
+      "department": "Agricultural Economics And Extension",
+      "exam": "f5720100-1207-4a20-8201-000000000002",
+      "resource": "f5720100-1207-4a20-8201-000000000003",
+      "slug": "fst-201-introduction-to-food-science-and-technology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fst-201-introduction-to-food-science-and-technology",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "04d5e340-714d-4541-b1a5-13f0a64ad042"
+      ],
+      "questions": 100,
+      "digest": "431b047ea4788f9062847b9a3a65474c",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "a1c4dfc2850ca2032ad3a1e6371886c8",
+      "source": "https://aee.fuoye.edu.ng/programs/",
+      "scope": "Original representative introductory food-science practice, not official past questions or an official full syllabus.",
+      "offline": {
+        "pack_id": "fst-201-introduction-to-food-science-and-technology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "c884af7ea40507f9ebbb756637e0f6ff",
+        "status": "published-in-database-app-delivery-unverified",
+        "content_sources": [
+          "https://www.fao.org/fao-who-codexalimentarius/codex-texts/codes-of-practice/en/"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "FRN 102",
+      "official_title": "History of French Language in Nigeria",
+      "department": "Linguistics and Languages",
+      "exam": "f7210200-1207-4a20-8102-000000000002",
+      "resource": "f7210200-1207-4a20-8102-000000000003",
+      "slug": "frn-102-history-of-french-in-nigeria",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/frn-102-history-of-french-in-nigeria",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "f7210200-1207-4a20-8102-000000000001"
+      ],
+      "questions": 100,
+      "digest": "ddc474d6d2d38565e32fa872641b99c3",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "f851e31342ede50e0e397b1051643068",
+      "topics": [
+        "Chronology and source dates",
+        "Evidence of school provision",
+        "Immersion design and assessment",
+        "The Badagry institutional model",
+        "Domestic policy and implementation",
+        "Historical synthesis and arguments",
+        "Early Lagos and comparative history",
+        "Contact, mobility and multilingualism",
+        "Regional cooperation and treaty evidence",
+        "Access, staffing and institutional change"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "scope": "FUOYE verified course identity; independently authored representative historic practice, not official past questions. Exact paired reader registration.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "reader_sections": 10,
+        "second_semester_frozen": true
+      },
+      "offline": {
+        "pack_id": "frn-102-history-of-french-in-nigeria-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "72654eca3af1a96a89aa4fab7248acf6",
+        "status": "private-staged-readback-verified"
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-BUD 106",
+      "official_title": "Building Graphics. Letters and Modelling I",
+      "department": "Building",
+      "exam": "b7210600-1207-4a20-8106-000000000002",
+      "resource": "b7210600-1207-4a20-8106-000000000003",
+      "slug": "fuoye-bud-106-building-graphics-letters-and-modelling-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-bud-106-building-graphics-letters-and-modelling-i",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "b7210600-1207-4a20-8106-000000000001"
+      ],
+      "questions": 100,
+      "digest": "8f0332d59366e3487c13948f8ee4b786",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "1905a10ac0bff7140b4eff29f7e4baa3",
+      "topics": [
+        "Sheet identity and information hierarchy",
+        "Scale and units",
+        "Line conventions and graphic weight",
+        "Lettering, notes and leaders",
+        "Plans and orientation",
+        "Elevations and cross-view alignment",
+        "Sections and cut graphics",
+        "Dimensioning and datums",
+        "Pictorial views and simplified models",
+        "Coordination and revision checks"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
+      "scope": "Verified FUOYE course identity; independent representative building drawing and modelling practice, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "reader_sections": 10
+      },
+      "offline": {
+        "pack_id": "fuoye-bud-106-building-graphics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "ab6e7e1d73295cf0b6f8e312d79b2d3b",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/pages/related-resources/drawing_and_sketching/"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "AEB 102",
+      "official_title": "The Mammalian Body",
+      "department": "Animal and Environmental Biology",
+      "level": 100,
+      "semester": "second",
+      "exam": "ae821020-1207-4a20-8102-000000000002",
+      "resource": "ae821020-1207-4a20-8102-000000000003",
+      "slug": "aeb-102-the-mammalian-body",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/aeb-102-the-mammalian-body",
+      "frozen": true,
+      "catalog_ids": [
+        "bab23527-6533-49f6-968a-4ca64eedf35f"
+      ],
+      "questions": 100,
+      "digest": "70486898abf41cead18e592de83b75cd",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "6a49d687a4c939834d00b31ae6407b85",
+      "topics": [
+        "Mammalian traits and organization",
+        "Tissues, skin and thermoregulation",
+        "Skeleton, joints and skeletal muscle",
+        "Digestion and absorption",
+        "Breathing and gas exchange",
+        "Heart, blood and circulation",
+        "Kidneys, water balance and excretion",
+        "Nervous and endocrine coordination",
+        "Mammalian reproduction and development",
+        "Coordinating systems and comparative adaptations"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-and-environmental-biology/",
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
+      },
+      "offline": {
+        "pack_id": "aeb-102-the-mammalian-body-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "46a4583817c102357904633615ea56a6",
+        "status": "private-staged-readback-verified"
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "HIS 108",
+      "official_title": "Africans in the Diaspora from antiquity",
+      "department": "History And International Studies",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "exam": "d7310800-1207-4a20-8108-000000000002",
+      "resource": "d7310800-1207-4a20-8108-000000000003",
+      "slug": "his-108-africans-in-the-diaspora-from-antiquity",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/his-108-africans-in-the-diaspora-from-antiquity",
+      "catalog_ids": [
+        "d7310800-1207-4a20-8108-000000000001"
+      ],
+      "questions": 100,
+      "digest": "9ca72fd9f7f241d88edc9b6c59aee20a",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "c50c4391def70ab5b4cc9f6d383c57c0",
+      "topics": [
+        "Diaspora, mobility and evidence",
+        "Ancient African and Red Sea exchange",
+        "Indian Ocean routes and African-descended communities",
+        "Atlantic trafficking and voyage records",
+        "Slavery, legal status and emancipation",
+        "Resistance, marronage and Haiti",
+        "Creolization, culture and community",
+        "Return, resettlement and later movements",
+        "Historical sources, uncertainty and mapping",
+        "Writing a long-period diaspora comparison"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
+      "scope": "Representative African diaspora history from antiquity through later mobility; independently authored practice, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-14 05:40:55.847995"
+      },
+      "offline": {
+        "pack_id": "his-108-africans-in-the-diaspora-from-antiquity-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "8a9f5fb234036ab34b2f6b6a1755e64a",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
+          "https://whc.unesco.org/en/list/15",
+          "https://www.jstor.org/stable/j.ctvh1dpst",
+          "https://www.si.edu/object/african-communities-karnataka-south-india-live-ie-life-stories-six-siddis-pashington-obeng%3Asiris_sil_1089808",
+          "https://www.slavevoyages.org/blog/faqs/179",
+          "https://history.state.gov/milestones/1784-1800/haitian-rev",
+          "https://www.nps.gov/articles/gullahgeechee.htm",
+          "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/discover-canada/read-online/canadas-history.html",
+          "https://www.archives.gov/research/african-americans/migrations/great-migration",
+          "https://informationwanted.org/",
+          "https://historicengland.org.uk/research/inclusive-heritage/the-slave-trade-and-abolition/sites-of-memory/ending-slavery/slavery-after-1807/"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "PSY 103",
+      "official_title": "Learning Processes",
+      "department": "Psychology",
+      "exam": "c5a10300-1207-4a20-8103-000000000002",
+      "resource": "c5a10300-1207-4a20-8103-000000000003",
+      "slug": "psy-103-learning-processes",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/psy-103-learning-processes",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c5a10300-1207-4a20-8103-000000000001"
+      ],
+      "questions": 100,
+      "digest": "5e26b8605108dbd7981f7caab458ff58",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "c5117d82a3d6abe11d957a6a6c3faa16",
+      "topics": [
+        "Learning, performance and evidence",
+        "Habituation, sensitisation and exposure",
+        "Classical conditioning",
+        "Extinction, generalisation and discrimination",
+        "Operant reinforcement and punishment",
+        "Schedules and shaping",
+        "Observational learning and modelling",
+        "Practice, feedback and retrieval",
+        "Research design, ethics and interpretation",
+        "Motivation, goals and self-regulation"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-psychology/",
+      "scope": "FUOYE Psychology Year One first semester, 2 credits. Representative original psychology of learning, not verified past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-14 17:42"
+      },
+      "offline": {
+        "pack_id": "psy-103-learning-processes-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "f60b5331ec77584b429d37be882fada9",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-psychology/",
+          "https://openstax.org/books/psychology-2e/pages/6-1-what-is-learning",
+          "https://openstax.org/books/psychology-2e/pages/6-3-operant-conditioning",
+          "https://openstax.org/books/psychology-2e/pages/6-4-observational-learning-modeling",
+          "https://pubmed.ncbi.nlm.nih.gov/16507066/",
+          "https://pubmed.ncbi.nlm.nih.gov/16719566/"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "PSY 105",
+      "official_title": "Ethics in Psychology",
+      "department": "Psychology",
+      "exam": "c5a10500-1207-4a20-8105-000000000002",
+      "resource": "c5a10500-1207-4a20-8105-000000000003",
+      "slug": "psy-105-ethics-in-psychology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/psy-105-ethics-in-psychology",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c5a10500-1207-4a20-8105-000000000001"
+      ],
+      "questions": 100,
+      "digest": "abfcf6fc002b3d0fceb967f4e4294236",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "b1f3c3ea98a07277358408e626fe788b",
+      "topics": [
+        "Ethical principles and reasoning",
+        "Consent, comprehension and withdrawal",
+        "Fair participation and power",
+        "Privacy and responsible records",
+        "Risk, benefit and review",
+        "Deception and debriefing",
+        "Competence, measurement and feedback",
+        "Professional roles and conflicts",
+        "Research and publication integrity",
+        "Ethical decision records and accountability"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-psychology/",
+      "scope": "FUOYE Psychology Year One first semester, two credits. Supplementary original case-based practice using comparative academic professional and research ethics sources, not past questions or a statement of Nigerian law.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-15 00:44"
+      },
+      "offline": {
+        "pack_id": "psy-105-ethics-in-psychology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "ed446c7a48fe8858a9a4a34c396b098f",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-psychology/",
+          "https://www.apa.org/ethics/code",
+          "https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "MDH 201",
+      "department": "Medicine and Surgery",
+      "exam": "d7d20100-1207-4a20-8201-000000000002",
+      "resource": "d7d20100-1207-4a20-8201-000000000003",
+      "slug": "mdh-201-history-of-medicine",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/mdh-201-history-of-medicine",
+      "frozen": false,
+      "level": 200,
+      "semester": "first",
+      "catalog_ids": [
+        "d61ee45e-e656-4497-9940-7362870005b1"
+      ],
+      "questions": 100,
+      "digest": "a157eec208cf165b69ddcfc72f2d73a2",
+      "reader_md5": "ecb4244ffdf3a42ca4f59c10b23dd133",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-medicine-and-surgery/",
+      "source_notes": "Verified FUOYE 200L first semester Community Orientation/Psychology listing, 1 unit, line 445. Independent history practice, not official past questions.",
+      "offline_pack": {
+        "id": "mdh-201-history-of-medicine-offline-v1",
+        "version": 1,
+        "questions": 20,
+        "digest": "6f9421253411d82ba6a40965350a21dd",
+        "status": "private"
+      }
+    }
+  ],
+  "incomplete_candidates": []
+}
