@@ -798,6 +798,34 @@
           "https://www.archaeologists.net/work/standards"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "PHL 112",
+      "official_title": "Philosophy and Culture",
+      "department": "Philosophy",
+      "exam": "d7f11200-1208-4a20-8112-000000000002",
+      "resource": "d7f11200-1208-4a20-8112-000000000003",
+      "slug": "phl-112-philosophy-and-culture",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/phl-112-philosophy-and-culture",
+      "frozen": true,
+      "level": 100,
+      "semester": "second",
+      "catalog_ids": [
+        "d7f11200-1208-4a20-8112-000000000001"
+      ],
+      "questions": 100,
+      "digest": "d46121b41cf8e0edee4bc2bf18108f7f",
+      "reader_md5": "eec5aa4083f19e2b04a49b45f153c54f",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/",
+      "source_notes": "Official FUOYE Philosophy course table line 419, 100L second semester, 2 units. Independent applied practice, not official past questions; different subject from PHL 114 Methods of Rational Inquiry.",
+      "offline_pack": {
+        "id": "phl-112-philosophy-and-culture-offline-v1",
+        "version": 1,
+        "questions": 20,
+        "digest": "37a83be980580fe8b6f3b84fa5676f9b",
+        "status": "private"
+      }
     }
   ],
   "incomplete_candidates": []
