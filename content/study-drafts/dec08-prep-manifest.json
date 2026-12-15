@@ -743,6 +743,61 @@
           "https://help.autodesk.com/cloudhelp/ENU/Fusion-Sketch/files/GUID-420D81EA-80DF-431D-8386-9AF31698005B.htm"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "HIS 106",
+      "official_title": "Archaeology of Nigeria (Practical)",
+      "department": "History and International Studies",
+      "exam": "d7310600-1208-4a20-8106-000000000002",
+      "resource": "d7310600-1208-4a20-8106-000000000003",
+      "slug": "his-106-archaeology-of-nigeria-practical",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/his-106-archaeology-of-nigeria-practical",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "d7310600-1208-4a20-8106-000000000001"
+      ],
+      "questions": 100,
+      "digest": "bf4ac8d3b77138b0e6f06d6e59f2930a",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "f83facc9a3de082500a8821ed42deb9c",
+      "topics": [
+        "Context, questions and practical evidence",
+        "Plans, sections and photographic records",
+        "Stratigraphy and formation processes",
+        "Survey, visibility and selection bias",
+        "Context records, labels and data chains",
+        "Handling and classifying material",
+        "Sample integrity and chronological interpretation",
+        "Counting, proportions and comparison",
+        "Heritage care, community and access",
+        "A defensible report and retrievable archive"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
+      "scope": "FUOYE History and International Studies Year One second semester, two credits. Original simulated practical records and approved collections, distinct from HIS 116 Theory; not past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-15 05:41"
+      },
+      "offline": {
+        "pack_id": "his-106-archaeology-of-nigeria-practical-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "1191d66e54bfe252c124374099539147",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
+          "https://historicengland.org.uk/content/docs/research/historic-england-archaeological-recording-manual-2018",
+          "https://historicengland.org.uk/images-books/publications/radiocarbon-dating-chronological-modelling/",
+          "https://www.archaeologists.net/work/standards"
+        ]
+      }
     }
   ],
   "incomplete_candidates": []
