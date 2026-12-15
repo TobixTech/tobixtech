@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-16",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished private prep; never merge or deploy",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "KHE 106",
+      "official_title": "Inclusive Physical Education and Sport",
+      "department": "Human Kinetics Education",
+      "exam": "d7e10600-1216-4a20-8106-000000000002",
+      "resource": "d7e10600-1216-4a20-8106-000000000003",
+      "slug": "khe-106-inclusive-physical-education-and-sport",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/khe-106-inclusive-physical-education-and-sport",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "d7e10600-1216-4a20-8106-000000000001"
+      ],
+      "questions": 100,
+      "digest": "d45424679b825475c4f4dc76a1785da8",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "a9726c39bbd20aab4a4653711ecbcbbc",
+      "topics": [
+        "Participation, equity and belonging",
+        "Using the STEP adaptation tool",
+        "Accessible instruction and communication",
+        "Space, routes and the learning environment",
+        "Equipment, sensory cues and low-cost options",
+        "Peer assistance, teamwork and active roles",
+        "Safety, safeguarding and proportionate risk",
+        "Assessment, feedback and individual progression",
+        "Inclusive games and formal sport distinctions",
+        "Planning, learner voice and review"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-human-kinetics-education/",
+      "scope": "FUOYE Human Kinetics Education Year One second semester, two credits. Independent classroom and sport inclusion exercises; distinct from KHE 102 technique and KHE 107 games. Not past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-15 16:00"
+      },
+      "offline": {
+        "pack_id": "khe-106-inclusive-physical-education-and-sport-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "2cd09093d6bbac6b23e96dcdaf9c5c8b",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-human-kinetics-education/",
+          "https://www.unesco.org/en/quality-physical-education",
+          "https://www.activityalliance.org.uk/assets/000/004/246/Invasion_Games_original.pdf"
+        ]
+      }
+    }
+  ],
+  "incomplete_candidates": []
+}
