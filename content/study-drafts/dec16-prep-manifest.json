@@ -57,6 +57,61 @@
           "https://www.activityalliance.org.uk/assets/000/004/246/Invasion_Games_original.pdf"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "PHL 114",
+      "official_title": "Methods of Rational Inquiry",
+      "department": "Philosophy",
+      "exam": "d7f11400-1216-4a20-8114-000000000002",
+      "resource": "d7f11400-1216-4a20-8114-000000000003",
+      "slug": "phl-114-methods-of-rational-inquiry",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/phl-114-methods-of-rational-inquiry",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "d7f11400-1216-4a20-8114-000000000001"
+      ],
+      "questions": 100,
+      "digest": "cf89d11b0396b1dec5568946f90f11e3",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "5bbe2a9d38ccdc8e0220f68d2a337bab",
+      "topics": [
+        "Turning a topic into an inquiry",
+        "Clarifying concepts and measures",
+        "Evaluating sources and testimony",
+        "Hypotheses, predictions and fair tests",
+        "Sampling, variation and generalisation",
+        "Causal reasoning and alternatives",
+        "Induction, explanation and analogy",
+        "Probabilities and updating beliefs",
+        "Questioning assumptions and counterexamples",
+        "Writing, revising and communicating conclusions"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/",
+      "scope": "FUOYE Philosophy Year One second semester, two credits, official course listing line 420. Independent practical inquiry supplement focused on evidence, methods, comparisons and revising a conclusion, not a copy of the PHL 102 argument bank or official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-15 20:08"
+      },
+      "offline": {
+        "pack_id": "phl-114-methods-of-rational-inquiry-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "71e27d70366b955b02a84ff47fef3b49",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-philosophy/",
+          "https://openstax.org/books/introduction-philosophy/pages/5-1-philosophical-methods-for-discovering-truth",
+          "https://openstax.org/books/introduction-philosophy/pages/5-4-types-of-inferences",
+          "https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling"
+        ]
+      }
     }
   ],
   "incomplete_candidates": []
