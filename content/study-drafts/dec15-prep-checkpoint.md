@@ -259,3 +259,25 @@ Target 10 sets, 1,000 questions, 10 guides. Already live 0. Newly live 3 sets, 3
 - Offline pack fwl-202-principles-of-forestry-and-wildlife-conservation-offline-v1 v1, 20 questions, is published and matched the catalogue query. Signed-in download remains unverified.
 
 09:00 running total 4 sets and 400 questions. Remaining 5 at 100 level and 1 at 200 level. The 09:20 lane is separate.
+
+## December 15 · 09:00 catch-up · NSC 208
+
+[Verified full manifest](https://github.com/TobixTech/tobixtech/blob/5965de3445b9a6533e3f04b1d45c4e520da669a1/content/study-drafts/dec15-prep-manifest.json). NSC 208 is a 200-level second-semester Nursing course verified against the official FUOYE programme.
+
+- Exam a5208000-1215-4a20-8208-000000000002. Guide a5208000-1215-4a20-8208-000000000003. [Reader](https://tobixfuoye.com.ng/study-resources/guides/nsc-208-introduction-to-medical-sociology).
+- 100 unique, keyed, explained and section-mapped questions. Exact database readback matched the reviewed bank, guide and separate offline pack.
+- Both flags public. Exam and reader returned HTTP 200 with reciprocal links. The second-semester exam freeze is retained.
+- Offline pack nsc-208-introduction-to-medical-sociology-offline-v1 v1, 20 questions, published and returned by the catalogue query. Signed-in download remains unverified.
+
+The 09:00 release now has 5 sets, 500 questions and 5 guides. Levels 100/200/upper are 1/3/1. Remaining 5 sets, 500 questions and 5 guides, all at 100 level. The 09:20 lane is unchanged.
+
+### 100-level candidate review
+
+FUOYE's public tables list several candidates with no exact exam code or verified catalogue row on production. Check departmental scope and shared-bank overlap before staging.
+
+- PCS 107 Ethnic Conflicts in Nigeria and PCS 101 Introduction to Peace Studies, first semester. PCS 104 Socio-cultural Factors in Conflict, second semester. [FUOYE Peace and Conflict Studies](https://fuoye.edu.ng/rt-department/department-of-peace-and-conflict-studies/)
+- LPU 102 Legal Methods II, second semester. Check the scope boundary with the live Legal Methods I bank. [FUOYE Public Law](https://fuoye.edu.ng/rt-department/department-of-public-law/)
+- SOC 108 Element of Scientific Thoughts II, second semester. Check scope against earlier scientific-thought and general-studies banks. [FUOYE Sociology](https://fuoye.edu.ng/rt-department/department-of-sociology/)
+- THA 106 Practical Production, second semester. Review overlap with the published FUOYE-THA 109 workshop before confirming a separate bank. [FUOYE Theatre and Media Arts](https://fuoye.edu.ng/rt-department/department-of-theatre-and-media-arts/)
+
+Unused entrepreneurship aliases require a shared-scope review against existing ENT 101/102 and GST 105/106 banks. No new content credit for existing rows or aliases.
