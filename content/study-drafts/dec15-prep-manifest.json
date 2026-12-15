@@ -590,21 +590,86 @@
           "https://openstax.org/books/introduction-sociology-3e/pages/19-section-summary"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "catch_up": true,
+      "code": "PCS 101",
+      "official_title": "Introduction to Peace Studies",
+      "department": "Peace And Conflict Studies",
+      "exam": "330fc7fd-5f8f-42cf-a31d-5fcfc57b6133",
+      "resource": "7ef28291-f1bd-4008-965d-4d4ff8026cb1",
+      "slug": "pcs-101-introduction-to-peace-studies",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/pcs-101-introduction-to-peace-studies",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c604dfe3-9e0d-4ef1-8284-2d039f18699b"
+      ],
+      "questions": 100,
+      "digest": "713a04f808db8ae199cbc433722536e0",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "6ee67ac4b08bb6dbd3603b78a76217e5",
+      "topics": [
+        "Two meanings of peace",
+        "Structural harm and avoidable disadvantage",
+        "Human security in everyday life",
+        "Rights as standards for coexistence",
+        "How peace efforts fit together",
+        "Consent and impartiality in peacekeeping",
+        "National ownership and coherent peace processes",
+        "Reading the institutions in Goal 16",
+        "Denominators and comparisons in peace research",
+        "Interpreting evidence without overclaiming"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-peace-and-conflict-studies/",
+      "scope": "Representative introduction to peace studies. Official course listing verified, topic selection based on academic references.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "unmapped_topics": 0,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-15 09:37:31.322904",
+        "preview_pr": 334
+      },
+      "offline": {
+        "pack_id": "pcs-101-introduction-to-peace-studies-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "279f106363a22b08a2bb8332c2b4c1d4",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-peace-and-conflict-studies/",
+          "https://doi.org/10.1177/002234336900600301",
+          "https://hdr.undp.org/content/human-development-report-1994",
+          "https://www.un.org/about-us/universal-declaration-of-human-rights",
+          "https://peacekeeping.un.org/en/node/132251",
+          "https://sdgs.un.org/goals/goal16",
+          "https://unstats.un.org/sdgs/metadata/?Goal=16",
+          "https://peacemaker.un.org/en/documents/united-nations-guidance-effective-mediation",
+          "https://peacekeeping.un.org/en/principles-of-peacekeeping"
+        ]
+      }
     }
   ],
   "lane_counts": {
     "0900": {
-      "sets": 5,
-      "questions": 500,
-      "guides": 5,
-      "offline_drafts": 5,
-      "departments": 5,
+      "sets": 6,
+      "questions": 600,
+      "guides": 6,
+      "offline_drafts": 6,
+      "departments": 6,
       "by_level": {
-        "100": 1,
+        "100": 2,
         "200": 3,
         "upper": 1
       },
-      "remaining": 5
+      "remaining": 4
     },
     "0920": {
       "sets": 5,
