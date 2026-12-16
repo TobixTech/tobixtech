@@ -115,6 +115,61 @@
           "https://openstax.org/books/principles-economics-3e/pages/5-introduction-to-elasticity"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "ZOO 102",
+      "official_title": "Animal Diversity",
+      "department": "Medicine and Surgery",
+      "exam": "d2010200-1217-4a20-8102-000000000002",
+      "resource": "d2010200-1217-4a20-8102-000000000003",
+      "slug": "zoo-102-animal-diversity",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/zoo-102-animal-diversity",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "f0377033-2054-4c1d-8d9f-8ecd73c8f8c3"
+      ],
+      "questions": 100,
+      "digest": "6e20aa3d25036d893eccb4447ce882c3",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "3521dcb51e23fcd44d3fc4a51995a35b",
+      "topics": [
+        "Reading evolutionary trees",
+        "Body plans and development",
+        "Sponges and cnidarians",
+        "Flatworms, roundworms and annelids",
+        "Molluscs and their body regions",
+        "Arthropod structure and diversity",
+        "Echinoderms and invertebrate chordates",
+        "Fishes and the transition to land",
+        "Amniotes, birds and mammals",
+        "Evidence, ecology and conservation"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-medicine-and-surgery/",
+      "scope": "FUOYE Medicine and Surgery 100L second semester, two credits, official course table line 405. Original representative comparative zoology supplement, no clinical content; not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-16 20:00"
+      },
+      "offline": {
+        "pack_id": "zoo-102-animal-diversity-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "a4811a5f5004a5de06aba38b83ece974",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-medicine-and-surgery/",
+          "https://openstax.org/books/biology-2e/pages/27-introduction",
+          "https://openstax.org/books/biology-2e/pages/28-introduction",
+          "https://openstax.org/books/biology-2e/pages/29-introduction"
+        ]
+      }
     }
   ]
 }
