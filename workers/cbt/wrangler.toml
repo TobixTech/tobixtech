@@ -1,0 +1,11 @@
+name = "tobixfuoye-cbt-production"
+main = "worker.mjs"
+compatibility_date = "2026-11-01"
+workers_dev = false
+[ai]
+binding = "AI"
+[vars]
+DAILY_CALLS = "0"
+PROVIDER = "cloudflare"
+[triggers]
+crons = ["*/2 * * * *"]
