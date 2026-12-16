@@ -224,6 +224,62 @@
           "https://www.oecd.org/en/publications/sustainable-accessibility-for-all_5c91857c-en.html"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "BUS 405",
+      "official_title": "Business Communication Skills",
+      "department": "Business Administration",
+      "exam": "b5c40500-1216-4a20-8405-000000000002",
+      "resource": "b5c40500-1216-4a20-8405-000000000003",
+      "slug": "bus-405-business-communication-skills",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/bus-405-business-communication-skills",
+      "level": 400,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "be70a48c-ed6d-43ce-9c4a-a972c1494993"
+      ],
+      "questions": 100,
+      "digest": "1d401f6bb805b986b5f52fd526ff77d4",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "c9032c32ed0852a76ccde0b12bf02770",
+      "topics": [
+        "Communication briefs and stakeholder analysis",
+        "Channel choice, medium and the record",
+        "Decision memos and executive summaries",
+        "Service recovery, negative news and negotiation",
+        "Evidence and analytical business reports",
+        "Presentations, meetings and decision records",
+        "Listening, feedback and disagreement",
+        "Intercultural and accessible business communication",
+        "Ethics, confidentiality and correction",
+        "Editing, quality checks and communication measurement"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-business-administration/",
+      "scope": "FUOYE Business Administration 400L first semester, three credits, official course table line 475. Original executive communication and decision-writing supplement; distinct from BUS 210 and ACC 212, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-16 07:09"
+      },
+      "offline": {
+        "pack_id": "bus-405-business-communication-skills-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "c4a645a3ad83120ccb7f0d56f95daca5",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-business-administration/",
+          "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/memos/audience_and_purpose.html",
+          "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/tone_in_business_writing.html",
+          "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/revision_in_business_writing/organization_and_correctness.html",
+          "https://manifold.open.umn.edu/read/chapter-9-communicating-between-among-internal-stakeholders/section/bfbd235d-4804-4504-b3ee-898bb107b31c"
+        ]
+      }
     }
   ],
   "incomplete_candidates": []
