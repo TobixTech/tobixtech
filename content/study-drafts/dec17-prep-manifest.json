@@ -59,6 +59,62 @@
           "https://openstax.org/books/introductory-statistics-2e/pages/9-introduction"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "ECN 212",
+      "official_title": "Mathematics for Economists",
+      "department": "Economics and Development Studies",
+      "exam": "ecb21200-1217-4a20-8212-000000000002",
+      "resource": "ecb21200-1217-4a20-8212-000000000003",
+      "slug": "ecn-212-mathematics-for-economists",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ecn-212-mathematics-for-economists",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "34c932e2-04f2-4eab-82aa-e82ef952ae02"
+      ],
+      "questions": 100,
+      "digest": "7b3c7a0ffced947301aa41df61d3b89e",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "fbe2c35dbe429085e2f930bddebba057",
+      "topics": [
+        "Functions and market equilibrium",
+        "Marginal and average functions",
+        "Elasticity and percentage change",
+        "Profit maximisation and boundaries",
+        "Partial derivatives and production",
+        "Budget and constrained choice",
+        "Matrices and linear models",
+        "Discounting and growth",
+        "Integrals and welfare",
+        "Comparative statics and model checks"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "scope": "Official FUOYE Economics and Development Studies entry at line 434, 200 level second semester, two units. Original representative economics mathematics practice, not an official syllabus or past questions. Not shared with ECN 206 or other catalogue courses.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-16 16:08"
+      },
+      "offline": {
+        "pack_id": "ecn-212-mathematics-for-economists-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "90b2f2862eb678b658999b0bda566804",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+          "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems",
+          "https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers",
+          "https://openstax.org/books/college-algebra-2e/pages/7-8-solving-systems-with-cramers-rule",
+          "https://openstax.org/books/principles-economics-3e/pages/5-introduction-to-elasticity"
+        ]
+      }
     }
   ]
 }
