@@ -85,3 +85,9 @@ test('live verification checks both links and contextual reader',async()=>{
  assert.equal(await verifyLive({exam,route,frozen:true},mock),false)
  assert.equal(await verifyLive({exam,route,frozen:false},()=>html('404')),false)
 })
+import {reconcile} from './verify.mjs'
+test('short persisted banks cannot be counted live',async()=>{
+ const receipt={digest:'test',day:'2026-12-15',lane:'0900',exam:'a',resource:'b'}
+ const db={from(table){return {select(){return this},eq(){return this},count:99,single(){return {data:table==='cbt_jobs'?{receipt}:{} }}}}}
+ await assert.rejects(reconcile(db,receipt,assert.fail),/Database mismatch/)
+})
