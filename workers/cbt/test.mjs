@@ -63,3 +63,25 @@ test('actual offline API preserves legacy array and opt-in page 2',async()=>{
  assert.equal(b.nextPage,null)
  assert.equal((await list({p_page:-1})).status,400)
 })
+import {plan} from './plan.mjs'
+test('two lanes respect gaps, canonical scopes and allocations',()=>{
+ const courses=[100,200,300,400].flatMap(level=>Array.from({length:86},(_,i)=>({level,verified:true,scope:level+'-'+i,department:'d'+i,coverage:i/86})))
+ const {result,missing,departmentGap}=plan([...courses,...courses],[])
+ assert.equal(missing.length+departmentGap,0)
+ assert.equal(new Set(result.map(x=>x.scope)).size,60)
+ for(const [lane,counts] of [['0900',[6,3,1]],['0920',[30,15,5]]]){
+  const rows=result.filter(x=>x.lane===lane)
+  assert.deepEqual([100,200,300].map(n=>rows.filter(x=>Math.min(300,x.level)===n).length),counts)
+ }
+ assert.equal(plan([],result).missing.length,0)
+ assert.equal(plan([],[]).missing.length,60)
+})
+import {verifyLive} from './verify.mjs'
+test('live verification checks both links and contextual reader',async()=>{
+ const exam='12345678-1234-1234-1234-123456789abc',route='/study-resources/guides/test'
+ const html=s=>new Response(s,{headers:{'content-type':'text/html'}})
+ const mock=url=>html(url.includes('study-resources')?'<a href="/exam-practice/exams/'+exam+'">Exam</a>':'<a href="'+route+'?exam='+exam+'">Read</a> Start CBT')
+ assert.ok(await verifyLive({exam,route,frozen:false},mock))
+ assert.equal(await verifyLive({exam,route,frozen:true},mock),false)
+ assert.equal(await verifyLive({exam,route,frozen:false},()=>html('404')),false)
+})
