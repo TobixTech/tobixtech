@@ -169,6 +169,61 @@
           "https://openstax.org/books/principles-economics-3e/pages/5-3-elasticity-and-pricing"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-HTM 114",
+      "official_title": "Tourism and Transport",
+      "department": "Hospitality and Tourism Management",
+      "exam": "d7a11400-1216-4a20-8114-000000000002",
+      "resource": "d7a11400-1216-4a20-8114-000000000003",
+      "slug": "fuoye-htm-114-tourism-and-transport",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-htm-114-tourism-and-transport",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "d7a11400-1216-4a20-8114-000000000001"
+      ],
+      "questions": 100,
+      "digest": "863c8e7d55a63d97d56e863446429fac",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "36e13b9ae283800b068cae8ec8366172",
+      "topics": [
+        "Transport in the tourism system",
+        "Comparing modes and door-to-door costs",
+        "Networks, frequency and dependable transfers",
+        "Accessible tourism and inclusive journeys",
+        "Capacity, peaks and queues",
+        "Fares, booking, packages and consumer information",
+        "Destination access, itineraries and visitor dispersal",
+        "Sustainability, externalities and trade-offs",
+        "Disruptions, safety and continuity",
+        "Measurement and service planning decisions"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+      "scope": "FUOYE Hospitality and Tourism Management Year One CCMAS second semester, two credits, official line 433. Separate 100L course from Year Three BMAS HTM 303 Tourism Transportation; independent introductory exercises, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-16 04:08"
+      },
+      "offline": {
+        "pack_id": "fuoye-htm-114-tourism-and-transport-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "aba9d5ad3653eaecf487720c1b139ed2",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+          "https://unstats.un.org/unsd/publication/Seriesm/SeriesM_83rev1e.pdf",
+          "https://www.untourism.int/accessibility-tourism-publications-guidelines",
+          "https://www.oecd.org/en/publications/sustainable-accessibility-for-all_5c91857c-en.html"
+        ]
+      }
     }
   ],
   "incomplete_candidates": []
