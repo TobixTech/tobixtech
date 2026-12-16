@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-17",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished private prep, do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "PSY 104",
+      "official_title": "Quantitative Methods in Psychology",
+      "department": "Psychology",
+      "exam": "c5a10400-1217-4a20-8104-000000000002",
+      "resource": "c5a10400-1217-4a20-8104-000000000003",
+      "slug": "psy-104-quantitative-methods-in-psychology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/psy-104-quantitative-methods-in-psychology",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "c5a10400-1217-4a20-8104-000000000001"
+      ],
+      "questions": 100,
+      "digest": "8a92552005111d25881e54242920e578",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "4252505e98b43aec6ad4694b003ab7ae",
+      "topics": [
+        "Variables, scales and operational definitions",
+        "Sampling and study design",
+        "Frequencies and displays",
+        "Centre and spread",
+        "Standard scores and distributions",
+        "Association, prediction and confounding",
+        "Probability and independent events",
+        "Sampling uncertainty and confidence intervals",
+        "Tests, errors and effect sizes",
+        "Reporting, data quality and ethics"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-psychology/",
+      "scope": "FUOYE Psychology 100L second semester, two credits, official course table line 404 has QUANTITATIVE METHODS N PSYCHOLOGY; catalogue normalises the missing 'I' in IN. Different course from PSY 106 and general FSS statistics. Original psychology-specific quantitative supplement, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-16 12:08"
+      },
+      "offline": {
+        "pack_id": "psy-104-quantitative-methods-in-psychology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "0a7cef6089d862ad29bb1c88261a6081",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-psychology/",
+          "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research",
+          "https://openstax.org/books/introductory-statistics-2e/pages/2-introduction",
+          "https://openstax.org/books/introductory-statistics-2e/pages/8-introduction",
+          "https://openstax.org/books/introductory-statistics-2e/pages/9-introduction"
+        ]
+      }
+    }
+  ]
+}
