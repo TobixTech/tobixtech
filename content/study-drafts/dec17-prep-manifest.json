@@ -170,6 +170,61 @@
           "https://openstax.org/books/biology-2e/pages/29-introduction"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "FUOYE-PRS 213",
+      "official_title": "Customer Service and Relations",
+      "department": "Public Relations",
+      "exam": "c7a21300-1217-4a20-8213-000000000002",
+      "resource": "c7a21300-1217-4a20-8213-000000000003",
+      "slug": "fuoye-prs-213-customer-service-and-relations",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-prs-213-customer-service-and-relations",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "87bbcb0a-fe34-4272-af68-d7bc71f8482a"
+      ],
+      "questions": 100,
+      "digest": "4b8f9f312a526da8c54b1fe3bbf5de2d",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "34279292b3452bdcddbfbef6b78cf462",
+      "topics": [
+        "Service expectations and promises",
+        "Five dimensions of service quality",
+        "Listening and channel choice",
+        "Complaint handling and recovery",
+        "Queues, ownership and escalation",
+        "Relationships and continuity",
+        "Measurement and interpretation",
+        "Responsible information handling",
+        "Accessibility and service inclusion",
+        "Improvement, prevention and service design"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/",
+      "scope": "FUOYE Public Relations CCMAS 200L first semester, two credits, official course table line 501. Original representative applied customer service practice and reading, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-17 00:00"
+      },
+      "offline": {
+        "pack_id": "fuoye-prs-213-customer-service-and-relations-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "b1d44924c8b41e62ec7b621a99195589",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-public-relations/",
+          "https://openstax.org/books/principles-marketing/pages/11-3-the-gap-model-of-service-quality",
+          "https://openstax.org/books/principles-marketing/pages/11-2-the-service-profit-chain-model-and-the-service-marketing-triangle",
+          "https://openstax.org/books/principles-marketing/pages/1-6-customer-relationship-management-crm"
+        ]
+      }
     }
   ]
 }
