@@ -1,3 +1,4 @@
+import GeminiKey from "./GeminiKey"
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { notFound } from "next/navigation"
@@ -41,6 +42,7 @@ export default async function Production(){
   if(error)throw Error("Production queue unavailable")
   return <main className="mx-auto max-w-5xl p-6 space-y-6">
     <h1 className="text-3xl font-bold">CBT production</h1>
+    <GeminiKey/>
     <p>Latest 120 jobs · Lagos release dates · {data.filter(j=>j.status==="review").length} awaiting review</p>
     <details className="rounded-xl border p-4"><summary>Queue a verified course</summary>
     <form action={change} className="grid gap-3 py-4 [&_input]:p-2 [&_input]:bg-transparent [&_input]:border">
