@@ -280,6 +280,64 @@
           "https://openstax.org/books/introductory-business-statistics-2e/pages/2-1-display-data"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "ECN 216",
+      "official_title": "Urban and Regional Economics",
+      "department": "Economics and Development Studies",
+      "exam": "ecb21600-1217-4a20-8216-000000000002",
+      "resource": "ecb21600-1217-4a20-8216-000000000003",
+      "slug": "ecn-216-urban-and-regional-economics",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ecn-216-urban-and-regional-economics",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "7ada5f9d-3a63-4790-a72f-e8f219bff71e"
+      ],
+      "questions": 100,
+      "digest": "07b20b587a774dd5aa49aca067835081",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "79d4584d8b69de3b1e6b21db2b5f3982",
+      "topics": [
+        "Agglomeration and urban scale",
+        "Land markets and bid rent",
+        "Transport, congestion and accessibility",
+        "Housing supply and local markets",
+        "Location, trade and market areas",
+        "Regional structure and multipliers",
+        "Sorting and spatial inequality",
+        "Urban public economics and externalities",
+        "Appraisal and regional policy",
+        "Spatial data and causal evaluation"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "scope": "Official FUOYE Economics and Development Studies catalogue, 200 level second semester, two units, course table line 435. Representative original urban and regional economics study practice, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-17 07:08"
+      },
+      "offline": {
+        "pack_id": "ecn-216-urban-and-regional-economics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "9fa1505211a9b054f4fec81c5dc28022",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+          "https://documents1.worldbank.org/curated/en/124821467998516878/pdf/WPS7453.pdf",
+          "https://documents1.worldbank.org/curated/en/468551468165570019/pdf/936860PUB00ISB0TransportDevLV0final.pdf",
+          "https://documents1.worldbank.org/curated/en/665171643053889142/pdf/Exploring-the-Urban-Model-Employment-Housing-and-Infrastructure.pdf",
+          "https://www.bea.gov/sites/default/files/methodologies/RIMSII_User_Guide.pdf",
+          "https://www.worldbank.org/en/programs/sief-trust-fund/publication/impact-evaluation-in-practice",
+          "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026"
+        ]
+      }
     }
   ]
 }
