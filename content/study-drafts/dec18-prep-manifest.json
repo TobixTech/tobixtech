@@ -174,6 +174,64 @@
           "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "MLS 104",
+      "official_title": "Introduction to Biology of Diseases",
+      "department": "Medical Laboratory Science",
+      "exam": "a1510400-1218-4a20-8104-000000000002",
+      "resource": "a1510400-1218-4a20-8104-000000000003",
+      "slug": "mls-104-introduction-to-biology-of-diseases",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/mls-104-introduction-to-biology-of-diseases",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "8571bc45-2f78-4024-8371-ae3f7773b828"
+      ],
+      "questions": 100,
+      "digest": "ce50d80ff70c1f57fde5e970dd86cdf9",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "6deec03625586c0953061f494c11a94b",
+      "topics": [
+        "Disease language and causal reasoning",
+        "Cell adaptation and injury",
+        "Inflammation and repair",
+        "Immune regulation",
+        "Inheritance and variation",
+        "Neoplasia and tissue boundaries",
+        "Vascular flow and fluid balance",
+        "Metabolic control and nutrition",
+        "Population measures and prevention",
+        "Measurement and screening interpretation"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-medical-laboratory-science/",
+      "scope": "Verified FUOYE Medical Laboratory Science 100 level second semester, two credits, course table line 411. Representative original general disease concepts and noncommunicable examples only. Not official past questions or a full syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-17 23:58"
+      },
+      "offline": {
+        "pack_id": "mls-104-introduction-to-biology-of-diseases-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "cceb4d4073f9c81f13cf29076bc81ec7",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-medical-laboratory-science/",
+          "https://www.who.int/news-room/fact-sheets/detail/noncommunicable-diseases",
+          "https://www.cancer.gov/about-cancer/understanding/what-is-cancer",
+          "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance",
+          "https://www.nhlbi.nih.gov/health/atherosclerosis/causes",
+          "https://medlineplus.gov/genetics/understanding/inheritance/penetranceexpressivity/",
+          "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section2.html"
+        ]
+      }
     }
   ]
 }
