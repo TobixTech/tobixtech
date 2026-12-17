@@ -127,7 +127,7 @@ export function Navigation() {
       <nav className="pointer-events-none relative z-50 shrink-0" aria-label="Primary navigation">
         <div className="campus-header mx-auto flex max-w-7xl items-center justify-between gap-2 rounded-b-3xl border-x border-b border-border/60 bg-background/90 px-3 py-2.5 shadow-lg shadow-black/5 backdrop-blur-xl sm:px-6 lg:px-4 xl:px-8">
           <div className="pointer-events-auto flex min-w-0 shrink-0 items-center gap-2 sm:gap-3">
-            <Link
+            <Link prefetch={false}
               href="/"
               className="group flex shrink-0 items-center gap-1.5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary min-[360px]:gap-2 sm:gap-3"
               aria-label="TobixFuoye Hub by Ikeh Dominion home"
@@ -141,7 +141,7 @@ export function Navigation() {
                 </span>
               </span>
             </Link>
-            <Link
+            <Link prefetch={false}
               href="/unibix"
               aria-label="UniBix student app for Android"
               aria-current={pathname === "/unibix" ? "page" : undefined}
@@ -154,7 +154,7 @@ export function Navigation() {
 
           <div className="pointer-events-auto hidden items-center gap-1 lg:flex">
             {topLinks.map((item) => (
-              <Link key={item.name} href={item.href} className={`whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-medium transition-colors xl:px-3 ${isActive(item.href) ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
+              <Link prefetch={false} key={item.name} href={item.href} className={`whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-medium transition-colors xl:px-3 ${isActive(item.href) ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}>
                 {item.name}
               </Link>
             ))}
@@ -163,7 +163,7 @@ export function Navigation() {
           <div className="pointer-events-auto flex items-center gap-2">
             <button type="button" onClick={focusAccommodationSearch} aria-label="Search accommodations" className="hidden rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground lg:block"><Search className="h-4 w-4" /></button>
             <ThemeToggle />
-            <Link href="/accommodation/request" className="hidden rounded-full bg-primary whitespace-nowrap px-3 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 lg:inline-block xl:px-4">Request a Room</Link>
+            <Link prefetch={false} href="/accommodation/request" className="hidden rounded-full bg-primary whitespace-nowrap px-3 py-2 text-xs font-semibold text-primary-foreground transition-colors hover:bg-primary/90 lg:inline-block xl:px-4">Request a Room</Link>
             <button
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
@@ -187,16 +187,16 @@ export function Navigation() {
             <div className="grid gap-3 md:grid-cols-3">
               {navSections.map(section=><section key={section.title} className="rounded-xl bg-muted/20 p-2">
                 <h2 className="px-2 pb-2 text-[11px] font-bold uppercase tracking-[.1em] text-muted-foreground">{section.title}</h2>
-                <div className="grid gap-1">{section.items.map(item=><Link key={item.href} href={item.href}
+                <div className="grid gap-1">{section.items.map(item=><Link prefetch={false} key={item.href} href={item.href}
                   tabIndex={menuOpen?0:-1} className={`flex min-h-11 items-center rounded-xl px-3 py-2.5 text-sm font-medium transition-colors ${pathname===item.href?"bg-primary/10 text-primary":"text-foreground/80 hover:bg-muted hover:text-foreground"}`}>
                   {item.name}</Link>)}</div>
               </section>)}
             </div>
             <div className="mt-3 grid gap-2 border-t border-border/70 pt-3 sm:grid-cols-2">
-              <Link href="/accommodation/request" tabIndex={menuOpen ? 0 : -1} className="flex items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
+              <Link prefetch={false} href="/accommodation/request" tabIndex={menuOpen ? 0 : -1} className="flex items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
                 Request a Room <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href="/tobix-ai" tabIndex={menuOpen ? 0 : -1} className="flex items-center justify-center gap-2 rounded-2xl border border-border/70 px-4 py-3 text-sm font-semibold hover:bg-muted">
+              <Link prefetch={false} href="/tobix-ai" tabIndex={menuOpen ? 0 : -1} className="flex items-center justify-center gap-2 rounded-2xl border border-border/70 px-4 py-3 text-sm font-semibold hover:bg-muted">
                 <Sparkles className="h-4 w-4" /> Ask TobixAI
               </Link>
             </div>
@@ -210,7 +210,7 @@ export function Navigation() {
             {mobileStops.map(({ href, label, Icon }) => {
               const active = isActive(href) || (href === "/study-resources" && pathname.startsWith("/study-resources/"))
               return (
-                <Link key={href} href={href} aria-current={active ? "location" : undefined} className="campus-tab">
+                <Link prefetch={false} key={href} href={href} aria-current={active ? "location" : undefined} className="campus-tab">
                   <span className="campus-icon"><Icon size={17} aria-hidden="true" /></span>
                   {label}
                 </Link>
@@ -241,7 +241,7 @@ export function Navigation() {
           </div>
           <div className="campus-quick-links">
             {campusQuickLinks.map(({href, label, description}) => (
-              <Link key={href} href={href} onClick={() => campusDialog.current?.close()} className="campus-quick-link">
+              <Link prefetch={false} key={href} href={href} onClick={() => campusDialog.current?.close()} className="campus-quick-link">
                 <span><strong>{label}</strong><small>{description}</small></span>
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
@@ -253,7 +253,7 @@ export function Navigation() {
               <section key={title}>
                 <h3>{title}</h3>
                 {items.map(({ name, href }) => (
-                  <Link key={href} href={href} onClick={() => campusDialog.current?.close()}>{name}</Link>
+                  <Link prefetch={false} key={href} href={href} onClick={() => campusDialog.current?.close()}>{name}</Link>
                 ))}
               </section>
             ))}
