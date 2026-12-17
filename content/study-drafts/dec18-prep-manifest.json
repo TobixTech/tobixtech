@@ -116,6 +116,64 @@
           "https://www.cms.gov/regulations-and-guidance/legislation/clia/downloads/informational_supplement.pdf"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "ANA 211",
+      "official_title": "Gross Anatomy I for Pharmacy Students",
+      "department": "Doctor of Pharmacy (Pharm.D)",
+      "exam": "a2a21100-1218-4a20-8211-000000000002",
+      "resource": "a2a21100-1218-4a20-8211-000000000003",
+      "slug": "ana-211-gross-anatomy-i-for-pharmacy-students",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ana-211-gross-anatomy-i-for-pharmacy-students",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "7541c250-0ab0-4b8e-b455-2aeffd4ca533"
+      ],
+      "questions": 100,
+      "digest": "350b3ed706658da7fedfbb757c2a0f79",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "64c6b613c419aa065105d6f2e57f0e01",
+      "topics": [
+        "Orientation and planes",
+        "Vertebral column",
+        "Thoracic cage",
+        "Shoulder girdle and arm",
+        "Elbow forearm and hand",
+        "Pelvic girdle and thigh",
+        "Knee leg and foot",
+        "Joints and movement",
+        "Muscles attachments and compartments",
+        "Skull and surface landmarks"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-clinical-pharmacy-and-pharmacy-administration/",
+      "scope": "Official FUOYE Pharm.D 200 level first semester, one credit, course table line 424. Original representative anatomical terminology, gross skeletal anatomy, joint movements and major muscle relationships. Official course listing does not specify full chapter scope; not official past questions or a full syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-17 20:10"
+      },
+      "offline": {
+        "pack_id": "ana-211-gross-anatomy-i-for-pharmacy-students-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "9c8587f968df08fa192a1a5b7abe1dec",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-clinical-pharmacy-and-pharmacy-administration/",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-introduction",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-2-the-skull",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-introduction",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction"
+        ]
+      }
     }
   ]
 }
