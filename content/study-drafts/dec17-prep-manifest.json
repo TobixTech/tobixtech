@@ -225,6 +225,61 @@
           "https://openstax.org/books/principles-marketing/pages/1-6-customer-relationship-management-crm"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "DTS 403",
+      "official_title": "Data Visualization for Data-Driven Decision Making",
+      "department": "Data Science And Analytics",
+      "exam": "dc740300-1217-4a20-8403-000000000002",
+      "resource": "dc740300-1217-4a20-8403-000000000003",
+      "slug": "dts-403-data-visualization-for-data-driven-decision-making",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/dts-403-data-visualization-for-data-driven-decision-making",
+      "level": 400,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "079ad38b-b9a5-4313-bd8e-b0e4dfd82bae"
+      ],
+      "questions": 100,
+      "digest": "b835217de34be66e6cfe8402b4c6a20a",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "e2655534ddd10b237cab37552b787079",
+      "topics": [
+        "Decision framing and audience",
+        "Data quality, rates and denominators",
+        "Choosing visual encodings",
+        "Trend, time and baselines",
+        "Distributions and outliers",
+        "Relationships and confounding",
+        "Uncertainty and comparisons",
+        "Maps and geographic comparison",
+        "Accessibility and honest scales",
+        "Dashboards, validation and impact"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-data-science-and-analytic/",
+      "scope": "FUOYE Data Science and Analytics 400L first semester, two credits, official line 491. Independently authored representative decision visualization practice, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-17 04:00"
+      },
+      "offline": {
+        "pack_id": "dts-403-data-visualization-for-data-driven-decision-making-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "5468d451663d2539c2b3c415176e85a1",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-data-science-and-analytic/",
+          "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/",
+          "https://analysisfunction.civilservice.gov.uk/policy-store/charts-a-checklist/",
+          "https://openstax.org/books/introductory-business-statistics-2e/pages/2-1-display-data"
+        ]
+      }
     }
   ]
 }
