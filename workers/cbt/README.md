@@ -1,12 +1,12 @@
 # TobixFuoye private content production
 
-Review branch only. No cron enabled on the live site by this PR. The companion Worker starts with zero calls. Keep the current release controller and schedules. Never send protected banks, offline questions, credentials or student records to inference providers. Only enter reviewed public curriculum material. Generated answers are untrusted.
+Review branch only. No cron enabled on the live site by this PR. The companion Worker starts disabled with FREE_ONLY_CONFIRMED=no and a ceiling of 10 attempts per UTC day. Keep the current release controller and schedules. Never send protected banks, offline questions, credentials or student records to inference providers. Only enter reviewed public curriculum material. Generated answers are untrusted.
 
 ## Test and rollout
 
 Use Node 24. Run `node --test workers/cbt/test.mjs` from the repository root. For the isolated migration test install @electric-sql/pglite 0.6.3 in a disposable checkout without saving dependency changes, then run `node workers/cbt/db-test.mjs`. Its mock schema, clock and RPC are local only. Run project typecheck, preview, and a staging database rehearsal including the actual publication RPC, triggers, permissions and admin identity before promoting the SQL through migration review. Do not use real student data for tests.
 
-Deploy workers/cbt separately via the reviewed Cloudflare path. Bind AI and set DB_KEY via encrypted Worker secrets only. This is a privileged server credential. Confirm a free-only account, provider availability, no paid fallback and a conservative DAILY_CALLS value before setting FREE_ONLY_CONFIRMED=yes. The cap counts attempts per UTC day across providers. It does not measure tokens or neurons. Leave disabled on metered accounts. PROVIDER defaults to cloudflare. Optional groq or gemini requires MODEL and the corresponding GROQ_API_KEY or GEMINI_API_KEY secret. Never print request or response bodies. The two-minute poll allows at most 720 chapters/day before retries and provider limits. No throughput guarantee.
+Deploy workers/cbt separately via the reviewed Cloudflare path. Bind AI and set DB_KEY via encrypted Worker secrets only. This is a privileged server credential. Confirm a free-only account, provider availability, no paid fallback and a conservative DAILY_CALLS value before setting FREE_ONLY_CONFIRMED=yes. The cap counts attempts per UTC day across providers. It does not measure tokens or neurons. Leave disabled on metered accounts. PROVIDER defaults to cloudflare. Optional groq or gemini requires MODEL and the corresponding GROQ_API_KEY or GEMINI_API_KEY secret. Never print request or response bodies. The pilot permits at most ten chapter attempts per UTC day. Require an account with provider-enforced free limits before switching it on. No throughput guarantee.
 
 ## Operations
 
