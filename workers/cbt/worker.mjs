@@ -53,7 +53,13 @@ export async function tick(env,infer=generate,request=fetch){
   if(!j)return
   let patch
   try{
-    const part=validate(j,await infer(env,promptFor(j)))
+    let runtime=env
+    if(env.PROVIDER==='gemini' && env.GEMINI_SOURCE==='vault'){
+      const key=await db('rpc/cbt_worker_gemini','POST',{})
+      if(typeof key!=='string'||!key)throw Error('provider')
+      runtime={PROVIDER:'gemini',MODEL:env.MODEL,GEMINI_API_KEY:key}
+    }
+    const part=validate(j,await infer(runtime,promptFor(j)))
     const parts=[...j.parts,part]
     patch={parts,status:parts.length===10?'review':'queued',issue:null,failures:0}
   }catch(e){
@@ -72,7 +78,7 @@ export function configured(env) {
   if (env.PROVIDER === 'cloudflare') return typeof env.AI?.run === 'function'
   if (!env.MODEL) return false
   if (env.PROVIDER === 'groq') return Boolean(env.GROQ_API_KEY)
-  if (env.PROVIDER === 'gemini') return Boolean(env.GEMINI_API_KEY)
+  if (env.PROVIDER === 'gemini') return env.GEMINI_SOURCE==='vault'||Boolean(env.GEMINI_API_KEY)
   return false
 }
 export default {async scheduled(_,env){if (configured(env)) await tick(env)}}
