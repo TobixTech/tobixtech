@@ -1,0 +1,343 @@
+{
+  "date": "2026-12-17",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished private prep, do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "PSY 104",
+      "official_title": "Quantitative Methods in Psychology",
+      "department": "Psychology",
+      "exam": "c5a10400-1217-4a20-8104-000000000002",
+      "resource": "c5a10400-1217-4a20-8104-000000000003",
+      "slug": "psy-104-quantitative-methods-in-psychology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/psy-104-quantitative-methods-in-psychology",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "c5a10400-1217-4a20-8104-000000000001"
+      ],
+      "questions": 100,
+      "digest": "8a92552005111d25881e54242920e578",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "4252505e98b43aec6ad4694b003ab7ae",
+      "topics": [
+        "Variables, scales and operational definitions",
+        "Sampling and study design",
+        "Frequencies and displays",
+        "Centre and spread",
+        "Standard scores and distributions",
+        "Association, prediction and confounding",
+        "Probability and independent events",
+        "Sampling uncertainty and confidence intervals",
+        "Tests, errors and effect sizes",
+        "Reporting, data quality and ethics"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-psychology/",
+      "scope": "FUOYE Psychology 100L second semester, two credits, official course table line 404 has QUANTITATIVE METHODS N PSYCHOLOGY; catalogue normalises the missing 'I' in IN. Different course from PSY 106 and general FSS statistics. Original psychology-specific quantitative supplement, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-16 12:08"
+      },
+      "offline": {
+        "pack_id": "psy-104-quantitative-methods-in-psychology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "0a7cef6089d862ad29bb1c88261a6081",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-psychology/",
+          "https://openstax.org/books/psychology-2e/pages/2-2-approaches-to-research",
+          "https://openstax.org/books/introductory-statistics-2e/pages/2-introduction",
+          "https://openstax.org/books/introductory-statistics-2e/pages/8-introduction",
+          "https://openstax.org/books/introductory-statistics-2e/pages/9-introduction"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "ECN 212",
+      "official_title": "Mathematics for Economists",
+      "department": "Economics and Development Studies",
+      "exam": "ecb21200-1217-4a20-8212-000000000002",
+      "resource": "ecb21200-1217-4a20-8212-000000000003",
+      "slug": "ecn-212-mathematics-for-economists",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ecn-212-mathematics-for-economists",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "34c932e2-04f2-4eab-82aa-e82ef952ae02"
+      ],
+      "questions": 100,
+      "digest": "7b3c7a0ffced947301aa41df61d3b89e",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "fbe2c35dbe429085e2f930bddebba057",
+      "topics": [
+        "Functions and market equilibrium",
+        "Marginal and average functions",
+        "Elasticity and percentage change",
+        "Profit maximisation and boundaries",
+        "Partial derivatives and production",
+        "Budget and constrained choice",
+        "Matrices and linear models",
+        "Discounting and growth",
+        "Integrals and welfare",
+        "Comparative statics and model checks"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "scope": "Official FUOYE Economics and Development Studies entry at line 434, 200 level second semester, two units. Original representative economics mathematics practice, not an official syllabus or past questions. Not shared with ECN 206 or other catalogue courses.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-16 16:08"
+      },
+      "offline": {
+        "pack_id": "ecn-212-mathematics-for-economists-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "90b2f2862eb678b658999b0bda566804",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+          "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization-problems",
+          "https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers",
+          "https://openstax.org/books/college-algebra-2e/pages/7-8-solving-systems-with-cramers-rule",
+          "https://openstax.org/books/principles-economics-3e/pages/5-introduction-to-elasticity"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "ZOO 102",
+      "official_title": "Animal Diversity",
+      "department": "Medicine and Surgery",
+      "exam": "d2010200-1217-4a20-8102-000000000002",
+      "resource": "d2010200-1217-4a20-8102-000000000003",
+      "slug": "zoo-102-animal-diversity",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/zoo-102-animal-diversity",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "f0377033-2054-4c1d-8d9f-8ecd73c8f8c3"
+      ],
+      "questions": 100,
+      "digest": "6e20aa3d25036d893eccb4447ce882c3",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "3521dcb51e23fcd44d3fc4a51995a35b",
+      "topics": [
+        "Reading evolutionary trees",
+        "Body plans and development",
+        "Sponges and cnidarians",
+        "Flatworms, roundworms and annelids",
+        "Molluscs and their body regions",
+        "Arthropod structure and diversity",
+        "Echinoderms and invertebrate chordates",
+        "Fishes and the transition to land",
+        "Amniotes, birds and mammals",
+        "Evidence, ecology and conservation"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-medicine-and-surgery/",
+      "scope": "FUOYE Medicine and Surgery 100L second semester, two credits, official course table line 405. Original representative comparative zoology supplement, no clinical content; not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-16 20:00"
+      },
+      "offline": {
+        "pack_id": "zoo-102-animal-diversity-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "a4811a5f5004a5de06aba38b83ece974",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-medicine-and-surgery/",
+          "https://openstax.org/books/biology-2e/pages/27-introduction",
+          "https://openstax.org/books/biology-2e/pages/28-introduction",
+          "https://openstax.org/books/biology-2e/pages/29-introduction"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "FUOYE-PRS 213",
+      "official_title": "Customer Service and Relations",
+      "department": "Public Relations",
+      "exam": "c7a21300-1217-4a20-8213-000000000002",
+      "resource": "c7a21300-1217-4a20-8213-000000000003",
+      "slug": "fuoye-prs-213-customer-service-and-relations",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-prs-213-customer-service-and-relations",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "87bbcb0a-fe34-4272-af68-d7bc71f8482a"
+      ],
+      "questions": 100,
+      "digest": "4b8f9f312a526da8c54b1fe3bbf5de2d",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "34279292b3452bdcddbfbef6b78cf462",
+      "topics": [
+        "Service expectations and promises",
+        "Five dimensions of service quality",
+        "Listening and channel choice",
+        "Complaint handling and recovery",
+        "Queues, ownership and escalation",
+        "Relationships and continuity",
+        "Measurement and interpretation",
+        "Responsible information handling",
+        "Accessibility and service inclusion",
+        "Improvement, prevention and service design"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/",
+      "scope": "FUOYE Public Relations CCMAS 200L first semester, two credits, official course table line 501. Original representative applied customer service practice and reading, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-17 00:00"
+      },
+      "offline": {
+        "pack_id": "fuoye-prs-213-customer-service-and-relations-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "b1d44924c8b41e62ec7b621a99195589",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-public-relations/",
+          "https://openstax.org/books/principles-marketing/pages/11-3-the-gap-model-of-service-quality",
+          "https://openstax.org/books/principles-marketing/pages/11-2-the-service-profit-chain-model-and-the-service-marketing-triangle",
+          "https://openstax.org/books/principles-marketing/pages/1-6-customer-relationship-management-crm"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "DTS 403",
+      "official_title": "Data Visualization for Data-Driven Decision Making",
+      "department": "Data Science And Analytics",
+      "exam": "dc740300-1217-4a20-8403-000000000002",
+      "resource": "dc740300-1217-4a20-8403-000000000003",
+      "slug": "dts-403-data-visualization-for-data-driven-decision-making",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/dts-403-data-visualization-for-data-driven-decision-making",
+      "level": 400,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "079ad38b-b9a5-4313-bd8e-b0e4dfd82bae"
+      ],
+      "questions": 100,
+      "digest": "b835217de34be66e6cfe8402b4c6a20a",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "e2655534ddd10b237cab37552b787079",
+      "topics": [
+        "Decision framing and audience",
+        "Data quality, rates and denominators",
+        "Choosing visual encodings",
+        "Trend, time and baselines",
+        "Distributions and outliers",
+        "Relationships and confounding",
+        "Uncertainty and comparisons",
+        "Maps and geographic comparison",
+        "Accessibility and honest scales",
+        "Dashboards, validation and impact"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-data-science-and-analytic/",
+      "scope": "FUOYE Data Science and Analytics 400L first semester, two credits, official line 491. Independently authored representative decision visualization practice, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-17 04:00"
+      },
+      "offline": {
+        "pack_id": "dts-403-data-visualization-for-data-driven-decision-making-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "5468d451663d2539c2b3c415176e85a1",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-data-science-and-analytic/",
+          "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts/",
+          "https://analysisfunction.civilservice.gov.uk/policy-store/charts-a-checklist/",
+          "https://openstax.org/books/introductory-business-statistics-2e/pages/2-1-display-data"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "ECN 216",
+      "official_title": "Urban and Regional Economics",
+      "department": "Economics and Development Studies",
+      "exam": "ecb21600-1217-4a20-8216-000000000002",
+      "resource": "ecb21600-1217-4a20-8216-000000000003",
+      "slug": "ecn-216-urban-and-regional-economics",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ecn-216-urban-and-regional-economics",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "7ada5f9d-3a63-4790-a72f-e8f219bff71e"
+      ],
+      "questions": 100,
+      "digest": "07b20b587a774dd5aa49aca067835081",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "79d4584d8b69de3b1e6b21db2b5f3982",
+      "topics": [
+        "Agglomeration and urban scale",
+        "Land markets and bid rent",
+        "Transport, congestion and accessibility",
+        "Housing supply and local markets",
+        "Location, trade and market areas",
+        "Regional structure and multipliers",
+        "Sorting and spatial inequality",
+        "Urban public economics and externalities",
+        "Appraisal and regional policy",
+        "Spatial data and causal evaluation"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "scope": "Official FUOYE Economics and Development Studies catalogue, 200 level second semester, two units, course table line 435. Representative original urban and regional economics study practice, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-17 07:08"
+      },
+      "offline": {
+        "pack_id": "ecn-216-urban-and-regional-economics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "9fa1505211a9b054f4fec81c5dc28022",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+          "https://documents1.worldbank.org/curated/en/124821467998516878/pdf/WPS7453.pdf",
+          "https://documents1.worldbank.org/curated/en/468551468165570019/pdf/936860PUB00ISB0TransportDevLV0final.pdf",
+          "https://documents1.worldbank.org/curated/en/665171643053889142/pdf/Exploring-the-Urban-Model-Employment-Housing-and-Infrastructure.pdf",
+          "https://www.bea.gov/sites/default/files/methodologies/RIMSII_User_Guide.pdf",
+          "https://www.worldbank.org/en/programs/sief-trust-fund/publication/impact-evaluation-in-practice",
+          "https://www.gov.uk/government/publications/the-green-book--2/the-green-book-2026"
+        ]
+      }
+    }
+  ]
+}
