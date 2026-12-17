@@ -1,0 +1,76 @@
+{
+  "slug": "aeb-101-animal-diversity",
+  "code": "AEB 101",
+  "title": "Animal Diversity",
+  "url": "/study-resources/guides/aeb-101-animal-diversity",
+  "sections": [
+    {
+      "topic": "Recognizing animals and body plans",
+      "lesson": "Compare tissue organization, symmetry, repeated units, and the location of major organs. Distinguish features observed in an individual from generalizations about a lineage.",
+      "example": "A sponge and a sea anemone both attach to a surface. Attachment alone does not group them; ordinary sponges lack the organized true tissues found in cnidarians."
+    },
+    {
+      "topic": "Reading phylogenetic trees",
+      "lesson": "A node represents a common ancestor and branches represent lineages. A clade includes a common ancestor and all its descendants. Rotating tips around a node does not change kinship.",
+      "example": "In ((A,B),C), A and B share a more recent ancestor with each other than either does with C. Arranging the tips C,B,A leaves the relationships unchanged if the branching is unchanged."
+    },
+    {
+      "topic": "Sponges and cnidarians",
+      "lesson": "Sponges move water through pores and chambers; choanocytes contribute to water flow and particle capture. Cnidarians have true tissues and characteristic cnidocytes. Polyp and medusa refer to contrasting body forms, not to different phyla.",
+      "example": "Classify a cup-shaped specimen with flagellated collar cells as a sponge rather than calling it a coral solely because it does not move."
+    },
+    {
+      "topic": "Bilateral animals and development",
+      "lesson": "Bilateral organization gives a left and right side through one principal longitudinal plane. In triploblastic animals, ectoderm, mesoderm and endoderm contribute to different tissues. Neither bilateral organization nor three germ layers implies a vertebral column.",
+      "example": "An adult sea star has roughly radial organization but develops from a bilateral larva. Record the life stage before using symmetry in a comparison."
+    },
+    {
+      "topic": "Flatworms and roundworms",
+      "lesson": "Compare body shape, gut layout, and body-cavity organization rather than treating all elongate animals as close relatives. A representative free-living planarian has a flattened body and branched digestive cavity, while nematodes are cylindrical animals with a complete gut and a pseudocoel.",
+      "example": "A cylindrical specimen with a through gut is consistent with a roundworm; check additional traits rather than inferring its identity from shape alone."
+    },
+    {
+      "topic": "Molluscan diversity",
+      "lesson": "Mantle, visceral mass and muscular foot describe a general molluscan organization, but the structures are modified differently across groups. Many gastropods have a radula; bivalves lack it. Cephalopod arms are associated with modification of the foot.",
+      "example": "A hinged two-valved shell and absence of a radula support bivalve rather than gastropod identification."
+    },
+    {
+      "topic": "Echinoderms",
+      "lesson": "Familiar echinoderms include sea stars, brittle stars, sea urchins and sea cucumbers. The water vascular system and tube feet support functions such as locomotion or feeding. Adult body symmetry cannot be substituted for larval symmetry.",
+      "example": "A sea cucumber's elongated adult body looks unlike a sea star, but features such as its water vascular system support the shared phylum."
+    },
+    {
+      "topic": "Chordate features and invertebrate chordates",
+      "lesson": "Chordates display a notochord, dorsal hollow nerve cord, pharyngeal features and a post-anal tail at some stage. Tunicates and lancelets are chordates without a vertebral column; larval and adult characteristics can differ.",
+      "example": "A swimming tunicate larva may display a notochord even though the attached adult no longer shows it. Classify using the whole known life history."
+    },
+    {
+      "topic": "Vertebrate branches and adaptations",
+      "lesson": "Compare vertebrates using inherited characteristics rather than habitat or superficial appearance. The amniotic membrane is relevant across amniotes even in lineages without shelled eggs laid outside the body.",
+      "example": "A whale's flippers and a fish's fins both function in swimming, but a whale's forelimb skeleton and other mammalian features support its mammal identification."
+    },
+    {
+      "topic": "Comparative evidence and classification keys",
+      "lesson": "A dichotomous key narrows possibilities through paired observations, and is only reliable for the organisms and stages it covers. Combine morphology with developmental and genetic evidence when testing relationships.",
+      "example": "If a key separates shelled and unshelled specimens, record a damaged shell as unknown rather than assuming it was absent. Use a second preserved character or another specimen."
+    }
+  ],
+  "references": [
+    {
+      "title": "FUOYE official Animal and Environmental Biology programme",
+      "url": "https://fuoye.edu.ng/rt-department/department-of-animal-and-environmental-biology/"
+    },
+    {
+      "title": "OpenStax Biology 2e: Introduction to Animal Diversity",
+      "url": "https://openstax.org/books/biology-2e/pages/27-chapter-summary"
+    },
+    {
+      "title": "OpenStax Biology 2e: Invertebrates",
+      "url": "https://openstax.org/books/biology-2e/pages/28-chapter-summary"
+    },
+    {
+      "title": "OpenStax Biology 2e: Vertebrates",
+      "url": "https://openstax.org/books/biology-2e/pages/29-chapter-summary"
+    }
+  ]
+}

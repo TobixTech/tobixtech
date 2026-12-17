@@ -1,0 +1,88 @@
+{
+  "code": "HIS 109",
+  "title": "History of Ekiti",
+  "slug": "his-109-history-of-ekiti",
+  "url": "/study-resources/guides/his-109-history-of-ekiti",
+  "sections": [
+    {
+      "topic": "Place names, territory and time",
+      "lesson": "Ekiti can mean a historical region and community identity, or the current state created in 1996. The two meanings must be distinguished when comparing documents. Maps show the boundaries used by their makers at a given date; modern borders do not establish the exact territory of older polities. Variant spellings can record the same place.",
+      "example": "Cross-check a colonial file labelled 'Awtun' against an independent map, local names and corresponding institutions before treating it as a different settlement from Otun."
+    },
+    {
+      "topic": "Historical evidence and oral tradition",
+      "lesson": "Oral histories can transmit political memory, settlement accounts and values. They have particular audiences, dates and purposes. Written archives likewise reflect the motives and information available to their creators. Record who gives each account, when it was recorded and the source’s distance from the event; compare independent evidence before deciding which details are corroborated.",
+      "example": "A recorded interview and a government report appear to agree, but the interviewee quotes the report. Treat this as one evidentiary chain rather than two independent confirmations."
+    },
+    {
+      "topic": "Town polities and traditional titles",
+      "lesson": "Local political institutions should be studied town by town before making regional claims. Ado-Ekiti is associated with the Ewi and Otun with the Oore. Titles can carry historical authority without proving a ranking among all towns. A claim of precedence needs evidence from the relevant time and contrasting locations.",
+      "example": "Compare a list of rulers from one palace with a different town’s narrative and a dated external record. Note whether each recognizes office, influence, ceremonial rank, or formal jurisdiction."
+    },
+    {
+      "topic": "Settlement, social organization and heritage",
+      "lesson": "Households, compounds, councils and festivals organize social life in ways that can change across generations. Interpret a local cultural study as evidence for its stated community, not an exact template for all Ekiti. Grouping practices by function helps compare similarities without erasing local differences.",
+      "example": "If interviews describe two festivals with different calendars, make a comparison chart for the two towns, date of interview, participating groups and stated purpose. Do not generalize dates to the whole region."
+    },
+    {
+      "topic": "Markets, livelihoods and movement",
+      "lesson": "Regional exchange includes local production, trade and the ways roads or migration connect markets. The existence of a modern road does not date the start of exchange. Compare routes and records over time, and distinguish longer commercial continuity from changes in speed, cost or market reach.",
+      "example": "If an account reports produce trading before a motor road is shown on a map, write that the road may have changed transport rather than created commerce. Seek earlier route accounts or market records to test the explanation."
+    },
+    {
+      "topic": "Regional coalitions and political change",
+      "lesson": "Historical scholarship relates the Ekiti-Parapo coalition to Ibadan expansion and resistance in nineteenth-century Yorubaland. A coalition involves cooperation among actors and does not imply that earlier towns had one government or agreed on all future questions. Focus on origins, relationships and changing authority rather than treating a collective label as timeless.",
+      "example": "Frame two separate claims: towns cooperating against a shared political pressure, and those towns having permanent common administration. Seek a different class of evidence for each."
+    },
+    {
+      "topic": "Colonial administration and chronology",
+      "lesson": "Administrative records can show changing districts and offices, but the date of a report is not automatically the date when a practice began. Compare changes in official boundaries or responsibilities with evidence of local institutions that persisted. Avoid reading a colonial category backward into earlier centuries.",
+      "example": "Set up a timeline with columns for event date, source date and claim type. A retrospective report about a council should be distinguished from the order assigning its later administrative responsibilities."
+    },
+    {
+      "topic": "Schools, religion and social transformations",
+      "lesson": "Schooling, new religious movements, roads and cash-crop activity reshaped communities unevenly. Biographical evidence can demonstrate how a change was experienced in one place; it cannot on its own show that every community followed the same sequence. Use mission, school and community sources to test local timing and participation.",
+      "example": "A memoir describes a school opening in one community. Compare it with a named school register and other local accounts. Check whether they document opening, enrolment or the later growth of attendance."
+    },
+    {
+      "topic": "State creation and continuity",
+      "lesson": "Modern Ekiti State was created on 1 October 1996 from Ondo State territory, with Ado-Ekiti as its capital. This is an administrative milestone, not the foundation date of the towns or origin of Ekiti identity. Compare official lists and maps with historical accounts that describe prior institutions.",
+      "example": "Place a town on maps before and after the change. The name and settlement may continue while the state label changes; explain that continuity without assuming an unchanged jurisdiction."
+    },
+    {
+      "topic": "Building and testing a historical argument",
+      "lesson": "Form a narrow claim about a specified place, date and institution. Provide evidence for it, evidence that might qualify it, and a sentence about limits. Avoid treating repeated claims as independent unless their sources are separate. Where traditions disagree, name the versions without declaring certainty beyond the evidence.",
+      "example": "Draft a paragraph about whether a town’s ceremonial precedence entailed political control. Cite one claim and one independent comparison, identify each source’s period and avoid treating ceremony and jurisdiction as the same institution."
+    }
+  ],
+  "references": [
+    {
+      "title": "FUOYE Department of History and International Studies official course listing",
+      "url": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/"
+    },
+    {
+      "title": "History in Africa, History and Historiography in Precolonial Nigerian Societies: The Case of the Ekiti",
+      "url": "https://www.cambridge.org/core/journals/history-in-africa/article/abs/history-and-historiography-in-precolonial-nigerian-societies-the-case-of-the-ekiti/12B190AC33FF20D3C4A04D25E9E566E7"
+    },
+    {
+      "title": "Ekiti State Government, past governors and date of state creation",
+      "url": "https://www.ekitistate.gov.ng/about-ekiti/past-governors"
+    },
+    {
+      "title": "Ekiti State Government, Ado-Ekiti profile",
+      "url": "https://www.ekitistate.gov.ng/about-ekiti/local-government/ado-ekiti"
+    },
+    {
+      "title": "Africa, J. F. Ade Ajayi: A Memorial, context for colonial change",
+      "url": "https://www.cambridge.org/core/journals/africa/article/j-f-ade-ajayi-a-memorial/DE2CE2DCC12743F3BC22E65A489A5E5E"
+    },
+    {
+      "title": "Oloidi and Okonkwo, Management of Socio-Cultural Activities of Ekiti People in the Pre-Colonial Period",
+      "url": "https://jatr.unn.edu.ng/wp-content/uploads/sites/309/2022/10/Oloidi-A.J.-Okonkwo-E.E.-87-105-1.pdf"
+    },
+    {
+      "title": "Ekiti State Government, Facts and Figures 2023",
+      "url": "https://www.ekitistate.gov.ng/wp-content/uploads/2023/FACTS_FIGURES_2023.pdf"
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "date": "2026-12-14",
+  "timezone": "Africa/Lagos",
+  "phase": "private prep",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "HIS 109",
+      "official_title": "History of Ekiti",
+      "department": "History And International Studies",
+      "exam": "b7340109-1214-4a20-8109-000000000002",
+      "resource": "b7340109-1214-4a20-8109-000000000003",
+      "slug": "his-109-history-of-ekiti",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/his-109-history-of-ekiti",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "b7340109-1214-4a20-8109-000000000001"
+      ],
+      "questions": 100,
+      "digest": "12c6642074aed85081eaa156f2dd0bd6",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "692e53c4420d9bc5fd6f503f16fe0569",
+      "topics": [
+        "Place names, territory and time",
+        "Historical evidence and oral tradition",
+        "Town polities and traditional titles",
+        "Settlement, social organization and heritage",
+        "Markets, livelihoods and movement",
+        "Regional coalitions and political change",
+        "Colonial administration and chronology",
+        "Schools, religion and social transformations",
+        "State creation and continuity",
+        "Building and testing a historical argument"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
+      "scope": "Official FUOYE course identity; representative original history questions and independently authored practice. Not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-13 16:07:17.212711",
+        "preview_pr": 332
+      },
+      "offline": {
+        "pack_id": "his-109-history-of-ekiti-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "50c86c41b99d2c77f62814f5d246f78c",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://www.cambridge.org/core/journals/history-in-africa/article/abs/history-and-historiography-in-precolonial-nigerian-societies-the-case-of-the-ekiti/12B190AC33FF20D3C4A04D25E9E566E7",
+          "https://www.ekitistate.gov.ng/about-ekiti/past-governors",
+          "https://www.ekitistate.gov.ng/about-ekiti/local-government/ado-ekiti",
+          "https://www.cambridge.org/core/journals/africa/article/j-f-ade-ajayi-a-memorial/DE2CE2DCC12743F3BC22E65A489A5E5E",
+          "https://jatr.unn.edu.ng/wp-content/uploads/sites/309/2022/10/Oloidi-A.J.-Okonkwo-E.E.-87-105-1.pdf",
+          "https://www.ekitistate.gov.ng/wp-content/uploads/2023/FACTS_FIGURES_2023.pdf"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "AEB 101",
+      "official_title": "Animal Diversity",
+      "department": "Animal and Environmental Biology",
+      "exam": "a7340101-1214-4a20-8101-000000000002",
+      "resource": "a7340101-1214-4a20-8101-000000000003",
+      "slug": "aeb-101-animal-diversity",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/aeb-101-animal-diversity",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "79e15bc1-5f24-4a2a-b49c-a0b484986c07"
+      ],
+      "questions": 100,
+      "digest": "e26080a0fa175c3ed8665db46181c0fd",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "72e10f14d083608ad7c519dfc81aafe4",
+      "topics": [
+        "Recognizing animals and body plans",
+        "Reading phylogenetic trees",
+        "Sponges and cnidarians",
+        "Bilateral animals and development",
+        "Flatworms and roundworms",
+        "Molluscan diversity",
+        "Echinoderms",
+        "Chordate features and invertebrate chordates",
+        "Vertebrate branches and adaptations",
+        "Comparative evidence and classification keys"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-and-environmental-biology/",
+      "scope": "Independently authored comparative animal body plans and phylogeny practice for AEB 101. Separate from the BIO 102 annelid and arthropod bank. Not official past questions or faculty-issued scope.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-13 19:59:46.03949",
+        "preview_pr": 332
+      },
+      "offline": {
+        "pack_id": "aeb-101-animal-diversity-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "ac7c7d7eae5a8c0d78b8cb754f6f90dc",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://openstax.org/books/biology-2e/pages/27-chapter-summary",
+          "https://openstax.org/books/biology-2e/pages/28-chapter-summary",
+          "https://openstax.org/books/biology-2e/pages/29-chapter-summary"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "PAD 307",
+      "official_title": "Research Methods",
+      "department": "Public Administration",
+      "exam": "1efb74b9-7a5b-9fbf-8d5c-23791dc2da03",
+      "resource": "d63a19a1-591f-1935-3396-d0261b0b0b21",
+      "slug": "pad-307-research-methods",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/pad-307-research-methods",
+      "level": 300,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "a975b2f6-19e1-45ec-8ea9-db2f393dc123"
+      ],
+      "questions": 100,
+      "digest": "fcf192ae4c23c2798894b12c3415ef1c",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "cad99379e5ae1b3ac9125a21626b38e6",
+      "topics": [
+        "Research questions and constructs",
+        "Study designs and causal reasoning",
+        "Sampling and coverage",
+        "Measurement reliability and validity",
+        "Survey and interview fieldwork",
+        "Qualitative methods and integration",
+        "Descriptive data analysis",
+        "Inference and uncertainty",
+        "Research ethics and data stewardship",
+        "Evaluation reporting and use"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/",
+      "scope": "Official FUOYE course identity. Original representative public administration research and evaluation methods. The full departmental exam scope has not been verified.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "unmapped_topics": 0,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-13 20:05:12.934152",
+        "preview_pr": 332
+      },
+      "offline": {
+        "pack_id": "pad-307-research-methods-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "034b2ed78811e5cf63d8cee75b2ea4f3",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-public-administration/",
+          "https://openstax.org/books/introduction-sociology-3e/pages/2-introduction-to-sociological-research",
+          "https://aapor.org/standards-and-ethics/",
+          "https://aapor.org/standards-and-ethics/disclosure-standards/",
+          "https://www.hhs.gov/ohrp/regulations-and-policy/belmont-report/read-the-belmont-report/index.html",
+          "https://www.cdc.gov/evaluation/php/evaluation-framework/index.html"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "ICE 221",
+      "official_title": "Electronics I: Physical and analogue",
+      "department": "Information and Communication Engineering",
+      "exam": "1ce22100-1214-4a20-8221-000000000002",
+      "resource": "1ce22100-1214-4a20-8221-000000000003",
+      "slug": "ice-221-electronics-i-physical-and-analogue",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ice-221-electronics-i-physical-and-analogue",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "2027b1cb-c351-4b3f-84a4-11c746d531b9"
+      ],
+      "questions": 100,
+      "digest": "acb78370af4a64bcf6bd97d74c5aef26",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "5cfb9db9ca689bd2f9dc51308a7eb7ae",
+      "topics": [
+        "Physical carriers and PN junctions",
+        "Diode models and wave shaping",
+        "Rectification, ripple and regulation",
+        "BJT regions and DC bias",
+        "BJT small signals, gain and loading",
+        "Field-effect devices and MOSFET regions",
+        "Op amps, feedback and real limits",
+        "RC response, phase and frequency",
+        "Bench measurements and interpretation",
+        "Putting analogue stages together"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-information-and-communication-engineering/",
+      "scope": "Official FUOYE course identity; independently authored representative low-voltage analogue electronics practice, not official past questions or faculty-issued topic limits.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "unmapped_topics": 0,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-14 00:01:47.992296",
+        "preview_pr": 332
+      },
+      "offline": {
+        "pack_id": "ice-221-electronics-i-physical-and-analogue-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "654c68e4b70d6f85f25e82554cd9c58a",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-information-and-communication-engineering/",
+          "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Semiconductor_Devices_-_Theory_and_Application_%28Fiore%29",
+          "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Operational_Amplifiers_and_Linear_Integrated_Circuits_-_Theory_and_Application_%28Fiore%29/05%253A_Practical_Limitations_of_Op_Amp_Circuits/5.03%253A_Gain-Bandwidth_Product"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "ANA 201",
+      "official_title": "Gross Anatomy of Upper and lower limbs",
+      "department": "Anatomy",
+      "exam": "a7a20100-1214-4a20-8201-000000000002",
+      "resource": "a7a20100-1214-4a20-8201-000000000003",
+      "slug": "ana-201-gross-anatomy-of-upper-and-lower-limbs",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ana-201-gross-anatomy-of-upper-and-lower-limbs",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "5cf17300-5414-4981-aae0-b1456eb3d2f8"
+      ],
+      "questions": 100,
+      "digest": "e4a3bc3e6090e08866321f457abfeebe",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "2a1fea9b7020f171729b2be18b0a1cfd",
+      "topics": [
+        "Upper limb bones and landmarks",
+        "Shoulder and scapular movement",
+        "Elbow and forearm compartments",
+        "Wrist, hand and precision grip",
+        "Upper limb nerves and vessels",
+        "Lower limb bones and landmarks",
+        "Hip, thigh and pelvic stabilization",
+        "Knee and ankle joint mechanics",
+        "Leg compartments, foot and gait",
+        "Lower limb nerves and blood supply"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-anatomy/",
+      "scope": "Original representative gross limb anatomy and anatomical reasoning, not an official past-question bank or a claim of full faculty coverage.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "unmapped_topics": 0,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-14 04:07:44.861539",
+        "preview_pr": 332
+      },
+      "offline": {
+        "pack_id": "ana-201-gross-anatomy-of-upper-and-lower-limbs-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "9c601056fd33faab8a2e879d2b41aff2",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-anatomy/",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-introduction",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/13-4-the-peripheral-nervous-system",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/20-5-circulatory-pathways"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "PSY 107",
+      "official_title": "History of Psychology",
+      "department": "Psychology",
+      "exam": "c5a10700-1214-4a20-8107-000000000002",
+      "resource": "c5a10700-1214-4a20-8107-000000000003",
+      "slug": "psy-107-history-of-psychology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/psy-107-history-of-psychology",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c5a10700-1214-4a20-8107-000000000001"
+      ],
+      "questions": 100,
+      "digest": "d39c96f98d557ba64de7e86554577139",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "49f0181b4a8ecf5641a4ac9b62a47dbd",
+      "topics": [
+        "From philosophy to measurement",
+        "Wundt, laboratories and structuralism",
+        "James and adaptive function",
+        "Gestalt perception and organization",
+        "Psychoanalysis and its reception",
+        "Learning and behavioral approaches",
+        "Humanistic approaches and personhood",
+        "Cognitive research and its precedents",
+        "Access, culture and alternative histories",
+        "Historical method and ethics"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-psychology/",
+      "scope": "Representative original introductory history of psychology practice. Not official past questions or a claim of exact faculty topic coverage.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "unmapped_topics": 0,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-14 07:07:18.661706",
+        "preview_pr": 332
+      },
+      "offline": {
+        "pack_id": "psy-107-history-of-psychology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "f52054d11e5e1278b2b4d68ce5f9453d",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-psychology/",
+          "https://openstax.org/books/psychology-2e/pages/1-2-history-of-psychology",
+          "https://psychclassics.yorku.ca/Watson/views",
+          "https://www.apa.org/pi/oema/resources/ethnicity-health/psychologists/sumner-prosser",
+          "https://guides.loc.gov/african-american-innovation/kenneth-bancroft-clark",
+          "https://doi.org/10.1080/00207590544000077"
+        ]
+      }
+    }
+  ],
+  "incomplete_candidates": [],
+  "lane_counts": {
+    "0900": {
+      "sets": 4,
+      "questions": 400,
+      "guides": 4,
+      "offline_drafts": 4,
+      "by_level": {
+        "100": 2,
+        "200": 1,
+        "upper": 1
+      },
+      "remaining": 6
+    },
+    "0920": {
+      "sets": 2,
+      "questions": 200,
+      "guides": 2,
+      "offline_drafts": 2,
+      "by_level": {
+        "100": 1,
+        "200": 1,
+        "upper": 0
+      },
+      "remaining": 48
+    }
+  }
+}
