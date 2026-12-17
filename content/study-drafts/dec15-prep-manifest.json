@@ -1,0 +1,689 @@
+{
+  "date": "2026-12-15",
+  "timezone": "Africa/Lagos",
+  "phase": "private prep",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "HED 108",
+      "official_title": "Healthful School Environment",
+      "department": "Health Education",
+      "exam": "5ed10800-1215-4a20-8108-000000000002",
+      "resource": "5ed10800-1215-4a20-8108-000000000003",
+      "slug": "hed-108-healthful-school-environment",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/hed-108-healthful-school-environment",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "5ed10800-1215-4a20-8108-000000000001"
+      ],
+      "questions": 100,
+      "digest": "6b766c3be88a75d90dc7a3e73c3e5281",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "222bd8fcc24739daa3f6d91328cfae50",
+      "topics": [
+        "Whole-school planning",
+        "Safe and reliable water",
+        "Usable sanitation",
+        "Hand hygiene and dignity",
+        "Air, light and classroom comfort",
+        "Waste, drainage and food areas",
+        "Injury prevention and emergency readiness",
+        "Accessibility and participation",
+        "School climate and protection",
+        "Monitoring and improvement"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-health-education/",
+      "scope": "FUOYE Year One second semester, Health Education, 2 credits. Original representative practice, not past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-14 12:08",
+        "preview_pr": 334
+      },
+      "offline": {
+        "pack_id": "hed-108-healthful-school-environment-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "936ef8aa402284d4455fe0b3145bbf66",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-health-education/",
+          "https://www.who.int/publications/i/item/9789240025059",
+          "https://www.who.int/publications/i/item/9789240064799",
+          "https://www.who.int/europe/publications/i/item/9789289054508"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "RDG 205",
+      "official_title": "Basic Care of Patient and Professional Ethics",
+      "department": "Radiography and Radiation Science",
+      "exam": "6d620500-1215-4a20-8205-000000000002",
+      "resource": "6d620500-1215-4a20-8205-000000000003",
+      "slug": "rdg-205-basic-care-of-patient-and-professional-ethics",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/rdg-205-basic-care-of-patient-and-professional-ethics",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "0afccbc7-4edc-4455-adc7-5471d313f5a8"
+      ],
+      "questions": 100,
+      "digest": "438bc24f2f4ec6b0b4aa490942469e50",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "3073696c411e4e12cc39ac8f872fa9dc",
+      "topics": [
+        "Dignity, roles and professional boundaries",
+        "Consent and voluntary decisions",
+        "Accessible communication",
+        "Identity and information reconciliation",
+        "Confidentiality and data stewardship",
+        "Boundaries, consent concerns and speaking up",
+        "Records and communication between teams",
+        "Incidents, near misses and accountability",
+        "Equity, autonomy and professional judgement",
+        "Care environment and continuous improvement"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-radiography-and-radiation-science/",
+      "scope": "Official course identity; independent representative ethics, accessible communication and patient-safety practice. Not official past questions, clinical procedures or jurisdiction-specific legal advice.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-14 15:59",
+        "preview_pr": 334
+      },
+      "offline": {
+        "pack_id": "rdg-205-basic-care-of-patient-and-professional-ethics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "e40b0a31067c82d77e3af19bd32d950b",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-radiography-and-radiation-science/",
+          "https://www.who.int/publications/i/item/9789240093249",
+          "https://www.hcpc-uk.org/standards/standards-of-proficiency/radiographers/",
+          "https://www.hcpc-uk.org/standards/meeting-our-standards/confidentiality/guidance-on-confidentiality/consent-and-confidentiality/"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "ECN 205",
+      "official_title": "Mathematics for Economists I",
+      "department": "Economics and Development Studies",
+      "exam": "e6a20500-1215-4a20-8205-000000000002",
+      "resource": "e6a20500-1215-4a20-8205-000000000003",
+      "slug": "ecn-205-mathematics-for-economists-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ecn-205-mathematics-for-economists-i",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ac05f1f4-d7b9-419b-a80e-97e628847749"
+      ],
+      "questions": 100,
+      "digest": "779da282833446eac5c4ab365c97a423",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "bfa281cd2f98245130fe1dde6db1ff0d",
+      "topics": [
+        "Models, functions and domains",
+        "Equilibrium and comparative statics",
+        "Linear systems and matrices",
+        "Derivatives and marginal magnitudes",
+        "Elasticity, units and local change",
+        "Single-variable optimisation",
+        "Partials and constrained choice",
+        "Exponentials, logarithms and time",
+        "Accumulation and surplus",
+        "Assumptions and economic interpretation"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "scope": "Official FUOYE course identity; original representative 200-level work including matrix methods, calculus, comparative statics, constrained choice and accumulation. Separate from introductory ECN 103. Not past questions or an official detailed FUOYE syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-14 20:07",
+        "preview_pr": 334
+      },
+      "offline": {
+        "pack_id": "ecn-205-mathematics-for-economists-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "a19b56e57ad6f33fdfc61405f11fef37",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+          "https://staff.fuoye.edu.ng/staff/profile/334/dr-tochukwu-timothy-okoli",
+          "https://fss.oauife.edu.ng/wp-content/uploads/2019/10/New-Economics-HAND-BOOK.pdf",
+          "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "RDG 102",
+      "official_title": "Fundamentals of Radiation",
+      "department": "Radiography and Radiation Science",
+      "exam": "6d610200-1215-4a20-8102-000000000002",
+      "resource": "6d610200-1215-4a20-8102-000000000003",
+      "slug": "rdg-102-fundamentals-of-radiation",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/rdg-102-fundamentals-of-radiation",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "5143552d-d0dc-4bb6-b1cb-7b845f6ed062"
+      ],
+      "questions": 100,
+      "digest": "1c29e59b26e7610ca696041d0bf267ec",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "1b7a72b5644b92a9698112a026751fb7",
+      "topics": [
+        "Radiation and ionization",
+        "Wavelength, frequency and photon energy",
+        "Atomic and nuclear notation",
+        "Decay modes and emissions",
+        "Half-life, activity and counting statistics",
+        "Distance and beam geometry",
+        "Photon interactions and attenuation",
+        "Measurement and dose quantities",
+        "Sources, exposure and protection concepts",
+        "Interpreting radiation measurements"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-radiography-and-radiation-science/",
+      "scope": "FUOYE Year One second semester, Radiography and Radiation Science, two credits. Independently authored representative radiation physics, nuclear change, measurement and protection.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "unmapped_topics": 0,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-14 20:07:59.457379",
+        "preview_pr": 334
+      },
+      "offline": {
+        "pack_id": "rdg-102-fundamentals-of-radiation-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "acccd45121e214df3e5bb9a55ad2cecf",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-radiography-and-radiation-science/",
+          "https://openstax.org/books/college-physics/pages/29-3-photon-energies-and-the-electromagnetic-spectrum",
+          "https://openstax.org/books/college-physics/pages/31-4-nuclear-decay-and-conservation-laws",
+          "https://openstax.org/books/college-physics/pages/31-5-half-life-and-activity",
+          "https://gnssn.iaea.org/main/bptc/BPTC%20Module%20Documents/Module02%20Radiation%20protection%20in%20nuclear%20facilities.pdf",
+          "https://openstax.org/books/college-physics/pages/32-2-biological-effects-of-ionizing-radiation"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "PHS 212",
+      "official_title": "Renal & Body fluids Physiology",
+      "department": "Physiology",
+      "exam": "a4521200-1215-4a20-8212-000000000002",
+      "resource": "a4521200-1215-4a20-8212-000000000003",
+      "slug": "phs-212-renal-and-body-fluids-physiology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/phs-212-renal-and-body-fluids-physiology",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "609c1559-86f2-45e5-87e6-6df01217253c"
+      ],
+      "questions": 100,
+      "digest": "b4447383fb607f8b74bc5a1499ad46c2",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "a811826ca06d62b32e673083748de402",
+      "topics": [
+        "Water compartments and tonicity",
+        "Renal circulation and filtration barrier",
+        "Filtration forces and autoregulation",
+        "Tubular transport and mass balance",
+        "Loop of Henle and medullary gradient",
+        "ADH and water handling",
+        "Volume regulation and electrolytes",
+        "Acid-base physiology",
+        "Clearance and urine measurements",
+        "Integrated renal responses"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-physiology/",
+      "scope": "FUOYE Year Two second semester, Physiology, two credits. Original representative renal and body-fluid physiology practice.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "unmapped_topics": 0,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-14 20:14:50.667236",
+        "preview_pr": 334
+      },
+      "offline": {
+        "pack_id": "phs-212-renal-and-body-fluids-physiology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "25716e07f29870c68ef0e45242065b81",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-physiology/",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/25-chapter-review",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-chapter-review"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "FUOYE-PRS 311",
+      "official_title": "Media Monitoring and Evaluation in Public Relations",
+      "department": "Public Relations",
+      "exam": "a7531100-1215-4a20-8311-000000000002",
+      "resource": "a7531100-1215-4a20-8311-000000000003",
+      "slug": "fuoye-prs-311-media-monitoring-and-evaluation-in-public-relations",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-prs-311-media-monitoring-and-evaluation-in-public-relations",
+      "level": 300,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ad670560-6bf9-4e98-bae1-18ef2ae3ac1a"
+      ],
+      "questions": 100,
+      "digest": "79e14030a61e083151320edcf3e12714",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "40db35a8aba556aa4e80d7f56e05f07c",
+      "topics": [
+        "Objectives and evaluation logic",
+        "Collection scope and query design",
+        "Cleaning and sampling",
+        "Codebooks and coding reliability",
+        "Outputs, reach and share",
+        "Audience outtakes and outcomes",
+        "Attribution and comparison",
+        "Qualitative analysis and sentiment",
+        "Ethics, privacy and governance",
+        "Reporting, decisions and learning"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/",
+      "scope": "Verified official FUOYE 300-level scope; independent representative formative work in responsible source coverage, coding, reliability, outputs/outcomes and attribution. Not past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-15 00:08",
+        "preview_pr": 334
+      },
+      "offline": {
+        "pack_id": "fuoye-prs-311-media-monitoring-and-evaluation-in-public-relations-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "805513c0facb0cc4f0e8c1c7657cbc10",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-public-relations/",
+          "https://amecorg.com/amecframework/",
+          "https://amecorg.com/amecframework/home/supporting-material/taxonomy/",
+          "https://amecorg.com/wp-content/uploads/2025/06/Barcelona-Principles-V4.0-Ebook-FINAL-Compressed.pdf",
+          "https://www.oecd.org/en/publications/oecd-report-on-public-communication_22f8031c-en/full-report/evaluating-public-communication_4d251956.html"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "KHE 102",
+      "official_title": "Skill Development and Techniques of Track and Field Events",
+      "department": "Human Kinetics Education",
+      "exam": "d7e10200-1215-4a20-8102-000000000002",
+      "resource": "d7e10200-1215-4a20-8102-000000000003",
+      "slug": "khe-102-skill-development-and-techniques-of-track-and-field-events",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/khe-102-skill-development-and-techniques-of-track-and-field-events",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "d7e10200-1215-4a20-8102-000000000001"
+      ],
+      "questions": 100,
+      "digest": "6252b6c242dc7c5fa29169ec2492c42a",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "e44e70be918d7ea198c790abc38904bd",
+      "topics": [
+        "Athletics events and the learning environment",
+        "Sprint starts, acceleration and finishing",
+        "Running rhythm, splits and pacing",
+        "Hurdle clearance and controlled approaches",
+        "Relay handover, teamwork and rules",
+        "Horizontal jumps and controlled landings",
+        "Vertical jumping and facilities",
+        "Throwing and putting as supervised field skills",
+        "Rules, measurement and interpreting practice data",
+        "Planning, inclusion and skill assessment"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-human-kinetics-education/",
+      "scope": "FUOYE Human Kinetics Education Year One second semester, two credits. Original supervised introductory track-and-field skills and rules. Not KHE 107 Baseball and Volleyball or past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-15 04:00"
+      },
+      "offline": {
+        "pack_id": "khe-102-skill-development-and-techniques-of-track-and-field-events-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "08c9afdfdbd236223f055c03e3de9d82",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-human-kinetics-education/",
+          "https://staff.fuoye.edu.ng/staff/profile/649/dr-folajimi-adebolu-adekoya",
+          "https://worldathletics.org/about-iaaf/documents/book-of-rules",
+          "https://worldathletics.org/kids-athletics"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "PSY 106",
+      "official_title": "Basic Concepts in Experimental Psychology",
+      "department": "Psychology",
+      "exam": "c5a10600-1215-4a20-8106-000000000002",
+      "resource": "c5a10600-1215-4a20-8106-000000000003",
+      "slug": "psy-106-basic-concepts-in-experimental-psychology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/psy-106-basic-concepts-in-experimental-psychology",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "c5a10600-1215-4a20-8106-000000000001"
+      ],
+      "questions": 100,
+      "digest": "04c3fd92cfd76156de80c738b3b2e56d",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "a0c188e73763cf61db3de16cfc68a5e0",
+      "topics": [
+        "Variables, operational definitions and predictions",
+        "Control conditions, confounding and masking",
+        "Sampling, allocation and baseline differences",
+        "Between, within and mixed designs",
+        "Validity, bias and rival explanations",
+        "Measurement, scoring and reliability",
+        "Factors, main effects and interactions",
+        "Participant protections in experimental procedures",
+        "Effects, uncertainty and reporting",
+        "Piloting, preregistration and replication"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-psychology/",
+      "scope": "FUOYE Psychology Year One second semester, two credits. Introductory experiments, design, controls and interpretation; distinct from PSY 105 Ethics and PSY 107 History. Original practice, not past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-15 06:59"
+      },
+      "offline": {
+        "pack_id": "psy-106-basic-concepts-in-experimental-psychology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "389f7e8844b35f2acc6762873da44b81",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-psychology/",
+          "https://openstax.org/books/psychology-2e/pages/2-3-analyzing-findings",
+          "https://opentextbc.ca/researchmethods/chapter/experimental-design/"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "catch_up": true,
+      "code": "FWL 202",
+      "official_title": "Principles of Forestry & Wildlife Conservation",
+      "department": "Agricultural Economics And Extension",
+      "exam": "f2020000-1215-4a20-8202-000000000002",
+      "resource": "f2020000-1215-4a20-8202-000000000003",
+      "slug": "fwl-202-principles-of-forestry-and-wildlife-conservation",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fwl-202-principles-of-forestry-and-wildlife-conservation",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "8dd154dc-6ec4-4847-8803-1de645894ec1"
+      ],
+      "questions": 100,
+      "digest": "544e95b322712edf4d7f4f52fd619c2c",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "72405eb1deea1e71fafbb70f15ad3efc",
+      "topics": [
+        "Forest structure and function",
+        "Succession and regeneration",
+        "Forest inventory and measurement",
+        "Silviculture and sustainable use",
+        "Wildlife populations and surveys",
+        "Biodiversity and ecological roles",
+        "Fragmentation and connectivity",
+        "Threats and protected-area management",
+        "Restoration and adaptive management",
+        "Community stewardship and evidence"
+      ],
+      "source": "https://aee.fuoye.edu.ng/programs/",
+      "scope": "Original representative practice for the verified FUOYE curriculum entry.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "unmapped_topics": 0,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-15 09:12:17.583923",
+        "preview_pr": 334
+      },
+      "offline": {
+        "pack_id": "fwl-202-principles-of-forestry-and-wildlife-conservation-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "9710f6fa2d230cf31c3b0d159c61840c",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://aee.fuoye.edu.ng/programs/",
+          "https://openstax.org/books/biology-2e/pages/47-4-preserving-biodiversity",
+          "https://www.fao.org/sustainable-forest-management-toolbox/modules/forest-inventory/en",
+          "https://www.fao.org/sustainable-forest-management-toolbox/modules/silviculture-in-natural-forests/",
+          "https://www.fao.org/sustainable-forest-management-toolbox/modules/forest-management-monitoring/",
+          "https://iucn.org/resources/publication/guidelines-conserving-connectivity-through-ecological-networks-and-corridors",
+          "https://openstax.org/books/biology-2e/pages/47-3-threats-to-biodiversity",
+          "https://iucn.org/content/guidelines-applying-protected-area-management-categories"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "catch_up": true,
+      "code": "NSC 208",
+      "official_title": "Introduction to Medical Sociology",
+      "department": "Nursing",
+      "exam": "a5208000-1215-4a20-8208-000000000002",
+      "resource": "a5208000-1215-4a20-8208-000000000003",
+      "slug": "nsc-208-introduction-to-medical-sociology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/nsc-208-introduction-to-medical-sociology",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "80300de8-4e0c-47f5-aa48-55b47ae508e4"
+      ],
+      "questions": 100,
+      "digest": "6dc9a65239d44af13bc6b2b8d90d8bd2",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "859970193fdf4a62d275f6be72b4bd5a",
+      "topics": [
+        "Medical sociology and meanings of illness",
+        "Determinants, inequality and equity",
+        "Sociological perspectives",
+        "Stigma, labels and medicalization",
+        "Culture, communication and help-seeking",
+        "Professions, organizations and care work",
+        "Access, utilization and barriers",
+        "Life course, disability and social support",
+        "Evidence and ethics in social research",
+        "Services, policy and evaluation"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-nursing/",
+      "scope": "Original representative practice for the verified FUOYE curriculum entry.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "unmapped_topics": 0,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-15 09:17:29.381997",
+        "preview_pr": 334
+      },
+      "offline": {
+        "pack_id": "nsc-208-introduction-to-medical-sociology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "788c710dd6afcc00801b93d935634dd0",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-nursing/",
+          "https://openstax.org/books/introduction-sociology-3e/pages/19-1-the-social-construction-of-health",
+          "https://www.who.int/publications/i/item/9789240107588",
+          "https://openstax.org/books/introduction-sociology-3e/pages/19-5-theoretical-perspectives-on-health-and-medicine",
+          "https://openstax.org/books/introduction-sociology-3e/pages/2-introduction-to-sociological-research",
+          "https://openstax.org/books/introduction-sociology-3e/pages/19-section-summary"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "catch_up": true,
+      "code": "PCS 101",
+      "official_title": "Introduction to Peace Studies",
+      "department": "Peace And Conflict Studies",
+      "exam": "330fc7fd-5f8f-42cf-a31d-5fcfc57b6133",
+      "resource": "7ef28291-f1bd-4008-965d-4d4ff8026cb1",
+      "slug": "pcs-101-introduction-to-peace-studies",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/pcs-101-introduction-to-peace-studies",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c604dfe3-9e0d-4ef1-8284-2d039f18699b"
+      ],
+      "questions": 100,
+      "digest": "713a04f808db8ae199cbc433722536e0",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "6ee67ac4b08bb6dbd3603b78a76217e5",
+      "topics": [
+        "Two meanings of peace",
+        "Structural harm and avoidable disadvantage",
+        "Human security in everyday life",
+        "Rights as standards for coexistence",
+        "How peace efforts fit together",
+        "Consent and impartiality in peacekeeping",
+        "National ownership and coherent peace processes",
+        "Reading the institutions in Goal 16",
+        "Denominators and comparisons in peace research",
+        "Interpreting evidence without overclaiming"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-peace-and-conflict-studies/",
+      "scope": "Representative introduction to peace studies. Official course listing verified, topic selection based on academic references.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "stored_rows_matching_reviewed_payload": 100,
+        "distinct_prompt_count": 100,
+        "explained_keyed_items": 100,
+        "reader_sections": 10,
+        "unmapped_topics": 0,
+        "complete_triplet_public": false,
+        "checked_at_lagos": "2026-12-15 09:37:31.322904",
+        "preview_pr": 334
+      },
+      "offline": {
+        "pack_id": "pcs-101-introduction-to-peace-studies-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "55c32652ae69f13888629e16e40da397",
+        "status": "published-db-verified-signed-in-download-unverified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-peace-and-conflict-studies/",
+          "https://doi.org/10.1177/002234336900600301",
+          "https://hdr.undp.org/content/human-development-report-1994",
+          "https://www.un.org/about-us/universal-declaration-of-human-rights",
+          "https://peacekeeping.un.org/en/node/132251",
+          "https://sdgs.un.org/goals/goal16",
+          "https://unstats.un.org/sdgs/metadata/?Goal=16",
+          "https://peacemaker.un.org/en/documents/united-nations-guidance-effective-mediation",
+          "https://peacekeeping.un.org/en/principles-of-peacekeeping"
+        ],
+        "checked_at_lagos": "2026-12-15 09:39:55"
+      }
+    }
+  ],
+  "lane_counts": {
+    "0900": {
+      "sets": 6,
+      "questions": 600,
+      "guides": 6,
+      "offline_drafts": 6,
+      "departments": 6,
+      "by_level": {
+        "100": 2,
+        "200": 3,
+        "upper": 1
+      },
+      "remaining": 4
+    },
+    "0920": {
+      "sets": 5,
+      "questions": 500,
+      "guides": 5,
+      "offline_drafts": 5,
+      "departments": 4,
+      "by_level": {
+        "100": 3,
+        "200": 2,
+        "upper": 0
+      },
+      "remaining": 45
+    }
+  }
+}
