@@ -68,11 +68,15 @@ export async function offlineCbtApi(db: DB, identity: MobileIdentity, owner: Own
   if (process.env.UNIBIX_OFFLINE_CBT_ENABLED !== "1") return bad(503)
   try {
     if (action === "offline-cbt-list") {
+      const paged = input.p_page !== undefined
+      if (paged && !integer(input.p_page, 0, 10000)) return bad(400)
+      const start = paged ? Number(input.p_page) * 80 : 0
       const { data, error } = await db.from(table).select(fields).eq("is_published", true).eq("provenance", source)
-        .order("course_code").order("title").limit(80)
+        .order("course_code").order("title").order("id").range(start, start + (paged ? 80 : 79))
       if (error || !Array.isArray(data)) return bad(503)
       const cards = data.map(card)
-      return cards.some(x => x === null) ? bad(503) : reply(cards)
+      if (cards.some(x => x === null)) return bad(503)
+      return paged ? reply({ items: cards.slice(0,80), nextPage: cards.length > 80 ? Number(input.p_page)+1 : null }) : reply(cards)
     }
     if (action !== "offline-cbt-download" || typeof input.p_id !== "string" || !packId.test(input.p_id) ||
         !integer(input.p_version, 1, 1_000_000)) return bad(400)
@@ -85,3 +89,4 @@ export async function offlineCbtApi(db: DB, identity: MobileIdentity, owner: Own
     return reply(validated)
   } catch { return bad(503) }
 }
+
