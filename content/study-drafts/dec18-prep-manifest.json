@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-18",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished private prep, do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "FIN 215",
+      "official_title": "Application of Computer in Finance and Banking",
+      "department": "Banking And Finance",
+      "exam": "f1c21500-1218-4a20-8215-000000000002",
+      "resource": "f1c21500-1218-4a20-8215-000000000003",
+      "slug": "fin-215-application-of-computer-in-finance-and-banking",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fin-215-application-of-computer-in-finance-and-banking",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "2ac1ee50-bf2f-47c9-a83e-b157240b928d"
+      ],
+      "questions": 100,
+      "digest": "367775eb9727ac2d794e4fc3cd531c12",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "982580e19734300be4036e3d621a84c6",
+      "topics": [
+        "Spreadsheet references and model layout",
+        "Cleaning, filtering and validation",
+        "Aggregation and portfolio reporting",
+        "Discounting, rates and cash flows",
+        "Loan schedules and scenario checks",
+        "Cash reconciliation and exceptions",
+        "Data relationships and reporting grain",
+        "Electronic payment lifecycles",
+        "Governance and audit controls",
+        "Dashboards and reproducible decisions"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/",
+      "scope": "Official FUOYE Banking and Finance 200L first semester, two credits, course table line 415. Independent representative practice on supervised classroom applications and hypothetical financial records. Not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-17 12:01"
+      },
+      "offline": {
+        "pack_id": "fin-215-application-of-computer-in-finance-and-banking-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "2fe334f39162c9cbc905483761580c4c",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/",
+          "https://support.microsoft.com/en-us/excel/switch-between-relative-absolute-and-mixed-references",
+          "https://openstax.org/books/principles-finance/pages/7-introduction",
+          "https://www.bis.org/committees/cpmi/glossary"
+        ]
+      }
+    }
+  ]
+}
