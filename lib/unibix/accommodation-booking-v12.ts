@@ -16,7 +16,6 @@ export const isAccommodationBookingAction=(v:string):v is Action=>
 
 export async function accommodationBookingApi(db:DB,who:MobileIdentity,owner:Owner,action:Action,v:Record<string,unknown>){
   if(!uuid(who.userId)||owner.auth_user_id!==who.userId)return out({error:"sign-in-required"},403)
-  if(process.env.UNIBIX_OWNED_BOOKING_REQUESTS_ENABLED!=="1")return out({error:"booking-intake-not-enabled"},503)
   if(action==="accommodation-booking-requests"){
     const r=await db.from("unibix_owned_booking_requests").select("id,owner_uid,listing_id,listing_name,accepted_rent,state,requested_at,agreement_id")
       .eq("owner_uid",who.userId).order("requested_at",{ascending:false}).limit(50)
@@ -25,6 +24,7 @@ export async function accommodationBookingApi(db:DB,who:MobileIdentity,owner:Own
       .map(x=>({id:x.id,listingId:x.listing_id,title:x.listing_name,rent:x.accepted_rent,status:x.state,
         requestedAt:x.requested_at,bookingId:x.state==="issued"?x.agreement_id:null}))})
   }
+  if(process.env.UNIBIX_OWNED_BOOKING_REQUESTS_ENABLED!=="1")return out({error:"booking-intake-not-enabled"},503)
   if(!uuid(v.listingId))return out({error:"invalid-listing"},400)
   const l=await db.from("accommodations").select("id,name,max_price,is_available,rooms_available,occupancy_mode")
     .eq("id",v.listingId).eq("is_available",true).maybeSingle()
