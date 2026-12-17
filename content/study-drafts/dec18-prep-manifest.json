@@ -22,7 +22,7 @@
       "questions": 100,
       "digest": "367775eb9727ac2d794e4fc3cd531c12",
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
-      "reader_md5": "982580e19734300be4036e3d621a84c6",
+      "reader_md5": "f4671fb1d060ece0dc3c48bdf7d7af4c",
       "topics": [
         "Spreadsheet references and model layout",
         "Cleaning, filtering and validation",
@@ -54,8 +54,9 @@
         "content_sources": [
           "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/",
           "https://support.microsoft.com/en-us/excel/switch-between-relative-absolute-and-mixed-references",
-          "https://openstax.org/books/principles-finance/pages/7-introduction",
-          "https://www.bis.org/committees/cpmi/glossary"
+          "https://openstax.org/books/principles-finance/pages/7-2-time-value-of-money-tvm-basics",
+          "https://www.bis.org/committees/cpmi/glossary",
+          "https://support.microsoft.com/en-us/excel/functions/npv-function"
         ]
       }
     }
