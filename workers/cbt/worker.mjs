@@ -65,4 +65,14 @@ export async function tick(env,infer=generate,request=fetch){
     {due:new Date().toISOString(),...patch,lease:null})
   if(!saved||saved.status!==patch.status||JSON.stringify(canonical(saved.parts))!==JSON.stringify(canonical(patch.parts||j.parts)))throw Error('lease or readback')
 }
-export default {async scheduled(_,env){await tick(env)}}
+export function configured(env) {
+  if (!env.DB_KEY || env.FREE_ONLY_CONFIRMED !== 'yes') return false
+  const cap = Number(env.DAILY_CALLS)
+  if (!Number.isInteger(cap) || cap < 1 || cap > 10) return false
+  if (env.PROVIDER === 'cloudflare') return typeof env.AI?.run === 'function'
+  if (!env.MODEL) return false
+  if (env.PROVIDER === 'groq') return Boolean(env.GROQ_API_KEY)
+  if (env.PROVIDER === 'gemini') return Boolean(env.GEMINI_API_KEY)
+  return false
+}
+export default {async scheduled(_,env){if (configured(env)) await tick(env)}}
