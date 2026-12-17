@@ -1,0 +1,286 @@
+{
+  "date": "2026-12-16",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished private prep; never merge or deploy",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "KHE 106",
+      "official_title": "Inclusive Physical Education and Sport",
+      "department": "Human Kinetics Education",
+      "exam": "d7e10600-1216-4a20-8106-000000000002",
+      "resource": "d7e10600-1216-4a20-8106-000000000003",
+      "slug": "khe-106-inclusive-physical-education-and-sport",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/khe-106-inclusive-physical-education-and-sport",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "d7e10600-1216-4a20-8106-000000000001"
+      ],
+      "questions": 100,
+      "digest": "d45424679b825475c4f4dc76a1785da8",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "a9726c39bbd20aab4a4653711ecbcbbc",
+      "topics": [
+        "Participation, equity and belonging",
+        "Using the STEP adaptation tool",
+        "Accessible instruction and communication",
+        "Space, routes and the learning environment",
+        "Equipment, sensory cues and low-cost options",
+        "Peer assistance, teamwork and active roles",
+        "Safety, safeguarding and proportionate risk",
+        "Assessment, feedback and individual progression",
+        "Inclusive games and formal sport distinctions",
+        "Planning, learner voice and review"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-human-kinetics-education/",
+      "scope": "FUOYE Human Kinetics Education Year One second semester, two credits. Independent classroom and sport inclusion exercises; distinct from KHE 102 technique and KHE 107 games. Not past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-15 16:00"
+      },
+      "offline": {
+        "pack_id": "khe-106-inclusive-physical-education-and-sport-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "2cd09093d6bbac6b23e96dcdaf9c5c8b",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-human-kinetics-education/",
+          "https://www.unesco.org/en/quality-physical-education",
+          "https://www.activityalliance.org.uk/assets/000/004/246/Invasion_Games_original.pdf"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "PHL 114",
+      "official_title": "Methods of Rational Inquiry",
+      "department": "Philosophy",
+      "exam": "d7f11400-1216-4a20-8114-000000000002",
+      "resource": "d7f11400-1216-4a20-8114-000000000003",
+      "slug": "phl-114-methods-of-rational-inquiry",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/phl-114-methods-of-rational-inquiry",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "d7f11400-1216-4a20-8114-000000000001"
+      ],
+      "questions": 100,
+      "digest": "cf89d11b0396b1dec5568946f90f11e3",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "5bbe2a9d38ccdc8e0220f68d2a337bab",
+      "topics": [
+        "Turning a topic into an inquiry",
+        "Clarifying concepts and measures",
+        "Evaluating sources and testimony",
+        "Hypotheses, predictions and fair tests",
+        "Sampling, variation and generalisation",
+        "Causal reasoning and alternatives",
+        "Induction, explanation and analogy",
+        "Probabilities and updating beliefs",
+        "Questioning assumptions and counterexamples",
+        "Writing, revising and communicating conclusions"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/",
+      "scope": "FUOYE Philosophy Year One second semester, two credits, official course listing line 420. Independent practical inquiry supplement focused on evidence, methods, comparisons and revising a conclusion, not a copy of the PHL 102 argument bank or official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-15 20:08"
+      },
+      "offline": {
+        "pack_id": "phl-114-methods-of-rational-inquiry-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "71e27d70366b955b02a84ff47fef3b49",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-philosophy/",
+          "https://openstax.org/books/introduction-philosophy/pages/5-1-philosophical-methods-for-discovering-truth",
+          "https://openstax.org/books/introduction-philosophy/pages/5-4-types-of-inferences",
+          "https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "AGR 202",
+      "official_title": "Introduction to Agricultural Economics, Extension and Rural Sociology",
+      "department": "Crop Science and Horticulture",
+      "exam": "a6220200-1216-4a20-8202-000000000002",
+      "resource": "a6220200-1216-4a20-8202-000000000003",
+      "slug": "agr-202-agricultural-economics-extension-rural-sociology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/agr-202-agricultural-economics-extension-rural-sociology",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "531bf759-bfce-4a34-9071-910a232049bb"
+      ],
+      "questions": 100,
+      "digest": "90b7bd2d81a9f49cf56fb74ac8937e15",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "728bf39df381ae8ae0bb99cb35a50fa6",
+      "topics": [
+        "Scarcity, trade-offs and opportunity cost",
+        "Demand, supply and market changes",
+        "Enterprise budgets and decision measures",
+        "Risk, seasonality and market choices",
+        "Advisory services and adult learning",
+        "Demonstrations and farmer field schools",
+        "Adoption, adaptation and evidence of uptake",
+        "Rural households, networks and institutions",
+        "Participation, inclusion and group governance",
+        "Monitoring, evaluation and decisions"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-crop-science-and-horticulture/",
+      "scope": "FUOYE Crop Science and Horticulture Year Two second semester, three credits, official course table line 437. Independently authored farm economics, extension and rural sociology. Do not infer equivalence with the separate Animal Production and Health catalogue entry; only Crop Science is linked. Not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-16 00:07"
+      },
+      "offline": {
+        "pack_id": "agr-202-agricultural-economics-extension-rural-sociology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "afc73e0de13d0ae993af275996eedaeb",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-crop-science-and-horticulture/",
+          "https://www.fao.org/4/i3228e/i3228e.pdf#page=30",
+          "https://www.fao.org/uploads/media/A%20decision%20guide.pdf",
+          "https://www.fao.org/farmer-field-schools/overview/en/",
+          "https://openstax.org/books/principles-economics-3e/pages/3-key-concepts-and-summary",
+          "https://openstax.org/books/principles-economics-3e/pages/5-3-elasticity-and-pricing"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-HTM 114",
+      "official_title": "Tourism and Transport",
+      "department": "Hospitality and Tourism Management",
+      "exam": "d7a11400-1216-4a20-8114-000000000002",
+      "resource": "d7a11400-1216-4a20-8114-000000000003",
+      "slug": "fuoye-htm-114-tourism-and-transport",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-htm-114-tourism-and-transport",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "d7a11400-1216-4a20-8114-000000000001"
+      ],
+      "questions": 100,
+      "digest": "863c8e7d55a63d97d56e863446429fac",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "36e13b9ae283800b068cae8ec8366172",
+      "topics": [
+        "Transport in the tourism system",
+        "Comparing modes and door-to-door costs",
+        "Networks, frequency and dependable transfers",
+        "Accessible tourism and inclusive journeys",
+        "Capacity, peaks and queues",
+        "Fares, booking, packages and consumer information",
+        "Destination access, itineraries and visitor dispersal",
+        "Sustainability, externalities and trade-offs",
+        "Disruptions, safety and continuity",
+        "Measurement and service planning decisions"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+      "scope": "FUOYE Hospitality and Tourism Management Year One CCMAS second semester, two credits, official line 433. Separate 100L course from Year Three BMAS HTM 303 Tourism Transportation; independent introductory exercises, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-16 04:08"
+      },
+      "offline": {
+        "pack_id": "fuoye-htm-114-tourism-and-transport-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "aba9d5ad3653eaecf487720c1b139ed2",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+          "https://unstats.un.org/unsd/publication/Seriesm/SeriesM_83rev1e.pdf",
+          "https://www.untourism.int/accessibility-tourism-publications-guidelines",
+          "https://www.oecd.org/en/publications/sustainable-accessibility-for-all_5c91857c-en.html"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "BUS 405",
+      "official_title": "Business Communication Skills",
+      "department": "Business Administration",
+      "exam": "b5c40500-1216-4a20-8405-000000000002",
+      "resource": "b5c40500-1216-4a20-8405-000000000003",
+      "slug": "bus-405-business-communication-skills",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/bus-405-business-communication-skills",
+      "level": 400,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "be70a48c-ed6d-43ce-9c4a-a972c1494993"
+      ],
+      "questions": 100,
+      "digest": "1d401f6bb805b986b5f52fd526ff77d4",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "c9032c32ed0852a76ccde0b12bf02770",
+      "topics": [
+        "Communication briefs and stakeholder analysis",
+        "Channel choice, medium and the record",
+        "Decision memos and executive summaries",
+        "Service recovery, negative news and negotiation",
+        "Evidence and analytical business reports",
+        "Presentations, meetings and decision records",
+        "Listening, feedback and disagreement",
+        "Intercultural and accessible business communication",
+        "Ethics, confidentiality and correction",
+        "Editing, quality checks and communication measurement"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-business-administration/",
+      "scope": "FUOYE Business Administration 400L first semester, three credits, official course table line 475. Original executive communication and decision-writing supplement; distinct from BUS 210 and ACC 212, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-16 07:09"
+      },
+      "offline": {
+        "pack_id": "bus-405-business-communication-skills-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "c4a645a3ad83120ccb7f0d56f95daca5",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-business-administration/",
+          "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/memos/audience_and_purpose.html",
+          "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/tone_in_business_writing.html",
+          "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/revision_in_business_writing/organization_and_correctness.html",
+          "https://manifold.open.umn.edu/read/chapter-9-communicating-between-among-internal-stakeholders/section/bfbd235d-4804-4504-b3ee-898bb107b31c"
+        ]
+      }
+    }
+  ],
+  "incomplete_candidates": []
+}
