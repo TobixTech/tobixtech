@@ -5,7 +5,9 @@ workers_dev = false
 [ai]
 binding = "AI"
 [vars]
-DAILY_CALLS = "0"
+# Pilot ceiling in attempts per UTC day, including retries. No metered accounts.
+DAILY_CALLS = "10"
+FREE_ONLY_CONFIRMED = "no"
 PROVIDER = "cloudflare"
 [triggers]
 crons = ["*/2 * * * *"]
