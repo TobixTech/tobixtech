@@ -9,5 +9,6 @@ binding = "AI"
 DAILY_CALLS = "10"
 FREE_ONLY_CONFIRMED = "no"
 PROVIDER = "cloudflare"
+GEMINI_SOURCE = "vault"
 [triggers]
 crons = ["*/2 * * * *"]
