@@ -1,0 +1,96 @@
+{
+  "slug": "his-103-history-of-human-evolution",
+  "code": "HIS 103",
+  "title": "History of Human Evolution",
+  "url": "/study-resources/guides/his-103-history-of-human-evolution",
+  "sections": [
+    {
+      "topic": "Branches, not a ladder",
+      "lesson": "Human evolution describes changes in populations over generations. Modern humans and living chimpanzees share ancestors, but neither is descended from the other living species. Evolutionary trees represent hypotheses about the branching history of lineages; some branches overlap in time and others end without known surviving descendants.",
+      "example": "Draw two daughter branches from an ancestral node and put their living descendants at the same present-day edge. Move the drawing so the right branch is on the left. The relatedness has not changed. A diagram’s left-to-right arrangement does not rank organisms."
+    },
+    {
+      "topic": "Fossils, artefacts and contexts",
+      "lesson": "Fossils are preserved traces or remains of past life. Artefacts are material evidence made, modified or used by people or other hominins. A single specimen may be informative, but provenance, sediment layer, position and surrounding finds often determine what can be inferred. Preservation is uneven and the excavation record is an incomplete sample.",
+      "example": "A fragmented jaw lies beside a stone flake in a mixed cave deposit. Their proximity is an observation, not proof that the individual made the flake. Check whether both have secure layer records and whether the sediments were later disturbed."
+    },
+    {
+      "topic": "Stratigraphy and time estimates",
+      "lesson": "Relative dating places material in order. Numerical dating produces an estimate with uncertainty. In an undisturbed sequence, a lower layer usually predates an upper layer, but burrowing, erosion and redeposition can interfere. The choice of dating method depends on material, context and expected age. Avoid assuming the dated event is identical to the formation of every nearby find.",
+      "example": "A fossil-bearing layer lies between ash beds dated to about 1.5 and 1.3 million years ago. If the stratigraphy is intact, these dates bracket the fossil layer. They do not establish the individual's age at death or justify reporting a single exact date."
+    },
+    {
+      "topic": "Walking upright",
+      "lesson": "Bipedal locomotion can be studied from multiple clues: foot placement in tracks, a pelvis positioned to stabilize the trunk during single-leg support, and relationships among the hip, thigh and knee. One trait can be ambiguous. Early hominins could combine habitual upright walking with anatomical features that also supported climbing.",
+      "example": "A sequence of tracks shows repeated left-right alternation and heel-to-toe pressure patterns. A nearby fragmentary pelvis is consistent with upright motion, but do not claim the pelvis came from the trackmaker without independent association."
+    },
+    {
+      "topic": "Australopith diversity",
+      "lesson": "Fossils assigned to Australopithecus and related early hominins do not represent one uniform body plan or single known chain to our species. Skull, tooth and limb traits vary in combination. The presence of derived traits does not prove direct ancestry; a shared character can be retained from an older ancestor or evolve in separate branches.",
+      "example": "For two fossil samples, list the preserved traits in parallel: tooth proportions, jaw shape, upper-limb features and lower-limb features. Leave missing columns blank instead of coding a damaged feature as absent. Compare different possible relationships."
+    },
+    {
+      "topic": "Early Homo and changing ranges",
+      "lesson": "The genus Homo includes several extinct species with debated boundaries. The fossil and archaeological record documents expansions beyond Africa by early populations, but sparse samples leave gaps. A dated locality establishes a presence at that place and approximate time, not the direction or exact route of all earlier movements.",
+      "example": "The oldest presently documented find in a region could represent the earliest presence or simply the earliest occupation that survived and was found. Describe it as the earliest documented evidence under discussion rather than an exact first arrival."
+    },
+    {
+      "topic": "Stone tools and archaeological inference",
+      "lesson": "Tool production leaves cores, flakes, debris and occasionally traces of use. A manufactured edge is evidence of deliberate modification when multiple features support that identification. Tool assemblages vary with raw material, activities, preservation and region. A tool type does not identify a biological species by itself.",
+      "example": "At a workshop, refitted flakes fit a stone core and form a coherent reduction sequence. This supports local manufacture. Compare with a nearby river gravel lacking recurring fracture patterns: naturally broken stones can mimic some individual signs."
+    },
+    {
+      "topic": "Homo sapiens and African origins",
+      "lesson": "Several lines of fossil, dating and genetic evidence support African origins for Homo sapiens. The early record reflects different populations and mixtures of features rather than a complete picture from one site. At Jebel Irhoud in Morocco, the dated archaeological context and fossils, estimated around 315,000 years ago with uncertainty, inform that broader interpretation.",
+      "example": "If a paper discusses a mixture of relatively modern facial features and other traits not shaped like many recent humans, summarize both. The mixture is more informative than labelling the entire skull simply modern or archaic."
+    },
+    {
+      "topic": "Dispersal and ancient DNA evidence",
+      "lesson": "Genetic comparisons complement but do not replace fossil and archaeological evidence. Shared ancestry and gene flow are distinct concepts, and both can leave patterns in genetic data. Ancient DNA evidence supports interbreeding between some Homo sapiens groups and other ancient lineages. Preservation, contamination and geographically uneven sampling affect what can be recovered.",
+      "example": "Two specimens may be similar because of common ancestry without representing a recent local encounter. An argument for gene flow should explain which pattern differs from simple shared ancestry and whether independent samples support the interpretation."
+    },
+    {
+      "topic": "Climate, behaviour and evaluating claims",
+      "lesson": "Occupation and behaviour can be compared with independent environmental records, but temporal overlap is not causation. Cultural behaviours can spread between communities and need not track one biological lineage. A strong explanation separates observation from inference, checks alternative causes and states what new find could change the conclusion.",
+      "example": "A tool change and a shift in environmental indicators occur near the same general time. Test whether dating uncertainties overlap, whether the pattern appears at more than one site and whether changes in stone availability or discovery bias could explain part of it."
+    }
+  ],
+  "references": [
+    {
+      "title": "FUOYE History and International Studies course listing",
+      "url": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/"
+    },
+    {
+      "title": "Smithsonian Human Origins Program: Evidence",
+      "url": "https://humanorigins.si.edu/evidence"
+    },
+    {
+      "title": "Smithsonian Human Origins Program: Dating",
+      "url": "https://humanorigins.si.edu/evidence/dating"
+    },
+    {
+      "title": "Smithsonian Human Origins Program: Walking Upright",
+      "url": "https://humanorigins.si.edu/human-characteristics/walking-upright"
+    },
+    {
+      "title": "Smithsonian Human Origins Program: Fossil Evidence",
+      "url": "https://humanorigins.si.edu/evidence/human-fossils"
+    },
+    {
+      "title": "Smithsonian Human Origins Program: Stone Tools",
+      "url": "https://humanorigins.si.edu/evidence/behavior/stone-tools"
+    },
+    {
+      "title": "Richter et al., Jebel Irhoud dating",
+      "url": "https://www.nature.com/articles/nature22335"
+    },
+    {
+      "title": "Hublin et al., Jebel Irhoud fossils",
+      "url": "https://www.nature.com/articles/nature22336"
+    },
+    {
+      "title": "Smithsonian Human Origins Program: Homo sapiens",
+      "url": "https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens"
+    }
+  ]
+}

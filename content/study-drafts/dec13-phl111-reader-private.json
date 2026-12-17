@@ -1,0 +1,80 @@
+{
+  "slug": "phl-111-philosophical-issues-in-psychology",
+  "code": "PHL 111",
+  "title": "Philosophical Issues in Psychology",
+  "url": "/study-resources/guides/phl-111-philosophical-issues-in-psychology",
+  "sections": [
+    {
+      "topic": "Conceptual and empirical questions",
+      "lesson": "A psychological investigation can ask how a process works or how often it occurs. A philosophical investigation can ask what a psychological concept means, how different uses are related, or what would count as evidence. The two enterprises can inform each other. Conceptual work is not a licence to dismiss empirical evidence.",
+      "example": "A class tests whether time pressure reduces accuracy. That is an empirical question. A related philosophical question asks whether accuracy alone is adequate as a measure of good reasoning. Distinguish the two questions before designing the test."
+    },
+    {
+      "topic": "Mind and body",
+      "lesson": "Substance dualism holds that mind and body are fundamentally different kinds of substance. Physicalism is the broad view that the mental depends entirely on the physical in the relevant sense, but physicalists can disagree about identity, reduction and explanation. An observed brain-behaviour correlation is evidence that must be interpreted; it is not a complete argument for one metaphysical view.",
+      "example": "A finger movement follows deliberate planning and has measurable neural activity. The neural evidence supports physical involvement, but the mere sequence does not distinguish an identity theory from every alternative. Spell out what each theory would need to add."
+    },
+    {
+      "topic": "Functional roles and multiple realization",
+      "lesson": "Functionalists identify mental states through relations to typical inputs, other states and outputs, not simply one material composition. A functional role is richer than one observed action. Multiple realization is the proposal that one psychological kind could be implemented in more than one physical way; specifying the relevant level of similarity is contested.",
+      "example": "Two navigation systems correct a wrong turn by comparing intended and actual location. One uses a digital map and the other an experienced human using landmarks. Similar input-output roles make comparison possible, but do not by themselves establish equal internal states or felt experience."
+    },
+    {
+      "topic": "Behaviour and evidence for minds",
+      "lesson": "Public behaviour is important evidence, but the same action can fit different beliefs, goals or habits. Some forms of behaviourism limit how mental vocabulary enters explanation; this is not the same as merely measuring behaviour in an experiment. Evidence about other minds can improve through triangulation across contexts.",
+      "example": "A student stays silent in class. They may be thinking, confused, uncertain or simply unable to get a turn. Repeated participation across settings, task results and the student's own account allow better interpretation than silence alone."
+    },
+    {
+      "topic": "Consciousness and reports",
+      "lesson": "Phenomenal consciousness concerns what an experience feels like; access concerns whether information is available for reasoning, reporting or control. The distinction is conceptual and contested in application. Self-reports are evidence about experience but depend on attention, memory, language and task design.",
+      "example": "A participant distinguishes two faint stimuli better than chance while saying they saw neither clearly. This separates performance from what the participant reports. It does not settle which kind of awareness was present without further assumptions and tests."
+    },
+    {
+      "topic": "Intentionality and mental content",
+      "lesson": "Intentionality in philosophy is the directedness or aboutness of mental states, not simply the formation of a plan. A belief can have content that is false; the state exists even if what it is about is absent or misdescribed. Mental representations are one influential explanatory proposal, not a synonym for all cognition.",
+      "example": "A student incorrectly believes the library is open. The belief can still explain walking there. Separate its content, its truth, and whether holding it was reasonable given the information available."
+    },
+    {
+      "topic": "Perception and inference",
+      "lesson": "Perception links organisms with their environment, but sensory input can be ambiguous and influenced by context. Philosophers disagree over whether ordinary perception is best explained by direct relations, representations, or other accounts. An illusion tests explanations of variation, rather than proving every perception is deceptive.",
+      "example": "Under unusual lighting, a neutral paper appears coloured. Compare the public lighting conditions, the paper's properties and the reported experience. This helps distinguish an object's property from how it looks to a person in context."
+    },
+    {
+      "topic": "Reasons, causes and levels of explanation",
+      "lesson": "An action can have a reason, a physical mechanism and a social context. These explanations answer different questions and may be compatible. Debate continues about whether and how reasons function as causes and whether all higher-level explanations can be replaced by lower-level accounts.",
+      "example": "A student checks a timetable because a room changed. The reason explains the act as meaningful; motor and neural processes explain how checking occurred. A timetable policy explains why the problem arose. None should be confused with merely restating the action."
+    },
+    {
+      "topic": "Measurement, models and competing explanations",
+      "lesson": "An operational measure is a procedure used to observe something that stands for a concept. Validity concerns whether it supports the interpretation intended; reliability concerns consistency. Similar predictions can fit different models, so change conditions to see where the models make different predictions.",
+      "example": "If speed is taken as the measure of attention, a careful student might look inattentive merely by trading speed for accuracy. Record both and manipulate distraction separately. Ask what observation would distinguish the models rather than adding labels after the results."
+    },
+    {
+      "topic": "Agency, interpretation and responsibility",
+      "lesson": "Describing a cause of action does not by itself settle whether the action was intentional, voluntary, or blameworthy. Judgments about responsibility often depend on reasons, control, awareness and alternatives. Psychological findings may inform a judgment without supplying all the ethical premises.",
+      "example": "Two students open the wrong link. One knowingly ignores a clear instruction; the other receives an ambiguous label. The outward behaviour matches, but knowledge and available alternatives differ. Explain which factual differences matter and why."
+    }
+  ],
+  "references": [
+    {
+      "title": "FUOYE Department of Philosophy course listing",
+      "url": "https://fuoye.edu.ng/rt-department/department-of-philosophy/"
+    },
+    {
+      "title": "MIT OpenCourseWare: Philosophical Issues in Brain Science syllabus",
+      "url": "https://ocw.mit.edu/courses/24-08j-philosophical-issues-in-brain-science-spring-2009/pages/syllabus/"
+    },
+    {
+      "title": "Stanford Encyclopedia of Philosophy: Multiple Realizability",
+      "url": "https://plato.stanford.edu/entries/multiple-realizability/"
+    },
+    {
+      "title": "Stanford Encyclopedia of Philosophy: Intentionality",
+      "url": "https://plato.stanford.edu/archives/spr2024/entries/intentionality/"
+    },
+    {
+      "title": "Stanford Encyclopedia of Philosophy: Consciousness and Intentionality",
+      "url": "https://plato.stanford.edu/archives/fall2024/entries/consciousness-intentionality/"
+    }
+  ]
+}

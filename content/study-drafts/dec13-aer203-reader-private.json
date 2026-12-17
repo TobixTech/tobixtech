@@ -1,0 +1,76 @@
+{
+  "code": "FUOYE-AER 203",
+  "title": "Introduction to Communication and Journalism Agricultural Practices",
+  "slug": "fuoye-aer-203-communication-and-journalism-agricultural-practices",
+  "url": "/study-resources/guides/fuoye-aer-203-communication-and-journalism-agricultural-practices",
+  "sections": [
+    {
+      "topic": "Communication, listening and feedback",
+      "lesson": "Communication includes a source, message, encoding, channel, an audience's interpretation and feedback. Physical noise, language ambiguity and lack of trust can all interrupt understanding. A reply can reveal a mismatch even if the message was technically delivered.",
+      "example": "A broadcaster says delivery begins at dawn. Listeners give three different times. Rewrite with an exact local time, ask listeners to repeat it, and correct or clarify consistently."
+    },
+    {
+      "topic": "Audience analysis and participatory extension",
+      "lesson": "Understand people's decisions, available resources, locally trusted channels and language before designing a message. Participatory approaches ask people to define information gaps and test materials rather than assuming they are passive recipients.",
+      "example": "Meet two groups who use different market days and languages. Have each identify an unanswered pricing question. Test a short message with each group and revise using their feedback."
+    },
+    {
+      "topic": "News values and story angles",
+      "lesson": "A story angle identifies why a documented change matters to a specific audience. Timeliness, proximity, consequence and credibility can guide selection. Do not replace evidence with dramatic labels or promotional claims.",
+      "example": "A produce stall relocates for two weeks. The angle for local readers is the dated location and how shoppers and traders can find it, not a vague headline about unprecedented change."
+    },
+    {
+      "topic": "Source verification and interviewing",
+      "lesson": "Plan questions around who knows what and why. Distinguish direct observation, quoted claims and documentary records. Cross-check disputed facts and offer proportionate opportunities for response before publishing material allegations.",
+      "example": "A cooperative says a fee was waived. Obtain the dated notice and ask whether it covers current or only new members; do not publish a blanket waiver based on one voice note."
+    },
+    {
+      "topic": "Leads, structure and editing",
+      "lesson": "The lead presents the most useful verified fact first, with supporting detail and context following. Attribute claims near the relevant statement. Edit for exact units, dates, accessible wording and headlines consistent with the body.",
+      "example": "Start a market notice with the new collection deadline, affected traders and where to submit. Put a quote about the committee's broader plans lower in the article."
+    },
+    {
+      "topic": "Reporting economic and farm data",
+      "lesson": "Ask what was counted, where, when and with which units. Compare like with like; distinguish percentage points from relative percentage changes, and report uncertainty rather than implying one observation covers all farms.",
+      "example": "A basket price rises from ₦4,000 to ₦5,000, a 25% increase if size and market are comparable. Do not treat the headline as a regional average without suitable data."
+    },
+    {
+      "topic": "Radio, mobile and community channels",
+      "lesson": "Match the channel to audience access, message complexity and feedback needs. Community radio can reach listeners who prefer oral communication; short texts can reinforce precise dates. For low connectivity, avoid relying on a high-data attachment alone.",
+      "example": "Broadcast a local-language interview, add a brief plain-text market reminder, and invite callers to clarify delivery points. Evaluate responses instead of crediting one channel for all outcomes."
+    },
+    {
+      "topic": "Ethics, consent and correction",
+      "lesson": "Separate reporting from sponsorship, identify conflicts, and distinguish public interest from curiosity. Explain how recordings may be used, obtain consent where appropriate and minimize unnecessary personal data. Correct substantive errors prominently and promptly.",
+      "example": "When a quoted seller's contact was published without need, remove it, record the correction and explain what changed without repeating the private contact."
+    },
+    {
+      "topic": "Communicating uncertainty and public advisories",
+      "lesson": "Attribute procedural advisories to responsible sources, state geographical scope, start and end times, and the known limitations. Separate what is confirmed from what is still being checked; do not turn unverified claims into instructions.",
+      "example": "If two reports disagree about road access near a market, state which routes are officially confirmed and timestamp the notice. Update the same bulletin when the status changes."
+    },
+    {
+      "topic": "Planning and evaluating a communication campaign",
+      "lesson": "Define who needs to know or do what, choose indicators tied to that outcome, and measure baseline and follow-up where practical. Reach, comprehension and action are different. Multiple influences make before-after change alone weak evidence of causation.",
+      "example": "A co-op sends a meeting reminder to 300 members. Log receipt separately from recall of the date and actual attendance; compare attendance with an earlier similar meeting without implying proof of causation."
+    }
+  ],
+  "references": [
+    {
+      "title": "FUOYE Animal Production and Health curriculum",
+      "url": "https://fuoye.edu.ng/rt-department/department-of-animal-production-and-health/"
+    },
+    {
+      "title": "FAO: Communication for Rural Development Sourcebook",
+      "url": "https://www.fao.org/family-farming/detail/en/c/449432/"
+    },
+    {
+      "title": "FAO: Participatory Communication Strategy Design",
+      "url": "https://www.fao.org/4/y5794e/Y5794E03.htm"
+    },
+    {
+      "title": "Reuters Journalistic Standards",
+      "url": "https://reutersagency.com/about/standards-values/"
+    }
+  ]
+}

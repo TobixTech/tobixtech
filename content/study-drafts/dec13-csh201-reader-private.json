@@ -1,0 +1,84 @@
+{
+  "slug": "fuoye-csh-201-crop-anatomy-taxonomy-and-physiology",
+  "code": "FUOYE-CSH 201",
+  "title": "Crop Anatomy, taxonomy and Physiology",
+  "url": "/study-resources/guides/fuoye-csh-201-crop-anatomy-taxonomy-and-physiology",
+  "sections": [
+    {
+      "topic": "Crop organs and observation",
+      "lesson": "Distinguish a plant organ from a tissue made of cells working together. Roots, stems and leaves are vegetative organs; flowers and fruits are reproductive structures. Unusual shapes can hide an organ's identity, so examine features such as nodes, buds and origin rather than relying on apparent position.",
+      "example": "A potato tuber has recognizable buds where shoots can emerge, supporting a modified stem identity. A swollen carrot is mainly root tissue. Both store resources, but similar functions do not make the organs anatomically equivalent."
+    },
+    {
+      "topic": "Tissues and meristems",
+      "lesson": "Meristems contain cells that divide and contribute to growth. Apical meristems at growing tips contribute to length; lateral meristems in plants that develop them contribute to thickening. Dermal tissue protects, ground tissue supports multiple functions, and vascular tissue transports materials.",
+      "example": "Compare a young shoot tip with a mature internode. The tip is a major site of new tissue formation. An older internode may be thickening in an appropriate stem, despite showing little elongation."
+    },
+    {
+      "topic": "Roots, water entry and anchorage",
+      "lesson": "Roots support anchorage and water and ion uptake. Root hairs enlarge contact area near young root regions. Monocots often have fibrous roots and many eudicots have a taproot, but classification should use several traits, not root habit alone.",
+      "example": "Following shallow watering, the upper soil remains moist but deeper soil stays dry. Measure conditions across depth instead of assuming every part of the root system is equally supplied, and distinguish visible root mass from active uptake surfaces."
+    },
+    {
+      "topic": "Stem structure and vascular pathways",
+      "lesson": "Nodes bear leaves or buds, while internodes lie between nodes. Xylem commonly carries water and dissolved minerals toward shoots; phloem carries sugars and other solutes from sources to sinks. Bundle arrangement helps compare stems but varies among tissues and groups.",
+      "example": "In a growing seedling, a mature illuminated leaf can export sugars to an expanding shoot tip. A storage organ can be a sink while accumulating sugars and become a source later as reserves are mobilized."
+    },
+    {
+      "topic": "Leaf anatomy and exchange",
+      "lesson": "Leaves can have an epidermis, internal mesophyll and veins. Stomata controlled by guard cells allow exchange of gases and water vapour. Anatomical features influence functioning, but environment and developmental stage also change measurements.",
+      "example": "A sunlit leaf warms and loses more water than a shaded leaf in one trial. To isolate whether the difference is light or surrounding air movement, measure both conditions and compare similar leaves at matched times."
+    },
+    {
+      "topic": "Crop taxonomy and identification",
+      "lesson": "A scientific species name conventionally pairs a capitalized genus with a lowercase specific epithet. A cultivar name identifies a cultivated variety rather than a rank like a species. Identify a sample from several recorded features, especially flowers or fruits if available, and use a key without inventing traits not observed.",
+      "example": "Maize and rice are different species in the grass family. Their shared family does not imply identical growth requirements. Record both the identity and the observed features used to make the assignment."
+    },
+    {
+      "topic": "Reproduction, fruit and germination",
+      "lesson": "Pollination transfers pollen to a suitable receptive location; fertilization involves fusion of gametes. Fruits commonly develop from ovaries, and seeds from ovules after fertilization. During germination, a viable seed uses reserves until the seedling can support more of its energy demand through photosynthesis.",
+      "example": "A flowering crop can receive pollen without setting substantial fruit. Check whether pollen transfer, fertilization and subsequent development are each supported rather than assuming one observation proves the whole sequence."
+    },
+    {
+      "topic": "Photosynthesis and respiration",
+      "lesson": "Photosynthesis uses light energy to support carbon fixation; respiration releases usable energy from organic molecules. Both can occur in living leaves during daylight. Net carbon gain reflects competing rates, and changing one variable will not raise photosynthesis if another remains limiting.",
+      "example": "Two leaves are tested under increasing light. If net carbon uptake levels off, the extra light no longer raises the measured rate in those conditions. Check whether temperature, carbon dioxide availability or physiological stress could constrain the response."
+    },
+    {
+      "topic": "Transpiration and source–sink dynamics",
+      "lesson": "Evaporative water loss from leaves supports movement of water through much of the plant under typical conditions. High atmospheric demand can increase potential water loss, while stomatal closure can limit it. Sugar transport depends on the distribution of active sources and sinks, which can change with development.",
+      "example": "Compare comparable plants in still and moving air while recording soil water. If water loss rises early then slows in a dry-soil treatment, do not assume airflow stopped; a plant response that reduces stomatal opening is one hypothesis to test."
+    },
+    {
+      "topic": "Development and interpreting crop data",
+      "lesson": "Light, temperature, water availability and growth stage interact. Separate growth such as increased size from developmental transitions such as flowering. Use paired or replicated measurements, comparable starting material and consistent units; distinguish observation, interpretation and alternative explanations.",
+      "example": "Two trays reach flowering at different times but started with seedlings of different ages. Repeat with matched seedling ages before attributing the difference to light. Record both flowering date and plant size; they describe different outcomes."
+    }
+  ],
+  "references": [
+    {
+      "title": "FUOYE Crop Science and Horticulture official curriculum",
+      "url": "https://fuoye.edu.ng/rt-department/department-of-crop-science-and-horticulture/"
+    },
+    {
+      "title": "OpenStax Biology 2e: Plant form and physiology",
+      "url": "https://openstax.org/books/biology-2e/pages/30-introduction"
+    },
+    {
+      "title": "OpenStax Biology 2e: Stems",
+      "url": "https://openstax.org/books/biology-2e/pages/30-2-stems"
+    },
+    {
+      "title": "OpenStax Biology 2e: Transport of water and solutes in plants",
+      "url": "https://openstax.org/books/biology-2e/pages/30-5-transport-of-water-and-solutes-in-plants"
+    },
+    {
+      "title": "OpenStax Biology 2e: Angiosperms",
+      "url": "https://openstax.org/books/biology-2e/pages/26-3-angiosperms"
+    },
+    {
+      "title": "OpenStax Biology 2e: The light-dependent reactions of photosynthesis",
+      "url": "https://openstax.org/books/biology-2e/pages/8-2-the-light-dependent-reactions-of-photosynthesis"
+    }
+  ]
+}

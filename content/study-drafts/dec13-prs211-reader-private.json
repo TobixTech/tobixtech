@@ -1,0 +1,72 @@
+{
+  "slug": "fuoye-prs-211-scenario-planning",
+  "code": "FUOYE-PRS 211",
+  "title": "Scenario Planning",
+  "url": "/study-resources/guides/fuoye-prs-211-scenario-planning",
+  "sections": [
+    {
+      "topic": "Focal question and planning horizon",
+      "lesson": "Scenario planning considers several plausible future conditions in order to make better decisions now. It does not require assigning precise probabilities, nor is it a prediction or an ideal future plan. Specify a decision, audience, boundary and horizon long enough for important changes to matter but close enough to inform current choices.",
+      "example": "A university communications team asks how it should sustain access to admissions information over the next three intake cycles. The decision is how to allocate staff and channels. 'What will communication be like in the future?' is too broad to guide that decision."
+    },
+    {
+      "topic": "Environmental scanning and evidence",
+      "lesson": "Scan for relevant change across society, technology, economics, environment, politics and institutions. An observation, a trend and an assumption are different things. Log dates, source quality and confidence, and compare what is changing against what would change the decision.",
+      "example": "A team records that students requested shorter announcements on two recent surveys. It checks whether the respondents were representative, compares campus help-desk records and keeps 'all admissions information will move to video' as an assumption rather than a trend."
+    },
+    {
+      "topic": "Drivers, uncertainties and prioritization",
+      "lesson": "A driver is a force capable of changing outcomes. A critical uncertainty is both highly consequential and genuinely unsettled. Some enduring constraints or likely trends should carry across scenarios rather than serving as axes. Avoid ranking drivers by familiarity alone.",
+      "example": "A campaign team rates funding certainty and communication-channel availability for impact and uncertainty. A contractual deadline is high-impact but comparatively fixed, so it stays in every scenario. Access to the primary channel may vary materially and can help differentiate scenarios."
+    },
+    {
+      "topic": "Stakeholders and affected groups",
+      "lesson": "Map who is affected, who decides, who can implement a response, and who has useful evidence. Influence is different from impact: people with limited formal power can bear the largest costs. A legitimate scenario process invites these perspectives without treating any stakeholder claim as proof.",
+      "example": "A campaign includes the university registrar, the support desk and students who use older phones or limited data. Instead of equating an office's perspective with a student's, record each group's information needs and ask what they would lose if the main channel failed."
+    },
+    {
+      "topic": "Scenario frames and internal consistency",
+      "lesson": "A two-axis frame crosses two important uncertainties to generate four candidate worlds. Define each pole clearly and ask whether they can vary separately enough to produce meaningful combinations. A matrix is an organizing device, not a probability table. Other methods may fit when drivers cannot be separated cleanly.",
+      "example": "Combine strong versus weak access to the usual platform with high versus low confidence in institutional information. In the weak-access/high-confidence world, students may still trust the university but need a dependable alternative channel. The two conditions need not rise and fall together."
+    },
+    {
+      "topic": "Narratives, assumptions and consequences",
+      "lesson": "Describe plausible chains from drivers to observable conditions, stakeholder decisions and outcomes. State what stays constant or changes across the cases. Mark assumptions so readers can challenge them. Plausibility is not desirability, and writing style should not secretly make one world appear inevitable.",
+      "example": "A less-connected intake scenario does not start with 'no one can read notices.' It specifies the loss of cheap access to a major channel, explains which groups use SMS or low-bandwidth pages, and notes uncertainty about how quickly they switch."
+    },
+    {
+      "topic": "Stress-testing communications decisions",
+      "lesson": "Apply the same criteria to each option in each scenario. Ask which conditions cause failure and whether mitigation changes the result. Use evidence to justify qualitative scores; the totals are clues, not substitutes for discussion. A robust option performs acceptably under varied conditions rather than winning only in a preferred case.",
+      "example": "Compare a video-first announcement with a mobile-friendly text page supported by short videos. Score both on accessibility, staff time and reach in each scenario. If reach changes with data cost but accessibility standards do not, make the dependency explicit."
+    },
+    {
+      "topic": "No-regret actions and contingencies",
+      "lesson": "Distinguish actions that help across scenarios from conditional actions useful only when certain conditions emerge. Preserve options through reversible pilots or adaptable resources. Assign a decision owner and timeline, and consider second-order effects, including unequal access or work shifted onto the support desk.",
+      "example": "Keep a plain-text admissions FAQ current now as a low-regret action. Prepare but don't activate short-message distribution until measured access falls below a validated level. Set who checks the measure and who can authorize the switch."
+    },
+    {
+      "topic": "Indicators, triggers and review cadence",
+      "lesson": "A leading indicator is observable evidence that a relevant condition may be changing. A trigger specifies when the team will take a named action. Use reliable measures, a period and minimum evidence; distinguish a sustained shift from noise. Keep the scenarios and assumptions under scheduled review.",
+      "example": "Track the share of applicants reaching the official notice from low-bandwidth devices. A decline over several comparable weeks prompts verification with help-desk records before switching channels. Record the trigger, owner, and action in advance."
+    },
+    {
+      "topic": "Ethics, public trust and presenting results",
+      "lesson": "Identify assumptions and limits, avoid stigmatizing groups in narratives, and share only needed aggregate data. Keep scenario exercises separate from announcements of actual events. Record reasons for decisions so the organization can learn later, rather than treating uncertainty as a reason to make unsupported claims.",
+      "example": "A briefing labels four newsletter scenarios as plausible cases, not predictions. A short table compares trade-offs and flags who could be left out. The recommendation pairs an immediate accessible change with a conditional option if monitored evidence warrants it."
+    }
+  ],
+  "references": [
+    {
+      "title": "FUOYE Public Relations programme listing",
+      "url": "https://fuoye.edu.ng/rt-department/department-of-public-relations/"
+    },
+    {
+      "title": "UK Government Office for Science: Futures Toolkit",
+      "url": "https://www.gov.uk/government/publications/futures-toolkit-for-policy-makers-and-analysts/the-futures-toolkit-html"
+    },
+    {
+      "title": "OECD: Strategic Foresight Toolkit for Resilient Public Policy",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/01/foresight-toolkit-for-resilient-public-policy_9ad1cd60/bcdd9304-en.pdf"
+    }
+  ]
+}

@@ -1,0 +1,574 @@
+{
+  "date": "2026-12-13",
+  "timezone": "Africa/Lagos",
+  "phase": "private manual target handoff, never merge",
+  "sets": [
+    {
+      "code": "HTM 101",
+      "title": "The Travel Concept",
+      "department": "Hospitality And Tourism Management",
+      "level": 100,
+      "semester": "first",
+      "exam": "a7310100-1213-4a20-8101-000000000002",
+      "resource": "a7310100-1213-4a20-8101-000000000003",
+      "slug": "htm-101-the-travel-concept",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/htm-101-the-travel-concept",
+      "frozen": false,
+      "catalog_ids": [
+        "a7310100-1213-4a20-8101-000000000001"
+      ],
+      "questions": 100,
+      "digest": "9ff2dcfa690eb200f5660285a4ec0901",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "ac61499c5e5c8e8863ff5d3e4e60bfe0",
+      "topics": [
+        "Travel and usual environment",
+        "Visitor eligibility",
+        "Tourism flows",
+        "Same-day and overnight visits",
+        "Trip purpose and destination",
+        "Trips, persons and stages",
+        "Travel services and organization",
+        "Itinerary and access",
+        "Expenditure and accommodation measures",
+        "Evidence and visitor impacts"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
+      },
+      "offline": {
+        "pack_id": "htm-101-travel-concept-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "fbc7de6b59e64b71c717bb13194116ec",
+        "status": "private-staged-readback-verified",
+        "sources": [
+          "https://www.untourism.int/glossary-tourism-terms",
+          "https://unstats.un.org/unsd/publication/seriesm/seriesm_83rev1e.pdf",
+          "https://unstats.un.org/unsd/tourism/"
+        ]
+      }
+    },
+    {
+      "code": "HTM 103",
+      "title": "Earth and Environment",
+      "department": "Hospitality And Tourism Management",
+      "level": 100,
+      "semester": "first",
+      "exam": "a7310300-1213-4a20-8103-000000000002",
+      "resource": "a7310300-1213-4a20-8103-000000000003",
+      "slug": "htm-103-earth-and-environment",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/htm-103-earth-and-environment",
+      "frozen": false,
+      "catalog_ids": [
+        "a7310300-1213-4a20-8103-000000000001"
+      ],
+      "questions": 100,
+      "digest": "0ff000e19579748b359500749e6f7c47",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "2fb8dc1f987adf68f6ae322146dca206",
+      "topics": [
+        "Earth systems and location",
+        "Rocks, relief and earth processes",
+        "Water cycle and watersheds",
+        "Soil, vegetation and erosion",
+        "Weather and climate",
+        "Coasts, rivers and wetlands",
+        "Ecosystems and biodiversity",
+        "Pollution and resource flows",
+        "Climate risk and visitor safety",
+        "Environmental decisions for destinations"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
+      },
+      "offline": {
+        "pack_id": "htm-103-earth-and-environment-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "8a20abc3e086120030b4c6f42158829c",
+        "status": "private-staged-readback-verified",
+        "sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+          "https://www.usgs.gov/educational-resources/middle-and-high-school-geology",
+          "https://www.usgs.gov/water-science-school/science/infiltration-and-water-cycle",
+          "https://www.usgs.gov/water-science-school/science/streamflow-and-water-cycle",
+          "https://www.fao.org/4/a0100e/a0100e08.htm",
+          "https://www.nhc.noaa.gov/surge/",
+          "https://www.ipcc.ch/report/ar6/wg2/chapter/technical-summary/",
+          "https://www.unep.org/en/explore-topics/resource-efficiency/what-we-do/responsible-industry/tourism"
+        ]
+      }
+    },
+    {
+      "code": "HIS 103",
+      "title": "History of Human Evolution",
+      "department": "History And International Studies",
+      "level": 100,
+      "semester": "first",
+      "exam": "b7330103-1213-4a20-8103-000000000002",
+      "resource": "b7330103-1213-4a20-8103-000000000003",
+      "slug": "his-103-history-of-human-evolution",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/his-103-history-of-human-evolution",
+      "frozen": false,
+      "catalog_ids": [
+        "b7330103-1213-4a20-8103-000000000001"
+      ],
+      "questions": 100,
+      "digest": "845915128a5f6e11a655ae17a3365e5c",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "3e76c208e954f873cd65304608d9f577",
+      "topics": [
+        "Branches, not a ladder",
+        "Fossils, artefacts and contexts",
+        "Stratigraphy and time estimates",
+        "Walking upright",
+        "Australopith diversity",
+        "Early Homo and changing ranges",
+        "Stone tools and archaeological inference",
+        "Homo sapiens and African origins",
+        "Dispersal and ancient DNA evidence",
+        "Climate, behaviour and evaluating claims"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
+      },
+      "offline": {
+        "pack_id": "his-103-history-of-human-evolution-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "bc63bd5af05c7006f44a11256f9a5a62",
+        "status": "private-staged-readback-verified"
+      }
+    },
+    {
+      "code": "PHL 111",
+      "title": "Philosophical Issues in Psychology",
+      "department": "Philosophy",
+      "level": 100,
+      "semester": "first",
+      "exam": "f7311100-1213-4a20-8111-000000000002",
+      "resource": "f7311100-1213-4a20-8111-000000000003",
+      "slug": "phl-111-philosophical-issues-in-psychology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/phl-111-philosophical-issues-in-psychology",
+      "frozen": false,
+      "catalog_ids": [
+        "f7311100-1213-4a20-8111-000000000001"
+      ],
+      "questions": 100,
+      "digest": "0c2371c472785fda06b57e2e57e1ca43",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "8ec94bd6c3cd6b66ae4f07c50d2b86e8",
+      "topics": [
+        "Conceptual and empirical questions",
+        "Mind and body",
+        "Functional roles and multiple realization",
+        "Behaviour and evidence for minds",
+        "Consciousness and reports",
+        "Intentionality and mental content",
+        "Perception and inference",
+        "Reasons, causes and levels of explanation",
+        "Measurement, models and competing explanations",
+        "Agency, interpretation and responsibility"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/",
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
+      },
+      "offline": {
+        "pack_id": "phl-111-philosophical-issues-in-psychology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "cb5fb53bd3cb7bcdabd4d54d32ee75c7",
+        "status": "private-staged-readback-verified"
+      }
+    },
+    {
+      "code": "FUOYE-PRS 211",
+      "title": "Scenario Planning",
+      "department": "Public Relations",
+      "level": 200,
+      "semester": "first",
+      "exam": "a7340211-1213-4a20-8211-000000000002",
+      "resource": "a7340211-1213-4a20-8211-000000000003",
+      "slug": "fuoye-prs-211-scenario-planning",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-prs-211-scenario-planning",
+      "frozen": false,
+      "catalog_ids": [
+        "1224720e-c676-4add-9268-32a3ad9fc576"
+      ],
+      "questions": 100,
+      "digest": "6d136c97bb4044c49351b2d4abcf78e5",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "f3f691b2a127949daf75b20350997c2f",
+      "topics": [
+        "Focal question and planning horizon",
+        "Environmental scanning and evidence",
+        "Drivers, uncertainties and prioritization",
+        "Stakeholders and affected groups",
+        "Scenario frames and internal consistency",
+        "Narratives, assumptions and consequences",
+        "Stress-testing communications decisions",
+        "No-regret actions and contingencies",
+        "Indicators, triggers and review cadence",
+        "Ethics, public trust and presenting results"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/",
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
+      },
+      "offline": {
+        "pack_id": "fuoye-prs-211-scenario-planning-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "a4f06a4015a07db774df3762a1961f95",
+        "status": "private-staged-readback-verified"
+      }
+    },
+    {
+      "code": "FUOYE-CSH 201",
+      "title": "Crop Anatomy, taxonomy and Physiology",
+      "department": "Crop Science and Horticulture",
+      "level": 200,
+      "semester": "first",
+      "exam": "c7340201-1213-4a20-8201-000000000002",
+      "resource": "c7340201-1213-4a20-8201-000000000003",
+      "slug": "fuoye-csh-201-crop-anatomy-taxonomy-and-physiology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-csh-201-crop-anatomy-taxonomy-and-physiology",
+      "frozen": false,
+      "catalog_ids": [
+        "db6322ce-e874-4208-b578-bfe0937f2d30"
+      ],
+      "questions": 100,
+      "digest": "99787d5fa663fcb15ebadb621e6c3832",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "4c04e6213e45901ba8c104019b32d96a",
+      "topics": [
+        "Crop organs and observation",
+        "Tissues and meristems",
+        "Roots, water entry and anchorage",
+        "Stem structure and vascular pathways",
+        "Leaf anatomy and exchange",
+        "Crop taxonomy and identification",
+        "Reproduction, fruit and germination",
+        "Photosynthesis and respiration",
+        "Transpiration and source–sink dynamics",
+        "Development and interpreting crop data"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-crop-science-and-horticulture/",
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
+      },
+      "offline": {
+        "pack_id": "fuoye-csh-201-crop-anatomy-taxonomy-and-physiology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "a5796b0690f112f4f307cfa46cae5584",
+        "status": "private-staged-readback-verified"
+      }
+    },
+    {
+      "code": "HIS 105",
+      "title": "Major World Civilizations",
+      "department": "History And International Studies",
+      "level": 100,
+      "semester": "first",
+      "exam": "d7310500-1213-4a20-8105-000000000002",
+      "resource": "d7310500-1213-4a20-8105-000000000003",
+      "slug": "his-105-major-world-civilizations",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/his-105-major-world-civilizations",
+      "frozen": false,
+      "catalog_ids": [
+        "d7310500-1213-4a20-8105-000000000001"
+      ],
+      "questions": 100,
+      "digest": "ccf054ed27451a96687c806f7d6a086c",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "5159b65de7f0995b563f23910e235f8e",
+      "topics": [
+        "Civilizations, periodization and evidence",
+        "Food production, cities and specialization",
+        "Mesopotamia and city-states",
+        "Egypt, Nubia and the Nile",
+        "Indus cities and archaeological interpretation",
+        "Early China and dynastic evidence",
+        "Mediterranean cities, citizenship and exchange",
+        "African states and exchange networks",
+        "Civilizations of the Americas",
+        "Comparative networks and historical claims"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/",
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
+      },
+      "offline": {
+        "pack_id": "his-105-major-world-civilizations-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "a86e30623f77b7eec88363723ba8112d",
+        "status": "private-staged-readback-verified"
+      }
+    },
+    {
+      "code": "ECN 213",
+      "title": "Labour Economics",
+      "department": "Economics and Development Studies",
+      "level": 200,
+      "semester": "first",
+      "exam": "ec132130-1213-4a20-8213-000000000002",
+      "resource": "ec132130-1213-4a20-8213-000000000003",
+      "slug": "ecn-213-labour-economics",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ecn-213-labour-economics",
+      "frozen": false,
+      "catalog_ids": [
+        "e84bb71f-7ac8-4b86-b5f1-80cf36090d79"
+      ],
+      "questions": 100,
+      "digest": "1f27379078d0c6ee2b59db3277683dc6",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "dec148a5b5588b49c4d0f86711b86cd5",
+      "topics": [
+        "How economists measure work",
+        "Derived demand and marginal revenue product",
+        "Labour supply, participation and hours",
+        "Competitive equilibrium and elasticities",
+        "Human capital, selection and earnings",
+        "Wage differentials and discrimination",
+        "Unemployment, matching and job search",
+        "Minimum wages and payroll policy",
+        "Employer market power and collective bargaining",
+        "Mobility, informality and policy evaluation"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
+      },
+      "offline": {
+        "pack_id": "ecn-213-labour-economics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "67dd36a53541c98548fb09c09d6dbe7c",
+        "status": "private-staged-readback-verified"
+      }
+    },
+    {
+      "code": "ECN 209",
+      "title": "Basic Statistics for Economists I",
+      "department": "Economics and Development Studies",
+      "level": 200,
+      "semester": "first",
+      "exam": "ec132090-1213-4a20-8209-000000000002",
+      "resource": "ec132090-1213-4a20-8209-000000000003",
+      "slug": "ecn-209-basic-statistics-for-economists-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ecn-209-basic-statistics-for-economists-i",
+      "frozen": false,
+      "catalog_ids": [
+        "c872e030-1161-4030-a4cf-c02c1e7facac"
+      ],
+      "questions": 100,
+      "digest": "392e408640f72207909b5a64d7fb0dc0",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "874a16213d663333fd5a54e150d83d87",
+      "topics": [
+        "Economic data, variables and units",
+        "Sampling and survey error",
+        "Frequency distributions and graphics",
+        "Mean, median and weighted averages",
+        "Spread and relative variability",
+        "Probability rules and counting events",
+        "Conditional probability and independence",
+        "Random variables and expected value",
+        "Correlation and economic scatterplots",
+        "Rates, index numbers and interpretation"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
+      },
+      "offline": {
+        "pack_id": "ecn-209-basic-statistics-for-economists-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "e87e49cd47301c918ac29e6dddd8ce7c",
+        "status": "private-staged-readback-verified"
+      }
+    },
+    {
+      "code": "ECN 211",
+      "title": "Introduction to Finance",
+      "department": "Economics and Development Studies",
+      "level": 200,
+      "semester": "first",
+      "exam": "ec132110-1213-4a20-8211-000000000002",
+      "resource": "ec132110-1213-4a20-8211-000000000003",
+      "slug": "ecn-211-introduction-to-finance",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ecn-211-introduction-to-finance",
+      "frozen": false,
+      "catalog_ids": [
+        "dc089b82-9ef7-4d4c-9736-ed300225f588"
+      ],
+      "questions": 100,
+      "digest": "1c76b42e30059838fbfe9e9f541c79bb",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "1e0bd4d743c39d874f65917561b00d8c",
+      "topics": [
+        "Finance decisions and cash flows",
+        "Simple interest, compounding and timing",
+        "Discounting and annuity logic",
+        "Effective rates and inflation",
+        "Debt cash flows and fixed-income valuation",
+        "Equity cash flows and basic valuation",
+        "Return, risk and diversification",
+        "Incremental cash flow and capital budgeting",
+        "Financial statements and working capital",
+        "Financing choices and sensitivity analysis"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
+      },
+      "offline": {
+        "pack_id": "ecn-211-introduction-to-finance-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "ad5fcd853dcee84a0488c1d432ffc16d",
+        "status": "private-staged-readback-verified"
+      }
+    },
+    {
+      "code": "FUOYE-AER 203",
+      "title": "Introduction to Communication and Journalism Agricultural Practices",
+      "department": "Animal Production And Health",
+      "level": 200,
+      "semester": "first",
+      "exam": "ae732030-1213-4a20-8203-000000000002",
+      "resource": "ae732030-1213-4a20-8203-000000000003",
+      "slug": "fuoye-aer-203-communication-and-journalism-agricultural-practices",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-aer-203-communication-and-journalism-agricultural-practices",
+      "frozen": false,
+      "catalog_ids": [
+        "36593727-c4e3-45ff-9fd8-033b9f33f319"
+      ],
+      "questions": 100,
+      "digest": "8d1244deae7895cb0c65d0f3b00f2ed3",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "240eada5ba3ff68d63bb24713ee62584",
+      "topics": [
+        "Communication, listening and feedback",
+        "Audience analysis and participatory extension",
+        "News values and story angles",
+        "Source verification and interviewing",
+        "Leads, structure and editing",
+        "Reporting economic and farm data",
+        "Radio, mobile and community channels",
+        "Ethics, consent and correction",
+        "Communicating uncertainty and public advisories",
+        "Planning and evaluating a communication campaign"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-production-and-health/",
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
+      },
+      "offline": {
+        "pack_id": "fuoye-aer-203-communication-and-journalism-agricultural-practices-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "5d2eafe73c6441f6ca2fa76903edd2dc",
+        "status": "private-staged-readback-verified"
+      }
+    },
+    {
+      "code": "PSB 201",
+      "title": "Seedless plants",
+      "department": "Animal and Environmental Biology",
+      "level": 200,
+      "semester": "first",
+      "exam": "b5320100-1213-4a20-8201-000000000002",
+      "resource": "b5320100-1213-4a20-8201-000000000003",
+      "slug": "psb-201-seedless-plants",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/psb-201-seedless-plants",
+      "frozen": false,
+      "catalog_ids": [
+        "2f7cb937-f974-4abd-80cf-bcbdd7fac691"
+      ],
+      "questions": 100,
+      "digest": "2ef613017b58b88a53fe5ffa4a6634a9",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "9a6d6692ee5fd362f2686547a2891263",
+      "topics": [
+        "Recognizing seedless land plants",
+        "Land adaptations and comparative evidence",
+        "Alternation of generations",
+        "Bryophyte body plans",
+        "Comparing mosses, liverworts and hornworts",
+        "Vascular anatomy without seeds",
+        "Lycophytes, ferns and horsetails",
+        "Fern fronds and reproductive structures",
+        "Spore strategies and habitats",
+        "Ecology, evidence and identification"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-and-environmental-biology/",
+      "checks": {
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "exam_published_at_check": false,
+        "guide_published_at_check": false
+      },
+      "offline": {
+        "pack_id": "psb-201-seedless-plants-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "25a033aa28df82a9f6d8360d645fed4a",
+        "status": "private-staged-readback-verified"
+      }
+    }
+  ],
+  "incomplete_candidates": []
+}

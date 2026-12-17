@@ -1,0 +1,88 @@
+{
+  "slug": "his-105-major-world-civilizations",
+  "code": "HIS 105",
+  "title": "Major World Civilizations",
+  "url": "/study-resources/guides/his-105-major-world-civilizations",
+  "sections": [
+    {
+      "topic": "Civilizations, periodization and evidence",
+      "lesson": "Treat civilization as a comparative term for complex societies, not a ranking of people's worth or a checklist every society must follow. Cities, administrative institutions and diverse occupations can develop according to different timings. Archaeological contexts, objects, inscriptions and oral histories provide evidence with different strengths.",
+      "example": "Compare dates of a city's construction, excavation and heritage inscription. The date a site was excavated is not its founding date. Use the site’s dated deposits to study the earlier society."
+    },
+    {
+      "topic": "Food production, cities and specialization",
+      "lesson": "Reliable food supplies can support people specializing in trades, administration or ritual. Storage, transport and access matter alongside agricultural production. Rivers can help farming or move goods, but land management, labour and institutions explain why settlement patterns differ.",
+      "example": "Compare two hypothetical river settlements with similar annual rainfall. One has evidence of multiple storage facilities and craft workshops, the other only household processing. The difference supports a question about allocation and settlement size rather than a deterministic claim about climate."
+    },
+    {
+      "topic": "Mesopotamia and city-states",
+      "lesson": "Southern Mesopotamian cities such as Uruk developed amid river networks in what is now largely Iraq. City-states were not equivalent to a single enduring nation. Cuneiform records and excavated buildings illuminate administration, exchange and beliefs, but elite or official records represent only part of social life.",
+      "example": "A clay tablet records delivery of grain to an institution. Treat quantities and recipient as observations. To infer regional taxation, check other records and dates, identify collection authority, and distinguish a levy from a transaction."
+    },
+    {
+      "topic": "Egypt, Nubia and the Nile",
+      "lesson": "The Nile connected and sustained settlements in Egypt and Nubia. Egypt's Upper and Lower designations refer to upstream and downstream positions, not the top and bottom of a modern map. Nubian societies had their own institutions and interacted with Egypt through trade and shifts in political power.",
+      "example": "On a north-up map Upper Egypt lies south of the delta. Start by marking the river's direction of flow, then compare upstream and downstream zones without assuming their political boundaries were constant."
+    },
+    {
+      "topic": "Indus cities and archaeological interpretation",
+      "lesson": "Mohenjo-daro and Harappa are associated with urban life in the Indus region. Streets, standardized building elements and drainage reveal aspects of organization. The surviving signs are not securely deciphered; an organized city need not prove a named ruler, a language or a single centralized administration.",
+      "example": "If several neighbourhoods use similar bricks, ask whether shared standards arose through production traditions, coordination, or direct authority. The pattern supports comparison; it does not settle the mechanism by itself."
+    },
+    {
+      "topic": "Early China and dynastic evidence",
+      "lesson": "Early states in China included the Shang and Zhou. Archaeological evidence and inscriptions can be compared with later texts. Oracle bone inscriptions are important primary evidence for aspects of Shang elite life and divination, not a complete record of ordinary households.",
+      "example": "A bone inscription records a royal question about an activity. Compare repeated questions across contexts to study concerns of rulers, and seek remains of settlements and ordinary material culture to address household labour."
+    },
+    {
+      "topic": "Mediterranean cities, citizenship and exchange",
+      "lesson": "A Greek polis was a political community linked to a city and territory; membership rules differed. Ancient Athens' democracy cannot be equated with universal citizenship. Roman institutions likewise changed over time. Exchange connected the Mediterranean, but circulation of objects does not prove political control.",
+      "example": "A ceramic type is found in ports outside its region of production. Compare trade, migration and local imitation as explanations. A named administrative inscription would answer a different question about political control."
+    },
+    {
+      "topic": "African states and exchange networks",
+      "lesson": "West African states such as Mali drew on regional and long-distance exchange, including connections across the Sahara. Great Zimbabwe in southern Africa shows another form of complex settlement and links to exchange networks. Avoid using one African polity as a template for all regions.",
+      "example": "Study Great Zimbabwe's stone structures alongside traded objects and local material remains. One imported object suggests a connection, possibly through intermediaries; it does not mean its source population built the settlement."
+    },
+    {
+      "topic": "Civilizations of the Americas",
+      "lesson": "The Andes and Mesoamerica developed distinct urban and ceremonial traditions; there was no single American civilization. Caral-Supe in the Central Andes illustrates early monument building. Maya societies included separate political centres rather than one continuous central state.",
+      "example": "Compare two monuments by date, site layout, nearby settlements and the evidence for use. Similar ceremonial scale can result from different forms of labour organization and not necessarily direct contact."
+    },
+    {
+      "topic": "Comparative networks and historical claims",
+      "lesson": "Compare societies through explicit dimensions such as settlement, recordkeeping, labour and exchange. Check contemporary dates, since societies compared may not have existed in the same century. Distinguish independent similarities, contact and later descriptions of past life.",
+      "example": "An essay claims two cities had centralized rule because they had planned streets. Use a comparison table: date, settlement evidence, administrative texts, alternative explanations and confidence. Revise the claim to match the kinds of coordination actually evidenced."
+    }
+  ],
+  "references": [
+    {
+      "title": "FUOYE History and International Studies official curriculum",
+      "url": "https://fuoye.edu.ng/rt-department/department-of-history-and-international-studies/"
+    },
+    {
+      "title": "OpenStax World History Vol. 1: Maps and Timelines",
+      "url": "https://openstax.org/books/world-history-volume-1/pages/b-world-history-volume-1-to-1500-maps-and-timelines"
+    },
+    {
+      "title": "OpenStax World History Vol. 1: Ancient Mesopotamia",
+      "url": "https://openstax.org/books/world-history-volume-1/pages/3-2-ancient-mesopotamia"
+    },
+    {
+      "title": "OpenStax World History Vol. 1: The Indus Valley Civilization",
+      "url": "https://openstax.org/books/world-history-volume-1/pages/3-4-the-indus-valley-civilization"
+    },
+    {
+      "title": "UNESCO: Archaeological Ruins at Moenjodaro",
+      "url": "https://whc.unesco.org/en/list/138/"
+    },
+    {
+      "title": "UNESCO: Sacred City of Caral-Supe",
+      "url": "https://whc.unesco.org/en/list/1269/"
+    },
+    {
+      "title": "UNESCO: Great Zimbabwe National Monument",
+      "url": "https://whc.unesco.org/en/list/364/"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "code": "ECN 211",
+  "title": "Introduction to Finance",
+  "slug": "ecn-211-introduction-to-finance",
+  "url": "/study-resources/guides/ecn-211-introduction-to-finance",
+  "sections": [
+    {
+      "topic": "Finance decisions and cash flows",
+      "lesson": "Finance asks how resources are raised, allocated and managed over time under uncertainty. Distinguish investment decisions, financing decisions and short-term liquidity decisions. Accounting profit and cash flow can differ, especially when a sale has not yet been collected.",
+      "example": "A firm buys a packing machine, borrows part of its price, and estimates how much cash it needs for inventory. These are investment, financing and working-capital decisions respectively."
+    },
+    {
+      "topic": "Simple interest, compounding and timing",
+      "lesson": "Simple interest is earned on principal only; compound interest also earns on accumulated interest. Put cash flows on a timeline and use rates and periods in compatible units before performing calculations.",
+      "example": "At 10% per year a ₦100,000 deposit has a two-year future value ₦121,000 with annual compounding, compared with ₦120,000 at simple interest."
+    },
+    {
+      "topic": "Discounting and annuity logic",
+      "lesson": "Discounting translates future cash flows to their present equivalents. An ordinary annuity pays equal amounts at each period end; an annuity due pays at period start. Treat mixed cash-flow amounts individually.",
+      "example": "At 10%, a receipt of ₦121,000 in two years has present value ₦121,000/(1.10)^2=₦100,000. An equally sized receipt arriving sooner is worth more at the same positive discount rate."
+    },
+    {
+      "topic": "Effective rates and inflation",
+      "lesson": "An annual nominal rate does not fully describe growth when compounding occurs more than once a year. The effective annual rate answers how much one invested unit grows in a year. Real growth adjusts nominal growth by the change in a compatible price level.",
+      "example": "A nominal rate of 12% compounded monthly gives (1.01)^12−1≈12.68%. Nominal growth of 10% with 5% inflation instead gives real growth (1.10/1.05)−1≈4.76%."
+    },
+    {
+      "topic": "Debt cash flows and fixed-income valuation",
+      "lesson": "A bond price equals the present value of promised coupons and face value, under the assumed yield and risk. Coupon rate determines promised coupon, not necessarily the market yield. At unchanged promised payments, higher yield lowers price.",
+      "example": "A one-year ₦10,000 face-value bond pays ₦800 coupon at maturity. Discounting ₦10,800 at a 10% yield gives about ₦9,818.18, below face value."
+    },
+    {
+      "topic": "Equity cash flows and basic valuation",
+      "lesson": "Equity is a residual claim after creditors. Its return may come from distributions and price movements, with no guaranteed promised payoff. Simplified valuation models depend on assumptions about cash flow, growth, discount rates and rights.",
+      "example": "At a 12% required return and 4% perpetual growth, a hypothetical next dividend of ₦8 gives ₦8/(0.12−0.04)=₦100 in a constant-growth model. This is a classroom illustration, not a real share recommendation."
+    },
+    {
+      "topic": "Return, risk and diversification",
+      "lesson": "Use the same horizon when comparing returns. Expected return averages outcomes weighted by probabilities; risk may involve variability, shortfall or sensitivity to shared conditions. Combining assets can reduce risk arising from individual assets when returns do not move together perfectly.",
+      "example": "If a project earns 15% in one equally probable state and loses 5% in the other, its expected return is 5%. Holding two unlike exposures can change portfolio variability even if their average return is unchanged."
+    },
+    {
+      "topic": "Incremental cash flow and capital budgeting",
+      "lesson": "Compare project cash flows with and without the decision. Include opportunity costs and incremental effects, but do not count unrecoverable past spending as a future cost. Net present value subtracts the investment from discounted future net flows.",
+      "example": "Paying ₦90,000 now for net proceeds of ₦50,000 at each of the next two year ends gives NPV about −₦3,223 at 10%. Undiscounted receipts exceed the cost, but their discounted value does not."
+    },
+    {
+      "topic": "Financial statements and working capital",
+      "lesson": "A balance sheet shows stocks of assets and liabilities at a date; an income statement and cash flow statement cover a period. Net working capital is current assets minus current liabilities. A profit figure alone does not guarantee enough cash for near-term obligations.",
+      "example": "Current assets of ₦180,000 and current liabilities of ₦120,000 imply ₦60,000 working capital and a current ratio of 1.5. If most current assets are hard-to-sell inventory, the ratio alone may hide cash strain."
+    },
+    {
+      "topic": "Financing choices and sensitivity analysis",
+      "lesson": "Debt has contractual repayment; issuing equity shares residual value and may dilute ownership. Leverage can amplify gains or losses for equity. Scenario and sensitivity analysis help expose which assumptions most affect a financing or investment decision.",
+      "example": "At unchanged project cash flows, test discount rates of 8%, 12% and 16% before claiming a project is robust. If the conclusion changes at a modest rate increase, identify that dependency rather than presenting one estimate as certain."
+    }
+  ],
+  "references": [
+    {
+      "title": "FUOYE Economics and Development Studies curriculum",
+      "url": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/"
+    },
+    {
+      "title": "OpenStax Principles of Finance: Time Value of Money",
+      "url": "https://openstax.org/books/principles-finance/pages/7-2-time-value-of-money-tvm-basics"
+    },
+    {
+      "title": "OpenStax Principles of Finance: Capital Budgeting",
+      "url": "https://openstax.org/books/principles-finance/pages/16-summary"
+    },
+    {
+      "title": "OpenStax Principles of Finance: Working Capital Management",
+      "url": "https://openstax.org/books/principles-finance/pages/19-summary"
+    }
+  ]
+}
