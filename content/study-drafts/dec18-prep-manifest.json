@@ -287,6 +287,61 @@
           "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "DTS 210",
+      "official_title": "Mathematical foundation for Data Science",
+      "department": "Data Science And Analytics",
+      "exam": "d7521000-1218-4a20-8210-000000000002",
+      "resource": "d7521000-1218-4a20-8210-000000000003",
+      "slug": "dts-210-mathematical-foundation-for-data-science",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/dts-210-mathematical-foundation-for-data-science",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "615dcbb7-467a-4190-a79f-3908a1b94755"
+      ],
+      "questions": 100,
+      "digest": "1b09fdf477ed377cc594476e8f3c8194",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "621cfffcfdc7dcb6bd29f6c7845d2a19",
+      "topics": [
+        "Vectors and geometry",
+        "Matrices and transformations",
+        "Linear systems and rank",
+        "Projections and least squares",
+        "Eigenvalues and feature directions",
+        "Probability and counting",
+        "Conditional probability and Bayes",
+        "Expectations and variation",
+        "Derivatives and gradients",
+        "Optimization and objective functions"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-data-science-and-analytic/",
+      "scope": "Verified FUOYE Data Science and Analytics 200 level second semester, three credits. Original representative worked mathematics for data science; not official past questions or a full syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-18 07:00 window"
+      },
+      "offline": {
+        "pack_id": "dts-210-mathematical-foundation-for-data-science-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "9fc07293f1cd571ef2b17ba5270dfb14",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-data-science-and-analytic/",
+          "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/",
+          "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
+        ]
+      }
     }
   ]
 }
