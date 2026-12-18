@@ -116,6 +116,64 @@
           "https://openstax.org/books/introductory-statistics-2e/pages/12-introduction"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "AGR 102",
+      "official_title": "Introduction to Agriculture II",
+      "department": "Fisheries And Aquaculture",
+      "exam": "a6710200-1219-4a20-8102-000000000002",
+      "resource": "a6710200-1219-4a20-8102-000000000003",
+      "slug": "agr-102-introduction-to-agriculture-ii",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/agr-102-introduction-to-agriculture-ii",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "1fa41947-e595-4c18-890c-f0cf0c97cb5c"
+      ],
+      "questions": 100,
+      "digest": "98796a8d57db554a5c24b2173fb00b6b",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "6a5ffa0ce2ea9a83b5f5e74626ec5a6c",
+      "topics": [
+        "Choosing land and arranging crops",
+        "Soil condition and fertility",
+        "Seed and crop establishment",
+        "Farm water and erosion",
+        "Field scouting, weeds and crop protection",
+        "Livestock, forage and welfare",
+        "Pond farm fundamentals",
+        "Harvest, handling and traceability",
+        "Farm records and enterprise margins",
+        "Conservation and farm trials"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-fisheries-and-aquaculture/",
+      "scope": "Verified FUOYE Fisheries and Aquaculture 100 level second semester, one credit. Uses representative introductory farm production and management topics, not official past questions or a FUOYE syllabus transcript.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-18 20:00 window"
+      },
+      "offline": {
+        "pack_id": "agr-102-introduction-to-agriculture-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "cc26a44b315915e415587096c1207974",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-fisheries-and-aquaculture/",
+          "https://www.fao.org/conservation-agriculture/in-practice/species-diversification/en/",
+          "https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/scpi-home/managing-ecosystems/integrated-plant-nutrient-management/ipnm-what/en/",
+          "https://www.fao.org/family-farming/detail/en/c/1619239/",
+          "https://www.fao.org/4/i3325e/i3325e.pdf",
+          "https://www.fao.org/fishery/static/FAO_Training/FAO_Training/General/x6709e/x6709e10.htm",
+          "https://www.fao.org/4/ae075e/ae075e04.htm"
+        ]
+      }
     }
   ]
 }
