@@ -174,6 +174,60 @@
           "https://www.fao.org/4/ae075e/ae075e04.htm"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "PAD 403",
+      "official_title": "Public Policy Making & Analysis",
+      "department": "Public Administration",
+      "exam": "ad040300-1219-4a20-8403-000000000002",
+      "resource": "ad040300-1219-4a20-8403-000000000003",
+      "slug": "pad-403-public-policy-making-and-analysis",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/pad-403-public-policy-making-and-analysis",
+      "level": 400,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "01f42614-cf02-47e6-8c64-f8e7a43de851"
+      ],
+      "questions": 100,
+      "digest": "7e6b241cbbf3553eebee247ea875738f",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "136e10614692234dbd4c7224dcec58ed",
+      "topics": [
+        "Problem framing and the policy agenda",
+        "Stakeholder mapping and participation",
+        "Choosing policy instruments",
+        "Theory of change and causal pathways",
+        "Options appraisal and trade-offs",
+        "Implementation planning and delivery",
+        "Monitoring, indicators and data quality",
+        "Evaluation and attribution",
+        "Equity, participation and accountability",
+        "Policy advice, review and learning"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/",
+      "scope": "Verified FUOYE Public Administration 400 level first semester, three credits, official table line 471. Original representative public policy and evaluation exercises, not official past questions or a reproduced syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 00:00 window"
+      },
+      "offline": {
+        "pack_id": "pad-403-public-policy-making-and-analysis-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "9980f02833183c18397b82c285ab5809",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-public-administration/",
+          "https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html",
+          "https://www.oecd.org/content/dam/oecd/en/publications/reports/2020/06/improving-governance-with-policy-evaluation_040f9225/89b1577d-en.pdf"
+        ]
+      }
     }
   ]
 }
