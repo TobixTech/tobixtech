@@ -232,6 +232,61 @@
           "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section2.html"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "DTS 218",
+      "official_title": "Data Analysis with Excel Lab",
+      "department": "Data Science And Analytics",
+      "exam": "d7521800-1218-4a20-8218-000000000002",
+      "resource": "d7521800-1218-4a20-8218-000000000003",
+      "slug": "dts-218-data-analysis-with-excel-lab",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/dts-218-data-analysis-with-excel-lab",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "53f9ebef-80c4-471a-8901-885c182e2149"
+      ],
+      "questions": 100,
+      "digest": "354ebcd843dc57bea8b673c81ff07e05",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "e91bf43501635329d127908600c74eee",
+      "topics": [
+        "Table structure and data types",
+        "References and formula copying",
+        "Cleaning and validation",
+        "Conditional aggregation",
+        "Lookups and joins",
+        "Date logic and time grouping",
+        "Pivot tables and filtering",
+        "Descriptive statistics and rates",
+        "Charts and interpretation",
+        "Audit checks and reproducibility"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-data-science-and-analytic/",
+      "scope": "Verified FUOYE Data Science and Analytics 200 level second semester, two credits, course table line 443. Representative original worked Excel cases using fictional data; not official past questions or a full syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-18 04:00 window"
+      },
+      "offline": {
+        "pack_id": "dts-218-data-analysis-with-excel-lab-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "65a81b9e42f45a6eb33765252f514c92",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-data-science-and-analytic/",
+          "https://support.microsoft.com/en-us/excel/excel-functions-by-category",
+          "https://support.microsoft.com/en-gb/excel/functions/xlookup-function",
+          "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data"
+        ]
+      }
     }
   ]
 }
