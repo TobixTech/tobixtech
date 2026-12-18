@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-19",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished private prep, do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "AGR 208",
+      "official_title": "Introduction to Forest Resources and Wildlife Management",
+      "department": "Animal Production And Health",
+      "exam": "a7920800-1219-4a20-8208-000000000002",
+      "resource": "a7920800-1219-4a20-8208-000000000003",
+      "slug": "agr-208-introduction-to-forest-resources-and-wildlife-management",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/agr-208-introduction-to-forest-resources-and-wildlife-management",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "76a22d16-cd89-41a1-b466-700184286653"
+      ],
+      "questions": 100,
+      "digest": "1bf28cced056c113ddbb19a472374404",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "9f31dbc7eb4c66432842be5f797538ae",
+      "topics": [
+        "Forest resources and ecosystem services",
+        "Tree structure and stand condition",
+        "Forest inventory and sampling",
+        "Regeneration and silviculture",
+        "Forest soils, water and disturbance",
+        "Wildlife habitat and connectivity",
+        "Populations, diversity and interactions",
+        "Wildlife survey design and detection",
+        "Protected areas and community stewardship",
+        "Management monitoring and adaptive decisions"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-production-and-health/",
+      "scope": "Verified FUOYE Animal Production and Health 200 level second semester, two credits, course table line 438. Original representative sustainable forestry and wildlife stewardship practice. Not official past questions or a full syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-18 12:00 window"
+      },
+      "offline": {
+        "pack_id": "agr-208-forest-resources-and-wildlife-management-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "93321996f50c730ba3108bf7af4f61cd",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-animal-production-and-health/",
+          "https://www.fao.org/forestry/sfm/",
+          "https://www.fao.org/forestry-fao/wildlife/en/",
+          "https://www.fao.org/sustainable-forest-management-toolbox/modules/protected-areas/en"
+        ]
+      }
+    }
+  ]
+}
