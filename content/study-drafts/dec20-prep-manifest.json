@@ -266,6 +266,55 @@
         "exact_content_readback": true,
         "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
       }
+    },
+    {
+      "lane": "0900",
+      "code": "ENG 401",
+      "official_title": "Engineering Communication",
+      "department": "Computer Engineering",
+      "exam": "d1152c0b-a43c-48af-a28e-638f3fec3f0f",
+      "resource": "1bd4065d-5f5e-452b-9b88-6a74ec2a4ea1",
+      "slug": "eng-401-engineering-communication",
+      "level": 400,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "0c7814ad-1365-45e6-80bb-e8c0af29e34c"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-engineering/",
+      "scope": "Verified FUOYE Computer Engineering 400L first-semester placement. Original communication practice covering technical evidence, reports, diagrams, procedures, briefings and revision.",
+      "offline": {
+        "pack_id": "eng-401-engineering-communication-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "c064ef79dcc245fb49a3b6b5116034ea"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/eng-401-engineering-communication",
+      "digest": "be42dbcc511bd40038b2e46c004d3877",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "5e5c32f4140e32ef6e4d06399cce4e59",
+      "topics": [
+        "Audience and plain language",
+        "Briefing and presentation",
+        "Evidence and responsible claims",
+        "Instructions and handover",
+        "Meetings and decisions",
+        "Quantities and comparisons",
+        "Reports and traceability",
+        "Requirements and acceptance",
+        "Review, accessibility and revision",
+        "Tables, charts and diagrams"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
+      }
     }
   ]
 }
