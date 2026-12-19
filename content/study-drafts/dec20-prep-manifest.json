@@ -1023,6 +1023,58 @@
         "digest": "81d6eee83dccee38b8d12e129331d6d1",
         "status": "private-staged-readback-verified"
       }
+    },
+    {
+      "lane": "0920",
+      "code": "ADE 104",
+      "official_title": "Introduction to Social Welfare",
+      "department": "Adult Education",
+      "exam": "ade10400-1220-4120-8104-000000000002",
+      "resource": "ade10400-1220-4120-8104-000000000003",
+      "slug": "ade-104-introduction-to-social-welfare",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ade-104-introduction-to-social-welfare",
+      "frozen": true,
+      "catalog_ids": [
+        "ade10400-1220-4120-8104-000000000001"
+      ],
+      "questions": 100,
+      "digest": "f3553dfe28f477f5f36a9a49c3a5e4dd",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "ade4a2c6dd68ae47d275d712e468c4e1",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-adult-education/",
+      "scope": "Exact Adult Education 100L second semester, 2 core units. Original practice in social welfare, protection, access and service delivery; not official past questions.",
+      "topics": [
+        "Purpose and coverage",
+        "Assistance and insurance",
+        "Targeting and inclusion",
+        "Casework and referral",
+        "Ethics and safeguarding",
+        "Providers and coordination",
+        "Programme planning",
+        "Delivery and grievance",
+        "Monitoring and outcomes",
+        "Resilience and transitions"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 00:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "ade-104-introduction-to-social-welfare-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "65bb5f190cfc25487fa9a28b0c4dc3d9",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://www.ilo.org/resource/ilo-social-protection-floors-recommendation-2012-no-202"
+        ]
+      }
     }
   ]
 }
