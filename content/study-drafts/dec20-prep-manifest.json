@@ -517,6 +517,55 @@
         "exact_content_readback": true,
         "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
       }
+    },
+    {
+      "lane": "0900",
+      "code": "LIN 106",
+      "official_title": "Elementary Grammar II",
+      "department": "Linguistics and Languages",
+      "exam": "ab106000-1220-4120-8106-000000000002",
+      "resource": "ab106000-1220-4120-8106-000000000003",
+      "slug": "lin-106-elementary-grammar-ii",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/lin-106-elementary-grammar-ii",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "ab106000-1220-4120-8106-000000000001"
+      ],
+      "questions": 100,
+      "digest": "fc27b867726721151b420ca1328cf6cd",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "4b539f52c941fb20851001400a4d36c4",
+      "topics": [
+        "Constituency",
+        "Clause roles",
+        "Coordination and subordination",
+        "Relative clauses",
+        "Agreement",
+        "Tense and aspect",
+        "Voice and information",
+        "Pronouns and reference",
+        "Modifier scope",
+        "Sentence boundaries and editing"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "scope": "Exact FUOYE Linguistics and Languages 100L second semester, 3 units. Original English grammatical analysis and editing; not past questions.",
+      "offline": {
+        "pack_id": "lin-106-elementary-grammar-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "9ea68ae329f8bb3aa39f08d3563d93c9",
+        "status": "private-staged-readback-verified"
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 20:00 WAT prep window"
+      }
     }
   ]
 }
