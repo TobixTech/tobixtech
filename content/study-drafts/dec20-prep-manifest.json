@@ -364,6 +364,58 @@
         "exact_content_readback": true,
         "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
       }
+    },
+    {
+      "lane": "0900",
+      "code": "FUOYE-BUD 110",
+      "official_title": "Basic Elements in Planning",
+      "department": "Building",
+      "exam": "78daf4b1-bb82-42f3-8a07-5e2020120110",
+      "resource": "a0edf4b1-bb82-42f3-8a07-5e2020120110",
+      "slug": "fuoye-bud-110-basic-elements-in-planning",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "f1605ab1-9388-42fa-b9ed-45f51a572cd2"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
+      "scope": "Exact Building 100L second semester, 2 credits. Original introductory site evidence, terrain, land uses, routes, quantities, environment, public space, participation, phasing and monitoring.",
+      "offline": {
+        "pack_id": "fuoye-bud-110-basic-elements-in-planning-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://unhabitat.org/knowledge/publications/city-wide-public-space-strategies-a-guidebook-for-city-leaders"
+        ],
+        "digest": "48ee0438120823885d2a94eebc71cb07"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-bud-110-basic-elements-in-planning",
+      "digest": "9357cfba20b72223dce2c213b3c1a1fd",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "dcc0129ed797f7ce5e3e8a8e1c473ba3",
+      "topics": [
+        "Alternatives, phasing and delivery",
+        "Community participation and equity",
+        "Environmental response",
+        "Land uses and adjacencies",
+        "Monitoring and revision",
+        "Pedestrian networks",
+        "Planning scope and evidence",
+        "Public-space design",
+        "Site inventory and terrain",
+        "Site quantities and scenarios"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
+      }
     }
   ]
 }
