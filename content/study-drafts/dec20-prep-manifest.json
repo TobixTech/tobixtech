@@ -20,7 +20,7 @@
         "b088a779-2d32-4318-8090-9ee46db54b6a"
       ],
       "questions": 100,
-      "digest": "da5f5e79d6926c8c5d8a1f544949d1d8",
+      "digest": "b7439304b50f77e342e797144cd8dcfe",
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "reader_md5": "247cdbc9e32b41b92b20d6c37d5a8098",
       "topics": [
@@ -43,7 +43,8 @@
         "verified_online_questions": 100,
         "verified_guide_sections": 10,
         "exact_content_readback": true,
-        "checked_at_lagos": "2026-12-19 12:00 window"
+        "checked_at_lagos": "2026-12-19 12:00 window",
+        "preflight": "Corrected case-only distractors without changing the correct choice; checked all 100 question option groups."
       },
       "offline": {
         "pack_id": "aeb-205-animal-taxonomy-offline-v1",
