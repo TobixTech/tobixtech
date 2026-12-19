@@ -772,6 +772,61 @@
           "https://openstax.org/books/principles-finance-2e/pages/16-2-net-present-value-npv-method"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "EDM 106",
+      "official_title": "Professional Ethics in Education",
+      "department": "Educational Management",
+      "exam": "ed106000-1220-4a20-8106-000000000002",
+      "resource": "ed106000-1220-4a20-8106-000000000003",
+      "slug": "edm-106-professional-ethics-in-education",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/edm-106-professional-ethics-in-education",
+      "frozen": true,
+      "catalog_ids": [
+        "ed106000-1220-4a20-8106-000000000001"
+      ],
+      "questions": 100,
+      "digest": "258201cb0b2901c88e734821a8f3d218",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "16c60b5b7d7399bb995061ac0db380f9",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-educational-management/",
+      "scope": "Official FUOYE Educational Management Year One second semester, 2 credits. Original representative professional ethics practice, not official past questions.",
+      "topics": [
+        "Responsibility and professional judgment",
+        "Equity and learner dignity",
+        "Safeguarding and reporting",
+        "Privacy and records",
+        "Conflicts of interest",
+        "Assessment and academic integrity",
+        "Discipline and reintegration",
+        "Digital practice",
+        "Colleagues, families and competence",
+        "Complaints, review and improvement"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 20:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "edm-106-professional-ethics-in-education-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "c3300f62087dd9ee2728416ffc07b934",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-educational-management/",
+          "https://public.trcn.gov.ng/professional-standards/teachers/domain-3",
+          "https://trcn.gov.ng/code-of-conduct",
+          "https://www.ilo.org/ilo-unesco-recommendation-concerning-status-teachers-1966"
+        ]
+      }
     }
   ]
 }
