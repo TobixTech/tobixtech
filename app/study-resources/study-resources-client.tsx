@@ -169,6 +169,7 @@ export default function StudyResourcesClient({
   const [examId, setExamId] = useState("")
   useEffect(() => { setExamId(new URLSearchParams(window.location.search).get("exam") ?? "") }, [])
   const [search, setSearch] = useState("")
+  useEffect(() => { const course = new URLSearchParams(location.search).get("course"); if (course && /^[A-Z]{2,8}[0-9]{2,4}$/.test(course)) setSearch(course.replace(/([A-Z])([0-9])/, "$1 $2")) }, [])
   const [school, setSchool] = useState("All schools")
   const [category, setCategory] = useState("All resources")
   const [department, setDepartment] = useState("All departments")
@@ -188,7 +189,7 @@ export default function StudyResourcesClient({
       const searchable = `${resource.title} ${resource.description ?? ""} ${resource.school} ${resource.course_code ?? ""} ${resource.category} ${resource.department} ${resource.level}`.toLowerCase()
       const chapters = examReading[examId]
       const matchesExam = !Array.isArray(chapters) || chapters.some(path => resource.resource_url === path || resource.resource_url === "https://tobixfuoye.com.ng" + path)
-      return matchesExam && matchesSchool && matchesCategory && matchesDepartment && matchesLevel && searchable.includes(query)
+      return matchesExam && matchesSchool && matchesCategory && matchesDepartment && matchesLevel && (searchable.includes(query) || (/^[a-z]{2,8} ?[0-9]{2,4}$/.test(query) && searchable.replace(/[ -]/g,"").includes(query.replace(/ /g,""))))
     })
   }, [resources, search, school, category, department, level, examId])
 

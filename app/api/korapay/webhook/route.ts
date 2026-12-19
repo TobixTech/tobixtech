@@ -37,7 +37,11 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ received: true })
   }
   const callbackAmount = amountInWholeNaira(data.amount)
-  if (callbackAmount === null || data.currency !== "NGN") {
+  // A provider transaction ID can differ, but two distinct merchant references
+  // or conflicting signed totals require review before any settlement lookup.
+  const conflict = typeof data.reference === "string" && referencePattern.test(data.reference) && data.reference !== reference
+  if (conflict || callbackAmount === null || data.currency !== "NGN" ||
+      (data.amount_expected !== undefined && amountInWholeNaira(data.amount_expected) !== callbackAmount)) {
     return NextResponse.json({ error: "Invalid Kora callback amount or currency" }, { status: 409 })
   }
 

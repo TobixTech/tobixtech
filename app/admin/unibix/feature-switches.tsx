@@ -6,6 +6,7 @@ const items: [LaunchFeature, string, string][] = [
   ["anonymousTalk", "Anonymous Tobix Talk", "Anonymous posts and replies. The regular Community feed stays available."],
   ["marketplace", "Marketplace", "Student listings, enquiries and seller inbox."],
   ["accommodations", "Accommodations", "Rooms, bookings, reviews and roommate matching in UniBix."],
+  ["studyPartners", "Study Partners", "Student matching, invitations and shared study sessions in UniBix and on the website."],
   ["weeklyCbt", "Weekly CBT challenge", "The scheduled challenge and its leaderboard. Regular CBT stays available."],
   ["drops", "Drops", "Student gift inbox and claims on UniBix and TobixFuoye."],
 ]

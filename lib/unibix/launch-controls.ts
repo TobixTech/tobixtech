@@ -2,7 +2,7 @@ import "server-only"
 import { createServiceClient } from "@/lib/supabase/service"
 
 type DB = ReturnType<typeof createServiceClient>
-export const launchFeatures = ["anonymousTalk", "marketplace", "accommodations", "weeklyCbt", "drops"] as const
+export const launchFeatures = ["anonymousTalk", "marketplace", "accommodations", "weeklyCbt", "studyPartners", "drops"] as const
 export type LaunchFeature = (typeof launchFeatures)[number]
 export type LaunchState = Record<LaunchFeature, boolean>
 
@@ -16,9 +16,9 @@ export async function readLaunchState(db = createServiceClient()): Promise<Launc
     db.from("unibix_launch_controls").select("feature,enabled"),
     db.from("drops_settings").select("enabled").eq("id", 1).single(),
   ])
-  if (controls.error || drops.error || controls.data.length !== 4) throw new Error("Launch controls unavailable")
+  if (controls.error || drops.error || !["anonymousTalk","marketplace","accommodations","weeklyCbt"].every(key=>controls.data.some(row=>row.feature===key))) throw new Error("Launch controls unavailable")
   const enabled = new Set(controls.data.filter(row => row.enabled).map(row => row.feature))
-  return { anonymousTalk: enabled.has("anonymousTalk"), marketplace: enabled.has("marketplace"),
+  return { studyPartners: enabled.has("studyPartners"), anonymousTalk: enabled.has("anonymousTalk"), marketplace: enabled.has("marketplace"),
     accommodations: enabled.has("accommodations"), weeklyCbt: enabled.has("weeklyCbt"), drops: drops.data.enabled === true }
 }
 

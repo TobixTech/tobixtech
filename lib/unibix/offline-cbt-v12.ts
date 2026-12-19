@@ -4,7 +4,7 @@ import type { MobileIdentity } from "./identity"
 
 type DB = ReturnType<typeof createServiceClient>
 type Owner = { id: string; auth_user_id: string | null }
-type Action = "offline-cbt-list" | "offline-cbt-download"
+type Action = "offline-cbt-versions" | "offline-cbt-list" | "offline-cbt-download"
 type Row = Record<string, unknown>
 const source = "independently-authored-offline-practice"
 const table = "unibix_offline_practice_packs"
@@ -22,7 +22,7 @@ const integer = (value: unknown, min: number, max: number): value is number =>
   typeof value === "number" && Number.isSafeInteger(value) && value >= min && value <= max
 
 export function isOfflineCbtAction(value: unknown): value is Action {
-  return value === "offline-cbt-list" || value === "offline-cbt-download"
+  return value === "offline-cbt-versions" || value === "offline-cbt-list" || value === "offline-cbt-download"
 }
 
 const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: {
@@ -32,7 +32,7 @@ const bad = (status: number) => reply({ error: "Unable to open the offline pract
 
 function card(value: unknown) {
   if (!row(value) || typeof value.id !== "string" || !packId.test(value.id) ||
-      !integer(value.version, 1, 1_000_000) || !integer(value.question_count, 1, 60) ||
+      !integer(value.version, 1, 1_000_000) || !integer(value.question_count, 1, 100) ||
       !string(value.course_code, 1, 25) || !/^[A-Z0-9][A-Z0-9 -]*$/i.test(value.course_code) ||
       !string(value.title, 1, 140) || !string(value.summary, 0, 1000)) return null
   return { id: value.id, version: value.version, code: value.course_code.trim(), title: value.title.trim(),
@@ -69,8 +69,15 @@ export async function offlineCbtApi(db: DB, identity: MobileIdentity, owner: Own
   if (!identity || !uid.test(identity.userId) || !owner || owner.auth_user_id !== identity.userId) return bad(403)
   if (process.env.UNIBIX_OFFLINE_CBT_ENABLED !== "1") return bad(503)
   try {
+    if (action === "offline-cbt-versions") {
+      const ids=input.ids
+      if(!Array.isArray(ids)||!ids.length||ids.length>64||ids.some(id=>typeof id!=="string"||!packId.test(id)))return bad(400)
+      const {data,error}=await db.from(table).select("id,version").eq("is_published",true).eq("provenance",source).in("id",ids)
+      return error||!Array.isArray(data)?bad(503):reply(data)
+    }
     if (action === "offline-cbt-list") {
-      const catalogue = db.from(table).select(fields).eq("is_published", true).eq("provenance", source)
+      let catalogue = db.from(table).select(fields).eq("is_published", true).eq("provenance", source)
+      if(input.p_max!==100)catalogue=catalogue.lte("question_count",60)
       // 1.2.9 and earlier accept only a bare list of up to 80 metadata rows.
       if (input.p_page === undefined) {
         const { data, error } = await catalogue.order("course_code").order("title").order("id").limit(80)
@@ -104,6 +111,7 @@ export async function offlineCbtApi(db: DB, identity: MobileIdentity, owner: Own
     if (error) return bad(503)
     if (!data) return bad(404)
     const validated = pack(data)
+    if (validated && input.p_max!==100 && validated.questionCount>60) return bad(404)
     if (!validated || validated.id !== input.p_id || validated.version !== input.p_version) return bad(503)
     return reply(validated)
   } catch { return bad(503) }
