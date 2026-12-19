@@ -720,6 +720,58 @@
           "https://staff.fuoye.edu.ng/staff/profile/349/dr-taiwo-togunloju"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "ECE 104",
+      "official_title": "Investment Decision Making",
+      "department": "Economics Education",
+      "exam": "6de3cccf-3321-45b8-a9fe-3b938d4d717d",
+      "resource": "2f9d3bfb-17ef-4ac1-b1e6-d6e95bf933bc",
+      "slug": "ece-104-investment-decision-making",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ece-104-investment-decision-making",
+      "frozen": true,
+      "catalog_ids": [
+        "c825a353-6d05-4b52-b0ac-2095d426a4fa"
+      ],
+      "questions": 100,
+      "digest": "280c50859d99b1ed93f332b380320529",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "48592a0ea7f6c1290a94c45e1469c4bb",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-education-economics/",
+      "scope": "Exact official Education Economics placement; portal canonical Economics Education, 100L second semester, 2 compulsory units. Fictional educational capital decisions, not past questions or financial advice.",
+      "topics": [
+        "Decision framing and opportunity cost",
+        "Cash flow and timing",
+        "Time value and comparable units",
+        "Payback and liquidity",
+        "Net present value and mutually exclusive projects",
+        "Benefits, costs and resource efficiency",
+        "Uncertainty and sensitivity",
+        "Budgets and project combinations",
+        "Assumptions, appraisal and monitoring",
+        "Educational value and distribution"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 20:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "ece-104-investment-decision-making-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "e2e33f099fcefafc18aac3c4e51e0ce1",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://openstax.org/books/principles-finance-2e/pages/16-2-net-present-value-npv-method"
+        ]
+      }
     }
   ]
 }
