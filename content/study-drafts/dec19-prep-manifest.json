@@ -282,6 +282,62 @@
           "https://www.fao.org/4/t8598e/t8598e04.htm"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "ENG 209",
+      "official_title": "Engineering Mathematics I",
+      "department": "Information and Communication Engineering",
+      "exam": "e0620900-1219-4a20-8209-000000000002",
+      "resource": "e0620900-1219-4a20-8209-000000000003",
+      "slug": "eng-209-engineering-mathematics-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/eng-209-engineering-mathematics-i",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ff6b2d7b-368b-4bdb-b310-82d8472d84a2"
+      ],
+      "questions": 100,
+      "digest": "edd59b7d4619bb4a9a43d962c66a8ad7",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "ff20b85e08cedf0b4b778b7a5310efe1",
+      "topics": [
+        "Functions and algebra",
+        "Trigonometry and periodic functions",
+        "Limits and continuity",
+        "Differentiation rules",
+        "Rates, tangents and optimization",
+        "Integration and accumulated change",
+        "First-order differential equations",
+        "Matrices and linear systems",
+        "Vectors and engineering quantities",
+        "Complex numbers and polar form"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-information-and-communication-engineering/",
+      "scope": "Verified FUOYE Information and Communication Engineering 200 level first semester, three credits, official table line 425. Representative original applied mathematics practice, not official past questions or a reproduced syllabus. No assumed cross-department equivalence.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 07:00 window"
+      },
+      "offline": {
+        "pack_id": "eng-209-engineering-mathematics-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "b1d4565bca5156fdb770680b24f7e67f",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-information-and-communication-engineering/",
+          "https://openstax.org/books/algebra-and-trigonometry-2e/pages/11-5-matrices-and-matrix-operations",
+          "https://openstax.org/books/calculus-volume-1/pages/preface",
+          "https://openstax.org/books/calculus-volume-2/pages/preface",
+          "https://openstax.org/books/calculus-volume-3/pages/preface"
+        ]
+      }
     }
   ]
 }
