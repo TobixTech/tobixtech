@@ -1228,6 +1228,60 @@
           "https://open.umn.edu/opentextbooks/01/textbooks/essentials-of-linguistics"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "PHL 110",
+      "official_title": "Introduction to African Philosophy",
+      "department": "Philosophy",
+      "exam": "ab1100ff-1220-4a20-8110-000000000002",
+      "resource": "ab1100ff-1220-4a20-8110-000000000003",
+      "slug": "phl-110-introduction-to-african-philosophy",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/phl-110-introduction-to-african-philosophy",
+      "frozen": true,
+      "catalog_ids": [
+        "ab1100ff-1220-4a20-8110-000000000001"
+      ],
+      "questions": 100,
+      "digest": "e516774c9770a48b20f59f06a400a9c1",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "c141a336a2e8a562707aade4408fb2ca",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/",
+      "scope": "Exact FUOYE Philosophy 100L second semester, 2 units. Original introductory African philosophy reasoning practice, not official past questions.",
+      "topics": [
+        "Scope and methods",
+        "Ethnophilosophy and interpretation",
+        "Sage philosophy and oral evidence",
+        "Conceptual decolonization",
+        "Personhood and community",
+        "Relational ethics and ubuntu",
+        "Knowledge and testimony",
+        "Political thought and consensus",
+        "Identity and metaphysics",
+        "Ethics, critique and cultural difference"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 00:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "phl-110-introduction-to-african-philosophy-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "ea69d26182e2c077cfb6f6c1e3cce7d7",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://plato.stanford.edu/entries/african-sage/",
+          "https://plato.stanford.edu/entries/african-ethics/",
+          "https://plato.stanford.edu/entries/africana/"
+        ]
+      }
     }
   ]
 }
