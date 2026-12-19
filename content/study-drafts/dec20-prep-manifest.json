@@ -876,6 +876,55 @@
         "digest": "0ec49377985d7eff4b11697de2b36573",
         "status": "private-staged-readback-verified"
       }
+    },
+    {
+      "lane": "0900",
+      "code": "ADE 103",
+      "official_title": "Introduction to Methods of Teaching Adult",
+      "department": "Adult Education",
+      "exam": "ade10300-1220-4120-8103-000000000002",
+      "resource": "ade10300-1220-4120-8103-000000000003",
+      "slug": "ade-103-introduction-to-methods-of-teaching-adult",
+      "level": 100,
+      "semester": "first",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ade-103-introduction-to-methods-of-teaching-adult",
+      "frozen": false,
+      "catalog_ids": [
+        "ade10300-1220-4120-8103-000000000001"
+      ],
+      "questions": 100,
+      "digest": "f8bc5919b8670e83e997e8c8bca2b5ee",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "9adc046d4cad371483ebcd6d32b0984f",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-adult-education/",
+      "scope": "Exact FUOYE Adult Education 100L first semester, 3 core units; instructional methods and practice, distinct from general EAE 101 and not official past questions.",
+      "topics": [
+        "Needs and experience",
+        "Objectives and alignment",
+        "Demonstration and guided practice",
+        "Discussion and questioning",
+        "Group work and peer learning",
+        "Role play, cases and problem solving",
+        "Accessible instruction",
+        "Formative checks and feedback",
+        "Assessment, records and ethics",
+        "Lesson flow and transfer"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 20:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "ade-103-introduction-to-methods-of-teaching-adult-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "95f647520997fa304b5cfe8ff46153f6",
+        "status": "private-staged-readback-verified"
+      }
     }
   ]
 }
