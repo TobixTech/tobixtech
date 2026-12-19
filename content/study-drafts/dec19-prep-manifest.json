@@ -1,0 +1,343 @@
+{
+  "date": "2026-12-19",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished private prep, do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "AGR 208",
+      "official_title": "Introduction to Forest Resources and Wildlife Management",
+      "department": "Animal Production And Health",
+      "exam": "a7920800-1219-4a20-8208-000000000002",
+      "resource": "a7920800-1219-4a20-8208-000000000003",
+      "slug": "agr-208-introduction-to-forest-resources-and-wildlife-management",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/agr-208-introduction-to-forest-resources-and-wildlife-management",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "76a22d16-cd89-41a1-b466-700184286653"
+      ],
+      "questions": 100,
+      "digest": "1bf28cced056c113ddbb19a472374404",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "9f31dbc7eb4c66432842be5f797538ae",
+      "topics": [
+        "Forest resources and ecosystem services",
+        "Tree structure and stand condition",
+        "Forest inventory and sampling",
+        "Regeneration and silviculture",
+        "Forest soils, water and disturbance",
+        "Wildlife habitat and connectivity",
+        "Populations, diversity and interactions",
+        "Wildlife survey design and detection",
+        "Protected areas and community stewardship",
+        "Management monitoring and adaptive decisions"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-production-and-health/",
+      "scope": "Verified FUOYE Animal Production and Health 200 level second semester, two credits, course table line 438. Original representative sustainable forestry and wildlife stewardship practice. Not official past questions or a full syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-18 12:00 window"
+      },
+      "offline": {
+        "pack_id": "agr-208-forest-resources-and-wildlife-management-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "93321996f50c730ba3108bf7af4f61cd",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-animal-production-and-health/",
+          "https://www.fao.org/forestry/sfm/",
+          "https://www.fao.org/forestry-fao/wildlife/en/",
+          "https://www.fao.org/sustainable-forest-management-toolbox/modules/protected-areas/en"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "ECN 206",
+      "official_title": "Statistics for Economists",
+      "department": "Economics and Development Studies",
+      "exam": "ec206000-1219-4a20-8206-000000000002",
+      "resource": "ec206000-1219-4a20-8206-000000000003",
+      "slug": "ecn-206-statistics-for-economists",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ecn-206-statistics-for-economists",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "a5526471-19e9-4046-b133-0f703a095c01"
+      ],
+      "questions": 100,
+      "digest": "a2974f16e4463863536d1119d8a89bc1",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "326f765f9a43eb439716cb456f4e0046",
+      "topics": [
+        "Economic survey design",
+        "Summaries and economic comparisons",
+        "Conditional probability",
+        "Random variables and expected value",
+        "Sampling distributions and standard errors",
+        "Confidence intervals",
+        "Hypothesis tests and practical importance",
+        "Comparing groups and changes",
+        "Correlation and simple regression",
+        "Index numbers and interpreting economic evidence"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "scope": "Verified FUOYE Economics and Development Studies 200 level second semester, two credits, official table line 433. Distinct from the first-semester ECN 209 bank. Original representative applied statistics practice, not official past questions or a full syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-18 16:00 window"
+      },
+      "offline": {
+        "pack_id": "ecn-206-statistics-for-economists-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "b14cef3036d94707e121a5a5dc4cbec9",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+          "https://openstax.org/books/introductory-statistics-2e/pages/1-introduction",
+          "https://openstax.org/books/introductory-statistics-2e/pages/2-introduction",
+          "https://openstax.org/books/introductory-statistics-2e/pages/8-introduction",
+          "https://openstax.org/books/introductory-statistics-2e/pages/9-introduction",
+          "https://www.bls.gov/cpi/questions-and-answers-addendum.htm",
+          "https://openstax.org/books/introductory-statistics-2e/pages/12-introduction"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "AGR 102",
+      "official_title": "Introduction to Agriculture II",
+      "department": "Fisheries And Aquaculture",
+      "exam": "a6710200-1219-4a20-8102-000000000002",
+      "resource": "a6710200-1219-4a20-8102-000000000003",
+      "slug": "agr-102-introduction-to-agriculture-ii",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/agr-102-introduction-to-agriculture-ii",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "1fa41947-e595-4c18-890c-f0cf0c97cb5c"
+      ],
+      "questions": 100,
+      "digest": "98796a8d57db554a5c24b2173fb00b6b",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "6a5ffa0ce2ea9a83b5f5e74626ec5a6c",
+      "topics": [
+        "Choosing land and arranging crops",
+        "Soil condition and fertility",
+        "Seed and crop establishment",
+        "Farm water and erosion",
+        "Field scouting, weeds and crop protection",
+        "Livestock, forage and welfare",
+        "Pond farm fundamentals",
+        "Harvest, handling and traceability",
+        "Farm records and enterprise margins",
+        "Conservation and farm trials"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-fisheries-and-aquaculture/",
+      "scope": "Verified FUOYE Fisheries and Aquaculture 100 level second semester, one credit. Uses representative introductory farm production and management topics, not official past questions or a FUOYE syllabus transcript.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-18 20:00 window"
+      },
+      "offline": {
+        "pack_id": "agr-102-introduction-to-agriculture-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "cc26a44b315915e415587096c1207974",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-fisheries-and-aquaculture/",
+          "https://www.fao.org/conservation-agriculture/in-practice/species-diversification/en/",
+          "https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/scpi-home/managing-ecosystems/integrated-plant-nutrient-management/ipnm-what/en/",
+          "https://www.fao.org/family-farming/detail/en/c/1619239/",
+          "https://www.fao.org/4/i3325e/i3325e.pdf",
+          "https://www.fao.org/fishery/static/FAO_Training/FAO_Training/General/x6709e/x6709e10.htm",
+          "https://www.fao.org/4/ae075e/ae075e04.htm"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "PAD 403",
+      "official_title": "Public Policy Making & Analysis",
+      "department": "Public Administration",
+      "exam": "ad040300-1219-4a20-8403-000000000002",
+      "resource": "ad040300-1219-4a20-8403-000000000003",
+      "slug": "pad-403-public-policy-making-and-analysis",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/pad-403-public-policy-making-and-analysis",
+      "level": 400,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "01f42614-cf02-47e6-8c64-f8e7a43de851"
+      ],
+      "questions": 100,
+      "digest": "7e6b241cbbf3553eebee247ea875738f",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "136e10614692234dbd4c7224dcec58ed",
+      "topics": [
+        "Problem framing and the policy agenda",
+        "Stakeholder mapping and participation",
+        "Choosing policy instruments",
+        "Theory of change and causal pathways",
+        "Options appraisal and trade-offs",
+        "Implementation planning and delivery",
+        "Monitoring, indicators and data quality",
+        "Evaluation and attribution",
+        "Equity, participation and accountability",
+        "Policy advice, review and learning"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/",
+      "scope": "Verified FUOYE Public Administration 400 level first semester, three credits, official table line 471. Original representative public policy and evaluation exercises, not official past questions or a reproduced syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 00:00 window"
+      },
+      "offline": {
+        "pack_id": "pad-403-public-policy-making-and-analysis-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "9980f02833183c18397b82c285ab5809",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-public-administration/",
+          "https://www.gov.uk/government/publications/the-magenta-book/magenta-book-central-government-guidance-on-evaluation-html",
+          "https://www.oecd.org/content/dam/oecd/en/publications/reports/2020/06/improving-governance-with-policy-evaluation_040f9225/89b1577d-en.pdf"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "FAQ 207",
+      "official_title": "Entrepreneurship in Fisheries and Aquaculture",
+      "department": "Fisheries And Aquaculture",
+      "exam": "fa020700-1219-4a20-8207-000000000002",
+      "resource": "fa020700-1219-4a20-8207-000000000003",
+      "slug": "faq-207-entrepreneurship-in-fisheries-and-aquaculture",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/faq-207-entrepreneurship-in-fisheries-and-aquaculture",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "92306f70-26a4-4ac2-8699-f766061332b3"
+      ],
+      "questions": 100,
+      "digest": "db702e063b1d62fba5ffb14f14de3ceb",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "cc44632b905fef961e57d5fbaedd9811",
+      "topics": [
+        "Opportunity validation",
+        "Value chain and market channels",
+        "Cost structure and working capital",
+        "Pricing, contribution and break-even",
+        "Cash flow and buyer credit",
+        "Postharvest losses and service quality",
+        "Risk and sensitivity",
+        "Capacity and production measures",
+        "Records, traceability and accountability",
+        "Business plans and pilot reviews"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-fisheries-and-aquaculture/",
+      "scope": "Verified FUOYE Fisheries and Aquaculture 200 level first semester, two credits. Original representative enterprise questions and cases, not official past questions or a reproduced syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 04:00 window"
+      },
+      "offline": {
+        "pack_id": "faq-207-entrepreneurship-in-fisheries-and-aquaculture-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "f0ebf687d274261fd0de1b7ae2a4bdc3",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-fisheries-and-aquaculture/",
+          "https://www.fao.org/fishery/static/FAO_Training/FAO_Training/General/x6709e/x6709e16.htm",
+          "https://www.fao.org/4/t8598e/t8598e04.htm"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "ENG 209",
+      "official_title": "Engineering Mathematics I",
+      "department": "Information and Communication Engineering",
+      "exam": "e0620900-1219-4a20-8209-000000000002",
+      "resource": "e0620900-1219-4a20-8209-000000000003",
+      "slug": "eng-209-engineering-mathematics-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/eng-209-engineering-mathematics-i",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ff6b2d7b-368b-4bdb-b310-82d8472d84a2"
+      ],
+      "questions": 100,
+      "digest": "edd59b7d4619bb4a9a43d962c66a8ad7",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "ff20b85e08cedf0b4b778b7a5310efe1",
+      "topics": [
+        "Functions and algebra",
+        "Trigonometry and periodic functions",
+        "Limits and continuity",
+        "Differentiation rules",
+        "Rates, tangents and optimization",
+        "Integration and accumulated change",
+        "First-order differential equations",
+        "Matrices and linear systems",
+        "Vectors and engineering quantities",
+        "Complex numbers and polar form"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-information-and-communication-engineering/",
+      "scope": "Verified FUOYE Information and Communication Engineering 200 level first semester, three credits, official table line 425. Representative original applied mathematics practice, not official past questions or a reproduced syllabus. No assumed cross-department equivalence.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 07:00 window"
+      },
+      "offline": {
+        "pack_id": "eng-209-engineering-mathematics-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "b1d4565bca5156fdb770680b24f7e67f",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-information-and-communication-engineering/",
+          "https://openstax.org/books/algebra-and-trigonometry-2e/pages/11-5-matrices-and-matrix-operations",
+          "https://openstax.org/books/calculus-volume-1/pages/preface",
+          "https://openstax.org/books/calculus-volume-2/pages/preface",
+          "https://openstax.org/books/calculus-volume-3/pages/preface"
+        ]
+      }
+    }
+  ]
+}
