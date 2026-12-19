@@ -1176,6 +1176,58 @@
           "https://www.unesco.org/en/digital-education/distance-learning-guidance"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "LIN 102",
+      "official_title": "Introduction to Linguistics and Languages II",
+      "department": "Linguistics and Languages",
+      "exam": "ab102000-1220-4120-8102-000000000002",
+      "resource": "ab102000-1220-4120-8102-000000000003",
+      "slug": "lin-102-introduction-to-linguistics-and-languages-ii",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/lin-102-introduction-to-linguistics-and-languages-ii",
+      "frozen": true,
+      "catalog_ids": [
+        "ab102000-1220-4120-8102-000000000001"
+      ],
+      "questions": 100,
+      "digest": "76041fe88c67d6dd1ba5b3e367e9439e",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "19555d40700c14049da54429a24941eb",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "scope": "Exact FUOYE 100L second semester, 3 units. Applied evidence-based linguistic analysis distinct from LIN101 general survey and LIN106 grammar editing; representative original practice, not official syllabus or past questions.",
+      "topics": [
+        "Corpus sampling",
+        "Corpus frequency",
+        "Annotation design",
+        "Reliability",
+        "Data and comparison",
+        "Field elicitation",
+        "Conversation evidence",
+        "Multilingual evidence",
+        "Inference and uncertainty",
+        "Documentation and stewardship"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 00:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "lin-102-introduction-to-linguistics-and-languages-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "98da04a66f79b029a8c8124b0bfaf719",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://open.umn.edu/opentextbooks/01/textbooks/essentials-of-linguistics"
+        ]
+      }
     }
   ]
 }
