@@ -468,6 +468,55 @@
         "exact_content_readback": true,
         "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
       }
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-PRS 208",
+      "official_title": "Reputation Management",
+      "department": "Public Relations",
+      "exam": "e43c73d6-286f-44c9-9920-59ca00fcd89f",
+      "resource": "1f1a3121-3900-4ffe-9686-e444a057844d",
+      "slug": "fuoye-prs-208-reputation-management",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "ca633017-3354-42c4-a4f5-db610abe198a"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/",
+      "scope": "Exact Public Relations 200L second semester, 2 units. Independent practice for stakeholders, listening, issues, crises, digital credibility, ethics, trust repair and evaluation.",
+      "offline": {
+        "pack_id": "fuoye-prs-208-reputation-management-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "aaae50cfce5426db519f33c6b34e1f01"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-prs-208-reputation-management",
+      "digest": "50845215ea123cbbe43376198afc50e1",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "3d2bd88a87ff603c7009737759edc7d8",
+      "topics": [
+        "Crisis response",
+        "Employee and organisational alignment",
+        "Ethics and responsibility",
+        "Issues and early warning",
+        "Listening and measurement",
+        "Media and digital credibility",
+        "Planning and evaluation",
+        "Reputation fundamentals",
+        "Stakeholder mapping",
+        "Trust repair and recovery"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
+      }
     }
   ]
 }
