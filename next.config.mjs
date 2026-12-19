@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  outputFileTracingExcludes: { "/**": ["./mobile/**"] },
   eslint: {
     ignoreDuringBuilds: true,
   },

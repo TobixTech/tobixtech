@@ -1,0 +1,33 @@
+{
+  "cli": {
+    "appVersionSource": "local",
+    "requireCommit": false
+  },
+  "build": {
+    "unsigned-release": {
+      "distribution": "internal",
+      "environment": "production",
+      "autoIncrement": false,
+      "android": {
+        "withoutCredentials": true,
+        "gradleCommand": ":app:assembleRelease -PreactNativeArchitectures=arm64-v8a",
+        "buildType": "apk"
+      }
+    },
+    "ios-simulator": {
+      "distribution": "internal",
+      "ios": {
+        "simulator": true
+      }
+    },
+    "ios-preview": {
+      "distribution": "internal"
+    },
+    "ios-production": {
+      "distribution": "store"
+    }
+  },
+  "submit": {
+    "ios-production": {}
+  }
+}

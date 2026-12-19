@@ -1,0 +1,9 @@
+# UniBix 1.3.0 build 15 candidate source
+
+Package: com.tobixtech.unibix. This is source only, not an APK. Based on the exact 1.2.9 build 14 source plus the reviewed combined offline CBT and urgent FUOYE notices patch. Offline practice is only for downloadable practice packs, never timed exam banks. Do not label this a public release.
+
+- Install locked JS dependencies with npm ci --legacy-peer-deps. Run npm run typecheck. Two pinned companion web files under website/ are test fixtures from draft PR #312; bundled application code does not depend on them. The archive does not include all existing backend integration fixtures: do not interpret blanket-suite missing-file failures as verified passes.
+- Verified Android Hermes export and 18 focused application/DB tests; isolated database fixture uses @electric-sql/pglite 0.3.14 via UNIBIX_PGLITE_PATH.
+- Native toolchain: Gradle 9.4.1, JDK 21, Android SDK 37, Build Tools 37.0.0, NDK 27.1.12297006, CMake 3.22.1. Provision through official tooling. Run :app:assembleRelease; use the authoritative Firebase Android project configuration for com.tobixtech.unibix, never copy credentials into the archive or release notes.
+- Before signing, retain production package ID and compare release version/code with the live channel. Sign on the existing release machine, compare SHA-256 signing certificate with current official APK, then verify startup and in-place upgrade. Exercise downloaded offline pack in airplane mode after process restart; check exact notice routing using an isolated Firebase audience. Do not send to students while testing.
+- Backend draft changes #312 and #316 must be staged and smoke-tested with the same app. Keep urgent pushes off in production until separately authorized and verified. Website deployment is not APK authorization.

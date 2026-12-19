@@ -32,3 +32,7 @@ run("opennextjs-cloudflare", "build", "--skipNextBuild")
 for (const path of [config.main, config.assets.directory, ".next/BUILD_ID"]) {
   assert.ok(existsSync(path), "Missing build output " + path)
 }
+// The native projects are source-only. Reject accidental inclusion in the Worker.
+for (const path of ["public/mobile", ".open-next/assets/mobile", ".next/standalone/mobile"]) {
+  assert.ok(!existsSync(path), "Unexpected native project in the website output " + path)
+}

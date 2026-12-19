@@ -1,0 +1,132 @@
+{
+  "expo": {
+    "name": "Unibix",
+    "slug": "unibix",
+    "version": "1.7.2",
+    "scheme": "unibix",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/unibix-wordmark-dark.png",
+    "android": {
+      "package": "com.tobixtech.unibix",
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "versionCode": 29,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/unibix-launcher-mark.png",
+        "backgroundColor": "#061119"
+      },
+      "googleServicesFile": "./android/app/google-services.json",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ],
+          "data": [
+            {
+              "scheme": "https",
+              "host": "app.tobixfuoye.com.ng",
+              "pathPrefix": "/s/"
+            },
+            {
+              "scheme": "https",
+              "host": "app.tobixfuoye.com.ng",
+              "pathPrefix": "/exam-practice/exams/"
+            },
+            {
+              "scheme": "https",
+              "host": "app.tobixfuoye.com.ng",
+              "pathPrefix": "/study-resources/guides/"
+            },
+            {
+              "scheme": "https",
+              "host": "app.tobixfuoye.com.ng",
+              "pathPrefix": "/talk/"
+            },
+            {
+              "scheme": "https",
+              "host": "app.tobixfuoye.com.ng",
+              "path": "/exam-practice"
+            },
+            {
+              "scheme": "https",
+              "host": "app.tobixfuoye.com.ng",
+              "path": "/study-resources"
+            },
+            {
+              "scheme": "https",
+              "host": "app.tobixfuoye.com.ng",
+              "path": "/talk"
+            },
+            {
+              "scheme": "https",
+              "host": "app.tobixfuoye.com.ng",
+              "path": "/news"
+            },
+            {
+              "scheme": "https",
+              "host": "app.tobixfuoye.com.ng",
+              "path": "/accommodation"
+            },
+            {
+              "scheme": "https",
+              "host": "app.tobixfuoye.com.ng",
+              "path": "/accommodation/roommate"
+            }
+          ]
+        }
+      ],
+      "allowBackup": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-background-task",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/unibix-wordmark-dark.png",
+          "imageWidth": 220,
+          "backgroundColor": "#030303"
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "configureAndroidBackup": true
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/unibix-notification.png",
+          "color": "#41E2F2"
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose a picture for your private student profile or cover.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "web": {
+      "bundler": "metro"
+    },
+    "owner": "tobixtech",
+    "extra": {
+      "eas": {
+        "projectId": "da108a77-682f-4a88-b037-1f4bc6338c8f"
+      }
+    }
+  }
+}

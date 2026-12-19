@@ -1,0 +1,29 @@
+--- a/lib/unibix/campus.ts
++++ b/lib/unibix/campus.ts
+@@ -57,7 +57,7 @@
+ 
+ export async function campus(db:DB,section:"news"|"talk"|"housing",id?:string){
+   if(section==="housing"){
+-    let q=db.from("accommodations").select("id,name,type,location,min_price,max_price,description,image_url,image_urls,video_url")
++    let q=db.from("accommodations").select("id,name,type,location,min_price,max_price,description,image_url,image_urls,video_url,campus,amenities,rooms_available")
+       .eq("is_available",true).order("created_at",{ascending:false}).limit(id?1:40)
+     if(id)q=q.eq("id",id)
+     const {data,error}=await q
+@@ -73,8 +73,11 @@
+       const price=priceFrom?"₦"+priceFrom.toLocaleString("en-NG")+(priceTo&&priceTo>priceFrom?" – ₦"+priceTo.toLocaleString("en-NG"):" and up"):""
+       const area=text(x.location,200), roomType=text(x.type,100)
+       const summary=[area,price].filter(Boolean).join(" · ")||"See full listing on TobixFuoye."
++      const campus=x.campus==="oye"||x.campus==="ikole"?x.campus:undefined
++      const amenities=Array.isArray(x.amenities)?[...new Set(x.amenities.slice(0,16).map(v=>text(v,60)).filter(Boolean))]:[]
++      const availableRooms=typeof x.rooms_available==="number"&&Number.isInteger(x.rooms_available)&&x.rooms_available>=0&&x.rooms_available<=10000?x.rooms_available:undefined
+       const photoUrls=[...new Set(photos.filter(i=>image(assets,i)))].slice(0,id?8:1).map(assetUrl)
+-      return {id:x.id,title:text(x.name,220)||"Campus accommodation",summary,label:roomType,roomType,area,priceFrom,priceTo,
++      return {id:x.id,title:text(x.name,220)||"Campus accommodation",summary,label:roomType,roomType,area,campus,amenities,availableRooms,priceFrom,priceTo,
+         imageUrl:photoUrls[0],hasVideo:Boolean(roomEmbed(x.video_url)||(videoId&&video(assets,videoId))),
+         ...(id?{body:text(x.description,29000)||summary,photoUrls}:{})}
+     })
+@@ -90,3 +93,4 @@
+     summary:text(x.body,260)||"Read the campus post.",...(id?{body:text(x.body,29000)||"See this post on TobixFuoye."}:{})}))
+   return id?values[0]??null:values
+ }
++

@@ -1,0 +1,10 @@
+const assert=require("node:assert/strict")
+const {test}=require("node:test")
+const {matchStudyChapter}=require("./model.ts")
+const chapters=["Cell Structure","Photosynthesis","Light Reactions","Overview"].map(title=>({title,body:""}))
+test("question links open a unique reference and leave ambiguous matches to the reader",()=>{
+  assert.equal(matchStudyChapter(chapters,"What is PHOTOSYNTHESIS?"),1)
+  assert.equal(matchStudyChapter(chapters,"Compare photosynthesis with the light-reactions stage."),undefined)
+  assert.equal(matchStudyChapter(chapters,"What affects a plant?"),undefined)
+  assert.equal(matchStudyChapter(chapters,"A PhotosynthesisRelated term is not a match."),undefined)
+})
