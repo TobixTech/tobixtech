@@ -1075,6 +1075,55 @@
           "https://www.ilo.org/resource/ilo-social-protection-floors-recommendation-2012-no-202"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "SOC 108",
+      "official_title": "Element of Scientific Thought II",
+      "department": "Sociology",
+      "exam": "50c10800-1220-4a20-8108-000000000002",
+      "resource": "50c10800-1220-4a20-8108-000000000003",
+      "slug": "soc-108-element-of-scientific-thought-ii",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/soc-108-element-of-scientific-thought-ii",
+      "frozen": true,
+      "catalog_ids": [
+        "50c10800-1220-4a20-8108-000000000001"
+      ],
+      "questions": 100,
+      "digest": "c6591e0a78a3f6806f230f9e31d13fec",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "2975ddf0428fb7658a4ab27a4b676ec7",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-sociology/",
+      "scope": "Official FUOYE Sociology 100L second semester 3 compulsory units; normalized source spelling and numeral. Original philosophy-of-science and metascience continuation, distinct from SOC107 introductory research methods.",
+      "topics": [
+        "Explanation and mechanism",
+        "Models and idealization",
+        "Testing and auxiliaries",
+        "Confirmation and evidence",
+        "Theory change",
+        "Scientific realism and interpretation",
+        "Scientific communities",
+        "Reproducibility and replication",
+        "Values and public inference",
+        "Science communication and uncertainty"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 00:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "soc-108-element-of-scientific-thought-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "9d96abc8fdc26bb6ee857ae2535a838e",
+        "status": "private-staged-readback-verified"
+      }
     }
   ]
 }
