@@ -526,7 +526,7 @@ Do not collect roommate information or offer a shared agreement.
         console.error(`[negotiate] [${provider}] streamText error:`, err)
       },
     onFinish: async ({ text }) => {
-      if (!sessionId || !accommodationId) return
+      if (!sessionId || !accommodationId || !user || !owned) return
 
       const allMessages = [
         ...messages,

@@ -12,7 +12,7 @@ export function PartnerReports(){
      set((await r.json()).reports)
    }catch{fail(true)}finally{lock(false)}
  }
- return <section className="space-y-3 rounded-xl border border-slate-700 p-4">
+ return <section id="partner-reports" className="space-y-3 rounded-xl border border-slate-700 p-4">
   <button disabled={busy} className="text-cyan-200 underline" onClick={()=>load()}>{busy?"Checking…":reports?"Refresh Study Partner reports":"Review Study Partner reports"}</button>
   {error&&<p role="alert">Couldn’t confirm the latest state. Refresh before trying again.</p>}
   {reports?.length===0&&<p>No open reports.</p>}

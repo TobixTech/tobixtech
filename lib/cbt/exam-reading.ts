@@ -20,7 +20,6 @@ import computingExamReading from "@/content/study-drafts/dec03-computing-exam-re
 import revisionExamReading from "@/content/study-drafts/legacy-revision-exams.json"
 
 export const examReading: Record<string, string[]> = {
-  "a1012026-1120-4101-8101-202611200101": ["/study-resources/guides/gst-101-use-of-english"],
   ...computingExamReading,
   ...revisionExamReading,
   ...waveOne,

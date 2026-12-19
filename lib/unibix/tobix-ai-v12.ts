@@ -1,6 +1,6 @@
 import "server-only"
 import { aiSiteContext } from "@/lib/unibix/ai-site-context"
-import { generateText } from "ai"
+import { generateText, streamText } from "ai"
 import { createGroq } from "@ai-sdk/groq"
 import { isGroqQuotaError } from "@/lib/ai-utils"
 import type { createServiceClient } from "@/lib/supabase/service"
@@ -65,7 +65,7 @@ const verifiedFlow = "For prices, availability or payment status, check the rele
 
 export async function tobixAiApi(
   db: DB, identity: MobileIdentity, owner: { auth_user_id?: string | null },
-  action: typeof ACT, body: Record<string, unknown>, callerSignal?: AbortSignal,
+  action: typeof ACT, body: Record<string, unknown>, callerSignal?: AbortSignal, stream=false,
 ) {
   // The mobile gateway passes an already verified identity and owned canonical profile.
   // Neither the identity nor quota bucket may come from request JSON.
@@ -78,6 +78,7 @@ export async function tobixAiApi(
     const quota = await db.rpc("unibix_ai_take", { p_owner: identity.userId })
     if (quota.error || typeof quota.data !== "boolean") return unavailable()
     if (!quota.data) return reply({ error: "You’ve reached the TobixAI message limit. Try again later." }, 429)
+    if(stream)return liveAnswer(messages,callerSignal)
     const answer = await generateTobixAiReply(messages, callerSignal)
     return answer ? reply({ reply: answer }) : unavailable()
   } catch {
@@ -123,4 +124,52 @@ export async function generateTobixAiReply(input: unknown, callerSignal?: AbortS
     // No prompt, token, model/provider error, email or account ID in responses/logs.
     return null
   }
+}
+
+// Never send raw model chunks, partial links or hidden reasoning to the app.
+// Each event replaces the previous preview. Only a final frame is persisted.
+function liveAnswer(messages:ChatTurn[],caller?:AbortSignal){
+ const cancel=new AbortController()
+ const signal=AbortSignal.any([cancel.signal,AbortSignal.timeout(24000),...(caller?[caller]:[])])
+ const encoder=new TextEncoder()
+ const stream=new ReadableStream<Uint8Array>({
+  async start(controller){
+   const emit=(value:object)=>controller.enqueue(encoder.encode(JSON.stringify(value)+"\n"))
+   try{
+     const context=await aiSiteContext("app",messages[messages.length-1].content)
+     const groq=createGroq({apiKey:process.env.GROQ_API_KEY!.trim()})
+     let preview=""
+     for(const model of ["openai/gpt-oss-120b","openai/gpt-oss-20b"]){
+       try{
+         const response=streamText({model:groq(model),messages,system:instructions+"\n\n"+context.prompt,
+            abortSignal:signal,maxOutputTokens:700,maxRetries:0,onError:()=>{}})
+         let raw=""
+         for await(const delta of response.textStream){
+           if(signal.aborted)throw Error()
+           raw+=delta
+           if(raw.length>16000)throw Error()
+           const end=Math.max(raw.lastIndexOf(". "),raw.lastIndexOf("? "),raw.lastIndexOf("! "),raw.lastIndexOf("\n"))
+           if(end<1||/[<>]/.test(raw)||guardFinance.test(raw)||guardRedirect.test(raw))continue
+           const safe=studentAnswer(raw.slice(0,end+1))
+           if(safe&&safe!==preview&&!guardFinance.test(safe)&&!guardRedirect.test(safe)){
+             preview=safe
+             emit({preview})
+           }
+         }
+         const finish=await response.finishReason
+         const final=studentAnswer(raw)
+         if(!final||finish==="error"||finish==="content-filter")throw Error()
+         emit({reply:guardFinance.test(final)?verifiedFlow:guardRedirect.test(final)?
+           "Open the relevant UniBix screen or FUOYE portal for current information.":final})
+         return
+       }catch{
+         if(signal.aborted||preview||model.endsWith("20b"))throw Error()
+       }
+     }
+   }catch{if(!cancel.signal.aborted)emit({error:"unavailable"})}
+   finally{if(!cancel.signal.aborted)controller.close()}
+  },
+  cancel(){cancel.abort()}
+ })
+ return new Response(stream,{headers:{"Content-Type":"application/x-ndjson; charset=utf-8","Cache-Control":"private, no-store, no-transform","X-Content-Type-Options":"nosniff"}})
 }

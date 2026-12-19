@@ -68,6 +68,7 @@ create function public.study_separate() returns trigger language plpgsql securit
 begin
  if new.state='closed' then
   delete from study_messages where pair=new.id;
+  update study_slots set closed=true where pair=new.id and not closed;
   delete from study_members x using study_circles g where x.circle=g.id and
    ((g.host=new.sender and x.person=new.recipient) or (g.host=new.recipient and x.person=new.sender));
  end if;

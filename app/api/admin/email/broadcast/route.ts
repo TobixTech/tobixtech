@@ -115,7 +115,7 @@ export async function POST(req: NextRequest) {
   }
 
   const valid=recipientList.filter(r=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.email))
-  const {data:subscriberRows,error:subscriberError}=await db.from("email_preferences").select("email").eq("opted_in",true).eq("consent_source","student_opt_in").in("email",valid.map(x=>x.email.toLowerCase()))
+  const {data:subscriberRows,error:subscriberError}=await db.from("email_preferences").select("email,unsubscribe_token").eq("opted_in",true).eq("consent_source","student_opt_in").in("email",valid.map(x=>x.email.toLowerCase()))
   if(subscriberError)return NextResponse.json({error:"Cannot verify consent"},{status:503})
   const subscribed=new Set((subscriberRows||[]).map(x=>x.email.toLowerCase()))
   const tokens=new Map((subscriberRows||[]).map(x=>[x.email.toLowerCase(),x.unsubscribe_token]))

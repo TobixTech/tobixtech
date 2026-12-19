@@ -308,7 +308,7 @@ export default function ExamAttemptClient({
           const offset = typeof body.server_now === "string"
             ? new Date(body.server_now).getTime() - Date.now() : 0
           const remaining = new Date(started).getTime() + exam.duration_minutes*60_000 - (Date.now()+offset)
-          const hasLocal = local?.attemptId === body.attempt.id
+          const hasLocal = local != null && local.attemptId === body.attempt.id
           // A local unsynced choice can be replayed only before the server deadline.
           const restored = hasLocal && remaining>0 ? {...serverAnswers,...local.answers} : serverAnswers
           setAnswers(restored)

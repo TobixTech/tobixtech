@@ -1,6 +1,8 @@
 "use client"
 
 import { useEffect, useState, useRef, useCallback } from "react"
+import { useRouter } from "next/navigation"
+import { EmailGateModal } from "@/components/email-gate-modal"
 import { ArrowRightLeft, Users, Wallet, AlertTriangle, CheckCircle2, Loader2, X, MessageCircle, Send, UserCircle, Sparkles, GraduationCap, Clock, Heart, Volume2, Moon, Sun } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 
@@ -66,6 +68,7 @@ export function BookingExtrasPanel(props: {
   groupTotalPrice: number
   listingMaxRoommates: number
   occupancyMode: "solo" | "shared" | "both"
+  bookingToolsAccess: "allowed" | "sign-in" | "unavailable"
   personalSlot: Slot | null
   allSlots: Slot[]
   tobixBotWhatsapp: string
@@ -78,11 +81,15 @@ export function BookingExtrasPanel(props: {
     groupCurrentOccupants,
     listingMaxRoommates,
     occupancyMode,
+    bookingToolsAccess,
     personalSlot,
     allSlots,
     tobixBotWhatsapp,
     accommodationId,
   } = props
+  const router = useRouter()
+  const [signInOpen, setSignInOpen] = useState(false)
+  const canManageBooking = bookingToolsAccess === "allowed"
 
   // ── Switch occupancy ─────────────────────────────────────────────
   const [target, setTarget] = useState<number>(groupMaxOccupants)
@@ -102,6 +109,7 @@ export function BookingExtrasPanel(props: {
   })()
 
   const switchAllowed = occupancyOptions.length > 1
+  const canSuggestRoommates = occupancyMode !== "solo" && groupCurrentOccupants < listingMaxRoommates
 
   async function handleSwitch() {
     if (target === groupMaxOccupants) return
@@ -148,7 +156,7 @@ export function BookingExtrasPanel(props: {
   const [proposalSent, setProposalSent] = useState<Record<string, boolean>>({})
 
   useEffect(() => {
-    if (occupancyMode === "solo" || groupCurrentOccupants >= listingMaxRoommates) return
+    if (!canManageBooking || !canSuggestRoommates) return
     let cancelled = false
     setLoadingSugs(true)
     fetch(`/api/booking/merge-suggestions?code=${encodeURIComponent(groupCode)}`)
@@ -165,7 +173,7 @@ export function BookingExtrasPanel(props: {
     return () => {
       cancelled = true
     }
-  }, [groupCode, occupancyMode, groupCurrentOccupants, listingMaxRoommates])
+  }, [canManageBooking, canSuggestRoommates, groupCode])
 
   async function proposeMerge(target_code: string) {
     setProposingTo(target_code)
@@ -198,6 +206,24 @@ export function BookingExtrasPanel(props: {
 
   return (
     <section className="max-w-3xl mx-auto px-4 mt-8 space-y-6">
+      {!canManageBooking && (switchAllowed || canSuggestRoommates) && (
+        <div className="rounded-2xl border border-slate-800/80 bg-slate-900/60 p-5">
+          <h3 className="text-sm font-semibold text-white">Manage your booking</h3>
+          <p className="mt-2 text-sm text-slate-300">
+            {bookingToolsAccess === "sign-in"
+              ? "Verify the email on your paid booking to change occupancy or find a roommate."
+              : "These options require a paid booking linked to this account. Contact support if you have an older booking code."}
+          </p>
+          {bookingToolsAccess === "sign-in" ? (
+            <button type="button" onClick={() => setSignInOpen(true)} className="mt-3 text-sm font-semibold text-cyan-300">
+              Verify booking email
+            </button>
+          ) : (
+            <a href="/contact" className="mt-3 inline-block text-sm font-semibold text-cyan-300">Contact support</a>
+          )}
+          {signInOpen && <EmailGateModal context="booking" onComplete={() => { setSignInOpen(false); router.refresh() }} />}
+        </div>
+      )}
       {/* Balance card — only when we know which slot the visitor is */}
       {personalSlot && (
         <div className="rounded-2xl border border-slate-800/80 bg-slate-900/60 p-5">
@@ -278,7 +304,7 @@ export function BookingExtrasPanel(props: {
       )}
 
       {/* Switch occupancy */}
-      {switchAllowed && (
+      {canManageBooking && switchAllowed && (
         <div className="rounded-2xl border border-slate-800/80 bg-slate-900/60 p-5">
           <div className="flex items-center gap-2 mb-3">
             <ArrowRightLeft size={16} className="text-cyan-300" />
@@ -341,7 +367,7 @@ export function BookingExtrasPanel(props: {
       )}
 
       {/* Merge suggestions — only when sharing makes sense */}
-      {occupancyMode !== "solo" && groupCurrentOccupants < listingMaxRoommates && (
+      {canManageBooking && canSuggestRoommates && (
         <div className="rounded-2xl border border-slate-800/80 bg-slate-900/60 p-5">
           <div className="flex items-center gap-2 mb-3">
             <Users size={16} className="text-cyan-300" />
@@ -448,6 +474,8 @@ function prettyError(code: string | undefined): string {
     case "group_not_found":
     case "booking_not_found":
       return "We couldn't find that booking."
+    case "booking_access_required":
+      return "Sign in with the account linked to your paid booking to use this option."
     case "rate_limited":
       return "Too many requests. Please wait a few minutes before trying again."
     case "payment_required":

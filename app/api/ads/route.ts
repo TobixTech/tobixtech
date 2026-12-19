@@ -147,7 +147,7 @@ export async function POST(request: NextRequest) {
   let body: Record<string, unknown>
   try { body = await request.json() } catch { return NextResponse.json({ error: "Invalid request." }, { status: 400 }) }
   const { update, error } = validatePayload(body)
-  if (error) return NextResponse.json({ error }, { status: 400 })
+  if (error || !update) return NextResponse.json({ error }, { status: 400 })
   const db = createServiceClient()
   const { data, error: dbError } = await db.from("ads").insert(update).select("*").single()
   if (dbError) return NextResponse.json({ error: "Unable to create ad." }, { status: 500 })

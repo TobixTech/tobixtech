@@ -46,7 +46,7 @@ export async function dispatchCbtPushBatch(db: Pick<SupabaseClient, "rpc">, send
     if (notice && typeof value?.token === "string" && tokenPattern.test(value.token)) {
       token = value.token
       try {
-        const result = await send(token,notice)
+        const result = await send(value.token,notice)
         status = result.status === "accepted" ? "accepted" : result.status === "unregistered" ? "unregistered"
           : result.status === "rejected" || result.status === "misconfigured" ? "not_sent" : "unknown"
       } catch { status = "unknown" }

@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { readHousingReceipt } from "@/lib/unibix/housing-receipt"
-import { verifiedBookingUser } from "@/lib/booking-owner"
+import { ownsPaidBookingSlot, verifiedBookingUser } from "@/lib/booking-owner"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import BookingStatusClient from "./booking-status-client"
@@ -215,8 +215,13 @@ export default async function BookingStatusPage({
     return legacyMatch ?? null
   })()
 
-  const viewer = personalSlot && personalSlot.code === enteredCode ? await verifiedBookingUser() : null
-  const paymentReceipt = viewer && personalSlot ? await readHousingReceipt(createServiceClient(),viewer.id,personalSlot.id) : null
+  const viewer = await verifiedBookingUser().catch(() => null)
+  const canManageBooking = viewer
+    ? await ownsPaidBookingSlot(createServiceClient(), viewer.id, group.id).catch(() => false)
+    : false
+  const paymentReceipt = viewer && personalSlot && personalSlot.code === enteredCode
+    ? await readHousingReceipt(createServiceClient(), viewer.id, personalSlot.id)
+    : null
 
   // Effective listing constraints. Legacy listings without occupancy_mode
   // default to 'both' so existing bookings keep working.
@@ -256,6 +261,7 @@ export default async function BookingStatusPage({
         groupTotalPrice={group.total_price}
         listingMaxRoommates={listingMaxRoommates}
         occupancyMode={occupancyMode}
+        bookingToolsAccess={canManageBooking ? "allowed" : viewer ? "unavailable" : "sign-in"}
         personalSlot={personalSlot}
         allSlots={slotList}
         tobixBotWhatsapp={tobixBotWhatsapp}

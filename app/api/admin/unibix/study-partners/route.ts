@@ -16,6 +16,26 @@ export async function POST(request: Request) {
     const raw=await request.text()
     const input=raw.length<=256?JSON.parse(raw):null
     const db=createServiceClient()
+    if(input?.action==="pulse"){
+      const at=new Date().toISOString(),day=at.slice(0,10)
+      const count=(name:string)=>db.from(name).select("*",{head:true,count:"exact"})
+      const queries={
+        "Active profiles":count("study_people").eq("active",true).eq("suspended",false),
+        "Study pairs":count("study_pairs").eq("state","accepted"),
+        "Upcoming sessions":count("study_slots").eq("confirmed",true).eq("closed",false).gt("starts",at),
+        "Open reports":count("study_reports").is("resolved_at",null),
+        "Published packs":count("unibix_offline_practice_packs").eq("is_published",true),
+        "Draft packs":count("unibix_offline_practice_packs").eq("is_published",false),
+        "AI users today":count("unibix_ai_usage").eq("bucket_day",day),
+        "Daily limit reached":count("unibix_ai_usage").eq("bucket_day",day).gte("day_count",40)
+      }
+      const counts=Object.fromEntries(await Promise.all(Object.entries(queries).map(async([name,query])=>{
+        const {count,error}=await query
+        return [name,error?null:count]
+      })))
+      return reply({at,counts,ai:!!process.env.GROQ_API_KEY&&process.env.UNIBIX_TOBIX_AI_ENABLED==="1",
+        delivery:process.env.UNIBIX_AUTOMATIC_PUSH_NOT_BEFORE==="pending-cutover"?"Automatic push paused":"Review push settings"})
+    }
     if(input?.action==="resolve" && typeof input.suspend==="boolean" && /^[0-9a-f-]{36}$/i.test(input.id)){
       const result=await db.rpc("study_resolve",{p_id:input.id,p_suspend:input.suspend})
       if(result.error||!result.data)return reply({error:"Reload to check the decision."},409)

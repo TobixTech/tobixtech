@@ -78,7 +78,7 @@ export async function POST(request:Request){
     if(isAccommodationPaymentsAction(action)) return await accommodationPaymentsApi(db,id,owner,action,v)
     if(isAccommodationBookingAction(action)) return await accommodationBookingApi(db,id,owner,action,v)
     if(isAiReplyAction(action)) return await aiReplyApi(db,id.userId,v)
-    if(isTobixAiAction(action)) return await tobixAiApi(db,id,owner,action,v,request.signal)
+    if(isTobixAiAction(action)) return await tobixAiApi(db,id,owner,action,v,request.signal,request.headers.get("accept")==="application/x-ndjson")
     if(isOfflineCbtAction(action)) return await offlineCbtApi(db,id,owner,action,v)
     if(action==="cbt-history")return mobileReply(await cbtHistory(db,owner.id))
     if(isHostelReportAction(action))return await hostelReportApi(db,id,owner,action,v)

@@ -1,5 +1,5 @@
 import { createClient as createSupabaseClient } from "@supabase/supabase-js"
-import { NextResponse } from "next/server"
+import { NextResponse, type NextRequest } from "next/server"
 import {isAuthorizedCron} from "@/lib/notifications/cron-auth"
 
 /**
@@ -259,7 +259,7 @@ async function runAutomatch() {
   return { ok: true, matches: matchesMade, scanned: seekers.length }
 }
 
-async function handle(req: Request) {
+async function handle(req: NextRequest) {
   if(!isAuthorizedCron(req))return NextResponse.json({error:"Forbidden"},{status:403})
   if(!process.env.SUPABASE_SERVICE_ROLE_KEY)return NextResponse.json({error:"Service configuration unavailable"},{status:503})
 

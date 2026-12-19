@@ -1412,9 +1412,9 @@ export default function PinterestAdsContentPage() {
                 <CardContent>
                   {showSurvey ? (
                     <ModuleSurvey
-                      questions={modules[currentModule - 1]?.survey.questions || []}
-                      onComplete={handleSurveyComplete}
-                      moduleTitle={modules[currentModule - 1]?.title || ""}
+                      module={{id:currentModule,title:modules[currentModule-1].title,survey:modules[currentModule-1].survey.questions}}
+                      onComplete={passed=>passed?handleSurveyComplete():setShowSurvey(false)}
+                      onBack={()=>setShowSurvey(false)}
                     />
                   ) : (
                     <div>

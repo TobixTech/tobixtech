@@ -1,5 +1,6 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { ownsPaidBookingSlot, verifiedBookingUser } from "@/lib/booking-owner"
 import { executeMerge, pickSurvivor } from "@/lib/merge-core"
 
 /**
@@ -12,6 +13,9 @@ import { executeMerge, pickSurvivor } from "@/lib/merge-core"
  */
 export async function POST(req: NextRequest) {
   try {
+    const viewer = await verifiedBookingUser()
+    if (!viewer || req.headers.get("origin") !== req.nextUrl.origin)
+      return NextResponse.json({ ok: false, error: "booking_access_required" }, { status: 403 })
     const body = (await req.json().catch(() => ({}))) as {
       proposalId?: string
       side?: "source" | "target"
@@ -29,7 +33,10 @@ export async function POST(req: NextRequest) {
       .eq("id", proposalId)
       .maybeSingle()
 
-    if (!proposal) return NextResponse.json({ ok: false, error: "not_found" }, { status: 404 })
+    if (!proposal) return NextResponse.json({ ok: false, error: "booking_access_required" }, { status: 403 })
+    const groupId = side === "source" ? proposal.source_group_id : proposal.target_group_id
+    if (!await ownsPaidBookingSlot(db, viewer.id, groupId))
+      return NextResponse.json({ ok: false, error: "booking_access_required" }, { status: 403 })
     if (proposal.status === "executed" || proposal.status === "cancelled" || proposal.status === "expired") {
       return NextResponse.json({ ok: false, error: `proposal_${proposal.status}` }, { status: 409 })
     }

@@ -1,5 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { ownsPaidBookingSlot, verifiedBookingUser } from "@/lib/booking-owner"
+import { verifyAdminSession } from "@/lib/admin-auth"
 import { scoreMergeCompatibility, type BookingGroup } from "@/lib/merge-core"
 
 // In-memory rate limiter: max 10 requests per code per 10 minutes
@@ -45,6 +47,9 @@ export async function GET(req: NextRequest) {
     const url = new URL(req.url)
     const rawCode = String(url.searchParams.get("code") ?? "").trim().toUpperCase()
     const adminMode = url.searchParams.get("admin") === "1"
+    const viewer = adminMode ? null : await verifiedBookingUser()
+    if (adminMode ? !(await verifyAdminSession()).valid : !viewer)
+      return NextResponse.json({ ok: false, error: "booking_access_required" }, { status: 403 })
     if (!rawCode) {
       return NextResponse.json({ ok: false, error: "code required" }, { status: 400 })
     }
@@ -71,8 +76,8 @@ export async function GET(req: NextRequest) {
       .eq("group_code", groupCode)
       .maybeSingle()
 
-    if (!source) {
-      return NextResponse.json({ ok: false, error: "not_found" }, { status: 404 })
+    if (!source || (viewer && !await ownsPaidBookingSlot(db, viewer.id, source.id))) {
+      return NextResponse.json({ ok: false, error: "booking_access_required" }, { status: 403 })
     }
     if (!source.accommodation_id) {
       return NextResponse.json({ ok: true, suggestions: [] })
@@ -130,7 +135,7 @@ export async function GET(req: NextRequest) {
       },
       listing: { name: listing.name, max_roommates: listingMaxOccupants },
       suggestions,
-    })
+    }, { headers: { "Cache-Control": "private, no-store" } })
   } catch (e) {
     console.error("[merge-suggestions] error:", e)
     return NextResponse.json({ ok: false, error: "server_error" }, { status: 500 })
