@@ -216,17 +216,7 @@ const passed = score >= Math.ceil(module.survey.length * 0.8) // 80% to pass
 
 ## 🚀 Deployment
 
-### Environment Variables
-For production, set these in your hosting platform:
-- `NODE_ENV=production`
-- Any API keys or secrets
-
-### Build Commands
-\`\`\`bash
-npm run build    # Build for production
-npm run start    # Start production server
-npm run dev      # Development server
-\`\`\`
+Commit to main or merge a reviewed pull request. Cloudflare runs the checks and deploys successful website builds. See [the deployment guide](docs/operations/github-to-cloudflare.md) for the live revision, environment settings and rollback steps. The [mobile projects](mobile/README.md) are released separately.
 
 ## 🐛 Troubleshooting
 

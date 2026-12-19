@@ -4,6 +4,12 @@ FUOYE student platform by Tobix Tech: CBT practice, course materials, admission 
 
 **Live site:** https://tobixfuoye.com.ng
 
+## What goes live
+
+Every push or merge to **main** triggers Cloudflare Workers Builds. The website and mobile API deploy after Cloudflare checks pass. Compare [the live revision](https://tobixfuoye.com.ng/api/site-version) with the latest main commit. See [deployment and rollback](docs/operations/github-to-cloudflare.md).
+
+The [mobile folder](mobile/README.md) holds UniBix Android and iOS. Phone releases still use Expo, signing and separate publication. Supabase retains the live data.
+
 ## Where to start
 
 - [Platform architecture & route map](docs/architecture/PLATFORM_MAP.md): which features exist, what should be merged, and what is legacy.
@@ -14,7 +20,7 @@ FUOYE student platform by Tobix Tech: CBT practice, course materials, admission 
 
 ## Stack
 
-Next.js App Router, React/TypeScript, Tailwind CSS, Supabase Auth + Postgres/RLS, Resend emails, Vercel hosting. Payment and AI integrations live behind server route handlers.
+Next.js App Router, React/TypeScript, Tailwind CSS, Supabase Auth + Postgres/RLS, Resend emails, Cloudflare Workers hosting through OpenNext. Payment and AI integrations live behind server route handlers.
 
 ## Local development
 
@@ -48,6 +54,6 @@ pnpm build
 1. Make small, reviewed changes on a feature branch.
 2. Validate TypeScript, build, security checks and representative student journeys in preview.
 3. Apply compatible migrations and confirm backups/rollback plans.
-4. Deploy, monitor errors and logs, and retest live email/CBT/booking flows.
+4. Merge to main, verify the Cloudflare build and live revision, and retest the affected journeys.
 
 See the platform map for current known migration blockers and planned modules.
