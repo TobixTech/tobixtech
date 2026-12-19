@@ -315,6 +315,55 @@
         "exact_content_readback": true,
         "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
       }
+    },
+    {
+      "lane": "0920",
+      "code": "YOR 103",
+      "official_title": "Yoruba Composition and Comprehension",
+      "department": "Linguistics and Languages",
+      "exam": "48e11586-705e-4665-b8b4-823b91b980bb",
+      "resource": "c7bfc5cf-ebca-4955-ad87-42d327949a91",
+      "slug": "yor-103-yoruba-composition-and-comprehension",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "22dc2ca1-0096-4846-ae13-46dc273b1871"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "scope": "Exact FUOYE Yoruba 100L first semester, 2 units, in Linguistics and Languages. Independent Yoruba passages and composition/comprehension exercises.",
+      "offline": {
+        "pack_id": "fuoye-yor-103-yoruba-composition",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "a412c087b2e4d4b7f4f295f174065b0e"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/yor-103-yoruba-composition-and-comprehension",
+      "digest": "b918f1996ced6532188162d0ba125080",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "0c45f55410ba6e365d7dfd3331c70bc0",
+      "topics": [
+        "Àtúnkọ àti àkótán",
+        "Àyẹ̀wò ìkọ̀wé àti àkọlé",
+        "Èdè ìbéèrè àti ìforúkọsílẹ̀",
+        "Ẹ̀rí àti ìtumọ̀ àfojúsùn",
+        "Èrò àkọ́kọ́ àti àlàyé",
+        "Ìdí àti àbájáde",
+        "Ìjápọ̀ gbolohun",
+        "Ìjíròrò àti ọ̀rọ̀ tí a ròyìn",
+        "Ìròyìn àti ìtòlẹ́sẹẹsẹ",
+        "Ìtọ́kasí àti olùṣe"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
+      }
     }
   ]
 }
