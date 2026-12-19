@@ -164,6 +164,55 @@
         "exact_content_readback": true,
         "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
       }
+    },
+    {
+      "lane": "0900",
+      "code": "EVS 102",
+      "official_title": "Introduction to Environmental Sciences",
+      "department": "Building",
+      "exam": "b4d3bb58-98cc-4f35-847a-67f9b8d5c011",
+      "resource": "b9c621db-2450-41ba-92dd-e26695e389b4",
+      "slug": "evs-102-introduction-to-environmental-sciences",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "f7ed444c-5616-4310-a3c6-a69ce2a68fa2"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
+      "scope": "Exact FUOYE Building 100L first semester, 2 credits. Original introductory environment and sustainable building practice, not past questions.",
+      "offline": {
+        "pack_id": "evs-102-introduction-to-environmental-sciences-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "771069886f066f1190739e34974a6a0f"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/evs-102-introduction-to-environmental-sciences",
+      "digest": "be1dff160489bcd537447e8698975ee6",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "0fcc2676564df61af1c14806aa72989c",
+      "topics": [
+        "Air and exposure",
+        "Biodiversity and land use",
+        "Climate and weather",
+        "Ecosystems",
+        "Environmental assessment",
+        "Soil and erosion",
+        "Solid waste",
+        "Sustainable buildings and field evidence",
+        "Water and catchments",
+        "Water quality"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
+      }
     }
   ]
 }
