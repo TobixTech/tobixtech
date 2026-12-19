@@ -1,7 +1,7 @@
 {
   "date": "2026-12-20",
   "timezone": "Africa/Lagos",
-  "phase": "unpublished private prep, do not merge",
+  "phase": "private prep with separately authorized prior publication reconciled; do not merge",
   "reader_mode": "learning_publication_pairs",
   "sets": [
     {
@@ -38,13 +38,14 @@
       "source": "https://fuoye.edu.ng/rt-department/department-of-animal-and-environmental-biology/",
       "scope": "Verified FUOYE Animal and Environmental Biology 200 level first semester, one credit, table line 428. Original representative macroscopic animal taxonomy practice, not official past questions or a reproduced syllabus.",
       "checks": {
-        "exam_published": false,
-        "guide_published": false,
+        "exam_published": true,
+        "guide_published": true,
         "verified_online_questions": 100,
         "verified_guide_sections": 10,
         "exact_content_readback": true,
-        "checked_at_lagos": "2026-12-19 12:00 window",
-        "preflight": "Corrected case-only distractors without changing the correct choice; checked all 100 question option groups."
+        "checked_at_lagos": "2026-12-19 16:00 prep window",
+        "preflight": "Corrected case-only distractors without changing the correct choice; checked all 100 question option groups.",
+        "publication_note": "Already published in separate user-authorized December 19 manual 30-set release. Keep public; do not republish or count as newly prepared/released. Offline remains private."
       },
       "offline": {
         "pack_id": "aeb-205-animal-taxonomy-offline-v1",
