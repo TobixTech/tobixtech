@@ -62,6 +62,55 @@
           "https://openstax.org/books/biology-2e/pages/29-introduction"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "EEE 204",
+      "official_title": "Basic Electrical Engineering",
+      "department": "Information and Communication Engineering",
+      "exam": "5b3a7653-3f66-42b3-b89d-d27f1a7cc185",
+      "resource": "36325a14-873e-43da-acbb-b9cdd011df74",
+      "slug": "eee-204-basic-electrical-engineering",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "ce1a46ef-0e80-41b1-b43a-8a7cb0d4d9f2"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-information-and-communication-engineering/",
+      "scope": "Exact FUOYE 200L second-semester ICE placement. Original circuit fundamentals, not past questions.",
+      "offline": {
+        "pack_id": "eee-204-basic-electrical-engineering-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "5fa8a4a9a690c5b0c8f9c42587728541"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/eee-204-basic-electrical-engineering",
+      "digest": "d6a6e7a409692578d9b72880db705d52",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "7a93fb605036cb6be6e4b0d3b782f98a",
+      "topics": [
+        "Alternating-wave timing",
+        "Capacitance and stored charge",
+        "Ideal transformer ratios",
+        "Introductory digital circuit interpretation",
+        "Node and loop conservation",
+        "Parallel branches",
+        "Power and energy",
+        "RC timing",
+        "Series networks",
+        "Voltage, current and resistance"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
+      }
     }
   ]
 }
