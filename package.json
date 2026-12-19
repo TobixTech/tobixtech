@@ -8,6 +8,7 @@
     "lint": "eslint .",
     "start": "next start",
     "cf:build": "opennextjs-cloudflare build",
+    "cf:checked": "node scripts/cloudflare-build.mjs",
     "cf:preview": "opennextjs-cloudflare preview"
   },
   "dependencies": {
