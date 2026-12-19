@@ -974,6 +974,55 @@
         "digest": "cfddb42af88c42714bbacce940ba0bf1",
         "status": "private-staged-readback-verified"
       }
+    },
+    {
+      "lane": "0920",
+      "code": "ECE 106",
+      "official_title": "Fundamental of Economics of Education",
+      "department": "Economics Education",
+      "exam": "ece10600-1220-4a20-8106-000000000002",
+      "resource": "ece10600-1220-4a20-8106-000000000003",
+      "slug": "ece-106-fundamental-of-economics-of-education",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ece-106-fundamental-of-economics-of-education",
+      "frozen": true,
+      "catalog_ids": [
+        "ece10600-1220-4a20-8106-000000000001"
+      ],
+      "questions": 100,
+      "digest": "c98fe1cdd00503ddfffe954c403889ec",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "50ed517caaecaac2d404ceb80feb30e7",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-education-economics/",
+      "scope": "Exact FUOYE Economics Education 100L second semester, two compulsory units. Original introductory education economics on allocation, access, returns, equity and evaluation, not past questions; distinct from ECE104/105.",
+      "topics": [
+        "Scarcity and allocation",
+        "Demand and access",
+        "Supply and capacity",
+        "Human capital and signalling",
+        "Returns and causal claims",
+        "Equity and distribution",
+        "Costs and productivity",
+        "Market failures and public role",
+        "Indicators and interpretation",
+        "Design and policy"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 00:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "ece-106-fundamental-of-economics-of-education-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "81d6eee83dccee38b8d12e129331d6d1",
+        "status": "private-staged-readback-verified"
+      }
     }
   ]
 }
