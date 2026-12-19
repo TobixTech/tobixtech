@@ -618,6 +618,55 @@
           "https://openstax.org/books/biology-2e/pages/28-introduction"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "FIN 204",
+      "official_title": "Quantitative Analysis",
+      "department": "Banking And Finance",
+      "exam": "f1a20400-2026-4a20-8204-000000000002",
+      "resource": "f1a20400-2026-4a20-8204-000000000003",
+      "slug": "fin-204-quantitative-analysis",
+      "level": 200,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fin-204-quantitative-analysis",
+      "frozen": true,
+      "catalog_ids": [
+        "8a11c970-2b53-4696-a03b-2e4d2e14ce65"
+      ],
+      "questions": 100,
+      "digest": "3fcaee5d8032415f8ab1e0cff38c951d",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "039f413af6d5f81bc6b2839246949f06",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/",
+      "scope": "Verified FUOYE Banking and Finance 200L second semester, 2 core units. Original applied quantitative finance practice, not institutional past questions.",
+      "topics": [
+        "Cash flow timing",
+        "Margins and break-even",
+        "Descriptive data",
+        "Probability",
+        "Risk and decisions",
+        "Indices and progress",
+        "Regression and forecast checks",
+        "Constraints and optimization",
+        "Cash budgets and ratios",
+        "Sampling and controls"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 20:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "fin-204-quantitative-analysis-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "402c8b50f71eb3885366ac68084162b5",
+        "status": "private-staged-readback-verified"
+      }
     }
   ]
 }
