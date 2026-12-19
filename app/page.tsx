@@ -194,6 +194,7 @@ export default function HomePage() {
                 <Link href="/unibix" className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-cyan-300 px-4 py-3 text-sm font-bold text-[#06202a] transition-colors hover:bg-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200 sm:w-auto">
                   Get UniBix for Android <ArrowRight aria-hidden="true" className="h-4 w-4" />
                 </Link>
+                <a href="https://unibix.com.ng/" className="mt-2 inline-flex min-h-11 items-center rounded-xl px-2 text-sm font-semibold text-cyan-200 underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200 sm:ml-3">Official UniBix website</a>
               </div>
             </section>
             <aside className="space-y-3 rounded-3xl border border-white/10 bg-[#0c1525] p-5 sm:p-6">
