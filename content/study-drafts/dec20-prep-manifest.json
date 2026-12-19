@@ -1124,6 +1124,58 @@
         "digest": "9d96abc8fdc26bb6ee857ae2535a838e",
         "status": "private-staged-readback-verified"
       }
+    },
+    {
+      "lane": "0920",
+      "code": "ADE 106",
+      "official_title": "Introduction to Distance Education",
+      "department": "Adult Education",
+      "exam": "ade10600-1220-4120-8106-000000000002",
+      "resource": "ade10600-1220-4120-8106-000000000003",
+      "slug": "ade-106-introduction-to-distance-education",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ade-106-introduction-to-distance-education",
+      "frozen": true,
+      "catalog_ids": [
+        "ade10600-1220-4120-8106-000000000001"
+      ],
+      "questions": 100,
+      "digest": "31688884a8aa6f79d56c7aee01be5559",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "3ba6448d413c6d72c8b9ee040bc2f18e",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-adult-education/",
+      "scope": "Verified 100L second semester 3 core units. Original distance education practice, not FUOYE past questions.",
+      "topics": [
+        "Distance and flexibility",
+        "Access and learner context",
+        "Design and alignment",
+        "Selecting media",
+        "Interaction and feedback",
+        "Tutor support and persistence",
+        "Inclusive materials",
+        "Assessment and integrity",
+        "Operations and data care",
+        "Monitoring and improvement"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 00:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "ade-106-introduction-to-distance-education-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "d02a77a2676cd4aa6372cb34abf8ec5a",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://www.unesco.org/en/digital-education/distance-learning-guidance"
+        ]
+      }
     }
   ]
 }
