@@ -13,7 +13,7 @@
 
 - Cloudflare Workers Builds watches main in the repository root. The old recovery branch is historical. Avoid a second deploy job or uploading a separate checkout manually.
 - The build command is `pnpm run cf:checked`. It runs source checks, booking authorization tests, Next.js with TypeScript, OpenNext and output checks. Cloudflare runs these checks itself. GitHub Actions status is separate.
-- The deploy command is `pnpm exec wrangler deploy --keep-vars --message "GitHub main $WORKERS_CI_COMMIT_SHA"`. The Worker version message records the source SHA. Use the existing Worker and bindings.
+- The deploy command is `pnpm exec opennextjs-cloudflare deploy --keep-vars --message=main-$WORKERS_CI_COMMIT_SHA`. Keep the label as a single argument when OpenNext calls Wrangler. It records the source SHA on the Worker version. Use the existing Worker and bindings.
 - The app still reads Supabase at runtime. Publishing does not copy student records into Git, apply SQL, start a new scheduled Worker, change rollout switches or publish phone binaries. Review migrations separately and keep deployed clients compatible.
 - Keep service credentials, provider keys, build tokens and signing files out of Git. Supply only the publishable client key and public project URL for the website client. The Worker holds the server secrets.
 - Limit main push and merge access to trusted maintainers. Everyone with that access can change production code. Use a reviewed branch for authentication, payments or schema-dependent changes.
