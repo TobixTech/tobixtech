@@ -667,6 +667,59 @@
         "digest": "402c8b50f71eb3885366ac68084162b5",
         "status": "private-staged-readback-verified"
       }
+    },
+    {
+      "lane": "0900",
+      "code": "EDM 104",
+      "official_title": "Introduction to Educational Management",
+      "department": "Educational Management",
+      "exam": "ed104000-1220-4a20-8104-000000000002",
+      "resource": "ed104000-1220-4a20-8104-000000000003",
+      "slug": "edm-104-introduction-to-educational-management",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/edm-104-introduction-to-educational-management",
+      "frozen": true,
+      "catalog_ids": [
+        "ed104000-1220-4a20-8104-000000000001"
+      ],
+      "questions": 100,
+      "digest": "baa6706bceefc12309be21c4960e2df2",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "aa7661b96cf7eb09916d8bc393dcc437",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-educational-management/",
+      "scope": "Exact FUOYE Educational Management 100L second semester, 2 units, independently corroborated by faculty record. Original operational management, distinct from BEM 101 and EDM 106.",
+      "topics": [
+        "Planning and objectives",
+        "Organization and delegation",
+        "Timetables and capacity",
+        "Budget and procurement",
+        "Inventory and facilities",
+        "Staffing and supervision",
+        "Records and information flow",
+        "Communication and stakeholder participation",
+        "Monitoring and improvement",
+        "Routine service and continuity"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 20:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "edm-104-introduction-to-educational-management-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "bee3cafb5f7514629af14032c7de3237",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-educational-management/",
+          "https://staff.fuoye.edu.ng/staff/profile/349/dr-taiwo-togunloju"
+        ]
+      }
     }
   ]
 }
