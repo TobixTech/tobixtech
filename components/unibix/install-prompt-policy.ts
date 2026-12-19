@@ -10,3 +10,12 @@ export function hasInstallableAndroidRelease(value:unknown):boolean{
  return f.schema===1&&f.packageId===officialAndroid&&!!r&&r.fullyAvailable===true&&typeof r.url==="string"&&
    /^https:\/\/tobixfuoye\.com\.ng\/unibix\/download\/official\/[A-Za-z0-9][A-Za-z0-9._-]*\.apk$/.test(r.url)
 }
+
+export function platformFor(ua:string,platform="",touch=0){
+ if(/UniBixApp|;\s*wv\b|FBAN|FBAV|Instagram/i.test(ua))return "embedded"
+ if(/iPhone|iPad|iPod/i.test(ua)||(/Mac/i.test(platform)&&touch>1))return "ios"
+ return eligibleAndroidBrowser(ua,platform)?"android":"web"
+}
+export function canSuggest(path:string){
+ return path==="/"||/^\/(?:news|blog|guides|admission|student-tools|jamb-guide|courses|about)(?:\/|$)/.test(path)&&!/[\/](?:checkout|payment|content|booking|test|exam|auth)(?:\/|$)/i.test(path)
+}

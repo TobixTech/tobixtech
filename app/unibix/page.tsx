@@ -1,5 +1,6 @@
 import { AskYourAi } from "@/components/unibix/ask-your-ai"
 import type { Metadata } from "next"
+import { redirect } from "next/navigation"
 import { headers } from "next/headers"
 import { isDownloadPageView } from "@/lib/unibix/analytics-filters"
 import { trackUniBix } from "@/lib/unibix/analytics"
@@ -27,6 +28,8 @@ const previews = [
 ]
 
 export default async function UniBixDownload() {
+  const agent=(await headers()).get("user-agent")||""
+  if(/iPhone|iPad|iPod/.test(agent))redirect("/uni#install")
   const result = process.env.UNIBIX_RELEASE_MANAGEMENT === "1" ? await readPublicReleaseState().catch(() => null) : null
   const release = result?.state && !result.state.paused ? result.state.current : null
   const current = release && await apkAvailable(release).catch(() => false) ? release : null
@@ -76,6 +79,7 @@ export default async function UniBixDownload() {
             <p className="max-w-lg text-base leading-relaxed text-slate-200 sm:text-lg">Practise for exams, read study guides and keep up with life on campus. Start with <strong className="font-semibold text-white">TobixFuoye</strong>, the FUOYE hub inside UniBix.</p>
           </div>
           <div className="w-full lg:w-64">
+            <a className="mb-3 flex min-h-12 items-center justify-center rounded-full border border-cyan-200/40 text-sm font-bold text-cyan-100" href="/uni">Open UniBix for iPhone &amp; web</a>
             {current ? (
               <>
                 <a href={new URL(current.url).pathname} className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-cyan-300 px-6 font-bold text-[#09202a] shadow-lg hover:bg-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200">

@@ -1,6 +1,6 @@
 import { AskYourAi } from "@/components/unibix/ask-your-ai"
 import Link from "next/link"
-import { UniBixInstallPrompt } from "@/components/unibix/install-prompt"
+import { AppLink } from "@/components/unibix/install-prompt"
 import { Button } from "@/components/ui/button"
 import IkehAdBanner from "@/components/ikeh-ad-banner"
 import { Reveal } from "@/components/reveal"
@@ -177,7 +177,7 @@ export default function HomePage() {
               <div className="relative">
                 <div className="mb-4 flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-2 rounded-full bg-cyan-300 px-3 py-1 text-xs font-bold text-[#06202a]">
-                    <Smartphone aria-hidden="true" className="h-3.5 w-3.5" /> Now on Android
+                    <Smartphone aria-hidden="true" className="h-3.5 w-3.5" /> Android &amp; web
                   </span>
                   <span className="text-xs font-semibold text-slate-300">By Tobix Tech</span>
                 </div>
@@ -191,9 +191,7 @@ export default function HomePage() {
                   Choose FUOYE in the app to practise CBT, find study resources, join campus discussions and browse accommodation.
                   You can still use TobixFuoye in your browser.
                 </p>
-                <Link href="/unibix" className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-cyan-300 px-4 py-3 text-sm font-bold text-[#06202a] transition-colors hover:bg-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200 sm:w-auto">
-                  Get UniBix for Android <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                </Link>
+                <AppLink className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-cyan-300 px-4 py-3 text-sm font-bold text-[#06202a] transition-colors hover:bg-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200 sm:w-auto"/>
               </div>
             </section>
             <aside className="space-y-3 rounded-3xl border border-white/10 bg-[#0c1525] p-5 sm:p-6">
@@ -297,7 +295,7 @@ export default function HomePage() {
 
 
       <div className="mx-auto max-w-6xl px-4 pb-16 sm:px-8"><AskYourAi /></div>
-      <UniBixInstallPrompt />
+
     </div>
   )
 }

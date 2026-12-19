@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { SiteBrandLogo } from "@/components/site-brand-logo"
+import {AppLink} from "@/components/unibix/install-prompt"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -141,15 +142,11 @@ export function Navigation() {
                 </span>
               </span>
             </Link>
-            <Link
-              href="/unibix"
-              aria-label="UniBix student app for Android"
-              aria-current={pathname === "/unibix" ? "page" : undefined}
-              className={`inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl border px-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-1.5 sm:px-2.5 ${pathname === "/unibix" ? "border-primary/50 bg-primary/15 text-primary" : "border-primary/25 bg-primary/5 text-foreground hover:border-primary/50 hover:bg-primary/10"}`}
+            <AppLink className={`inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl border px-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:gap-1.5 sm:px-2.5 ${pathname === "/unibix" ? "border-primary/50 bg-primary/15 text-primary" : "border-primary/25 bg-primary/5 text-foreground hover:border-primary/50 hover:bg-primary/10"}`}
             >
               <Image src="/unibix-store/app-icon.webp" alt="" width={24} height={24} className="h-6 w-6 shrink-0 rounded-lg" />
               <span className="whitespace-nowrap">UniBix app</span>
-            </Link>
+            </AppLink>
           </div>
 
           <div className="pointer-events-auto hidden items-center gap-1 lg:flex">
