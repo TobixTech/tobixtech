@@ -566,6 +566,58 @@
         "exact_content_readback": true,
         "checked_at_lagos": "2026-12-19 20:00 WAT prep window"
       }
+    },
+    {
+      "lane": "0900",
+      "code": "AEB 201",
+      "official_title": "Invertebrate Zoology",
+      "department": "Animal and Environmental Biology",
+      "exam": "aeb20100-1220-4a20-8201-000000000002",
+      "resource": "aeb20100-1220-4a20-8201-000000000003",
+      "slug": "aeb-201-invertebrate-zoology",
+      "level": 200,
+      "semester": "first",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/aeb-201-invertebrate-zoology",
+      "frozen": false,
+      "catalog_ids": [
+        "1bc418d8-2cad-49ef-a8c6-307c94b332e1"
+      ],
+      "questions": 100,
+      "digest": "11a632f3a89feb622e83aa7c18328d87",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "578b0c386f7cdc223da53840ad02d253",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-and-environmental-biology/",
+      "scope": "Verified exact 200L first semester, 3 units. Original representative macroscopic comparative invertebrate zoology, not past questions.",
+      "topics": [
+        "Body plans",
+        "Sponges and cnidarians",
+        "Flatworms and roundworms",
+        "Annelids",
+        "Molluscs",
+        "Arthropod construction",
+        "Insects, crustaceans and other arthropods",
+        "Echinoderms and deuterostome comparisons",
+        "Functional comparisons",
+        "Observation and identification"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 20:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "aeb-201-invertebrate-zoology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "ec73c41850240c8fe8332b8c70cc43c6",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://openstax.org/books/biology-2e/pages/28-introduction"
+        ]
+      }
     }
   ]
 }
