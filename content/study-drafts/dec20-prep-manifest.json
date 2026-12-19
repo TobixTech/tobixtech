@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-20",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished private prep, do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "AEB 205",
+      "official_title": "Animal Taxonomy",
+      "department": "Animal and Environmental Biology",
+      "exam": "aeb20500-1220-4a20-8205-000000000002",
+      "resource": "aeb20500-1220-4a20-8205-000000000003",
+      "slug": "aeb-205-animal-taxonomy",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/aeb-205-animal-taxonomy",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "b088a779-2d32-4318-8090-9ee46db54b6a"
+      ],
+      "questions": 100,
+      "digest": "da5f5e79d6926c8c5d8a1f544949d1d8",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "247cdbc9e32b41b92b20d6c37d5a8098",
+      "topics": [
+        "Taxonomy, systematics and ranks",
+        "Zoological names, types and priority",
+        "Characters and variation",
+        "Identification keys and diagnosis",
+        "Phylogenetic reasoning",
+        "Species delimitation and uncertainty",
+        "Comparative invertebrate groups",
+        "Comparative vertebrate groups",
+        "Vouchers, documentation and repeatability",
+        "Revisions, checklists and evidence quality"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-and-environmental-biology/",
+      "scope": "Verified FUOYE Animal and Environmental Biology 200 level first semester, one credit, table line 428. Original representative macroscopic animal taxonomy practice, not official past questions or a reproduced syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 12:00 window"
+      },
+      "offline": {
+        "pack_id": "aeb-205-animal-taxonomy-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "42d3ff0d276e1c70d272fe85ac1841db",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-animal-and-environmental-biology/",
+          "https://code.iczn.org/introduction",
+          "https://code.iczn.org/glossary-2/",
+          "https://openstax.org/books/biology-2e/pages/20-1-organizing-life-on-earth",
+          "https://openstax.org/books/biology-2e/pages/28-introduction",
+          "https://openstax.org/books/biology-2e/pages/29-introduction"
+        ]
+      }
+    }
+  ]
+}
