@@ -228,6 +228,60 @@
           "https://www.oecd.org/content/dam/oecd/en/publications/reports/2020/06/improving-governance-with-policy-evaluation_040f9225/89b1577d-en.pdf"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "FAQ 207",
+      "official_title": "Entrepreneurship in Fisheries and Aquaculture",
+      "department": "Fisheries And Aquaculture",
+      "exam": "fa020700-1219-4a20-8207-000000000002",
+      "resource": "fa020700-1219-4a20-8207-000000000003",
+      "slug": "faq-207-entrepreneurship-in-fisheries-and-aquaculture",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/faq-207-entrepreneurship-in-fisheries-and-aquaculture",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "92306f70-26a4-4ac2-8699-f766061332b3"
+      ],
+      "questions": 100,
+      "digest": "db702e063b1d62fba5ffb14f14de3ceb",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "cc44632b905fef961e57d5fbaedd9811",
+      "topics": [
+        "Opportunity validation",
+        "Value chain and market channels",
+        "Cost structure and working capital",
+        "Pricing, contribution and break-even",
+        "Cash flow and buyer credit",
+        "Postharvest losses and service quality",
+        "Risk and sensitivity",
+        "Capacity and production measures",
+        "Records, traceability and accountability",
+        "Business plans and pilot reviews"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-fisheries-and-aquaculture/",
+      "scope": "Verified FUOYE Fisheries and Aquaculture 200 level first semester, two credits. Original representative enterprise questions and cases, not official past questions or a reproduced syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 04:00 window"
+      },
+      "offline": {
+        "pack_id": "faq-207-entrepreneurship-in-fisheries-and-aquaculture-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "f0ebf687d274261fd0de1b7ae2a4bdc3",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-fisheries-and-aquaculture/",
+          "https://www.fao.org/fishery/static/FAO_Training/FAO_Training/General/x6709e/x6709e16.htm",
+          "https://www.fao.org/4/t8598e/t8598e04.htm"
+        ]
+      }
     }
   ]
 }
