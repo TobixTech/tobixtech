@@ -416,6 +416,58 @@
         "exact_content_readback": true,
         "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
       }
+    },
+    {
+      "lane": "0920",
+      "code": "BUD 491",
+      "official_title": "Operations Research",
+      "department": "Building",
+      "exam": "2d3280ac-6f47-4c03-844e-c55bd5898108",
+      "resource": "aa81dd7c-ee34-44b1-b0e7-a078dd9b1ced",
+      "slug": "bud-491-operations-research",
+      "level": 400,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "e8d551cf-7801-4223-a0ac-255a429bcc94"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
+      "scope": "Exact Building 400L first-semester placement. Applied inventory, optimization and scheduling scenarios for Building; do not infer equivalence with Computer Science CSC 307.",
+      "offline": {
+        "pack_id": "bud-491-operations-research",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/"
+        ],
+        "digest": "67cd8519ea3d51f2e3f495597d2fc03a"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/bud-491-operations-research",
+      "digest": "6d845ec63f354d393589a27eff3aa4f8",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "6c2003cdeb6c6555c6221afc7e8bd3d4",
+      "topics": [
+        "Assignment models",
+        "Critical path",
+        "Decision trees",
+        "Formulation",
+        "Integer and binary choices",
+        "Inventory decisions",
+        "Linear programming geometry",
+        "Shortest paths",
+        "Slack and marginal analysis",
+        "Transportation models"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
+      }
     }
   ]
 }
