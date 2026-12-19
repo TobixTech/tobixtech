@@ -1,32 +1,14 @@
-import { NextResponse } from "next/server"
+import { verifyAdminSession } from "@/lib/admin-auth"
 import { createServiceClient } from "@/lib/supabase/service"
-import { createClient as createServerSupabase } from "@/lib/supabase/server"
 
-// Tiny auth check: admin-only. Mirrors the convention used by every
-// other /api/admin/* route (e.g. /api/admin/escrow, /api/admin/merge):
-// any logged-in Supabase session reaching this endpoint is treated as
-// admin, because the /admin dashboard middleware already gates the UI.
-//
-// (The previous version queried an `admin_users` allow-list table that
-// doesn't exist in this project, which is what produced the "Forbidden"
-// banner shown in the screenshot.)
-async function requireAdmin(): Promise<{ ok: boolean; reason?: string }> {
-  try {
-    const sb = await createServerSupabase()
-    const { data } = await sb.auth.getUser()
-    if (!data.user) return { ok: false, reason: "no session" }
-    return { ok: true }
-  } catch {
-    return { ok: false, reason: "auth error" }
-  }
-}
+const reply = (body: object, status = 200) =>
+  Response.json(body, { status, headers: { "Cache-Control": "private, no-store" } })
 
 // GET /api/accommodation/request/admin
 //   Returns all requests, newest first. Admin-only.
 //   Optional ?status= filter (open|contacted|fulfilled|closed).
 export async function GET(req: Request) {
-  const auth = await requireAdmin()
-  if (!auth.ok) return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+  if (!(await verifyAdminSession()).valid) return reply({ error: "Forbidden" }, 403)
 
   const url = new URL(req.url)
   const status = url.searchParams.get("status")
@@ -45,32 +27,34 @@ export async function GET(req: Request) {
   const { data, error } = await q
   if (error) {
     console.error("[admin/requests] select failed:", error.message)
-    return NextResponse.json({ error: "Could not load requests." }, { status: 500 })
+    return reply({ error: "Could not load requests." }, 500)
   }
-  return NextResponse.json({ requests: data ?? [] })
+  return reply({ requests: data ?? [] })
 }
 
 // PATCH /api/accommodation/request/admin
 //   Body: { id: string, status?: ..., admin_notes?: string }
 //   Admin-only. Updates a single request.
 export async function PATCH(req: Request) {
-  const auth = await requireAdmin()
-  if (!auth.ok) return NextResponse.json({ error: "Forbidden" }, { status: 403 })
+  if (req.headers.get("origin") !== new URL(req.url).origin || req.headers.get("sec-fetch-site") === "cross-site")
+    return reply({ error: "Forbidden" }, 403)
+  if (!(await verifyAdminSession()).valid) return reply({ error: "Forbidden" }, 403)
 
   let body: Record<string, unknown>
   try {
     body = await req.json()
+    if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error("Invalid JSON object")
   } catch {
-    return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 })
+    return reply({ error: "Invalid JSON body" }, 400)
   }
 
   const id = String(body.id ?? "").trim()
-  if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 })
+  if (!id) return reply({ error: "Missing id" }, 400)
 
   const patch: Record<string, unknown> = {}
   if (typeof body.status === "string") {
     if (!["open", "contacted", "fulfilled", "closed"].includes(body.status)) {
-      return NextResponse.json({ error: "Unknown status" }, { status: 400 })
+      return reply({ error: "Unknown status" }, 400)
     }
     patch.status = body.status
   }
@@ -78,14 +62,14 @@ export async function PATCH(req: Request) {
     patch.admin_notes = body.admin_notes.slice(0, 4000)
   }
   if (Object.keys(patch).length === 0) {
-    return NextResponse.json({ error: "Nothing to update" }, { status: 400 })
+    return reply({ error: "Nothing to update" }, 400)
   }
 
   const svc = createServiceClient()
   const { error } = await svc.from("accommodation_requests").update(patch).eq("id", id)
   if (error) {
     console.error("[admin/requests] update failed:", error.message)
-    return NextResponse.json({ error: "Could not update request." }, { status: 500 })
+    return reply({ error: "Could not update request." }, 500)
   }
-  return NextResponse.json({ ok: true })
+  return reply({ ok: true })
 }

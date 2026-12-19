@@ -16,7 +16,8 @@
  */
 
 import { createGroq } from "@ai-sdk/groq"
-import { gateway } from "@ai-sdk/gateway"
+// Use the Gateway provider paired with the installed AI SDK v5 model specification.
+import { gateway } from "ai"
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
 

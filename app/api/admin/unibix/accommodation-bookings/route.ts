@@ -1,3 +1,4 @@
+import { launchEnabled, readAccommodationIntake } from "@/lib/unibix/launch-controls"
 import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { hasTrustedAdminRole } from "@/lib/admin-role"
@@ -11,23 +12,26 @@ const reply=(v:unknown,status=200)=>Response.json(v,{status,headers:{
   "Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff",
 }})
 const issueOn=()=>process.env.UNIBIX_BOOKING_STAFF_ISSUANCE_ENABLED==="1"
-const intakeOn=()=>process.env.UNIBIX_OWNED_BOOKING_REQUESTS_ENABLED==="1"
 async function actor(){
   const client=await createClient()
   const {data:{user},error}=await client.auth.getUser()
   return !error&&user?.email_confirmed_at&&!user.is_anonymous&&hasTrustedAdminRole(user)&&uuid(user.id)?user.id:null
 }
-export async function GET(){
+const pageSize=50
+export async function GET(request:Request){
   try{
     if(!await actor())return reply({error:"forbidden"},403)
-    if(!intakeOn())return reply({items:[],intakeEnabled:false,issuanceEnabled:false})
+    const page=Number(new URL(request.url).searchParams.get("page")??"0")
+    if(!Number.isSafeInteger(page)||page<0||page>10000)return reply({error:"invalid-page"},400)
+    const offset=page*pageSize
     const db=createServiceClient()
+    const [intakeEnabled, studentVisible] = await Promise.all([readAccommodationIntake(db),launchEnabled("accommodations",db)])
     const list=await db.from("unibix_owned_booking_requests")
       .select("id,owner_uid,student_name,listing_name,accepted_rent,state,requested_at").eq("state","pending")
-      .order("requested_at",{ascending:true}).limit(50)
+      .order("requested_at",{ascending:true}).order("id",{ascending:true}).range(offset,offset+pageSize)
     if(list.error)return reply({error:"unavailable"},503)
-    return reply({items:(list.data??[]).map(x=>({id:x.id,ownerId:x.owner_uid,student:x.student_name,title:x.listing_name,rent:x.accepted_rent,requestedAt:x.requested_at})),
-      intakeEnabled:true,issuanceEnabled:issueOn()})
+    return reply({items:(list.data??[]).slice(0,pageSize).map(x=>({id:x.id,ownerId:x.owner_uid,student:x.student_name,title:x.listing_name,rent:x.accepted_rent,requestedAt:x.requested_at})),
+      intakeEnabled,studentVisible,issuanceEnabled:issueOn(),hasMore:(list.data?.length??0)>pageSize})
   }catch{return reply({error:"unavailable"},503)}
 }
 export async function POST(req:Request){
@@ -36,7 +40,6 @@ export async function POST(req:Request){
   try{
     const staff=await actor()
     if(!staff)return reply({error:"forbidden"},403)
-    if(!intakeOn())return reply({error:"unavailable"},503)
     const raw=await req.text()
     if(Buffer.byteLength(raw)>2048)return reply({error:"invalid"},400)
     const data=JSON.parse(raw)
@@ -61,4 +64,26 @@ export async function POST(req:Request){
     if(state==="issued"||state==="declined")return reply({state})
     return reply({error:"request-changed-or-unavailable"},409)
   }catch{return reply({error:"unavailable"},503)}
+}
+
+
+export async function PATCH(request: Request) {
+  if (request.headers.get("sec-fetch-site")==="cross-site" || request.headers.get("origin")!==new URL(request.url).origin)
+    return reply({ error: "Forbidden." }, 403)
+  try {
+    if (!await actor()) return reply({ error: "Forbidden." }, 403)
+    if (Number(request.headers.get("content-length")) > 256) return reply({ error: "Invalid setting." }, 400)
+    const raw=await request.text()
+    if (raw.length > 256) return reply({ error: "Invalid setting." }, 400)
+    let input
+    try { input=JSON.parse(raw) } catch { return reply({ error: "Invalid setting." }, 400) }
+    if (!input || typeof input.acceptingRequests!=="boolean") return reply({ error: "Invalid setting." }, 400)
+    const db=createServiceClient()
+    const result=await db.from("unibix_launch_controls").update({booking_intake_open:input.acceptingRequests})
+      .eq("feature","accommodations").select("booking_intake_open").single()
+    if (result.error) throw result.error
+    return reply({ intakeEnabled:result.data.booking_intake_open })
+  } catch {
+    return reply({ error: "Could not update booking intake." }, 503)
+  }
 }

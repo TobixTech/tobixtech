@@ -1,3 +1,4 @@
+import { automaticPushCutoff } from "@/lib/unibix/push-cutover"
 import "server-only"
 import {aiReplyRollout} from "@/lib/unibix/ai-reply-rollout.mjs"
 import {createHmac,timingSafeEqual} from "node:crypto"
@@ -45,10 +46,13 @@ export async function GET(req:Request) {
         if(finish.error) return out({error:"Unavailable."},503)
       }
     }
-    if(process.env.UNIBIX_AI_REPLY_PUSH_ENABLED==="1" && process.env.UNIBIX_PUSH_ENABLED==="1"
+    const cutoff=automaticPushCutoff()
+    if(cutoff!==null && process.env.UNIBIX_AI_REPLY_PUSH_ENABLED==="1" && process.env.UNIBIX_PUSH_ENABLED==="1"
         && process.env.UNIBIX_PUSH_SEND_ENABLED==="1" && hasFcmConfig()){
       await sender.sendAiReply(async()=>{
-        const selected=await db.rpc("unibix_ai_reply_claim_push",scope)
+        const selected=await (cutoff===undefined
+          ? db.rpc("unibix_ai_reply_claim_push",scope)
+          : db.rpc("unibix_ai_reply_claim_push_since",{...scope,p_not_before:cutoff}))
         if(selected.error || !Array.isArray(selected.data))throw Error("Dispatch unavailable")
         const target=selected.data[0]
         return target ? {requestId:target.request_id,device:target.fcm_token} : null

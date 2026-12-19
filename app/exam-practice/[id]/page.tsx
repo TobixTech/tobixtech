@@ -1,9 +1,11 @@
+import { UniBixStudyRecommendation } from "@/components/unibix-study-recommendation"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { createServiceClient } from "@/lib/supabase/service"
 import ExamAttemptClient from "./exam-attempt-client"
 import Link from "next/link"
 import { Snowflake } from "lucide-react"
+import { publishedExamGuideLinks } from "@/lib/cbt/companion-guide-links"
 
 type PageProps = { params: Promise<{ id: string }> }
 
@@ -38,8 +40,9 @@ export default async function ExamAttemptPage({ params }: PageProps) {
     throw new Error("Unable to load this practice exam")
   }
   if (!exam) notFound()
+  const studyGuides = (await publishedExamGuideLinks(db, [id]).catch(() => null))?.get(id) ?? []
 
-  if (exam.is_frozen) return <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#061522] px-4 py-24 text-white"><div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(34,211,238,.2),transparent_60%)]" /><div className="relative max-w-xl rounded-3xl border border-cyan-300/30 bg-[#0b2436]/90 p-8 text-center shadow-[0_0_90px_rgba(34,211,238,.12)] sm:p-12"><div className="mx-auto flex h-24 w-24 items-center justify-center rounded-3xl border border-cyan-200/40 bg-cyan-100/10 text-cyan-200 shadow-[0_0_50px_rgba(103,232,249,.2)]"><Snowflake size={55} className="animate-[spin_18s_linear_infinite]" /></div><p className="mt-7 text-xs font-extrabold uppercase tracking-[.25em] text-cyan-200">Semester archive</p><h1 className="mt-4 text-3xl font-extrabold sm:text-4xl">This exam is frozen ❄️</h1><p className="mt-4 text-sm leading-7 text-slate-300">{exam.title} is temporarily closed for new practice sessions. Your previous results and saved history are safe.</p><p className="mt-3 text-xs font-semibold text-cyan-200">{exam.semester === "first" ? "First" : "Second"} semester</p><div className="mt-8 flex flex-wrap justify-center gap-3"><Link href="/exam-practice" className="rounded-xl bg-cyan-300 px-5 py-3 text-sm font-bold text-slate-950">Explore available exams</Link><Link href="/exam-practice/attempts" className="rounded-xl border border-cyan-200/30 px-5 py-3 text-sm font-semibold">My exam history</Link></div></div></main>
+  if (exam.is_frozen) return <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#061522] px-4 py-24 text-white"><div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(34,211,238,.2),transparent_60%)]" /><div className="relative max-w-xl rounded-3xl border border-cyan-300/30 bg-[#0b2436]/90 p-8 text-center shadow-[0_0_90px_rgba(34,211,238,.12)] sm:p-12"><div className="mx-auto flex h-24 w-24 items-center justify-center rounded-3xl border border-cyan-200/40 bg-cyan-100/10 text-cyan-200 shadow-[0_0_50px_rgba(103,232,249,.2)]"><Snowflake size={55} className="animate-[spin_18s_linear_infinite]" /></div><p className="mt-7 text-xs font-extrabold uppercase tracking-[.25em] text-cyan-200">Semester archive</p><h1 className="mt-4 text-3xl font-extrabold sm:text-4xl">This exam is frozen ❄️</h1><p className="mt-4 text-sm leading-7 text-slate-300">{exam.title} is temporarily closed for new practice sessions. Your previous results and saved history are safe.</p><p className="mt-3 text-xs font-semibold text-cyan-200">{exam.semester === "first" ? "First" : "Second"} semester</p><div className="mt-8 flex flex-wrap justify-center gap-3"><Link href="/exam-practice" className="rounded-xl bg-cyan-300 px-5 py-3 text-sm font-bold text-slate-950">Explore available exams</Link><Link href="/exam-practice/attempts" className="rounded-xl border border-cyan-200/30 px-5 py-3 text-sm font-semibold">My exam history</Link>{studyGuides.map(guide=><Link key={guide.id} href={`${guide.path}?exam=${id}`} className="rounded-xl border border-cyan-200/30 px-5 py-3 text-sm font-semibold">{studyGuides.length===1?"Read study guide":guide.title}</Link>)}</div></div></main>
 
   // A record can still be published after all its questions were removed.
   // Preserve its URL and show a helpful explanation instead of a blank exam.
@@ -91,10 +94,12 @@ export default async function ExamAttemptPage({ params }: PageProps) {
   const visualQuestions=(questions??[]).map(question=>({
     ...question,figures:figureMap.get(question.id)??[],
   }))
-  return (
+  return (<>
     <ExamAttemptClient
       exam={exam}
       questions={visualQuestions}
+      studyGuides={studyGuides.map(({path,title})=>({href:`${path}?exam=${id}`,title}))}
     />
-  )
+    <div className="px-4"><UniBixStudyRecommendation activity="practice"/></div>
+  </>)
 }

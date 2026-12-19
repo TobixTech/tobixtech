@@ -48,7 +48,7 @@ function CatalogueAd({ afterId, adIndex }: { afterId: string; adIndex: number })
     return () => observer.disconnect()
   }, [afterId])
   return ready ? (
-    <AdSlot slot="exam_catalog" source="internal" adIndex={adIndex} dismissKey={`exam-catalog-internal-${adIndex}`} />
+    <AdSlot slot={adIndex === 0 ? "exam_catalog" : "exam_catalog_secondary"} source="internal" adIndex={adIndex} dismissKey={`exam-catalog-internal-${adIndex}`} />
   ) : null
 }
 
@@ -197,6 +197,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
   const [level, setLevel] = useState("")
   const [semester, setSemester] = useState("")
   const [search, setSearch] = useState("")
+  useEffect(() => { const course = new URLSearchParams(location.search).get("course"); if (course && /^[A-Z]{2,8}[0-9]{2,4}$/.test(course)) setSearch(course.replace(/([A-Z])([0-9])/, "$1 $2")) }, [])
   const [limit, setLimit] = useState(PAGE_SIZE)
   const schools = useMemo(() => [...new Set(initialExams.map(exam => exam.school).filter(Boolean))].sort(), [initialExams])
   const params = new URLSearchParams()

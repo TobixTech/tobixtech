@@ -15,7 +15,7 @@ const attemptHistory=read("app/exam-practice/attempts/page.tsx")
 const legacyExam=read("app/exam-practice/[id]/page.tsx")
 
 const required=[
-  ["existing published exam library",home.includes("fetchExams")&&home.includes("filteredExams.map")],
+  ["existing published exam library",home.includes("fetchExams")&&home.includes("shownExams = filteredExams.slice(0, limit)")&&home.includes("shownExams.map")&&home.includes("shownExams.length < filteredExams.length")],
   ["original search and filters",["FilterSelect","changeSchool","resetFilters"].every(x=>home.includes(x))],
   ["single exam library with compatible links",home.includes('id="exam-library"')&&home.includes('id="cbt-pathways"')&&!home.includes("CoursePathways")],
   ["featured published exam, not invented",hero.includes("featured: PracticeExam | null")],

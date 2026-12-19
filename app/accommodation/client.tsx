@@ -44,7 +44,7 @@ import IkehAdBanner from "@/components/ikeh-ad-banner"
 import { KorapayAccommodationPayment } from "@/components/korapay-accommodation-payment"
 import { createClient } from "@/lib/supabase/client"
 import { EmailGateModal } from "@/components/email-gate-modal"
-import { ensureProfile, getDeviceId, getLocalEmail, getLocalUserInfo, hasStoredEmail, linkSessionToProfile, trackAIConversation } from "@/lib/user-profile"
+import { ensureProfile, getLocalUserInfo, hasStoredEmail, trackAIConversation } from "@/lib/user-profile"
 import { CAMPUSES, getCampus, type CampusId } from "@/lib/fuoye-data"
 import { getAccommodationPreferences, saveAccommodationPreferences, type AccommodationPreferences } from "@/lib/accommodation-preferences"
 import { ListerChatView } from "./lister-chat-view"
@@ -530,8 +530,6 @@ function fetchCodeStatus(sessionId: string, accommodationId: string): Promise<Co
     body: JSON.stringify({
       sessionId,
       accommodationId,
-      deviceId: getDeviceId(),
-      email: getLocalEmail(),
     }),
   })
     .then(async (res) => {
@@ -823,8 +821,10 @@ interface UnmatchNotice {
 
 export default function AccommodationClient({
   accommodations,
+  sharedBookingEnabled = false,
 }: {
   accommodations: Accommodation[]
+  sharedBookingEnabled?: boolean
 }) {
   const [liveListings, setLiveListings] = useState<Accommodation[]>(accommodations)
   const [selectedListing, setSelectedListing] = useState<Accommodation | null>(null)
@@ -851,12 +851,13 @@ export default function AccommodationClient({
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false)
   const [inputText, setInputText] = useState("")
   const [sessionId] = useState<string>(() => getOrCreateSessionId())
-  const [profileName, setProfileName] = useState(() => getLocalUserInfo()?.name?.trim() ?? "")
+  const [negotiationSession, setNegotiationSession] = useState("")
+  const [bookingChatError, setBookingChatError] = useState("")
+  const negotiationRef = useRef({ sessionId: "", listingId: "" })
+  const openChatRequest = useRef(0)
   const [historyLoading, setHistoryLoading] = useState(false)
 
   useEffect(() => {
-    const name = getLocalUserInfo()?.name?.trim() ?? ""
-    if (name) setProfileName(name)
     setRecommendationPreferences(getAccommodationPreferences())
     void ensureProfile()
   }, [])
@@ -873,8 +874,6 @@ export default function AccommodationClient({
   const [agentPhase, setAgentPhase] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
 
-  const selectedListingRef = useRef<Accommodation | null>(null)
-  selectedListingRef.current = selectedListing
   const chatOpenRef = useRef(false)
   chatOpenRef.current = chatOpen
   const selectedListingIdRef = useRef<string | undefined>(undefined)
@@ -887,25 +886,25 @@ export default function AccommodationClient({
       prepareSendMessagesRequest: ({ messages }) => ({
         body: {
           messages,
-          accommodationId: selectedListingRef.current?.id,
-          sessionId,
-          profileName,
+          accommodationId: negotiationRef.current.listingId,
+          sessionId: negotiationRef.current.sessionId,
         },
       }),
     }),
     onFinish: ({ messages: finishedMessages, isError, isAbort }) => {
       if (isError || isAbort) return
       const listingId = chatRequestListingIdRef.current
+      const finishedSession = negotiationRef.current.sessionId
       if (!listingId || !chatOpenRef.current || selectedListingIdRef.current !== listingId) return
       setMessages(finishedMessages)
 
       void (async () => {
         for (let attempt = 0; attempt < 4; attempt++) {
-          if (!chatOpenRef.current || selectedListingIdRef.current !== listingId) return
+          if (!chatOpenRef.current || selectedListingIdRef.current !== listingId || negotiationRef.current.sessionId !== finishedSession) return
 
           try {
             const response = await fetch(
-              `/api/accommodation/history?sessionId=${encodeURIComponent(sessionId)}&accommodationId=${encodeURIComponent(listingId)}`,
+              `/api/accommodation/negotiate/session?sessionId=${encodeURIComponent(finishedSession)}&accommodationId=${encodeURIComponent(listingId)}`,
               { cache: "no-store" },
             )
             if (response.ok) {
@@ -1181,17 +1180,17 @@ export default function AccommodationClient({
   }, [])
 
   useEffect(() => {
-    if (!sessionId) return
+    if (!negotiationSession) return
     const supabase = createClient()
     const channel = supabase
-      .channel(`chat-history-${sessionId}`)
+      .channel(`chat-history-${negotiationSession}`)
       .on(
         "postgres_changes",
         {
           event: "UPDATE",
           schema: "public",
           table: "chat_histories",
-          filter: `session_id=eq.${sessionId}`,
+          filter: `session_id=eq.${negotiationSession}`,
         },
         (payload) => {
           const row = payload.new as { accommodation_id: string; messages: unknown[] }
@@ -1209,7 +1208,7 @@ export default function AccommodationClient({
       )
       .subscribe()
     return () => { supabase.removeChannel(channel) }
-  }, [sessionId, setMessages])
+  }, [negotiationSession, setMessages])
 
   useEffect(() => {
     if (!sessionId) return
@@ -1247,7 +1246,7 @@ export default function AccommodationClient({
   async function loadPastSessions() {
     setPastSessionsLoading(true)
     try {
-      const res = await fetch(`/api/accommodation/history?sessionId=${sessionId}&list=true`)
+      const res = await fetch("/api/accommodation/negotiate/session", { cache: "no-store" })
       if (res.ok) {
         const { sessions } = await res.json()
         setPastSessions(sessions ?? [])
@@ -1257,21 +1256,44 @@ export default function AccommodationClient({
     }
   }
 
-  async function loadChatHistory(listing: Accommodation) {
+  async function connectBookingChat(listing: Accommodation) {
+    const attempt = ++openChatRequest.current
+    setBookingChatError("")
     setHistoryLoading(true)
-    try {
-      const res = await fetch(`/api/accommodation/history?sessionId=${sessionId}&accommodationId=${listing.id}`)
-      if (res.ok) {
-        const { messages: stored } = await res.json()
-        if (stored && stored.length > 0) {
-          setMessages(stored)
-          return
-        }
-      }
-    } catch {} finally {
-      setHistoryLoading(false)
-    }
+    setSelectedListing(listing)
+    negotiationRef.current = { sessionId: "", listingId: "" }
+    setNegotiationSession("")
     setMessages([])
+    setInputText("")
+    setChatOpen(true)
+    try {
+      const response = await fetch("/api/accommodation/negotiate/session", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ accommodationId: listing.id }),
+      })
+      const body = await response.json()
+      if (attempt !== openChatRequest.current) return
+      if (response.status === 401) {
+        setPendingChatListing(listing)
+        setShowEmailGate(true)
+        setChatOpen(false)
+        return
+      }
+      if (!response.ok || typeof body.sessionId !== "string") {
+        throw new Error(body.error || "Could not prepare your booking chat.")
+      }
+      negotiationRef.current = { sessionId: body.sessionId, listingId: listing.id }
+      setNegotiationSession(body.sessionId)
+      if (Array.isArray(body.messages)) setMessages(body.messages)
+      setPendingChatListing(null)
+      trackAIConversation()
+    } catch (error) {
+      if (attempt === openChatRequest.current) {
+        setBookingChatError(error instanceof Error ? error.message : "Could not prepare your booking chat.")
+      }
+    } finally {
+      if (attempt === openChatRequest.current) setHistoryLoading(false)
+    }
   }
 
   async function openChat(listing: Accommodation) {
@@ -1282,33 +1304,19 @@ export default function AccommodationClient({
       setShowEmailGate(true)
       return
     }
-
-    setSelectedListing(listing)
-    setInputText("")
-    setChatOpen(true)
-    await loadChatHistory(listing)
-
-    linkSessionToProfile(sessionId)
-    trackAIConversation()
+    await connectBookingChat(listing)
   }
 
   async function handleEmailGateComplete() {
     await ensureProfile()
-    const savedName = getLocalUserInfo()?.name?.trim()
-    if (savedName) setProfileName(savedName)
     setShowEmailGate(false)
-    if (pendingChatListing) {
-      setSelectedListing(pendingChatListing)
-      setInputText("")
-      setChatOpen(true)
-      await loadChatHistory(pendingChatListing)
-      linkSessionToProfile(sessionId)
-      trackAIConversation()
-      setPendingChatListing(null)
-    }
+    if (pendingChatListing) await connectBookingChat(pendingChatListing)
   }
 
   function closeChat() {
+    ++openChatRequest.current
+    negotiationRef.current = { sessionId: "", listingId: "" }
+    setNegotiationSession("")
     setChatOpen(false)
     setSelectedListing(null)
     setMessages([])
@@ -1318,17 +1326,17 @@ export default function AccommodationClient({
   }
 
   function handleSend(text: string) {
-    if (!text.trim() || isStreaming || !selectedListing) return
+    if (!text.trim() || isStreaming || !selectedListing || !negotiationRef.current.sessionId) return
     setRateLimitError(null)
     chatRequestListingIdRef.current = selectedListing.id
     sendMessage({ text })
     setInputText("")
   }
 
-  function sendVerificationReceived(url: string) {
-    if (!selectedListing) return
+  function sendVerificationReceived(_url: string) {
+    if (!selectedListing || !negotiationRef.current.sessionId) return
     chatRequestListingIdRef.current = selectedListing.id
-    sendMessage({ text: `[VERIFICATION_IMAGE_RECEIVED: ${url}]` })
+    sendMessage({ text: "I uploaded my verification photo." })
   }
 
   return (
@@ -1355,6 +1363,11 @@ export default function AccommodationClient({
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-muted-foreground md:text-base">
             Browse on your own, get picks based on what matters to you, or ask TobixAI to help compare and negotiate. Choose the path that works for you.
           </p>
+          {sharedBookingEnabled && (
+            <Link href="/accommodation/shared" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl border border-cyan-500/30 px-4 text-sm font-semibold text-cyan-400 hover:bg-cyan-500/10">
+              <Users size={16} /> Book with your UniBix roommate
+            </Link>
+          )}
 
           <div className="mx-auto mt-6 grid max-w-5xl gap-2 text-left sm:grid-cols-2 lg:grid-cols-5">
             <a href="#listings" className="group flex min-h-[72px] items-center gap-3 rounded-xl border border-slate-700/70 bg-slate-900/65 p-3 transition duration-200 hover:border-cyan-400/40 hover:bg-slate-900 motion-reduce:transition-none">
@@ -1855,12 +1868,17 @@ export default function AccommodationClient({
                     <button type="button" onClick={() => { setDetailsListing(listing); setDetailsMediaIndex(0) }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-3 text-xs font-semibold text-slate-200 transition hover:border-cyan-300/35 hover:text-cyan-100">
                       <Images size={15} /> View details
                     </button>
-                    <button type="button" onClick={() => openChat(listing)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-3 text-xs font-bold text-slate-950 transition hover:bg-cyan-300">
-                      <MessageCircle size={15} /> Negotiate with AI
-                    </button>
-                    <button type="button" onClick={() => setManualBookingListing(listing)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-300/[0.08] px-3 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-300/[0.14]">
-                      <CheckCircle2 size={15} /> Rent this
-                    </button>
+                    {listing.occupancy_mode !== "shared" && (
+                      <button type="button" onClick={() => openChat(listing)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-3 text-xs font-bold text-slate-950 transition hover:bg-cyan-300">
+                        <MessageCircle size={15} /> Negotiate with AI
+                      </button>
+                    )}
+                    {listing.occupancy_mode !== "shared" && (
+                      <button type="button" onClick={() => setManualBookingListing(listing)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-300/[0.08] px-3 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-300/[0.14]">
+                        <CheckCircle2 size={15} /> Rent this
+                      </button>
+                    )}
+                    {sharedBookingEnabled && listing.occupancy_mode !== "solo" && (listing.max_roommates ?? 0) >= 2 && <Link href={`/accommodation/shared?listing=${encodeURIComponent(listing.id)}`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-cyan-300/30 bg-cyan-300/[0.07] px-3 text-xs font-semibold text-cyan-100 hover:bg-cyan-300/[0.14]"><Users size={15} /> Book with a roommate</Link>}
                   </div>
                 </div>
               </article>
@@ -1927,8 +1945,11 @@ export default function AccommodationClient({
                   {detailsListing.amenities?.length ? <div className="mt-3 flex flex-wrap gap-2">{detailsListing.amenities.map(amenity => <span key={amenity} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs text-slate-300">{amenityIcons[amenity] ?? null}{amenity}</span>)}</div> : <p className="mt-2 text-xs text-slate-500">No amenities listed yet.</p>}
                 </div>
                 <div className="mt-auto grid gap-2 pt-6 sm:grid-cols-3">
+                  {detailsListing.occupancy_mode !== "shared" && <>
                   <button type="button" onClick={() => { setManualBookingListing(detailsListing); setDetailsListing(null) }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-300/[0.08] px-4 text-sm font-semibold text-emerald-100 transition hover:bg-emerald-300/[0.14]"><CheckCircle2 size={16} /> Rent this</button>
                   <button type="button" onClick={() => { const listing = detailsListing; setDetailsListing(null); openChat(listing) }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 text-sm font-bold text-slate-950 transition hover:bg-cyan-300"><MessageCircle size={16} /> Ask TobixAI</button>
+                  </>}
+                  {sharedBookingEnabled && detailsListing.occupancy_mode !== "solo" && (detailsListing.max_roommates ?? 0) >= 2 && <Link href={`/accommodation/shared?listing=${encodeURIComponent(detailsListing.id)}`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-cyan-300/30 bg-cyan-300/[0.07] px-3 text-xs font-semibold text-cyan-100 hover:bg-cyan-300/[0.14]"><Users size={15} /> Book with a roommate</Link>}
                   <Link href="/accommodation/request" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-700 px-4 text-sm font-semibold text-slate-200 transition hover:border-cyan-300/35 hover:text-cyan-100"><Megaphone size={16} /> Request a place</Link>
                 </div>
               </div>
@@ -2050,7 +2071,7 @@ export default function AccommodationClient({
                                 </span>
                               : <>
                                   <span className="mb-2 block text-[9px] font-semibold uppercase tracking-[0.18em] text-cyan-200/65">TobixAI</span>
-                                  <span className="whitespace-pre-wrap">{renderMessageContent(text, sessionId, selectedListing.id, sendVerificationReceived)}</span>
+                                  <span className="whitespace-pre-wrap">{renderMessageContent(text, negotiationSession, selectedListing.id, sendVerificationReceived)}</span>
                                   {isLatestAssistant && isStreaming && <span className="ml-1 inline-block h-4 w-0.5 animate-pulse rounded-full bg-cyan-300 align-middle" aria-hidden="true" />}
                                 </>
                             : renderStudentMessage(text, m.id)}
@@ -2070,6 +2091,7 @@ export default function AccommodationClient({
                   )}
                 </div>
               )}
+              {bookingChatError && <p role="alert" className="px-4 py-2 text-sm text-red-300">{bookingChatError}</p>}
               {chatError && !rateLimitError && (
                 <p role="alert" className="mx-auto mt-5 max-w-2xl rounded-xl border border-rose-400/20 bg-rose-400/[0.06] px-4 py-3 text-sm text-rose-200">
                   {String((chatError as { message?: string }).message ?? "The reply was interrupted. Please try sending your message again.")}

@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { switchOccupancy } from "@/lib/merge-core"
+import { ownsPaidBookingSlot, verifiedBookingUser } from "@/lib/booking-owner"
 
 // In-memory rate limiter: max 3 requests per booking code per 5 minutes
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>()
@@ -40,6 +41,9 @@ function checkRateLimit(code: string): boolean {
  */
 export async function POST(req: NextRequest) {
   try {
+    const viewer = await verifiedBookingUser()
+    if (!viewer || req.headers.get("origin") !== req.nextUrl.origin)
+      return NextResponse.json({ ok: false, error: "booking_access_required" }, { status: 403 })
     const body = (await req.json().catch(() => ({}))) as {
       code?: string
       newOccupancy?: number
@@ -73,27 +77,12 @@ export async function POST(req: NextRequest) {
       .eq("group_code", groupCode)
       .maybeSingle()
 
-    if (!group) return NextResponse.json({ ok: false, error: "booking_not_found" }, { status: 404 })
+    if (!group || !await ownsPaidBookingSlot(db, viewer.id, group.id))
+      return NextResponse.json({ ok: false, error: "booking_access_required" }, { status: 403 })
     if (group.merge_locked) {
       return NextResponse.json({ ok: false, error: "merge_locked" }, { status: 409 })
     }
     
-    // Security: Verify that at least one slot in this booking has made a payment
-    // This prevents random users from manipulating bookings they don't own
-    const { data: paidSlots } = await db
-      .from("agreement_codes")
-      .select("id")
-      .eq("group_id", group.id)
-      .eq("payment_status", "paid")
-      .limit(1)
-    
-    if (!paidSlots || paidSlots.length === 0) {
-      return NextResponse.json(
-        { ok: false, error: "payment_required", message: "You must complete at least one payment before changing occupancy." },
-        { status: 403 }
-      )
-    }
-
     // Honour the listing-level occupancy_mode the admin set. SOLO listings
     // cannot be switched to shared; SHARED listings cannot be switched to
     // solo; "both" listings are fully flexible.

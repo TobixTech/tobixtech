@@ -2,6 +2,7 @@ import "server-only"
 import { constants, createHash, timingSafeEqual, verify, X509Certificate } from "node:crypto"
 import { verifyManifest } from "./apk-manifest"
 // Narrow official UniBix verification policy; no debug, multisigner, or rotated releases.
+// Keep the certificate pin and package metadata checks identical on Node and Workers.
 const pin="9256662745843deb6b4742ecfb495526408fdadef9c1fb45c67e982985c8fe12"
 const magic=Buffer.from("APK Sig Block 42")
 const V2=0x7109871a,V3=0xf05368c0,PAD=0x42726577,CHUNK=1024*1024,MAX=128*CHUNK
@@ -74,7 +75,8 @@ function checkSigner(bytes:Buffer,isV3:boolean,digest:(algorithm:string)=>Buffer
  if(cert.length>16384||createHash("sha256").update(cert).digest("hex")!==pin)return bad()
  const key=new X509Certificate(cert).publicKey
  if(key.asymmetricKeyType!=="rsa"||!Buffer.from(key.export({format:"der",type:"spki"})).equals(publicKey))return bad()
- if(!verify(algorithm,signed,{key,padding:pss?constants.RSA_PKCS1_PSS_PADDING:constants.RSA_PKCS1_PADDING,...(pss?{saltLength:algorithm==="sha256"?32:64}:{})},signature))return bad()
+ // Use the already-validated SPKI bytes instead of passing an X509-backed KeyObject. Workerd does not accept that KeyObject in verify().
+ if(!verify(algorithm,signed,{key:publicKey,format:"der",type:"spki",padding:pss?constants.RSA_PKCS1_PSS_PADDING:constants.RSA_PKCS1_PADDING,...(pss?{saltLength:algorithm==="sha256"?32:64}:{})},signature))return bad()
  if(sdk&&(data.n()!==sdk[0]||data.n()!==sdk[1]||sdk[0]<1||sdk[0]>28||sdk[1]!==0x7fffffff))return bad()
  const attrs=data.sub()
  if(!isV3){

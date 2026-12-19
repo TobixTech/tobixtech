@@ -1,3 +1,4 @@
+import { automaticPushCutoff } from "@/lib/unibix/push-cutover"
 import { createHmac, timingSafeEqual } from "node:crypto"
 import { createServiceClient } from "@/lib/supabase/service"
 import { dispatchCbtPushBatch } from "@/lib/unibix/cbt-inbox-v12"
@@ -41,7 +42,9 @@ export async function GET(request: Request) {
     }
     if (process.env.UNIBIX_CBT_PUSH_ENABLED!=="1" || process.env.UNIBIX_PUSH_ENABLED!=="1"
       || process.env.UNIBIX_PUSH_SEND_ENABLED!=="1" || !hasFcmConfig()) return reply({enabled:false})
-    const result = await dispatchCbtPushBatch(db,sender)
+    const cutoff = automaticPushCutoff()
+    if (cutoff === null) return reply({enabled:false})
+    const result = await dispatchCbtPushBatch(db,sender,cutoff)
     return result.ready ? reply({enabled:true,claimed:result.claimed,recorded:result.recorded})
       : reply({error:"CBT push queue not ready"},503)
   } catch { return reply({error:"CBT push queue unavailable"},503) }

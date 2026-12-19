@@ -8,8 +8,6 @@ type Profile = {
   email: string | null
   name: string | null
   page_views: number
-  ai_conversations: number
-  engagement_score: number
 }
 
 type UserTrackingContextType = {

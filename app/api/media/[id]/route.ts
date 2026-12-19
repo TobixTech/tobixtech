@@ -1,5 +1,7 @@
 import {NextRequest,NextResponse} from "next/server"
 import {createServiceClient} from "@/lib/supabase/service"
+import {createClient} from "@/lib/supabase/server"
+import {isBookingPhotoKey,readPrivateBookingPhoto} from "@/lib/media/private-booking-photos"
 import {matchesAccessToken,objectMetadata,signedObjectUrl,type StorageProvider} from "@/lib/media/s3"
 
 export const dynamic="force-dynamic"
@@ -11,9 +13,24 @@ export async function GET(request:NextRequest,{params}:{params:Promise<{id:strin
   return NextResponse.json({error:"Not found"},{status:404})
  const db=createServiceClient()
  const {data,error}=await db.from("media_assets")
-  .select("object_key,visibility,status,r2_ready,b2_ready,access_secret_hash,mime_type,bytes")
+  .select("object_key,visibility,status,r2_ready,b2_ready,access_secret_hash,mime_type,bytes,purpose,uploader_id")
   .eq("id",id).maybeSingle()
  if(error||!data||data.status!=="ready")return NextResponse.json({error:"Media unavailable"},{status:404})
+ if(isBookingPhotoKey(data.object_key)){
+  const headers={"Cache-Control":"private, no-store","Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff"}
+  const auth=await createClient()
+  const {data:{user},error:authError}=await auth.auth.getUser()
+  if(authError||!user?.email_confirmed_at||data.purpose!=="verification"||
+     data.visibility!=="private"||data.uploader_id!==user.id)
+   return NextResponse.json({error:"Media unavailable"},{status:404,headers})
+  try{
+   const body=await readPrivateBookingPhoto(id,data.object_key,data.mime_type,data.bytes)
+   if(!body)return NextResponse.json({error:"Temporarily unavailable"},{status:503,headers})
+   return new NextResponse(body,{headers:{...headers,"Content-Type":data.mime_type,"Content-Security-Policy":"default-src 'none'","Cross-Origin-Resource-Policy":"same-origin"}})
+  }catch{
+   return NextResponse.json({error:"Temporarily unavailable"},{status:503,headers})
+  }
+ }
  if(data.visibility==="private"){
   const token=request.nextUrl.searchParams.get("access")||""
   if(!matchesAccessToken(token,data.access_secret_hash))

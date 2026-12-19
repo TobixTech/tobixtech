@@ -4,10 +4,30 @@ const nextConfig = {
     ignoreDuringBuilds: true,
   },
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   images: {
     unoptimized: true,
+  },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [{ key: "X-Content-Type-Options", value: "nosniff" }],
+      },
+      {
+        source: "/booking/:path*",
+        headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
+      },
+      {
+        source: "/admin/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; object-src 'none'" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+        ],
+      },
+    ]
   },
   async redirects() {
     return [
@@ -46,6 +66,10 @@ const nextConfig = {
   },
   // Force trailing slash consistency for SEO
   trailingSlash: false,
+  webpack(config) {
+    if (process.env.UNIBIX_COMPACT_BUILD === "1") config.cache = false
+    return config
+  },
 }
 
 export default nextConfig

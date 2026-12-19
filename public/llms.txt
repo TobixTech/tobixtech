@@ -21,6 +21,14 @@ This `llms.txt` file follows the llmstxt.org convention for AI assistants and se
 - [FUOYE Student Community](https://tobixfuoye.com.ng/community): Community hub for current and incoming FUOYE students.
 - [Tobix AI](https://tobixfuoye.com.ng/tobix-ai): FUOYE-focused AI assistant that answers questions about admission, accommodation, departments, and campus life.
 
+## UniBix Android and TobixFuoye
+
+UniBix is the Android campus app from Tobix Tech. TobixFuoye is its first campus hub for Federal University Oye-Ekiti and is also available in a web browser. Students can use their existing TobixFuoye account for the FUOYE hub inside UniBix.
+
+- [UniBix campus directory](https://unibix.com.ng/): Explore available campuses.
+- [UniBix for FUOYE](https://unibix.com.ng/campus/fuoye/): The relationship between UniBix and TobixFuoye and links to current student resources.
+- [Official UniBix Android release](https://tobixfuoye.com.ng/unibix): Download the signed APK when available and check the current version and installation instructions.
+
 ## Learning resources for university students
 
 Tobix is expanding its learning library beyond FUOYE. Exam papers and study resources are labeled by school and can be filtered by institution, department, level, and subject. Availability depends on which materials have been published; not every school or course is represented yet.

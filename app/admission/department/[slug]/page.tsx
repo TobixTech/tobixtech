@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/server"
-import { createServiceClient } from "@/lib/supabase/service"
+import { createClient as createPublicClient } from "@supabase/supabase-js"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Link from "next/link"
@@ -30,11 +30,21 @@ interface Faculty {
   border_class: string
 }
 
-// Generate static slugs - use service client (no cookies needed at build time)
+// Enumerate public slugs at build time with the same RLS boundary as public pages.
 export async function generateStaticParams() {
-  const supabase = createServiceClient()
-  const { data: departments } = await supabase.from("departments").select("name")
-  
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  if (!url || !key) return []
+  const supabase = createPublicClient(url, key, {
+    auth: { autoRefreshToken: false, persistSession: false, detectSessionInUrl: false },
+  })
+  const { data: departments, error } = await supabase.from("departments").select("name")
+  // Slugs remain available on demand if the public catalogue is temporarily unavailable at build time.
+  if (error) {
+    console.warn("Admissions catalogue unavailable during prebuild; rendering departments on demand.")
+    return []
+  }
+
   return (departments ?? []).map((d) => ({
     slug: d.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-+$/, ""),
   }))

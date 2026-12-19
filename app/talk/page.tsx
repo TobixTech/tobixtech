@@ -190,6 +190,8 @@ export default async function TalkIndexPage() {
 
           <nav aria-label="Discussion topics" className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-white/10 py-2">
             <Link href="/talk" aria-current="page" className="inline-flex min-h-11 items-center border-b-2 border-cyan-300 text-sm font-semibold text-cyan-200">All topics</Link>
+            {process.env.UNIBIX_ANONYMOUS_TALK_ENABLED === "1" && <Link href="/talk/anonymous" className="inline-flex min-h-11 items-center text-sm font-medium text-cyan-200">Anonymous Talk</Link>}
+            {process.env.UNIBIX_MARKETPLACE_ENABLED === "1" && <Link href="/marketplace" className="inline-flex min-h-11 items-center text-sm font-medium text-cyan-200">Buy/Sell</Link>}
             {Object.entries(CATEGORY_META).map(([key, meta]) => (
               <Link key={key} href={`/talk/category/${key}`} className="inline-flex min-h-11 items-center text-sm font-medium text-slate-300 hover:text-cyan-200">
                 {meta.label}

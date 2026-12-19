@@ -1,3 +1,6 @@
+import { StudyPartnerEntry } from "@/components/study-partner-entry"
+import { UniBixStudyRecommendation } from "@/components/unibix-study-recommendation"
+import { launchEnabled } from "@/lib/unibix/launch-controls"
 import type { Metadata } from "next"
 import { listPublishedExams } from "@/lib/exam-practice"
 import { listDepartmentNames } from "@/lib/student-resources"
@@ -39,6 +42,10 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic"
 
 export default async function Page() {
-  const [exams, departmentOptions] = await Promise.all([listPublishedExams(), listDepartmentNames()])
-  return <ExamPracticeClient initialExams={exams} departmentOptions={departmentOptions} contributionsEnabled={process.env.LEARNING_CONTRIBUTIONS_ENABLED === "true"} />
+  const [exams, departmentOptions, weekly] = await Promise.all([listPublishedExams(), listDepartmentNames(), launchEnabled("weeklyCbt").catch(()=>false)])
+  return <>
+    <StudyPartnerEntry/><div className="px-4"><UniBixStudyRecommendation activity="practice"/></div>
+    {weekly && <div className="mx-auto max-w-5xl px-4 py-3"><a href="/weekly-cbt" className="font-semibold underline">Weekly CBT challenge</a></div>}
+    <ExamPracticeClient initialExams={exams} departmentOptions={departmentOptions} contributionsEnabled={process.env.LEARNING_CONTRIBUTIONS_ENABLED === "true"} />
+  </>
 }

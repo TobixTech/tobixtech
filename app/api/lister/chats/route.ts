@@ -46,8 +46,12 @@ export async function GET(req: NextRequest) {
       .from("chat_histories")
       .select("agreed_price, agreement_code, student_name, accommodation_name")
       .eq("session_id", sessionId)
+      .is("auth_user_id", null)
+      .is("booking_flow", null)
       .eq("accommodation_id", accommodationId)
       .maybeSingle()
+
+    if (!chat) return Response.json({ error: "Chat unavailable" }, { status: 404 })
 
     const { data: messages } = await db
       .from("student_lister_messages")
@@ -61,6 +65,8 @@ export async function GET(req: NextRequest) {
       .from("chat_histories")
       .update({ lister_unread: 0 })
       .eq("session_id", sessionId)
+      .is("auth_user_id", null)
+      .is("booking_flow", null)
       .eq("accommodation_id", accommodationId)
 
     return Response.json({
@@ -78,6 +84,8 @@ export async function GET(req: NextRequest) {
     .from("chat_histories")
     .select("session_id, accommodation_id, accommodation_name, student_name, agreed_price, agreement_code, agent_joined_at, lister_unread, updated_at")
     .in("accommodation_id", accommodationIds)
+    .is("auth_user_id", null)
+    .is("booking_flow", null)
     .eq("phase", "agent")
     .order("updated_at", { ascending: false })
 
@@ -95,6 +103,13 @@ export async function POST(req: NextRequest) {
   const apps = await listerApplications(db, token)
   const app = apps.find((a) => a.accommodation_id === accommodationId)
   if (!app) return Response.json({ error: "Not authorized for this chat" }, { status: 403 })
+
+  const { data: chat, error: lookupError } = await db
+    .from("chat_histories").select("id")
+    .eq("session_id", sessionId).eq("accommodation_id", accommodationId)
+    .eq("phase", "agent").eq("lister_application_id", app.id)
+    .is("auth_user_id", null).is("booking_flow", null).maybeSingle()
+  if (lookupError || !chat) return Response.json({ error: "Chat unavailable" }, { status: 404 })
 
   // Moderate: block off-platform payment / contact-poaching attempts.
   const verdict = moderateMessage(body)
@@ -135,6 +150,8 @@ export async function POST(req: NextRequest) {
     .from("chat_histories")
     .update({ student_unread: 1, updated_at: new Date().toISOString() })
     .eq("session_id", sessionId)
+    .is("auth_user_id", null)
+    .is("booking_flow", null)
     .eq("accommodation_id", accommodationId)
 
   return Response.json({ ok: true, message: inserted })

@@ -1,5 +1,7 @@
 import type { createServiceClient } from "@/lib/supabase/service"
 import { officialSchool } from "./identity"
+import { catalogueSearch } from "./catalogue-search"
+import { publishedExamGuideLinks, type ExamGuideLink } from "@/lib/cbt/companion-guide-links"
 
 const pageSize=30
 const searchPattern=/^[\p{L}\p{N} &'.-]*$/u
@@ -19,21 +21,23 @@ export async function examCataloguePage(db:ReturnType<typeof createServiceClient
   if(query.semester)request=request.eq("semester",query.semester)
   if(query.department)request=request.ilike("department","%"+query.department+"%")
   if(query.search){
-    // OR only receives characters restricted by the pattern above (no PostgREST grammar or wildcards).
-    const code=query.search.replace(/^([A-Z]{2,8})\s*[- ]?\s*(\d{2,4})$/i,"$1 $2")
-    const variants=[...new Set([query.search,code,code.replace(/\s+/g,"")])]
-    request=request.or(["title.ilike.%"+query.search+"%",...variants.map(v=>"course_code.ilike.%"+v+"%")].join(","))
+    const expression=catalogueSearch(query.search)
+    if(!expression)return { rows:[], nextOffset:null }
+    request=request.or(expression)
   }
   if(query.sort==="course")request=request.order("course_code",{ascending:true,nullsFirst:false}).order("title",{ascending:true})
   else if(query.sort==="questions")request=request.order("total_questions",{ascending:false})
   else request=request.order("created_at",{ascending:false})
   const {data,error}=await request.order("id").range(query.offset,query.offset+pageSize)
   if(error)throw error
-  const rows=(data??[]).slice(0,pageSize).map(row=>({
+  const pageRows=(data??[]).slice(0,pageSize)
+  const guides=await publishedExamGuideLinks(db,pageRows.map(row=>row.id)).catch(()=>new Map<string,ExamGuideLink[]>())
+  const rows=pageRows.map(row=>({
     id:row.id,title:row.title,code:row.course_code||"CBT",frozen:row.is_frozen===true,
     visual:false, // The attempt route verifies question figures and returns the approved web fallback.
     level:String(row.level??"").replace(/ Level$/i,""),semester:row.semester??"",department:row.department??"",
     questions:row.total_questions,minutes:row.duration_minutes??0,
+    studyGuides:(guides.get(row.id)??[]).map(({id,title})=>({id,title})),
   }))
   return {rows,nextOffset:(data?.length??0)>pageSize?query.offset+pageSize:null}
 }

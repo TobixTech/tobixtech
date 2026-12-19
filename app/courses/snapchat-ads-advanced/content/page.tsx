@@ -9,7 +9,6 @@ import { Badge } from "@/components/ui/badge"
 import { Separator } from "@/components/ui/separator"
 import { ModuleSurvey } from "@/components/module-survey"
 import { FinalSurvey } from "@/components/final-survey"
-import { CertificateGenerator } from "@/components/certificate-generator"
 import { CourseContentWithAI } from "@/components/course-content-with-ai"
 import {
   ChevronLeft,
@@ -775,8 +774,6 @@ export default function SnapchatAdsAdvancedContent() {
   const [completedModules, setCompletedModules] = useState<number[]>([])
   const [showSurvey, setShowSurvey] = useState(false)
   const [showFinalSurvey, setShowFinalSurvey] = useState(false)
-  const [showCertificate, setShowCertificate] = useState(false)
-  const [surveyAnswers, setSurveyAnswers] = useState<Record<string, any>>({})
 
   useEffect(() => {
     // Check if user has access
@@ -826,12 +823,6 @@ export default function SnapchatAdsAdvancedContent() {
     }
   }
 
-  const handleFinalSurveyComplete = (answers: any) => {
-    setSurveyAnswers({ ...surveyAnswers, final: answers })
-    setShowFinalSurvey(false)
-    setShowCertificate(true)
-  }
-
   const handleModuleSelect = (moduleIndex: number) => {
     if (moduleIndex <= completedModules.length) {
       setCurrentModule(moduleIndex)
@@ -840,19 +831,9 @@ export default function SnapchatAdsAdvancedContent() {
     }
   }
 
-  if (showCertificate) {
-    return (
-      <CertificateGenerator
-        courseName="Snapchat Ads Advanced"
-        studentName="Course Participant"
-        completionDate={new Date().toLocaleDateString()}
-        courseId="snapchat-ads-advanced"
-      />
-    )
-  }
-
   if (showFinalSurvey) {
-    return <FinalSurvey courseName="Snapchat Ads Advanced" onComplete={handleFinalSurveyComplete} />
+    return <FinalSurvey courseId="snapchat-ads-advanced" courseName="Snapchat Ads Advanced"
+      questions={courseModules.flatMap(module=>module.survey)} onBack={()=>setShowFinalSurvey(false)}/>
   }
 
   if (showSurvey) {

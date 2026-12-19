@@ -1,6 +1,9 @@
-import { type NextRequest, NextResponse } from "next/server"
+import { verifyAdminSession } from "@/lib/admin-auth"
 import { createServiceClient } from "@/lib/supabase/service"
 import { executeMerge, pickSurvivor } from "@/lib/merge-core"
+
+const reply = (body: object, status = 200) =>
+  Response.json(body, { status, headers: { "Cache-Control": "private, no-store" } })
 
 // Strip only a trailing "-N" slot suffix ("TBX-EWFDB-1" → "TBX-EWFDB").
 // Never split on the first dash — group codes already contain one.
@@ -12,16 +15,13 @@ function toGroupCode(raw: string): string {
 /**
  * GET  /api/admin/merge — list every pending/recent merge proposal
  * POST /api/admin/merge — admin force-merge two groups (bypasses student accept)
- *
- * NB: this route lives under /api/admin/* but does not gate on auth.
- * Pair it with your existing admin middleware/cookie-gate. For now we
- * trust the same admin login layer the rest of the dashboard uses.
  */
 
 export async function GET() {
+  if (!(await verifyAdminSession()).valid) return reply({ error: "Forbidden" }, 403)
   try {
     const db = createServiceClient()
-    const { data: proposals } = await db
+    const { data: proposals, error } = await db
       .from("merge_proposals")
       .select(
         `
@@ -35,14 +35,18 @@ export async function GET() {
       .order("created_at", { ascending: false })
       .limit(100)
 
-    return NextResponse.json({ ok: true, proposals: proposals ?? [] })
+    if (error) throw error
+    return reply({ ok: true, proposals: proposals ?? [] })
   } catch (e) {
     console.error("[admin/merge GET] error:", e)
-    return NextResponse.json({ ok: false, error: "server_error" }, { status: 500 })
+    return reply({ ok: false, error: "server_error" }, 500)
   }
 }
 
-export async function POST(req: NextRequest) {
+export async function POST(req: Request) {
+  if (req.headers.get("origin") !== new URL(req.url).origin || req.headers.get("sec-fetch-site") === "cross-site")
+    return reply({ error: "Forbidden" }, 403)
+  if (!(await verifyAdminSession()).valid) return reply({ error: "Forbidden" }, 403)
   try {
     const body = (await req.json().catch(() => ({}))) as {
       sourceGroupId?: string
@@ -68,7 +72,7 @@ export async function POST(req: NextRequest) {
         db.from("booking_groups").select("id, group_code, status, current_occupants, created_at").eq("group_code", codeB).maybeSingle(),
       ])
       if (!gA || !gB) {
-        return NextResponse.json({ ok: false, error: "group_not_found" }, { status: 404 })
+        return reply({ ok: false, error: "group_not_found" }, 404)
       }
       const picked = pickSurvivor(
         gA as Parameters<typeof pickSurvivor>[0],
@@ -81,7 +85,7 @@ export async function POST(req: NextRequest) {
     }
 
     if (!survivorId || !loserId) {
-      return NextResponse.json({ ok: false, error: "groups_required" }, { status: 400 })
+      return reply({ ok: false, error: "groups_required" }, 400)
     }
 
     const { data: survivor } = await db
@@ -91,7 +95,7 @@ export async function POST(req: NextRequest) {
       .maybeSingle()
 
     if (!survivor?.accommodation_id) {
-      return NextResponse.json({ ok: false, error: "survivor_not_found" }, { status: 404 })
+      return reply({ ok: false, error: "survivor_not_found" }, 404)
     }
 
     const { data: listing } = await db
@@ -101,7 +105,7 @@ export async function POST(req: NextRequest) {
       .maybeSingle()
 
     if (!listing || listing.occupancy_mode === "solo") {
-      return NextResponse.json({ ok: false, error: "listing_not_mergeable" }, { status: 400 })
+      return reply({ ok: false, error: "listing_not_mergeable" }, 400)
     }
 
     const result = await executeMerge({
@@ -112,14 +116,14 @@ export async function POST(req: NextRequest) {
       performedBy: "admin",
     })
 
-    if (!result.ok) return NextResponse.json({ ok: false, error: result.reason }, { status: 400 })
-    return NextResponse.json({
+    if (!result.ok) return reply({ ok: false, error: result.reason }, 400)
+    return reply({
       ok: true,
       survivorCode: result.survivorCode,
       autoPickedSurvivor: autoPickSurvivor,
     })
   } catch (e) {
     console.error("[admin/merge POST] error:", e)
-    return NextResponse.json({ ok: false, error: "server_error" }, { status: 500 })
+    return reply({ ok: false, error: "server_error" }, 500)
   }
 }

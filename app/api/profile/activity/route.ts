@@ -20,7 +20,7 @@ export async function POST(request:Request){
  if(kind==="interest"){
   const category=typeof body.category==="string"?body.category as InterestType:""
   const value=typeof body.value==="string"?body.value.trim().slice(0,160):""
-  if(!allowed.has(category)||!value)return NextResponse.json({error:"Invalid interest"},{status:400})
+  if(!category||!allowed.has(category)||!value)return NextResponse.json({error:"Invalid interest"},{status:400})
   const interests=(profile.interests&&typeof profile.interests==="object"&&!Array.isArray(profile.interests)?profile.interests:{}) as Record<string,string[]>
   const field=category+"s"
   const existing=Array.isArray(interests[field])?interests[field]:[]

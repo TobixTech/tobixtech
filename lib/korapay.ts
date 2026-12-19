@@ -259,3 +259,30 @@ export function verifyKorapaySignature(
     return false
   }
 }
+
+/** Read-only authoritative provider result. Never returns payment instrument or customer fields. */
+export async function queryKorapayCharge(reference: string) {
+  const secret = process.env.KORAPAY_SECRET_KEY
+  if (!secret) throw new Error("Korapay is not configured")
+
+  const response = await fetch(`${BASE_URL}/charges/${encodeURIComponent(reference)}`, {
+    headers: { Authorization: `Bearer ${secret}`, Accept: "application/json" },
+    cache: "no-store",
+    redirect: "error",
+    signal: AbortSignal.timeout(5_000),
+  })
+  if (!response.ok) throw new Error("Korapay charge lookup failed")
+
+  const result = await response.json()
+  if (result?.status !== true || !result.data || typeof result.data !== "object") {
+    throw new Error("Korapay charge lookup returned an invalid response")
+  }
+
+  return {
+    reference: result.data.reference,
+    status: result.data.status,
+    amount: result.data.amount,
+    amountPaid: result.data.amount_paid,
+    currency: result.data.currency,
+  }
+}

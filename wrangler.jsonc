@@ -1,0 +1,54 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tobixfuoye-cloudflare",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-08",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public",
+    "fetch_redirect_error"
+  ],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "r2_buckets": [
+    {
+      "binding": "PRIVATE_BOOKING_PHOTOS",
+      "bucket_name": "tobixfuoye-private-booking-photos"
+    }
+  ],
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "tobixfuoye-cloudflare"
+    }
+  ],
+  "keep_vars": true,
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false,
+      "persist": true
+    }
+  },
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://hvilzrdcdcgtbxkkbjag.supabase.co",
+    "R2_ACCOUNT_ID": "72a7046a14b858746d0a91d0949f72f0",
+    "R2_BUCKET": "tobixfuoye-media",
+    "UNIBIX_MOBILE_MODE": "live",
+    "UNIBIX_RELEASE_MANAGEMENT": "1",
+    "UNIBIX_OFFLINE_CBT_ENABLED": "1",
+    "UNIBIX_ROOMMATES_ENABLED": "1",
+    "UNIBIX_APP_SUPPORT_ENABLED": "1",
+    "UNIBIX_TALK_NATIVE_WRITES": "1",
+    "UNIBIX_ANONYMOUS_TALK_ENABLED": "1",
+    "UNIBIX_MARKETPLACE_ENABLED": "1",
+    "UNIBIX_NATIVE_DROPS_ENABLED": "1",
+    "UNIBIX_AUTOMATIC_PUSH_NOT_BEFORE": "pending-cutover",
+    "UNIBIX_SHARED_BOOKING_INTAKE_ENABLED": "1",
+    "UNIBIX_SHARED_BOOKING_ISSUANCE_ENABLED": "1"
+  }
+}

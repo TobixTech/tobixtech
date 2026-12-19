@@ -1,3 +1,4 @@
+import { AskYourAi } from "@/components/unibix/ask-your-ai"
 import type { Metadata } from "next"
 import { headers } from "next/headers"
 import { isDownloadPageView } from "@/lib/unibix/analytics-filters"
@@ -38,13 +39,13 @@ export default async function UniBixDownload() {
       { "@type": "ListItem", position: 2, name: "UniBix", item: canonical },
     ],
   }
-  const schema = current ? {
+  const schema = {
     "@context": "https://schema.org", "@type": "SoftwareApplication", "@id": canonical + "#app",
-    name: "UniBix", url: canonical, description, applicationCategory: "EducationalApplication",
-    operatingSystem: "Android", softwareVersion: current.version, fileSize: size,
-    downloadUrl: current.url, image: "https://tobixfuoye.com.ng" + icon,
+    name: "UniBix", url: canonical, subjectOf: { "@id": "https://unibix.com.ng/#website" }, description, applicationCategory: "EducationalApplication",
+    operatingSystem: "Android", ...(current ? { softwareVersion: current.version, fileSize: size, downloadUrl: current.url } : {}),
+    image: "https://tobixfuoye.com.ng" + icon,
     publisher: { "@type": "Organization", "@id": "https://tobixfuoye.com.ng#educational-organization", name: "Tobix Tech" }, inLanguage: "en-NG",
-  } : null
+  }
 
   if (isDownloadPageView(await headers())) trackUniBix("page_view")
   return (
@@ -56,7 +57,7 @@ export default async function UniBixDownload() {
           <li className="flex items-center gap-2"><span aria-hidden="true">›</span><span aria-current="page" className="font-semibold text-foreground">UniBix</span></li>
         </ol>
       </nav>
-      {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
 
       <section className="relative isolate overflow-hidden rounded-[2rem] border border-cyan-900/15 bg-[#0c1a25] p-5 text-white sm:p-10 lg:p-12" aria-labelledby="unibix-title">
         <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-[54%] opacity-50" style={{ background: "radial-gradient(ellipse at 85% 30%, #145463 0, transparent 67%), repeating-linear-gradient(135deg, transparent 0px 28px, #ffffff11 29px 30px)" }} />
@@ -77,7 +78,7 @@ export default async function UniBixDownload() {
           <div className="w-full lg:w-64">
             {current ? (
               <>
-                <a href={current.url} className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-cyan-300 px-6 font-bold text-[#09202a] shadow-lg hover:bg-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200">
+                <a href={new URL(current.url).pathname} className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-cyan-300 px-6 font-bold text-[#09202a] shadow-lg hover:bg-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200">
                   <ArrowDownToLine className="size-5" aria-hidden="true" /> Install for Android
                 </a>
                 <p className="mt-3 text-center text-xs font-medium text-slate-300">Direct APK · {size}</p>
@@ -143,6 +144,7 @@ export default async function UniBixDownload() {
         </ol>
         <p className="mt-4 flex items-start gap-2 text-sm font-medium"><Check className="mt-0.5 size-4 shrink-0 text-cyan-700 dark:text-cyan-300" aria-hidden="true" /> Already have the official UniBix app? Install the update over it without uninstalling.</p>
       </section>}
+      <div className="mt-8"><AskYourAi /></div>
       <p className="mt-8 text-center text-xs text-muted-foreground">UniBix counts visits and download starts in aggregate, without tracking cookies.</p>
     </main>
   )

@@ -4,12 +4,14 @@ import { ArrowLeft, Building2, ShieldCheck } from "lucide-react"
 import { createServiceClient } from "@/lib/supabase/service"
 import { calculatePricing, formatNaira, getActiveFeeSettings } from "@/lib/payment-pricing"
 import { detectAgreedRent } from "@/lib/agreement-code"
-import BankReceiptForm, { CopyAccountNumber } from "./receipt-form"
+import { BOOKING_UUID, verifiedBookingUser } from "@/lib/booking-owner"
+import BankReceiptForm, { BankPaymentSignIn, CopyAccountNumber } from "./receipt-form"
 
 export const dynamic = "force-dynamic"
 
 export default async function BankPaymentPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
+  if (!BOOKING_UUID.test(id)) notFound()
   const db = createServiceClient()
   const { data: payment } = await db
     .from("booking_payments")
@@ -21,9 +23,16 @@ export default async function BankPaymentPage({ params }: { params: Promise<{ id
 
   const { data: code } = await db
     .from("agreement_codes")
-    .select("code, accommodation_id, accommodation_name, occupant_name, share_amount, negotiated_price, payment_status, session_id")
+    .select("code, accommodation_id, accommodation_name, auth_user_id, share_amount, negotiated_price, payment_status, session_id, group_id")
     .eq("id", payment.agreement_code_id)
     .maybeSingle()
+
+  if (payment.agreement_code_id && (!code || code.code !== payment.person_code || code.group_id !== payment.group_id)) notFound()
+  if (code?.auth_user_id) {
+    const viewer = await verifiedBookingUser()
+    if (!viewer) return <BankPaymentSignIn />
+    if (viewer.id !== code.auth_user_id) notFound()
+  }
 
   let displayPayment = payment
   if (

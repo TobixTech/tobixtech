@@ -1,3 +1,4 @@
+import { launchEnabled } from "@/lib/unibix/launch-controls"
 import { aiReplyApi, isAiReplyAction } from "@/lib/unibix/ai-reply-api"
 import { trackUniBix } from "@/lib/unibix/analytics"
 import { isPushAction,pushApi } from "@/lib/unibix/push-api"
@@ -54,6 +55,19 @@ export async function POST(request:Request){
     const owner=await ownedProfile(db,id)
     if(!owner||owner.auth_user_id!==id.userId)return bad(403)
 
+    if(action==="study-sync"){
+      const {rows,cursor}=v
+      if(!Array.isArray(rows)||rows.length>100||typeof cursor!=="number"||!Number.isSafeInteger(cursor)||cursor<0||
+        rows.some(x=>!object(x)||typeof x.day!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(x.day)||typeof x.event!=="string"||x.event.length>110))return bad()
+      const {data,error}=await db.rpc("study_sync",{p_owner:id.userId,p_cursor:cursor,p_rows:rows})
+      return error||!Array.isArray(data)?bad(503):mobileReply({rows:data})
+    }
+    const campusHousing=(action==="campus-list"||action==="campus-detail")&&v.p_section==="housing"
+    const housingAction=campusHousing||isRoommatesAction(action)||isAccommodationPaymentsAction(action)||
+      isAccommodationBookingAction(action)||isHostelReportAction(action)||isRoomReviewAction(action)
+    if(housingAction&&!await launchEnabled("accommodations",db))
+      return mobileReply({error:"Accommodation in UniBix is paused."},404)
+
     if(action==="campus-list"||action==="campus-detail"){
       if(!["news","talk","housing"].includes(String(v.p_section))||(action==="campus-detail"&&!uuid(v.p_id)))return bad()
       return mobileReply(await campus(db,v.p_section as "news"|"talk"|"housing",action==="campus-detail"?String(v.p_id):undefined))
@@ -64,7 +78,7 @@ export async function POST(request:Request){
     if(isAccommodationPaymentsAction(action)) return await accommodationPaymentsApi(db,id,owner,action,v)
     if(isAccommodationBookingAction(action)) return await accommodationBookingApi(db,id,owner,action,v)
     if(isAiReplyAction(action)) return await aiReplyApi(db,id.userId,v)
-    if(isTobixAiAction(action)) return await tobixAiApi(db,id,owner,action,v,request.signal)
+    if(isTobixAiAction(action)) return await tobixAiApi(db,id,owner,action,v,request.signal,request.headers.get("accept")==="application/x-ndjson")
     if(isOfflineCbtAction(action)) return await offlineCbtApi(db,id,owner,action,v)
     if(action==="cbt-history")return mobileReply(await cbtHistory(db,owner.id))
     if(isHostelReportAction(action))return await hostelReportApi(db,id,owner,action,v)

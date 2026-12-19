@@ -55,12 +55,18 @@ test('actual offline API preserves legacy array and opt-in page 2',async()=>{
  process.env.UNIBIX_OFFLINE_CBT_ENABLED='1'
  const uid='11111111-1111-4111-8111-111111111111'
  const rows=Array.from({length:81},(_,i)=>({id:'id'+i,version:1,title:'Title',course_code:'TEST 101',summary:'',question_count:20}))
- const db={from(){return this},select(){return this},eq(){return this},order(){return this},range(a,b){return {data:rows.slice(a,b+1)}}}
+ const db={from(){return this},select(){return this},eq(){return this},lte(k,n){assert.equal(k,"question_count");assert.equal(n,60);return this},order(){return this},limit(n){return {data:rows.slice(0,n)}},range(a,b){return {data:rows.slice(a,b+1)}}}
  const list=async input=>offlineCbtApi(db,{userId:uid},{auth_user_id:uid},'offline-cbt-list',input)
  assert.equal((await (await list({})).json()).length,80)
  const a=await (await list({p_page:0})).json(),b=await (await list({p_page:a.nextPage})).json()
  assert.equal(new Set([...a.items,...b.items].map(x=>x.id)).size,81)
  assert.equal(b.nextPage,null)
+ assert.equal(b.rows.length,30)
+ assert.equal(b.nextCursor,rows[29].id)
+ const mobile=await (await list({p_page:1,p_search:"",p_max:100})).json()
+ assert.deepEqual(mobile.rows,b.rows)
+ assert.equal(mobile.items,undefined)
+ assert.equal(mobile.nextCursor,b.nextCursor)
  assert.equal((await list({p_page:-1})).status,400)
 })
 import {plan} from './plan.mjs'

@@ -1,4 +1,7 @@
 import { createClient } from "@/lib/supabase/server"
+import { createServiceClient } from "@/lib/supabase/service"
+import { readHousingReceipt } from "@/lib/unibix/housing-receipt"
+import { ownsPaidBookingSlot, verifiedBookingUser } from "@/lib/booking-owner"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import BookingStatusClient from "./booking-status-client"
@@ -37,19 +40,6 @@ type Slot = {
   paid_at: string | null
 }
 
-type PaymentReceipt = {
-  reference: string | null
-  amount: number
-  currency: string
-  status: string
-  paid_at: string | null
-  rent_amount: number | null
-  platform_fee_amount: number | null
-  vat_amount: number | null
-  processing_fee_amount: number | null
-  lister_commission_amount: number | null
-  lister_payout_amount: number | null
-}
 
 type Accommodation = {
   id: string
@@ -94,7 +84,7 @@ function parseCode(input: string): { groupCode: string; slotNumber: number | nul
  *   - a slot code   ("TBX-EWFDB-2") — normalised to the group code
  *   - a legacy bare agreement_code that has no group_id yet
  */
-async function lookupGroup(input: string): Promise<BookingGroup | null> {
+async function lookupGroupUnchecked(input: string): Promise<BookingGroup | null> {
   const supabase = await createClient()
   const { groupCode, slotNumber: _slot } = parseCode(input)
 
@@ -124,6 +114,22 @@ async function lookupGroup(input: string): Promise<BookingGroup | null> {
   }
 
   return null
+}
+
+async function lookupGroup(input: string): Promise<BookingGroup | null> {
+  const group = await lookupGroupUnchecked(input)
+  if (!group || group.max_occupants < 2) return group
+  const db = createServiceClient()
+  const { data: issued, error } = await db.from("verified_shared_booking_issuances")
+    .select("requester_agreement,recipient_agreement").eq("group_id",group.id).maybeSingle()
+  if (error) return null
+  if (!issued) return group
+  const user = await verifiedBookingUser()
+  if (!user) return null
+  const { data: ownSlot, error: slotError } = await db.from("agreement_codes").select("id")
+    .in("id",[issued.requester_agreement,issued.recipient_agreement]).eq("group_id",group.id)
+    .eq("auth_user_id",user.id).eq("code",input.trim().toUpperCase()).maybeSingle()
+  return !slotError && ownSlot ? group : null
 }
 
 export async function generateMetadata({
@@ -157,7 +163,7 @@ export default async function BookingStatusPage({
 
   const supabase = await createClient()
 
-  const [{ data: slots }, { data: accommodation }, { data: botSetting }, { data: paymentReceipt }] = await Promise.all([
+  const [{ data: slots }, { data: accommodation }, { data: botSetting }] = await Promise.all([
     supabase
       .from("agreement_codes")
       .select(
@@ -176,14 +182,6 @@ export default async function BookingStatusPage({
       .from("site_settings")
       .select("value")
       .eq("key", "tobix_bot_whatsapp")
-      .maybeSingle(),
-    supabase
-      .from("booking_payments")
-      .select("reference, amount, currency, status, paid_at, rent_amount, platform_fee_amount, vat_amount, processing_fee_amount, lister_commission_amount, lister_payout_amount")
-      .eq("group_id", group.id)
-      .in("status", ["paid", "successful", "completed"])
-      .order("paid_at", { ascending: false })
-      .limit(1)
       .maybeSingle(),
   ])
 
@@ -217,6 +215,14 @@ export default async function BookingStatusPage({
     return legacyMatch ?? null
   })()
 
+  const viewer = await verifiedBookingUser().catch(() => null)
+  const canManageBooking = viewer
+    ? await ownsPaidBookingSlot(createServiceClient(), viewer.id, group.id).catch(() => false)
+    : false
+  const paymentReceipt = viewer && personalSlot && personalSlot.code === enteredCode
+    ? await readHousingReceipt(createServiceClient(), viewer.id, personalSlot.id)
+    : null
+
   // Effective listing constraints. Legacy listings without occupancy_mode
   // default to 'both' so existing bookings keep working.
   const listingMaxRoommates = Math.max(
@@ -245,7 +251,7 @@ export default async function BookingStatusPage({
         personalSlotNumber={personalSlotNumber}
         tobixBotWhatsapp={tobixBotWhatsapp}
         mergedFromCode={wasMerged ? parsedGroupCode : undefined}
-        paymentReceipt={(paymentReceipt as PaymentReceipt | null) ?? null}
+        paymentReceipt={paymentReceipt}
       />
       <BookingExtrasPanel
         groupId={group.id}
@@ -255,6 +261,7 @@ export default async function BookingStatusPage({
         groupTotalPrice={group.total_price}
         listingMaxRoommates={listingMaxRoommates}
         occupancyMode={occupancyMode}
+        bookingToolsAccess={canManageBooking ? "allowed" : viewer ? "unavailable" : "sign-in"}
         personalSlot={personalSlot}
         allSlots={slotList}
         tobixBotWhatsapp={tobixBotWhatsapp}

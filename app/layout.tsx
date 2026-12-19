@@ -218,11 +218,13 @@ export default function RootLayout({
         })}} />
 
         {/* WebSite Schema with SearchAction */}
-        <Script id="schema-website" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        <script id="schema-website" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
-          name: "Tobix Technology",
+          "@id": `${BASE_URL}/#website`,
+          name: "TobixFuoye",
           url: BASE_URL,
+          mentions: [{ "@id": `${BASE_URL}/unibix#app` }, { "@id": "https://unibix.com.ng/#website" }],
           description: "FUOYE student tools — AI accommodation finder, cut-off marks, JAMB guide — plus web development and digital marketing courses by Ikeh Dominion.",
           inLanguage: "en-NG",
           potentialAction: { "@type": "SearchAction", target: { "@type": "EntryPoint", urlTemplate: `${BASE_URL}/admission?q={search_term_string}` }, "query-input": "required name=search_term_string" },

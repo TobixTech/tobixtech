@@ -1,7 +1,21 @@
 "use client"
 
 import { useRef, useState } from "react"
+import { useRouter } from "next/navigation"
 import { Check, CheckCircle2, Copy, FileCheck2, Loader2, UploadCloud } from "lucide-react"
+import { EmailGateModal } from "@/components/email-gate-modal"
+
+export function BankPaymentSignIn() {
+  const [open, setOpen] = useState(false)
+  const router = useRouter()
+  return <main className="mx-auto max-w-xl px-4 py-10">
+    <h1 className="text-2xl font-bold">Sign in to open your bank transfer</h1>
+    <p className="mt-3 text-muted-foreground">Use the same verified student email you use in UniBix.</p>
+    <button type="button" onClick={() => setOpen(true)}
+      className="mt-5 min-h-11 rounded-xl bg-cyan-300 px-4 font-semibold text-slate-950">Verify my student email</button>
+    {open && <EmailGateModal context="booking" onComplete={() => { setOpen(false); router.refresh() }} />}
+  </main>
+}
 
 export default function BankReceiptForm({
   paymentId,
@@ -60,7 +74,7 @@ export default function BankReceiptForm({
     )
   }
 
-  if (submitted) {
+  if (submitted && status !== "rejected") {
     return (
       <section className="rounded-3xl border border-amber-200/15 bg-amber-200/[0.06] p-5 sm:p-6">
         <div className="flex items-start gap-3">

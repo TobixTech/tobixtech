@@ -163,7 +163,7 @@ export default async function AccommodationPage() {
         </Link>
         <AccommodationStudyLink />
       </div>
-      <AccommodationClient accommodations={listings} />
+      <AccommodationClient accommodations={listings} sharedBookingEnabled={process.env.UNIBIX_SHARED_BOOKING_INTAKE_ENABLED === "1"} />
     </>
   )
 }

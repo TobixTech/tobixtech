@@ -31,6 +31,8 @@ export async function POST(req: NextRequest) {
     .from("chat_histories")
     .select("id, agreed_price, lister_application_id")
     .eq("session_id", sessionId)
+    .is("auth_user_id", null)
+    .is("booking_flow", null)
     .eq("accommodation_id", accommodationId)
     .maybeSingle()
   if (chatLookupError) {

@@ -26,17 +26,17 @@ function noticeFor(x: unknown): Notice | null {
   return x==="set" || x==="post" || x==="result" ? notices[x] : null
 }
 
-export async function dispatchCbtPushBatch(db: Pick<SupabaseClient, "rpc">, send: Sender) {
+export async function dispatchCbtPushBatch(db: Pick<SupabaseClient, "rpc">, send: Sender, cutoff?: string) {
   // Independent per-feature rollout switches live in the cron entrypoint.
   if (!await send.canAuthenticate()) return { ready: false, claimed: 0, recorded: 0 }
-  const batch = await db.rpc("unibix_cbt_push_claim",{p_limit:12})
+  const batch = await (cutoff === undefined ? db.rpc("unibix_cbt_push_claim",{p_limit:12}) : db.rpc("unibix_cbt_push_claim_since",{p_limit:12,p_not_before:cutoff}))
   if (batch.error || !Array.isArray(batch.data) || batch.data.length > 12 || !batch.data.every(job)) {
     return { ready: false, claimed: 0, recorded: 0 }
   }
   let recorded = 0
   async function deliver(item: Job) {
     const refs = {p_event:item.event_id,p_device:item.device_id,p_claim:item.claim_id}
-    const target = await db.rpc("unibix_cbt_push_target",refs)
+    const target = await (cutoff === undefined ? db.rpc("unibix_cbt_push_target",refs) : db.rpc("unibix_cbt_push_target_since",{...refs,p_not_before:cutoff}))
     // A DB failure isn't evidence that the student opted out. Let the stale claim settle unknown.
     if (target.error || !Array.isArray(target.data) || target.data.length>1) return
     let status: Status = "skipped"
@@ -46,7 +46,7 @@ export async function dispatchCbtPushBatch(db: Pick<SupabaseClient, "rpc">, send
     if (notice && typeof value?.token === "string" && tokenPattern.test(value.token)) {
       token = value.token
       try {
-        const result = await send(token,notice)
+        const result = await send(value.token,notice)
         status = result.status === "accepted" ? "accepted" : result.status === "unregistered" ? "unregistered"
           : result.status === "rejected" || result.status === "misconfigured" ? "not_sent" : "unknown"
       } catch { status = "unknown" }

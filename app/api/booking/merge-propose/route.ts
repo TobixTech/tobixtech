@@ -1,5 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
+import { ownsPaidBookingSlot, verifiedBookingUser } from "@/lib/booking-owner"
+import { verifyAdminSession } from "@/lib/admin-auth"
 import { sendRoommateMatch } from "@/lib/email"
 
 // In-memory rate limiter: max 5 proposals per source code per hour
@@ -40,6 +42,8 @@ function checkRateLimit(code: string): boolean {
  */
 export async function POST(req: NextRequest) {
   try {
+    if (req.headers.get("origin") !== req.nextUrl.origin)
+      return NextResponse.json({ ok: false, error: "booking_access_required" }, { status: 403 })
     const body = (await req.json().catch(() => ({}))) as {
       sourceCode?: string
       targetCode?: string
@@ -50,7 +54,11 @@ export async function POST(req: NextRequest) {
     if (!sourceRaw || !targetRaw) {
       return NextResponse.json({ ok: false, error: "codes required" }, { status: 400 })
     }
-    const proposedBy = body.proposedBy === "admin" ? "admin" : body.proposedBy === "ai" ? "ai" : "student"
+    const adminMode = body.proposedBy === "admin"
+    const viewer = adminMode ? null : await verifiedBookingUser()
+    if (adminMode ? !(await verifyAdminSession()).valid : !viewer)
+      return NextResponse.json({ ok: false, error: "booking_access_required" }, { status: 403 })
+    const proposedBy = adminMode ? "admin" : "student"
     
     // Rate limit check (skip for admin)
     if (proposedBy !== "admin" && !checkRateLimit(sourceRaw)) {
@@ -74,7 +82,9 @@ export async function POST(req: NextRequest) {
       db.from("booking_groups").select("id, accommodation_id, merge_locked").eq("group_code", sourceGroupCode).maybeSingle(),
       db.from("booking_groups").select("id, accommodation_id, merge_locked").eq("group_code", targetGroupCode).maybeSingle(),
     ])
-    if (!source || !target) return NextResponse.json({ ok: false, error: "group_not_found" }, { status: 404 })
+    if (!source || (viewer && !await ownsPaidBookingSlot(db, viewer.id, source.id)))
+      return NextResponse.json({ ok: false, error: "booking_access_required" }, { status: 403 })
+    if (!target) return NextResponse.json({ ok: false, error: "group_not_found" }, { status: 404 })
     if (source.accommodation_id !== target.accommodation_id) {
       return NextResponse.json({ ok: false, error: "different_listings" }, { status: 400 })
     }
@@ -82,22 +92,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: false, error: "merge_locked" }, { status: 409 })
     }
     
-    // Security: Verify source booking has at least one paid slot (skip for admin/ai)
     if (proposedBy === "student") {
-      const { data: paidSlots } = await db
-        .from("agreement_codes")
-        .select("id")
-        .eq("group_id", source.id)
-        .eq("payment_status", "paid")
-        .limit(1)
-      
-      if (!paidSlots || paidSlots.length === 0) {
-        return NextResponse.json(
-          { ok: false, error: "payment_required", message: "Complete a payment before proposing a merge." },
-          { status: 403 }
-        )
-      }
-      
       // Check for recent rejected proposals to this same target (24hr cooldown)
       const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
       const { data: recentRejected } = await db

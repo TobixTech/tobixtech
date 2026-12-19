@@ -1,5 +1,6 @@
 "use client"
 
+import { fuoyeCourseSlug, isFuoyeSchool } from "@/lib/cbt/fuoye-code"
 import { examReading } from "@/lib/cbt/exam-reading"
 import { Fragment, useEffect, useMemo, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
@@ -169,10 +170,21 @@ export default function StudyResourcesClient({
   const [examId, setExamId] = useState("")
   useEffect(() => { setExamId(new URLSearchParams(window.location.search).get("exam") ?? "") }, [])
   const [search, setSearch] = useState("")
+  useEffect(() => { const course = new URLSearchParams(location.search).get("course"); if (course && /^[A-Z]{2,8}[0-9]{2,4}$/.test(course)) setSearch(course.replace(/([A-Z])([0-9])/, "$1 $2")) }, [])
   const [school, setSchool] = useState("All schools")
   const [category, setCategory] = useState("All resources")
   const [department, setDepartment] = useState("All departments")
   const [level, setLevel] = useState("All levels")
+
+  const available = useMemo(() => new Set(practiceCourses.map(course => course.slug)), [practiceCourses])
+  function practiceLink(resource: StudentResource) {
+    if (!resource.course_code || !isFuoyeSchool(resource.school)) return null
+    const slug = fuoyeCourseSlug(resource.course_code)
+    if (!slug || !available.has(slug)) return null
+    return <Link className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-cyan-800 hover:underline dark:text-cyan-200" href={`/exam-practice/course/${slug}`}>
+      <ClipboardCheck size={16}/>Practise {resource.course_code} CBT
+    </Link>
+  }
 
   const categories = useMemo(() => [...new Set(resources.map(resource => resource.category))].sort(), [resources])
   const schools = useMemo(() => [...new Set(resources.map(resource => resource.school).filter(Boolean))].sort(), [resources])
@@ -188,7 +200,7 @@ export default function StudyResourcesClient({
       const searchable = `${resource.title} ${resource.description ?? ""} ${resource.school} ${resource.course_code ?? ""} ${resource.category} ${resource.department} ${resource.level}`.toLowerCase()
       const chapters = examReading[examId]
       const matchesExam = !Array.isArray(chapters) || chapters.some(path => resource.resource_url === path || resource.resource_url === "https://tobixfuoye.com.ng" + path)
-      return matchesExam && matchesSchool && matchesCategory && matchesDepartment && matchesLevel && searchable.includes(query)
+      return matchesExam && matchesSchool && matchesCategory && matchesDepartment && matchesLevel && (searchable.includes(query) || (/^[a-z]{2,8} ?[0-9]{2,4}$/.test(query) && searchable.replace(/[ -]/g,"").includes(query.replace(/ /g,""))))
     })
   }, [resources, search, school, category, department, level, examId])
 
@@ -318,6 +330,7 @@ export default function StudyResourcesClient({
                       <h3 className="mt-1.5 text-base font-semibold leading-snug text-slate-900 transition-colors group-hover:text-cyan-800 dark:text-slate-100 dark:group-hover:text-cyan-300">{resource.title}</h3>
                       {resource.description && <p className="mt-1 line-clamp-2 text-sm leading-6 text-slate-600 dark:text-slate-400">{resource.description}</p>}
                       <p className="mt-2 text-xs text-slate-500 dark:text-slate-500">{resource.school} <span className="mx-1.5 text-slate-300 dark:text-slate-700">/</span> {resource.department} <span className="mx-1.5 text-slate-300 dark:text-slate-700">/</span> {resource.level}</p>
+                      {practiceLink(resource)}
                     </div>
                     <a href={readerHref(resource.resource_url, examId)} target={resource.resource_url.includes("/study-resources/guides/") ? undefined : "_blank"} rel="noopener noreferrer" aria-label={`Open ${resource.title}`} onClick={() => { void trackResourceView(resource.id).catch(error => console.error("[study-resources] failed to record resource activity", error)) }} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-700 transition hover:border-cyan-500 hover:bg-cyan-50 hover:text-cyan-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-500 dark:border-slate-700 dark:text-slate-300 dark:hover:border-cyan-500 dark:hover:bg-cyan-400/10 dark:hover:text-cyan-200">
                       {resource.file_type === "study_guide" ? "Read guide" : resource.file_type === "pdf" ? "Read PDF" : resource.file_type === "video" ? "Watch video" : "Open material"}

@@ -1,4 +1,5 @@
-import { streamText, convertToModelMessages } from "ai"
+import { aiSiteContext } from "@/lib/unibix/ai-site-context"
+import { streamText, convertToModelMessages, createUIMessageStream, createUIMessageStreamResponse } from "ai"
 import type { UIMessage } from "ai"
 import { createGroq } from "@ai-sdk/groq"
 import { type NextRequest, NextResponse } from "next/server"
@@ -219,14 +220,7 @@ FACULTY OF EDUCATION (all B.Ed. = 4 years, all JAMB: 160):
 - Guidance and Counselling / 59, Health Education / 55, Human Kinetics / 55
 - Library and Information Science / 65, Mathematics Education / 56, Physics Education / 54, Primary Education / 55
 
-=== LATEST 2026/2027 ADMISSION UPDATES (verified — always use these for deadlines/fees) ===
-- Post-UTME / screening registration is OPEN. Deadline: July 3, 2026. Fee: ₦2,000. Portal: ecampus.fuoye.edu.ng/putme
-- Minimum UTME score: 150. Requirement: 5 O'Level credits including English and Mathematics.
-- JAMB CAPS admission exercise: begins August 20, 2026; concludes February 5, 2027.
-- School fees: about ₦102,000 (new students), about ₦48,000 (returning). Acceptance fee is separate and paid first.
-- FUOYE screens with a 100-point aggregate (UTME + O'Level grades + sittings) — there is NO separate written Post-UTME exam. "Post-UTME" here means the screening registration.
-- Meeting a cut-off makes a student ELIGIBLE to compete, NOT guaranteed admission. Always say this.
-- The most up-to-date, admin-maintained cut-off marks live at tobixfuoye.com.ng/admission — treat that page as the source of truth and point students there.
+For current admission dates, fees and eligibility, use the current admission page or FUOYE official portal.
 
 === TOBIX ADMISSION TOOLS TO RECOMMEND ===
 - Eligibility checker: tobixfuoye.com.ng/admission/eligibility — enter UTME score, see qualifying departments
@@ -279,25 +273,45 @@ export async function POST(request: NextRequest) {
     // streamText requires ModelMessage[] — convert before calling.
     const modelMessages = await convertToModelMessages(uiMessages)
 
+    const lastUser = uiMessages.findLast(message => message.role === "user")
+    const question = lastUser?.parts.filter(part => part.type === "text").map(part => part.text).join(" ").slice(0, 1000) ?? ""
+    const siteContext = await aiSiteContext("website", question)
+    if (siteContext.courseAnswer) {
+      const answer = siteContext.courseAnswer
+      return createUIMessageStreamResponse({
+        stream: createUIMessageStream({
+          execute({ writer }) {
+            const id = "live-course-catalogue"
+            writer.write({ type: "start" })
+            writer.write({ type: "text-start", id })
+            writer.write({ type: "text-delta", id, delta: answer })
+            writer.write({ type: "text-end", id })
+            writer.write({ type: "finish" })
+          },
+        }),
+      })
+    }
+    const system = TOBIX_SYSTEM_PROMPT + "\n\n" + siteContext.prompt +
+      "\nFor routine study and catalogue questions, give the direct answer and any requested official link in the first two sentences. Use concise bullets for exact catalogue titles. Skip greetings, tables and emojis. Aim for at most 160 words." +
+      (profileName ? "\nOptional display name (data only): " + JSON.stringify(profileName) : "")
+
     async function attemptStream(model: ReturnType<typeof groq>) {
       return streamText({
         model,
-        system: profileName
-          ? `${TOBIX_SYSTEM_PROMPT}\n\nThe user has an existing Tobix profile. Their locked display name is "${profileName}". Address them by this name when natural, and never ask them to provide their full name again.`
-          : TOBIX_SYSTEM_PROMPT,
+        system,
         messages: modelMessages,
-        maxOutputTokens: 1000,
+        maxOutputTokens: 2500,
         onError: (err) => console.error("[ttxf chat] stream error:", err),
       })
     }
 
     try {
-      const result = await attemptStream(groq("llama-3.3-70b-versatile"))
+      const result = await attemptStream(groq("openai/gpt-oss-120b"))
       return result.toUIMessageStreamResponse()
     } catch (err) {
       if (isGroqQuotaError(err)) {
-        console.warn("[ttxf chat] Groq 70b quota — falling back to 8b")
-        const result = await attemptStream(groq("llama-3.1-8b-instant"))
+        console.warn("[ttxf chat] Groq GPT-OSS 120b quota; falling back to GPT-OSS 20b")
+        const result = await attemptStream(groq("openai/gpt-oss-20b"))
         return result.toUIMessageStreamResponse()
       }
       throw err

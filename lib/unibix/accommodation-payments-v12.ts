@@ -1,4 +1,5 @@
 import "server-only"
+import { readHousingReceipt } from "./housing-receipt"
 import { randomUUID } from "node:crypto"
 import type { createServiceClient } from "@/lib/supabase/service"
 import { detectAgreedRent } from "@/lib/agreement-code"
@@ -9,7 +10,7 @@ import { uidPattern, type MobileIdentity } from "./identity"
 
 type DB = ReturnType<typeof createServiceClient>
 type OwnedProfile = { id: string; auth_user_id: string | null; name: string | null }
-type PaymentAction = "accommodation-payment-list" | "accommodation-payment-review" | "accommodation-payment-checkout"
+type PaymentAction = "accommodation-payment-receipt" | "accommodation-payment-list" | "accommodation-payment-review" | "accommodation-payment-checkout"
 type Agreement = {
   id: string; auth_user_id: string; code: string; accommodation_id: string; accommodation_name: string | null
   group_id: string | null; session_id: string | null; slot_number: number | null
@@ -37,7 +38,7 @@ const title = (a: Agreement) => a.accommodation_name?.trim().slice(0,160) || "Ac
 const safeCode = (a: Agreement) => /^[A-Z0-9-]{4,40}$/.test(a.code) ? a.code : null
 
 export function isAccommodationPaymentsAction(value: string): value is PaymentAction {
-  return value === "accommodation-payment-list" || value === "accommodation-payment-review" || value === "accommodation-payment-checkout"
+  return value === "accommodation-payment-receipt" || value === "accommodation-payment-list" || value === "accommodation-payment-review" || value === "accommodation-payment-checkout"
 }
 
 // Never send arbitrary, lookalike-host, non-HTTPS or userinfo URLs to the app.
@@ -65,8 +66,8 @@ async function readAgreement(db: DB, uid: string, key: string) {
   return a?.auth_user_id === uid && a.id === key ? a : null
 }
 
-async function readPayment(db: DB, agreement: string, states: string[]) {
-  const q = await db.from("booking_payments").select(fieldsPayment).eq("agreement_code_id",agreement)
+async function readPayment(db: DB, agreement: Agreement, states: string[]) {
+  const q = await db.from("booking_payments").select(fieldsPayment).eq("agreement_code_id",agreement.id).eq("person_code",agreement.code)
     .in("status",states).order("created_at",{ascending:false}).limit(2)
   if (q.error) throw q.error
   // Multiple active links are an ambiguity, never select one for payment.
@@ -78,9 +79,10 @@ async function reviewBooking(db: DB, a: Agreement) {
   const base = {id:a.id,code:safeCode(a),title:title(a)} as const
   if (a.payment_status === "refunded") return {...base,status:"refunded"} as const
   // Only a scoped reconciled provider/payment record can mark settlement in the app.
-  const paid = await readPayment(db,a.id,settled)
+  const paid = await readPayment(db,a,settled)
   if (a.payment_status === "paid" && paid && settled.includes(paid.status)
-      && paid.currency === "NGN" && positive(paid.amount) && (paid.verified_at || paid.paid_at)) {
+      && paid.currency === "NGN" && positive(paid.amount) &&
+      [paid.verified_at, paid.paid_at].some(stamp => stamp && Number.isFinite(Date.parse(stamp)))) {
     return {...base,status:"paid",paidAmount:paid.amount} as const
   }
   if (paid || a.payment_status === "paid") return {...base,status:"verifying"} as const
@@ -119,7 +121,7 @@ async function reviewBooking(db: DB, a: Agreement) {
         listerCommissionAmount:commission, settings, occupantCount:count, slotNumber:a.slot_number ?? 1})
     : calculatePricing({rentAmount:rent,listerCommissionAmount:commission,settings})
   if (!validPricing(pricing)) return {...base,status:"needs-review"} as const
-  const outstanding = await readPayment(db,a.id,active)
+  const outstanding = await readPayment(db,a,active)
   if (outstanding && (outstanding.amount !== pricing.totalAmount || outstanding.currency !== "NGN"))
     return {...base,status:"needs-review"} as const
   const route = outstanding
@@ -147,6 +149,18 @@ export async function accommodationPaymentsApi(db: DB, who: MobileIdentity, owne
   if (!uuid(input.bookingId)) return fail("bad-booking",400)
   const booking = await readAgreement(db,who.userId,input.bookingId)
   if (!booking) return fail("booking-not-found",404)
+  if (action === "accommodation-payment-receipt") {
+    if (input.paymentId !== undefined && !uuid(input.paymentId)) return fail("bad-payment",400)
+    if (input.download !== undefined && typeof input.download !== "boolean") return fail("bad-receipt-format",400)
+    if (input.download && !uuid(input.paymentId)) return fail("bad-payment",400)
+    const receipt = await readHousingReceipt(db,who.userId,booking.id,typeof input.paymentId === "string" ? input.paymentId : undefined)
+    if (!receipt) return fail("receipt-not-found",404)
+    if (!input.download) return out({receipt})
+    if (receipt.status !== "paid") return fail("receipt-not-confirmed",409)
+    const { makeHousingReceiptPdf } = await import("./housing-receipt-pdf")
+    const pdf = makeHousingReceiptPdf(receipt)
+    return pdf ? out({paymentId:receipt.id,pdf}) : fail("receipt-not-confirmed",409)
+  }
   const review = await reviewBooking(db,booking)
   if (action === "accommodation-payment-review") {
     const {id,title,code,status} = review
@@ -156,8 +170,17 @@ export async function accommodationPaymentsApi(db: DB, who: MobileIdentity, owne
   if (action !== "accommodation-payment-checkout" || input.confirm !== true || !positive(input.expectedTotal))
     return fail("confirmation-required",400)
   if (!isOn()) return fail("checkout-not-enabled",503)
+  const verifiedShared = Boolean(booking.group_id && "basis" in review && Number(review.basis.occupants) > 1)
+  if (verifiedShared) {
+    if (process.env.UNIBIX_SHARED_BOOKING_ISSUANCE_ENABLED !== "1") return fail("shared-checkout-not-enabled",503)
+    const { data: issuance, error } = await db.from("verified_shared_booking_issuances")
+      .select("requester_agreement,recipient_agreement").eq("group_id",booking.group_id).maybeSingle()
+    if (error || !issuance || ![issuance.requester_agreement,issuance.recipient_agreement].includes(booking.id))
+      return fail("booking-not-payable",409)
+  }
   if (!("pricing" in review) || review.pricing.totalAmount !== input.expectedTotal) return fail("refresh-price-or-status",409)
   if (review.outstanding) {
+    if (verifiedShared && review.route !== "korapay") return fail("shared-bank-checkout-not-enabled",409)
     const url = review.route === "bank_transfer"
       ? accommodationHostedUrl(SITE+"/payment/bank/"+review.outstanding.id,review.outstanding.id)
       : accommodationHostedUrl(review.outstanding.authorization_url)
@@ -169,6 +192,7 @@ export async function accommodationPaymentsApi(db: DB, who: MobileIdentity, owne
     isShared:Boolean(booking.group_id),listerCommissionAmount:review.commission,pricingOverride:p})
   if (route.pricing.currency !== "NGN" || route.pricing.totalAmount !== input.expectedTotal ||
       (route.provider !== "korapay" && route.provider !== "bank_transfer")) return fail("refresh-price-or-status",409)
+  if (verifiedShared && route.provider !== "korapay") return fail("shared-bank-checkout-not-enabled",409)
   if (route.provider === "korapay" && !korapayConfigured()) return fail("checkout-not-enabled",503)
   const reference = route.provider === "korapay" ? "TBX-KORA-"+randomUUID() : null
   const reservation = await db.rpc("unibix_reserve_accommodation_payment",{
