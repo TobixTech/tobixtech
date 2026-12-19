@@ -111,6 +111,59 @@
         "exact_content_readback": true,
         "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
       }
+    },
+    {
+      "lane": "0920",
+      "code": "PHY 207",
+      "official_title": "Experimental Physics III",
+      "department": "Physics",
+      "exam": "6009b58f-2c1d-44b5-afe2-da085380c5de",
+      "resource": "9ac6792e-3960-4823-91ee-55e4303e53ea",
+      "slug": "phy-207-experimental-physics-iii",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "cf4bd7ca-e226-4e92-b056-24aeb4ad1a99"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-physics/",
+      "scope": "FUOYE Physics 200L first semester exact placement. Independent practice in classical lab measurement, statistics and experimental interpretation.",
+      "offline": {
+        "pack_id": "phy-207-experimental-physics-iii",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://www.nist.gov/pml/nist-technical-note-1297",
+          "https://openstax.org/books/university-physics-volume-1/pages/1-6-significant-figures"
+        ],
+        "digest": "3598ae58e478e2bd5a5541e49b819398"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/phy-207-experimental-physics-iii",
+      "digest": "ada8e813ae247b2708931574846400a5",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "d90d7f8abd251bba57096f8dd9665206",
+      "topics": [
+        "Density by displacement",
+        "Graph slopes",
+        "Low-voltage resistor data",
+        "Pendulum timing",
+        "Relative uncertainty",
+        "Repeated readings",
+        "Residuals and fit diagnostics",
+        "Spring calibration",
+        "Uncertainty of a sum",
+        "Zero offsets"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
+      }
     }
   ]
 }
