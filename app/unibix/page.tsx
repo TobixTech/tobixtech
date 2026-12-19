@@ -84,6 +84,7 @@ export default async function UniBixDownload() {
                 <p className="mt-3 text-center text-xs font-medium text-slate-300">Direct APK · {size}</p>
               </>
             ) : <p className="rounded-2xl border border-slate-600 p-3 text-sm text-slate-200">The public APK is unavailable right now. Please check back later.</p>}
+            <a href="https://unibix.com.ng/" className="mt-2 flex min-h-11 items-center justify-center rounded-full text-center text-sm font-semibold text-cyan-200 underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200">Official UniBix website</a>
           </div>
         </div>
         <dl className="relative mt-7 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-white/15 pt-5 text-sm sm:grid-cols-4">
