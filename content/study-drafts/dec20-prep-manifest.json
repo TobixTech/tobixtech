@@ -213,6 +213,59 @@
         "exact_content_readback": true,
         "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
       }
+    },
+    {
+      "lane": "0920",
+      "code": "ACC 215",
+      "official_title": "Introduction to Entrepreneurship",
+      "department": "Accounting",
+      "exam": "280c48a4-bffe-4bf3-ab2d-872aef0747d6",
+      "resource": "b71825ed-6655-420e-b346-8d62c220d408",
+      "slug": "acc-215-introduction-to-entrepreneurship",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c6455929-7627-4794-8298-20a329baced9"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/",
+      "scope": "Verified Accounting 200L first semester, 2 credits (departmental spelling typo). Distinct accounting-focused entrepreneurship practice, covering unit contribution, break-even, cash budgets, working capital, funding, and controls.",
+      "offline": {
+        "pack_id": "acc-215-introduction-to-entrepreneurship-offline-practice",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://openstax.org/books/entrepreneurship/pages/5-1-entrepreneurial-opportunity",
+          "https://openstax.org/books/entrepreneurship/pages/5-2-researching-potential-business-opportunities"
+        ],
+        "digest": "e4322ee8284229babbc6a3c4e4aa4fdf"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/acc-215-introduction-to-entrepreneurship",
+      "digest": "32e22580b18705f2cbfb365ea7f756e0",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "1bd1399c113a39bfe1c549d234410a35",
+      "topics": [
+        "Cash flow and working capital",
+        "Cost and break-even",
+        "Ethics and growth",
+        "Experiments and metrics",
+        "Funding choices",
+        "Market segmentation",
+        "Marketing and retention",
+        "Operations and quality",
+        "Opportunity discovery",
+        "Value proposition"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
+      }
     }
   ]
 }
