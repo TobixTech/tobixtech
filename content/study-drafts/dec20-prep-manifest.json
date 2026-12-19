@@ -925,6 +925,55 @@
         "digest": "95f647520997fa304b5cfe8ff46153f6",
         "status": "private-staged-readback-verified"
       }
+    },
+    {
+      "lane": "0900",
+      "code": "ADE 107",
+      "official_title": "Organisational Communication",
+      "department": "Adult Education",
+      "exam": "ade10700-1220-4120-8107-000000000002",
+      "resource": "ade10700-1220-4120-8107-000000000003",
+      "slug": "ade-107-organisational-communication",
+      "level": 100,
+      "semester": "first",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ade-107-organisational-communication",
+      "frozen": false,
+      "catalog_ids": [
+        "ade10700-1220-4120-8107-000000000001"
+      ],
+      "questions": 100,
+      "digest": "bf73e47686617e595a6802876746471a",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "d08e5aa1dacbb49d79c5240eea3dc0e9",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-adult-education/",
+      "scope": "Exact FUOYE Adult Education 100L first semester, two core units. Original workplace communication, decision records and negotiation cases, not official past questions.",
+      "topics": [
+        "Communication process",
+        "Organisational flows",
+        "Channel and audience",
+        "Writing workplace messages",
+        "Listening and feedback",
+        "Meetings and decisions",
+        "Barriers and inclusion",
+        "Conflict and negotiation",
+        "Ethics, confidentiality and records",
+        "Planning and evaluation"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 20:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "ade-107-organisational-communication-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "cfddb42af88c42714bbacce940ba0bf1",
+        "status": "private-staged-readback-verified"
+      }
     }
   ]
 }
