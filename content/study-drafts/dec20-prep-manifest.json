@@ -827,6 +827,55 @@
           "https://www.ilo.org/ilo-unesco-recommendation-concerning-status-teachers-1966"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "FIN 210",
+      "official_title": "Banking Methods and Practice",
+      "department": "Banking And Finance",
+      "exam": "f1a21000-2026-4a20-8210-000000000002",
+      "resource": "f1a21000-2026-4a20-8210-000000000003",
+      "slug": "fin-210-banking-methods-and-practice",
+      "level": 200,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fin-210-banking-methods-and-practice",
+      "frozen": true,
+      "catalog_ids": [
+        "c7ba66ba-1f8c-4369-b821-2303212fd5d6"
+      ],
+      "questions": 100,
+      "digest": "f78e5b2cab872a061ec398ddd47b0eae",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "bbd55ef7dbc42ae302e5ee1aab9a4b9c",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/",
+      "scope": "Verified Banking and Finance 200L second semester, 3 core units. Original applied banking methods including transaction operations, cash custody, clearing, credit monitoring and risk controls; not past questions.",
+      "topics": [
+        "Account operations",
+        "Cash and teller controls",
+        "Clearing and settlement",
+        "Credit appraisal",
+        "Liquidity and funding",
+        "Records and reconciliation",
+        "Customer support",
+        "Operational risk",
+        "Interest and fees",
+        "Controls and oversight"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 20:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "fin-210-banking-methods-and-practice-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "0ec49377985d7eff4b11697de2b36573",
+        "status": "private-staged-readback-verified"
+      }
     }
   ]
 }
