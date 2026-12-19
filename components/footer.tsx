@@ -126,6 +126,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="max-w-sm text-sm leading-6 text-[#a9b8ca]">Independent student guides, study resources and campus services. Not an official FUOYE website.</p>
+            <a href="https://unibix.com.ng/" className="inline-flex min-h-11 items-center rounded-lg text-sm font-semibold text-cyan-200 underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300">Official UniBix website</a>
             <div className="flex flex-wrap gap-2">
               {socials.map(({ label, icon: Icon, href }) => (
                 <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.025] text-[#a9b8ca] transition duration-200 hover:-translate-y-0.5 hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:text-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 motion-reduce:transform-none motion-reduce:transition-none">
