@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
-  ArrowLeft,
+  Flag, LayoutGrid, ArrowLeft,
   ArrowRight,
   Check,
   CheckCircle2,
@@ -35,6 +35,7 @@ type Exam = {
   school: string
   department: string
   level: string
+  course_code?: string | null
   subject: string
   duration_minutes: number
   total_questions: number
@@ -214,12 +215,20 @@ function QuestionIssueReport({ exam, question }: { exam: Exam; question: Questio
 export default function ExamAttemptClient({
   exam,
   questions,
+  unibix = false,
   studyGuides = [],
 }: {
+  unibix?:boolean
   exam: Exam
   questions: Question[]
   studyGuides?: {href:string;title:string}[]
 }) {
+  const gridRef=useRef<HTMLDialogElement>(null)
+  function jump(index:number){
+    gridRef.current?.close()
+    setActiveIndex(index)
+    window.scrollTo(0,0)
+  }
   const [profileIdentity, setProfileIdentity] = useState<ProfileIdentity | null>(null)
   const [profileLoading, setProfileLoading] = useState(true)
   const [profileError, setProfileError] = useState("")
@@ -258,7 +267,7 @@ export default function ExamAttemptClient({
       const {data:{user},error:authError}=await createClient().auth.getUser()
       if(authError||!user?.email||!user.email_confirmed_at){
         setProfileIdentity(null)
-        setShowProfileModal(true)
+        setShowProfileModal(!unibix)
         return
       }
       const profile=await ensureProfile()
@@ -275,7 +284,7 @@ export default function ExamAttemptClient({
       setProfileError(error instanceof Error?error.message:"Unable to connect your profile")
       setShowProfileModal(true)
     }finally{setProfileLoading(false)}
-  }, [])
+  }, [unibix])
 
   useEffect(() => {
     void connectProfile()
@@ -412,12 +421,13 @@ export default function ExamAttemptClient({
       if (!normalizedResult) throw new Error("The server response did not contain an exam result. Your attempt may have been recorded; contact an administrator before starting another attempt.")
       setReviewIndex(null)
       setResult(normalizedResult)
+      if(unibix){gridRef.current?.close();setShowSubmitConfirmation(false);window.scrollTo(0,0)}
     } catch (submitError) {
       setError(submitError instanceof Error ? submitError.message : "Unable to submit exam")
     } finally {
       setSubmitting(false)
     }
-  }, [exam.id, profileIdentity, questions, result, submitting, secondsLeft, flushAnswers])
+  }, [exam.id, profileIdentity, questions, result, submitting, secondsLeft, flushAnswers,unibix])
 
   useEffect(() => {
     if (!attemptId || !startedAt || result) return
@@ -521,7 +531,7 @@ export default function ExamAttemptClient({
   const retryExam=()=>{
     clearClassicDraft(exam.id)
     if(new URLSearchParams(window.location.search).has("attempt"))
-      window.history.replaceState(null,"","/exam-practice/"+exam.id)
+      window.history.replaceState(null,"",window.location.pathname)
     setAttemptId("")
     setStartedAt("")
     setAnswers({})
@@ -538,8 +548,14 @@ export default function ExamAttemptClient({
   }
 
   return (
-    <main className="classic-cbt-shell relative min-h-screen overflow-hidden px-4 pb-28 pt-8 text-slate-100 sm:px-6 sm:pt-12">
-      <div className="relative mx-auto max-w-6xl">
+    <main className={unibix?"min-h-screen bg-[#071722] px-4 pb-24 pt-5 text-slate-100":"classic-cbt-shell relative min-h-screen overflow-hidden px-4 pb-28 pt-8 text-slate-100 sm:px-6 sm:pt-12"}>
+      <div className={unibix?"mx-auto max-w-2xl":"relative mx-auto max-w-6xl"}>
+        {unibix?<header>
+          <p className="text-xs font-bold uppercase tracking-widest text-cyan-300">{exam.course_code||"UniBix"} · Practice</p>
+          <h1 className="mt-2 text-2xl font-bold leading-tight">{exam.title}</h1>
+          {!attemptId&&<p className="mt-3 text-sm text-slate-300">{questions.length} questions · {exam.duration_minutes} minutes</p>}
+          {resumeNotice&&!result&&<p role="status" className="mt-2 text-sm text-cyan-200">{resumeNotice}</p>}
+        </header>:<>
         <div className="flex flex-wrap items-center justify-between gap-3"><Link href="/exam-practice" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-200 transition hover:text-cyan-100"><ArrowLeft size={17} /> Back to Study</Link><span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-400/5 px-3 py-2 text-[11px] font-bold uppercase tracking-[.14em] text-cyan-200"><ShieldCheck size={14}/> Focus mode</span></div>
 
         <header className="classic-cbt-hero classic-cbt-rise relative mt-5 overflow-hidden rounded-[1.75rem] border border-cyan-200/10 p-6 sm:p-9">
@@ -560,15 +576,15 @@ export default function ExamAttemptClient({
             <span className="inline-flex items-center gap-1.5"><FileQuestion size={14} className="text-cyan-300" />{questions.length} questions</span>
             <span className="inline-flex items-center gap-1.5"><Clock3 size={14} className="text-cyan-300" />{exam.duration_minutes} minutes</span>
           </div>
-        </header>
+        </header></>}
 
         {error && <p role="alert" className="mt-5 rounded-xl border border-rose-900 bg-rose-950/50 px-4 py-3 text-sm text-rose-200">{error}</p>}
 
         {(result || (!restoring && !attemptId)) && studyGuides.length > 0 && <section aria-label="Companion study guides" className="mt-5 rounded-xl border border-cyan-400/30 p-4">
           <p className="text-sm text-slate-300">{result ? "Review the topics you missed in the companion guide." : "Read the companion guide before starting the timer."}</p>
-          <ul className="mt-2 flex flex-wrap gap-2">{studyGuides.map(({href,title})=><li key={href}><Link className="inline-flex min-h-11 items-center rounded-lg px-3 font-semibold text-cyan-200 underline" href={href}>{studyGuides.length===1?"Read study guide":title}</Link></li>)}</ul>
+          <ul className="mt-2 flex flex-wrap gap-2">{studyGuides.map(({href,title})=><li key={href}><a className="inline-flex min-h-11 items-center rounded-lg px-3 font-semibold text-cyan-200 underline" href={href}>{studyGuides.length===1?"Read study guide":title}</a></li>)}</ul>
         </section>}
-        {!result && !restoring && !attemptId && <div className="mt-5"><AdSlot slot="exam_intro" dismissKey="cbt-intro-sponsor" /></div>}
+        {!unibix && !result && !restoring && !attemptId && <div className="mt-5"><AdSlot slot="exam_intro" dismissKey="cbt-intro-sponsor" /></div>}
         {result ? (
           <section className="classic-cbt-rise mt-6">
             <div className={`classic-cbt-hero relative overflow-hidden rounded-[1.75rem] border p-4 text-center sm:p-8 ${result.passed ? "border-emerald-500/25" : "border-amber-500/25"}`}>
@@ -582,10 +598,10 @@ export default function ExamAttemptClient({
             </div>
             <div className="sticky top-2 z-30 mt-3 flex items-center gap-2 rounded-2xl border border-cyan-400/30 bg-[#071b2d]/95 p-2 shadow-xl backdrop-blur-md sm:static sm:mt-5 sm:border-0 sm:bg-transparent sm:p-0 sm:shadow-none">
               <button type="button" onClick={retryExam} className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-cyan-300 px-4 text-sm font-bold text-slate-950 sm:flex-none"><RotateCcw size={17}/>Try again</button>
-              <Link href="/exam-practice" className="inline-flex min-h-12 flex-1 items-center justify-center rounded-xl border border-slate-600 px-3 text-center text-sm font-semibold text-white sm:flex-none">Other exams</Link>
+              <a href={unibix?"/uni#cbt":"/exam-practice"} className="inline-flex min-h-12 flex-1 items-center justify-center rounded-xl border border-slate-600 px-3 text-center text-sm font-semibold text-white sm:flex-none">Other exams</a>
             </div>
             <p className="mt-3 text-center text-xs text-slate-400">{result.timed_out ? "Time expired. Your saved answers have been graded." : "Attempt saved."} Review your weak topics below when you're ready.</p>
-            <div className="mt-5"><AdSlot slot="exam_review" dismissKey="cbt-result-sponsor" /></div>
+            {!unibix&&<div className="mt-5"><AdSlot slot="exam_review" dismissKey="cbt-result-sponsor" /></div>}
             <section aria-labelledby="topic-feedback-title" className="classic-cbt-panel mt-5 rounded-[1.65rem] border border-slate-700/70 p-6 sm:p-8">
               <h3 id="topic-feedback-title" className="text-base font-semibold">Your revision map</h3>
               <p className="mt-1 text-sm text-slate-400">Start with the topics where you missed the most questions.</p>
@@ -678,6 +694,54 @@ export default function ExamAttemptClient({
               </button>
             )}
           </section>
+        ) : unibix && currentQuestion ? (
+          <section className="mt-4 space-y-4">
+            <div className="sticky top-[calc(3.45rem+env(safe-area-inset-top))] z-20 rounded-2xl border border-cyan-300/35 bg-[#103442] p-4 shadow-lg">
+              <div className="flex items-center justify-between gap-2 font-bold">
+                <span>Question {activeIndex+1} of {questions.length}</span>
+                <span role="timer" className={"flex items-center gap-1.5 tabular-nums "+(secondsLeft<61?"text-rose-300":"text-cyan-200")}><Clock3 size={18}/>{formattedTime}</span>
+              </div>
+              <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/15"><div className="h-full rounded-full bg-cyan-300 motion-safe:transition-all" style={{width:(activeIndex+1)*100/questions.length+"%"}}/></div>
+              <div className="mt-2 flex flex-wrap justify-between gap-1 text-xs text-slate-200">
+                <span>{Object.keys(answers).length} answered</span>
+                <span>{({saving:"Saving…",saved:"Answers saved",offline:"Offline · Sync pending",expired:"Time expired",idle:""})[saveStatus]}</span>
+              </div>
+            </div>
+            <h2 className="whitespace-pre-wrap break-words text-lg font-semibold leading-relaxed">{currentQuestion.question_text}</h2>
+            {currentQuestion.figures?.map((f,i)=><img key={i} src={f.url} alt={f.alt} className="max-h-80 max-w-full rounded-xl bg-white object-contain"/>)}
+            <div className="grid gap-2.5">
+              {(["a","b","c","d"] as const).map(option=>{
+                const selected=answers[currentQuestion.id]===option
+                return <button key={option} disabled={submitting||secondsLeft===0} aria-pressed={selected}
+                  onClick={()=>setAnswers(old=>({...old,[currentQuestion.id]:option}))}
+                  className={"flex min-h-14 items-center gap-3 rounded-2xl border px-3 py-2 text-left font-medium motion-safe:transition-colors "+(selected?"border-cyan-300 bg-cyan-300/10 ring-1 ring-cyan-300":"border-slate-600 bg-[#102733]")}>
+                  <span className={"grid size-8 shrink-0 place-items-center rounded-full font-bold uppercase "+(selected?"bg-cyan-300 text-slate-950":"bg-white/10")}>{option}</span>
+                  <span className="min-w-0 flex-1 whitespace-pre-wrap break-words">{currentQuestion[`option_${option}` as const]}</span>
+                  {selected&&<CheckCircle2 className="shrink-0 text-cyan-300" size={19}/>}
+                </button>
+              })}
+            </div>
+            <div className="flex justify-between gap-2 text-sm text-slate-200">
+              <button aria-pressed={flaggedQuestions.includes(currentQuestion.id)} onClick={()=>toggleFlag(currentQuestion.id)} className="flex min-h-11 items-center gap-1 aria-pressed:text-amber-300">
+                <Flag size={16}/>{flaggedQuestions.includes(currentQuestion.id)?"Flagged":"Flag for review"}</button>
+              <button onClick={()=>gridRef.current?.showModal()} className="flex min-h-11 items-center gap-1"><LayoutGrid size={16}/> Question grid</button>
+            </div>
+            <div className="flex gap-3">
+              <button disabled={!activeIndex} onClick={()=>jump(activeIndex-1)} className="min-h-12 flex-1 rounded-2xl border border-cyan-400 font-semibold disabled:opacity-40">Previous</button>
+              <button disabled={submitting} onClick={()=>activeIndex+1===questions.length?requestManualSubmit():jump(activeIndex+1)}
+                className="min-h-12 flex-[1.25] rounded-2xl bg-cyan-300 font-bold text-slate-950">{activeIndex+1===questions.length?"Submit exam":"Next question →"}</button>
+            </div>
+            {activeIndex+1<questions.length&&<button className="min-h-11 w-full text-sm text-cyan-200" onClick={requestManualSubmit}>Finish and submit</button>}
+            <QuestionIssueReport key={currentQuestion.id} exam={exam} question={currentQuestion}/>
+            <dialog ref={gridRef} className="fixed inset-0 m-auto max-h-[80dvh] w-[92%] max-w-lg rounded-3xl border border-cyan-200/20 bg-[#102733] p-4 text-white backdrop:bg-black/70" aria-label="Question grid">
+              <div className="flex items-center justify-between"><b>Question grid</b><button className="min-h-11 text-cyan-200" onClick={()=>gridRef.current?.close()}>Close</button></div>
+              <p className="mb-4 text-sm text-slate-300">{questions.length-Object.keys(answers).length} unanswered · {flaggedQuestions.length} flagged</p>
+              <div className="grid grid-cols-5 gap-2">{orderedQuestions.map((q,i)=>
+                <button key={q.id} aria-label={`Question ${i+1}, ${answers[q.id]?"answered":"unanswered"}${flaggedQuestions.includes(q.id)?", flagged":""}`}
+                  className={"relative min-h-11 rounded-xl "+(answers[q.id]?"bg-cyan-300 text-slate-950":"bg-white/10")+(i===activeIndex?" ring-2 ring-white":"")}
+                  onClick={()=>jump(i)}>{i+1}{flaggedQuestions.includes(q.id)&&<span className="absolute right-1 top-1 size-2 rounded-full bg-amber-400"/>}</button>)}</div>
+            </dialog>
+          </section>
         ) : currentQuestion ? (
           <section className="classic-cbt-rise mt-6 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_280px]">
             <div className="classic-cbt-panel classic-cbt-sheen rounded-[1.65rem] border border-slate-700/70 p-5 sm:p-9">
@@ -767,6 +831,7 @@ export default function ExamAttemptClient({
           </section>
         </div>
       )}
+      {showProfileModal && unibix && <button className="fixed left-3 top-[max(10px,env(safe-area-inset-top))] z-[99999] rounded-full bg-slate-900 px-4 py-2" onClick={()=>setShowProfileModal(false)}>← Back to CBT</button>}
       {showProfileModal && (
         <EmailGateModal
           context="exam"

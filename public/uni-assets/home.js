@@ -49,12 +49,12 @@ function home(){
  '<section class="hero"><div class="group"><div><div class="eyebrow">Daily goal</div><h2>'+(n>=3?'Goal reached!':'Study 3 topics')+'</h2><small>In your UniBix reader</small><div class="chip">'+icon('fire',18)+streak()+' day streak</div></div><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" stroke="#ffffff22" stroke-width="7" fill="none"/><circle cx="50" cy="50" r="43" pathLength="100" stroke="#70f3ec" stroke-width="7" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="'+(100-pct)+'" fill="none"/></svg><div><strong>'+n+'</strong> / 3<small>TOPICS</small></div></div></div><a class="btn" href="'+(last?'#read/'+clean(last.slug):'#study')+'">'+(last?'Continue reading':'Choose a guide')+icon('go',18)+'</a></section>'+
  '<div class="tiles">'+links.map(([url,k,label],i)=>'<a class="tile" href="'+url+'">'+badge(k,i)+label+'</a>').join('')+'</div>'+
  (last?bar('Pick up where you left off')+'<div class="card">'+row('#read/'+last.slug,'study',last.title,'Topic '+(last.index+1),1,last.code)+'</div>':'')+
- bar('CBT practice','#cbt')+'<div class="card" id="papers">'+row('/exam-practice','cbt','Explore practice tests','Search by department or course')+'</div>'+
- bar('Your study space')+'<div class="card">'+row('#saved','saved','Offline guides',saved.length+' saved on this device',3)+row('/exam-practice/attempts','clock','My attempts','Resume or review your results',1)+'</div><div data-features="studyPartners weeklyCbt"></div>'
+ bar('CBT practice','#cbt')+'<div class="card" id="papers">'+row('#cbt','cbt','Explore practice tests','Search by department or course')+'</div>'+
+ bar('Your study space')+'<div class="card">'+row('#saved','saved','Offline guides',saved.length+' saved on this device',3)+row('#attempts','clock','My attempts','Resume or review your results',1)+'</div><div data-features="studyPartners weeklyCbt"></div>'
  if(navigator.onLine)void catalogue('cbt',revision)
 }
 async function api(url){const r=await fetch(url,{signal:AbortSignal.timeout(18000)});if(!r.ok)throw Error();return r.json()}
-function paper(e,i){return row('/exam-practice/exams/'+encodeURIComponent(e.id),'cbt',e.title,e.total_questions+' questions · '+e.duration_minutes+' min',i,e.course_code)}
+function paper(e,i){return row('/uni/cbt/'+encodeURIComponent(e.id),'cbt',e.title,e.total_questions+' questions · '+e.duration_minutes+' min',i,e.course_code)}
 async function catalogue(key,rev){
  try{
   if(key==='cbt'&&!exams)exams=(await api('/api/exam-practice')).exams.filter(e=>!e.is_frozen)
@@ -75,7 +75,7 @@ function filter(){
 function library(key){
  const test=key==='cbt'
  mode=key==='saved'?'saved':'all';limit=20
- main.innerHTML='<div class="eyebrow">FUOYE · '+(test?'Practice':'Reading')+'</div><h1>'+(test?'CBT practice':mode==='saved'?'Saved guides':'Study library')+'</h1><input id="search" type="search" aria-label="Find a course" placeholder="Search by title or course code"><div class="bar"><a href="'+(test?'/exam-practice/attempts':'#'+(mode==='saved'?'study':'saved'))+'">'+(test?'Attempts & results':mode==='saved'?'Browse guides':'Offline guides')+'</a><a href="'+(test?'/exam-practice':'/study-resources')+'">Full catalogue '+icon('go',16)+'</a></div><div class="card" id="results"><p class="pad">Loading courses…</p></div>'
+ main.innerHTML='<div class="eyebrow">FUOYE · '+(test?'Practice':'Reading')+'</div><h1>'+(test?'CBT practice':mode==='saved'?'Saved guides':'Study library')+'</h1><input id="search" type="search" aria-label="Find a course" placeholder="Search by title or course code"><div class="bar"><a href="'+(test?'#attempts':'#'+(mode==='saved'?'study':'saved'))+'">'+(test?'Attempts & results':mode==='saved'?'Browse guides':'Offline guides')+'</a><a href="'+(test?'/uni/cbt/bookmarks':'/study-resources')+'">'+(test?'Bookmarks ':'Full catalogue ')+icon('go',16)+'</a></div><div class="card" id="results"><p class="pad">Loading courses…</p></div>'
  if(test)$('#search').insertAdjacentHTML('afterend','<div data-features="weeklyCbt studyPartners"></div>')
  $('#search').oninput=()=>{limit=20;filter()}
  if(mode==='saved')filter();else void catalogue(key,revision)
@@ -168,8 +168,8 @@ function profile(data,state){
  '<b>Last seven days</b><div class="week">'+week+'</div>'+line('Longest streak','Study days in a row',best)+line('Topics read','On this device',topics)+
  (student?line('Questions answered','Online practice',answered)+line('CBT time','Completed attempts',minutes+' min'):'')+
  '<small>Reading activity is local to this browser. Signed-in statistics include up to 1,000 recent completed classic CBTs.</small>')+
- fold('clock','Recent attempts',attempts[0]?.title||'Exam history and results',attempts.slice(0,5).map(a=>line(a.title,a.day,a.correct+'/'+a.total)).join('')+'<a class="link" href="/exam-practice/attempts">All attempts and results →</a>',1)+
- fold('saved','Bookmarks','Questions and saved guides','<a class="link" href="/exam-practice/bookmarks">Bookmarked questions →</a><a class="link" href="#saved">Offline guides · '+saved.length+' →</a>',2)+
+ fold('clock','Recent attempts',attempts[0]?.title||'Exam history and results',attempts.slice(0,5).map(a=>line(a.title,a.day,a.correct+'/'+a.total)).join('')+'<a class="link" href="#attempts">All attempts and results →</a>',1)+
+ fold('saved','Bookmarks','Questions and saved guides','<a class="link" href="/uni/cbt/bookmarks">Bookmarked questions →</a><a class="link" href="#saved">Offline guides · '+saved.length+' →</a>',2)+
  fold('cup','Achievements',badges.filter(b=>b[2]>=b[3]).length+' of 7 unlocked',badges.map(([title,desc,n,goal])=>line(title,desc,n>=goal?'✓ Earned':n+'/'+goal)).join(''),3)+
  fold('news','Activity history',history.length+(history.length===1?' active day':' active days'),history.reverse().slice(0,60).map(d=>line(d,'Topics and CBTs',records.get(d))).join('')||'Complete a topic or CBT to start your history.')+
  row('/notification-preferences','bell','Study notifications','Manage email updates',1)+'</div>'+
@@ -202,14 +202,37 @@ async function logout(button){
    location.hash='me';location.reload()
  }catch{button.disabled=false;toast('Could not sign out. Check your connection and try again.')}
 }
+async function attempts(rev){
+ main.innerHTML='<a class="link" href="#cbt">← CBT practice</a><h1>Attempts & results</h1><div id="history"><p class="pad">Checking your attempts…</p></div>'
+ try{
+   const res=await fetch('/api/exam-practice/history',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}',cache:'no-store',signal:AbortSignal.timeout(18000)})
+   const data=await res.json()
+   if(rev!==revision)return
+   const panel=$('#history')
+   if(res.status===401){
+     panel.innerHTML='<a class="btn" href="/uni/account?from=attempts">Sign in to view your attempts</a>'
+     return
+   }
+   if(!res.ok||!Array.isArray(data.attempts))throw Error()
+   panel.innerHTML=data.attempts.length?'<div class="card">'+data.attempts.map(a=>{
+     const live=a.status==='in_progress'
+     const date=new Date(a.startedAt).toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'})
+     if(!a.available)return '<div class="pad">'+clean(a.examTitle)+'<small>'+clean(a.unavailableReason||'Currently unavailable')+'</small></div>'
+     return row('/uni/cbt/'+encodeURIComponent(a.examId)+'?attempt='+encodeURIComponent(a.attemptId),live?'clock':'cbt',a.examTitle,date+' · '+(live?'Resume attempt':(a.percentage==null?'':a.percentage+'% · ')+'Review result'),live?2:0)
+   }).join('')+'</div>':row('#cbt','cbt','Start your first CBT','Your results will appear here.')
+ }catch{
+   if(rev===revision)$('#history').innerHTML='<p class="pad">Couldn’t load your attempts. Check your connection.</p><button class="btn" data-do="retry">Try again</button>'
+ }
+}
 function render(){
  revision++;window.scrollTo(0,0)
  const [key,slug]=location.hash.slice(1).split('/')
- const active=key==='settings'?'me':key==='saved'?'saved':key==='read'?'study':nav.some(([id])=>id===key)?key:'home'
+ const active=key==='attempts'?'cbt':key==='settings'?'me':key==='saved'?'saved':key==='read'?'study':nav.some(([id])=>id===key)?key:'home'
  $('nav').innerHTML=nav.map(([id,t])=>'<a '+((active==='saved'?'study':active)===id?'aria-current="page"':'')+' href="#'+id+'">'+icon(id)+t+'</a>').join('')
  main.classList.remove('enter');void main.offsetWidth;main.classList.add('enter')
  if(key==='read'&&slug)void reader(slug,revision)
  else if(active==='home')home()
+ else if(key==='attempts')void attempts(revision)
  else if(key==='settings')settings()
  else if(active==='me')void me(revision)
  else if(active==='campus')campus()
@@ -262,5 +285,5 @@ document.addEventListener('visibilitychange',()=>{
    if(location.hash==='#me')render()
  }
 })
-window.addEventListener('pageshow',e=>{if(e.persisted){flags={};render();void refreshFlags(true)}})
+window.addEventListener('pageshow',e=>{if(e.persisted){flags={};if(location.hash!=='#cbt')render();else fillServices();void refreshFlags(true)}})
 window.addEventListener('offline',()=>{flags={};lastCheck=0;fillServices();if(location.hash==='#me')render()})

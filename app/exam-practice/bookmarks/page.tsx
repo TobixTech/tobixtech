@@ -1,6 +1,6 @@
 "use client"
 
-import Link from "next/link"
+import {usePathname} from "next/navigation"
 import { useCallback, useEffect, useState } from "react"
 import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, BookOpen, Clock3, GraduationCap, Layers3, Trash2 } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
@@ -16,6 +16,7 @@ type CloudQuestion={
 type Tab="exams"|"questions"
 
 export default function SavedStudyPage(){
+  const app=usePathname()==="/uni/cbt/bookmarks"
   const [tab,setTab]=useState<Tab>("exams")
   const [exams,setExams]=useState<SavedExam[]>([])
   const [questions,setQuestions]=useState<SavedReviewQuestion[]>([])
@@ -71,7 +72,7 @@ export default function SavedStudyPage(){
 
   return <main className="min-h-screen bg-[#f5f7f9] px-4 pb-32 pt-8 text-slate-900 dark:bg-[#080e16] dark:text-white lg:pt-28 sm:px-6">
     <div className="mx-auto max-w-5xl">
-      <Link href="/exam-practice" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-800 hover:underline dark:text-cyan-300"><ArrowLeft size={17}/> Back to Study</Link>
+      <a href={app?"/uni#cbt":"/exam-practice"} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-800 hover:underline dark:text-cyan-300"><ArrowLeft size={17}/> Back to Study</a>
       <header className="relative mt-4 overflow-hidden rounded-[1.7rem] bg-[#061b2b] px-6 py-9 text-white sm:px-10 sm:py-11">
         <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-cyan-400/15 blur-3xl"/>
         <div className="relative">
@@ -102,7 +103,7 @@ export default function SavedStudyPage(){
           <Bookmark size={29} className="mx-auto text-cyan-700 dark:text-cyan-300"/>
           <h2 className="mt-4 text-lg font-bold">No saved exams yet</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">Tap the Save button on an exam card in Study to find it here.</p>
-          <Link href="/exam-practice#exam-library" className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-cyan-800 px-5 text-sm font-semibold text-white">Browse exams <ArrowRight size={16}/></Link>
+          <a href={app?"/uni#cbt":"/exam-practice#exam-library"} className="mt-5 inline-flex min-h-12 items-center gap-2 rounded-xl bg-cyan-800 px-5 text-sm font-semibold text-white">Browse exams <ArrowRight size={16}/></a>
         </div>}
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {exams.map(item=><article key={item.id} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_18px_42px_-32px_rgba(8,43,63,.4)] dark:border-slate-800 dark:bg-slate-900">
@@ -115,7 +116,7 @@ export default function SavedStudyPage(){
                 <span className="inline-flex items-center gap-1"><Clock3 size={15}/>{item.durationMinutes} minutes</span>
               </div>
               <div className="mt-4 flex gap-2">
-                <Link href={`/exam-practice/${item.id}`} className="flex min-h-12 flex-1 items-center justify-between rounded-xl bg-cyan-800 px-4 text-sm font-semibold text-white">Open exam <ArrowRight size={16}/></Link>
+                <a href={app?"/uni/cbt/"+encodeURIComponent(item.id):`/exam-practice/${item.id}`} className="flex min-h-12 flex-1 items-center justify-between rounded-xl bg-cyan-800 px-4 text-sm font-semibold text-white">Open exam <ArrowRight size={16}/></a>
                 <button type="button" onClick={()=>{toggleSavedExam({...item});sync()}} aria-label={`Remove ${item.title} from saved exams`}
                   className="flex min-h-12 min-w-12 items-center justify-center rounded-xl border border-slate-300 text-slate-600 hover:border-red-300 hover:text-red-600 dark:border-slate-700 dark:text-slate-300"><Trash2 size={18}/></button>
               </div>
@@ -128,7 +129,7 @@ export default function SavedStudyPage(){
           <BookmarkCheck size={30} className="mx-auto text-cyan-700 dark:text-cyan-300"/>
           <h2 className="mt-4 text-lg font-bold">No questions saved yet</h2>
           <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-400">Finish a classic exam, then tap Save question beside anything you'd like to revise again.</p>
-          <Link href="/exam-practice" className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-cyan-800 px-5 text-sm font-semibold text-white">Find practice exams</Link>
+          <a href={app?"/uni#cbt":"/exam-practice"} className="mt-5 inline-flex min-h-12 items-center rounded-xl bg-cyan-800 px-5 text-sm font-semibold text-white">Find practice exams</a>
         </div>}
         <div className="mt-6 space-y-4">
           {questions.map((item,index)=><article key={item.examId+item.id} className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900 sm:p-6">
@@ -152,7 +153,7 @@ export default function SavedStudyPage(){
             <p className="text-xs font-bold uppercase tracking-wide text-cyan-700 dark:text-cyan-300">{item.exam_title} · Account bookmark</p>
             <h2 className="mt-3 text-base font-semibold leading-7">{item.question_text}</h2>
             <div className="mt-4 flex flex-wrap gap-3">
-              <Link href={`/exam-practice/course/${item.course_id}`} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-cyan-800 px-4 text-sm font-semibold text-white">Open course <ArrowRight size={15}/></Link>
+              <a href={app?"/uni#cbt":`/exam-practice/course/${item.course_id}`} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-cyan-800 px-4 text-sm font-semibold text-white">{app?"Browse CBT":"Open course"} <ArrowRight size={15}/></a>
               <button disabled={saving===item.question_id} onClick={()=>void removeCloud(item.question_id)} className="min-h-11 rounded-xl border border-slate-300 px-4 text-sm font-semibold disabled:opacity-50 dark:border-slate-700">Remove bookmark</button>
             </div>
           </article>)}
