@@ -59,7 +59,7 @@ export async function POST(request: Request) {
         })
         .eq("id", existing.id)
         .or(`auth_user_id.is.null,auth_user_id.eq.${user.id}`)
-        .select("id").maybeSingle()
+        .select("id,auth_user_id").maybeSingle()
       if (updateError) {
         console.error("[profile/track] failed to update profile", updateError)
         return NextResponse.json({ error: "Could not update profile" }, { status: 500 })
