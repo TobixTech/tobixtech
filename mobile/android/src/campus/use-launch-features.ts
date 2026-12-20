@@ -9,9 +9,11 @@ export function useLaunchFeatures() {
   const [available, setAvailable] = useState<typeof paused | null>(null)
   useEffect(() => {
     let disposed = false
+    let lastCheck = -Infinity
     let pending: AbortController | null = null
     async function refresh() {
-      if (disposed || pending || AppState.currentState === "background") return
+      if (disposed || pending || AppState.currentState === "background" || performance.now()-lastCheck < 5000) return
+      lastCheck=performance.now()
       const controller = new AbortController()
       pending = controller
       const timer = setTimeout(() => controller.abort(), 5_000)
@@ -33,7 +35,7 @@ export function useLaunchFeatures() {
       }
     }
     void refresh()
-    const interval = setInterval(() => void refresh(), 30_000)
+    const interval = setInterval(() => void refresh(), 60_000)
     const subscription = AppState.addEventListener("change", state => { if (state === "active") void refresh() })
     return () => { disposed = true; pending?.abort(); clearInterval(interval); subscription.remove() }
   }, [])

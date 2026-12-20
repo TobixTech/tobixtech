@@ -59,7 +59,7 @@ export function CampusDashboard({partners,home,online=[],ai,weekly,onExam,onNews
  const recommended=recommendations(online,home.feed?.exams??[])
  const latest=home.feed?.exams.filter(e=>!recommended.includes(e)).slice(0,3)??[]
  const examRow=(exam:ExamCatalogueRow,i:number)=><CampusRow key={exam.id} title={exam.code+" · "+exam.title} body={exam.questions+" questions · "+exam.minutes+" min"+(exam.visual?" · Web":"")} icon="clipboard-text-outline" tint={colors.cyan} divider={i>0}
-   onPress={()=>exam.visual?void Linking.openURL("https://tobixfuoye.com.ng/exam-practice/exams/"+encodeURIComponent(exam.id)).catch(()=>onNavigate("cbt")):onExam(exam)}/>
+   onPress={()=>exam.visual?void Linking.openURL("https://tobixfuoye.com.ng/uni/cbt/"+encodeURIComponent(exam.id)).catch(()=>onNavigate("cbt")):onExam(exam)}/>
  return <ScrollView style={s.scroll} contentContainerStyle={s.page} keyboardShouldPersistTaps="handled"
    refreshControl={<RefreshControl refreshing={home.busy&&home.reload>0} onRefresh={home.refresh} colors={[colors.cyan]} tintColor={colors.cyan}/>}>
    <ScreenHeading overline="TODAY" title={greeting(hour)+", "+shortName}/>

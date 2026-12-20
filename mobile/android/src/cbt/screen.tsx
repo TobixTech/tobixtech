@@ -13,13 +13,13 @@ import { CampusScreenMotion, useReduceMotion } from "../campus/screen-motion"
 import { ReviewTopics, type ReviewStudy } from "./review-topics"
 import { ScreenHeading } from "../campus/dashboard"
 import { withoutPending } from "./pending-answer"
-import { parseActiveAttempt, questionPositions, sameQuestionSet, secondsRemaining, type ActiveAttempt, type ExamResult, type QuestionFilter } from "./contract"
+import { parseActiveAttempt, parseSave, questionPositions, sameQuestionSet, secondsRemaining, type ActiveAttempt, type ExamResult, type QuestionFilter } from "./contract"
 
 import { useAppUpdates } from "../updates/runtime"
 
 export type AttemptTransport = {
   startOrResume(): Promise<unknown>
-  save(attemptId:string, questionId:string, optionId:string): Promise<unknown>
+  save(attemptId:string, questionId:string, optionId:string, revision?:string): Promise<unknown>
   submit(attemptId:string): Promise<ExamResult>
 }
 
@@ -45,6 +45,8 @@ export function NativeAttempt({transport,title,onOpenWebsite,studyActions,render
   const pendingCount=Object.keys(pending).length
   const [busy,setBusy]=useState(false)
   const flight=useRef(false)
+  const mounted=useRef(true)
+  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[])
   const resumedOnOpen=useRef(false)
   const submitting=useRef(false)
   const autoTried=useRef<string|null>(null)
@@ -57,7 +59,7 @@ export function NativeAttempt({transport,title,onOpenWebsite,studyActions,render
   },[setProtected,protectionKey,running])
 
   function sync(raw:unknown,expected?:ActiveAttempt,saved?:{questionId:string;optionId:string}){
-    const parsed=parseActiveAttempt(raw)
+    const parsed=expected?parseSave(raw,expected):parseActiveAttempt(raw)
     const next=parsed&&orderAttempt(parsed)
     if(!next||(expected&&(next.id!==expected.id||next.examId!==expected.examId||next.deadlineMs!==expected.deadlineMs||!sameQuestionSet(expected,next))))throw new Error("Unverified attempt")
     if(saved&&next.answers[saved.questionId]!==saved.optionId)throw new Error("Answer not acknowledged")
@@ -91,7 +93,7 @@ export function NativeAttempt({transport,title,onOpenWebsite,studyActions,render
     catch(error){
       const code=typeof error==="object"&&error!==null&&"status" in error?error.status:0
       setStartError(code!==423)
-      setStatus(code===409&&resumeExisting?"This attempt is no longer open. Return to My attempts to see its status.":code===423?"This set is frozen and there is no attempt to resume.":code===422?"This set can’t be displayed here. Open it on TobixFuoye.":"Couldn’t open the attempt. Check your connection and try again.")
+      setStatus(code===409&&resumeExisting?"This attempt is no longer open. Return to My attempts to see its status.":code===423?"This set is frozen and there is no attempt to resume.":code===422?"This set can’t be displayed here. Open it in UniBix web.":"Couldn’t open the attempt. Check your connection and try again.")
     }
     finally{flight.current=false;setBusy(false)}
   }
@@ -109,12 +111,30 @@ export function NativeAttempt({transport,title,onOpenWebsite,studyActions,render
     setPending(before=>({...before,[questionId]:optionId}))
     flight.current=true;setBusy(true);setStatus("Saving answer…")
     try {
-      sync(await transport.save(attempt.id,questionId,optionId),attempt,{questionId,optionId})
+      sync(await transport.save(attempt.id,questionId,optionId,attempt.revision),attempt,{questionId,optionId})
       setPending(before=>withoutPending(before,questionId,optionId))
       setStatus("Answer saved.")
     } catch {
       setStatus("Not saved. Your choice is still shown here. Retry when connected.")
     }
+    finally{flight.current=false;setBusy(false)}
+  }
+  async function retryPending(){
+    if(!attempt||flight.current||result||!remaining||!pendingCount)return
+    flight.current=true;setBusy(true);setSheet(null)
+    let latest=attempt
+    let saved=0
+    const start=Date.now()
+    try{
+      for(const [questionId,optionId] of Object.entries(pending)){
+        if(!mounted.current||AppState.currentState==="background"||Date.now()-start>=remaining*1000||latest.serverNowMs>=latest.deadlineMs)break
+        setStatus("Retrying choice "+(saved+1)+" of "+pendingCount+"…")
+        latest=sync(await transport.save(latest.id,questionId,optionId,latest.revision),latest,{questionId,optionId})
+        setPending(before=>withoutPending(before,questionId,optionId))
+        saved++
+      }
+      setStatus(saved===pendingCount?"All pending answers saved.":"Some saves are still pending. Check the timer before retrying.")
+    }catch{setStatus("Saved "+saved+" of "+pendingCount+" pending answers. Check your connection and retry.")}
     finally{flight.current=false;setBusy(false)}
   }
   async function submit(automatic=false){
@@ -164,7 +184,7 @@ export function NativeAttempt({transport,title,onOpenWebsite,studyActions,render
     </View>
   </View>}
   <ScrollView onTouchStart={touch} ref={scroller} contentContainerStyle={s.layout}>
-    {(!attempt||result)&&<ScreenHeading overline="TOBIXFUOYE · CBT" title={result?"Attempt review":title||"Exam practice"} copy={!attempt?"Take a timed test and review your answers when you finish.":undefined} icon="clipboard-text-outline"/>}
+    {(!attempt||result)&&<ScreenHeading overline="UNIBIX · CBT" title={result?"Attempt review":title||"Exam practice"} copy={!attempt?"Take a timed test and review your answers when you finish.":undefined} icon="clipboard-text-outline"/>}
     {!attempt&&busy&&<StudySkeleton label="Opening timed attempt…" rows={2}/>}
     {!attempt&&!busy&&<View style={s.intro}>
       <View style={s.chip}><Icon size={16} name="timer-outline" color={colors.cyan}/><Text style={s.kicker}>TIMED PRACTICE</Text></View>
@@ -172,7 +192,7 @@ export function NativeAttempt({transport,title,onOpenWebsite,studyActions,render
       <Text style={s.muted}>{shared?"Tap below to start or resume this exact CBT. The timer does not start from tapping the shared link.":"Timed practice needs a connection. Your choices save as you go, and the timer keeps running if you leave this screen."}</Text>
       {studyActions}
       <Action label={busy?"Opening…":shared?"Open questions":resumeExisting?"Retry resume":"Start or resume"} disabled={busy} call={()=>void start()}/>
-      {startError&&onOpenWebsite&&<Action secondary label="Open this set on TobixFuoye" disabled={false} call={onOpenWebsite}/>}
+      {startError&&onOpenWebsite&&<Action secondary label="Open in UniBix web" disabled={false} call={onOpenWebsite}/>}
     </View>}
     {attempt&&current&&!result&&<>
       <View style={s.progressCard}>
@@ -255,7 +275,8 @@ export function NativeAttempt({transport,title,onOpenWebsite,studyActions,render
           {pendingCount>0&&<Text style={s.pendingText}>{pendingCount} {pendingCount===1?"choice hasn’t":"choices haven’t"} been confirmed. Only answers already saved on the server count.</Text>}
           <Text style={s.muted}>Only saved answers count. You can review your answers after submitting.</Text>
         </View>
-        <Action label="Submit saved answers" disabled={busy} call={()=>void submit()}/>
+        {pendingCount>0&&remaining>0&&<Action label="Retry all pending saves" disabled={busy} call={()=>void retryPending()}/>}
+        <Action secondary={pendingCount>0&&remaining>0} label="Submit saved answers" disabled={busy} call={()=>void submit()}/>
         <Action secondary label="Keep working" disabled={false} call={()=>setSheet(null)}/>
       </>}
       </View>

@@ -1,7 +1,7 @@
 export type ExamOption = { id: string; text: string }
 export type ExamQuestion = { id: string; text: string; options: ExamOption[] }
 export type AnswerSheet = Record<string, string>
-export type ActiveAttempt = { id: string; examId: string; deadlineMs: number; serverNowMs: number; questions: ExamQuestion[]; answers: AnswerSheet }
+export type ActiveAttempt = { revision?:string; id: string; examId: string; deadlineMs: number; serverNowMs: number; questions: ExamQuestion[]; answers: AnswerSheet }
 export type ReviewRow = { questionId: string; selected: string | null; correct: string; explanation: string }
 export type ExamResult = { attemptId: string; score: number; total: number; review: ReviewRow[] }
 
@@ -34,7 +34,16 @@ export function parseActiveAttempt(x:unknown): ActiveAttempt | null {
     if(!id(a)||!keys.get(q)?.has(a))return null
     answers[q]=a
   }
-  return {id:x.id,examId:x.examId,deadlineMs:x.deadlineMs,serverNowMs:x.serverNowMs,questions,answers}
+  const revision=typeof x.revision==="string"&&/^[0-9a-f]{64}$/.test(x.revision)?x.revision:undefined
+  return {...(revision?{revision}:{}),id:x.id,examId:x.examId,deadlineMs:x.deadlineMs,serverNowMs:x.serverNowMs,questions,answers}
+}
+
+/** A compact save can reuse only the paper that the server confirmed. */
+export function parseSave(raw:unknown,previous:ActiveAttempt):ActiveAttempt|null {
+  if(!obj(raw)||raw.compact!==true)return parseActiveAttempt(raw)
+  if(!previous.revision||raw.revision!==previous.revision||raw.id!==previous.id||
+    raw.examId!==previous.examId||raw.deadlineMs!==previous.deadlineMs||"questions" in raw)return null
+  return parseActiveAttempt({...raw,questions:previous.questions})
 }
 
 export function secondsRemaining(deadlineMs:number, serverNowMs:number, elapsedMs:number) {

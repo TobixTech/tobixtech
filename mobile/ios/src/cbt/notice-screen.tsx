@@ -27,7 +27,7 @@ export function CbtNoticeScreen({event,gateway,onDismiss,onHistory}:{event:strin
   },[event,gateway,reload,onDismiss])
   if(attempt&&destination?.kind==="set")return <View style={s.flex}>
     <View style={s.padded}><Button label="Back to this set" onPress={()=>setAttempt(null)}/></View>
-    <NativeAttempt title={destination.title} transport={attempt} onOpenWebsite={()=>void Linking.openURL(schoolOrigin+"/exam-practice/"+encodeURIComponent(destination.examId)).catch(()=>{})}/>
+    <NativeAttempt title={destination.title} transport={attempt} onOpenWebsite={()=>void Linking.openURL(schoolOrigin+"/uni/cbt/"+encodeURIComponent(destination.examId)).catch(()=>{})}/>
   </View>
   return <CampusPage>
     <Button label="Back to CBT catalogue" icon="arrow-left" onPress={onDismiss}/>

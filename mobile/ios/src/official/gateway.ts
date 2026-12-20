@@ -319,10 +319,10 @@ export class SchoolGateway {
   attempt(examId:string,existingAttempt?:string):AttemptTransport{
     if(!safeId(examId)||(existingAttempt!==undefined&&!safeId(existingAttempt)))throw new Error("Invalid exam")
     return {
-      startOrResume:()=>this.rpc("ub_beta_start",{p_exam:examId,...(existingAttempt?{p_attempt:existingAttempt}:{})}),
-      save:(attempt,question,option)=>{
+      startOrResume:()=>this.rpc("ub_beta_start",{p_exam:examId,p_compact:true,...(existingAttempt?{p_attempt:existingAttempt}:{})}),
+      save:(attempt,question,option,revision)=>{
         if(![attempt,question,option].every(safeId))throw new Error("Invalid selection")
-        return this.rpc("ub_beta_save",{p_exam:examId,p_attempt:attempt,p_question:question,p_option:option})
+        return this.rpc("ub_beta_save",{p_exam:examId,p_attempt:attempt,p_question:question,p_option:option,...(revision?{p_revision:revision}:{})})
       },
       submit:async attempt=>{
         if(!safeId(attempt))throw new Error("Invalid attempt")

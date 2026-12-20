@@ -56,7 +56,7 @@ export function OfficialExams({catalog,account,offline,tools,resume,extra,initia
     }catch{if(!ctrl.signal.aborted)setMoreFailed(true)}
     finally{if(more.current===ctrl){more.current=null;setLoadingMore(false)}}
   }
-  const openSite=(id="")=>void Linking.openURL(schoolOrigin+"/exam-practice"+(id?"/exams/"+encodeURIComponent(id):"")).catch(()=>{})
+  const openSite=(id="")=>void Linking.openURL(schoolOrigin+(id?"/uni/cbt/"+encodeURIComponent(id):"/uni#cbt")).catch(()=>{})
   const guideButtons=(exam:DisplayExam,topic?:string)=>{
     if(!catalog.study||!("studyGuides" in exam)||!exam.studyGuides?.length)return undefined
     const guides=exam.studyGuides
@@ -101,7 +101,7 @@ export function OfficialExams({catalog,account,offline,tools,resume,extra,initia
       {!!visible?.length&&<Text style={s.muted}>{visible.length} {visible.length===1?"set":"sets"}{next!==null?" loaded":""}</Text>}
     </View>}
     renderItem={({item:exam})=>{
-      const primary=<Button solid={!exam.frozen} style={s.secondary} label={exam.frozen?"Resume existing attempt":exam.visual?"Open figures on TobixFuoye":"Open exam"} onPress={()=>exam.visual?openSite(exam.id):setChoice({exam,transport:catalog.attempt(exam.id)})}/>
+      const primary=<Button solid={!exam.frozen} style={s.secondary} label={exam.frozen?"Resume existing attempt":exam.visual?"Open figures in UniBix web":"Open exam"} onPress={()=>exam.visual?openSite(exam.id):setChoice({exam,transport:catalog.attempt(exam.id)})}/>
       return <View style={s.card}>
         <View style={s.wrap}>
           <Text style={s.code}>{exam.code}{"level" in exam&&exam.level?" · "+exam.level+" LEVEL":""}</Text>
@@ -119,7 +119,7 @@ export function OfficialExams({catalog,account,offline,tools,resume,extra,initia
     ListFooterComponent={<View style={s.stack}>
       {moreFailed&&<Text style={s.muted}>Couldn’t load more sets. Try again when connected.</Text>}
       {next!==null&&<Button label={loadingMore?"Loading…":moreFailed?"Retry loading more":"Load more sets"} disabled={loadingMore} onPress={()=>void loadMore()}/>}
-      <Button label="See exam practice on TobixFuoye" onPress={()=>openSite()}/>
+      <Button label="See exam practice in UniBix web" onPress={()=>openSite()}/>
     </View>}
   />{reader}</>
 }

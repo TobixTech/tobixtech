@@ -16,7 +16,7 @@ export function SharedExam({target,catalog,close}:{target:SharedTarget;catalog:E
     return()=>{active=false}
   },[target,retry])
   const transport=useMemo(()=>exam?.native?catalog.attempt(exam.id):null,[catalog,exam])
-  const website=()=>void Linking.openURL(WEB_ORIGIN+target.path).catch(()=>{})
+  const website=()=>void Linking.openURL(WEB_ORIGIN+(exam?.native?"/uni/cbt/"+encodeURIComponent(exam.id):target.path)).catch(()=>{})
   return <View style={{flex:1}}>
     <View style={{gap:8,padding:12}}><Button label="Back to exam catalogue" onPress={close}/>
     {!exam&&<Text accessibilityLiveRegion="polite" style={{color:colors.ink}}>{error?"Couldn’t open this shared CBT.":"Finding this CBT set…"}</Text>}
