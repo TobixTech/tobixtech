@@ -104,44 +104,38 @@ export default function HomePage() {
     <div className="min-h-screen bg-[#080d17] text-white selection:bg-cyan-400 selection:text-black">
 
       {/* ── Hero ── */}
-      <section className="relative min-h-0 flex items-center overflow-hidden px-3 pb-10 pt-24 sm:min-h-[70vh] sm:px-6 sm:pb-16 md:px-12 lg:min-h-[85vh] lg:px-24">
+      <section className="relative min-h-0 flex items-center overflow-hidden px-4 pb-10 pt-9 sm:pt-14 lg:pt-20 sm:min-h-[70vh] sm:px-6 sm:pb-16 md:px-12 lg:min-h-[85vh] lg:px-24">
         {/* grid + glow */}
         <div className="absolute inset-0 bg-[linear-gradient(rgba(34,211,238,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(34,211,238,0.04)_1px,transparent_1px)] bg-[size:64px_64px] pointer-events-none" />
         <div className="home-glow absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-cyan-500/6 rounded-full blur-[130px] pointer-events-none" />
         <div className="absolute bottom-1/4 right-1/4 w-[300px] h-[300px] bg-sky-500/6 rounded-full blur-[100px] pointer-events-none" />
 
-        <div className="relative max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div className="relative max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
           {/* Left — platform pitch (unchanged) */}
-          <div className="space-y-8">
+          <div className="space-y-6 sm:space-y-8">
             <div className="flex items-center gap-3">
               <div className="h-px w-10 bg-cyan-400" />
-              <span className="text-cyan-400 text-xs font-semibold tracking-widest uppercase">
+              <span className="text-cyan-300 text-[11px] sm:text-xs font-semibold tracking-wider uppercase">
                 The FUOYE Student Platform · by Tobix Technology
               </span>
             </div>
 
             <div className="space-y-4">
-              <h1 className="home-hero-enter text-3xl sm:text-4xl md:text-5xl lg:text-[3.4rem] font-bold leading-[1.1] tracking-tight text-balance">
+              <h1 className="home-hero-enter text-[clamp(2rem,9vw,2.6rem)] sm:text-4xl md:text-5xl lg:text-[3.4rem] font-bold leading-[1.1] tracking-tight text-balance">
                 Your Complete{" "}
                 <span className="home-gradient-text bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-sky-300 to-teal-300">
                   FUOYE Student Hub
                 </span>
               </h1>
-              <p className="home-hero-enter home-hero-enter-late text-lg md:text-xl font-semibold text-white">
+              <p className="home-hero-enter home-hero-enter-late text-base md:text-xl font-semibold text-white">
                 Study Smarter. Prepare Better. Live Easier.
               </p>
-              <p className="home-hero-enter home-hero-enter-later text-sm md:text-lg text-gray-300 leading-relaxed max-w-xl">
-                Explore FUOYE departmental courses and available curricula, practise CBT exams,
-                discover past questions and study resources, check admission requirements and cut-off marks,
-                find accommodation and roommates, and read practical student guides.
-                Everything for studying and navigating student life in one place.
-              </p>
-              <p className="text-xs md:text-sm text-slate-500 leading-relaxed max-w-lg">
-                Course details and resources are added as they are verified. Availability varies by department and course.
+              <p className="home-hero-enter home-hero-enter-later text-base md:text-lg text-gray-300 leading-relaxed max-w-xl">
+                Practise CBT, find past questions and explore FUOYE courses. Check admission cut-offs, compare hostels or find a roommate.
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-4">
+            <div className="student-actions">
               <Button
                 asChild
                 size="lg"
@@ -157,14 +151,13 @@ export default function HomePage() {
                 variant="outline"
                 className="border-white/15 text-white hover:bg-white/5 rounded-xl bg-transparent transition-all duration-200 hover:-translate-y-0.5"
               >
-                <Link href="/study-resources">Explore Study Resources</Link>
+                <Link href="/study-resources">Study resources</Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="rounded-xl border-cyan-300/40 bg-transparent text-cyan-200 hover:bg-cyan-400/10">
                 <Link href="#meet-unibix">Meet UniBix <Smartphone aria-hidden="true" className="ml-2 h-4 w-4" /></Link>
               </Button>
             </div>
-
-            
+            <p className="text-xs text-slate-400 leading-relaxed">Course details and resources are added as they are verified. Availability varies by department and course.</p>
           </div>
 
           <div className="grid gap-4">
@@ -197,7 +190,7 @@ export default function HomePage() {
             <aside className="space-y-3 rounded-3xl border border-white/10 bg-[#0c1525] p-5 sm:p-6">
               <h2 className="text-lg font-bold">Start with a student guide</h2>
               <p className="text-sm leading-relaxed text-gray-300">New to FUOYE? Learn how to organize your admission documents, plan your semester and inspect accommodation before paying. Our guides are free to read without an account.</p>
-              <Link href="/guides" className="inline-flex items-center gap-2 font-semibold text-cyan-300">Read student guides <ArrowRight className="h-4 w-4" /></Link>
+              <Link href="/guides" className="inline-flex min-h-11 items-center gap-2 font-semibold text-cyan-300">Read student guides <ArrowRight className="h-4 w-4" /></Link>
               <p className="text-sm text-gray-400">TobixFuoye is an independent student resource, not an official university portal. Confirm deadlines, fees and admission decisions with FUOYE.</p>
             </aside>
           </div>
@@ -251,7 +244,7 @@ export default function HomePage() {
           <Reveal className="space-y-3 max-w-2xl">
             <div className="flex items-center gap-3">
               <div className="h-px w-8 bg-cyan-400" />
-              <span className="text-cyan-400 text-xs font-semibold tracking-widest uppercase">Built for FUOYE Students</span>
+              <span className="text-cyan-300 text-[11px] sm:text-xs font-semibold tracking-wider uppercase">Built for FUOYE Students</span>
             </div>
             <h2 className="text-2xl md:text-3xl font-bold text-pretty">
               FUOYE course guides, exam practice and student essentials

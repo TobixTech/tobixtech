@@ -1,21 +1,19 @@
 "use client"
 
-import { Gift } from "lucide-react"
+import { WorkspaceShell } from "./workspace-shell"
+import { Overview } from "./overview"
+import { titles, WORKSPACE_GROUPS, type WorkspaceId } from "./directory"
 
 import { uploadMediaFiles,uploadToMediaStorage } from "@/lib/media/client"
 
 import { useEffect, useRef, useState } from "react"
 import { createClient } from "@/lib/supabase/client"
 import { CAMPUSES, getCampus, type CampusId } from "@/lib/fuoye-data"
-import { useRouter } from "next/navigation"
 import Image from "next/image"
 import {
-  Home,
   Building2,
   GraduationCap,
-  BookOpen,
   Bot,
-  LogOut,
   Plus,
   Minus,
   BadgeCheck,
@@ -23,14 +21,10 @@ import {
   Trash2,
   Check,
   X,
-  ShieldCheck,
-  Newspaper,
   MonitorPlay,
-  History,
   Eye,
   EyeOff,
   Star,
-  Megaphone,
   Mail,
   Layers,
   HelpCircle,
@@ -38,7 +32,6 @@ import {
   ChevronUp,
   Send,
   Upload,
-  HardDrive,
   MessageCircle,
   RefreshCw,
   FileText,
@@ -46,7 +39,6 @@ import {
   ImageIcon,
   Loader2,
   Settings,
-  Settings2,
   Users,
   UserCheck,
   Link2,
@@ -55,10 +47,7 @@ import {
   AlertCircle,
   Phone,
   Search,
-  HandCoins,
   Sparkles,
-  MapPin,
-  CreditCard,
 } from "lucide-react"
 import { EscrowStaffTab } from "./escrow-staff-tab"
 import { AccommodationRequestsTab } from "./accommodation-requests-tab"
@@ -77,48 +66,13 @@ import { AdStudio } from "./ad-studio"
 import { SiteMaintenanceTab } from "./site-maintenance-tab"
 
 
-type Tab =
-  | "accommodations"
-  | "accommodation_requests"
-  | "blog"
-  | "courses"
-  | "faculties"
-  | "departments"
-  | "ai_prompts"
-  | "agreements"
-  | "chat_history"
-  | "ads"
-  | "site_maintenance"
-  | "partner_applications"
-  | "settings"
-  | "roommate_matching"
-  | "booking_groups"
-  | "merges"
-  | "escrow"
-  | "talk"
-  | "security"
-  | "cutoff_marks"
-  | "email_campaigns"
-  | "community"
-  | "payment_receipts"
-  | "learning_library"
-  | "drops"
-  | "student_feedback"
-  | "media_storage"
-
+type Tab = WorkspaceId
 
 type AdminData = "accommodations" | "blog" | "courses" | "modules" | "quizzes" | "ads" |
   "faculties" | "departments" | "prompts" | "agreements" | "chats" | "applications" |
   "siteSettings" | "roommates" | "bookingGroups" | "fees" | "bankAccounts"
 
-const WORKSPACE_GROUPS: { label: string; sections: Tab[] }[] = [
-  { label: "Housing", sections: ["accommodations", "accommodation_requests", "partner_applications", "roommate_matching", "booking_groups", "merges", "agreements", "chat_history"] },
-  { label: "Learning & admission", sections: ["learning_library", "courses", "faculties", "departments", "cutoff_marks"] },
-  { label: "Content & community", sections: ["blog", "talk", "community", "drops", "student_feedback", "email_campaigns", "ads"] },
-  { label: "Payments & operations", sections: ["payment_receipts", "escrow", "settings", "site_maintenance", "media_storage", "security", "ai_prompts"] },
-]
-
-const DEFAULT_SECTION: Tab = "accommodations"
+const DEFAULT_SECTION: Tab = "overview"
 const DATA_FRESH_FOR_MS = 45_000
 
 const TAB_DATA: Partial<Record<Tab, AdminData[]>> = {
@@ -434,21 +388,14 @@ const textareaCls =
 
 export default function AdminPage() {
   const supabase = createClient()
-  const router = useRouter()
   const [tab, setTab] = useState<Tab>(DEFAULT_SECTION)
   const [sectionResolved, setSectionResolved] = useState(false)
-  const [sectionMenuOpen, setSectionMenuOpen] = useState(false)
-  const [sectionQuery, setSectionQuery] = useState("")
   const workspaceHeading = useRef<HTMLHeadingElement>(null)
-  const mobileSectionButton = useRef<HTMLButtonElement>(null)
-  const mobileSectionSearch = useRef<HTMLInputElement>(null)
   const [dataState, setDataState] = useState<Partial<Record<AdminData, DataState>>>({})
   const loadedData = useRef(new Map<AdminData, number>())
   const inFlightData = useRef(new Map<AdminData, Promise<void>>())
 
   function goToSection(next: Tab) {
-    setSectionMenuOpen(false)
-    setSectionQuery("")
     if (next !== tab) {
       const url = new URL(window.location.href)
       url.searchParams.set("section", next)
@@ -456,19 +403,14 @@ export default function AdminPage() {
       setTab(next)
       window.scrollTo({ top: 0, behavior: "auto" })
     }
-    workspaceHeading.current?.focus({ preventScroll: true })
+    requestAnimationFrame(() => workspaceHeading.current?.focus({ preventScroll: true }))
   }
 
-  useEffect(() => {
-    if (sectionMenuOpen) mobileSectionSearch.current?.focus()
-  }, [sectionMenuOpen])
 
   useEffect(() => {
     function syncSection() {
       setTab(parseAdminSection(window.location.search))
       setSectionResolved(true)
-      setSectionMenuOpen(false)
-      setSectionQuery("")
     }
     syncSection()
     window.addEventListener("popstate", syncSection)
@@ -723,12 +665,6 @@ export default function AdminPage() {
       inFlightData.current.set(key, nextRequest)
       return nextRequest
     }))
-  }
-
-  async function signOut() {
-    await supabase.auth.signOut()
-    router.push("/auth/login")
-    router.refresh()
   }
 
   function flash(m: string) {
@@ -1361,83 +1297,19 @@ export default function AdminPage() {
   const quizzesForCourse = quizzes.filter((q) => q.course_id === selectedCourseId)
   const selectedCourseName = courses.find((c) => c.id === selectedCourseId)?.title || ""
 
-  const tabs: { id: Tab; label: string; icon: React.ReactNode; count?: number }[] = [
-    { id: "accommodations", label: "Accommodations", icon: <Building2 size={14} />, count: accommodations.length },
-    { id: "student_feedback", label: "Feedback Inbox", icon: <MessageCircle size={14} /> },
-    { id: "blog", label: "Blog", icon: <Newspaper size={14} />, count: blogPosts.length },
-    { id: "courses", label: "Courses", icon: <MonitorPlay size={14} />, count: courses.length },
-    { id: "ads", label: "Ad Studio", icon: <Megaphone size={14} />, count: ads.filter((a) => a.is_active).length },
-  { id: "email_campaigns", label: "Email campaigns", icon: <Mail size={14} /> },
-    { id: "faculties", label: "Faculties", icon: <Home size={14} />, count: faculties.length },
-    { id: "departments", label: "Departments", icon: <GraduationCap size={14} />, count: departments.length },
-    { id: "ai_prompts", label: "AI Prompts", icon: <Bot size={14} />, count: aiPrompts.length },
-    {
-      id: "agreements",
-      label: "Agreements",
-      icon: <ShieldCheck size={14} />,
-      count: agreements.filter((a) => !a.is_verified).length,
-    },
-    { id: "chat_history", label: "Chat History", icon: <History size={14} />, count: chatHistories.length },
-    {
-      id: "partner_applications",
-      label: "Partner Applications",
-      icon: <Building2 size={14} />,
-      count: partnerApplications.filter((a) => a.status === "pending").length,
-    },
-    { id: "settings", label: "Site Settings", icon: <Settings size={14} /> },
-    { id: "site_maintenance", label: "Page Availability", icon: <Settings2 size={14} /> },
-  { id: "community", label: "Community Page", icon: <MessageCircle size={14} /> },
-  { id: "payment_receipts", label: "Payment Receipts", icon: <CreditCard size={14} /> },
-  { id: "learning_library", label: "Learning Library", icon: <BookOpen size={14} /> },
-  { id: "drops", label: "Drops", icon: <Gift size={14} /> },
-
-  { id: "media_storage", label: "Storage Health", icon: <HardDrive size={14} /> },
-    {
-      id: "roommate_matching",
-      label: "Roommate Matching",
-      icon: <Heart size={14} />,
-      count: roommateSeekersAll.filter((s) => s.status === "seeking").length,
-    },
-    {
-      id: "booking_groups",
-      label: "Booking Groups",
-      icon: <Users2 size={14} />,
-      count: bookingGroups.filter((g) => g.status === "forming" || g.status === "complete").length,
-    },
-    {
-      id: "escrow",
-      label: "Escrow & Staff",
-      icon: <HandCoins size={14} />,
-    },
-    {
-      id: "accommodation_requests",
-      label: "Room Requests",
-      icon: <MapPin size={14} />,
-    },
-    {
-      id: "merges",
-      label: "Merges",
-      icon: <Users2 size={14} />,
-    },
-    {
-      id: "talk",
-      label: "Talk to Tobix",
-      icon: <MessageCircle size={14} />,
-    },
-    {
-      id: "cutoff_marks",
-      label: "Cutoff Marks",
-      icon: <GraduationCap size={14} />,
-    },
-    {
-      id: "security",
-      label: "Security",
-      icon: <ShieldCheck size={14} />,
-    },
-  ]
-
-  const sectionById = new Map(tabs.map((item) => [item.id, item]))
-  const activeSection = sectionById.get(tab)
+  const totals: Partial<Record<Tab,number>> = {
+    accommodations: accommodations.length, blog: blogPosts.length, courses: courses.length,
+    ads: ads.filter(a=>a.is_active).length, faculties: faculties.length, departments: departments.length,
+    ai_prompts: aiPrompts.length, agreements: agreements.filter(a=>!a.is_verified).length,
+    chat_history: chatHistories.length, partner_applications: partnerApplications.filter(a=>a.status==="pending").length,
+    roommate_matching: roommateSeekersAll.filter(s=>s.status==="seeking").length,
+    booking_groups: bookingGroups.filter(g=>g.status==="forming"||g.status==="complete").length,
+  }
+  const counts: Partial<Record<Tab,number>> = {}
+  for (const id of Object.keys(totals) as Tab[]) {
+    const source = COUNT_SOURCE[id]
+    if (source && dataState[source]?.ready) counts[id] = totals[id]
+  }
   const activeGroup = WORKSPACE_GROUPS.find(({ sections }) => sections.includes(tab))?.label ?? "Workspaces"
   const activeKeys = requiredAdminData(tab, courseSubTab)
   const missingKeys = activeKeys.filter((key) => !dataState[key]?.ready)
@@ -1445,68 +1317,6 @@ export default function AdminPage() {
   const canRenderWorkspace = sectionResolved && missingKeys.length === 0
   const refreshing = canRenderWorkspace && activeKeys.some((key) => dataState[key]?.pending)
   const firstLoadFailed = missingKeys.some((key) => dataState[key]?.failed)
-  const searchTerms = sectionQuery.toLowerCase().trim().split(/\s+/).filter(Boolean)
-  const sectionGroups = WORKSPACE_GROUPS.map(({ label, sections }) => ({
-    label,
-    sections: sections.flatMap((id) => {
-      const section = sectionById.get(id)
-      if (!section) return []
-      const text = `${label} ${section.label} ${section.id.replaceAll("_", " ")}`.toLowerCase()
-      return searchTerms.every((term) => text.includes(term)) ? [section] : []
-    }),
-  })).filter(({ sections }) => sections.length > 0)
-
-  function renderSectionMenu(variant: "desktop" | "mobile") {
-    return (
-      <>
-        <div className="relative shrink-0">
-          <Search size={16} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-          <input
-            ref={variant === "mobile" ? mobileSectionSearch : undefined}
-            type="search"
-            aria-label="Find an admin workspace"
-            value={sectionQuery}
-            placeholder="Find a workspace…"
-            onChange={(event) => setSectionQuery(event.target.value)}
-            className="min-h-11 w-full rounded-xl border border-slate-700 bg-[#0a1424] py-2 pl-9 pr-3 text-base text-white outline-none placeholder:text-slate-400 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 sm:text-sm"
-          />
-        </div>
-        <nav aria-label="Admin workspaces" className="min-h-0 space-y-4 overflow-y-auto overscroll-contain pr-1">
-          {sectionGroups.length === 0 && <p role="status" className="p-3 text-sm text-slate-300">No workspaces match your search.</p>}
-          {sectionGroups.map((group) => (
-            <div key={group.label}>
-              <p className="mb-1 px-2 text-[11px] font-semibold uppercase tracking-[0.13em] text-slate-400">{group.label}</p>
-              <div className="space-y-0.5">
-                {group.sections.map((item) => {
-                  const current = tab === item.id
-                  const countSource = COUNT_SOURCE[item.id]
-                  const count = countSource && dataState[countSource]?.ready ? item.count : undefined
-                  return (
-                    <a
-                      key={item.id}
-                      href={`/admin?section=${item.id}`}
-                      aria-current={current ? "page" : undefined}
-                      onClick={(event) => {
-                        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-                        event.preventDefault()
-                        goToSection(item.id)
-                      }}
-                      className={`flex min-h-11 items-center gap-2.5 rounded-xl border px-2.5 py-2 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-cyan-300 ${current ? "border-cyan-400/30 bg-cyan-400/10 text-cyan-100" : "border-transparent text-slate-300 hover:bg-slate-800 hover:text-white"}`}
-                    >
-                      <span aria-hidden="true" className="shrink-0">{item.icon}</span>
-                      <span className="min-w-0 flex-1">{item.label}</span>
-                      {count !== undefined && <span className="shrink-0 rounded-md bg-slate-950/60 px-1.5 py-0.5 text-[11px] tabular-nums text-slate-300">{count}</span>}
-                    </a>
-                  )
-                })}
-              </div>
-            </div>
-          ))}
-        </nav>
-      </>
-    )
-  }
-
   const SaveCancel = ({ onSave, onCancel }: { onSave: () => void; onCancel: () => void }) => (
     <div className="flex gap-3 pt-2">
       <button
@@ -1526,90 +1336,20 @@ export default function AdminPage() {
   )
 
   return (
-    <div className="min-h-screen bg-[#080d17] text-white">
-      {/* Compact responsive admin toolbar */}
-      <header className="sticky top-0 z-50 border-b border-slate-800 bg-[#0d1728]/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3 py-2 sm:px-4 sm:py-3">
-          <div className="flex min-w-0 flex-1 items-center gap-2.5">
-            <Image src="/tobix-logo.jpg" alt="Tobix Tech logo" width={36} height={36} className="h-9 w-9 shrink-0 rounded-lg object-cover" />
-            <div className="min-w-0">
-              <p className="truncate text-sm font-bold text-white sm:text-base">Tobix Tech Admin</p>
-              <p className="truncate text-[11px] text-slate-400">Control centre · Ikeh Dominion</p>
-            </div>
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <a href="/admin?section=student_feedback" onClick={(event) => {
-              if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-              event.preventDefault()
-              goToSection("student_feedback")
-            }} aria-label="Feedback inbox" title="Feedback inbox" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-cyan-400/25 bg-cyan-400/10 px-2.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-400/20">
-              <MessageCircle size={16}/><span className="hidden sm:inline">Feedback</span>
-            </a>
-            <a href="/admin/cbt-production" className="inline-flex min-h-11 items-center rounded-lg px-2 text-xs font-semibold text-cyan-200 hover:bg-slate-800">CBT production</a>
-            <a href="/admin/unibix" className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-cyan-200 transition hover:bg-slate-800">UniBix</a>
-            <a href="/admin/profiles" aria-label="User profiles" title="User profiles" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2 text-slate-300 transition hover:bg-slate-800 hover:text-cyan-300"><Users size={16}/><span className="hidden md:inline text-xs">Profiles</span></a>
-            <button type="button" onClick={signOut} aria-label="Sign out" title="Sign out" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2 text-slate-300 transition hover:bg-slate-800 hover:text-rose-300"><LogOut size={16}/><span className="hidden md:inline text-xs">Sign out</span></button>
-          </div>
-        </div>
-      </header>
-
+    <WorkspaceShell current={tab} navigate={goToSection} counts={counts}>
       {msg && (
         <div role="status" className="fixed left-1/2 top-20 z-50 max-w-[calc(100%-1.5rem)] -translate-x-1/2 break-words rounded-xl bg-cyan-500 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-lg motion-safe:animate-in motion-safe:fade-in">
           {msg}
         </div>
       )}
 
-      <div className="mx-auto flex max-w-[1500px] min-w-0 gap-5 px-3 py-3 sm:px-4 sm:py-5 lg:px-6">
-        <aside className="sticky top-[80px] hidden max-h-[calc(100dvh-96px)] w-64 shrink-0 flex-col gap-4 self-start rounded-2xl border border-slate-800 bg-slate-900/70 p-3 lg:flex">
-          <div className="shrink-0 border-b border-slate-800 px-1 pb-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.17em] text-cyan-300">Control centre</p>
-            <p className="mt-1 text-sm text-slate-300">TobixFuoye workspaces</p>
-          </div>
-          {renderSectionMenu("desktop")}
-        </aside>
-
         <main id="admin-workspace" className="min-w-0 flex-1">
-          <div className="mb-4 space-y-2 lg:hidden">
-            <button
-              ref={mobileSectionButton}
-              type="button"
-              aria-expanded={sectionMenuOpen}
-              aria-controls="mobile-admin-workspaces"
-              onClick={() => {
-                if (sectionMenuOpen) setSectionQuery("")
-                setSectionMenuOpen(!sectionMenuOpen)
-              }}
-              className="flex min-h-12 w-full items-center gap-3 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-left text-sm font-semibold text-white outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
-            >
-              <Layers size={17} aria-hidden="true" className="shrink-0 text-cyan-300" />
-              <span className="min-w-0 flex-1">
-                <span className="block truncate text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">Choose workspace</span>
-                <span className="block truncate">{activeSection?.label}</span>
-              </span>
-              {sectionMenuOpen ? <ChevronUp size={17} aria-hidden="true" /> : <ChevronDown size={17} aria-hidden="true" />}
-            </button>
-            {sectionMenuOpen && (
-              <div
-                id="mobile-admin-workspaces"
-                className="flex max-h-[min(60dvh,28rem)] flex-col gap-3 rounded-xl border border-slate-700 bg-slate-900 p-3"
-                onKeyDown={(event) => {
-                  if (event.key !== "Escape") return
-                  event.stopPropagation()
-                  setSectionMenuOpen(false)
-                  setSectionQuery("")
-                  mobileSectionButton.current?.focus()
-                }}
-              >
-                {renderSectionMenu("mobile")}
-              </div>
-            )}
-          </div>
-
+          {tab === "overview" ? <Overview navigate={goToSection}/> : <>
           <div className="mb-5 flex min-w-0 items-center justify-between gap-3 border-b border-slate-800 pb-3">
             <div className="min-w-0">
               <p className="text-[10px] font-semibold uppercase tracking-[0.17em] text-cyan-300">{activeGroup}</p>
               <h1 ref={workspaceHeading} tabIndex={-1} className="mt-1 break-words text-xl font-bold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 sm:text-2xl">
-                {activeSection?.label ?? "Admin workspace"}
+                {titles[tab]}
               </h1>
             </div>
             {canRenderWorkspace && activeKeys.length > 0 && (
@@ -1626,7 +1366,7 @@ export default function AdminPage() {
             )}
           </div>
 
-          {refreshing && <p role="status" className="sr-only">Refreshing {activeSection?.label}. The current records are still available.</p>}
+          {refreshing && <p role="status" className="sr-only">Refreshing {titles[tab]}. The current records are still available.</p>}
 
           {failedKeys.length > 0 && (
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300/30 bg-amber-300/10 px-3 py-2">
@@ -1647,7 +1387,7 @@ export default function AdminPage() {
             !firstLoadFailed && (
               <div role="status" className="flex items-center justify-center gap-3 rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-12 text-sm text-slate-300">
                 <Loader2 size={18} aria-hidden="true" className="text-cyan-300 motion-safe:animate-spin" />
-                Loading {sectionResolved ? activeSection?.label ?? "workspace" : "workspace"}…
+                Loading {sectionResolved ? titles[tab] : "workspace"}…
               </div>
             )
           ) : (
@@ -4474,11 +4214,8 @@ export default function AdminPage() {
         {tab === "security" && <SecurityTab />}
             </>
           )}
+          </>}
         </main>
-        </div>
-        </div>
-        )
+    </WorkspaceShell>
+  )
 }
-
-      
-

@@ -64,6 +64,10 @@ export function Navigation() {
   const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [filter,setFilter] = useState("")
+  const term=filter.trim().toLowerCase()
+  const results=navSections.flatMap(group=>[...group.items]).filter(item=>
+    (item.name+" "+item.href.replaceAll("-"," ")).toLowerCase().includes(term))
   const campusDialog = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -223,7 +227,7 @@ export function Navigation() {
       </nav>
 
       <dialog id="campus-directory" ref={campusDialog} aria-labelledby="campus-directory-title"
-        className="campus-directory" onClose={() => setMobileMenuOpen(false)}
+        className="campus-directory" onClose={() => {setMobileMenuOpen(false);setFilter("")}}
         onClick={(event) => { if (event.target === event.currentTarget) campusDialog.current?.close() }}>
         <div className="campus-directory-inner">
           <div className="campus-directory-heading">
@@ -236,6 +240,16 @@ export function Navigation() {
               <X size={20} aria-hidden="true" />
             </button>
           </div>
+          <label className="campus-filter">
+            <Search size={18} aria-hidden="true"/>
+            <input type="search" aria-label="Search campus links" placeholder="Find a campus service" value={filter} onChange={e=>setFilter(e.target.value)}/>
+          </label>
+          {term?<div className="campus-quick-links">
+            {!results.length&&<p role="status">No matches. Try CBT, study or room.</p>}
+            {results.map(item=><Link key={item.href} href={item.href} className="campus-quick-link" onClick={()=>campusDialog.current?.close()}>
+              <strong>{item.name}</strong><ArrowRight size={16} aria-hidden="true"/>
+            </Link>)}
+          </div>:<>
           <div className="campus-quick-links">
             {campusQuickLinks.map(({href, label, description}) => (
               <Link key={href} href={href} onClick={() => campusDialog.current?.close()} className="campus-quick-link">
@@ -255,6 +269,7 @@ export function Navigation() {
               </section>
             ))}
           </details>
+          </>}
         </div>
       </dialog>
 

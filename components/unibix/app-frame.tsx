@@ -25,6 +25,7 @@ export function AppFrame({children,header,extras}:{children:ReactNode;header:Rea
     window.addEventListener("pageshow",update)
     return ()=>window.removeEventListener("pageshow",update)
   },[path,cbt])
+  if(path==="/admin"||path.startsWith("/admin/"))return <>{children}</>
   return <div className="relative min-h-screen flex flex-col bg-background text-foreground">
     {cbt||back ? <div className="sticky top-0 z-40 border-b border-cyan-400/20 bg-[#071722]/95 pt-[env(safe-area-inset-top)] text-white backdrop-blur-xl">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-1">
