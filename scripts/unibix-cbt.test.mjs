@@ -33,3 +33,15 @@ test("History opens the selected attempt, including a submitted result",async()=
   await runInNewContext("attempts(revision)",context)
   for(const i of [0,1])assert.ok(get("#history").innerHTML.includes("/uni/cbt/example?attempt=test"+i))
 })
+
+test("Catalogue shares pending requests and lets students retry after failure",async()=>{
+  const {context}=app({})
+  let requests=0
+  context.fetch=async()=>++requests===1?new Response(null,{status:503}):Response.json([{slug:"guide"}])
+  const first=context.fetchCatalogue("study")
+  assert.equal(first,context.fetchCatalogue("study"))
+  await assert.rejects(first)
+  assert.equal((await context.fetchCatalogue("study"))[0].slug,"guide")
+  await context.fetchCatalogue("study")
+  assert.equal(requests,2)
+})

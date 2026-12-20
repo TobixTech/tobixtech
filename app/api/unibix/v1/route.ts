@@ -1,3 +1,4 @@
+import {compactSave,paperRevision} from "@/lib/unibix/compact-attempt"
 import { launchEnabled } from "@/lib/unibix/launch-controls"
 import { aiReplyApi, isAiReplyAction } from "@/lib/unibix/ai-reply-api"
 import { trackUniBix } from "@/lib/unibix/analytics"
@@ -138,7 +139,8 @@ export async function POST(request:Request){
           if(!result.ok)return bad(result.status)
           payload=await result.json()
         }
-        const reply=mobileReply(toActiveAttempt(examId,payload,questions))
+        const paper=toActiveAttempt(examId,payload,questions)
+        const reply=mobileReply(v.p_compact===true?{...paper,revision:paperRevision(paper.questions)}:paper)
         if(created)trackUniBix("cbt_start")
         return reply
       }
@@ -153,10 +155,11 @@ export async function POST(request:Request){
       const active=toActiveAttempt(examId,state,questions)
       if(action==="save"){
         if(!uuid(v.p_question)||!opt(v.p_option)||!questions.some(q=>q.id===v.p_question))return bad()
+        if(v.p_revision!==undefined && v.p_revision!==paperRevision(active.questions))return bad(409)
         const saved=await classicSave(wrap("PUT",{attemptId,answers:{...active.answers,[v.p_question]:v.p_option}}),context)
         if(!saved.ok)return bad(saved.status)
         const reread=await resume(attemptId)
-        return reread.ok?mobileReply(toActiveAttempt(examId,await reread.json(),questions)):bad(reread.status)
+        return reread.ok?mobileReply(compactSave(toActiveAttempt(examId,await reread.json(),questions),v.p_revision)):bad(reread.status)
       }
       const submitted=await classicSubmit(wrap("PATCH",{attemptId,answers:active.answers}),context)
       if(!submitted.ok&&submitted.status!==409)return bad(submitted.status)

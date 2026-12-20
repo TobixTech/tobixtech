@@ -55,11 +55,24 @@ function home(){
 }
 async function api(url){const r=await fetch(url,{signal:AbortSignal.timeout(18000)});if(!r.ok)throw Error();return r.json()}
 function paper(e,i){return row('/uni/cbt/'+encodeURIComponent(e.id),'cbt',e.title,e.total_questions+' questions · '+e.duration_minutes+' min',i,e.course_code)}
+const catalogues=new Map()
+function fetchCatalogue(key){
+ const existing=catalogues.get(key)
+ if(existing&&existing.until>Date.now())return existing.request
+ const request=api(key==='cbt'?'/api/exam-practice':'/api/unibix/reader').then(data=>{
+   const rows=key==='cbt'?data.exams.filter(e=>!e.is_frozen):data
+   if(!Array.isArray(rows))throw Error()
+   return rows
+ }).catch(error=>{catalogues.delete(key);throw error})
+ catalogues.set(key,{request,until:Date.now()+120000})
+ return request
+}
 async function catalogue(key,rev){
  try{
-  if(key==='cbt'&&!exams)exams=(await api('/api/exam-practice')).exams.filter(e=>!e.is_frozen)
-  if(key==='study'&&!guides)guides=await api('/api/unibix/reader')
+  const rows=await fetchCatalogue(key)
   if(rev!==revision)return
+  if(key==='cbt')exams=rows
+  else guides=rows
   if($('#papers')&&exams?.length)$('#papers').innerHTML=exams.slice(0,3).map(paper).join('')
   else if($('#search'))filter()
  }catch{if(rev===revision&&$('#results'))$('#results').innerHTML='<p class="pad">Couldn’t load the catalogue. Check your connection.</p><button class="btn" data-do="retry">Try again</button>'}
@@ -75,7 +88,7 @@ function filter(){
 function library(key){
  const test=key==='cbt'
  mode=key==='saved'?'saved':'all';limit=20
- main.innerHTML='<div class="eyebrow">FUOYE · '+(test?'Practice':'Reading')+'</div><h1>'+(test?'CBT practice':mode==='saved'?'Saved guides':'Study library')+'</h1><input id="search" type="search" aria-label="Find a course" placeholder="Search by title or course code"><div class="bar"><a href="'+(test?'#attempts':'#'+(mode==='saved'?'study':'saved'))+'">'+(test?'Attempts & results':mode==='saved'?'Browse guides':'Offline guides')+'</a><a href="'+(test?'/uni/cbt/bookmarks':'/study-resources')+'">'+(test?'Bookmarks ':'Full catalogue ')+icon('go',16)+'</a></div><div class="card" id="results"><p class="pad">Loading courses…</p></div>'
+ main.innerHTML='<div class="eyebrow">FUOYE · '+(test?'Practice':'Reading')+'</div><h1>'+(test?'CBT practice':mode==='saved'?'Saved guides':'Study library')+'</h1><input id="search" type="search" aria-label="Find a course" placeholder="Search by title or course code"><div class="bar"><a href="'+(test?'#attempts':'#'+(mode==='saved'?'study':'saved'))+'">'+(test?'Attempts & results':mode==='saved'?'Browse guides':'Offline guides')+'</a><a href="'+(test?'/uni/cbt/bookmarks':'/study-resources')+'">'+(test?'Bookmarks ':'Full catalogue ')+icon('go',16)+'</a></div><div class="card" id="results"><div class="course-loading" role="status">Loading courses…<i></i><i></i><i></i></div></div>'
  if(test)$('#search').insertAdjacentHTML('afterend','<div data-features="weeklyCbt studyPartners"></div>')
  $('#search').oninput=()=>{limit=20;filter()}
  if(mode==='saved')filter();else void catalogue(key,revision)
@@ -282,8 +295,8 @@ setInterval(()=>void refreshFlags(),60000)
 document.addEventListener('visibilitychange',()=>{
  if(!document.hidden){
    flags={};fillServices();void refreshFlags(true)
-   if(location.hash==='#me')render()
+   if(['#me','#attempts'].includes(location.hash))render()
  }
 })
-window.addEventListener('pageshow',e=>{if(e.persisted){flags={};if(location.hash!=='#cbt')render();else fillServices();void refreshFlags(true)}})
-window.addEventListener('offline',()=>{flags={};lastCheck=0;fillServices();if(location.hash==='#me')render()})
+window.addEventListener('pageshow',e=>{if(e.persisted){flags={};if(location.hash!=='#cbt')render();else {fillServices();void catalogue('cbt',revision)}void refreshFlags(true)}})
+window.addEventListener('offline',()=>{flags={};lastCheck=0;fillServices();if(['#me','#attempts'].includes(location.hash))render()})

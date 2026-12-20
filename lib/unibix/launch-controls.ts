@@ -23,7 +23,8 @@ export async function readLaunchState(db = createServiceClient()): Promise<Launc
 }
 
 export async function readWeeklyLaunch(db = createServiceClient()) {
-  const { data } = await db.from("unibix_launch_controls").select("enabled,active_round_id").eq("feature", "weeklyCbt").maybeSingle()
+  const { data, error } = await db.from("unibix_launch_controls").select("enabled,active_round_id").eq("feature", "weeklyCbt").maybeSingle()
+  if (error) throw error
   return { enabled: data?.enabled === true, roundId: typeof data?.active_round_id === "string" ? data.active_round_id : null }
 }
 

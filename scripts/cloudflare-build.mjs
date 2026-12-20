@@ -23,10 +23,10 @@ console.log("Checking TobixFUOYE", git)
 function run(command, ...args) {
   execFileSync(command, args, { stdio: "inherit", env })
 }
-for (const check of ["check-release-integrity", "check-study-ui", "security-regressions"]) {
+for (const check of ["check-release-integrity", "check-study-ui", "security-regressions", "check-cbt-student-flow", "unibix-cbt.test"]) {
   run("node", "scripts/" + check + ".mjs")
 }
-run("node", "--test", "scripts/booking-authorization.test.cjs")
+run("node", "--test", "scripts/booking-authorization.test.cjs", "scripts/unibix-admin.test.cjs")
 run("next", "build")
 run("opennextjs-cloudflare", "build", "--skipNextBuild")
 for (const path of [config.main, config.assets.directory, ".next/BUILD_ID"]) {

@@ -31,3 +31,8 @@ details[open] summary>svg{transform:rotate(90deg)}
 .week .hit{background:#70ebed;color:#06242e}
 .logout{background:#fa70691c;border:1px solid #ea575766;color:var(--ink)}
 @media(prefers-reduced-motion:no-preference){details[open] .inside{animation:rise .2s ease-out}summary>svg{transition:transform .2s}}
+
+.course-loading{padding:18px;font-size:.875rem}
+.course-loading i{display:block;height:54px;border-radius:14px;margin-top:14px;background:linear-gradient(105deg,#23bdca12 30%,#23bdca30 50%,#23bdca12 70%);background-size:240% 100%}
+@media(prefers-reduced-motion:no-preference){.course-loading i{animation:course-load 1.6s ease-in-out infinite}}
+@keyframes course-load{from{background-position:100% 0}to{background-position:-80% 0}}

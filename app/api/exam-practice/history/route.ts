@@ -19,17 +19,12 @@ export async function POST(request:Request){
     return NextResponse.json({error:"Unable to load attempt history"},{status:500})
   }
   const examIds=[...new Set((attempts??[]).map(item=>item.exam_id))]
-  const [{data:exams,error:examError},{data:questionRefs,error:questionsError}]=await Promise.all([
-    examIds.length ? db.from("practice_exams")
-      .select("id,title,subject,duration_minutes,published").in("id",examIds)
-      : Promise.resolve({data:[],error:null}),
-    examIds.length ? db.from("practice_questions").select("exam_id").in("exam_id",examIds)
-      : Promise.resolve({data:[],error:null}),
-  ])
-  if(examError||questionsError)return NextResponse.json({error:"Unable to load exam details"},{status:500})
+  const {data:exams,error:examError}=examIds.length ? await db.from("practice_exams")
+    .select("id,title,subject,duration_minutes,published,practice_questions!practice_questions_exam_id_fkey(count)").in("id",examIds)
+    : {data:[],error:null}
+  if(examError)return NextResponse.json({error:"Unable to load exam details"},{status:500})
   const byId=new Map((exams??[]).map(e=>[e.id,e]))
-  const counts=new Map<string,number>()
-  for(const row of questionRefs??[])counts.set(row.exam_id,(counts.get(row.exam_id)??0)+1)
+  const counts=new Map((exams??[]).map(e=>[e.id,e.practice_questions?.[0]?.count??0]))
   return NextResponse.json({attempts:(attempts??[]).map(attempt=>({
     attemptId:attempt.id,examId:attempt.exam_id,
     examTitle:byId.get(attempt.exam_id)?.title??"Practice exam",

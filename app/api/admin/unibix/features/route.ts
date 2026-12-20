@@ -24,9 +24,10 @@ export async function PATCH(request: Request) {
     if (input.feature === "weeklyCbt" && input.enabled && !(await readWeeklyLaunch(db)).roundId)
       return reply({ error: "Schedule a challenge before turning on Weekly CBT." }, 409)
     const result = input.feature === "drops"
-      ? await db.from("drops_settings").update({ enabled: input.enabled }).eq("id", 1).select("enabled").single()
-      : await db.from("unibix_launch_controls").update({ enabled: input.enabled }).eq("feature", input.feature).select("enabled").single()
+      ? await db.from("drops_settings").update({ enabled: input.enabled }).eq("id", 1).eq("enabled", !input.enabled).select("enabled").maybeSingle()
+      : await db.from("unibix_launch_controls").update({ enabled: input.enabled }).eq("feature", input.feature).eq("enabled", !input.enabled).select("enabled").maybeSingle()
     if (result.error) throw result.error
+    if (!result.data) return reply({ error: "The setting changed or is unavailable." }, 409)
     return reply({ features: await readLaunchState(db) })
   } catch {
     return reply({ error: "Could not save the feature setting. Reload to check its current status." }, 503)

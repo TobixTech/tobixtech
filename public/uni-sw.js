@@ -1,5 +1,5 @@
 // Only cache standalone public assets. Never intercept sessions, exams or API responses.
-const version='unibix-shell-3'
+const version='unibix-shell-4'
 const files=['/uni','/uni-assets/home.js','/uni-assets/home.css','/uni-assets/app.webmanifest',...[180,192,512].map(n=>'/uni-assets/icon-'+n+'.png')]
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
@@ -17,6 +17,7 @@ self.addEventListener('fetch',e=>{
  const cache=await caches.open(version)
  try{
    const res=await fetch(e.request)
+   if(res.status>=500)return (await cache.match(url.pathname))||res
    if(res.ok&&!res.redirected&&!/private|no-store/i.test(res.headers.get('cache-control')||''))await cache.put(url.pathname,res.clone()).catch(()=>{})
    return res
  }catch{return (await cache.match(url.pathname))||Response.error()}

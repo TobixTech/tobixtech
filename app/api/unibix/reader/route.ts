@@ -1,4 +1,4 @@
-import { listPublishedStudentResources } from "@/lib/student-resources"
+import { createServiceClient } from "@/lib/supabase/service"
 import { findBundledStudyGuide } from "@/lib/cbt/bundled-study-guides"
 import { loadManagedStudyGuide } from "@/lib/cbt/published-study-pairs"
 export const dynamic="force-dynamic"
@@ -7,7 +7,20 @@ export async function GET(req:Request){
  const slug=new URL(req.url).searchParams.get("slug")
  if(slug!==null&&!/^[a-z0-9][a-z0-9-]{0,219}$/.test(slug))return missing()
  try{
-   const guides=(await listPublishedStudentResources()).flatMap(r=>{
+   const db=createServiceClient()
+   const resources:{course_code:string|null,title:string,resource_url:string}[]=[]
+   for(let start=0;;start+=500){
+     let query=db.from("student_resources").select("course_code,title,resource_url").eq("is_published",true)
+     if(slug){
+       const path="/study-resources/guides/"+slug
+       query=query.in("resource_url",[path,path+"/"].flatMap(url=>[url,"https://tobixfuoye.com.ng"+url]))
+     }
+     const {data,error}=await query.order("created_at",{ascending:false}).order("id").range(start,start+499)
+     if(error)throw error
+     resources.push(...data)
+     if(slug||data.length<500)break
+   }
+   const guides=resources.flatMap(r=>{
      const match=/^(?:https:\/\/tobixfuoye\.com\.ng)?\/study-resources\/guides\/([a-z0-9][a-z0-9-]{0,219})\/?$/.exec(r.resource_url)
      return match?[{slug:match[1],code:r.course_code,title:r.title}]:[]
    })
