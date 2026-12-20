@@ -1,3 +1,4 @@
+import {saveChanges} from "@/lib/cbt/save-changes"
 import { NextResponse } from "next/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import {verifiedStudentProfile} from "@/lib/student-identity"
@@ -17,12 +18,21 @@ const ID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12
 export async function PUT(request: Request, context: RouteContext) {
   const examId=(await context.params).id
   if(!ID_PATTERN.test(examId))return NextResponse.json({error:"Invalid exam ID"},{status:400})
-  let body:{deviceId?:unknown;email?:unknown;attemptId?:unknown;answers?:unknown}
+  if(Number(request.headers.get("content-length"))>32768)return NextResponse.json({error:"Save too large"},{status:413})
+  let body:{deviceId?:unknown;email?:unknown;attemptId?:unknown;answers?:unknown;changes?:unknown}
   try { body=await request.json() }
   catch { return NextResponse.json({error:"Invalid body"},{status:400}) }
   const deviceId=typeof body.deviceId==="string"?body.deviceId.slice(0,160):""
   const email=typeof body.email==="string"?body.email.slice(0,254):""
   const attemptId=typeof body.attemptId==="string"?body.attemptId:""
+  if(ID_PATTERN.test(attemptId)&&body.changes!==undefined&&body.answers===undefined){
+    const db=createServiceClient()
+    const {profile,error}=await getStudentProfile(db,deviceId,email)
+    if(error||!profile)return NextResponse.json({error:"Profile unavailable"},{status:error?503:401})
+    const saved=await saveChanges(db,profile.id,examId,attemptId,body.changes)
+    return NextResponse.json("state" in saved?{saved:true}:{code:saved.code},{status:saved.status,headers:{"Cache-Control":"private, no-store"}})
+  }
+  // Legacy clients still send a complete snapshot.
   if(!ID_PATTERN.test(attemptId)||!body.answers||typeof body.answers!=="object"||Array.isArray(body.answers)){
     return NextResponse.json({error:"Invalid autosave request"},{status:400})
   }

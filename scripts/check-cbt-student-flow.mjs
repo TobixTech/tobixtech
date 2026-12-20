@@ -26,7 +26,7 @@ const checks=[
   ["history API checks question availability", historyApi.includes("available:") && historyApi.includes("counts.get(attempt.exam_id)")],
   ["history does not link unavailable exams", history.includes("item.available") && history.includes("unavailableReason")],
   ["empty published exam has helpful page", classicPage.includes("This exam has no questions available") && classicPage.includes("My CBT attempts")],
-  ["study library hides actually empty exams", studyCatalog.includes('practice_questions!practice_questions_exam_id_fkey(count)') && studyCatalog.includes("return count > 0 ? [{ ...exam, total_questions: count }] : []")],
+  ["study library hides actually empty exams", studyCatalog.includes('catalog_question_count') && studyCatalog.includes("return count > 0 ? [{ ...exam, total_questions: count }] : []")],
 ]
 for (const [name,good] of checks) {
   assert.ok(good, `Missing CBT requirement: ${name}`)

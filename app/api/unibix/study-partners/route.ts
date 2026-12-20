@@ -12,9 +12,9 @@ export async function POST(req:Request){
  if(mobile?!!req.headers.get("origin"):req.headers.get("origin")!==new URL(req.url).origin||req.headers.get("sec-fetch-site")==="cross-site")
    return reply({error:"forbidden"},403)
  try{
-   if(!req.headers.get("content-type")?.startsWith("application/json")||Number(req.headers.get("content-length"))>4096)return reply({error:"invalid"},400)
+   if(!req.headers.get("content-type")?.startsWith("application/json")||Number(req.headers.get("content-length"))>12288)return reply({error:"invalid"},400)
    const raw=await req.text()
-   const body=raw.length<=4096?partnerInput(await Promise.resolve().then(()=>JSON.parse(raw)).catch(()=>null)):null
+   const body=raw.length<=12288?partnerInput(await Promise.resolve().then(()=>JSON.parse(raw)).catch(()=>null)):null
    if(!body)return reply({error:"invalid"},400)
    let who
    if(mobile){

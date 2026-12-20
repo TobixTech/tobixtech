@@ -12,13 +12,14 @@ import { studyTap } from "../study-progress/haptics"
 import { CampusScreenMotion, useReduceMotion } from "../campus/screen-motion"
 import { ReviewTopics, type ReviewStudy } from "./review-topics"
 import { ScreenHeading } from "../campus/dashboard"
-import { withoutPending } from "./pending-answer"
+import drafts from "expo-sqlite/kv-store"
 import { parseActiveAttempt, parseSave, questionPositions, sameQuestionSet, secondsRemaining, type ActiveAttempt, type ExamResult, type QuestionFilter } from "./contract"
 
 import { useAppUpdates } from "../updates/runtime"
 
 export type AttemptTransport = {
   startOrResume(): Promise<unknown>
+  saveBatch?(attempt:string,changes:Readonly<Record<string,string>>,revision?:string):Promise<unknown>
   save(attemptId:string, questionId:string, optionId:string, revision?:string): Promise<unknown>
   submit(attemptId:string): Promise<ExamResult>
 }
@@ -89,7 +90,21 @@ export function NativeAttempt({transport,title,onOpenWebsite,studyActions,render
   async function start(){
     if(flight.current)return
     flight.current=true;setBusy(true);setStatus("");setStartError(false)
-    try{const next=sync(await transport.startOrResume());setPosition(questionPositions(next,new Set(),"unanswered")[0]??0)}
+    try{
+      const next=sync(await transport.startOrResume())
+      setPosition(questionPositions(next,new Set(),"unanswered")[0]??0)
+      try{
+        const draft=JSON.parse(drafts.getItemSync("cbt:"+next.id)||"null")
+        if(draft&&draft.revision===next.revision&&next.deadlineMs>next.serverNowMs){
+          const choices:Record<string,string>={}
+          for(const q of next.questions){
+            const value=draft.choices?.[q.id]
+            if(q.options.some(o=>o.id===value)&&next.answers[q.id]!==value)choices[q.id]=value
+          }
+          setPending(choices)
+        }
+      }catch{setStatus("Couldn’t restore device draft. Showing server answers.")}
+    }
     catch(error){
       const code=typeof error==="object"&&error!==null&&"status" in error?error.status:0
       setStartError(code!==423)
@@ -105,40 +120,59 @@ export function NativeAttempt({transport,title,onOpenWebsite,studyActions,render
     // eslint-disable-next-line react-hooks/exhaustive-deps
   },[resumeExisting])
 
-  async function answer(questionId:string,optionId:string){
+  const firstChange=useRef(0)
+  const retryAfter=useRef(0)
+  function clearDraft(id:string){
+    try{drafts.removeItemSync("cbt:"+id)}catch{/* Stale drafts cannot reopen closed attempts. */}
+  }
+  function answer(questionId:string,optionId:string){
     if(!attempt||flight.current||remaining===0||result)return
     studyTap()
-    setPending(before=>({...before,[questionId]:optionId}))
-    flight.current=true;setBusy(true);setStatus("Saving answer…")
-    try {
-      sync(await transport.save(attempt.id,questionId,optionId,attempt.revision),attempt,{questionId,optionId})
-      setPending(before=>withoutPending(before,questionId,optionId))
-      setStatus("Answer saved.")
-    } catch {
-      setStatus("Not saved. Your choice is still shown here. Retry when connected.")
+    const choices={...pending,[questionId]:optionId}
+    if(!pendingCount)firstChange.current=Date.now()
+    setPending(choices)
+    try{
+      drafts.setItemSync("cbt:"+attempt.id,JSON.stringify({revision:attempt.revision,choices}))
+      setStatus("On this phone · Syncs every 5 answers or 30 seconds")
+    }catch{
+      firstChange.current=Date.now()-30000
+      setStatus("Device storage unavailable. Syncing now…")
     }
-    finally{flight.current=false;setBusy(false)}
   }
   async function retryPending(){
-    if(!attempt||flight.current||result||!remaining||!pendingCount)return
-    flight.current=true;setBusy(true);setSheet(null)
-    let latest=attempt
-    let saved=0
-    const start=Date.now()
+    if(!attempt||flight.current||result||!remaining||!pendingCount)return false
+    flight.current=true;setBusy(true);setStatus("Saving answers…")
     try{
-      for(const [questionId,optionId] of Object.entries(pending)){
-        if(!mounted.current||AppState.currentState==="background"||Date.now()-start>=remaining*1000||latest.serverNowMs>=latest.deadlineMs)break
-        setStatus("Retrying choice "+(saved+1)+" of "+pendingCount+"…")
-        latest=sync(await transport.save(latest.id,questionId,optionId,latest.revision),latest,{questionId,optionId})
-        setPending(before=>withoutPending(before,questionId,optionId))
-        saved++
+      let latest=attempt
+      if(transport.saveBatch){
+        latest=sync(await transport.saveBatch(attempt.id,pending,attempt.revision),attempt)
+      }else{
+        for(const [q,o] of Object.entries(pending)){
+          latest=sync(await transport.save(latest.id,q,o,latest.revision),latest,{questionId:q,optionId:o})
+        }
       }
-      setStatus(saved===pendingCount?"All pending answers saved.":"Some saves are still pending. Check the timer before retrying.")
-    }catch{setStatus("Saved "+saved+" of "+pendingCount+" pending answers. Check your connection and retry.")}
-    finally{flight.current=false;setBusy(false)}
+      if(Object.entries(pending).some(([q,o])=>latest.answers[q]!==o))throw new Error("Missing acknowledgement")
+      clearDraft(attempt.id)
+      setPending({});firstChange.current=0;retryAfter.current=0
+      setStatus("Answers synced.")
+      return true
+    }catch{
+      retryAfter.current=Date.now()+(remaining<=12?2000:15000)
+      setStatus("Sync pending. Check your connection and retry.")
+      return false
+    }finally{flight.current=false;setBusy(false)}
   }
+  useEffect(()=>{
+    if(!attempt||!pendingCount||busy||result||!remaining)return
+    if(!firstChange.current)firstChange.current=Date.now()
+    const due=pendingCount>=5||remaining<=12?0:firstChange.current+30000
+    const timer=setTimeout(()=>void retryPending(),Math.max(0,Math.max(due,retryAfter.current)-Date.now()))
+    const sub=AppState.addEventListener("change",state=>{if(state!=="active")void retryPending()})
+    return ()=>{clearTimeout(timer);sub.remove()}
+  },[attempt,pending,busy,result,remaining<=12,remaining===0])
   async function submit(automatic=false){
     if(!attempt||flight.current||result||submitting.current)return
+    if(!automatic&&remaining>0&&pendingCount&&!await retryPending())return
     setSheet(null);flight.current=true;setBusy(true);submitting.current=true
     setStatus(automatic
       ? (pendingCount?"Time’s up. Submitting server-saved answers only…":"Time’s up. Submitting saved answers…")
@@ -148,7 +182,7 @@ export function NativeAttempt({transport,title,onOpenWebsite,studyActions,render
       if(scored.attemptId!==attempt.id||!Number.isInteger(scored.score)||!Number.isInteger(scored.total)||
          scored.total!==attempt.questions.length||scored.score<0||scored.score>scored.total||!Array.isArray(scored.review))throw new Error("Invalid result")
       const unconfirmed=scored.review.filter(row=>Object.hasOwn(pending,row.questionId)&&row.selected!==pending[row.questionId]).length
-      setSkipped(unconfirmed);setPending({});setResult(scored);setStatus("")
+      clearDraft(attempt.id);setSkipped(unconfirmed);setPending({});setResult(scored);setStatus("")
       void activity?.complete({id:scored.attemptId,exam:attempt.examId,title:title||"CBT",
         answered:scored.review.filter(r=>r.selected!==null).length,score:scored.score,total:scored.total})
         .then(setPrevious,()=>setStatus("Result confirmed. Couldn’t save progress on this phone."))
@@ -165,7 +199,7 @@ export function NativeAttempt({transport,title,onOpenWebsite,studyActions,render
   const currentPending=current&&Object.hasOwn(pending,current.id)?pending[current.id]:undefined
   const displayedChoice=currentPending??(current?attempt?.answers[current.id]:undefined)
   const answered=attempt?Object.keys(attempt.answers).length:0
-  const positions=sheet==="jump"&&attempt?questionPositions(attempt,flags,filter):[]
+  const positions=sheet==="jump"&&attempt?questionPositions({...attempt,answers:{...attempt.answers,...pending}},flags,filter):[]
   function jump(index:number){
     if(index!==position)studyTap()
     setPosition(index);setSheet(null)
@@ -213,7 +247,7 @@ export function NativeAttempt({transport,title,onOpenWebsite,studyActions,render
       </CampusScreenMotion>
       {!!currentPending&&<View style={[s.card,s.pendingCard]}>
         <Text accessibilityLiveRegion="polite" style={s.pendingText}>{busy?"Checking save…":remaining===0?"Time’s up. This choice wasn’t confirmed.":"Not saved to the server yet."}</Text>
-        <Action secondary label="Retry save" disabled={busy||remaining===0} call={()=>void answer(current.id,currentPending)}/>
+        <Action secondary label="Sync now" disabled={busy||remaining===0} call={()=>void retryPending()}/>
       </View>}
       <View style={s.row}><Action secondary label="Previous" disabled={position===0} call={()=>jump(position-1)}/>
         <Action secondary label="Next" disabled={position>=attempt.questions.length-1} call={()=>jump(position+1)}/></View>
@@ -275,8 +309,8 @@ export function NativeAttempt({transport,title,onOpenWebsite,studyActions,render
           {pendingCount>0&&<Text style={s.pendingText}>{pendingCount} {pendingCount===1?"choice hasn’t":"choices haven’t"} been confirmed. Only answers already saved on the server count.</Text>}
           <Text style={s.muted}>Only saved answers count. You can review your answers after submitting.</Text>
         </View>
-        {pendingCount>0&&remaining>0&&<Action label="Retry all pending saves" disabled={busy} call={()=>void retryPending()}/>}
-        <Action secondary={pendingCount>0&&remaining>0} label="Submit saved answers" disabled={busy} call={()=>void submit()}/>
+        {pendingCount>0&&remaining>0&&<Action label="Sync now" disabled={busy} call={()=>void retryPending()}/>}
+        <Action secondary={pendingCount>0&&remaining>0} label={remaining>0&&pendingCount?"Save and submit":"Submit saved answers"} disabled={busy} call={()=>void submit()}/>
         <Action secondary label="Keep working" disabled={false} call={()=>setSheet(null)}/>
       </>}
       </View>

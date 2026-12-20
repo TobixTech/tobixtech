@@ -1,3 +1,4 @@
+import type {StudyAlert} from "../study-partners/alerts"
 import {useSessionActions} from "../account/session-actions"
 import { DailyWordPopup } from "../daily-word/popup"
 import { StudyPartners } from "../study-partners"
@@ -87,6 +88,7 @@ function CampusWorkspaceContent({profile,profileActions,delivery,onAiChatVisibil
    const housing=destination==="housing"||destination==="housing-payments"||destination==="housing-report"||destination==="roommates"
    const next=housing&&checked&&!canUseHousing?"campus":destination
    setShared(undefined)
+   if(next!=="study-partners")setInitialStudy(undefined)
    if(next!=="tobix-ai"){setSelectedAiReply(undefined);seed("")}
    setResumeGuide(undefined);setResumeOffline(undefined)
    if(next!=="cbt-history")setHistorical(null)
@@ -154,25 +156,36 @@ function CampusWorkspaceContent({profile,profileActions,delivery,onAiChatVisibil
  </View>:null
  const database=useSQLiteContext()
  const [unread,count]=useState(0)
+ const [partnerItems,setItems]=useState<StudyAlert[]>([])
+ const [initialStudy,setInitialStudy]=useState<StudyAlert>()
  const [pending,notify]=useState(0)
  useEffect(()=>{
-   if(!partners||!payments||view==="study-partners"){notify(0);return}
+   if(!partners||!payments||(view==="study-partners"&&!alerts)){notify(0);setItems([]);return}
    const c=new AbortController()
-   let loading=false
+   let loading=false,channel="",stop:(()=>void)|undefined
+   let timerId:ReturnType<typeof setTimeout>|undefined
    async function refresh(){
      if(loading||!payments||AppState.currentState!=="active"||!isFocused)return
      loading=true
      try{
-       const x=await payments.partners({action:"inbox"},c.signal) as Record<string,number>
-       const n=x.invites+x.groups+x.plans
+       const x=await payments.partners({action:"inbox"},c.signal) as {invites:number;groups:number;plans:number;alerts?:StudyAlert[];channel?:string}
+       if(c.signal.aborted)return
+       if(x.channel&&x.channel!==channel){
+         stop?.();channel=x.channel
+         stop=payments.watchStudy(channel,()=>{
+           if(!timerId)timerId=setTimeout(()=>{timerId=undefined;void refresh()},500)
+         })
+       }
+       setItems(Array.isArray(x.alerts)?x.alerts:[])
+       const n=x.invites+x.groups+(Array.isArray(x.alerts)?x.alerts.length:x.plans)
        if(Number.isInteger(n)&&n>=0&&!c.signal.aborted)notify(n)
-     }catch{if(!c.signal.aborted)notify(0)}
+     }catch{if(!c.signal.aborted){notify(0);setItems([])}}
      finally{loading=false}
    }
    void refresh()
    const timer=setInterval(()=>void refresh(),120000)
    const sub=AppState.addEventListener("change",state=>{if(state==="active")void refresh()})
-   return()=>{c.abort();clearInterval(timer);sub.remove()}
+   return()=>{c.abort();clearTimeout(timerId);stop?.();clearInterval(timer);sub.remove()}
  },[partners,payments,view==="study-partners",isFocused,alerts])
  useEffect(()=>{
    let active=true
@@ -189,7 +202,7 @@ function CampusWorkspaceContent({profile,profileActions,delivery,onAiChatVisibil
  return <>
    <DailyWordPopup active={isFocused&&view==="home"&&!alerts&&!launchOffer&&!contentHeld&&!shared}/>
    <CampusHeader unread={unread+(partners?pending:0)} onSettings={openSettings} onNotifications={content?()=>{setOpeningNotice(undefined);setAlerts(true)}:undefined}/>
-   {alerts&&content&&<OfficialNotifications partnerCount={partners?pending:0} onPartners={()=>{setAlerts(false);navigate("study-partners")}} openingNotice={openingNotice} transport={content} accountKey={profile.email.trim().toLowerCase()} onBack={()=>setAlerts(false)}/>}
+   {alerts&&content&&<OfficialNotifications partnerCount={partners?pending:0} studyAlerts={partners?partnerItems:[]} onPartners={item=>{setAlerts(false);setInitialStudy(item);navigate("study-partners")}} openingNotice={openingNotice} transport={content} accountKey={profile.email.trim().toLowerCase()} onBack={()=>setAlerts(false)}/>}
    <LearningVisible.Provider value={isFocused&&!alerts}><CampusScreenMotion scene={view} visible={!alerts} accessibilityElementsHidden={alerts} importantForAccessibility={alerts?"no-hide-descendants":"auto"} style={alerts?s.hidden:s.content}>
      {(view==="campus"||subview)&&<View style={s.campusTop}>
        <ScreenHeading overline="TOBIXFUOYE" title="Campus"/>
@@ -202,7 +215,7 @@ function CampusWorkspaceContent({profile,profileActions,delivery,onAiChatVisibil
        onNews={id=>{setOpeningNotice({id,tap:Date.now()});setAlerts(true)}} displayName={profile.displayName} onNavigate={navigate} resume={resume} onResume={onResume}/>}
      {!alerts&&!contentHeld&&profile.campus==="fuoye"&&payments&&features.marketplace&&view==="campus"&&<CampusBatchEntry key="market" gateway={payments} feature="marketplace"/>}
      {!alerts&&!contentHeld&&profile.campus==="fuoye"&&payments&&features.anonymousTalk&&view==="talk"&&<CampusBatchEntry key="anon" gateway={payments} feature="anonymous-talk"/>}
-     {view==="study-partners"&&partners&&payments&&<StudyPartners gateway={payments} back={()=>navigate("campus")} open={(course,learn)=>{
+     {view==="study-partners"&&partners&&payments&&<StudyPartners key={String(initialStudy?.id)+String(initialStudy?.pane)} initialAlert={initialStudy} gateway={payments} back={()=>navigate("campus")} open={(course,learn)=>{
        const query=course.replace(/([A-Z])([0-9])/,"$1 $2")
        navigate(learn?"study":"cbt")
        if(learn)setResumeGuide({course:query,key:Date.now()})

@@ -1,3 +1,5 @@
+import {saveChanges} from "@/lib/cbt/save-changes"
+import {publicQuestions} from "@/lib/unibix/shape"
 import {compactSave,paperRevision} from "@/lib/unibix/compact-attempt"
 import { launchEnabled } from "@/lib/unibix/launch-controls"
 import { aiReplyApi, isAiReplyAction } from "@/lib/unibix/ai-reply-api"
@@ -16,7 +18,7 @@ import { cbtHistory } from "@/lib/unibix/cbt-history-v12"
 import { isHostelReportAction, hostelReportApi } from "@/lib/unibix/hostel-report-v12"
 import { isRoomReviewAction, roomReviewsApi } from "@/lib/unibix/room-reviews-v12"
 import { isAppSupportAction, appSupportApi } from "@/lib/unibix/app-support-v12"
-import { PATCH as classicSubmit, POST as classicStart, PUT as classicSave } from "@/app/api/exam-practice/[id]/attempt/route"
+import { PATCH as classicSubmit, POST as classicStart } from "@/app/api/exam-practice/[id]/attempt/route"
 import { POST as classicResume } from "@/app/api/exam-practice/[id]/attempt/resume/route"
 import { mobileIdentity,officialSchool,uidPattern,withMobileClassicStudent } from "@/lib/unibix/identity"
 import { profileAction, ownedProfile } from "@/lib/unibix/profile"
@@ -146,6 +148,14 @@ export async function POST(request:Request){
       }
       if(!uuid(v.p_attempt))return bad()
       const attemptId=v.p_attempt
+      if(action==="save"){
+        const changes=v.p_changes??(uuid(v.p_question)&&opt(v.p_option)?{[v.p_question]:v.p_option}:null)
+        if(!object(changes)||Object.values(changes).some(x=>!opt(x)))return bad()
+        if(v.p_revision!==undefined&&v.p_revision!==paperRevision(publicQuestions(questions)))return bad(409)
+        const saved=await saveChanges(db,owner.id,examId,attemptId,changes)
+        if(!("state" in saved))return bad(saved.status)
+        return mobileReply(compactSave(toActiveAttempt(examId,saved.state,questions),v.p_revision))
+      }
       const result=await resume(attemptId)
       if(!result.ok)return bad(result.status)
       const state=await result.json()
@@ -153,14 +163,6 @@ export async function POST(request:Request){
       if(action==="submit"&&state.attempt.status!=="in_progress")return mobileReply(toResult(attemptId,state.result))
       if(state.attempt.status!=="in_progress")return bad(409)
       const active=toActiveAttempt(examId,state,questions)
-      if(action==="save"){
-        if(!uuid(v.p_question)||!opt(v.p_option)||!questions.some(q=>q.id===v.p_question))return bad()
-        if(v.p_revision!==undefined && v.p_revision!==paperRevision(active.questions))return bad(409)
-        const saved=await classicSave(wrap("PUT",{attemptId,answers:{...active.answers,[v.p_question]:v.p_option}}),context)
-        if(!saved.ok)return bad(saved.status)
-        const reread=await resume(attemptId)
-        return reread.ok?mobileReply(compactSave(toActiveAttempt(examId,await reread.json(),questions),v.p_revision)):bad(reread.status)
-      }
       const submitted=await classicSubmit(wrap("PATCH",{attemptId,answers:active.answers}),context)
       if(!submitted.ok&&submitted.status!==409)return bad(submitted.status)
       const finished=await resume(attemptId)

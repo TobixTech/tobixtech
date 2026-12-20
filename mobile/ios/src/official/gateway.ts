@@ -241,6 +241,51 @@ export class SchoolGateway {
       }
     }finally{clearTimeout(timer);signal?.removeEventListener("abort",stop);c.abort()}
   }
+  // Supabase Realtime Phoenix v1 JSON framing. No credentials in the URL except
+  // the public project key. The server only sends an empty refresh signal.
+  watchStudy(channel:string,wake:()=>void){
+    if(!/^study:[a-f0-9-]{36}$/.test(channel))return ()=>{}
+    const generation=this.generation
+    let stopped=false,socket:WebSocket|undefined,retry:ReturnType<typeof setTimeout>|undefined
+    let heartbeat:ReturnType<typeof setInterval>|undefined,seq=0,delay=2000
+    const valid=()=>!stopped&&this.generation===generation
+    const reconnect=()=>{
+      clearInterval(heartbeat)
+      if(valid()){retry=setTimeout(()=>void connect(),delay);delay=Math.min(delay*2,60000)}
+    }
+    const connect=async()=>{
+      try{
+        const token=await this.access()
+        if(!valid())return
+        const ws=socket=new WebSocket(authOrigin.replace("https:","wss:")+"/realtime/v1/websocket?apikey="+encodeURIComponent(this.publicKey)+"&vsn=1.0.0")
+        const topic="realtime:"+channel
+        const send=(event:string,payload:object)=>ws.send(JSON.stringify({topic:event==="heartbeat"?"phoenix":topic,event,payload,ref:String(++seq)}))
+        ws.onopen=()=>{
+          if(!valid()){ws.close();return}
+          send("phx_join",{config:{private:true,broadcast:{ack:false,self:false},presence:{enabled:false},postgres_changes:[]},access_token:token})
+          heartbeat=setInterval(()=>{
+            if(!valid()||ws.readyState!==1){ws.close();return}
+            send("heartbeat",{})
+            void this.access().then(access=>{if(valid()&&ws.readyState===1&&access!==token)send("access_token",{access_token:access})}).catch(()=>ws.close())
+          },25000)
+        }
+        ws.onmessage=e=>{
+          if(!valid())return
+          try{
+            const m=JSON.parse(String(e.data))
+            if(m.topic!==topic)return
+            if(m.event==="phx_error"||m.event==="phx_close"||m.payload?.status==="error"){ws.close();return}
+            if(m.event==="phx_reply"&&m.payload?.status==="ok")delay=2000
+            if(m.event==="broadcast"&&m.payload?.event==="refresh")wake()
+          }catch{/* Ignore malformed frames. */}
+        }
+        ws.onclose=reconnect
+        ws.onerror=()=>ws.close()
+      }catch{reconnect()}
+    }
+    void connect()
+    return ()=>{stopped=true;clearInterval(heartbeat);clearTimeout(retry);socket?.close()}
+  }
   async partners(input:Record<string,unknown>,signal?:AbortSignal){
     const g=this.generation,token=await this.access()
     if(g!==this.generation)throw new AuthRequestError(401)
@@ -320,6 +365,9 @@ export class SchoolGateway {
     if(!safeId(examId)||(existingAttempt!==undefined&&!safeId(existingAttempt)))throw new Error("Invalid exam")
     return {
       startOrResume:()=>this.rpc("ub_beta_start",{p_exam:examId,p_compact:true,...(existingAttempt?{p_attempt:existingAttempt}:{})}),
+      saveBatch:(attempt,changes,revision)=>this.rpc("ub_beta_save",{
+        p_exam:examId,p_attempt:attempt,p_changes:changes,...(revision?{p_revision:revision}:{})
+      }),
       save:(attempt,question,option,revision)=>{
         if(![attempt,question,option].every(safeId))throw new Error("Invalid selection")
         return this.rpc("ub_beta_save",{p_exam:examId,p_attempt:attempt,p_question:question,p_option:option,...(revision?{p_revision:revision}:{})})

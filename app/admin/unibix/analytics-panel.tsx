@@ -1,4 +1,4 @@
-import { readUniBixAnalytics, type Metric } from "@/lib/unibix/analytics"
+import { analyticsEnabled, readUniBixAnalytics, type Metric } from "@/lib/unibix/analytics"
 
 const format = new Intl.NumberFormat("en-NG")
 const cards: { metric: Metric; name: string; note: string }[] = [
@@ -16,9 +16,9 @@ export default async function AnalyticsPanel() {
     <div>
       <p className="font-mono text-[11px] uppercase tracking-wider text-cyan-200">Growth &amp; usage</p>
       <h2 id="uni-admin-analytics" className="mt-1 text-xl font-bold tracking-tight">UniBix analytics</h2>
-      <p className="mt-1 text-sm text-slate-300">Last 30 days, Nigeria time. Counts start when tracking goes live; no past activity was backfilled.</p>
+      <p className="mt-1 text-sm text-slate-300">Last 30 days, Nigeria time. Only recorded events are included. Gaps in tracking can lower these totals.</p>
     </div>
-    {!data ? <p className="rounded-2xl border border-slate-700 bg-[#111c29] p-4 text-sm text-slate-200">Analytics are unavailable right now. Other admin controls still work.</p> :
+    {!data ? <p className="rounded-2xl border border-slate-700 bg-[#111c29] p-4 text-sm text-slate-200">{analyticsEnabled() ? "Couldn’t load the report. Refresh to try again." : "Analytics tracking and reporting are disabled for this deployment."}</p> :
       <AnalyticsNumbers data={data} />}
   </section>
 }

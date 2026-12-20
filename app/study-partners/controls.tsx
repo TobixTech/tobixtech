@@ -9,7 +9,7 @@ export function Action({label,solid,onPress,disabled}:{label:string;solid?:boole
  return <button type="button" disabled={disabled} onClick={onPress} className={((label==="Block or report"||label==="End partnership")?"min-h-11 text-xs text-slate-400 hover:text-rose-200": "min-h-11 cursor-pointer rounded-2xl px-4 py-2 text-sm font-semibold transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 disabled:opacity-40 "+(solid?"bg-gradient-to-r from-cyan-300 to-teal-200 text-slate-950 motion-safe:active:scale-95":"border border-slate-600 bg-slate-800/80 text-slate-100 hover:border-cyan-300"))}>{label}</button>
 }
 export function Field({label,hint,value,update}:{label:string;hint:string;value:string;update:(v:string)=>void}){
- return <label className="flex flex-col gap-1 text-sm font-medium">{label}<input className="min-w-0 rounded-xl border border-slate-600 bg-slate-950 p-3 text-base focus:border-cyan-300" placeholder={hint} value={value} onChange={e=>update(e.target.value)}/></label>
+ return <label className="flex flex-col gap-1 text-sm font-medium">{label}<input className="min-h-14 min-w-0 rounded-xl border border-slate-600 bg-slate-950 p-3 text-base focus:border-cyan-300" placeholder={hint} value={value} onChange={e=>update(e.target.value)}/></label>
 }
 export function PartnerIdentity({name,score,detail}:{name:string;score:number;detail:string}){
  return <div className="flex items-center gap-3">
@@ -49,4 +49,22 @@ export function Steps({step}:{step:number}){
 }
 export function Section({title,count}:{title:string;count:number}){
  return <div className="mt-3 flex items-center justify-between gap-2"><h2 className="text-lg font-bold tracking-tight">{title}</h2><span className="rounded-full bg-cyan-300/10 px-3 text-sm text-cyan-200">{count}</span></div>
+}
+
+import {useEffect,useRef} from "react"
+export const activeScreen=()=>!document.hidden
+export function Rail({children}:{children:ReactNode}){
+ return <div className="flex min-w-0 snap-x gap-2 overflow-x-auto px-1 py-2 [&>button]:shrink-0 [&>button]:snap-start">{children}</div>
+}
+export function Bubble({mine,name,text}:{mine:boolean;name:string;text:string}){
+ return <div className={"max-w-[88%] rounded-2xl px-4 py-3 [overflow-wrap:anywhere] "+(mine?"self-end rounded-br-sm bg-cyan-200 text-slate-950":"self-start rounded-bl-sm bg-slate-800 text-slate-100")}>
+ <p className="mb-1 text-xs font-bold opacity-75">{name}</p><p className="leading-relaxed">{text}</p></div>
+}
+export function Stream({children,size}:{children:ReactNode;size:string}){
+ const el=useRef<HTMLDivElement>(null)
+ useEffect(()=>{if(el.current)el.current.scrollTop=el.current.scrollHeight},[size])
+ return <div ref={el} role="log" className="flex max-h-80 flex-col gap-3 overflow-y-auto rounded-3xl border border-slate-800 bg-slate-950 p-3">{children}</div>
+}
+export function Meter({used}:{used:number}){
+ return <div aria-hidden className="flex gap-1">{Array.from({length:10},(_,i)=><i key={i} className={"h-1.5 flex-1 rounded-full "+(i<used?"bg-cyan-300":"bg-slate-700")}/>)}</div>
 }

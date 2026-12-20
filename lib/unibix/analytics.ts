@@ -5,9 +5,17 @@ import { createServiceClient } from "@/lib/supabase/service"
 export const metrics = ["page_view", "apk_start", "update_check", "cbt_start", "cbt_submit", "guide_open"] as const
 export type Metric = (typeof metrics)[number]
 
+// Set UNIBIX_ANALYTICS_ENV=production on the live Worker only. Keep it
+// out of shared Wrangler defaults so local previews cannot record activity.
+export function analyticsEnabled() {
+  if (process.env.NODE_ENV !== "production") return false
+  if (process.env.VERCEL_ENV) return process.env.VERCEL_ENV === "production"
+  return process.env.UNIBIX_ANALYTICS_ENV === "production"
+}
+
 export function trackUniBix(metric: Metric, build = 0) {
   // Preview requests and fixture tests must not touch production counters.
-  if (process.env.VERCEL_ENV !== "production") return
+  if (!analyticsEnabled()) return
   try {
     after(async () => {
       try {
@@ -24,7 +32,7 @@ export function trackUniBix(metric: Metric, build = 0) {
 }
 
 export async function readUniBixAnalytics() {
-  if (process.env.VERCEL_ENV !== "production") throw new Error("Production reports are not shown in preview")
+  if (!analyticsEnabled()) throw new Error("Production reports are not shown in preview")
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Lagos", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date())
   const from = new Date(today + "T00:00:00Z")
   from.setUTCDate(from.getUTCDate() - 29)

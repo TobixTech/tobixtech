@@ -1,3 +1,4 @@
+import {publicData} from "./cbt/public-cache"
 import { cache } from "react"
 import { createServiceClient } from "@/lib/supabase/service"
 
@@ -18,13 +19,18 @@ export type PracticeExam = {
 }
 
 const SCHOOLS = ["Federal University Oye-Ekiti (FUOYE)", "Federal University Oye-Ekiti"]
-const FIELDS = "id, title, description, school, department, level, subject, course_code, duration_minutes, semester, is_frozen, practice_questions!practice_questions_exam_id_fkey(count)"
+const FIELDS = "id, title, description, school, department, level, subject, course_code, duration_minutes, semester, is_frozen, catalog_question_count"
 const code = (value:string) => value.toUpperCase().replace(/[^A-Z0-9]/g,"")
 const year = (value:string|number) => /^(100|200|300|400|500|600)(?:\s+level)?$/i.exec(String(value).trim())?.[1]
 type Course = { department:string; level:number; semester:string; course_code:string }
-type Bank = Omit<PracticeExam,"total_questions"> & { practice_questions: { count:number }[] }
+type Bank = Omit<PracticeExam,"total_questions"> & { catalog_question_count:number }
 
-export const listPublishedExams = cache(async function listPublishedExams(filters?: { school?: string; department?: string; level?: string }) {
+type Filters={ school?: string; department?: string; level?: string }
+export const listPublishedExams = cache(async function listPublishedExams(filters?: Filters) {
+  if(!filters?.school&&!filters?.department&&!filters?.level)return publicData("exams",()=>loadCatalog())
+  return loadCatalog(filters)
+})
+async function loadCatalog(filters?: Filters) {
   const db = createServiceClient()
   const school = filters?.school?.trim(), department = filters?.department?.trim(), level = filters?.level?.trim()
   const catalogLevel=level?year(level):undefined
@@ -42,8 +48,7 @@ export const listPublishedExams = cache(async function listPublishedExams(filter
   const { data, error } = await query
   if (error) throw new Error(error.message)
 
-  // Count related rows in the same database request. Do not trust the stored
-  // metadata total or include question bodies or answer keys in catalog results.
+  // Trigger-maintained counts exclude empty banks without reading the questions.
   const rows = (data ?? []) as Bank[]
   if (department && (!school || SCHOOLS.includes(school)) && (!level || catalogLevel)) {
     let mapping = db.from("academic_practice_links")
@@ -77,11 +82,11 @@ export const listPublishedExams = cache(async function listPublishedExams(filter
       }
     }
   }
-  return rows.flatMap(({ practice_questions, ...exam }) => {
-    const count = practice_questions?.[0]?.count
+  return rows.flatMap(({ catalog_question_count, ...exam }) => {
+    const count = catalog_question_count
     if (typeof count !== "number" || !Number.isSafeInteger(count) || count < 0) {
       throw new Error("Unable to verify question count for exam catalog")
     }
     return count > 0 ? [{ ...exam, total_questions: count }] : []
   })
-})
+}

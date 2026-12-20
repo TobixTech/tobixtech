@@ -15,7 +15,7 @@ export function Line({children,title,tag,alert,muted}:{children:ReactNode;title?
  return <Text accessibilityLiveRegion={alert?"polite":"none"} accessibilityRole={title?"header":undefined} style={[title?type.section:tag?{...type.small,fontWeight:"800",letterSpacing:1}:muted?type.small:type.body,{color:tag?colors.cyan:alert?colors.warning:muted?colors.muted:colors.ink}]}>{children}</Text>
 }
 export function Field({label,hint,value,update}:{label:string;hint:string;value:string;update:(v:string)=>void}){
- return <View style={{gap:6}}><Line>{label}</Line><TextInput accessibilityLabel={label} placeholder={hint} value={value} onChangeText={update} placeholderTextColor={colors.muted} style={{...type.body,color:colors.ink,backgroundColor:colors.bg,borderRadius:14,padding:12,borderColor:colors.line,borderWidth:1}}/></View>
+ return <View style={{gap:6}}><Line>{label}</Line><TextInput accessibilityLabel={label} placeholder={hint} value={value} onChangeText={update} placeholderTextColor={colors.muted} style={{...type.body,color:colors.ink,backgroundColor:colors.bg,borderRadius:14,minHeight:56,fontSize:17,padding:14,borderColor:colors.line,borderWidth:1}}/></View>
 }
 export function PartnerIdentity({name,score,detail}:{name:string;score:number;detail:string}){
  return <View style={{flexDirection:"row",alignItems:"center",gap:12}}>
@@ -80,4 +80,24 @@ export function Section({title,count}:{title:string;count:number}){
   <Text style={{flex:1,...type.cardTitle,color:colors.ink}}>{title}</Text>
   <Text style={{paddingHorizontal:11,paddingVertical:3,borderRadius:15,backgroundColor:colors.cyanDim,color:colors.cyan,fontWeight:"800"}}>{count}</Text>
  </View>
+}
+
+import {ScrollView,AppState} from "react-native"
+import {useRef,useEffect} from "react"
+export const activeScreen=()=>AppState.currentState==="active"
+export function Rail({children}:{children:ReactNode}){
+ return <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:8,paddingVertical:4}}>{children}</ScrollView>
+}
+export function Bubble({mine,name,text}:{mine:boolean;name:string;text:string}){
+ const color=mine?"#05202D":colors.ink
+ return <View style={{alignSelf:mine?"flex-end":"flex-start",maxWidth:"88%",padding:14,borderRadius:18,borderBottomLeftRadius:mine?18:4,borderBottomRightRadius:mine?4:18,backgroundColor:mine?"#91F4F1":colors.panel,gap:5}}>
+ <Text style={{...type.small,fontWeight:"800",color,opacity:.75}}>{name}</Text><Text style={{...type.body,color,lineHeight:23}}>{text}</Text></View>
+}
+export function Stream({children,size}:{children:ReactNode;size:string}){
+ const ref=useRef<import("react").ComponentRef<typeof ScrollView>>(null)
+ useEffect(()=>{const id=setTimeout(()=>ref.current?.scrollToEnd({animated:false}),60);return()=>clearTimeout(id)},[size])
+ return <ScrollView nestedScrollEnabled ref={ref} style={{maxHeight:320,backgroundColor:colors.bg,borderRadius:20,borderWidth:1,borderColor:colors.line}} contentContainerStyle={{padding:12,gap:12}}>{children}</ScrollView>
+}
+export function Meter({used}:{used:number}){
+ return <View style={{flexDirection:"row",gap:4}}>{Array.from({length:10},(_,i)=><View key={i} style={{height:6,flex:1,borderRadius:4,backgroundColor:i<used?colors.cyan:colors.line}}/>)}</View>
 }

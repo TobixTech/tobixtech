@@ -1,3 +1,4 @@
+import {publicData} from "@/lib/cbt/public-cache"
 import { createServiceClient } from "@/lib/supabase/service"
 import { findBundledStudyGuide } from "@/lib/cbt/bundled-study-guides"
 import { loadManagedStudyGuide } from "@/lib/cbt/published-study-pairs"
@@ -7,6 +8,7 @@ export async function GET(req:Request){
  const slug=new URL(req.url).searchParams.get("slug")
  if(slug!==null&&!/^[a-z0-9][a-z0-9-]{0,219}$/.test(slug))return missing()
  try{
+   const value=await publicData<unknown>(slug===null?"guides":`guide/${slug}`,async()=>{
    const db=createServiceClient()
    const resources:{course_code:string|null,title:string,resource_url:string}[]=[]
    for(let start=0;;start+=500){
@@ -24,12 +26,14 @@ export async function GET(req:Request){
      const match=/^(?:https:\/\/tobixfuoye\.com\.ng)?\/study-resources\/guides\/([a-z0-9][a-z0-9-]{0,219})\/?$/.exec(r.resource_url)
      return match?[{slug:match[1],code:r.course_code,title:r.title}]:[]
    })
-   if(slug===null)return Response.json(guides,{headers:{"Cache-Control":"public, max-age=60"}})
-   if(!guides.some(g=>g.slug===slug))return missing()
+   if(slug===null)return guides
+   if(!guides.some(g=>g.slug===slug))return null
    const managed=await loadManagedStudyGuide(slug)
    const guide=managed.registered?managed.guide:findBundledStudyGuide(slug)?.guide
-   if(!guide?.sections?.length)return missing()
+   if(!guide?.sections?.length)return null
    const sections=guide.sections.map(s=>({topic:s.topic,lesson:s.lesson,example:s.example,detail:"detail" in s?s.detail:[]}))
-   return Response.json({slug,code:guide.code,title:guide.title,sections})
+   return {slug,code:guide.code,title:guide.title,sections}
+   })
+   return value===null?missing():Response.json(value,{headers:{"Cache-Control":"public, max-age=0, must-revalidate"}})
  }catch{return Response.json({error:"Try again"},{status:503})}
 }

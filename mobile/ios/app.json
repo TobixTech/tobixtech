@@ -2,7 +2,7 @@
   "expo": {
     "name": "Unibix",
     "slug": "unibix",
-    "version": "1.8.0",
+    "version": "1.8.1",
     "scheme": "unibix",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/unibix-wordmark-dark.png",
@@ -131,7 +131,7 @@
     },
     "ios": {
       "bundleIdentifier": "com.tobixtech.unibix",
-      "buildNumber": "4",
+      "buildNumber": "5",
       "icon": "./assets/unibix-ios-icon.png",
       "supportsTablet": false,
       "config": {

@@ -18,7 +18,42 @@ export function partnerInput(value:unknown){
     return {action,input:{alias,department,level,courses,period,goal,style,strength,focus}}
   }
   const {person,pair,slot}=x
-  if(action==="circle"&&typeof x.course==="string"&&/^[A-Z]{2,8}[0-9]{2,4}$/.test(x.course)&&[1,3,5,7,10].includes(Number(x.target)))return {action,input:{course:x.course,target:Number(x.target)}}
+  const safe=(t:string)=>!/(https?:|www\.|@|(?:\d[ .-]*){8})/i.test(t)
+  if(action==="pulse"&&uuid(pair))return {action,input:{pair}}
+  if(action==="circle"&&typeof x.course==="string"&&/^[A-Z]{2,8}[0-9]{2,4}$/.test(x.course)&&[1,3,5,7,10].includes(Number(x.target))){
+    const title=field(x.title),listed=x.listed===true
+    if((listed||title)&&(title.length<3||title.length>48||!safe(title)))return null
+    return {action,input:{course:x.course,target:Number(x.target),listed,title:title||null}}
+  }
+  if(uuid(x.group)){
+    const group=x.group
+    if(action==="room")return {action,input:{group,reading:x.reading===true}}
+    if(action==="publish"&&x.questions!==undefined){
+      if(!Array.isArray(x.questions)||x.questions.length!==5)return null
+      const questions=[]
+      for(const q of x.questions){
+        if(!q||!Array.isArray(q.choices)||q.choices.length!==4||!Number.isInteger(q.answer)||q.answer<0||q.answer>3)return null
+        const prompt=field(q.prompt),choices:string[]=q.choices.map(field)
+        if(prompt.length<5||prompt.length>160||!safe(prompt)||choices.some(v=>!v||v.length>75||!safe(v))||new Set(choices.map(v=>v.toLowerCase())).size!==4)return null
+        questions.push({prompt,choices,answer:q.answer})
+      }
+      if(new Set(questions.map(q=>q.prompt.toLowerCase())).size!==5)return null
+      return {action,input:{group,questions}}
+    }
+    if(["unschedule","publish","enrol"].includes(action))return {action,input:{group}}
+    if(action==="post"){
+      const text=field(x.text)
+      return text&&text.length<=400&&safe(text)?{action,input:{group,text}}:null
+    }
+    if(action==="rsvp"&&typeof x.attending==="boolean"&&typeof x.starts==="string"&&Number.isFinite(Date.parse(x.starts)))
+      return {action,input:{group,attending:x.attending,starts:new Date(x.starts).toISOString()}}
+    if(action==="schedule"){
+      const topic=field(x.topic),starts=nigeriaTime(field(x.starts))
+      return starts&&safe(topic)&&topic.length>=3&&topic.length<=64?{action,input:{group,topic,starts}}:null
+    }
+    if(action==="grade"&&uuid(x.quiz)&&Array.isArray(x.answers)&&x.answers.length===5&&x.answers.every(n=>Number.isInteger(n)&&n>=0&&n<=3))
+      return {action,input:{group,quiz:x.quiz,answers:x.answers}}
+  }
   if(uuid(x.group)&&(action==="join"||action==="exit"||action==="step"&&Number.isInteger(x.previous)))return {action,input:{group:x.group,previous:x.previous}}
   if(!uuid(person))return null
   if(action==="block"||action==="unblock")return {action,input:{person}}
@@ -41,13 +76,15 @@ export function partnerInput(value:unknown){
   if(action==="submit"&&uuid(x.battle)&&Array.isArray(x.answers)&&x.answers.length===5&&x.answers.every(n=>Number.isInteger(n)&&n>=0&&n<=3))
     return {action,input:{person,pair,battle:x.battle,answers:x.answers}}
   if(action==="plan"){
-    const date=field(x.starts)
-    if(!/^\d{4}-\d{2}-\d{2} [012]\d:[0-5]\d$/.test(date))return null
-    const local=date.replace(" ","T")
-    const parsed=new Date(local+":00Z")
-    if(!Number.isFinite(+parsed)||parsed.toISOString().slice(0,16)!==local)return null
-    return {action,input:{person,pair,starts:local+":00+01:00"}}
+    const starts=nigeriaTime(field(x.starts))
+    return starts?{action,input:{person,pair,starts}}:null
   }
   if(uuid(slot)&&["confirm","cancel","done"].includes(action))return {action,input:{person,pair,slot}}
   return null
+}
+
+function nigeriaTime(date:string){
+  if(!/^\d{4}-\d{2}-\d{2} [012]\d:[0-5]\d$/.test(date))return null
+  const local=date.replace(" ","T"),parsed=new Date(local+":00Z")
+  return Number.isFinite(+parsed)&&parsed.toISOString().slice(0,16)===local?local+":00+01:00":null
 }

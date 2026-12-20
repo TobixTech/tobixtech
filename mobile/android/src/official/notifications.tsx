@@ -1,3 +1,4 @@
+import {label as alertLabel,type StudyAlert} from "../study-partners/alerts"
 import type { ComponentProps } from "react"
 import { useEffect, useState } from "react"
 import { ActivityIndicator, Linking, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native"
@@ -7,7 +8,7 @@ import { colors, surface, type } from "../theme"
 import { Icon } from "../ui"
 import { persistNoticeIds, readNoticeIds } from "./notice-store"
 
-type Props = { partnerCount?:number;onPartners?:()=>void;transport: CampusContentTransport; accountKey: string; onBack: () => void; openingNotice?:{id:string;tap:number} }
+type Props = { partnerCount?:number;studyAlerts?:StudyAlert[];onPartners?:(alert?:StudyAlert)=>void;transport: CampusContentTransport; accountKey: string; onBack: () => void; openingNotice?:{id:string;tap:number} }
 type Load = "loading" | "ready" | "error"
 type Tab = "all" | "unread"
 
@@ -15,7 +16,7 @@ export function OfficialNotifications(props: Props) {
   return <Inbox key={props.accountKey} {...props} />
 }
 
-function Inbox({ partnerCount,onPartners,transport, accountKey, onBack, openingNotice }: Props) {
+function Inbox({ partnerCount,studyAlerts,onPartners,transport, accountKey, onBack, openingNotice }: Props) {
   const db = useSQLiteContext()
   const [rows, setRows] = useState<CampusSummary[]>([])
   const [read, setRead] = useState(new Set<string>())
@@ -93,10 +94,14 @@ function Inbox({ partnerCount,onPartners,transport, accountKey, onBack, openingN
         <Text accessibilityRole="header" style={s.heading}>{selected ? "Campus notice" : "Notifications"}</Text>
       </View>
     </View>
-    {!selected&&!!partnerCount&&onPartners&&<Pressable accessibilityRole="button" style={s.card} onPress={onPartners}>
+    {!selected&&!!partnerCount&&onPartners&&<Pressable accessibilityRole="button" style={s.card} onPress={()=>onPartners()}>
       <Text style={s.kicker}>STUDY PARTNERS · {partnerCount}</Text>
-      <Text style={s.link}>Review invitations and upcoming sessions →</Text>
+      <Text style={s.link}>Open messages, quizzes and sessions →</Text>
     </Pressable>}
+    {!selected&&onPartners&&studyAlerts?.slice(0,5).map(item=><Pressable key={item.id+item.pane} accessibilityRole="button" style={s.card} onPress={()=>onPartners(item)}>
+      <Text style={s.kicker}>{item.kind==="group"?"STUDY GROUP":"STUDY PARTNER"}</Text>
+      <Text style={s.link}>{item.title} · {alertLabel(item)} →</Text>
+    </Pressable>)}
     {!!selected ? <>
       {detailState === "loading" && <Message icon="bell-outline" title="Opening notice…" />}
       {detailState === "error" && <Message icon="alert-circle-outline" title="Couldn’t open this notice" body="Check your connection and try again." action="Try again" onPress={() => setDetailReload(n => n + 1)} />}

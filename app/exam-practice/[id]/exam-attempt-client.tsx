@@ -22,6 +22,7 @@ import { AdSlot } from "@/components/ads/ad-slot"
 import "./classic-cbt.css"
 import { ensureProfile, getDeviceId } from "@/lib/user-profile"
 import {createClient} from "@/lib/supabase/client"
+import { changesSince,saveDelay } from "@/lib/cbt/batch"
 import { clearClassicDraft, readClassicDraft, storeClassicDraft } from "@/lib/cbt/legacy-attempt-storage"
 import { getSavedReviewQuestions, toggleSavedReviewQuestion } from "@/lib/cbt/legacy-library"
 import { Bookmark, BookmarkCheck, WifiOff, Cloud, CloudOff } from "lucide-react"
@@ -251,7 +252,7 @@ export default function ExamAttemptClient({
   const [restoring, setRestoring] = useState(true)
   const [startedAt, setStartedAt] = useState("")
   const [serverOffset, setServerOffset] = useState(0)
-  const [saveStatus, setSaveStatus] = useState<"idle"|"saving"|"saved"|"offline"|"expired">("idle")
+  const [saveStatus, setSaveStatus] = useState<"pending"|"idle"|"saving"|"saved"|"offline"|"expired">("idle")
   const [resumeNotice, setResumeNotice] = useState("")
   const [savedQuestionIds, setSavedQuestionIds] = useState<string[]>([])
   const answersRef = useRef(answers)
@@ -319,7 +320,13 @@ export default function ExamAttemptClient({
           const remaining = new Date(started).getTime() + exam.duration_minutes*60_000 - (Date.now()+offset)
           const hasLocal = local != null && local.attemptId === body.attempt.id
           // A local unsynced choice can be replayed only before the server deadline.
-          const restored = hasLocal && remaining>0 ? {...serverAnswers,...local.answers} : serverAnswers
+          const restored = {...serverAnswers}
+          if(hasLocal && remaining>0 && !body.result){
+            for(const [id,choice] of Object.entries(changesSince(local.synced??{},local.answers))){
+              if(choice===null)delete restored[id]
+              else restored[id]=choice as "a"|"b"|"c"|"d"
+            }
+          }
           setAnswers(restored)
           answersRef.current=restored
           savedJson.current=JSON.stringify(serverAnswers)
@@ -350,18 +357,21 @@ export default function ExamAttemptClient({
     return ()=>{active=false}
   }, [profileIdentity,profileLoading,exam.id,exam.duration_minutes,questions])
 
-  const flushAnswers = useCallback(async ():Promise<boolean> => {
+  const dirtySince=useRef(0)
+  const [saveTick,wakeSave]=useState(0)
+  const flushAnswers = useCallback(async (leaving=false):Promise<boolean> => {
     if (!profileIdentity || !attemptId || result || !startedAt) return false
-    const snapshot = JSON.stringify(answersRef.current)
-    if (snapshot===savedJson.current) { setSaveStatus("saved"); return true }
     if (savingPromise.current) return savingPromise.current
+    const snapshot = JSON.stringify(answersRef.current)
+    const changes=changesSince(JSON.parse(savedJson.current),answersRef.current)
+    if(!Object.keys(changes).length){setSaveStatus("saved");return true}
     const work = (async () => {
       if (!navigator.onLine) {setSaveStatus("offline");return false}
       setSaveStatus("saving")
       try {
         const response = await fetch(`/api/exam-practice/${exam.id}/attempt`,{
           method:"PUT",headers:{"Content-Type":"application/json"},
-          body:JSON.stringify({attemptId,answers:answersRef.current,...profileIdentity}),
+          keepalive:leaving,signal:AbortSignal.timeout(10000),body:JSON.stringify({attemptId,changes}),
         })
         const body=await response.json()
         if (!response.ok) {
@@ -369,13 +379,14 @@ export default function ExamAttemptClient({
           return false
         }
         savedJson.current = snapshot
+        dirtySince.current=0
         setSaveStatus(JSON.stringify(answersRef.current)===snapshot?"saved":"saving")
         return true
       } catch {setSaveStatus("offline");return false}
     })()
     savingPromise.current=work
     try {return await work}
-    finally {savingPromise.current=null}
+    finally {savingPromise.current=null;wakeSave(n=>n+1)}
   },[profileIdentity,attemptId,result,startedAt,exam.id])
 
   useEffect(()=>{
@@ -384,23 +395,36 @@ export default function ExamAttemptClient({
     if(!attemptId||!startedAt||!profileIdentity||result)return
     storeClassicDraft(exam.id,{
       attemptId,startedAt,email:profileIdentity.email,deviceId:profileIdentity.deviceId,
-      answers,activeIndex,
+      answers,activeIndex,synced:JSON.parse(savedJson.current),
     })
-  },[exam.id,attemptId,startedAt,profileIdentity,answers,activeIndex,result])
+  },[exam.id,attemptId,startedAt,profileIdentity,answers,activeIndex,result,saveTick])
 
   useEffect(()=>{
-    if(!attemptId || result || restoring)return
-    if(JSON.stringify(answers)===savedJson.current)return
-    const id=window.setTimeout(()=>{void flushAnswers()},550)
+    if(!attemptId||result||restoring||submitting||savingPromise.current||secondsLeft<=0||saveStatus==="expired")return
+    const count=Object.keys(changesSince(JSON.parse(savedJson.current),answers)).length
+    if(!count){dirtySince.current=0;setSaveStatus("saved");return}
+    if(!dirtySince.current)dirtySince.current=Date.now()
+    const offline=saveStatus==="offline"
+    if(!offline)setSaveStatus("pending")
+    const wait=offline? (secondsLeft<=12?2000:15000):saveDelay(count,Date.now()-dirtySince.current,secondsLeft)
+    const id=window.setTimeout(()=>{void flushAnswers()},wait)
     return ()=>window.clearTimeout(id)
-  },[answers,attemptId,result,restoring,flushAnswers])
+  },[answers,attemptId,result,restoring,flushAnswers,saveTick,submitting,saveStatus,secondsLeft<=12,secondsLeft<=0])
 
   useEffect(()=>{
-    const retry=()=>{if(attemptId && !result && !restoring)void flushAnswers()}
+    if(!attemptId||result||restoring||submitting)return
+    const retry=()=>{void flushAnswers()}
+    const leave=()=>{void flushAnswers(true)}
+    const visibility=()=>{if(document.hidden)leave()}
     window.addEventListener("online",retry)
-    const id=window.setInterval(retry,6000)
-    return ()=>{window.removeEventListener("online",retry);window.clearInterval(id)}
-  },[attemptId,result,restoring,flushAnswers])
+    window.addEventListener("pagehide",leave)
+    document.addEventListener("visibilitychange",visibility)
+    return ()=>{
+      window.removeEventListener("online",retry)
+      window.removeEventListener("pagehide",leave)
+      document.removeEventListener("visibilitychange",visibility)
+    }
+  },[attemptId,result,restoring,submitting,flushAnswers])
 
   const submitAttempt = useCallback(async (id: string, submittedAnswers: Record<string, "a" | "b" | "c" | "d">) => {
     if (submitting || result) return
@@ -409,6 +433,7 @@ export default function ExamAttemptClient({
     try {
       // Persist pending answers before final scoring. The server ignores late
       // client choices and uses its previously saved answers after expiry.
+      if(savingPromise.current)await savingPromise.current
       if (secondsLeft > 0) await flushAnswers()
       const response = await fetch(`/api/exam-practice/${exam.id}/attempt`, {
         method: "PATCH",
@@ -420,6 +445,7 @@ export default function ExamAttemptClient({
       const normalizedResult = normalizeResult(body.result, questions)
       if (!normalizedResult) throw new Error("The server response did not contain an exam result. Your attempt may have been recorded; contact an administrator before starting another attempt.")
       setReviewIndex(null)
+      clearClassicDraft(exam.id)
       setResult(normalizedResult)
       if(unibix){gridRef.current?.close();setShowSubmitConfirmation(false);window.scrollTo(0,0)}
     } catch (submitError) {
@@ -639,7 +665,18 @@ export default function ExamAttemptClient({
                 return <div className="mt-5">
                   <p className="text-xs font-semibold text-cyan-300">QUESTION {reviewIndex+1} OF {questions.length}</p>
                   <h4 className="mt-2 whitespace-pre-wrap text-base font-semibold leading-7">{q.question_text}</h4>
-                  {q.figures?.map((figure,i)=><img key={i} src={figure.url} alt={figure.alt} className="mt-3 max-h-64 max-w-full rounded-xl bg-white object-contain"/>)}
+                  {q.figures?.map((figure,i)=><img loading="lazy" decoding="async" key={i} src={figure.url} alt={figure.alt} className="mt-3 max-h-64 max-w-full rounded-xl bg-white object-contain"/>)}
+                  {item?.correct_option&&<button type="button" aria-pressed={savedQuestionIds.includes(q.id)}
+                    className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl border border-cyan-400/40 px-4 text-sm font-semibold text-cyan-200"
+                    onClick={()=>{
+                      try{
+                        toggleSavedReviewQuestion({id:q.id,examId:exam.id,examTitle:exam.title,topic:q.topic,questionText:q.question_text,
+                          options,selectedOption:item.selected_option,correctOption:item.correct_option,explanation:item.explanation??null})
+                        setSavedQuestionIds(getSavedReviewQuestions().filter(row=>row.examId===exam.id).map(row=>row.id))
+                      }catch{setError("Couldn’t update bookmarks on this device.")}
+                    }}>
+                    {savedQuestionIds.includes(q.id)?<><BookmarkCheck size={16}/>Saved on this browser</>:<><Bookmark size={16}/>Save for revision</>}
+                  </button>}
                   <QuestionIssueReport key={q.id} exam={exam} question={q}/>
                   <div className="mt-4 grid gap-2">
                     {(Object.keys(options) as Array<keyof typeof options>).map(option=><div key={option} className={"rounded-xl border p-3 text-sm "+(option===item?.selected_option?"border-cyan-400/60 bg-cyan-400/10":"border-slate-700 bg-slate-900/40")}>
@@ -704,11 +741,11 @@ export default function ExamAttemptClient({
               <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/15"><div className="h-full rounded-full bg-cyan-300 motion-safe:transition-all" style={{width:(activeIndex+1)*100/questions.length+"%"}}/></div>
               <div className="mt-2 flex flex-wrap justify-between gap-1 text-xs text-slate-200">
                 <span>{Object.keys(answers).length} answered</span>
-                <span>{({saving:"Saving…",saved:"Answers saved",offline:"Offline · Sync pending",expired:"Time expired",idle:""})[saveStatus]}</span>
+                <span>{({pending:"Sync pending",saving:"Saving…",saved:"Answers saved",offline:"Offline · Sync pending",expired:"Time expired",idle:""})[saveStatus]}</span>
               </div>
             </div>
             <h2 className="whitespace-pre-wrap break-words text-lg font-semibold leading-relaxed">{currentQuestion.question_text}</h2>
-            {currentQuestion.figures?.map((f,i)=><img key={i} src={f.url} alt={f.alt} className="max-h-80 max-w-full rounded-xl bg-white object-contain"/>)}
+            {currentQuestion.figures?.map((f,i)=><img decoding="async" key={i} src={f.url} alt={f.alt} className="max-h-80 max-w-full rounded-xl bg-white object-contain"/>)}
             <div className="grid gap-2.5">
               {(["a","b","c","d"] as const).map(option=>{
                 const selected=answers[currentQuestion.id]===option
@@ -745,7 +782,7 @@ export default function ExamAttemptClient({
         ) : currentQuestion ? (
           <section className="classic-cbt-rise mt-6 grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_280px]">
             <div className="classic-cbt-panel classic-cbt-sheen rounded-[1.65rem] border border-slate-700/70 p-5 sm:p-9">
-              <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-bold uppercase tracking-[.12em] text-slate-400"><span className="inline-flex items-center gap-2 text-cyan-200"><Target size={15}/> Question {activeIndex + 1} <span className="text-slate-500">/ {questions.length}</span></span><span className="inline-flex items-center gap-2">{saveStatus==="saved" ? <Cloud size={14} className="text-emerald-300"/> : saveStatus==="offline" ? <CloudOff size={14} className="text-amber-300"/> : <Clock3 size={14} className="text-cyan-300"/>}{saveStatus==="saved"?"Answers synced":saveStatus==="saving"?"Saving answers…":saveStatus==="expired"?"Time expired":saveStatus==="offline"?"Saved on this device":""} · {Object.keys(answers).length} answered</span></div>
+              <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-bold uppercase tracking-[.12em] text-slate-400"><span className="inline-flex items-center gap-2 text-cyan-200"><Target size={15}/> Question {activeIndex + 1} <span className="text-slate-500">/ {questions.length}</span></span><span className="inline-flex items-center gap-2">{saveStatus==="saved" ? <Cloud size={14} className="text-emerald-300"/> : saveStatus==="offline" ? <CloudOff size={14} className="text-amber-300"/> : <Clock3 size={14} className="text-cyan-300"/>}{saveStatus==="saved"?"Answers synced":saveStatus==="pending"?"Sync pending":saveStatus==="saving"?"Saving answers…":saveStatus==="expired"?"Time expired":saveStatus==="offline"?"Saved on this device":""} · {Object.keys(answers).length} answered</span></div>
               <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-800"><div className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-cyan-200 transition-[width] duration-300" style={{ width: `${(Object.keys(answers).length / questions.length) * 100}%` }} /></div>
               <div className="mt-5 flex items-center justify-between gap-3">
                 <span className="text-xs text-slate-400">{flaggedQuestions.length} saved for your own revision</span>
@@ -755,7 +792,7 @@ export default function ExamAttemptClient({
               </div>
               <h2 className="mt-9 whitespace-pre-wrap text-xl font-semibold leading-relaxed tracking-[-.02em] sm:text-2xl">{currentQuestion.question_text}</h2>
               <QuestionIssueReport key={currentQuestion.id} exam={exam} question={currentQuestion}/>
-              {currentQuestion.figures?.map((figure,i)=><img key={i} src={figure.url} alt={figure.alt} className="mt-4 max-h-[440px] max-w-full rounded-xl border border-slate-200 bg-white object-contain p-2" />)}
+              {currentQuestion.figures?.map((figure,i)=><img decoding="async" key={i} src={figure.url} alt={figure.alt} className="mt-4 max-h-[440px] max-w-full rounded-xl border border-slate-200 bg-white object-contain p-2" />)}
               {currentQuestion.topic && <p className="mt-2 text-xs text-slate-500">{currentQuestion.topic}</p>}
               <div className="mt-8 space-y-3">
                 {([

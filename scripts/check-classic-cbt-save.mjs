@@ -23,7 +23,7 @@ const checks=[
   ["clearing answers removes saved rows",api.includes('delete().eq("attempt_id",attemptId)')],
   ["resume uses server start timer",client.includes("new Date(startedAt).getTime()+exam.duration_minutes*60_000")],
   ["resume after refresh",client.includes("readClassicDraft(")&&client.includes("setAttemptId(body.attempt.id)")&&client.includes("/attempt/resume")],
-  ["autosave queued after selections",client.includes("window.setTimeout(()=>{void flushAnswers()},550)")],
+  ["autosave queued after selections",client.includes("window.setTimeout(()=>{void flushAnswers()},wait)")],
   ["offline autosave retry",client.includes('window.addEventListener("online",retry)')],
   ["exam bookmark on cards",cards.includes("toggleSavedExam(")&&cards.includes("savedExamIds.includes(exam.id)")],
   ["classic review bookmarking",client.includes("toggleSavedReviewQuestion(")],

@@ -25,7 +25,11 @@ export default function VisualMathImport() {
       if(!context) throw new Error("Canvas not available")
       context.clearRect(0,0,w,h)
       context.drawImage(image,x,y,Math.min(w,image.width-x),Math.min(h,image.height-y),0,0,w,h)
-      return new Promise<Blob>((resolve,reject)=>surface.toBlob(b=>b?resolve(b):reject(new Error("Cannot create crop")),"image/png"))
+      const png=await new Promise<Blob>((resolve,reject)=>surface.toBlob(b=>b?resolve(b):reject(new Error("Cannot create crop")),"image/png"))
+      if(png.size<64000)return png
+      // Preserve pixel dimensions for small labels. Keep PNG on unsupported browsers.
+      const webp=await new Promise<Blob|null>(resolve=>surface.toBlob(resolve,"image/webp",0.96))
+      return webp?.type==="image/webp"&&webp.size>=100&&webp.size<png.size?webp:png
     } finally {image.close()}
   }
   async function upload() {
@@ -38,7 +42,7 @@ export default function VisualMathImport() {
       form.set("source_document",source.trim())
       form.set("source_page",String(page))
       form.set("alt_text",alt.trim())
-      form.set("image",new File([blob],"math-crop.png",{type:"image/png"}))
+      form.set("image",new File([blob],blob.type==="image/webp"?"math-crop.webp":"math-crop.png",{type:blob.type}))
       const response=await fetch("/api/admin/practice-visuals",{method:"POST",body:form})
       const result=await response.json()
       if(!response.ok) throw new Error(result.error||"Upload failed")

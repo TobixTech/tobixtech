@@ -7,6 +7,7 @@ export type ClassicDraft = {
   email:string
   deviceId:string
   answers:Record<string,Choice>
+  synced?:Record<string,Choice>
   activeIndex:number
   savedAt:number
 }
