@@ -1,7 +1,7 @@
 {
   "date": "2026-12-21",
   "timezone": "Africa/Lagos",
-  "phase": "private prep; do not merge",
+  "phase": "private prep with prior publication reconciled; do not merge",
   "reader_mode": "learning_publication_pairs",
   "sets": [
     {
@@ -38,21 +38,78 @@
         "Reconciliation and quality checks"
       ],
       "checks": {
-        "exam_published": false,
-        "guide_published": false,
+        "exam_published": true,
+        "guide_published": true,
         "verified_online_questions": 100,
         "verified_guide_sections": 10,
         "exact_content_readback": true,
-        "checked_at_lagos": "2026-12-20 12:00 WAT prep window"
+        "checked_at_lagos": "2026-12-20 16:00 WAT prep window",
+        "publication_note": "Already marked public before this prep check. Leave public; do not republish or count in the scheduled Dec21 batch. Signed-in offline download was not tested."
       },
       "offline": {
         "pack_id": "bud-271-principles-of-measurement-and-description-i-offline-v1",
         "version": 1,
         "question_count": 20,
-        "status": "private-staged-readback-verified",
-        "digest": "0fecddc25ea2d4df6df9df59a8f1c8c0",
+        "status": "published-in-database-before-prep-download-not-reverified",
+        "digest": "9c1b493d86a5dba88c9bc412759a64ce",
         "content_sources": [
           "https://www.rics.org/content/dam/ricsglobal/documents/standards/NRM2_Oct2022.pdf"
+        ],
+        "previous_private_digest": "0fecddc25ea2d4df6df9df59a8f1c8c0"
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "GPY 102",
+      "official_title": "Physical Properties of Rocks and Minerals",
+      "department": "Geophysics",
+      "exam": "a6f60102-1221-4bb0-8102-000000000002",
+      "resource": "a6f60102-1221-4bb0-8102-000000000003",
+      "slug": "gpy-102-physical-properties-of-rocks-and-minerals",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/gpy-102-physical-properties-of-rocks-and-minerals",
+      "frozen": true,
+      "catalog_ids": [
+        "d9f87a40-fff6-4ec9-8ecc-19753ed6a59e"
+      ],
+      "questions": 100,
+      "digest": "2b5464050a3c76fe61b2fa50ce10e989",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "3d68451fe7fbb6caf3a7faeb86f4c763",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-geophysics/",
+      "scope": "Exact FUOYE Geophysics 100L second semester, 2 units. Independently authored introductory practice on mineral identification, rock physical properties and interpretation; not past questions or a reproduced syllabus.",
+      "topics": [
+        "Mineral identity and texture",
+        "Hardness and mechanical tests",
+        "Cleavage, fracture and surface clues",
+        "Density and specific gravity",
+        "Porosity, connectivity and saturation",
+        "Electrical properties",
+        "Magnetism and susceptibility",
+        "Elastic waves and attenuation",
+        "Thermal behaviour",
+        "Measurement quality and joint interpretation"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 16:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "gpy-102-physical-properties-of-rocks-and-minerals-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "17bcfd23900480de69d81088481516b1",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-geophysics/",
+          "https://www.nps.gov/subjects/geology/minerals.htm",
+          "https://www.iodp.tamu.edu/publications/183_IR/chap_02/c2_10.htm",
+          "https://emgeo.sdsu.edu/emrockprop.html"
         ]
       }
     }
