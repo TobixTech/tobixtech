@@ -6,6 +6,14 @@ function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}ca
 let timeout
 function toast(msg){clearTimeout(timeout);$('#toast').textContent=msg;timeout=setTimeout(()=>$('#toast').textContent='',3500)}
 const shapes={
+ campus:'M2 9l10-5 10 5-10 5zM6 11v6l6 3 6-3v-6M22 9v7',
+ chat:'M3 4h18v13H9l-6 4zM8 9h8m-8 4h4',
+ shop:'M4 9h16l1 12H3zM8 9V6a4 4 0 0 1 8 0v3',
+ gift:'M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8Q3 8 6 4q3-3 6 4Q21 8 18 4q-3-3-6 4',
+ target:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ cup:'M6 3h12v5a6 6 0 0 1-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 2v7m-4 0h8',
+ bell:'M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 20q2 3 4 0',
+ settings:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
  home:'M3 10L12 3l9 7v11h-6v-7H9v7H3Z',
  cbt:'M6 5H4v16h16V5h-2M9 3h6v4H9zM8 14l3 3 5-6',
  study:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
@@ -24,7 +32,7 @@ function row(href,k,title,sub,i=0,code=''){
 }
 const bar=(t,href,label='See all')=>'<div class="bar"><h2>'+t+'</h2>'+(href?'<a href="'+href+'">'+label+icon('arrow',14)+'</a>':'')+'</div>'
 const savedKey='uni.guides.1',progressKey='uni.progress.1'
-let saved=read(savedKey,[]),days=read(progressKey,{}),guides=null,exams=null,partners=false,mode='all',pendingInstall,revision=0
+let saved=read(savedKey,[]),days=read(progressKey,{}),guides=null,exams=null,mode='all',pendingInstall,revision=0
 const account=read('tbx_user_info',{}),name=String(account.name||'').trim().split(' ')[0].slice(0,22)
 const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches
 const ios=/iPhone|iPod|iPad/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)
@@ -32,8 +40,8 @@ const android=/Android/.test(navigator.userAgent)
 const today=(offset=0)=>new Date(Date.now()+3600000-offset*86400000).toISOString().slice(0,10)
 function streak(){let n=0,i=days[today()]?.length?0:1;while(days[today(i++)]?.length)n++;return n}
 const count=()=>days[today()]?.length||0
-const nav=[['home','Home'],['cbt','CBT'],['study','Study'],['saved','Saved'],['me','Me']]
-const links=[['#cbt','cbt','Practise'],['#study','study','Library'],['/tobix-ai','ai','TobixAI'],['/news','news','Campus']]
+const nav=[['home','Home'],['cbt','CBT'],['study','Study'],['campus','Campus'],['me','Me']]
+const links=[['#cbt','cbt','Practise'],['#study','study','Library'],['/tobix-ai','ai','TobixAI'],['#campus','campus','Campus']]
 function home(){
  const hour=new Date().getHours(),n=count(),last=read('uni.last',null)
  const pct=Math.min(100,n*100/3)
@@ -42,7 +50,7 @@ function home(){
  '<div class="tiles">'+links.map(([url,k,label],i)=>'<a class="tile" href="'+url+'">'+badge(k,i)+label+'</a>').join('')+'</div>'+
  (last?bar('Pick up where you left off')+'<div class="card">'+row('#read/'+last.slug,'study',last.title,'Topic '+(last.index+1),1,last.code)+'</div>':'')+
  bar('CBT practice','#cbt')+'<div class="card" id="papers">'+row('/exam-practice','cbt','Explore practice tests','Search by department or course')+'</div>'+
- bar('Your study space')+'<div class="card">'+row('#saved','saved','Offline guides',saved.length+' saved on this device',3)+row('/exam-practice/attempts','clock','My attempts','Resume or review your results',1)+(partners?row('/study-partners','me','Study Partners','Meet course mates',2):'')+'</div>'
+ bar('Your study space')+'<div class="card">'+row('#saved','saved','Offline guides',saved.length+' saved on this device',3)+row('/exam-practice/attempts','clock','My attempts','Resume or review your results',1)+'</div><div data-features="studyPartners weeklyCbt"></div>'
  if(navigator.onLine)void catalogue('cbt',revision)
 }
 async function api(url){const r=await fetch(url,{signal:AbortSignal.timeout(18000)});if(!r.ok)throw Error();return r.json()}
@@ -68,6 +76,7 @@ function library(key){
  const test=key==='cbt'
  mode=key==='saved'?'saved':'all';limit=20
  main.innerHTML='<div class="eyebrow">FUOYE · '+(test?'Practice':'Reading')+'</div><h1>'+(test?'CBT practice':mode==='saved'?'Saved guides':'Study library')+'</h1><input id="search" type="search" aria-label="Find a course" placeholder="Search by title or course code"><div class="bar"><a href="'+(test?'/exam-practice/attempts':'#'+(mode==='saved'?'study':'saved'))+'">'+(test?'Attempts & results':mode==='saved'?'Browse guides':'Offline guides')+'</a><a href="'+(test?'/exam-practice':'/study-resources')+'">Full catalogue '+icon('go',16)+'</a></div><div class="card" id="results"><p class="pad">Loading courses…</p></div>'
+ if(test)$('#search').insertAdjacentHTML('afterend','<div data-features="weeklyCbt studyPartners"></div>')
  $('#search').oninput=()=>{limit=20;filter()}
  if(mode==='saved')filter();else void catalogue(key,revision)
 }
@@ -86,16 +95,127 @@ function chapter(){
  store('uni.pos.'+g.slug,index);store('uni.last',{slug:g.slug,title:g.title,index,code:g.code})
  main.innerHTML='<div class="bar"><a href="#study">← Library</a><button class="link" data-do="save">'+icon('saved',16)+(has?'Remove download':'Save offline')+'</button></div><p class="eyebrow">'+clean(g.code)+' · Topic '+(index+1)+' of '+g.sections.length+'</p><progress value="'+(index+1)+'" max="'+g.sections.length+'"></progress><article class="enter"><h1>'+clean(s.topic)+'</h1><p>'+clean(s.lesson)+'</p>'+(s.detail||[]).map(x=>'<p>'+clean(x)+'</p>').join('')+'<div class="card pad"><b>Worked example</b><p>'+clean(s.example)+'</p></div></article><a class="link" href="/study-resources/guides/'+encodeURIComponent(g.slug)+'">Open full web guide '+icon('go',15)+'</a><button class="btn" data-do="next">'+(done?'Completed · ':'Mark complete · ')+(index+1<g.sections.length?'Next topic':'Finish')+'</button>'+(index?'<button class="link" data-do="prev">← Previous topic</button>':'')
 }
+const services={
+ studyPartners:['/study-partners','me','Study Partners','Match, invite and study together',1],
+ weeklyCbt:['/weekly-cbt','cbt','Weekly CBT challenge','This week’s round and leaderboard',2],
+ anonymousTalk:['/talk/anonymous','chat','Anonymous Talk','Post without showing your name',1],
+ marketplace:['/marketplace','shop','Marketplace','Browse and sell on campus',3],
+ accommodations:['/accommodation','home','Accommodation','Explore hostels and yearly rent',2],
+ drops:['/drops','gift','My Drops','Your rewards inbox',3]
+}
+let flags={},lastCheck=0,checking=false
+function fillServices(){
+ for(const slot of document.querySelectorAll('[data-features]')){
+   const rows=slot.dataset.features.split(' ').filter(key=>flags[key]===true).map(key=>row(...services[key])+(key==='accommodations'?row('/accommodation/roommate','me','Roommates','Find a compatible roommate',1):'')).join('')
+   slot.innerHTML=rows?'<div class="card">'+rows+'</div>':''
+ }
+}
+async function refreshFlags(force=false){
+ if(checking||document.hidden||!navigator.onLine||(!force&&Date.now()-lastCheck<60000))return
+ checking=true
+ try{flags=(await api('/api/unibix/features')).features||{}}
+ catch{flags={}}
+ finally{checking=false;lastCheck=Date.now();fillServices()}
+}
+function campus(){
+ main.innerHTML='<div class="eyebrow">FUOYE · Community</div><h1>Campus</h1>'+
+ '<div class="card">'+row('/news','news','Campus news','Updates and announcements')+row('/talk','chat','Talk to Tobix','Join student discussions',1)+row('/tobix-ai','ai','TobixAI','Ask a study question',2)+'</div>'+
+ '<div data-features="studyPartners weeklyCbt anonymousTalk marketplace accommodations drops"></div>'
+}
+function fold(k,title,label,body,i=0){
+ return '<details><summary class="row">'+badge(k,i)+'<span>'+clean(title)+'<small>'+clean(label)+'</small></span>'+icon('arrow',17)+'</summary><div class="inside">'+body+'</div></details>'
+}
+function profile(data,state){
+ const student=data?.student,attempts=data?.attempts||[]
+ const records=new Map()
+ for(const [date,entries] of Object.entries(days))if(entries.length)records.set(date,entries.length)
+ for(const a of attempts)records.set(a.day,(records.get(a.day)||0)+1)
+ const history=[...records.keys()].sort()
+ let best=0,run=0,prev=0,current=0
+ for(const date of history){
+   const day=Date.parse(date)
+   run=day-prev===86400000?run+1:1
+   best=Math.max(best,run);prev=day
+ }
+ let offset=records.has(today())?0:1
+ while(records.has(today(offset++)))current++
+ const answered=attempts.reduce((n,a)=>n+a.answered,0)
+ const minutes=Math.round(attempts.reduce((n,a)=>n+a.seconds,0)/60)
+ const graded=attempts.filter(a=>a.total>0&&Number.isFinite(a.correct))
+ const average=graded.length?Math.round(graded.reduce((n,a)=>n+a.correct/a.total,0)*100/graded.length)+'%':'—'
+ const topics=new Set(Object.values(days).flat()).size
+ const badges=[
+  ['First Step','Complete a CBT',attempts.length,1],
+  ['Rising Star','Answer 100 questions',answered,100],
+  ['Dedicated Scholar','Study 7 days in a row',best,7],
+  ['Consistency King','Study 30 days in a row',best,30],
+  ['Exam Master','Answer 1,000 questions',answered,1000],
+  ['Perfectionist','Score 100% on at least 10 questions',Number(graded.some(a=>a.total>=10&&a.correct===a.total)),1],
+  ['Bookworm','Complete 20 different topics',topics,20]]
+ const week=Array.from({length:7},(_,i)=>today(6-i)).map(d=>'<span><small>'+new Date(d+'T12:00:00Z').toLocaleDateString('en',{weekday:'narrow',timeZone:'UTC'})+'</small><b class="'+(records.has(d)?'hit':'')+'">'+d.slice(-2)+'</b></span>').join('')
+ const full=student?.name||'My learning'
+ const initials=full.split(/\s+/).slice(0,2).map(s=>s[0]).join('').toUpperCase()
+ const identity=student?[student.faculty,student.level&&String(student.level).replace(/ level$/i,'')+' Level','FUOYE'].filter(Boolean).join(' · '):'UniBix · FUOYE'
+ const metrics=[['fire',current+'d','Streak'],['cbt',student?attempts.length:'—','CBTs'],['target',average,'Average']]
+ const line=(title,sub,value)=>'<div class="line"><span>'+clean(title)+'<small>'+clean(sub)+'</small></span><b>'+clean(value)+'</b></div>'
+ const access=state==='offline'?'Offline · Showing local reading only':state==='error'?'Account unavailable':state==='loading'?'Checking your account…':''
+ main.innerHTML='<section class="hero identity"><div class="bio"><strong>'+(student?clean(initials):icon('me',27))+'</strong><div><small>'+clean(identity)+'</small><h1>'+clean(full)+'</h1></div></div>'+
+ (access?'<small role="status">'+access+'</small>':student?'':'<a class="btn" href="/uni/account">'+(data?.unlinked?'Link your student profile':'Sign in to see your CBT results')+'</a>')+
+ '<div class="metrics">'+metrics.map(([k,v,l])=>'<div>'+icon(k,18)+'<b>'+v+'</b><small>'+l+'</small></div>').join('')+'</div></section>'+
+ (state==='error'?'<button class="link" data-do="retry">Retry account</button>':'')+
+ '<div class="eyebrow">My learning</div><div class="card">'+
+ fold('target','Study progress',student?answered+' answered · '+minutes+' min in CBT':topics+' topics on this device',
+ '<b>Last seven days</b><div class="week">'+week+'</div>'+line('Longest streak','Study days in a row',best)+line('Topics read','On this device',topics)+
+ (student?line('Questions answered','Online practice',answered)+line('CBT time','Completed attempts',minutes+' min'):'')+
+ '<small>Reading activity is local to this browser. Signed-in statistics include up to 1,000 recent completed classic CBTs.</small>')+
+ fold('clock','Recent attempts',attempts[0]?.title||'Exam history and results',attempts.slice(0,5).map(a=>line(a.title,a.day,a.correct+'/'+a.total)).join('')+'<a class="link" href="/exam-practice/attempts">All attempts and results →</a>',1)+
+ fold('saved','Bookmarks','Questions and saved guides','<a class="link" href="/exam-practice/bookmarks">Bookmarked questions →</a><a class="link" href="#saved">Offline guides · '+saved.length+' →</a>',2)+
+ fold('cup','Achievements',badges.filter(b=>b[2]>=b[3]).length+' of 7 unlocked',badges.map(([title,desc,n,goal])=>line(title,desc,n>=goal?'✓ Earned':n+'/'+goal)).join(''),3)+
+ fold('news','Activity history',history.length+(history.length===1?' active day':' active days'),history.reverse().slice(0,60).map(d=>line(d,'Topics and CBTs',records.get(d))).join('')||'Complete a topic or CBT to start your history.')+
+ row('/notification-preferences','bell','Study notifications','Manage email updates',1)+'</div>'+
+ '<div class="eyebrow">Account</div><div data-features="drops"></div><div class="card">'+row('/review-support','chat','Review & support','Send feedback or get help',3)+row('#settings','settings','Settings','Profile, downloads and sign out')+'</div>'
+ fillServices()
+}
+async function me(rev){
+ if(!navigator.onLine)return profile(null,'offline')
+ profile(null,'loading')
+ try{
+   const data=await api('/api/unibix/student')
+   if(rev===revision)profile(data,'ready')
+ }catch{if(rev===revision)profile(null,'error')}
+}
+function settings(){
+ main.innerHTML='<a class="link" href="#me">← Back to Me</a><h1>Settings</h1><div class="card">'+
+ row('/uni/account','me','Student account','Sign in or edit your profile')+
+ row('/notification-preferences','bell','Notifications','Email preferences',1)+row('#saved','saved','Downloads',saved.length+' guides',3)+
+ '<button class="row" data-do="clear">'+badge('study',2)+'<span>Clear local study data<small>Remove downloads and local reading progress</small></span></button></div>'+
+ '<p class="desc">Saved guides and reading activity stay on this device after sign-out. Clear them first if you share this phone.</p>'+
+ '<button class="btn logout" data-do="logout">Sign out</button>'
+}
+async function logout(button){
+ if(!confirm('Sign out of UniBix and TobixFUOYE in this browser?'))return
+ button.disabled=true
+ try{
+   const r=await fetch('/api/unibix/student',{method:'DELETE',headers:{'X-UniBix-Action':'logout'}})
+   if(!r.ok)throw Error()
+   try{for(const k of ['tbx_user_info','tbx_user_email','tbx_sessions'])localStorage.removeItem(k)}catch{}
+   location.hash='me';location.reload()
+ }catch{button.disabled=false;toast('Could not sign out. Check your connection and try again.')}
+}
 function render(){
  revision++;window.scrollTo(0,0)
  const [key,slug]=location.hash.slice(1).split('/')
- const active=key==='read'?'study':nav.some(([id])=>id===key)?key:'home'
- $('nav').innerHTML=nav.map(([id,t])=>'<a '+(active===id?'aria-current="page"':'')+' href="#'+id+'">'+icon(id)+t+'</a>').join('')
+ const active=key==='settings'?'me':key==='saved'?'saved':key==='read'?'study':nav.some(([id])=>id===key)?key:'home'
+ $('nav').innerHTML=nav.map(([id,t])=>'<a '+((active==='saved'?'study':active)===id?'aria-current="page"':'')+' href="#'+id+'">'+icon(id)+t+'</a>').join('')
  main.classList.remove('enter');void main.offsetWidth;main.classList.add('enter')
  if(key==='read'&&slug)void reader(slug,revision)
  else if(active==='home')home()
- else if(active==='me')main.innerHTML='<div class="eyebrow">My space · FUOYE</div><h1>'+clean(name||'My learning')+'</h1><div class="card">'+row('#study','fire',streak()+' day streak',count()+' topics completed today',2)+row('#saved','saved','Saved guides',saved.length+' offline guides',3)+row('/exam-practice/bookmarks','study','Bookmarks','Questions saved on your account',1)+row('/exam-practice/attempts','clock','Exam history','Sign in or review attempts')+'</div><p class="desc">Reading streaks, progress and saved guides stay in this browser on this device. Anyone using it can see them.</p><button class="link" data-do="clear">Clear local study data</button>'
+ else if(key==='settings')settings()
+ else if(active==='me')void me(revision)
+ else if(active==='campus')campus()
  else library(active)
+ fillServices()
+ void refreshFlags()
 }
 function network(){$('#status').textContent=navigator.onLine?'':'You’re offline. Open Saved for downloaded guides.'}
 function install(){
@@ -106,10 +226,14 @@ function install(){
 document.addEventListener('click',e=>{
  const link=e.target.closest('a')
  if(link&&!navigator.onLine&&link.getAttribute('href').startsWith('/')){e.preventDefault();toast('Connect to use this feature.');return}
+ if(link&&link.getAttribute('href')?.startsWith('/')){
+   try{sessionStorage.setItem('uni.return',location.hash||'#home')}catch{}
+ }
  switch(e.target.closest('button')?.dataset.do){
  case 'close':sheet.close();break
  case 'more':limit+=20;filter();break
  case 'retry':render();break
+ case 'logout':void logout(e.target.closest('button'));break
  case 'clear':if(confirm('Remove all downloaded guides and local reading progress?')){for(const k of Object.keys(localStorage))if(k.startsWith('uni.pos.')||[savedKey,progressKey,'uni.last'].includes(k))localStorage.removeItem(k);saved=[];days={};render()}break
  case 'save':{
  const has=saved.some(x=>x.slug===guide.slug)
@@ -131,4 +255,12 @@ window.addEventListener('offline',network);window.addEventListener('online',()=>
 if('serviceWorker'in navigator)navigator.serviceWorker.register('/uni-sw.js',{scope:'/uni'}).catch(()=>toast('Offline launch unavailable in this browser.'))
 network();render()
 if(location.hash==='#install'&&!standalone())install()
-fetch('/api/unibix/features').then(r=>r.json()).then(d=>{partners=d.features?.studyPartners===true;if(partners&&$('#papers'))home()}).catch(()=>{})
+setInterval(()=>void refreshFlags(),60000)
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){
+   flags={};fillServices();void refreshFlags(true)
+   if(location.hash==='#me')render()
+ }
+})
+window.addEventListener('pageshow',e=>{if(e.persisted){flags={};render();void refreshFlags(true)}})
+window.addEventListener('offline',()=>{flags={};lastCheck=0;fillServices();if(location.hash==='#me')render()})

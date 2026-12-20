@@ -1,3 +1,4 @@
+import { launchEnabled } from "@/lib/unibix/launch-controls"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { hasTrustedAdminRole } from "@/lib/admin-role"
@@ -12,6 +13,7 @@ export const metadata:Metadata={
 
 export default async function MarketplacePage(){
   if(process.env.UNIBIX_MARKETPLACE_ENABLED!=="1")notFound()
+  if (!await launchEnabled("marketplace").catch(() => false)) notFound()
   const auth=await createClient()
   const {data:{user},error}=await auth.auth.getUser()
   const signedIn=!error&&!!user&&!user.is_anonymous&&!!user.email_confirmed_at

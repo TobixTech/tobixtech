@@ -6,3 +6,28 @@ h1{font-size:clamp(24px,6vw,32px);line-height:1.15;letter-spacing:-1px;overflow-
 @media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#f2f8fa;--card:white;--line:#d7e6ed;--ink:#102d39;--a:#006977;--muted:#496574;--violet:#7352bd;--orange:#b95410;--mint:#0b7859}}
 @media(max-width:355px){#frame{padding-inline:13px}.ring{width:82px;height:82px}.hero{padding:16px}.hero h2{font-size:20px}.row{padding:12px;gap:9px}}
 @media(prefers-reduced-motion:no-preference){.enter,.card,dialog[open]{animation:rise .31s ease-out both}.ring circle:last-child{animation:draw .8s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(8px)}}@keyframes draw{from{stroke-dashoffset:100}}}
+.identity{margin-top:0;padding:20px}
+.bio,.metrics,.week,.line{display:flex;align-items:center;justify-content:space-between}
+.bio{gap:14px;justify-content:flex-start;margin-bottom:16px}
+.bio strong{width:56px;height:56px;display:grid;place-items:center;background:linear-gradient(150deg,#bffcff,#54d8e0);border:3px solid #fff4;border-radius:50%;font-size:20px;color:#072333;flex:none}
+.bio h1{font-size:22px;margin-top:4px;letter-spacing:-.5px}
+.bio div,.line span{min-width:0;overflow-wrap:anywhere}
+.metrics{border-top:1px solid #ffffff30;margin-top:18px;padding-top:16px;text-align:center}
+.metrics div{flex:1;color:#96f4ff}
+.metrics div+div{border-left:1px solid #ffffff30}
+.metrics div:first-child{color:#ffbe81}
+.metrics b{display:block;color:#fff;font-size:22px}
+.metrics small{font-size:12px}
+summary.row{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+details+details,details+.row{border-top:1px solid var(--line)}
+details[open] summary>svg{transform:rotate(90deg)}
+.inside{padding:0 18px 16px;font-size:14px}
+.line{gap:8px;padding:10px 0;border-top:1px solid var(--line);font-weight:600}
+.line b{color:var(--a);white-space:nowrap;font-size:13px}
+.line small{font-weight:400;margin-top:3px}
+.week{gap:3px;text-align:center;margin:12px 0}
+.week b{display:block;font-size:12px;padding:6px 5px;border-radius:10px;background:var(--bg)}
+.week .hit{background:#70ebed;color:#06242e}
+.logout{background:#fa70691c;border:1px solid #ea575766;color:var(--ink)}
+@media(prefers-reduced-motion:no-preference){details[open] .inside{animation:rise .2s ease-out}summary>svg{transition:transform .2s}}

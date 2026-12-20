@@ -1,3 +1,4 @@
+import {AppFrame} from "@/components/unibix/app-frame"
 import { UniBixInstallPrompt } from "@/components/unibix/install-prompt"
 import type React from "react"
 import type { Metadata } from "next"
@@ -292,22 +293,19 @@ export default function RootLayout({
               any department card, and any future trigger can pop the
               same modal without each route bundling its own copy. */}
           <ScreeningCalculatorProvider>
-            <div className="relative min-h-screen flex flex-col bg-background text-foreground">
-              <Navigation />
-              <main className="flex-1">{children}</main>
+            <AppFrame header={<Navigation />} extras={<>
               <DropNotification />
               <SitewideAdPlacements />
               <InterstitialAdManager />
-               <Footer />
-            </div>
+              <Footer />
+              <UniBixInstallPrompt />
+              <WeeklyFeedbackPrompt />
+              <EmailOptInPrompt />
+            </>}>{children}</AppFrame>
           </ScreeningCalculatorProvider>
           </UserTrackingProvider>
-  <Toaster />
-
-          <UniBixInstallPrompt />
-          <WeeklyFeedbackPrompt />
-          <EmailOptInPrompt />
-  </ThemeProvider>
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   )
