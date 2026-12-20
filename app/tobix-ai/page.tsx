@@ -342,7 +342,9 @@ export default function TTXFPage() {
           {/* Messages scroll */}
           <div className={`${inApp && showQuickActions ? "min-h-28" : "min-h-[360px]"} max-h-[480px] overflow-y-auto p-5 flex flex-col gap-4`}>
             {messages.map((msg, i) => (
-              <MessageBubble key={msg.id} message={msg as UIMessage} index={i} />
+              <MessageBubble key={msg.id} message={inApp && msg.id==="ttxf-welcome"
+                ? {...msg, parts:[{type:"text",text:"What are you studying today? I can explain a topic, quiz you or help you plan your revision."}]}
+                : msg as UIMessage} index={i} />
             ))}
             {isStreaming && <TypingDots />}
             <div ref={messagesEndRef} />
