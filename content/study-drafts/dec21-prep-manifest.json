@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-21",
+  "timezone": "Africa/Lagos",
+  "phase": "private prep; do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "BUD 271",
+      "official_title": "Principles of Measurement & Description I",
+      "department": "Building",
+      "exam": "b0d27100-1221-4a20-8271-000000000002",
+      "resource": "b0d27100-1221-4a20-8271-000000000003",
+      "slug": "bud-271-principles-of-measurement-and-description-i",
+      "level": 200,
+      "semester": "first",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/bud-271-principles-of-measurement-and-description-i",
+      "frozen": false,
+      "catalog_ids": [
+        "f0ef86fb-9575-4c00-bb20-01461762dbfc"
+      ],
+      "questions": 100,
+      "digest": "0db51eb9cc7ae7c395c3607801ab83df",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "03f5f1fd388b11a255fe223a762cafe6",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
+      "scope": "Exact verified FUOYE Building 200L first-semester placement, 2 units. Original measurement exercises with explicitly stated classroom rules, not past questions or an official detailed syllabus. Contract-specific measurement and technical design must be verified separately.",
+      "topics": [
+        "Document control and scale",
+        "Take-off, squaring and abstracting",
+        "Earthworks and excavation",
+        "Concrete and formwork basics",
+        "Masonry and openings",
+        "Finishes and linings",
+        "Roof and plan-to-slope quantities",
+        "Openings, components and fitting schedules",
+        "Descriptions, standards and tender entries",
+        "Reconciliation and quality checks"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 12:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "bud-271-principles-of-measurement-and-description-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "0fecddc25ea2d4df6df9df59a8f1c8c0",
+        "content_sources": [
+          "https://www.rics.org/content/dam/ricsglobal/documents/standards/NRM2_Oct2022.pdf"
+        ]
+      }
+    }
+  ]
+}
