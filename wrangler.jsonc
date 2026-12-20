@@ -2,6 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tobixfuoye-cloudflare",
   "main": ".open-next/worker.js",
+  "keep_names": false,
   "compatibility_date": "2026-12-08",
   "compatibility_flags": [
     "nodejs_compat",

@@ -1,5 +1,6 @@
 "use client"
 
+import { AppLink } from "@/components/unibix/install-prompt"
 import { useRef, useEffect, useState, useCallback } from "react"
 import { useChat } from "@ai-sdk/react"
 import { DefaultChatTransport } from "ai"
@@ -157,6 +158,10 @@ function MessageBubble({ message, index }: { message: UIMessage; index: number }
 // ── Main page ─────────────────────────────────────────────────────────────────
 
 export default function TTXFPage() {
+  const [inApp,setInApp]=useState(false)
+  useEffect(()=>{
+    setInApp(document.documentElement.hasAttribute("data-unibix"))
+  },[])
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const [inputValue, setInputValue] = useState("")
@@ -186,7 +191,10 @@ export default function TTXFPage() {
   const isStreaming = status === "streaming" || status === "submitted"
 
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
+    if (messages.length > 1) {
+      const list=messagesEndRef.current?.parentElement
+      if(list)list.scrollTop=list.scrollHeight
+    }
   }, [messages, isStreaming])
 
   const handleSend = useCallback(() => {
@@ -285,7 +293,10 @@ export default function TTXFPage() {
     <div className="min-h-screen bg-[#060c18] text-white flex flex-col">
 
       {/* ── Hero header ───────────────────────────────────────────────��──── */}
-      <div className="pt-20 pb-0">
+      {inApp ? <div className="mx-auto flex w-full max-w-2xl items-center gap-3 px-5 py-5">
+        <div className="rounded-2xl bg-cyan-300/10 p-3 text-cyan-200"><Sparkles/></div>
+        <div><h1 className="text-xl font-bold">TobixAI</h1><p className="text-xs text-slate-400">Your study assistant · Powered by FrixTalk</p></div>
+      </div> : <div className="pt-20 pb-0">
         <div className="max-w-2xl mx-auto px-4 text-center">
 
           {/* FrixTalk partnership badge */}
@@ -320,7 +331,7 @@ export default function TTXFPage() {
             TTXF is online and ready
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* ── Chat container ───────────────────────────────────────────────── */}
       <div className="flex-1 max-w-2xl w-full mx-auto px-4 pb-8 flex flex-col gap-4">
@@ -329,7 +340,7 @@ export default function TTXFPage() {
         <div className="bg-[#0a1628]/80 border border-white/6 rounded-3xl overflow-hidden shadow-2xl flex flex-col backdrop-blur-sm">
 
           {/* Messages scroll */}
-          <div className="min-h-[360px] max-h-[480px] overflow-y-auto p-5 flex flex-col gap-4 scroll-smooth">
+          <div className={`${inApp && showQuickActions ? "min-h-28" : "min-h-[360px]"} max-h-[480px] overflow-y-auto p-5 flex flex-col gap-4`}>
             {messages.map((msg, i) => (
               <MessageBubble key={msg.id} message={msg as UIMessage} index={i} />
             ))}
@@ -337,10 +348,8 @@ export default function TTXFPage() {
             <div ref={messagesEndRef} />
           </div>
 
-          {showUniBixLink && <div className="border-t border-white/10 px-5 py-3">
-            <Link href="/unibix" className="inline-flex min-h-11 items-center text-sm font-semibold text-cyan-200 underline underline-offset-4">
-              Get UniBix for Android
-            </Link>
+          {showUniBixLink && !inApp && <div className="border-t border-white/10 px-5 py-3">
+            <AppLink className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-200"/>
           </div>}
 
           {/* Quick actions — visible only on fresh load */}
@@ -350,7 +359,11 @@ export default function TTXFPage() {
                 Quick questions
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {QUICK_ACTIONS.map((action) => (
+                {(inApp?[
+                  {...QUICK_ACTIONS[0],label:"Help me understand a difficult topic"},
+                  {...QUICK_ACTIONS[3],label:"Quiz me one question at a time"},
+                  {...QUICK_ACTIONS[2],label:"Plan my revision for this week"}
+                ]:QUICK_ACTIONS).map((action) => (
                   <button
                     key={action.label}
                     type="button"
@@ -375,7 +388,7 @@ export default function TTXFPage() {
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder={isTranscribing ? "Transcribing..." : isRecording ? "Listening..." : "Ask me anything — FUOYE, accommodation, courses, or just talk..."}
+                placeholder={inApp && !isTranscribing && !isRecording ? "Ask about your course…" : isTranscribing ? "Transcribing..." : isRecording ? "Listening..." : "Ask me anything — FUOYE, accommodation, courses, or just talk..."}
                 rows={1}
                 disabled={isStreaming || isTranscribing}
                 className="flex-1 resize-none bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none leading-relaxed disabled:opacity-50"
@@ -424,6 +437,7 @@ export default function TTXFPage() {
           </div>
         </div>
 
+        {!inApp && <>
         {/* ── Navigate section ───────────────────────────────────────────── */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {NAV_LINKS.map((link) => (
@@ -494,6 +508,7 @@ export default function TTXFPage() {
           </p>
           <p className="text-xs text-slate-700">tobixtech@gmail.com &middot; tobixfuoye.com.ng</p>
         </div>
+        </>}
       </div>
     </div>
   )

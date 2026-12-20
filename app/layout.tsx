@@ -174,7 +174,6 @@ export default function RootLayout({
         <link rel="icon" href="/tobix-logo.jpg?v=4" type="image/jpeg" />
         <link rel="shortcut icon" href="/tobix-logo.jpg?v=4" type="image/jpeg" />
         <link rel="apple-touch-icon" href="/tobix-logo.jpg?v=4" />
-        <script src="https://js.paystack.co/v1/inline.js" async></script>
 
         {/* Person Schema — Ikeh Dominion */}
         <Script id="schema-person" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
