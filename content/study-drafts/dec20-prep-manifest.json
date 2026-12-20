@@ -1282,6 +1282,61 @@
           "https://plato.stanford.edu/entries/africana/"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "PHL 108",
+      "official_title": "Introduction to Oriental Philosophy",
+      "department": "Philosophy",
+      "exam": "ab1080ff-1220-4a20-8108-000000000002",
+      "resource": "ab1080ff-1220-4a20-8108-000000000003",
+      "slug": "phl-108-introduction-to-oriental-philosophy",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/phl-108-introduction-to-oriental-philosophy",
+      "frozen": true,
+      "catalog_ids": [
+        "ab1080ff-1220-4a20-8108-000000000001"
+      ],
+      "questions": 100,
+      "digest": "8d70bb7a6a93cf8b9487af3e584d44fe",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "e82265a55accf5af80e9dc0db85170f1",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/",
+      "scope": "Official FUOYE Philosophy 100L second semester, compulsory, 2 units. Original comparative introductory practice, covering traditions and methods in South and East Asian philosophy. Not represented as an official detailed syllabus or past questions.",
+      "topics": [
+        "Comparative method",
+        "Upanishadic thought",
+        "Buddhist diagnosis",
+        "Buddhist self and causation",
+        "Confucian cultivation",
+        "Mencius and Xunzi",
+        "Daoist thought",
+        "Mohism and Legalist approaches",
+        "Hindu philosophical schools and Jain reasoning",
+        "Chan, Zen and synthesis"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 04:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "phl-108-introduction-to-oriental-philosophy-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "37fedd0bd70efc1357d744252ff303c4",
+        "content_sources": [
+          "https://openstax.org/books/introduction-philosophy/pages/3-2-classical-indian-philosophy",
+          "https://openstax.org/books/introduction-philosophy/pages/3-3-classical-chinese-philosophy",
+          "https://iep.utm.edu/jain/",
+          "https://plato.stanford.edu/entries/japanese-zen/"
+        ]
+      }
     }
   ]
 }
