@@ -76,7 +76,7 @@
       "questions": 100,
       "digest": "2b5464050a3c76fe61b2fa50ce10e989",
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
-      "reader_md5": "3d68451fe7fbb6caf3a7faeb86f4c763",
+      "reader_md5": "6beb4789698aaf78b3005fad0436a5af",
       "source": "https://fuoye.edu.ng/rt-department/department-of-geophysics/",
       "scope": "Exact FUOYE Geophysics 100L second semester, 2 units. Independently authored introductory practice on mineral identification, rock physical properties and interpretation; not past questions or a reproduced syllabus.",
       "topics": [
@@ -131,7 +131,7 @@
       "questions": 100,
       "digest": "bac695e9a4f6b30484b407b299bd1101",
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
-      "reader_md5": "9a7076b0a219febce12055ae49207746",
+      "reader_md5": "fa6359bd2199453cbc7dc598f9d80bc1",
       "source": "https://fuoye.edu.ng/rt-department/department-of-fisheries-and-aquaculture/",
       "scope": "Exact FUOYE Fisheries and Aquaculture 200L first-semester course, 2 units. Does not assert equivalence to the 3-unit FAQ 201 in other departments. Independently authored introductory practice, not past questions or a reproduced syllabus.",
       "topics": [
@@ -147,24 +147,79 @@
         "Records, basic economics and trade-offs"
       ],
       "checks": {
-        "exam_published": false,
-        "guide_published": false,
+        "exam_published": true,
+        "guide_published": true,
         "verified_online_questions": 100,
         "verified_guide_sections": 10,
         "exact_content_readback": true,
-        "checked_at_lagos": "2026-12-20 20:00 WAT prep window"
+        "checked_at_lagos": "2026-12-20 20:00 WAT prep window",
+        "publication_note": "Already public in the database before this run reconciled the lane. Do not republish or count in Dec 21 release."
       },
       "offline": {
         "pack_id": "fuoye-faq-201-introduction-to-fisheries-and-aquaculture-offline-v1",
         "version": 1,
         "question_count": 20,
-        "status": "private-staged-readback-verified",
+        "status": "published-in-database-before-prep-download-not-reverified",
         "digest": "3c2da51730e1c87afcc97ca08f03137a",
         "content_sources": [
           "https://fuoye.edu.ng/rt-department/department-of-fisheries-and-aquaculture/",
           "https://www.fao.org/cwp-on-fishery-statistics/handbook/aquaculture-statistics/en/",
           "https://www.fao.org/4/t8598e/t8598e05.htm",
           "https://www.fao.org/fileadmin/user_upload/fira/COFI-SAC/documents/SBD/COFI_AQ_IX_2017_SBD_8E.pdf"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "CYB 263",
+      "official_title": "Cybersecurity in Business and Industry",
+      "department": "Cyber Security",
+      "exam": "c7b26300-1221-4abe-8263-000000000002",
+      "resource": "c7b26300-1221-4abe-8263-000000000003",
+      "slug": "cyb-263-cybersecurity-in-business-and-industry",
+      "level": 200,
+      "semester": "first",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/cyb-263-cybersecurity-in-business-and-industry",
+      "frozen": false,
+      "catalog_ids": [
+        "cb3ddab5-50c3-4a15-b2b7-34c0113b9432"
+      ],
+      "questions": 100,
+      "digest": "eeaa569cfa6a868c055bc3be6e1eddd9",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "a91e739f365375f1660536161a71d33c",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-cyber-security/",
+      "scope": "Exact FUOYE Cyber Security 200L first-semester elective, 2 units. Original defensive business cybersecurity review, not official past questions or an official detailed syllabus.",
+      "topics": [
+        "Business objectives and information security",
+        "Governance, accountability and policy",
+        "Inventory and risk assessment",
+        "Access lifecycle and authentication",
+        "Protective operations and staff practice",
+        "Detection and evidence",
+        "Incident response and communications",
+        "Continuity, recovery and backups",
+        "Supply chain and third-party responsibility",
+        "Metrics and the NIST CSF functions"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-21 00:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "cyb-263-cybersecurity-in-business-and-industry-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "20502677391d5070e0d2971ef9dd4c73",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-cyber-security/",
+          "https://www.nist.gov/cyberframework",
+          "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.50.pdf"
         ]
       }
     }
