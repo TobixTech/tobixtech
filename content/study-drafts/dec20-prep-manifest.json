@@ -1,0 +1,1396 @@
+{
+  "date": "2026-12-20",
+  "timezone": "Africa/Lagos",
+  "phase": "private prep with separately authorized prior publication reconciled; do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "AEB 205",
+      "official_title": "Animal Taxonomy",
+      "department": "Animal and Environmental Biology",
+      "exam": "aeb20500-1220-4a20-8205-000000000002",
+      "resource": "aeb20500-1220-4a20-8205-000000000003",
+      "slug": "aeb-205-animal-taxonomy",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/aeb-205-animal-taxonomy",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "b088a779-2d32-4318-8090-9ee46db54b6a"
+      ],
+      "questions": 100,
+      "digest": "b7439304b50f77e342e797144cd8dcfe",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "247cdbc9e32b41b92b20d6c37d5a8098",
+      "topics": [
+        "Taxonomy, systematics and ranks",
+        "Zoological names, types and priority",
+        "Characters and variation",
+        "Identification keys and diagnosis",
+        "Phylogenetic reasoning",
+        "Species delimitation and uncertainty",
+        "Comparative invertebrate groups",
+        "Comparative vertebrate groups",
+        "Vouchers, documentation and repeatability",
+        "Revisions, checklists and evidence quality"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-and-environmental-biology/",
+      "scope": "Verified FUOYE Animal and Environmental Biology 200 level first semester, one credit, table line 428. Original representative macroscopic animal taxonomy practice, not official past questions or a reproduced syllabus.",
+      "checks": {
+        "exam_published": true,
+        "guide_published": true,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 16:00 prep window",
+        "preflight": "Corrected case-only distractors without changing the correct choice; checked all 100 question option groups.",
+        "publication_note": "Already published in separate user-authorized December 19 manual 30-set release. Keep public; do not republish or count as newly prepared/released. Offline remains private."
+      },
+      "offline": {
+        "pack_id": "aeb-205-animal-taxonomy-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "42d3ff0d276e1c70d272fe85ac1841db",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-animal-and-environmental-biology/",
+          "https://code.iczn.org/introduction",
+          "https://code.iczn.org/glossary-2/",
+          "https://openstax.org/books/biology-2e/pages/20-1-organizing-life-on-earth",
+          "https://openstax.org/books/biology-2e/pages/28-introduction",
+          "https://openstax.org/books/biology-2e/pages/29-introduction"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "EEE 204",
+      "official_title": "Basic Electrical Engineering",
+      "department": "Information and Communication Engineering",
+      "exam": "5b3a7653-3f66-42b3-b89d-d27f1a7cc185",
+      "resource": "36325a14-873e-43da-acbb-b9cdd011df74",
+      "slug": "eee-204-basic-electrical-engineering",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "ce1a46ef-0e80-41b1-b43a-8a7cb0d4d9f2"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-information-and-communication-engineering/",
+      "scope": "Exact FUOYE 200L second-semester ICE placement. Original circuit fundamentals, not past questions.",
+      "offline": {
+        "pack_id": "eee-204-basic-electrical-engineering-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "5fa8a4a9a690c5b0c8f9c42587728541"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/eee-204-basic-electrical-engineering",
+      "digest": "d6a6e7a409692578d9b72880db705d52",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "7a93fb605036cb6be6e4b0d3b782f98a",
+      "topics": [
+        "Alternating-wave timing",
+        "Capacitance and stored charge",
+        "Ideal transformer ratios",
+        "Introductory digital circuit interpretation",
+        "Node and loop conservation",
+        "Parallel branches",
+        "Power and energy",
+        "RC timing",
+        "Series networks",
+        "Voltage, current and resistance"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "PHY 207",
+      "official_title": "Experimental Physics III",
+      "department": "Physics",
+      "exam": "6009b58f-2c1d-44b5-afe2-da085380c5de",
+      "resource": "9ac6792e-3960-4823-91ee-55e4303e53ea",
+      "slug": "phy-207-experimental-physics-iii",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "cf4bd7ca-e226-4e92-b056-24aeb4ad1a99"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-physics/",
+      "scope": "FUOYE Physics 200L first semester exact placement. Independent practice in classical lab measurement, statistics and experimental interpretation.",
+      "offline": {
+        "pack_id": "phy-207-experimental-physics-iii",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://www.nist.gov/pml/nist-technical-note-1297",
+          "https://openstax.org/books/university-physics-volume-1/pages/1-6-significant-figures"
+        ],
+        "digest": "3598ae58e478e2bd5a5541e49b819398"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/phy-207-experimental-physics-iii",
+      "digest": "ada8e813ae247b2708931574846400a5",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "d90d7f8abd251bba57096f8dd9665206",
+      "topics": [
+        "Density by displacement",
+        "Graph slopes",
+        "Low-voltage resistor data",
+        "Pendulum timing",
+        "Relative uncertainty",
+        "Repeated readings",
+        "Residuals and fit diagnostics",
+        "Spring calibration",
+        "Uncertainty of a sum",
+        "Zero offsets"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "EVS 102",
+      "official_title": "Introduction to Environmental Sciences",
+      "department": "Building",
+      "exam": "b4d3bb58-98cc-4f35-847a-67f9b8d5c011",
+      "resource": "b9c621db-2450-41ba-92dd-e26695e389b4",
+      "slug": "evs-102-introduction-to-environmental-sciences",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "f7ed444c-5616-4310-a3c6-a69ce2a68fa2"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
+      "scope": "Exact FUOYE Building 100L first semester, 2 credits. Original introductory environment and sustainable building practice, not past questions.",
+      "offline": {
+        "pack_id": "evs-102-introduction-to-environmental-sciences-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "771069886f066f1190739e34974a6a0f"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/evs-102-introduction-to-environmental-sciences",
+      "digest": "be1dff160489bcd537447e8698975ee6",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "0fcc2676564df61af1c14806aa72989c",
+      "topics": [
+        "Air and exposure",
+        "Biodiversity and land use",
+        "Climate and weather",
+        "Ecosystems",
+        "Environmental assessment",
+        "Soil and erosion",
+        "Solid waste",
+        "Sustainable buildings and field evidence",
+        "Water and catchments",
+        "Water quality"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "ACC 215",
+      "official_title": "Introduction to Entrepreneurship",
+      "department": "Accounting",
+      "exam": "280c48a4-bffe-4bf3-ab2d-872aef0747d6",
+      "resource": "b71825ed-6655-420e-b346-8d62c220d408",
+      "slug": "acc-215-introduction-to-entrepreneurship",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c6455929-7627-4794-8298-20a329baced9"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/",
+      "scope": "Verified Accounting 200L first semester, 2 credits (departmental spelling typo). Distinct accounting-focused entrepreneurship practice, covering unit contribution, break-even, cash budgets, working capital, funding, and controls.",
+      "offline": {
+        "pack_id": "acc-215-introduction-to-entrepreneurship-offline-practice",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://openstax.org/books/entrepreneurship/pages/5-1-entrepreneurial-opportunity",
+          "https://openstax.org/books/entrepreneurship/pages/5-2-researching-potential-business-opportunities"
+        ],
+        "digest": "e4322ee8284229babbc6a3c4e4aa4fdf"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/acc-215-introduction-to-entrepreneurship",
+      "digest": "32e22580b18705f2cbfb365ea7f756e0",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "1bd1399c113a39bfe1c549d234410a35",
+      "topics": [
+        "Cash flow and working capital",
+        "Cost and break-even",
+        "Ethics and growth",
+        "Experiments and metrics",
+        "Funding choices",
+        "Market segmentation",
+        "Marketing and retention",
+        "Operations and quality",
+        "Opportunity discovery",
+        "Value proposition"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "ENG 401",
+      "official_title": "Engineering Communication",
+      "department": "Computer Engineering",
+      "exam": "d1152c0b-a43c-48af-a28e-638f3fec3f0f",
+      "resource": "1bd4065d-5f5e-452b-9b88-6a74ec2a4ea1",
+      "slug": "eng-401-engineering-communication",
+      "level": 400,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "0c7814ad-1365-45e6-80bb-e8c0af29e34c"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-computer-engineering/",
+      "scope": "Verified FUOYE Computer Engineering 400L first-semester placement. Original communication practice covering technical evidence, reports, diagrams, procedures, briefings and revision.",
+      "offline": {
+        "pack_id": "eng-401-engineering-communication-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "c064ef79dcc245fb49a3b6b5116034ea"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/eng-401-engineering-communication",
+      "digest": "be42dbcc511bd40038b2e46c004d3877",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "5e5c32f4140e32ef6e4d06399cce4e59",
+      "topics": [
+        "Audience and plain language",
+        "Briefing and presentation",
+        "Evidence and responsible claims",
+        "Instructions and handover",
+        "Meetings and decisions",
+        "Quantities and comparisons",
+        "Reports and traceability",
+        "Requirements and acceptance",
+        "Review, accessibility and revision",
+        "Tables, charts and diagrams"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "YOR 103",
+      "official_title": "Yoruba Composition and Comprehension",
+      "department": "Linguistics and Languages",
+      "exam": "48e11586-705e-4665-b8b4-823b91b980bb",
+      "resource": "c7bfc5cf-ebca-4955-ad87-42d327949a91",
+      "slug": "yor-103-yoruba-composition-and-comprehension",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "22dc2ca1-0096-4846-ae13-46dc273b1871"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "scope": "Exact FUOYE Yoruba 100L first semester, 2 units, in Linguistics and Languages. Independent Yoruba passages and composition/comprehension exercises.",
+      "offline": {
+        "pack_id": "fuoye-yor-103-yoruba-composition",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "a412c087b2e4d4b7f4f295f174065b0e"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/yor-103-yoruba-composition-and-comprehension",
+      "digest": "b918f1996ced6532188162d0ba125080",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "0c45f55410ba6e365d7dfd3331c70bc0",
+      "topics": [
+        "Àtúnkọ àti àkótán",
+        "Àyẹ̀wò ìkọ̀wé àti àkọlé",
+        "Èdè ìbéèrè àti ìforúkọsílẹ̀",
+        "Ẹ̀rí àti ìtumọ̀ àfojúsùn",
+        "Èrò àkọ́kọ́ àti àlàyé",
+        "Ìdí àti àbájáde",
+        "Ìjápọ̀ gbolohun",
+        "Ìjíròrò àti ọ̀rọ̀ tí a ròyìn",
+        "Ìròyìn àti ìtòlẹ́sẹẹsẹ",
+        "Ìtọ́kasí àti olùṣe"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "FUOYE-BUD 110",
+      "official_title": "Basic Elements in Planning",
+      "department": "Building",
+      "exam": "78daf4b1-bb82-42f3-8a07-5e2020120110",
+      "resource": "a0edf4b1-bb82-42f3-8a07-5e2020120110",
+      "slug": "fuoye-bud-110-basic-elements-in-planning",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "f1605ab1-9388-42fa-b9ed-45f51a572cd2"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
+      "scope": "Exact Building 100L second semester, 2 credits. Original introductory site evidence, terrain, land uses, routes, quantities, environment, public space, participation, phasing and monitoring.",
+      "offline": {
+        "pack_id": "fuoye-bud-110-basic-elements-in-planning-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://unhabitat.org/knowledge/publications/city-wide-public-space-strategies-a-guidebook-for-city-leaders"
+        ],
+        "digest": "48ee0438120823885d2a94eebc71cb07"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-bud-110-basic-elements-in-planning",
+      "digest": "9357cfba20b72223dce2c213b3c1a1fd",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "dcc0129ed797f7ce5e3e8a8e1c473ba3",
+      "topics": [
+        "Alternatives, phasing and delivery",
+        "Community participation and equity",
+        "Environmental response",
+        "Land uses and adjacencies",
+        "Monitoring and revision",
+        "Pedestrian networks",
+        "Planning scope and evidence",
+        "Public-space design",
+        "Site inventory and terrain",
+        "Site quantities and scenarios"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "BUD 491",
+      "official_title": "Operations Research",
+      "department": "Building",
+      "exam": "2d3280ac-6f47-4c03-844e-c55bd5898108",
+      "resource": "aa81dd7c-ee34-44b1-b0e7-a078dd9b1ced",
+      "slug": "bud-491-operations-research",
+      "level": 400,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "e8d551cf-7801-4223-a0ac-255a429bcc94"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
+      "scope": "Exact Building 400L first-semester placement. Applied inventory, optimization and scheduling scenarios for Building; do not infer equivalence with Computer Science CSC 307.",
+      "offline": {
+        "pack_id": "bud-491-operations-research",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/"
+        ],
+        "digest": "67cd8519ea3d51f2e3f495597d2fc03a"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/bud-491-operations-research",
+      "digest": "6d845ec63f354d393589a27eff3aa4f8",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "6c2003cdeb6c6555c6221afc7e8bd3d4",
+      "topics": [
+        "Assignment models",
+        "Critical path",
+        "Decision trees",
+        "Formulation",
+        "Integer and binary choices",
+        "Inventory decisions",
+        "Linear programming geometry",
+        "Shortest paths",
+        "Slack and marginal analysis",
+        "Transportation models"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "FUOYE-PRS 208",
+      "official_title": "Reputation Management",
+      "department": "Public Relations",
+      "exam": "e43c73d6-286f-44c9-9920-59ca00fcd89f",
+      "resource": "1f1a3121-3900-4ffe-9686-e444a057844d",
+      "slug": "fuoye-prs-208-reputation-management",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "ca633017-3354-42c4-a4f5-db610abe198a"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-relations/",
+      "scope": "Exact Public Relations 200L second semester, 2 units. Independent practice for stakeholders, listening, issues, crises, digital credibility, ethics, trust repair and evaluation.",
+      "offline": {
+        "pack_id": "fuoye-prs-208-reputation-management-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "aaae50cfce5426db519f33c6b34e1f01"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-prs-208-reputation-management",
+      "digest": "50845215ea123cbbe43376198afc50e1",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "3d2bd88a87ff603c7009737759edc7d8",
+      "topics": [
+        "Crisis response",
+        "Employee and organisational alignment",
+        "Ethics and responsibility",
+        "Issues and early warning",
+        "Listening and measurement",
+        "Media and digital credibility",
+        "Planning and evaluation",
+        "Reputation fundamentals",
+        "Stakeholder mapping",
+        "Trust repair and recovery"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 16:00 WAT prep window"
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "LIN 106",
+      "official_title": "Elementary Grammar II",
+      "department": "Linguistics and Languages",
+      "exam": "ab106000-1220-4120-8106-000000000002",
+      "resource": "ab106000-1220-4120-8106-000000000003",
+      "slug": "lin-106-elementary-grammar-ii",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/lin-106-elementary-grammar-ii",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "ab106000-1220-4120-8106-000000000001"
+      ],
+      "questions": 100,
+      "digest": "fc27b867726721151b420ca1328cf6cd",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "4b539f52c941fb20851001400a4d36c4",
+      "topics": [
+        "Constituency",
+        "Clause roles",
+        "Coordination and subordination",
+        "Relative clauses",
+        "Agreement",
+        "Tense and aspect",
+        "Voice and information",
+        "Pronouns and reference",
+        "Modifier scope",
+        "Sentence boundaries and editing"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "scope": "Exact FUOYE Linguistics and Languages 100L second semester, 3 units. Original English grammatical analysis and editing; not past questions.",
+      "offline": {
+        "pack_id": "lin-106-elementary-grammar-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "9ea68ae329f8bb3aa39f08d3563d93c9",
+        "status": "private-staged-readback-verified"
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 20:00 WAT prep window"
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "AEB 201",
+      "official_title": "Invertebrate Zoology",
+      "department": "Animal and Environmental Biology",
+      "exam": "aeb20100-1220-4a20-8201-000000000002",
+      "resource": "aeb20100-1220-4a20-8201-000000000003",
+      "slug": "aeb-201-invertebrate-zoology",
+      "level": 200,
+      "semester": "first",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/aeb-201-invertebrate-zoology",
+      "frozen": false,
+      "catalog_ids": [
+        "1bc418d8-2cad-49ef-a8c6-307c94b332e1"
+      ],
+      "questions": 100,
+      "digest": "11a632f3a89feb622e83aa7c18328d87",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "578b0c386f7cdc223da53840ad02d253",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-and-environmental-biology/",
+      "scope": "Verified exact 200L first semester, 3 units. Original representative macroscopic comparative invertebrate zoology, not past questions.",
+      "topics": [
+        "Body plans",
+        "Sponges and cnidarians",
+        "Flatworms and roundworms",
+        "Annelids",
+        "Molluscs",
+        "Arthropod construction",
+        "Insects, crustaceans and other arthropods",
+        "Echinoderms and deuterostome comparisons",
+        "Functional comparisons",
+        "Observation and identification"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 20:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "aeb-201-invertebrate-zoology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "ec73c41850240c8fe8332b8c70cc43c6",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://openstax.org/books/biology-2e/pages/28-introduction"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "FIN 204",
+      "official_title": "Quantitative Analysis",
+      "department": "Banking And Finance",
+      "exam": "f1a20400-2026-4a20-8204-000000000002",
+      "resource": "f1a20400-2026-4a20-8204-000000000003",
+      "slug": "fin-204-quantitative-analysis",
+      "level": 200,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fin-204-quantitative-analysis",
+      "frozen": true,
+      "catalog_ids": [
+        "8a11c970-2b53-4696-a03b-2e4d2e14ce65"
+      ],
+      "questions": 100,
+      "digest": "3fcaee5d8032415f8ab1e0cff38c951d",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "039f413af6d5f81bc6b2839246949f06",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/",
+      "scope": "Verified FUOYE Banking and Finance 200L second semester, 2 core units. Original applied quantitative finance practice, not institutional past questions.",
+      "topics": [
+        "Cash flow timing",
+        "Margins and break-even",
+        "Descriptive data",
+        "Probability",
+        "Risk and decisions",
+        "Indices and progress",
+        "Regression and forecast checks",
+        "Constraints and optimization",
+        "Cash budgets and ratios",
+        "Sampling and controls"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 20:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "fin-204-quantitative-analysis-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "402c8b50f71eb3885366ac68084162b5",
+        "status": "private-staged-readback-verified"
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "EDM 104",
+      "official_title": "Introduction to Educational Management",
+      "department": "Educational Management",
+      "exam": "ed104000-1220-4a20-8104-000000000002",
+      "resource": "ed104000-1220-4a20-8104-000000000003",
+      "slug": "edm-104-introduction-to-educational-management",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/edm-104-introduction-to-educational-management",
+      "frozen": true,
+      "catalog_ids": [
+        "ed104000-1220-4a20-8104-000000000001"
+      ],
+      "questions": 100,
+      "digest": "baa6706bceefc12309be21c4960e2df2",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "aa7661b96cf7eb09916d8bc393dcc437",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-educational-management/",
+      "scope": "Exact FUOYE Educational Management 100L second semester, 2 units, independently corroborated by faculty record. Original operational management, distinct from BEM 101 and EDM 106.",
+      "topics": [
+        "Planning and objectives",
+        "Organization and delegation",
+        "Timetables and capacity",
+        "Budget and procurement",
+        "Inventory and facilities",
+        "Staffing and supervision",
+        "Records and information flow",
+        "Communication and stakeholder participation",
+        "Monitoring and improvement",
+        "Routine service and continuity"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 20:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "edm-104-introduction-to-educational-management-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "bee3cafb5f7514629af14032c7de3237",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-educational-management/",
+          "https://staff.fuoye.edu.ng/staff/profile/349/dr-taiwo-togunloju"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "ECE 104",
+      "official_title": "Investment Decision Making",
+      "department": "Economics Education",
+      "exam": "6de3cccf-3321-45b8-a9fe-3b938d4d717d",
+      "resource": "2f9d3bfb-17ef-4ac1-b1e6-d6e95bf933bc",
+      "slug": "ece-104-investment-decision-making",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ece-104-investment-decision-making",
+      "frozen": true,
+      "catalog_ids": [
+        "c825a353-6d05-4b52-b0ac-2095d426a4fa"
+      ],
+      "questions": 100,
+      "digest": "280c50859d99b1ed93f332b380320529",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "48592a0ea7f6c1290a94c45e1469c4bb",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-education-economics/",
+      "scope": "Exact official Education Economics placement; portal canonical Economics Education, 100L second semester, 2 compulsory units. Fictional educational capital decisions, not past questions or financial advice.",
+      "topics": [
+        "Decision framing and opportunity cost",
+        "Cash flow and timing",
+        "Time value and comparable units",
+        "Payback and liquidity",
+        "Net present value and mutually exclusive projects",
+        "Benefits, costs and resource efficiency",
+        "Uncertainty and sensitivity",
+        "Budgets and project combinations",
+        "Assumptions, appraisal and monitoring",
+        "Educational value and distribution"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 20:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "ece-104-investment-decision-making-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "e2e33f099fcefafc18aac3c4e51e0ce1",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://openstax.org/books/principles-finance-2e/pages/16-2-net-present-value-npv-method"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "EDM 106",
+      "official_title": "Professional Ethics in Education",
+      "department": "Educational Management",
+      "exam": "ed106000-1220-4a20-8106-000000000002",
+      "resource": "ed106000-1220-4a20-8106-000000000003",
+      "slug": "edm-106-professional-ethics-in-education",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/edm-106-professional-ethics-in-education",
+      "frozen": true,
+      "catalog_ids": [
+        "ed106000-1220-4a20-8106-000000000001"
+      ],
+      "questions": 100,
+      "digest": "258201cb0b2901c88e734821a8f3d218",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "16c60b5b7d7399bb995061ac0db380f9",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-educational-management/",
+      "scope": "Official FUOYE Educational Management Year One second semester, 2 credits. Original representative professional ethics practice, not official past questions.",
+      "topics": [
+        "Responsibility and professional judgment",
+        "Equity and learner dignity",
+        "Safeguarding and reporting",
+        "Privacy and records",
+        "Conflicts of interest",
+        "Assessment and academic integrity",
+        "Discipline and reintegration",
+        "Digital practice",
+        "Colleagues, families and competence",
+        "Complaints, review and improvement"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 20:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "edm-106-professional-ethics-in-education-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "c3300f62087dd9ee2728416ffc07b934",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-educational-management/",
+          "https://public.trcn.gov.ng/professional-standards/teachers/domain-3",
+          "https://trcn.gov.ng/code-of-conduct",
+          "https://www.ilo.org/ilo-unesco-recommendation-concerning-status-teachers-1966"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "FIN 210",
+      "official_title": "Banking Methods and Practice",
+      "department": "Banking And Finance",
+      "exam": "f1a21000-2026-4a20-8210-000000000002",
+      "resource": "f1a21000-2026-4a20-8210-000000000003",
+      "slug": "fin-210-banking-methods-and-practice",
+      "level": 200,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fin-210-banking-methods-and-practice",
+      "frozen": true,
+      "catalog_ids": [
+        "c7ba66ba-1f8c-4369-b821-2303212fd5d6"
+      ],
+      "questions": 100,
+      "digest": "f78e5b2cab872a061ec398ddd47b0eae",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "bbd55ef7dbc42ae302e5ee1aab9a4b9c",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/",
+      "scope": "Verified Banking and Finance 200L second semester, 3 core units. Original applied banking methods including transaction operations, cash custody, clearing, credit monitoring and risk controls; not past questions.",
+      "topics": [
+        "Account operations",
+        "Cash and teller controls",
+        "Clearing and settlement",
+        "Credit appraisal",
+        "Liquidity and funding",
+        "Records and reconciliation",
+        "Customer support",
+        "Operational risk",
+        "Interest and fees",
+        "Controls and oversight"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 20:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "fin-210-banking-methods-and-practice-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "0ec49377985d7eff4b11697de2b36573",
+        "status": "private-staged-readback-verified"
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "ADE 103",
+      "official_title": "Introduction to Methods of Teaching Adult",
+      "department": "Adult Education",
+      "exam": "ade10300-1220-4120-8103-000000000002",
+      "resource": "ade10300-1220-4120-8103-000000000003",
+      "slug": "ade-103-introduction-to-methods-of-teaching-adult",
+      "level": 100,
+      "semester": "first",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ade-103-introduction-to-methods-of-teaching-adult",
+      "frozen": false,
+      "catalog_ids": [
+        "ade10300-1220-4120-8103-000000000001"
+      ],
+      "questions": 100,
+      "digest": "f8bc5919b8670e83e997e8c8bca2b5ee",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "9adc046d4cad371483ebcd6d32b0984f",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-adult-education/",
+      "scope": "Exact FUOYE Adult Education 100L first semester, 3 core units; instructional methods and practice, distinct from general EAE 101 and not official past questions.",
+      "topics": [
+        "Needs and experience",
+        "Objectives and alignment",
+        "Demonstration and guided practice",
+        "Discussion and questioning",
+        "Group work and peer learning",
+        "Role play, cases and problem solving",
+        "Accessible instruction",
+        "Formative checks and feedback",
+        "Assessment, records and ethics",
+        "Lesson flow and transfer"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 20:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "ade-103-introduction-to-methods-of-teaching-adult-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "95f647520997fa304b5cfe8ff46153f6",
+        "status": "private-staged-readback-verified"
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "ADE 107",
+      "official_title": "Organisational Communication",
+      "department": "Adult Education",
+      "exam": "ade10700-1220-4120-8107-000000000002",
+      "resource": "ade10700-1220-4120-8107-000000000003",
+      "slug": "ade-107-organisational-communication",
+      "level": 100,
+      "semester": "first",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ade-107-organisational-communication",
+      "frozen": false,
+      "catalog_ids": [
+        "ade10700-1220-4120-8107-000000000001"
+      ],
+      "questions": 100,
+      "digest": "bf73e47686617e595a6802876746471a",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "d08e5aa1dacbb49d79c5240eea3dc0e9",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-adult-education/",
+      "scope": "Exact FUOYE Adult Education 100L first semester, two core units. Original workplace communication, decision records and negotiation cases, not official past questions.",
+      "topics": [
+        "Communication process",
+        "Organisational flows",
+        "Channel and audience",
+        "Writing workplace messages",
+        "Listening and feedback",
+        "Meetings and decisions",
+        "Barriers and inclusion",
+        "Conflict and negotiation",
+        "Ethics, confidentiality and records",
+        "Planning and evaluation"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-19 20:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "ade-107-organisational-communication-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "cfddb42af88c42714bbacce940ba0bf1",
+        "status": "private-staged-readback-verified"
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "ECE 106",
+      "official_title": "Fundamental of Economics of Education",
+      "department": "Economics Education",
+      "exam": "ece10600-1220-4a20-8106-000000000002",
+      "resource": "ece10600-1220-4a20-8106-000000000003",
+      "slug": "ece-106-fundamental-of-economics-of-education",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ece-106-fundamental-of-economics-of-education",
+      "frozen": true,
+      "catalog_ids": [
+        "ece10600-1220-4a20-8106-000000000001"
+      ],
+      "questions": 100,
+      "digest": "c98fe1cdd00503ddfffe954c403889ec",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "50ed517caaecaac2d404ceb80feb30e7",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-education-economics/",
+      "scope": "Exact FUOYE Economics Education 100L second semester, two compulsory units. Original introductory education economics on allocation, access, returns, equity and evaluation, not past questions; distinct from ECE104/105.",
+      "topics": [
+        "Scarcity and allocation",
+        "Demand and access",
+        "Supply and capacity",
+        "Human capital and signalling",
+        "Returns and causal claims",
+        "Equity and distribution",
+        "Costs and productivity",
+        "Market failures and public role",
+        "Indicators and interpretation",
+        "Design and policy"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 00:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "ece-106-fundamental-of-economics-of-education-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "81d6eee83dccee38b8d12e129331d6d1",
+        "status": "private-staged-readback-verified"
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "ADE 104",
+      "official_title": "Introduction to Social Welfare",
+      "department": "Adult Education",
+      "exam": "ade10400-1220-4120-8104-000000000002",
+      "resource": "ade10400-1220-4120-8104-000000000003",
+      "slug": "ade-104-introduction-to-social-welfare",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ade-104-introduction-to-social-welfare",
+      "frozen": true,
+      "catalog_ids": [
+        "ade10400-1220-4120-8104-000000000001"
+      ],
+      "questions": 100,
+      "digest": "f3553dfe28f477f5f36a9a49c3a5e4dd",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "ade4a2c6dd68ae47d275d712e468c4e1",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-adult-education/",
+      "scope": "Exact Adult Education 100L second semester, 2 core units. Original practice in social welfare, protection, access and service delivery; not official past questions.",
+      "topics": [
+        "Purpose and coverage",
+        "Assistance and insurance",
+        "Targeting and inclusion",
+        "Casework and referral",
+        "Ethics and safeguarding",
+        "Providers and coordination",
+        "Programme planning",
+        "Delivery and grievance",
+        "Monitoring and outcomes",
+        "Resilience and transitions"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 00:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "ade-104-introduction-to-social-welfare-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "65bb5f190cfc25487fa9a28b0c4dc3d9",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://www.ilo.org/resource/ilo-social-protection-floors-recommendation-2012-no-202"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "SOC 108",
+      "official_title": "Element of Scientific Thought II",
+      "department": "Sociology",
+      "exam": "50c10800-1220-4a20-8108-000000000002",
+      "resource": "50c10800-1220-4a20-8108-000000000003",
+      "slug": "soc-108-element-of-scientific-thought-ii",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/soc-108-element-of-scientific-thought-ii",
+      "frozen": true,
+      "catalog_ids": [
+        "50c10800-1220-4a20-8108-000000000001"
+      ],
+      "questions": 100,
+      "digest": "c6591e0a78a3f6806f230f9e31d13fec",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "2975ddf0428fb7658a4ab27a4b676ec7",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-sociology/",
+      "scope": "Official FUOYE Sociology 100L second semester 3 compulsory units; normalized source spelling and numeral. Original philosophy-of-science and metascience continuation, distinct from SOC107 introductory research methods.",
+      "topics": [
+        "Explanation and mechanism",
+        "Models and idealization",
+        "Testing and auxiliaries",
+        "Confirmation and evidence",
+        "Theory change",
+        "Scientific realism and interpretation",
+        "Scientific communities",
+        "Reproducibility and replication",
+        "Values and public inference",
+        "Science communication and uncertainty"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 00:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "soc-108-element-of-scientific-thought-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "9d96abc8fdc26bb6ee857ae2535a838e",
+        "status": "private-staged-readback-verified"
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "ADE 106",
+      "official_title": "Introduction to Distance Education",
+      "department": "Adult Education",
+      "exam": "ade10600-1220-4120-8106-000000000002",
+      "resource": "ade10600-1220-4120-8106-000000000003",
+      "slug": "ade-106-introduction-to-distance-education",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ade-106-introduction-to-distance-education",
+      "frozen": true,
+      "catalog_ids": [
+        "ade10600-1220-4120-8106-000000000001"
+      ],
+      "questions": 100,
+      "digest": "31688884a8aa6f79d56c7aee01be5559",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "3ba6448d413c6d72c8b9ee040bc2f18e",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-adult-education/",
+      "scope": "Verified 100L second semester 3 core units. Original distance education practice, not FUOYE past questions.",
+      "topics": [
+        "Distance and flexibility",
+        "Access and learner context",
+        "Design and alignment",
+        "Selecting media",
+        "Interaction and feedback",
+        "Tutor support and persistence",
+        "Inclusive materials",
+        "Assessment and integrity",
+        "Operations and data care",
+        "Monitoring and improvement"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 00:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "ade-106-introduction-to-distance-education-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "d02a77a2676cd4aa6372cb34abf8ec5a",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://www.unesco.org/en/digital-education/distance-learning-guidance"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "LIN 102",
+      "official_title": "Introduction to Linguistics and Languages II",
+      "department": "Linguistics and Languages",
+      "exam": "ab102000-1220-4120-8102-000000000002",
+      "resource": "ab102000-1220-4120-8102-000000000003",
+      "slug": "lin-102-introduction-to-linguistics-and-languages-ii",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/lin-102-introduction-to-linguistics-and-languages-ii",
+      "frozen": true,
+      "catalog_ids": [
+        "ab102000-1220-4120-8102-000000000001"
+      ],
+      "questions": 100,
+      "digest": "76041fe88c67d6dd1ba5b3e367e9439e",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "19555d40700c14049da54429a24941eb",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "scope": "Exact FUOYE 100L second semester, 3 units. Applied evidence-based linguistic analysis distinct from LIN101 general survey and LIN106 grammar editing; representative original practice, not official syllabus or past questions.",
+      "topics": [
+        "Corpus sampling",
+        "Corpus frequency",
+        "Annotation design",
+        "Reliability",
+        "Data and comparison",
+        "Field elicitation",
+        "Conversation evidence",
+        "Multilingual evidence",
+        "Inference and uncertainty",
+        "Documentation and stewardship"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 00:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "lin-102-introduction-to-linguistics-and-languages-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "98da04a66f79b029a8c8124b0bfaf719",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://open.umn.edu/opentextbooks/01/textbooks/essentials-of-linguistics"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "PHL 110",
+      "official_title": "Introduction to African Philosophy",
+      "department": "Philosophy",
+      "exam": "ab1100ff-1220-4a20-8110-000000000002",
+      "resource": "ab1100ff-1220-4a20-8110-000000000003",
+      "slug": "phl-110-introduction-to-african-philosophy",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/phl-110-introduction-to-african-philosophy",
+      "frozen": true,
+      "catalog_ids": [
+        "ab1100ff-1220-4a20-8110-000000000001"
+      ],
+      "questions": 100,
+      "digest": "e516774c9770a48b20f59f06a400a9c1",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "c141a336a2e8a562707aade4408fb2ca",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/",
+      "scope": "Exact FUOYE Philosophy 100L second semester, 2 units. Original introductory African philosophy reasoning practice, not official past questions.",
+      "topics": [
+        "Scope and methods",
+        "Ethnophilosophy and interpretation",
+        "Sage philosophy and oral evidence",
+        "Conceptual decolonization",
+        "Personhood and community",
+        "Relational ethics and ubuntu",
+        "Knowledge and testimony",
+        "Political thought and consensus",
+        "Identity and metaphysics",
+        "Ethics, critique and cultural difference"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 00:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "phl-110-introduction-to-african-philosophy-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "ea69d26182e2c077cfb6f6c1e3cce7d7",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://plato.stanford.edu/entries/african-sage/",
+          "https://plato.stanford.edu/entries/african-ethics/",
+          "https://plato.stanford.edu/entries/africana/"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "PHL 108",
+      "official_title": "Introduction to Oriental Philosophy",
+      "department": "Philosophy",
+      "exam": "ab1080ff-1220-4a20-8108-000000000002",
+      "resource": "ab1080ff-1220-4a20-8108-000000000003",
+      "slug": "phl-108-introduction-to-oriental-philosophy",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/phl-108-introduction-to-oriental-philosophy",
+      "frozen": true,
+      "catalog_ids": [
+        "ab1080ff-1220-4a20-8108-000000000001"
+      ],
+      "questions": 100,
+      "digest": "8d70bb7a6a93cf8b9487af3e584d44fe",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "e82265a55accf5af80e9dc0db85170f1",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-philosophy/",
+      "scope": "Official FUOYE Philosophy 100L second semester, compulsory, 2 units. Original comparative introductory practice, covering traditions and methods in South and East Asian philosophy. Not represented as an official detailed syllabus or past questions.",
+      "topics": [
+        "Comparative method",
+        "Upanishadic thought",
+        "Buddhist diagnosis",
+        "Buddhist self and causation",
+        "Confucian cultivation",
+        "Mencius and Xunzi",
+        "Daoist thought",
+        "Mohism and Legalist approaches",
+        "Hindu philosophical schools and Jain reasoning",
+        "Chan, Zen and synthesis"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 04:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "phl-108-introduction-to-oriental-philosophy-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "37fedd0bd70efc1357d744252ff303c4",
+        "content_sources": [
+          "https://openstax.org/books/introduction-philosophy/pages/3-2-classical-indian-philosophy",
+          "https://openstax.org/books/introduction-philosophy/pages/3-3-classical-chinese-philosophy",
+          "https://iep.utm.edu/jain/",
+          "https://plato.stanford.edu/entries/japanese-zen/"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "EAE 102",
+      "official_title": "Adult Education and Development",
+      "department": "Adult Education",
+      "exam": "eae10200-1220-4a20-8102-000000000002",
+      "resource": "eae10200-1220-4a20-8102-000000000003",
+      "slug": "eae-102-adult-education-and-development",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/eae-102-adult-education-and-development",
+      "frozen": true,
+      "catalog_ids": [
+        "eae10200-1220-4a20-8102-000000000001"
+      ],
+      "questions": 100,
+      "digest": "edb9dc6f320b5dd71798863d7cc49801",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "f1b622e4aa4dd74274f03aafc2f1fd62",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-adult-education/",
+      "scope": "Official FUOYE Adult Education 100L second semester, compulsory, 2 units. Original applied practice on learning for inclusive social, civic and livelihood development, community institutions and outcome evidence. Not past questions or an official detailed syllabus.",
+      "topics": [
+        "Adult learning and development",
+        "Participation and needs assessment",
+        "Functional literacy and numeracy",
+        "Community and civic participation",
+        "Livelihoods and continuing skills",
+        "Inclusion and enabling conditions",
+        "Programme design and delivery",
+        "Monitoring, evaluation and evidence",
+        "Institutions and sustainability",
+        "Ethics and development judgment"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 07:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "eae-102-adult-education-and-development-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "8a8d70a7c178aeb64d0903ac763f8a48",
+        "content_sources": [
+          "https://www.unesco.org/en/legal-affairs/recommendation-adult-learning-and-education",
+          "https://www.uil.unesco.org/en/adult-education/global-report-grale",
+          "https://lifelonglearning-toolkit.uil.unesco.org/index.php/en/node/1"
+        ]
+      }
+    }
+  ]
+}
