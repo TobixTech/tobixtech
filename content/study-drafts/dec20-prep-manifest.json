@@ -1337,6 +1337,60 @@
           "https://plato.stanford.edu/entries/japanese-zen/"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "EAE 102",
+      "official_title": "Adult Education and Development",
+      "department": "Adult Education",
+      "exam": "eae10200-1220-4a20-8102-000000000002",
+      "resource": "eae10200-1220-4a20-8102-000000000003",
+      "slug": "eae-102-adult-education-and-development",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/eae-102-adult-education-and-development",
+      "frozen": true,
+      "catalog_ids": [
+        "eae10200-1220-4a20-8102-000000000001"
+      ],
+      "questions": 100,
+      "digest": "edb9dc6f320b5dd71798863d7cc49801",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "f1b622e4aa4dd74274f03aafc2f1fd62",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-adult-education/",
+      "scope": "Official FUOYE Adult Education 100L second semester, compulsory, 2 units. Original applied practice on learning for inclusive social, civic and livelihood development, community institutions and outcome evidence. Not past questions or an official detailed syllabus.",
+      "topics": [
+        "Adult learning and development",
+        "Participation and needs assessment",
+        "Functional literacy and numeracy",
+        "Community and civic participation",
+        "Livelihoods and continuing skills",
+        "Inclusion and enabling conditions",
+        "Programme design and delivery",
+        "Monitoring, evaluation and evidence",
+        "Institutions and sustainability",
+        "Ethics and development judgment"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 07:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "eae-102-adult-education-and-development-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "8a8d70a7c178aeb64d0903ac763f8a48",
+        "content_sources": [
+          "https://www.unesco.org/en/legal-affairs/recommendation-adult-learning-and-education",
+          "https://www.uil.unesco.org/en/adult-education/global-report-grale",
+          "https://lifelonglearning-toolkit.uil.unesco.org/index.php/en/node/1"
+        ]
+      }
     }
   ]
 }
