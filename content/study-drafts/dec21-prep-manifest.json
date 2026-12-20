@@ -112,6 +112,61 @@
           "https://emgeo.sdsu.edu/emrockprop.html"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "FUOYE-FAQ 201",
+      "official_title": "Introduction to Fisheries & Aquaculture",
+      "department": "Fisheries And Aquaculture",
+      "exam": "fa020100-1221-4bab-8201-000000000002",
+      "resource": "fa020100-1221-4bab-8201-000000000003",
+      "slug": "fuoye-faq-201-introduction-to-fisheries-and-aquaculture",
+      "level": 200,
+      "semester": "first",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-faq-201-introduction-to-fisheries-and-aquaculture",
+      "frozen": false,
+      "catalog_ids": [
+        "cad77251-1507-4629-8691-6d10ac313bd2"
+      ],
+      "questions": 100,
+      "digest": "bac695e9a4f6b30484b407b299bd1101",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "9a7076b0a219febce12055ae49207746",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-fisheries-and-aquaculture/",
+      "scope": "Exact FUOYE Fisheries and Aquaculture 200L first-semester course, 2 units. Does not assert equivalence to the 3-unit FAQ 201 in other departments. Independently authored introductory practice, not past questions or a reproduced syllabus.",
+      "topics": [
+        "Capture fisheries and aquaculture",
+        "Wild catch, effort and stewardship",
+        "Culture systems and site choice",
+        "Stocking and biomass",
+        "Feed use and growth records",
+        "Water quality and measurement",
+        "Hatchery, nursery and grow-out",
+        "Responsible farming and environmental limits",
+        "Harvest handling, traceability and sale",
+        "Records, basic economics and trade-offs"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 20:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "fuoye-faq-201-introduction-to-fisheries-and-aquaculture-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "3c2da51730e1c87afcc97ca08f03137a",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-fisheries-and-aquaculture/",
+          "https://www.fao.org/cwp-on-fishery-statistics/handbook/aquaculture-statistics/en/",
+          "https://www.fao.org/4/t8598e/t8598e05.htm",
+          "https://www.fao.org/fileadmin/user_upload/fira/COFI-SAC/documents/SBD/COFI_AQ_IX_2017_SBD_8E.pdf"
+        ]
+      }
     }
   ]
 }
