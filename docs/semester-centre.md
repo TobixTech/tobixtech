@@ -2,11 +2,17 @@
 
 This branch is for review. No live charges, APK replacement, migration or release activation are required to inspect it.
 
+## Free preview
+
+Set UNIBIX_FREE_PREVIEW=1 on an isolated deployment with existing sign-in configured. Leave UNIBIX_CENTRE_ENABLED and UNIBIX_PAYMENTS_READY unset. No Plus schema or gateway key is needed. The preview takes precedence over the centre switch. Do not point a preview at a database with active billing triggers.
+
+Signed-in students can view /plus, the website CBT allowance and Me. Staff can inspect the read-only /admin/unibix/revenue page. All Plus mutations and reward callbacks are refused. The existing accommodation payment system remains separate. Test with scripts/staging-cbt-session.cjs using synthetic local accounts. This does not certify a hosted checkout.
+
 ## Controls and defaults
 
 Use a disposable Supabase project with the application schema and synthetic accounts. Apply supabase/migrations/20261221000200_semester_centre.sql there. Confirm REST roles cannot read the private tables or execute the Plus RPCs. The database owner must be able to read the auth schema for the restricted access and latest-session functions. Never grant blanket access to auth tables.
 
-Set UNIBIX_CENTRE_ENABLED=1 only in that isolated environment. Visit /admin/unibix/revenue as a trusted staff account. The student pages are /plus and the Me section. Preview has no sales or new set restriction. The new AI meter, sponsored invitations, latest-session enforcement, managed rentals and reward processing default to off. The existing AI route is still live under its old limits when metering is off. Preview suppresses eligible website ads for signed-in students. Exam introduction and review slots are suppressed independently.
+For a separate billing test, unset UNIBIX_FREE_PREVIEW and set UNIBIX_CENTRE_ENABLED=1 only in that isolated environment. Visit /admin/unibix/revenue as a trusted staff account. The student pages are /plus and the Me section. Preview has no sales or new set restriction. The new AI meter, sponsored invitations, latest-session enforcement, managed rentals and reward processing default to off. The existing AI route is still live under its old limits when metering is off. Preview suppresses eligible website ads for signed-in students. Exam introduction and review slots are suppressed independently.
 
 | Setting | Starting value |
 | --- | --- |
@@ -23,7 +29,7 @@ Set prices and trial periods before activation. Changing trial lengths later rec
 ## Release gates
 
 1. Keep production off. Verify a non-admin cannot render financial data or submit a server action. Exercise Overview, Access, Payments, Departments, Rentals, Costs and Audit on narrow and wide screens. Ensure one student cannot read another's pass or enquiry. Check sessions and totals separately on Android, iPhone and the website.
-2. Only in a Paystack sandbox, set UNIBIX_PAYMENTS_READY=1 with test credentials. Set UNIBIX_CHECKOUT_ORIGIN to the isolated HTTPS staging origin for sandbox runs. The default is the public domain. Configure the test webhook on /api/paystack/webhook. Test an abandoned checkout, retries, changed price, wrong currency, duplicate confirmation, late callback, renewal and full refund. A valid signed refund.processed event must match the stored payment and original full amount. Partial refunds, out-of-order callbacks, disputes and alternative provider flows need manual reconciliation. No refund initiation is implemented. Do not distribute native digital checkout through a store without reviewing the relevant billing rules.
+2. Only in a KoraPay sandbox, set UNIBIX_PAYMENTS_READY=1 with test credentials. Set UNIBIX_CHECKOUT_ORIGIN to the isolated HTTPS staging origin for sandbox runs. The default is the public domain. Configure the test webhook on /api/korapay/webhook. Test an abandoned checkout, retries, changed price, wrong currency, duplicate confirmation, late callback, renewal and full refund. Full and partial refunds, out-of-order callbacks, disputes and alternative provider flows need manual reconciliation. No refund initiation is implemented. Do not distribute native digital checkout through a store without reviewing the relevant billing rules.
 3. Test simultaneous new sets, refresh, resume, midnight Lagos, expiry during a timed test, historical results and offline reopening. Test real concurrent database connections in staging. The embedded SQL test runs in one database process. Check current Groq prices against invoices before setting daily and monthly ceilings. Only the two student chat routes use the new meter. Estimates include conservative reservations on failures. Other services and scheduled jobs have separate costs.
 4. UNIBIX_SESSION_READY gates the optional newest-session check on integrated routes. Confirm device replacement and recovery. This is not universal Supabase token revocation. A browser and an app on the same phone create distinct sessions. Leave this off until device policy and bypass coverage are reviewed.
 5. Department links are voluntary bearer invitations. Seats must be approved and funded manually. Reps see totals only. Test forwarding, repeated joins and two accounts competing for one seat. Restrict to verified rosters before using for confidential cohorts.

@@ -69,16 +69,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true })
   }
 
-  // Only provider-confirmed full refunds on a matching Plus order revoke access.
-  if(event?.event==="refund.processed"){
-    const tx=event.data?.transaction
-    if(typeof tx?.reference==="string"&&tx.reference.startsWith("UBP-")){
-      try {
-        const {reverse}=await import("@/lib/revenue/payments")
-        if(!await reverse(tx.reference,event.data))return NextResponse.json({ok:false},{status:503})
-      }catch{return NextResponse.json({ok:false},{status:503})}
-    }
-  }
+  // We only care about successful charges for now
   if (event?.event !== "charge.success") {
     return NextResponse.json({ ok: true })
   }
@@ -87,12 +78,6 @@ export async function POST(req: NextRequest) {
   const reference: string = data?.reference ?? ""
   const paidAmountKobo: number = Number(data?.amount ?? 0)
   const channel: string = data?.channel ?? ""
-  if (typeof reference==="string" && reference.startsWith("UBP-")) {
-    try {
-      const {verify}=await import("@/lib/revenue/payments")
-      return await verify(reference)?NextResponse.json({ok:true}):NextResponse.json({ok:false},{status:503})
-    }catch{return NextResponse.json({ok:false},{status:503})}
-  }
   if (!reference) return NextResponse.json({ ok: true })
 
   // Use the SERVICE ROLE client so we can flip `agreement_codes.payment_status`

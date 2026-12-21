@@ -112,22 +112,13 @@ export async function initializeKorapayCharge(
     body.metadata = metadata
   }
 
-  console.log("[korapay] Initializing charge", {
-    reference,
-    amount,
-    currency: "NGN",
-    email,
-    hasName: Boolean(input.name?.trim()),
-    hasNotificationUrl: Boolean(input.notificationUrl?.trim()),
-    hasRedirectUrl: Boolean(input.redirectUrl?.trim()),
-    metadataKeys: Object.keys(metadata),
-  })
-
   let response: Response
 
   try {
     response = await fetch(`${BASE_URL}/charges/initialize`, {
       method: "POST",
+      redirect: "error",
+      signal: AbortSignal.timeout(12000),
       headers: {
         Authorization: `Bearer ${secret}`,
         "Content-Type": "application/json",
@@ -136,68 +127,17 @@ export async function initializeKorapayCharge(
       body: JSON.stringify(body),
       cache: "no-store",
     })
-  } catch (error) {
-    console.error("[korapay] Network error:", error)
-
-    throw new Error(
-      error instanceof Error
-        ? `Korapay network error: ${error.message}`
-        : "Korapay network error",
-    )
-  }
-
-  const rawBody = await response.text()
-
-  let payload: any = {}
-
-  try {
-    payload = rawBody ? JSON.parse(rawBody) : {}
   } catch {
-    console.error("[korapay] Invalid JSON response:", {
-      status: response.status,
-      body: rawBody.slice(0, 2000),
-    })
-
-    throw new Error(
-      `Korapay returned an invalid response (${response.status})`,
-    )
+    throw new Error("KoraPay initialization unavailable")
   }
 
-  if (!response.ok || payload?.status !== true) {
-    const korapayMessage =
-      payload?.message ||
-      payload?.error?.message ||
-      payload?.error ||
-      rawBody ||
-      `Korapay initialization failed (${response.status})`
-
-    console.error("[korapay] Initialization rejected:", {
-      status: response.status,
-      message: korapayMessage,
-      response: payload,
-    })
-
-    throw new Error(String(korapayMessage))
+  const payload = await response.json().catch(() => null)
+  if (!response.ok || payload?.status !== true || !payload.data) {
+    throw new Error("KoraPay initialization failed")
   }
-
-  const data = payload?.data
-
-  if (!data) {
-    console.error("[korapay] Missing data in successful response:", payload)
-    throw new Error("Korapay returned a successful response without charge data")
-  }
-
-  const checkoutUrl =
-    data.checkout_url ||
-    data.authorization_url ||
-    data?.authorization?.redirect_url
-
+  const data = payload.data
+  const checkoutUrl = data.checkout_url || data.authorization_url || data.authorization?.redirect_url
   if (!checkoutUrl || typeof checkoutUrl !== "string") {
-    console.error("[korapay] Missing checkout URL:", {
-      status: response.status,
-      data,
-    })
-
     throw new Error("Korapay did not return a checkout URL")
   }
 
@@ -283,6 +223,7 @@ export async function queryKorapayCharge(reference: string) {
     status: result.data.status,
     amount: result.data.amount,
     amountPaid: result.data.amount_paid,
+    fee: result.data.fee,
     currency: result.data.currency,
   }
 }

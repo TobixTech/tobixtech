@@ -35,7 +35,7 @@ export function Pass(){
      let message=""
      if(op==="checkout"){
        const {url}=await api(op,args)
-       if(new URL(url).origin!=="https://checkout.paystack.com")throw Error()
+       if(new URL(url).origin!=="https://checkout.korapay.com")throw Error()
        location.assign(url);return
      }
      if(op==="verify")message=(await api(op,args)).paid?"Payment confirmed. Your pass is active.":"Payment pending. Check again before paying twice."
@@ -66,12 +66,17 @@ export function Pass(){
  <div className="grid grid-cols-2 gap-3">{[["New CBT sets",data.sets??"Open"],["AI credits",data.ai??"Standard limit"]].map(([label,v])=><div key={label} className="rounded-2xl bg-black/25 p-4"><strong className="text-xl">{v}</strong><p className="text-sm text-slate-200">{label}</p></div>)}</div>
  <p className="text-sm">Allowances reset at midnight WAT. Finish active exams and review results anytime. {data.chapters?data.chapters+" chapters per guide.":"Full online study guides."}</p>
  {data.session&&<p>Active session · {data.session.device} · {date(data.session.last_seen)}</p>}
- {!data.sales&&<p>No payment required. We’ll announce pricing before the preview ends.</p>}
+ {!data.sales&&<div className="space-y-4">
+ <p>No card needed. Your preview won’t renew or start a paid plan. Existing AI limits still apply.</p>
+ <div className="grid gap-3 sm:grid-cols-2">
+ <a className={button} href="/exam-practice">Practise CBT →</a>
+ <a className="rounded-2xl border border-cyan-300/40 p-3 text-center font-semibold text-cyan-100" href="/study-resources">Browse study guides</a>
+ </div></div>}
  </section>
  {group&&<section className={card}><h2 className="text-xl font-bold">{group.department}</h2><p>Joining is optional. Your representative sees participation totals only. Sponsored seats are limited.</p>
  {group.joined!==undefined?<p>{group.joined} joined · {group.seats} sponsored seats</p>:<button disabled={busy} className={button} onClick={()=>run("join")}>Join department</button>}</section>}
  {data.sales&&<section className={card}><h2 className="text-xl font-bold">{data.founding?"Founding student offer":"Semester pass"}</h2><p>{money(data.price)} for {data.months} months. One payment. No automatic renewal. New access follows any remaining paid pass.</p>
- <button className={button} disabled={busy} onClick={()=>run("checkout",{price:data.price,months:data.months})}>Continue to Paystack · {money(data.price)}</button></section>}
+ <button className={button} disabled={busy} onClick={()=>run("checkout",{price:data.price,months:data.months})}>Continue to KoraPay · {money(data.price)}</button></section>}
  {rent&&<section className={card}><h2 className="text-xl font-bold">Yearly accommodation</h2>
  <p>Tobix checks the property with the agent. Availability alone does not reserve a room. Do not send money through chat.</p>
  {listing&&<form className="space-y-3" onSubmit={e=>{e.preventDefault();void run("visit",{listing,mode:new FormData(e.currentTarget).get("mode")})}}>

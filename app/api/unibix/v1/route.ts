@@ -58,7 +58,7 @@ export async function POST(request:Request){
     const owner=await ownedProfile(db,id)
     if(!owner||owner.auth_user_id!==id.userId)return bad(403)
 
-    if(action==="plus" && process.env.UNIBIX_CENTRE_ENABLED==="1"){
+    if(action==="plus" && (process.env.UNIBIX_FREE_PREVIEW==="1"||process.env.UNIBIX_CENTRE_ENABLED==="1")){
       return await (await import("@/lib/revenue/service")).service(id,v)
     }
     if(action==="study-sync"){

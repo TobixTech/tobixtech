@@ -1,7 +1,7 @@
-import {student,ready} from "@/lib/revenue/core"
+import {student,visible} from "@/lib/revenue/core"
 import {reply,service} from "@/lib/revenue/service"
 export async function POST(req:Request){
- if(!ready())return reply({disabled:true},404)
+ if(!visible())return reply({disabled:true},404)
  if(req.headers.get("origin")!==new URL(req.url).origin||!req.headers.get("content-type")?.startsWith("application/json"))return reply({},403)
  if(Number(req.headers.get("content-length"))>4096)return reply({},413)
  try{

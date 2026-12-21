@@ -37,7 +37,7 @@ export function SemesterPass({client,compact=false}:{client:SchoolGateway;compac
        say(status.paid?"Your pass is active.":"Still pending. Check again before paying twice.")
      }else{
        const order=await client.request("plus",{op:"checkout",price:data.price,months:data.months}) as {url:string}
-       if(!/^https:\/\/checkout\.paystack\.com\/[A-Za-z0-9_-]+$/.test(order.url))throw Error()
+       if(!/^https:\/\/checkout\.korapay\.com\/[A-Za-z0-9_-]{8,220}\/pay\/?$/.test(order.url))throw Error()
        await Linking.openURL(order.url)
        say("Return here after paying and check payment status.")
      }
@@ -53,7 +53,7 @@ export function SemesterPass({client,compact=false}:{client:SchoolGateway;compac
    {open&&<>
     {data.expires&&<Text style={copy}>Active until {new Date(data.expires).toLocaleDateString()}</Text>}
     <Text style={copy}>{data.ai===null?"Standard AI limits":data.ai+" AI credits left"} · Resets at midnight WAT</Text>
-    {data.sales?<Button disabled={busy} solid label={amount(data.price)+" · "+data.months+" months"} onPress={()=>Alert.alert("One-time payment","Continue to Paystack for "+amount(data.price)+"? No automatic renewal.",[{text:"Cancel"},{text:"Continue",onPress:()=>void pay()}])}/>:<Text style={copy}>No payment needed during the preview.</Text>}
+    {data.sales?<Button disabled={busy} solid label={amount(data.price)+" · "+data.months+" months"} onPress={()=>Alert.alert("One-time payment","Continue to KoraPay for "+amount(data.price)+"? No automatic renewal.",[{text:"Cancel"},{text:"Continue",onPress:()=>void pay()}])}/>:<Text style={copy}>No payment needed during the preview.</Text>}
     {data.payments.map(item=><View key={item.ref}>
      <Text selectable style={copy}>{amount(item.amount)} · {item.status} · {item.ref}</Text>
      {item.status==="pending"&&<Button disabled={busy} label="Check payment" onPress={()=>void pay(item.ref)}/>}

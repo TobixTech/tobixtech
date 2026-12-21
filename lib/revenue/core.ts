@@ -3,7 +3,9 @@ import {createServiceClient} from "@/lib/supabase/service"
 import {createClient} from "@/lib/supabase/server"
 import {cache} from "react"
 
-export const ready=()=>process.env.UNIBIX_CENTRE_ENABLED==="1"
+export const previewOnly=()=>process.env.UNIBIX_FREE_PREVIEW==="1"
+export const ready=()=>!previewOnly()&&process.env.UNIBIX_CENTRE_ENABLED==="1"
+export const visible=()=>previewOnly()||ready()
 export const policy=cache(async()=>{
  if(!ready())return null
  const {data,error}=await createServiceClient().from("plus_policy").select("*").eq("id",1).single()

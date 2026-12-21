@@ -32,6 +32,22 @@ export async function POST(req: NextRequest) {
   }
 
   const reference = data.payment_reference ?? data.reference
+  if (typeof reference === "string" && reference.startsWith("UBP-KORA-")) {
+    if(process.env.UNIBIX_FREE_PREVIEW==="1"||process.env.UNIBIX_CENTRE_ENABLED!=="1"){
+      return NextResponse.json({received:false},{status:503})
+    }
+    const { validRef, verify } = await import("@/lib/revenue/payments")
+    if (!validRef(reference) || data.currency !== "NGN" || !amountInWholeNaira(data.amount) ||
+        (data.reference !== reference && /^(UBP-KORA-|TBX-KORA-)/.test(data.reference))) {
+      return NextResponse.json({received:false},{status:409})
+    }
+    try {
+      const confirmed = await verify(reference, undefined, amountInWholeNaira(data.amount)!)
+      return NextResponse.json({received:confirmed},{status:confirmed?200:503})
+    } catch {
+      return NextResponse.json({received:false},{status:503})
+    }
+  }
   if (typeof reference !== "string" || !referencePattern.test(reference)) {
     // Other Kora integrations on the same merchant account are not bookings here.
     return NextResponse.json({ received: true })

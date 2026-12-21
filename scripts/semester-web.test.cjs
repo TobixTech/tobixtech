@@ -24,7 +24,7 @@ test("Revenue Centre checks staff access before reading any metrics and renders 
  const list={select(){return this},order(){return this},range(){return this},overrideTypes(){return {data:[]}},single(){return {data}}}
  const Revenue=compile("app/admin/unibix/revenue.tsx",{
    "next/navigation":{},"next/cache":{},"./admin-access":{requireUniBixAdmin:async()=>{if(!staff)throw Error("Forbidden")}},
-   "@/lib/revenue/core":{ready:()=>true},"@/lib/revenue/service":{},"@/lib/revenue/payments":{},
+   "@/lib/revenue/core":{ready:()=>true,previewOnly:()=>false},"@/lib/revenue/service":{},"@/lib/revenue/payments":{},
    "@/lib/supabase/service":{createServiceClient:()=>{
      reads++
      return {from:()=>list,rpc:()=>({data:{gross:4000,fees:60,costs:200,net:3740,daily:0.92,monthly:2}})}
@@ -40,22 +40,47 @@ test("Revenue Centre checks staff access before reading any metrics and renders 
  }))assert.match(await render(tab),pattern)
 })
 
-test("Plus checkout rejects lookalike domains and mismatched reversals never call settlement",async()=>{
- let writes=0
- const api=compile("lib/revenue/payments.ts",{"server-only":{},"@/lib/supabase/service":{createServiceClient:()=>({rpc:()=>{writes++;return {data:true}}})}})
- assert.throws(()=>api.checkoutURL("https://checkout.paystack.com.evil.test/start"))
- assert.throws(()=>api.checkoutURL("https://name@checkout.paystack.com/start"))
- assert.equal(api.checkoutURL("https://checkout.paystack.com/start"),"https://checkout.paystack.com/start")
- const refund={currency:"NGN",status:"processed",amount:250000,transaction:{id:77}}
- const ref="UBP-"+crypto.randomUUID()
- assert.equal(await api.reverse(ref,{...refund,currency:"USD"}),false)
- assert.equal(await api.reverse(ref,{...refund,status:"pending"}),false)
- assert.equal(await api.reverse("TBX-1234",refund),false)
- assert.equal(writes,0)
- assert(await api.reverse(ref,refund))
- assert.equal(writes,1)
+test("KoraPay Plus checkout uses naira and checks the owner, charge and exact amount before granting access",async()=>{
+ const ref="UBP-KORA-"+crypto.randomUUID()
+ const url="https://checkout.korapay.com/abcdefghijk/pay"
+ let captured,settled,lookups=0
+ const tx={reference:ref,status:"success",currency:"NGN",amount:"2500.00",amountPaid:2500,fee:"37.50"}
+ const order={ref,status:"pending",amount:2500,months:6}
+ const db={
+  from(table){
+   assert.equal(table,"plus_ledger")
+   return {select(){return this},update(){return this},eq(k,v){this[k]=v;return this},
+    maybeSingle(){return {data:this.owner_id==="other"?null:order}}}
+  },
+  rpc(name,args){
+   if(name==="plus_checkout")return {data:order}
+   assert.equal(name,"plus_settle")
+   settled=args
+   return {data:true}
+  }
+ }
+ const api=compile("lib/revenue/payments.ts",{"server-only":{},"@/lib/supabase/service":{createServiceClient:()=>db},
+  "@/lib/korapay":{initializeKorapayCharge:async input=>{captured=input;return {checkout_url:url,reference:ref,currency:"NGN"}},
+   queryKorapayCharge:async()=>{lookups++;return tx}}},{UNIBIX_CHECKOUT_ORIGIN:"https://preview.example.test"})
+ assert.throws(()=>api.checkoutURL("https://checkout.korapay.com.evil.test/abcdefghijk/pay"))
+ assert.throws(()=>api.checkoutURL("https://name@checkout.korapay.com/abcdefghijk/pay"))
+ await assert.rejects(api.checkout("owner","student@example.test",1,6),/Quote changed/)
+ assert.equal(captured,undefined)
+ assert.equal((await api.checkout("owner","student@example.test",2500,6)).url,url)
+ assert.equal(captured.amount,2500)
+ assert.equal(captured.notificationUrl,"https://preview.example.test/api/korapay/webhook")
+ assert.equal(await api.verify(ref,"other"),false)
+ assert.equal(await api.verify(ref,undefined,2000),false)
+ assert.equal(lookups,0)
+ for(const [key,value] of Object.entries({reference:"wrong",status:"pending",currency:"USD",amount:"2500.01",amountPaid:2499,fee:-1})){
+   const original=tx[key];tx[key]=value
+   assert.equal(await api.verify(ref,"owner"),false)
+   tx[key]=original
+ }
+ assert.equal(settled,undefined)
+ assert.equal(await api.verify(ref,"owner"),true)
+ assert.deepEqual(settled,{p_ref:ref,p_amount:250000,p_tx:ref,p_fee:3750})
 })
-
 test("reward intents stay disabled without provider configuration",async()=>{
  const api=compile("lib/revenue/rewards.ts",{"server-only":{},"node:crypto":require("node:crypto")})
  assert.equal(api.rewardIntent(crypto.randomUUID(),"bonus_set"),null)

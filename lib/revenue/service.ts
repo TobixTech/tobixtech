@@ -1,5 +1,5 @@
 import "server-only"
-import {allowance,policy,ready} from "./core"
+import {allowance,policy,ready,previewOnly} from "./core"
 import {checkout,verify} from "./payments"
 import {createServiceClient} from "@/lib/supabase/service"
 import {readAccommodationIntake,launchEnabled} from "@/lib/unibix/launch-controls"
@@ -9,6 +9,12 @@ export function reply(value:unknown,status=200){
  return Response.json(value,{status,headers:{"Cache-Control":"private, no-store"}})
 }
 export async function service(who:{userId:string,email:string},body:Record<string,unknown>){
+ // This mode runs without any ledger, gateway, entitlement or rental queries.
+ if(previewOnly()){
+   if(body.op!=="access")return reply({error:"Payments and changes are unavailable in preview."},403)
+   return reply({level:"Preview",sales:false,sets:null,ai:null,chapters:null,session:null,
+     departments:false,rentals:false,rewards:false,payments:[]})
+ }
  if(!ready())return reply({disabled:true},404)
  const db=createServiceClient(), uid=who.userId
  const p=await policy()

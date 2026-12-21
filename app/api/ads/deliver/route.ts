@@ -21,6 +21,7 @@ export async function GET(request:NextRequest){
  const {data:slot,error:slotErr}=await db.from("ad_placements").select("*").eq("slot_key",key).maybeSingle()
  if(slotErr){console.error("[ads/deliver] registry",slotErr.code);return NextResponse.json({error:"Ad service unavailable"},{status:503})}
  const empty:DeliveredAd={kind:"empty",slot:key}
+ if(process.env.UNIBIX_FREE_PREVIEW==="1")return NextResponse.json(empty,{headers:{"Cache-Control":"private, no-store"}})
  if(process.env.UNIBIX_CENTRE_ENABLED==="1"){
    const {student,allowance}=await import("@/lib/revenue/core")
    const who=await student()

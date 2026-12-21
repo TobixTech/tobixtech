@@ -2,7 +2,7 @@ import {redirect} from "next/navigation"
 import {revalidatePath} from "next/cache"
 import {requireUniBixAdmin} from "./admin-access"
 import {createServiceClient} from "@/lib/supabase/service"
-import {ready} from "@/lib/revenue/core"
+import {ready,previewOnly} from "@/lib/revenue/core"
 import {uuid} from "@/lib/revenue/service"
 import {verify} from "@/lib/revenue/payments"
 
@@ -81,6 +81,13 @@ export default async function Revenue({query}:{query:Promise<Record<string,strin
  const params=await query
  const tabs=["Overview","Access","Payments","Departments","Rentals","Costs","Audit"]
  const tab=tabs.find(t=>t===params.tab)||tabs[0]
+ if(previewOnly())return <section className={card}>
+   <p className="text-xs font-bold uppercase tracking-widest text-cyan-300">Revenue Centre · Read only</p>
+   <h2 className="text-2xl font-bold">Complimentary preview</h2>
+   <div className={grid}>{["Student access · Free","KoraPay checkout · Off","New CBT limits · Off","Rewarded ads · Off"].map(text=><div className="rounded-xl bg-slate-950 p-4" key={text}>{text}</div>)}</div>
+   <p>No new charges or trials can start. Existing AI limits still apply.</p>
+   <a className="inline-block py-3 text-cyan-200" href="/plus">Open the student preview →</a>
+ </section>
  if(!ready())return <section className={card}>Revenue Centre is in staging. No limits or charges have been enabled.</section>
  const db=createServiceClient()
  const {data:p}=await db.from("plus_policy").select("*").single()
@@ -131,7 +138,7 @@ export default async function Revenue({query}:{query:Promise<Record<string,strin
    </form>}
    {list?.error?<p role="alert">Couldn’t load records.</p>:list?.data?.length===0?<p>No entries here yet.</p>:list?.data?.map(row=><article className={card+" break-words"} key={row.id||row.ref}>
      {tab==="Payments"&&<><p>{row.kind} · {ngn(row.amount)} · {row.status}</p><code className="break-all text-xs">{row.ref}</code>
-       {row.status==="pending"&&<form action={save}>{key}<input type="hidden" name="ref" value={row.ref}/><button className={action} name="op" value="verify">Recheck with Paystack</button></form>}</>}
+       {row.status==="pending"&&<form action={save}>{key}<input type="hidden" name="ref" value={row.ref}/><button className={action} name="op" value="verify">Recheck with KoraPay</button></form>}</>}
      {tab==="Departments"&&<><p>{row.department} · {row.plus_invites?.[0]?.count} joined · {row.seats} funded seats</p>
        <a className="block break-all text-cyan-200" href={"/plus?group="+row.id}>https://tobixfuoye.com.ng/plus?group={row.id}</a>
        <form action={save}>{key}<input type="hidden" name="group" value={row.id}/><input type="hidden" name="active" value={String(!row.active)}/><button name="op" value="toggle" className={action}>{row.active?"Close":"Reopen"} invitation</button></form></>}

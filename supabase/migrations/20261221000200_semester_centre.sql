@@ -122,7 +122,7 @@ declare a jsonb; item public.plus_ledger; begin
  select * into item from public.plus_ledger where owner_id=p_user and status='pending' and created_at>now()-interval '30 minutes' order by created_at desc limit 1;
  if found then return item; end if;
  insert into public.plus_ledger(ref,owner_id,amount,months,kind)
- values('UBP-'||gen_random_uuid(),p_user,(a->>'price')::int,(a->>'months')::int,case when (a->>'founding')::boolean then 'founding' else 'standard' end)
+ values('UBP-KORA-'||gen_random_uuid(),p_user,(a->>'price')::int,(a->>'months')::int,case when (a->>'founding')::boolean then 'founding' else 'standard' end)
  returning * into item; return item;
 end $$;
 create function public.plus_settle(p_ref text,p_amount bigint,p_tx text,p_fee int) returns boolean language plpgsql security invoker set search_path='' as $$
