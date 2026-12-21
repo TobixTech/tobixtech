@@ -233,11 +233,67 @@
         "verified_catalog_link": true,
         "verified_offline_payload_id_format": true
       }
+    },
+    {
+      "lane": "0900",
+      "code": "MTH 105",
+      "official_title": "Introduction to Mathematics",
+      "department": "Water Resources Management And Agrometeorology",
+      "exam": "a1052026-1222-4a05-8105-000000000002",
+      "resource": "a1052026-1222-4a05-8105-000000000003",
+      "slug": "mth-105-wra-introduction-to-mathematics",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "140b1f6f-53e6-461a-bfd0-f25ec6b50974"
+      ],
+      "source": "https://wra.fuoye.edu.ng/programs/",
+      "scope": "Exact FUOYE WRA 100L first semester core, 3 units. Original introductory foundations; no full official syllabus or past-question claim.",
+      "questions": 100,
+      "digest": "e1a5c711692efabf4a6fa21fe49b9a5f",
+      "reader_md5": "b924b96051d4b181e4c3cde1e94c8a88",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/mth-105-wra-introduction-to-mathematics",
+      "offline": {
+        "pack_id": "mth-105-wra-introduction-to-mathematics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "d34911622ecb194d1a0345ab04332de8",
+        "content_sources": [
+          "https://openstax.org/books/college-algebra-2e/pages/1-introduction-to-prerequisites",
+          "https://openstax.org/books/college-algebra-2e/pages/3-1-functions-and-function-notation"
+        ]
+      },
+      "topics": [
+        "Numbers and measurement",
+        "Ratios, rates and percentages",
+        "Equations and formulae",
+        "Inequalities and bounds",
+        "Functions",
+        "Coordinates and linear graphs",
+        "Systems of equations",
+        "Quadratic models",
+        "Powers and progressions",
+        "Geometry and readings"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true
+      }
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 2,
+      "verified_private": 3,
       "target": 10
     },
     "0920": {
@@ -250,27 +306,6 @@
     "The 100L candidate list is dominated by unverified aliases; do not recreate or count those as new sets."
   ],
   "incomplete_candidates": [
-    {
-      "lane": "0900",
-      "code": "MTH 105",
-      "official_title": "Introduction to Mathematics",
-      "department": "Water Resources Management And Agrometeorology",
-      "level": 100,
-      "semester": "first",
-      "catalog_id": "140b1f6f-53e6-461a-bfd0-f25ec6b50974",
-      "source": "https://wra.fuoye.edu.ng/programs/",
-      "candidate_only": true,
-      "scope": "Official placement, representative mathematical foundations only; full departmental topic list not established. No alias or other department mapping.",
-      "offline": {
-        "pack_id": "mth-105-wra-introduction-to-mathematics-offline-v1",
-        "version": 1,
-        "question_count": 20,
-        "status": "private",
-        "digest": "d34911622ecb194d1a0345ab04332de8",
-        "academic_source": "https://openstax.org/books/college-algebra-2e/pages/2-key-concepts"
-      },
-      "next": "Independently author and verify separate online bank and paired ten-section reader; not yet part of release counts."
-    },
     {
       "code": "FUOYE-BUD 223",
       "official_title": "Statistical Methods",
