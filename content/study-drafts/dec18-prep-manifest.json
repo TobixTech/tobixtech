@@ -1,0 +1,347 @@
+{
+  "date": "2026-12-18",
+  "timezone": "Africa/Lagos",
+  "phase": "unpublished private prep, do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "FIN 215",
+      "official_title": "Application of Computer in Finance and Banking",
+      "department": "Banking And Finance",
+      "exam": "f1c21500-1218-4a20-8215-000000000002",
+      "resource": "f1c21500-1218-4a20-8215-000000000003",
+      "slug": "fin-215-application-of-computer-in-finance-and-banking",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fin-215-application-of-computer-in-finance-and-banking",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "2ac1ee50-bf2f-47c9-a83e-b157240b928d"
+      ],
+      "questions": 100,
+      "digest": "367775eb9727ac2d794e4fc3cd531c12",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "f4671fb1d060ece0dc3c48bdf7d7af4c",
+      "topics": [
+        "Spreadsheet references and model layout",
+        "Cleaning, filtering and validation",
+        "Aggregation and portfolio reporting",
+        "Discounting, rates and cash flows",
+        "Loan schedules and scenario checks",
+        "Cash reconciliation and exceptions",
+        "Data relationships and reporting grain",
+        "Electronic payment lifecycles",
+        "Governance and audit controls",
+        "Dashboards and reproducible decisions"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/",
+      "scope": "Official FUOYE Banking and Finance 200L first semester, two credits, course table line 415. Independent representative practice on supervised classroom applications and hypothetical financial records. Not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-17 12:01"
+      },
+      "offline": {
+        "pack_id": "fin-215-application-of-computer-in-finance-and-banking-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "2fe334f39162c9cbc905483761580c4c",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/",
+          "https://support.microsoft.com/en-us/excel/switch-between-relative-absolute-and-mixed-references",
+          "https://openstax.org/books/principles-finance/pages/7-2-time-value-of-money-tvm-basics",
+          "https://www.bis.org/committees/cpmi/glossary",
+          "https://support.microsoft.com/en-us/excel/functions/npv-function"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "MLS 102",
+      "official_title": "History of Medical Laboratory Science",
+      "department": "Medical Laboratory Science",
+      "exam": "a1510200-1218-4a20-8102-000000000002",
+      "resource": "a1510200-1218-4a20-8102-000000000003",
+      "slug": "mls-102-history-of-medical-laboratory-science",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/mls-102-history-of-medical-laboratory-science",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "44526afa-0ecd-45bf-a742-08e7918c1535"
+      ],
+      "questions": 100,
+      "digest": "194a681f8b3dae7bf661a48996a848d0",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "f3885cf97599ff06e23e058771e9fe9c",
+      "topics": [
+        "Reading laboratory history",
+        "Microscopy and observation",
+        "From individual records to hospital services",
+        "Historical chemistry and instrument change",
+        "Blood group history and service organization",
+        "Training and professional roles",
+        "Nigerian professional institutions",
+        "Quality systems and comparability",
+        "Regulation, accreditation and historical context",
+        "Information systems, continuity and ethics"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-medical-laboratory-science/",
+      "scope": "Official FUOYE Medical Laboratory Science 100L second semester, two units, course table line 402. Original representative institutional history and evidence practice; no operational laboratory procedures. Not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-17 16:08"
+      },
+      "offline": {
+        "pack_id": "mls-102-history-of-medical-laboratory-science-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "87f6329561a62e1315200180f268faf8",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-medical-laboratory-science/",
+          "https://catalogues.royalsociety.org/CalmView/Record.aspx?id=45230&src=CalmView.CatalogL",
+          "https://www.nobelprize.org/prizes/medicine/1930/landsteiner/facts/",
+          "https://web.mlscn.gov.ng/wp-content/uploads/mdocs/mlscn-act.pdf",
+          "https://www.who.int/publications-detail-redirect/9789241548274",
+          "https://www.cms.gov/regulations-and-guidance/legislation/clia/downloads/informational_supplement.pdf"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "ANA 211",
+      "official_title": "Gross Anatomy I for Pharmacy Students",
+      "department": "Doctor of Pharmacy (Pharm.D)",
+      "exam": "a2a21100-1218-4a20-8211-000000000002",
+      "resource": "a2a21100-1218-4a20-8211-000000000003",
+      "slug": "ana-211-gross-anatomy-i-for-pharmacy-students",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ana-211-gross-anatomy-i-for-pharmacy-students",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "7541c250-0ab0-4b8e-b455-2aeffd4ca533"
+      ],
+      "questions": 100,
+      "digest": "350b3ed706658da7fedfbb757c2a0f79",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "64c6b613c419aa065105d6f2e57f0e01",
+      "topics": [
+        "Orientation and planes",
+        "Vertebral column",
+        "Thoracic cage",
+        "Shoulder girdle and arm",
+        "Elbow forearm and hand",
+        "Pelvic girdle and thigh",
+        "Knee leg and foot",
+        "Joints and movement",
+        "Muscles attachments and compartments",
+        "Skull and surface landmarks"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-clinical-pharmacy-and-pharmacy-administration/",
+      "scope": "Official FUOYE Pharm.D 200 level first semester, one credit, course table line 424. Original representative anatomical terminology, gross skeletal anatomy, joint movements and major muscle relationships. Official course listing does not specify full chapter scope; not official past questions or a full syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-17 20:10"
+      },
+      "offline": {
+        "pack_id": "ana-211-gross-anatomy-i-for-pharmacy-students-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "9c8587f968df08fa192a1a5b7abe1dec",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-clinical-pharmacy-and-pharmacy-administration/",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-6-anatomical-terminology",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-introduction",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-2-the-skull",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/8-introduction",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/9-introduction",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-introduction"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "MLS 104",
+      "official_title": "Introduction to Biology of Diseases",
+      "department": "Medical Laboratory Science",
+      "exam": "a1510400-1218-4a20-8104-000000000002",
+      "resource": "a1510400-1218-4a20-8104-000000000003",
+      "slug": "mls-104-introduction-to-biology-of-diseases",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/mls-104-introduction-to-biology-of-diseases",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "8571bc45-2f78-4024-8371-ae3f7773b828"
+      ],
+      "questions": 100,
+      "digest": "ce50d80ff70c1f57fde5e970dd86cdf9",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "6deec03625586c0953061f494c11a94b",
+      "topics": [
+        "Disease language and causal reasoning",
+        "Cell adaptation and injury",
+        "Inflammation and repair",
+        "Immune regulation",
+        "Inheritance and variation",
+        "Neoplasia and tissue boundaries",
+        "Vascular flow and fluid balance",
+        "Metabolic control and nutrition",
+        "Population measures and prevention",
+        "Measurement and screening interpretation"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-medical-laboratory-science/",
+      "scope": "Verified FUOYE Medical Laboratory Science 100 level second semester, two credits, course table line 411. Representative original general disease concepts and noncommunicable examples only. Not official past questions or a full syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-17 23:58"
+      },
+      "offline": {
+        "pack_id": "mls-104-introduction-to-biology-of-diseases-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "cceb4d4073f9c81f13cf29076bc81ec7",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-medical-laboratory-science/",
+          "https://www.who.int/news-room/fact-sheets/detail/noncommunicable-diseases",
+          "https://www.cancer.gov/about-cancer/understanding/what-is-cancer",
+          "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance",
+          "https://www.nhlbi.nih.gov/health/atherosclerosis/causes",
+          "https://medlineplus.gov/genetics/understanding/inheritance/penetranceexpressivity/",
+          "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson3/section2.html"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "DTS 218",
+      "official_title": "Data Analysis with Excel Lab",
+      "department": "Data Science And Analytics",
+      "exam": "d7521800-1218-4a20-8218-000000000002",
+      "resource": "d7521800-1218-4a20-8218-000000000003",
+      "slug": "dts-218-data-analysis-with-excel-lab",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/dts-218-data-analysis-with-excel-lab",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "53f9ebef-80c4-471a-8901-885c182e2149"
+      ],
+      "questions": 100,
+      "digest": "354ebcd843dc57bea8b673c81ff07e05",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "e91bf43501635329d127908600c74eee",
+      "topics": [
+        "Table structure and data types",
+        "References and formula copying",
+        "Cleaning and validation",
+        "Conditional aggregation",
+        "Lookups and joins",
+        "Date logic and time grouping",
+        "Pivot tables and filtering",
+        "Descriptive statistics and rates",
+        "Charts and interpretation",
+        "Audit checks and reproducibility"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-data-science-and-analytic/",
+      "scope": "Verified FUOYE Data Science and Analytics 200 level second semester, two credits, course table line 443. Representative original worked Excel cases using fictional data; not official past questions or a full syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-18 04:00 window"
+      },
+      "offline": {
+        "pack_id": "dts-218-data-analysis-with-excel-lab-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "65a81b9e42f45a6eb33765252f514c92",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-data-science-and-analytic/",
+          "https://support.microsoft.com/en-us/excel/excel-functions-by-category",
+          "https://support.microsoft.com/en-gb/excel/functions/xlookup-function",
+          "https://support.microsoft.com/en-us/excel/get-started/create-a-pivottable-to-analyze-worksheet-data"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "DTS 210",
+      "official_title": "Mathematical foundation for Data Science",
+      "department": "Data Science And Analytics",
+      "exam": "d7521000-1218-4a20-8210-000000000002",
+      "resource": "d7521000-1218-4a20-8210-000000000003",
+      "slug": "dts-210-mathematical-foundation-for-data-science",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/dts-210-mathematical-foundation-for-data-science",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "615dcbb7-467a-4190-a79f-3908a1b94755"
+      ],
+      "questions": 100,
+      "digest": "1b09fdf477ed377cc594476e8f3c8194",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "621cfffcfdc7dcb6bd29f6c7845d2a19",
+      "topics": [
+        "Vectors and geometry",
+        "Matrices and transformations",
+        "Linear systems and rank",
+        "Projections and least squares",
+        "Eigenvalues and feature directions",
+        "Probability and counting",
+        "Conditional probability and Bayes",
+        "Expectations and variation",
+        "Derivatives and gradients",
+        "Optimization and objective functions"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-data-science-and-analytic/",
+      "scope": "Verified FUOYE Data Science and Analytics 200 level second semester, three credits. Original representative worked mathematics for data science; not official past questions or a full syllabus.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-18 07:00 window"
+      },
+      "offline": {
+        "pack_id": "dts-210-mathematical-foundation-for-data-science-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "9fc07293f1cd571ef2b17ba5270dfb14",
+        "status": "private-staged-readback-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-data-science-and-analytic/",
+          "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+          "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/",
+          "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/"
+        ]
+      }
+    }
+  ]
+}
