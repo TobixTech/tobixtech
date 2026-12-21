@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-22",
+  "timezone": "Africa/Lagos",
+  "phase": "private prep; never merge or deploy",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0920",
+      "code": "GLY 210",
+      "official_title": "Introduction to Structural Geology and Geological Map Interpretation",
+      "department": "Geophysics",
+      "exam": "61921000-1222-4a91-8210-000000000002",
+      "resource": "61921000-1222-4a91-8210-000000000003",
+      "slug": "gly-210-introduction-to-structural-geology-and-geological-map-interpretation",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "95c44b3a-8e16-4ecd-bc8d-597b1a9e2d41"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-geophysics/",
+      "scope": "Exact compulsory FUOYE Geophysics 200L second-semester placement, 2 units. Original map interpretation practice; no inferred Geology equivalence.",
+      "questions": 100,
+      "digest": "345ca172862c820dbbb392be0e25c699",
+      "reader_md5": "ba340bff79f269c8ea3e5da3d2f1fa51",
+      "offline": {
+        "pack_id": "gly-210-structural-geology-map-interpretation-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "52f42fa92d21bfe1b9d38342408a7715",
+        "content_sources": [
+          "https://www.usgs.gov/publications/fgdc-digital-cartographic-standard-geologic-map-symbolization-postscript",
+          "https://www.usgs.gov/glossary/earthquake-hazards-program"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/gly-210-introduction-to-structural-geology-and-geological-map-interpretation",
+      "topics": [
+        "Rock deformation",
+        "Planes, lines and orientation",
+        "Folds and facing",
+        "Faults and fractures",
+        "Map design, symbols and scale",
+        "Contacts, outcrop traces and thickness",
+        "Cross sections and structural contours",
+        "Fabrics and indicator evidence",
+        "Relative chronology and structure histories",
+        "Interpretation and evidence assessment"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
+    }
+  ],
+  "lane_counts": {
+    "0900": {
+      "verified_private": 0,
+      "target": 10
+    },
+    "0920": {
+      "verified_private": 1,
+      "target": 50
+    }
+  },
+  "notes": [
+    "Dec 21 records are not carried into these lanes. All three publication flags false. No signed-in offline download tested.",
+    "The 100L candidate list is dominated by unverified aliases; do not recreate or count those as new sets."
+  ]
+}
