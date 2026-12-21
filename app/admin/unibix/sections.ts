@@ -21,6 +21,14 @@ export const sectionGroups = [
     ],
   },
   {
+    label: "Revenue and access",
+    items: [
+      { id: "activation", title: "Activation & limits", description: "Control subscriptions, AI metering, department invitations and rental enquiries.", icon: "support" },
+      { id: "pricing", title: "Pricing & allowances", description: "Edit semester prices, trial lengths and usage budgets.", icon: "analytics" },
+      { id: "student-access", title: "Student passes & credits", description: "Manage individual grants and daily AI credits.", icon: "study" },
+    ],
+  },
+  {
     label: "App operations",
     items: [
       { id: "revenue", title: "Revenue Centre", description: "Manage semester passes, sponsored seats and operating costs.", icon: "analytics" },

@@ -18,12 +18,12 @@ const grid="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
 const input="mt-1 block min-h-11 w-full rounded-xl border border-slate-600 bg-slate-950 p-3 text-sm text-white"
 const action="rounded-xl bg-cyan-300 px-4 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-100"
 const ngn=(v:number)=>"₦"+v.toLocaleString("en-NG",{maximumFractionDigits:2})
-const gates:Record<string,boolean>={
+const gates=():Record<string,boolean>=>({
  sales:process.env.UNIBIX_PAYMENTS_READY==="1",
  single_login:process.env.UNIBIX_SESSION_READY==="1",
  rentals:process.env.UNIBIX_RENTALS_READY==="1",
  rewards:process.env.UNIBIX_REWARDS_READY==="1"
-}
+})
 async function save(form:FormData){
  "use server"
  const actor=(await requireUniBixAdmin()).id
@@ -33,7 +33,15 @@ async function save(form:FormData){
  const op=field("op")
  let ok=false
  try{
-   if(op==="verify")ok=await verify(field("ref"))
+   if(op==="adjust"){
+     const email=field("email").toLowerCase()
+     const {data:profile}=await db.from("user_profiles").select("auth_user_id").eq("email",email).maybeSingle()
+     if(!profile?.auth_user_id||!uuid(field("ticket")))throw Error()
+     const {data}=await db.auth.admin.getUserById(profile.auth_user_id)
+     if(data.user?.email?.toLowerCase()!==email||!data.user.email_confirmed_at)throw Error()
+     const {error}=await db.rpc("plus_adjust",{p_actor:actor,p_student:profile.auth_user_id,p_operation:field("operation"),p_units:Number(field("units")),p_reason:field("reason"),p_ticket:field("ticket")})
+     ok=!error
+   }else if(op==="verify")ok=await verify(field("ref"))
    else if(op==="visit"){
      const {error}=await db.rpc("plus_visit_step",{p_id:field("visit"),p_actor:actor,p_staff:true,p_next:field("next"),
        p_note:field("note").slice(0,1000),p_hours:Number(field("hours"))||null,p_price:Number(field("price"))||null})
@@ -43,20 +51,23 @@ async function save(form:FormData){
      ok=!error
    }else{
      const detail:Record<string,unknown>={}
-     if(op==="policy"){
+     if(op==="policy"||op==="switch"){
        const {data:before}=await db.from("plus_policy").select("*").single()
        if(!before)throw Error()
-       for(const k of Object.keys(fields)){
-         if(!field(k)||!Number.isFinite(Number(field(k))))throw Error()
-         detail[k]=Number(field(k))
-       }
-       for(const k of Object.keys(switches)){
-         const enabled=field(k)==="on"
-         if(enabled&&gates[k]===false)throw Error()
+       if(op==="policy"){
+         for(const k of Object.keys(fields)){
+           if(!field(k)||!Number.isFinite(Number(field(k))))throw Error()
+           detail[k]=Number(field(k))
+         }
+       }else{
+         const k=field("feature"),enabled=field("enabled")==="true"
+         if(!Object.hasOwn(switches,k)||enabled===before[k]||(enabled&&gates()[k]===false))throw Error()
+         if(k==="sales"&&enabled){
+           if(field("confirm")!=="ACTIVATE"||!process.env.KORAPAY_SECRET_KEY)throw Error()
+           detail.activated=before.activated??new Date().toISOString()
+         }
          detail[k]=enabled
        }
-       if(detail.sales&&!before.sales&&field("confirm")!=="ACTIVATE")throw Error()
-       detail.activated=before.activated??(detail.sales?new Date().toISOString():null)
      }else if(op==="cost"){
        if(!field("label")||!field("season")||!field("date"))throw Error()
        Object.assign(detail,{label:field("label").slice(0,120),season:field("season"),paid_on:field("date"),amount_ngn:Number(field("amount"))})
@@ -68,7 +79,7 @@ async function save(form:FormData){
      }else if(op==="toggle"&&uuid(field("group"))){
        Object.assign(detail,{id:field("group"),active:field("active")==="true"})
      }else throw Error()
-     const {error}=await db.rpc("plus_manage",{p_actor:actor,p_action:op,p_detail:detail})
+     const {error}=await db.rpc("plus_manage",{p_actor:actor,p_action:op==="switch"?"policy":op,p_detail:detail})
      ok=!error
    }
  }catch{ok=false}
@@ -79,7 +90,7 @@ async function save(form:FormData){
 export default async function Revenue({query}:{query:Promise<Record<string,string|string[]|undefined>>}){
  await requireUniBixAdmin()
  const params=await query
- const tabs=["Overview","Access","Payments","Departments","Rentals","Costs","Audit"]
+ const tabs=["Overview","Activation","Access","Students","Payments","Departments","Rentals","Costs","Audit"]
  const tab=tabs.find(t=>t===params.tab)||tabs[0]
  if(previewOnly())return <section className={card}>
    <p className="text-xs font-bold uppercase tracking-widest text-cyan-300">Revenue Centre · Read only</p>
@@ -99,12 +110,18 @@ export default async function Revenue({query}:{query:Promise<Record<string,strin
  const conversations=tab==="Rentals"&&list?.data?.length?await db.from("plus_messages").select("*").in("visit",list.data.map(r=>r.id)).order("created_at",{ascending:false}).limit(200):null
  const {data:stats}=tab==="Overview"?await db.rpc("plus_summary"):{data:null}
  return <div className="space-y-5">
-   <nav className="flex flex-wrap gap-2">{tabs.map(t=><a key={t} className={tab===t?action:"rounded-xl border border-slate-700 px-4 py-3 text-sm hover:border-cyan-300"} href={path+"?tab="+t}>{t}</a>)}</nav>
+   <section className="rounded-3xl border border-cyan-300/25 bg-gradient-to-br from-teal-950 to-slate-950 p-5 text-white">
+    <p className="text-xs font-bold uppercase tracking-widest text-cyan-200">UniBix Plus · {p.sales?"Sales live":"Sales off"}</p>
+    <h2 className="mt-2 text-2xl font-bold">{p.sales?"Paid subscriptions":"Complimentary access"}</h2>
+    <div className="mt-3 flex flex-wrap gap-3"><a className={action} href="/admin/unibix/activation">Manage activation →</a><a className="py-3 underline" href="/admin/unibix/features">App feature controls</a></div>
+   </section>
+   <nav className="flex flex-wrap gap-2">{tabs.map(t=><a key={t} className={tab===t?action:"rounded-xl border border-slate-700 px-4 py-3 text-sm hover:border-cyan-300"} href={path+"?tab="+t}>{t==="Access"?"Pricing & limits":t}</a>)}</nav>
    {params.status&&<p role="status" className="rounded-xl bg-slate-800 p-3">{params.status==="saved"?"Confirmed.":"Could not confirm. Check the details and refresh before retrying."}</p>}
    {tab==="Overview"&&(stats?<section className={card}>
      <div className="flex flex-wrap justify-between gap-2"><h2 className="text-xl font-bold">This month · Lagos</h2><span className="text-cyan-200">{p.sales?"Sales enabled":"Complimentary preview"}</span></div>
      <div className={grid}>{Object.entries({Collections:ngn(stats.gross),"Gateway fees":ngn(stats.fees),"Recorded expenses":ngn(stats.costs),"Cash after fees and expenses":ngn(stats.net),"Active passes":stats.active,"Pending payments":stats.pending,"New sets metered":stats.sets,"AI calls":stats.calls,"Failed AI calls":stats.failed}).map(([k,v])=><div key={k} className="rounded-2xl border border-slate-700 bg-slate-950 p-4"><div className="text-xs text-slate-300">{k}</div><strong className="text-2xl">{String(v)}</strong></div>)}</div>
      <p className="text-sm text-slate-300">Subscription cash flow only. Record actual invoices in Costs. Passes may cover future months.</p>
+     {p.standard>0&&<p>Break-even estimate · {Math.ceil(Math.max(0,-stats.net)/p.standard)} more standard passes to cover recorded costs this month, before future fees or discounts.</p>}
      <h3 className="font-semibold">AI spending · estimated and reserved</h3>
      {([["Today",stats.daily,p.daily_usd],["Month",stats.monthly,p.monthly_usd]] as const).map(([k,n,cap])=>{
        const ratio=cap?Number(n)/Number(cap):0
@@ -113,12 +130,36 @@ export default async function Revenue({query}:{query:Promise<Record<string,strin
      })}
      <a className="inline-block text-cyan-200 underline" href="/admin/unibix/analytics">Open app analytics</a>
    </section>:<p>Figures unavailable. Refresh to retry.</p>)}
+   {tab==="Activation"&&<>
+    <div className={grid}>{Object.entries(switches).map(([k,label])=>{
+      const live=!!p[k],locked=!live&&(gates()[k]===false||(k==="ai_meter"&&!p.daily_usd))
+      return <form key={k} className={card} action={save}>{key}
+       <input type="hidden" name="feature" value={k}/><input type="hidden" name="enabled" value={String(!live)}/>
+       <span className={live?"text-emerald-300":"text-amber-200"}>{live?"On":locked?"Unavailable":"Off"}</span>
+       <h3 className="text-lg font-bold">{k==="sales"?"Plus subscriptions":label}</h3>
+       {k==="sales"&&<p>KoraPay · {ngn(p.standard)} for {p.months} months. Starting sales starts trial periods and CBT limits. Pausing restores preview without resetting trials.</p>}
+       {k==="rentals"&&<p>Also enable accommodation in Feature controls. Intake and staff verification still apply.</p>}
+       {locked?<p>{k==="ai_meter"?"Set AI budgets in Pricing & limits first.":k==="rewards"?"Requires a connected rewarded ad provider.":"Device replacement checks are pending."}</p>:<>
+       {k==="sales"&&!live&&<label className="block">Type ACTIVATE to start sales<input className={input} name="confirm" required pattern="ACTIVATE"/></label>}
+       <button className={action} name="op" value="switch">{live?"Pause":"Enable"} {k==="sales"?"subscriptions":label}</button></>}
+      </form>
+    })}</div>
+    <div className="flex flex-wrap gap-4 text-cyan-200 underline"><a href="/admin?section=ads">Ad Studio</a><a href="/admin/unibix/weekly-cbt">Weekly challenge</a><a href="/admin/unibix/housing">Housing approvals</a></div>
+   </>}
+   {tab==="Students"&&<form className={card} action={save}>{key}
+     <h2 className="text-xl font-bold">Adjust student access</h2>
+     <p>Manual grants only. Paid and sponsored passes are protected. Credits reset at midnight in Lagos.</p>
+     <input name="ticket" type="hidden" value={crypto.randomUUID()}/>
+     <label className="block">Verified account email<input required type="email" name="email" className={input}/></label>
+     <label className="block">Adjustment<select className={input} name="operation" required defaultValue=""><option value="" disabled>Choose adjustment</option><option value="grant">Grant Plus · 1–180 days</option><option value="revoke">End manual grant</option><option value="credit" disabled={!p.ai_meter}>Add AI credit pairs · 1–10</option><option value="clear">Clear today’s manual credits</option></select></label>
+     <label className="block">Days or pairs of credits (ignored for removals)<input name="units" defaultValue="1" type="number" min="1" max="180" className={input}/></label>
+     <label className="block">Audit reason<input name="reason" required minLength={4} maxLength={300} className={input}/></label>
+     <button className={action} name="op" value="adjust">Apply adjustment</button>
+   </form>}
    {tab==="Access"&&<form action={save} className={card}>{key}
      <h2 className="text-xl font-bold">Semester pass</h2>
      <div className={grid}>{Object.entries(fields).map(([k,v])=><label key={k} className="text-sm">{v}<input required className={input} name={k} type="number" min={0} step={k.endsWith("usd")?"0.01":"1"} defaultValue={p[k]}/></label>)}</div>
-     <div className={grid}>{Object.entries(switches).map(([k,v])=><label key={k} className="rounded-xl border border-slate-700 p-3"><input type="checkbox" name={k} defaultChecked={p[k]} disabled={gates[k]===false} className="mr-2 accent-cyan-300"/>{v}{gates[k]===false&&<small className="block text-slate-400">Awaiting release checks</small>}</label>)}</div>
-     <p className="text-sm text-slate-300">Prices affect future purchases. Starting sales also starts the transition clock. Pausing sales restores preview access without resetting that clock.</p>
-     {!p.sales&&gates.sales&&<input className={input} aria-label="Confirm launch" placeholder="Type ACTIVATE to start sales" name="confirm"/>}
+     <p>These values apply to future purchases. Keep Plus limits at least as high as Basic. AI metering requires positive daily and monthly budgets.</p>
      <button className={action} name="op" value="policy">Save access settings</button>
    </form>}
    {tab==="Departments"&&<form action={save} className={card}>{key}

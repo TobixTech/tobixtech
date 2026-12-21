@@ -25,6 +25,8 @@ export default async function UniBixSection({ params,searchParams }: { searchPar
   switch (section) {
     case "features": panel = <FeatureControls/>; break
     case "analytics": panel = <AnalyticsPanel/>; break
+    case "activation": case "pricing": case "student-access":
+      panel=<Revenue query={Promise.resolve({...await searchParams,tab:section==="activation"?"Activation":section==="pricing"?"Access":"Students"})}/>; break
     case "revenue": panel = <Revenue query={searchParams}/>; break
     case "android-releases": panel = <ReleasePanel/>; break
     case "notifications": panel = <><UnibixPushPanel/><UrgentCampusNoticePanel/></>; break

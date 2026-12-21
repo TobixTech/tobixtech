@@ -20,7 +20,7 @@ function compile(path,modules,env={},fetchImpl) {
 
 test("Revenue Centre checks staff access before reading any metrics and renders every panel",async()=>{
  let staff=false,reads=0
- const data={daily_usd:1,monthly_usd:5}
+ const data={standard:4000,months:6,daily_usd:1,monthly_usd:5}
  const list={select(){return this},order(){return this},range(){return this},overrideTypes(){return {data:[]}},single(){return {data}}}
  const Revenue=compile("app/admin/unibix/revenue.tsx",{
    "next/navigation":{},"next/cache":{},"./admin-access":{requireUniBixAdmin:async()=>{if(!staff)throw Error("Forbidden")}},
@@ -35,7 +35,7 @@ test("Revenue Centre checks staff access before reading any metrics and renders 
  assert.equal(reads,0)
  staff=true
  for(const [tab,pattern] of Object.entries({
-   Overview:/90% threshold reached/,Access:/Semester pass/,Departments:/voluntary invitation/,Costs:/Record expense/,
+   Overview:/90% threshold reached/,Activation:/Plus subscriptions/,Students:/Adjust student access/,Access:/Semester pass/,Departments:/voluntary invitation/,Costs:/Record expense/,
    Payments:/No entries/,Audit:/No entries/,Rentals:/No entries/
  }))assert.match(await render(tab),pattern)
 })
