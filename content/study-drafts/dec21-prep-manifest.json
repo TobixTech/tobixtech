@@ -336,6 +336,59 @@
           "https://ngmdb.usgs.gov/Geolex/resources/docs/NACSN_Code_2021.pdf"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "AEE 303",
+      "official_title": "Introduction to Farm Management and Production Economics",
+      "department": "Crop Science and Horticulture",
+      "exam": "aee30300-1221-4aae-8303-000000000002",
+      "resource": "aee30300-1221-4aae-8303-000000000003",
+      "slug": "aee-303-introduction-to-farm-management-and-production-economics",
+      "level": 300,
+      "semester": "first",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/aee-303-introduction-to-farm-management-and-production-economics",
+      "frozen": false,
+      "catalog_ids": [
+        "7f381ba9-a859-4f51-8d06-96662aecd667"
+      ],
+      "questions": 100,
+      "digest": "a0f1bcc010657855d0770ae40d21bd52",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "729cfe9850ac6a68b057eea4f01e88e6",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-crop-science-and-horticulture/",
+      "scope": "Exact FUOYE Crop Science and Horticulture 300L first semester, 2 units. Independently authored farm management and production economics practice; no equivalence to the three-unit Fisheries placement and not past questions.",
+      "topics": [
+        "Enterprise budgets",
+        "Cost concepts",
+        "Partial budgets",
+        "Break-even and sensitivity",
+        "Resources and allocation",
+        "Production response",
+        "Cash timing and records",
+        "Investment and discounting",
+        "Risk and marketing",
+        "Performance and decision review"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-21 07:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "aee-303-introduction-to-farm-management-and-production-economics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "5975cafc603629d89d202a2a1a418488",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-crop-science-and-horticulture/",
+          "https://www.extension.iastate.edu/AGDm/wholefarm/html/c1-50.html"
+        ]
+      }
     }
   ]
 }
