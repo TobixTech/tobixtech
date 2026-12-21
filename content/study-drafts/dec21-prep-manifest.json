@@ -222,6 +222,63 @@
           "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.50.pdf"
         ]
       }
+    },
+    {
+      "lane": "0900",
+      "code": "BUD 291",
+      "official_title": "Workshop Practice I",
+      "department": "Building",
+      "exam": "b0d29100-1221-4ab0-8291-000000000002",
+      "resource": "b0d29100-1221-4ab0-8291-000000000003",
+      "slug": "bud-291-workshop-practice-i",
+      "level": 200,
+      "semester": "first",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/bud-291-workshop-practice-i",
+      "frozen": false,
+      "catalog_ids": [
+        "1b2387e2-0038-4d83-90e6-54466811bf1d"
+      ],
+      "questions": 100,
+      "digest": "8a3f59adecad4cf7795a0db09817f9eb",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "9e1f6658e3ad6ecd98338f2107eb70b7",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
+      "scope": "Verified FUOYE Building 200L first semester, 2 units. Independently authored practice on supervised workshop safety, layout, dimension checks and records; not past questions or a reproduced detailed syllabus.",
+      "topics": [
+        "Induction and risk controls",
+        "Workshop housekeeping and material handling",
+        "Tool identification and pre-use checks",
+        "Dimensions and units",
+        "Datums, layout and squareness",
+        "Tolerances and measurement checks",
+        "Workholding and supervised bench sequence",
+        "Materials, stock choice and finish",
+        "Drawings, cut lists and workshop records",
+        "Final inspection, rework and handover"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "anon_exam_rows": 0,
+        "anon_guide_rows": 0,
+        "checked_at_lagos": "2026-12-21 04:07 WAT"
+      },
+      "offline": {
+        "pack_id": "bud-291-workshop-practice-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "0314564ced5f9100ac2e04030c1d2f4b",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-building/",
+          "https://www.ccohs.ca/oshanswers/safety_haz/hand_tools/general.html",
+          "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf",
+          "https://www.nist.gov/pml/owm/si-units-length"
+        ]
+      }
     }
   ]
 }
