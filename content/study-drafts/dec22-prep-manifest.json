@@ -569,11 +569,66 @@
         "verified_offline_questions": 20,
         "verified_catalog_link": true
       }
+    },
+    {
+      "lane": "0900",
+      "code": "THA 106",
+      "official_title": "Practical Production",
+      "department": "Theatre And Media Arts",
+      "exam": "7a106000-1222-4a06-8106-000000000002",
+      "resource": "7a106000-1222-4a06-8106-000000000003",
+      "slug": "tha-106-practical-production",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "7a106000-1222-4a06-8106-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-theatre-and-media-arts/",
+      "scope": "Exact 100L second-semester compulsory 3-unit placement; original practice, not official past questions or substitute for supervised work.",
+      "questions": 100,
+      "digest": "7872031663d9fe117e5314a82f0903ca",
+      "reader_md5": "5ee62d04b6d849cf58ee85d249744b78",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/tha-106-practical-production",
+      "offline": {
+        "pack_id": "tha-106-practical-production-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "6483560daf88ecb84fb8ef7409e9aa24",
+        "content_sources": [
+          "https://www.uaf.edu/theatrefilm/stage-managers-handbook.php"
+        ]
+      },
+      "topics": [
+        "Company roles",
+        "Script and blocking",
+        "Production planning",
+        "Scenery and movement",
+        "Lighting and visual cues",
+        "Sound and microphones",
+        "Properties, costumes and makeup",
+        "Managing rehearsals",
+        "Calling the run",
+        "Closing the production"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true
+      }
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 4,
+      "verified_private": 5,
       "target": 10
     },
     "0920": {
