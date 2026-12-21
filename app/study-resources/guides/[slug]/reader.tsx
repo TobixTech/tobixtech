@@ -7,8 +7,7 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { examReading } from "@/lib/cbt/exam-reading"
 import { StudyResourceAd } from "@/components/ads/study-resource-ad"
-import guides from "./guides.json"
-import caseGuides from "./case-guides.json"
+
 
 const controlBase = "inline-flex min-h-11 min-w-11 max-w-full items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-not-allowed disabled:opacity-50"
 const control = `${controlBase} border-stone-300 bg-white text-stone-800 hover:bg-stone-100 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800`
@@ -99,8 +98,8 @@ function ReadAloud({ section, activeAudio }: { section: Section; activeAudio: { 
   </details>
 }
 
-export default function GuideReader({ slug, additional, sourceExamId, managedExamId }: { slug: string; sourceExamId?: string; managedExamId?: string | null; additional?: { code: string; title: string; url: string; sections: Section[] } }) {
-  const guide = additional ?? caseGuides.find(entry => entry.slug === slug) ?? guides.find(entry => entry.code.toLowerCase().replace(" ", "-") === slug)
+export default function GuideReader({ slug, additional, sourceExamId, managedExamId,related=[] }: { related?:{slug:string;title:string}[];slug: string; sourceExamId?: string; managedExamId?: string | null; additional?: { code: string; title: string; url: string; sections: Section[] } }) {
+  const guide = additional
   const sections: Section[] = guide?.sections ?? []
   const [page, setPage] = useState(0)
   const [mode, setMode] = useState<"scroll" | "book">("scroll")
@@ -191,7 +190,7 @@ export default function GuideReader({ slug, additional, sourceExamId, managedExa
   const practiceId = managedExamId !== undefined ? managedExamId : sourceExamId && Array.isArray(examReading[sourceExamId]) && examReading[sourceExamId].includes(guidePath)
     ? sourceExamId
     : Object.entries(examReading).find(([, links]) => links.includes(guidePath))?.[0]
-  const related = caseGuides.filter(entry => entry.code === code && entry.slug !== slug)
+
 
   function goTo(index: number) {
     if (index < 0 || index >= sections.length) return

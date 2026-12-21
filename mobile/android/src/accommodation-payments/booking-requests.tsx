@@ -1,3 +1,4 @@
+import {ManagedVisit} from "../account/pass"
 import {useEffect,useRef,useState} from "react"
 import {Alert,StyleSheet,Text,View} from "react-native"
 import {AuthRequestError,type SchoolGateway} from "../official/gateway"
@@ -24,7 +25,10 @@ function request(x:unknown):RequestItem|null{
 }
 const statusLabel={pending:"Awaiting staff approval · no payment taken",issued:"Approved for payment review",declined:"Request declined · no payment taken"} as const
 
-export function BookingRequestsPanel({gateway,listing,onOpenBooking}:{gateway:SchoolGateway;listing?:BookingRequestListing;onOpenBooking:(id:string)=>void}){
+export function BookingRequestsPanel(props:{gateway:SchoolGateway;listing?:BookingRequestListing;onOpenBooking:(id:string)=>void}){
+  return props.listing?<ManagedVisit onOpenBooking={props.onOpenBooking} key={props.listing.id} client={props.gateway} listing={props.listing.id}><ExistingBookings {...props}/></ManagedVisit>:<ExistingBookings {...props}/>
+}
+function ExistingBookings({gateway,listing,onOpenBooking}:{gateway:SchoolGateway;listing?:BookingRequestListing;onOpenBooking:(id:string)=>void}){
   const [rows,setRows]=useState<RequestItem[]>([])
   const [offer,setOffer]=useState<Quote|null>(null)
   const [known,setKnown]=useState(false)

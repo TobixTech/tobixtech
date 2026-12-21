@@ -2,7 +2,7 @@
   "expo": {
     "name": "Unibix",
     "slug": "unibix",
-    "version": "1.8.1",
+    "version": "1.9.0",
     "scheme": "unibix",
     "userInterfaceStyle": "automatic",
     "icon": "./assets/unibix-wordmark-dark.png",
@@ -15,7 +15,7 @@
         "android.permission.CAMERA",
         "android.permission.RECORD_AUDIO"
       ],
-      "versionCode": 31,
+      "versionCode": 32,
       "adaptiveIcon": {
         "foregroundImage": "./assets/unibix-launcher-mark.png",
         "backgroundColor": "#061119"

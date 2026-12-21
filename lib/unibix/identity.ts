@@ -23,6 +23,8 @@ export async function mobileIdentity(request:Request):Promise<MobileIdentity|nul
   if(!key)throw new Error("Missing public key")
   const auth=createClient(authOrigin,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}})
   const {data:{user},error}=await auth.auth.getUser(match[1])
+  if(user&&!error&&process.env.UNIBIX_CENTRE_ENABLED==="1"&&
+    !await (await import("@/lib/revenue/core")).sessionOK(user.id,match[1],"UniBix app"))return null
   const email=user?.email?.trim().toLowerCase()
   return error||!user||user.is_anonymous||!user.email_confirmed_at||!email||email.length>254||!uidPattern.test(user.id)
     ?null:{userId:user.id,email}

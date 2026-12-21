@@ -23,6 +23,7 @@ export const sectionGroups = [
   {
     label: "App operations",
     items: [
+      { id: "revenue", title: "Revenue Centre", description: "Manage semester passes, sponsored seats and operating costs.", icon: "analytics" },
       { id: "features", title: "Feature controls", description: "Pause or launch student features individually.", icon: "support" },
       { id: "android-releases", title: "Android releases", description: "Stage a signed APK and track the public download.", icon: "android" },
       { id: "notifications", title: "Notifications", description: "Draft, queue and review campus messages.", icon: "notifications" },

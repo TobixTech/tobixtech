@@ -1,5 +1,6 @@
 "use client"
 
+import {Allowance} from "@/app/plus/pass"
 import Link from "next/link"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
@@ -722,6 +723,7 @@ export default function ExamAttemptClient({
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-cyan-400/10 text-cyan-300"><FileQuestion size={26} /></div>
             <p className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[.16em] text-cyan-200"><Zap size={14}/> Your next challenge</p><h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Ready to put your knowledge to work?</h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-300">Complete {questions.length} questions in {exam.duration_minutes} minutes. Your timer starts when you begin. After submitting, you can review every answer and understand your weak topics.</p><div className="mx-auto mt-6 grid max-w-md grid-cols-3 gap-2.5 text-center">{[{label:"QUESTIONS",value:questions.length},{label:"MINUTES",value:exam.duration_minutes},{label:"MODE",value:"TIMED"}].map(item=><div key={item.label} className="rounded-xl border border-white/10 bg-white/[.04] px-2 py-4"><p className="text-xl font-bold text-white">{item.value}</p><p className="mt-1 text-[10px] font-bold tracking-widest text-cyan-200/70">{item.label}</p></div>)}</div>
+            <Allowance/>
             {questions.length === 0 ? (
               <p className="mt-5 text-sm text-amber-300">This exam doesn’t have any questions yet.</p>
             ) : (

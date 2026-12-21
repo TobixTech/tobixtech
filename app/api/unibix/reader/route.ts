@@ -34,6 +34,12 @@ export async function GET(req:Request){
    const sections=guide.sections.map(s=>({topic:s.topic,lesson:s.lesson,example:s.example,detail:"detail" in s?s.detail:[]}))
    return {slug,code:guide.code,title:guide.title,sections}
    })
+   if(slug&&value&&process.env.UNIBIX_CENTRE_ENABLED==="1"){
+     const {chapters,student}=await import("@/lib/revenue/core")
+     const limit=await chapters((await student())?.userId)
+     const guide=value as {sections:unknown[]}
+     return Response.json(limit===null?guide:{...guide,sections:guide.sections.slice(0,limit),limited:guide.sections.length>limit},{headers:{"Cache-Control":"private, no-store"}})
+   }
    return value===null?missing():Response.json(value,{headers:{"Cache-Control":"public, max-age=0, must-revalidate"}})
  }catch{return Response.json({error:"Try again"},{status:503})}
 }

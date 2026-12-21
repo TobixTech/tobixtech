@@ -820,10 +820,12 @@ interface UnmatchNotice {
 }
 
 export default function AccommodationClient({
+  managed = false,
   accommodations,
   sharedBookingEnabled = false,
 }: {
   accommodations: Accommodation[]
+  managed?: boolean
   sharedBookingEnabled?: boolean
 }) {
   const [liveListings, setLiveListings] = useState<Accommodation[]>(accommodations)
@@ -1874,8 +1876,8 @@ export default function AccommodationClient({
                       </button>
                     )}
                     {listing.occupancy_mode !== "shared" && (
-                      <button type="button" onClick={() => setManualBookingListing(listing)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-300/[0.08] px-3 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-300/[0.14]">
-                        <CheckCircle2 size={15} /> Rent this
+                      <button type="button" onClick={() => managed ? location.assign("/plus?listing="+encodeURIComponent(listing.id)) : setManualBookingListing(listing)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-300/[0.08] px-3 text-xs font-semibold text-emerald-100 transition hover:bg-emerald-300/[0.14]">
+                        <CheckCircle2 size={15} /> {managed?"Check availability":"Rent this"}
                       </button>
                     )}
                     {sharedBookingEnabled && listing.occupancy_mode !== "solo" && (listing.max_roommates ?? 0) >= 2 && <Link href={`/accommodation/shared?listing=${encodeURIComponent(listing.id)}`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-cyan-300/30 bg-cyan-300/[0.07] px-3 text-xs font-semibold text-cyan-100 hover:bg-cyan-300/[0.14]"><Users size={15} /> Book with a roommate</Link>}
@@ -1946,7 +1948,7 @@ export default function AccommodationClient({
                 </div>
                 <div className="mt-auto grid gap-2 pt-6 sm:grid-cols-3">
                   {detailsListing.occupancy_mode !== "shared" && <>
-                  <button type="button" onClick={() => { setManualBookingListing(detailsListing); setDetailsListing(null) }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-300/[0.08] px-4 text-sm font-semibold text-emerald-100 transition hover:bg-emerald-300/[0.14]"><CheckCircle2 size={16} /> Rent this</button>
+                  <button type="button" onClick={() => { managed ? location.assign("/plus?listing="+encodeURIComponent(detailsListing.id)) : setManualBookingListing(detailsListing); setDetailsListing(null) }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-emerald-300/30 bg-emerald-300/[0.08] px-4 text-sm font-semibold text-emerald-100 transition hover:bg-emerald-300/[0.14]"><CheckCircle2 size={16} /> {managed?"Check availability":"Rent this"}</button>
                   <button type="button" onClick={() => { const listing = detailsListing; setDetailsListing(null); openChat(listing) }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-4 text-sm font-bold text-slate-950 transition hover:bg-cyan-300"><MessageCircle size={16} /> Ask TobixAI</button>
                   </>}
                   {sharedBookingEnabled && detailsListing.occupancy_mode !== "solo" && (detailsListing.max_roommates ?? 0) >= 2 && <Link href={`/accommodation/shared?listing=${encodeURIComponent(detailsListing.id)}`} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-cyan-300/30 bg-cyan-300/[0.07] px-3 text-xs font-semibold text-cyan-100 hover:bg-cyan-300/[0.14]"><Users size={15} /> Book with a roommate</Link>}

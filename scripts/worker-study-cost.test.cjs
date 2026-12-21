@@ -87,7 +87,7 @@ test("an incomplete normalized schema retains legacy coverage", async()=>{
   assert.equal((await api.loadCbtCatalog()).mode,"legacy")
 })
 
-function guideMock(data) {
+function guideMock(data,limit=null) {
   let managedLoads=0, bundleLoads=0
   const managed = {code:"GST 101",title:"Study guide",sections:[{topic:"Topic",lesson:"Lesson",example:"Example"}]}
   const p=compiled("app/study-resources/guides/[slug]/page.tsx", {
@@ -97,6 +97,8 @@ function guideMock(data) {
     "@/lib/cbt/published-study-pairs":{loadManagedStudyGuide:async()=>{managedLoads++;return data(managed)}},
     "@/lib/cbt/bundled-study-guides":()=>{bundleLoads++;return {findBundledStudyGuide:slug=>slug==="legacy"?{guide:managed,additional:managed}:null}},
     "next/navigation":{notFound:()=>{throw new Error("404")}},
+    "@/lib/revenue/core":{ready:()=>limit!==null,chapters:async()=>limit,student:async()=>null},
+    "./case-guides.json":{default:[]},
     "./reader":{default:"reader"},
   })
   return {p,counts:()=>[managedLoads,bundleLoads]}
@@ -106,7 +108,7 @@ test("managed metadata and reader share one lookup and skip legacy bundle import
   const {p,counts}=guideMock(guide=>({registered:true,guide,examId:"public-cbt"}))
   const [meta,page]=await Promise.all([p.generateMetadata(props("managed")),p.default(props("managed"))])
   assert.equal(meta.alternates.canonical,"https://tobixfuoye.com.ng/study-resources/guides/managed")
-  assert.equal(page.props.children[0].props.managedExamId,"public-cbt")
+  assert.equal(page.props.children.find(c=>c?.type==="reader").props.managedExamId,"public-cbt")
   assert.deepEqual(counts(),[1,0])
 })
 test("a registered private guide still returns 404 and cannot fall through to a legacy slug",async()=>{
@@ -120,4 +122,11 @@ test("legacy guide fallback and missing-guide 404 are preserved",async()=>{
   assert.deepEqual(a.counts(),[1,1])
   const b=guideMock(()=>({registered:false}))
   await assert.rejects(b.p.default(props("not-found")),/404/)
+})
+
+test("the Basic reader never receives the third chapter",async()=>{
+  const {p}=guideMock(guide=>({registered:true,guide:{...guide,sections:[...guide.sections,...guide.sections,{lesson:"unreleased chapter"}]},examId:"cbt"}),2)
+  const page=await p.default(props("managed"))
+  assert.equal(page.props.children.find(c=>c?.type==="reader").props.additional.sections.length,2)
+  assert.doesNotMatch(JSON.stringify(page),/unreleased chapter/)
 })

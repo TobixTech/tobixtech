@@ -162,7 +162,12 @@ NOTE: The JAMB scores below are MINIMUM tolerable scores (not guaranteed admissi
 
 export async function POST(req: Request) {
   const body = await req.json()
-  const { messages, sessionId } = body as { messages: Array<{ role: string; content: string }>; sessionId?: string }
+  const { messages, sessionId } = body
+  if(!Array.isArray(messages)||!messages.length||messages.length>24||messages.some(m=>!m||typeof m.content!=="string"||m.content.length>8000||!["user","assistant"].includes(m.role)))return Response.json({error:"Invalid messages"},{status:400})
+  const metering=process.env.UNIBIX_CENTRE_ENABLED==="1"&&
+    (await (await import("@/lib/revenue/core")).policy())?.ai_meter
+  const reusable=messages.length===1&&messages[0].role==="user"&&
+    /^(?:where is fuoye|how do i practise cbt|how do i download unibix|what is unibix)\??$/i.test(messages[0].content.trim())
 
   // ── Rate limiting ────────────────────────────────────────────────────────
   if (sessionId) {
@@ -184,7 +189,7 @@ export async function POST(req: Request) {
   // those from cache to avoid a Groq call entirely.
   const lastUserMsg = [...messages].reverse().find((m) => m.role === "user")
   const question = typeof lastUserMsg?.content === "string" ? lastUserMsg.content : ""
-  if (question && messages.length <= 3) {
+  if (question && reusable) {
     // Only cache early single-turn questions — not mid-conversation turns
     const cached = await getCachedResponse("fuoye_ai", question)
     if (cached) {
@@ -211,12 +216,19 @@ export async function POST(req: Request) {
 
   const baseSystemPrompt = promptRow?.prompt ?? FALLBACK_SYSTEM_PROMPT
   const agreementCode = question.match(/\bTBX-[A-Z0-9]{4,6}(?:-[1-9])?\b/i)?.[0]?.toUpperCase()
-  const breakdown = agreementCode ? await getAgreementPaymentBreakdown(agreementCode).catch(() => null) : null
+  const breakdown = agreementCode && !metering ? await getAgreementPaymentBreakdown(agreementCode).catch(() => null) : null
   const paymentContext = breakdown
     ? `\n\nAUTHORITATIVE PAYMENT BREAKDOWN for ${breakdown.code}:\n${formatAgreementPaymentBreakdown(breakdown)}\nPayment status: ${breakdown.paymentStatus}. Explain these exact values; never recalculate or invent different amounts.`
     : ""
   const systemPrompt = `${baseSystemPrompt}${paymentContext}`
 
+  if(metering){
+    const {webSubject,meteredChat}=await import("@/lib/revenue/meter")
+    const result=await meteredChat(await webSubject(req),messages,systemPrompt,req.signal)
+    if(!result.text)return Response.json({error:result.error===429?"daily_limit":"unavailable"},{status:result.error||503})
+    if(reusable)await setCachedResponse("fuoye_ai",question,result.text,7).catch(()=>{})
+    return new Response(result.text,{headers:{"Cache-Control":"private, no-store","Content-Type":"text/plain; charset=utf-8"}})
+  }
   const { model, provider } = createAIModel()
 
   async function attemptStream(forceGateway = false) {
@@ -229,7 +241,7 @@ export async function POST(req: Request) {
       maxOutputTokens: 1000,
       onFinish: async ({ text }) => {
         // Cache the response for future repeated questions
-        if (question && messages.length <= 3 && text.length > 20) {
+        if (question && reusable && text.length > 20) {
           await setCachedResponse("fuoye_ai", question, text, 7)
         }
       },

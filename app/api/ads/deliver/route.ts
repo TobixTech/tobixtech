@@ -8,6 +8,7 @@ export const dynamic="force-dynamic"
 export async function GET(request:NextRequest){
  const key=request.nextUrl.searchParams.get("slot")
  if(!isSlotKey(key))return NextResponse.json({error:"Unknown placement"},{status:400})
+ if(key==="exam_intro"||key==="exam_review")return NextResponse.json({kind:"empty",slot:key},{headers:{"Cache-Control":"private, no-store"}})
  const indexRaw=Number(request.nextUrl.searchParams.get("rotation")||0)
  const rotation=Number.isSafeInteger(indexRaw)?Math.min(100000,Math.max(0,indexRaw)):0
  // Explicit extra house placements do not consume duplicate external tags.
@@ -20,6 +21,11 @@ export async function GET(request:NextRequest){
  const {data:slot,error:slotErr}=await db.from("ad_placements").select("*").eq("slot_key",key).maybeSingle()
  if(slotErr){console.error("[ads/deliver] registry",slotErr.code);return NextResponse.json({error:"Ad service unavailable"},{status:503})}
  const empty:DeliveredAd={kind:"empty",slot:key}
+ if(process.env.UNIBIX_CENTRE_ENABLED==="1"){
+   const {student,allowance}=await import("@/lib/revenue/core")
+   const who=await student()
+   if(who&&(await allowance(who.userId)).level!=="Basic")return NextResponse.json(empty,{headers:{"Cache-Control":"private, no-store"}})
+ }
  if(!slot?.active)return NextResponse.json(empty,{headers:{"Cache-Control":"no-store"}})
  const spec=SLOT_INFO[key]
  const adaptHouseCard=internalOnly && (key==="home_inline"||key==="study_resources_inline"||key==="courses_header")

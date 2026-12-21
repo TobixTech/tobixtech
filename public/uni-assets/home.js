@@ -176,6 +176,7 @@ function profile(data,state){
  (access?'<small role="status">'+access+'</small>':student?'':'<a class="btn" href="/uni/account">'+(data?.unlinked?'Link your student profile':'Sign in to see your CBT results')+'</a>')+
  '<div class="metrics">'+metrics.map(([k,v,l])=>'<div>'+icon(k,18)+'<b>'+v+'</b><small>'+l+'</small></div>').join('')+'</div></section>'+
  (state==='error'?'<button class="link" data-do="retry">Retry account</button>':'')+
+ (data?.centre?'<div class="card">'+row('/plus','target','UniBix Plus','Access, credits and payments')+'</div>':'')+
  '<div class="eyebrow">My learning</div><div class="card">'+
  fold('target','Study progress',student?answered+' answered · '+minutes+' min in CBT':topics+' topics on this device',
  '<b>Last seven days</b><div class="week">'+week+'</div>'+line('Longest streak','Study days in a row',best)+line('Topics read','On this device',topics)+

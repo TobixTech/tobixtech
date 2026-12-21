@@ -78,6 +78,15 @@ export async function tobixAiApi(
     const quota = await db.rpc("unibix_ai_take", { p_owner: identity.userId })
     if (quota.error || typeof quota.data !== "boolean") return unavailable()
     if (!quota.data) return reply({ error: "You’ve reached the TobixAI message limit. Try again later." }, 429)
+    if(process.env.UNIBIX_CENTRE_ENABLED==="1"&&(await (await import("@/lib/revenue/core")).policy())?.ai_meter){
+      const context=await aiSiteContext("app",messages[messages.length-1].content)
+      const result=await (await import("@/lib/revenue/meter")).meteredChat(identity.userId,messages,instructions+"\n\n"+context.prompt,callerSignal)
+      if(!result.text)return result.error===429?reply({error:"Daily AI credits used. Try again tomorrow."},429):unavailable()
+      const safe=studentAnswer(result.text)
+      if(!safe)return unavailable()
+      const answer=guardFinance.test(safe)?verifiedFlow:guardRedirect.test(safe)?"Use the official UniBix screen for the latest information.":safe
+      return stream?new Response(JSON.stringify({reply:answer})+"\n",{headers:{"Content-Type":"application/x-ndjson","Cache-Control":"private, no-store"}}):reply({reply:answer})
+    }
     if(stream)return liveAnswer(messages,callerSignal)
     const answer = await generateTobixAiReply(messages, callerSignal)
     return answer ? reply({ reply: answer }) : unavailable()

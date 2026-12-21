@@ -27,7 +27,7 @@ export async function GET(){
         title:exam?.published?exam.title:"Archived CBT", correct:a.correct_answers,total:a.total_questions,
         answered:(a.correct_answers??0)+(a.wrong_answers??0),seconds:a.time_used_seconds??0}
     })
-    return reply({student:{name:student.name,faculty:student.faculty,level:student.level},attempts})
+    return reply({centre:process.env.UNIBIX_CENTRE_ENABLED==="1",student:{name:student.name,faculty:student.faculty,level:student.level},attempts})
   }catch{return reply({error:"Profile unavailable"},503)}
 }
 

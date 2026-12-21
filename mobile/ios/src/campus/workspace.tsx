@@ -1,3 +1,4 @@
+import {SemesterPass} from "../account/pass"
 import type {StudyAlert} from "../study-partners/alerts"
 import {useSessionActions} from "../account/session-actions"
 import { DailyWordPopup } from "../daily-word/popup"
@@ -227,7 +228,7 @@ function CampusWorkspaceContent({profile,profileActions,delivery,onAiChatVisibil
      {cbtNotice?.event&&payments&&<View accessibilityElementsHidden={!showCbtNotice} importantForAccessibility={showCbtNotice?"auto":"no-hide-descendants"} style={showCbtNotice?s.content:s.hidden}><CbtNoticeScreen key={cbtNotice.at} event={cbtNotice.event} gateway={payments} onDismiss={dismissCbtNotice}
        onHistory={cbtHistory?()=>{dismissCbtNotice();navigate("cbt-history")}:undefined}/></View>}
      {sharedExam&&exams&&<SharedExam key={sharedExam.at} target={sharedExam.target} catalog={exams} close={()=>setShared(undefined)}/>}
-     {opened.cbt&&!sharedExam&&(attempts||exams)&&<View accessibilityElementsHidden={!showCatalogue} importantForAccessibility={showCatalogue?"auto":"no-hide-descendants"} style={showCatalogue?s.content:s.hidden}><LearningVisible.Provider value={showCatalogue&&isFocused&&!alerts}>{exams?<OfficialExams key={picked.key} initialCourse={picked.course} initial={picked.exam} catalog={exams} account={profile.email} offline={offlineCbt} tools={cbtTools}
+     {opened.cbt&&!sharedExam&&(attempts||exams)&&<View accessibilityElementsHidden={!showCatalogue} importantForAccessibility={showCatalogue?"auto":"no-hide-descendants"} style={showCatalogue?s.content:s.hidden}><LearningVisible.Provider value={showCatalogue&&isFocused&&!alerts}>{exams?<OfficialExams key={picked.key} initialCourse={picked.course} initial={picked.exam} catalog={exams} account={profile.email} offline={offlineCbt} tools={<>{payments&&showCatalogue&&<SemesterPass compact client={payments}/>}{cbtTools}</>}
        resume={resumableExam?{title:resumableExam.title,onPress:()=>onResume(resumableExam)}:undefined} extra={payments&&features.weeklyCbt?<WeeklyCbt gateway={payments} account={profile.email} onOpenDrops={openWeeklyDrops}/>:null}/>:attempts?<NativeAttempt transport={attempts}/>:null}</LearningVisible.Provider></View>}
      {opened.study&&study&&<View accessibilityElementsHidden={view!=="study"} importantForAccessibility={view==="study"?"auto":"no-hide-descendants"} style={view==="study"?s.content:s.hidden}><LearningVisible.Provider value={view==="study"&&isFocused&&!alerts}><StudyLibrary ask={tobixAi?draft=>{navigate("tobix-ai");seed(draft)}:undefined} practise={exams?code=>{navigate("cbt");setCbtNotice(undefined);pick(prev=>({key:prev.key+1,course:code}))}:undefined} initialCourse={resumeGuide?.course} key={shared?.target.view==="study"?shared.at:resumeGuide?.key??"study"} transport={study} initialId={shared?.target.view==="study"?shared.target.id:resumeGuide?.id}/></LearningVisible.Provider></View>}
      {view==="talk"&&talk&&<TalkScreen key={shared?.target.view==="talk"?shared.at:"talk"} initialSlug={shared?.target.view==="talk"?shared.target.id:undefined} request={talk} onBackSection={()=>navigate("campus")}/>}
@@ -250,6 +251,7 @@ function CampusWorkspaceContent({profile,profileActions,delivery,onAiChatVisibil
      {content&&(view==="news"||(view==="talk"&&!talk))&&<CampusContentScreen key={view} section={view} transport={content} onBackSection={()=>navigate("campus")}/>}
      {view==="profile"&&<CampusPage>
        <StudentDashboard editName={<ProfileSettings profile={profile} actions={profileActions}/>} partners={partners} profile={profile} history={cbtHistory?()=>navigate("cbt-history"):undefined}/>
+       {payments&&<SemesterPass client={payments} key={profile.email}/>}
        {features.drops&&profile.campus==="fuoye"&&payments&&<NativeDrops gateway={payments} openRequested={openDrops} onOpenHandled={()=>setOpenDrops(false)}/>}
        {appSupport&&<Pressable style={({pressed})=>[s.settings,pressed&&{opacity:.72}]} accessibilityRole="button" onPress={()=>navigate("app-support")}>
          <View style={s.settingsIcon}><Icon size={22} name="help-circle-outline" color={colors.cyan}/></View>

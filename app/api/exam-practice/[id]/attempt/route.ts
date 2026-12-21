@@ -144,6 +144,8 @@ export async function POST(request: Request, context: RouteContext) {
     status: "in_progress",
   }).select("id, started_at").single()
   if (error) {
+    if(error.code==="P2002")return NextResponse.json({error:"No more new sets today. Review previous results or return after midnight WAT.",code:"DAILY_LIMIT"},{status:429})
+    if(error.code==="P2001")return NextResponse.json({error:"This set is already open. Refresh to resume.",code:"RESUME"},{status:409})
     console.error("[exam-practice] failed to create attempt", error)
     return NextResponse.json({ error: "Unable to start this exam." }, { status: 500 })
   }

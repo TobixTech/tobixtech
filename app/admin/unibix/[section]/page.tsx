@@ -1,3 +1,4 @@
+import Revenue from "../revenue"
 import CampusRequests from "../campus-requests"
 import { DailyWordEditor } from "../daily-word-editor"
 import { FeatureControls } from "../feature-controls"
@@ -24,6 +25,7 @@ export default async function UniBixSection({ params,searchParams }: { searchPar
   switch (section) {
     case "features": panel = <FeatureControls/>; break
     case "analytics": panel = <AnalyticsPanel/>; break
+    case "revenue": panel = <Revenue query={searchParams}/>; break
     case "android-releases": panel = <ReleasePanel/>; break
     case "notifications": panel = <><UnibixPushPanel/><UrgentCampusNoticePanel/></>; break
     case "student-support": panel = <AppSupportPanel/>; break

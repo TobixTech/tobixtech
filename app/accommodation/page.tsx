@@ -1,3 +1,5 @@
+import {policy} from "@/lib/revenue/core"
+import {launchEnabled} from "@/lib/unibix/launch-controls"
 import {ShareButton} from "@/components/talk/share-button"
 import { createClient } from "@/lib/supabase/server"
 import type { Metadata } from "next"
@@ -61,6 +63,7 @@ export default async function AccommodationPage() {
     .eq("is_available", true)
     .order("created_at", { ascending: false })
 
+  const managed = !!(await policy())?.rentals && await launchEnabled("accommodations")
   const listings = accommodations ?? []
 
   const itemListSchema = {
@@ -163,7 +166,7 @@ export default async function AccommodationPage() {
         </Link>
         <AccommodationStudyLink />
       </div>
-      <AccommodationClient accommodations={listings} sharedBookingEnabled={process.env.UNIBIX_SHARED_BOOKING_INTAKE_ENABLED === "1"} />
+      <AccommodationClient managed={managed} accommodations={listings} sharedBookingEnabled={process.env.UNIBIX_SHARED_BOOKING_INTAKE_ENABLED === "1"} />
     </>
   )
 }

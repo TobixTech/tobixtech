@@ -404,11 +404,12 @@ export class SchoolGateway {
           (result.nextOffset!==null&&(!Number.isSafeInteger(result.nextOffset)||Number(result.nextOffset)<=offset)))throw new Error("Invalid guide page")
         return {items:result.items.flatMap(item=>{const card=parseGuideCard(item);return card?[card]:[]}),nextOffset:result.nextOffset as number|null}
       },
-      get:async(id,signal)=>{
+      get:async(id,signal,download=false)=>{
         if(!guideId(id))throw new Error("Invalid guide")
-        const item=parseStudyGuide(await this.rpc("ub_beta_guide",{p_id:id},signal))
+        const raw=await this.rpc("ub_beta_guide",{p_id:id,onlinePreview:!download},signal)
+        const item=parseStudyGuide(raw)
         if(!item||item.id!==id)throw new Error("Guide unavailable")
-        return item
+        return object(raw)&&raw.limited===true?{...item,limited:true}:item
       },
     }
   }

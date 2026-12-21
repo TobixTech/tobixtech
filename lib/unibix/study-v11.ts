@@ -33,7 +33,7 @@ function publishedGuides(db:Database){
   return db.from("student_resources").select("id,title,course_code,description,resource_url")
     .eq("is_published",true).eq("school",officialSchool).eq("file_type","study_guide")
 }
-export async function guideApi(db:Database,action:StudyAction,payload:Params):Promise<Response>{
+export async function guideApi(db:Database,action:StudyAction,payload:Params,owner?:string):Promise<Response>{
  if(action==="guide-list"||action==="guide-page"){
   const page=action==="guide-page"
   const offset=page?(payload.p_offset??0):0
@@ -82,5 +82,10 @@ export async function guideApi(db:Database,action:StudyAction,payload:Params):Pr
  }))
  // Never claim a download succeeded with partial/truncated course content.
  if(!chapters.length||chapters.length>100||chapters.some(c=>!c.title||!c.body.trim()||c.body.length>20_000)||chapters.reduce((n,c)=>n+c.title.length+c.body.length,0)>180_000)return fail(422)
+ // Existing offline clients expect complete packs. Only truncate an explicit online preview.
+ if(payload.onlinePreview===true&&process.env.UNIBIX_CENTRE_ENABLED==="1"){
+   const limit=await (await import("@/lib/revenue/core")).chapters(owner)
+   if(limit!==null&&limit<chapters.length)return reply({...item,id,chapters:chapters.slice(0,limit),limited:true})
+ }
  return reply({...item,id,chapters})
 }

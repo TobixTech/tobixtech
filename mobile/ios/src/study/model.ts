@@ -15,12 +15,12 @@ function fitsStorage(raw:string){
 const progressLimit=120
 export type GuideCard={id:string;title:string;code:string;summary:string}
 export type Chapter={title:string;body:string}
-export type Guide=GuideCard&{chapters:Chapter[]}
+export type Guide=GuideCard&{chapters:Chapter[];limited?:boolean}
 export type StudyPage={items:GuideCard[];nextOffset:number|null}
 export type StudyTransport={
  list(signal:AbortSignal):Promise<GuideCard[]>
  listPage?(search:string,offset:number,signal:AbortSignal):Promise<StudyPage>
- get(id:string,signal:AbortSignal):Promise<Guide>
+ get(id:string,signal:AbortSignal,download?:boolean):Promise<Guide>
 }
 type RecordLike=Record<string,unknown>
 const obj=(v:unknown):v is RecordLike=>v!==null&&typeof v==="object"&&!Array.isArray(v)

@@ -102,7 +102,7 @@ export function StudyLibrary({transport,offlineOnly=false,initialId,initialTopic
    const controller=new AbortController();openRequest.current=controller
    setOpening(true);setMessage("")
    try{
-     const guide=await transport.get(row.id,controller.signal)
+     const guide=await transport.get(row.id,controller.signal,download)
      if(!controller.signal.aborted&&alive.current){
        if(download)await changeSave(guide,false)
        else show(guide,false,topic)
@@ -131,6 +131,7 @@ export function StudyLibrary({transport,offlineOnly=false,initialId,initialTopic
    view.current?.scrollTo({y:0,animated:false})
  }
  async function changeSave(guide:Guide,remove:boolean){
+   if(!remove&&guide.limited){setMessage("The full guide couldn’t be downloaded. Your saved copy is unchanged.");return}
    if(saveFlight.current||!storageReady||storageError)return
    saveFlight.current=true;setSaving(true);setMessage("")
    try{
@@ -187,8 +188,9 @@ export function StudyLibrary({transport,offlineOnly=false,initialId,initialTopic
     </View>
     {chaptersOpen&&<View style={s.card}>{active.chapters.map((c,i)=><Action key={i}
       label={(studied.includes("chapter:"+active.id+":"+i)?"✓ ":"")+(i+1)+". "+c.title} call={()=>navigateChapter(i)} selected={chapter===i}/>)}</View>}
+    {active.limited&&<Text style={s.eyebrow}>Online preview · Full offline guides remain free.</Text>}
     <Action label={saving?"Saving…":downloaded?"Remove download":"Download for offline"}
-     call={()=>void changeSave(active,downloaded)} disabled={saving||!storageReady||storageError}/>
+     call={()=>void (active.limited&&!downloaded?open(active,true):changeSave(active,downloaded))} disabled={saving||!storageReady||storageError}/>
   </>:<>
     {!offlineOnly&&!!transport&&<View style={s.segments}>
       <Action label="Online library" call={()=>switchMode("library")} selected={!isOffline} segment/>

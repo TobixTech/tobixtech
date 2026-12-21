@@ -58,6 +58,9 @@ export async function POST(request:Request){
     const owner=await ownedProfile(db,id)
     if(!owner||owner.auth_user_id!==id.userId)return bad(403)
 
+    if(action==="plus" && process.env.UNIBIX_CENTRE_ENABLED==="1"){
+      return await (await import("@/lib/revenue/service")).service(id,v)
+    }
     if(action==="study-sync"){
       const {rows,cursor}=v
       if(!Array.isArray(rows)||rows.length>100||typeof cursor!=="number"||!Number.isSafeInteger(cursor)||cursor<0||
@@ -88,7 +91,7 @@ export async function POST(request:Request){
     if(isRoomReviewAction(action))return await roomReviewsApi(db,id,owner,action,v)
     if(isAppSupportAction(action))return await appSupportApi(db,id,owner,action,v)
     if(action==="guide-list"||action==="guide"||action==="guide-page"){
-      const response=await guideApi(db,action,v)
+      const response=await guideApi(db,action,v,id.userId)
       if(action==="guide"&&response.ok)trackUniBix("guide_open")
       return response
     }
