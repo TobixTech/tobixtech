@@ -1,6 +1,6 @@
 import { UniBixStudyRecommendation } from "@/components/unibix-study-recommendation"
 import type { Metadata } from "next"
-import { findBundledStudyGuide } from "@/lib/cbt/bundled-study-guides"
+import { cache } from "react"
 import { loadManagedStudyGuide } from "@/lib/cbt/published-study-pairs"
 import { notFound } from "next/navigation"
 import Reader from "./reader"
@@ -9,16 +9,17 @@ type GuidePageProps = { params: Promise<{ slug: string }>; searchParams: Promise
 
 export const dynamic = "force-dynamic"
 
-async function resolveGuide(slug: string) {
+const resolveGuide = cache(async (slug: string) => {
   const managed = await loadManagedStudyGuide(slug)
   if (managed.registered) {
     if (!managed.guide) notFound()
     return { guide: managed.guide, additional: managed.guide, managedExamId: managed.examId }
   }
+  const { findBundledStudyGuide } = await import("@/lib/cbt/bundled-study-guides")
   const bundled = findBundledStudyGuide(slug)
   if (!bundled) notFound()
   return { ...bundled, managedExamId: undefined }
-}
+})
 
 export async function generateMetadata({ params }: GuidePageProps): Promise<Metadata> {
   const { slug } = await params

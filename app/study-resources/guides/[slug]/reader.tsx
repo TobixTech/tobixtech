@@ -369,7 +369,7 @@ export default function GuideReader({ slug, additional, sourceExamId, managedExa
             </div>
             {related.length > 0 && <nav aria-label="Related lessons">
               <h2 className="text-sm font-semibold">Keep studying {code}</h2>
-              <ul>{related.map(entry => <li key={entry.slug}><Link className={textLink} href={`/study-resources/guides/${entry.slug}`}>{entry.title}</Link></li>)}</ul>
+              <ul>{related.map(entry => <li key={entry.slug}><Link className={textLink} prefetch={false} href={`/study-resources/guides/${entry.slug}`}>{entry.title}</Link></li>)}</ul>
             </nav>}
           </footer>
         </div>

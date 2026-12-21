@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { cache } from "react"
 import Link from "next/link"
 import { ExamShareButton } from "@/components/exam-share-button"
 import { notFound, permanentRedirect } from "next/navigation"
@@ -9,14 +10,14 @@ import "../../study-motion.css"
 type Props={params:Promise<{courseId:string}>}
 export const dynamic="force-dynamic"
 
-async function findCourse(courseId: string) {
+const findCourse = cache(async (courseId: string) => {
   const { fuoyeCourses, otherCourses } = await loadCourseDirectory()
   const fuoye = fuoyeCourses.find(course => course.slug === courseId.toLowerCase()
     || course.id === courseId || course.sets.some(set => set.course_id === courseId))
   const course = fuoye ?? otherCourses.find(item => item.id === courseId
     || item.sets.some(set => set.legacy && set.course_id === courseId))
   return { fuoye, course }
-}
+})
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { courseId } = await params
@@ -131,7 +132,7 @@ export default async function CourseSetsPage({params}:Props){
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700 dark:bg-cyan-400/10 dark:text-cyan-300"><Target size={22}/></span>
               <span className="rounded-full border border-cyan-200 bg-cyan-50 px-3 py-1.5 text-[11px] font-bold capitalize text-cyan-800 dark:border-cyan-400/20 dark:bg-cyan-400/10 dark:text-cyan-300">{set.legacy?"Classic exam":set.exam_type.replace("_"," ")}</span>
             </div>
-            <h3 className="mt-5 text-lg font-bold"><Link className="hover:underline" href={`/exam-practice/exams/${set.id}`}>{set.title}</Link></h3><p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{set.semester === "second" ? "Second" : "First"} semester</p>
+            <h3 className="mt-5 text-lg font-bold"><Link className="hover:underline" prefetch={false} href={`/exam-practice/exams/${set.id}`}>{set.title}</Link></h3><p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{set.semester === "second" ? "Second" : "First"} semester</p>
             <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600 dark:text-slate-400">{set.description||"Build your exam confidence with this published question set."}</p>
             <div className="mt-auto">
               <div className="my-5 h-px bg-slate-100 dark:bg-slate-800"/>
