@@ -11,6 +11,14 @@ const items: [LaunchFeature, string, string][] = [
   ["drops", "Drops", "Student gift inbox and claims on UniBix and TobixFuoye."],
 ]
 
+const routes:Record<LaunchFeature,[string,string,string,string,string]>={
+ studyPartners:["Campus → Study Partners","Set up a study profile, choose a course, then invite a partner or join a group.","Review the reporting queue and confirm staff can moderate.","/admin/unibix/features#partner-reports","Partner reports"],
+ weeklyCbt:["CBT → Weekly challenge","Read the round rules, start a timed attempt, then review the leaderboard.","Schedule a round before launch. Enable Drops separately for gift claims.","/admin/unibix/weekly-cbt","Manage rounds"],
+ accommodations:["Campus → Accommodation","Compare yearly rent, check availability and track a request.","Check inventory and intake first. Managed enquiries have a separate activation switch.","/admin/unibix/housing","Review housing"],
+ marketplace:["Campus → Marketplace","Browse listings or save a draft and submit it for review.","Assign a reviewer before accepting listings.","/admin/unibix/marketplace","Review listings"],
+ anonymousTalk:["Campus → Anonymous Talk","Read posts and submit a question without displaying your name to peers.","Check moderation coverage. Regular Talk stays available when paused.","/admin/unibix/anonymous-talk","Moderation"],
+ drops:["Me → My Drops","Open your inbox and check a gift’s expiry before claiming.","Prepare gifts and confirm fulfilment arrangements.","/admin/drops","Manage gifts"]
+}
 export function FeatureSwitches({ initial }: { initial: LaunchState }) {
   const [features, setFeatures] = useState(initial)
   const [busy, setBusy] = useState<LaunchFeature | "refresh" | null>(null)
@@ -59,18 +67,34 @@ export function FeatureSwitches({ initial }: { initial: LaunchState }) {
       </button>
     </div>
     {message && <p role="status" className="text-sm text-cyan-100">{message}</p>}
-    <ul className="divide-y divide-slate-700 rounded-2xl border border-slate-700 bg-slate-900">
-      {items.map(([key,label,description]) => <li key={key} className="flex items-center justify-between gap-4 p-4 sm:p-5">
-        <div>
-          <h2 className="font-semibold">{label}</h2>
-          <p className="mt-1 text-sm text-slate-300">{description}</p>
-        </div>
-        <button type="button" aria-label={label} role="switch" aria-checked={features[key]} disabled={!!busy || stale}
-          onClick={() => void update(key,label)}
-          className={`min-h-11 min-w-24 rounded-xl border px-3 text-sm font-semibold disabled:opacity-60 ${features[key] ? "border-cyan-400 bg-cyan-200/10 text-cyan-100" : "border-slate-600 text-slate-200"}`}>
-          {busy===key ? "Saving…" : features[key] ? "Active" : "Paused"}
-        </button>
-      </li>)}
+    <ul className="grid min-w-0 gap-4 xl:grid-cols-2">
+      {items.map(([key,label,description]) => {
+        const [location,journey,check,url,action]=routes[key]
+        const live=features[key]
+        return <li key={key} className="flex min-w-0 flex-col gap-4 rounded-3xl border border-slate-700 bg-gradient-to-br from-slate-900 to-slate-950 p-4 sm:p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg font-semibold text-white">{label}</h2>
+            <span className={live?"text-sm text-emerald-300":"text-sm text-slate-300"}>{stale?"Check status":live?"● Live":"○ Paused"}</span>
+          </div>
+          <div className="rounded-2xl border border-cyan-300/15 bg-cyan-300/5 p-4">
+            <p className="text-xs font-bold uppercase tracking-widest text-cyan-200">Student view</p>
+            <p className="mt-2 font-semibold text-white">{location}</p>
+            <p className="mt-1 text-sm leading-6 text-slate-300">{journey}</p>
+          </div>
+          <details className="text-sm text-slate-300">
+            <summary className="min-h-11 cursor-pointer py-3 font-semibold text-slate-100">Before you launch</summary>
+            <p>{description}</p><p className="mt-2">{check}</p>
+          </details>
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-700 pt-3">
+            <a href={url} className="min-h-11 py-3 text-sm font-semibold text-cyan-200">{action} →</a>
+            <button type="button" aria-label={(live?"Pause ":"Launch ")+label} role="switch" aria-checked={live} disabled={!!busy||stale}
+              onClick={()=>void update(key,label)}
+              className={"min-h-11 rounded-xl px-5 text-sm font-bold disabled:opacity-60 motion-safe:transition active:scale-95 "+(live?"border border-amber-200/40 text-amber-100":"bg-cyan-300 text-slate-950")}>
+              {busy===key?"Saving…":live?"Pause":"Launch"}
+            </button>
+          </div>
+        </li>
+      })}
     </ul>
   </>
 }

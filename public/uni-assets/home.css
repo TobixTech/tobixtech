@@ -36,3 +36,26 @@ details[open] summary>svg{transform:rotate(90deg)}
 .course-loading i{display:block;height:54px;border-radius:14px;margin-top:14px;background:linear-gradient(105deg,#23bdca12 30%,#23bdca30 50%,#23bdca12 70%);background-size:240% 100%}
 @media(prefers-reduced-motion:no-preference){.course-loading i{animation:course-load 1.6s ease-in-out infinite}}
 @keyframes course-load{from{background-position:100% 0}to{background-position:-80% 0}}
+
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tiles .tile{flex-direction:row;gap:9px;justify-content:center}
+.campus-lead{display:flex;align-items:center;gap:13px;padding:17px;border-radius:20px;background:linear-gradient(110deg,#0d414b,#102936);border:1px solid #25606a}
+.campus-lead small{margin-top:4px;color:#c3e3e8}
+.guide+.guide,.guide+.row,.row+.guide{border-top:1px solid var(--line)}
+.guide .row{padding-bottom:4px}
+.guide details{padding:0 16px 4px 68px;border:0}
+.guide summary,.retry-campus{cursor:pointer;min-height:44px;color:var(--a);font-size:14px;font-weight:650;padding:11px 0}
+.guide summary:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.guide ol{font-size:14px;line-height:1.55;color:var(--muted);margin:0;padding-left:16px}
+.guide li{margin-bottom:8px;padding-left:3px}
+.guide li::marker{color:var(--a);font-weight:bold}
+.guide .link{min-height:44px}
+@media(max-width:365px){.guide details{padding-left:20px}.tiles .tile{flex-direction:column}}
+@media(prefers-reduced-motion:no-preference){.guide details[open] ol{animation:rise .2s ease-out}}
+.campus-lead{margin-top:16px;color:#f1f9fc;background:radial-gradient(ellipse at top right,#155565,transparent 70%),linear-gradient(115deg,#0a373f,#102536)}
+.campus-lead .badge{color:#70f3ec!important;background:#ffffff12}
+.guide summary{list-style:none;display:flex;gap:7px;align-items:center}
+.guide summary::before{content:"+";font-size:18px;width:12px}
+.guide details[open] summary::before{content:"−"}
+.guide+.row+.guide{border-top:1px solid var(--line)}
+.campus-lead>div{flex:1}.campus-lead:hover{border-color:var(--a)}

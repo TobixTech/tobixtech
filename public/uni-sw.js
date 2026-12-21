@@ -1,5 +1,5 @@
 // Only cache standalone public assets. Never intercept sessions, exams or API responses.
-const version='unibix-shell-4'
+const version='unibix-shell-5'
 const files=['/uni','/uni-assets/home.js','/uni-assets/home.css','/uni-assets/app.webmanifest',...[180,192,512].map(n=>'/uni-assets/icon-'+n+'.png')]
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)

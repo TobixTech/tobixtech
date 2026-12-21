@@ -41,7 +41,7 @@ const today=(offset=0)=>new Date(Date.now()+3600000-offset*86400000).toISOString
 function streak(){let n=0,i=days[today()]?.length?0:1;while(days[today(i++)]?.length)n++;return n}
 const count=()=>days[today()]?.length||0
 const nav=[['home','Home'],['cbt','CBT'],['study','Study'],['campus','Campus'],['me','Me']]
-const links=[['#cbt','cbt','Practise'],['#study','study','Library'],['/tobix-ai','ai','TobixAI'],['#campus','campus','Campus']]
+const links=[['#attempts','clock','My attempts'],['/tobix-ai','ai','Ask TobixAI']]
 function home(){
  const hour=new Date().getHours(),n=count(),last=read('uni.last',null)
  const pct=Math.min(100,n*100/3)
@@ -50,7 +50,7 @@ function home(){
  '<div class="tiles">'+links.map(([url,k,label],i)=>'<a class="tile" href="'+url+'">'+badge(k,i)+label+'</a>').join('')+'</div>'+
  (last?bar('Pick up where you left off')+'<div class="card">'+row('#read/'+last.slug,'study',last.title,'Topic '+(last.index+1),1,last.code)+'</div>':'')+
  bar('CBT practice','#cbt')+'<div class="card" id="papers">'+row('#cbt','cbt','Explore practice tests','Search by department or course')+'</div>'+
- bar('Your study space')+'<div class="card">'+row('#saved','saved','Offline guides',saved.length+' saved on this device',3)+row('#attempts','clock','My attempts','Resume or review your results',1)+'</div><div data-features="studyPartners weeklyCbt"></div>'
+ bar('Your study space')+'<div class="card">'+row('#saved','saved','Offline guides',saved.length+' saved on this device',3)+row('/uni/cbt/bookmarks','saved','Saved questions','Revisit bookmarked CBT questions',1)+'</div><div data-features="studyPartners weeklyCbt"></div>'
  if(navigator.onLine)void catalogue('cbt',revision)
 }
 async function api(url){const r=await fetch(url,{signal:AbortSignal.timeout(18000)});if(!r.ok)throw Error();return r.json()}
@@ -89,8 +89,8 @@ function library(key){
  const test=key==='cbt'
  mode=key==='saved'?'saved':'all';limit=20
  main.innerHTML='<div class="eyebrow">FUOYE · '+(test?'Practice':'Reading')+'</div><h1>'+(test?'CBT practice':mode==='saved'?'Saved guides':'Study library')+'</h1><input id="search" type="search" aria-label="Find a course" placeholder="Search by title or course code"><div class="bar"><a href="'+(test?'#attempts':'#'+(mode==='saved'?'study':'saved'))+'">'+(test?'Attempts & results':mode==='saved'?'Browse guides':'Offline guides')+'</a><a href="'+(test?'/uni/cbt/bookmarks':'/study-resources')+'">'+(test?'Bookmarks ':'Full catalogue ')+icon('go',16)+'</a></div><div class="card" id="results"><div class="course-loading" role="status">Loading courses…<i></i><i></i><i></i></div></div>'
- if(test)$('#search').insertAdjacentHTML('afterend','<div data-features="weeklyCbt studyPartners"></div>')
- $('#search').oninput=()=>{limit=20;filter()}
+ if(mode!=='saved')$('#search').insertAdjacentHTML('afterend','<div data-features="'+(test?'weeklyCbt studyPartners':'studyPartners')+'"></div>')
+ $('#search').oninput=()=>{limit=20;const discovery=main.querySelector('[data-features]');if(discovery)discovery.hidden=!!$('#search').value.trim();filter()}
  if(mode==='saved')filter();else void catalogue(key,revision)
 }
 let guide,index
@@ -116,24 +116,53 @@ const services={
  accommodations:['/accommodation','home','Accommodation','Explore hostels and yearly rent',2],
  drops:['/drops','gift','My Drops','Your rewards inbox',3]
 }
-let flags={},lastCheck=0,checking=false
+const paths={
+ studyPartners:['Find a study partner','Choose a course and your preferred study time.','Use Find to invite a course mate, or open Groups to join a study room.','After acceptance, open Pairs to chat or suggest a session.'],
+ weeklyCbt:['View this week’s round','Check the closing time and round rules.','Start when you have time to finish. Submit to see your result and check the leaderboard.'],
+ anonymousTalk:['Open anonymous posts','Read the discussion or write a post.','Other students won’t see your name. Leave out personal details and report harmful posts.'],
+ marketplace:['Browse or sell','Open a listing to ask the seller a question.','Selling? Add your item and price, then submit your draft for review. Never share payment details in a listing.'],
+ accommodations:['Explore hostels','Compare annual rent, location and room details.','Check availability with Tobix before travelling. A request alone does not reserve a room.'],
+ drops:['Check my inbox','Open a gift to check eligibility and expiry.','Follow the claim instructions and check the status in your inbox.']
+}
+let flags={},lastCheck=0,checking=false,flagsFailed=false
+function serviceGuide(key){
+ const [url,k,title,sub,i]=services[key], [label,...steps]=paths[key]
+ return '<section class="guide">'+row(url,k,title,sub,i)+
+ '<details><summary>How it works</summary><ol>'+steps.map(step=>'<li>'+clean(step)+'</li>').join('')+
+ '</ol><a class="link" href="'+url+'">'+label+icon('go',17)+'</a></details></section>'
+}
 function fillServices(){
  for(const slot of document.querySelectorAll('[data-features]')){
-   const rows=slot.dataset.features.split(' ').filter(key=>flags[key]===true).map(key=>row(...services[key])+(key==='accommodations'?row('/accommodation/roommate','me','Roommates','Find a compatible roommate',1):'')).join('')
-   slot.innerHTML=rows?'<div class="card">'+rows+'</div>':''
+   const keys=slot.dataset.features.split(' ').filter(key=>flags[key]===true&&Object.hasOwn(services,key))
+   const tag=keys.join(' ')+(flagsFailed?'!':'')
+   if(slot.dataset.shown===tag)continue
+   slot.dataset.shown=tag
+   const title=slot.dataset.heading
+   const rows=keys.map(key=>(title?serviceGuide(key):row(...services[key]))+(key==='accommodations'?row('/accommodation/roommate','me','Roommates','Find a compatible roommate',1):'')).join('')
+   slot.innerHTML=rows?(title?bar(title):'')+'<div class="card">'+rows+'</div>':''
  }
+ const retry=$('#service-retry')
+ if(retry)retry.hidden=!flagsFailed||!navigator.onLine
 }
 async function refreshFlags(force=false){
  if(checking||document.hidden||!navigator.onLine||(!force&&Date.now()-lastCheck<60000))return
  checking=true
- try{flags=(await api('/api/unibix/features')).features||{}}
- catch{flags={}}
+ try{
+   const result=(await api('/api/unibix/features')).features
+   if(!result)throw Error()
+   flags=navigator.onLine?result:{};flagsFailed=false
+ }catch{flags={};flagsFailed=true}
  finally{checking=false;lastCheck=Date.now();fillServices()}
 }
 function campus(){
- main.innerHTML='<div class="eyebrow">FUOYE · Community</div><h1>Campus</h1>'+
- '<div class="card">'+row('/news','news','Campus news','Updates and announcements')+row('/talk','chat','Talk to Tobix','Join student discussions',1)+row('/tobix-ai','ai','TobixAI','Ask a study question',2)+'</div>'+
- '<div data-features="studyPartners weeklyCbt anonymousTalk marketplace accommodations drops"></div>'
+ main.innerHTML='<div class="eyebrow">FUOYE · Student life</div><h1>Campus</h1>'+
+ '<a class="campus-lead" href="/news">'+badge('news',0)+'<div><b>Campus news</b><small>Read the latest announcements</small></div>'+icon('arrow',17)+'</a>'+
+ '<div class="card">'+row('/talk','chat','Talk to Tobix','Join student discussions',1)+'</div>'+
+ '<div data-features="studyPartners weeklyCbt" data-heading="Study together"></div>'+
+ '<div data-features="anonymousTalk drops" data-heading="Community"></div>'+
+ '<div data-features="accommodations marketplace" data-heading="Housing &amp; trade"></div>'+
+ '<button id="service-retry" hidden class="retry-campus" data-do="features">Couldn’t load campus services. Try again</button>'+
+ bar('Study help')+'<div class="card">'+row('/tobix-ai','ai','TobixAI','Ask about a topic or an exam',2)+'</div>'
 }
 function fold(k,title,label,body,i=0){
  return '<details><summary class="row">'+badge(k,i)+'<span>'+clean(title)+'<small>'+clean(label)+'</small></span>'+icon('arrow',17)+'</summary><div class="inside">'+body+'</div></details>'
@@ -186,8 +215,8 @@ function profile(data,state){
  fold('saved','Bookmarks','Questions and saved guides','<a class="link" href="/uni/cbt/bookmarks">Bookmarked questions →</a><a class="link" href="#saved">Offline guides · '+saved.length+' →</a>',2)+
  fold('cup','Achievements',badges.filter(b=>b[2]>=b[3]).length+' of 7 unlocked',badges.map(([title,desc,n,goal])=>line(title,desc,n>=goal?'✓ Earned':n+'/'+goal)).join(''),3)+
  fold('news','Activity history',history.length+(history.length===1?' active day':' active days'),history.reverse().slice(0,60).map(d=>line(d,'Topics and CBTs',records.get(d))).join('')||'Complete a topic or CBT to start your history.')+
- row('/notification-preferences','bell','Study notifications','Manage email updates',1)+'</div>'+
- '<div class="eyebrow">Account</div><div data-features="drops"></div><div class="card">'+row('/review-support','chat','Review & support','Send feedback or get help',3)+row('#settings','settings','Settings','Profile, downloads and sign out')+'</div>'
+ '</div>'+
+ '<div class="eyebrow">Account</div><div data-features="drops"></div><div class="card">'+row('/notification-preferences','bell','Study notifications','Manage email updates',1)+row('/review-support','chat','Review & support','Send feedback or get help',3)+row('#settings','settings','Settings','Profile, downloads and sign out')+'</div>'
  fillServices()
 }
 async function me(rev){
@@ -269,6 +298,7 @@ document.addEventListener('click',e=>{
  switch(e.target.closest('button')?.dataset.do){
  case 'close':sheet.close();break
  case 'more':limit+=20;filter();break
+ case 'features':void refreshFlags(true);break
  case 'retry':render();break
  case 'logout':void logout(e.target.closest('button'));break
  case 'clear':if(confirm('Remove all downloaded guides and local reading progress?')){for(const k of Object.keys(localStorage))if(k.startsWith('uni.pos.')||[savedKey,progressKey,'uni.last'].includes(k))localStorage.removeItem(k);saved=[];days={};render()}break

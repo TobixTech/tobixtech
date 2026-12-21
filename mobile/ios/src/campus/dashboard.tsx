@@ -21,10 +21,10 @@ const navIcons={home:"home-variant-outline",cbt:"clipboard-text-outline",study:"
 const entries=[
   {view:"talk",title:"Talk to Tobix",body:"Join the campus conversation",icon:"forum-outline",tint:"#A4B8F9"},
   {view:"news",title:"School news",body:"Catch up on FUOYE updates",icon:"newspaper-variant-outline",tint:"#89DEC9"},
-  {view:"housing",title:"Accommodation",body:"Browse available listings",icon:"home-search-outline",tint:"#EBC597"},
+  {view:"housing",title:"Accommodation",body:"Compare yearly rent and check room availability",icon:"home-search-outline",tint:"#EBC597"},
 ] as const
 const services=[
-  {view:"study-partners",title:"Study Partners",body:"Meet course mates, plan sessions and practise CBT",icon:"account-group-outline",tint:"#59DCEC"},
+  {view:"study-partners",title:"Study Partners",body:"Choose a course, then invite a partner or join a group",icon:"account-group-outline",tint:"#59DCEC"},
   {view:"roommates",title:"Roommates",body:"Find a match and chat when you both agree",icon:"account-multiple-outline",tint:"#A4B8F9"},
   {view:"housing-payments",title:"My rentals & payments",body:"Review yearly rentals and payment status",icon:"credit-card-outline",tint:"#EBC597"},
   {view:"tobix-ai",title:"TobixAI",body:"Ask about study and campus life",icon:"robot-outline",tint:"#89DEC9"},
@@ -101,20 +101,33 @@ export function ReadingProgress({chapter,total}:{chapter:number;total:number}){
    <View style={[s.progressFill,{width:`${value/total*100}%`}]}/>
  </View>
 }
-export function CampusOverview({onNavigate,available}:{onNavigate:(view:CampusView)=>void;available?:(view:CampusView)=>boolean}){
+export function CampusOverview({onNavigate,available,market,talk,weekly,drops}:{
+ onNavigate:(view:CampusView)=>void;available?:(view:CampusView)=>boolean;market?:ReactNode;talk?:ReactNode;weekly?:boolean;drops?:()=>void
+}){
+ const academics=services.filter(e=>(e.view==="study-partners"||e.view==="tobix-ai")&&available?.(e.view))
+ const homes=[...entries,...services].filter(e=>["housing","roommates","housing-payments"].includes(e.view)&&available?.(e.view))
+ const community=entries.filter(e=>e.view!=="housing")
+ const rows=(list:ReadonlyArray<(typeof entries)[number]|(typeof services)[number]>)=>list.map((entry,i)=>
+   <CampusRow key={entry.view} {...entry} divider={i>0} onPress={()=>onNavigate(entry.view)}/>)
  return <CampusPage>
-   <View style={s.group}>{entries.filter(entry=>entry.view!=="housing"||available?.("housing")).map((entry,i)=><CampusRow key={entry.view} {...entry} divider={i>0} onPress={()=>onNavigate(entry.view)}/>)}</View>
-   <CampusServices onNavigate={onNavigate} available={available}/>
+   {!!(academics.length||weekly)&&<>
+    <Text accessibilityRole="header" style={s.sectionTitle}>Study together</Text>
+    <View style={s.group}>{rows(academics)}
+     {weekly&&<CampusRow title="Weekly CBT challenge" body="Open CBT to see this week’s round and rankings" icon="trophy-outline" tint={colors.warning} divider={!!academics.length} onPress={()=>onNavigate("cbt")}/>}
+    </View>
+   </>}
+   <Text accessibilityRole="header" style={s.sectionTitle}>Community</Text>
+   <View style={s.group}>{rows(community)}
+    {drops&&<CampusRow title="My Drops" body="Open your inbox to check and claim gifts" icon="gift-outline" tint={colors.cyan} divider onPress={drops}/>}
+   </View>
+   {talk}
+   {!!homes.length&&<>
+    <Text accessibilityRole="header" style={s.sectionTitle}>Housing</Text>
+    <View style={s.group}>{rows(homes)}</View>
+   </>}
+   {market}
    <CampusSponsorCard/>
  </CampusPage>
-}
-function CampusServices({onNavigate,available}:{onNavigate:(view:CampusView)=>void;available?:(view:CampusView)=>boolean}){
- const visible=services.filter(entry=>available?.(entry.view))
- if(!visible.length)return null
- return <>
-   <Text accessibilityRole="header" style={s.sectionTitle}>Campus services</Text>
-   <View style={s.group}>{visible.map((entry,i)=><CampusRow key={entry.view} {...entry} divider={i>0} onPress={()=>onNavigate(entry.view)}/>)}</View>
- </>
 }
 function CampusRow({title,body,icon,tint,divider,onPress}:{title:string;body:string;icon:Symbol;tint:string;divider:boolean;onPress:()=>void}){
  return <Pressable accessibilityRole="button" onPress={onPress} style={({pressed})=>[s.row,divider&&s.divider,pressed&&s.pressed]}>

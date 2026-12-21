@@ -49,7 +49,7 @@ export function Board({request,open,signIn,subscribe,initialAlert}:{initialAlert
        else if(data.circles?.some(g=>!g.joined))go("Groups")
        else if(data.connections.some(p=>p.slot))go("Partners")
      }
-     if(action!=="status")setInfo(({circle:"Group created. Open your room to plan a session.",enrol:"You joined the group.",save:"Matching is on.",invite:"Request sent.",accept:"Connected. Plan a session together.",report:"Report sent. This student is blocked.",add:"Group invitation sent.",leave:"You’ve left Study Partners."} as Record<string,string>)[action]||"Updated.")
+     if(action!=="status")setInfo(({circle:"Group created. Open your room to plan a session.",enrol:"You joined the group.",save:"Matching is on. Invite a course mate or explore a group.",invite:"Request sent.",accept:"Connected. Plan a session together.",report:"Report sent. This student is blocked.",add:"Group invitation sent.",leave:"You’ve left Study Partners."} as Record<string,string>)[action]||"Updated.")
      return true
    }catch(e){
      if(c.signal.aborted)return false
@@ -115,7 +115,10 @@ export function Board({request,open,signIn,subscribe,initialAlert}:{initialAlert
      <Section title="Suggested course mates" count={d.matches.length}/>
      <Line muted>Matched by course, level and study routine. Your marks stay private.</Line>
      <Action label="Explore study groups  →" onPress={()=>go("Groups")}/>
-     {!d.matches.length&&<Box card><Line>No new matches yet. Add another course in Setup or check your requests.</Line></Box>}
+     {!d.matches.length&&<Box card><Line>No new matches yet. Try another course or check your invitations.</Line>
+       <Action label="Edit my courses" onPress={()=>go("Settings")}/>
+       <Action label="Check invitations" onPress={()=>go("Requests")}/>
+     </Box>}
      {d.matches.map(p=><Box key={p.id} card>
 
        <PartnerIdentity name={p.alias} score={p.score} detail={p.department+" · "+p.level+" Level"}/>

@@ -214,7 +214,6 @@ function CampusWorkspaceContent({profile,profileActions,delivery,onAiChatVisibil
      {view==="home"&&<CampusDashboard partners={partners} home={home} online={online} ai={!!tobixAi} weekly={!!payments&&features.weeklyCbt}
        onExam={exam=>{setCbtNotice(undefined);pick(prev=>({exam,key:prev.key+1}));navigate("cbt")}}
        onNews={id=>{setOpeningNotice({id,tap:Date.now()});setAlerts(true)}} displayName={profile.displayName} onNavigate={navigate} resume={resume} onResume={onResume}/>}
-     {!alerts&&!contentHeld&&profile.campus==="fuoye"&&payments&&features.marketplace&&view==="campus"&&<CampusBatchEntry key="market" gateway={payments} feature="marketplace"/>}
      {!alerts&&!contentHeld&&profile.campus==="fuoye"&&payments&&features.anonymousTalk&&view==="talk"&&<CampusBatchEntry key="anon" gateway={payments} feature="anonymous-talk"/>}
      {view==="study-partners"&&partners&&payments&&<StudyPartners key={String(initialStudy?.id)+String(initialStudy?.pane)} initialAlert={initialStudy} gateway={payments} back={()=>navigate("campus")} open={(course,learn)=>{
        const query=course.replace(/([A-Z])([0-9])/,"$1 $2")
@@ -222,7 +221,11 @@ function CampusWorkspaceContent({profile,profileActions,delivery,onAiChatVisibil
        if(learn)setResumeGuide({course:query,key:Date.now()})
        else {setCbtNotice(undefined);pick(prev=>({key:prev.key+1,course:query}))}
      }}/>}
-     {view==="campus"&&<CampusOverview onNavigate={navigate} available={available}/>}
+     {view==="campus"&&<CampusOverview onNavigate={navigate} available={available}
+       weekly={!!payments&&features.weeklyCbt}
+       drops={payments&&profile.campus==="fuoye"?openWeeklyDrops:undefined}
+       market={!alerts&&!contentHeld&&profile.campus==="fuoye"&&payments&&features.marketplace&&<CampusBatchEntry key="market" gateway={payments} feature="marketplace"/>}
+       talk={!alerts&&!contentHeld&&profile.campus==="fuoye"&&payments&&features.anonymousTalk&&<CampusBatchEntry key="anon" gateway={payments} feature="anonymous-talk"/>}/>}
      {showCatalogue&&!exams&&cbtTools}
      {showCatalogue&&!exams&&payments&&features.weeklyCbt&&<WeeklyCbt gateway={payments} account={profile.email} onOpenDrops={openWeeklyDrops}/>}
      {cbtNotice?.event&&payments&&<View accessibilityElementsHidden={!showCbtNotice} importantForAccessibility={showCbtNotice?"auto":"no-hide-descendants"} style={showCbtNotice?s.content:s.hidden}><CbtNoticeScreen key={cbtNotice.at} event={cbtNotice.event} gateway={payments} onDismiss={dismissCbtNotice}

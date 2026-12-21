@@ -1,6 +1,6 @@
 
 import {useCallback,useState} from "react"
-import { Modal } from "react-native"
+import { Modal,View,Text } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context"
 import { Button } from "../ui"
 import { colors } from "../theme"
@@ -18,7 +18,11 @@ export function CampusBatchEntry({gateway,feature}:{gateway:SchoolGateway;featur
    return r.id
  },[market])
  return <>
-   <Button label={feature==="anonymous-talk"?"Anonymous Tobix Talk":"Buy/Sell marketplace"} onPress={()=>setOpen(true)}/>
+   <View style={{backgroundColor:colors.bg,borderRadius:20,borderWidth:1,borderColor:colors.muted,padding:16,gap:10}}>
+     <Text style={{fontWeight:"700",fontSize:18,color:colors.cyan}}>{feature==="anonymous-talk"?"Anonymous Talk":"Marketplace"}</Text>
+     <Text style={{fontSize:15,lineHeight:22,color:colors.muted}}>{feature==="anonymous-talk"?"Read posts or ask a question without showing your name to other students. Leave out identifying details.":"Browse student listings or start a draft. Staff review your listing before it appears."}</Text>
+     <Button label={feature==="anonymous-talk"?"Open anonymous posts":"Browse or sell an item"} onPress={()=>setOpen(true)}/>
+   </View>
    <Modal visible={open} onRequestClose={()=>setOpen(false)} animationType="slide">
      <SafeAreaView style={{flex:1,backgroundColor:colors.bg}}>
        {open&&(feature==="anonymous-talk"?<AnonymousTalkScreen request={talk} onBack={()=>setOpen(false)}/>:<MarketplaceScreen request={market} onBack={()=>setOpen(false)} newDraftId={newDraftId}/>)}
