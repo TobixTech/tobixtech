@@ -283,6 +283,59 @@
           "https://www.nist.gov/pml/owm/si-units-length"
         ]
       }
+    },
+    {
+      "lane": "0920",
+      "code": "GLY 208",
+      "official_title": "Principles of Stratigraphy",
+      "department": "Geophysics",
+      "exam": "61920800-1221-4a91-8208-000000000002",
+      "resource": "61920800-1221-4a91-8208-000000000003",
+      "slug": "gly-208-principles-of-stratigraphy",
+      "level": 200,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/gly-208-principles-of-stratigraphy",
+      "frozen": true,
+      "catalog_ids": [
+        "35b4b0b9-0c00-405d-97a0-308411b5b892"
+      ],
+      "questions": 100,
+      "digest": "a3bfca2a595701424f744df113796214",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "6c9eab71f78d591f29ca528f8f614a7e",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-geophysics/",
+      "scope": "Exact verified FUOYE Geophysics 200L second semester, 2 units. Independent introductory-to-intermediate practice on relative order, stratigraphic units, section interpretation and correlation; not existing past questions or an official detailed syllabus.",
+      "topics": [
+        "Relative order",
+        "Contacts and unconformities",
+        "Lithostratigraphy",
+        "Field sections",
+        "Depositional patterns",
+        "Fossil ranges and biozones",
+        "Chronostratigraphy and geochronology",
+        "Event markers and correlation uncertainty",
+        "Sequence architecture",
+        "Correlating measured sections and logs"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-21 07:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "gly-208-principles-of-stratigraphy-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "eb28af08df1daaa62f88d4b16177bf14",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-geophysics/",
+          "https://ngmdb.usgs.gov/Geolex/resources/docs/NACSN_Code_2021.pdf"
+        ]
+      }
     }
   ]
 }
