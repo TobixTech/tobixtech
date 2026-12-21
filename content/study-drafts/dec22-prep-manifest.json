@@ -345,6 +345,61 @@
         "verified_offline_questions": 20,
         "verified_catalog_link": true
       }
+    },
+    {
+      "lane": "0920",
+      "code": "SED 106",
+      "official_title": "Human Growth and Development",
+      "department": "Chemistry Education",
+      "exam": "5ed10600-1222-4a06-8106-000000000002",
+      "resource": "5ed10600-1222-4a06-8106-000000000003",
+      "slug": "sed-106-human-growth-and-development",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "5ed10600-1222-4a06-8106-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-chemistry-education/",
+      "scope": "Exact Chemistry Education second-semester 100L elective, 3 units. Original representative lifespan development practice, not detailed official syllabus or past questions.",
+      "questions": 100,
+      "digest": "893dc2ee6d23d4caee8575ff53001b77",
+      "reader_md5": "38b5efa73af519fe50d634390da6bb1f",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/sed-106-human-growth-and-development",
+      "offline": {
+        "pack_id": "sed-106-human-growth-and-development-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "92bf886c2e742b9dc643669990f9d18f",
+        "content_sources": [
+          "https://openstax.org/books/lifespan-development/pages/1-1-psychology-and-human-development"
+        ]
+      },
+      "topics": [
+        "Developmental reasoning",
+        "Research and evidence",
+        "Infancy and early action",
+        "Language and thought",
+        "Social and emotional learning",
+        "Middle childhood and school",
+        "Adolescence and identity",
+        "Adulthood and adaptation",
+        "Context, culture and support",
+        "Observation and responsible interpretation"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true
+      }
     }
   ],
   "lane_counts": {
@@ -353,7 +408,7 @@
       "target": 10
     },
     "0920": {
-      "verified_private": 2,
+      "verified_private": 3,
       "target": 50
     }
   },
