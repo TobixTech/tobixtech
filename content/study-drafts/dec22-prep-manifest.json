@@ -400,6 +400,51 @@
         "verified_offline_questions": 20,
         "verified_catalog_link": true
       }
+    },
+    {
+      "lane": "0920",
+      "code": "LIS 118",
+      "official_title": "Library and Information Centres Visits",
+      "department": "Library And Information Science",
+      "exam": "11812222-1222-4a18-8118-000000000002",
+      "resource": "11812222-1222-4a18-8118-000000000003",
+      "slug": "lis-118-library-and-information-centres-visits",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "11812222-1222-4a18-8118-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-library-and-information-science-education/",
+      "scope": "Exact Library and Information Science 100L second semester compulsory 2-unit course. Original practice for field observation, not a replacement for required visits or official past questions.",
+      "questions": 100,
+      "digest": "be8e2a88e747fafe23e920c48814cf20",
+      "reader_md5": "58403b390a635d14403b3fe391aee4b4",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/lis-118-library-and-information-centres-visits",
+      "offline": {
+        "pack_id": "lis-118-library-and-information-centres-visits-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "2ec00951f7707a99723a5ccc97e492a3",
+        "content_sources": [
+          "https://fuoye.edu.ng/fuoye-library/",
+          "https://alise.org/page/Guidelines-Student-Field-Experiences",
+          "https://www.ala.org/rusa/resources/guidelines/professional"
+        ]
+      },
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true
+      }
     }
   ],
   "lane_counts": {
@@ -408,7 +453,7 @@
       "target": 10
     },
     "0920": {
-      "verified_private": 3,
+      "verified_private": 4,
       "target": 50
     }
   },
