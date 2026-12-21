@@ -240,5 +240,28 @@
   "notes": [
     "Dec 21 records are not carried into these lanes. All three publication flags false. No signed-in offline download tested.",
     "The 100L candidate list is dominated by unverified aliases; do not recreate or count those as new sets."
+  ],
+  "incomplete_candidates": [
+    {
+      "lane": "0900",
+      "code": "MTH 105",
+      "official_title": "Introduction to Mathematics",
+      "department": "Water Resources Management And Agrometeorology",
+      "level": 100,
+      "semester": "first",
+      "catalog_id": "140b1f6f-53e6-461a-bfd0-f25ec6b50974",
+      "source": "https://wra.fuoye.edu.ng/programs/",
+      "candidate_only": true,
+      "scope": "Official placement, representative mathematical foundations only; full departmental topic list not established. No alias or other department mapping.",
+      "offline": {
+        "pack_id": "mth-105-wra-introduction-to-mathematics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private",
+        "digest": "d34911622ecb194d1a0345ab04332de8",
+        "academic_source": "https://openstax.org/books/college-algebra-2e/pages/2-key-concepts"
+      },
+      "next": "Independently author and verify separate online bank and paired ten-section reader; not yet part of release counts."
+    }
   ]
 }
