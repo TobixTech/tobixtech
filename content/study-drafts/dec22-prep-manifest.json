@@ -54,6 +54,7 @@
         "offline_published": false,
         "exact_content_readback": true,
         "verified_online_questions": 100,
+        "catalog_question_count": 100,
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
       }
@@ -108,6 +109,7 @@
         "offline_published": false,
         "exact_content_readback": true,
         "verified_online_questions": 100,
+        "catalog_question_count": 100,
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
       }
@@ -164,6 +166,7 @@
         "offline_published": false,
         "exact_content_readback": true,
         "verified_online_questions": 100,
+        "catalog_question_count": 100,
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
       }
@@ -218,6 +221,7 @@
         "offline_published": false,
         "exact_content_readback": true,
         "verified_online_questions": 100,
+        "catalog_question_count": 100,
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
       }
