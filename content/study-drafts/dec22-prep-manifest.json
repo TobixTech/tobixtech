@@ -513,6 +513,62 @@
         "verified_offline_questions": 20,
         "verified_catalog_link": true
       }
+    },
+    {
+      "lane": "0920",
+      "code": "CSH 202",
+      "official_title": "Principles of Crop Production",
+      "department": "Agricultural Economics And Extension",
+      "exam": "c5202000-1222-4c52-8202-000000000002",
+      "resource": "c5202000-1222-4c52-8202-000000000003",
+      "slug": "csh-202-principles-of-crop-production",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "1e378780-f0ef-43d4-9e3e-6abda96386d4"
+      ],
+      "source": "https://aee.fuoye.edu.ng/programs/",
+      "scope": "Exact AEE 200L second-semester placement. Representative academic crop production, not official past questions or detailed syllabus.",
+      "questions": 100,
+      "digest": "814c025db05b644aab6b694df2bd90b2",
+      "reader_md5": "3b5f9cd810dbfa2cfa862799c7831171",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/csh-202-principles-of-crop-production",
+      "offline": {
+        "pack_id": "csh-202-principles-of-crop-production-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "c327995c047b1ceb692fd43e4012d167",
+        "content_sources": [
+          "https://www.fao.org/conservation-agriculture/in-practice/soil-organic-cover/en/",
+          "https://www.fao.org/family-farming/detail/en/c/1619244/"
+        ]
+      },
+      "topics": [
+        "Site and crop selection",
+        "Seed and establishment",
+        "Plant arrangement",
+        "Soil cover and preparation",
+        "Nutrient management",
+        "Water and drainage",
+        "Weed and crop health monitoring",
+        "Cropping systems",
+        "Harvest and storage",
+        "Farm records and comparisons"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true
+      }
     }
   ],
   "lane_counts": {
@@ -521,7 +577,7 @@
       "target": 10
     },
     "0920": {
-      "verified_private": 5,
+      "verified_private": 6,
       "target": 50
     }
   },
