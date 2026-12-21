@@ -18,6 +18,7 @@ async function run(){
  await db.exec(readFileSync('scripts/semester-managed-holds.sql','utf8'))
  await db.exec(readFileSync('supabase/migrations/20261221000300_plus_staff_adjustments.sql','utf8'))
  const adjust=(op,units=1,ticket=id(),uid=user)=>one("plus_adjust($1,$2,$3,$4,'verified support request',$5)",other,uid,op,units,ticket)
+ await db.exec(readFileSync("supabase/migrations/20261221000400_plus_operations.sql","utf8"))
  const access=()=>one('plus_access($1)',user)
  for(const role of ['anon','authenticated']){
   await db.exec('set role '+role)
@@ -54,8 +55,10 @@ async function run(){
  assert.equal((await access()).sets,1)
  const ref=await one('(plus_checkout($1)).ref',user)
  assert.equal(await one('(plus_checkout($1)).ref',user),ref)
+ assert.equal((await one("plus_operations()")).collected,0)
  const settle=n=>one("plus_settle($1,$2,'tx',100)",ref,n)
  assert.equal(await settle(100),false);assert(await settle(250000))
+ assert.equal((await one("plus_operations()")).collected,2500)
  const expiry=(await access()).expires
  assert(await settle(250000));assert.equal((await access()).expires,expiry)
  await assert.rejects(adjust("revoke"),/no staff grant/)

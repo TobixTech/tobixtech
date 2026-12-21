@@ -42,16 +42,29 @@ function streak(){let n=0,i=days[today()]?.length?0:1;while(days[today(i++)]?.le
 const count=()=>days[today()]?.length||0
 const nav=[['home','Home'],['cbt','CBT'],['study','Study'],['campus','Campus'],['me','Me']]
 const links=[['#attempts','clock','My attempts'],['/tobix-ai','ai','Ask TobixAI']]
+async function displayPass(rev){
+ const node=$('#home-pass')
+ if(!node||!navigator.onLine)return
+ try{
+  const r=await fetch('/api/plus',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op:'summary'}),cache:'no-store',signal:AbortSignal.timeout(8000)})
+  if(!r.ok)return
+  const a=await r.json()
+  if(rev!==revision||!a.level)return
+  const title=a.level==='Preview'?'Plus · Free preview':a.level==='Trial'?'Plus · '+a.trialDays+'-day trial':a.level
+  const expires=a.expires?'Until '+new Date(a.expires).toLocaleDateString('en-GB',{timeZone:'Africa/Lagos',day:'numeric',month:'short',year:'numeric'}):a.sales?'Daily allowances':'No payment required'
+  node.innerHTML='<a class="pass-link" href="/plus">'+badge('cup',2)+'<span><b>UniBix '+clean(title)+'</b><small>'+clean(expires)+' · '+(a.ai==null?'Standard AI limits':clean(a.ai)+' AI credits left')+'</small><strong>See my plan '+icon('go',15)+'</strong></span></a>'
+ }catch{}
+}
 function home(){
  const hour=new Date().getHours(),n=count(),last=read('uni.last',null)
  const pct=Math.min(100,n*100/3)
  main.innerHTML='<div class="eyebrow">'+new Date().toLocaleDateString('en-NG',{weekday:'long',day:'numeric',month:'long'})+' · FUOYE</div><h1>Good '+(hour<12?'morning':hour<17?'afternoon':'evening')+(name?', '+clean(name):'')+'</h1>'+
- '<section class="hero"><div class="group"><div><div class="eyebrow">Daily goal</div><h2>'+(n>=3?'Goal reached!':'Study 3 topics')+'</h2><small>In your UniBix reader</small><div class="chip">'+icon('fire',18)+streak()+' day streak</div></div><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" stroke="#ffffff22" stroke-width="7" fill="none"/><circle cx="50" cy="50" r="43" pathLength="100" stroke="#70f3ec" stroke-width="7" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="'+(100-pct)+'" fill="none"/></svg><div><strong>'+n+'</strong> / 3<small>TOPICS</small></div></div></div><a class="btn" href="'+(last?'#read/'+clean(last.slug):'#study')+'">'+(last?'Continue reading':'Choose a guide')+icon('go',18)+'</a></section>'+
+ '<div id="home-pass"></div><section class="hero"><div class="group"><div><div class="eyebrow">Daily goal</div><h2>'+(n>=3?'Goal reached!':'Study 3 topics')+'</h2><small>In your UniBix reader</small><div class="chip">'+icon('fire',18)+streak()+' day streak</div></div><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" stroke="#ffffff22" stroke-width="7" fill="none"/><circle cx="50" cy="50" r="43" pathLength="100" stroke="#70f3ec" stroke-width="7" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="'+(100-pct)+'" fill="none"/></svg><div><strong>'+n+'</strong> / 3<small>TOPICS</small></div></div></div><a class="btn" href="'+(last?'#read/'+clean(last.slug):'#study')+'">'+(last?'Continue reading':'Choose a guide')+icon('go',18)+'</a></section>'+
  '<div class="tiles">'+links.map(([url,k,label],i)=>'<a class="tile" href="'+url+'">'+badge(k,i)+label+'</a>').join('')+'</div>'+
  (last?bar('Pick up where you left off')+'<div class="card">'+row('#read/'+last.slug,'study',last.title,'Topic '+(last.index+1),1,last.code)+'</div>':'')+
  bar('CBT practice','#cbt')+'<div class="card" id="papers">'+row('#cbt','cbt','Explore practice tests','Search by department or course')+'</div>'+
- bar('Your study space')+'<div class="card">'+row('#saved','saved','Offline guides',saved.length+' saved on this device',3)+row('/uni/cbt/bookmarks','saved','Saved questions','Revisit bookmarked CBT questions',1)+'</div><div data-features="studyPartners weeklyCbt"></div>'
- if(navigator.onLine)void catalogue('cbt',revision)
+ '<div data-features="anonymousTalk marketplace accommodations drops" data-heading="Explore Campus"></div>'+bar('Your study space')+'<div class="card">'+row('#saved','saved','Offline guides',saved.length+' saved on this device',3)+row('/uni/cbt/bookmarks','saved','Saved questions','Revisit bookmarked CBT questions',1)+'</div><div data-features="studyPartners weeklyCbt"></div>'
+ if(navigator.onLine){void displayPass(revision);void catalogue('cbt',revision)}
 }
 async function api(url){const r=await fetch(url,{signal:AbortSignal.timeout(18000)});if(!r.ok)throw Error();return r.json()}
 function paper(e,i){return row('/uni/cbt/'+encodeURIComponent(e.id),'cbt',e.title,e.total_questions+' questions · '+e.duration_minutes+' min',i,e.course_code)}
@@ -138,7 +151,7 @@ function fillServices(){
    if(slot.dataset.shown===tag)continue
    slot.dataset.shown=tag
    const title=slot.dataset.heading
-   const rows=keys.map(key=>(title?serviceGuide(key):row(...services[key]))+(key==='accommodations'?row('/accommodation/roommate','me','Roommates','Find a compatible roommate',1):'')).join('')
+   const rows=title==='Explore Campus'&&keys.length?row('#campus','campus','Campus services',keys.map(k=>services[k][2]).join(' · ')):keys.map(key=>(title&&title!=='Explore Campus'?serviceGuide(key):row(...services[key]))+(key==='accommodations'?row('/accommodation/roommate','me','Roommates','Find a compatible roommate',1):'')).join('')
    slot.innerHTML=rows?(title?bar(title):'')+'<div class="card">'+rows+'</div>':''
  }
  const retry=$('#service-retry')

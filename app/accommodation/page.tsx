@@ -166,6 +166,7 @@ export default async function AccommodationPage() {
         </Link>
         <AccommodationStudyLink />
       </div>
+      <div className="mx-auto max-w-6xl px-4 pt-4"><Link className="inline-flex min-h-11 items-center text-sm font-semibold text-cyan-500" href="/plus?view=rentals#rentals">Track my Tobix enquiries →</Link></div>
       <AccommodationClient managed={managed} accommodations={listings} sharedBookingEnabled={process.env.UNIBIX_SHARED_BOOKING_INTAKE_ENABLED === "1"} />
     </>
   )

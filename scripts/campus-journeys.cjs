@@ -14,6 +14,7 @@ async function run(){
   p.on('pageerror',x=>errors.push(x.message))
   await p.route('**/*',route=>{
     const path=new URL(route.request().url()).pathname
+    if(path==='/api/plus')return route.fulfill({json:{level:'Preview',sales:false,sets:null,ai:7}})
     if(path==='/uni')return route.fulfill({body:html,contentType:'text/html'})
     if(/^\/uni-assets\/(home\.(js|css)|icon-180.png)$/.test(path))return route.fulfill({path:'public'+path})
     if(path==='/api/unibix/features')return features?route.fulfill({json:{features}}):route.fulfill({status:503})
@@ -49,6 +50,9 @@ async function run(){
     await p.locator('a[href="/study-partners"]').first().waitFor()
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   }
+  await p.locator('#home-pass a').waitFor()
+  assert.match(await p.locator('#home-pass').innerText(),/Free preview/)
+  if(width===390&&process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/UniBix-Home.png',animations:'disabled'})
   assert.deepEqual(errors,[])
   console.log(width,"six individual flags, combined, paused, retry and navigation passed")
   await p.close()

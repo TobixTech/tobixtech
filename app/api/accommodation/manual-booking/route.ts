@@ -88,6 +88,10 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "We could not check your booking code. Please try again." }, { status: 500 })
   }
 
+  if (!existingCode && process.env.UNIBIX_CENTRE_ENABLED==="1") {
+    const {policy}=await import("@/lib/revenue/core")
+    if((await policy())?.rentals)return NextResponse.json({error:"Check availability with Tobix and complete the inspection before requesting approval."},{status:409})
+  }
   const bookingOptions = { authUserId: user.id, profileName: occupantName }
 
   if (existingCode) {

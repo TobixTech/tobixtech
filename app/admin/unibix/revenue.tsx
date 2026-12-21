@@ -108,7 +108,7 @@ export default async function Revenue({query}:{query:Promise<Record<string,strin
  const offset=Math.min(100000,Math.max(0,parseInt(String(params.offset),10)||0))
  const list=source?await db.from(source).select(tab==="Payments"?"ref,amount,status,kind,created_at,paid_at,fee":tab==="Rentals"?"*,accommodations(name)":tab==="Departments"?"*,plus_invites(count)":"*").order(tab==="Costs"?"paid_on":tab==="Rentals"?"updated_at":"created_at",{ascending:false}).range(offset,offset+19).overrideTypes<Record<string,any>[],{merge:false}>():null
  const conversations=tab==="Rentals"&&list?.data?.length?await db.from("plus_messages").select("*").in("visit",list.data.map(r=>r.id)).order("created_at",{ascending:false}).limit(200):null
- const {data:stats}=tab==="Overview"?await db.rpc("plus_summary"):{data:null}
+ const [{data:stats},{data:metrics}]=tab==="Overview"?await Promise.all([db.rpc("plus_summary"),db.rpc("plus_operations")]):[{data:null},{data:null}]
  return <div className="space-y-5">
    <section className="rounded-3xl border border-cyan-300/25 bg-gradient-to-br from-teal-950 to-slate-950 p-5 text-white">
     <p className="text-xs font-bold uppercase tracking-widest text-cyan-200">UniBix Plus · {p.sales?"Sales live":"Sales off"}</p>
@@ -117,6 +117,21 @@ export default async function Revenue({query}:{query:Promise<Record<string,strin
    </section>
    <nav className="flex flex-wrap gap-2">{tabs.map(t=><a key={t} className={tab===t?action:"rounded-xl border border-slate-700 px-4 py-3 text-sm hover:border-cyan-300"} href={path+"?tab="+t}>{t==="Access"?"Pricing & limits":t}</a>)}</nav>
    {params.status&&<p role="status" className="rounded-xl bg-slate-800 p-3">{params.status==="saved"?"Confirmed.":"Could not confirm. Check the details and refresh before retrying."}</p>}
+   {tab==="Overview"&&(metrics?<section className={card}>
+     <h2 className="text-xl font-bold">Needs attention</h2>
+     <div className={grid}>
+      <a href={path+"?tab=Payments"} className="rounded-2xl border border-amber-300/30 p-4 text-amber-200">{metrics.overdue} unconfirmed for 30+ minutes →</a>
+      <a href={path+"?tab=Rentals"} className="rounded-2xl border border-cyan-300/30 p-4">{metrics.checking} availability checks · {metrics.inspections} inspections · {metrics.awaiting_hold} awaiting holds · {metrics.expired} expired holds →</a>
+      <a href="/admin/unibix/housing" className="rounded-2xl border border-cyan-300/30 p-4">{metrics.requests} rental approvals waiting →</a>
+     </div>
+     <h3 className="font-bold">Subscription checkouts · Last 30 days</h3>
+     <p className="text-2xl font-semibold text-cyan-200">{metrics.opened?Math.round(100*metrics.settled/metrics.opened)+"% confirmed":"No checkouts yet"}</p>
+     <p>{metrics.settled} paid of {metrics.opened} started · {metrics.refunded} refunded · {ngn(metrics.collected||0)} confirmed</p>
+     <p className="text-sm text-slate-300">Unfinished checkouts are excluded from revenue. A pending order does not prove payment.</p>
+     <h3 className="font-bold">Current access</h3>
+     <p>{metrics.paying} paying · {metrics.sponsored} sponsored · {metrics.grants} complimentary grants · {metrics.expiring} expiring within seven days</p>
+     <div className="flex flex-wrap gap-4 text-cyan-200 underline"><a href="/admin?section=ads">Manage sponsorships</a><a href="/admin/unibix/features">Campus launches</a><a href="/admin/unibix/activation">Subscription controls</a></div>
+   </section>:<p>Operational totals unavailable.</p>)}
    {tab==="Overview"&&(stats?<section className={card}>
      <div className="flex flex-wrap justify-between gap-2"><h2 className="text-xl font-bold">This month · Lagos</h2><span className="text-cyan-200">{p.sales?"Sales enabled":"Complimentary preview"}</span></div>
      <div className={grid}>{Object.entries({Collections:ngn(stats.gross),"Gateway fees":ngn(stats.fees),"Recorded expenses":ngn(stats.costs),"Cash after fees and expenses":ngn(stats.net),"Active passes":stats.active,"Pending payments":stats.pending,"New sets metered":stats.sets,"AI calls":stats.calls,"Failed AI calls":stats.failed}).map(([k,v])=><div key={k} className="rounded-2xl border border-slate-700 bg-slate-950 p-4"><div className="text-xs text-slate-300">{k}</div><strong className="text-2xl">{String(v)}</strong></div>)}</div>
@@ -179,6 +194,7 @@ export default async function Revenue({query}:{query:Promise<Record<string,strin
    </form>}
    {list?.error?<p role="alert">Couldn’t load records.</p>:list?.data?.length===0?<p>No entries here yet.</p>:list?.data?.map(row=><article className={card+" break-words"} key={row.id||row.ref}>
      {tab==="Payments"&&<><p>{row.kind} · {ngn(row.amount)} · {row.status}</p><code className="break-all text-xs">{row.ref}</code>
+       <p className="text-sm text-slate-300">Opened {new Date(row.created_at).toLocaleString("en-GB",{timeZone:"Africa/Lagos"})} WAT · {row.status==="paid"?"Fee "+ngn(row.fee/100)+" · Net "+ngn(row.amount-row.fee/100):"Excluded from collections"}</p>
        {row.status==="pending"&&<form action={save}>{key}<input type="hidden" name="ref" value={row.ref}/><button className={action} name="op" value="verify">Recheck with KoraPay</button></form>}</>}
      {tab==="Departments"&&<><p>{row.department} · {row.plus_invites?.[0]?.count} joined · {row.seats} funded seats</p>
        <a className="block break-all text-cyan-200" href={"/plus?group="+row.id}>https://tobixfuoye.com.ng/plus?group={row.id}</a>
@@ -188,6 +204,7 @@ export default async function Revenue({query}:{query:Promise<Record<string,strin
      {tab==="Rentals"&&<>
        <h3 className="text-lg font-bold">{row.accommodations?.name} · {row.mode} · {row.status}</h3>
        <p>Request {row.id}</p>
+       {!p.rentals&&<p className="text-amber-200">Managed enquiries are paused. <a className="underline" href="/admin/unibix/activation">Review activation</a></p>}
        {conversations?.data?.filter(m=>m.visit===row.id).reverse().map(m=><p key={m.id} className={m.internal?"text-amber-200":"text-slate-200"}>{m.internal?"Private staff note":m.staff?"Tobix":"Student"} — {m.message}</p>)}
        <form action={save} className="space-y-2">{key}<input type="hidden" name="visit" value={row.id}/><textarea className={input} aria-label="Reply" placeholder="Message or internal note" name="message" required maxLength={1200}/>
          <label className="block"><input type="checkbox" name="internal"/> Private staff note</label>
@@ -203,7 +220,7 @@ export default async function Revenue({query}:{query:Promise<Record<string,strin
          {row.status==="inspection"&&<input className={input} name="price" placeholder="Listed annual rent before fees (₦)" type="number" min="1"/>}
          {row.status==="approved"&&<input className={input} name="hours" placeholder="Confirmed hold in hours" type="number" min="1" max="48"/>}
          <textarea className={input} name="note" placeholder={row.status==="inspection"?"Inspection summary visible to student":"Internal confirmation record"}/>
-         <button className={action} name="op" value="visit">Update enquiry</button>
+         <button disabled={!p.rentals} className={action+" disabled:opacity-40"} name="op" value="visit">Update enquiry</button>
        </form>
      </>}
    </article>)}

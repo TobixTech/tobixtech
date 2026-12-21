@@ -11,7 +11,7 @@ export function reply(value:unknown,status=200){
 export async function service(who:{userId:string,email:string},body:Record<string,unknown>){
  // This mode runs without any ledger, gateway, entitlement or rental queries.
  if(previewOnly()){
-   if(body.op!=="access")return reply({error:"Payments and changes are unavailable in preview."},403)
+   if(body.op!=="access"&&body.op!=="summary")return reply({error:"Payments and changes are unavailable in preview."},403)
    return reply({level:"Preview",sales:false,sets:null,ai:null,chapters:null,session:null,
      departments:false,rentals:false,rewards:false,payments:[]})
  }
@@ -20,12 +20,16 @@ export async function service(who:{userId:string,email:string},body:Record<strin
  const p=await policy()
  const fail=()=>reply({error:"This action is unavailable. Refresh and try again."},409)
  switch(body.op){
- case "access":{
-   const a=await allowance(uid)
+ case "summary":case "access":{
+   const access=await allowance(uid)
+   const a={...access,trialDays:access.level==="Trial"?(access.founding?p?.transition_days:p?.trial_days):undefined}
+   if(body.op==="summary")return reply({level:a.level,expires:a.expires,trialDays:a.trialDays,sets:a.sets,ai:a.ai,sales:a.sales})
+
    const {data,error}=await db.from("plus_ledger").select("ref,kind,status,amount,created_at,paid_at,expires").eq("owner_id",uid).order("created_at",{ascending:false}).limit(12)
    if(error)throw error
    const {data:session}=p?.single_login?await db.from("plus_sessions").select("device,last_seen").eq("owner_id",uid).maybeSingle():{data:null}
-   return reply({...a,payments:data,session,rentals:!!a.rentals&&await launchEnabled("accommodations",db)})
+   const hasVisits=await db.from("plus_visits").select("id").eq("student",uid).limit(1)
+   return reply({...a,payments:data,session,hasVisits:!!hasVisits.data?.length,rentals:!!a.rentals&&await launchEnabled("accommodations",db)})
  }
  case "reward-intent":{
    if(!p?.rewards)return fail()
@@ -53,7 +57,6 @@ export async function service(who:{userId:string,email:string},body:Record<strin
    return error?fail():reply({sponsored:data})
  }
  case "request-code":case "visit":case "visits":case "message":case "step":{
-   if(!p?.rentals||!await launchEnabled("accommodations",db))return fail()
    if(body.op==="visits"){
      const {data,error}=await db.from("plus_visits").select("id,listing,mode,status,confirmed_at,inspection_note,quoted_ngn,hold_until,accommodations(name)").eq("student",uid).order("updated_at",{ascending:false}).limit(30)
      if(error)return fail()
@@ -71,9 +74,11 @@ export async function service(who:{userId:string,email:string},body:Record<strin
      })
      return reply({visits,messages:messages.data.reverse()})
    }
+   if(!p?.rentals||!await launchEnabled("accommodations",db))return fail()
    if(body.op==="visit"){
+     if(!await readAccommodationIntake(db))return fail()
      if(!uuid(body.listing)||!["student","representative","video"].includes(String(body.mode)))return fail()
-     const {data}=await db.from("accommodations").select("id").eq("id",body.listing).eq("is_available",true).maybeSingle()
+     const {data}=await db.from("accommodations").select("id").eq("id",body.listing).eq("is_available",true).gt("rooms_available",0).or("occupancy_mode.is.null,occupancy_mode.in.(both,solo)").maybeSingle()
      if(!data)return fail()
      await db.from("plus_visits").update({status:"expired"}).eq("student",uid).eq("listing",body.listing).eq("status","held").lte("hold_until",new Date().toISOString())
      const result=await db.from("plus_visits").insert({listing:body.listing,mode:body.mode,student:uid})
