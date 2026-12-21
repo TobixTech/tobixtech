@@ -1,0 +1,394 @@
+{
+  "date": "2026-12-21",
+  "timezone": "Africa/Lagos",
+  "phase": "private prep with prior publication reconciled; do not merge",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "BUD 271",
+      "official_title": "Principles of Measurement & Description I",
+      "department": "Building",
+      "exam": "b0d27100-1221-4a20-8271-000000000002",
+      "resource": "b0d27100-1221-4a20-8271-000000000003",
+      "slug": "bud-271-principles-of-measurement-and-description-i",
+      "level": 200,
+      "semester": "first",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/bud-271-principles-of-measurement-and-description-i",
+      "frozen": false,
+      "catalog_ids": [
+        "f0ef86fb-9575-4c00-bb20-01461762dbfc"
+      ],
+      "questions": 100,
+      "digest": "0db51eb9cc7ae7c395c3607801ab83df",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "03f5f1fd388b11a255fe223a762cafe6",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
+      "scope": "Exact verified FUOYE Building 200L first-semester placement, 2 units. Original measurement exercises with explicitly stated classroom rules, not past questions or an official detailed syllabus. Contract-specific measurement and technical design must be verified separately.",
+      "topics": [
+        "Document control and scale",
+        "Take-off, squaring and abstracting",
+        "Earthworks and excavation",
+        "Concrete and formwork basics",
+        "Masonry and openings",
+        "Finishes and linings",
+        "Roof and plan-to-slope quantities",
+        "Openings, components and fitting schedules",
+        "Descriptions, standards and tender entries",
+        "Reconciliation and quality checks"
+      ],
+      "checks": {
+        "exam_published": true,
+        "guide_published": true,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 16:00 WAT prep window",
+        "publication_note": "Already marked public before this prep check. Leave public; do not republish or count in the scheduled Dec21 batch. Signed-in offline download was not tested."
+      },
+      "offline": {
+        "pack_id": "bud-271-principles-of-measurement-and-description-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "published-in-database-before-prep-download-not-reverified",
+        "digest": "9c1b493d86a5dba88c9bc412759a64ce",
+        "content_sources": [
+          "https://www.rics.org/content/dam/ricsglobal/documents/standards/NRM2_Oct2022.pdf"
+        ],
+        "previous_private_digest": "0fecddc25ea2d4df6df9df59a8f1c8c0"
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "GPY 102",
+      "official_title": "Physical Properties of Rocks and Minerals",
+      "department": "Geophysics",
+      "exam": "a6f60102-1221-4bb0-8102-000000000002",
+      "resource": "a6f60102-1221-4bb0-8102-000000000003",
+      "slug": "gpy-102-physical-properties-of-rocks-and-minerals",
+      "level": 100,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/gpy-102-physical-properties-of-rocks-and-minerals",
+      "frozen": true,
+      "catalog_ids": [
+        "d9f87a40-fff6-4ec9-8ecc-19753ed6a59e"
+      ],
+      "questions": 100,
+      "digest": "2b5464050a3c76fe61b2fa50ce10e989",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "6beb4789698aaf78b3005fad0436a5af",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-geophysics/",
+      "scope": "Exact FUOYE Geophysics 100L second semester, 2 units. Independently authored introductory practice on mineral identification, rock physical properties and interpretation; not past questions or a reproduced syllabus.",
+      "topics": [
+        "Mineral identity and texture",
+        "Hardness and mechanical tests",
+        "Cleavage, fracture and surface clues",
+        "Density and specific gravity",
+        "Porosity, connectivity and saturation",
+        "Electrical properties",
+        "Magnetism and susceptibility",
+        "Elastic waves and attenuation",
+        "Thermal behaviour",
+        "Measurement quality and joint interpretation"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 16:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "gpy-102-physical-properties-of-rocks-and-minerals-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "17bcfd23900480de69d81088481516b1",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-geophysics/",
+          "https://www.nps.gov/subjects/geology/minerals.htm",
+          "https://www.iodp.tamu.edu/publications/183_IR/chap_02/c2_10.htm",
+          "https://emgeo.sdsu.edu/emrockprop.html"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "FUOYE-FAQ 201",
+      "official_title": "Introduction to Fisheries & Aquaculture",
+      "department": "Fisheries And Aquaculture",
+      "exam": "fa020100-1221-4bab-8201-000000000002",
+      "resource": "fa020100-1221-4bab-8201-000000000003",
+      "slug": "fuoye-faq-201-introduction-to-fisheries-and-aquaculture",
+      "level": 200,
+      "semester": "first",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-faq-201-introduction-to-fisheries-and-aquaculture",
+      "frozen": false,
+      "catalog_ids": [
+        "cad77251-1507-4629-8691-6d10ac313bd2"
+      ],
+      "questions": 100,
+      "digest": "bac695e9a4f6b30484b407b299bd1101",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "fa6359bd2199453cbc7dc598f9d80bc1",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-fisheries-and-aquaculture/",
+      "scope": "Exact FUOYE Fisheries and Aquaculture 200L first-semester course, 2 units. Does not assert equivalence to the 3-unit FAQ 201 in other departments. Independently authored introductory practice, not past questions or a reproduced syllabus.",
+      "topics": [
+        "Capture fisheries and aquaculture",
+        "Wild catch, effort and stewardship",
+        "Culture systems and site choice",
+        "Stocking and biomass",
+        "Feed use and growth records",
+        "Water quality and measurement",
+        "Hatchery, nursery and grow-out",
+        "Responsible farming and environmental limits",
+        "Harvest handling, traceability and sale",
+        "Records, basic economics and trade-offs"
+      ],
+      "checks": {
+        "exam_published": true,
+        "guide_published": true,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-20 20:00 WAT prep window",
+        "publication_note": "Already public in the database before this run reconciled the lane. Do not republish or count in Dec 21 release."
+      },
+      "offline": {
+        "pack_id": "fuoye-faq-201-introduction-to-fisheries-and-aquaculture-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "published-in-database-before-prep-download-not-reverified",
+        "digest": "3c2da51730e1c87afcc97ca08f03137a",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-fisheries-and-aquaculture/",
+          "https://www.fao.org/cwp-on-fishery-statistics/handbook/aquaculture-statistics/en/",
+          "https://www.fao.org/4/t8598e/t8598e05.htm",
+          "https://www.fao.org/fileadmin/user_upload/fira/COFI-SAC/documents/SBD/COFI_AQ_IX_2017_SBD_8E.pdf"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "CYB 263",
+      "official_title": "Cybersecurity in Business and Industry",
+      "department": "Cyber Security",
+      "exam": "c7b26300-1221-4abe-8263-000000000002",
+      "resource": "c7b26300-1221-4abe-8263-000000000003",
+      "slug": "cyb-263-cybersecurity-in-business-and-industry",
+      "level": 200,
+      "semester": "first",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/cyb-263-cybersecurity-in-business-and-industry",
+      "frozen": false,
+      "catalog_ids": [
+        "cb3ddab5-50c3-4a15-b2b7-34c0113b9432"
+      ],
+      "questions": 100,
+      "digest": "eeaa569cfa6a868c055bc3be6e1eddd9",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "a91e739f365375f1660536161a71d33c",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-cyber-security/",
+      "scope": "Exact FUOYE Cyber Security 200L first-semester elective, 2 units. Original defensive business cybersecurity review, not official past questions or an official detailed syllabus.",
+      "topics": [
+        "Business objectives and information security",
+        "Governance, accountability and policy",
+        "Inventory and risk assessment",
+        "Access lifecycle and authentication",
+        "Protective operations and staff practice",
+        "Detection and evidence",
+        "Incident response and communications",
+        "Continuity, recovery and backups",
+        "Supply chain and third-party responsibility",
+        "Metrics and the NIST CSF functions"
+      ],
+      "checks": {
+        "exam_published": true,
+        "guide_published": true,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-21 00:00 WAT prep window",
+        "reconciled_at_lagos": "2026-12-21 07:00 WAT",
+        "publication_note": "Exact exam and guide already public before prep. Exclude from scheduled publish counts; retain the pending private offline pack separately."
+      },
+      "offline": {
+        "pack_id": "cyb-263-cybersecurity-in-business-and-industry-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified-online-pair-already-public",
+        "digest": "20502677391d5070e0d2971ef9dd4c73",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-cyber-security/",
+          "https://www.nist.gov/cyberframework",
+          "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.50.pdf"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "BUD 291",
+      "official_title": "Workshop Practice I",
+      "department": "Building",
+      "exam": "b0d29100-1221-4ab0-8291-000000000002",
+      "resource": "b0d29100-1221-4ab0-8291-000000000003",
+      "slug": "bud-291-workshop-practice-i",
+      "level": 200,
+      "semester": "first",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/bud-291-workshop-practice-i",
+      "frozen": false,
+      "catalog_ids": [
+        "1b2387e2-0038-4d83-90e6-54466811bf1d"
+      ],
+      "questions": 100,
+      "digest": "8a3f59adecad4cf7795a0db09817f9eb",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "9e1f6658e3ad6ecd98338f2107eb70b7",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
+      "scope": "Verified FUOYE Building 200L first semester, 2 units. Independently authored practice on supervised workshop safety, layout, dimension checks and records; not past questions or a reproduced detailed syllabus.",
+      "topics": [
+        "Induction and risk controls",
+        "Workshop housekeeping and material handling",
+        "Tool identification and pre-use checks",
+        "Dimensions and units",
+        "Datums, layout and squareness",
+        "Tolerances and measurement checks",
+        "Workholding and supervised bench sequence",
+        "Materials, stock choice and finish",
+        "Drawings, cut lists and workshop records",
+        "Final inspection, rework and handover"
+      ],
+      "checks": {
+        "exam_published": true,
+        "guide_published": true,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "anon_exam_rows": 0,
+        "anon_guide_rows": 0,
+        "checked_at_lagos": "2026-12-21 04:07 WAT",
+        "reconciled_at_lagos": "2026-12-21 07:00 WAT",
+        "publication_note": "Exact exam and guide already public before prep. Exclude from scheduled publish counts; retain the pending private offline pack separately."
+      },
+      "offline": {
+        "pack_id": "bud-291-workshop-practice-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified-online-pair-already-public",
+        "digest": "0314564ced5f9100ac2e04030c1d2f4b",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-building/",
+          "https://www.ccohs.ca/oshanswers/safety_haz/hand_tools/general.html",
+          "https://www.osha.gov/sites/default/files/publications/OSHA3080.pdf",
+          "https://www.nist.gov/pml/owm/si-units-length"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "GLY 208",
+      "official_title": "Principles of Stratigraphy",
+      "department": "Geophysics",
+      "exam": "61920800-1221-4a91-8208-000000000002",
+      "resource": "61920800-1221-4a91-8208-000000000003",
+      "slug": "gly-208-principles-of-stratigraphy",
+      "level": 200,
+      "semester": "second",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/gly-208-principles-of-stratigraphy",
+      "frozen": true,
+      "catalog_ids": [
+        "35b4b0b9-0c00-405d-97a0-308411b5b892"
+      ],
+      "questions": 100,
+      "digest": "a3bfca2a595701424f744df113796214",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "6c9eab71f78d591f29ca528f8f614a7e",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-geophysics/",
+      "scope": "Exact verified FUOYE Geophysics 200L second semester, 2 units. Independent introductory-to-intermediate practice on relative order, stratigraphic units, section interpretation and correlation; not existing past questions or an official detailed syllabus.",
+      "topics": [
+        "Relative order",
+        "Contacts and unconformities",
+        "Lithostratigraphy",
+        "Field sections",
+        "Depositional patterns",
+        "Fossil ranges and biozones",
+        "Chronostratigraphy and geochronology",
+        "Event markers and correlation uncertainty",
+        "Sequence architecture",
+        "Correlating measured sections and logs"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-21 07:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "gly-208-principles-of-stratigraphy-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "eb28af08df1daaa62f88d4b16177bf14",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-geophysics/",
+          "https://ngmdb.usgs.gov/Geolex/resources/docs/NACSN_Code_2021.pdf"
+        ]
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "AEE 303",
+      "official_title": "Introduction to Farm Management and Production Economics",
+      "department": "Crop Science and Horticulture",
+      "exam": "aee30300-1221-4aae-8303-000000000002",
+      "resource": "aee30300-1221-4aae-8303-000000000003",
+      "slug": "aee-303-introduction-to-farm-management-and-production-economics",
+      "level": 300,
+      "semester": "first",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/aee-303-introduction-to-farm-management-and-production-economics",
+      "frozen": false,
+      "catalog_ids": [
+        "7f381ba9-a859-4f51-8d06-96662aecd667"
+      ],
+      "questions": 100,
+      "digest": "a0f1bcc010657855d0770ae40d21bd52",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "729cfe9850ac6a68b057eea4f01e88e6",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-crop-science-and-horticulture/",
+      "scope": "Exact FUOYE Crop Science and Horticulture 300L first semester, 2 units. Independently authored farm management and production economics practice; no equivalence to the three-unit Fisheries placement and not past questions.",
+      "topics": [
+        "Enterprise budgets",
+        "Cost concepts",
+        "Partial budgets",
+        "Break-even and sensitivity",
+        "Resources and allocation",
+        "Production response",
+        "Cash timing and records",
+        "Investment and discounting",
+        "Risk and marketing",
+        "Performance and decision review"
+      ],
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-21 07:00 WAT prep window"
+      },
+      "offline": {
+        "pack_id": "aee-303-introduction-to-farm-management-and-production-economics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-staged-readback-verified",
+        "digest": "5975cafc603629d89d202a2a1a418488",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-crop-science-and-horticulture/",
+          "https://www.extension.iastate.edu/AGDm/wholefarm/html/c1-50.html"
+        ]
+      }
+    }
+  ]
+}
