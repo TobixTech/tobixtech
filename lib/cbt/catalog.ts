@@ -28,34 +28,41 @@ export type Catalog = {
   mode: "cbt" | "legacy"
 }
 
+async function loadLegacyCatalog(): Promise<Catalog> {
+  const exams = await listPublishedExams()
+  const byCourse = new Map<string, CatalogCourse>()
+  for (const exam of exams) {
+    const code = exam.course_code?.trim() || exam.subject
+    const key = JSON.stringify([exam.school, exam.department, exam.level, code, exam.subject])
+    const set: CatalogSet = {
+      id: exam.id, course_id: exam.id, title: exam.title, description: exam.description,
+      duration_minutes: exam.duration_minutes, exam_type: "timed", question_count: exam.total_questions,
+      legacy: true, semester: exam.semester, is_frozen: exam.is_frozen,
+    }
+    const existing = byCourse.get(key)
+    if (existing) existing.sets.push(set)
+    else byCourse.set(key, {
+      id: exam.id, school: exam.school, department: exam.department, level: exam.level,
+      code, title: exam.subject, sets: [set],
+    })
+  }
+  return { mode: "legacy", courses: [...byCourse.values()] }
+}
+
 /** Safe server-side catalog: no questions, answer keys or draft sets leave the server. */
 export async function loadCbtCatalog(): Promise<Catalog> {
   const db = createServiceClient()
-  const [schools, departments, courses, sets] = await Promise.all([
-    db.from("cbt_schools").select("id,name"),
+  // Production still uses the legacy catalogue. Detect its missing normalized
+  // schema with one request instead of four failed queries on every course load.
+  const schools = await db.from("cbt_schools").select("id,name")
+  if (schools.error) return loadLegacyCatalog()
+  const [departments, courses, sets] = await Promise.all([
     db.from("cbt_departments").select("id,school_id,name"),
     db.from("cbt_courses").select("id,department_id,level,code,title"),
     db.from("cbt_exam_sets").select("id,course_id,title,description,duration_minutes,exam_type,legacy_exam_id,semester,is_frozen")
       .eq("publish_status","published").order("created_at",{ascending:false}),
   ])
-  if (schools.error || departments.error || courses.error || sets.error) {
-    // Existing content must remain discoverable until the approved migration is applied.
-    const exams = await listPublishedExams()
-    return {
-      mode:"legacy",
-      courses:exams.reduce<CatalogCourse[]>((items,exam)=>{
-        const code=exam.course_code?.trim() || exam.subject
-        const existing=items.find(item=>item.school===exam.school && item.department===exam.department &&
-          item.level===exam.level && item.code===code && item.title===exam.subject)
-        const entry: CatalogSet={id:exam.id,course_id:exam.id,title:exam.title,description:exam.description,
-          duration_minutes:exam.duration_minutes,exam_type:"timed",question_count:exam.total_questions,legacy:true,semester:exam.semester,is_frozen:exam.is_frozen}
-        if(existing) existing.sets.push(entry)
-        else items.push({id:exam.id,school:exam.school,department:exam.department,level:exam.level,
-          code,title:exam.subject,sets:[entry]})
-        return items
-      },[]),
-    }
-  }
+  if (departments.error || courses.error || sets.error) return loadLegacyCatalog()
 
   const schoolMap = new Map((schools.data??[]).map(s=>[s.id,s.name]))
   const deptMap = new Map((departments.data??[]).map(d=>[d.id,d]))

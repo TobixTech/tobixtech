@@ -181,7 +181,7 @@ export default function StudyResourcesClient({
     if (!resource.course_code || !isFuoyeSchool(resource.school)) return null
     const slug = fuoyeCourseSlug(resource.course_code)
     if (!slug || !available.has(slug)) return null
-    return <Link className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-cyan-800 hover:underline dark:text-cyan-200" href={`/exam-practice/course/${slug}`}>
+    return <Link className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-cyan-800 hover:underline dark:text-cyan-200" prefetch={false} href={`/exam-practice/course/${slug}`}>
       <ClipboardCheck size={16}/>Practise {resource.course_code} CBT
     </Link>
   }
