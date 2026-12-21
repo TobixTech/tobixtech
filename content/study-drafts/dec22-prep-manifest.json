@@ -57,6 +57,60 @@
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
       }
+    },
+    {
+      "lane": "0920",
+      "code": "FIN 202",
+      "official_title": "Principle Of Insurance",
+      "department": "Banking And Finance",
+      "exam": "f1020200-1222-4abe-8202-000000000002",
+      "resource": "f1020200-1222-4abe-8202-000000000003",
+      "slug": "fin-202-principle-of-insurance",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "8fbe20ad-e1bd-4c66-b166-cf86047df4d6"
+      ],
+      "questions": 100,
+      "digest": "720d253417b9c3e8f8050b2597e66fa2",
+      "reader_md5": "3c905e421bc09ff07b5dc9772d510519",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/",
+      "scope": "Verified compulsory FUOYE Banking and Finance 200L second semester, 2 units. Insurance principles and stated classroom terms; original practice, no past-question or detailed official syllabus claim.",
+      "offline": {
+        "pack_id": "fin-202-principle-of-insurance-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "9db7b74bd04288df17559ec59b6c3da5",
+        "content_sources": [
+          "https://content.naic.org/consumer/how-does-insurance-work",
+          "https://content.naic.org/glossary-insurance-terms"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fin-202-principle-of-insurance",
+      "topics": [
+        "Risk, perils and hazards",
+        "Pooling and expected loss",
+        "Contract structure and coverage",
+        "Insurable interest, disclosure and causation",
+        "Indemnity, recovery and other insurance",
+        "Deductibles, limits and valuation",
+        "Underwriting and premium components",
+        "Claims process and evidence",
+        "Personal, commercial and liability covers",
+        "Reinsurance and insurer performance"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
     }
   ],
   "lane_counts": {
@@ -65,7 +119,7 @@
       "target": 10
     },
     "0920": {
-      "verified_private": 1,
+      "verified_private": 2,
       "target": 50
     }
   },
