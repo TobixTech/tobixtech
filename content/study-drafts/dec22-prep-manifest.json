@@ -56,7 +56,9 @@
         "verified_online_questions": 100,
         "catalog_question_count": 100,
         "verified_guide_sections": 10,
-        "verified_offline_questions": 20
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true,
+        "verified_offline_payload_id_format": true
       }
     },
     {
@@ -111,7 +113,9 @@
         "verified_online_questions": 100,
         "catalog_question_count": 100,
         "verified_guide_sections": 10,
-        "verified_offline_questions": 20
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true,
+        "verified_offline_payload_id_format": true
       }
     },
     {
@@ -168,7 +172,9 @@
         "verified_online_questions": 100,
         "catalog_question_count": 100,
         "verified_guide_sections": 10,
-        "verified_offline_questions": 20
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true,
+        "verified_offline_payload_id_format": true
       }
     },
     {
@@ -223,7 +229,9 @@
         "verified_online_questions": 100,
         "catalog_question_count": 100,
         "verified_guide_sections": 10,
-        "verified_offline_questions": 20
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true,
+        "verified_offline_payload_id_format": true
       }
     }
   ],
@@ -262,6 +270,52 @@
         "academic_source": "https://openstax.org/books/college-algebra-2e/pages/2-key-concepts"
       },
       "next": "Independently author and verify separate online bank and paired ten-section reader; not yet part of release counts."
+    },
+    {
+      "code": "FUOYE-BUD 223",
+      "official_title": "Statistical Methods",
+      "department": "Building",
+      "level": 200,
+      "semester": "first",
+      "catalog_id": "ed341e97-19a2-4c66-aa69-92fd0b068e5f",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
+      "candidate_only": true,
+      "offline": {
+        "pack_id": "fuoye-bud-223-statistical-methods-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "9fc6a2119c2c38505e328cea79712265",
+        "content_sources": [
+          "https://openstax.org/details/books/introductory-statistics-2e",
+          "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc3.htm"
+        ]
+      },
+      "next": "Author and verify the distinct online bank and key-free guide; not in lane counts."
+    },
+    {
+      "code": "FUOYE-AGR 104",
+      "official_title": "Introduction to ICT in Agriculture",
+      "department": "Food Science And Technology",
+      "level": 100,
+      "semester": "second",
+      "catalog_id": "18793d3a-4e1a-4623-b494-efbd3e0b0995",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-food-science-and-technology/",
+      "candidate_only": true,
+      "already_published_online": true,
+      "exam": "c8a126c4-aa1c-5a4e-a09b-e4a8ca661ef4",
+      "resource": "9c59a8a8-7ce3-5e12-9682-1e4362c936b0",
+      "offline": {
+        "pack_id": "fuoye-agr-104-introduction-to-ict-in-agriculture-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "6dc83daa38d9e5fb485e5cdf8648f80b",
+        "content_sources": [
+          "https://faolex.fao.org/docs/pdf/au225158.pdf#page=72"
+        ]
+      },
+      "next": "Existing public exam and guide unchanged. Plan offline backfill separately; exclude the exam from new lane counts."
     }
   ]
 }
