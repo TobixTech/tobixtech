@@ -11,7 +11,7 @@ import { Linking,RefreshControl,Animated, Easing, Pressable, ScrollView, StyleSh
 import { TobixFuoyeMark, UnibixMark } from "../brand-marks"
 import { Icon } from "../ui"
 import { colors, radius, surface, type } from "../theme"
-import { CampusSponsorCard } from "./sponsor-card"
+
 import { CampusPressSurface, useReduceMotion } from "./screen-motion"
 import { campusTabs, tabForView, tabOffset, type CampusView } from "./navigation"
 
@@ -48,8 +48,8 @@ export function ScreenHeading({overline,title,copy,icon}:{overline:string;title:
 export function CampusPage({children}:{children:ReactNode}){
  return <ScrollView style={s.scroll} contentContainerStyle={s.page} showsVerticalScrollIndicator={false}>{children}</ScrollView>
 }
-export function CampusDashboard({partners,home,online=[],ai,weekly,onExam,onNews,displayName,onNavigate,resume=[],onResume}:{
- partners?:boolean;home:ReturnType<typeof useHomeFeed>;online?:HistoryRow[];ai:boolean;weekly:boolean;onExam:(exam?:ExamCatalogueRow)=>void;onNews:(id:string)=>void;displayName:string;onNavigate:(view:CampusView)=>void;resume?:ResumeRow[];onResume?:(row:ResumeRow)=>void}){
+export function CampusDashboard({pass,discover,partners,home,online=[],ai,weekly,onExam,onNews,displayName,onNavigate,resume=[],onResume}:{
+ pass?:ReactNode;discover?:string;partners?:boolean;home:ReturnType<typeof useHomeFeed>;online?:HistoryRow[];ai:boolean;weekly:boolean;onExam:(exam?:ExamCatalogueRow)=>void;onNews:(id:string)=>void;displayName:string;onNavigate:(view:CampusView)=>void;resume?:ResumeRow[];onResume?:(row:ResumeRow)=>void}){
  const reduceMotion=useReduceMotion()
  const shortName=(displayName.trim().split(/\s+/)[0]||"student").slice(0,25)
  const primary=onResume&&(resume.find(row=>row.kind==="cbt")??resume.find(row=>row.kind==="guide")??resume.find(row=>row.kind==="offline"&&row.started))
@@ -63,6 +63,7 @@ export function CampusDashboard({partners,home,online=[],ai,weekly,onExam,onNews
  return <ScrollView style={s.scroll} contentContainerStyle={s.page} keyboardShouldPersistTaps="handled"
    refreshControl={<RefreshControl refreshing={home.busy&&home.reload>0} onRefresh={home.refresh} colors={[colors.cyan]} tintColor={colors.cyan}/>}>
    <ScreenHeading overline="TODAY" title={greeting(hour)+", "+shortName}/>
+   {pass}
    <View style={s.hero}>
      <Text style={s.eyebrow}>{primary?"CONTINUE LEARNING":"EXAM PRACTICE"}</Text>
      <Text accessibilityRole="header" style={s.heroTitle}>{primary?.title??"Ready to practise?"}</Text>
@@ -79,6 +80,7 @@ export function CampusDashboard({partners,home,online=[],ai,weekly,onExam,onNews
        <CampusRow title={row.title} body={row.label} icon={row.kind==="guide"?"book-open-outline":row.kind==="offline"?"download-outline":"timer-outline"} tint={colors.cyan} divider={false} onPress={()=>onResume?.(row)}/>
      </View>)}
    </View>}
+   {discover&&<View style={s.group}><CampusRow title="Explore Campus" body={discover} icon="school-outline" tint={colors.cyan} divider={false} onPress={()=>onNavigate("campus")}/></View>}
    <StudyHome/>
    {(ai||weekly||partners)&&<View style={s.group}>
      {partners&&<CampusRow divider={false} title="Study Partners" body="Find course mates and check invitations" icon="account-group-outline" tint={colors.cyan} onPress={()=>onNavigate("study-partners")}/>}
@@ -101,8 +103,8 @@ export function ReadingProgress({chapter,total}:{chapter:number;total:number}){
    <View style={[s.progressFill,{width:`${value/total*100}%`}]}/>
  </View>
 }
-export function CampusOverview({onNavigate,available,market,talk,weekly,drops}:{
- onNavigate:(view:CampusView)=>void;available?:(view:CampusView)=>boolean;market?:ReactNode;talk?:ReactNode;weekly?:boolean;drops?:()=>void
+export function CampusOverview({sponsor,onNavigate,available,market,talk,weekly,drops}:{
+ sponsor?:ReactNode;onNavigate:(view:CampusView)=>void;available?:(view:CampusView)=>boolean;market?:ReactNode;talk?:ReactNode;weekly?:boolean;drops?:()=>void
 }){
  const academics=services.filter(e=>(e.view==="study-partners"||e.view==="tobix-ai")&&available?.(e.view))
  const homes=[...entries,...services].filter(e=>["housing","roommates","housing-payments"].includes(e.view)&&available?.(e.view))
@@ -126,7 +128,7 @@ export function CampusOverview({onNavigate,available,market,talk,weekly,drops}:{
     <View style={s.group}>{rows(homes)}</View>
    </>}
    {market}
-   <CampusSponsorCard/>
+   {sponsor}
  </CampusPage>
 }
 function CampusRow({title,body,icon,tint,divider,onPress}:{title:string;body:string;icon:Symbol;tint:string;divider:boolean;onPress:()=>void}){

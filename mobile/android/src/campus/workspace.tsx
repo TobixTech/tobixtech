@@ -1,3 +1,4 @@
+import { CampusSponsorCard } from "./sponsor-card"
 import {SemesterPass} from "../account/pass"
 import type {StudyAlert} from "../study-partners/alerts"
 import {useSessionActions} from "../account/session-actions"
@@ -211,7 +212,9 @@ function CampusWorkspaceContent({profile,profileActions,delivery,onAiChatVisibil
        {([["news","News"],["housing","Rooms"],["talk","Community"]] as const).filter(([id])=>id!=="housing"||canUseHousing).map(([id,label])=><Pressable key={id} accessibilityRole="tab" accessibilityState={{selected:view===id}} onPress={()=>navigate(id)} style={[s.segmentButton,view===id&&s.segmentActive]}><Text style={view===id?s.segmentOn:s.segmentLabel}>{label}</Text></Pressable>)}
        </View>
      </View>}
-     {view==="home"&&<CampusDashboard partners={partners} home={home} online={online} ai={!!tobixAi} weekly={!!payments&&features.weeklyCbt}
+     {view==="home"&&<CampusDashboard pass={payments&&<SemesterPass key={profile.email} client={payments} home={()=>navigate("profile")}/>}
+       discover={[partners&&"Study Partners",canUseHousing&&"Accommodation",payments&&features.weeklyCbt&&"Weekly CBT",payments&&profile.campus==="fuoye"&&features.marketplace&&"Marketplace",payments&&profile.campus==="fuoye"&&features.anonymousTalk&&"Anonymous Talk",payments&&profile.campus==="fuoye"&&features.drops&&"Drops"].filter(Boolean).join(" · ")}
+       partners={partners} home={home} online={online} ai={!!tobixAi} weekly={!!payments&&features.weeklyCbt}
        onExam={exam=>{setCbtNotice(undefined);pick(prev=>({exam,key:prev.key+1}));navigate("cbt")}}
        onNews={id=>{setOpeningNotice({id,tap:Date.now()});setAlerts(true)}} displayName={profile.displayName} onNavigate={navigate} resume={resume} onResume={onResume}/>}
      {!alerts&&!contentHeld&&profile.campus==="fuoye"&&payments&&features.anonymousTalk&&view==="talk"&&<CampusBatchEntry key="anon" gateway={payments} feature="anonymous-talk"/>}
@@ -221,7 +224,7 @@ function CampusWorkspaceContent({profile,profileActions,delivery,onAiChatVisibil
        if(learn)setResumeGuide({course:query,key:Date.now()})
        else {setCbtNotice(undefined);pick(prev=>({key:prev.key+1,course:query}))}
      }}/>}
-     {view==="campus"&&<CampusOverview onNavigate={navigate} available={available}
+     {view==="campus"&&<CampusOverview sponsor={payments&&<CampusSponsorCard gateway={payments}/>} onNavigate={navigate} available={available}
        weekly={!!payments&&features.weeklyCbt}
        drops={payments&&profile.campus==="fuoye"?openWeeklyDrops:undefined}
        market={!alerts&&!contentHeld&&profile.campus==="fuoye"&&payments&&features.marketplace&&<CampusBatchEntry key="market" gateway={payments} feature="marketplace"/>}

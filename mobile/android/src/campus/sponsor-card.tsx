@@ -1,16 +1,20 @@
+import type {SchoolGateway} from "../official/gateway"
 import { useEffect,useState } from "react"
 import { Linking, Pressable, StyleSheet, Text, View } from "react-native"
 import { colors } from "../theme"
 import { parseCampusSponsor,type CampusSponsor } from "./sponsor-model"
-export function CampusSponsorCard(){
+export function CampusSponsorCard({gateway}:{gateway:SchoolGateway}){
  const [ad,setAd]=useState<CampusSponsor>()
  useEffect(()=>{
   const ctrl=new AbortController(), timeout=setTimeout(()=>ctrl.abort(),5000)
-  void fetch("https://tobixfuoye.com.ng/api/ads/deliver?slot=home_inline&source=internal",{signal:ctrl.signal,headers:{Accept:"application/json"}})
+  setAd(undefined)
+  void gateway.request("plus",{op:"summary"},ctrl.signal).then(raw=>{
+    if((raw as {level?:string})?.level!=="Basic")return undefined
+    return fetch("https://tobixfuoye.com.ng/api/ads/deliver?slot=home_inline&source=internal",{signal:ctrl.signal,headers:{Accept:"application/json"}})
    .then(async r=>r.ok?parseCampusSponsor(await r.json()):undefined)
-   .then(s=>{if(!ctrl.signal.aborted)setAd(s)}).catch(()=>{}).finally(()=>clearTimeout(timeout))
+  }).then(s=>{if(!ctrl.signal.aborted)setAd(s)}).catch(()=>{}).finally(()=>clearTimeout(timeout))
   return()=>{ctrl.abort();clearTimeout(timeout)}
- },[])
+ },[gateway])
  if(!ad)return null
  const {href}=ad
  return <View style={s.card}>
