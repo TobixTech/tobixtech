@@ -203,18 +203,20 @@
         "Metrics and the NIST CSF functions"
       ],
       "checks": {
-        "exam_published": false,
-        "guide_published": false,
+        "exam_published": true,
+        "guide_published": true,
         "verified_online_questions": 100,
         "verified_guide_sections": 10,
         "exact_content_readback": true,
-        "checked_at_lagos": "2026-12-21 00:00 WAT prep window"
+        "checked_at_lagos": "2026-12-21 00:00 WAT prep window",
+        "reconciled_at_lagos": "2026-12-21 07:00 WAT",
+        "publication_note": "Exact exam and guide already public before prep. Exclude from scheduled publish counts; retain the pending private offline pack separately."
       },
       "offline": {
         "pack_id": "cyb-263-cybersecurity-in-business-and-industry-offline-v1",
         "version": 1,
         "question_count": 20,
-        "status": "private-staged-readback-verified",
+        "status": "private-staged-readback-verified-online-pair-already-public",
         "digest": "20502677391d5070e0d2971ef9dd4c73",
         "content_sources": [
           "https://fuoye.edu.ng/rt-department/department-of-cyber-security/",
@@ -257,20 +259,22 @@
         "Final inspection, rework and handover"
       ],
       "checks": {
-        "exam_published": false,
-        "guide_published": false,
+        "exam_published": true,
+        "guide_published": true,
         "verified_online_questions": 100,
         "verified_guide_sections": 10,
         "exact_content_readback": true,
         "anon_exam_rows": 0,
         "anon_guide_rows": 0,
-        "checked_at_lagos": "2026-12-21 04:07 WAT"
+        "checked_at_lagos": "2026-12-21 04:07 WAT",
+        "reconciled_at_lagos": "2026-12-21 07:00 WAT",
+        "publication_note": "Exact exam and guide already public before prep. Exclude from scheduled publish counts; retain the pending private offline pack separately."
       },
       "offline": {
         "pack_id": "bud-291-workshop-practice-i-offline-v1",
         "version": 1,
         "question_count": 20,
-        "status": "private-staged-readback-verified",
+        "status": "private-staged-readback-verified-online-pair-already-public",
         "digest": "0314564ced5f9100ac2e04030c1d2f4b",
         "content_sources": [
           "https://fuoye.edu.ng/rt-department/department-of-building/",
