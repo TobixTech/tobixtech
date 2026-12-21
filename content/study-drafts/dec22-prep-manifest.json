@@ -111,11 +111,67 @@
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
       }
+    },
+    {
+      "lane": "0900",
+      "code": "ENG 203",
+      "official_title": "Engineering Graphics and Solid Modelling II",
+      "department": "Information and Communication Engineering",
+      "exam": "e6203000-1222-4a03-8203-000000000002",
+      "resource": "e6203000-1222-4a03-8203-000000000003",
+      "slug": "eng-203-engineering-graphics-and-solid-modelling-ii",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "d235a17a-df3d-4e56-92a7-f8c11a672831"
+      ],
+      "questions": 100,
+      "digest": "3a829fb73df3d6907743959c8bb1b071",
+      "reader_md5": "fa010c49dbbf11e92e5c88cdcf417c5a",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-information-and-communication-engineering/",
+      "scope": "Exact FUOYE Information and Communication Engineering 200L first-semester placement, 2 units. Original drawing and solid-model practice. ENG 215 is separate, not mapped.",
+      "offline": {
+        "pack_id": "eng-203-engineering-graphics-and-solid-modelling-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "5e0b7b469d879441f34f241393557196",
+        "content_sources": [
+          "https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/pages/related-resources/drawing_and_sketching/",
+          "https://www.nptel.ac.in/courses/112102304?tab=stats",
+          "https://help.autodesk.com/cloudhelp/ENU/Fusion-Model/files/SLD-CREATE-SOLID-FROM-SKETCH.htm",
+          "https://help.autodesk.com/view/fusion360/ENU/?contextId=SKT-CONSTRAINTS"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/eng-203-engineering-graphics-and-solid-modelling-ii",
+      "topics": [
+        "Multiview and projection",
+        "Sectional and auxiliary views",
+        "Pictorial representation",
+        "Dimensioning and limits",
+        "Parametric sketches",
+        "Solid feature construction",
+        "Boolean and finishing features",
+        "Patterns and design intent",
+        "Mass properties and checking",
+        "Drawing and revision workflow"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 0,
+      "verified_private": 1,
       "target": 10
     },
     "0920": {
