@@ -289,11 +289,67 @@
         "verified_offline_questions": 20,
         "verified_catalog_link": true
       }
+    },
+    {
+      "lane": "0900",
+      "code": "FUOYE-BUD 223",
+      "official_title": "Statistical Methods",
+      "department": "Building",
+      "exam": "b0d22300-1222-4bd2-8223-000000000002",
+      "resource": "b0d22300-1222-4bd2-8223-000000000003",
+      "slug": "fuoye-bud-223-statistical-methods",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ed341e97-19a2-4c66-aa69-92fd0b068e5f"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
+      "scope": "Exact 200L Building first-semester compulsory course, 2 units. Original representative Building statistics, not official past questions or a detailed departmental syllabus.",
+      "questions": 100,
+      "digest": "e84bdfe5eb7b10d8007aaa4290b7608d",
+      "reader_md5": "fd378c6c3fe773d9b1c03e4d267444a3",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-bud-223-statistical-methods",
+      "offline": {
+        "pack_id": "fuoye-bud-223-statistical-methods-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "9fc6a2119c2c38505e328cea79712265",
+        "content_sources": [
+          "https://openstax.org/details/books/introductory-statistics-2e",
+          "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc3.htm"
+        ]
+      },
+      "topics": [
+        "Measurement and sampling",
+        "Distributions and descriptive summaries",
+        "Variability and robust summaries",
+        "Events and probability",
+        "Probability models",
+        "Sampling distributions and estimation",
+        "Tests, errors and comparison designs",
+        "Association and fitted trends",
+        "Categorical comparisons and cross-tabs",
+        "Process evidence and quality monitoring"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true
+      }
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 3,
+      "verified_private": 4,
       "target": 10
     },
     "0920": {
@@ -306,28 +362,6 @@
     "The 100L candidate list is dominated by unverified aliases; do not recreate or count those as new sets."
   ],
   "incomplete_candidates": [
-    {
-      "code": "FUOYE-BUD 223",
-      "official_title": "Statistical Methods",
-      "department": "Building",
-      "level": 200,
-      "semester": "first",
-      "catalog_id": "ed341e97-19a2-4c66-aa69-92fd0b068e5f",
-      "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
-      "candidate_only": true,
-      "offline": {
-        "pack_id": "fuoye-bud-223-statistical-methods-offline-v1",
-        "version": 1,
-        "question_count": 20,
-        "status": "private-verified",
-        "digest": "9fc6a2119c2c38505e328cea79712265",
-        "content_sources": [
-          "https://openstax.org/details/books/introductory-statistics-2e",
-          "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc3.htm"
-        ]
-      },
-      "next": "Author and verify the distinct online bank and key-free guide; not in lane counts."
-    },
     {
       "code": "FUOYE-AGR 104",
       "official_title": "Introduction to ICT in Agriculture",
