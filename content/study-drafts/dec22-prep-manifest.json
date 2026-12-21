@@ -444,6 +444,74 @@
         "verified_guide_sections": 10,
         "verified_offline_questions": 20,
         "verified_catalog_link": true
+      },
+      "topics": [
+        "Circulation, reference and reader education",
+        "Comparison, recommendations and follow-up",
+        "Consent and reader privacy",
+        "Different information institutions",
+        "Discovery and actual retrieval",
+        "Evidence, sampling and limitations",
+        "Fair counting and comparisons",
+        "Planning and visit authorization",
+        "Practical accessibility and wayfinding",
+        "Processing, preservation and managed access"
+      ]
+    },
+    {
+      "lane": "0920",
+      "code": "EDU 101",
+      "official_title": "Introduction to Teaching and Foundations of Education",
+      "department": "Chemistry Education",
+      "exam": "ed101000-1222-4e01-8101-000000000002",
+      "resource": "ed101000-1222-4e01-8101-000000000003",
+      "slug": "edu-101-introduction-to-teaching-and-foundations-of-education",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ed101000-1222-4e01-8101-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-chemistry-education/",
+      "scope": "Exact first-semester 100L compulsory 2-credit FUOYE Chemistry Education placement; original practice and no Biology Education cross-map.",
+      "questions": 100,
+      "digest": "bc5db60cd2e8f1cf06c1e3f4f2610b5f",
+      "reader_md5": "b714240f5e2975bbc55e310dd210b343",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/edu-101-introduction-to-teaching-and-foundations-of-education",
+      "offline": {
+        "pack_id": "edu-101-introduction-to-teaching-and-foundations-of-education-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "612d3d8adafb7d217060b9e0cfee591c",
+        "content_sources": [
+          "https://www.unesco.org/en/quality-learning",
+          "https://www.unicef.org/flnhub/media/2621/file/61aa5aed187886e20dc765f7-Formative-Assesment-for-Quality-Inclusive-Digital-and-Distance-Learning-.pdf.pdf#page=15"
+        ]
+      },
+      "topics": [
+        "Purposes and settings of education",
+        "Philosophies and knowledge",
+        "School, community and society",
+        "Professional ethics and conduct",
+        "Learning and learner differences",
+        "Planning and curricular alignment",
+        "Instruction and classroom routines",
+        "Assessment and feedback",
+        "Inclusion and participation",
+        "Reflective practice and partnerships"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true
       }
     }
   ],
@@ -453,7 +521,7 @@
       "target": 10
     },
     "0920": {
-      "verified_private": 4,
+      "verified_private": 5,
       "target": 50
     }
   },
