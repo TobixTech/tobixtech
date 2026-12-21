@@ -167,11 +167,65 @@
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
       }
+    },
+    {
+      "lane": "0900",
+      "code": "ACC 309",
+      "official_title": "Public Sector Accounting I",
+      "department": "Accounting",
+      "exam": "acc30900-1222-4acc-8309-000000000002",
+      "resource": "acc30900-1222-4acc-8309-000000000003",
+      "slug": "acc-309-public-sector-accounting-i",
+      "level": 300,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c2669ac0-ad4f-432b-a683-b7fd1c4f7cd9"
+      ],
+      "questions": 100,
+      "digest": "adee6b2c2158e2388b7870b786bf99af",
+      "reader_md5": "586d86a39d737d5640b15080bccdb1f5",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/",
+      "scope": "Exact FUOYE Accounting 300L first-semester placement, 3 units. Original classroom public-sector accounting, no claims of local law or past questions.",
+      "offline": {
+        "pack_id": "acc-309-public-sector-accounting-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "64ce638835d42d081b293874809d9057",
+        "content_sources": [
+          "https://www.ipsasb.org/publications/conceptual-framework-general-purpose-financial-reporting-public-sector-entities-2023",
+          "https://www.ipsasb.org/publications/2026-handbook-international-public-sector-accounting-standards-board-pronouncements"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/acc-309-public-sector-accounting-i",
+      "topics": [
+        "Start with what the entity delivers",
+        "Separate cash events from accrual events",
+        "Compare budget and actual on the same basis",
+        "Keep a traceable ledger trail",
+        "Reconcile cash and plan liquidity",
+        "Connect custody, measurement and use of assets",
+        "Evaluate revenue and obligations on the evidence",
+        "Read position, performance and cash together",
+        "Design controls around risks and evidence",
+        "Reconcile group reports and retain valid ledgers"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 1,
+      "verified_private": 2,
       "target": 10
     },
     "0920": {
