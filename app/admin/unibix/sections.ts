@@ -5,6 +5,7 @@ export const sectionGroups = [
     label: "Student operations",
     items: [
       { id: "student-support", title: "Student support", description: "Read app feedback and respond to support requests.", icon: "support" },
+      { id: "campus-requests", title: "University requests", description: "See which campuses students want on UniBix.", icon: "study" },
       { id: "housing", title: "Housing", description: "Review booking requests, hostel reports and room reviews.", icon: "housing" },
       { id: "marketplace", title: "Marketplace", description: "Approve listings and review reports.", icon: "marketplace" },
       { id: "anonymous-talk", title: "Anonymous Talk", description: "Moderate submissions and student reports.", icon: "talk" },

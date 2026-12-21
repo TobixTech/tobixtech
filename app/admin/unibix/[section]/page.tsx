@@ -1,3 +1,4 @@
+import CampusRequests from "../campus-requests"
 import { DailyWordEditor } from "../daily-word-editor"
 import { FeatureControls } from "../feature-controls"
 import Link from "next/link"
@@ -14,7 +15,7 @@ import HostelReportsPanel from "../hostel-reports-panel"
 import { RoomReviewsModeration } from "../room-reviews-panel"
 import { OfflinePracticePanel } from "../offline-practice-panel"
 
-export default async function UniBixSection({ params }: { params: Promise<{ section: string }> }) {
+export default async function UniBixSection({ params,searchParams }: { searchParams:Promise<Record<string,string|string[]|undefined>>; params: Promise<{ section: string }> }) {
   await requireUniBixAdmin()
   const { section } = await params
   const item = adminSections.find(entry => entry.id === section)
@@ -26,6 +27,7 @@ export default async function UniBixSection({ params }: { params: Promise<{ sect
     case "android-releases": panel = <ReleasePanel/>; break
     case "notifications": panel = <><UnibixPushPanel/><UrgentCampusNoticePanel/></>; break
     case "student-support": panel = <AppSupportPanel/>; break
+    case "campus-requests": panel = <CampusRequests query={searchParams}/>; break
     case "word-of-the-day": panel = <DailyWordEditor/>; break
     case "offline-practice": panel = <OfflinePracticePanel/>; break
     case "housing": panel = <>
