@@ -1,9 +1,10 @@
 export type LimitKind="cbt"|"ai"|"study"
 export type LimitPresentation={title:string;description:string;cta?:string;icon:"clipboard-text-outline"|"robot-outline"|"book-open-outline"}
-type Access={level?:unknown;sales?:unknown;ai?:unknown;sets?:unknown;chapters?:unknown;payments?:unknown}
+type Access={level?:unknown;sales?:unknown;ai?:unknown;sets?:unknown;chapters?:unknown;payments?:unknown;upgrade?:unknown}
 export function limitPresentation(kind:LimitKind,raw:unknown,confirmed=false):LimitPresentation{
  const a=(raw&&typeof raw==="object"?raw:{}) as Access
- const eligible=a.sales===true&&a.level==="Basic"
+ const upgrade=a.upgrade&&typeof a.upgrade==="object"?a.upgrade as Partial<Record<LimitKind,unknown>>:{}
+ const eligible=a.sales===true&&a.level==="Basic"&&upgrade[kind]===true
  const icon=kind==="ai"?"robot-outline":kind==="cbt"?"clipboard-text-outline":"book-open-outline"
  if(kind==="study"){
    const basic=eligible&&typeof a.chapters==="number"
