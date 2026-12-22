@@ -193,7 +193,7 @@ export default function RootLayout({
             { "@type": "WebApplication", name: "FUOYE JAMB Admission Guide", url: `${BASE_URL}/jamb-guide`, description: "Step-by-step guide from JAMB registration to FUOYE clearance, written by a FUOYE student." },
           ],
           sameAs: ["https://linkedin.com/in/ikeh-dominion", "https://github.com/TobixTech", "https://x.com/tobixtechnology"],
-          contactPoint: { "@type": "ContactPoint", contactType: "Customer Service", email: "tobixtech@gmail.com" },
+          contactPoint: { "@type": "ContactPoint", contactType: "Customer Service", email: "support@tobixfuoye.com.ng" },
         })}} />
 
         {/* Organization Schema — Tobix Technology */}
@@ -209,7 +209,7 @@ export default function RootLayout({
           foundingDate: "2019",
           foundingLocation: { "@type": "Place", name: "Oye-Ekiti, Ekiti State, Nigeria" },
           founder: { "@type": "Person", name: "Ikeh Dominion" },
-          contactPoint: { "@type": "ContactPoint", contactType: "Customer Service", email: "tobixtech@gmail.com", areaServed: "NG" },
+          contactPoint: { "@type": "ContactPoint", contactType: "Customer Service", email: "support@tobixfuoye.com.ng", areaServed: "NG" },
           areaServed: { "@type": "Country", name: "Nigeria" },
           owns: [
             { "@type": "SoftwareApplication", name: "FrixTalk", url: "https://frixtalk.space", description: "Mental wellness communication platform" },

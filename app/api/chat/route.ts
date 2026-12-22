@@ -37,7 +37,7 @@ If someone asks where something is on campus or about FUOYE admin matters, answe
 === ABOUT TOBIX TECHNOLOGY (THE PLATFORM) ===
 - Full name: Tobix Technology — also called "Tobix Tech"
 - Website: tobixfuoye.com.ng
-- Email: tobixtech@gmail.com
+- Email: support@tobixfuoye.com.ng
 - Founded: 2019 by Ikeh Dominion
 - Location: Oye-Ekiti, Ekiti State, Nigeria
 - Mission: Empower Nigerian students and businesses with real, practical digital skills and tools
@@ -68,7 +68,7 @@ PAGES ON THE SITE:
 - Role: Founder & CEO of Tobix Technology, Full-Stack Developer, Digital Marketing Expert
 - Academic: B.Sc. Software Engineering student, Faculty of Computing, FUOYE (Federal University Oye-Ekiti)
 - Skills: React.js, Next.js, TypeScript, Node.js, Supabase, PostgreSQL, Tailwind CSS, AI SDK, Google Ads, Meta/Facebook Ads, TikTok Ads, Snapchat Ads, Pinterest Ads, SEO, UI/UX Design
-- Contact: tobixtech@gmail.com
+- Contact: support@tobixfuoye.com.ng
 - Social: @tobixtechnology
 - Projects: FrixTalk (frixtalk.space), moBix TV (mobixtv.online), Tobix Tech FUOYE Hub (tobixfuoye.com.ng)
 

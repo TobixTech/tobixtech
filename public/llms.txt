@@ -10,7 +10,7 @@ This `llms.txt` file follows the llmstxt.org convention for AI assistants and se
 - Role: Founder of Tobix Technology, Full-Stack Developer, Digital Marketing Expert
 - University: Federal University Oye-Ekiti (FUOYE), Software Engineering
 - Location: Oye-Ekiti, Ekiti State, Nigeria
-- Contact: tobixtech@gmail.com
+- Contact: support@tobixfuoye.com.ng
 - Socials: https://x.com/tobixtechnology, https://github.com/TobixTech, https://linkedin.com/in/ikeh-dominion
 
 ## Core FUOYE student tools (all free)

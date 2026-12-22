@@ -227,8 +227,8 @@ export default function PrivacyPage() {
             </ul>
             <p>
               To exercise any right, email{" "}
-              <Link href="mailto:tobixtech@gmail.com" className="text-cyan-400 hover:underline">
-                tobixtech@gmail.com
+              <Link href="mailto:support@tobixfuoye.com.ng" className="text-cyan-400 hover:underline">
+                support@tobixfuoye.com.ng
               </Link>{" "}
               with the subject line <span className="font-mono text-gray-300">Privacy Request</span>.
             </p>
@@ -250,8 +250,8 @@ export default function PrivacyPage() {
             <p>
               Tobix services are intended for users 16 years and older. We do not knowingly collect data from
               children under 16. If you believe a child has submitted data to us, contact us at{" "}
-              <Link href="mailto:tobixtech@gmail.com" className="text-cyan-400 hover:underline">
-                tobixtech@gmail.com
+              <Link href="mailto:support@tobixfuoye.com.ng" className="text-cyan-400 hover:underline">
+                support@tobixfuoye.com.ng
               </Link>{" "}
               and we will delete it promptly.
             </p>
@@ -272,8 +272,8 @@ export default function PrivacyPage() {
             </p>
             <p>
               For any privacy-related question, write to:{" "}
-              <Link href="mailto:tobixtech@gmail.com" className="text-cyan-400 hover:underline">
-                tobixtech@gmail.com
+              <Link href="mailto:support@tobixfuoye.com.ng" className="text-cyan-400 hover:underline">
+                support@tobixfuoye.com.ng
               </Link>
             </p>
             <p>

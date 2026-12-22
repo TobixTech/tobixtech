@@ -149,7 +149,7 @@ export function PaystackPayment({ courseTitle, price, onSuccess }: PaystackPayme
                   className="w-full bg-transparent"
                   onClick={() => {
                     window.open(
-                      "mailto:tobixtech@gmail.com?subject=Course PIN Request&body=Hello, I would like to purchase access to " +
+                      "mailto:support@tobixfuoye.com.ng?subject=Course PIN Request&body=Hello, I would like to purchase access to " +
                         courseTitle,
                       "_blank",
                     )
