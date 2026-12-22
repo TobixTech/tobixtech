@@ -7,6 +7,7 @@ const uid=crypto.randomUUID()
 const ref=()=>"UBP-KORA-"+crypto.randomUUID()
 const schema=readFileSync("supabase/migrations/20261221000200_semester_centre.sql","utf8")
 const migration=readFileSync("supabase/migrations/20261222132930_plus_checkout_expiry.sql","utf8")
+const replayMigration=readFileSync("supabase/migrations/20261222141000_plus_expiry_scheduler_replay.sql","utf8")
 test("expiry claims only aged unpaid Plus money; stale claims and paid races cannot cancel, late funds settle once",async()=>{
  const db=new PGlite()
  try{
@@ -106,16 +107,38 @@ test("late signed verification remains owner-scoped and reactivates cancelled or
  assert.equal(await api.verify(r,"other"),false);assert.equal(await api.verify(r,undefined,2501),false);assert.equal(lookups,0)
  assert.equal(await api.verify(r,"owner"),true);assert.equal(await api.verify(r),true);assert.equal(lookups,1);assert.equal(settlements,1)
 })
-test("expiry endpoint rejects unauthorized calls; sales are not needed; hard preview remains disabled",async()=>{
- let calls=0
- const modules={"@/lib/notifications/cron-auth":{isAuthorizedCron:r=>r.headers.get("authorization")==="Bearer fixture"},
-  "@/lib/revenue/payments":{expireAbandonedCheckouts:async()=>{calls++;return {checked:0,cancelled:0,paid:0,deferred:0}}}}
- const request=(auth)=>new Request("https://example.test/api/cron/unibix-plus-expire",{headers:auth?{authorization:"Bearer fixture"}:{}})
- const live=compile("app/api/cron/unibix-plus-expire/route.ts",modules,{UNIBIX_CENTRE_ENABLED:"1"}).GET
- assert.equal((await live(request(false))).status,403);assert.equal(calls,0)
- assert.equal((await live(request(true))).status,200);assert.equal(calls,1)
- const preview=compile("app/api/cron/unibix-plus-expire/route.ts",modules,{UNIBIX_CENTRE_ENABLED:"1",UNIBIX_FREE_PREVIEW:"1"}).GET
- assert.deepEqual(await (await preview(request(true))).json(),{enabled:false});assert.equal(calls,1)
+test("signed expiry route rejects cross-scope, stale, forged, replay and missing proofs",async()=>{
+ let calls=0;const accepted=new Set();const key="ab".repeat(32);const path="/api/cron/unibix-plus-expire"
+ const modules={"node:crypto":require("node:crypto"),"@/lib/supabase/service":{createServiceClient:()=>({rpc(name,{p_nonce}){
+  assert.equal(name,"plus_consume_expiry_run");if(accepted.has(p_nonce))return {data:false};accepted.add(p_nonce);return {data:true}
+ }})},"@/lib/revenue/payments":{expireAbandonedCheckouts:async()=>{calls++;return {checked:0,cancelled:0,paid:0,deferred:0}}}}
+ const stamp=()=>Math.floor(Date.now()/1000)
+ const proof=(prefix="unibix-plus-expiry-v1:GET:"+path+":",s=stamp(),n=crypto.randomUUID(),k=key)=>s+"."+n+"."+require("node:crypto").createHmac("sha256",k).update(prefix+s+":"+n).digest("hex")
+ const request=(signed,url=path)=>new Request("https://example.test"+url,{headers:signed?{"x-unibix-plus-expiry-run":signed}:{}})
+ const live=compile("app/api/cron/unibix-plus-expire/route.ts",modules,{UNIBIX_CENTRE_ENABLED:"1",UNIBIX_AI_REPLY_CRON_SECRET:key}).GET
+ for(const req of [request(null),request("wrong"),request(proof(undefined,stamp()-91)),request(proof(undefined,stamp()+11)),request(proof("unibix-ai-reply-v1:")),request(proof(undefined,stamp(),crypto.randomUUID(),"cd".repeat(32))),request(proof(),path+"?other=1"),request(proof(),"/wrong"),new Request("https://example.test"+path,{headers:{authorization:"Bearer "+key}})])assert.equal((await live(req)).status,403)
+ assert.equal(calls,0)
+ const signed=proof();assert.equal((await live(request(signed))).status,200);assert.equal((await live(request(signed))).status,403);assert.equal(calls,1)
+ const preview=compile("app/api/cron/unibix-plus-expire/route.ts",modules,{UNIBIX_CENTRE_ENABLED:"1",UNIBIX_FREE_PREVIEW:"1",UNIBIX_AI_REPLY_CRON_SECRET:key}).GET
+ assert.deepEqual(await (await preview(request(proof()))).json(),{enabled:false});assert.equal(calls,1)
+})
+test("nonce replay RPC denies public roles and consumes once",async()=>{
+ const db=new PGlite()
+ try{
+  await db.exec("create role anon;create role authenticated;create role service_role bypassrls;")
+  await db.exec(replayMigration)
+  const n=crypto.randomUUID()
+  for(const role of ["anon","authenticated"]){
+   await db.exec("set role "+role)
+   await assert.rejects(db.query("select public.plus_consume_expiry_run($1)",[n]),/permission denied/)
+   await db.exec("reset role")
+  }
+  await db.exec("set role service_role")
+  const consume=async()=> (await db.query("select public.plus_consume_expiry_run($1) as ok",[n])).rows[0].ok
+  assert.equal(await consume(),true);assert.equal(await consume(),false)
+  await assert.rejects(db.query("select * from public.plus_expiry_runs"),/permission denied/)
+  await db.exec("reset role")
+ }finally{await db.close()}
 })
 test("explicit charge-not-found is different from transport/auth/malformed failures",async()=>{
  const base={"node:crypto":require("node:crypto")}
