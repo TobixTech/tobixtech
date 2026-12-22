@@ -5,7 +5,7 @@ import {cookies} from "next/headers"
 export const dynamic = "force-dynamic"
 const reply=(data:unknown,status=200)=>Response.json(data,{status,headers:{"Cache-Control":"private, no-store"}})
 
-export async function GET(){
+export async function GET(request:Request){
   try {
     const auth=await createClient()
     const {data:{user},error}=await auth.auth.getUser()
@@ -16,6 +16,7 @@ export async function GET(){
       .select("id,name,level,faculty").eq("auth_user_id",user.id).eq("email",user.email.toLowerCase()).maybeSingle()
     if(profileError)throw profileError
     if(!student)return reply({student:null,unlinked:true})
+    if(new URL(request.url).searchParams.get("view")==="welcome")return reply({student:{name:student.name}})
     const results=await db.from("exam_attempts")
       .select("submitted_at,total_questions,correct_answers,wrong_answers,time_used_seconds,exam:practice_exams(title,published)")
       .eq("profile_id",student.id).in("status",["submitted","failed"]).not("submitted_at","is",null)

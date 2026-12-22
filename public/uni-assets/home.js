@@ -33,7 +33,8 @@ function row(href,k,title,sub,i=0,code=''){
 const bar=(t,href,label='See all')=>'<div class="bar"><h2>'+t+'</h2>'+(href?'<a href="'+href+'">'+label+icon('arrow',14)+'</a>':'')+'</div>'
 const savedKey='uni.guides.1',progressKey='uni.progress.1'
 let saved=read(savedKey,[]),days=read(progressKey,{}),guides=null,exams=null,mode='all',pendingInstall,revision=0
-const account=read('tbx_user_info',{}),name=String(account.name||'').trim().split(' ')[0].slice(0,22)
+const directApp=location.origin==='https://app.unibix.com.ng'
+let name=directApp?'':String(read('tbx_user_info',{})?.name||'').trim().split(' ')[0].slice(0,22)
 const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches
 const ios=/iPhone|iPod|iPad/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1)
 const android=/Android/.test(navigator.userAgent)
@@ -58,7 +59,7 @@ async function displayPass(rev){
 function home(){
  const hour=new Date().getHours(),n=count(),last=read('uni.last',null)
  const pct=Math.min(100,n*100/3)
- main.innerHTML='<div class="eyebrow">'+new Date().toLocaleDateString('en-NG',{weekday:'long',day:'numeric',month:'long'})+' · FUOYE</div><h1>Good '+(hour<12?'morning':hour<17?'afternoon':'evening')+(name?', '+clean(name):'')+'</h1>'+
+ main.innerHTML='<div class="eyebrow">'+new Date().toLocaleDateString('en-NG',{weekday:'long',day:'numeric',month:'long'})+' · FUOYE</div><h1 id="greeting">Good '+(hour<12?'morning':hour<17?'afternoon':'evening')+(name?', '+clean(name):'')+'</h1>'+
  '<div id="home-pass"></div><section class="hero"><div class="group"><div><div class="eyebrow">Daily goal</div><h2>'+(n>=3?'Goal reached!':'Study 3 topics')+'</h2><small>In your UniBix reader</small><div class="chip">'+icon('fire',18)+streak()+' day streak</div></div><div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43" stroke="#ffffff22" stroke-width="7" fill="none"/><circle cx="50" cy="50" r="43" pathLength="100" stroke="#70f3ec" stroke-width="7" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="'+(100-pct)+'" fill="none"/></svg><div><strong>'+n+'</strong> / 3<small>TOPICS</small></div></div></div><a class="btn" href="'+(last?'#read/'+clean(last.slug):'#study')+'">'+(last?'Continue reading':'Choose a guide')+icon('go',18)+'</a></section>'+
  '<div class="tiles">'+links.map(([url,k,label],i)=>'<a class="tile" href="'+url+'">'+badge(k,i)+label+'</a>').join('')+'</div>'+
  (last?bar('Pick up where you left off')+'<div class="card">'+row('#read/'+last.slug,'study',last.title,'Topic '+(last.index+1),1,last.code)+'</div>':'')+
@@ -237,7 +238,7 @@ async function me(rev){
  profile(null,'loading')
  try{
    const data=await api('/api/unibix/student')
-   if(rev===revision)profile(data,'ready')
+   if(rev===revision){if(directApp)loadIdentity(data.student);profile(data,'ready')}
  }catch{if(rev===revision)profile(null,'error')}
 }
 function settings(){
@@ -279,6 +280,34 @@ async function attempts(rev){
  }catch{
    if(rev===revision)$('#history').innerHTML='<p class="pad">Couldn’t load your attempts. Check your connection.</p><button class="btn" data-do="retry">Try again</button>'
  }
+}
+function loadIdentity(student){
+ name=String(student?.name||'').trim().split(/\s+/)[0].slice(0,22)
+ $('#avatar').textContent=name?name.slice(0,2).toUpperCase():'Me'
+ const greeting=$('#greeting')
+ if(greeting){
+   const hour=new Date().getHours()
+   greeting.textContent='Good '+(hour<12?'morning':hour<17?'afternoon':'evening')+(name?', '+name:'')
+ }
+}
+async function welcome(){
+ if(!directApp||!navigator.onLine||location.hash==='#install'||location.hash==='#me')return
+ const start=location.href
+ try{
+   const r=await fetch('/api/unibix/student?view=welcome',{cache:'no-store',signal:AbortSignal.timeout(7000)})
+   if(!r.ok)return
+   const data=await r.json()
+   if(data.student){loadIdentity(data.student);return}
+   if(data.student!==null||!navigator.onLine||location.href!==start||sheet.open||document.querySelector('input:focus,textarea:focus'))return
+   try{if(sessionStorage.getItem('uni.guest')==='yes')return}catch{}
+   sheet.innerHTML='<div class="welcome"><img src="/uni-assets/icon-180.png" alt="" width="58" height="58"><div class="eyebrow">UNIBIX · FUOYE</div>'+
+     '<h2 id="sheet-title">'+(data.unlinked?'Connect your profile':'Welcome to UniBix')+'</h2>'+
+     '<p>Use your TobixFUOYE account to load your profile, CBT results and study history.</p>'+
+     '<a class="btn" href="/uni/account">Continue with TobixFUOYE '+icon('go',17)+'</a>'+
+     '<button class="link" data-do="close">Continue as guest</button></div>'
+   sheet.addEventListener('close',()=>{try{sessionStorage.setItem('uni.guest','yes')}catch{}},{once:true})
+   sheet.showModal()
+ }catch{/* Leave the offline reader and anonymous browsing available. */}
 }
 function render(){
  revision++;window.scrollTo(0,0)
@@ -350,6 +379,7 @@ window.addEventListener('hashchange',render)
 window.addEventListener('offline',network);window.addEventListener('online',()=>{network();render()})
 if('serviceWorker'in navigator)navigator.serviceWorker.register('/uni-sw.js',{scope:location.origin==='https://app.unibix.com.ng'?'/':'/uni'}).catch(()=>toast('Offline launch unavailable in this browser.'))
 network();render()
+void welcome()
 if(location.hash==='#install'&&!standalone())install()
 setInterval(()=>void refreshFlags(),60000)
 document.addEventListener('visibilitychange',()=>{

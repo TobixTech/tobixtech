@@ -80,3 +80,9 @@ details[open] summary>svg{transform:rotate(90deg)}
  .tiles .tile{flex-direction:row;justify-content:flex-start;background:var(--card);border:1px solid var(--line);border-radius:22px;font-size:15px;gap:12px;padding:16px}
  .tiles .tile:hover{border-color:var(--a)}
 }
+.welcome{max-width:340px;text-align:center;padding:8px 0 0}
+.welcome img{border-radius:18px;margin-bottom:12px}
+.welcome h2{font-size:clamp(21px,5vw,26px);letter-spacing:-.04em;margin:8px 0}
+.welcome p{font-size:15px;color:var(--muted);line-height:1.55;margin:0 4px 18px}
+.welcome .btn{font-size:14px;padding-inline:10px;white-space:normal}
+.welcome .link{min-height:44px;margin:6px auto 0}

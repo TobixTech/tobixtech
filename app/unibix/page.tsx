@@ -6,7 +6,7 @@ import { isDownloadPageView } from "@/lib/unibix/analytics-filters"
 import { trackUniBix } from "@/lib/unibix/analytics"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowDownToLine, ArrowUpRight, BookOpen, Building2, Check, ChevronDown, GraduationCap, MessageCircle, ShieldCheck, Smartphone } from "lucide-react"
+import { ArrowDownToLine, ArrowUpRight, Building2, Check, ChevronDown, ShieldCheck, Smartphone } from "lucide-react"
 import { apkAvailable, readPublicReleaseState } from "@/lib/unibix/release-storage"
 
 export const dynamic = "force-dynamic"
@@ -22,11 +22,11 @@ export const metadata: Metadata = {
 }
 
 const previews = [
-  { label: "CBT practice", subtitle: "Learn by doing", number: "01", Icon: GraduationCap, intro: "What are you studying?", lines: ["Browse practice sets", "Pick a course", "Review your results"], backdrop: "bg-cyan-100 dark:bg-cyan-950", text: "text-cyan-800 dark:text-cyan-200" },
-  { label: "Study library", subtitle: "Read at your pace", number: "02", Icon: BookOpen, intro: "Your study library", lines: ["Browse study guides", "Open a topic", "Save a guide"], backdrop: "bg-indigo-100 dark:bg-indigo-950", text: "text-indigo-800 dark:text-indigo-200" },
-  { label: "Campus life", subtitle: "Stay connected", number: "03", Icon: MessageCircle, intro: "Around your campus", lines: ["Talk to Tobix", "Read campus updates", "Explore accommodation"], backdrop: "bg-teal-100 dark:bg-teal-950", text: "text-teal-800 dark:text-teal-200" },
+  { key: "home", label: "Your day", detail: "Set a study goal", alt: "UniBix Home with a daily progress ring and recent CBT courses", height: 820 },
+  { key: "cbt", label: "CBT practice", detail: "Race the clock", alt: "Timed organic chemistry question with saved answers and a review flag", height: 844 },
+  { key: "ai", label: "TobixAI", detail: "Ask about a topic", alt: "TobixAI study assistant with revision and quiz suggestions", height: 820 },
+  { key: "profile", label: "Your progress", detail: "Review your scores", alt: "Sample student profile showing streak, exams and average score", height: 820 },
 ]
-
 export default async function UniBixDownload() {
   const agent=(await headers()).get("user-agent")||""
   if(/iPhone|iPad|iPod/.test(agent))redirect("/uni#install")
@@ -47,6 +47,7 @@ export default async function UniBixDownload() {
     name: "UniBix", url: canonical, subjectOf: { "@id": "https://unibix.com.ng/#website" }, description, applicationCategory: "EducationalApplication",
     operatingSystem: "Android", ...(current ? { softwareVersion: current.version, fileSize: size, downloadUrl: current.url } : {}),
     image: "https://tobixfuoye.com.ng" + icon,
+    screenshot: [...previews.map(p => p.key), "desktop"].map(key => "https://tobixfuoye.com.ng/unibix-store/" + key + ".png"),
     publisher: { "@type": "Organization", "@id": "https://tobixfuoye.com.ng#educational-organization", name: "Tobix Tech" }, inLanguage: "en-NG",
   }
 
@@ -76,10 +77,10 @@ export default async function UniBixDownload() {
                 <p className="mt-2 text-sm font-medium text-slate-300 sm:text-base">Education &amp; campus life · Android</p>
               </div>
             </div>
-            <p className="max-w-lg text-base leading-relaxed text-slate-200 sm:text-lg">Practise for exams, read study guides and keep up with life on campus. Start with <strong className="font-semibold text-white">TobixFuoye</strong>, the FUOYE hub inside UniBix.</p>
+            <p className="max-w-lg text-base leading-relaxed text-slate-200 sm:text-lg">Practise for exams, read study guides and keep up with life on campus. Start with <strong className="font-semibold text-white">TobixFuoye</strong>, the FUOYE hub inside <a href="https://unibix.com.ng/" className="font-semibold text-cyan-200 underline underline-offset-4">UniBix</a>.</p>
           </div>
           <div className="w-full lg:w-64">
-            <a className="mb-3 flex min-h-12 items-center justify-center rounded-full border border-cyan-200/40 text-sm font-bold text-cyan-100" href="/uni">Open UniBix for iPhone &amp; web</a>
+            <a className="mb-3 flex min-h-12 items-center justify-center rounded-full border border-cyan-200/40 text-sm font-bold text-cyan-100" href={/Android/i.test(agent)?"https://unibix.com.ng/download/":"https://app.unibix.com.ng/"}>Open UniBix on iPhone or desktop</a>
             {current ? (
               <>
                 <a href={new URL(current.url).pathname} className="inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-cyan-300 px-6 font-bold text-[#09202a] shadow-lg hover:bg-cyan-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200">
@@ -100,21 +101,26 @@ export default async function UniBixDownload() {
 
       <section className="mt-9 sm:mt-12" aria-labelledby="features-title">
         <h2 id="features-title" className="text-2xl font-bold tracking-tight sm:text-3xl">See what’s inside</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Illustrated previews of the FUOYE experience.</p>
-        <div className="-mx-4 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-0" role="list" aria-label="UniBix feature previews">
-          {previews.map(({ label, subtitle, number, Icon, intro, lines, backdrop, text }) => (
-            <article key={label} role="listitem" className={`relative min-w-[min(16rem,82vw)] snap-start overflow-hidden rounded-[1.65rem] p-4 pb-0 sm:min-w-0 sm:p-5 sm:pb-0 ${backdrop}`}>
-              <div className="mb-4 flex items-start justify-between gap-2">
-                <div><p className={`text-xs font-bold ${text}`}>{subtitle}</p><h3 className="mt-1 text-xl font-bold tracking-tight">{label}</h3></div>
-                <span className={`pt-1 text-xs font-bold tabular-nums ${text}`}>{number}</span>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Explore the FUOYE hub on mobile and desktop. Select a screenshot to see it full size. Student details and scores are examples.</p>
+        <div className="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 sm:grid sm:grid-cols-2 lg:grid-cols-4">
+          {previews.map(({key,label,detail,alt,height},i) => (
+            <a key={key} href={`/unibix-store/${key}.png`} className="group min-w-[78%] snap-start overflow-hidden rounded-3xl border bg-card p-4 focus-visible:outline-2 focus-visible:-outline-offset-4 sm:min-w-0">
+              <div className="flex items-center justify-between text-xs font-bold text-cyan-800 dark:text-cyan-200">
+                <span>0{i+1} · {detail}</span><ArrowUpRight size={18} aria-hidden="true"/>
               </div>
-              <div className="mx-auto max-w-[13.5rem] rounded-t-[1.55rem] border-[5px] border-b-0 border-[#142534] bg-[#0a1722] px-3 pb-3 pt-4 text-white shadow-lg" aria-hidden="true">
-                <div className="mb-3 flex items-center gap-1.5 text-[10px] font-semibold text-cyan-200"><Icon className="size-3.5" /> TobixFuoye</div>
-                <p className="mb-2 text-sm font-bold">{intro}</p>
-                <div className="space-y-1.5">{lines.map((line) => <div key={line} className="rounded-lg border border-[#2d4551] bg-[#112432] px-2.5 py-2 text-[10px] font-medium text-slate-200">{line}</div>)}</div>
-              </div>
-            </article>
+              <h3 className="mb-4 mt-1 text-xl font-bold tracking-tight">{label}</h3>
+              <Image unoptimized src={`/unibix-store/${key}.png`} width={390} height={height} alt={alt}
+                className="mx-auto w-full max-w-[245px] rounded-[1.35rem] border-4 border-slate-800 shadow-md motion-safe:transition-transform motion-safe:group-hover:-translate-y-1"/>
+            </a>
           ))}
+        </div>
+        <div className="mt-3 grid items-center gap-6 overflow-hidden rounded-3xl bg-[#0c2230] p-6 text-white md:grid-cols-[2fr_3fr] md:p-8">
+          <div>
+            <h3 className="text-2xl font-bold tracking-tight">Study on a bigger screen</h3>
+            <p className="mt-3 leading-relaxed text-slate-300">Open UniBix in your browser on Windows or Mac. Use the sidebar to move between practice, study guides and your profile.</p>
+            <a href="https://unibix.com.ng/download/" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-cyan-200 hover:underline">UniBix download options <ArrowUpRight size={18} aria-hidden="true"/></a>
+          </div>
+          <a href="/unibix-store/desktop.png"><Image unoptimized src="/unibix-store/desktop.png" width={1280} height={844} alt="UniBix on Windows with sidebar navigation, daily goal and practice tests" className="w-full rounded-xl"/></a>
         </div>
       </section>
 
@@ -122,7 +128,7 @@ export default async function UniBixDownload() {
         <section className="rounded-[1.65rem] border bg-card p-5 sm:p-7" aria-labelledby="about-unibix">
           <Building2 className="mb-3 size-6 text-cyan-700 dark:text-cyan-300" aria-hidden="true" />
           <h2 id="about-unibix" className="text-xl font-bold tracking-tight sm:text-2xl">About UniBix &amp; TobixFuoye</h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">UniBix is Tobix Tech’s student app. TobixFuoye is the FUOYE student hub you already use on the web, and the first campus hub inside UniBix. Select FUOYE and sign in with your existing TobixFuoye account.</p>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">UniBix is Tobix Tech’s student app. TobixFuoye is the FUOYE student hub you already use on the web, and the first <a className="font-semibold underline underline-offset-4" href="https://unibix.com.ng/campus/fuoye/">campus on UniBix</a>. Select FUOYE and sign in with your existing TobixFuoye account.</p>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">TobixFuoye is independent and is not an official FUOYE service.</p>
           <Link href="/" className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold underline underline-offset-4">Explore TobixFuoye <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
         </section>
