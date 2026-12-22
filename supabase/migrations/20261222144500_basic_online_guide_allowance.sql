@@ -32,26 +32,11 @@ declare p public.plus_policy; begin
  -- Reject malformed values instead of allowing a cast to silently round.
  if p_detail ? 'basic_chapters' and (
    jsonb_typeof(p_detail->'basic_chapters') is distinct from 'number'
-   or coalesce(p_detail->>'basic_chapters','') !~ '^[0-9]+
- update public.plus_policy w set standard=p.standard,founding=p.founding,months=p.months,trial_days=p.trial_days,
- transition_days=p.transition_days,basic_sets=p.basic_sets,plus_sets=p.plus_sets,basic_ai=p.basic_ai,plus_ai=p.plus_ai,basic_chapters=p.basic_chapters,
- daily_usd=p.daily_usd,monthly_usd=p.monthly_usd,ai_meter=p.ai_meter,departments=p.departments,rentals=p.rentals,
- rewards=p.rewards,single_login=p.single_login,sales=p.sales,activated=coalesce(w.activated,p.activated) where id=1;
- elsif p_action='cost' then
- insert into public.plus_costs(label,season,paid_on,amount_ngn,actor) values(p_detail->>'label',p_detail->>'season',(p_detail->>'paid_on')::date,(p_detail->>'amount_ngn')::numeric,p_actor);
- elsif p_action='group' then
- insert into public.plus_groups(department,representative,seats) values(p_detail->>'department',(p_detail->>'representative')::uuid,(p_detail->>'seats')::int);
- elsif p_action='toggle' then
- update public.plus_groups set active=(p_detail->>'active')::boolean where id=(p_detail->>'id')::uuid;
- if not found then raise exception 'invalid invitation'; end if;
- else raise exception 'unknown action'; end if;
- insert into public.plus_audit(actor,action,detail) values(p_actor,p_action,p_detail);
-end $$;
-
+   or coalesce(p_detail->>'basic_chapters','') !~ '^[0-9]+$'
  ) then raise exception 'invalid Basic guide allowance'; end if;
  p:=jsonb_populate_record(p,p_detail);
  update public.plus_policy w set standard=p.standard,founding=p.founding,months=p.months,trial_days=p.trial_days,
- transition_days=p.transition_days,basic_sets=p.basic_sets,plus_sets=p.plus_sets,basic_ai=p.basic_ai,plus_ai=p.plus_ai,
+ transition_days=p.transition_days,basic_sets=p.basic_sets,plus_sets=p.plus_sets,basic_ai=p.basic_ai,plus_ai=p.plus_ai,basic_chapters=p.basic_chapters,
  daily_usd=p.daily_usd,monthly_usd=p.monthly_usd,ai_meter=p.ai_meter,departments=p.departments,rentals=p.rentals,
  rewards=p.rewards,single_login=p.single_login,sales=p.sales,activated=coalesce(w.activated,p.activated) where id=1;
  elsif p_action='cost' then
