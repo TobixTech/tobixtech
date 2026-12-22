@@ -49,6 +49,7 @@ import type { RoomReviewRequest } from "../room-reviews"
 import { AppSupportScreen, type AppSupportRequest } from "../app-support"
 import { CampusDashboard, CampusDock, CampusHeader, CampusOverview, CampusPage, ScreenHeading } from "./dashboard"
 import { campusBack, type CampusView } from "./navigation"
+import {homeShortcutIds,type ShortcutId} from "./home-shortcuts"
 import { CampusScreenMotion } from "./screen-motion"
 
 type Props={delivery?:ReplyDelivery;onAiChatVisibility?:(value:boolean)=>void;openAiReply?:string;profile:CampusProfile;profileActions:ProfileActions;attempts?:AttemptTransport|null;exams?:ExamCatalog|null;study?:StudyTransport;content?:CampusContentTransport;talk?:TalkRequest;roommates?:RoommatesRequest;payments?:SchoolGateway;tobixAi?:TobixAiRequest;offlineCbt?:OfflineCbtRequest;cbtHistory?:CbtHistoryRequest;openCbtFromPush?:OpenCbtFromPush;openShare?:{target:SharedTarget;at:string};hostelReport?:HostelReportRequest;roomReviews?:RoomReviewRequest;appSupport?:AppSupportRequest}
@@ -63,6 +64,7 @@ function CampusWorkspaceContent({profile,profileActions,delivery,onAiChatVisibil
  const canUseHousing=features.accommodations
  const seenAi=useRef<string|undefined>(undefined)
  const [openDrops,setOpenDrops]=useState(false)
+ const [shortcutModal,setShortcutModal]=useState<"marketplace"|"anonymous-talk"|"weekly-cbt">()
  const [selectedAiReply,setSelectedAiReply]=useState<string>()
  const [shared,setShared]=useState<{target:SharedTarget;at:string}|undefined>(openShare)
  const seenShare=useRef<typeof openShare>(openShare)
@@ -196,9 +198,25 @@ function CampusWorkspaceContent({profile,profileActions,delivery,onAiChatVisibil
    }).catch(()=>{})
    return()=>{active=false}
  },[database,home.feed,alerts,profile.email])
- const available=(feature:CampusView)=>feature==="study-partners"?partners:feature==="housing"?canUseHousing:feature==="roommates"?canUseHousing&&!!roommates:feature==="tobix-ai"?!!tobixAi:feature==="housing-payments"?canUseHousing&&!!payments:false
  const openWeeklyDrops=features.drops?()=>{setOpenDrops(true);navigate("profile")}:undefined
  const openSettings=()=>router.push("/settings")
+ const shortcuts=homeShortcutIds({
+   ai:!!tobixAi,history:!!cbtHistory,offline:!!offlineCbt,talk:!!(talk||content),news:!!content,
+   partners,housing:canUseHousing&&!!content,roommates:!!roommates,rentals:!!payments,
+   weekly:!!payments&&features.weeklyCbt,market:!!payments&&profile.campus==="fuoye"&&features.marketplace,
+   anonymous:!!payments&&profile.campus==="fuoye"&&features.anonymousTalk,
+   drops:!!payments&&profile.campus==="fuoye"&&features.drops,
+ })
+ const openShortcut=(id:ShortcutId)=>{
+   if(!shortcuts.includes(id)||contentHeld)return
+   if(id==="drops"){openWeeklyDrops?.();return}
+   if(id==="marketplace"||id==="anonymous-talk"||id==="weekly-cbt"){setShortcutModal(id);return}
+   navigate(id)
+ }
+ const modalAllowed=!!shortcutModal&&shortcuts.includes(shortcutModal)&&!contentHeld&&(view==="home"||view==="campus")
+ useEffect(()=>{
+   if(shortcutModal&&!modalAllowed)setShortcutModal(undefined)
+ },[shortcutModal,modalAllowed])
  if(view==="tobix-ai"&&tobixAi) return <TobixAiScreen question={question} key={profile.email.trim().toLowerCase()} accountEmail={profile.email} memoryProfile={{displayName:profile.displayName,campus:profile.campus}} request={tobixAi} delivery={delivery} onChatVisibility={onAiChatVisibility} selectedReplyId={selectedAiReply}
    housingAvailable={canUseHousing} onBack={()=>navigate("campus")} onOpenSection={section=>navigate(section==="rooms"?"housing":section)}/>
  return <>
@@ -213,10 +231,12 @@ function CampusWorkspaceContent({profile,profileActions,delivery,onAiChatVisibil
        </View>
      </View>}
      {view==="home"&&<CampusDashboard pass={payments&&<SemesterPass key={profile.email} client={payments} home={()=>navigate("profile")}/>}
-       discover={[partners&&"Study Partners",canUseHousing&&"Accommodation",payments&&features.weeklyCbt&&"Weekly CBT",payments&&profile.campus==="fuoye"&&features.marketplace&&"Marketplace",payments&&profile.campus==="fuoye"&&features.anonymousTalk&&"Anonymous Talk",payments&&profile.campus==="fuoye"&&features.drops&&"Drops"].filter(Boolean).join(" · ")}
-       partners={partners} home={home} online={online} ai={!!tobixAi} weekly={!!payments&&features.weeklyCbt}
+       shortcuts={shortcuts} onShortcut={openShortcut} home={home} online={online}
        onExam={exam=>{setCbtNotice(undefined);pick(prev=>({exam,key:prev.key+1}));navigate("cbt")}}
        onNews={id=>{setOpeningNotice({id,tap:Date.now()});setAlerts(true)}} displayName={profile.displayName} onNavigate={navigate} resume={resume} onResume={onResume}/>}
+     {!alerts&&modalAllowed&&payments&&shortcutModal&&(shortcutModal==="weekly-cbt"?
+       <WeeklyCbt gateway={payments} account={profile.email} direct onDismiss={()=>setShortcutModal(undefined)} onOpenDrops={openWeeklyDrops}/>:
+       <CampusBatchEntry gateway={payments} feature={shortcutModal} direct onDismiss={()=>setShortcutModal(undefined)}/>)}
      {!alerts&&!contentHeld&&profile.campus==="fuoye"&&payments&&features.anonymousTalk&&view==="talk"&&<CampusBatchEntry key="anon" gateway={payments} feature="anonymous-talk"/>}
      {view==="study-partners"&&partners&&payments&&<StudyPartners key={String(initialStudy?.id)+String(initialStudy?.pane)} initialAlert={initialStudy} gateway={payments} back={()=>navigate("campus")} open={(course,learn)=>{
        const query=course.replace(/([A-Z])([0-9])/,"$1 $2")
@@ -224,11 +244,7 @@ function CampusWorkspaceContent({profile,profileActions,delivery,onAiChatVisibil
        if(learn)setResumeGuide({course:query,key:Date.now()})
        else {setCbtNotice(undefined);pick(prev=>({key:prev.key+1,course:query}))}
      }}/>}
-     {view==="campus"&&<CampusOverview sponsor={payments&&<CampusSponsorCard gateway={payments}/>} onNavigate={navigate} available={available}
-       weekly={!!payments&&features.weeklyCbt}
-       drops={payments&&profile.campus==="fuoye"?openWeeklyDrops:undefined}
-       market={!alerts&&!contentHeld&&profile.campus==="fuoye"&&payments&&features.marketplace&&<CampusBatchEntry key="market" gateway={payments} feature="marketplace"/>}
-       talk={!alerts&&!contentHeld&&profile.campus==="fuoye"&&payments&&features.anonymousTalk&&<CampusBatchEntry key="anon" gateway={payments} feature="anonymous-talk"/>}/>}
+     {view==="campus"&&<CampusOverview sponsor={payments&&<CampusSponsorCard gateway={payments}/>} shortcuts={shortcuts} onShortcut={openShortcut}/>}
      {showCatalogue&&!exams&&cbtTools}
      {showCatalogue&&!exams&&payments&&features.weeklyCbt&&<WeeklyCbt gateway={payments} account={profile.email} onOpenDrops={openWeeklyDrops}/>}
      {cbtNotice?.event&&payments&&<View accessibilityElementsHidden={!showCbtNotice} importantForAccessibility={showCbtNotice?"auto":"no-hide-descendants"} style={showCbtNotice?s.content:s.hidden}><CbtNoticeScreen key={cbtNotice.at} event={cbtNotice.event} gateway={payments} onDismiss={dismissCbtNotice}
