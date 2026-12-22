@@ -15,6 +15,7 @@ import { ScreenHeading } from "../campus/dashboard"
 import drafts from "expo-sqlite/kv-store"
 import { parseActiveAttempt, parseSave, questionPositions, sameQuestionSet, secondsRemaining, type ActiveAttempt, type ExamResult, type QuestionFilter } from "./contract"
 
+import { usePlanLimit } from "../account/limit-modal"
 import { useAppUpdates } from "../updates/runtime"
 
 export type AttemptTransport = {
@@ -26,6 +27,7 @@ export type AttemptTransport = {
 
 export function NativeAttempt({transport,title,onOpenWebsite,studyActions,renderStudyTopic,reviewStudy,shared=false,resumeExisting=false}:{transport:AttemptTransport;title?:string;onOpenWebsite?:()=>void;studyActions?:import("react").ReactNode;reviewStudy?:ReviewStudy;renderStudyTopic?:(id:string,topic:string)=>import("react").ReactNode;shared?:boolean;resumeExisting?:boolean}) {
   const activity=useStudyActivity()
+  const showLimit=usePlanLimit()
   const reduceMotion=useReduceMotion()
   const [sheet,setSheet]=useState<"jump"|"submit"|null>(null)
   const [flags,setFlags]=useState<ReadonlySet<string>>(()=>new Set())
@@ -107,8 +109,9 @@ export function NativeAttempt({transport,title,onOpenWebsite,studyActions,render
     }
     catch(error){
       const code=typeof error==="object"&&error!==null&&"status" in error?error.status:0
-      setStartError(code!==423)
-      setStatus(code===409&&resumeExisting?"This attempt is no longer open. Return to My attempts to see its status.":code===423?"This set is frozen and there is no attempt to resume.":code===422?"This set can’t be displayed here. Open it in UniBix web.":"Couldn’t open the attempt. Check your connection and try again.")
+      setStartError(code!==423&&code!==429)
+      if(code===429&&mounted.current)showLimit?.({kind:"cbt"})
+      setStatus(code===409&&resumeExisting?"This attempt is no longer open. Return to My attempts to see its status.":code===423?"This set is frozen and there is no attempt to resume.":code===422?"This set can’t be displayed here. Open it in UniBix web.":code===429?"Daily CBT limit or temporary request limit reached. Check your plan and try again later.":"Couldn’t open the attempt. Check your connection and try again.")
     }
     finally{flight.current=false;setBusy(false)}
   }
