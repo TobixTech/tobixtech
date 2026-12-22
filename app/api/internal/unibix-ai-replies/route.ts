@@ -3,7 +3,7 @@ import "server-only"
 import {aiReplyRollout} from "@/lib/unibix/ai-reply-rollout.mjs"
 import {createHmac,timingSafeEqual} from "node:crypto"
 import {createServiceClient} from "@/lib/supabase/service"
-import {generateTobixAiReply} from "@/lib/unibix/tobix-ai-v12"
+import {runQueuedTobixAiReply} from "@/lib/unibix/tobix-ai-v12"
 import {hasFcmConfig,makeFcmSender} from "@/lib/unibix/fcm"
 
 export const runtime="nodejs"
@@ -37,15 +37,7 @@ export async function GET(req:Request) {
     const claim=await db.rpc("unibix_ai_reply_claim",scope)
     if(claim.error || !Array.isArray(claim.data)) return out({error:"Unavailable."},503)
     const row=claim.data[0]
-    if(row) {
-      const answer=await generateTobixAiReply(row.messages)
-      if(answer || row.attempts>=3) {
-        const finish=await db.rpc("unibix_ai_reply_finish",{
-          p_uid:row.owner_uid,p_installation:row.installation,p_request:row.request_id,p_lease:row.lease,p_answer:answer
-        })
-        if(finish.error) return out({error:"Unavailable."},503)
-      }
-    }
+    if(row) await runQueuedTobixAiReply(db,row)
     const cutoff=automaticPushCutoff()
     if(cutoff!==null && process.env.UNIBIX_AI_REPLY_PUSH_ENABLED==="1" && process.env.UNIBIX_PUSH_ENABLED==="1"
         && process.env.UNIBIX_PUSH_SEND_ENABLED==="1" && hasFcmConfig()){
