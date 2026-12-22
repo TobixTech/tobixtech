@@ -8,6 +8,8 @@ async function run(){
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',args:['--disable-dev-shm-usage']})
  try{
  for(const width of [320,390,1280]){
+  const direct=process.env.TEST_UNIBIX_DOMAIN==="1"
+  const origin=direct?"https://app.unibix.com.ng":"https://example.test"
   const p=await browser.newPage({viewport:{width,height:844},serviceWorkers:'block'})
   let features={}
   const errors=[]
@@ -15,12 +17,12 @@ async function run(){
   await p.route('**/*',route=>{
     const path=new URL(route.request().url()).pathname
     if(path==='/api/plus')return route.fulfill({json:{level:'Preview',sales:false,sets:null,ai:7}})
-    if(path==='/uni')return route.fulfill({body:html,contentType:'text/html'})
+    if(path==='/uni'||direct&&path==='/')return route.fulfill({body:html,contentType:'text/html'})
     if(/^\/uni-assets\/(home\.(js|css)|icon-180.png)$/.test(path))return route.fulfill({path:'public'+path})
     if(path==='/api/unibix/features')return features?route.fulfill({json:{features}}):route.fulfill({status:503})
     return route.fulfill({json:path==='/api/exam-practice'?{exams:[]}:[]})
   })
-  await p.goto("https://example.test/uni#campus")
+  await p.goto(origin+(direct?"/#campus":"/uni#campus"))
   const refresh=()=>p.evaluate(()=>refreshFlags(true))
   await p.waitForFunction(()=>!checking)
   const guides=p.locator('.guide')
@@ -53,6 +55,8 @@ async function run(){
   await p.locator('#home-pass a').waitFor()
   assert.match(await p.locator('#home-pass').innerText(),/Free preview/)
   if(width===390&&process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/UniBix-Home.png',animations:'disabled'})
+  assert.equal(new URL(p.url()).origin,origin)
+  assert.equal(await p.locator('#home-pass a').evaluate(el=>el.href),origin+'/plus')
   assert.deepEqual(errors,[])
   console.log(width,"six individual flags, combined, paused, retry and navigation passed")
   await p.close()

@@ -9,6 +9,7 @@ export async function POST(req: NextRequest) {
   const requestedEmail = String(body.payerEmail || "").trim().toLowerCase()
   if (!personCode) return NextResponse.json({ error: "A person code is required" }, { status: 400 })
   const result = await initializePaystackPayment({
+    fromApp: new URL(req.url).origin === "https://app.unibix.com.ng",
     personCode,
     payerEmail: requestedEmail || undefined,
     payerName: body.payerName,

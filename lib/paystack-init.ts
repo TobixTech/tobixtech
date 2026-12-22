@@ -12,6 +12,7 @@ import { detectAgreedRent } from "@/lib/agreement-code"
 import { accommodationHostedUrl } from "@/lib/unibix/accommodation-payments-v12"
 
 export interface PaystackInitParams {
+  fromApp?: boolean
   personCode: string
   payerEmail?: string
   payerName?: string
@@ -53,6 +54,7 @@ function getOrigin() {
 export async function initializePaystackPayment(
   params: PaystackInitParams,
 ): Promise<PaystackInitResult> {
+  const returnOrigin = params.fromApp ? "https://app.unibix.com.ng" : getOrigin()
   const code = String(params.personCode ?? "")
     .trim()
     .toUpperCase()
@@ -451,7 +453,7 @@ export async function initializePaystackPayment(
     if (activeAttempt.payment_method === "bank_transfer" && activeAttempt.status === "awaiting_receipt") {
       return {
         ok: true,
-        authorization_url: `${getOrigin()}/payment/bank/${activeAttempt.id}`,
+        authorization_url: `${returnOrigin}/payment/bank/${activeAttempt.id}`,
         access_code: "",
         reference: activeAttempt.id,
         amount: pricing.totalAmount,
@@ -501,14 +503,14 @@ export async function initializePaystackPayment(
     if (data?.state !== "reserved" || typeof data.id !== "string") return pending
     const paymentId: string = data.id
     if (!reference) {
-      return { ok: true, authorization_url: `${getOrigin()}/payment/bank/${paymentId}`,
+      return { ok: true, authorization_url: `${returnOrigin}/payment/bank/${paymentId}`,
         access_code: "", reference: paymentId, amount, share_amount: p.rentAmount, person_code: code, pricing: p }
     }
     try {
       const origin = getOrigin()
       const charge = await initializeKorapayCharge({
         reference, amount, email: bookingUser.email, name: ac.occupant_name ?? undefined,
-        notificationUrl: `${origin}/api/korapay/webhook`, redirectUrl: `${origin}/payment/success`,
+        notificationUrl: `${origin}/api/korapay/webhook`, redirectUrl: `${returnOrigin}/payment/success`,
         metadata: { "person-code": code, "agreement-id": String(ac.id), source: "owned-web" },
       })
       const url = accommodationHostedUrl(charge.checkout_url || charge.authorization_url)
@@ -553,7 +555,7 @@ export async function initializePaystackPayment(
     if (createError || !created) return { ok: false, error: "bank_payment_create_failed", status: 500, details: createError?.message }
     return {
       ok: true,
-      authorization_url: `${getOrigin()}/payment/bank/${created.id}`,
+      authorization_url: `${returnOrigin}/payment/bank/${created.id}`,
       access_code: "",
       reference: created.id,
       amount: paymentRoute.pricing.totalAmount,
@@ -616,7 +618,7 @@ export async function initializePaystackPayment(
         ac.verified_by_name ||
         "Tobix customer",
       notificationUrl,
-      redirectUrl: `${origin}/payment/success`,
+      redirectUrl: `${returnOrigin}/payment/success`,
       metadata,
     })
   } catch (err) {

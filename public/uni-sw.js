@@ -1,6 +1,7 @@
 // Only cache standalone public assets. Never intercept sessions, exams or API responses.
-const version='unibix-shell-6'
-const files=['/uni','/uni-assets/home.js','/uni-assets/home.css','/uni-assets/app.webmanifest',...[180,192,512].map(n=>'/uni-assets/icon-'+n+'.png')]
+const direct=self.location.origin==='https://app.unibix.com.ng'
+const version='unibix-shell-domain-1'
+const files=[...(direct?['/']:[]),'/uni','/uni-assets/home.js','/uni-assets/home.css','/uni-assets/app.webmanifest',...[180,192,512].map(n=>'/uni-assets/icon-'+n+'.png')]
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
  await cache.addAll(files.map(path=>new Request(path,{credentials:'omit',cache:'reload',redirect:'error'})))
@@ -12,7 +13,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
 })()))
 self.addEventListener('fetch',e=>{
  const url=new URL(e.request.url)
- if(e.request.method!=='GET'||url.origin!==location.origin||!files.includes(url.pathname))return
+ if(e.request.method!=='GET'||url.origin!==location.origin||url.search||!files.includes(url.pathname))return
  e.respondWith((async()=>{
  const cache=await caches.open(version)
  try{

@@ -42,6 +42,7 @@ export async function POST(request: NextRequest) {
     }
 
     const result = await initializePaystackPayment({
+      fromApp: new URL(request.url).origin === "https://app.unibix.com.ng",
       personCode,
       payerEmail: body.payerEmail,
       payerName: body.payerName,

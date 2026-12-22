@@ -16,7 +16,7 @@ export function AppFrame({children,header,extras}:{children:ReactNode;header:Rea
       try{from=sessionStorage.getItem("uni.return")||""}catch{}
       if(!/^#(home|cbt|campus|study|saved|me|settings|read\/[a-z0-9-]+)$/.test(from))from=""
       const eligible=/^\/(uni\/account|exam-practice|tobix-ai|study-resources|news|study-partners|marketplace|weekly-cbt|drops|talk|accommodation|review-support|notification-preferences|booking|payment)(\/|$)/.test(path)
-      const app=cbt||eligible&&(standalone||from||path==="/uni/account")
+      const app=location.origin==="https://app.unibix.com.ng"||cbt||eligible&&(standalone||from||path==="/uni/account")
       if(!eligible&&!cbt)try{sessionStorage.removeItem("uni.return")}catch{}
       document.documentElement.toggleAttribute("data-unibix",!!app)
       setBack(cbt?"#cbt":app?from||"#home":"")

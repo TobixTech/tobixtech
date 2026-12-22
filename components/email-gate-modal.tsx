@@ -12,14 +12,17 @@ const preferenceEndpoint = "/api/email/preferences"
 const choiceButton = "min-h-12 w-full rounded-xl border border-cyan-500/45 bg-cyan-500/10 px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cyan-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 disabled:cursor-not-allowed disabled:opacity-50"
 
 interface EmailGateModalProps {
+  campusAccount?: boolean
+  verifiedEmail?: string
   profileToEdit?: { email: string; name: string | null; whatsapp: string | null }
   onComplete: (info: { email: string; name?: string; whatsapp?: string }) => void
   context?: "ai_chat" | "booking" | "exam" | "general"
   accommodationName?: string
 }
 
-export function EmailGateModal({ onComplete, context = "general", accommodationName, profileToEdit }: EmailGateModalProps) {
-  const [email, setEmail] = useState(profileToEdit?.email ?? "")
+export function EmailGateModal({ onComplete, context = "general", accommodationName, profileToEdit, campusAccount=false, verifiedEmail }: EmailGateModalProps) {
+  const [email, setEmail] = useState(profileToEdit?.email ?? verifiedEmail ?? "")
+  const [resume,setResume]=useState(!!verifiedEmail&&!profileToEdit)
   const [cbtSelected, setCbtSelected] = useState(true)
   const [name, setName] = useState(profileToEdit?.name ?? "")
   const [whatsapp, setWhatsapp] = useState(profileToEdit?.whatsapp ?? "")
@@ -50,10 +53,10 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
 
   // Pre-fill from any existing local data
   useEffect(() => {
-    if (profileToEdit) return
+    if (profileToEdit || verifiedEmail || campusAccount) return
     const existing = getLocalUserInfo()
     if (existing?.email) setEmail(existing.email)
-  }, [profileToEdit])
+  }, [profileToEdit,verifiedEmail,campusAccount])
 
   const validateEmail = (e: string) => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)
@@ -65,7 +68,7 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
     if (!begin()) return
     try{
       const supabase=createClient()
-      const {error}=await supabase.auth.signInWithOtp({email:normalizedEmail,options:{shouldCreateUser:true,emailRedirectTo:"https://tobixfuoye.com.ng/auth/callback"}})
+      const {error}=await supabase.auth.signInWithOtp({email:normalizedEmail,options:{shouldCreateUser:true,emailRedirectTo:window.location.origin==="https://app.unibix.com.ng"?"https://app.unibix.com.ng/auth/callback":"https://tobixfuoye.com.ng/auth/callback"}})
       if(error)throw error
       setEmail(normalizedEmail)
       setStep("verify")
@@ -73,13 +76,21 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
     finally{finish()}
   }
 
-  const handleExistingProfileVerify = async () => {
-    if(!/^(?:\d{6}|\d{8})$/.test(otp)){setError("Enter the complete 6- or 8-digit code from your email");return}
+  const handleExistingProfileVerify = async (existing=false) => {
+    if(!existing&&!/^(?:\d{6}|\d{8})$/.test(otp)){setError("Enter the complete 6- or 8-digit code from your email");return}
     if (!begin()) return
     try{
       const supabase=createClient()
-      const {error:authError}=await supabase.auth.verifyOtp({email,token:otp,type:"email"})
-      if(authError)throw authError
+      if(existing){
+        const {data:{user},error}=await supabase.auth.getUser()
+        if(error||!user?.email_confirmed_at||user.is_anonymous||user.email!==verifiedEmail){
+          setResume(false)
+          throw new Error("Your session changed. Verify your email to continue.")
+        }
+      }else{
+        const {error:authError}=await supabase.auth.verifyOtp({email,token:otp,type:"email"})
+        if(authError)throw authError
+      }
       const response=await fetch("/api/profile/lookup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({deviceId:getDeviceId()})})
       const result=await response.json()
       if(!response.ok)throw new Error(result.error||"Could not restore profile")
@@ -234,10 +245,10 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
 
           {/* Title */}
           <h2 id={modalTitleId} className="text-xl font-semibold text-white text-center mb-1">
-            {savedProfile ? "Your profile is ready" : step === "details" ? (profileToEdit ? "Update your profile" : "Create your profile") : content.title}
+            {savedProfile ? "Your profile is ready" : step === "details" ? (profileToEdit ? "Update your profile" : "Create your profile") : campusAccount ? (step==="verify"?"Check your inbox":"Continue with TobixFUOYE") : content.title}
           </h2>
           <p id={modalDescriptionId} className="text-sm text-slate-400 text-center mb-6">
-            {savedProfile ? "Your account and optional email settings are separate." : step === "details" ? (profileToEdit ? "Change the name shown on your student profile." : "Your email is verified. Add your name to finish.") : content.subtitle}
+            {savedProfile ? "Your account and optional email settings are separate." : step === "details" ? (profileToEdit ? "Change the name shown on your student profile." : "Your email is verified. Add your name to finish.") : campusAccount ? (resume?"Confirm your signed-in student account to open UniBix.":step==="verify"?"Enter your email code to open UniBix.":"Use your TobixFUOYE email to bring your profile, CBT history and Plus access into UniBix.") : content.subtitle}
           </p>
 
           {savedProfile ? (
@@ -246,6 +257,13 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
               {saving && !subscriptionIssue && <p role="status" className="text-sm text-slate-300">Saving your CBT email choice…</p>}
               {subscriptionIssue?.canRetry && <button type="button" disabled={saving} onClick={() => void retrySubscription()} className={choiceButton}>Retry CBT email subscription</button>}
               {subscriptionIssue && <button type="button" disabled={saving} onClick={() => onComplete(savedProfile)} className={choiceButton}>Continue to my profile</button>}
+            </div>
+          ) : step==="email" && resume ? (
+            <div className="space-y-4">
+              <p className="break-all rounded-xl border border-slate-700 p-4 text-center text-white">{verifiedEmail}</p>
+              {error&&<p role="alert" className="text-sm text-red-300">{error}</p>}
+              <button type="button" disabled={saving} className={choiceButton} onClick={()=>void handleExistingProfileVerify(true)}>{saving?"Connecting…":"Continue to UniBix"}</button>
+              <button type="button" className="min-h-11 w-full text-sm text-cyan-200" disabled={saving} onClick={()=>{setEmail("");setResume(false);setError("")}}>Use another email</button>
             </div>
           ) : step === "email" ? (
             <div className="space-y-4">
@@ -269,7 +287,7 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
                 {error && <p className="text-xs text-red-400 mt-1">{error}</p>}
               </div>
 
-              {/* Benefits */}
+              {campusAccount ? <p className="rounded-xl bg-cyan-500/5 p-4 text-sm leading-6 text-slate-300">We’ll send a one-time code. If you already use TobixFUOYE, you won’t need to register again. New students can set up a profile after verification.</p> :
               <div className="bg-slate-800/40 rounded-xl p-4 border border-slate-700/50">
                 <p className="text-xs text-slate-400 mb-2">{content.emailLabel}</p>
                 <ul className="space-y-1.5">
@@ -280,7 +298,7 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
                     </li>
                   ))}
                 </ul>
-              </div>
+              </div>}
 
               <button
                 onClick={() => void handleEmailSubmit()}
@@ -299,7 +317,7 @@ export function EmailGateModal({ onComplete, context = "general", accommodationN
               </p>
               <label className="block text-xs font-medium text-slate-300">Verification code
                 <input type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={8}
-                  value={otp} onChange={e=>{setOtp(e.target.value.replace(/\\D/g,""));setError("")}}
+                  value={otp} onChange={e=>{setOtp(e.target.value.replace(/\D/g,""));setError("")}}
                   onKeyDown={e=>e.key==="Enter"&&void handleExistingProfileVerify()}
                   placeholder="000000" className="mt-2 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-center text-xl tracking-[.3em] text-white"/>
               </label>

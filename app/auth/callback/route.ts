@@ -6,7 +6,8 @@ export async function GET(request: NextRequest) {
   const { searchParams, origin } = request.nextUrl
   const code = searchParams.get("code")
   // Default redirect is home, not admin - admin access is protected by middleware
-  const next = searchParams.get("next") ?? "/"
+  const requested = searchParams.get("next") ?? "/"
+  const next = /^\/(?![\/\\])/.test(requested) && !/[\\\u0000-\u001f]/.test(requested) ? requested : "/"
 
   if (code) {
     const supabase = await createClient()

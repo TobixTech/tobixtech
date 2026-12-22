@@ -8,7 +8,7 @@ export const uuid=(id:unknown):id is string=>typeof id==="string"&&/^[0-9a-f]{8}
 export function reply(value:unknown,status=200){
  return Response.json(value,{status,headers:{"Cache-Control":"private, no-store"}})
 }
-export async function service(who:{userId:string,email:string},body:Record<string,unknown>){
+export async function service(who:{userId:string,email:string},body:Record<string,unknown>,fromApp=false){
  // This mode runs without any ledger, gateway, entitlement or rental queries.
  if(previewOnly()){
    if(body.op!=="access"&&body.op!=="summary")return reply({error:"Payments and changes are unavailable in preview."},403)
@@ -41,7 +41,7 @@ export async function service(who:{userId:string,email:string},body:Record<strin
  }
  case "checkout":
    if(!p?.sales||process.env.UNIBIX_PAYMENTS_READY!=="1")return fail()
-   return reply(await checkout(uid,who.email,Number(body.price),Number(body.months)))
+   return reply(await checkout(uid,who.email,Number(body.price),Number(body.months),fromApp))
  case "verify":return reply({paid:await verify(String(body.ref),uid)})
  case "department":{
    if(!p?.departments||!uuid(body.group))return fail()

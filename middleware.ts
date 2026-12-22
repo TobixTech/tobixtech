@@ -1,3 +1,4 @@
+import { appRoute } from "@/lib/unibix/app-host"
 import { updateSession } from "@/lib/supabase/middleware"
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
@@ -55,6 +56,14 @@ function bypassMaintenance(path:string):boolean {
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
+  const app = appRoute(new URL(request.url),request.method,request.headers.get("user-agent")||"")
+  if(app?.kind==="deny")return new NextResponse(null,{status:404,headers:{"Cache-Control":"no-store"}})
+  if(app?.kind==="download"||app?.kind==="tab"){
+    const target=app.kind==="download"?new URL("https://tobixfuoye.com.ng/unibix"):new URL("/uni",request.url)
+    if(app.kind==="tab")target.hash=app.tab
+    return NextResponse.redirect(target,{status:307,headers:{"Cache-Control":"private, no-store","Vary":"User-Agent"}})
+  }
+
   // Use the canonical web host for fallback, including legacy /s analytics and cookies.
   if(request.nextUrl.hostname==="app.tobixfuoye.com.ng"){
     if(pathname==="/.well-known/assetlinks.json")return NextResponse.next()
@@ -76,7 +85,7 @@ export async function middleware(request: NextRequest) {
 
   // Full-site and per-page maintenance. Never intercept admin, auth, APIs or assets.
   if ((request.method==="GET" || request.method==="HEAD") && !bypassMaintenance(pathname)) {
-    const rule=selectMaintenanceRule(pathname,await activeMaintenanceRules())
+    const rule=selectMaintenanceRule(app?.kind==="shell"?"/uni":pathname,await activeMaintenanceRules())
     if(rule){
       const destination=request.nextUrl.clone()
       destination.pathname="/maintenance"
@@ -88,6 +97,12 @@ export async function middleware(request: NextRequest) {
        "Cache-Control":"no-store,max-age=0","X-Robots-Tag":"noindex,nofollow","Retry-After":"600"
       }})
     }
+  }
+
+  if(app?.kind==="shell"){
+    const target=request.nextUrl.clone()
+    target.pathname="/uni"
+    return NextResponse.rewrite(target,{headers:{"Vary":"User-Agent","X-Robots-Tag":"noindex"}})
   }
 
   // Course PIN protection (keep existing logic)

@@ -9,6 +9,6 @@ export async function POST(req:Request){
    if(!who)return reply({error:"Sign in to continue."},401)
    const body=await req.json()
    if(!body||typeof body!=="object"||JSON.stringify(body).length>4096)return reply({},400)
-   return await service(who,body)
+   return await service(who,body,new URL(req.url).origin==="https://app.unibix.com.ng")
  }catch{return reply({error:"Could not confirm this action. Check your history before retrying."},503)}
 }

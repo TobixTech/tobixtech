@@ -29,7 +29,7 @@ export function UniBixInstallPrompt(){
  const [visible,set]=useState("")
  useEffect(()=>{
   set("")
-  if(!canSuggest(path)||!["ios","android"].includes(device)||blocked())return
+  if(location.origin==="https://app.unibix.com.ng"||!canSuggest(path)||!["ios","android"].includes(device)||blocked())return
   const c=new AbortController()
   const timer=setTimeout(async()=>{
    if(device==="android"){

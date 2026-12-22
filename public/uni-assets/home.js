@@ -215,7 +215,7 @@ function profile(data,state){
  const line=(title,sub,value)=>'<div class="line"><span>'+clean(title)+'<small>'+clean(sub)+'</small></span><b>'+clean(value)+'</b></div>'
  const access=state==='offline'?'Offline · Showing local reading only':state==='error'?'Account unavailable':state==='loading'?'Checking your account…':''
  main.innerHTML='<section class="hero identity"><div class="bio"><strong>'+(student?clean(initials):icon('me',27))+'</strong><div><small>'+clean(identity)+'</small><h1>'+clean(full)+'</h1></div></div>'+
- (access?'<small role="status">'+access+'</small>':student?'':'<a class="btn" href="/uni/account">'+(data?.unlinked?'Link your student profile':'Sign in to see your CBT results')+'</a>')+
+ (access?'<small role="status">'+access+'</small>':student?'':'<a class="btn" href="/uni/account">'+(data?.unlinked?'Link your student profile':'Continue with TobixFUOYE')+'</a>')+
  '<div class="metrics">'+metrics.map(([k,v,l])=>'<div>'+icon(k,18)+'<b>'+v+'</b><small>'+l+'</small></div>').join('')+'</div></section>'+
  (state==='error'?'<button class="link" data-do="retry">Retry account</button>':'')+
  (data?.centre?'<div class="card">'+row('/plus','target','UniBix Plus','Access, credits and payments')+'</div>':'')+
@@ -242,14 +242,14 @@ async function me(rev){
 }
 function settings(){
  main.innerHTML='<a class="link" href="#me">← Back to Me</a><h1>Settings</h1><div class="card">'+
- row('/uni/account','me','Student account','Sign in or edit your profile')+
+ row('/uni/account?edit=1','me','Student account','Sign in or edit your profile')+
  row('/notification-preferences','bell','Notifications','Email preferences',1)+row('#saved','saved','Downloads',saved.length+' guides',3)+
  '<button class="row" data-do="clear">'+badge('study',2)+'<span>Clear local study data<small>Remove downloads and local reading progress</small></span></button></div>'+
  '<p class="desc">Saved guides and reading activity stay on this device after sign-out. Clear them first if you share this phone.</p>'+
  '<button class="btn logout" data-do="logout">Sign out</button>'
 }
 async function logout(button){
- if(!confirm('Sign out of UniBix and TobixFUOYE in this browser?'))return
+ if(!confirm(location.origin==='https://app.unibix.com.ng'?'Sign out of UniBix on this browser? Your separate TobixFUOYE session will stay signed in.':'Sign out of UniBix and TobixFUOYE in this browser?'))return
  button.disabled=true
  try{
    const r=await fetch('/api/unibix/student',{method:'DELETE',headers:{'X-UniBix-Action':'logout'}})
@@ -332,7 +332,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pendingInst
 window.addEventListener('appinstalled',()=>{$('#install').hidden=true})
 window.addEventListener('hashchange',render)
 window.addEventListener('offline',network);window.addEventListener('online',()=>{network();render()})
-if('serviceWorker'in navigator)navigator.serviceWorker.register('/uni-sw.js',{scope:'/uni'}).catch(()=>toast('Offline launch unavailable in this browser.'))
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/uni-sw.js',{scope:location.origin==='https://app.unibix.com.ng'?'/':'/uni'}).catch(()=>toast('Offline launch unavailable in this browser.'))
 network();render()
 if(location.hash==='#install'&&!standalone())install()
 setInterval(()=>void refreshFlags(),60000)

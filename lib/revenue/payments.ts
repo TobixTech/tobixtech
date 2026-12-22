@@ -18,7 +18,7 @@ export function callbackOrigin(){
  if(url.protocol!=="https:"||url.username||url.password||url.pathname!=="/"||url.search||url.hash)throw Error("Invalid checkout origin")
  return url.origin
 }
-export async function checkout(userId:string,email:string,expected:number,months:number){
+export async function checkout(userId:string,email:string,expected:number,months:number,fromApp=false){
  const db=createServiceClient()
  const {data:order,error}=await db.rpc("plus_checkout",{p_user:userId})
  if(error||!order||!validRef(order.ref)||order.amount!==expected||order.months!==months)throw Error("Quote changed")
@@ -26,7 +26,7 @@ export async function checkout(userId:string,email:string,expected:number,months
  const origin=callbackOrigin()
  const result=await initializeKorapayCharge({email,reference:order.ref,amount:order.amount,
    notificationUrl:origin+"/api/korapay/webhook",
-   redirectUrl:origin+"/plus?payment="+encodeURIComponent(order.ref)})
+   redirectUrl:(fromApp?"https://app.unibix.com.ng":origin)+"/plus?payment="+encodeURIComponent(order.ref)})
  if(result.reference!==order.ref||result.currency!=="NGN"||
    (result.amount!==undefined&&result.amount!==order.amount))throw Error("Invalid transaction")
  const url=checkoutURL(result.checkout_url)
