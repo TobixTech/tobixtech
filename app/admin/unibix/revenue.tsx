@@ -9,7 +9,7 @@ import {verify} from "@/lib/revenue/payments"
 const path="/admin/unibix/revenue"
 const fields={
  standard:"Standard price (₦)",founding:"Founding price (₦)",months:"Pass length in months",transition_days:"Existing students · days",trial_days:"New students · days",
- basic_sets:"Basic · sets per day",plus_sets:"Plus · sets per day",basic_ai:"Basic · AI credits",plus_ai:"Plus · AI credits",
+ basic_sets:"Basic · sets per day",plus_sets:"Plus · sets per day",basic_ai:"Basic · AI credits",plus_ai:"Plus · AI credits",basic_chapters:"Basic · online chapters per guide",
  daily_usd:"Daily AI ceiling ($)",monthly_usd:"Monthly AI ceiling ($)"
 }
 const switches={departments:"Department invitations",ai_meter:"AI spending controls",single_login:"Single online session",sales:"Start subscriptions and limits",rentals:"Managed rental pilot",rewards:"Rewarded placements"}
@@ -57,7 +57,9 @@ async function save(form:FormData){
        if(op==="policy"){
          for(const k of Object.keys(fields)){
            if(!field(k)||!Number.isFinite(Number(field(k))))throw Error()
-           detail[k]=Number(field(k))
+           const value=Number(field(k))
+           if(k==="basic_chapters"&&(!Number.isInteger(value)||value<1||value>100))throw Error()
+           detail[k]=value
          }
        }else{
          const k=field("feature"),enabled=field("enabled")==="true"
@@ -173,8 +175,8 @@ export default async function Revenue({query}:{query:Promise<Record<string,strin
    </form>}
    {tab==="Access"&&<form action={save} className={card}>{key}
      <h2 className="text-xl font-bold">Semester pass</h2>
-     <div className={grid}>{Object.entries(fields).map(([k,v])=><label key={k} className="text-sm">{v}<input required className={input} name={k} type="number" min={0} step={k.endsWith("usd")?"0.01":"1"} defaultValue={p[k]}/></label>)}</div>
-     <p>These values apply to future purchases. Keep Plus limits at least as high as Basic. AI metering requires positive daily and monthly budgets.</p>
+     <div className={grid}>{Object.entries(fields).map(([k,v])=><label key={k} className="text-sm">{v}<input required className={input} name={k} type="number" min={k==="basic_chapters"?1:0} max={k==="basic_chapters"?100:undefined} step={k.endsWith("usd")?"0.01":"1"} defaultValue={p[k]??(k==="basic_chapters"?2:undefined)}/></label>)}</div>
+     <p>Price changes apply to future purchases. Allowances apply to current access when sales are enabled. Basic online chapters apply per guide (1–100); Plus, trial and offline guides remain complete. Keep Plus limits at least as high as Basic. AI metering requires positive daily and monthly budgets.</p>
      <button className={action} name="op" value="policy">Save access settings</button>
    </form>}
    {tab==="Departments"&&<form action={save} className={card}>{key}
