@@ -12,10 +12,10 @@ const copy={...type.body,color:colors.muted}
 const heading={...type.section,color:colors.ink}
 const panel={...surface.highlight,padding:16,gap:12}
 const amount=(v:number)=>"₦"+v.toLocaleString("en-NG")
-export function SemesterPass({client,compact=false,home,services}:{client:SchoolGateway;compact?:boolean;home?:boolean;services?:string}){
+export function SemesterPass({client,compact=false,home,services,openedFromLimit=false,onDismiss}:{client:SchoolGateway;compact?:boolean;home?:boolean;services?:string;openedFromLimit?:boolean;onDismiss?:()=>void}){
  const [value,set]=useState<Access>()
  const [busy,wait]=useState(false)
- const [open,show]=useState(false)
+ const [open,show]=useState(openedFromLimit)
  const [note,say]=useState("")
  const [reference,setReference]=useState<string>()
  const load=useCallback(async()=>{
@@ -34,7 +34,7 @@ export function SemesterPass({client,compact=false,home,services}:{client:School
  const expiry=data?.expires?new Date(data.expires).toLocaleDateString("en-GB",{timeZone:"Africa/Lagos",day:"numeric",month:"short",year:"numeric"}):""
  const pending=data?.payments.some(x=>x.status==="pending")??false
  const access=data?.sets===null?"Full study access":data?data.sets+" CBT sets left today":"Plan and usage"
- const close=()=>{show(false);setReference(undefined)}
+ const close=()=>{show(false);setReference(undefined);onDismiss?.()}
  async function pay(ref?:string){
    if(busy||!data)return
    wait(true);say("")
@@ -54,7 +54,7 @@ export function SemesterPass({client,compact=false,home,services}:{client:School
  }
  const openPlan=()=>{show(true);if(!data)void load().catch(()=>say("Couldn’t load your plan. Please try again."))}
  return <>
-  {home?<Pressable accessibilityRole="button" accessibilityLabel="Open UniBix plan" onPress={openPlan} style={({pressed})=>[plan.badge,pressed&&plan.pressed]}>
+  {openedFromLimit?null:home?<Pressable accessibilityRole="button" accessibilityLabel="Open UniBix plan" onPress={openPlan} style={({pressed})=>[plan.badge,pressed&&plan.pressed]}>
     <Icon name="star-circle-outline" size={16} color={colors.cyan}/><Text style={plan.badgeText}>{data?(data.level==="Basic"?title:"Plus · "+title):"My plan"}</Text><Icon name="chevron-right" size={16} color={colors.cyan}/>
   </Pressable>:<Pressable accessibilityRole="button" accessibilityLabel="Open UniBix plan and credits" onPress={openPlan} style={({pressed})=>[plan.row,compact&&plan.compact,pressed&&plan.pressed]}>
     <View style={plan.icon}><Icon name="star-circle-outline" size={22} color={colors.cyan}/></View>
@@ -80,7 +80,7 @@ export function SemesterPass({client,compact=false,home,services}:{client:School
       <View style={plan.metric}><Icon name="robot-outline" size={18} color={colors.cyan}/><Text style={plan.metricValue}>{data.ai===null?"Standard":data.ai}</Text><Text style={plan.sub}>AI credits left</Text></View>
      </View>
      <Text style={plan.reset}>AI credits reset at midnight WAT.</Text>
-     {data.sales&&!pending&&<Button disabled={busy} solid label={amount(data.price)+" · "+data.months+" months"} onPress={()=>Alert.alert("One-time payment","Continue to KoraPay for "+amount(data.price)+"? No automatic renewal.",[{text:"Cancel"},{text:"Continue",onPress:()=>void pay()}])}/>}
+     {data.sales&&!pending&&(data.level==="Basic"||data.level==="Trial")&&<Button disabled={busy} solid label={amount(data.price)+" · "+data.months+" months"} onPress={()=>Alert.alert("One-time payment","Continue to KoraPay for "+amount(data.price)+"? No automatic renewal.",[{text:"Cancel"},{text:"Continue",onPress:()=>void pay()}])}/>}
      {data.payments.length>0&&<><Text style={plan.label}>PAYMENT HISTORY</Text><View style={plan.history}>
       {data.payments.map((item,index)=><View key={item.ref} style={[plan.transaction,index>0&&plan.transactionDivider]}>
        <View style={plan.transactionTop}><View style={{flex:1}}><Text style={plan.rowTitle}>{amount(item.amount)}</Text><Text style={{...type.small,color:item.status==="pending"?colors.warning:colors.muted}}>{item.status==="pending"?"Awaiting confirmation":item.status}</Text></View>
