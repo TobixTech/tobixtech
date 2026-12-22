@@ -624,11 +624,67 @@
         "verified_offline_questions": 20,
         "verified_catalog_link": true
       }
+    },
+    {
+      "lane": "0900",
+      "code": "CSC 102",
+      "official_title": "Introduction to Computer Science II",
+      "department": "Water Resources Management And Agrometeorology",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "exam": "c5c10200-1222-4acc-8102-000000000002",
+      "resource": "c5c10200-1222-4acc-8102-000000000003",
+      "catalog_ids": [
+        "971dd53a-0c66-41cc-a5bf-f32121ced143"
+      ],
+      "slug": "csc-102-introduction-to-computer-science-ii",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/csc-102-introduction-to-computer-science-ii",
+      "source": "https://wra.fuoye.edu.ng/programs/",
+      "scope": "Required WRA 100L second semester, 2 units. Official course descriptions for CSC 102 support systems description, BASIC and introductory Visual Basic. No inferred equivalence with COS 102.",
+      "questions": 100,
+      "digest": "5d710cd3e096252e2ced3f265519d102",
+      "reader_md5": "86f79c16c52ed10abfdc9561dd41f5df",
+      "topics": [
+        "Algorithms and specifications",
+        "Flowcharts",
+        "Data flow diagrams",
+        "Decision tables",
+        "Development lifecycle and testing",
+        "BASIC-style values and expressions",
+        "Selection and branching",
+        "Iteration",
+        "Arrays and subscripts",
+        "Introductory Visual Basic"
+      ],
+      "offline": {
+        "pack_id": "csc-102-introduction-to-computer-science-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "a866f9b9a19a36d5a11bce5823cbcd24",
+        "content_sources": [
+          "https://cpe.fuoye.edu.ng/wp-content/uploads/2020/07/Geology.pdf#page=42",
+          "https://vc.fuoye.edu.ng/wp-content/uploads/2020/07/Mathematics.pdf#page=38",
+          "https://learn.microsoft.com/en-us/dotnet/visual-basic/language-reference/"
+        ]
+      },
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 5,
+      "verified_private": 6,
       "target": 10
     },
     "0920": {
