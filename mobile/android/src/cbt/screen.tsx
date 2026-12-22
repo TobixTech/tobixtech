@@ -108,7 +108,7 @@ export function NativeAttempt({transport,title,onOpenWebsite,studyActions,render
     catch(error){
       const code=typeof error==="object"&&error!==null&&"status" in error?error.status:0
       setStartError(code!==423)
-      setStatus(code===409&&resumeExisting?"This attempt is no longer open. Return to My attempts to see its status.":code===423?"This set is frozen and there is no attempt to resume.":code===422?"This set can’t be displayed here. Open it in UniBix web.":"Couldn’t open the attempt. Check your connection and try again.")
+      setStatus(code===409&&resumeExisting?"This attempt is no longer open. Return to My attempts to see its status.":code===423?"This set is frozen and there is no attempt to resume.":code===422?"This set can’t be displayed here. Open it in UniBix web.":code===429?"Your daily new CBT set allowance is used up. Resume an open attempt, review your results, or return after midnight WAT.":"Couldn’t open the attempt. Check your connection and try again.")
     }
     finally{flight.current=false;setBusy(false)}
   }
