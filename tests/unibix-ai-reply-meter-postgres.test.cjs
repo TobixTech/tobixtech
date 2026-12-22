@@ -97,6 +97,10 @@ const retryNow=(req)=>q("update public.unibix_ai_reply_jobs set available_at=now
   eq(await settle(second,"late"),false);
   eq(await settle(third,"valid final"),true);eq(await available(other),2);
   eq(await v("select count(*)::int from public.plus_usage where state='done' and subject=$1",[other]),1);
+  // New lease can fail validation before reservation; refund predecessor's pending credit.
+  eq(await start(id(25),other),"pending");const orphan=await claim(other);eq(await reserve(orphan),"reserved");
+  await retryNow(id(25));const validationFail=await claim(other);
+  eq(await settle(validationFail,null,"unavailable"),true);eq(await credit(orphan.lease),"failed");eq(await available(other),2);
   eq(await start(id(21),other),"pending");const cancelling=await claim(other);eq(await reserve(cancelling),"reserved");eq(await available(other),1);
   eq(await v("select public.unibix_ai_reply_metered_ack($1,$2,$3)",[other,ins,id(21)]),true);eq(await credit(cancelling.lease),"failed");eq(await available(other),2);eq(await settle(cancelling,"late after cancellation"),false);
   eq(await direct(other,id(22)),"reserved");eq(await direct(other,id(23)),"reserved");eq(await available(other),0);eq(await start(id(24),other),"credits");
