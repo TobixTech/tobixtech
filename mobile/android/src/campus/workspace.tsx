@@ -1,5 +1,6 @@
 import { CampusSponsorCard } from "./sponsor-card"
 import {SemesterPass} from "../account/pass"
+import {PlanLimitProvider} from "../account/limit-modal"
 import type {StudyAlert} from "../study-partners/alerts"
 import {useSessionActions} from "../account/session-actions"
 import { DailyWordPopup } from "../daily-word/popup"
@@ -54,7 +55,7 @@ import { CampusScreenMotion } from "./screen-motion"
 
 type Props={delivery?:ReplyDelivery;onAiChatVisibility?:(value:boolean)=>void;openAiReply?:string;profile:CampusProfile;profileActions:ProfileActions;attempts?:AttemptTransport|null;exams?:ExamCatalog|null;study?:StudyTransport;content?:CampusContentTransport;talk?:TalkRequest;roommates?:RoommatesRequest;payments?:SchoolGateway;tobixAi?:TobixAiRequest;offlineCbt?:OfflineCbtRequest;cbtHistory?:CbtHistoryRequest;openCbtFromPush?:OpenCbtFromPush;openShare?:{target:SharedTarget;at:string};hostelReport?:HostelReportRequest;roomReviews?:RoomReviewRequest;appSupport?:AppSupportRequest}
 export function CampusWorkspace(props:Props){
- return <StudyActivityProvider client={props.payments} support={props.appSupport} key={props.profile.email.toLowerCase()} email={props.profile.email}><CampusWorkspaceContent {...props}/></StudyActivityProvider>
+ return <StudyActivityProvider client={props.payments} support={props.appSupport} key={props.profile.email.toLowerCase()} email={props.profile.email}><PlanLimitProvider client={props.payments}><CampusWorkspaceContent {...props}/></PlanLimitProvider></StudyActivityProvider>
 }
 function CampusWorkspaceContent({profile,profileActions,delivery,onAiChatVisibility,openAiReply,attempts,exams,study,content,talk,roommates,payments,tobixAi,offlineCbt,cbtHistory,openCbtFromPush,openShare,hostelReport,roomReviews,appSupport}:Props){
  useSessionActions(profileActions)
