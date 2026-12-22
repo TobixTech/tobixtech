@@ -1,0 +1,1237 @@
+{
+  "date": "2026-12-22",
+  "timezone": "Africa/Lagos",
+  "phase": "private prep; never merge or deploy",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0920",
+      "code": "GLY 210",
+      "official_title": "Introduction to Structural Geology and Geological Map Interpretation",
+      "department": "Geophysics",
+      "exam": "61921000-1222-4a91-8210-000000000002",
+      "resource": "61921000-1222-4a91-8210-000000000003",
+      "slug": "gly-210-introduction-to-structural-geology-and-geological-map-interpretation",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "95c44b3a-8e16-4ecd-bc8d-597b1a9e2d41"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-geophysics/",
+      "scope": "Exact compulsory FUOYE Geophysics 200L second-semester placement, 2 units. Original map interpretation practice; no inferred Geology equivalence.",
+      "questions": 100,
+      "digest": "345ca172862c820dbbb392be0e25c699",
+      "reader_md5": "ba340bff79f269c8ea3e5da3d2f1fa51",
+      "offline": {
+        "pack_id": "gly-210-structural-geology-map-interpretation-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "52f42fa92d21bfe1b9d38342408a7715",
+        "content_sources": [
+          "https://www.usgs.gov/publications/fgdc-digital-cartographic-standard-geologic-map-symbolization-postscript",
+          "https://www.usgs.gov/glossary/earthquake-hazards-program"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/gly-210-introduction-to-structural-geology-and-geological-map-interpretation",
+      "topics": [
+        "Rock deformation",
+        "Planes, lines and orientation",
+        "Folds and facing",
+        "Faults and fractures",
+        "Map design, symbols and scale",
+        "Contacts, outcrop traces and thickness",
+        "Cross sections and structural contours",
+        "Fabrics and indicator evidence",
+        "Relative chronology and structure histories",
+        "Interpretation and evidence assessment"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true,
+        "verified_offline_payload_id_format": true
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "FIN 202",
+      "official_title": "Principle Of Insurance",
+      "department": "Banking And Finance",
+      "exam": "f1020200-1222-4abe-8202-000000000002",
+      "resource": "f1020200-1222-4abe-8202-000000000003",
+      "slug": "fin-202-principle-of-insurance",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "8fbe20ad-e1bd-4c66-b166-cf86047df4d6"
+      ],
+      "questions": 100,
+      "digest": "720d253417b9c3e8f8050b2597e66fa2",
+      "reader_md5": "3c905e421bc09ff07b5dc9772d510519",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/",
+      "scope": "Verified compulsory FUOYE Banking and Finance 200L second semester, 2 units. Insurance principles and stated classroom terms; original practice, no past-question or detailed official syllabus claim.",
+      "offline": {
+        "pack_id": "fin-202-principle-of-insurance-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "9db7b74bd04288df17559ec59b6c3da5",
+        "content_sources": [
+          "https://content.naic.org/consumer/how-does-insurance-work",
+          "https://content.naic.org/glossary-insurance-terms"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fin-202-principle-of-insurance",
+      "topics": [
+        "Risk, perils and hazards",
+        "Pooling and expected loss",
+        "Contract structure and coverage",
+        "Insurable interest, disclosure and causation",
+        "Indemnity, recovery and other insurance",
+        "Deductibles, limits and valuation",
+        "Underwriting and premium components",
+        "Claims process and evidence",
+        "Personal, commercial and liability covers",
+        "Reinsurance and insurer performance"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true,
+        "verified_offline_payload_id_format": true
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "ENG 203",
+      "official_title": "Engineering Graphics and Solid Modelling II",
+      "department": "Information and Communication Engineering",
+      "exam": "e6203000-1222-4a03-8203-000000000002",
+      "resource": "e6203000-1222-4a03-8203-000000000003",
+      "slug": "eng-203-engineering-graphics-and-solid-modelling-ii",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "d235a17a-df3d-4e56-92a7-f8c11a672831"
+      ],
+      "questions": 100,
+      "digest": "3a829fb73df3d6907743959c8bb1b071",
+      "reader_md5": "fa010c49dbbf11e92e5c88cdcf417c5a",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-information-and-communication-engineering/",
+      "scope": "Exact FUOYE Information and Communication Engineering 200L first-semester placement, 2 units. Original drawing and solid-model practice. ENG 215 is separate, not mapped.",
+      "offline": {
+        "pack_id": "eng-203-engineering-graphics-and-solid-modelling-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "5e0b7b469d879441f34f241393557196",
+        "content_sources": [
+          "https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/pages/related-resources/drawing_and_sketching/",
+          "https://www.nptel.ac.in/courses/112102304?tab=stats",
+          "https://help.autodesk.com/cloudhelp/ENU/Fusion-Model/files/SLD-CREATE-SOLID-FROM-SKETCH.htm",
+          "https://help.autodesk.com/view/fusion360/ENU/?contextId=SKT-CONSTRAINTS"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/eng-203-engineering-graphics-and-solid-modelling-ii",
+      "topics": [
+        "Multiview and projection",
+        "Sectional and auxiliary views",
+        "Pictorial representation",
+        "Dimensioning and limits",
+        "Parametric sketches",
+        "Solid feature construction",
+        "Boolean and finishing features",
+        "Patterns and design intent",
+        "Mass properties and checking",
+        "Drawing and revision workflow"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true,
+        "verified_offline_payload_id_format": true
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "ACC 309",
+      "official_title": "Public Sector Accounting I",
+      "department": "Accounting",
+      "exam": "acc30900-1222-4acc-8309-000000000002",
+      "resource": "acc30900-1222-4acc-8309-000000000003",
+      "slug": "acc-309-public-sector-accounting-i",
+      "level": 300,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c2669ac0-ad4f-432b-a683-b7fd1c4f7cd9"
+      ],
+      "questions": 100,
+      "digest": "adee6b2c2158e2388b7870b786bf99af",
+      "reader_md5": "586d86a39d737d5640b15080bccdb1f5",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-accounting/",
+      "scope": "Exact FUOYE Accounting 300L first-semester placement, 3 units. Original classroom public-sector accounting, no claims of local law or past questions.",
+      "offline": {
+        "pack_id": "acc-309-public-sector-accounting-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "64ce638835d42d081b293874809d9057",
+        "content_sources": [
+          "https://www.ipsasb.org/publications/conceptual-framework-general-purpose-financial-reporting-public-sector-entities-2023",
+          "https://www.ipsasb.org/publications/2026-handbook-international-public-sector-accounting-standards-board-pronouncements"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/acc-309-public-sector-accounting-i",
+      "topics": [
+        "Start with what the entity delivers",
+        "Separate cash events from accrual events",
+        "Compare budget and actual on the same basis",
+        "Keep a traceable ledger trail",
+        "Reconcile cash and plan liquidity",
+        "Connect custody, measurement and use of assets",
+        "Evaluate revenue and obligations on the evidence",
+        "Read position, performance and cash together",
+        "Design controls around risks and evidence",
+        "Reconcile group reports and retain valid ledgers"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true,
+        "verified_offline_payload_id_format": true
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "MTH 105",
+      "official_title": "Introduction to Mathematics",
+      "department": "Water Resources Management And Agrometeorology",
+      "exam": "a1052026-1222-4a05-8105-000000000002",
+      "resource": "a1052026-1222-4a05-8105-000000000003",
+      "slug": "mth-105-wra-introduction-to-mathematics",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "140b1f6f-53e6-461a-bfd0-f25ec6b50974"
+      ],
+      "source": "https://wra.fuoye.edu.ng/programs/",
+      "scope": "Exact FUOYE WRA 100L first semester core, 3 units. Original introductory foundations; no full official syllabus or past-question claim.",
+      "questions": 100,
+      "digest": "e1a5c711692efabf4a6fa21fe49b9a5f",
+      "reader_md5": "b924b96051d4b181e4c3cde1e94c8a88",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/mth-105-wra-introduction-to-mathematics",
+      "offline": {
+        "pack_id": "mth-105-wra-introduction-to-mathematics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "d34911622ecb194d1a0345ab04332de8",
+        "content_sources": [
+          "https://openstax.org/books/college-algebra-2e/pages/1-introduction-to-prerequisites",
+          "https://openstax.org/books/college-algebra-2e/pages/3-1-functions-and-function-notation"
+        ]
+      },
+      "topics": [
+        "Numbers and measurement",
+        "Ratios, rates and percentages",
+        "Equations and formulae",
+        "Inequalities and bounds",
+        "Functions",
+        "Coordinates and linear graphs",
+        "Systems of equations",
+        "Quadratic models",
+        "Powers and progressions",
+        "Geometry and readings"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "FUOYE-BUD 223",
+      "official_title": "Statistical Methods",
+      "department": "Building",
+      "exam": "b0d22300-1222-4bd2-8223-000000000002",
+      "resource": "b0d22300-1222-4bd2-8223-000000000003",
+      "slug": "fuoye-bud-223-statistical-methods",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ed341e97-19a2-4c66-aa69-92fd0b068e5f"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
+      "scope": "Exact 200L Building first-semester compulsory course, 2 units. Original representative Building statistics, not official past questions or a detailed departmental syllabus.",
+      "questions": 100,
+      "digest": "e84bdfe5eb7b10d8007aaa4290b7608d",
+      "reader_md5": "fd378c6c3fe773d9b1c03e4d267444a3",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-bud-223-statistical-methods",
+      "offline": {
+        "pack_id": "fuoye-bud-223-statistical-methods-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "9fc6a2119c2c38505e328cea79712265",
+        "content_sources": [
+          "https://openstax.org/details/books/introductory-statistics-2e",
+          "https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc3.htm"
+        ]
+      },
+      "topics": [
+        "Measurement and sampling",
+        "Distributions and descriptive summaries",
+        "Variability and robust summaries",
+        "Events and probability",
+        "Probability models",
+        "Sampling distributions and estimation",
+        "Tests, errors and comparison designs",
+        "Association and fitted trends",
+        "Categorical comparisons and cross-tabs",
+        "Process evidence and quality monitoring"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "SED 106",
+      "official_title": "Human Growth and Development",
+      "department": "Chemistry Education",
+      "exam": "5ed10600-1222-4a06-8106-000000000002",
+      "resource": "5ed10600-1222-4a06-8106-000000000003",
+      "slug": "sed-106-human-growth-and-development",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "5ed10600-1222-4a06-8106-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-chemistry-education/",
+      "scope": "Exact Chemistry Education second-semester 100L elective, 3 units. Original representative lifespan development practice, not detailed official syllabus or past questions.",
+      "questions": 100,
+      "digest": "893dc2ee6d23d4caee8575ff53001b77",
+      "reader_md5": "38b5efa73af519fe50d634390da6bb1f",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/sed-106-human-growth-and-development",
+      "offline": {
+        "pack_id": "sed-106-human-growth-and-development-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "92bf886c2e742b9dc643669990f9d18f",
+        "content_sources": [
+          "https://openstax.org/books/lifespan-development/pages/1-1-psychology-and-human-development"
+        ]
+      },
+      "topics": [
+        "Developmental reasoning",
+        "Research and evidence",
+        "Infancy and early action",
+        "Language and thought",
+        "Social and emotional learning",
+        "Middle childhood and school",
+        "Adolescence and identity",
+        "Adulthood and adaptation",
+        "Context, culture and support",
+        "Observation and responsible interpretation"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "LIS 118",
+      "official_title": "Library and Information Centres Visits",
+      "department": "Library And Information Science",
+      "exam": "11812222-1222-4a18-8118-000000000002",
+      "resource": "11812222-1222-4a18-8118-000000000003",
+      "slug": "lis-118-library-and-information-centres-visits",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "11812222-1222-4a18-8118-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-library-and-information-science-education/",
+      "scope": "Exact Library and Information Science 100L second semester compulsory 2-unit course. Original practice for field observation, not a replacement for required visits or official past questions.",
+      "questions": 100,
+      "digest": "be8e2a88e747fafe23e920c48814cf20",
+      "reader_md5": "58403b390a635d14403b3fe391aee4b4",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/lis-118-library-and-information-centres-visits",
+      "offline": {
+        "pack_id": "lis-118-library-and-information-centres-visits-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "2ec00951f7707a99723a5ccc97e492a3",
+        "content_sources": [
+          "https://fuoye.edu.ng/fuoye-library/",
+          "https://alise.org/page/Guidelines-Student-Field-Experiences",
+          "https://www.ala.org/rusa/resources/guidelines/professional"
+        ]
+      },
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true
+      },
+      "topics": [
+        "Circulation, reference and reader education",
+        "Comparison, recommendations and follow-up",
+        "Consent and reader privacy",
+        "Different information institutions",
+        "Discovery and actual retrieval",
+        "Evidence, sampling and limitations",
+        "Fair counting and comparisons",
+        "Planning and visit authorization",
+        "Practical accessibility and wayfinding",
+        "Processing, preservation and managed access"
+      ]
+    },
+    {
+      "lane": "0920",
+      "code": "EDU 101",
+      "official_title": "Introduction to Teaching and Foundations of Education",
+      "department": "Chemistry Education",
+      "exam": "ed101000-1222-4e01-8101-000000000002",
+      "resource": "ed101000-1222-4e01-8101-000000000003",
+      "slug": "edu-101-introduction-to-teaching-and-foundations-of-education",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ed101000-1222-4e01-8101-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-chemistry-education/",
+      "scope": "Exact first-semester 100L compulsory 2-credit FUOYE Chemistry Education placement; original practice and no Biology Education cross-map.",
+      "questions": 100,
+      "digest": "bc5db60cd2e8f1cf06c1e3f4f2610b5f",
+      "reader_md5": "b714240f5e2975bbc55e310dd210b343",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/edu-101-introduction-to-teaching-and-foundations-of-education",
+      "offline": {
+        "pack_id": "edu-101-introduction-to-teaching-and-foundations-of-education-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "612d3d8adafb7d217060b9e0cfee591c",
+        "content_sources": [
+          "https://www.unesco.org/en/quality-learning",
+          "https://www.unicef.org/flnhub/media/2621/file/61aa5aed187886e20dc765f7-Formative-Assesment-for-Quality-Inclusive-Digital-and-Distance-Learning-.pdf.pdf#page=15"
+        ]
+      },
+      "topics": [
+        "Purposes and settings of education",
+        "Philosophies and knowledge",
+        "School, community and society",
+        "Professional ethics and conduct",
+        "Learning and learner differences",
+        "Planning and curricular alignment",
+        "Instruction and classroom routines",
+        "Assessment and feedback",
+        "Inclusion and participation",
+        "Reflective practice and partnerships"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "CSH 202",
+      "official_title": "Principles of Crop Production",
+      "department": "Agricultural Economics And Extension",
+      "exam": "c5202000-1222-4c52-8202-000000000002",
+      "resource": "c5202000-1222-4c52-8202-000000000003",
+      "slug": "csh-202-principles-of-crop-production",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "1e378780-f0ef-43d4-9e3e-6abda96386d4"
+      ],
+      "source": "https://aee.fuoye.edu.ng/programs/",
+      "scope": "Exact AEE 200L second-semester placement. Representative academic crop production, not official past questions or detailed syllabus.",
+      "questions": 100,
+      "digest": "814c025db05b644aab6b694df2bd90b2",
+      "reader_md5": "3b5f9cd810dbfa2cfa862799c7831171",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/csh-202-principles-of-crop-production",
+      "offline": {
+        "pack_id": "csh-202-principles-of-crop-production-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "c327995c047b1ceb692fd43e4012d167",
+        "content_sources": [
+          "https://www.fao.org/conservation-agriculture/in-practice/soil-organic-cover/en/",
+          "https://www.fao.org/family-farming/detail/en/c/1619244/"
+        ]
+      },
+      "topics": [
+        "Site and crop selection",
+        "Seed and establishment",
+        "Plant arrangement",
+        "Soil cover and preparation",
+        "Nutrient management",
+        "Water and drainage",
+        "Weed and crop health monitoring",
+        "Cropping systems",
+        "Harvest and storage",
+        "Farm records and comparisons"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "THA 106",
+      "official_title": "Practical Production",
+      "department": "Theatre And Media Arts",
+      "exam": "7a106000-1222-4a06-8106-000000000002",
+      "resource": "7a106000-1222-4a06-8106-000000000003",
+      "slug": "tha-106-practical-production",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "7a106000-1222-4a06-8106-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-theatre-and-media-arts/",
+      "scope": "Exact 100L second-semester compulsory 3-unit placement; original practice, not official past questions or substitute for supervised work.",
+      "questions": 100,
+      "digest": "7872031663d9fe117e5314a82f0903ca",
+      "reader_md5": "5ee62d04b6d849cf58ee85d249744b78",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/tha-106-practical-production",
+      "offline": {
+        "pack_id": "tha-106-practical-production-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "6483560daf88ecb84fb8ef7409e9aa24",
+        "content_sources": [
+          "https://www.uaf.edu/theatrefilm/stage-managers-handbook.php"
+        ]
+      },
+      "topics": [
+        "Company roles",
+        "Script and blocking",
+        "Production planning",
+        "Scenery and movement",
+        "Lighting and visual cues",
+        "Sound and microphones",
+        "Properties, costumes and makeup",
+        "Managing rehearsals",
+        "Calling the run",
+        "Closing the production"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "verified_catalog_link": true
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "CSC 102",
+      "official_title": "Introduction to Computer Science II",
+      "department": "Water Resources Management And Agrometeorology",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "exam": "c5c10200-1222-4acc-8102-000000000002",
+      "resource": "c5c10200-1222-4acc-8102-000000000003",
+      "catalog_ids": [
+        "971dd53a-0c66-41cc-a5bf-f32121ced143"
+      ],
+      "slug": "csc-102-introduction-to-computer-science-ii",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/csc-102-introduction-to-computer-science-ii",
+      "source": "https://wra.fuoye.edu.ng/programs/",
+      "scope": "Required WRA 100L second semester, 2 units. Official course descriptions for CSC 102 support systems description, BASIC and introductory Visual Basic. No inferred equivalence with COS 102.",
+      "questions": 100,
+      "digest": "5d710cd3e096252e2ced3f265519d102",
+      "reader_md5": "86f79c16c52ed10abfdc9561dd41f5df",
+      "topics": [
+        "Algorithms and specifications",
+        "Flowcharts",
+        "Data flow diagrams",
+        "Decision tables",
+        "Development lifecycle and testing",
+        "BASIC-style values and expressions",
+        "Selection and branching",
+        "Iteration",
+        "Arrays and subscripts",
+        "Introductory Visual Basic"
+      ],
+      "offline": {
+        "pack_id": "csc-102-introduction-to-computer-science-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "a866f9b9a19a36d5a11bce5823cbcd24",
+        "content_sources": [
+          "https://cpe.fuoye.edu.ng/wp-content/uploads/2020/07/Geology.pdf#page=42",
+          "https://vc.fuoye.edu.ng/wp-content/uploads/2020/07/Mathematics.pdf#page=38",
+          "https://learn.microsoft.com/en-us/dotnet/visual-basic/language-reference/"
+        ]
+      },
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "HTM 109",
+      "official_title": "Food Purchasing and Costing",
+      "department": "Hospitality and Tourism Management",
+      "exam": "a1090000-1222-4a09-8109-000000000002",
+      "resource": "a1090000-1222-4a09-8109-000000000003",
+      "slug": "htm-109-food-purchasing-and-costing",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "a1090000-1222-4a09-8109-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+      "scope": "FUOYE Hospitality and Tourism Management CCMAS 100L first semester, 2 units. Curriculum prints FOUYE-HTM-109; base code HTM109 confirmed by FUOYE staff record (2025/26 First Semester): https://staff.fuoye.edu.ng/staff/profile/703/mr-ifeanyi-jude-osuoha . No mapping to BMAS 200L.",
+      "questions": 100,
+      "digest": "4843ac0ea0ced86f115601f64c28aaa8",
+      "reader_md5": "e57e4f3cc9d6aaf4f84137f1e8400882",
+      "offline": {
+        "pack_id": "htm-109-food-purchasing-and-costing-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "f94bd00869fbfa89ef689a22c896b031",
+        "content_sources": [
+          "https://opentextbc.ca/basickitchenandfoodservicemanagement/"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/htm-109-food-purchasing-and-costing",
+      "topics": [
+        "Specs and quality",
+        "Supplier comparison",
+        "Ordering and receiving",
+        "Inventory and storage",
+        "Yield and edible costs",
+        "Recipe and portion control",
+        "Menu pricing",
+        "Periodic food costs",
+        "Usage variance and waste",
+        "Integrated purchasing decisions"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
+    },
+    {
+      "questions": 100,
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "lane": "0900",
+      "code": "FUOYE-JMS 104",
+      "official_title": "Essentials of Journalism Styles",
+      "department": "Journalism",
+      "exam": "a1040000-1222-4a04-8104-000000000002",
+      "resource": "a1040000-1222-4a04-8104-000000000003",
+      "slug": "fuoye-jms-104-essentials-of-journalism-styles",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "a1040000-1222-4a04-8104-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-journalism-and-media-studies/",
+      "scope": "Exact FUOYE Journalism and Media Studies CCMAS 100L second semester core, 2 units, existing department alias Journalism. Original journalistic writing and editorial style practice, not past questions.",
+      "digest": "c13cf0ccc13ba441b8756d7e7691a5d3",
+      "reader_md5": "7562b9cfd2668cb0b8a8a78f20e59d15",
+      "offline": {
+        "pack_id": "fuoye-jms-104-essentials-of-journalism-styles-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "b7c01ff9b7e4de19d8fa38d3c5b6c66f",
+        "content_sources": [
+          "https://reutersagency.com/about/standards-values/",
+          "https://downloads.bbc.co.uk/guidelines/editorialguidelines/pdfs/Editorial_Guidelines_in_full.pdf"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-jms-104-essentials-of-journalism-styles",
+      "topics": [
+        "Hard news and leads",
+        "Features and narrative",
+        "Headlines and summaries",
+        "Attribution and sources",
+        "Quotes and reported speech",
+        "Clarity and house style",
+        "Numbers, dates and context",
+        "Fairness and accuracy",
+        "Broadcast, digital and captions",
+        "Editing and publication checks"
+      ]
+    },
+    {
+      "questions": 100,
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "lane": "0920",
+      "code": "FUOYE-HTM 107",
+      "official_title": "Elementary French I",
+      "department": "Hospitality and Tourism Management",
+      "exam": "a1070000-1222-4a07-8107-000000000002",
+      "resource": "a1070000-1222-4a07-8107-000000000003",
+      "slug": "fuoye-htm-107-elementary-french-i",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "a1070000-1222-4a07-8107-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+      "scope": "Exact CCMAS Hospitality and Tourism Management 100L first-semester core, 1 unit. FUOYE official printed FUOYE-HTM-107; normalized spacing. Original beginner written French contextualized to hospitality, not official detailed syllabus/past questions.",
+      "digest": "0d0c0a3648de874b611358bf3e465e8c",
+      "reader_md5": "f74281989540a62307a9ba028ed0b323",
+      "offline": {
+        "pack_id": "fuoye-htm-107-elementary-french-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "270aaf2cf6e07566f56055282b87bd47",
+        "content_sources": [
+          "https://www.france-education-international.fr/diplome/delf-tout-public/niveau-a1?langue=en",
+          "https://francais.lingolia.com/fr/grammaire/articles",
+          "https://francais.lingolia.com/fr/grammaire/les-pronoms/determinants-et-pronoms",
+          "https://francais.lingolia.com/fr/grammaire/les-adjectifs"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-htm-107-elementary-french-i",
+      "topics": [
+        "Greetings and introductions",
+        "Numbers, dates and time",
+        "Articles and noun gender",
+        "Subject pronouns and être",
+        "Avoir and personal details",
+        "Present-tense regular verbs",
+        "Adjectives and possession",
+        "Questions and negative statements",
+        "Directions and transport",
+        "Hospitality interactions and reading"
+      ]
+    },
+    {
+      "lane": "0900",
+      "code": "FUOYE-BUD 213",
+      "official_title": "Concrete Technology I",
+      "department": "Building",
+      "exam": "b2130000-1222-4b13-8213-000000000002",
+      "resource": "b2130000-1222-4b13-8213-000000000003",
+      "slug": "fuoye-bud-213-concrete-technology-i",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "a2d4ee73-765d-40bd-a073-3bec992624ae"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
+      "scope": "Exact FUOYE Building 200L first semester, 2 units. Introductory concrete constituents, fresh and hardened properties and test measurement, classroom calculations not site specifications or past questions.",
+      "questions": 100,
+      "digest": "e4249eda3d48351deb9915bcbde20ee0",
+      "reader_md5": "a0010060c158b24213e2a472ac3dd93e",
+      "offline": {
+        "pack_id": "fuoye-bud-213-concrete-technology-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "da31599b5e8de84dc1fdbfcd5fd1aaf6",
+        "content_sources": [
+          "https://www.cement.org/cement-concrete/applications-of-cement/",
+          "https://www.cement.org/cement-concrete/working-with-concrete/",
+          "https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/pccp/04122/05.cfm",
+          "https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/pccp/05038/005.cfm"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-bud-213-concrete-technology-i",
+      "topics": [
+        "Concrete constituents",
+        "Hydration and setting",
+        "Aggregate grading and moisture",
+        "Water to binder ratio",
+        "Fresh properties and slump",
+        "Batching mixing and yield",
+        "Placement consolidation and finishing",
+        "Curing and early-age effects",
+        "Hardened strength testing",
+        "Durability and quality records"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "AEB 204",
+      "official_title": "Ecotoxicology I",
+      "department": "Animal and Environmental Biology",
+      "exam": "aeb20400-1222-4a04-8204-000000000002",
+      "resource": "aeb20400-1222-4a04-8204-000000000003",
+      "slug": "aeb-204-ecotoxicology-i",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "e5ba82e7-926e-495a-8742-760bdfadccd7"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-and-environmental-biology/",
+      "scope": "Exact FUOYE AEB 200L second semester, 2 units. Official detailed undergraduate prospectus https://vc.fuoye.edu.ng/wp-content/uploads/2020/07/AEB-Undegraduate-Academic-Prospectus.pdf#page=41 confirms course outline including aquatic/terrestrial exposure, endocrine effects, transport, bioavailability and biotransformation, omics, mixtures, persistence, abiotic factors; original conceptual ecological practice, not past questions.",
+      "questions": 100,
+      "digest": "e289eff1d52871c5555afa1502ed6967",
+      "reader_md5": "7037f473b22bf33bbd8c41459aeed30f",
+      "offline": {
+        "pack_id": "aeb-204-ecotoxicology-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "8e5548ef7796b1a62d97fa9557a0245f",
+        "content_sources": [
+          "https://vc.fuoye.edu.ng/wp-content/uploads/2020/07/AEB-Undegraduate-Academic-Prospectus.pdf#page=41",
+          "https://www.epa.gov/risk/conducting-ecological-risk-assessment",
+          "https://www.epa.gov/pesticide-science-and-assessing-pesticide-risks/technical-overview-ecological-risk-assessment-0",
+          "https://www.epa.gov/pesticide-science-and-assessing-pesticide-risks/technical-overview-ecological-risk-assessment-1"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/aeb-204-ecotoxicology-i",
+      "topics": [
+        "Toxicology fundamentals",
+        "Aquatic and terrestrial compartments",
+        "Natural and synthetic stressors",
+        "Endocrine and reproductive effects",
+        "Transport, availability and accumulation",
+        "Lethal and sublethal endpoints",
+        "Biotransformation and P450",
+        "Molecular response and omics",
+        "Mixtures, persistence and degradation",
+        "Abiotic factors and ecological assessment"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "YOR 106",
+      "official_title": "Yoruba Language and Culture I",
+      "department": "Linguistics and Languages",
+      "exam": "a1060000-1222-4a06-8106-000000000002",
+      "resource": "a1060000-1222-4a06-8106-000000000003",
+      "slug": "yor-106-yoruba-language-and-culture-i",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "a1060000-1222-4a06-8106-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "scope": "Exact FUOYE Linguistics and Languages Yoruba track, 100L second semester core, 2 units. Original contextual language and cultural expression practice; not past questions or a claim of complete syllabus coverage.",
+      "questions": 100,
+      "digest": "e02feef10cc6184201a6d4960fad653c",
+      "reader_md5": "4ac923f23f897ceab56ecb67721f806a",
+      "offline": {
+        "pack_id": "yor-106-yoruba-language-and-culture-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "a3b89fc55077c918e3e00555cfb09a9c",
+        "content_sources": [
+          "https://africa.uga.edu/Yoruba/unit_01/cultureunit.html",
+          "https://africa.uga.edu/Yoruba/unit_03/cultureunit.html",
+          "https://coerll.utexas.edu/yemi/pdfs/YorubaYeMi-textbook.pdf",
+          "https://ans-names.pitt.edu/ans/article/view/1894",
+          "https://ich.unesco.org/en/RL/oral-heritage-of-gelede-00002",
+          "https://ich.unesco.org/en/RL/ifa-divination-system-00146",
+          "https://www.metmuseum.org/art/collection/search/314971",
+          "https://www.metmuseum.org/art/collection/search/768382"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/yor-106-yoruba-language-and-culture-i",
+      "topics": [
+        "Greetings and occasion",
+        "Honorific address",
+        "Kinship vocabulary",
+        "Naming and interpretation",
+        "Oral forms and performance",
+        "Gẹ̀lẹ̀dé heritage",
+        "Ifá oral corpus",
+        "Material cultural expression",
+        "Diaspora and cultural change",
+        "Language in interaction"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "PAD 210",
+      "official_title": "Urban Administration",
+      "department": "Public Administration",
+      "exam": "ad210000-1222-4a10-8210-000000000002",
+      "resource": "ad210000-1222-4a10-8210-000000000003",
+      "slug": "pad-210-urban-administration",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "ff2f0534-d8c1-40d9-a9b6-f24063f3634a"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/",
+      "scope": "Verified FUOYE Public Administration 200L second semester 2 units. Original urban administration concepts and hypothetical analytical practice; no claim of detailed official syllabus or current legal guidance.",
+      "questions": 100,
+      "digest": "5aef11bd270124f8b94b9b0ffb4464c7",
+      "reader_md5": "d1d182309861bd87d51a87c2213ceb04",
+      "offline": {
+        "pack_id": "pad-210-urban-administration-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "8944df4ad656c535f3bf2d72cc6534ea",
+        "content_sources": [
+          "https://unhabitat.org/pt-pt/node/142498",
+          "https://unhabitat.org/knowledge/publications/enabling-meaningful-public-participation-in-spatial-planning-processes",
+          "https://www.worldbank.org/en/results/2026/05/05/subnational-capacity-performance-grants"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/pad-210-urban-administration",
+      "topics": [
+        "Urban administration and urbanization",
+        "Institutions and intergovernmental coordination",
+        "Planning, land use and development control",
+        "Infrastructure and basic service delivery",
+        "Municipal finance, budgeting and assets",
+        "Participation, inclusion and accountability",
+        "Transport, housing and spatial equity",
+        "Environment, sanitation and resilience",
+        "Procurement, staff and administrative control",
+        "Data, monitoring and performance evaluation"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "CSS 106",
+      "official_title": "Introduction to Criminal Justice",
+      "department": "Criminology and Security Studies",
+      "exam": "c1060000-1222-4c06-8106-000000000002",
+      "resource": "c1060000-1222-4c06-8106-000000000003",
+      "slug": "css-106-introduction-to-criminal-justice",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "c1060000-1222-4c06-8106-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-criminology-and-security-studies/",
+      "scope": "Exact FUOYE Criminology and Security Studies 100L second semester core, 2 units. Introductory justice institutions and general UN educational standards, no local procedural/legal advice, operational instruction or past questions.",
+      "questions": 100,
+      "digest": "cdb24335b4ab8985d397c0c9f1e5071f",
+      "reader_md5": "e433068d3bd51931438398372ea43233",
+      "offline": {
+        "pack_id": "css-106-introduction-to-criminal-justice-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "fbbe9f0a63578b39ee6c46fb560541ff",
+        "content_sources": [
+          "https://www.unodc.org/e4j/en/crime-prevention-criminal-justice/module-1/key-issues/intro.html",
+          "https://www.unodc.org/e4j/en/crime-prevention-criminal-justice/module-3/index.html",
+          "https://www.unodc.org/e4j/en/crime-prevention-criminal-justice/module-7/key-issues/2--justifying-punishment-in-the-community.html",
+          "https://www.unodc.org/e4j/en/crime-prevention-criminal-justice/module-8/key-issues/1--concept--values-and-origin-of-restorative-justice.html",
+          "https://www.unodc.org/e4j/en/crime-prevention-criminal-justice/module-8/key-issues/4--issues-in-implementing-restorative-justice.html",
+          "https://www.unodc.org/e4j/ru/crime-prevention-criminal-justice/module-11/key-issues/3--the-right-of-victims-to-an-adequate-response-to-their-needs.html"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/css-106-introduction-to-criminal-justice",
+      "topics": [
+        "Institutions",
+        "Rule of law",
+        "Evidence concepts",
+        "Adjudication and prosecution",
+        "Legal aid and access",
+        "Victims and dignity",
+        "Sanctions and rationales",
+        "Corrections and reintegration",
+        "Restorative approaches",
+        "Oversight and evaluation"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "SOC 202",
+      "official_title": "Intergroup Relations",
+      "department": "Economics and Development Studies",
+      "exam": "50c20200-1222-4a02-8202-000000000002",
+      "resource": "50c20200-1222-4a02-8202-000000000003",
+      "slug": "soc-202-intergroup-relations",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "c3f2ea24-776b-47dd-b0d5-c724aa34627a"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "scope": "Exact verified FUOYE Economics and Development Studies 200L second semester, 2 units. Original representative social science practice, no claim of detailed official syllabus, past questions or inferred equivalent Sociology placement.",
+      "questions": 100,
+      "digest": "444329b37aa8b95dc2232c86dcbc9699",
+      "reader_md5": "40c9884bad2155687b425dac70d24426",
+      "offline": {
+        "pack_id": "soc-202-intergroup-relations-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "137b1771de7b7c344aecdbdb78258b47",
+        "content_sources": [
+          "https://openstax.org/books/psychology-2e/pages/12-5-prejudice-and-discrimination",
+          "https://openstax.org/books/psychology-2e/pages/12-1-what-is-social-psychology",
+          "https://www.apa.org/pubs/reports/dual-pathways-report.pdf#page=64"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/soc-202-intergroup-relations",
+      "topics": [
+        "Groups, membership and social identity",
+        "Social categorization and group perception",
+        "Prejudice, discrimination and inequality",
+        "Social identity, comparison and boundaries",
+        "Competition, conflict and resource distribution",
+        "Status, power and structural arrangements",
+        "Communication, norms and escalation",
+        "Intergroup contact and cooperation",
+        "Negotiation, mediation and reconciliation",
+        "Studying intergroup relations and evaluating interventions"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
+    }
+  ],
+  "lane_counts": {
+    "0900": {
+      "verified_private": 10,
+      "target": 10
+    },
+    "0920": {
+      "verified_private": 11,
+      "target": 50
+    }
+  },
+  "notes": [
+    "Dec 21 records are not carried into these lanes. All three publication flags false. No signed-in offline download tested.",
+    "The 100L candidate list is dominated by unverified aliases; do not recreate or count those as new sets."
+  ],
+  "incomplete_candidates": [
+    {
+      "code": "FUOYE-AGR 104",
+      "official_title": "Introduction to ICT in Agriculture",
+      "department": "Food Science And Technology",
+      "level": 100,
+      "semester": "second",
+      "catalog_id": "18793d3a-4e1a-4623-b494-efbd3e0b0995",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-food-science-and-technology/",
+      "candidate_only": true,
+      "already_published_online": true,
+      "exam": "c8a126c4-aa1c-5a4e-a09b-e4a8ca661ef4",
+      "resource": "9c59a8a8-7ce3-5e12-9682-1e4362c936b0",
+      "offline": {
+        "pack_id": "fuoye-agr-104-introduction-to-ict-in-agriculture-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "6dc83daa38d9e5fb485e5cdf8648f80b",
+        "content_sources": [
+          "https://faolex.fao.org/docs/pdf/au225158.pdf#page=72"
+        ]
+      },
+      "next": "Existing public exam and guide unchanged. Plan offline backfill separately; exclude the exam from new lane counts."
+    }
+  ]
+}
