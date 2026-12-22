@@ -110,7 +110,7 @@ export function useReplyDelivery(email:string|undefined,request:ReplyRequest|und
     const parsed=parseReplyOutcome(await request("ai-reply-get",body(item),controller.signal),item.id)
     if(stop||!viewing.current||jobRef.current?.id!==item.id||!parsed)return
     if(parsed.status==="failed"){
-      await persist(null,item.id);if(!stop)setError("The reply couldn’t be recovered. Your message is still in drafts.")
+      await persist(null,item.id);if(!stop)setError("failureReason" in parsed&&parsed.failureReason==="credits"?"Daily AI credits used. Try again tomorrow. Your message is still in drafts.":"The reply couldn’t be recovered. Your message is still in drafts.")
     }
     if(parsed.status!=="ready")return
     const found=(await loadChats(accountEmail)).find(thread=>thread.id===item.threadId)
@@ -135,6 +135,7 @@ export function useReplyDelivery(email:string|undefined,request:ReplyRequest|und
  async function start(thread:ChatThread,message:string,history:AiTurn[]){
    if(!allow||!request||!want.current||!pushActive||jobRef.current)return false
    starting.current=true
+   setError("")
    let id:string|undefined
    const controller=new AbortController()
    const timer=setTimeout(()=>controller.abort(),15000)

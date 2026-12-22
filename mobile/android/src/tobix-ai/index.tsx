@@ -8,6 +8,8 @@ import { readAiMemory,writeAiMemory } from "./memory-store"
 import { UnibixMark } from "../brand-marks"
 import { useChatKeyboard } from "./use-chat-keyboard"
 import { colors } from "../theme"
+import type {SchoolGateway} from "../official/gateway"
+import {creditBalance,creditLabel,type AiCreditBalance} from "./credits"
 import { Icon } from "../ui"
 import { RichText } from "../ui-rich-text"
 import { UnibixLoader } from "../unibix-loader"
@@ -19,15 +21,46 @@ import { aiContext, aiError, aiMessage, aiMessageLimit, aiReply, type AiTurn } f
 
 export type TobixAiRequest = (action: "tobix-ai-chat", body: Record<string, unknown>, signal?: AbortSignal, preview?:(text:string)=>void) => Promise<unknown>
 type Section = "rooms" | "cbt" | "study" | "news"
-type Props = { question?:string; accountEmail: string; memoryProfile:MemoryProfile; request: TobixAiRequest; delivery?:ReplyDelivery; onChatVisibility?:(value:boolean)=>void; selectedReplyId?:string; onBack: () => void; housingAvailable?: boolean; onOpenSection?: (section: Section) => void }
+type Props = { question?:string; accountEmail: string; memoryProfile:MemoryProfile; request: TobixAiRequest; creditSource?:SchoolGateway; delivery?:ReplyDelivery; onChatVisibility?:(value:boolean)=>void; selectedReplyId?:string; onBack: () => void; housingAvailable?: boolean; onOpenSection?: (section: Section) => void }
 const suggestedPrompts = [
   {label:"Compare off-campus rooms",question:"What should I check before choosing an off-campus room near FUOYE?"},
   {label:"Make a study plan",question:"Help me make a practical one-week study plan for my courses."},
   {label:"Set a study reminder",question:"Remind me to read tomorrow at 7 pm"},
   {label:"Find campus updates",question:"How do I find and confirm the latest FUOYE campus updates?"},
 ]
-export function TobixAiScreen({ question, accountEmail, memoryProfile, request, delivery, onChatVisibility, selectedReplyId, onBack, onOpenSection, housingAvailable = false }: Props) {
+export function TobixAiScreen({ question, accountEmail, memoryProfile, request, creditSource, delivery, onChatVisibility, selectedReplyId, onBack, onOpenSection, housingAvailable = false }: Props) {
   const db=useSQLiteContext()
+  const [credits,setCredits]=useState<AiCreditBalance|undefined>(undefined)
+  const [creditLoading,setCreditLoading]=useState(false)
+  const creditGeneration=useRef(0)
+  const refreshCredits=useCallback(async()=>{
+    if(!creditSource)return undefined
+    const generation=++creditGeneration.current
+    setCreditLoading(true)
+    try{
+      const value=creditBalance(await creditSource.request("plus",{op:"access"}))
+      if(generation===creditGeneration.current){setCredits(value);return value}
+      return undefined
+    }catch{
+      if(generation===creditGeneration.current)setCredits(undefined)
+      return undefined
+    }finally{
+      if(generation===creditGeneration.current)setCreditLoading(false)
+    }
+  },[creditSource])
+  useEffect(()=>{
+    setCredits(undefined)
+    void refreshCredits()
+    const sub=AppState.addEventListener("change",state=>{if(state==="active")void refreshCredits()})
+    return()=>{++creditGeneration.current;sub.remove()}
+  },[refreshCredits])
+  const previousJob=useRef(delivery?.job?.id)
+  useEffect(()=>{
+    const id=delivery?.job?.id
+    if(previousJob.current&&!id)void refreshCredits()
+    previousJob.current=id
+  },[delivery?.job?.id,refreshCredits])
+  const checkingCredit=useRef(false)
   const [memory,setMemory]=useState<AiMemory|null>(null)
   const [memorySeed,setMemorySeed]=useState("")
   const [memoryBusy,setMemoryBusy]=useState(true)
@@ -267,7 +300,7 @@ export function TobixAiScreen({ question, accountEmail, memoryProfile, request, 
   }
 
   async function ask() {
-    if (storage !== "ready" || queued || unsaved || historyLock.current || inflight.current || savingRef.current || reminderAt) return
+    if (storage !== "ready" || queued || unsaved || historyLock.current || inflight.current || savingRef.current || reminderAt || checkingCredit.current) return
     const clean = aiMessage(draft)
     if (!clean) { setNotice("Enter a message up to 900 characters."); return }
     const command=memoryCommand(clean)
@@ -284,6 +317,16 @@ export function TobixAiScreen({ question, accountEmail, memoryProfile, request, 
       setReminderAt(reminder.at)
       setNotice("")
       return
+    }
+    if(credits?.kind==="count"&&credits.left===0){
+      checkingCredit.current=true
+      try{
+        const fresh=await refreshCredits()
+        if(!mounted.current)return
+        if(fresh?.kind==="count"&&fresh.left===0){
+          setNotice("Daily AI credits used. They reset at midnight WAT.");return
+        }
+      }finally{checkingCredit.current=false}
     }
     const controller = new AbortController()
     inflight.current = controller
@@ -332,6 +375,7 @@ export function TobixAiScreen({ question, accountEmail, memoryProfile, request, 
         inflight.current = null
         setPending(null)
         setWaiting(false)
+        void refreshCredits()
       }
     }
   }
@@ -344,7 +388,11 @@ export function TobixAiScreen({ question, accountEmail, memoryProfile, request, 
         style={styles.roundButton} onPress={closePanel}><Icon name="arrow-left" size={21} color={colors.ink}/></Pressable>
       <View style={styles.heading}>
         <Text accessibilityRole="header" numberOfLines={1} style={styles.title}>{panel==="chat"?"TobixAI":panel==="history"?"History":panel==="memory"?"Memory":"Schedules"}</Text>
-        {panel==="chat"&&<Text style={styles.subtitle}>Ask about UniBix and campus</Text>}
+        {panel==="chat"&&(creditSource?<Pressable accessibilityRole="button" accessibilityLabel={creditLabel(credits,creditLoading)+". Tap to refresh. Daily credits reset at midnight WAT."} onPress={()=>void refreshCredits()} style={styles.creditLine}>
+          <Icon name="lightning-bolt-outline" size={14} color={credits?.kind==="count"&&credits.left===0?colors.warning:colors.cyan}/>
+          <Text numberOfLines={1} style={[styles.creditText,credits?.kind==="count"&&credits.left===0&&styles.creditEmpty]}>{creditLabel(credits,creditLoading)}</Text>
+          <Icon name="refresh" size={13} color={colors.muted}/>
+        </Pressable>:<Text style={styles.subtitle}>Ask about UniBix and campus</Text>)}
       </View>
       <Pressable accessibilityRole="button" accessibilityLabel="New chat" disabled={storage !== "ready" || sending || historyBusy || !!unsaved}
         onPress={() => { if (savingRef.current) return;newChat();setToolsOpen(false);setPanel("chat") }} style={styles.roundButton}>
@@ -632,6 +680,8 @@ const styles = StyleSheet.create({
   heading: { flex:1, minWidth:0, alignItems:"flex-start", justifyContent:"center", gap:2 },
   roundButton: { width:43, height:43, borderRadius:24, justifyContent:"center", alignItems:"center", backgroundColor:colors.panel,borderWidth:1,borderColor:colors.line },
   subtitle:{color:colors.muted,fontSize:12},
+  creditLine:{flexDirection:"row",alignItems:"center",gap:4,minHeight:22,flexShrink:1},
+  creditText:{fontSize:12,fontWeight:"700",color:colors.cyan,flexShrink:1},creditEmpty:{color:colors.warning},
   toolsTray: {padding:7,backgroundColor:colors.panel,borderRadius:21,borderWidth:1,borderColor:colors.line,gap:3},
   toolRow: {minHeight:44,flexDirection:"row",alignItems:"center",gap:11,paddingHorizontal:12,borderRadius:14},
   toolText: {color:colors.ink,fontSize:15,fontWeight:"700"},
