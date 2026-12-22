@@ -1,4 +1,5 @@
-import { appRoute } from "@/lib/unibix/app-host"
+import { appDocument } from "@/lib/unibix/discovery"
+import { appOrigin, appRoute } from "@/lib/unibix/app-host"
 import { updateSession } from "@/lib/supabase/middleware"
 import { NextResponse } from "next/server"
 import type { NextRequest } from "next/server"
@@ -56,6 +57,10 @@ function bypassMaintenance(path:string):boolean {
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
 
+  if(request.nextUrl.origin===appOrigin && (request.method==="GET"||request.method==="HEAD")){
+    const document=appDocument(pathname)
+    if(document)return document
+  }
   const app = appRoute(new URL(request.url),request.method,request.headers.get("user-agent")||"")
   if(app?.kind==="deny")return new NextResponse(null,{status:404,headers:{"Cache-Control":"no-store"}})
   if(app?.kind==="download"||app?.kind==="tab"){
@@ -102,7 +107,7 @@ export async function middleware(request: NextRequest) {
   if(app?.kind==="shell"){
     const target=request.nextUrl.clone()
     target.pathname="/uni"
-    return NextResponse.rewrite(target,{headers:{"Vary":"User-Agent","X-Robots-Tag":"noindex"}})
+    return NextResponse.rewrite(target,{headers:{"Vary":"User-Agent"}})
   }
 
   // Course PIN protection (keep existing logic)

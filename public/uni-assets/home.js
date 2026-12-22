@@ -370,6 +370,13 @@ document.addEventListener('click',e=>{
  case 'prev':index--;chapter();scrollTo(0,0);break
  }
 })
+if(directApp&&android){
+ document.querySelector('nav').hidden=true
+ $('#install').hidden=true
+ $('#avatar').hidden=true
+ $('header a').href='https://unibix.com.ng/'
+ main.innerHTML='<section class="hero"><div class="eyebrow">Android</div><h1>Get UniBix for Android</h1><p>Practise CBT, download study packs and sign in with your TobixFUOYE account.</p><a class="btn" href="https://tobixfuoye.com.ng/unibix">Get the official Android APK</a></section>'
+}else{
 $('#avatar').textContent=name?name.slice(0,2).toUpperCase():'Me'
 if(desktopOS)$('#install').textContent='Install on '+desktopOS
 $('#install').hidden=standalone();$('#install').onclick=install
@@ -390,3 +397,5 @@ document.addEventListener('visibilitychange',()=>{
 })
 window.addEventListener('pageshow',e=>{if(e.persisted){flags={};if(location.hash!=='#cbt')render();else {fillServices();void catalogue('cbt',revision)}void refreshFlags(true)}})
 window.addEventListener('offline',()=>{flags={};lastCheck=0;fillServices();if(['#me','#attempts'].includes(location.hash))render()})
+
+}

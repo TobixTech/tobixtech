@@ -74,6 +74,7 @@ export async function GET() {
 
   // ========== IDENTITY ==========
   md += `## Identity\n\n`
+  md += `- UniBix official website: https://unibix.com.ng/. Web app for iOS, iPadOS, Windows and macOS: https://app.unibix.com.ng/. TobixFUOYE is the FUOYE hub. Android APK: https://tobixfuoye.com.ng/unibix.\n`
   md += `- **Brand**: Tobix Technology (also Tobix Tech, tobixtechnology)\n`
   md += `- **Founder / author**: Ikeh Dominion\n`
   md += `- **University (founder)**: Federal University Oye-Ekiti (FUOYE)\n`

@@ -10,7 +10,7 @@ export function appRoute(url:URL,method:string,agent:string){
   const path=url.pathname.replace(/\/$/,"")||"/"
   if(/^\/(?:admin|api\/(?:admin|cron|internal|korapay\/webhook|paystack\/webhook))(?:\/|$)/.test(path))return {kind:"deny"} as const
   if(method!=="GET"&&method!=="HEAD")return
-  if((path==="/"||path==="/uni"||entries.has(path))&&/android/i.test(agent))
+  if((path==="/uni"||entries.has(path))&&/android/i.test(agent))
     return {kind:"download"} as const
   if(path==="/")return {kind:"shell"} as const
   const tab=entries.get(path)

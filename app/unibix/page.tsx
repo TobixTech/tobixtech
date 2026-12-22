@@ -11,8 +11,8 @@ import { apkAvailable, readPublicReleaseState } from "@/lib/unibix/release-stora
 
 export const dynamic = "force-dynamic"
 const canonical = "https://tobixfuoye.com.ng/unibix"
-const title = "UniBix Android App: FUOYE CBT, Study & Campus Life"
-const description = "Download the signed UniBix Android APK from TobixFuoye. Practise FUOYE CBT, read study guides, join campus conversations and browse accommodation."
+const title = "UniBix for FUOYE | Android, iPhone, Windows and Mac"
+const description = "Get the official UniBix Android APK or open the UniBix web app on iOS, Windows and Mac. Practise FUOYE CBT and read study guides with your TobixFUOYE account."
 const icon = "/unibix-store/app-icon.webp"
 
 export const metadata: Metadata = {
@@ -74,7 +74,7 @@ export default async function UniBixDownload() {
               <div>
                 <p className="mb-1 text-xs font-bold uppercase tracking-[0.2em] text-cyan-200">Tobix Tech</p>
                 <h1 id="unibix-title" className="text-5xl font-bold tracking-[-0.06em] sm:text-7xl">UniBix</h1>
-                <p className="mt-2 text-sm font-medium text-slate-300 sm:text-base">Education &amp; campus life · Android</p>
+                <p className="mt-2 text-sm font-medium text-slate-300 sm:text-base">Education &amp; campus life · Android and web</p>
               </div>
             </div>
             <p className="max-w-lg text-base leading-relaxed text-slate-200 sm:text-lg">Practise for exams, read study guides and keep up with life on campus. Start with <strong className="font-semibold text-white">TobixFuoye</strong>, the FUOYE hub inside <a href="https://unibix.com.ng/" className="font-semibold text-cyan-200 underline underline-offset-4">UniBix</a>.</p>
@@ -117,7 +117,7 @@ export default async function UniBixDownload() {
         <div className="mt-3 grid items-center gap-6 overflow-hidden rounded-3xl bg-[#0c2230] p-6 text-white md:grid-cols-[2fr_3fr] md:p-8">
           <div>
             <h3 className="text-2xl font-bold tracking-tight">Study on a bigger screen</h3>
-            <p className="mt-3 leading-relaxed text-slate-300">Open UniBix in your browser on Windows or Mac. Use the sidebar to move between practice, study guides and your profile.</p>
+            <p className="mt-3 leading-relaxed text-slate-300">Open the <a className="underline" href="https://app.unibix.com.ng/">UniBix web app</a> on <a className="underline" href="https://app.unibix.com.ng/windows">Windows</a> or <a className="underline" href="https://app.unibix.com.ng/mac">Mac</a>. Use the sidebar to move between practice, study guides and your profile.</p>
             <a href="https://unibix.com.ng/download/" className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold text-cyan-200 hover:underline">UniBix download options <ArrowUpRight size={18} aria-hidden="true"/></a>
           </div>
           <a href="/unibix-store/desktop.png"><Image unoptimized src="/unibix-store/desktop.png" width={1280} height={844} alt="UniBix on Windows with sidebar navigation, daily goal and practice tests" className="w-full rounded-xl"/></a>
@@ -128,7 +128,7 @@ export default async function UniBixDownload() {
         <section className="rounded-[1.65rem] border bg-card p-5 sm:p-7" aria-labelledby="about-unibix">
           <Building2 className="mb-3 size-6 text-cyan-700 dark:text-cyan-300" aria-hidden="true" />
           <h2 id="about-unibix" className="text-xl font-bold tracking-tight sm:text-2xl">About UniBix &amp; TobixFuoye</h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">UniBix is Tobix Tech’s student app. TobixFuoye is the FUOYE student hub you already use on the web, and the first <a className="font-semibold underline underline-offset-4" href="https://unibix.com.ng/campus/fuoye/">campus on UniBix</a>. Select FUOYE and sign in with your existing TobixFuoye account.</p>
+          <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">Visit <a href="https://unibix.com.ng/" className="underline">unibix.com.ng</a> for the official UniBix website, including the <a className="underline" href="https://app.unibix.com.ng/ios">iPhone and iPad setup guide</a>. TobixFuoye is the FUOYE student hub you already use on the web, and the first <a className="font-semibold underline underline-offset-4" href="https://unibix.com.ng/campus/fuoye/">campus on UniBix</a>. Select FUOYE and sign in with your existing TobixFuoye account.</p>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground">TobixFuoye is independent and is not an official FUOYE service.</p>
           <Link href="/" className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold underline underline-offset-4">Explore TobixFuoye <ArrowUpRight className="size-4" aria-hidden="true" /></Link>
         </section>

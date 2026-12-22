@@ -4,8 +4,8 @@ const html=require('node:fs').readFileSync('app/uni/route.ts','utf8').split('`')
 async function run(){
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium'})
  try{
- for(const mode of ['guest','student','failure','legacy','install']){
-  const p=await browser.newPage({viewport:{width:mode==='guest'?320:1280,height:760},serviceWorkers:'block'})
+ for(const mode of ['guest','student','failure','legacy','install','android']){
+  const p=await browser.newPage({userAgent:mode==='android'?'Android Chrome':undefined,viewport:{width:mode==='guest'?320:1280,height:760},serviceWorkers:'block'})
   p.setDefaultTimeout(4000)
   const errors=[]
   p.on('pageerror',e=>errors.push(e.message))
@@ -26,6 +26,7 @@ async function run(){
     await p.waitForFunction(()=>sessionStorage.getItem('uni.guest')==='yes')
     await p.reload()
   }
+  if(mode==='android')assert.equal(await p.locator('main .btn').getAttribute('href'),'https://tobixfuoye.com.ng/unibix')
   if(mode==='student')await p.getByText(/Good .+, Ada/).waitFor()
   if(mode==='install')await p.locator('dialog[open]').waitFor()
   await p.waitForLoadState('networkidle')

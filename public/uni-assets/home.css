@@ -86,3 +86,8 @@ details[open] summary>svg{transform:rotate(90deg)}
 .welcome p{font-size:15px;color:var(--muted);line-height:1.55;margin:0 4px 18px}
 .welcome .btn{font-size:14px;padding-inline:10px;white-space:normal}
 .welcome .link{min-height:44px;margin:6px auto 0}
+#devices{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 18px;border-top:1px solid var(--line);margin-top:32px;padding:12px 0}
+#devices a{font-size:13px;font-weight:600;color:var(--muted);padding:13px 0}
+#devices a:hover{color:var(--a);text-decoration:underline}
+#frame:has(nav [aria-current]:not([href="#home"])) #devices,nav[hidden],#avatar[hidden]{display:none}
+@media(min-width:960px){#devices{grid-column:2}}
