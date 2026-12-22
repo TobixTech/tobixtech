@@ -111,7 +111,14 @@ let guide,index
 async function reader(slug,rev){
  main.innerHTML='<p>Opening guide…</p>'
  try{
-  const g=saved.find(g=>g.slug===slug)||await api('/api/unibix/reader?slug='+encodeURIComponent(slug))
+  const cached=saved.find(g=>g.slug===slug)
+  // A saved preview is still readable offline; refresh entitlement online after upgrade.
+  let g=cached
+  if(!cached)g=await api('/api/unibix/reader?slug='+encodeURIComponent(slug))
+  else if(cached.limited===true&&navigator.onLine)try{
+    const fresh=await api('/api/unibix/reader?slug='+encodeURIComponent(slug))
+    if(fresh.slug===slug&&fresh.sections?.length>cached.sections.length)g=fresh
+  }catch{}
   if(revision!==rev)return
   if(!g.sections?.length||g.slug!==slug)throw Error()
   guide=g;index=Math.min(read('uni.pos.'+slug,0),g.sections.length-1);chapter()
@@ -120,7 +127,7 @@ async function reader(slug,rev){
 function chapter(){
  const g=guide,s=g.sections[index],has=saved.some(x=>x.slug===g.slug),done=days[today()]?.includes(g.slug+'/'+index)
  store('uni.pos.'+g.slug,index);store('uni.last',{slug:g.slug,title:g.title,index,code:g.code})
- main.innerHTML='<div class="bar"><a href="#study">← Library</a><button class="link" data-do="save">'+icon('saved',16)+(has?'Remove download':'Save offline')+'</button></div><p class="eyebrow">'+clean(g.code)+' · Topic '+(index+1)+' of '+g.sections.length+'</p><progress value="'+(index+1)+'" max="'+g.sections.length+'"></progress><article class="enter"><h1>'+clean(s.topic)+'</h1><p>'+clean(s.lesson)+'</p>'+(s.detail||[]).map(x=>'<p>'+clean(x)+'</p>').join('')+'<div class="card pad"><b>Worked example</b><p>'+clean(s.example)+'</p></div></article><a class="link" href="/study-resources/guides/'+encodeURIComponent(g.slug)+'">Open full web guide '+icon('go',15)+'</a><button class="btn" data-do="next">'+(done?'Completed · ':'Mark complete · ')+(index+1<g.sections.length?'Next topic':'Finish')+'</button>'+(index?'<button class="link" data-do="prev">← Previous topic</button>':'')
+ main.innerHTML='<div class="bar"><a href="#study">← Library</a><button class="link" data-do="save">'+icon('saved',16)+(has?'Remove download':'Save offline')+'</button></div><p class="eyebrow">'+clean(g.code)+' · Topic '+(index+1)+' of '+g.sections.length+(g.limited===true?' · Online preview':'')+'</p><progress value="'+(index+1)+'" max="'+g.sections.length+'"></progress><article class="enter"><h1>'+clean(s.topic)+'</h1><p>'+clean(s.lesson)+'</p>'+(s.detail||[]).map(x=>'<p>'+clean(x)+'</p>').join('')+'<div class="card pad"><b>Worked example</b><p>'+clean(s.example)+'</p></div></article><a class="link" href="/study-resources/guides/'+encodeURIComponent(g.slug)+'">Open full web guide '+icon('go',15)+'</a><button class="btn" data-do="next">'+(done?'Completed · ':'Mark complete · ')+(index+1<g.sections.length||g.limited===true?'Next topic':'Finish')+'</button>'+(index?'<button class="link" data-do="prev">← Previous topic</button>':'')
 }
 const services={
  studyPartners:['/study-partners','me','Study Partners','Match, invite and study together',1],
@@ -346,6 +353,24 @@ async function install(event){
  sheet.innerHTML='<div class="group"><h2 id="sheet-title">Install UniBix</h2><button aria-label="Close" class="link" data-do="close">'+icon('close')+'</button></div>'+(desktopOS?desktopSteps():ios?'<ol><li>Open this page in Safari.</li><li>Tap Share '+icon('share',16)+' and choose <b>Add to Home Screen</b>. Check More if needed.</li><li>Enable <b>Open as Web App</b> if shown, then tap <b>Add</b>.</li></ol>':'<p class="pad">In your browser menu, choose Install app or Add to Home screen if available.</p>'+(android?'<a class="btn" href="/unibix">Get the Android APK</a>':''))+'<button class="btn" data-do="close">Continue studying</button>'
  sheet.showModal()
 }
+let checkingChapter
+async function continuePreview(){
+ const rev=revision,slug=guide.slug,position=index
+ if(checkingChapter===rev)return
+ if(!navigator.onLine){toast('Reconnect to check access to more chapters. Your saved chapters remain available.');return}
+ checkingChapter=rev
+ try{
+  const fresh=await api('/api/unibix/reader?slug='+encodeURIComponent(slug))
+  if(revision!==rev||guide?.slug!==slug||index!==position)return
+  if(fresh.slug!==slug||!fresh.sections?.length)throw Error()
+  if(fresh.sections.length>position+1){guide=fresh;index=position+1;chapter();scrollTo(0,0);return}
+  if(fresh.limited!==true){toast('You have finished the available chapters.');return}
+  const {openLimitPrompt}=await import('/uni-assets/limit-prompt.js')
+  if(revision!==rev||guide?.slug!==slug||index!==position)return
+  if(!await openLimitPrompt('study',()=>revision===rev&&guide?.slug===slug&&index===position,fresh.sections.length)&&revision===rev&&!document.getElementById('unibix-limit-notice'))toast('Online preview complete. View your plan to continue.')
+ }catch{if(revision===rev)toast('Couldn’t confirm chapter access. Reconnect and retry.')}
+ finally{if(checkingChapter===rev)checkingChapter=undefined}
+}
 document.addEventListener('click',e=>{
  const link=e.target.closest('a')
  if(link&&!navigator.onLine&&link.getAttribute('href').startsWith('/')){e.preventDefault();toast('Connect to use this feature.');return}
@@ -366,7 +391,7 @@ document.addEventListener('click',e=>{
  case 'next':{
  const key=today(),next={...days,[key]:[...new Set([...(days[key]||[]),guide.slug+'/'+index])]}
  if(store(progressKey,next))days=next
- if(index+1<guide.sections.length){index++;chapter();scrollTo(0,0)}else{localStorage.removeItem('uni.last');location.hash='home';toast('Guide complete!')}break}
+ if(index+1<guide.sections.length){index++;chapter();scrollTo(0,0)}else if(guide.limited===true){void continuePreview()}else{localStorage.removeItem('uni.last');location.hash='home';toast('Guide complete!')}break}
  case 'prev':index--;chapter();scrollTo(0,0);break
  }
 })
