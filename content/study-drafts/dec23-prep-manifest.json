@@ -52,15 +52,16 @@
       ],
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "checks": {
-        "exam_published": false,
-        "guide_published": false,
+        "exam_published": true,
+        "guide_published": true,
         "offline_published": false,
         "exact_content_readback": true,
         "verified_online_questions": 100,
         "catalog_question_count": 100,
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
-      }
+      },
+      "release_status": "online already published at Dec22 16:07 WAT readback; excluded from tomorrow's fresh private release count"
     },
     {
       "lane": "0900",
@@ -109,15 +110,16 @@
       ],
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "checks": {
-        "exam_published": false,
-        "guide_published": false,
+        "exam_published": true,
+        "guide_published": true,
         "offline_published": false,
         "exact_content_readback": true,
         "verified_online_questions": 100,
         "catalog_question_count": 100,
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
-      }
+      },
+      "release_status": "online already published at Dec22 16:07 WAT readback; excluded from tomorrow's fresh private release count"
     },
     {
       "lane": "0900",
@@ -167,15 +169,16 @@
       ],
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "checks": {
-        "exam_published": false,
-        "guide_published": false,
+        "exam_published": true,
+        "guide_published": true,
         "offline_published": false,
         "exact_content_readback": true,
         "verified_online_questions": 100,
         "catalog_question_count": 100,
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
-      }
+      },
+      "release_status": "online already published at Dec22 16:07 WAT readback; excluded from tomorrow's fresh private release count"
     },
     {
       "lane": "0900",
@@ -228,15 +231,16 @@
       ],
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "checks": {
-        "exam_published": false,
-        "guide_published": false,
+        "exam_published": true,
+        "guide_published": true,
         "offline_published": false,
         "exact_content_readback": true,
         "verified_online_questions": 100,
         "catalog_question_count": 100,
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
-      }
+      },
+      "release_status": "online already published at Dec22 16:07 WAT readback; excluded from tomorrow's fresh private release count"
     },
     {
       "lane": "0900",
@@ -285,15 +289,16 @@
       ],
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "checks": {
-        "exam_published": false,
-        "guide_published": false,
+        "exam_published": true,
+        "guide_published": true,
         "offline_published": false,
         "exact_content_readback": true,
         "verified_online_questions": 100,
         "catalog_question_count": 100,
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
-      }
+      },
+      "release_status": "online already published at Dec22 16:07 WAT readback; excluded from tomorrow's fresh private release count"
     },
     {
       "lane": "0920",
@@ -342,15 +347,16 @@
       ],
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "checks": {
-        "exam_published": false,
-        "guide_published": false,
+        "exam_published": true,
+        "guide_published": true,
         "offline_published": false,
         "exact_content_readback": true,
         "verified_online_questions": 100,
         "catalog_question_count": 100,
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
-      }
+      },
+      "release_status": "online already published at Dec22 16:07 WAT readback; excluded from tomorrow's fresh private release count"
     },
     {
       "lane": "0920",
@@ -400,31 +406,35 @@
       ],
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "checks": {
-        "exam_published": false,
-        "guide_published": false,
+        "exam_published": true,
+        "guide_published": true,
         "offline_published": false,
         "exact_content_readback": true,
         "verified_online_questions": 100,
         "catalog_question_count": 100,
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
-      }
+      },
+      "release_status": "online already published at Dec22 16:07 WAT readback; excluded from tomorrow's fresh private release count"
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 5,
+      "verified_private": 0,
+      "previously_published_online": 5,
       "target": 10
     },
     "0920": {
-      "verified_private": 2,
+      "verified_private": 0,
+      "previously_published_online": 2,
       "target": 50
     }
   },
   "notes": [
     "Dec23 exact protected privately staged triplets only; all three flags false. Not published or app-tested. Earlier dates excluded.",
     "FIN 301 and DTS 204 topic labels aligned to exact existing reader chapter headings before final digest verification; no keys or publication flags changed.",
-    "Next priority: verified clean 100L gaps in additional departments; first-lane remaining 3×100L and 2×200L. Late lane remaining 29×100L,14×200L,5×300/400L. Avoid title/code aliases and stale drafts."
+    "Next priority: verified clean 100L gaps in additional departments; first-lane remaining 3×100L and 2×200L. Late lane remaining 29×100L,14×200L,5×300/400L. Avoid title/code aliases and stale drafts.",
+    "Dec 22 16:07 WAT exact database reconciliation: all seven previously prepared online pairs now have both flags true, original matching content/reader/pack digests and exact catalogue links; offline flags remain false. These were already public before this preparation pass. Preserve the records and exclude from fresh private candidates, without changing publication or freeze state."
   ],
   "incomplete_candidates": []
 }
