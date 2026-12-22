@@ -1,6 +1,7 @@
 "use client"
 
 import {Allowance} from "@/app/plus/pass"
+import {isLimitResponse,openLimitPrompt} from "@/public/uni-assets/limit-prompt.js"
 import Link from "next/link"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import {
@@ -489,6 +490,11 @@ export default function ExamAttemptClient({
         body: JSON.stringify(profileIdentity),
       })
       const body = await response.json()
+      if (isLimitResponse(response.status,body,"cbt")) {
+        setError(body.error || "No more new sets today. Review previous results or return after midnight WAT.")
+        void openLimitPrompt("cbt")
+        return
+      }
       if (!response.ok) throw new Error(body.error || "Unable to start exam")
       const started=body.attempt.started_at as string
       const offset=typeof body.server_now==="string"?new Date(body.server_now).getTime()-Date.now():0

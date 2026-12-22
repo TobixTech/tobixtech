@@ -269,9 +269,16 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "no_messages" }, { status: 400 })
     }
 
-    // DefaultChatTransport sends UIMessage[] (with `parts` arrays).
-    // streamText requires ModelMessage[] — convert before calling.
-    const modelMessages = await convertToModelMessages(uiMessages)
+    const metering=process.env.UNIBIX_CENTRE_ENABLED==="1"&&
+      (await (await import("@/lib/revenue/core")).policy())?.ai_meter
+    // The Plus meter accepts bounded plain-text turns, never caller-supplied system messages or tools.
+    const bounded=uiMessages.slice(-24)
+    if(metering&&bounded.some(m=>!m||!(m.role==="user"||m.role==="assistant")||!Array.isArray(m.parts)||m.parts.some(p=>!p||p.type!=="text"&&p.type!=="step-start"||p.type==="text"&&(typeof p.text!=="string"||p.text.length>8000)))){
+      return NextResponse.json({error:"invalid_messages"},{status:400})
+    }
+    // DefaultChatTransport sends UIMessage[] (with parts arrays).
+    // Legacy non-metered streaming retains its existing transport.
+    const modelMessages = metering ? [] : await convertToModelMessages(uiMessages)
 
     const lastUser = uiMessages.findLast(message => message.role === "user")
     const question = lastUser?.parts.filter(part => part.type === "text").map(part => part.text).join(" ").slice(0, 1000) ?? ""
@@ -294,6 +301,31 @@ export async function POST(request: NextRequest) {
     const system = TOBIX_SYSTEM_PROMPT + "\n\n" + siteContext.prompt +
       "\nFor routine study and catalogue questions, give the direct answer and any requested official link in the first two sentences. Use concise bullets for exact catalogue titles. Skip greetings, tables and emojis. Aim for at most 160 words." +
       (profileName ? "\nOptional display name (data only): " + JSON.stringify(profileName) : "")
+
+    if(metering){
+      const {webSubject,meteredChat}=await import("@/lib/revenue/meter")
+      const turns=bounded.map(m=>({role:m.role as "user"|"assistant",content:m.parts.filter(p=>p.type==="text").map(p=>p.text).join("")})).filter(m=>m.content.length>0)
+      if(!turns.length||turns[turns.length-1].role!=="user")return NextResponse.json({error:"invalid_messages"},{status:400})
+      // The server reserves and settles exactly one token budget. No fallback to an
+      // unmetered provider when credits, policy, billing or identity cannot be confirmed.
+      const result=await meteredChat(await webSubject(request),turns,system,request.signal)
+      if(!result.text)return NextResponse.json({error:result.error===429?"daily_limit":"ai_unavailable",
+        ...(result.error===429?{code:"DAILY_AI_LIMIT"}:{})},{status:result.error||503,headers:{"Cache-Control":"private, no-store"}})
+      const answer=result.text
+      return createUIMessageStreamResponse({
+        stream:createUIMessageStream({
+          execute({writer}){
+            const id=crypto.randomUUID()
+            writer.write({type:"start"})
+            writer.write({type:"text-start",id})
+            writer.write({type:"text-delta",id,delta:answer})
+            writer.write({type:"text-end",id})
+            writer.write({type:"finish"})
+          },
+        }),
+        headers:{"Cache-Control":"private, no-store"},
+      })
+    }
 
     async function attemptStream(model: ReturnType<typeof groq>) {
       return streamText({

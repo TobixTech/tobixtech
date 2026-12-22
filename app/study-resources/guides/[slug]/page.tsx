@@ -42,7 +42,8 @@ export default async function Page({ params, searchParams }: GuidePageProps) {
   const { guide, managedExamId } = await resolveGuide(slug)
   const {chapters,student,ready}=await import("@/lib/revenue/core")
   const limit=ready()?await chapters((await student())?.userId):null
+  const limited=limit!==null&&limit<guide.sections.length
   const additional={...guide,sections:guide.sections.slice(0,limit??guide.sections.length)}
   const related= (await import("./case-guides.json")).default.filter(entry=>entry.code===guide.code&&entry.slug!==slug).map(({slug,title})=>({slug,title}))
-  return <>{limit!==null&&limit<guide.sections.length&&<a className="block bg-teal-950 p-4 text-center text-white" href="/plus">Reading the first {limit} chapters · View Plus access →</a>}<Reader related={related} key={slug} slug={slug} additional={additional} managedExamId={managedExamId} sourceExamId={typeof exam === "string" ? exam : undefined} /><div className="px-4"><UniBixStudyRecommendation activity="reading"/></div></>
+  return <>{limited&&<p className="block bg-teal-950 p-4 text-center text-white">Reading the first {limit} chapters · Online preview</p>}<Reader limited={limited} related={related} key={slug} slug={slug} additional={additional} managedExamId={managedExamId} sourceExamId={typeof exam === "string" ? exam : undefined} /><div className="px-4"><UniBixStudyRecommendation activity="reading"/></div></>
 }
