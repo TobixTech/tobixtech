@@ -30,7 +30,7 @@ function challengeError(error:unknown, fallback:string){
 }
 const countdown=(n:number)=>Math.floor(n/60)+":"+String(n%60).padStart(2,"0")
 
-export function WeeklyCbt({gateway,account,onOpenDrops}:{gateway:SchoolGateway;account:string;onOpenDrops?:()=>void}) {
+export function WeeklyCbt({gateway,account,onOpenDrops,direct=false,onDismiss}:{gateway:SchoolGateway;account:string;onOpenDrops?:()=>void;direct?:boolean;onDismiss?:()=>void}) {
  const db=useSQLiteContext()
  const activity=useStudyActivity()
  const reduceMotion=useReduceMotion()
@@ -40,7 +40,7 @@ export function WeeklyCbt({gateway,account,onOpenDrops}:{gateway:SchoolGateway;a
  const currentAnswers=useRef<Record<number,number>>({})
  const lastRound=useRef<Round|null>(null)
  const [checking,setChecking]=useState(false),[reload,setReload]=useState(0)
- const [status,setStatus]=useState<Status|null>(null),[visible,setVisible]=useState(false)
+ const [status,setStatus]=useState<Status|null>(null),[visible,setVisible]=useState(direct)
  const [attempt,setAttempt]=useState<Attempt|null>(null),[receipt,setReceipt]=useState<Receipt|null>(null)
  const [questionIndex,setQuestionIndex]=useState(0)
  const [answers,setAnswers]=useState<Record<number,number>>({}),[error,setError]=useState("")
@@ -150,13 +150,13 @@ export function WeeklyCbt({gateway,account,onOpenDrops}:{gateway:SchoolGateway;a
  const jump=(index:number)=>{if(index!==questionIndex){studyTap();setQuestionIndex(index)}}
  const close=()=>{
    if(busy)return
-   const leave=()=>{setShowGrid(false);setVisible(false)}
+   const leave=()=>{setShowGrid(false);setVisible(false);onDismiss?.()}
    if(attempt&&!submitted&&!expired)Alert.alert("Leave this attempt?","Your timer will keep running. You can return before it ends.",
      [{text:"Keep working",style:"cancel"},{text:"Leave attempt",onPress:leave}])
    else leave()
  }
  return <>
-  <Button label="Weekly CBT challenge" icon="trophy-outline" onPress={()=>setVisible(true)}/>
+  {!direct&&<Button label="Weekly CBT challenge" icon="trophy-outline" onPress={()=>setVisible(true)}/>}
   <Modal visible={visible} onRequestClose={close} animationType={reduceMotion?"none":"slide"}>
     <SafeAreaView style={s.safe}>
       <ScrollView contentContainerStyle={s.body}>
@@ -204,7 +204,7 @@ export function WeeklyCbt({gateway,account,onOpenDrops}:{gateway:SchoolGateway;a
           </View>)}
         </FeatureStatus>}
         {!!error&&<Text style={s.copy} accessibilityLiveRegion="polite">{error}</Text>}
-        {submitted&&canViewBoard&&onOpenDrops&&<Button label="Check my Drops" disabled={busy} onPress={()=>{setVisible(false);onOpenDrops()}}/>}
+        {submitted&&canViewBoard&&onOpenDrops&&<Button label="Check my Drops" disabled={busy} onPress={()=>{setVisible(false);onDismiss?.();onOpenDrops()}}/>}
         </>}
       </ScrollView>
     </SafeAreaView>
