@@ -61,7 +61,8 @@ begin
   select * into job from public.unibix_ai_reply_jobs
     where owner_uid=p_uid and installation=p_installation and request_id=p_request for update;
   if not found or job.lease is distinct from p_lease or job.state<>'pending'
-      or job.acknowledged or job.expires_at<=clock_timestamp() then
+      or job.acknowledged or job.expires_at<=clock_timestamp()
+      or job.available_at<=clock_timestamp() then
     update public.plus_usage set state='failed'
       where ticket=p_lease::text and subject=p_uid::text and kind='ai' and state='pending';
     return false;
@@ -146,3 +147,4 @@ grant execute on function public.unibix_ai_reply_reserve(uuid,text,uuid,uuid,tex
 grant execute on function public.unibix_ai_reply_metered_finish(uuid,text,uuid,uuid,text,text,boolean,int,int,numeric) to service_role;
 grant execute on function public.unibix_ai_reply_metered_ack(uuid,text,uuid) to service_role;
 commit;
+
