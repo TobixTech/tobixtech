@@ -83,7 +83,7 @@ begin
     return true;
   end if;
   update public.plus_usage set state='failed'
-    where ticket=p_lease::text and subject=p_uid::text and kind='ai' and state='pending';
+    where (ticket=p_lease::text or ticket=job.meter_ticket::text) and subject=p_uid::text and kind='ai' and state='pending';
   terminal:=not coalesce(p_retry,false) or job.attempts>=3;
   update public.unibix_ai_reply_jobs set meter_ticket=null,lease=null,
     state=case when terminal then 'failed' else 'pending' end,
