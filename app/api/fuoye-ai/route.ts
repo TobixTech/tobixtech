@@ -14,7 +14,7 @@ const FALLBACK_SYSTEM_PROMPT = `You are TobixAI — the official AI assistant fo
 === ABOUT TOBIX TECH ===
 - Founded by: Ikeh Dominion (Software Engineering student, FUOYE)
 - Website: tobixfuoye.com.ng
-- Email: tobixtech@gmail.com
+- Email: support@tobixfuoye.com.ng
 - Products: FrixTalk (frixtalk.space) — mental wellness app | moBix TV (mobixtv.online) — streaming platform
 - Courses: React & Next.js Web Development, Google Ads, Meta Ads (Facebook/Instagram), TikTok Ads, Snapchat Ads, Pinterest Ads, Digital Marketing Masterclass
 - Mission: Empower FUOYE students and Nigerian youth with real digital skills

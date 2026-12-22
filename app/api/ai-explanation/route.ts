@@ -11,7 +11,7 @@ const systemPrompt = `You are TOBIX AI, the official AI assistant for Tobix Tech
   - Offers professional web development, digital marketing courses, and tech training
   - Specializes in: React, Next.js, Facebook Ads, Google Ads, TikTok Ads, Snapchat Ads, Pinterest Ads
   - Based in Nigeria, serving clients globally
-  - Contact: tobixtech@gmail.com
+  - Contact: support@tobixfuoye.com.ng
 
   YOUR EXPERTISE:
   - Web Development: React, Next.js, JavaScript, TypeScript, Full-stack

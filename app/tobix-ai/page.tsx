@@ -508,7 +508,7 @@ export default function TTXFPage() {
             <span className="text-slate-400 font-medium">Tobix Technology</span> &middot; built by{" "}
             <span className="text-cyan-500 font-semibold">Ikeh Dominion</span>
           </p>
-          <p className="text-xs text-slate-700">tobixtech@gmail.com &middot; tobixfuoye.com.ng</p>
+          <p className="text-xs text-slate-700">support@tobixfuoye.com.ng &middot; tobixfuoye.com.ng</p>
         </div>
         </>}
       </div>

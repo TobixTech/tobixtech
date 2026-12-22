@@ -81,7 +81,7 @@ export async function GET() {
   md += `- **Headquarters**: Oye-Ekiti, Ekiti State\n`
   md += `- **Founded**: 2019\n`
   md += `- **Official domain**: tobixfuoye.com.ng\n`
-  md += `- **Contact**: tobixtech@gmail.com\n\n`
+  md += `- **Contact**: support@tobixfuoye.com.ng\n\n`
 
   // ========== FUOYE TOOLS ==========
   md += `## FUOYE student tools (all free)\n\n`

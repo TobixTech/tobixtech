@@ -134,7 +134,7 @@ export function Footer() {
               ))}
             </div>
             <div className="space-y-2.5 border-t border-white/[0.07] pt-4">
-              <a href="mailto:tobixtech@gmail.com" className="group inline-flex min-h-9 items-center gap-2.5 text-sm text-[#a9b8ca] transition-colors hover:text-cyan-200"><Mail size={15} className="text-cyan-300/80" />tobixtech@gmail.com</a>
+              <a href="mailto:support@tobixfuoye.com.ng" className="group inline-flex min-h-9 items-center gap-2.5 text-sm text-[#a9b8ca] transition-colors hover:text-cyan-200"><Mail size={15} className="text-cyan-300/80" />support@tobixfuoye.com.ng</a>
               <a href="https://x.com/ikedomi" target="_blank" rel="noopener noreferrer" className="group flex min-h-9 items-center gap-2.5 text-sm text-[#a9b8ca] transition-colors hover:text-cyan-200"><Twitter size={15} className="text-cyan-300/80" />@ikehdomi</a>
             </div>
           </div>

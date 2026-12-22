@@ -388,7 +388,7 @@ export default function CourseContentClient({ course, modules, quizzes }: Props)
                 Have questions about this course? Reach out to Tobix Tech support.
               </p>
               <a
-                href="mailto:tobixtech@gmail.com"
+                href="mailto:support@tobixfuoye.com.ng"
                 className="flex items-center justify-center gap-2 w-full bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl py-2 text-sm transition-colors"
               >
                 <Mail className="w-4 h-4" /> Contact Support

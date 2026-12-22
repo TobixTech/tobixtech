@@ -82,7 +82,7 @@ export default function DataDeletionPage() {
           <div className="pl-1 text-sm md:text-[15px] text-gray-400 leading-relaxed space-y-3">
             <p>Send an email to our data protection contact:</p>
             <div className="bg-white/[0.02] border border-white/8 rounded-xl p-4 font-mono text-sm text-cyan-400">
-              tobixtech@gmail.com
+              support@tobixfuoye.com.ng
             </div>
             <p>Include in the email:</p>
             <ol className="list-decimal pl-5 space-y-1.5">
@@ -96,7 +96,7 @@ export default function DataDeletionPage() {
               deletion. Full removal completes within 14 days.
             </p>
             <Button asChild className="mt-3 bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold">
-              <Link href="mailto:tobixtech@gmail.com?subject=Data%20Deletion%20Request&body=I%20confirm%20I%20want%20my%20Tobix%20data%20permanently%20deleted.%0A%0AEmail%20on%20file%3A%20%0AWhatsApp%20number%20on%20file%3A%20">
+              <Link href="mailto:support@tobixfuoye.com.ng?subject=Data%20Deletion%20Request&body=I%20confirm%20I%20want%20my%20Tobix%20data%20permanently%20deleted.%0A%0AEmail%20on%20file%3A%20%0AWhatsApp%20number%20on%20file%3A%20">
                 <Mail className="h-4 w-4 mr-2" />
                 Send Deletion Email
               </Link>
