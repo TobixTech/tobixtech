@@ -655,11 +655,72 @@
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
       }
+    },
+    {
+      "code": "PCT 205",
+      "official_title": "Introduction to Pharmacy",
+      "department": "Doctor of Pharmacy (Pharm.D)",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "1b3135cd-4a32-4a1c-b1d0-ba9b47caf6f6"
+      ],
+      "exam": "9c205000-1223-4a20-8205-000000000002",
+      "resource": "9c205000-1223-4a20-8205-000000000003",
+      "slug": "pct-205-introduction-to-pharmacy",
+      "lane": "0900",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-clinical-pharmacy-and-pharmacy-administration/",
+      "scope": "Exact FUOYE Pharm.D 200L first semester, one unit. Representative original introductory professional principles and systems, not clinical advice or official past questions.",
+      "offline": {
+        "pack_id": "pct-205-introduction-to-pharmacy-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-clinical-pharmacy-and-pharmacy-administration/",
+          "https://prevention.fip.org/publications/good-pharmacy-practice-joint-fip-who-guidelines-on-gpp-standards-for-quality-of-pharmacy-services/",
+          "https://www.fip.org/pharmaceutical-practice-and-the-fip-sections",
+          "https://www.who.int/publications/m/item/trs-1025-annex-7",
+          "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/teachback.html",
+          "https://www.fip.org/pharmacy-practice-research",
+          "https://www.who.int/teams/regulation-prequalification/pharmacovigilance",
+          "https://www.fip.org/access-to-medicines"
+        ],
+        "digest": "169a81b4c6d760ef66248e4fc4b6fbd1"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/pct-205-introduction-to-pharmacy",
+      "topics": [
+        "Pharmacy as a profession",
+        "Workplaces and professional roles",
+        "Medicines and dosage-form vocabulary",
+        "Quality and product life cycle",
+        "Supply, storage and inventory",
+        "Communication and health literacy",
+        "Ethics, confidentiality and accountability",
+        "Medication safety and learning systems",
+        "Evidence, research and pharmacovigilance",
+        "Public health, teamwork and access"
+      ],
+      "questions": 100,
+      "digest": "5e03b30da5221c7ce1d300f1689bf6ed",
+      "reader_md5": "9bb6f9d245a0037cc582c3e52b5c2b91",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 2,
+      "verified_private": 3,
       "previously_published_online": 5,
       "target": 10
     },
@@ -677,7 +738,8 @@
     "KHE 108: exact 100/10/20 protected triplet and physical catalogue link independently read back; all flags false, frozen.",
     "BIO 201: 100/10/20 exact and catalogue linkage verified, first semester unfrozen; collision repair verified, all flags false. Fresh next targets early 5×100L,3×200L,1×300/400L; late 30×100L,14×200L,5×300/400L; preserve prior-public records separately.",
     "ABE 302 private: exact independently authored 100/10/20, all hashes, required physical catalogue link, freeze and publication flags verified. Fresh early now one 100L and one 300L; target remaining five 100L, three 200L.",
-    "CSH 301 private: exact 100/10/20, balanced keys, no normalized stem collisions across banks, exact physical catalogue link, first semester unfrozen, all flags false. Fresh remaining 0900 5×100L,3×200L; 0920 30×100L,14×200L,4×300/400L."
+    "CSH 301 private: exact 100/10/20, balanced keys, no normalized stem collisions across banks, exact physical catalogue link, first semester unfrozen, all flags false. Fresh remaining 0900 5×100L,3×200L; 0920 30×100L,14×200L,4×300/400L.",
+    "Dec 23 midnight WAT: PCT 205 Introduction to Pharmacy, Pharm.D 200L first semester, verified one-unit official listing. 100 original online items, ten worked chapters, 20 independently authored offline items, balanced keys, zero normalized stem collisions, exact readback and catalogue link; three flags false. All twelve records reconciled. Remaining 100L exact candidate gap: listed candidates have cross-code/title aliases and require scope review; no duplicate banks created."
   ],
   "incomplete_candidates": []
 }
