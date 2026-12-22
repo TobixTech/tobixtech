@@ -4,14 +4,15 @@ const {readFileSync}=require("node:fs")
 const {stripTypeScriptTypes}=require("node:module")
 
 function compile(source,modules,env){
+ const functions=[]
  const src=stripTypeScriptTypes(source,{mode:"transform"})
  .replace(/^import "server-only";?$/gm,"")
  .replace(/^import \{([^}]+)\} from "([^"]+)";?/gm,'const {$1}=require("$2");')
  .replace(/import\("@\/lib\/revenue\/core"\)/g,'Promise.resolve(require("@/lib/revenue/core"))')
  .replace(/export const ([a-zA-Z0-9_]+)\s*=/g,"const $1=exports.$1=")
- .replace(/export async function ([a-zA-Z0-9_]+)/g,"exports.$1=async function $1")
+ .replace(/export async function ([a-zA-Z0-9_]+)/g,(_,name)=>{functions.push(name);return "async function "+name})
  const mod={exports:{}}
- new Function("exports","require","process",src)(mod.exports,n=>{assert.ok(n in modules,n);return modules[n]},{env})
+ new Function("exports","require","process",src+"\n"+functions.map(n=>"exports."+n+"="+n).join(";"))(mod.exports,n=>{assert.ok(n in modules,n);return modules[n]},{env})
  return mod.exports
 }
 test("actual online guide API honors current Basic allowance, paid/Trial and offline remain full",async()=>{
