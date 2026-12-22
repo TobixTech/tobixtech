@@ -1,7 +1,7 @@
 import {useState,useEffect,useCallback} from "react"
 import {AppState,Pressable,Linking,Text,View,Alert,TextInput} from "react-native"
 import {colors,surface,type} from "../theme"
-import {Button} from "../ui"
+import {Button,Icon} from "../ui"
 import type {SchoolGateway} from "../official/gateway"
 
 type Access={trialDays?:number;level:string;sets:number|null;price:number;months:number;sales:boolean;ai:number|null;expires:string|null;rentals:boolean;payments:{ref:string;status:string;amount:number}[]}
@@ -26,23 +26,17 @@ export function SemesterPass({client,compact=false,home,services}:{client:School
    const sub=AppState.addEventListener("change",state=>{if(state==="active")check()})
    return ()=>sub.remove()
  },[load])
- if(!value)return home?<View style={panel}><Text style={heading}>Your UniBix pass</Text><Button label="Check plan and credits" onPress={home}/></View>:null
+ if(!value)return home?<Pressable accessibilityRole="button" onPress={home} style={{flexDirection:"row",alignItems:"center",gap:6,alignSelf:"flex-start",minHeight:44,paddingHorizontal:10}}><Icon name="star-circle-outline" size={17} color={colors.cyan}/><Text style={{...type.small,color:colors.cyan,fontWeight:"700"}}>My plan</Text><Icon name="chevron-right" size={16} color={colors.muted}/></Pressable>:null
  const data=value
  const title=data.level==="Preview"?"Plus · Free preview":data.level==="Trial"?"Plus · "+(data.trialDays?data.trialDays+"-day ":"")+"trial":data.level
  const expiry=data.expires?new Date(data.expires).toLocaleDateString("en-GB",{timeZone:"Africa/Lagos",day:"numeric",month:"short",year:"numeric"}):""
  const pending=data.payments.some(x=>x.status==="pending")
- if(home)return <View style={{...panel,gap:8}}>
-  <Text style={{...copy,fontWeight:"700",color:colors.cyan}}>YOUR PLAN</Text>
-  <Text style={heading}>UniBix {title}</Text>
-  <Text style={copy}>{expiry?"Active through "+expiry+" · No auto-renewal":data.sales?"Daily allowances reset at midnight WAT":"Full guides and open CBT practice. No payment required."}</Text>
-  <Text style={{...copy,color:colors.ink}}>{data.sets===null?"Open CBT":data.sets+" CBT sets left"} · {data.ai===null?"Standard AI limits":data.ai+" AI credits left"}</Text>
-  {pending&&<Text style={copy}>Unconfirmed checkout · Check status before paying again.</Text>}
-  <Pressable accessibilityRole="button" style={{minHeight:44,justifyContent:"center"}} onPress={()=>show(!open)}><Text style={{...copy,color:colors.cyan,fontWeight:"700"}}>{open?"Hide details ↑":"What’s included? ↓"}</Text></Pressable>
-  {open&&<>
-    <Text style={copy}>Resume unfinished tests and review results without spending a new set. Saved guides stay on your phone.</Text>
-    <Button label="My pass and payments" onPress={home}/>
-  </>}
- </View>
+ if(home)return <Pressable accessibilityRole="button" accessibilityLabel={"My plan: UniBix "+title+(pending?". Payment status needs checking.":"")} onPress={home} style={({pressed})=>({flexDirection:"row",alignItems:"center",flexWrap:"wrap",gap:6,alignSelf:"flex-start",minHeight:44,paddingHorizontal:12,paddingVertical:8,borderRadius:99,backgroundColor:colors.cyanDim,opacity:pressed?.7:1})}>
+  <Icon name="star-circle-outline" size={17} color={colors.cyan}/>
+  <Text style={{...type.small,color:colors.cyan,fontWeight:"800",flexShrink:1}}>{title}</Text>
+  {pending&&<Icon name="alert-circle-outline" size={16} color={colors.warning}/>}
+  <Icon name="chevron-right" size={16} color={colors.cyan}/>
+ </Pressable>
  async function pay(ref?:string){
    if(busy)return
    wait(true);say("")
