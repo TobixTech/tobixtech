@@ -1,3 +1,4 @@
+import { usePlanLimit } from "../account/limit-modal"
 import { Reader } from "./reader"
 import { useSQLiteContext } from "expo-sqlite"
 import { useFocusEffect } from "expo-router"
@@ -15,6 +16,7 @@ import { addSavedGuide,decodeSavedGuides,decodeStudyProgress,rememberChapter,res
  type Guide,type GuideCard,type StudyProgress,type StudyTransport } from "./model"
 
 export function StudyLibrary({transport,offlineOnly=false,initialId,initialTopic,initialCourse,ask,practise}:{ask?:(draft:string)=>void;practise?:(code:string)=>void;initialCourse?:string;transport?:StudyTransport;offlineOnly?:boolean;initialId?:string;initialTopic?:string}){
+ const showLimit=usePlanLimit()
  const db=useSQLiteContext(), view=useRef<ComponentRef<typeof ScrollView>>(null)
  const [catalog,setCatalog]=useState<GuideCard[]>([]),[saved,setSaved]=useState<Guide[]>([])
  const [mode,setMode]=useState<"library"|"offline">(offlineOnly?"offline":"library")
@@ -126,6 +128,9 @@ export function StudyLibrary({transport,offlineOnly=false,initialId,initialTopic
    progressWrites.current=save.catch(()=>{if(alive.current)setMessage("Couldn’t save your reading position.")})
  }
  function navigateChapter(n:number){
+   if(active?.limited&&n>=active.chapters.length&&showLimit){
+     showLimit({kind:"study",confirmed:true,download:storageReady&&!storageError&&!saving?()=>void (downloaded?show(saved.find(g=>g.id===active.id)??active):open(active,true)):undefined});return
+   }
    if(!active||!active.chapters[n])return
    setChapter(n);setChaptersOpen(false);saveReadingPosition(active,n)
    view.current?.scrollTo({y:0,animated:false})
@@ -184,7 +189,7 @@ export function StudyLibrary({transport,offlineOnly=false,initialId,initialTopic
     <View style={s.row}>
       <Action label="Previous" call={()=>navigateChapter(chapter-1)} disabled={chapter===0}/>
       <Action label={chaptersOpen?"Hide chapters":"Chapters"} call={()=>setChaptersOpen(v=>!v)} selected={chaptersOpen}/>
-      <Action label="Next" call={()=>navigateChapter(chapter+1)} disabled={chapter===active.chapters.length-1}/>
+      <Action label={active.limited&&chapter===active.chapters.length-1&&showLimit?"More chapters":"Next"} call={()=>navigateChapter(chapter+1)} disabled={chapter===active.chapters.length-1&&!(active.limited&&showLimit)}/>
     </View>
     {chaptersOpen&&<View style={s.card}>{active.chapters.map((c,i)=><Action key={i}
       label={(studied.includes("chapter:"+active.id+":"+i)?"✓ ":"")+(i+1)+". "+c.title} call={()=>navigateChapter(i)} selected={chapter===i}/>)}</View>}
