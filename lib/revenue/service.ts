@@ -13,7 +13,7 @@ export async function service(who:{userId:string,email:string},body:Record<strin
  if(previewOnly()){
    if(body.op!=="access"&&body.op!=="summary")return reply({error:"Payments and changes are unavailable in preview."},403)
    return reply({level:"Preview",sales:false,sets:null,ai:null,chapters:null,session:null,
-     departments:false,rentals:false,rewards:false,payments:[]})
+     departments:false,rentals:false,rewards:false,payments:[],upgrade:{cbt:false,ai:false,study:false}})
  }
  if(!ready())return reply({disabled:true},404)
  const db=createServiceClient(), uid=who.userId
@@ -22,8 +22,13 @@ export async function service(who:{userId:string,email:string},body:Record<strin
  switch(body.op){
  case "summary":case "access":{
    const access=await allowance(uid)
-   const a={...access,trialDays:access.level==="Trial"?(access.founding?p?.transition_days:p?.trial_days):undefined}
-   if(body.op==="summary")return reply({level:a.level,expires:a.expires,trialDays:a.trialDays,sets:a.sets,ai:a.ai,sales:a.sales})
+   // Only expose actual upgrade advantages, never plan configuration or spend budgets.
+   const sales=p?.sales===true&&access.sales===true
+   const upgrade={cbt:sales&&Number.isInteger(p?.basic_sets)&&Number.isInteger(p?.plus_sets)&&p.plus_sets>p.basic_sets,
+     ai:sales&&p?.ai_meter===true&&Number.isInteger(p?.basic_ai)&&Number.isInteger(p?.plus_ai)&&p.plus_ai>p.basic_ai,
+     study:sales&&Number.isInteger(p?.basic_chapters)&&p.basic_chapters>=1&&p.basic_chapters<100}
+   const a={...access,upgrade,trialDays:access.level==="Trial"?(access.founding?p?.transition_days:p?.trial_days):undefined}
+   if(body.op==="summary")return reply({level:a.level,expires:a.expires,trialDays:a.trialDays,sets:a.sets,ai:a.ai,sales:a.sales,chapters:a.chapters,upgrade:a.upgrade})
 
    const {data,error}=await db.from("plus_ledger").select("ref,kind,status,amount,created_at,paid_at,expires").eq("owner_id",uid).order("created_at",{ascending:false}).limit(12)
    if(error)throw error
