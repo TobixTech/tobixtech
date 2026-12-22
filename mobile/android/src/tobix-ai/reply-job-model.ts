@@ -15,7 +15,8 @@ export function parseReplyJob(text:string|null,now=Date.now()):ReplyJob|null{
 }
 export function parseReplyOutcome(raw:unknown,id:string){
  if(!row(raw)||raw.requestId!==id)return null
- if(raw.status==="pending"||raw.status==="failed")return {status:raw.status} as const
+ if(raw.status==="pending")return {status:"pending"} as const
+ if(raw.status==="failed")return {status:"failed",...(raw.failureReason==="credits"?{failureReason:"credits" as const}:{})} as const
  if(raw.status!=="ready"||typeof raw.reply!=="string")return null
  const answer=aiReply({reply:raw.reply})
  return answer?{status:"ready",answer} as const:null
