@@ -846,15 +846,129 @@
         "Directions and transport",
         "Hospitality interactions and reading"
       ]
+    },
+    {
+      "lane": "0900",
+      "code": "FUOYE-BUD 213",
+      "official_title": "Concrete Technology I",
+      "department": "Building",
+      "exam": "b2130000-1222-4b13-8213-000000000002",
+      "resource": "b2130000-1222-4b13-8213-000000000003",
+      "slug": "fuoye-bud-213-concrete-technology-i",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "a2d4ee73-765d-40bd-a073-3bec992624ae"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-building/",
+      "scope": "Exact FUOYE Building 200L first semester, 2 units. Introductory concrete constituents, fresh and hardened properties and test measurement, classroom calculations not site specifications or past questions.",
+      "questions": 100,
+      "digest": "e4249eda3d48351deb9915bcbde20ee0",
+      "reader_md5": "a0010060c158b24213e2a472ac3dd93e",
+      "offline": {
+        "pack_id": "fuoye-bud-213-concrete-technology-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "da31599b5e8de84dc1fdbfcd5fd1aaf6",
+        "content_sources": [
+          "https://www.cement.org/cement-concrete/applications-of-cement/",
+          "https://www.cement.org/cement-concrete/working-with-concrete/",
+          "https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/pccp/04122/05.cfm",
+          "https://www.fhwa.dot.gov/publications/research/infrastructure/pavements/pccp/05038/005.cfm"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-bud-213-concrete-technology-i",
+      "topics": [
+        "Concrete constituents",
+        "Hydration and setting",
+        "Aggregate grading and moisture",
+        "Water to binder ratio",
+        "Fresh properties and slump",
+        "Batching mixing and yield",
+        "Placement consolidation and finishing",
+        "Curing and early-age effects",
+        "Hardened strength testing",
+        "Durability and quality records"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "AEB 204",
+      "official_title": "Ecotoxicology I",
+      "department": "Animal and Environmental Biology",
+      "exam": "aeb20400-1222-4a04-8204-000000000002",
+      "resource": "aeb20400-1222-4a04-8204-000000000003",
+      "slug": "aeb-204-ecotoxicology-i",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "e5ba82e7-926e-495a-8742-760bdfadccd7"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-animal-and-environmental-biology/",
+      "scope": "Exact FUOYE AEB 200L second semester, 2 units. Official detailed undergraduate prospectus https://vc.fuoye.edu.ng/wp-content/uploads/2020/07/AEB-Undegraduate-Academic-Prospectus.pdf#page=41 confirms course outline including aquatic/terrestrial exposure, endocrine effects, transport, bioavailability and biotransformation, omics, mixtures, persistence, abiotic factors; original conceptual ecological practice, not past questions.",
+      "questions": 100,
+      "digest": "e289eff1d52871c5555afa1502ed6967",
+      "reader_md5": "7037f473b22bf33bbd8c41459aeed30f",
+      "offline": {
+        "pack_id": "aeb-204-ecotoxicology-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "8e5548ef7796b1a62d97fa9557a0245f",
+        "content_sources": [
+          "https://vc.fuoye.edu.ng/wp-content/uploads/2020/07/AEB-Undegraduate-Academic-Prospectus.pdf#page=41",
+          "https://www.epa.gov/risk/conducting-ecological-risk-assessment",
+          "https://www.epa.gov/pesticide-science-and-assessing-pesticide-risks/technical-overview-ecological-risk-assessment-0",
+          "https://www.epa.gov/pesticide-science-and-assessing-pesticide-risks/technical-overview-ecological-risk-assessment-1"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/aeb-204-ecotoxicology-i",
+      "topics": [
+        "Toxicology fundamentals",
+        "Aquatic and terrestrial compartments",
+        "Natural and synthetic stressors",
+        "Endocrine and reproductive effects",
+        "Transport, availability and accumulation",
+        "Lethal and sublethal endpoints",
+        "Biotransformation and P450",
+        "Molecular response and omics",
+        "Mixtures, persistence and degradation",
+        "Abiotic factors and ecological assessment"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 7,
+      "verified_private": 8,
       "target": 10
     },
     "0920": {
-      "verified_private": 8,
+      "verified_private": 9,
       "target": 50
     }
   },
