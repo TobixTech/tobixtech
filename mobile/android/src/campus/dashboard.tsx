@@ -6,11 +6,12 @@ import type {ExamCatalogueRow} from "../cbt/catalogue"
 import {StudyHome} from "../study-progress/home"
 import { studyTap } from "../study-progress/haptics"
 import type {ResumeRow} from "./resume-model"
+import type {ShortcutId} from "./home-shortcuts"
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react"
 import { Linking,RefreshControl,Animated, Easing, Pressable, ScrollView, StyleSheet, Text, View } from "react-native"
 import { TobixFuoyeMark, UnibixMark } from "../brand-marks"
 import { Icon } from "../ui"
-import { colors, radius, surface, type } from "../theme"
+import { colors, light, radius, surface, type } from "../theme"
 
 import { CampusPressSurface, useReduceMotion } from "./screen-motion"
 import { campusTabs, tabForView, tabOffset, type CampusView } from "./navigation"
@@ -18,17 +19,6 @@ import { campusTabs, tabForView, tabOffset, type CampusView } from "./navigation
 type Symbol=ComponentProps<typeof Icon>["name"]
 const navLabels={home:"Home",cbt:"CBT",study:"Study",campus:"Campus",profile:"Me"} as const
 const navIcons={home:"home-variant-outline",cbt:"clipboard-text-outline",study:"book-open-variant",campus:"school-outline",profile:"account-outline"} satisfies Record<keyof typeof navLabels,Symbol>
-const entries=[
-  {view:"talk",title:"Talk to Tobix",body:"Join the campus conversation",icon:"forum-outline",tint:"#A4B8F9"},
-  {view:"news",title:"School news",body:"Catch up on FUOYE updates",icon:"newspaper-variant-outline",tint:"#89DEC9"},
-  {view:"housing",title:"Accommodation",body:"Compare yearly rent and check room availability",icon:"home-search-outline",tint:"#EBC597"},
-] as const
-const services=[
-  {view:"study-partners",title:"Study Partners",body:"Choose a course, then invite a partner or join a group",icon:"account-group-outline",tint:"#59DCEC"},
-  {view:"roommates",title:"Roommates",body:"Find a match and chat when you both agree",icon:"account-multiple-outline",tint:"#A4B8F9"},
-  {view:"housing-payments",title:"My rentals & payments",body:"Review yearly rentals and payment status",icon:"credit-card-outline",tint:"#EBC597"},
-  {view:"tobix-ai",title:"TobixAI",body:"Ask about study and campus life",icon:"robot-outline",tint:"#89DEC9"},
-] as const
 
 export function CampusHeader({onSettings,onNotifications,unread=0}:{unread?:number;onSettings:()=>void;onNotifications?:()=>void}){
  return <View style={s.head}>
@@ -48,8 +38,32 @@ export function ScreenHeading({overline,title,copy,icon}:{overline:string;title:
 export function CampusPage({children}:{children:ReactNode}){
  return <ScrollView style={s.scroll} contentContainerStyle={s.page} showsVerticalScrollIndicator={false}>{children}</ScrollView>
 }
-export function CampusDashboard({pass,discover,partners,home,online=[],ai,weekly,onExam,onNews,displayName,onNavigate,resume=[],onResume}:{
- pass?:ReactNode;discover?:string;partners?:boolean;home:ReturnType<typeof useHomeFeed>;online?:HistoryRow[];ai:boolean;weekly:boolean;onExam:(exam?:ExamCatalogueRow)=>void;onNews:(id:string)=>void;displayName:string;onNavigate:(view:CampusView)=>void;resume?:ResumeRow[];onResume?:(row:ResumeRow)=>void}){
+const shortcutLabels:Record<ShortcutId,{label:string;icon:Symbol;tint:string}>={
+ "tobix-ai":{label:"TobixAI",icon:"robot-outline",tint:colors.cyan},
+ "cbt-history":{label:"My attempts",icon:"history",tint:colors.cyan},
+ "offline-cbt":{label:"Offline CBT",icon:"download-outline",tint:"#89DEC9"},
+ "talk":{label:"Tobix Talk",icon:"forum-outline",tint:"#A4B8F9"},
+ "news":{label:"School updates",icon:"newspaper-variant-outline",tint:"#89DEC9"},
+ "study-partners":{label:"Study partners",icon:"account-group-outline",tint:colors.cyan},
+ "housing":{label:"Accommodation",icon:"home-search-outline",tint:"#EBC597"},
+ "roommates":{label:"Roommates",icon:"account-multiple-outline",tint:"#A4B8F9"},
+ "housing-payments":{label:"My rentals",icon:"credit-card-outline",tint:"#EBC597"},
+ "weekly-cbt":{label:"Weekly CBT",icon:"trophy-outline",tint:colors.warning},
+ "marketplace":{label:"Marketplace",icon:"shopping-outline",tint:"#EBC597"},
+ "anonymous-talk":{label:"Anonymous talk",icon:"incognito",tint:"#A4B8F9"},
+ "drops":{label:"Drops",icon:"gift-outline",tint:colors.warning},
+}
+function ShortcutGrid({ids,onOpen}:{ids:ShortcutId[];onOpen:(id:ShortcutId)=>void}){
+ return <View style={s.shortcutGrid}>{ids.map(id=>{
+  const item=shortcutLabels[id]
+  return <Pressable key={id} accessibilityRole="button" accessibilityLabel={item.label} onPress={()=>{studyTap();onOpen(id)}} style={({pressed})=>[s.shortcut,pressed&&s.pressed]}>
+   <View style={s.shortcutIcon}><Icon name={item.icon} size={22} color={light?colors.cyan:item.tint}/></View>
+   <Text style={s.shortcutLabel}>{item.label}</Text>
+  </Pressable>
+ })}</View>
+}
+export function CampusDashboard({pass,shortcuts,onShortcut,home,online=[],onExam,onNews,displayName,onNavigate,resume=[],onResume}:{
+ pass?:ReactNode;shortcuts:ShortcutId[];onShortcut:(id:ShortcutId)=>void;home:ReturnType<typeof useHomeFeed>;online?:HistoryRow[];onExam:(exam?:ExamCatalogueRow)=>void;onNews:(id:string)=>void;displayName:string;onNavigate:(view:CampusView)=>void;resume?:ResumeRow[];onResume?:(row:ResumeRow)=>void}){
  const reduceMotion=useReduceMotion()
  const shortName=(displayName.trim().split(/\s+/)[0]||"student").slice(0,25)
  const primary=onResume&&(resume.find(row=>row.kind==="cbt")??resume.find(row=>row.kind==="guide")??resume.find(row=>row.kind==="offline"&&row.started))
@@ -62,8 +76,12 @@ export function CampusDashboard({pass,discover,partners,home,online=[],ai,weekly
    onPress={()=>exam.visual?void Linking.openURL("https://tobixfuoye.com.ng/uni/cbt/"+encodeURIComponent(exam.id)).catch(()=>onNavigate("cbt")):onExam(exam)}/>
  return <ScrollView style={s.scroll} contentContainerStyle={s.page} keyboardShouldPersistTaps="handled"
    refreshControl={<RefreshControl refreshing={home.busy&&home.reload>0} onRefresh={home.refresh} colors={[colors.cyan]} tintColor={colors.cyan}/>}>
-   <ScreenHeading overline="TODAY" title={greeting(hour)+", "+shortName}/>
-   {pass}
+   <View style={s.homeHeading}>
+     <Text style={s.eyebrow}>{new Date().toLocaleDateString("en-NG",{weekday:"long",day:"numeric",month:"short"})}</Text>
+     <Text accessibilityRole="header" style={s.greeting}>{greeting(hour)+", "+shortName}</Text>
+     {pass}
+   </View>
+   {shortcuts.length>0&&<><View style={s.sectionRow}><Text accessibilityRole="header" style={s.sectionTitle}>Quick access</Text><Pressable accessibilityRole="button" onPress={()=>onNavigate("campus")} style={s.inlineLink}><Text style={s.inlineLinkText}>All campus tools</Text><Icon name="chevron-right" size={16} color={colors.cyan}/></Pressable></View><ShortcutGrid ids={shortcuts} onOpen={onShortcut}/></>}
    <View style={s.hero}>
      <Text style={s.eyebrow}>{primary?"CONTINUE LEARNING":"EXAM PRACTICE"}</Text>
      <Text accessibilityRole="header" style={s.heroTitle}>{primary?.title??"Ready to practise?"}</Text>
@@ -74,19 +92,10 @@ export function CampusDashboard({pass,discover,partners,home,online=[],ai,weekly
        <Text style={s.heroAction}>{primary?.kind==="guide"?"Continue reading":primary?"Resume practice":"Open CBT"}</Text>
      </CampusPressSurface>
    </View>
-   {next.length>0&&<Text accessibilityRole="header" style={s.sectionTitle}>Continue learning</Text>}
-   {next.length>0&&<View style={s.next}>
-     {next.map(row=><View key={row.kind+row.id} style={s.tile}>
-       <CampusRow title={row.title} body={row.label} icon={row.kind==="guide"?"book-open-outline":row.kind==="offline"?"download-outline":"timer-outline"} tint={colors.cyan} divider={false} onPress={()=>onResume?.(row)}/>
-     </View>)}
+   {next.length>0&&<View style={s.group}>
+     {next.map((row,i)=><CampusRow key={row.kind+row.id} title={row.title} body={row.label} icon={row.kind==="guide"?"book-open-outline":row.kind==="offline"?"download-outline":"timer-outline"} tint={colors.cyan} divider={i>0} onPress={()=>onResume?.(row)}/>)}
    </View>}
-   {discover&&<View style={s.group}><CampusRow title="Explore Campus" body={discover} icon="school-outline" tint={colors.cyan} divider={false} onPress={()=>onNavigate("campus")}/></View>}
    <StudyHome/>
-   {(ai||weekly||partners)&&<View style={s.group}>
-     {partners&&<CampusRow divider={false} title="Study Partners" body="Find course mates and check invitations" icon="account-group-outline" tint={colors.cyan} onPress={()=>onNavigate("study-partners")}/>}
-     {ai&&<CampusRow title="Ask TobixAI" body="Get help with a topic" icon="robot-outline" tint={colors.cyan} divider={false} onPress={()=>onNavigate("tobix-ai")}/>}
-     {weekly&&<CampusRow title="Weekly CBT challenge" body="See this week’s challenge and rankings" icon="trophy-outline" tint={colors.warning} divider={ai} onPress={()=>onExam()}/>}
-   </View>}
    {!home.feed&&home.busy&&<StudySkeleton label="Finding new exams…" rows={1}/>}
    {!!recommended.length&&<><Text style={s.sectionTitle}>More from your courses</Text><View style={s.group}>{recommended.map(examRow)}</View></>}
    {!!latest.length&&<><Text style={s.sectionTitle}>Latest CBT sets</Text><View style={s.group}>{latest.map(examRow)}</View></>}
@@ -103,31 +112,19 @@ export function ReadingProgress({chapter,total}:{chapter:number;total:number}){
    <View style={[s.progressFill,{width:`${value/total*100}%`}]}/>
  </View>
 }
-export function CampusOverview({sponsor,onNavigate,available,market,talk,weekly,drops}:{
- sponsor?:ReactNode;onNavigate:(view:CampusView)=>void;available?:(view:CampusView)=>boolean;market?:ReactNode;talk?:ReactNode;weekly?:boolean;drops?:()=>void
+export function CampusOverview({sponsor,shortcuts,onShortcut}:{
+ sponsor?:ReactNode;shortcuts:ShortcutId[];onShortcut:(id:ShortcutId)=>void
 }){
- const academics=services.filter(e=>(e.view==="study-partners"||e.view==="tobix-ai")&&available?.(e.view))
- const homes=[...entries,...services].filter(e=>["housing","roommates","housing-payments"].includes(e.view)&&available?.(e.view))
- const community=entries.filter(e=>e.view!=="housing")
- const rows=(list:ReadonlyArray<(typeof entries)[number]|(typeof services)[number]>)=>list.map((entry,i)=>
-   <CampusRow key={entry.view} {...entry} divider={i>0} onPress={()=>onNavigate(entry.view)}/>)
+ const groups:{title:string;ids:ShortcutId[]}[]=[
+  {title:"Study together",ids:["tobix-ai","study-partners","weekly-cbt"]},
+  {title:"Campus life",ids:["news","talk","anonymous-talk","marketplace","drops"]},
+  {title:"Housing",ids:["housing","roommates","housing-payments"]},
+ ]
  return <CampusPage>
-   {!!(academics.length||weekly)&&<>
-    <Text accessibilityRole="header" style={s.sectionTitle}>Study together</Text>
-    <View style={s.group}>{rows(academics)}
-     {weekly&&<CampusRow title="Weekly CBT challenge" body="Open CBT to see this week’s round and rankings" icon="trophy-outline" tint={colors.warning} divider={!!academics.length} onPress={()=>onNavigate("cbt")}/>}
-    </View>
-   </>}
-   <Text accessibilityRole="header" style={s.sectionTitle}>Community</Text>
-   <View style={s.group}>{rows(community)}
-    {drops&&<CampusRow title="My Drops" body="Open your inbox to check and claim gifts" icon="gift-outline" tint={colors.cyan} divider onPress={drops}/>}
-   </View>
-   {talk}
-   {!!homes.length&&<>
-    <Text accessibilityRole="header" style={s.sectionTitle}>Housing</Text>
-    <View style={s.group}>{rows(homes)}</View>
-   </>}
-   {market}
+   {groups.map(group=>{
+    const ids=group.ids.filter(id=>shortcuts.includes(id))
+    return ids.length?<View key={group.title} style={{gap:9}}><Text accessibilityRole="header" style={s.sectionTitle}>{group.title}</Text><ShortcutGrid ids={ids} onOpen={onShortcut}/></View>:null
+   })}
    {sponsor}
  </CampusPage>
 }
@@ -164,14 +161,21 @@ const s=StyleSheet.create({
  headText:{flex:1,minWidth:0,gap:3}, brand:{color:colors.ink,...type.cardTitle},headerMark:{width:38,height:38,borderRadius:15,alignItems:"center",justifyContent:"center",backgroundColor:colors.panel},
  iconButton:{width:44,height:44,borderRadius:radius.control,backgroundColor:colors.panel,borderWidth:1,borderColor:colors.line,alignItems:"center",justifyContent:"center"},
  scroll:{flex:1},page:{width:"100%",maxWidth:640,alignSelf:"center",paddingHorizontal:19,paddingTop:18,paddingBottom:18,gap:15},
+ homeHeading:{gap:4},greeting:{...type.screen,fontSize:26,lineHeight:33,color:colors.ink},
+ sectionRow:{flexDirection:"row",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:5},
+ inlineLink:{minHeight:44,flexDirection:"row",alignItems:"center",gap:2},inlineLinkText:{...type.small,color:colors.cyan,fontWeight:"700"},
+ shortcutGrid:{flexDirection:"row",flexWrap:"wrap",gap:8},
+ shortcut:{flexBasis:"31%",flexGrow:0,minHeight:84,paddingVertical:9,paddingHorizontal:5,alignItems:"center",justifyContent:"center",gap:5,backgroundColor:colors.panel,borderRadius:radius.control},
+ shortcutIcon:{width:34,height:34,borderRadius:12,backgroundColor:colors.cyanDim,alignItems:"center",justifyContent:"center"},
+ shortcutLabel:{...type.small,fontWeight:"700",textAlign:"center",color:colors.ink},
  headingRow:{flexDirection:"row",alignItems:"center",gap:10},eyebrow:{color:colors.cyan,fontSize:10,letterSpacing:1.6,fontWeight:"900"},
  heading:{color:colors.ink,...type.screen},copy:{color:colors.muted,...type.body},
- hero:{...surface.highlight,padding:16,gap:7},
+ hero:{...surface.highlight,padding:12,gap:5},
  heroTitle:{color:colors.ink,...type.section},heroCopy:{color:colors.muted,...type.small},
  heroButtonFrame:{marginTop:5,alignSelf:"stretch"},heroButton:{minHeight:45,borderRadius:99,paddingHorizontal:14,backgroundColor:colors.cyan,alignItems:"center",justifyContent:"center"},
  heroAction:{color:colors.darkInk,...type.button,textAlign:"center"},
  sectionTitle:{color:colors.ink,...type.section},
- next:{gap:8},tile:{...surface.card},
+ 
  progress:{height:5,marginVertical:3,borderRadius:99,overflow:"hidden",backgroundColor:colors.line},
  progressFill:{height:5,borderRadius:99,backgroundColor:colors.cyan},
  symbol:{width:47,height:47,borderRadius:17,alignItems:"center",justifyContent:"center",backgroundColor:colors.cyanDim},
