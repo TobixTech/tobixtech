@@ -12,7 +12,7 @@ const copy={...type.body,color:colors.muted}
 const heading={...type.section,color:colors.ink}
 const panel={...surface.highlight,padding:16,gap:12}
 const amount=(v:number)=>"₦"+v.toLocaleString("en-NG")
-export function SemesterPass({client,compact=false,home,grouped=false,services}:{client:SchoolGateway;compact?:boolean;home?:boolean;grouped?:boolean;services?:string}){
+export function SemesterPass({client,compact=false,home,services}:{client:SchoolGateway;compact?:boolean;home?:boolean;services?:string}){
  const [value,set]=useState<Access>()
  const [busy,wait]=useState(false)
  const [open,show]=useState(false)
@@ -56,7 +56,7 @@ export function SemesterPass({client,compact=false,home,grouped=false,services}:
  return <>
   {home?<Pressable accessibilityRole="button" accessibilityLabel="Open UniBix plan" onPress={openPlan} style={({pressed})=>[plan.badge,pressed&&plan.pressed]}>
     <Icon name="star-circle-outline" size={16} color={colors.cyan}/><Text style={plan.badgeText}>{data?(data.level==="Basic"?title:"Plus · "+title):"My plan"}</Text><Icon name="chevron-right" size={16} color={colors.cyan}/>
-  </Pressable>:<Pressable accessibilityRole="button" accessibilityLabel="Open UniBix plan and credits" onPress={openPlan} style={({pressed})=>[plan.row,grouped&&plan.grouped,compact&&plan.compact,pressed&&plan.pressed]}>
+  </Pressable>:<Pressable accessibilityRole="button" accessibilityLabel="Open UniBix plan and credits" onPress={openPlan} style={({pressed})=>[plan.row,compact&&plan.compact,pressed&&plan.pressed]}>
     <View style={plan.icon}><Icon name="star-circle-outline" size={22} color={colors.cyan}/></View>
     <View style={plan.rowText}><Text style={plan.rowTitle}>{brand}</Text><Text style={plan.sub}>{title} · {access}</Text></View>
     <Icon name="chevron-right" size={22} color={colors.muted}/>
@@ -101,7 +101,7 @@ export function SemesterPass({client,compact=false,home,grouped=false,services}:
 
 const plan=StyleSheet.create({
  screen:{flex:1,backgroundColor:colors.bg},header:{flexDirection:"row",alignItems:"center",paddingHorizontal:16,paddingVertical:8,gap:12,borderBottomWidth:1,borderBottomColor:colors.line},headerTitle:{...type.section,color:colors.ink,flex:1},back:{width:44,height:44,borderRadius:15,alignItems:"center",justifyContent:"center",backgroundColor:colors.panel},
- content:{padding:18,gap:14,paddingBottom:32},row:{...surface.card,minHeight:68,padding:12,flexDirection:"row",alignItems:"center",gap:12},compact:{minHeight:56,padding:8},grouped:{borderWidth:0,borderRadius:0,minHeight:64},rowText:{flex:1,minWidth:0},rowTitle:{...type.body,fontWeight:"800",color:colors.ink},sub:{...type.small,color:colors.muted},icon:{height:42,width:42,borderRadius:14,backgroundColor:colors.cyanDim,alignItems:"center",justifyContent:"center"},pressed:{opacity:.72},badge:{flexDirection:"row",alignItems:"center",gap:5,alignSelf:"flex-start",minHeight:44,paddingHorizontal:11,borderRadius:99,backgroundColor:colors.cyanDim},badgeText:{...type.small,color:colors.cyan,fontWeight:"800",flexShrink:1},
+ content:{padding:18,gap:14,paddingBottom:32},row:{...surface.card,minHeight:68,padding:12,flexDirection:"row",alignItems:"center",gap:12},compact:{minHeight:56,padding:8},rowText:{flex:1,minWidth:0},rowTitle:{...type.body,fontWeight:"800",color:colors.ink},sub:{...type.small,color:colors.muted},icon:{height:42,width:42,borderRadius:14,backgroundColor:colors.cyanDim,alignItems:"center",justifyContent:"center"},pressed:{opacity:.72},badge:{flexDirection:"row",alignItems:"center",gap:5,alignSelf:"flex-start",minHeight:44,paddingHorizontal:11,borderRadius:99,backgroundColor:colors.cyanDim},badgeText:{...type.small,color:colors.cyan,fontWeight:"800",flexShrink:1},
  hero:{...surface.highlight,padding:16,gap:10},heroTop:{flexDirection:"row",alignItems:"center",gap:12},eyebrow:{...type.small,fontWeight:"800",letterSpacing:1.2,color:colors.cyan},heroTitle:{...type.section,color:colors.ink},label:{...type.small,fontWeight:"800",color:colors.muted,letterSpacing:1.2,marginTop:6},usage:{...surface.card,flexDirection:"row",paddingVertical:15},metric:{flex:1,paddingHorizontal:16,gap:4},metricValue:{fontSize:23,fontWeight:"800",color:colors.ink},divider:{width:1,backgroundColor:colors.line},reset:{...type.small,color:colors.muted},
  history:{...surface.card,overflow:"hidden"},transaction:{paddingHorizontal:14,paddingTop:12},transactionDivider:{borderTopWidth:1,borderTopColor:colors.line},transactionTop:{flexDirection:"row",alignItems:"center",gap:10},action:{minHeight:44,borderRadius:12,backgroundColor:colors.cyanDim,paddingHorizontal:10,justifyContent:"center"},actionText:{...type.small,fontWeight:"700",color:colors.cyan},reference:{...type.small,color:colors.muted,paddingBottom:12}
 })
