@@ -1077,15 +1077,130 @@
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
       }
+    },
+    {
+      "lane": "0900",
+      "code": "CSS 106",
+      "official_title": "Introduction to Criminal Justice",
+      "department": "Criminology and Security Studies",
+      "exam": "c1060000-1222-4c06-8106-000000000002",
+      "resource": "c1060000-1222-4c06-8106-000000000003",
+      "slug": "css-106-introduction-to-criminal-justice",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "c1060000-1222-4c06-8106-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-criminology-and-security-studies/",
+      "scope": "Exact FUOYE Criminology and Security Studies 100L second semester core, 2 units. Introductory justice institutions and general UN educational standards, no local procedural/legal advice, operational instruction or past questions.",
+      "questions": 100,
+      "digest": "cdb24335b4ab8985d397c0c9f1e5071f",
+      "reader_md5": "e433068d3bd51931438398372ea43233",
+      "offline": {
+        "pack_id": "css-106-introduction-to-criminal-justice-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "fbbe9f0a63578b39ee6c46fb560541ff",
+        "content_sources": [
+          "https://www.unodc.org/e4j/en/crime-prevention-criminal-justice/module-1/key-issues/intro.html",
+          "https://www.unodc.org/e4j/en/crime-prevention-criminal-justice/module-3/index.html",
+          "https://www.unodc.org/e4j/en/crime-prevention-criminal-justice/module-7/key-issues/2--justifying-punishment-in-the-community.html",
+          "https://www.unodc.org/e4j/en/crime-prevention-criminal-justice/module-8/key-issues/1--concept--values-and-origin-of-restorative-justice.html",
+          "https://www.unodc.org/e4j/en/crime-prevention-criminal-justice/module-8/key-issues/4--issues-in-implementing-restorative-justice.html",
+          "https://www.unodc.org/e4j/ru/crime-prevention-criminal-justice/module-11/key-issues/3--the-right-of-victims-to-an-adequate-response-to-their-needs.html"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/css-106-introduction-to-criminal-justice",
+      "topics": [
+        "Institutions",
+        "Rule of law",
+        "Evidence concepts",
+        "Adjudication and prosecution",
+        "Legal aid and access",
+        "Victims and dignity",
+        "Sanctions and rationales",
+        "Corrections and reintegration",
+        "Restorative approaches",
+        "Oversight and evaluation"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "SOC 202",
+      "official_title": "Intergroup Relations",
+      "department": "Economics and Development Studies",
+      "exam": "50c20200-1222-4a02-8202-000000000002",
+      "resource": "50c20200-1222-4a02-8202-000000000003",
+      "slug": "soc-202-intergroup-relations",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "c3f2ea24-776b-47dd-b0d5-c724aa34627a"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-economic-and-development-studies/",
+      "scope": "Exact verified FUOYE Economics and Development Studies 200L second semester, 2 units. Original representative social science practice, no claim of detailed official syllabus, past questions or inferred equivalent Sociology placement.",
+      "questions": 100,
+      "digest": "444329b37aa8b95dc2232c86dcbc9699",
+      "reader_md5": "40c9884bad2155687b425dac70d24426",
+      "offline": {
+        "pack_id": "soc-202-intergroup-relations-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "137b1771de7b7c344aecdbdb78258b47",
+        "content_sources": [
+          "https://openstax.org/books/psychology-2e/pages/12-5-prejudice-and-discrimination",
+          "https://openstax.org/books/psychology-2e/pages/12-1-what-is-social-psychology",
+          "https://www.apa.org/pubs/reports/dual-pathways-report.pdf#page=64"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/soc-202-intergroup-relations",
+      "topics": [
+        "Groups, membership and social identity",
+        "Social categorization and group perception",
+        "Prejudice, discrimination and inequality",
+        "Social identity, comparison and boundaries",
+        "Competition, conflict and resource distribution",
+        "Status, power and structural arrangements",
+        "Communication, norms and escalation",
+        "Intergroup contact and cooperation",
+        "Negotiation, mediation and reconciliation",
+        "Studying intergroup relations and evaluating interventions"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 9,
+      "verified_private": 10,
       "target": 10
     },
     "0920": {
-      "verified_private": 10,
+      "verified_private": 11,
       "target": 50
     }
   },
