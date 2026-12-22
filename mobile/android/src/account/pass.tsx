@@ -1,5 +1,6 @@
 import {useState,useEffect,useCallback} from "react"
-import {AppState,Pressable,Linking,Text,View,Alert,TextInput} from "react-native"
+import {AppState,Pressable,Linking,Text,View,Alert,TextInput,Modal,ScrollView,StyleSheet} from "react-native"
+import {SafeAreaView} from "react-native-safe-area-context"
 import {colors,surface,type} from "../theme"
 import {Button,Icon} from "../ui"
 import type {SchoolGateway} from "../official/gateway"
@@ -11,11 +12,12 @@ const copy={...type.body,color:colors.muted}
 const heading={...type.section,color:colors.ink}
 const panel={...surface.highlight,padding:16,gap:12}
 const amount=(v:number)=>"₦"+v.toLocaleString("en-NG")
-export function SemesterPass({client,compact=false,home,services}:{client:SchoolGateway;compact?:boolean;home?:()=>void;services?:string}){
+export function SemesterPass({client,compact=false,home,services}:{client:SchoolGateway;compact?:boolean;home?:boolean;services?:string}){
  const [value,set]=useState<Access>()
  const [busy,wait]=useState(false)
  const [open,show]=useState(false)
  const [note,say]=useState("")
+ const [reference,setReference]=useState<string>()
  const load=useCallback(async()=>{
    const a=await client.request("plus",{op:"access"}) as Access
    if(a&&["Preview","Plus","Trial","Basic"].includes(a.level)&&Array.isArray(a.payments))set(a)
@@ -26,19 +28,15 @@ export function SemesterPass({client,compact=false,home,services}:{client:School
    const sub=AppState.addEventListener("change",state=>{if(state==="active")check()})
    return ()=>sub.remove()
  },[load])
- if(!value)return home?<Pressable accessibilityRole="button" onPress={home} style={{flexDirection:"row",alignItems:"center",gap:6,alignSelf:"flex-start",minHeight:44,paddingHorizontal:10}}><Icon name="star-circle-outline" size={17} color={colors.cyan}/><Text style={{...type.small,color:colors.cyan,fontWeight:"700"}}>My plan</Text><Icon name="chevron-right" size={16} color={colors.muted}/></Pressable>:null
  const data=value
- const title=data.level==="Preview"?"Plus · Free preview":data.level==="Trial"?"Plus · "+(data.trialDays?data.trialDays+"-day ":"")+"trial":data.level
- const expiry=data.expires?new Date(data.expires).toLocaleDateString("en-GB",{timeZone:"Africa/Lagos",day:"numeric",month:"short",year:"numeric"}):""
- const pending=data.payments.some(x=>x.status==="pending")
- if(home)return <Pressable accessibilityRole="button" accessibilityLabel={"My plan: UniBix "+title+(pending?". Payment status needs checking.":"")} onPress={home} style={({pressed})=>({flexDirection:"row",alignItems:"center",flexWrap:"wrap",gap:6,alignSelf:"flex-start",minHeight:44,paddingHorizontal:12,paddingVertical:8,borderRadius:99,backgroundColor:colors.cyanDim,opacity:pressed?.7:1})}>
-  <Icon name="star-circle-outline" size={17} color={colors.cyan}/>
-  <Text style={{...type.small,color:colors.cyan,fontWeight:"800",flexShrink:1}}>{title}</Text>
-  {pending&&<Icon name="alert-circle-outline" size={16} color={colors.warning}/>}
-  <Icon name="chevron-right" size={16} color={colors.cyan}/>
- </Pressable>
+ const title=data?.level==="Preview"?"Free preview":data?.level==="Trial"?(data.trialDays?data.trialDays+"-day trial":"Free trial"):data?.level==="Plus"?"Active":data?.level||"My plan"
+ const brand=data?.level==="Basic"?"UniBix Basic":"UniBix Plus"
+ const expiry=data?.expires?new Date(data.expires).toLocaleDateString("en-GB",{timeZone:"Africa/Lagos",day:"numeric",month:"short",year:"numeric"}):""
+ const pending=data?.payments.some(x=>x.status==="pending")??false
+ const access=data?.sets===null?"Full study access":data?data.sets+" CBT sets left today":"Plan and usage"
+ const close=()=>{show(false);setReference(undefined)}
  async function pay(ref?:string){
-   if(busy)return
+   if(busy||!data)return
    wait(true);say("")
    try{
      if(ref){
@@ -54,26 +52,59 @@ export function SemesterPass({client,compact=false,home,services}:{client:School
    }catch{say("Couldn’t verify payment. Refresh before trying again.")}
    finally{wait(false)}
  }
- return <View style={panel}>
-  <Text style={heading}>UniBix {title}</Text>
-  <Text style={copy}>{data.sets===null?"Complimentary academic access":data.sets+" new CBT sets left today · Resumes are free"}</Text>
-  {!compact&&<>
-   {pending&&<Text style={copy}>Checkout pending. Confirm the status before paying again.</Text>}
-   <Button label={open?"Close pass":"Pass details and credits"} onPress={()=>show(!open)}/>
-   {open&&<>
-    {data.expires&&<Text style={copy}>Active until {new Date(data.expires).toLocaleDateString()}</Text>}
-    <Text style={copy}>{data.ai===null?"Standard AI limits":data.ai+" AI credits left"} · Resets at midnight WAT</Text>
-    {data.sales?<Button disabled={busy} solid label={amount(data.price)+" · "+data.months+" months"} onPress={()=>Alert.alert("One-time payment","Continue to KoraPay for "+amount(data.price)+"? No automatic renewal.",[{text:"Cancel"},{text:"Continue",onPress:()=>void pay()}])}/>:<Text style={copy}>No payment needed during the preview.</Text>}
-    {data.payments.map(item=><View key={item.ref}>
-     <Text selectable style={copy}>{amount(item.amount)} · {item.status} · {item.ref}</Text>
-     {item.status==="pending"&&<Button disabled={busy} label="Check payment" onPress={()=>void pay(item.ref)}/>}
-    </View>)}
-    <Button label="Refresh pass" disabled={busy} onPress={()=>void load().catch(()=>say("Try again later."))}/>
-    {!!note&&<Text accessibilityLiveRegion="polite" style={copy}>{note}</Text>}
-   </>}
-  </>}
- </View>
+ const openPlan=()=>{show(true);if(!data)void load().catch(()=>say("Couldn’t load your plan. Please try again."))}
+ return <>
+  {home?<Pressable accessibilityRole="button" accessibilityLabel="Open UniBix plan" onPress={openPlan} style={({pressed})=>[plan.badge,pressed&&plan.pressed]}>
+    <Icon name="star-circle-outline" size={16} color={colors.cyan}/><Text style={plan.badgeText}>{data?title:"My plan"}</Text><Icon name="chevron-right" size={16} color={colors.cyan}/>
+  </Pressable>:<Pressable accessibilityRole="button" accessibilityLabel="Open UniBix plan and credits" onPress={openPlan} style={({pressed})=>[plan.row,compact&&plan.compact,pressed&&plan.pressed]}>
+    <View style={plan.icon}><Icon name="star-circle-outline" size={22} color={colors.cyan}/></View>
+    <View style={plan.rowText}><Text style={plan.rowTitle}>{brand}</Text><Text style={plan.sub}>{title} · {access}</Text></View>
+    <Icon name="chevron-right" size={22} color={colors.muted}/>
+  </Pressable>}
+  <Modal visible={open} onRequestClose={close} animationType="slide">
+   <SafeAreaView style={plan.screen}>
+    <View style={plan.header}>
+     <Pressable accessibilityRole="button" accessibilityLabel="Back to UniBix" onPress={close} style={plan.back}><Icon name="arrow-left" size={22} color={colors.ink}/></Pressable>
+     <Text accessibilityRole="header" style={plan.headerTitle}>Your plan</Text>
+     <Pressable accessibilityRole="button" accessibilityLabel="Refresh plan" disabled={busy} onPress={()=>void load().catch(()=>say("Couldn’t refresh your plan."))} style={plan.back}><Icon name="refresh" size={21} color={colors.cyan}/></Pressable>
+    </View>
+    <ScrollView contentContainerStyle={plan.content} showsVerticalScrollIndicator={false}>
+     {data?<><View style={plan.hero}>
+      <View style={plan.heroTop}><View style={plan.icon}><Icon name="star-circle-outline" size={24} color={colors.cyan}/></View><View style={{flex:1}}><Text style={plan.eyebrow}>{brand.toUpperCase()}</Text><Text style={plan.heroTitle}>{title}</Text></View></View>
+      <Text style={plan.sub}>{data.level==="Preview"?"Enjoy complimentary academic access. No payment needed.":expiry?"Access active until "+expiry:access}</Text>
+     </View>
+     <Text style={plan.label}>YOUR USAGE</Text>
+     <View style={plan.usage}>
+      <View style={plan.metric}><Icon name="clipboard-text-outline" size={18} color={colors.cyan}/><Text style={plan.metricValue}>{data.sets===null?"Open":data.sets}</Text><Text style={plan.sub}>CBT practice</Text></View>
+      <View style={plan.divider}/>
+      <View style={plan.metric}><Icon name="robot-outline" size={18} color={colors.cyan}/><Text style={plan.metricValue}>{data.ai===null?"Standard":data.ai}</Text><Text style={plan.sub}>AI credits left</Text></View>
+     </View>
+     <Text style={plan.reset}>AI credits reset at midnight WAT.</Text>
+     {data.sales&&!pending&&<Button disabled={busy} solid label={amount(data.price)+" · "+data.months+" months"} onPress={()=>Alert.alert("One-time payment","Continue to KoraPay for "+amount(data.price)+"? No automatic renewal.",[{text:"Cancel"},{text:"Continue",onPress:()=>void pay()}])}/>}
+     {data.payments.length>0&&<><Text style={plan.label}>PAYMENT HISTORY</Text><View style={plan.history}>
+      {data.payments.map((item,index)=><View key={item.ref} style={[plan.transaction,index>0&&plan.transactionDivider]}>
+       <View style={plan.transactionTop}><View style={{flex:1}}><Text style={plan.rowTitle}>{amount(item.amount)}</Text><Text style={{...type.small,color:item.status==="pending"?colors.warning:colors.muted}}>{item.status==="pending"?"Awaiting confirmation":item.status}</Text></View>
+        {item.status==="pending"&&<Pressable disabled={busy} onPress={()=>void pay(item.ref)} accessibilityRole="button" style={plan.action}><Text style={plan.actionText}>Check status</Text></Pressable>}
+       </View>
+       <Pressable accessibilityRole="button" accessibilityState={{expanded:reference===item.ref}} onPress={()=>setReference(reference===item.ref?undefined:item.ref)} style={{flexDirection:"row",alignItems:"center",gap:5,minHeight:44}}><Text style={plan.actionText}>{reference===item.ref?"Hide reference":"Transaction details"}</Text><Icon name={reference===item.ref?"chevron-up":"chevron-down"} color={colors.muted} size={16}/></Pressable>
+       {reference===item.ref&&<Text selectable style={plan.reference}>{item.ref}</Text>}
+      </View>)}
+     </View>{pending&&<Text style={plan.reset}>Check a pending payment before paying again.</Text>}</>}
+     </>:<View style={plan.hero}><Text style={plan.rowTitle}>Plan temporarily unavailable</Text><Text style={plan.sub}>Reconnect and tap refresh to view your access and credits.</Text></View>}
+     {!!note&&<Text accessibilityLiveRegion="polite" style={plan.sub}>{note}</Text>}
+    </ScrollView>
+   </SafeAreaView>
+  </Modal>
+ </>
+
 }
+
+const plan=StyleSheet.create({
+ screen:{flex:1,backgroundColor:colors.bg},header:{flexDirection:"row",alignItems:"center",paddingHorizontal:16,paddingVertical:8,gap:12,borderBottomWidth:1,borderBottomColor:colors.line},headerTitle:{...type.section,color:colors.ink,flex:1},back:{width:44,height:44,borderRadius:15,alignItems:"center",justifyContent:"center",backgroundColor:colors.panel},
+ content:{padding:18,gap:14,paddingBottom:32},row:{...surface.card,minHeight:68,padding:12,flexDirection:"row",alignItems:"center",gap:12},compact:{minHeight:56,padding:8},rowText:{flex:1,minWidth:0},rowTitle:{...type.body,fontWeight:"800",color:colors.ink},sub:{...type.small,color:colors.muted},icon:{height:42,width:42,borderRadius:14,backgroundColor:colors.cyanDim,alignItems:"center",justifyContent:"center"},pressed:{opacity:.72},badge:{flexDirection:"row",alignItems:"center",gap:5,alignSelf:"flex-start",minHeight:44,paddingHorizontal:11,borderRadius:99,backgroundColor:colors.cyanDim},badgeText:{...type.small,color:colors.cyan,fontWeight:"800",flexShrink:1},
+ hero:{...surface.highlight,padding:16,gap:10},heroTop:{flexDirection:"row",alignItems:"center",gap:12},eyebrow:{...type.small,fontWeight:"800",letterSpacing:1.2,color:colors.cyan},heroTitle:{...type.section,color:colors.ink},label:{...type.small,fontWeight:"800",color:colors.muted,letterSpacing:1.2,marginTop:6},usage:{...surface.card,flexDirection:"row",paddingVertical:15},metric:{flex:1,paddingHorizontal:16,gap:4},metricValue:{fontSize:23,fontWeight:"800",color:colors.ink},divider:{width:1,backgroundColor:colors.line},reset:{...type.small,color:colors.muted},
+ history:{...surface.card,overflow:"hidden"},transaction:{paddingHorizontal:14,paddingTop:12},transactionDivider:{borderTopWidth:1,borderTopColor:colors.line},transactionTop:{flexDirection:"row",alignItems:"center",gap:10},action:{minHeight:44,borderRadius:12,backgroundColor:colors.cyanDim,paddingHorizontal:10,justifyContent:"center"},actionText:{...type.small,fontWeight:"700",color:colors.cyan},reference:{...type.small,color:colors.muted,paddingBottom:12}
+})
 
 export function ManagedVisit({client,listing,children,onOpenBooking}:{onOpenBooking:(id:string)=>void;client:SchoolGateway;listing:string;children:React.ReactNode}){
  const [enabled,set]=useState<boolean>()
