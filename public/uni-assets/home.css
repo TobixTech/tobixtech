@@ -62,3 +62,21 @@ details[open] summary>svg{transform:rotate(90deg)}
 .pass-link{display:flex;align-items:center;gap:14px;margin:16px 0;padding:16px;border-radius:21px;background:linear-gradient(115deg,#113542,#0c2332);color:#fff;border:1px solid #296175}
 .pass-link small{color:#c2d8e5;margin-top:3px}
 .pass-link strong{display:flex;gap:5px;align-items:center;color:#70f3ec;font-size:13px;margin-top:6px}
+
+/* Keep compact windows usable when a desktop app is snapped beside notes. */
+@media(min-width:960px){
+ #frame{max-width:1120px;padding:30px 36px 72px;display:grid;grid-template-columns:210px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:40px}
+ header{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:30px}
+ #status,main{grid-column:2;min-width:0}
+ nav{grid-column:1;grid-row:2/4;position:sticky;align-self:start;top:24px;bottom:auto;left:auto;transform:none;width:100%;flex-direction:column;gap:4px;padding:10px;border-radius:22px;box-shadow:none}
+ nav a{width:100%;flex:none;flex-direction:row;justify-content:flex-start;gap:14px;font-size:15px;min-height:52px;padding:12px 16px;border-radius:14px}
+ nav a:hover,.tile:hover,.row:hover{background:color-mix(in srgb,var(--a) 8%,transparent)}
+ #install{border:1px solid var(--line);border-radius:14px;padding:0 18px;background:var(--card)}
+ #install:hover{border-color:var(--a)}
+ main:has(>#home-pass){display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 16px}
+ main:has(>#home-pass)>*{grid-column:1/-1;min-width:0}
+ main:has(>#home-pass)>.hero{grid-column:1;padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+ main:has(>#home-pass)>.tiles{grid-column:2;display:grid;grid-template-columns:1fr;margin:20px 0;gap:12px}
+ .tiles .tile{flex-direction:row;justify-content:flex-start;background:var(--card);border:1px solid var(--line);border-radius:22px;font-size:15px;gap:12px;padding:16px}
+ .tiles .tile:hover{border-color:var(--a)}
+}

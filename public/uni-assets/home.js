@@ -297,9 +297,24 @@ function render(){
  void refreshFlags()
 }
 function network(){$('#status').textContent=navigator.onLine?'':'You’re offline. Open Saved for downloaded guides.'}
-function install(){
- if(pendingInstall&&!ios){pendingInstall.prompt();pendingInstall=null;return}
- sheet.innerHTML='<div class="group"><h2 id="sheet-title">Install UniBix</h2><button aria-label="Close" class="link" data-do="close">'+icon('close')+'</button></div>'+(ios?'<ol><li>Open this page in Safari.</li><li>Tap Share '+icon('share',16)+' and choose <b>Add to Home Screen</b>. Check More if needed.</li><li>Enable <b>Open as Web App</b> if shown, then tap <b>Add</b>.</li></ol>':'<p class="pad">In your browser menu, choose Install app or Add to Home screen if available.</p>'+(android?'<a class="btn" href="/unibix">Get the Android APK</a>':''))+'<button class="btn" data-do="close">Continue studying</button>'
+const desktopOS=ios||android?'':/Windows/.test(navigator.userAgent)?'Windows':/Macintosh/.test(navigator.userAgent)?'Mac':''
+function desktopSteps(){
+ const mac=desktopOS==='Mac'
+ const edge=/Edg\//.test(navigator.userAgent)
+ const chromium=edge||/Chrome\//.test(navigator.userAgent)
+ const steps=chromium?
+   ['Look for the install icon in the address bar.',edge?'Or open <b>… → Apps → Install this site as an app</b>.':'Or open <b>⋮ → Cast, save and share → Install page as app</b>.','Select <b>Install</b> to open UniBix in its own window.']:
+   mac?['Open this page in <b>Safari</b> on macOS Sonoma or later.','Choose <b>File → Add to Dock</b>.','Keep the name UniBix and click <b>Add</b>.']:
+   ['Open this page in <b>Microsoft Edge</b>.','Choose <b>… → Apps → Install this site as an app</b>.','Select <b>Install</b>.']
+ return '<p class="pad">Launch UniBix from your '+(mac?'Dock':'Start menu')+'.</p><ol>'+steps.map(step=>'<li>'+step+'</li>').join('')+'</ol><small>You can also keep studying in this browser. Downloads stay in the browser and site where you saved them.</small>'
+}
+async function install(event){
+ if(pendingInstall&&!ios&&event?.isTrusted){
+   const prompt=pendingInstall
+   pendingInstall=null
+   try{await prompt.prompt();return}catch{/* Fall back to browser instructions. */}
+ }
+ sheet.innerHTML='<div class="group"><h2 id="sheet-title">Install UniBix</h2><button aria-label="Close" class="link" data-do="close">'+icon('close')+'</button></div>'+(desktopOS?desktopSteps():ios?'<ol><li>Open this page in Safari.</li><li>Tap Share '+icon('share',16)+' and choose <b>Add to Home Screen</b>. Check More if needed.</li><li>Enable <b>Open as Web App</b> if shown, then tap <b>Add</b>.</li></ol>':'<p class="pad">In your browser menu, choose Install app or Add to Home screen if available.</p>'+(android?'<a class="btn" href="/unibix">Get the Android APK</a>':''))+'<button class="btn" data-do="close">Continue studying</button>'
  sheet.showModal()
 }
 document.addEventListener('click',e=>{
@@ -327,6 +342,7 @@ document.addEventListener('click',e=>{
  }
 })
 $('#avatar').textContent=name?name.slice(0,2).toUpperCase():'Me'
+if(desktopOS)$('#install').textContent='Install on '+desktopOS
 $('#install').hidden=standalone();$('#install').onclick=install
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pendingInstall=e})
 window.addEventListener('appinstalled',()=>{$('#install').hidden=true})

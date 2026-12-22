@@ -7,10 +7,11 @@ const services={studyPartners:'/study-partners',weeklyCbt:'/weekly-cbt',anonymou
 async function run(){
  const browser=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',args:['--disable-dev-shm-usage']})
  try{
- for(const width of [320,390,1280]){
+ for(const width of [320,390,960,1280]){
   const direct=process.env.TEST_UNIBIX_DOMAIN==="1"
   const origin=direct?"https://app.unibix.com.ng":"https://example.test"
-  const p=await browser.newPage({viewport:{width,height:844},serviceWorkers:'block'})
+  const userAgent=width===960?'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Version/18.0 Safari/605.1.15':width===1280?'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/135.0 Edg/135.0':undefined
+  const p=await browser.newPage({userAgent,viewport:{width,height:844},serviceWorkers:'block'})
   let features={}
   const errors=[]
   p.on('pageerror',x=>errors.push(x.message))
@@ -41,6 +42,14 @@ async function run(){
   await refresh()
   assert(await guides.first().locator('ol').isVisible())
   await p.evaluate(()=>scrollTo(0,0))
+  if(width>=960){
+    assert.equal(await p.locator('nav').evaluate(el=>getComputedStyle(el).position),'sticky')
+    if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/UniBix-'+width+'.png',animations:'disabled'})
+    await p.getByText(width===960?'Install on Mac':'Install on Windows').click()
+    await p.locator('dialog[open]').waitFor({timeout:3000})
+    assert.match(await p.locator('dialog').innerText(),width===960?/Add to Dock/:/Start menu/)
+    await p.keyboard.press('Escape')
+  }
   if(width===390&&process.env.SHOTS){for(const colorScheme of ["light","dark"]){await p.emulateMedia({colorScheme});await p.screenshot({path:process.env.SHOTS+"/Campus-"+colorScheme+".png",animations:"disabled"})}}
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   features=null;await refresh()
@@ -54,6 +63,14 @@ async function run(){
   }
   await p.locator('#home-pass a').waitFor()
   assert.match(await p.locator('#home-pass').innerText(),/Free preview/)
+  if(width>=960){
+    assert.equal(await p.locator('nav').evaluate(el=>getComputedStyle(el).position),'sticky')
+    if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/UniBix-'+width+'.png',animations:'disabled'})
+    await p.getByText(width===960?'Install on Mac':'Install on Windows').click()
+    await p.locator('dialog[open]').waitFor({timeout:3000})
+    assert.match(await p.locator('dialog').innerText(),width===960?/Add to Dock/:/Start menu/)
+    await p.keyboard.press('Escape')
+  }
   if(width===390&&process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/UniBix-Home.png',animations:'disabled'})
   assert.equal(new URL(p.url()).origin,origin)
   assert.equal(await p.locator('#home-pass a').evaluate(el=>el.href),origin+'/plus')
