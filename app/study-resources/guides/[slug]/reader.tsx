@@ -1,5 +1,6 @@
 "use client"
 import {ShareButton} from "@/components/talk/share-button"
+import {openLimitPrompt} from "@/public/uni-assets/limit-prompt.js"
 
 import { DropGuideOpen } from "@/components/drop-guide-open"
 
@@ -98,7 +99,7 @@ function ReadAloud({ section, activeAudio }: { section: Section; activeAudio: { 
   </details>
 }
 
-export default function GuideReader({ slug, additional, sourceExamId, managedExamId,related=[] }: { related?:{slug:string;title:string}[];slug: string; sourceExamId?: string; managedExamId?: string | null; additional?: { code: string; title: string; url: string; sections: Section[] } }) {
+export default function GuideReader({ slug, additional, sourceExamId, managedExamId,related=[],limited=false }: { limited?:boolean; related?:{slug:string;title:string}[];slug: string; sourceExamId?: string; managedExamId?: string | null; additional?: { code: string; title: string; url: string; sections: Section[] } }) {
   const guide = additional
   const sections: Section[] = guide?.sections ?? []
   const [page, setPage] = useState(0)
@@ -193,6 +194,7 @@ export default function GuideReader({ slug, additional, sourceExamId, managedExa
 
 
   function goTo(index: number) {
+    if(limited&&index===sections.length){void openLimitPrompt("study",undefined,sections.length);return}
     if (index < 0 || index >= sections.length) return
     activeAudio.current?.()
     if (mobileContents.current) mobileContents.current.open = false
@@ -229,6 +231,7 @@ export default function GuideReader({ slug, additional, sourceExamId, managedExa
           <span className="min-w-0 break-words">{section.topic}</span>
         </button>
       </li>)}
+      {limited&&<li><button type="button" className={textLink+" min-h-11 px-3"} onClick={()=>goTo(sections.length)}>Continue to next chapter →</button></li>}
     </ol>
   }
 
@@ -278,7 +281,7 @@ export default function GuideReader({ slug, additional, sourceExamId, managedExa
         </Link>
         <p className="mt-2 text-xs font-semibold uppercase tracking-[0.15em] text-teal-800 dark:text-teal-200">{code} · Study guide</p>
         <h1 className="mt-2 max-w-[25ch] break-words font-serif text-[clamp(2rem,5vw,3.5rem)] leading-tight tracking-tight">{title}</h1>
-        <p className="mt-2 text-sm text-stone-600 dark:text-slate-300">{sections.length} {sections.length === 1 ? "chapter" : "chapters"} · Read on TobixFuoye</p>
+        <p className="mt-2 text-sm text-stone-600 dark:text-slate-300">{sections.length} {sections.length === 1 ? "chapter" : "chapters"}{limited?" in online preview":""} · Read on TobixFuoye</p>
         <div className="mt-3"><ShareButton title={title} url={"https://tobixfuoye.com.ng/study-resources/guides/"+slug} label="Share this study guide"/></div>
         <DropGuideOpen slug={slug} />
       </header>
@@ -358,9 +361,10 @@ export default function GuideReader({ slug, additional, sourceExamId, managedExa
           {mode === "book" && <nav aria-label="Chapter navigation" className="mt-4 flex flex-wrap items-center justify-between gap-2">
             <button type="button" className={control} disabled={!page} onClick={() => goTo(page - 1)}>Previous</button>
             <span className="text-sm tabular-nums text-stone-600 dark:text-slate-300">{page + 1} / {sections.length}</span>
-            <button type="button" className={strongControl} disabled={page >= sections.length - 1} onClick={() => goTo(page + 1)}>Next chapter</button>
+            <button type="button" className={strongControl} disabled={!limited&&page >= sections.length - 1} onClick={() => goTo(page + 1)}>Next chapter</button>
           </nav>}
 
+          {limited&&mode==="scroll"&&<button type="button" className={strongControl+" mt-4"} onClick={()=>goTo(sections.length)}>Continue to next chapter</button>}
           <footer className="mt-7 space-y-5 border-t border-stone-300 pt-5 dark:border-slate-800">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <Link href={practiceId ? `/exam-practice/exams/${practiceId}` : "/exam-practice"} className={strongControl}>{practiceId ? sourceExamId === practiceId ? "Back to this exam" : "Practise these topics" : "Find a practice exam"}</Link>

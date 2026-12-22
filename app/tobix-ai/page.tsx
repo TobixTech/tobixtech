@@ -1,6 +1,7 @@
 "use client"
 
 import { AppLink } from "@/components/unibix/install-prompt"
+import {isLimitResponse,openLimitPrompt} from "@/public/uni-assets/limit-prompt.js"
 import { useRef, useEffect, useState, useCallback } from "react"
 import { useChat } from "@ai-sdk/react"
 import { DefaultChatTransport } from "ai"
@@ -177,8 +178,21 @@ export default function TTXFPage() {
   const mediaRecorderRef = useRef<MediaRecorder | null>(null)
   const audioChunksRef = useRef<Blob[]>([])
 
+  const [chatNotice,setChatNotice]=useState("")
   const { messages, sendMessage, status } = useChat({
-    transport: new DefaultChatTransport({ api: "/api/chat" }),
+    transport: new DefaultChatTransport({ api: "/api/chat",fetch:async(input,init)=>{
+      const route=window.location.href
+      const response=await fetch(input,init)
+      if(response.status===429){
+        const body=await response.clone().json().catch(()=>null)
+        if(isLimitResponse(response.status,body,"ai")&&window.location.href===route){
+          setChatNotice("Daily credits used. Come back after midnight WAT.")
+          void openLimitPrompt("ai",()=>window.location.href===route)
+        }
+      }
+      return response
+    }}),
+    onError:()=>setChatNotice(previous=>previous||"TobixAI is temporarily unavailable. Please try again."),
     messages: [
       {
         id: "ttxf-welcome",
@@ -201,6 +215,7 @@ export default function TTXFPage() {
     const trimmed = inputValue.trim()
     if (!trimmed || isStreaming) return
     setInputValue("")
+    setChatNotice("")
     sendMessage({ text: trimmed })
     textareaRef.current?.focus()
   }, [inputValue, isStreaming, sendMessage])
@@ -208,6 +223,7 @@ export default function TTXFPage() {
   const handleQuickAction = useCallback(
     (label: string) => {
       if (isStreaming) return
+      setChatNotice("")
       sendMessage({ text: label })
     },
     [isStreaming, sendMessage],
@@ -384,6 +400,7 @@ export default function TTXFPage() {
 
           {/* Input area */}
           <div className="p-4 border-t border-white/6">
+            {chatNotice&&<p role="status" className="mb-3 rounded-xl border border-cyan-300/20 bg-cyan-400/10 p-3 text-sm text-cyan-100">{chatNotice}</p>}
             <div className="flex items-end gap-2.5 bg-white/4 border border-white/8 focus-within:border-cyan-400/40 rounded-2xl px-4 py-3 transition-colors">
               <textarea
                 ref={textareaRef}

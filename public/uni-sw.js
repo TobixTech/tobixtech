@@ -1,7 +1,7 @@
 // Only cache standalone public assets. Never intercept sessions, exams or API responses.
 const direct=self.location.origin==='https://app.unibix.com.ng'
-const version='unibix-shell-domain-4'
-const files=[...(direct?['/']:[]),'/uni','/uni-assets/home.js','/uni-assets/home.css','/uni-assets/app.webmanifest',...[180,192,512].map(n=>'/uni-assets/icon-'+n+'.png')]
+const version='unibix-shell-domain-5'
+const files=[...(direct?['/']:[]),'/uni','/uni-assets/home.js','/uni-assets/limit-prompt.js','/uni-assets/home.css','/uni-assets/app.webmanifest',...[180,192,512].map(n=>'/uni-assets/icon-'+n+'.png')]
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
  await cache.addAll(files.map(path=>new Request(path,{credentials:'omit',cache:'reload',redirect:'error'})))
