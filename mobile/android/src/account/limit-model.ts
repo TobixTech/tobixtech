@@ -14,5 +14,5 @@ export function limitPresentation(kind:LimitKind,raw:unknown,confirmed=false):Li
  if(balance!==0&&!confirmed)return {icon,title:kind==="ai"?"TobixAI is busy":"Try again shortly",description:"A temporary request limit was reached. Please wait a moment before trying again."}
  if(balance!==0&&confirmed)return {icon,title:"Daily "+label+" limit reached",description:"Refresh your plan to see the current balance. Daily limits reset at midnight WAT."}
  return {icon,title:kind==="ai"?"You’ve used today’s AI credits":"You’ve used today’s CBT starts",
- description:eligible?(kind==="ai"?"Basic includes a daily AI allowance. Explore Plus for more daily credits, or come back after midnight WAT.":"Basic includes daily CBT starts. Explore Plus for more access, or come back after midnight WAT."):"Your daily allowance resets at midnight WAT. There’s no need to pay again to reset it.",...(eligible?{cta:"Explore UniBix Plus"}:{})}
+ description:eligible?(kind==="ai"?"Basic includes a daily AI allowance. View Plus plan options, or come back after midnight WAT.":"Basic includes daily CBT starts. View Plus plan options, or come back after midnight WAT."):"Your daily allowance resets at midnight WAT. You can return after the reset.",...(eligible?{cta:"Explore UniBix Plus"}:{})}
 }
