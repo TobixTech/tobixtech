@@ -534,11 +534,71 @@
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
       }
+    },
+    {
+      "lane": "0900",
+      "code": "ABE 302",
+      "official_title": "Engineering Statistics",
+      "department": "Mechanical Engineering",
+      "exam": "ab302000-1223-4ab3-8302-000000000002",
+      "resource": "ab302000-1223-4ab3-8302-000000000003",
+      "slug": "abe-302-engineering-statistics",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/abe-302-engineering-statistics",
+      "level": 300,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "7b1fd931-b92d-4608-b0b7-13db90a64df0"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-mechanical-engineering/",
+      "scope": "Exact FUOYE Mechanical Engineering 300L second semester, three units. Original engineering-statistics representative practice, not official past questions. Computer Engineering also officially lists same code/title/level but separate mapping held for scope verification.",
+      "questions": 100,
+      "digest": "6595899f615dfc7bb595ce59400b89b0",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "477476d9ef661ce66eafe52d9a747864",
+      "topics": [
+        "Data quality and descriptive statistics",
+        "Probability and conditional events",
+        "Discrete and continuous distributions",
+        "Sampling and estimation",
+        "Hypothesis testing",
+        "Correlation and regression",
+        "Design of experiments and ANOVA",
+        "Statistical process control",
+        "Measurement uncertainty and capability",
+        "Reliability and engineering decisions"
+      ],
+      "offline": {
+        "pack_id": "abe-302-engineering-statistics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "c1b8e76cdd70a8f153353a34a5fad856",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-mechanical-engineering/",
+          "https://www.itl.nist.gov/div898/handbook/eda/eda.htm",
+          "https://www.itl.nist.gov/div898/handbook/mpc/mpc.htm",
+          "https://www.itl.nist.gov/div898/handbook/pmd/pmd.htm",
+          "https://www.itl.nist.gov/div898/handbook/pri/pri.htm",
+          "https://www.itl.nist.gov/div898/handbook/pmc/pmc.htm",
+          "https://www.itl.nist.gov/div898/handbook/apr/apr.htm"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 1,
+      "verified_private": 2,
       "previously_published_online": 5,
       "target": 10
     },
@@ -554,7 +614,8 @@
     "Next priority: verified clean 100L gaps in additional departments; first-lane remaining 3×100L and 2×200L. Late lane remaining 29×100L,14×200L,5×300/400L. Avoid title/code aliases and stale drafts.",
     "Dec 22 16:07 WAT exact database reconciliation: all seven previously prepared online pairs now have both flags true, original matching content/reader/pack digests and exact catalogue links; offline flags remain false. These were already public before this preparation pass. Preserve the records and exclude from fresh private candidates, without changing publication or freeze state.",
     "KHE 108: exact 100/10/20 protected triplet and physical catalogue link independently read back; all flags false, frozen.",
-    "BIO 201: 100/10/20 exact and catalogue linkage verified, first semester unfrozen; collision repair verified, all flags false. Fresh next targets early 5×100L,3×200L,1×300/400L; late 30×100L,14×200L,5×300/400L; preserve prior-public records separately."
+    "BIO 201: 100/10/20 exact and catalogue linkage verified, first semester unfrozen; collision repair verified, all flags false. Fresh next targets early 5×100L,3×200L,1×300/400L; late 30×100L,14×200L,5×300/400L; preserve prior-public records separately.",
+    "ABE 302 private: exact independently authored 100/10/20, all hashes, required physical catalogue link, freeze and publication flags verified. Fresh early now one 100L and one 300L; target remaining five 100L, three 200L."
   ],
   "incomplete_candidates": []
 }
