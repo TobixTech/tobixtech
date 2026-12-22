@@ -116,6 +116,17 @@ const retryNow=(req)=>q("update public.unibix_ai_reply_jobs set available_at=now
   eq(await available(thirdUser),3);eq(await start(id(30),thirdUser),"pending");const budget=await claim(thirdUser);eq(await reserve(budget),"budget");eq(await settle(budget,null,"budget"),true);
   eq(await available(thirdUser),3);eq(await v("select failure_reason from public.unibix_ai_reply_jobs where request_id=$1",[id(30)]),"budget");
  });
+ // A lease deadline passes before another worker claims it. The stale worker cannot publish;
+ // the queued job remains recoverable and a new lease can complete it exactly once.
+ await db.exec("update public.plus_policy set daily_usd=100;");
+ await as("service_role",async()=>{
+  eq(await start(id(32),thirdUser),"pending");const stale=await claim(thirdUser);eq(await reserve(stale),"reserved");
+  await retryNow(id(32));eq(await settle(stale,"late without replacement"),false);
+  eq(await credit(stale.lease),"failed");eq(await state(id(32)),"pending");eq(await available(thirdUser),3);
+  const next=await claim(thirdUser);eq(await reserve(next),"reserved");eq(await settle(next,"fresh answer"),true);
+  eq(await credit(next.lease),"done");eq(await available(thirdUser),2);
+  await q("update public.plus_usage set day=day-1 where ticket=$1",[next.lease]);
+ });
  // Cleanup of an expired queue item also releases its metered pending credit.
  await db.exec("update public.plus_policy set daily_usd=100;");
  await as("service_role",async()=>{
@@ -125,3 +136,4 @@ const retryNow=(req)=>q("update public.unibix_ai_reply_jobs set available_at=now
  });
  await db.close();console.log(checks+" queue meter assertions passed");
 })().catch(e=>{console.error(e.message,e.position,e.detail,e.query);process.exit(1)});
+
