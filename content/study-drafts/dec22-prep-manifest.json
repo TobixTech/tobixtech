@@ -960,15 +960,132 @@
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
       }
+    },
+    {
+      "lane": "0900",
+      "code": "YOR 106",
+      "official_title": "Yoruba Language and Culture I",
+      "department": "Linguistics and Languages",
+      "exam": "a1060000-1222-4a06-8106-000000000002",
+      "resource": "a1060000-1222-4a06-8106-000000000003",
+      "slug": "yor-106-yoruba-language-and-culture-i",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "a1060000-1222-4a06-8106-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "scope": "Exact FUOYE Linguistics and Languages Yoruba track, 100L second semester core, 2 units. Original contextual language and cultural expression practice; not past questions or a claim of complete syllabus coverage.",
+      "questions": 100,
+      "digest": "e02feef10cc6184201a6d4960fad653c",
+      "reader_md5": "4ac923f23f897ceab56ecb67721f806a",
+      "offline": {
+        "pack_id": "yor-106-yoruba-language-and-culture-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "a3b89fc55077c918e3e00555cfb09a9c",
+        "content_sources": [
+          "https://africa.uga.edu/Yoruba/unit_01/cultureunit.html",
+          "https://africa.uga.edu/Yoruba/unit_03/cultureunit.html",
+          "https://coerll.utexas.edu/yemi/pdfs/YorubaYeMi-textbook.pdf",
+          "https://ans-names.pitt.edu/ans/article/view/1894",
+          "https://ich.unesco.org/en/RL/oral-heritage-of-gelede-00002",
+          "https://ich.unesco.org/en/RL/ifa-divination-system-00146",
+          "https://www.metmuseum.org/art/collection/search/314971",
+          "https://www.metmuseum.org/art/collection/search/768382"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/yor-106-yoruba-language-and-culture-i",
+      "topics": [
+        "Greetings and occasion",
+        "Honorific address",
+        "Kinship vocabulary",
+        "Naming and interpretation",
+        "Oral forms and performance",
+        "Gẹ̀lẹ̀dé heritage",
+        "Ifá oral corpus",
+        "Material cultural expression",
+        "Diaspora and cultural change",
+        "Language in interaction"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "PAD 210",
+      "official_title": "Urban Administration",
+      "department": "Public Administration",
+      "exam": "ad210000-1222-4a10-8210-000000000002",
+      "resource": "ad210000-1222-4a10-8210-000000000003",
+      "slug": "pad-210-urban-administration",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "ff2f0534-d8c1-40d9-a9b6-f24063f3634a"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-public-administration/",
+      "scope": "Verified FUOYE Public Administration 200L second semester 2 units. Original urban administration concepts and hypothetical analytical practice; no claim of detailed official syllabus or current legal guidance.",
+      "questions": 100,
+      "digest": "5aef11bd270124f8b94b9b0ffb4464c7",
+      "reader_md5": "d1d182309861bd87d51a87c2213ceb04",
+      "offline": {
+        "pack_id": "pad-210-urban-administration-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "8944df4ad656c535f3bf2d72cc6534ea",
+        "content_sources": [
+          "https://unhabitat.org/pt-pt/node/142498",
+          "https://unhabitat.org/knowledge/publications/enabling-meaningful-public-participation-in-spatial-planning-processes",
+          "https://www.worldbank.org/en/results/2026/05/05/subnational-capacity-performance-grants"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/pad-210-urban-administration",
+      "topics": [
+        "Urban administration and urbanization",
+        "Institutions and intergovernmental coordination",
+        "Planning, land use and development control",
+        "Infrastructure and basic service delivery",
+        "Municipal finance, budgeting and assets",
+        "Participation, inclusion and accountability",
+        "Transport, housing and spatial equity",
+        "Environment, sanitation and resilience",
+        "Procurement, staff and administrative control",
+        "Data, monitoring and performance evaluation"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 8,
+      "verified_private": 9,
       "target": 10
     },
     "0920": {
-      "verified_private": 9,
+      "verified_private": 10,
       "target": 50
     }
   },
