@@ -10,6 +10,7 @@ import { useChatKeyboard } from "./use-chat-keyboard"
 import { colors } from "../theme"
 import type {SchoolGateway} from "../official/gateway"
 import {creditBalance,creditLabel,type AiCreditBalance} from "./credits"
+import {usePlanLimit} from "../account/limit-modal"
 import { Icon } from "../ui"
 import { RichText } from "../ui-rich-text"
 import { UnibixLoader } from "../unibix-loader"
@@ -30,6 +31,7 @@ const suggestedPrompts = [
 ]
 export function TobixAiScreen({ question, accountEmail, memoryProfile, request, creditSource, delivery, onChatVisibility, selectedReplyId, onBack, onOpenSection, housingAvailable = false }: Props) {
   const db=useSQLiteContext()
+  const showLimit=usePlanLimit()
   const [credits,setCredits]=useState<AiCreditBalance|undefined>(undefined)
   const [creditLoading,setCreditLoading]=useState(false)
   const creditGeneration=useRef(0)
@@ -60,6 +62,12 @@ export function TobixAiScreen({ question, accountEmail, memoryProfile, request, 
     if(previousJob.current&&!id)void refreshCredits()
     previousJob.current=id
   },[delivery?.job?.id,refreshCredits])
+  const seenLimit=useRef<string|undefined>(undefined)
+  useEffect(()=>{
+    const message=delivery?.error
+    if(message?.startsWith("Daily AI credits used.")&&seenLimit.current!==message){seenLimit.current=message;showLimit?.({kind:"ai",confirmed:true})}
+    else if(!message)seenLimit.current=undefined
+  },[delivery?.error,showLimit])
   const checkingCredit=useRef(false)
   const [memory,setMemory]=useState<AiMemory|null>(null)
   const [memorySeed,setMemorySeed]=useState("")
@@ -324,7 +332,7 @@ export function TobixAiScreen({ question, accountEmail, memoryProfile, request, 
         const fresh=await refreshCredits()
         if(!mounted.current)return
         if(fresh?.kind==="count"&&fresh.left===0){
-          setNotice("Daily AI credits used. They reset at midnight WAT.");return
+          setNotice("Daily AI credits used. They reset at midnight WAT.");showLimit?.({kind:"ai",confirmed:true});return
         }
       }finally{checkingCredit.current=false}
     }
@@ -368,6 +376,7 @@ export function TobixAiScreen({ question, accountEmail, memoryProfile, request, 
         setNotice("This reply isn’t saved yet. Tap Retry save.")
       } else {
         setDraft(clean)
+        if(phase==="request"&&error&&typeof error==="object"&&"status" in error&&error.status===429)showLimit?.({kind:"ai"})
         setNotice(phase === "save-prompt" ? "Couldn’t save your message on this phone. Try again." : aiError(error))
       }
     } finally {
