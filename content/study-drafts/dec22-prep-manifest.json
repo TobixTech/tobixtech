@@ -734,15 +734,127 @@
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
       }
+    },
+    {
+      "questions": 100,
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "lane": "0900",
+      "code": "FUOYE-JMS 104",
+      "official_title": "Essentials of Journalism Styles",
+      "department": "Journalism",
+      "exam": "a1040000-1222-4a04-8104-000000000002",
+      "resource": "a1040000-1222-4a04-8104-000000000003",
+      "slug": "fuoye-jms-104-essentials-of-journalism-styles",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "a1040000-1222-4a04-8104-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-journalism-and-media-studies/",
+      "scope": "Exact FUOYE Journalism and Media Studies CCMAS 100L second semester core, 2 units, existing department alias Journalism. Original journalistic writing and editorial style practice, not past questions.",
+      "digest": "c13cf0ccc13ba441b8756d7e7691a5d3",
+      "reader_md5": "7562b9cfd2668cb0b8a8a78f20e59d15",
+      "offline": {
+        "pack_id": "fuoye-jms-104-essentials-of-journalism-styles-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "b7c01ff9b7e4de19d8fa38d3c5b6c66f",
+        "content_sources": [
+          "https://reutersagency.com/about/standards-values/",
+          "https://downloads.bbc.co.uk/guidelines/editorialguidelines/pdfs/Editorial_Guidelines_in_full.pdf"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-jms-104-essentials-of-journalism-styles",
+      "topics": [
+        "Hard news and leads",
+        "Features and narrative",
+        "Headlines and summaries",
+        "Attribution and sources",
+        "Quotes and reported speech",
+        "Clarity and house style",
+        "Numbers, dates and context",
+        "Fairness and accuracy",
+        "Broadcast, digital and captions",
+        "Editing and publication checks"
+      ]
+    },
+    {
+      "questions": 100,
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "lane": "0920",
+      "code": "FUOYE-HTM 107",
+      "official_title": "Elementary French I",
+      "department": "Hospitality and Tourism Management",
+      "exam": "a1070000-1222-4a07-8107-000000000002",
+      "resource": "a1070000-1222-4a07-8107-000000000003",
+      "slug": "fuoye-htm-107-elementary-french-i",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "a1070000-1222-4a07-8107-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+      "scope": "Exact CCMAS Hospitality and Tourism Management 100L first-semester core, 1 unit. FUOYE official printed FUOYE-HTM-107; normalized spacing. Original beginner written French contextualized to hospitality, not official detailed syllabus/past questions.",
+      "digest": "0d0c0a3648de874b611358bf3e465e8c",
+      "reader_md5": "f74281989540a62307a9ba028ed0b323",
+      "offline": {
+        "pack_id": "fuoye-htm-107-elementary-french-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "270aaf2cf6e07566f56055282b87bd47",
+        "content_sources": [
+          "https://www.france-education-international.fr/diplome/delf-tout-public/niveau-a1?langue=en",
+          "https://francais.lingolia.com/fr/grammaire/articles",
+          "https://francais.lingolia.com/fr/grammaire/les-pronoms/determinants-et-pronoms",
+          "https://francais.lingolia.com/fr/grammaire/les-adjectifs"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-htm-107-elementary-french-i",
+      "topics": [
+        "Greetings and introductions",
+        "Numbers, dates and time",
+        "Articles and noun gender",
+        "Subject pronouns and être",
+        "Avoir and personal details",
+        "Present-tense regular verbs",
+        "Adjectives and possession",
+        "Questions and negative statements",
+        "Directions and transport",
+        "Hospitality interactions and reading"
+      ]
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 6,
+      "verified_private": 7,
       "target": 10
     },
     "0920": {
-      "verified_private": 7,
+      "verified_private": 8,
       "target": 50
     }
   },
