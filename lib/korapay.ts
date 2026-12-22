@@ -200,6 +200,11 @@ export function verifyKorapaySignature(
   }
 }
 
+/** The provider explicitly reports that this charge does not exist. Other errors are uncertain. */
+export class KorapayChargeMissing extends Error {
+  constructor(){super("Korapay charge not found");this.name="KorapayChargeMissing"}
+}
+
 /** Read-only authoritative provider result. Never returns payment instrument or customer fields. */
 export async function queryKorapayCharge(reference: string) {
   const secret = process.env.KORAPAY_SECRET_KEY
@@ -211,9 +216,13 @@ export async function queryKorapayCharge(reference: string) {
     redirect: "error",
     signal: AbortSignal.timeout(5_000),
   })
-  if (!response.ok) throw new Error("Korapay charge lookup failed")
-
-  const result = await response.json()
+  const result = await response.json().catch(() => null)
+  if (!response.ok) {
+    if ((response.status === 400 || response.status === 404) &&
+        result?.status === false && typeof result.message === "string" &&
+        /^charge not found[.!]?$/i.test(result.message.trim())) throw new KorapayChargeMissing()
+    throw new Error("Korapay charge lookup failed")
+  }
   if (result?.status !== true || !result.data || typeof result.data !== "object") {
     throw new Error("Korapay charge lookup returned an invalid response")
   }
