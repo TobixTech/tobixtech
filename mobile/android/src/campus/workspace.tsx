@@ -217,7 +217,7 @@ function CampusWorkspaceContent({profile,profileActions,delivery,onAiChatVisibil
  useEffect(()=>{
    if(shortcutModal&&!modalAllowed)setShortcutModal(undefined)
  },[shortcutModal,modalAllowed])
- if(view==="tobix-ai"&&tobixAi) return <TobixAiScreen question={question} key={profile.email.trim().toLowerCase()} accountEmail={profile.email} memoryProfile={{displayName:profile.displayName,campus:profile.campus}} request={tobixAi} delivery={delivery} onChatVisibility={onAiChatVisibility} selectedReplyId={selectedAiReply}
+ if(view==="tobix-ai"&&tobixAi) return <TobixAiScreen question={question} key={profile.email.trim().toLowerCase()} accountEmail={profile.email} memoryProfile={{displayName:profile.displayName,campus:profile.campus}} request={tobixAi} creditSource={payments} delivery={delivery} onChatVisibility={onAiChatVisibility} selectedReplyId={selectedAiReply}
    housingAvailable={canUseHousing} onBack={()=>navigate("campus")} onOpenSection={section=>navigate(section==="rooms"?"housing":section)}/>
  return <>
    <DailyWordPopup active={isFocused&&view==="home"&&!alerts&&!launchOffer&&!contentHeld&&!shared}/>
@@ -273,15 +273,18 @@ function CampusWorkspaceContent({profile,profileActions,delivery,onAiChatVisibil
      {content&&(view==="news"||(view==="talk"&&!talk))&&<CampusContentScreen key={view} section={view} transport={content} onBackSection={()=>navigate("campus")}/>}
      {view==="profile"&&<CampusPage>
        <StudentDashboard editName={<ProfileSettings profile={profile} actions={profileActions}/>} partners={partners} profile={profile} history={cbtHistory?()=>navigate("cbt-history"):undefined}/>
+       {payments&&<SemesterPass client={payments} key={profile.email}/>}
        {features.drops&&profile.campus==="fuoye"&&payments&&<NativeDrops gateway={payments} openRequested={openDrops} onOpenHandled={()=>setOpenDrops(false)}/>}
-       {(payments||appSupport)&&<View style={s.accountGroup}>
-         {payments&&<SemesterPass client={payments} grouped key={profile.email}/>}
-         {appSupport&&<Pressable style={({pressed})=>[s.settings,s.accountSupport,payments&&s.accountDivider,pressed&&{opacity:.72}]} accessibilityRole="button" onPress={()=>navigate("app-support")}>
-           <View style={s.settingsIcon}><Icon size={22} name="help-circle-outline" color={colors.cyan}/></View>
-           <View style={s.settingsBody}><Text style={s.settingsTitle}>Review &amp; Support</Text><Text style={s.settingsCopy}>Help, feedback and ratings</Text></View>
-           <Icon size={22} name="chevron-right" color={colors.muted}/>
-         </Pressable>}
-       </View>}
+       {appSupport&&<Pressable style={({pressed})=>[s.settings,pressed&&{opacity:.72}]} accessibilityRole="button" onPress={()=>navigate("app-support")}>
+         <View style={s.settingsIcon}><Icon size={22} name="help-circle-outline" color={colors.cyan}/></View>
+         <View style={s.settingsBody}><Text style={s.settingsTitle}>Review &amp; Support</Text><Text style={s.settingsCopy}>Rate UniBix or get help with an issue</Text></View>
+         <Icon size={22} name="chevron-right" color={colors.muted}/>
+       </Pressable>}
+       <Pressable style={({pressed})=>[s.settings,pressed&&{opacity:.72}]} accessibilityRole="button" onPress={openSettings}>
+         <View style={s.settingsIcon}><Icon size={22} name="cog-outline" color={colors.cyan}/></View>
+         <View style={s.settingsBody}><Text style={s.settingsTitle}>Settings</Text><Text style={s.settingsCopy}>Notifications, downloads and about</Text></View>
+         <Icon size={22} name="chevron-right" color={colors.muted}/>
+       </Pressable>
      </CampusPage>}
    </CampusScreenMotion></LearningVisible.Provider>
    {!alerts&&<CampusDock view={view} onNavigate={navigate}/>}
@@ -293,7 +296,6 @@ const s=StyleSheet.create({
  segmentButton:{flex:1,alignItems:"center",justifyContent:"center",minHeight:44,borderRadius:20},segmentActive:{backgroundColor:colors.cyanDim},segmentLabel:{color:colors.muted,fontWeight:"700"},segmentOn:{color:colors.cyan,fontWeight:"800"},
  cbtTools:{flexDirection:"row",flexWrap:"wrap",gap:8},cbtTool:{minHeight:44,paddingVertical:6},
  content:{flex:1},hidden:{display:"none"},
- accountGroup:{borderWidth:1,borderColor:colors.line,borderRadius:16,backgroundColor:colors.panel,overflow:"hidden"},accountSupport:{borderWidth:0,borderRadius:0},accountDivider:{borderTopWidth:1,borderTopColor:colors.line},
  settings:{flexDirection:"row",gap:11,alignItems:"center",borderRadius:22,borderColor:colors.line,borderWidth:1,padding:12,backgroundColor:colors.panel,minHeight:64},
  settingsIcon:{width:40,height:40,borderRadius:15,backgroundColor:colors.cyanDim,alignItems:"center",justifyContent:"center"},
  settingsBody:{flex:1},settingsTitle:{color:colors.ink,fontSize:15,fontWeight:"800"},settingsCopy:{color:colors.muted,fontSize:12,marginTop:3},
