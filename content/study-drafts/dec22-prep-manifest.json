@@ -680,6 +680,60 @@
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
       }
+    },
+    {
+      "lane": "0920",
+      "code": "HTM 109",
+      "official_title": "Food Purchasing and Costing",
+      "department": "Hospitality and Tourism Management",
+      "exam": "a1090000-1222-4a09-8109-000000000002",
+      "resource": "a1090000-1222-4a09-8109-000000000003",
+      "slug": "htm-109-food-purchasing-and-costing",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "a1090000-1222-4a09-8109-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-hospitality-and-tourism-management/",
+      "scope": "FUOYE Hospitality and Tourism Management CCMAS 100L first semester, 2 units. Curriculum prints FOUYE-HTM-109; base code HTM109 confirmed by FUOYE staff record (2025/26 First Semester): https://staff.fuoye.edu.ng/staff/profile/703/mr-ifeanyi-jude-osuoha . No mapping to BMAS 200L.",
+      "questions": 100,
+      "digest": "4843ac0ea0ced86f115601f64c28aaa8",
+      "reader_md5": "e57e4f3cc9d6aaf4f84137f1e8400882",
+      "offline": {
+        "pack_id": "htm-109-food-purchasing-and-costing-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "f94bd00869fbfa89ef689a22c896b031",
+        "content_sources": [
+          "https://opentextbc.ca/basickitchenandfoodservicemanagement/"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/htm-109-food-purchasing-and-costing",
+      "topics": [
+        "Specs and quality",
+        "Supplier comparison",
+        "Ordering and receiving",
+        "Inventory and storage",
+        "Yield and edible costs",
+        "Recipe and portion control",
+        "Menu pricing",
+        "Periodic food costs",
+        "Usage variance and waste",
+        "Integrated purchasing decisions"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
     }
   ],
   "lane_counts": {
@@ -688,7 +742,7 @@
       "target": 10
     },
     "0920": {
-      "verified_private": 6,
+      "verified_private": 7,
       "target": 50
     }
   },
