@@ -37,6 +37,8 @@ export async function allowance(uid:string){
  return data
 }
 export async function chapters(uid?:string){
- if(!(await policy())?.sales)return null
- return uid ? (await allowance(uid)).chapters as number|null : 2
+ const p=await policy()
+ if(!p?.sales)return null
+ if(uid)return (await allowance(uid)).chapters as number|null
+ return typeof p.basic_chapters==="number"&&Number.isInteger(p.basic_chapters)&&p.basic_chapters>=1&&p.basic_chapters<=100?p.basic_chapters:2
 }
