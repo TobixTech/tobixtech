@@ -1,0 +1,18 @@
+const assert=require("node:assert/strict")
+const {test}=require("node:test")
+const {creditBalance,creditLabel}=require("../src/tobix-ai/credits.ts")
+test("balances are authoritative, including zero and disabled metering",()=>{
+ for(const n of [0,1,3,10,20])assert.deepEqual(creditBalance({ai:n}),{kind:"count",left:n})
+ assert.deepEqual(creditBalance({ai:null}),{kind:"standard"})
+ for(const ai of [-1,1.2,"10",NaN,Infinity,undefined])assert.equal(creditBalance({ai}),undefined)
+ assert.equal(creditBalance({}),undefined)
+})
+test("unknown balances are not shown as free credits or zero",()=>{
+ assert.equal(creditLabel(undefined,true),"Checking credits…")
+ assert.equal(creditLabel(undefined),"Credits unavailable")
+ assert.equal(creditLabel({kind:"count",left:0}),"0 credits left")
+ assert.equal(creditLabel({kind:"count",left:1}),"1 credit left")
+ assert.equal(creditLabel({kind:"count",left:10}),"10 credits left")
+ assert.equal(creditLabel({kind:"standard"}),"Standard AI limit")
+})
+test("queued credit exhaustion is distinct from generic failure",()=>{const {parseReplyOutcome}=require("../src/tobix-ai/reply-job-model.ts");const id="01234567-89ab-4def-8abc-0123456789ab";assert.deepEqual(parseReplyOutcome({requestId:id,status:"failed",failureReason:"credits"},id),{status:"failed",failureReason:"credits"});assert.deepEqual(parseReplyOutcome({requestId:id,status:"failed",failureReason:"unknown"},id),{status:"failed"});assert.equal(parseReplyOutcome({requestId:"other",status:"failed",failureReason:"credits"},id),null)})
