@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-23",
+  "timezone": "Africa/Lagos",
+  "phase": "private prep; never merge or deploy",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "FUOYE-BCJ 106",
+      "official_title": "Introduction to Multimedia Journalism",
+      "department": "Broadcasting",
+      "exam": "bc010600-1223-4bc1-8106-000000000002",
+      "resource": "bc010600-1223-4bc1-8106-000000000003",
+      "slug": "fuoye-bcj-106-introduction-to-multimedia-journalism",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "bc010600-1223-4bc1-8106-000000000001"
+      ],
+      "questions": 100,
+      "source": "https://fuoye.edu.ng/rt-department/department-of-broadcasting/",
+      "scope": "FUOYE Broadcasting 100L second semester, 2 units. Original representative multimedia journalism practice, not official past questions or a claim of detailed syllabus.",
+      "offline": {
+        "pack_id": "fuoye-bcj-106-introduction-to-multimedia-journalism-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "content_sources": [
+          "https://www.unesco.org/mil4teachers/en/module2/unit4",
+          "https://www.unesco.org/en/articles/journalism-fake-news-disinformation",
+          "https://www.w3.org/WAI/media/av/",
+          "https://downloads.bbc.co.uk/academy/youngreporter/Lesson%20Plans%20-%20Lesson%20Five%20-%20Transcript%20English.pdf"
+        ],
+        "digest": "8093d7fc05e1452bb3648ce5494970b0"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-bcj-106-introduction-to-multimedia-journalism",
+      "topics": [
+        "Story selection and medium choice",
+        "Reporting workflow and evidence",
+        "Digital text and story architecture",
+        "Photography and visual evidence",
+        "Audio reporting and sound editing",
+        "Video capture and editing",
+        "Data and visual explanation",
+        "Verification of online media",
+        "Ethics, attribution and audience safety",
+        "Mobile publishing, accessibility and audience feedback"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "digest": "e27a759e04cd1f7c31c11c16eecd2811",
+      "reader_md5": "efe28f602eff1634f4e683640c585cb7",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
+    }
+  ],
+  "lane_counts": {
+    "0900": {
+      "verified_private": 1,
+      "target": 10
+    },
+    "0920": {
+      "verified_private": 0,
+      "target": 50
+    }
+  },
+  "notes": [
+    "Only Dec23 exact private triplets count. No publication or device download verification. Previous dates are not carried into either lane."
+  ],
+  "incomplete_candidates": []
+}
