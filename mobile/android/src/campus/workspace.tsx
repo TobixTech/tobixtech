@@ -230,7 +230,7 @@ function CampusWorkspaceContent({profile,profileActions,delivery,onAiChatVisibil
        {([["news","News"],["housing","Rooms"],["talk","Community"]] as const).filter(([id])=>id!=="housing"||canUseHousing).map(([id,label])=><Pressable key={id} accessibilityRole="tab" accessibilityState={{selected:view===id}} onPress={()=>navigate(id)} style={[s.segmentButton,view===id&&s.segmentActive]}><Text style={view===id?s.segmentOn:s.segmentLabel}>{label}</Text></Pressable>)}
        </View>
      </View>}
-     {view==="home"&&<CampusDashboard pass={payments&&<SemesterPass key={profile.email} client={payments} home={()=>navigate("profile")}/>}
+     {view==="home"&&<CampusDashboard pass={payments&&<SemesterPass key={profile.email} client={payments} home/>}
        shortcuts={shortcuts} onShortcut={openShortcut} home={home} online={online}
        onExam={exam=>{setCbtNotice(undefined);pick(prev=>({exam,key:prev.key+1}));navigate("cbt")}}
        onNews={id=>{setOpeningNotice({id,tap:Date.now()});setAlerts(true)}} displayName={profile.displayName} onNavigate={navigate} resume={resume} onResume={onResume}/>}
@@ -280,11 +280,7 @@ function CampusWorkspaceContent({profile,profileActions,delivery,onAiChatVisibil
          <View style={s.settingsBody}><Text style={s.settingsTitle}>Review &amp; Support</Text><Text style={s.settingsCopy}>Rate UniBix or get help with an issue</Text></View>
          <Icon size={22} name="chevron-right" color={colors.muted}/>
        </Pressable>}
-       <Pressable style={({pressed})=>[s.settings,pressed&&{opacity:.72}]} accessibilityRole="button" onPress={openSettings}>
-         <View style={s.settingsIcon}><Icon size={22} name="cog-outline" color={colors.cyan}/></View>
-         <View style={s.settingsBody}><Text style={s.settingsTitle}>Settings</Text><Text style={s.settingsCopy}>Notifications, downloads and about</Text></View>
-         <Icon size={22} name="chevron-right" color={colors.muted}/>
-       </Pressable>
+
      </CampusPage>}
    </CampusScreenMotion></LearningVisible.Provider>
    {!alerts&&<CampusDock view={view} onNavigate={navigate}/>}
