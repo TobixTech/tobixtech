@@ -95,6 +95,59 @@ export async function tobixAiApi(
   }
 }
 
+
+type QueuedReply = {owner_uid:string;installation:string;request_id:string;lease:string;messages:unknown;attempts:number}
+// Called only by the authenticated scheduler. Legacy behaviour remains when
+// admin disables the plan meter. Metered completion is atomic with job delivery;
+// a lease replay can neither invoke the provider nor spend a second credit.
+export async function runQueuedTobixAiReply(db:DB,row:QueuedReply){
+  const metered=process.env.UNIBIX_CENTRE_ENABLED==="1"&&(await (await import("@/lib/revenue/core")).policy())?.ai_meter
+  const ids={p_uid:row.owner_uid,p_installation:row.installation,p_request:row.request_id,p_lease:row.lease}
+  if(!metered){
+    const answer=await generateTobixAiReply(row.messages)
+    if(answer||row.attempts>=3){
+      const finish=await db.rpc("unibix_ai_reply_finish",{...ids,p_answer:answer})
+      if(finish.error)throw Error("Reply finish unavailable")
+    }
+    return
+  }
+
+  const finish=async(answer:string|null,failure:string|null,retry:boolean,measured?:{input_tokens?:number;output_tokens?:number;cost_usd?:number})=>{
+    const result=await db.rpc("unibix_ai_reply_metered_finish",{...ids,p_answer:answer,p_failure:failure,p_retry:retry,
+      p_input_tokens:measured?.input_tokens??null,p_output_tokens:measured?.output_tokens??null,p_cost:measured?.cost_usd??null})
+    if(result.error)throw Error("Metered reply finish unavailable")
+  }
+  const messages=readTurns({p_messages:row.messages})
+  if(!messages||!accountId.test(row.owner_uid)||process.env.UNIBIX_TOBIX_AI_ENABLED!=="1"||!process.env.GROQ_API_KEY?.trim()){
+    await finish(null,"unavailable",false);return
+  }
+  const ctx=await aiSiteContext("app",messages[messages.length-1].content)
+  const system=instructions+"\n\n"+ctx.prompt
+  const {meterPlan,generateMetered}=await import("@/lib/revenue/meter")
+  const plan=meterPlan(messages,system)
+  if(!plan){await finish(null,"unavailable",false);return}
+  const reserved=await db.rpc("unibix_ai_reply_reserve",{...ids,p_model:plan.model,p_max:plan.max})
+  if(reserved.error)throw Error("Reply reservation unavailable")
+  if(reserved.data==="stale"||reserved.data==="duplicate")return
+  if(reserved.data!=="reserved"){
+    const reason=reserved.data==="limit"?"credits":reserved.data==="budget"?"budget":"unavailable"
+    await finish(null,reason,false);return
+  }
+  let generation:Awaited<ReturnType<typeof generateMetered>>
+  let answer:string
+  try{
+    generation=await generateMetered(plan,messages,system)
+    const safe=studentAnswer(generation.text)
+    if(!safe)throw Error("No safe reply")
+    answer=guardFinance.test(safe)?verifiedFlow:guardRedirect.test(safe)?"Use the official UniBix screen for the latest information.":safe
+  }catch{
+    await finish(null,"unavailable",true);return
+  }
+  // Do not turn an ambiguous SQL commit into a failed usage on retry.
+  // A newly claimed lease releases only its predecessor's pending ticket.
+  await finish(answer,null,false,generation.measured)
+}
+
 // Only trusted server callers. Reuses the exact message limits and filtering for queued jobs.
 export async function generateTobixAiReply(input: unknown, callerSignal?: AbortSignal): Promise<string | null> {
   const messages = readTurns({ p_messages: input })
