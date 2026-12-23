@@ -113,6 +113,64 @@
       ],
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "checks": {
+        "exam_published": true,
+        "guide_published": true,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "release_status": "online already published before Dec23 20:00 prep readback; excluded from fresh private count"
+    },
+    {
+      "lane": "0900",
+      "code": "MAE 101",
+      "official_title": "Introduction to Mathematics Education",
+      "department": "Mathematics Education",
+      "exam": "a3e10100-1224-4a10-8101-000000000002",
+      "resource": "a3e10100-1224-4a10-8101-000000000003",
+      "slug": "mae-101-introduction-to-mathematics-education",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "1f3590dc-6698-46dd-a8cd-f02a96124f79"
+      ],
+      "source": "https://staff.fuoye.edu.ng/public/profile_modal.php?id=384",
+      "scope": "Exact FUOYE staff first-semester teaching record; introductory mathematics education with original worked classroom examples; not official past questions. Credit units unlisted, not inferred.",
+      "questions": 100,
+      "digest": "dcf5daf9574f4186d09ea44938c1b770",
+      "reader_md5": "b46bd089a7a9b3d494885573503ab5e3",
+      "offline": {
+        "pack_id": "mae-101-introduction-to-mathematics-education-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "232d06742ee99defc9dfd21a4529a343",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=384",
+          "https://www.nctm.org/uploadedFiles/Conferences_and_Professional_Development/Webinars_and_Webcasts/Webcasts/Nov30WebinarResource5.pdf",
+          "https://ies.ed.gov/ncee/wwc/PracticeGuide/26",
+          "https://ies.ed.gov/ncee/wwc/practiceguide/16"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/mae-101-introduction-to-mathematics-education",
+      "topics": [
+        "Purpose and nature of mathematics education",
+        "Mathematical proficiency and learning goals",
+        "Number sense and teaching representations",
+        "Algebraic thinking and patterns",
+        "Geometry and measurement instruction",
+        "Data, probability and mathematical literacy",
+        "Reasoning, problem solving and communication",
+        "Assessment, feedback and misconceptions",
+        "Inclusive, culturally responsive instruction",
+        "Lesson planning, technology and reflective practice"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
         "exam_published": false,
         "guide_published": false,
         "offline_published": false,
@@ -128,7 +186,7 @@
   "lane_counts": {
     "0900": {
       "verified_private": 1,
-      "previously_published_online": 1,
+      "previously_published_online": 2,
       "target": 10
     },
     "0920": {
@@ -140,6 +198,7 @@
   "notes": [
     "Dec 23 16:00 WAT: EDT 113 online exam and guide already published before this run; exact hashes and catalog link unchanged, independent pack remains private. Do not republish or count toward fresh private buffer.",
     "URP 105 exact readback all three flags false; 100 distinct original answered and explained questions with balanced options, 10 substantial worked sections, 20 different offline questions. Full normalized collision guard passed.",
-    "Continue early 1/10 private, late 0/50; select newly verified 100L and 200L gaps in distinct departments. Remaining private target 5×100L,3×200L,1 upper in early lane; late 30/15/5."
+    "Continue early 1/10 private, late 0/50; select newly verified 100L and 200L gaps in distinct departments. Remaining private target 5×100L,3×200L,1 upper in early lane; late 30/15/5.",
+    "Dec 23 20:00 WAT: URP 105 online exam and guide now independently published, exact original hashes match, offline remains private. Excluded from fresh buffer. MAE 101 verified exact 100/10/20 all flags off; no duplicate stems. No publication by prep."
   ]
 }
