@@ -9,7 +9,21 @@ import { normalizedDisplayName, type CampusProfile } from "../account/profile-mo
 type Session = { access:string; refresh:string; expiresAt:number }
 type Runner = typeof fetch
 export type SessionVault = {read():Promise<string|null>;write(refresh:string):Promise<void>;clear():Promise<void>}
-export class AuthRequestError extends Error { readonly status:number; constructor(status:number){super("Request couldn’t be completed");this.status=status} }
+export class AuthRequestError extends Error {
+  readonly status:number
+  readonly authCode?:string
+  constructor(status:number,authCode?:string){super("Request couldn’t be completed");this.status=status;this.authCode=authCode}
+}
+class ConnectionRequestError extends Error {constructor(){super("Could not reach the server")}}
+export class RestoreRequestError extends Error {
+  readonly phase:"auth"|"campus"
+  constructor(phase:"auth"|"campus"){super(phase==="auth"?"Could not reach the sign-in service. Your saved sign-in was kept.":"Could not restore your campus dashboard. Your saved sign-in was kept.");this.phase=phase}
+}
+const refreshPath="/auth/v1/token?grant_type=refresh_token"
+const invalidRefreshCodes=new Set(["refresh_token_not_found","refresh_token_already_used","session_not_found","session_expired","user_not_found"])
+const transientRestore=(error:unknown)=>error instanceof ConnectionRequestError||
+  (error instanceof AuthRequestError&&(error.status===408||error.status>=500))
+
 const authOrigin = "https://hvilzrdcdcgtbxkkbjag.supabase.co"
 export const schoolOrigin = "https://tobixfuoye.com.ng"
 const api = schoolOrigin + "/api/unibix/v1"
@@ -57,21 +71,35 @@ export class SchoolGateway {
     const controller=new AbortController()
     const onAbort=()=>controller.abort()
     signal?.addEventListener("abort",onAbort,{once:true})
-    const timeout=path==="/api/unibix/v1"&&body?.action==="tobix-ai-chat"?30000:12000
+    const timeout=path==="/api/unibix/v1"&&body?.action==="tobix-ai-chat"?30000:
+      path===refreshPath||(path==="/api/unibix/v1"&&body?.action==="profile")?25000:12000
     const timer=setTimeout(()=>controller.abort(),timeout)
     try {
       const isDrops=path==="/api/drops"||/^\/api\/drops\?(?:view=inbox&offset=[0-9]{1,3}|award=[a-f0-9-]{36})$/i.test(path)
       const isSchool=path==="/api/unibix/study-partners"||path==="/api/unibix/v1"||path==="/api/unibix/weekly-cbt"||isDrops||path==="/api/unibix/anonymous-talk"||path==="/api/unibix/marketplace"
       const destination=(isSchool?schoolOrigin:authOrigin)+path
-      const response=await this.runner(destination,{
+      let response:Response
+      try{response=await this.runner(destination,{
         method:isDrops&&body===undefined?"GET":"POST",redirect:"error",signal:controller.signal,
         headers:{Accept:"application/json","Content-Type":"application/json",...(!isSchool?{apikey:this.publicKey}:{}),...(bearer?{Authorization:`Bearer ${bearer}`}:{})},
         body:body===undefined?undefined:JSON.stringify(body),
-      })
+      })}catch(e){if(signal?.aborted)throw e;throw new ConnectionRequestError()}
       if(response.url&&response.url!==destination)throw new Error("Unexpected network destination")
-      if(!response.ok)throw new AuthRequestError(response.status)
+      if(!response.ok){
+        let authCode:string|undefined
+        if(path===refreshPath&&[400,401,403].includes(response.status)){
+          // Only an explicit Supabase session error is proof of expired/revoked sign-in.
+          // A carrier/CDN/HTML error must never erase the stored refresh token.
+          try{const raw=await response.text();if(raw.length<4096){
+            const value=JSON.parse(raw) as unknown
+            if(object(value)){const c=value.error_code??value.code;if(str(c)&&invalidRefreshCodes.has(c))authCode=c}
+          }}catch{}
+        }
+        throw new AuthRequestError(response.status,authCode)
+      }
       if(response.status===204)return null
-      const raw=await response.text()
+      let raw:string
+      try{raw=await response.text()}catch(e){if(signal?.aborted)throw e;throw new ConnectionRequestError()}
       if(raw.length>3_000_000)throw new Error("Response exceeded allowed size")
       if(!raw)return null
       return JSON.parse(raw) as unknown
@@ -97,6 +125,7 @@ export class SchoolGateway {
     return task
   }
   async backgroundProfile(){
+    if(this.restoring)return this.restoring
     if(this.awaitingProfile)return null
     return this.session?this.profile():this.restore()
   }
@@ -108,29 +137,44 @@ export class SchoolGateway {
     void task.then(settle,settle)
     return task
   }
+  // Retry only read-only profile lookup and a single refresh request after a
+  // transient network/server failure. No retry for rate limits or access denial.
+  private async restoreAttempt<T>(g:number,run:()=>Promise<T>):Promise<T>{
+    if(g!==this.generation)throw new Error("Sign-in cancelled")
+    try{return await run()}catch(error){
+      if(!transientRestore(error)||g!==this.generation)throw error
+      await new Promise<void>(resolve=>setTimeout(resolve,800))
+      if(g!==this.generation)throw new Error("Sign-in cancelled")
+      return await run()
+    }
+  }
   private async restoreFromDevice(){
     if(!this.vault)return null
     const g=this.generation
     const refresh=await this.vault.read()
     if(!refresh||g!==this.generation)return null
     if(refresh.length>2000){await this.saveVault(g,null);return null}
+    let phase:"auth"|"campus"="auth"
     try{
-      const returned=await this.send("/auth/v1/token?grant_type=refresh_token",{refresh_token:refresh})
+      const returned=await this.restoreAttempt(g,()=>this.send(refreshPath,{refresh_token:refresh}))
       if(g!==this.generation)return null
       this.session=this.readSession(returned)
-      // Persist the successfully rotated token before fetching the profile; a temporary
-      // website issue should not consume a usable returning student's session.
+      // Save valid rotated credentials before any campus profile operation.
       await this.saveVault(g,this.session.refresh)
-      const profile=await this.profile()
+      if(g!==this.generation)return null
+      phase="campus"
+      const profile=await this.restoreAttempt(g,()=>this.profile())
       return g===this.generation?profile:null
     }catch(error){
       if(g!==this.generation)return null
       this.session=null
-      if(error instanceof AuthRequestError&&(error.status===400||error.status===401||error.status===403)){
+      if(phase==="auth"&&error instanceof AuthRequestError&&error.authCode&&invalidRefreshCodes.has(error.authCode)){
         await this.saveVault(g,null)
         return null
       }
-      throw error
+      // Keep the vault on transport errors, rate limits, gateway access denial,
+      // or a campus profile failure. Never authenticate from the local hint.
+      throw new RestoreRequestError(phase)
     }
   }
   async requestCampusCode(email:string){
