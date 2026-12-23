@@ -1,7 +1,7 @@
 "use client"
 
 import { examReading } from "@/lib/cbt/exam-reading"
-import { Fragment, useEffect, useMemo, useRef, useState } from "react"
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react"
 import { AdSlot } from "@/components/ads/ad-slot"
 import Link from "next/link"
 import useSWR from "swr"
@@ -191,7 +191,7 @@ function FilterSelect({
 const PAGE_SIZE = 12
 const compactCode = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "")
  
-export default function ExamPracticeClient({ initialExams, departmentOptions = [], contributionsEnabled = false }: { initialExams: PracticeExam[]; departmentOptions?: string[]; contributionsEnabled?: boolean }) {
+export default function ExamPracticeClient({ initialExams, departmentOptions = [], contributionsEnabled = false, studyTools }: { initialExams: PracticeExam[]; departmentOptions?: string[]; contributionsEnabled?: boolean; studyTools?: ReactNode }) {
   const [school, setSchool] = useState("")
   const [department, setDepartment] = useState("")
   const [level, setLevel] = useState("")
@@ -242,18 +242,18 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
   const resetFilters = () => { setSchool(""); setDepartment(""); setLevel(""); setSearch(""); setSemester(""); setLimit(PAGE_SIZE) }
   const changeSchool = (value: string) => { setSchool(value); setDepartment(""); setLevel(""); setLimit(PAGE_SIZE) }
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#f5f7f4] px-4 pb-24 pt-28 text-slate-900 transition-colors dark:bg-[#080e16] dark:text-slate-100 sm:px-6 sm:pt-32">
+    <main className="relative min-h-screen overflow-hidden bg-[#f5f7f4] px-3 pb-24 pt-5 text-slate-900 transition-colors dark:bg-[#080e16] dark:text-slate-100 sm:px-6 sm:pt-7">
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[680px] bg-[radial-gradient(ellipse_65%_58%_at_4%_0%,rgba(6,182,212,0.12),transparent_70%)] dark:bg-[radial-gradient(ellipse_65%_58%_at_4%_0%,rgba(34,211,238,0.11),transparent_70%)]" />
       <section className="relative mx-auto max-w-7xl">
         <header id="cbt-pathways" className="flex items-start justify-between gap-3">
           <div>
             <p className="text-sm font-semibold text-cyan-800 dark:text-cyan-300">CBT practice</p>
-            <h1 className="mt-2 max-w-md text-3xl font-semibold tracking-tight sm:text-4xl">Exam practice</h1>
+            <h1 className="mt-1 max-w-md text-[1.65rem] font-bold leading-tight tracking-tight sm:text-3xl">Exam practice</h1>
           </div>
           <StudentProfileControl />
         </header>
-        <div id="exam-library" className="mt-5 scroll-mt-24">
-          <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-[0_12px_40px_-28px_rgba(15,23,42,0.25)] dark:border-slate-800 dark:bg-slate-900/80 sm:p-5">
+        <div id="exam-library" className="mt-4 scroll-mt-4">
+          <div className="rounded-2xl border border-slate-200/80 bg-white p-3 shadow-[0_12px_40px_-28px_rgba(15,23,42,0.25)] dark:border-slate-800 dark:bg-slate-900/80 sm:p-4">
             <div className="grid gap-1">
               <div className="min-w-0">
                 <label htmlFor="course-search" className="mb-2 block text-xs font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">Find a course</label>
@@ -287,7 +287,7 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                 </div>
               </details>
             </div>
-            <div className="mt-4 flex min-h-8 flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 dark:border-slate-800">
+            <div className="mt-2 flex min-h-6 flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2 dark:border-slate-800">
               <p aria-live="polite" className="text-sm text-slate-600 dark:text-slate-400">
                 {loading ? "Loading practice exams…" : error ? "We couldn’t refresh the exam library." : (
                   <><span className="font-semibold tabular-nums text-slate-900 dark:text-white">{filteredExams.length - frozenCount}</span> ready to practice{frozenCount > 0 && <> · <span className="font-semibold tabular-nums">{frozenCount}</span> semester-frozen</>}</>
@@ -302,11 +302,12 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
             </div>
           </div>
 
-          <nav aria-label="Practice shortcuts" className="my-2 flex flex-wrap items-center gap-x-5 gap-y-1">
+          <nav aria-label="Practice shortcuts" className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-0">
             <Link href="/exam-practice/attempts" className="inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-blue-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:text-sky-300"><Clock3 aria-hidden="true" size={16}/>Resume practice</Link>
             <Link href="/exam-practice/bookmarks" className="inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-blue-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:text-sky-300"><Bookmark aria-hidden="true" size={16}/>Saved questions</Link>
           </nav>
-          <p className="my-3 rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-sm leading-5 text-slate-700 dark:border-sky-900 dark:bg-sky-950/40 dark:text-slate-200">
+          {studyTools && <nav aria-label="Campus study tools" className="mb-2 flex flex-wrap items-center gap-1.5">{studyTools}</nav>}
+          <p className="my-2 rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-xs leading-4 text-slate-700 dark:border-sky-900 dark:bg-sky-950/40 dark:text-slate-200">
             <strong className="font-semibold text-sky-900 dark:text-sky-200">Practice vs. past papers:</strong>{" "}
             Exam-style sets are for revision. Verified past papers identify the original paper and its source.
           </p>
@@ -323,13 +324,13 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
           {loading ? (
             <div aria-busy="true" className="mt-6 grid gap-4 md:grid-cols-2">
               {Array.from({ length: 6 }).map((_, index) => (
-                <div key={index} className="h-[245px] animate-pulse sm:h-[310px] rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                <div key={index} className="h-[180px] animate-pulse sm:h-[210px] rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
                   <div className="h-10 w-10 rounded-xl bg-slate-100 dark:bg-slate-800" />
-                  <div className="mt-6 h-3 w-24 rounded bg-slate-100 dark:bg-slate-800" />
+                  <div className="mt-2 h-3 w-24 rounded bg-slate-100 dark:bg-slate-800" />
                   <div className="mt-3 h-5 w-3/4 rounded bg-slate-200 dark:bg-slate-700" />
                   <div className="mt-3 h-3 w-full rounded bg-slate-100 dark:bg-slate-800" />
                   <div className="mt-2 h-3 w-2/3 rounded bg-slate-100 dark:bg-slate-800" />
-                  <div className="mt-8 h-11 rounded-xl bg-slate-100 dark:bg-slate-800" />
+                  <div className="mt-3 h-11 rounded-xl bg-slate-100 dark:bg-slate-800" />
                 </div>
               ))}
             </div>
@@ -346,18 +347,18 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
             </div>
           ) : (
             <>
-              <h2 className="mt-4 text-sm font-semibold text-slate-800 dark:text-slate-200">Practice sets</h2>
-              <div className="mt-3 grid items-start gap-3 md:grid-cols-2">
+              <h2 className="mt-3 text-sm font-semibold text-slate-800 dark:text-slate-200">Practice sets</h2>
+              <div className="mt-2 grid items-start gap-2.5 md:grid-cols-2">
               {shownExams.map((exam, index) => {
                 const saved = savedExamIds.includes(exam.id)
                 const reading = examReading[exam.id]
                 return (
                   <Fragment key={exam.id}>
-                    <article id={`practice-card-${exam.id}`} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-5">
+                    <article id={`practice-card-${exam.id}`} className="flex min-w-0 flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-4">
                       <div className="flex min-w-0 items-start justify-between gap-3">
                         <div className="min-w-0">
                           <p className="text-xs font-bold tracking-wide text-blue-700 dark:text-sky-300">{exam.course_code || exam.subject}</p>
-                          <h3 className="mt-1 break-words text-base font-semibold leading-snug text-slate-950 dark:text-slate-50 sm:text-lg">
+                          <h3 className="mt-1 break-words text-sm font-semibold leading-snug text-slate-950 dark:text-slate-50 sm:text-base">
                             <Link href={`/exam-practice/exams/${exam.id}`} prefetch={false} className="rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500">{exam.title}</Link>
                           </h3>
                         </div>
@@ -368,30 +369,30 @@ export default function ExamPracticeClient({ initialExams, departmentOptions = [
                           {saved ? <BookmarkCheck aria-hidden="true" size={18} /> : <Bookmark aria-hidden="true" size={18} />}
                         </button>
                       </div>
-                      <p className="break-words text-xs leading-5 text-slate-600 dark:text-slate-300">
+                      <p className="break-words text-xs leading-4 text-slate-600 dark:text-slate-300">
                         {exam.shared_for_department || exam.department} · {exam.level} · {exam.semester === "second" ? "Second semester" : "First semester"}
                       </p>
-                      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium text-slate-600 dark:text-slate-300">
+                      <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs font-medium text-slate-600 dark:text-slate-300">
                         <span className="inline-flex items-center gap-1.5"><ListChecks aria-hidden="true" size={14} />{exam.total_questions} questions</span>
                         <span className="inline-flex items-center gap-1.5"><Clock3 aria-hidden="true" size={14} />{exam.duration_minutes} min</span>
                         {exam.shared_for_department && <span className="rounded-full border border-cyan-500/35 px-2 text-cyan-800 dark:text-cyan-200">Shared course</span>}
                         {exam.is_frozen && <span className="inline-flex items-center gap-1.5 font-semibold"><Snowflake aria-hidden="true" size={14} /> Frozen for semester</span>}
                       </div>
-                      <div className="flex flex-wrap items-center justify-between gap-1 border-t border-slate-100 pt-2 dark:border-slate-800">
-                        {reading?.length ? (
-                          <Link href={reading.length === 1 ? `${reading[0]}?exam=${encodeURIComponent(exam.id)}` : `/study-resources?exam=${encodeURIComponent(exam.id)}`}
-                            prefetch={false} className="inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-blue-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:text-sky-300">
-                            <BookOpen aria-hidden="true" size={16} /> Study these topics
-                          </Link>
-                        ) : <span />}
+                      {reading?.length ? (
+                        <Link href={reading.length === 1 ? `${reading[0]}?exam=${encodeURIComponent(exam.id)}` : `/study-resources?exam=${encodeURIComponent(exam.id)}`}
+                          prefetch={false} className="inline-flex min-h-11 items-center gap-1.5 self-start rounded-sm text-xs font-semibold text-blue-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 dark:text-sky-300">
+                          <BookOpen aria-hidden="true" size={16} /> Study these topics
+                        </Link>
+                      ) : null}
+                      <div className="flex flex-wrap items-stretch gap-2 border-t border-slate-100 pt-2 dark:border-slate-800">
+                        <Link href={exam.is_frozen ? `/exam-practice/exams/${exam.id}` : `/exam-practice/${exam.id}`} prefetch={false}
+                          aria-label={`${exam.is_frozen ? "View exam details" : "Start practice"}: ${exam.title}`}
+                          className={`flex min-h-11 min-w-[9rem] flex-1 items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${exam.is_frozen ? "border border-slate-300 text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800" : "bg-blue-700 text-white hover:bg-blue-800 dark:bg-sky-300 dark:text-slate-950 dark:hover:bg-sky-200"}`}>
+                          {exam.is_frozen ? "View exam details" : "Start practice"}
+                          <ArrowRight aria-hidden="true" size={17} className="shrink-0" />
+                        </Link>
                         <ExamShareButton examId={exam.id} title={exam.title} compact />
                       </div>
-                      <Link href={exam.is_frozen ? `/exam-practice/exams/${exam.id}` : `/exam-practice/${exam.id}`} prefetch={false}
-                        aria-label={`${exam.is_frozen ? "View exam details" : "Start practice"}: ${exam.title}`}
-                        className={`flex min-h-12 w-full items-center justify-between gap-2 rounded-xl px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 ${exam.is_frozen ? "border border-slate-300 text-slate-800 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-100 dark:hover:bg-slate-800" : "bg-blue-700 text-white hover:bg-blue-800 dark:bg-sky-300 dark:text-slate-950 dark:hover:bg-sky-200"}`}>
-                        {exam.is_frozen ? "View exam details" : "Start practice"}
-                        <ArrowRight aria-hidden="true" size={17} />
-                      </Link>
                     </article>
                   {(index + 1) % 3 === 0 && (
                     <CatalogueAd afterId={`practice-card-${exam.id}`} adIndex={Math.floor(index / 3)} />
