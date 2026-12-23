@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-24",
+  "timezone": "Africa/Lagos",
+  "phase": "private prep; never merge or deploy",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "EDT 113",
+      "official_title": "Sustainable Development and Science and Technology",
+      "department": "Educational Technology",
+      "exam": "ed711300-1224-4a10-8113-000000000002",
+      "resource": "ed711300-1224-4a10-8113-000000000003",
+      "slug": "edt-113-sustainable-development-and-science-and-technology",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ed711300-1224-4a10-8113-000000000001"
+      ],
+      "source": "https://staff.fuoye.edu.ng/public/profile_modal.php?id=437",
+      "scope": "Exact FUOYE Educational Technology 100L first semester, official staff teaching listing; credit units not shown and left null. Original representative course-aligned practice, not official past questions.",
+      "questions": 100,
+      "digest": "d15f6302acd585cc089bbfe92f45fab7",
+      "reader_md5": "6a54d2a9a3af7dfa929ebc564cb619d2",
+      "offline": {
+        "pack_id": "edt-113-sustainable-development-and-science-and-technology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "8a2ed0c92e38d87affd2649ee3160347",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=437",
+          "https://sdgs.un.org/2030agenda",
+          "https://www.unesco.org/en/articles/education-sustainable-development-goals-learning-objectives",
+          "https://www.usgs.gov/water-science-school/science/watersheds-and-drainage-basins/",
+          "https://www.epa.gov/smm/sustainable-materials-management-basics"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/edt-113-sustainable-development-and-science-and-technology",
+      "topics": [
+        "Sustainable development foundations",
+        "The SDGs and interconnected goals",
+        "Science, evidence and systems thinking",
+        "Technology selection and innovation",
+        "Resources, waste and circularity",
+        "Energy, efficiency and climate",
+        "Water, sanitation and ecological health",
+        "Education for sustainable development",
+        "Digital equity, ethics and responsible technology",
+        "Project planning, evaluation and community impact"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "release_status": "fresh private exact paired reader and independent offline pack verified for Dec24 09:00 WAT"
+    }
+  ]
+}
