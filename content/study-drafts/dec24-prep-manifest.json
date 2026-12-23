@@ -181,11 +181,72 @@
         "verified_offline_questions": 20
       },
       "release_status": "fresh private exact paired reader and independent offline pack verified for Dec24 09:00 WAT"
+    },
+    {
+      "lane": "0900",
+      "code": "AGE 102",
+      "official_title": "Practical Farm Work",
+      "department": "Agricultural Education",
+      "exam": "a9e10200-1224-4a10-8102-000000000002",
+      "resource": "a9e10200-1224-4a10-8102-000000000003",
+      "slug": "age-102-practical-farm-work",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "6f99bf2e-ceec-4555-8919-1f0284d3c3bf"
+      ],
+      "source": "https://staff.fuoye.edu.ng/public/profile_modal.php?id=201",
+      "scope": "Exact first-semester FUOYE staff teaching listing (line 97), representative introductory school crop-farm practical skills, not an official past paper or complete official course outline. Credit units unlisted.",
+      "questions": 100,
+      "digest": "9956bc3fbc6e0bf6d50f75d64a50619b",
+      "reader_md5": "13ec80b3777be2d719eeb2f14c6f92ff",
+      "offline": {
+        "pack_id": "age-102-practical-farm-work-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "7fb0a8295cade4d9cf1cb514680d3eb6",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=201",
+          "https://www.fao.org/4/a0218e/a0218e00.htm",
+          "https://extension.umn.edu/som/node/8861",
+          "https://extension.umn.edu/about/our-stories/news/step-by-step-lawn-garden-soil-sampling-guide",
+          "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/watering-vegetable-garden",
+          "https://extension.umn.edu/gardening-minnesota/controlling-weeds-home-gardens",
+          "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/preventing-plant-diseases-in-the-garden"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/age-102-practical-farm-work",
+      "topics": [
+        "Farm planning and safety",
+        "Hand tools and maintenance",
+        "Soil observation and sampling",
+        "Land preparation and bed layout",
+        "Seeds, planting and transplanting",
+        "Water management",
+        "Soil fertility and compost",
+        "Weed recognition and control",
+        "Crop health and observation",
+        "Harvest, records and evaluation"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "release_status": "Fresh private triplet verified for Dec24 09:00 WAT; canonical reader URL normalized to same relative route on insert."
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 1,
+      "verified_private": 2,
       "previously_published_online": 2,
       "target": 10
     },
@@ -199,6 +260,7 @@
     "Dec 23 16:00 WAT: EDT 113 online exam and guide already published before this run; exact hashes and catalog link unchanged, independent pack remains private. Do not republish or count toward fresh private buffer.",
     "URP 105 exact readback all three flags false; 100 distinct original answered and explained questions with balanced options, 10 substantial worked sections, 20 different offline questions. Full normalized collision guard passed.",
     "Continue early 1/10 private, late 0/50; select newly verified 100L and 200L gaps in distinct departments. Remaining private target 5×100L,3×200L,1 upper in early lane; late 30/15/5.",
-    "Dec 23 20:00 WAT: URP 105 online exam and guide now independently published, exact original hashes match, offline remains private. Excluded from fresh buffer. MAE 101 verified exact 100/10/20 all flags off; no duplicate stems. No publication by prep."
+    "Dec 23 20:00 WAT: URP 105 online exam and guide now independently published, exact original hashes match, offline remains private. Excluded from fresh buffer. MAE 101 verified exact 100/10/20 all flags off; no duplicate stems. No publication by prep.",
+    "Dec24 00:00 WAT prep: AGE 102 privately staged and exact 100/10/20 verified, reader URL normalized by existing database path to /study-resources/guides/age-102-practical-farm-work. Prior three rows reconciled exact hashes; EDT113 and URP105 online already published, MAE101 remains private. 2/10 early fresh private, 0/50 late. Early remaining 4×100L,3×200L,1 upper; late 30/15/5. No publication."
   ]
 }
