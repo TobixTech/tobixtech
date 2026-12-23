@@ -776,6 +776,68 @@
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
       }
+    },
+    {
+      "lane": "0920",
+      "code": "EDT 112",
+      "official_title": "Introduction to Instructional Material Design and Utilization",
+      "department": "Educational Technology",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "ed711200-1223-4a10-8112-000000000001"
+      ],
+      "exam": "ed711200-1223-4a10-8112-000000000002",
+      "resource": "ed711200-1223-4a10-8112-000000000003",
+      "slug": "edt-112-introduction-to-instructional-material-design-and-utilization",
+      "source": "https://staff.fuoye.edu.ng/public/profile_modal.php?id=437",
+      "scope": "Exact FUOYE Education Technology staff course teaching listing EDT 112 second semester; canonical directory Educational Technology, 100-level code. Credit and requirement not supplied; credit null/listed. Representative original academic material design and utilization, not official past questions or full handbook.",
+      "questions": 100,
+      "topics": [
+        "Learning objectives and needs analysis",
+        "Types and selection of instructional materials",
+        "Content design and sequencing",
+        "Print, charts and visual communication",
+        "Models, real objects and local materials",
+        "Audio, video and digital learning resources",
+        "Accessibility and learner variability",
+        "Classroom utilization and facilitation",
+        "Evaluation and formative improvement",
+        "Ethics, open resources and management"
+      ],
+      "offline": {
+        "pack_id": "edt-112-instructional-material-design-and-utilization-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=437",
+          "https://edtech.umbc.edu/teach/materials/",
+          "https://www.cast.org/resources/about-universal-design-for-learning/",
+          "https://www.w3.org/WAI/tutorials/images/",
+          "https://www.w3.org/WAI/test-evaluate/preliminary/",
+          "https://udlguidelines.cast.org/representation/",
+          "https://udlguidelines.cast.org/action-expression/",
+          "https://www.unesco.org/en/open-educational-resources",
+          "https://creativecommons.org/cc-licenses/"
+        ],
+        "digest": "e396fd5d13ae94f861a0ce83e9087090"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/edt-112-introduction-to-instructional-material-design-and-utilization",
+      "digest": "066b223eaaac413f08ee0c807fcf3504",
+      "reader_md5": "660e5a01264fe58754353273b59a12cb",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
     }
   ],
   "lane_counts": {
@@ -785,7 +847,7 @@
       "target": 10
     },
     "0920": {
-      "verified_private": 2,
+      "verified_private": 3,
       "previously_published_online": 2,
       "target": 50
     }
@@ -800,7 +862,8 @@
     "ABE 302 private: exact independently authored 100/10/20, all hashes, required physical catalogue link, freeze and publication flags verified. Fresh early now one 100L and one 300L; target remaining five 100L, three 200L.",
     "CSH 301 private: exact 100/10/20, balanced keys, no normalized stem collisions across banks, exact physical catalogue link, first semester unfrozen, all flags false. Fresh remaining 0900 5×100L,3×200L; 0920 30×100L,14×200L,4×300/400L.",
     "Dec 23 midnight WAT: PCT 205 Introduction to Pharmacy, Pharm.D 200L first semester, verified one-unit official listing. 100 original online items, ten worked chapters, 20 independently authored offline items, balanced keys, zero normalized stem collisions, exact readback and catalogue link; three flags false. All twelve records reconciled. Remaining 100L exact candidate gap: listed candidates have cross-code/title aliases and require scope review; no duplicate banks created.",
-    "Dec 23 04:00 WAT: DSS 101 Introduction to Demography I, first-semester 100L, first verified course for Demography and Social Statistics. Title and first semester confirmed by two FUOYE academic staff course listings, no credit-unit guess. Complete private 100/10/20, original balanced keys, zero normalized stem collisions, exact reader, offline and online payloads, physical verified link, all flags false. All thirteen records reconciled. Conflicting titles for DSS 102 held, official department site has template placeholders, no unverified programme claims."
+    "Dec 23 04:00 WAT: DSS 101 Introduction to Demography I, first-semester 100L, first verified course for Demography and Social Statistics. Title and first semester confirmed by two FUOYE academic staff course listings, no credit-unit guess. Complete private 100/10/20, original balanced keys, zero normalized stem collisions, exact reader, offline and online payloads, physical verified link, all flags false. All thirteen records reconciled. Conflicting titles for DSS 102 held, official department site has template placeholders, no unverified programme claims.",
+    "Dec 23 04:00 WAT: EDT 112 Introduction to Instructional Material Design and Utilization, Educational Technology 100L second semester, official FUOYE staff teaching record, first verified placement for department, credit unknown. Exact protected 100/10/20, separate verified catalogue link and frozen exam, all flags false; all fourteen records reconciled. No collision or duplicate scope found. Next candidate EDT 113 Sustainable Development and Science and Technology first semester confirmed by same FUOYE official staff source, absent from existing CBT as of this pass; recheck before authoring."
   ],
   "incomplete_candidates": []
 }
