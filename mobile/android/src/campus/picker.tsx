@@ -5,7 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context"
 import { readValue, writeValue } from "../local"
 import { colors } from "../theme"
 import { TobixFuoyeMark, UnibixWordmark } from "../brand-marks"
-import { CampusWelcome } from "../official/welcome"
+import { CampusStartupShell } from "./startup-shell"
 import { campuses, campusStorageKey, usableCampus, type Campus } from "./model"
 
 const STEP=76
@@ -39,7 +39,7 @@ export function CampusGate({children,sharedCbt=false}:{children:ReactNode;shared
       setWarning("Couldn’t save the campus. Please try again.")
     } finally {setSaving(false)}
   }
-  if (!ready) return <SafeAreaView style={s.base}><View style={{paddingHorizontal:20,paddingTop:28}}><CampusWelcome restoring sharedCbt={sharedCbt}/></View></SafeAreaView>
+  if (!ready) return <CampusStartupShell phase="loading" sharedCbt={sharedCbt}/>
   if (current) return <>{children}</>
   return <SafeAreaView style={s.base}>
     <View pointerEvents="none" style={s.orb}/>

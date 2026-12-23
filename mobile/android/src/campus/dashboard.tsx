@@ -14,19 +14,19 @@ import { Icon } from "../ui"
 import { colors, light, radius, surface, type } from "../theme"
 
 import { CampusPressSurface, useReduceMotion } from "./screen-motion"
-import { campusTabs, tabForView, tabOffset, type CampusView } from "./navigation"
+import { campusTabs, tabForView, tabOffset, type CampusView, type CampusTab } from "./navigation"
 
 type Symbol=ComponentProps<typeof Icon>["name"]
 const navLabels={home:"Home",cbt:"CBT",study:"Study",campus:"Campus",profile:"Me"} as const
 const navIcons={home:"home-variant-outline",cbt:"clipboard-text-outline",study:"book-open-variant",campus:"school-outline",profile:"account-outline"} satisfies Record<keyof typeof navLabels,Symbol>
 
-export function CampusHeader({onSettings,onNotifications,unread=0}:{unread?:number;onSettings:()=>void;onNotifications?:()=>void}){
+export function CampusHeader({onSettings,onNotifications,unread=0}:{unread?:number;onSettings?:()=>void;onNotifications?:()=>void}){
  return <View style={s.head}>
    <View style={s.headerMark}><UnibixMark/></View>
    <Text style={[s.headText,s.brand]}>UniBix</Text>
    <TobixFuoyeMark compact darkHeader/>
    {onNotifications&&<Pressable onPress={onNotifications} accessibilityRole="button" accessibilityLabel={"Notifications, "+unread+" unread"} style={({pressed})=>[s.iconButton,pressed&&s.pressed]}><Icon name="bell-outline" size={20} color={colors.cyan}/>{unread>0&&<Text style={{position:"absolute",top:-4,right:-3,backgroundColor:colors.cyan,color:colors.darkInk,borderRadius:10,fontWeight:"800",fontSize:11,paddingHorizontal:5}}>{unread>99?"99+":unread}</Text>}</Pressable>}
-   <Pressable onPress={onSettings} accessibilityRole="button" accessibilityLabel="UniBix settings" style={({pressed})=>[s.iconButton,pressed&&s.pressed]}><Icon name="cog-outline" size={20} color={colors.ink}/></Pressable>
+   <Pressable onPress={onSettings} disabled={!onSettings} accessibilityState={{disabled:!onSettings}} accessibilityRole="button" accessibilityLabel="UniBix settings" style={({pressed})=>[s.iconButton,pressed&&s.pressed,!onSettings&&{opacity:.45}]}><Icon name="cog-outline" size={20} color={colors.ink}/></Pressable>
  </View>
 }
 export function ScreenHeading({overline,title,copy,icon}:{overline:string;title:string;copy?:string;icon?:Symbol}){
@@ -135,7 +135,7 @@ function CampusRow({title,body,icon,tint,divider,onPress}:{title:string;body:str
    <Icon name="chevron-right" size={22} color={colors.muted}/>
  </Pressable>
 }
-export function CampusDock({view,onNavigate}:{view:CampusView;onNavigate:(view:CampusView)=>void}){
+export function CampusDock({view,onNavigate,enabledTabs}:{view:CampusView;onNavigate:(view:CampusView)=>void;enabledTabs?:readonly CampusTab[]}){
  const [width,setWidth]=useState(0), reduce=useReduceMotion()
  const x=useRef(new Animated.Value(0)).current
  const active=tabForView(view)
@@ -149,7 +149,7 @@ export function CampusDock({view,onNavigate}:{view:CampusView;onNavigate:(view:C
  return <View style={s.dockFrame}>
    <View accessibilityRole="tabbar" style={s.dock} onLayout={e=>setWidth(e.nativeEvent.layout.width)}>
      {width>0&&<Animated.View pointerEvents="none" style={[s.indicator,{width:width/campusTabs.length,transform:[{translateX:x}]}]}><View style={s.indicatorFill}/></Animated.View>}
-     {campusTabs.map(tab=><Pressable key={tab} accessibilityRole="tab" accessibilityLabel={navLabels[tab]} aria-selected={active===tab} accessibilityState={{selected:active===tab}} onPress={()=>{if(active!==tab)studyTap();onNavigate(tab)}} style={({pressed})=>[s.tab,pressed&&s.pressed]}>
+     {campusTabs.map(tab=><Pressable key={tab} accessibilityRole="tab" accessibilityLabel={navLabels[tab]} aria-selected={active===tab} disabled={!!enabledTabs&&!enabledTabs.includes(tab)} accessibilityState={{selected:active===tab,disabled:!!enabledTabs&&!enabledTabs.includes(tab)}} onPress={()=>{if(enabledTabs&&!enabledTabs.includes(tab))return;if(active!==tab)studyTap();onNavigate(tab)}} style={({pressed})=>[s.tab,pressed&&s.pressed,enabledTabs&&!enabledTabs.includes(tab)&&{opacity:.45}]}>
        <Icon name={navIcons[tab]} size={21} color={active===tab?colors.cyan:colors.muted}/>
        <Text style={[s.tabLabel,active===tab&&s.tabSelected]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={.82}>{navLabels[tab]}</Text>
      </Pressable>)}
