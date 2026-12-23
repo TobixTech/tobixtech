@@ -2,10 +2,11 @@ import type {SharedTarget} from "../share/model"
 import type { OpenCbtFromPush } from "../cbt/push-destination"
 import {fetch as streamFetch} from "expo/fetch"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native"
+import * as Network from "expo-network"
+import { AppState, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context"
 import { useSQLiteContext } from "expo-sqlite"
-import { AuthRequestError, SchoolGateway } from "../official/gateway"
+import { AuthRequestError, RestoreRequestError, SchoolGateway } from "../official/gateway"
 import { normalizedDisplayName, type CampusProfile } from "../account/profile-model"
 import { readValue, removeValue } from "../local"
 import { colors } from "../theme"
@@ -51,6 +52,8 @@ export function OfficialHub({onReset,openCbtFromPush,openShare,openAiReply}:{onR
   const [restoreTry,setRestoreTry]=useState(0)
   const [offlineHomeAccount,setOfflineHomeAccount]=useState<string|null>(null)
   const [offlineHomeDismissed,setOfflineHomeDismissed]=useState(false)
+  const [offlineConfirmed,setOfflineConfirmed]=useState(false)
+  const [restoreFailed,setRestoreFailed]=useState(false)
   const [error,setError]=useState("")
   const [hasDownloads,setHasDownloads]=useState(false)
   const [offlineView,setOfflineView]=useState(false)
@@ -76,10 +79,14 @@ export function OfficialHub({onReset,openCbtFromPush,openShare,openAiReply}:{onR
   useEffect(()=>{
     if(!client){setRestoring(false);return}
     let active=true
-    setRestoring(true);setError("");setOfflineHomeAccount(null);setOfflineHomeDismissed(false)
-    void client.restore().then(p=>{if(active)setProfile(p)},async()=>{
+    setRestoring(true);setError("");setOfflineHomeAccount(null);setOfflineHomeDismissed(false);setOfflineConfirmed(false);setRestoreFailed(false)
+    void client.restore().then(p=>{if(active)setProfile(p)},async(cause)=>{
       if(!active)return
-      setError("Couldn’t reconnect. Check your network and try restoring sign-in.")
+      setRestoreFailed(true)
+      setError(cause instanceof RestoreRequestError?cause.message:"Couldn’t restore your saved sign-in. Try reconnecting.")
+      const state=await Network.getNetworkStateAsync().catch(()=>null)
+      if(!active)return
+      setOfflineConfirmed(state?.isConnected===false)
       // Storage is a returning-device hint, never an authenticated campus session.
       const account=await readOfflineCbtAccount().catch(()=>null)
       if(active&&account)setOfflineHomeAccount(account)
@@ -90,6 +97,29 @@ export function OfficialHub({onReset,openCbtFromPush,openShare,openAiReply}:{onR
     const target=openShare?.target
     if(restoring&&target?.view==="cbt"&&(target.code||target.id))void resolveSharedExam(target).catch(()=>{})
   },[openShare,restoring])
+  // A network handover or return to the app may recover a transient failure.
+  // Use connectivity changes as retry hints, never as proof of authentication.
+  const canReconnect=useRef(false)
+  canReconnect.current=!!client&&!profile&&!restoring&&!busy&&!offlineHomeDismissed&&restoreFailed&&!codeFor&&!needsName&&!offlineView&&!offlineCbtView
+  useEffect(()=>{
+    if(!client)return
+    let alive=true
+    let last:string|undefined
+    const signature=(state:Network.NetworkState)=>[state.type,state.isConnected,state.isInternetReachable].join(":")
+    void Network.getNetworkStateAsync().then(state=>{if(alive&&last===undefined)last=signature(state)}).catch(()=>{})
+    const net=Network.addNetworkStateListener(state=>{
+      const next=signature(state),changed=last!==undefined&&last!==next
+      last=next
+      if(changed&&state.isConnected!==false&&canReconnect.current){canReconnect.current=false;setRestoreTry(n=>n+1)}
+    })
+    let previous=AppState.currentState
+    const app=AppState.addEventListener("change",state=>{
+      const resumed=previous!=="active"&&state==="active"
+      previous=state
+      if(resumed&&canReconnect.current){canReconnect.current=false;setRestoreTry(n=>n+1)}
+    })
+    return()=>{alive=false;net.remove();app.remove()}
+  },[client])
   const content=useMemo(()=>client?.content(),[client])
   const study=useMemo(()=>client?.study(),[client])
   const exams=useMemo(()=>client?{list:(signal:AbortSignal)=>client.exams(signal),page:(...args:Parameters<SchoolGateway["examsPage"]>)=>client.examsPage(...args),attempt:(id:string)=>client.attempt(id),study:client.study()}:null,[client])
@@ -164,8 +194,8 @@ export function OfficialHub({onReset,openCbtFromPush,openShare,openAiReply}:{onR
      (offlineCbtAccount===offlineHomeAccount||hasDownloads))return <SafeAreaView style={s.safe}>
     <ScrollView contentContainerStyle={s.body}>
       <View style={s.downloads}>
-        <Text accessibilityRole="header" style={s.downloadsTitle}>You’re offline</Text>
-        <Text style={s.muted}>Keep studying with what’s saved on this phone. Reconnect to open your full campus dashboard.</Text>
+        <Text accessibilityRole="header" style={s.downloadsTitle}>{offlineConfirmed?"You’re offline":"Couldn’t reconnect"}</Text>
+        <Text style={s.muted}>{offlineConfirmed?"Keep studying with what’s saved on this phone until your connection returns.":error+" You can keep studying with downloaded content while you reconnect."}</Text>
         {offlineCbtAccount===offlineHomeAccount&&<Action label="Open offline CBT" onPress={()=>setOfflineCbtView(true)}/>}
         {hasDownloads&&<Action label="Read downloaded guides" onPress={()=>setOfflineView(true)}/>}
         <Action label="Reconnect" onPress={()=>setRestoreTry(n=>n+1)}/>
