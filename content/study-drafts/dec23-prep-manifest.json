@@ -1,0 +1,935 @@
+{
+  "date": "2026-12-23",
+  "timezone": "Africa/Lagos",
+  "phase": "private prep; never merge or deploy",
+  "reader_mode": "learning_publication_pairs",
+  "sets": [
+    {
+      "lane": "0900",
+      "code": "FUOYE-BCJ 106",
+      "official_title": "Introduction to Multimedia Journalism",
+      "department": "Broadcasting",
+      "exam": "bc010600-1223-4bc1-8106-000000000002",
+      "resource": "bc010600-1223-4bc1-8106-000000000003",
+      "slug": "fuoye-bcj-106-introduction-to-multimedia-journalism",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "bc010600-1223-4bc1-8106-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-broadcasting/",
+      "scope": "Exact FUOYE Broadcasting 100L second semester, 2.0 units, listed. Original representative academic practice, not official past questions.",
+      "questions": 100,
+      "digest": "e27a759e04cd1f7c31c11c16eecd2811",
+      "reader_md5": "efe28f602eff1634f4e683640c585cb7",
+      "offline": {
+        "pack_id": "fuoye-bcj-106-introduction-to-multimedia-journalism-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "8093d7fc05e1452bb3648ce5494970b0",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-broadcasting/",
+          "https://www.unesco.org/mil4teachers/en/module2/unit4",
+          "https://www.unesco.org/en/articles/journalism-fake-news-disinformation",
+          "https://www.w3.org/WAI/media/av/",
+          "https://downloads.bbc.co.uk/academy/youngreporter/Lesson%20Plans%20-%20Lesson%20Five%20-%20Transcript%20English.pdf"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fuoye-bcj-106-introduction-to-multimedia-journalism",
+      "topics": [
+        "Story selection and medium choice",
+        "Reporting workflow and evidence",
+        "Digital text and story architecture",
+        "Photography and visual evidence",
+        "Audio reporting and sound editing",
+        "Video capture and editing",
+        "Data and visual explanation",
+        "Verification of online media",
+        "Ethics, attribution and audience safety",
+        "Mobile publishing, accessibility and audience feedback"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": true,
+        "guide_published": true,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "release_status": "online already published at Dec22 16:07 WAT readback; excluded from tomorrow's fresh private release count"
+    },
+    {
+      "lane": "0900",
+      "code": "CSS 103",
+      "official_title": "Introduction To Law Enforcement",
+      "department": "Criminology and Security Studies",
+      "exam": "c1030000-1223-4c03-8103-000000000002",
+      "resource": "c1030000-1223-4c03-8103-000000000003",
+      "slug": "css-103-introduction-to-law-enforcement",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "c1030000-1223-4c03-8103-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-criminology-and-security-studies/",
+      "scope": "Exact FUOYE Criminology and Security Studies 100L first semester, 2.0 units, compulsory. Original representative academic practice, not official past questions.",
+      "questions": 100,
+      "digest": "a71a0cdfcf3e2503c568789114ab697a",
+      "reader_md5": "bb733febc08e3d18c4e720565867849c",
+      "offline": {
+        "pack_id": "css-103-introduction-to-law-enforcement-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "d386e97f3bc01d18cc122ff929151534",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-criminology-and-security-studies/",
+          "https://www.unodc.org/e4j/en/crime-prevention-criminal-justice/module-5/key-issues/1--policing-in-democracies-and-the-need-for-accountability--integrity--oversight.html",
+          "https://www.unodc.org/e4j/en/crime-prevention-criminal-justice/module-5/key-issues/2--key-mechanisms-and-actors-in-police-accountability-and-oversight.html",
+          "https://unodc.org/documents/justice-and-prison-reform/crimeprevention/PoliceAccountability_Oversight_and_Integrity_10-57991_Ebook.pdf"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/css-103-introduction-to-law-enforcement",
+      "topics": [
+        "Mandate and institutions",
+        "Legality and discretion",
+        "Rights and dignity",
+        "Integrity and ethics",
+        "Community engagement",
+        "Information and evidence",
+        "Accountability and oversight",
+        "Communication and service",
+        "Prevention and coordination",
+        "Evaluation and learning"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": true,
+        "guide_published": true,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "release_status": "online already published at Dec22 16:07 WAT readback; excluded from tomorrow's fresh private release count"
+    },
+    {
+      "lane": "0900",
+      "code": "FIN 301",
+      "official_title": "Monetary and Fiscal Policy",
+      "department": "Banking And Finance",
+      "exam": "37f53a2b-bcdb-442b-9c20-b4f17f30fad2",
+      "resource": "2431c8fc-e791-4de7-bc21-244a910eafa6",
+      "slug": "fin-301-monetary-and-fiscal-policy",
+      "level": 300,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "550fc6dd-e10c-42a8-bbc9-ee863598ef7a"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/",
+      "scope": "Exact FUOYE Banking And Finance 300L first semester, 2.0 units, compulsory. Original representative academic practice, not official past questions.",
+      "questions": 100,
+      "digest": "8ece2ff69c327e3ef7068aadfaeed584",
+      "reader_md5": "ecee78c4dc7dcbc637b9fa23cb776165",
+      "offline": {
+        "pack_id": "fin-301-monetary-and-fiscal-policy-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "87d7810d19d03f5b7a78f28ac314ee20",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-banking-and-finance/",
+          "https://www.cbn.gov.ng/Out/EduSeries/Series9.pdf",
+          "https://www.imf.org/en/Publications/fandd/issues/Series/Back-to-Basics/monetary-policy",
+          "https://www.imf.org/en/publications/fandd/issues/series/back-to-basics/fiscal-policy",
+          "https://www.imf.org/-/media/websites/imf/imported-full-text-pdf/external/pubs/ft/tnm/2014/_tnm1404.pdf"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/fin-301-monetary-and-fiscal-policy",
+      "topics": [
+        "Output gaps and price measures",
+        "Money, bank balance sheets and liquidity",
+        "Monetary tools and operating procedures",
+        "Interest rates, credit and expectations",
+        "Inflation, expectations and supply shocks",
+        "Fiscal instruments and the national accounts",
+        "Fiscal multipliers and automatic stabilizers",
+        "Fiscal balance, debt and sustainability",
+        "Exchange rates, fiscal-monetary interaction and policy mix",
+        "Policy evaluation and evidence"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": true,
+        "guide_published": true,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "release_status": "online already published at Dec22 16:07 WAT readback; excluded from tomorrow's fresh private release count"
+    },
+    {
+      "lane": "0900",
+      "code": "GLY 201",
+      "official_title": "Physical Geology",
+      "department": "Geophysics",
+      "exam": "a6120100-1223-4a01-8201-000000000002",
+      "resource": "a6120100-1223-4a01-8201-000000000003",
+      "slug": "gly-201-physical-geology",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "8a9e9b57-1d90-4534-ba6b-e003d9c6758c"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-geophysics/",
+      "scope": "Exact FUOYE Geophysics 200L first semester, 2.0 units, compulsory. Original representative academic practice, not official past questions.",
+      "questions": 100,
+      "digest": "f9a6721971e0828a2776b045764208b7",
+      "reader_md5": "a370f01eed2b91ee5e889ad81f4ca6ed",
+      "offline": {
+        "pack_id": "gly-201-physical-geology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "ae4d870fc514a427aa364d3f1910ec1d",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-geophysics/",
+          "https://www.usgs.gov/science/science-explorer/minerals/minerals-101",
+          "https://pubs.usgs.gov/of/2005-1294-d/of2005-1294d.pdf",
+          "https://pubs.usgs.gov/pdf/planet.pdf",
+          "https://www.usgs.gov/glossary/earthquake-hazards-program",
+          "https://www.nps.gov/subjects/erosion/about.htm",
+          "https://www.usgs.gov/mission-areas/water-resources/science/groundwater-basics",
+          "https://pubs.usgs.gov/gip/geotime/relative.html"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/gly-201-physical-geology",
+      "topics": [
+        "Earth structure and geological evidence",
+        "Minerals and identification",
+        "Igneous processes",
+        "Sedimentary processes",
+        "Metamorphism",
+        "Tectonic settings and continental change",
+        "Earthquakes, deformation and volcanism",
+        "Weathering, soil and mass movement",
+        "Fluvial, coastal and groundwater systems",
+        "Geologic time and interpretation"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": true,
+        "guide_published": true,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "release_status": "online already published at Dec22 16:07 WAT readback; excluded from tomorrow's fresh private release count"
+    },
+    {
+      "lane": "0900",
+      "code": "YOR 102",
+      "official_title": "Use of Yoruba",
+      "department": "Linguistics and Languages",
+      "exam": "a4d1d564-f3b3-41c8-af20-5251c39ab180",
+      "resource": "79bed5fa-2776-4f01-91e5-ef30b57b66f7",
+      "slug": "yor-102-use-of-yoruba",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "fae69a99-1978-4b72-a747-68c298acd563"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+      "scope": "Exact FUOYE Linguistics and Languages 100L second semester, 2.0 units, listed. Original representative academic practice, not official past questions.",
+      "questions": 100,
+      "digest": "1a42605111056b40ff872cedadeb87fe",
+      "reader_md5": "8f82b8c8c04f6bdd2157800a704fc383",
+      "offline": {
+        "pack_id": "yor-102-use-of-yoruba",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "ff7c6db472642bf4ebea1c4b9d7830ee",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-linguistics-and-languages/",
+          "https://staff.fuoye.edu.ng/staff/profile/69/dr-adejoke-remi-oluwaseyi-paul",
+          "https://coerll.utexas.edu/yemi/",
+          "https://africa.uga.edu/Yoruba/"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/yor-102-use-of-yoruba",
+      "topics": [
+        "Orthography and tone",
+        "Greetings and interaction",
+        "Pronouns",
+        "Clause structure",
+        "Aspect and time",
+        "Negation and questions",
+        "Numbers and trade",
+        "Location and movement",
+        "Reading and written comprehension",
+        "Practical dialogue and register"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": true,
+        "guide_published": true,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "release_status": "online already published at Dec22 16:07 WAT readback; excluded from tomorrow's fresh private release count"
+    },
+    {
+      "lane": "0920",
+      "code": "DTS 204",
+      "official_title": "Statistical Computing Inference and Modelling",
+      "department": "Data Science And Analytics",
+      "exam": "9ca8557c-ac2f-450f-80c4-1037f3950ced",
+      "resource": "e5bd8336-663e-4f37-8773-b1ad3e8c3496",
+      "slug": "dts-204-statistical-computing-inference-and-modelling",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "9a7ac470-9f90-444f-9487-10a64157d0a8"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-data-science-and-analytic/",
+      "scope": "Exact FUOYE Data Science And Analytics 200L second semester, 3.0 units, listed. Original representative academic practice, not official past questions.",
+      "questions": 100,
+      "digest": "a532db4f95e64b0295738944db0fe4f6",
+      "reader_md5": "e98a322ce853fb67e837b641a152c3f5",
+      "offline": {
+        "pack_id": "dts-204-statistical-computing-inference-and-modelling-dec23-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "1dc3f76bb8c24ea2bd3115d12bc223df",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-data-science-and-analytic/",
+          "https://www.itl.nist.gov/div898/handbook/eda/eda.htm",
+          "https://www.itl.nist.gov/div898/handbook/pmd/pmd.htm",
+          "https://www.itl.nist.gov/div898/handbook/"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/dts-204-statistical-computing-inference-and-modelling",
+      "topics": [
+        "Data organisation and reproducibility",
+        "Exploratory statistics and visualisation",
+        "Probability models and distributions",
+        "Sampling distributions and resampling",
+        "Point and interval estimation",
+        "Hypothesis tests and interpretation",
+        "Linear regression and diagnostics",
+        "Generalised linear models and group comparisons",
+        "Validation and prediction",
+        "Statistical algorithms and numerical computation"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": true,
+        "guide_published": true,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "release_status": "online already published at Dec22 16:07 WAT readback; excluded from tomorrow's fresh private release count"
+    },
+    {
+      "lane": "0920",
+      "code": "EDM 113",
+      "official_title": "Use of Computer in Educational Management",
+      "department": "Educational Management",
+      "exam": "ed113000-1223-4123-8113-000000000002",
+      "resource": "ed113000-1223-4123-8113-000000000003",
+      "slug": "edm-113-use-of-computer-in-educational-management",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ed113000-1223-4123-8113-000000000001"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-educational-management/",
+      "scope": "Exact FUOYE Educational Management 100L first semester, 2.0 units, listed. Original representative academic practice, not official past questions.",
+      "questions": 100,
+      "digest": "6219a67cebb3918a1c91f0f5063bfd83",
+      "reader_md5": "6d2b11962dccb9e878801e0943e4ca18",
+      "offline": {
+        "pack_id": "edm-113-use-of-computer-in-educational-management-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "d2395536340a732db15efdfc9eacd876",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-educational-management/",
+          "https://www.unesco.org/en/query-list/e/education-management-information-system",
+          "https://emis.uis.unesco.org/buyers-and-users-guide/",
+          "https://support.microsoft.com/en-us/excel/get-started/overview-of-formulas-in-excel",
+          "https://support.microsoft.com/en-us/excel/get-started/use-the-countif-function-in-microsoft-excel"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/edm-113-use-of-computer-in-educational-management",
+      "topics": [
+        "Computer fundamentals",
+        "Files and document workflows",
+        "Spreadsheets for records",
+        "Databases and EMIS",
+        "Communication and collaboration",
+        "Scheduling and resource allocation",
+        "Data quality and indicators",
+        "Privacy and security",
+        "Backup and continuity",
+        "Reporting and decision support"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": true,
+        "guide_published": true,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "release_status": "online already published at Dec22 16:07 WAT readback; excluded from tomorrow's fresh private release count"
+    },
+    {
+      "lane": "0900",
+      "code": "KHE 108",
+      "official_title": "Basic Principles and Practices of Groundsmanship",
+      "department": "Human Kinetics",
+      "exam": "4e108000-1223-4a20-8108-000000000002",
+      "resource": "4e108000-1223-4a20-8108-000000000003",
+      "slug": "khe-108-basic-principles-and-practices-of-groundsmanship",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/khe-108-basic-principles-and-practices-of-groundsmanship",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "4e108000-1223-4a20-8108-000000000001"
+      ],
+      "questions": 100,
+      "digest": "2451e839ddecb2230fabc89bf3c18658",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "dd3ac2778c6aff9925edad27cf5adf0d",
+      "topics": [
+        "Site inspection and records",
+        "Turf establishment and cover",
+        "Mowing and equipment patterns",
+        "Soil compaction and aeration",
+        "Water and drainage",
+        "Nutrition and turf health",
+        "Traffic, repairs and recovery",
+        "Marking out and dimensional checks",
+        "Equipment, fixtures and field safety",
+        "Maintenance scheduling and evaluation"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-human-kinetics-education/",
+      "scope": "Official exact Human Kinetics 100L second, 2 units compulsory; original sports field assessment, turf care and maintenance planning, not past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "offline": {
+        "pack_id": "khe-108-basic-principles-and-practices-of-groundsmanship-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "95ed978c6d35bb2929efea1e8199000b",
+        "status": "private-verified",
+        "content_sources": [
+          "https://extension.psu.edu/trees-lawns-and-landscaping/turfgrass-and-lawn-care/athletic-fields-and-sports-turf",
+          "https://publications.fifa.com/fr/football-stadiums-guidelines/general-process-guidelines/design/turf-and-pitch-design/"
+        ]
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "BIO 201",
+      "official_title": "Introduction to Genetics",
+      "department": "Biochemistry",
+      "exam": "b1020100-1223-4b01-8201-000000000002",
+      "resource": "b1020100-1223-4b01-8201-000000000003",
+      "slug": "bio-201-introduction-to-genetics",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "7a9deeb5-8c59-4dbb-a617-09f5c37fe699"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-biochemistry/",
+      "scope": "Exact FUOYE Biochemistry 200L first semester, 2.0 units, official page status R (required). Representative original introductory genetics practice, not official past questions; no procedural laboratory or clinical content.",
+      "questions": 100,
+      "digest": "edfcf1530d14197866cbfae1edcfa372",
+      "reader_md5": "ed7115fe7326d0a893abc7f092682dfc",
+      "offline": {
+        "pack_id": "bio-201-introduction-to-genetics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "dbd0c5ffdcb556b87affb239f6b884fb",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-biochemistry/",
+          "https://edm.fuoye.edu.ng/wp-content/uploads/2020/07/BIOCHEMISTRY-handbook.pdf",
+          "https://www.genome.gov/genetics-glossary",
+          "https://openstax.org/books/biology-2e/pages/12-1-mendels-experiments-and-the-laws-of-probability",
+          "https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance",
+          "https://openstax.org/books/biology-2e/pages/13-1-chromosomal-theory-and-genetic-linkage",
+          "https://openstax.org/books/biology-2e/pages/12-chapter-summary",
+          "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code",
+          "https://openstax.org/books/biology-2e/pages/16-1-regulation-of-gene-expression",
+          "https://openstax.org/books/biology-2e/pages/19-1-population-evolution"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/bio-201-introduction-to-genetics",
+      "topics": [
+        "Genes, alleles and phenotype",
+        "Cell division and inheritance",
+        "Single-gene crosses and segregation",
+        "Independent assortment and probability",
+        "Extensions of Mendelian inheritance",
+        "Sex-linked inheritance and pedigrees",
+        "Linkage and recombination mapping",
+        "DNA, gene expression and variation",
+        "Population genetics and allele frequencies",
+        "Quantitative variation and genetic evidence"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": true,
+        "guide_published": true,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "release_status": "online already public at Dec23 07:00 WAT readback; exclude from fresh private release; offline private"
+    },
+    {
+      "lane": "0900",
+      "code": "ABE 302",
+      "official_title": "Engineering Statistics",
+      "department": "Mechanical Engineering",
+      "exam": "ab302000-1223-4ab3-8302-000000000002",
+      "resource": "ab302000-1223-4ab3-8302-000000000003",
+      "slug": "abe-302-engineering-statistics",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/abe-302-engineering-statistics",
+      "level": 300,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "7b1fd931-b92d-4608-b0b7-13db90a64df0"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-mechanical-engineering/",
+      "scope": "Exact FUOYE Mechanical Engineering 300L second semester, three units. Original engineering-statistics representative practice, not official past questions. Computer Engineering also officially lists same code/title/level but separate mapping held for scope verification.",
+      "questions": 100,
+      "digest": "6595899f615dfc7bb595ce59400b89b0",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "477476d9ef661ce66eafe52d9a747864",
+      "topics": [
+        "Data quality and descriptive statistics",
+        "Probability and conditional events",
+        "Discrete and continuous distributions",
+        "Sampling and estimation",
+        "Hypothesis testing",
+        "Correlation and regression",
+        "Design of experiments and ANOVA",
+        "Statistical process control",
+        "Measurement uncertainty and capability",
+        "Reliability and engineering decisions"
+      ],
+      "offline": {
+        "pack_id": "abe-302-engineering-statistics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "c1b8e76cdd70a8f153353a34a5fad856",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-mechanical-engineering/",
+          "https://www.itl.nist.gov/div898/handbook/eda/eda.htm",
+          "https://www.itl.nist.gov/div898/handbook/mpc/mpc.htm",
+          "https://www.itl.nist.gov/div898/handbook/pmd/pmd.htm",
+          "https://www.itl.nist.gov/div898/handbook/pri/pri.htm",
+          "https://www.itl.nist.gov/div898/handbook/pmc/pmc.htm",
+          "https://www.itl.nist.gov/div898/handbook/apr/apr.htm"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
+    },
+    {
+      "lane": "0920",
+      "code": "CSH 301",
+      "official_title": "Arable Crop Production",
+      "department": "Crop Science and Horticulture",
+      "exam": "c5a30100-1223-4c53-8301-000000000002",
+      "resource": "c5a30100-1223-4c53-8301-000000000003",
+      "slug": "csh-301-arable-crop-production",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/csh-301-arable-crop-production",
+      "level": 300,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "fd43996a-9258-4628-9a3f-1fc9531e66ee"
+      ],
+      "source": "https://fuoye.edu.ng/rt-department/department-of-crop-science-and-horticulture/",
+      "scope": "Exact FUOYE Crop Science and Horticulture 300L first semester, two units. Original representative field crop systems, establishment, soil/water, IPM, harvest and decision analysis; not official past questions. WRA same-code catalogue placement held for exact scope review.",
+      "questions": 100,
+      "digest": "cbe4ad23b0a410b9ecd1c4ee33d5310c",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "c9519c5e344f30a274b8ed7b44d8fc12",
+      "topics": [
+        "Arable systems and seasonal crop choice",
+        "Field selection and soil diagnosis",
+        "Seed quality and establishment",
+        "Stand density and canopy management",
+        "Water balance and drainage",
+        "Soil fertility and nutrient budgeting",
+        "Crop rotations and conservation",
+        "Integrated weed, pest and disease management",
+        "Harvest maturity and postharvest quality",
+        "Yield estimation and farm decision-making"
+      ],
+      "offline": {
+        "pack_id": "csh-301-arable-crop-production-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "b8adf081d86c48f8caa9ca99254d7c08",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-crop-science-and-horticulture/",
+          "https://www.fao.org/conservation-agriculture/overview/what-is-conservation-agriculture",
+          "https://www.fao.org/agriculture/crops/thematic-sitemap/theme/compendium/tools-guidelines/what-are-seed-systems/ar",
+          "https://www.fao.org/4/X0490E/x0490e0a.htm",
+          "https://www.fao.org/agriculture/crops/thematic-sitemap/theme/spi/scpi-home/managing-ecosystems/integrated-plant-nutrient-management/ipnm-what/en/",
+          "https://www.fao.org/pest-and-pesticide-management/integrated-pest-management/fao-s-work-on-integrated-pest-management/en",
+          "https://www.fao.org/4/S1250E/S1250E0u.htm",
+          "https://www.fao.org/4/i3228e/i3228e.pdf"
+        ]
+      },
+      "checks": {
+        "exam_published": true,
+        "guide_published": true,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "release_status": "online already public at Dec23 07:00 WAT readback; exclude from fresh private release; offline private"
+    },
+    {
+      "code": "PCT 205",
+      "official_title": "Introduction to Pharmacy",
+      "department": "Doctor of Pharmacy (Pharm.D)",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "1b3135cd-4a32-4a1c-b1d0-ba9b47caf6f6"
+      ],
+      "exam": "9c205000-1223-4a20-8205-000000000002",
+      "resource": "9c205000-1223-4a20-8205-000000000003",
+      "slug": "pct-205-introduction-to-pharmacy",
+      "lane": "0900",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-clinical-pharmacy-and-pharmacy-administration/",
+      "scope": "Exact FUOYE Pharm.D 200L first semester, one unit. Representative original introductory professional principles and systems, not clinical advice or official past questions.",
+      "offline": {
+        "pack_id": "pct-205-introduction-to-pharmacy-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-clinical-pharmacy-and-pharmacy-administration/",
+          "https://prevention.fip.org/publications/good-pharmacy-practice-joint-fip-who-guidelines-on-gpp-standards-for-quality-of-pharmacy-services/",
+          "https://www.fip.org/pharmaceutical-practice-and-the-fip-sections",
+          "https://www.who.int/publications/m/item/trs-1025-annex-7",
+          "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/teachback.html",
+          "https://www.fip.org/pharmacy-practice-research",
+          "https://www.who.int/teams/regulation-prequalification/pharmacovigilance",
+          "https://www.fip.org/access-to-medicines"
+        ],
+        "digest": "169a81b4c6d760ef66248e4fc4b6fbd1"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/pct-205-introduction-to-pharmacy",
+      "topics": [
+        "Pharmacy as a profession",
+        "Workplaces and professional roles",
+        "Medicines and dosage-form vocabulary",
+        "Quality and product life cycle",
+        "Supply, storage and inventory",
+        "Communication and health literacy",
+        "Ethics, confidentiality and accountability",
+        "Medication safety and learning systems",
+        "Evidence, research and pharmacovigilance",
+        "Public health, teamwork and access"
+      ],
+      "questions": 100,
+      "digest": "5e03b30da5221c7ce1d300f1689bf6ed",
+      "reader_md5": "9bb6f9d245a0037cc582c3e52b5c2b91",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": true,
+        "guide_published": true,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "release_status": "online already public at Dec23 07:00 WAT readback; exclude from fresh private release; offline private"
+    },
+    {
+      "lane": "0900",
+      "code": "DSS 101",
+      "official_title": "Introduction to Demography I",
+      "department": "Demography and Social Statistics",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "d5510100-1223-4a10-8101-000000000001"
+      ],
+      "exam": "d5510100-1223-4a10-8101-000000000002",
+      "resource": "d5510100-1223-4a10-8101-000000000003",
+      "slug": "dss-101-introduction-to-demography-i",
+      "source": "https://staff.fuoye.edu.ng/staff/profile/58/prof-sunday-a-adedini",
+      "scope": "FUOYE 2025/26 first-semester DSS 101 title and department corroborated by two official academic staff course listings; 100L code. Credit units and requirement category not specified in those listings, left unknown/listed. Representative introductory demography, not official past questions or full handbook.",
+      "questions": 100,
+      "topics": [
+        "Population, space and time",
+        "Sources of demographic evidence",
+        "Counts, rates and denominators",
+        "Population balancing and change",
+        "Age structure and dependency",
+        "Fertility and reproductive measures",
+        "Mortality, survival and life tables",
+        "Migration, urbanization and distribution",
+        "Demographic transition and projections",
+        "Population evidence, planning and ethics"
+      ],
+      "offline": {
+        "pack_id": "dss-101-introduction-to-demography-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/staff/profile/58/prof-sunday-a-adedini",
+          "https://staff.fuoye.edu.ng/staff/profile/253/dr-christiana-alake-alex-ojei",
+          "https://fuoye.edu.ng/rt-department/department-of-demography-and-social-statistics/",
+          "https://data.un.org/Glossary.aspx?q=population",
+          "https://population.un.org/wpp/",
+          "https://unstats.un.org/unsd/demographic-social/products/dyb/",
+          "https://unstats.un.org/unsd/demographic-social/sconcerns/popsize/"
+        ],
+        "digest": "46e58b26d354e6d54ee6764151728fa1"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/dss-101-introduction-to-demography-i",
+      "digest": "c853e6b5f1f7bca26264d4b92d86e17a",
+      "reader_md5": "40ffc32a44ac8e9ad60b62467b6f3abb",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": true,
+        "guide_published": true,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "release_status": "online already public at Dec23 07:00 WAT readback; exclude from fresh private release; offline private"
+    },
+    {
+      "lane": "0920",
+      "code": "EDT 112",
+      "official_title": "Introduction to Instructional Material Design and Utilization",
+      "department": "Educational Technology",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "ed711200-1223-4a10-8112-000000000001"
+      ],
+      "exam": "ed711200-1223-4a10-8112-000000000002",
+      "resource": "ed711200-1223-4a10-8112-000000000003",
+      "slug": "edt-112-introduction-to-instructional-material-design-and-utilization",
+      "source": "https://staff.fuoye.edu.ng/public/profile_modal.php?id=437",
+      "scope": "Exact FUOYE Education Technology staff course teaching listing EDT 112 second semester; canonical directory Educational Technology, 100-level code. Credit and requirement not supplied; credit null/listed. Representative original academic material design and utilization, not official past questions or full handbook.",
+      "questions": 100,
+      "topics": [
+        "Learning objectives and needs analysis",
+        "Types and selection of instructional materials",
+        "Content design and sequencing",
+        "Print, charts and visual communication",
+        "Models, real objects and local materials",
+        "Audio, video and digital learning resources",
+        "Accessibility and learner variability",
+        "Classroom utilization and facilitation",
+        "Evaluation and formative improvement",
+        "Ethics, open resources and management"
+      ],
+      "offline": {
+        "pack_id": "edt-112-instructional-material-design-and-utilization-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=437",
+          "https://edtech.umbc.edu/teach/materials/",
+          "https://www.cast.org/resources/about-universal-design-for-learning/",
+          "https://www.w3.org/WAI/tutorials/images/",
+          "https://www.w3.org/WAI/test-evaluate/preliminary/",
+          "https://udlguidelines.cast.org/representation/",
+          "https://udlguidelines.cast.org/action-expression/",
+          "https://www.unesco.org/en/open-educational-resources",
+          "https://creativecommons.org/cc-licenses/"
+        ],
+        "digest": "e396fd5d13ae94f861a0ce83e9087090"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/edt-112-introduction-to-instructional-material-design-and-utilization",
+      "digest": "066b223eaaac413f08ee0c807fcf3504",
+      "reader_md5": "660e5a01264fe58754353273b59a12cb",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
+    },
+    {
+      "lane": "0900",
+      "code": "PED 101",
+      "official_title": "Introduction to Primary Education",
+      "department": "Primary Education",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "9ed10100-1223-4a10-8101-000000000001"
+      ],
+      "exam": "9ed10100-1223-4a10-8101-000000000002",
+      "resource": "9ed10100-1223-4a10-8101-000000000003",
+      "slug": "ped-101-introduction-to-primary-education",
+      "source": "https://staff.fuoye.edu.ng/staff/profile/429/mrs-folusade-margaret-akinnaso-olowo",
+      "scope": "Exact official FUOYE staff teaching listing PED 101, 2025/26 first semester; official admissions directory confirms PED Primary Education programme and title explicitly identifies scope, 100-level code. Credit and requirement unspecified; credit null/listed. Representative original introductory education, not official past questions or full curriculum.",
+      "questions": 100,
+      "topics": [
+        "Purpose and place of primary education",
+        "Child development and readiness",
+        "Curriculum, objectives and progression",
+        "Foundational literacy and language",
+        "Foundational numeracy and reasoning",
+        "Child-centred pedagogy and play",
+        "Inclusive and safe classrooms",
+        "Assessment and constructive feedback",
+        "Classroom organization and teacher practice",
+        "Families, communities and school improvement"
+      ],
+      "offline": {
+        "pack_id": "ped-101-introduction-to-primary-education-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/staff/profile/429/mrs-folusade-margaret-akinnaso-olowo",
+          "https://putme.fuoye.edu.ng/utme/",
+          "https://news.fuoye.edu.ng/fuoye-portal-is-open-for-screening-and-admission-into-the-8-newly-approved-programmes/",
+          "https://nerdc.gov.ng/content_manager/new_curriculum_home.html",
+          "https://www.unesco.org/en/quality-learning/foundational",
+          "https://data.unicef.org/resources/the-foundational-learning-skills-module/",
+          "https://www.worldbank.org/en/brief/2022/08/30/teach-helping-countries-track-and-improve-teaching-quality",
+          "https://www.uil.unesco.org/en/inclusive-learning"
+        ],
+        "digest": "6647f4e4151ed8f19fc722155e8da7bd"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ped-101-introduction-to-primary-education",
+      "digest": "bda985e05aa87895517e3ed9a8ce55f3",
+      "reader_md5": "86af457fbdff5203beda762c3cc13a2c",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
+    }
+  ],
+  "lane_counts": {
+    "0900": {
+      "verified_private": 3,
+      "previously_published_online": 7,
+      "target": 10
+    },
+    "0920": {
+      "verified_private": 1,
+      "previously_published_online": 4,
+      "target": 50
+    }
+  },
+  "notes": [
+    "Dec23 exact protected privately staged triplets only; all three flags false. Not published or app-tested. Earlier dates excluded.",
+    "FIN 301 and DTS 204 topic labels aligned to exact existing reader chapter headings before final digest verification; no keys or publication flags changed.",
+    "Next priority: verified clean 100L gaps in additional departments; first-lane remaining 3×100L and 2×200L. Late lane remaining 29×100L,14×200L,5×300/400L. Avoid title/code aliases and stale drafts.",
+    "Dec 22 16:07 WAT exact database reconciliation: all seven previously prepared online pairs now have both flags true, original matching content/reader/pack digests and exact catalogue links; offline flags remain false. These were already public before this preparation pass. Preserve the records and exclude from fresh private candidates, without changing publication or freeze state.",
+    "KHE 108: exact 100/10/20 protected triplet and physical catalogue link independently read back; all flags false, frozen.",
+    "BIO 201: 100/10/20 exact and catalogue linkage verified, first semester unfrozen; collision repair verified, all flags false. Fresh next targets early 5×100L,3×200L,1×300/400L; late 30×100L,14×200L,5×300/400L; preserve prior-public records separately.",
+    "ABE 302 private: exact independently authored 100/10/20, all hashes, required physical catalogue link, freeze and publication flags verified. Fresh early now one 100L and one 300L; target remaining five 100L, three 200L.",
+    "CSH 301 private: exact 100/10/20, balanced keys, no normalized stem collisions across banks, exact physical catalogue link, first semester unfrozen, all flags false. Fresh remaining 0900 5×100L,3×200L; 0920 30×100L,14×200L,4×300/400L.",
+    "Dec 23 midnight WAT: PCT 205 Introduction to Pharmacy, Pharm.D 200L first semester, verified one-unit official listing. 100 original online items, ten worked chapters, 20 independently authored offline items, balanced keys, zero normalized stem collisions, exact readback and catalogue link; three flags false. All twelve records reconciled. Remaining 100L exact candidate gap: listed candidates have cross-code/title aliases and require scope review; no duplicate banks created.",
+    "Dec 23 04:00 WAT: DSS 101 Introduction to Demography I, first-semester 100L, first verified course for Demography and Social Statistics. Title and first semester confirmed by two FUOYE academic staff course listings, no credit-unit guess. Complete private 100/10/20, original balanced keys, zero normalized stem collisions, exact reader, offline and online payloads, physical verified link, all flags false. All thirteen records reconciled. Conflicting titles for DSS 102 held, official department site has template placeholders, no unverified programme claims.",
+    "Dec 23 04:00 WAT: EDT 112 Introduction to Instructional Material Design and Utilization, Educational Technology 100L second semester, official FUOYE staff teaching record, first verified placement for department, credit unknown. Exact protected 100/10/20, separate verified catalogue link and frozen exam, all flags false; all fourteen records reconciled. No collision or duplicate scope found. Next candidate EDT 113 Sustainable Development and Science and Technology first semester confirmed by same FUOYE official staff source, absent from existing CBT as of this pass; recheck before authoring.",
+    "Dec 23 07:00 WAT: PED 101 Introduction to Primary Education, 100L first semester, first verified placement in department. Exact official FUOYE staff teaching listing and PED admission programme title; credit unspecified/null. Protected 100/10/20, all flags false; no normalized stem collisions, full exact readback, physical catalogue link. Among earlier checked records BIO 201, CSH 301, PCT 205 and DSS 101 already show both online flags true; no publication performed by this prep. Preserve and exclude from fresh count, offline remains private. All fifteen records reconciled."
+  ],
+  "incomplete_candidates": []
+}
