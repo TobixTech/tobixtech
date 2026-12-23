@@ -41,10 +41,10 @@
     "android": "expo run:android",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types --test tests/*.test.cjs src/cbt/*.test.mjs src/study/*.test.cjs src/official/*.test.mjs src/updates/*.test.mjs src/account/*.test.mjs src/push/*.test.mjs backend/backend.test.mjs",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types --test tests/*.test.cjs tests/network-restore.test.mjs src/cbt/*.test.mjs src/study/*.test.cjs src/official/*.test.mjs src/updates/*.test.mjs src/account/*.test.mjs src/push/*.test.mjs backend/backend.test.mjs",
     "test:integration": "node scripts/test-with-website.mjs",
     "eas-build-post-install": "node scripts/verify-release-auth.mjs",
-    "test:mobile": "node --experimental-strip-types --test tests/build24.test.cjs tests/official-gateway.test.cjs tests/campus-navigation.test.cjs tests/unibix-motion-and-housing-return.test.cjs tests/accommodation-receipt.test.cjs src/account/profile-model.test.mjs src/cbt/pending-and-push.test.mjs src/study/topic-match.test.cjs src/official/notice-store.test.mjs src/updates/policy.test.mjs"
+    "test:mobile": "node --experimental-strip-types --test tests/build24.test.cjs tests/official-gateway.test.cjs tests/network-restore.test.mjs tests/campus-navigation.test.cjs tests/unibix-motion-and-housing-return.test.cjs tests/accommodation-receipt.test.cjs src/account/profile-model.test.mjs src/cbt/pending-and-push.test.mjs src/study/topic-match.test.cjs src/official/notice-store.test.mjs src/updates/policy.test.mjs"
   },
   "private": true
 }
