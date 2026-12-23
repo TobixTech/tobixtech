@@ -716,11 +716,71 @@
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
       }
+    },
+    {
+      "lane": "0900",
+      "code": "DSS 101",
+      "official_title": "Introduction to Demography I",
+      "department": "Demography and Social Statistics",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "d5510100-1223-4a10-8101-000000000001"
+      ],
+      "exam": "d5510100-1223-4a10-8101-000000000002",
+      "resource": "d5510100-1223-4a10-8101-000000000003",
+      "slug": "dss-101-introduction-to-demography-i",
+      "source": "https://staff.fuoye.edu.ng/staff/profile/58/prof-sunday-a-adedini",
+      "scope": "FUOYE 2025/26 first-semester DSS 101 title and department corroborated by two official academic staff course listings; 100L code. Credit units and requirement category not specified in those listings, left unknown/listed. Representative introductory demography, not official past questions or full handbook.",
+      "questions": 100,
+      "topics": [
+        "Population, space and time",
+        "Sources of demographic evidence",
+        "Counts, rates and denominators",
+        "Population balancing and change",
+        "Age structure and dependency",
+        "Fertility and reproductive measures",
+        "Mortality, survival and life tables",
+        "Migration, urbanization and distribution",
+        "Demographic transition and projections",
+        "Population evidence, planning and ethics"
+      ],
+      "offline": {
+        "pack_id": "dss-101-introduction-to-demography-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/staff/profile/58/prof-sunday-a-adedini",
+          "https://staff.fuoye.edu.ng/staff/profile/253/dr-christiana-alake-alex-ojei",
+          "https://fuoye.edu.ng/rt-department/department-of-demography-and-social-statistics/",
+          "https://data.un.org/Glossary.aspx?q=population",
+          "https://population.un.org/wpp/",
+          "https://unstats.un.org/unsd/demographic-social/products/dyb/",
+          "https://unstats.un.org/unsd/demographic-social/sconcerns/popsize/"
+        ],
+        "digest": "46e58b26d354e6d54ee6764151728fa1"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/dss-101-introduction-to-demography-i",
+      "digest": "c853e6b5f1f7bca26264d4b92d86e17a",
+      "reader_md5": "40ffc32a44ac8e9ad60b62467b6f3abb",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 3,
+      "verified_private": 4,
       "previously_published_online": 5,
       "target": 10
     },
@@ -739,7 +799,8 @@
     "BIO 201: 100/10/20 exact and catalogue linkage verified, first semester unfrozen; collision repair verified, all flags false. Fresh next targets early 5×100L,3×200L,1×300/400L; late 30×100L,14×200L,5×300/400L; preserve prior-public records separately.",
     "ABE 302 private: exact independently authored 100/10/20, all hashes, required physical catalogue link, freeze and publication flags verified. Fresh early now one 100L and one 300L; target remaining five 100L, three 200L.",
     "CSH 301 private: exact 100/10/20, balanced keys, no normalized stem collisions across banks, exact physical catalogue link, first semester unfrozen, all flags false. Fresh remaining 0900 5×100L,3×200L; 0920 30×100L,14×200L,4×300/400L.",
-    "Dec 23 midnight WAT: PCT 205 Introduction to Pharmacy, Pharm.D 200L first semester, verified one-unit official listing. 100 original online items, ten worked chapters, 20 independently authored offline items, balanced keys, zero normalized stem collisions, exact readback and catalogue link; three flags false. All twelve records reconciled. Remaining 100L exact candidate gap: listed candidates have cross-code/title aliases and require scope review; no duplicate banks created."
+    "Dec 23 midnight WAT: PCT 205 Introduction to Pharmacy, Pharm.D 200L first semester, verified one-unit official listing. 100 original online items, ten worked chapters, 20 independently authored offline items, balanced keys, zero normalized stem collisions, exact readback and catalogue link; three flags false. All twelve records reconciled. Remaining 100L exact candidate gap: listed candidates have cross-code/title aliases and require scope review; no duplicate banks created.",
+    "Dec 23 04:00 WAT: DSS 101 Introduction to Demography I, first-semester 100L, first verified course for Demography and Social Statistics. Title and first semester confirmed by two FUOYE academic staff course listings, no credit-unit guess. Complete private 100/10/20, original balanced keys, zero normalized stem collisions, exact reader, offline and online payloads, physical verified link, all flags false. All thirteen records reconciled. Conflicting titles for DSS 102 held, official department site has template placeholders, no unverified programme claims."
   ],
   "incomplete_candidates": []
 }
