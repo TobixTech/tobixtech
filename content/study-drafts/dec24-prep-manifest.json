@@ -52,6 +52,67 @@
       ],
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "checks": {
+        "exam_published": true,
+        "guide_published": true,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "release_status": "online already published before Dec23 16:00 WAT prep; excluded from Dec24 fresh private release count"
+    },
+    {
+      "lane": "0900",
+      "code": "URP 105",
+      "official_title": "Theories & Principles of Economics",
+      "department": "Urban and Regional Planning",
+      "exam": "a1052026-1224-4a10-8105-000000000002",
+      "resource": "a1052026-1224-4a10-8105-000000000003",
+      "slug": "urp-105-theories-and-principles-of-economics",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "f46fb6a4-9cf1-46ac-9aa5-2f864ef9decd"
+      ],
+      "source": "https://staff.fuoye.edu.ng/public/profile_modal.php?id=242",
+      "scope": "Exact FUOYE staff first-semester course teaching record; representative introductory economics with urban and regional planning applications, not official past questions. Credit units unlisted, not inferred.",
+      "questions": 100,
+      "digest": "a6ba3a713e8cc31979988b76f6f2676a",
+      "reader_md5": "0516aa1d861fc1cf5c2227e2d1ece5bd",
+      "offline": {
+        "pack_id": "urp-105-theories-and-principles-of-economics-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "164e717e60816e2f3ca494cf9b900988",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=242",
+          "https://www.imf.org/en/Publications/fandd/issues/Series/Back-to-Basics/supply-and-demand",
+          "https://www.imf.org/en/Publications/fandd/issues/Series/Back-to-Basics/Externalities",
+          "https://www.elibrary.imf.org/view/journals/022/0047/001/article-A017-en.xml",
+          "https://ilostat.ilo.org/methods/concepts-and-definitions/description-labour-force-statistics/",
+          "https://documents1.worldbank.org/curated/en/708141624864417575/pdf/Shifting-the-Mobility-Paradigm-of-Intermediate-Cities-in-Tanzania-Urban-Transport-for-People.pdf",
+          "https://ppp.worldbank.org/sites/default/files/2022-05/handbook-for-economic-analysis-of-water-supply-projects.pdf"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/urp-105-theories-and-principles-of-economics",
+      "topics": [
+        "Scarcity, opportunity cost and economic systems",
+        "Demand, supply and market equilibrium",
+        "Elasticity and market responses",
+        "Consumer choice and household budgets",
+        "Production, costs and firm decisions",
+        "Market structure and competition",
+        "Externalities, public goods and policy",
+        "Urban land, location and transport",
+        "Macroeconomic indicators and employment",
+        "Planning appraisal and distributional equity"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
         "exam_published": false,
         "guide_published": false,
         "offline_published": false,
@@ -63,5 +124,22 @@
       },
       "release_status": "fresh private exact paired reader and independent offline pack verified for Dec24 09:00 WAT"
     }
+  ],
+  "lane_counts": {
+    "0900": {
+      "verified_private": 1,
+      "previously_published_online": 1,
+      "target": 10
+    },
+    "0920": {
+      "verified_private": 0,
+      "previously_published_online": 0,
+      "target": 50
+    }
+  },
+  "notes": [
+    "Dec 23 16:00 WAT: EDT 113 online exam and guide already published before this run; exact hashes and catalog link unchanged, independent pack remains private. Do not republish or count toward fresh private buffer.",
+    "URP 105 exact readback all three flags false; 100 distinct original answered and explained questions with balanced options, 10 substantial worked sections, 20 different offline questions. Full normalized collision guard passed.",
+    "Continue early 1/10 private, late 0/50; select newly verified 100L and 200L gaps in distinct departments. Remaining private target 5×100L,3×200L,1 upper in early lane; late 30/15/5."
   ]
 }
