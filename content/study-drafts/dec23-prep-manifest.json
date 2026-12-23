@@ -525,15 +525,16 @@
       ],
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "checks": {
-        "exam_published": false,
-        "guide_published": false,
+        "exam_published": true,
+        "guide_published": true,
         "offline_published": false,
         "exact_content_readback": true,
         "verified_online_questions": 100,
         "catalog_question_count": 100,
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
-      }
+      },
+      "release_status": "online already public at Dec23 07:00 WAT readback; exclude from fresh private release; offline private"
     },
     {
       "lane": "0900",
@@ -646,15 +647,16 @@
         ]
       },
       "checks": {
-        "exam_published": false,
-        "guide_published": false,
+        "exam_published": true,
+        "guide_published": true,
         "offline_published": false,
         "exact_content_readback": true,
         "verified_online_questions": 100,
         "catalog_question_count": 100,
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
-      }
+      },
+      "release_status": "online already public at Dec23 07:00 WAT readback; exclude from fresh private release; offline private"
     },
     {
       "code": "PCT 205",
@@ -707,15 +709,16 @@
       "reader_md5": "9bb6f9d245a0037cc582c3e52b5c2b91",
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "checks": {
-        "exam_published": false,
-        "guide_published": false,
+        "exam_published": true,
+        "guide_published": true,
         "offline_published": false,
         "exact_content_readback": true,
         "verified_online_questions": 100,
         "catalog_question_count": 100,
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
-      }
+      },
+      "release_status": "online already public at Dec23 07:00 WAT readback; exclude from fresh private release; offline private"
     },
     {
       "lane": "0900",
@@ -767,15 +770,16 @@
       "reader_md5": "40ffc32a44ac8e9ad60b62467b6f3abb",
       "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
       "checks": {
-        "exam_published": false,
-        "guide_published": false,
+        "exam_published": true,
+        "guide_published": true,
         "offline_published": false,
         "exact_content_readback": true,
         "verified_online_questions": 100,
         "catalog_question_count": 100,
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
-      }
+      },
+      "release_status": "online already public at Dec23 07:00 WAT readback; exclude from fresh private release; offline private"
     },
     {
       "lane": "0920",
@@ -838,17 +842,78 @@
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
       }
+    },
+    {
+      "lane": "0900",
+      "code": "PED 101",
+      "official_title": "Introduction to Primary Education",
+      "department": "Primary Education",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "9ed10100-1223-4a10-8101-000000000001"
+      ],
+      "exam": "9ed10100-1223-4a10-8101-000000000002",
+      "resource": "9ed10100-1223-4a10-8101-000000000003",
+      "slug": "ped-101-introduction-to-primary-education",
+      "source": "https://staff.fuoye.edu.ng/staff/profile/429/mrs-folusade-margaret-akinnaso-olowo",
+      "scope": "Exact official FUOYE staff teaching listing PED 101, 2025/26 first semester; official admissions directory confirms PED Primary Education programme and title explicitly identifies scope, 100-level code. Credit and requirement unspecified; credit null/listed. Representative original introductory education, not official past questions or full curriculum.",
+      "questions": 100,
+      "topics": [
+        "Purpose and place of primary education",
+        "Child development and readiness",
+        "Curriculum, objectives and progression",
+        "Foundational literacy and language",
+        "Foundational numeracy and reasoning",
+        "Child-centred pedagogy and play",
+        "Inclusive and safe classrooms",
+        "Assessment and constructive feedback",
+        "Classroom organization and teacher practice",
+        "Families, communities and school improvement"
+      ],
+      "offline": {
+        "pack_id": "ped-101-introduction-to-primary-education-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/staff/profile/429/mrs-folusade-margaret-akinnaso-olowo",
+          "https://putme.fuoye.edu.ng/utme/",
+          "https://news.fuoye.edu.ng/fuoye-portal-is-open-for-screening-and-admission-into-the-8-newly-approved-programmes/",
+          "https://nerdc.gov.ng/content_manager/new_curriculum_home.html",
+          "https://www.unesco.org/en/quality-learning/foundational",
+          "https://data.unicef.org/resources/the-foundational-learning-skills-module/",
+          "https://www.worldbank.org/en/brief/2022/08/30/teach-helping-countries-track-and-improve-teaching-quality",
+          "https://www.uil.unesco.org/en/inclusive-learning"
+        ],
+        "digest": "6647f4e4151ed8f19fc722155e8da7bd"
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ped-101-introduction-to-primary-education",
+      "digest": "bda985e05aa87895517e3ed9a8ce55f3",
+      "reader_md5": "86af457fbdff5203beda762c3cc13a2c",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      }
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 4,
-      "previously_published_online": 5,
+      "verified_private": 3,
+      "previously_published_online": 7,
       "target": 10
     },
     "0920": {
-      "verified_private": 3,
-      "previously_published_online": 2,
+      "verified_private": 1,
+      "previously_published_online": 4,
       "target": 50
     }
   },
@@ -863,7 +928,8 @@
     "CSH 301 private: exact 100/10/20, balanced keys, no normalized stem collisions across banks, exact physical catalogue link, first semester unfrozen, all flags false. Fresh remaining 0900 5×100L,3×200L; 0920 30×100L,14×200L,4×300/400L.",
     "Dec 23 midnight WAT: PCT 205 Introduction to Pharmacy, Pharm.D 200L first semester, verified one-unit official listing. 100 original online items, ten worked chapters, 20 independently authored offline items, balanced keys, zero normalized stem collisions, exact readback and catalogue link; three flags false. All twelve records reconciled. Remaining 100L exact candidate gap: listed candidates have cross-code/title aliases and require scope review; no duplicate banks created.",
     "Dec 23 04:00 WAT: DSS 101 Introduction to Demography I, first-semester 100L, first verified course for Demography and Social Statistics. Title and first semester confirmed by two FUOYE academic staff course listings, no credit-unit guess. Complete private 100/10/20, original balanced keys, zero normalized stem collisions, exact reader, offline and online payloads, physical verified link, all flags false. All thirteen records reconciled. Conflicting titles for DSS 102 held, official department site has template placeholders, no unverified programme claims.",
-    "Dec 23 04:00 WAT: EDT 112 Introduction to Instructional Material Design and Utilization, Educational Technology 100L second semester, official FUOYE staff teaching record, first verified placement for department, credit unknown. Exact protected 100/10/20, separate verified catalogue link and frozen exam, all flags false; all fourteen records reconciled. No collision or duplicate scope found. Next candidate EDT 113 Sustainable Development and Science and Technology first semester confirmed by same FUOYE official staff source, absent from existing CBT as of this pass; recheck before authoring."
+    "Dec 23 04:00 WAT: EDT 112 Introduction to Instructional Material Design and Utilization, Educational Technology 100L second semester, official FUOYE staff teaching record, first verified placement for department, credit unknown. Exact protected 100/10/20, separate verified catalogue link and frozen exam, all flags false; all fourteen records reconciled. No collision or duplicate scope found. Next candidate EDT 113 Sustainable Development and Science and Technology first semester confirmed by same FUOYE official staff source, absent from existing CBT as of this pass; recheck before authoring.",
+    "Dec 23 07:00 WAT: PED 101 Introduction to Primary Education, 100L first semester, first verified placement in department. Exact official FUOYE staff teaching listing and PED admission programme title; credit unspecified/null. Protected 100/10/20, all flags false; no normalized stem collisions, full exact readback, physical catalogue link. Among earlier checked records BIO 201, CSH 301, PCT 205 and DSS 101 already show both online flags true; no publication performed by this prep. Preserve and exclude from fresh count, offline remains private. All fifteen records reconciled."
   ],
   "incomplete_candidates": []
 }
