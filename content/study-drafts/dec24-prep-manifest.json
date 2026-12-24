@@ -944,6 +944,64 @@
         "verified_offline_questions": 20
       },
       "release_status": "Fresh private triplet verified for Dec24 09:00 WAT"
+    },
+    {
+      "lane": "0920",
+      "code": "ELE 203",
+      "official_title": "Media Literacy and Language Learning",
+      "department": "English Language Education",
+      "exam": "e1e20300-1224-4a10-8203-000000000002",
+      "resource": "e1e20300-1224-4a10-8203-000000000003",
+      "slug": "ele-203-media-literacy-and-language-learning",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ele-203-media-literacy-and-language-learning",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "51d4dfe1-fe3b-4f84-b7ee-f75e9c570f27"
+      ],
+      "questions": 100,
+      "digest": "31ddf07cf61fe223edb3768cafec49ed",
+      "reader_md5": "cebdc061fbea9e5205d9fa8f57078989",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/public/profile_modal.php?id=530",
+      "scope": "Exact FUOYE staff teaching list line73, English Language Education 200L first, original media literacy/genres/credibility/multimodal language pedagogy distinct from ELE201/ELE311, not official past questions.",
+      "topics": [
+        "Media literacy and communicative purpose",
+        "Representation, perspective and language",
+        "Evidence, search and source verification",
+        "Disinformation, rumours and digital credibility",
+        "Multimodal and visual meaning",
+        "Media genres, register and discourse",
+        "Listening, speaking and media-based vocabulary",
+        "Media creation and responsible participation",
+        "Lesson design, scaffolding and inclusion",
+        "Reflection, evaluation and classroom projects"
+      ],
+      "offline": {
+        "pack_id": "ele-203-media-literacy-and-language-learning-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "62d254d0f3526347f4dc84b185cfa433",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=530",
+          "https://www.unesco.org/en/articles/media-and-information-literacy-curriculum-teachers?hub=750",
+          "https://www.unesco.org/mil4teachers/en/module6/unit1",
+          "https://www.unesco.org/mil4teachers/en/introduction"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; Dec24 late 200L slot"
     }
   ],
   "lane_counts": {
@@ -954,10 +1012,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 3,
+      "verified_private": 4,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 4
+      "prepared_for_date": 5
     }
   },
   "notes": [
@@ -978,6 +1036,7 @@
     "Dec24 07:18 WAT: AGE208 second-semester 200L late set exact private 100/10/20, frozen; 8/10 early and 4/50 late. No publication.",
     "Dec24 07:19 WAT: PED114 verified new exact Primary Education 100L second-semester placement and private 100/10/20, frozen; 9/10 early and 4/50 late. No publication.",
     "Dec24 07:19 WAT: MTH231 200L first semester exact private 100/10/20; 10/10 early (6×100,3×200,1 upper) and 4/50 late. Initial connector timeouts resolved by guarded private incremental writes with complete exact readback. No publication.",
-    "Dec24 07:19 WAT final reconciliation: all 16 exact hashes and counts match. 10 early fresh were prepared and verified privately (6/3/1), 4 late; however 8 early freshly prepared and 1 late were independently marked online published before release checkpoint. Existing 2 independently public remain excluded. 2 early / 3 late still wholly private; all offline packs remain private. Do not republish already live online sets or count as new private. No prep publication performed. Affected: MAE 101, AGE 102, ELE 201, MAE 102, URP 112, MTH 315, EEE 210, ESM 116, CHM 318."
+    "Dec24 07:19 WAT final reconciliation: all 16 exact hashes and counts match. 10 early fresh were prepared and verified privately (6/3/1), 4 late; however 8 early freshly prepared and 1 late were independently marked online published before release checkpoint. Existing 2 independently public remain excluded. 2 early / 3 late still wholly private; all offline packs remain private. Do not republish already live online sets or count as new private. No prep publication performed. Affected: MAE 101, AGE 102, ELE 201, MAE 102, URP 112, MTH 315, EEE 210, ESM 116, CHM 318.",
+    "Dec24 07:21 WAT: ELE203 first-semester 200L late set exact private 100/10/20, 10 early prepared with 2 entirely private, 5 late prepared with 4 entirely private. No publication."
   ]
 }
