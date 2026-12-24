@@ -11,8 +11,8 @@ export default async function Page() {
   await requireUniBixAdmin()
   const db = createServiceClient()
   const [rounds, archived, launch] = await Promise.all([
-    db.from("unibix_cbt_rounds").select("id,title,state,opens_at,closes_at,duration_seconds,draft_revision,archived_at,ended_at").is("archived_at",null).order("opens_at", { ascending: false }).limit(75),
-    db.from("unibix_cbt_rounds").select("id,title,state,opens_at,closes_at,duration_seconds,draft_revision,archived_at,ended_at").not("archived_at","is",null).order("archived_at",{ascending:false}).limit(75),
+    db.from("unibix_cbt_rounds").select("id,title,state,opens_at,closes_at,duration_seconds,draft_revision,archived_at,ended_at,paused_at,effective_closes_at").is("archived_at",null).order("opens_at", { ascending: false }).limit(75),
+    db.from("unibix_cbt_rounds").select("id,title,state,opens_at,closes_at,duration_seconds,draft_revision,archived_at,ended_at,paused_at,effective_closes_at").not("archived_at","is",null).order("archived_at",{ascending:false}).limit(75),
     readWeeklyLaunch(db),
   ])
   return <main className="space-y-5">
