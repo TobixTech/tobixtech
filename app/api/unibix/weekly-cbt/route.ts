@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server"
 import { createServiceClient } from "@/lib/supabase/service"
 import { mobileIdentity, uidPattern, type MobileIdentity } from "@/lib/unibix/identity"
 import { ownedProfile } from "@/lib/unibix/profile"
+import { projectReleasedStandings } from "@/lib/unibix/weekly-cbt-released"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -90,7 +91,7 @@ export async function POST(request: Request) {
           result = await db.rpc("unibix_cbt_builder_status", {p_round:roundId,p_user:who.userId,p_track:track})
           break
         case "leaderboard":
-          result = await db.rpc("unibix_cbt_builder_leaderboard", {p_round:roundId,p_track:track})
+          result = await db.rpc("unibix_cbt_released_standings", {p_round:roundId,p_track:track})
           break
         case "start":
           result = await db.rpc("unibix_cbt_builder_start", {p_round:roundId,p_user:who.userId,p_track:track,p_session:session})
@@ -119,7 +120,10 @@ export async function POST(request: Request) {
       // Defense in depth: even a future RPC returning extra columns won't expose answer keys.
       const attempt = (a:any) => a ? {deadline:a.deadline,submitted_at:a.submitted_at} : null
       const score = (r:any) => r ? {score:r.score,total:r.total} : null
-      if (body.action === "leaderboard") return reply({standings:Array.isArray(value)?value.map(({place,label,score}:{place:number,label:string,score:number})=>({place,label,score})):null,serverNow})
+      if (body.action === "leaderboard") {
+        const board=projectReleasedStandings(value)
+        return reply({standings:board?.standings??null,serverNow})
+      }
       if (body.action === "status") {
         const r=value.round
         if (!r || r.state==="draft") return reply({error:"No weekly challenge is available."},404)
@@ -138,9 +142,10 @@ export async function POST(request: Request) {
     }
     if (body.trackId !== undefined || body.action === "save" || body.action === "signal") return invalid()
     if (body.action === "leaderboard") {
-      const { data, error } = await db.rpc("unibix_cbt_leaderboard", { p_round: roundId })
+      const { data, error } = await db.rpc("unibix_cbt_released_standings", { p_round: roundId,p_track:null })
       if (error) return unavailable()
-      return reply({ standings: data })
+      const board=projectReleasedStandings(data)
+      return reply({standings:board?.standings??null})
     }
     if (body.action === "status") {
       const { data, error } = await db.from("unibix_cbt_rounds")
