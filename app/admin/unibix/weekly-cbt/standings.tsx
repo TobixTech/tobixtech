@@ -1,6 +1,7 @@
 "use client"
 import {useState} from "react"
-type Status={title:string;state:string;closedByClock:boolean;published:boolean;submissions:number;reward:{giftTitle:string|null;maxWinners:number;awarded:number}|null}
+type Signal={attemptId:string;trackId:string;kind:string;count:number}
+type Status={builder?:{signals:Signal[]}|null;title:string;state:string;closedByClock:boolean;published:boolean;submissions:number;reward:{giftTitle:string|null;maxWinners:number;awarded:number}|null}
 export function WeeklyStandingsAdmin(){
   const [data,setData]=useState<Status|null>(null),[busy,setBusy]=useState(false),[message,setMessage]=useState("")
   async function request(action:string){
@@ -25,11 +26,18 @@ export function WeeklyStandingsAdmin(){
   const style="rounded-lg border px-4 py-2 disabled:opacity-50"
   return <section className="space-y-4">
     <h1 className="text-2xl font-bold">Weekly CBT standings</h1>
-    <p>Review and publish the standings before assigning an airtime Drop to the top scorers.</p>
+    <p>Review and publish standings after the round ends. Legacy rounds can use configured airtime Drops; builder prizes require separate review.</p>
     <button type="button" className={style} disabled={busy} onClick={()=>void run("status")}>Review status</button>
     {data&&<div className="space-y-3 rounded-lg border p-4">
       <h2 className="font-semibold">{data.title}</h2>
       <p>{data.submissions} submitted · {data.published?"Public to eligible students":"Hidden"}</p>
+      {data.builder&&<section className="space-y-2 rounded-xl border border-slate-700 p-3">
+        <h3 className="font-semibold">Challenge integrity review</h3>
+        <p className="text-sm text-slate-300">Signals can reflect ordinary network interruptions or device changes. These are review indicators only, never automatic disqualification.</p>
+        {data.builder.signals.length===0?<p className="text-sm">No review signals recorded.</p>:<ul className="max-h-80 divide-y divide-slate-700 overflow-y-auto">{data.builder.signals.map((signal,i)=><li key={i} className="space-y-1 p-2 text-sm">
+          <span className="block font-medium">{signal.kind.replaceAll("_"," ")} · {signal.count}</span><span className="block break-all text-xs text-slate-300">Attempt {signal.attemptId} · Track {signal.trackId}</span></li>)}</ul>}
+        <p className="text-xs text-slate-300">Automatic airtime awards are disabled for these rounds.</p>
+      </section>}
       {data.published?<button className={style} disabled={busy} onClick={()=>void run("unpublish")}>Withdraw standings</button>:
        <button className={style} disabled={busy||!data.closedByClock||data.state==="draft"} onClick={()=>void run("publish")}>Release standings</button>}
       {data.reward?.awarded?<p>{data.reward.awarded} airtime {data.reward.awarded===1?"Drop":"Drops"} assigned.</p>:
