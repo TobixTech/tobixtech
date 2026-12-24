@@ -15,6 +15,7 @@ const r=(await q("select public.unibix_cbt_builder_create('Fixture round',clock_
 assert.equal((await q("select public.unibix_cbt_builder_read($1) as v",[r]))[0].v.tracks.length,2);
 assert.equal((await q("select public.unibix_select_weekly_round($1) as v",[r]))[0].v,true);
 assert.equal((await q("select count(*)::int n from public.unibix_cbt_builder_pool"))[0].n,84);
+await assert.rejects(q("insert into public.unibix_cbt_builder_pool select track_id,group_no,difficulty,gen_random_uuid(),'synthetic other','other',options,correct_option from public.unibix_cbt_builder_pool limit 1"),/builder_pool_locked/);
 await q("alter table public.unibix_cbt_rounds disable trigger unibix_cbt_guard_round");await q("update public.unibix_cbt_rounds set opens_at=clock_timestamp()-interval '1 second' where id=$1",[r]);await q("alter table public.unibix_cbt_rounds enable trigger unibix_cbt_guard_round");
 let s=(await q("select public.unibix_cbt_builder_start($1,$2,null,'session-a') as v",[r,user]))[0].v;assert.equal(s.questions.length,20);assert.equal(s.questions.some(x=>x.correct_option),false);
 let s2=(await q("select public.unibix_cbt_builder_start($1,$2,null,'session-b') as v",[r,user]))[0].v;assert.deepEqual(s.questions,s2.questions);assert.equal(s.attemptId,s2.attemptId);
