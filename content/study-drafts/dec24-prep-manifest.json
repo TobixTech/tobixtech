@@ -2898,6 +2898,65 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
+    },
+    {
+      "lane": "0920",
+      "code": "EAE 111",
+      "official_title": "Literacy and Vocational Skills for Development",
+      "department": "Adult Education",
+      "exam": "ea111000-1224-4a10-8111-000000000002",
+      "resource": "ea111000-1224-4a10-8111-000000000003",
+      "slug": "eae-111-literacy-and-vocational-skills-for-development",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/eae-111-literacy-and-vocational-skills-for-development",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ea111000-1224-4a10-8111-000000000001"
+      ],
+      "questions": 100,
+      "digest": "e9d83279e83531e59031e7ede0a49813",
+      "reader_md5": "18dbcb3edf7db7dfa8b8d4138bc8269f",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-adult-education/",
+      "scope": "Official Adult Education programme lines381–393 confirms 100L first semester 2-unit elective for Literacy and Vocational Education specialisation. Applied literacy, numeracy, transferable skills and learning evidence, distinct from EAE101/102. Original practice not official past questions.",
+      "topics": [
+        "Literacy and vocational skills as applied capabilities",
+        "Reading instructions and workplace documents",
+        "Written communication and documentation",
+        "Applied numeracy for everyday work learning",
+        "Practical data interpretation and record accuracy",
+        "Workplace digital and information literacy",
+        "Vocational pathways and transferable employability skills",
+        "Skills assessment and evidence of competence",
+        "Integrated literacy instruction and inclusive practice",
+        "Skills development, livelihood outcomes and evaluation"
+      ],
+      "offline": {
+        "pack_id": "eae-111-literacy-and-vocational-skills-for-development-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "bbc89a148bf66f72d01c55640acff592",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-adult-education/",
+          "https://www.unesco.org/en/legal-affairs/recommendation-adult-learning-and-education",
+          "https://www.uil.unesco.org/en/skills-throughout-life",
+          "https://www.ilo.org/topics-and-sectors/skills-and-lifelong-learning/treepedia-training-rural-economic-empowerment/assessing-economic-opportunities-and-training-needs/training-needs-assessment",
+          "https://www.ilo.org/career-development-systems"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot first semester unfrozen"
     }
   ],
   "lane_counts": {
@@ -2908,10 +2967,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 35,
+      "verified_private": 36,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 36
+      "prepared_for_date": 37
     }
   },
   "notes": [
@@ -2958,6 +3017,7 @@
     "Dec24 prep: EDM102 and CSS101 independently verified new 100L private 100/10/20. EDM102 current title/second semester corroborated by departmental table and current lecturer, historical conflict documented. 10 early and 33 late prepared (13×100L,15×200L,5×upper). No publication.",
     "Dec24 prep: ENG104 verified exact new 100L private 100/10/20, current official title; second semester frozen. 10 early and 34 late prepared. No publication.",
     "Dec24 prep: EDT102 verified exact new 100L private 100/10/20, abbreviated official title preserved and second semester frozen. 10 early and 35 late prepared. No publication.",
-    "Dec24 prep: ATR102 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 36 late prepared; prior REL113 held due existing published offline pack. No publication."
+    "Dec24 prep: ATR102 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 36 late prepared; prior REL113 held due existing published offline pack. No publication.",
+    "Dec24 prep: EAE111 verified exact new 100L private 100/10/20, first semester elective unfrozen. 10 early and 37 late prepared. No publication."
   ]
 }
