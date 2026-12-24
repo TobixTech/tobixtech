@@ -19,7 +19,9 @@ const render=(round,selected)=>renderToStaticMarkup(React.createElement(WeeklyCh
 let html=render({...base,state:"open"},id)
 assert.match(html,/Scheduled · not yet open/);assert.match(html,/Cancel schedule/);assert.doesNotMatch(html,/Delete draft/)
 html=render({...base,state:"open"},null);assert.match(html,/Upcoming · not selected · protected/);assert.doesNotMatch(html,/Cancel schedule/)
-html=render({...base,state:"open",opens_at:"2026-12-23T08:00:00Z"},id);assert.match(html,/Open · protected/);assert.match(html,/End running challenge/);assert.match(html,/Student submissions/);assert.doesNotMatch(html,/Cancel schedule/)
+html=render({...base,state:"open",opens_at:"2026-12-23T08:00:00Z"},id);assert.match(html,/Open · protected/);assert.match(html,/End permanently/);assert.match(html,/Pause challenge/);assert.match(html,/Student submissions/);assert.doesNotMatch(html,/Cancel schedule/)
+html=render({...base,state:"open",paused_at:serverNow,opens_at:"2026-12-23T08:00:00Z"},id);assert.match(html,/Resume challenge/);assert.doesNotMatch(html,/Pause challenge/);
+html=render({...base,state:"open",opens_at:"2026-12-23T08:00:00Z",closes_at:"2026-12-23T09:00:00Z"},id);assert.match(html,/Reopen same challenge/);
 html=render({...base,state:"closed",closes_at:"2026-12-23T08:00:00Z"},null);assert.match(html,/Closed · protected/);assert.doesNotMatch(html,/Delete draft/)
 html=render({...base,state:"draft"},null);assert.match(html,/Edit draft/);assert.match(html,/Schedule challenge/);assert.match(html,/Delete draft \(Archive\)/)
 html=render({...base,state:"draft",archived_at:serverNow},null);assert.match(html,/Archived drafts/);assert.match(html,/Restore draft/);assert.doesNotMatch(html,/Edit draft|Schedule challenge|Delete draft/)
@@ -37,6 +39,7 @@ const req=(body,origin="https://test.local")=>new Request("https://test.local/ap
  r=await POST(req({action:"schedule",id}));assert.equal(r.status,400);assert.equal(calls.length,0)
  r=await POST(req({action:"end",id,revision:3}));assert.equal(r.status,400);assert.equal(calls.length,0)
  r=await POST(req({action:"end",id,revision:3,confirm:true}));assert.equal(r.status,200);assert.deepEqual(calls.pop(),["unibix_cbt_end_round",{p_round:id,p_revision:3}])
+ for(const action of ["pause","resume","reopen"]){r=await POST(req({action,id,revision:3,confirm:true,...(action==="reopen"?{minutes:10}:{})}));assert.equal(r.status,200);assert.deepEqual(calls.pop(),["unibix_cbt_pause_manage",{p_actor:id,p_round:id,p_revision:3,p_action:action,p_minutes:action==="reopen"?10:null}])}
  for(const action of ["schedule","unschedule","archive","restore"]){
    r=await POST(req({action,id,revision:3}));assert.equal(r.status,200)
    assert.deepEqual(await r.json(),{round:replyRound})

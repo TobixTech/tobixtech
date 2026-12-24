@@ -26,7 +26,7 @@ export function ChallengeHero({round, now, paused=false}:{round:PublicRound|null
     </div>
     <div className={styles.heroFooter}>
       <CalendarDays size={19} aria-hidden="true"/>
-      <div><strong>{showRound?(phase==="upcoming"?"Opens":phase==="ended"?"Round closed":phase==="entry-closed"?"New entry closed":"Closes"):"Ready for the next challenge?"}</strong><span>{showRound?wat(phase==="upcoming"?round.opens_at:phase==="ended"&&round.ended_at?round.ended_at:round.closes_at):"Practice now. Come back when a new round is announced."}</span></div>
+      <div><strong>{showRound?(phase==="paused"?"Challenge paused":phase==="upcoming"?"Opens":phase==="ended"?"Round closed":phase==="entry-closed"?"New entry closed":"Closes"):"Ready for the next challenge?"}</strong><span>{showRound?(phase==="paused"?"Timers frozen until staff resumes.":wat(phase==="upcoming"?round.opens_at:phase==="ended"&&round.ended_at?round.ended_at:round.closes_at)):"Practice now. Come back when a new round is announced."}</span></div>
       {showRound&&phase==="open"?<span className={styles.liveTag}>LIVE</span>:null}
     </div>
   </header>

@@ -13,6 +13,7 @@ const unavailable = () => reply({ error: "The challenge is unavailable right now
 const invalid = () => reply({ error: "Invalid challenge request." }, 400)
 const errors: Record<string, [string, number]> = {
   round_not_open: ["The challenge is not open.", 409],
+  round_paused: ["The challenge is paused. Your remaining time is frozen; wait for staff to resume.", 409],
   entry_closed: ["There is no longer enough time to start a new attempt.", 409],
   attempt_finished: ["This attempt has already ended.", 409],
   attempt_closed: ["This attempt has expired.", 409],
@@ -122,7 +123,7 @@ export async function POST(request: Request) {
       if (body.action === "status") {
         const r=value.round
         if (!r || r.state==="draft") return reply({error:"No weekly challenge is available."},404)
-        return reply({round:{id:r.id,title:r.title,state:r.state,opens_at:r.opens_at,closes_at:r.closes_at,ended_at:r.ended_at,duration_seconds:r.duration_seconds,questionCount:r.questionCount},
+        return reply({round:{id:r.id,title:r.title,state:r.state,opens_at:r.opens_at,closes_at:r.closes_at,ended_at:r.ended_at,paused_at:r.paused_at,scheduled_closes_at:r.scheduled_closes_at,duration_seconds:r.duration_seconds,questionCount:r.questionCount},
           requiresTrackSelection:true,trackId:value.trackId,attempt:attempt(value.attempt),leaderboardReleased:value.leaderboardReleased===true,
           result:value.leaderboardReleased===true?score(value.result):null,
           tracks:Array.isArray(value.tracks)?value.tracks.map((t:any)=>({id:t.id,title:t.title,kind:t.kind,prizeEligible:t.prizeEligible,questionCount:t.questionCount,duration_seconds:t.duration_seconds,attempt:attempt(t.attempt),result:value.leaderboardReleased===true?score(t.result):null})):[],serverNow})
@@ -143,13 +144,13 @@ export async function POST(request: Request) {
     }
     if (body.action === "status") {
       const { data, error } = await db.from("unibix_cbt_rounds")
-        .select("id,title,state,opens_at,closes_at,duration_seconds,ended_at").eq("id", roundId).maybeSingle()
+        .select("id,title,state,opens_at,closes_at,duration_seconds,ended_at,paused_at,effective_closes_at").eq("id", roundId).maybeSingle()
       if (error) return unavailable()
       if (!data || data.state === "draft") return reply({ error: "No weekly challenge is available." }, 404)
       const now = new Date()
       const [attempt, released] = await Promise.all([
         db.from("unibix_cbt_round_attempts").select("deadline,submitted_at,score").eq("round_id", roundId).eq("user_id", who.userId).maybeSingle(),
-        data.state === "closed" && Date.parse(data.ended_at ?? data.closes_at) <= now.getTime()
+        data.state === "closed" && Date.parse(data.ended_at ?? data.effective_closes_at ?? data.closes_at) <= now.getTime()
           ? db.from("unibix_cbt_leaderboard_releases").select("round_id").eq("round_id", roundId).lte("released_at", now.toISOString()).maybeSingle()
           : Promise.resolve({ data: null, error: null }),
       ])
@@ -162,7 +163,11 @@ export async function POST(request: Request) {
         if (bank.error || !bank.count) return unavailable()
         result = { score: ownerAttempt.score, total: bank.count }
       }
-      return reply({ round: data, attempt: ownerAttempt ? { deadline: ownerAttempt.deadline, submitted_at: ownerAttempt.submitted_at } : null,
+      const paused=data.paused_at!=null&&data.state==="open"
+      const freezeOffset=paused?Math.max(0,now.getTime()-Date.parse(data.paused_at)):0
+      const close=new Date(Date.parse(data.effective_closes_at??data.closes_at)+freezeOffset).toISOString()
+      const round={id:data.id,title:data.title,state:paused?"paused":data.state,opens_at:data.opens_at,closes_at:close,scheduled_closes_at:data.closes_at,ended_at:data.ended_at,paused_at:data.paused_at,duration_seconds:data.duration_seconds}
+      return reply({ round, attempt: ownerAttempt ? { deadline: ownerAttempt.submitted_at?ownerAttempt.deadline:new Date(Date.parse(ownerAttempt.deadline)+freezeOffset).toISOString(), submitted_at: ownerAttempt.submitted_at } : null,
         leaderboardReleased, result, serverNow: now.toISOString() })
     }
     let result
