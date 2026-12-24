@@ -122,7 +122,7 @@ export async function POST(request: Request) {
       if (body.action === "status") {
         const r=value.round
         if (!r || r.state==="draft") return reply({error:"No weekly challenge is available."},404)
-        return reply({round:{id:r.id,title:r.title,state:r.state,opens_at:r.opens_at,closes_at:r.closes_at,duration_seconds:r.duration_seconds,questionCount:r.questionCount},
+        return reply({round:{id:r.id,title:r.title,state:r.state,opens_at:r.opens_at,closes_at:r.closes_at,ended_at:r.ended_at,duration_seconds:r.duration_seconds,questionCount:r.questionCount},
           requiresTrackSelection:true,trackId:value.trackId,attempt:attempt(value.attempt),leaderboardReleased:value.leaderboardReleased===true,
           result:value.leaderboardReleased===true?score(value.result):null,
           tracks:Array.isArray(value.tracks)?value.tracks.map((t:any)=>({id:t.id,title:t.title,kind:t.kind,prizeEligible:t.prizeEligible,questionCount:t.questionCount,duration_seconds:t.duration_seconds,attempt:attempt(t.attempt),result:value.leaderboardReleased===true?score(t.result):null})):[],serverNow})
@@ -143,13 +143,13 @@ export async function POST(request: Request) {
     }
     if (body.action === "status") {
       const { data, error } = await db.from("unibix_cbt_rounds")
-        .select("id,title,state,opens_at,closes_at,duration_seconds").eq("id", roundId).maybeSingle()
+        .select("id,title,state,opens_at,closes_at,duration_seconds,ended_at").eq("id", roundId).maybeSingle()
       if (error) return unavailable()
       if (!data || data.state === "draft") return reply({ error: "No weekly challenge is available." }, 404)
       const now = new Date()
       const [attempt, released] = await Promise.all([
         db.from("unibix_cbt_round_attempts").select("deadline,submitted_at,score").eq("round_id", roundId).eq("user_id", who.userId).maybeSingle(),
-        data.state === "closed" && Date.parse(data.closes_at) <= now.getTime()
+        data.state === "closed" && Date.parse(data.ended_at ?? data.closes_at) <= now.getTime()
           ? db.from("unibix_cbt_leaderboard_releases").select("round_id").eq("round_id", roundId).lte("released_at", now.toISOString()).maybeSingle()
           : Promise.resolve({ data: null, error: null }),
       ])
