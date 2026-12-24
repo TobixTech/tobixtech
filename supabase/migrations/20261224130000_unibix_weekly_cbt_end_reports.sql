@@ -64,6 +64,7 @@ begin
  if old.state='open' and (new.state<>'closed' or
    (new.id,new.slug,new.title,new.opens_at,new.closes_at,new.duration_seconds) is distinct from
    (old.id,old.slug,old.title,old.opens_at,old.closes_at,old.duration_seconds)) then raise exception 'round_locked';end if;
+ if old.state='open' and new.state='closed' and clock_timestamp()<old.closes_at then raise exception 'round_not_ended';end if;
  if old.state='draft' then
   if new.state='closed' then raise exception 'invalid_round_transition';end if;
   if new.state='open' then
