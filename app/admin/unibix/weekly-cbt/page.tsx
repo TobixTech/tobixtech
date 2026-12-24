@@ -10,8 +10,9 @@ export const dynamic = "force-dynamic"
 export default async function Page() {
   await requireUniBixAdmin()
   const db = createServiceClient()
-  const [rounds, launch] = await Promise.all([
-    db.from("unibix_cbt_rounds").select("id,title,state,opens_at,closes_at,duration_seconds").order("opens_at", { ascending: false }).limit(75),
+  const [rounds, archived, launch] = await Promise.all([
+    db.from("unibix_cbt_rounds").select("id,title,state,opens_at,closes_at,duration_seconds,draft_revision,archived_at").is("archived_at",null).order("opens_at", { ascending: false }).limit(75),
+    db.from("unibix_cbt_rounds").select("id,title,state,opens_at,closes_at,duration_seconds,draft_revision,archived_at").not("archived_at","is",null).order("archived_at",{ascending:false}).limit(75),
     readWeeklyLaunch(db),
   ])
   return <main className="space-y-5">
@@ -20,8 +21,8 @@ export default async function Page() {
       <p className="text-slate-300">Select verified practice banks and define one official mixed challenge plus optional subject tracks. Save privately, schedule to lock the pools, then open from feature controls. Legacy manual rounds remain available.</p>
       <Link href="/admin/unibix/features" className="text-cyan-200 underline">Student access is {launch.enabled ? "active" : "paused"}</Link>
     </header>
-    {rounds.error ? <p role="alert">Couldn’t load challenges.</p>
-      : <WeeklyChallengeEditor rounds={rounds.data} selected={launch.roundId}/>}
+    {rounds.error||archived.error ? <p role="alert">Couldn’t load challenges.</p>
+      : <WeeklyChallengeEditor rounds={[...rounds.data,...archived.data]} selected={launch.roundId} serverNow={new Date().toISOString()}/>}
     <WeeklyStandingsAdmin key={launch.roundId}/>
   </main>
 }
