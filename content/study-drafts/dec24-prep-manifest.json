@@ -2152,6 +2152,67 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
+    },
+    {
+      "lane": "0920",
+      "code": "APH 202",
+      "official_title": "Principles of Animal Production",
+      "department": "Water Resources Management And Agrometeorology",
+      "exam": "af020200-1224-4a10-8202-000000000002",
+      "resource": "af020200-1224-4a10-8202-000000000003",
+      "slug": "aph-202-principles-of-animal-production",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/aph-202-principles-of-animal-production",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "8a9a98d2-97e4-41bd-8441-4daf12838364"
+      ],
+      "questions": 100,
+      "digest": "87effac8ea98bc541fde03a2b9367633",
+      "reader_md5": "3cbb8cd06676893d70e67359d93e7a6f",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://wra.fuoye.edu.ng/programs/",
+      "scope": "Official WRA programme verifies 200L second semester 2 credits; official AEE corroborates identical placement, not linked separately. Conceptual livestock systems, feeding, welfare, farm records and stewardship; no clinical or hazardous procedures. Original practice, not official past questions.",
+      "topics": [
+        "Livestock production systems and objectives",
+        "Species, breeds and adaptation",
+        "Feeding principles and nutrient roles",
+        "Digestive categories and feed resources",
+        "Housing, welfare and humane management",
+        "Basic health awareness and biosecurity concepts",
+        "Growth, reproductive concepts and productivity records",
+        "Farm records and enterprise economics",
+        "Climate, water and environmental stewardship",
+        "Enterprise products, quality and responsible decisions"
+      ],
+      "offline": {
+        "pack_id": "aph-202-principles-of-animal-production-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "82c3544ebbe3719f77ccd0736f60b1cc",
+        "status": "private-verified",
+        "content_sources": [
+          "https://wra.fuoye.edu.ng/programs/",
+          "https://aee.fuoye.edu.ng/programs/",
+          "https://www.fao.org/4/y0501e/y0501e03.htm",
+          "https://www.woah.org/fileadmin/Home/eng/Health_standards/tahc/2024/en_chapitre_aw_introduction.htm",
+          "https://www.fao.org/partnerships/leap/news-and-events/news/detail/the-leap-guidelines--a-reference-tool-cited-by-the-fao-s-state-of-food-and-agriculture-2020/",
+          "https://extension.psu.edu/budgeting-for-agricultural-decision-making",
+          "https://www.accessibility.extension.msstate.edu/publications/feedstuffs-for-beef-cattle"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 200L slot second semester frozen"
     }
   ],
   "lane_counts": {
@@ -2162,10 +2223,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 23,
+      "verified_private": 24,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 24
+      "prepared_for_date": 25
     }
   },
   "notes": [
@@ -2203,6 +2264,7 @@
     "Dec24 prep: MTE204 verified exact private 100/10/20, second semester frozen. 10 early and 21 late prepared. No publication.",
     "Dec24 prep: URP218 verified exact private 100/10/20, second semester frozen. 10 early and 22 late prepared. No publication.",
     "Dec24 prep: HTM102 verified exact new 100L late private 100/10/20, second semester frozen. All 35 rows independently reconciled exact hashes/counts and unchanged prior publication flags. 10 early and 23 late prepared. No publication.",
-    "Dec24 prep: PCS104 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 24 late prepared. No publication."
+    "Dec24 prep: PCS104 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 24 late prepared. No publication.",
+    "Dec24 prep: APH202 verified exact private 100/10/20, second semester frozen. 10 early and 25 late prepared. No publication."
   ]
 }
