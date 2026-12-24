@@ -887,11 +887,68 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack; new catalogue placement, frozen second semester"
+    },
+    {
+      "lane": "0900",
+      "code": "MTH 231",
+      "official_title": "Probability II",
+      "department": "Mathematics",
+      "exam": "a2312026-1224-4a10-8231-000000000002",
+      "resource": "a2312026-1224-4a10-8231-000000000003",
+      "slug": "mth-231-probability-ii",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "9ca0366f-5aed-4627-a73a-1f08f98644fb"
+      ],
+      "source": "https://staff.fuoye.edu.ng/public/profile_modal.php?id=656",
+      "scope": "Official FUOYE 2026/2027 first semester teaching listing line71; cross-listed STA211/MTH231/STA217, no prior bank or pack under these aliases. Credit unlisted. Original representative practice, not official past questions or complete syllabus.",
+      "questions": 100,
+      "digest": "96b63b6bb85efdb31483f50fefb479dd",
+      "reader_md5": "df43fa5ece427dab18f3ee8c99a839ac",
+      "offline": {
+        "pack_id": "mth-231-probability-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "aac5c58312e143a40da87feb6fe1c695",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=656",
+          "https://online.stat.psu.edu/stat414/",
+          "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/resources/lecture-notes/"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/mth-231-probability-ii",
+      "topics": [
+        "Conditional probability and Bayes",
+        "Discrete random variables and CDFs",
+        "Continuous random variables",
+        "Discrete distributions",
+        "Continuous distributions",
+        "Joint and marginal distributions",
+        "Expectation and covariance",
+        "Transformations",
+        "Generating functions",
+        "Probability inequalities and limit theorems"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "release_status": "Fresh private triplet verified for Dec24 09:00 WAT"
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 9,
+      "verified_private": 10,
       "previously_published_online": 2,
       "target": 10
     },
@@ -917,6 +974,7 @@
     "Dec24 07:16 WAT: LPT203 Law first-semester 200L late set exact private 100/10/20; 8/10 early and 2/50 late. No publication.",
     "Dec24 07:16 WAT: ELE311 first-semester 300L late set exact private 100/10/20; 8/10 early and 3/50 late. No publication.",
     "Dec24 07:18 WAT: AGE208 second-semester 200L late set exact private 100/10/20, frozen; 8/10 early and 4/50 late. No publication.",
-    "Dec24 07:19 WAT: PED114 verified new exact Primary Education 100L second-semester placement and private 100/10/20, frozen; 9/10 early and 4/50 late. No publication."
+    "Dec24 07:19 WAT: PED114 verified new exact Primary Education 100L second-semester placement and private 100/10/20, frozen; 9/10 early and 4/50 late. No publication.",
+    "Dec24 07:19 WAT: MTH231 200L first semester exact private 100/10/20; 10/10 early (6×100,3×200,1 upper) and 4/50 late. Initial connector timeouts resolved by guarded private incremental writes with complete exact readback. No publication."
   ]
 }
