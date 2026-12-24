@@ -1,3 +1,5 @@
+import Link from "next/link"
+import { Trophy } from "lucide-react"
 import { StudyPartnerEntry } from "@/components/study-partner-entry"
 import { UniBixStudyRecommendation } from "@/components/unibix-study-recommendation"
 import { launchEnabled } from "@/lib/unibix/launch-controls"
@@ -43,9 +45,14 @@ export const dynamic = "force-dynamic"
 
 export default async function Page() {
   const [exams, departmentOptions, weekly] = await Promise.all([listPublishedExams(), listDepartmentNames(), launchEnabled("weeklyCbt").catch(()=>false)])
-  return <>
-    <StudyPartnerEntry/><div className="px-4"><UniBixStudyRecommendation activity="practice"/></div>
-    {weekly && <div className="mx-auto max-w-5xl px-4 py-3"><a href="/weekly-cbt" className="font-semibold underline">Weekly CBT challenge</a></div>}
-    <ExamPracticeClient initialExams={exams} departmentOptions={departmentOptions} contributionsEnabled={process.env.LEARNING_CONTRIBUTIONS_ENABLED === "true"} />
-  </>
+  return <ExamPracticeClient
+    initialExams={exams}
+    departmentOptions={departmentOptions}
+    contributionsEnabled={process.env.LEARNING_CONTRIBUTIONS_ENABLED === "true"}
+    studyTools={<>
+      <StudyPartnerEntry compact />
+      {weekly && <Link href="/weekly-cbt" prefetch={false} className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl border border-cyan-600/25 bg-cyan-500/5 px-3 text-xs font-semibold text-cyan-800 hover:bg-cyan-500/10 focus-visible:outline-2 focus-visible:outline-cyan-500 dark:text-cyan-200"><Trophy aria-hidden="true" size={16} className="shrink-0"/>Weekly CBT</Link>}
+      <UniBixStudyRecommendation activity="practice" compact />
+    </>}
+  />
 }
