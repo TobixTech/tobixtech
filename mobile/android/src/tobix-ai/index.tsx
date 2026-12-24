@@ -13,6 +13,7 @@ import {creditBalance,creditLabel,type AiCreditBalance} from "./credits"
 import {usePlanLimit} from "../account/limit-modal"
 import { Icon } from "../ui"
 import { RichText } from "../ui-rich-text"
+import type { ChatLink } from "../rich-text-model"
 import { UnibixLoader } from "../unibix-loader"
 import { cancelReadingReminder, formatReadingReminder, listReadingReminders, parseReadingReminder, replaceReadingReminder, scheduleReadingReminder, type ScheduledStudyReminder } from "./reminders"
 import type {ReplyDelivery} from "./use-reply-delivery"
@@ -22,14 +23,14 @@ import { aiContext, aiError, aiMessage, aiMessageLimit, aiReply, type AiTurn } f
 
 export type TobixAiRequest = (action: "tobix-ai-chat", body: Record<string, unknown>, signal?: AbortSignal, preview?:(text:string)=>void) => Promise<unknown>
 type Section = "rooms" | "cbt" | "study" | "news"
-type Props = { question?:string; accountEmail: string; memoryProfile:MemoryProfile; request: TobixAiRequest; creditSource?:SchoolGateway; delivery?:ReplyDelivery; onChatVisibility?:(value:boolean)=>void; selectedReplyId?:string; onBack: () => void; housingAvailable?: boolean; onOpenSection?: (section: Section) => void }
+type Props = { question?:string; accountEmail: string; memoryProfile:MemoryProfile; request: TobixAiRequest; creditSource?:SchoolGateway; delivery?:ReplyDelivery; onChatVisibility?:(value:boolean)=>void; selectedReplyId?:string; onBack: () => void; housingAvailable?: boolean; onOpenSection?: (section: Section) => void; onOpenResource?: (path: string) => boolean }
 const suggestedPrompts = [
   {label:"Compare off-campus rooms",question:"What should I check before choosing an off-campus room near FUOYE?"},
   {label:"Make a study plan",question:"Help me make a practical one-week study plan for my courses."},
   {label:"Set a study reminder",question:"Remind me to read tomorrow at 7 pm"},
   {label:"Find campus updates",question:"How do I find and confirm the latest FUOYE campus updates?"},
 ]
-export function TobixAiScreen({ question, accountEmail, memoryProfile, request, creditSource, delivery, onChatVisibility, selectedReplyId, onBack, onOpenSection, housingAvailable = false }: Props) {
+export function TobixAiScreen({ question, accountEmail, memoryProfile, request, creditSource, delivery, onChatVisibility, selectedReplyId, onBack, onOpenSection, onOpenResource, housingAvailable = false }: Props) {
   const db=useSQLiteContext()
   const showLimit=usePlanLimit()
   const [credits,setCredits]=useState<AiCreditBalance|undefined>(undefined)
@@ -108,12 +109,26 @@ export function TobixAiScreen({ question, accountEmail, memoryProfile, request, 
   const [epoch, setEpoch] = useState(0)
   const inflight = useRef<AbortController | null>(null)
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null)
+  const followLatest = useRef(true)
   const input = useRef<ComponentRef<typeof TextInput>>(null)
 
   function cancel() {
     const controller = inflight.current
     inflight.current = null
     controller?.abort()
+  }
+
+  function openLink(link: ChatLink) {
+    if (link.resourcePath) {
+      if (onOpenResource?.(link.resourcePath)) { cancel(); return }
+      setNotice("This resource is not available in UniBix right now. Try opening the CBT or Study library.")
+      return
+    }
+    // Never launch a website automatically from an AI-generated reply.
+    Alert.alert("Open in browser?", link.host, [
+      {text:"Cancel", style:"cancel"},
+      {text:"Open website", onPress:()=>void Linking.openURL(link.url).catch(()=>setNotice("Couldn’t open this website."))},
+    ])
   }
 
   const handledReply=useRef("")
@@ -212,6 +227,7 @@ export function TobixAiScreen({ question, accountEmail, memoryProfile, request, 
   function newChat() {
     if (queued || savingRef.current || historyLock.current || unsaved) return
     cancel()
+    followLatest.current = true
     setEpoch(v => v + 1)
     setDraft("")
     setCurrent(null)
@@ -277,6 +293,7 @@ export function TobixAiScreen({ question, accountEmail, memoryProfile, request, 
               setNeedsReminderTime(false)
               setReminderSaved("")
               setNotice("")
+              followLatest.current = true
               setEpoch(value => value + 1)
             }
           } catch {
@@ -339,6 +356,7 @@ export function TobixAiScreen({ question, accountEmail, memoryProfile, request, 
     const controller = new AbortController()
     inflight.current = controller
     setDraft("")
+    followLatest.current = true
     setPending(clean)
     showPreview("")
     setWaiting(true)
@@ -410,8 +428,11 @@ export function TobixAiScreen({ question, accountEmail, memoryProfile, request, 
     </View>
     {panel === "chat" && <>
     <ScrollView key={epoch} ref={scroll} style={styles.scroll} keyboardShouldPersistTaps="handled"
-      onLayout={() => { if (keyboard.visible && (history.length || pending)) scroll.current?.scrollToEnd({ animated: false }) }}
-      onContentSizeChange={() => { if (history.length || pending || reminderAt || reminderSaved) scroll.current?.scrollToEnd({ animated: false }) }}
+      showsVerticalScrollIndicator={false}
+      onScroll={({nativeEvent:{contentOffset,contentSize,layoutMeasurement}})=>{followLatest.current=contentSize.height-contentOffset.y-layoutMeasurement.height<80}}
+      scrollEventThrottle={32}
+      onLayout={() => { if (followLatest.current && keyboard.visible && (history.length || pending)) scroll.current?.scrollToEnd({ animated: false }) }}
+      onContentSizeChange={() => { if (followLatest.current && (history.length || pending || reminderAt || reminderSaved)) scroll.current?.scrollToEnd({ animated: false }) }}
       contentContainerStyle={styles.content}>
       {storage === "loading" && <UnibixLoader compact label="Loading chats…"/>}
       {storage === "error" && <View style={styles.reminderCard}>
@@ -431,7 +452,7 @@ export function TobixAiScreen({ question, accountEmail, memoryProfile, request, 
           <Text style={styles.shortcutLabel}>{label}</Text>
         </Pressable>)}
       </View>}
-      {history.map((message,index) => <BubbleView key={`${current?.id}-${index}`} turn={message}
+      {history.map((message,index) => <BubbleView key={`${current?.id}-${index}`} turn={message} onLinkPress={openLink}
         onSaveMemory={message.role==="user"?()=>openMemory(message.content):undefined}
         openRooms={housingAvailable&&onOpenSection&&message.role==="assistant"&&history[index-1]?.role==="user"&&/\b(rooms?|housing|accommodation|hostels?)\b/i.test(history[index-1].content)
           ?()=>{cancel();onOpenSection("rooms")}:undefined}/>)}
@@ -452,7 +473,7 @@ export function TobixAiScreen({ question, accountEmail, memoryProfile, request, 
       {visiblePending && <>
         <BubbleView turn={{ role: "user", content: visiblePending }}/>
         <View style={styles.waiting} accessibilityLiveRegion="polite">
-          {waiting&&preview?<RichText selectable text={preview} style={styles.message}/>:<UnibixLoader compact label="Writing a reply…"/>}
+          {waiting&&preview?<RichText linkify text={preview} style={styles.message}/>:<UnibixLoader compact label="Writing a reply…"/>}
         </View>
       </>}
     </ScrollView>
@@ -675,10 +696,10 @@ function ReminderManager() {
       </ScrollView>
 }
 
-function BubbleView({turn,onSaveMemory,openRooms}:{turn:AiTurn;onSaveMemory?:()=>void;openRooms?:()=>void}) {
+function BubbleView({turn,onSaveMemory,openRooms,onLinkPress}:{turn:AiTurn;onSaveMemory?:()=>void;openRooms?:()=>void;onLinkPress?:(link:ChatLink)=>void}) {
   const mine = turn.role === "user"
   return <View style={[styles.bubble, mine ? styles.mine : styles.ai]}>
-    {mine ? <Text selectable onLongPress={onSaveMemory} style={[styles.message,styles.myMessage]}>{turn.content}</Text> : <RichText selectable text={turn.content} style={styles.message}/>}
+    {mine ? <Text selectable onLongPress={onSaveMemory} style={[styles.message,styles.myMessage]}>{turn.content}</Text> : <RichText selectable linkify onLinkPress={onLinkPress} text={turn.content} style={styles.message}/>}
     {openRooms&&<Pressable accessibilityRole="button" style={styles.shortcut} onPress={openRooms}><Text style={styles.shortcutLabel}>Open rooms</Text></Pressable>}
   </View>
 }
@@ -703,19 +724,19 @@ const styles = StyleSheet.create({
   historyBody: { flex: 1, minHeight: 44, justifyContent: "center", gap: 3, padding: 4 },
   historyTitle: {color:colors.ink,fontSize:14,fontWeight:"700"},
   scroll: { flex: 1 },
-  content: { paddingHorizontal: 15, paddingTop: 11, paddingBottom: 18, gap: 14 },
+  content: { paddingHorizontal: 16, paddingTop: 11, paddingBottom: 18, gap: 16 },
   welcome: { alignItems:"center", paddingTop: 30, paddingBottom: 12, gap: 9 },
   symbol: { backgroundColor: colors.cyanDim, borderRadius: 14, width: 43, height: 43, alignItems: "center", justifyContent: "center" },
   welcomeTitle: { color: colors.ink, fontSize: 25, fontWeight: "900" },
   caption: { color: "#B8C1C9", fontSize: 14, lineHeight: 20 },
   disclosure: { color: colors.muted, fontSize: 11, lineHeight: 15, textAlign: "center" },
-  waiting: { alignSelf: "flex-start", borderRadius: 18, paddingHorizontal: 10, backgroundColor: colors.panel },
+  waiting: { alignSelf: "stretch", paddingHorizontal: 2, paddingVertical: 8, minWidth: 0 },
   shortcuts: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   shortcut: { minHeight: 44, borderColor: colors.line, borderWidth: 1, borderRadius: 99, paddingHorizontal: 10, paddingVertical: 6, flexDirection: "row", alignItems: "center", alignSelf:"flex-start",backgroundColor:colors.panel,gap: 5 },
   shortcutLabel: { color: colors.cyan, fontSize: 12, fontWeight: "800" },
-  bubble: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: 19, maxWidth: "87%",gap:6 },
-  ai: { alignSelf: "flex-start", backgroundColor:colors.panel,borderColor:colors.line,borderWidth:1 },
-  mine: { alignSelf: "flex-end", backgroundColor:colors.cyan },
+  bubble: { gap: 7, minWidth: 0 },
+  ai: { alignSelf: "stretch", paddingHorizontal: 2, paddingVertical: 8 },
+  mine: { alignSelf: "flex-end", maxWidth: "87%", paddingHorizontal: 14, paddingVertical: 10, borderRadius: 19, backgroundColor: colors.cyan },
   myMessage: { color:"#0C1A23" },
   message: { color: colors.ink, lineHeight: 24, fontSize: 16 },
   footer: { paddingHorizontal: 12, paddingVertical: 7, gap: 6, backgroundColor:colors.bg },

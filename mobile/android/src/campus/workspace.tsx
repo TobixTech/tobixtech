@@ -15,7 +15,7 @@ import {useHomeFeed} from "./home-feed"
 import type {ExamCatalogueRow} from "../cbt/catalogue"
 import {useResume} from "./use-resume"
 import type {ResumeRow} from "./resume-model"
-import type {SharedTarget} from "../share/model"
+import {sharedPath,type SharedTarget} from "../share/model"
 import {SharedExam} from "../share/exam"
 import {useAppUpdates} from "../updates/runtime"
 import { useCallback, useEffect, useRef, useState } from "react"
@@ -219,7 +219,14 @@ function CampusWorkspaceContent({profile,profileActions,delivery,onAiChatVisibil
    if(shortcutModal&&!modalAllowed)setShortcutModal(undefined)
  },[shortcutModal,modalAllowed])
  if(view==="tobix-ai"&&tobixAi) return <TobixAiScreen question={question} key={profile.email.trim().toLowerCase()} accountEmail={profile.email} memoryProfile={{displayName:profile.displayName,campus:profile.campus}} request={tobixAi} creditSource={payments} delivery={delivery} onChatVisibility={onAiChatVisibility} selectedReplyId={selectedAiReply}
-   housingAvailable={canUseHousing} onBack={()=>navigate("campus")} onOpenSection={section=>navigate(section==="rooms"?"housing":section)}/>
+   housingAvailable={canUseHousing} onBack={()=>navigate("campus")} onOpenSection={section=>navigate(section==="rooms"?"housing":section)}
+   onOpenResource={path=>{
+     const target=sharedPath(path)
+     if(contentHeld||!target||(target.view==="cbt"?!exams:target.view==="study"?!study:true))return false
+     setCbtNotice(undefined);setAlerts(false);navigate(target.view)
+     if(target.id||target.code)setShared({target,at:String(Date.now())})
+     return true
+   }}/>
  return <>
    <DailyWordPopup active={isFocused&&view==="home"&&!alerts&&!launchOffer&&!contentHeld&&!shared}/>
    <CampusHeader unread={unread+(partners?pending:0)} onSettings={openSettings} onNotifications={content?()=>{setOpeningNotice(undefined);setAlerts(true)}:undefined}/>

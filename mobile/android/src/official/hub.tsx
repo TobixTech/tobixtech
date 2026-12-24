@@ -12,6 +12,8 @@ import { readValue, removeValue } from "../local"
 import { colors } from "../theme"
 import { Button, Icon } from "../ui"
 import { CampusWelcome } from "./welcome"
+import { CampusStartupShell } from "../campus/startup-shell"
+import { canOpenSavedCbt,startupPhase } from "../campus/startup-model"
 import {resolveSharedExam} from "../share/resolve"
 import { CampusWorkspace } from "../campus/workspace"
 import { campusStorageKey } from "../campus/model"
@@ -184,25 +186,17 @@ export function OfficialHub({onReset,openCbtFromPush,openShare,openAiReply}:{onR
     finally{setCode("");setBusy(false);flight.current=false}
   }
   if(offlineView)return <SafeAreaView style={s.safe}>
-    <View style={s.offlineBar}><Button label="Back to sign-in" onPress={()=>setOfflineView(false)}/></View>
+    <View style={s.offlineBar}><Button label={restoreFailed&&!offlineHomeDismissed?"Back to Home":"Back to sign-in"} onPress={()=>setOfflineView(false)}/></View>
     <StudyLibrary offlineOnly />
   </SafeAreaView>
   if(offlineCbtView&&offlineCbtAccount)return <SafeAreaView style={s.safe}>
     <OfflineCbtScreen accountKey={offlineCbtAccount} offlineOnly onBack={()=>setOfflineCbtView(false)}/>
   </SafeAreaView>
-  if(!profile&&!restoring&&!offlineHomeDismissed&&offlineHomeAccount&&
-     (offlineCbtAccount===offlineHomeAccount||hasDownloads))return <SafeAreaView style={s.safe}>
-    <ScrollView contentContainerStyle={s.body}>
-      <View style={s.downloads}>
-        <Text accessibilityRole="header" style={s.downloadsTitle}>{offlineConfirmed?"You’re offline":"Couldn’t reconnect"}</Text>
-        <Text style={s.muted}>{offlineConfirmed?"Keep studying with what’s saved on this phone until your connection returns.":error+" You can keep studying with downloaded content while you reconnect."}</Text>
-        {offlineCbtAccount===offlineHomeAccount&&<Action label="Open offline CBT" onPress={()=>setOfflineCbtView(true)}/>}
-        {hasDownloads&&<Action label="Read downloaded guides" onPress={()=>setOfflineView(true)}/>}
-        <Action label="Reconnect" onPress={()=>setRestoreTry(n=>n+1)}/>
-        <Action label="Go to sign-in" onPress={()=>setOfflineHomeDismissed(true)}/>
-      </View>
-    </ScrollView>
-  </SafeAreaView>
+  const phase=!profile?startupPhase(restoring,restoreFailed,offlineHomeDismissed,offlineConfirmed):null
+  if(phase)return <CampusStartupShell phase={phase} sharedCbt={openShare?.target.view==="cbt"}
+    hasCbt={canOpenSavedCbt(offlineHomeAccount,offlineCbtAccount)} hasGuides={!!offlineHomeAccount&&hasDownloads}
+    onCbt={()=>setOfflineCbtView(true)} onGuides={()=>setOfflineView(true)}
+    onRetry={()=>setRestoreTry(n=>n+1)} onSignIn={()=>setOfflineHomeDismissed(true)}/>
   if(!client)return <SafeAreaView style={s.safe}><Text style={s.muted}>The FUOYE connection is unavailable in this build.</Text></SafeAreaView>
   if(profile&&profileActions)return <SafeAreaView style={s.safe}><CampusWorkspace
     key={profile.email} profile={profile} delivery={delivery} onAiChatVisibility={onAiChatVisibility} openAiReply={openAiReply} profileActions={profileActions} exams={exams} study={study} content={content} talk={talk}
@@ -210,7 +204,7 @@ export function OfficialHub({onReset,openCbtFromPush,openShare,openAiReply}:{onR
     hostelReport={hostelReport} roomReviews={roomReviews} appSupport={appSupport}/></SafeAreaView>
   return <SafeAreaView style={s.safe}>
     <ScrollView contentContainerStyle={s.body} keyboardShouldPersistTaps="handled">
-      <CampusWelcome restoring={restoring} sharedCbt={openShare?.target.view==="cbt"}/>
+      <CampusWelcome restoring={false} sharedCbt={openShare?.target.view==="cbt"}/>
       {!restoring&&<View style={s.form}>
       <View style={s.authIcon}><Icon name={needsName?"account-check-outline":codeFor?"shield-check-outline":"email-outline"} color={colors.cyan} size={23}/></View>
       <Text accessibilityRole="header" style={s.title}>{needsName?"Finish your TobixFuoye profile":"Continue with TobixFuoye"}</Text>

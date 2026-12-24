@@ -1,32 +1,41 @@
 import { StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from "react-native"
 import { colors } from "./theme"
-import { richBlocks, richRuns } from "./rich-text-model"
+import { richBlocks, richRuns, type ChatLink } from "./rich-text-model"
 
-type Props = { text: string; style?: StyleProp<TextStyle>; containerStyle?: StyleProp<ViewStyle>; selectable?: boolean }
+type Props = { text: string; style?: StyleProp<TextStyle>; containerStyle?: StyleProp<ViewStyle>; selectable?: boolean; linkify?: boolean; onLinkPress?: (link: ChatLink) => void }
 
-function Inline({ text }: { text: string }) {
-  return <>{richRuns(text).map((run, i) => <Text key={i} style={run.style ? styles[run.style] : undefined}>{run.text}</Text>)}</>
+function Inline({ text, linkify, onLinkPress }: { text: string; linkify?: boolean; onLinkPress?: (link: ChatLink) => void }) {
+  return <>{richRuns(text, linkify).map((run, i) => {
+    const link = run.link
+    return <Text key={i} style={[run.style ? styles[run.style] : undefined, link && styles.link]}
+      accessibilityRole={link && onLinkPress ? "link" : undefined}
+      onPress={link && onLinkPress ? () => onLinkPress(link) : undefined}>{run.text}</Text>
+  })}</>
 }
 
-/** Native text only: formatting changes presentation, never makes a link execute. */
-export function RichText({ text, style, containerStyle, selectable }: Props) {
+/** Native text only; links are opt-in and require an explicit press. */
+export function RichText({ text, style, containerStyle, selectable, linkify, onLinkPress }: Props) {
+  const inline = (value: string) => <Inline text={value} linkify={linkify} onLinkPress={onLinkPress}/>
+  // Android text selection can consume link taps. Keep ordinary text selectable;
+  // blocks with actionable links use the native inline text press instead.
+  const canSelect = (value: string) => selectable && !(onLinkPress && richRuns(value, linkify).some(run => run.link))
   return <View style={[styles.content, containerStyle]}>
     {richBlocks(text).map((block, i) => {
       if (block.kind === "rule") return <View key={i} style={styles.rule}/>
       if (block.kind === "table") return <View key={i} style={styles.table}>
         {block.rows.map((row, j) => <View key={j} style={[styles.tableRow, j > 0 && styles.tableDivider]}>
-          {row.map((value, k) => <Text key={k} selectable={selectable} style={[styles.text, style]}>
-            <Text style={styles.bold}><Inline text={block.headings[k]}/>: </Text><Inline text={value}/>
+          {row.map((value, k) => <Text key={k} selectable={canSelect(block.headings[k] + ": " + value)} style={[styles.text, style]}>
+            <Text style={styles.bold}>{inline(block.headings[k])}: </Text>{inline(value)}
           </Text>)}
         </View>)}
       </View>
       if (block.kind === "bullet" || block.kind === "number") return <View key={i} style={styles.item}>
         <Text accessibilityElementsHidden importantForAccessibility="no" style={[styles.text, style, styles.marker]}>{block.marker}</Text>
-        <Text selectable={selectable} style={[styles.text, style, styles.itemText]}><Inline text={block.text}/></Text>
+        <Text selectable={canSelect(block.text)} style={[styles.text, style, styles.itemText]}>{inline(block.text)}</Text>
       </View>
-      return <Text key={i} accessibilityRole={block.kind === "heading" ? "header" : undefined} selectable={selectable}
+      return <Text key={i} accessibilityRole={block.kind === "heading" ? "header" : undefined} selectable={block.kind === "code" ? selectable : canSelect(block.text)}
         style={[styles.text, style, block.kind === "heading" && styles.heading, block.kind === "quote" && styles.quote, block.kind === "code" && styles.codeBlock]}>
-        {block.kind === "code" ? block.text : <Inline text={block.text}/>}
+        {block.kind === "code" ? block.text : inline(block.text)}
       </Text>
     })}
   </View>
@@ -36,6 +45,7 @@ const styles = StyleSheet.create({
   content: { gap: 6, minWidth: 0 },
   text: { color: colors.ink, fontSize: 15, lineHeight: 23 },
   bold: { fontWeight: "800" },
+  link: { color: colors.cyan, fontWeight: "700", textDecorationLine: "underline" },
   italic: { fontStyle: "italic" },
   code: { fontFamily: "monospace" },
   heading: { fontSize: 17, lineHeight: 25, fontWeight: "800", marginTop: 3 },
