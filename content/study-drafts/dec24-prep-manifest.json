@@ -2213,6 +2213,126 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 200L slot second semester frozen"
+    },
+    {
+      "lane": "0920",
+      "code": "MEE 202",
+      "official_title": "Engineering Drawing II",
+      "department": "Mechanical Engineering",
+      "exam": "a2022026-1224-4a10-8202-000000000002",
+      "resource": "a2022026-1224-4a10-8202-000000000003",
+      "slug": "mee-202-engineering-drawing-ii",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/mee-202-engineering-drawing-ii",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "a742a9fa-a22c-48db-b072-e3cd98bba109"
+      ],
+      "questions": 100,
+      "digest": "08cd879e5fc77aa8bff4773f4419aafd",
+      "reader_md5": "e36ecbdd62976de0f0f04d435920fbb7",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-mechanical-engineering/",
+      "scope": "FUOYE Mechanical Engineering line438 verifies Year Two second semester 1 unit. Academic engineering drawing conventions, abstract geometry and classroom examples; distinct from other graphics courses. Original practice, not official past questions.",
+      "topics": [
+        "1. Technical drawing communication and line semantics",
+        "2. Orthographic projection and coordinating principal views",
+        "3. First-angle and third-angle arrangements",
+        "4. Sections, cutting planes and hidden geometry",
+        "5. Auxiliary views and true-length reasoning",
+        "6. Pictorial drawings and isometric interpretation",
+        "7. Dimensions, scale ratios and units",
+        "8. Elementary limits, tolerances and reference information",
+        "9. Geometric primitives and assembly-document relationships",
+        "10. Digital drafting, revision checks and final presentation"
+      ],
+      "offline": {
+        "pack_id": "mee-202-engineering-drawing-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "f08f9b132fe74a05e1ddf2919f2357cb",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-mechanical-engineering/",
+          "https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/pages/related-resources/drawing_and_sketching/",
+          "https://www.iso.org/standard/65296.html",
+          "https://www.iso.org/standard/83355.html",
+          "https://www.iso.org/standard/83356.html",
+          "https://www.iso.org/standard/64007.html",
+          "https://dc.etsu.edu/engr-1110-oer/4/"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 200L slot second semester frozen"
+    },
+    {
+      "lane": "0920",
+      "code": "URP 206",
+      "official_title": "Introduction to Remote Sensing",
+      "department": "Urban and Regional Planning",
+      "exam": "0a206000-1224-4a20-8206-000000000002",
+      "resource": "0a206000-1224-4a20-8206-000000000003",
+      "slug": "urp-206-introduction-to-remote-sensing",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/urp-206-introduction-to-remote-sensing",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "94e3341a-6eff-4caf-9529-2510bd5b202b"
+      ],
+      "questions": 100,
+      "digest": "6ac64d98a452bf9ddf83f496bbe92046",
+      "reader_md5": "eee45eb502f94488fb941e71541cccbb",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/public/profile_modal.php?id=242",
+      "scope": "FUOYE lecturer profile id242 lines110–112 confirms second semester 2025/26. Benign academic earth observation, environmental land-cover interpretation, aggregate planning, not military or personal surveillance; original practice not official past questions.",
+      "topics": [
+        "Earth observation and planning",
+        "Radiation and surface interaction",
+        "Measurement instruments and datasets",
+        "Resolution and scale",
+        "Image representation and interpretation",
+        "Data quality and geographic context",
+        "Land-cover classification and evaluation",
+        "Vegetation, water and thermal concepts",
+        "Change detection and environmental summaries",
+        "Responsible planning applications"
+      ],
+      "offline": {
+        "pack_id": "urp-206-introduction-to-remote-sensing-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "30a69c013196fc7044926d3e3f1b1a09",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=242",
+          "https://pubs.usgs.gov/gip/133/pdf/RemSens-Student_web.pdf",
+          "https://www.usgs.gov/landsat-missions/landsat-surface-reflectance",
+          "https://www.usgs.gov/special-topics/remote-sensing-phenology/science/ndvi-foundation-remote-sensing-phenology",
+          "https://www.usgs.gov/publications/medium-spatial-resolution-mapping-global-land-cover-and-land-cover-change-across"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 200L slot second semester frozen"
     }
   ],
   "lane_counts": {
@@ -2223,10 +2343,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 24,
+      "verified_private": 26,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 25
+      "prepared_for_date": 27
     }
   },
   "notes": [
@@ -2265,6 +2385,7 @@
     "Dec24 prep: URP218 verified exact private 100/10/20, second semester frozen. 10 early and 22 late prepared. No publication.",
     "Dec24 prep: HTM102 verified exact new 100L late private 100/10/20, second semester frozen. All 35 rows independently reconciled exact hashes/counts and unchanged prior publication flags. 10 early and 23 late prepared. No publication.",
     "Dec24 prep: PCS104 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 24 late prepared. No publication.",
-    "Dec24 prep: APH202 verified exact private 100/10/20, second semester frozen. 10 early and 25 late prepared. No publication."
+    "Dec24 prep: APH202 verified exact private 100/10/20, second semester frozen. 10 early and 25 late prepared. No publication.",
+    "Dec24 prep: MEE202 and URP206 independently verified exact private 100/10/20, second semester frozen. 10 early and 27 late prepared; 200L and upper allocation complete (15 and 5); remaining 23 × 100L slots. No publication."
   ]
 }
