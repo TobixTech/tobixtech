@@ -6,8 +6,9 @@ import { challengePhase, verifiedResult, type PublicRound } from "./challenge-mo
 import styles from "./weekly-cbt.module.css"
 
 type Round=PublicRound
-type Status={round:Round;attempt:{deadline:string;submitted_at:string|null}|null;leaderboardReleased?:boolean;result?:{score:number;total:number}|null}
-type Attempt={attemptId:string;deadline:string;questions:{position:number;prompt:string;options:string[]}[]}
+type Track={id:string;title:string;kind:"mixed"|"subject";prizeEligible:boolean;questionCount:number;duration_seconds:number;attempt:{deadline:string;submitted_at:string|null}|null}
+type Status={round:Round;tracks?:Track[];trackId?:string;attempt:{deadline:string;submitted_at:string|null}|null;leaderboardReleased?:boolean;result?:{score:number;total:number}|null}
+type Attempt={attemptId:string;deadline:string;trackId?:string;answers?:Record<number,number>;questions:{position:number;prompt:string;options:string[]}[]}
 type Standing={place:number;label:string;score:number}
 
 class ChallengeRequestError extends Error { constructor(message:string, readonly status:number){super(message)} }
@@ -25,13 +26,22 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
   const [submitted,setSubmitted]=useState(false),[error,setError]=useState(""),[loading,setLoading]=useState(true)
   const [busy,setBusy]=useState(false),[now,setNow]=useState(initialNow),[offset,setOffset]=useState(0)
   const [signedOut,setSignedOut]=useState(false)
-  const flight=useRef(false)
+  const [selectedTrack,setSelectedTrack]=useState<string|null>(null)
+  const [saveNotice,setSaveNotice]=useState("")
+  const flight=useRef(false),saveQueue=useRef<Promise<void>>(Promise.resolve())
+  const answerRef=useRef<Record<number,number>>({})
+  const sessionId=useRef<string|null>(null),saveGeneration=useRef(0)
+  const expiredCheck=useRef<string|null>(null)
+  useEffect(()=>{if(typeof crypto.randomUUID==="function")sessionId.current=crypto.randomUUID()},[])
+  const context=()=>({...(selectedTrack?{trackId:selectedTrack}:{}),...(sessionId.current?{sessionId:sessionId.current}:{})})
+  const isBuilder=!!status?.tracks?.length
+  const selected=status?.tracks?.find(t=>t.id===(selectedTrack??status?.trackId))??status?.tracks?.find(t=>t.kind==="mixed")
   const previousRound=useRef<string|null>(null)
   function sync(v:unknown){if(typeof v==="string"&&Number.isFinite(Date.parse(v)))setOffset(Date.parse(v)-Date.now())}
   useEffect(()=>{
     const c=new AbortController()
     setLoading(true);setError("");setSignedOut(false)
-    void request("status",{},c.signal).then(d=>{
+    void request("status",selectedTrack?{trackId:selectedTrack}:{},c.signal).then(d=>{
       if(c.signal.aborted)return
       if(!d?.round)throw new Error("Could not load the challenge.")
       const identity=d.round.id??d.round.opens_at
@@ -42,29 +52,35 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
       .finally(()=>{if(!c.signal.aborted)setLoading(false)})
     const tick=setInterval(()=>setNow(Date.now()),500)
     return()=>{c.abort();clearInterval(tick)}
-  },[refresh])
+  },[refresh,selectedTrack])
   async function run(action:"start"|"submit"|"leaderboard"){
     if(flight.current)return
     flight.current=true;setBusy(true);setError("")
     try{
-      const v=await request(action,action==="submit"?{attemptId:attempt?.attemptId,answers}:{})
+      const v=await request(action,{...context(),...(action==="submit"?{attemptId:attempt?.attemptId,answers:answerRef.current}:{})})
       sync(v.serverNow)
       if(action==="start"){
+        if(v.submittedAt){setSubmitted(true);setAttempt(null);setRefresh(n=>n+1);return}
         if(!v.attemptId||!Array.isArray(v.questions)||!v.questions.length||!Number.isFinite(Date.parse(v.deadline)))throw new Error("Could not load this attempt.")
         const next=v as Attempt
         let restored:Record<number,number>={}
-        try{
+        if(next.trackId&&next.answers&&typeof next.answers==="object"){
+          restored=Object.fromEntries(next.questions.flatMap(({position,options})=>{
+            const answer=next.answers?.[position]
+            return typeof answer==="number"&&Number.isInteger(answer)&&answer>=1&&answer<=options.length?[[position,answer]]:[]
+          }))
+        } else try{
           const saved=JSON.parse(sessionStorage.getItem("unibix:weekly-cbt:"+next.attemptId)??"null")
           if(saved&&typeof saved==="object")restored=Object.fromEntries(next.questions.flatMap(({position,options})=>{
             const answer=saved[position]
             return Number.isInteger(answer)&&answer>=1&&answer<=options.length?[[position,answer]]:[]
           }))
         }catch{}
-        setAttempt(next);setAnswers(restored)
+        setAttempt(next);setAnswers(restored);answerRef.current=restored;setSaveNotice("")
         setQuestionIndex(Math.max(0,next.questions.findIndex(q=>restored[q.position]===undefined)))
       }else if(action==="submit"){
         if(!v.submittedAt)throw new Error("Submission not confirmed. Check your attempt before retrying.")
-        setSubmitted(true);setAttempt(null);setRefresh(n=>n+1)
+        saveGeneration.current++;setSubmitted(true);setAttempt(null);setRefresh(n=>n+1)
         try{sessionStorage.removeItem("unibix:weekly-cbt:"+attempt?.attemptId)}catch{}
       }
       else if(v.standings===null)setError("The standings have not been released yet.")
@@ -74,7 +90,7 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
   }
   const deadline=Date.parse(attempt?.deadline??status?.attempt?.deadline??status?.round.closes_at??"")
   const seconds=Math.max(0,Math.ceil((deadline-now-offset)/1000))
-  const entryEnd=Date.parse(status?.round.closes_at??"")-(status?.attempt?0:(status?.round.duration_seconds??0)*1000)
+  const entryEnd=Date.parse(status?.round.closes_at??"")-(status?.attempt?0:(selected?.duration_seconds??status?.round.duration_seconds??0)*1000)
   const canEnter=status?.round.state==="open"&&seconds>0&&now+offset>=Date.parse(status.round.opens_at)&&now+offset<=entryEnd
   const expired=!submitted&&Boolean(attempt||status?.attempt)&&seconds===0
   const canViewBoard=status?.leaderboardReleased??status?.round.state==="closed"
@@ -83,16 +99,44 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
   const answered=attempt?.questions.filter(q=>answers[q.position]!==undefined).length??0
   function choose(position:number,value:number){
     if(!attempt||flight.current||!seconds)return
-    const next={...answers,[position]:value}
-    setAnswers(next)
-    try{sessionStorage.setItem("unibix:weekly-cbt:"+attempt.attemptId,JSON.stringify(next))}catch{}
+    const next={...answerRef.current,[position]:value}
+    answerRef.current=next;setAnswers(next)
+    if(attempt.trackId){
+      const payload={...context(),trackId:attempt.trackId,attemptId:attempt.attemptId,answers:next}
+      setSaveNotice("Saving…")
+      const generation=++saveGeneration.current
+      saveQueue.current=saveQueue.current.then(async()=>{
+        // Coalesce edits queued behind a slow connection. The newest snapshot contains every answer.
+        if(generation!==saveGeneration.current)return
+        try{const v=await request("save",payload,AbortSignal.timeout(8000));sync(v.serverNow);if(v.submittedAt){setAttempt(null);setSubmitted(true);setRefresh(n=>n+1)}if(generation===saveGeneration.current)setSaveNotice("Saved")}
+        catch{if(generation===saveGeneration.current)setSaveNotice("Not yet saved. Your connection may be weak; submit before time runs out.")}
+      })
+    }else try{sessionStorage.setItem("unibix:weekly-cbt:"+attempt.attemptId,JSON.stringify(next))}catch{}
   }
-  const heroRound=status?.round?{...status.round,questionCount:status.round.id===publicRound?.id?publicRound?.questionCount:undefined}:publicRound
+  const heroRound=status?.round?{...status.round,duration_seconds:selected?.duration_seconds??status.round.duration_seconds,questionCount:selected?.questionCount??status.round.questionCount??(status.round.id===publicRound?.id?publicRound?.questionCount:undefined)}:publicRound
   const phase=challengePhase(heroRound,now+offset)
-  const title=heroRound?.title??"Weekly CBT Challenge"
+  const title=(heroRound?.title??"Weekly CBT Challenge")+(selected?" · "+selected.title:"")
   const result=status?.leaderboardReleased&&submitted&&verifiedResult(status.result)?status.result:null
   const inAttempt=!!attempt&&!submitted&&!expired
   const button=styles.secondary
+  function signal(kind:"background"|"foreground"|"copy"){
+    if(!attempt?.trackId||!inAttempt)return
+    void request("signal",{...context(),trackId:attempt.trackId,attemptId:attempt.attemptId,kind}).catch(()=>{})
+  }
+  useEffect(()=>{
+    if(!attempt?.trackId||!inAttempt)return
+    const onVisibility=()=>signal(document.hidden?"background":"foreground")
+    document.addEventListener("visibilitychange",onVisibility)
+    return()=>document.removeEventListener("visibilitychange",onVisibility)
+  },[attempt?.attemptId,inAttempt])
+  useEffect(()=>{
+    if(!isBuilder||!expired)return
+    const key=(attempt?.attemptId??status?.attempt?.deadline??"")
+    if(!key||expiredCheck.current===key)return
+    expiredCheck.current=key
+    // Status seals expired attempts from the last server-saved answers, even after reload.
+    setRefresh(n=>n+1)
+  },[expired,isBuilder,attempt?.attemptId,status?.attempt?.deadline])
   return <>
     {!inAttempt&&<ChallengeHero round={heroRound??null} now={now+offset}/>}
     {loading&&!inAttempt&&<section className={styles.card}><p role="status">Checking your challenge access…</p></section>}
@@ -105,23 +149,29 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
       <p>Sign in or verify your student email to join. Existing TobixFuoye accounts work here; new students can create a free account.</p>
       <div className={styles.actions}><a className={styles.primary} href="/uni/account?from=weekly-cbt">Sign in or join UniBix <ChevronRight size={17}/></a></div>
     </section>}
+    {isBuilder&&!inAttempt&&<section className={styles.card}><h2>Choose your challenge track</h2><p>The mixed track is the official competition lane. Subject tracks are separate revision challenges.</p>
+      <div className={styles.actions}>{status?.tracks?.map(t=><button key={t.id} type="button" aria-pressed={t.id===selected?.id} className={t.id===selected?.id?styles.primary:styles.secondary} disabled={busy||loading} onClick={()=>{
+        if(t.id===selected?.id)return
+        setLoading(true);saveGeneration.current++;setSelectedTrack(t.id);setAttempt(null);setAnswers({});answerRef.current={};setSubmitted(false);setStandings(null);setError("");setSaveNotice("");setQuestionIndex(0)
+      }}>{t.title} · {t.questionCount} questions · {Math.ceil(t.duration_seconds/60)} min{t.prizeEligible?" · Official":""}</button>)}</div></section>}
     {submitted&&(result?<ResultCard title={title} result={result}/>:<section className={styles.card} role="status">
       <h2>Attempt submitted</h2><p>Your answers were received. Your verified score and shareable scorecard appear after staff release the standings.</p>
     </section>)}
     {expired&&<section className={styles.card}>
-      <h2>Time expired</h2><p>No submission has been recorded. Refresh status if you pressed Submit before the deadline.</p>
+      <h2>Time expired</h2><p>{isBuilder?"Your time is up. We’re checking the last answers saved to the server.":"No submission has been recorded. Refresh status if you pressed Submit before the deadline."}</p>
     </section>}
     {status&&!submitted&&!expired&&!attempt&&<section className={styles.card}>
       <h2>{canEnter?(status.attempt?"Resume your attempt":"Ready to start?"):phase==="ended"?"This round has ended":phase==="upcoming"?"Entries open soon":"Entry is not open right now"}</h2>
-      <p>{canEnter?"The timer keeps running if you leave. Resume in this tab to recover answers saved here.":"Practice while you wait for the next open round."}</p>
+      <p>{canEnter?(isBuilder?"The timer keeps running if you leave. Answers saved to the server will be restored.":"The timer keeps running if you leave. Resume in this tab to recover answers saved here."):"Practice while you wait for the next open round."}</p>
       <div className={styles.actions}>
-        {canEnter?<button type="button" className={styles.primary} disabled={busy} onClick={()=>void run("start")}>{busy?"Opening attempt…":status.attempt?"Resume challenge":"Start challenge"} <ChevronRight size={17}/></button>:<a href="/exam-practice" className={button}>Practise a CBT</a>}
+        {canEnter?<button type="button" className={styles.primary} disabled={busy||loading} onClick={()=>void run("start")}>{busy?"Opening attempt…":status.attempt?"Resume challenge":"Start challenge"} <ChevronRight size={17}/></button>:<a href="/exam-practice" className={button}>Practise a CBT</a>}
       </div>
     </section>}
     {inAttempt&&attempt&&<section className={styles.quiz}>
       <div className={styles.quizBar}><span>{answered} of {total} answered</span><strong><Clock3 size={16} style={{display:"inline",verticalAlign:"middle"}}/> {seconds?Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,"0"):"Time is up"}</strong></div>
       <progress className={styles.progress} aria-label="Questions answered" value={answered} max={total||1}/>
-      {question&&<fieldset key={question.position} className={styles.card} disabled={busy||!seconds}>
+      {attempt.trackId&&<p role="status" aria-live="polite">{saveNotice||"Answers are saved as you go. Switching apps or tabs may be recorded for staff review."}</p>}
+      {question&&<fieldset key={question.position} className={styles.card} disabled={busy||!seconds} style={attempt.trackId?{userSelect:"none"}:undefined} onCopy={attempt.trackId?e=>{e.preventDefault();signal("copy")}:undefined}>
         <legend className="px-2 text-sm font-semibold">Question {questionIndex+1} of {total}</legend>
         <p className={styles.question}>{question.prompt}</p>
         <div className={styles.options}>
@@ -143,7 +193,7 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
       {status&&<div className={styles.actions}>
         <button type="button" className={button} disabled={busy||loading} onClick={()=>setRefresh(n=>n+1)}><RefreshCw size={16}/> Refresh challenge status</button>
         {canViewBoard&&<button className={styles.primary} disabled={busy} onClick={()=>void run("leaderboard")}><Trophy size={17}/> View weekly standings</button>}
-        {submitted&&canViewBoard&&dropsEnabled&&<a href="/drops" className={button}>My Drops</a>}
+        {submitted&&canViewBoard&&dropsEnabled&&(!isBuilder||selected?.prizeEligible)&&<a href="/drops" className={button}>My Drops</a>}
       </div>}
       {canViewBoard&&standings&&<section className={styles.card}><h2>Weekly standings</h2>
         {standings.length?<ol className={styles.leaderboard}>{standings.map((x,i)=><li key={i}><span className={styles.rank}>#{x.place}</span><span>{x.label}</span><strong>{x.score}</strong></li>)}</ol>:<p>No ranked submissions.</p>}
