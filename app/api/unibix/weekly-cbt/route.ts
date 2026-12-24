@@ -100,7 +100,7 @@ export async function POST(request: Request) {
           } else {
             if (!body.answers || typeof body.answers !== "object" || Array.isArray(body.answers)) return invalid()
             const entries = Object.entries(body.answers)
-            if (entries.length > 100 || entries.some(([k,v]) => !/^(?:[1-9]|[1-9][0-9]|100)$/.test(k) ||
+            if (entries.length > 30 || entries.some(([k,v]) => !/^(?:[1-9]|[12][0-9]|30)$/.test(k) ||
                 typeof v !== "number" || !Number.isInteger(v) || v < 1 || v > 4)) return invalid()
             result = await db.rpc(body.action === "save" ? "unibix_cbt_builder_save" : "unibix_cbt_builder_submit", {...common,p_answers:body.answers})
           }
@@ -110,12 +110,27 @@ export async function POST(request: Request) {
         const known = result.error?.code === "P0001" ? (Object.hasOwn(errors, result.error.message) ? errors[result.error.message] : null) : null
         return known ? reply({ error: known[0] }, known[1]) : unavailable()
       }
-      if (body.action === "leaderboard") return reply({standings:result.data,serverNow:new Date().toISOString()})
       const value = result.data
-      // The SQL RPCs construct safe public projections; explicitly allowlist the question fields again.
-      if (body.action === "start" && Array.isArray(value.questions))
-        value.questions = value.questions.map(({position,prompt,options}:{position:number,prompt:string,options:string[]}) => ({position,prompt,options}))
-      return reply({...value,serverNow:new Date().toISOString()})
+      const serverNow = new Date().toISOString()
+      // Defense in depth: even a future RPC returning extra columns won't expose answer keys.
+      const attempt = (a:any) => a ? {deadline:a.deadline,submitted_at:a.submitted_at} : null
+      const score = (r:any) => r ? {score:r.score,total:r.total} : null
+      if (body.action === "leaderboard") return reply({standings:Array.isArray(value)?value.map(({place,label,score}:{place:number,label:string,score:number})=>({place,label,score})):null,serverNow})
+      if (body.action === "status") {
+        const r=value.round
+        if (!r || r.state==="draft") return reply({error:"No weekly challenge is available."},404)
+        return reply({round:{id:r.id,title:r.title,state:r.state,opens_at:r.opens_at,closes_at:r.closes_at,duration_seconds:r.duration_seconds,questionCount:r.questionCount},
+          trackId:value.trackId,attempt:attempt(value.attempt),leaderboardReleased:value.leaderboardReleased===true,
+          result:value.leaderboardReleased===true?score(value.result):null,
+          tracks:Array.isArray(value.tracks)?value.tracks.map((t:any)=>({id:t.id,title:t.title,kind:t.kind,prizeEligible:t.prizeEligible,questionCount:t.questionCount,duration_seconds:t.duration_seconds,attempt:attempt(t.attempt),result:value.leaderboardReleased===true?score(t.result):null})):[],serverNow})
+      }
+      if (body.action==="start" || body.action==="save" || body.action==="submit") {
+        const answers = value.answers && typeof value.answers === "object" ? Object.fromEntries(Object.entries(value.answers).filter(([k,v])=>/^(?:[1-9]|[12][0-9]|30)$/.test(k)&&Number.isInteger(v)&&Number(v)>=1&&Number(v)<=4)) : {}
+        return reply({attemptId:value.attemptId,trackId:value.trackId,deadline:value.deadline,submittedAt:value.submittedAt,submitted_at:value.submitted_at,
+          ...(body.action==="start"&&Array.isArray(value.questions)?{questions:value.questions.map(({position,prompt,options}:{position:number,prompt:string,options:string[]})=>({position,prompt,options}))}:{}),
+          answers,serverNow})
+      }
+      return reply({recorded:true,serverNow})
     }
     if (body.trackId !== undefined || body.action === "save" || body.action === "signal") return invalid()
     if (body.action === "leaderboard") {
