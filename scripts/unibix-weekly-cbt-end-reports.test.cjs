@@ -29,6 +29,11 @@ const ended=(await q("select public.unibix_cbt_end_round($1,2) as v",[r]))[0].v;
 const report=(await q("select public.unibix_cbt_admin_report($1,0,1) as v",[r]))[0].v;assert.equal(report.summary.submitted,1);assert.equal(report.rows[0].score,1);assert.equal(report.total,1);assert.equal(report.rows[0].rank,1);assert.ok(report.rows[0].elapsedSeconds>=0);assert.equal(report.rewardCount,0);assert.equal(report.leaderboardPublished,false);
 const post=(await q("select public.unibix_cbt_admin_attempt($1,$2) as v",[r,s.attemptId]))[0].v;assert.equal(post.questions[0].isCorrect,true);assert.equal(post.questions[1].isCorrect,false);
 assert.equal((await q("select public.unibix_cbt_builder_leaderboard($1,null) as v",[r]))[0].v,null);
+assert.equal((await q("select public.unibix_cbt_builder_status($1,$2,null) as v",[r,user]))[0].v.result,null);
+assert.ok((await q("select closes_at>clock_timestamp() future from public.unibix_cbt_rounds where id=$1",[r]))[0].future);
+await q("insert into public.unibix_cbt_leaderboard_releases(round_id) values($1)",[r]);
+assert.equal((await q("select public.unibix_cbt_builder_leaderboard($1,null) as v",[r]))[0].v[0].score,1);
+assert.deepEqual((await q("select public.unibix_cbt_builder_status($1,$2,null) as v",[r,user]))[0].v.result,{score:1,total:20});
 await assert.rejects(q("select public.unibix_cbt_builder_start($1,gen_random_uuid(),null,'session-b')",[r]),/round_not_open/);
 const legacy=(await q("select public.unibix_create_weekly_draft('Legacy fixture',clock_timestamp()+interval '3 minutes',clock_timestamp()+interval '10 minutes',60,$1) as id",[JSON.stringify(Array.from({length:15},(_,i)=>({prompt:'Legacy fixture '+i,options:['One','Two','Three','Four'],correctOption:1})))]))[0].id;
 await q("select public.unibix_cbt_schedule_round($1,1)",[legacy]);await db.exec("reset role");await q("alter table public.unibix_cbt_rounds disable trigger unibix_cbt_guard_round");await q("update public.unibix_cbt_rounds set opens_at=clock_timestamp()-interval '1 second' where id=$1",[legacy]);await q("alter table public.unibix_cbt_rounds enable trigger unibix_cbt_guard_round");await db.exec("set role service_role");
@@ -39,6 +44,10 @@ await q("select public.unibix_cbt_submit($1,$2,$3,$4)",[legacy,user,old.attemptI
 await assert.rejects(q("select public.unibix_cbt_start($1,gen_random_uuid())",[legacy]),/round_not_open/);
 assert.equal((await q("select public.unibix_cbt_admin_attempt($1,$2) as v",[legacy,s.attemptId]))[0].v,null);
 const saved=(await q("select public.unibix_cbt_admin_attempt($1,$2) as v",[legacy,old.attemptId]))[0].v;assert.equal(saved.answersAvailable,true);assert.equal(saved.score,1);assert.equal(saved.questions[1].selectedOption,2);assert.equal(saved.questions[0].isCorrect,true);assert.equal(saved.rank,1);
+assert.equal((await q("select public.unibix_cbt_leaderboard($1) as v",[legacy]))[0].v,null);
+assert.ok((await q("select closes_at>clock_timestamp() future from public.unibix_cbt_rounds where id=$1",[legacy]))[0].future);
+await q("insert into public.unibix_cbt_leaderboard_releases(round_id) values($1)",[legacy]);
+assert.equal((await q("select public.unibix_cbt_leaderboard($1) as v",[legacy]))[0].v[0].score,1);
 const missing=(await q("select public.unibix_cbt_admin_attempt($1,$2) as v",[legacy,incomplete.attemptId]))[0].v;assert.equal(missing.answersAvailable,false);assert.equal(missing.score,0);assert.equal(missing.questions[0].isCorrect,null);
 assert.equal((await q("select has_function_privilege('anon','public.unibix_cbt_admin_report(uuid,integer,integer)','EXECUTE') as v"))[0].v,false);
 assert.equal((await q("select has_function_privilege('authenticated','public.unibix_cbt_end_round(uuid,integer)','EXECUTE') as v"))[0].v,false);
@@ -46,4 +55,5 @@ assert.equal((await q("select has_function_privilege('authenticated','public.uni
 const passed=(await q("select public.unibix_create_weekly_draft('Clock-ended fixture',clock_timestamp()+interval '3 minutes',clock_timestamp()+interval '10 minutes',60,$1) as id",[JSON.stringify(Array.from({length:15},(_,i)=>({prompt:'Clock fixture '+i,options:['One','Two','Three','Four'],correctOption:1})))]))[0].id;
 await q("select public.unibix_cbt_schedule_round($1,1)",[passed]);await db.exec("reset role");await q("alter table public.unibix_cbt_rounds disable trigger unibix_cbt_guard_round");await q("update public.unibix_cbt_rounds set opens_at=clock_timestamp()-interval '3 minutes',closes_at=clock_timestamp()-interval '1 second' where id=$1",[passed]);await q("alter table public.unibix_cbt_rounds enable trigger unibix_cbt_guard_round");await db.exec("set role service_role");
 const fin=(await q("select public.unibix_cbt_end_round($1,2) as v",[passed]))[0].v;assert.equal(fin.state,'closed');assert.equal(Date.parse(fin.ended_at),(await q("select closes_at from public.unibix_cbt_rounds where id=$1",[passed]))[0].closes_at.getTime());
-console.log('End reports OK');await db.close()})().catch(e=>{console.error(e);process.exit(1)})
+assert.equal((await q("select public.unibix_cbt_leaderboard($1) as v",[passed]))[0].v,null);await q("insert into public.unibix_cbt_leaderboard_releases(round_id) values($1)",[passed]);assert.deepEqual((await q("select public.unibix_cbt_leaderboard($1) as v",[passed]))[0].v,[]);
+console.log('End reports and explicit early release OK');await db.close()})().catch(e=>{console.error(e);process.exit(1)})
