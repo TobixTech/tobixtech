@@ -21,6 +21,8 @@ export class RestoreRequestError extends Error {
 }
 const refreshPath="/auth/v1/token?grant_type=refresh_token"
 const invalidRefreshCodes=new Set(["refresh_token_not_found","refresh_token_already_used","session_not_found","session_expired","user_not_found"])
+const restorePhaseBudgetMs=15_000
+const restoreBackoffMs=800
 const transientRestore=(error:unknown)=>error instanceof ConnectionRequestError||
   (error instanceof AuthRequestError&&(error.status===408||error.status>=500))
 
@@ -48,6 +50,8 @@ export type SchoolExam=Awaited<ReturnType<SchoolGateway["exams"]>>[number]
 
 export class SchoolGateway {
   private session:Session|null=null
+  // Authenticated by the sign-in service, but not usable until campus profile validation.
+  private pendingRestore:Session|null=null
   private generation=0
   private awaitingProfile=false
   private updating:Promise<Session>|null=null
@@ -66,15 +70,21 @@ export class SchoolGateway {
     if(response.url&&response.url!==api)return false
     return response.ok&&(await response.json())?.mobile===1
   }
-  private async send(path:string,body:Record<string,unknown>|undefined,bearer?:string,signal?:AbortSignal) {
+  private async send(path:string,body:Record<string,unknown>|undefined,bearer?:string,signal?:AbortSignal,timeoutMs?:number) {
     if(signal?.aborted)throw new Error("Request cancelled")
     const controller=new AbortController()
     const onAbort=()=>controller.abort()
     signal?.addEventListener("abort",onAbort,{once:true})
-    const timeout=path==="/api/unibix/v1"&&body?.action==="tobix-ai-chat"?30000:
-      path===refreshPath||(path==="/api/unibix/v1"&&body?.action==="profile")?25000:12000
+    const timeout=timeoutMs??(path==="/api/unibix/v1"&&body?.action==="tobix-ai-chat"?30000:
+      path===refreshPath||(path==="/api/unibix/v1"&&body?.action==="profile")?25000:12000)
+    let rejectAbort:(()=>void)|undefined
+    const cancelled=new Promise<never>((_,reject)=>{
+      rejectAbort=()=>reject(signal?.aborted?new Error("Request cancelled"):new ConnectionRequestError())
+      controller.signal.addEventListener("abort",rejectAbort,{once:true})
+      if(controller.signal.aborted)rejectAbort()
+    })
     const timer=setTimeout(()=>controller.abort(),timeout)
-    try {
+    try {return await Promise.race([cancelled,(async()=>{
       const isDrops=path==="/api/drops"||/^\/api\/drops\?(?:view=inbox&offset=[0-9]{1,3}|award=[a-f0-9-]{36})$/i.test(path)
       const isSchool=path==="/api/unibix/study-partners"||path==="/api/unibix/v1"||path==="/api/unibix/weekly-cbt"||isDrops||path==="/api/unibix/anonymous-talk"||path==="/api/unibix/marketplace"
       const destination=(isSchool?schoolOrigin:authOrigin)+path
@@ -103,8 +113,9 @@ export class SchoolGateway {
       if(raw.length>3_000_000)throw new Error("Response exceeded allowed size")
       if(!raw)return null
       return JSON.parse(raw) as unknown
-    }finally{
+    })()])}finally{
       clearTimeout(timer);signal?.removeEventListener("abort",onAbort)
+      if(rejectAbort)controller.signal.removeEventListener("abort",rejectAbort)
     }
   }
   private readSession(data:unknown):Session{
@@ -137,43 +148,63 @@ export class SchoolGateway {
     void task.then(settle,settle)
     return task
   }
-  // Retry only read-only profile lookup and a single refresh request after a
-  // transient network/server failure. No retry for rate limits or access denial.
-  private async restoreAttempt<T>(g:number,run:()=>Promise<T>):Promise<T>{
+  // Bound the entire phase, including backoff, rather than stacking two full timeouts.
+  // Refresh may have succeeded server-side even if its response was lost.
+  private async restoreAttempt<T>(g:number,run:(budget:number)=>Promise<T>,refreshing=false):Promise<T>{
     if(g!==this.generation)throw new Error("Sign-in cancelled")
-    try{return await run()}catch(error){
-      if(!transientRestore(error)||g!==this.generation)throw error
-      await new Promise<void>(resolve=>setTimeout(resolve,800))
+    const deadline=performance.now()+restorePhaseBudgetMs
+    try{return await run(restorePhaseBudgetMs)}catch(error){
+      if(!transientRestore(error)||g!==this.generation||deadline-performance.now()<restoreBackoffMs+1000)throw error
+      await new Promise<void>(resolve=>setTimeout(resolve,restoreBackoffMs))
       if(g!==this.generation)throw new Error("Sign-in cancelled")
-      return await run()
+      const remaining=Math.floor(deadline-performance.now())
+      if(remaining<1000)throw error
+      try{return await run(remaining)}catch(second){
+        if(refreshing&&second instanceof AuthRequestError&&second.authCode)throw new ConnectionRequestError()
+        throw second
+      }
     }
   }
   private async restoreFromDevice(){
     if(!this.vault)return null
     const g=this.generation
     const refresh=await this.vault.read()
-    if(!refresh||g!==this.generation)return null
-    if(refresh.length>2000){await this.saveVault(g,null);return null}
+    if(g!==this.generation)return null
+    if(!refresh||refresh.length>2000){
+      this.pendingRestore=null
+      if(refresh)await this.saveVault(g,null)
+      return null
+    }
     let phase:"auth"|"campus"="auth"
+    this.session=null
     try{
-      const returned=await this.restoreAttempt(g,()=>this.send(refreshPath,{refresh_token:refresh}))
-      if(g!==this.generation)return null
-      this.session=this.readSession(returned)
-      // Save valid rotated credentials before any campus profile operation.
-      await this.saveVault(g,this.session.refresh)
-      if(g!==this.generation)return null
+      let verified=this.pendingRestore
+      if(!verified||verified.refresh!==refresh||verified.expiresAt-this.now()<=30_000){
+        this.pendingRestore=null
+        const returned=await this.restoreAttempt(g,budget=>this.send(refreshPath,{refresh_token:refresh},undefined,undefined,budget),true)
+        if(g!==this.generation)return null
+        verified=this.readSession(returned)
+        // Persist rotated credentials before any campus operation.
+        await this.saveVault(g,verified.refresh)
+        if(g!==this.generation)return null
+        this.pendingRestore=verified
+      }
       phase="campus"
-      const profile=await this.restoreAttempt(g,()=>this.profile())
-      return g===this.generation?profile:null
+      const token=verified.access
+      const profile=await this.restoreAttempt(g,async budget=>this.readProfile(await this.send("/api/unibix/v1",{action:"profile"},token,undefined,budget)))
+      if(g!==this.generation)return null
+      this.session=verified;this.pendingRestore=null
+      return profile
     }catch(error){
       if(g!==this.generation)return null
       this.session=null
       if(phase==="auth"&&error instanceof AuthRequestError&&error.authCode&&invalidRefreshCodes.has(error.authCode)){
+        this.pendingRestore=null
         await this.saveVault(g,null)
         return null
       }
-      // Keep the vault on transport errors, rate limits, gateway access denial,
-      // or a campus profile failure. Never authenticate from the local hint.
+      // Keep the vault after transport/uncertain errors. The pending token is
+      // intentionally invisible to profile(), access() and all other requests.
       throw new RestoreRequestError(phase)
     }
   }
@@ -200,7 +231,7 @@ export class SchoolGateway {
   }
   private async completeSignIn(credentials:Record<string,string>,allowNew=false){
     const g=++this.generation
-    this.session=null;this.awaitingProfile=false
+    this.session=null;this.pendingRestore=null;this.awaitingProfile=false
     this.updating=null;this.restoring=null
     await this.saveVault(g,null)
     const data=await this.send("/auth/v1/verify",credentials)
@@ -382,8 +413,8 @@ export class SchoolGateway {
     return this.readProfile(await this.rpc("ub_beta_update_profile",{p_name:name}))
   }
   async signOut(){
-    const old=this.session; const refreshWasRunning=this.updating
-    const g=++this.generation;this.session=null;this.awaitingProfile=false;this.updating=null;this.restoring=null
+    const old=this.session??this.pendingRestore; const refreshWasRunning=this.updating
+    const g=++this.generation;this.session=null;this.pendingRestore=null;this.awaitingProfile=false;this.updating=null;this.restoring=null
     await this.saveVault(g,null)
     // Clearing local auth is unconditional; report remotely unconfirmed if logout fails.
     if(old)await this.send("/auth/v1/logout?scope=local",undefined,old.access)
