@@ -3638,6 +3638,66 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot first semester unfrozen"
+    },
+    {
+      "lane": "0920",
+      "code": "EAE 132",
+      "official_title": "Critical Pedagogy",
+      "department": "Adult Education",
+      "exam": "ea132000-1224-4a10-8132-000000000002",
+      "resource": "ea132000-1224-4a10-8132-000000000003",
+      "slug": "eae-132-critical-pedagogy",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/eae-132-critical-pedagogy",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "ea132000-1224-4a10-8132-000000000001"
+      ],
+      "questions": 100,
+      "digest": "cd22fc22dcae454c160fa6890666b760",
+      "reader_md5": "8b7ada77af9658b47d0fac2d838e0c84",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-adult-education/",
+      "scope": "Official Adult Education programme lines421–422 confirms 100L second semester 2-unit Social Development and Extension elective. Academic critical pedagogy theory, dialogic inquiry, reflection, inclusive evidence and ethical nonpartisan education; distinct from general teaching methods. Original practice not official past questions.",
+      "topics": [
+        "Foundations of critical pedagogy",
+        "Banking education and problem-posing",
+        "Dialogue and shared inquiry",
+        "Critical consciousness and examining context",
+        "Praxis and reflective educational improvement",
+        "Critical literacy and generative themes",
+        "Curriculum, representation and educational assumptions",
+        "Participation, dignity and educational accessibility",
+        "Community education and participatory evidence",
+        "Assessment, limitations and responsible critical inquiry"
+      ],
+      "offline": {
+        "pack_id": "eae-132-critical-pedagogy-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "1b4c5041f051c5788f0d0a63941fcb3b",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-adult-education/",
+          "https://www.unesco.org/en/memory-world/collection-educator-paulo-freire",
+          "https://freire.org/concepts-used-by-paulo-freire/68-praxis-action-reflection",
+          "https://teaching.virginia.edu/resources/a-theoretical-framework-for-dialogue-facilitation",
+          "https://sph.emory.edu/info/faculty-staff/rollins-teaching-learning-core/teaching-learning-principles/critical-pedagogy",
+          "https://guides.library.harvard.edu/c.php?g=1347380&p=9939698"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
     }
   ],
   "lane_counts": {
@@ -3648,10 +3708,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 47,
+      "verified_private": 48,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 48
+      "prepared_for_date": 49
     }
   },
   "notes": [
@@ -3708,6 +3768,7 @@
     "Dec24 prep: ISS112 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 45 late prepared. No publication.",
     "Dec24 prep: EAE141 verified exact new 100L private 100/10/20, first semester elective unfrozen. 10 early and 46 late prepared. No publication.",
     "Dec24 prep: KHE114 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 47 late prepared. No publication.",
-    "Dec24 prep: REL107 verified exact new 100L private 100/10/20 first semester unfrozen. 10 early and 48 late prepared. No publication."
+    "Dec24 prep: REL107 verified exact new 100L private 100/10/20 first semester unfrozen. 10 early and 48 late prepared. No publication.",
+    "Dec24 prep: EAE132 verified exact new 100L private 100/10/20, second semester elective frozen. 10 early and 49 late prepared. No publication."
   ]
 }
