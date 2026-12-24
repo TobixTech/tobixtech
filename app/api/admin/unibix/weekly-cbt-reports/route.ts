@@ -8,12 +8,12 @@ export const dynamic = "force-dynamic"
 const reply=(value:unknown,status=200)=>Response.json(value,{status,headers:{"Cache-Control":"private, no-store"}})
 const id=z.string().regex(uidPattern)
 const payload=z.discriminatedUnion("action",[
-  z.object({action:z.literal("list"),roundId:id,offset:z.number().int().min(0).max(1_000_000)}).strict(),
+  z.object({action:z.literal("list"),roundId:id,offset:z.number().int().min(0).max(100_000)}).strict(),
   z.object({action:z.literal("detail"),roundId:id,attemptId:id}).strict(),
 ])
 function participant(value:any) {
   // Don't expose internal account IDs, emails or authentication metadata to the browser.
-  return {attemptId:value.attemptId,label:value.label,track:value.track,startedAt:value.startedAt,deadline:value.deadline,
+  return {attemptId:value.attemptId,label:value.label,track:value.track,trackKind:value.trackKind,prizeEligible:value.prizeEligible,startedAt:value.startedAt,deadline:value.deadline,
     submittedAt:value.submittedAt,score:value.score,total:value.total,status:value.status,answersAvailable:value.answersAvailable}
 }
 async function boundedBody(request:Request) {
@@ -43,12 +43,16 @@ export async function POST(request:Request){
         summary:{attempts:summary?.attempts,submitted:summary?.submitted,ongoing:summary?.ongoing,expired:summary?.expired},
         rows:Array.isArray(value.rows)?value.rows.map(participant):[],total:value.total,pageSize:25})
     }
+    const current=await db.from("unibix_cbt_rounds").select("state").eq("id",input.roundId).maybeSingle()
+    if(current.error)return reply({error:"Could not load the challenge status."},503)
+    if(!current.data)return reply({error:"Challenge not found."},404)
+    const closed=current.data.state==="closed"
     const result=await db.rpc("unibix_cbt_admin_attempt",{p_round:input.roundId,p_attempt:input.attemptId})
     if(result.error)return reply({error:"Could not load this attempt report."},503)
     const value=result.data
     if(!value)return reply({error:"Attempt not found in this challenge."},404)
     return reply({...participant(value),questions:Array.isArray(value.questions)?value.questions.map((q:any)=>({
-      position:q.position,prompt:q.prompt,options:q.options,selectedOption:q.selectedOption,correctOption:q.correctOption,isCorrect:q.isCorrect
+      position:q.position,prompt:q.prompt,options:q.options,selectedOption:q.selectedOption,correctOption:closed?q.correctOption:null,isCorrect:closed?q.isCorrect:null
     })):[]})
   }catch{return reply({error:"Could not load the challenge report."},503)}
 }
