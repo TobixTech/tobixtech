@@ -2770,6 +2770,68 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
+    },
+    {
+      "lane": "0920",
+      "code": "EDT 102",
+      "official_title": "HIST. FOUNDATION OF EDU TECH",
+      "department": "Educational Technology",
+      "exam": "ed710226-1224-4a10-8102-000000000002",
+      "resource": "ed710226-1224-4a10-8102-000000000003",
+      "slug": "edt-102-hist-foundation-of-edu-tech",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/edt-102-hist-foundation-of-edu-tech",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "ed710226-1224-4a10-8102-000000000001"
+      ],
+      "questions": 100,
+      "digest": "bf218cde0c476bbc6b7ee856b785a595",
+      "reader_md5": "2d81a1b2c4000f2ea198feca5ac6db07",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/public/profile_modal.php?id=345",
+      "scope": "Official Educational Technology exam officer id345 teaching list 2025/26 semester 2; abbreviated title preserved verbatim. Representative historical foundations of educational technology, distinct from EDT101. Original practice not official past questions.",
+      "topics": [
+        "Historically situated educational technology",
+        "Oral, visual, written and print traditions",
+        "Visual aids and the audiovisual teaching movement",
+        "Educational broadcasting and correspondence",
+        "Programmed instruction and teaching machines",
+        "Early computer-assisted instruction and PLATO",
+        "The World Wide Web and connected learning",
+        "Open and distance education in Nigeria",
+        "Open educational resources and historical shifts in sharing",
+        "Historical evidence, continuity and lessons for future practice"
+      ],
+      "offline": {
+        "pack_id": "edt-102-hist-foundation-of-edu-tech-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "3be001c53044c6e22f58d00c8059e86a",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=345",
+          "https://www.open.ac.uk/library/digital-archive/exhibition/53/theme/2/page/4",
+          "https://chsi.harvard.edu/in-the-lab",
+          "https://distributedmuseum.illinois.edu/exhibit/plato/",
+          "https://home.cern/science/computing/the-birth-of-the-web",
+          "https://foc.nou.edu.ng/brief-history/",
+          "https://nti.edu.ng/programmes",
+          "https://www.unesco.org/en/open-educational-resources/mandate"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
     }
   ],
   "lane_counts": {
@@ -2780,10 +2842,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 33,
+      "verified_private": 34,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 34
+      "prepared_for_date": 35
     }
   },
   "notes": [
@@ -2828,6 +2890,7 @@
     "Dec24 prep: HTM110 and POL103 independently verified new 100L private 100/10/20. 10 early and 30 late prepared (10×100L,15×200L,5×upper). No publication.",
     "Dec24 prep: PCS107 verified exact new 100L private 100/10/20, first semester unfrozen. 10 early and 31 late prepared. No publication.",
     "Dec24 prep: EDM102 and CSS101 independently verified new 100L private 100/10/20. EDM102 current title/second semester corroborated by departmental table and current lecturer, historical conflict documented. 10 early and 33 late prepared (13×100L,15×200L,5×upper). No publication.",
-    "Dec24 prep: ENG104 verified exact new 100L private 100/10/20, current official title; second semester frozen. 10 early and 34 late prepared. No publication."
+    "Dec24 prep: ENG104 verified exact new 100L private 100/10/20, current official title; second semester frozen. 10 early and 34 late prepared. No publication.",
+    "Dec24 prep: EDT102 verified exact new 100L private 100/10/20, abbreviated official title preserved and second semester frozen. 10 early and 35 late prepared. No publication."
   ]
 }
