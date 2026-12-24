@@ -3,13 +3,15 @@ import { useEffect, useRef, useState } from "react"
 import { ChevronLeft, ChevronRight, Clock3, RefreshCw, Trophy } from "lucide-react"
 import { ChallengeHero, ChallengeSteps, ResultCard, ShareControls } from "./challenge-presentation"
 import { challengeEntryWindow, challengePhase, verifiedResult, type PublicRound } from "./challenge-model"
+import { PublicStandings, StandingsRows } from "./public-standings"
+import type { ReleasedStanding } from "@/lib/unibix/weekly-cbt-released"
 import styles from "./weekly-cbt.module.css"
 
 type Round=PublicRound
 type Track={id:string;title:string;kind:"mixed"|"subject";prizeEligible:boolean;questionCount:number;duration_seconds:number;attempt:{deadline:string;submitted_at:string|null}|null}
 type Status={round:Round;tracks?:Track[];trackId?:string;attempt:{deadline:string;submitted_at:string|null}|null;leaderboardReleased?:boolean;result?:{score:number;total:number}|null}
 type Attempt={attemptId:string;deadline:string;trackId?:string;answers?:Record<number,number>;questions:{position:number;prompt:string;options:string[]}[]}
-type Standing={place:number;label:string;score:number}
+type Standing=ReleasedStanding
 
 class ChallengeRequestError extends Error { constructor(message:string, readonly status:number){super(message)} }
 async function request(action:string, payload:Record<string,unknown>={}, signal?:AbortSignal) {
@@ -96,7 +98,7 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
   const canEnter=status?.round.state==="open"&&seconds>0&&now+offset>=Date.parse(status.round.opens_at)&&now+offset<=entryEnd
   const paused=status?.round.state==="paused"
   const expired=!paused&&!submitted&&Boolean(attempt||status?.attempt)&&seconds===0
-  const canViewBoard=status?.leaderboardReleased??status?.round.state==="closed"
+  const canViewBoard=status?.leaderboardReleased===true
   const question=attempt?.questions[questionIndex]
   const total=attempt?.questions.length??0
   const answered=attempt?.questions.filter(q=>answers[q.position]!==undefined).length??0
@@ -174,7 +176,7 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
     </div>}
     {signedOut&&!loading&&<section className={styles.card}>
       <h2>{phase==="open"?"Ready to compete?":phase==="ended"?"Check your challenge results":"Get ready for the next round"}</h2>
-      <p>Sign in or verify your student email to join. Existing TobixFuoye accounts work here; new students can create a free account.</p>
+      <p>{phase==="ended"?"Sign in to see your own verified scorecard. Official released standings can be viewed below without signing in.":"Sign in or verify your student email to join. Existing TobixFuoye accounts work here; new students can create a free account."}</p>
       <div className={styles.actions}><a className={styles.primary} href="/uni/account?from=weekly-cbt">Sign in or join UniBix <ChevronRight size={17}/></a></div>
     </section>}
     {isBuilder&&!inAttempt&&<section className={styles.card}><h2>Choose your challenge track</h2><p>The mixed track is the official competition lane. Subject tracks are separate revision challenges.</p>
@@ -221,12 +223,11 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
     {!inAttempt&&<>
       {status&&<div className={styles.actions}>
         <button type="button" className={button} disabled={busy||loading} onClick={()=>setRefresh(n=>n+1)}><RefreshCw size={16}/> Refresh challenge status</button>
-        {canViewBoard&&<button className={styles.primary} disabled={busy} onClick={()=>void run("leaderboard")}><Trophy size={17}/> View weekly standings</button>}
+        {canViewBoard&&(selected?.kind==="subject"?<button className={styles.primary} disabled={busy} onClick={()=>void run("leaderboard")}><Trophy size={17}/> View this track’s standings</button>:<a className={styles.primary} href="#public-standings"><Trophy size={17}/> View weekly standings</a>)}
         {submitted&&canViewBoard&&dropsEnabled&&(!isBuilder||selected?.prizeEligible)&&<a href="/drops" className={button}>My Drops</a>}
       </div>}
-      {canViewBoard&&standings&&<section className={styles.card}><h2>Weekly standings</h2>
-        {standings.length?<ol className={styles.leaderboard}>{standings.map((x,i)=><li key={i}><span className={styles.rank}>#{x.place}</span><span>{x.label}</span><strong>{x.score}</strong></li>)}</ol>:<p>No ranked submissions.</p>}
-      </section>}
+      {phase==="ended"&&<PublicStandings key={heroRound?.id??heroRound?.opens_at??"ended"}/>}
+      {canViewBoard&&selected?.kind==="subject"&&standings&&<section className={styles.card}><h2>{selected.title} standings</h2><p>Separate revision track. No official competition prizes are assigned here.</p><StandingsRows standings={standings}/></section>}
       {!result&&<section className={styles.card}><h2>Bring your coursemates</h2><p>A little competition makes revision better. Send the challenge link to your department group or post it on your WhatsApp status.</p><ShareControls title={title}/></section>}
       <ChallengeSteps/>
     </>}
