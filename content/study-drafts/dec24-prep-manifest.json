@@ -1907,6 +1907,66 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 300L slot first semester unfrozen"
+    },
+    {
+      "lane": "0920",
+      "code": "MTE 204",
+      "official_title": "Computer Aided Engineering II",
+      "department": "Mechanical Engineering",
+      "exam": "47e20400-1224-4a10-8204-000000000002",
+      "resource": "47e20400-1224-4a10-8204-000000000003",
+      "slug": "mte-204-computer-aided-engineering-ii",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/mte-204-computer-aided-engineering-ii",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "9b16409c-014d-4c9e-a1c1-95b439f0e58d"
+      ],
+      "questions": 100,
+      "digest": "6797ae8ad966d1880be94de9e8a5ed99",
+      "reader_md5": "b8c116d3b80a48f92c048eb0efad74db",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-mechanical-engineering/",
+      "scope": "Official FUOYE Mechanical Engineering lines 426–439 confirm 200L second semester 2 units; separate MEE202 and MEE305/306. Digital CAE geometry, constraints, file representations and revision workflows for benign household shapes, no weapons or hazardous machinery. Original academic practice, not official past questions.",
+      "topics": [
+        "CAE project organisation and design intent",
+        "Parameter tables and dependency management",
+        "Sketch constraint reasoning in software",
+        "Feature operations and benign solid geometry",
+        "Components, assembly relationships and hierarchy",
+        "Coordinate references and model transformations",
+        "File interchange and geometry representation",
+        "Geometric quantities and nonphysical model checking",
+        "Virtual analysis concepts and responsible interpretation",
+        "Review, export and revision communication"
+      ],
+      "offline": {
+        "pack_id": "mte-204-computer-aided-engineering-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "b4c7c91ec946a1780f6e1d0ca6d0050e",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-mechanical-engineering/",
+          "https://help.autodesk.com/cloudhelp/ENU/Fusion-Sketch/files/SKT-CONSTRAINTS.htm",
+          "https://help.autodesk.com/cloudhelp/ENU/Fusion-Designs/files/ASM-DESIGN-MODELING-MODES.htm",
+          "https://help.autodesk.com/cloudhelp/ENU/Fusion-Assemble/files/ASM-COMPONENTS.htm",
+          "https://help.autodesk.com/cloudhelp/ENU/Fusion-Assemble/files/ASM-CONSTRAIN-COMPONENTS.htm",
+          "https://help.autodesk.com/view/fusion360/ENU/?contextId=TPD-DESIGN-EXPORT"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 200L slot second semester frozen"
     }
   ],
   "lane_counts": {
@@ -1917,10 +1977,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 19,
+      "verified_private": 20,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 20
+      "prepared_for_date": 21
     }
   },
   "notes": [
@@ -1954,6 +2014,7 @@
     "Dec24 07:44 WAT: KHE105, LPT410, PHS201, BCH202 exact fresh private 100/10/20 verified, all publication flags false; BCH202 second semester frozen. All prior 25 exact row digests and states independently reconciled, unchanged. Early 10 prepared (2 wholly private), late 17 prepared (16 wholly private). No publication by prep.",
     "Dec24 07:45 WAT: CHM201 verified exact private 100/10/20, first semester unfrozen. 10 early and 18 late prepared. No publication.",
     "Dec24 07:53 WAT: ENG299 verified exact private 100/10/20, second semester frozen. 10 early and 19 late prepared. No publication.",
-    "Dec24 prep: ENG301 verified exact private 100/10/20, first semester unfrozen. 10 early and 20 late prepared; all five upper slots complete. No publication."
+    "Dec24 prep: ENG301 verified exact private 100/10/20, first semester unfrozen. 10 early and 20 late prepared; all five upper slots complete. No publication.",
+    "Dec24 prep: MTE204 verified exact private 100/10/20, second semester frozen. 10 early and 21 late prepared. No publication."
   ]
 }
