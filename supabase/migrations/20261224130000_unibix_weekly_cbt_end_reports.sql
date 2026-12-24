@@ -111,21 +111,26 @@ $$;
 
 -- Service-role only; pseudonymous identifiers are derived from attempt ID, not student account ID.
 create function public.unibix_cbt_admin_rows(p_round uuid)
-returns table("attemptId" uuid,label text,track text,"trackKind" text,"prizeEligible" boolean,"startedAt" timestamptz,deadline timestamptz,"submittedAt" timestamptz,score integer,total integer,status text)
+returns table("attemptId" uuid,label text,track text,"trackKind" text,"prizeEligible" boolean,"startedAt" timestamptz,deadline timestamptz,"submittedAt" timestamptz,score integer,total integer,status text,rank integer,"elapsedSeconds" integer,"signalCount" integer)
 language sql stable security invoker set search_path='' as $$
- select a.id,coalesce((select case when count(*)=1 then nullif(left(btrim(min(up.name)),64),'') end from public.user_profiles up where up.auth_user_id=a.user_id),'Student')||' · '||substr(replace(a.id::text,'-',''),1,10),'Legacy challenge','legacy',true,a.started_at,a.deadline,a.submitted_at,a.score,
- (select count(*)::integer from public.unibix_cbt_round_questions q where q.round_id=a.round_id),
- case when a.submitted_at is not null then 'submitted' when a.deadline<=now() then 'expired' else 'ongoing' end
+ with base as (select a.id as "attemptId",coalesce((select case when count(*)=1 then nullif(left(btrim(min(up.name)),64),'') end from public.user_profiles up where up.auth_user_id=a.user_id),'Student')||' · '||substr(replace(a.id::text,'-',''),1,10) label,'Legacy challenge'::text track,'legacy'::text "trackKind",true "prizeEligible",a.started_at "startedAt",a.deadline,a.submitted_at "submittedAt",a.score,
+ (select count(*)::integer from public.unibix_cbt_round_questions q where q.round_id=a.round_id) total,
+ case when a.submitted_at is not null then 'submitted' when a.deadline<=now() then 'expired' else 'ongoing' end status,a.round_id lane,0 "signalCount"
  from public.unibix_cbt_round_attempts a where a.round_id=p_round
  union all
  select a.id,coalesce((select case when count(*)=1 then nullif(left(btrim(min(up.name)),64),'') end from public.user_profiles up where up.auth_user_id=a.user_id),'Student')||' · '||substr(replace(a.id::text,'-',''),1,10),t.title,t.kind,t.prize_eligible,a.started_at,a.deadline,a.submitted_at,a.score,t.question_count,
- case when a.submitted_at is not null then 'submitted' when a.deadline<=now() then 'expired' else 'ongoing' end
- from public.unibix_cbt_builder_attempts a join public.unibix_cbt_builder_tracks t on t.id=a.track_id where t.round_id=p_round
+ case when a.submitted_at is not null then 'submitted' when a.deadline<=now() then 'expired' else 'ongoing' end,a.track_id,(select coalesce(sum(s.count),0)::integer from public.unibix_cbt_builder_signals s where s.attempt_id=a.id)
+ from public.unibix_cbt_builder_attempts a join public.unibix_cbt_builder_tracks t on t.id=a.track_id where t.round_id=p_round)
+ select b."attemptId",b.label,b.track,b."trackKind",b."prizeEligible",b."startedAt",b.deadline,b."submittedAt",b.score,b.total,b.status,
+ case when b."submittedAt" is not null then dense_rank() over(partition by b.lane order by b.score desc nulls last)::integer end,
+ case when b."submittedAt" is not null then greatest(0,floor(extract(epoch from (b."submittedAt"-b."startedAt")))::integer) end,b."signalCount" from base b
 $$;
 create function public.unibix_cbt_admin_report(p_round uuid,p_offset integer,p_limit integer)
 returns jsonb language sql stable security invoker set search_path='' as $$
  select jsonb_build_object('round',jsonb_build_object('id',r.id,'title',r.title,'state',r.state,'opens_at',r.opens_at,'closes_at',r.closes_at,'ended_at',r.ended_at,'archived_at',r.archived_at,'draft_revision',r.draft_revision,'builder_version',r.builder_version),
  'summary',(select jsonb_build_object('attempts',count(*),'submitted',count(*) filter(where status='submitted'),'ongoing',count(*) filter(where status='ongoing'),'expired',count(*) filter(where status='expired')) from public.unibix_cbt_admin_rows(r.id)),
+ 'leaderboardPublished',exists(select 1 from public.unibix_cbt_leaderboard_releases where round_id=r.id),
+ 'rewardCount',coalesce((select awarded_count from public.unibix_cbt_airtime_rewards where round_id=r.id),0),
  'total',(select count(*) from public.unibix_cbt_admin_rows(r.id)),
  'rows',(select coalesce(jsonb_agg(to_jsonb(x) order by x."startedAt" desc,x."attemptId"),'[]'::jsonb) from (select * from public.unibix_cbt_admin_rows(r.id) order by "startedAt" desc,"attemptId" limit greatest(1,least(coalesce(p_limit,30),100)) offset greatest(0,least(coalesce(p_offset,0),100000))) x))
  from public.unibix_cbt_rounds r where r.id=p_round
@@ -151,7 +156,8 @@ begin
     'isCorrect',case when r.state='closed' and answers is not null and item."submittedAt" is not null then coalesce(answers->q.position::text=to_jsonb(q.correct_option),false) end) order by q.position)
    into qs from public.unibix_cbt_round_questions q where q.round_id=p_round;
  end if;
- return to_jsonb(item)||jsonb_build_object('questions',coalesce(qs,'[]'::jsonb),'answersAvailable',answers is not null);
+ return to_jsonb(item)||jsonb_build_object('questions',coalesce(qs,'[]'::jsonb),'answersAvailable',answers is not null,
+ 'signals',case when r.builder_version=1 then (select coalesce(jsonb_agg(jsonb_build_object('kind',s.kind,'count',s.count) order by s.kind),'[]'::jsonb) from public.unibix_cbt_builder_signals s where s.attempt_id=p_attempt) else '[]'::jsonb end);
 end $$;
 revoke all on function public.unibix_cbt_admin_rows(uuid),public.unibix_cbt_admin_report(uuid,integer,integer),public.unibix_cbt_admin_attempt(uuid,uuid) from public,anon,authenticated;
 grant execute on function public.unibix_cbt_admin_rows(uuid),public.unibix_cbt_admin_report(uuid,integer,integer),public.unibix_cbt_admin_attempt(uuid,uuid) to service_role;
