@@ -594,6 +594,65 @@
         ]
       },
       "release_status": "fresh private exact linked reader and offline pack; new official Estate Management catalogue course; frozen second semester"
+    },
+    {
+      "lane": "0920",
+      "code": "CHM 318",
+      "official_title": "Organic Chemistry II",
+      "department": "Chemistry",
+      "exam": "c3182026-1224-4a10-8318-000000000002",
+      "resource": "c3182026-1224-4a10-8318-000000000003",
+      "slug": "chm-318-organic-chemistry-ii",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/chm-318-organic-chemistry-ii",
+      "level": 300,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "91e057f2-603a-4d20-a2e8-cbe348461119"
+      ],
+      "questions": 100,
+      "digest": "6008db975a805dd7b934503e0784d448",
+      "reader_md5": "63c43aad9a5a57ad9987182080fe4048",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/public/profile_modal.php?id=522",
+      "scope": "Exact official staff teaching list line103, Chemistry 300L second semester, credits unlisted. Original benign conceptual/structural and spectroscopic academic practice, not synthetic lab instructions or official past paper.",
+      "topics": [
+        "Resonance, conjugation and orbital reasoning",
+        "Aromaticity and ring electronic structure",
+        "Stereochemistry and conformational analysis",
+        "Infrared spectroscopy and functional-group reasoning",
+        "NMR, mass spectra and structural evidence",
+        "Carbonyl structure and electronic polarity",
+        "Carboxylic acids, derivatives and acid–base behavior",
+        "Amines, heteroatom environments and basicity",
+        "Biomolecular organic structures",
+        "Polymers, macromolecular structure and physical properties"
+      ],
+      "offline": {
+        "pack_id": "chm-318-organic-chemistry-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "395fc934aa20325f912afcd658a63710",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=522",
+          "https://openstax.org/books/organic-chemistry/pages/3-1-functional-groups",
+          "https://openstax.org/books/organic-chemistry/pages/12-summary",
+          "https://openstax.org/books/organic-chemistry/pages/21-10-spectroscopy-of-carboxylic-acid-derivatives",
+          "https://openstax.org/books/organic-chemistry/pages/24-10-spectroscopy-of-amines"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact reader pair and offline pack, frozen second semester; Dec24 late upper-level slot"
     }
   ],
   "lane_counts": {
@@ -603,7 +662,7 @@
       "target": 10
     },
     "0920": {
-      "verified_private": 0,
+      "verified_private": 1,
       "previously_published_online": 0,
       "target": 50
     }
@@ -619,6 +678,7 @@
     "Dec24 07:05 WAT: URP112 verified 100/10/20 exact, second semester frozen; 5/10 early and 0/50 late. All listing flags false. No publication.",
     "Dec24 07:06 WAT: MTH315 verified private 100/10/20 exact readback; 6/10 early, 0/50 late, upper-level allocation complete. No publication.",
     "Dec24 07:07 WAT: EEE210 100/10/20 exact private, second semester frozen; 7/10 early, 0/50 late. No publication.",
-    "Dec24 07:10 WAT: ESM116 first verified Estate Management course, exact private 100/10/20, second semester frozen; 8/10 early, 0/50 late. No publication."
+    "Dec24 07:10 WAT: ESM116 first verified Estate Management course, exact private 100/10/20, second semester frozen; 8/10 early, 0/50 late. No publication.",
+    "Dec24 07:11 WAT: CHM318 first new late lane upper-level set exact 100/10/20 private, second semester frozen. 8/10 early, 1/50 late. No publication."
   ]
 }
