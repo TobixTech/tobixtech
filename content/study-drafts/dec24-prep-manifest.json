@@ -1119,6 +1119,65 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; Dec24 late 100L slot, new verified catalogue placement"
+    },
+    {
+      "lane": "0920",
+      "code": "PED 115",
+      "official_title": "School Library and ICT Services in Primary Education",
+      "department": "Primary Education",
+      "exam": "9ed11500-1224-4a10-8115-000000000002",
+      "resource": "9ed11500-1224-4a10-8115-000000000003",
+      "slug": "ped-115-school-library-and-ict-services-in-primary-education",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ped-115-school-library-and-ict-services-in-primary-education",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "9ed11500-1224-4a10-8115-000000000001"
+      ],
+      "questions": 100,
+      "digest": "09cfd66a82d932c741022d31558bcc2a",
+      "reader_md5": "ee0460d7e508bf8151d3557edfb5080f",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/public/profile_modal.php?id=450",
+      "scope": "Exact FUOYE official staff teaching listing line104 2025/26 first, corroborated earlier 2024/25 id400 line55. Credit not shown. Original representative primary-school library and ICT service pedagogy, distinct from generic GST library study skills, not past questions.",
+      "topics": [
+        "Purpose and roles of a primary school library",
+        "Library collections, age suitability and diversity",
+        "Cataloguing, classification and resource discovery",
+        "Circulation routines, preservation and library management",
+        "Reading promotion and teacher-library collaboration",
+        "ICT foundations and educational tools",
+        "Information literacy and critical source evaluation",
+        "Digital safety, privacy and responsible ICT use",
+        "ICT integration, accessibility and low-resource teaching",
+        "Library and ICT service evaluation, planning and sustainability"
+      ],
+      "offline": {
+        "pack_id": "ped-115-school-library-and-ict-services-in-primary-education-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "91fb3104c4d762abeb0d0c4d2fd7855e",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=450",
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=400",
+          "https://www.ifla.org/wp-content/uploads/2019/05/assets/school-libraries-resource-centers/publications/ifla-school-library-guidelines.pdf",
+          "https://www.unesco.org/en/literacy/need-know",
+          "https://www.unesco.org/mil4teachers/en/introduction"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; Dec24 late 100L slot, new verified catalogue placement"
     }
   ],
   "lane_counts": {
@@ -1129,10 +1188,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 6,
+      "verified_private": 7,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 7
+      "prepared_for_date": 8
     }
   },
   "notes": [
@@ -1156,6 +1215,7 @@
     "Dec24 07:19 WAT final reconciliation: all 16 exact hashes and counts match. 10 early fresh were prepared and verified privately (6/3/1), 4 late; however 8 early freshly prepared and 1 late were independently marked online published before release checkpoint. Existing 2 independently public remain excluded. 2 early / 3 late still wholly private; all offline packs remain private. Do not republish already live online sets or count as new private. No prep publication performed. Affected: MAE 101, AGE 102, ELE 201, MAE 102, URP 112, MTH 315, EEE 210, ESM 116, CHM 318.",
     "Dec24 07:21 WAT: ELE203 first-semester 200L late set exact private 100/10/20, 10 early prepared with 2 entirely private, 5 late prepared with 4 entirely private. No publication.",
     "Dec24 07:25 WAT: KHE115 verified new 100L first-semester late triplet 100/10/20 private. Reconciled all exact rows; changes none. Early 10 prepared, late 6 prepared. No prep publication.",
-    "Dec24 07:25 WAT: EDT101 new verified exact first-semester 100L late triplet 100/10/20 private; 10 early prepared, 7 late prepared. No publication."
+    "Dec24 07:25 WAT: EDT101 new verified exact first-semester 100L late triplet 100/10/20 private; 10 early prepared, 7 late prepared. No publication.",
+    "Dec24 07:28 WAT: PED115 new verified first-semester 100L late triplet 100/10/20 exact private; 10 early prepared, 8 late prepared. No publication."
   ]
 }
