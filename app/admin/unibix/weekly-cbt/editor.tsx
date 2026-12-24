@@ -1,12 +1,13 @@
 "use client"
 import { useRouter } from "next/navigation"
-import { useRef, useState, type FormEvent } from "react"
+import { useEffect, useRef, useState, type FormEvent } from "react"
 import { WeeklyChallengeBuilder, builderRequest } from "./builder"
 import type { BuilderDraft } from "@/app/api/admin/unibix/weekly-cbt-builder/model"
 
-type Round = { id: string; title: string; state: string; opens_at: string; closes_at: string; duration_seconds: number }
+type Round = { id: string; title: string; state: string; opens_at: string; closes_at: string; duration_seconds: number; draft_revision:number; archived_at:string|null }
 type Question = { prompt: string; options: string[]; correctOption: number }
-type Draft = Round & { draft_revision: number; questions: Question[] }
+type Draft = Round & { questions: Question[] }
+type LifecycleAction = "schedule"|"unschedule"|"archive"|"restore"
 const inputClass = "w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-slate-100"
 const button = "min-h-11 rounded-lg border border-cyan-500/50 px-4 font-semibold text-cyan-100 disabled:opacity-50"
 const primary = "min-h-11 rounded-lg bg-cyan-300 px-4 font-bold text-slate-950 disabled:opacity-50"
@@ -21,9 +22,19 @@ const completed = (item: Question) => item.prompt.trim().length >= 8 && item.opt
   && item.correctOption >= 1 && item.correctOption <= 4
 const letters = ["A", "B", "C", "D"]
 
-export function WeeklyChallengeEditor({ rounds, selected }: { rounds: Round[]; selected: string | null }) {
+export function WeeklyChallengeEditor({ rounds, selected, serverNow }: { rounds: Round[]; selected: string | null; serverNow: string }) {
   const router = useRouter()
   const flight = useRef(false)
+  const [rows,setRows]=useState(rounds)
+  const [selectedId,setSelectedId]=useState(selected)
+  const [now,setNow]=useState(Date.parse(serverNow))
+  useEffect(()=>{setRows(rounds);setSelectedId(selected)},[rounds,selected])
+  useEffect(()=>{
+    const start=performance.now(),base=Date.parse(serverNow)
+    setNow(base)
+    const timer=window.setInterval(()=>setNow(base+performance.now()-start),5_000)
+    return()=>window.clearInterval(timer)
+  },[serverNow])
   const [editing, setEditing] = useState(false)
   const [builder, setBuilder] = useState<{draft:BuilderDraft|null}|null>(null)
   const [draft, setDraft] = useState<Draft | null>(null)
@@ -100,12 +111,25 @@ export function WeeklyChallengeEditor({ rounds, selected }: { rounds: Round[]; s
       durationMinutes: Number(values.get("minutes")), questions })
     if (result) { setEditing(false); setStatus("Challenge draft saved."); router.refresh() }
   }
-  async function schedule(round: Round) {
-    if (!window.confirm("Schedule this challenge and lock its questions and bank pools?")) return
-    if (await send({ action: "schedule", id: round.id })) {
-      setStatus("Challenge scheduled."); router.refresh()
+  async function lifecycle(round:Round,action:LifecycleAction) {
+    const confirmation:Record<LifecycleAction,string>={
+      schedule:"Schedule this challenge and lock its questions and bank pools?",
+      unschedule:"Cancel the schedule for this unopened challenge? It will become a private editable draft. No attempts or results will be deleted.",
+      archive:"Delete this private draft from the active list by archiving it? You can restore it later. Its questions and settings will be retained.",
+      restore:"Restore this archived challenge as a private draft? It will not be scheduled automatically.",
     }
+    if(!window.confirm(confirmation[action]))return
+    const result=await send({action,id:round.id,revision:round.draft_revision})
+    if(!result?.round)return
+    setRows(items=>items.map(item=>item.id===round.id?{...item,...result.round}:item))
+    if(action==="schedule")setSelectedId(round.id)
+    if(action==="unschedule")setSelectedId(value=>value===round.id?null:value)
+    setStatus({schedule:"Challenge scheduled.",unschedule:"Schedule cancelled. You can edit and reschedule this private draft.",archive:"Draft archived. Restore it from Archived drafts anytime.",restore:"Draft restored privately."}[action])
+    router.refresh()
   }
+  const controlsDisabled=busy||editing||Boolean(builder)
+  const activeRows=rows.filter(row=>!row.archived_at)
+  const archivedRows=rows.filter(row=>Boolean(row.archived_at))
   return <section className="space-y-4">
     {!editing && !builder && <div className="flex flex-wrap gap-2">
       <button type="button" disabled={busy} onClick={()=>{setStatus("");setBuilder({draft:null})}} className={primary}>Build challenge from banks</button>
@@ -163,17 +187,38 @@ export function WeeklyChallengeEditor({ rounds, selected }: { rounds: Round[]; s
     </form>}
     {status && <p role="status" className="text-sm text-cyan-100">{status}</p>}
     <ul className="divide-y divide-slate-700 rounded-2xl border border-slate-700 bg-slate-900">
-      {rounds.length===0 && <li className="p-4 text-slate-300">No challenges yet.</li>}
-      {rounds.map(round => <li key={round.id} className="flex flex-wrap items-center justify-between gap-3 p-4">
-        <div>
-          <h3 className="font-semibold">{round.title}</h3>
-          <p className="text-sm text-slate-300">{round.id===selected ? "Selected" : round.state} · {localTime(round.opens_at)} to {localTime(round.closes_at)} WAT · {round.duration_seconds / 60} min</p>
-        </div>
-        {round.state==="draft" && <div className="flex flex-wrap gap-2">
-          <button type="button" disabled={busy||editing||Boolean(builder)} onClick={()=>void openDraft(round.id)} className={button}>Edit draft</button>
-          <button type="button" disabled={busy||editing||Boolean(builder)} onClick={()=>void schedule(round)} className={button}>Schedule challenge</button>
-        </div>}
-      </li>)}
+      {activeRows.length===0 && <li className="p-4 text-slate-300">No active drafts or challenges.</li>}
+      {activeRows.map(round=>{
+        const isSelected=round.id===selectedId
+        const future=Date.parse(round.opens_at)>now
+        const ended=Date.parse(round.closes_at)<=now
+        const isDraft=round.state==="draft"&&!isSelected
+        const cancellable=isSelected&&round.state==="open"&&future
+        const label=isDraft?"Private draft":cancellable?"Scheduled · not yet open":ended||round.state==="closed"?"Historical · protected":round.state==="open"?"Open · protected":round.state
+        return <li key={round.id} className="space-y-3 p-4">
+          <div><h3 className="font-semibold">{round.title}</h3>
+            <p className="text-sm text-slate-300">{label} {isSelected?"· Selected":""} · {localTime(round.opens_at)} to {localTime(round.closes_at)} WAT · {round.duration_seconds / 60} min</p></div>
+          {isDraft?<div className="space-y-2">
+            <div className="flex flex-wrap gap-2">
+              <button type="button" disabled={controlsDisabled} onClick={()=>void openDraft(round.id)} className={button}>Edit draft</button>
+              <button type="button" disabled={controlsDisabled||!future} onClick={()=>void lifecycle(round,"schedule")} className={primary}>Schedule challenge</button>
+              <button type="button" disabled={controlsDisabled} onClick={()=>void lifecycle(round,"archive")} className="min-h-11 rounded-lg border border-rose-400/40 px-4 font-semibold text-rose-200 disabled:opacity-50">Delete draft (Archive)</button>
+            </div>
+            {!future&&<p className="text-xs text-slate-400">Edit the dates to schedule this draft in the future.</p>}
+          </div>:cancellable?<div className="space-y-2">
+            <button type="button" disabled={controlsDisabled} onClick={()=>void lifecycle(round,"unschedule")} className={button}>Cancel schedule</button>
+            <p className="text-xs text-slate-300">Cancel before opening if no student attempts exist. The database checks eligibility before returning it to drafts.</p>
+          </div>:<p className="text-xs text-slate-400">Once opened, attempted or completed, challenges cannot be edited, cancelled or deleted. Standings and student history are retained.</p>}
+        </li>
+      })}
     </ul>
+    {archivedRows.length>0&&<details className="rounded-2xl border border-slate-700 bg-slate-900 p-4">
+      <summary className="cursor-pointer font-semibold">Archived drafts ({archivedRows.length})</summary>
+      <p className="mt-2 text-sm text-slate-300">Archived drafts are private and cannot be scheduled until restored.</p>
+      <ul className="mt-2 divide-y divide-slate-700">{archivedRows.map(round=><li key={round.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+        <div><h3 className="font-semibold">{round.title}</h3><p className="text-xs text-slate-400">Archived {localTime(round.archived_at!)} WAT</p></div>
+        <button type="button" disabled={controlsDisabled} onClick={()=>void lifecycle(round,"restore")} className={button}>Restore draft</button>
+      </li>)}</ul>
+    </details>}
   </section>
 }
