@@ -3698,6 +3698,65 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
+    },
+    {
+      "lane": "0920",
+      "code": "BED 111",
+      "official_title": "Word Processing Skills Development I",
+      "department": "Business Education",
+      "exam": "bed11126-1224-4a10-8111-000000000002",
+      "resource": "bed11126-1224-4a10-8111-000000000003",
+      "slug": "bed-111-word-processing-skills-development-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/bed-111-word-processing-skills-development-i",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "bed11126-1224-4a10-8111-000000000001"
+      ],
+      "questions": 100,
+      "digest": "b6604612928f83dea1f64312c9c73ba2",
+      "reader_md5": "1638ae22fe668bf146374ce1447cea45",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-business-education/",
+      "scope": "Official Business Education programme lines383–396 confirms 100L first semester 2 compulsory units. Vendor-neutral fundamentals of word processing, document structure, layout, editing and accessible output, distinct from later BED110 II. Original practice not official past questions.",
+      "topics": [
+        "Word processor and document workflow",
+        "Keyboard input, accuracy and navigation",
+        "Document editing and revision tools",
+        "Character and paragraph formatting",
+        "Headings, styles and document structure",
+        "Page setup and pagination",
+        "Tables, images and links",
+        "Business documents and templates",
+        "File management, review and output",
+        "Review annotations, accessibility and collaborative revision"
+      ],
+      "offline": {
+        "pack_id": "bed-111-word-processing-skills-development-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "f45bc39eb7e0c6f558c012679947decd",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-business-education/",
+          "https://help.libreoffice.org/latest/en-US/text/swriter/main0503.html?DbPAR=C&System=WIN",
+          "https://help.libreoffice.org/latest/en-GB/text/swriter/01/05130000.html?DbPAR=WRITER%2F1000&System=UNIX",
+          "https://support.microsoft.com/en-us/accessibility/word/make-your-word-documents-accessible-to-people-with-disabilities",
+          "https://support.microsoft.com/en-us/word/line-and-page-breaks"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot first semester unfrozen"
     }
   ],
   "lane_counts": {
@@ -3708,10 +3767,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 48,
+      "verified_private": 49,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 49
+      "prepared_for_date": 50
     }
   },
   "notes": [
@@ -3769,6 +3828,7 @@
     "Dec24 prep: EAE141 verified exact new 100L private 100/10/20, first semester elective unfrozen. 10 early and 46 late prepared. No publication.",
     "Dec24 prep: KHE114 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 47 late prepared. No publication.",
     "Dec24 prep: REL107 verified exact new 100L private 100/10/20 first semester unfrozen. 10 early and 48 late prepared. No publication.",
-    "Dec24 prep: EAE132 verified exact new 100L private 100/10/20, second semester elective frozen. 10 early and 49 late prepared. No publication."
+    "Dec24 prep: EAE132 verified exact new 100L private 100/10/20, second semester elective frozen. 10 early and 49 late prepared. No publication.",
+    "Dec24 08:46 WAT: BED111 and previously registered EAE132 verified; full independent reconciliation of all 62 rows exact online, reader and offline hashes/counts; existing flags unchanged. Both requested preparation allocations complete, early 10 (6/3/1) and late 50 (30/15/5). Two prior independent online rows excluded; 8 early freshly prepared independently online, 1 late independently online. All offline packs remain private. No prep publication. AGE102 official source-review conflict remains flagged; releases must respect actual external state, freezes and independently verified course scopes."
   ]
 }
