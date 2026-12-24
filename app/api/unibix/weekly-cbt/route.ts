@@ -18,6 +18,8 @@ const errors: Record<string, [string, number]> = {
   attempt_closed: ["This attempt has expired.", 409],
   attempt_not_found: ["Attempt not found.", 404],
   invalid_answers: ["Check your answers before submitting.", 400],
+  invalid_track: ["Choose an available challenge track.", 400],
+  track_not_found: ["Choose an available challenge track.", 404],
 }
 
 async function identity(request: Request): Promise<MobileIdentity | null> {
@@ -55,7 +57,7 @@ export async function POST(request: Request) {
     return reply({ error: "Forbidden." }, 403)
   try {
     const body = await readBody(request)
-    if (!body || !["status", "start", "submit", "leaderboard"].includes(typeof body.action === "string" ? body.action : "")) return invalid()
+    if (!body || !["status", "start", "submit", "leaderboard", "save", "signal"].includes(typeof body.action === "string" ? body.action : "")) return invalid()
     const who = await identity(request)
     if (!who) return reply({ error: "Sign in to your FUOYE student account." }, 401)
     const db = createServiceClient()
@@ -69,6 +71,53 @@ export async function POST(request: Request) {
       .map(value => value.trim().toLowerCase()).filter(value => uidPattern.test(value)))
     if (roster.size > 0 && !roster.has(who.userId.toLowerCase()))
       return reply({ error: "Your account is not enrolled in this pilot." }, 403)
+    // The builder uses its own protected snapshots. Existing rounds keep their original RPCs.
+    // A missing column is not silently treated as a legacy round: deploy the migration first.
+    const mode = await db.from("unibix_cbt_rounds").select("builder_version").eq("id", roundId).maybeSingle()
+    if (mode.error || !mode.data) return unavailable()
+    if (body.trackId !== undefined && (typeof body.trackId !== "string" || !uidPattern.test(body.trackId))) return invalid()
+    if (mode.data.builder_version === 1) {
+      const track = body.trackId ?? null
+      if (body.sessionId !== undefined && (typeof body.sessionId !== "string" || !uidPattern.test(body.sessionId))) return invalid()
+      const session = body.sessionId ?? null
+      let result
+      switch (body.action) {
+        case "status":
+          result = await db.rpc("unibix_cbt_builder_status", {p_round:roundId,p_user:who.userId,p_track:track})
+          break
+        case "leaderboard":
+          result = await db.rpc("unibix_cbt_builder_leaderboard", {p_round:roundId,p_track:track})
+          break
+        case "start":
+          result = await db.rpc("unibix_cbt_builder_start", {p_round:roundId,p_user:who.userId,p_track:track,p_session:session})
+          break
+        default: {
+          if (typeof body.attemptId !== "string" || !uidPattern.test(body.attemptId)) return invalid()
+          const common = {p_round:roundId,p_user:who.userId,p_track:track,p_attempt:body.attemptId,p_session:session}
+          if (body.action === "signal") {
+            if (typeof body.kind !== "string" || !["background","foreground","copy"].includes(body.kind)) return invalid()
+            result = await db.rpc("unibix_cbt_builder_signal", {...common,p_kind:body.kind})
+          } else {
+            if (!body.answers || typeof body.answers !== "object" || Array.isArray(body.answers)) return invalid()
+            const entries = Object.entries(body.answers)
+            if (entries.length > 100 || entries.some(([k,v]) => !/^(?:[1-9]|[1-9][0-9]|100)$/.test(k) ||
+                typeof v !== "number" || !Number.isInteger(v) || v < 1 || v > 4)) return invalid()
+            result = await db.rpc(body.action === "save" ? "unibix_cbt_builder_save" : "unibix_cbt_builder_submit", {...common,p_answers:body.answers})
+          }
+        }
+      }
+      if (result.error || (result.data == null && body.action !== "leaderboard")) {
+        const known = result.error?.code === "P0001" ? (Object.hasOwn(errors, result.error.message) ? errors[result.error.message] : null) : null
+        return known ? reply({ error: known[0] }, known[1]) : unavailable()
+      }
+      if (body.action === "leaderboard") return reply({standings:result.data,serverNow:new Date().toISOString()})
+      const value = result.data
+      // The SQL RPCs construct safe public projections; explicitly allowlist the question fields again.
+      if (body.action === "start" && Array.isArray(value.questions))
+        value.questions = value.questions.map(({position,prompt,options}:{position:number,prompt:string,options:string[]}) => ({position,prompt,options}))
+      return reply({...value,serverNow:new Date().toISOString()})
+    }
+    if (body.trackId !== undefined || body.action === "save" || body.action === "signal") return invalid()
     if (body.action === "leaderboard") {
       const { data, error } = await db.rpc("unibix_cbt_leaderboard", { p_round: roundId })
       if (error) return unavailable()
