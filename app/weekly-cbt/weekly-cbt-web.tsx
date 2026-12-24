@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react"
 import { ChevronLeft, ChevronRight, Clock3, RefreshCw, Trophy } from "lucide-react"
 import { ChallengeHero, ChallengeSteps, ResultCard, ShareControls } from "./challenge-presentation"
-import { challengePhase, verifiedResult, type PublicRound } from "./challenge-model"
+import { challengeEntryWindow, challengePhase, verifiedResult, type PublicRound } from "./challenge-model"
 import styles from "./weekly-cbt.module.css"
 
 type Round=PublicRound
@@ -117,9 +117,10 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
   }
   const heroRound=status?.round?{...status.round,duration_seconds:selected?.duration_seconds??status.round.duration_seconds,questionCount:selected?.questionCount??status.round.questionCount??(status.round.id===publicRound?.id?publicRound?.questionCount:undefined)}:publicRound
   const phase=challengePhase(heroRound,now+offset)
+  const windowTimes=challengeEntryWindow(heroRound)
   const title=(heroRound?.title??"Weekly CBT Challenge")+(selected?" · "+selected.title:"")
   const result=status?.leaderboardReleased&&submitted&&verifiedResult(status.result)?status.result:null
-  const inAttempt=!!attempt&&!submitted&&!expired
+  const inAttempt=!!attempt&&!submitted&&!expired&&status?.round.state!=="closed"
   const button=styles.secondary
   function signal(kind:"background"|"foreground"|"copy"){
     if(!attempt?.trackId||!inAttempt)return
@@ -130,6 +131,27 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
     const onVisibility=()=>signal(document.hidden?"background":"foreground")
     document.addEventListener("visibilitychange",onVisibility)
     return()=>document.removeEventListener("visibilitychange",onVisibility)
+  },[attempt?.attemptId,inAttempt])
+  useEffect(()=>{
+    if(!inAttempt||!attempt)return
+    let disposed=false
+    const check=async()=>{
+      if(flight.current||document.hidden)return
+      try{
+        const v=await request("status",attempt.trackId?{trackId:attempt.trackId}:{},AbortSignal.timeout(8000))
+        if(disposed)return
+        sync(v.serverNow)
+        if(v.round?.state==="closed"||v.attempt?.submitted_at){
+          saveGeneration.current++
+          setStatus(v);setSubmitted(Boolean(v.attempt?.submitted_at));setAttempt(null)
+          setSubmissionNote("This challenge has ended. Only answers already received by the server count.")
+        }
+      }catch{/* A temporary network failure never cancels an active attempt. */}
+    }
+    const timer=window.setInterval(()=>void check(),30_000)
+    const onVisibility=()=>{if(!document.hidden)void check()}
+    document.addEventListener("visibilitychange",onVisibility)
+    return()=>{disposed=true;window.clearInterval(timer);document.removeEventListener("visibilitychange",onVisibility)}
   },[attempt?.attemptId,inAttempt])
   useEffect(()=>{
     if(!isBuilder||!expired)return
@@ -163,8 +185,9 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
       <h2>Time expired</h2><p>{isBuilder?"Your time is up. We’re checking the last answers saved to the server.":"No submission has been recorded. Refresh status if you pressed Submit before the deadline."}</p>
     </section>}
     {status&&!submitted&&!expired&&!attempt&&<section className={styles.card}>
-      <h2>{canEnter?(status.attempt?"Resume your attempt":"Ready to start?"):phase==="ended"?"This round has ended":phase==="upcoming"?"Entries open soon":"Entry is not open right now"}</h2>
-      <p>{canEnter?(isBuilder?"The timer keeps running if you leave. Answers saved to the server will be restored.":"The timer keeps running if you leave. Resume in this tab to recover answers saved here."):"Practice while you wait for the next open round."}</p>
+      <h2>{canEnter?(status.attempt?"Resume your attempt":"Ready to start?"):phase==="ended"?"This round has ended":phase==="upcoming"?"Entries open soon":phase==="entry-closed"?"New entries have closed":"Entry is not open right now"}</h2>
+      <p>{canEnter?(isBuilder?"The timer keeps running if you leave. Answers saved to the server will be restored.":"The timer keeps running if you leave. Resume in this tab to recover answers saved here."):phase==="entry-closed"&&windowTimes?("New attempts had to start by "+windowTimes.latestStart+" so each student could receive the full time limit. The round closes at "+windowTimes.closes+". Existing attempts may still finish within their deadlines."):"Practice while you wait for the next open round."}</p>
+      {canEnter&&!status.attempt&&windowTimes&&<p className={styles.notice}>Latest start: {windowTimes.latestStart}. Round closes: {windowTimes.closes}.</p>}
       <div className={styles.actions}>
         {canEnter?<button type="button" className={styles.primary} disabled={busy||loading} onClick={()=>void run("start")}>{busy?"Opening attempt…":status.attempt?"Resume challenge":"Start challenge"} <ChevronRight size={17}/></button>:<a href="/exam-practice" className={button}>Practise a CBT</a>}
       </div>
