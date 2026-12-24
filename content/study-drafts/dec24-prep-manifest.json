@@ -355,11 +355,72 @@
         ]
       },
       "release_status": "fresh private exact linked reader + offline pack verified, second semester frozen"
+    },
+    {
+      "lane": "0900",
+      "code": "URP 112",
+      "official_title": "Computer Application in Planning",
+      "department": "Urban and Regional Planning",
+      "exam": "a1122026-1224-4a10-8112-000000000002",
+      "resource": "a1122026-1224-4a10-8112-000000000003",
+      "slug": "urp-112-computer-application-in-planning",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/urp-112-computer-application-in-planning",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "0e479e46-9d8c-473f-b8c5-a7256f6d3e68"
+      ],
+      "questions": 100,
+      "digest": "616e030986109103ccb009e341c9b77a",
+      "reader_md5": "c002e11574eae659853e1ded66f13193",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/public/profile_modal.php?id=242",
+      "scope": "Official staff teaching list line 110, 100L second semester; credit units unlisted. Representative introductory practice not official past questions or complete syllabus.",
+      "topics": [
+        "Planning information and computer workflow",
+        "Planning report preparation and communication",
+        "Spreadsheet formulas and reference behaviour",
+        "Tabular data cleaning, sorting and charts",
+        "Database organization, keys and relationships",
+        "Computer-aided drafting and measured layouts",
+        "GIS feature models, attributes and layers",
+        "Coordinate reference systems, scale and georeferencing",
+        "Introductory spatial analysis for planning",
+        "Cartographic output, quality and responsible use"
+      ],
+      "offline": {
+        "pack_id": "urp-112-computer-application-in-planning-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "cd5fee2b0871e9f5eab586903031fb63",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=242",
+          "https://support.microsoft.com/en-us/excel/get-started/overview-of-formulas-in-excel",
+          "https://support.microsoft.com/en-us/access/database-design-basics",
+          "https://support.microsoft.com/en-us/word/training/insert-a-table-of-contents",
+          "https://help.autodesk.com/view/ACD/2026/ENU/?guid=GUID-990538B6-DDA1-4190-BCC0-BB5BA94C9879",
+          "https://docs.qgis.org/3.40/en/docs/gentle_gis_introduction/index.html",
+          "https://docs.qgis.org/3.40/en/docs/training_manual/index.html"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact paired reader and offline pack verified; second semester frozen"
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 4,
+      "verified_private": 5,
       "previously_published_online": 2,
       "target": 10
     },
@@ -376,6 +437,7 @@
     "Dec 23 20:00 WAT: URP 105 online exam and guide now independently published, exact original hashes match, offline remains private. Excluded from fresh buffer. MAE 101 verified exact 100/10/20 all flags off; no duplicate stems. No publication by prep.",
     "Dec24 00:00 WAT prep: AGE 102 privately staged and exact 100/10/20 verified, reader URL normalized by existing database path to /study-resources/guides/age-102-practical-farm-work. Prior three rows reconciled exact hashes; EDT113 and URP105 online already published, MAE101 remains private. 2/10 early fresh private, 0/50 late. Early remaining 4×100L,3×200L,1 upper; late 30/15/5. No publication.",
     "Dec24 04:00 WAT prep: ELE 201 exact 100/10/20 private, no normalized collisions; all five manifest rows reconciled. EDT113 and URP105 already published online; MAE101, AGE102 and ELE201 private. 3/10 early fresh private, 0/50 late. Remaining early 4×100L,2×200L,1 upper; late 30/15/5. No publication.",
-    "Dec24 07:03 WAT: MAE102 private 100/10/20, second semester frozen, independently verified exact hashes and catalogue link; 4/10 early, late 0/50. No publication."
+    "Dec24 07:03 WAT: MAE102 private 100/10/20, second semester frozen, independently verified exact hashes and catalogue link; 4/10 early, late 0/50. No publication.",
+    "Dec24 07:05 WAT: URP112 verified 100/10/20 exact, second semester frozen; 5/10 early and 0/50 late. All listing flags false. No publication."
   ]
 }
