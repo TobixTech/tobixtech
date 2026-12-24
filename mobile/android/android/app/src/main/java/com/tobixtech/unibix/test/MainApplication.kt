@@ -25,6 +25,7 @@ class MainApplication : Application(), ReactApplication {
           add(RoomVideoPackage())
           add(ChatInsetsPackage())
           add(StudySchedulesPackage())
+          add(ChallengeCapturePackage())
         }
     )
   }

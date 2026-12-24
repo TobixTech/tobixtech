@@ -368,7 +368,7 @@ export class SchoolGateway {
     if(g!==this.generation)throw new AuthRequestError(401)
     return data
   }
-  async weeklyCbt(action:"status"|"start"|"submit"|"leaderboard",args:Record<string,unknown>,signal?:AbortSignal){
+  async weeklyCbt(action:"status"|"start"|"submit"|"leaderboard"|"save"|"signal",args:Record<string,unknown>,signal?:AbortSignal){
     const g=this.generation, token=await this.access()
     if(g!==this.generation)throw new Error("Sign-in required")
     const response=await this.send("/api/unibix/weekly-cbt",{...args,action},token,signal)
