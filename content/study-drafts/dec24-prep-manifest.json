@@ -3398,6 +3398,65 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
+    },
+    {
+      "lane": "0920",
+      "code": "ISS 112",
+      "official_title": "Sources, Vocabulary and Pillars of Islam",
+      "department": "Religious Studies",
+      "exam": "15511200-1224-4a10-8112-000000000002",
+      "resource": "15511200-1224-4a10-8112-000000000003",
+      "slug": "iss-112-sources-vocabulary-and-pillars-of-islam",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/iss-112-sources-vocabulary-and-pillars-of-islam",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "15511200-1224-4a10-8112-000000000001"
+      ],
+      "questions": 100,
+      "digest": "f3967395a7883ace33012212f6c50460",
+      "reader_md5": "a34dddb7cffca99ce31fd2da8776635f",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
+      "scope": "Official Religious Studies programme lines440–446 verifies 100L second semester 2 units. Neutral historical/literary/institutional vocabulary, distinction from REL106 textual studies; original academic practice not official past questions.",
+      "topics": [
+        "Religion and community",
+        "Sources and interpretation",
+        "Reasoning and legal vocabulary",
+        "Five pillars and shahada",
+        "Salat and mosque vocabulary",
+        "Zakat and charitable institutions",
+        "Sawm, Ramadan and time",
+        "Hajj and sacred geography",
+        "Historical institutions and language",
+        "Comparative academic literacy"
+      ],
+      "offline": {
+        "pack_id": "iss-112-sources-vocabulary-and-pillars-of-islam-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "1056713d1a13b4a9af01f362c88a2142",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
+          "https://www.metmuseum.org/fr/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-one",
+          "https://www.metmuseum.org/art/collection/search/449537",
+          "https://resources.metmuseum.org/resources/metpublications/pdf/Islamic_art_in_the_Metropolitan_Museum_the_historical_context.pdf",
+          "https://hrp.law.harvard.edu/wp-content/uploads/2018/10/The-Ambitions-of-Muslim-Family-Law-Reform_Waheedi_2018.pdf"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
     }
   ],
   "lane_counts": {
@@ -3408,10 +3467,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 43,
+      "verified_private": 44,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 44
+      "prepared_for_date": 45
     }
   },
   "notes": [
@@ -3464,6 +3523,7 @@
     "Dec24 prep: BED101 and EAE171 independently verified new 100L private 100/10/20. Full 52-row reconciliation shows unchanged prior hashes/counts and flags. 10 early and 40 late prepared (20×100L,15×200L,5×upper). No publication.",
     "Dec24 prep: REL106 and YOR104 independently verified new 100L private 100/10/20, second semester frozen. 10 early and 42 late prepared (22×100L,15×200L,5×upper). No publication.",
     "Dec24 prep: EAE142 verified exact new 100L private 100/10/20, second semester elective frozen. 10 early and 43 late prepared. No publication.",
-    "Dec24 prep: BED108 verified exact new 100L private 100/10/20, second semester elective frozen; BED109 same-title unresolved, not duplicated. 10 early and 44 late prepared. No publication."
+    "Dec24 prep: BED108 verified exact new 100L private 100/10/20, second semester elective frozen; BED109 same-title unresolved, not duplicated. 10 early and 44 late prepared. No publication.",
+    "Dec24 prep: ISS112 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 45 late prepared. No publication."
   ]
 }
