@@ -18,7 +18,7 @@ export function useHomeFeed(active:boolean,catalog?:ExamCatalog|null,content?:Ca
      ()=>catalog?.page?.({sort:"newest"},c.signal).then(page=>page.rows.filter(r=>!r.frozen)),
      ()=>content?.list("news",c.signal),
      c.signal,
-     patch=>setFeed(old=>({exams:old?.exams??[],news:old?.news??[],failed:false,...patch}))
+     patch=>setFeed(old=>({exams:old?.exams??[],news:old?.news??[],...patch}))
    ).then(ok=>{
      if(c.signal.aborted)return
      loading(false)
