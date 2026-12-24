@@ -161,3 +161,70 @@ begin
 end $$;
 revoke all on function public.unibix_cbt_admin_rows(uuid),public.unibix_cbt_admin_report(uuid,integer,integer),public.unibix_cbt_admin_attempt(uuid,uuid) from public,anon,authenticated;
 grant execute on function public.unibix_cbt_admin_rows(uuid),public.unibix_cbt_admin_report(uuid,integer,integer),public.unibix_cbt_admin_attempt(uuid,uuid) to service_role;
+
+-- Effective end only unlocks an explicitly released closed-round result. Original schedule remains unchanged.
+CREATE OR REPLACE FUNCTION public.unibix_cbt_builder_leaderboard(p_round uuid, p_track uuid DEFAULT NULL::uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ STABLE
+ SET search_path TO ''
+AS $function$
+declare tr public.unibix_cbt_builder_tracks%rowtype; standings jsonb;
+begin
+ if not exists(select 1 from public.unibix_cbt_rounds r join public.unibix_cbt_leaderboard_releases l on l.round_id=r.id where r.id=p_round and r.builder_version=1 and r.state='closed' and coalesce(r.ended_at,r.closes_at)<=now() and l.released_at<=now()) then return null;end if;
+ tr:=public.unibix_cbt_builder_pick(p_round,p_track);
+ select coalesce(jsonb_agg(jsonb_build_object('place',placement,'score',score,'label',label) order by placement,label),'[]'::jsonb) into standings from (
+   select * from (select dense_rank() over(order by score desc) placement,score,'Student '||substr(replace(id::text,'-',''),1,10) label
+   from public.unibix_cbt_builder_attempts where track_id=tr.id and submitted_at is not null) ranked where placement<=10 order by placement,label limit 100
+ ) top_scores;
+ return standings;
+end $function$;
+
+-- Effective end only unlocks an explicitly released closed-round result. Original schedule remains unchanged.
+CREATE OR REPLACE FUNCTION public.unibix_cbt_builder_status(p_round uuid, p_user uuid, p_track uuid DEFAULT NULL::uuid)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SET search_path TO ''
+AS $function$
+declare r public.unibix_cbt_rounds%rowtype; tr public.unibix_cbt_builder_tracks%rowtype; a public.unibix_cbt_builder_attempts%rowtype; idd uuid; released boolean; choices jsonb; n timestamptz:=clock_timestamp();
+begin
+ if p_user is null then raise exception 'identity_required';end if;
+ select * into r from public.unibix_cbt_rounds where id=p_round and builder_version=1 for share;
+ if not found or r.state='draft' then raise exception 'round_not_open';end if;
+ tr:=public.unibix_cbt_builder_pick(p_round,p_track);
+ for idd in select x.id from public.unibix_cbt_builder_attempts x join public.unibix_cbt_builder_tracks t on t.id=x.track_id
+ where t.round_id=p_round and x.user_id=p_user and x.submitted_at is null and x.deadline<=n order by x.id
+ loop perform public.unibix_cbt_builder_seal(idd,n);end loop;
+ released:=r.state='closed' and coalesce(r.ended_at,r.closes_at)<=n and exists(select 1 from public.unibix_cbt_leaderboard_releases where round_id=p_round and released_at<=n);
+ select * into a from public.unibix_cbt_builder_attempts where track_id=tr.id and user_id=p_user;
+ select jsonb_agg(jsonb_build_object('id',t.id,'title',t.title,'kind',t.kind,'prizeEligible',t.prize_eligible,'questionCount',t.question_count,'duration_seconds',t.duration_seconds,
+ 'attempt',case when x.id is not null then jsonb_build_object('deadline',x.deadline,'submitted_at',x.submitted_at) end,
+ 'result',case when released and x.submitted_at is not null then jsonb_build_object('score',x.score,'total',t.question_count) end)
+ order by t.kind,t.title,t.id) into choices
+ from public.unibix_cbt_builder_tracks t left join public.unibix_cbt_builder_attempts x on x.track_id=t.id and x.user_id=p_user where t.round_id=p_round;
+ return jsonb_build_object('round',jsonb_build_object('id',r.id,'title',r.title,'state',r.state,'opens_at',r.opens_at,'closes_at',r.closes_at,'ended_at',r.ended_at,'duration_seconds',tr.duration_seconds,'questionCount',tr.question_count),
+ 'trackId',tr.id,'tracks',choices,'attempt',case when a.id is not null then jsonb_build_object('deadline',a.deadline,'submitted_at',a.submitted_at) end,
+ 'leaderboardReleased',released,'result',case when released and a.submitted_at is not null then jsonb_build_object('score',a.score,'total',tr.question_count) end,'serverNow',n);
+end $function$;
+
+-- Effective end only unlocks an explicitly released closed-round result. Original schedule remains unchanged.
+CREATE OR REPLACE FUNCTION public.unibix_cbt_leaderboard(p_round uuid)
+ RETURNS jsonb
+ LANGUAGE sql
+ STABLE
+ SET search_path TO ''
+AS $function$
+  select case when exists (
+    select 1 from public.unibix_cbt_rounds r
+    join public.unibix_cbt_leaderboard_releases l on l.round_id = r.id
+    where r.id = p_round and r.state = 'closed' and coalesce(r.ended_at,r.closes_at) <= now() and l.released_at <= now()
+  ) then coalesce((
+    with ranked as (
+      select dense_rank() over(order by a.score desc) as placement, a.score,
+        ('Student ' || substr(replace(a.id::text, '-', ''),1,10)) as label
+      from public.unibix_cbt_round_attempts a where a.round_id = p_round and a.submitted_at is not null
+    )
+    select jsonb_agg(jsonb_build_object('place',placement,'score',score,'label',label) order by placement,label)
+    from (select * from ranked where placement <= 10 order by placement,label limit 100) top_scores
+  ), '[]'::jsonb) else null end;
+$function$;
