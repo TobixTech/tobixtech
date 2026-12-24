@@ -45,10 +45,10 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
       if(c.signal.aborted)return
       if(!d?.round)throw new Error("Could not load the challenge.")
       const identity=d.round.id??d.round.opens_at
-      if(previousRound.current&&identity!==previousRound.current){setAttempt(null);setAnswers({});setStandings(null);setQuestionIndex(0)}
+      if(previousRound.current&&identity!==previousRound.current){setAttempt(null);setAnswers({});answerRef.current={};setStandings(null);setQuestionIndex(0);expiredCheck.current=null}
       previousRound.current=identity
       sync(d.serverNow);setStatus(d);setSubmitted(Boolean(d.attempt?.submitted_at));setSignedOut(false)
-    }).catch(e=>{if(!c.signal.aborted){if(e instanceof ChallengeRequestError&&e.status===401){setStatus(null);setAttempt(null);setAnswers({});setStandings(null);setSubmitted(false);setSignedOut(true)}else setError(e instanceof Error?e.message:"Could not load the challenge.")}})
+    }).catch(e=>{if(!c.signal.aborted){if(e instanceof ChallengeRequestError&&selectedTrack&&(e.status===400||e.status===404)){setSelectedTrack(null);setAttempt(null);setAnswers({});answerRef.current={};setStandings(null);setSubmitted(false)}else if(e instanceof ChallengeRequestError&&e.status===401){setStatus(null);setAttempt(null);setAnswers({});setStandings(null);setSubmitted(false);setSignedOut(true)}else setError(e instanceof Error?e.message:"Could not load the challenge.")}})
       .finally(()=>{if(!c.signal.aborted)setLoading(false)})
     const tick=setInterval(()=>setNow(Date.now()),500)
     return()=>{c.abort();clearInterval(tick)}
@@ -57,7 +57,7 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
     if(flight.current)return
     flight.current=true;setBusy(true);setError("")
     try{
-      const v=await request(action,{...context(),...(action==="submit"?{attemptId:attempt?.attemptId,answers:answerRef.current}:{})})
+      const v=await request(action,{...context(),...(action==="submit"?{attemptId:attempt?.attemptId,answers:answerRef.current,...(attempt?.trackId?{trackId:attempt.trackId}:{})}:{})})
       sync(v.serverNow)
       if(action==="start"){
         if(v.submittedAt){setSubmitted(true);setAttempt(null);setRefresh(n=>n+1);return}
@@ -76,6 +76,7 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
             return Number.isInteger(answer)&&answer>=1&&answer<=options.length?[[position,answer]]:[]
           }))
         }catch{}
+        if(next.trackId)setSelectedTrack(next.trackId)
         setAttempt(next);setAnswers(restored);answerRef.current=restored;setSaveNotice("")
         setQuestionIndex(Math.max(0,next.questions.findIndex(q=>restored[q.position]===undefined)))
       }else if(action==="submit"){
