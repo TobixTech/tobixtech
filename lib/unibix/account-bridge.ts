@@ -1,10 +1,10 @@
 import "server-only"
-import {createHash,randomBytes} from "node:crypto"
+import {createHash,createHmac,randomBytes} from "node:crypto"
 import {NextRequest,NextResponse} from "next/server"
 import {createServerClient} from "@supabase/ssr"
 import {createClient} from "@/lib/supabase/server"
 import {createServiceClient} from "@/lib/supabase/service"
-import {profileCookie} from "@/lib/exam-shares"
+import {profileCookie,verifiedOwner} from "@/lib/exam-shares"
 
 const APP="https://app.unibix.com.ng", HUB="https://tobixfuoye.com.ng"
 const ROOT="/api/unibix/account-bridge", SOURCE="/uni/connect"
@@ -15,6 +15,27 @@ const token=()=>randomBytes(32).toString("base64url")
 const digest=(s:string)=>createHash("sha256").update(s).digest("hex")
 const valid=(s:unknown):s is string=>typeof s==="string"&&/^[A-Za-z0-9_-]{43}$/.test(s)
 const now=()=>new Date().toISOString()
+function rateKey(req:Request){
+ // Cloudflare sets this header at ingress; do not trust arbitrary X-Forwarded-For.
+ // A missing/malformed value shares one conservative bucket. Store only key HMAC.
+ const ip=req.headers.get("cf-connecting-ip")||""
+ const secret=process.env.SUPABASE_SERVICE_ROLE_KEY
+ if(!secret)throw Error("rate configuration")
+ return createHmac("sha256",secret).update("unibix-web-bridge-rate:"+(/^[a-f0-9:.]{1,45}$/i.test(ip)?ip:"unknown")).digest("hex")
+}
+const localRate=new Map<string,{bucket:number;count:number}>()
+function localAllowed(key:string){
+ const bucket=Math.floor(Date.now()/60000),old=localRate.get(key)
+ if(old&&old.bucket===bucket){if(old.count>=12)return false;old.count++;return true}
+ if(localRate.size>=2048){for(const [k,v] of localRate){if(v.bucket!==bucket)localRate.delete(k);if(localRate.size<2048)break}}
+ if(localRate.size>=2048)localRate.delete(localRate.keys().next().value!)
+ localRate.set(key,{bucket,count:1});return true
+}
+function limited(dest:unknown){
+ const res=errorPage("Too many connection attempts. Wait a minute or verify your email in UniBix.",dest,true,429)
+ res.headers.set("Retry-After","60")
+ return res
+}
 const esc=(s:unknown)=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";")
 const view=(s:unknown)=>s==="attempts"?"attempts":"me"
 const account=(v:unknown="me")=>APP+"/uni/account"+(view(v)==="attempts"?"?from=attempts":"")
@@ -61,9 +82,10 @@ async function form(req:Request){
   return new URLSearchParams(body)
 }
 type Identity={id:string;email:string}
-function verified(u:{id:string;email?:string;email_confirmed_at?:string;is_anonymous?:boolean}|null|undefined):Identity|null{
+function verified(u:{id:string;email?:string;email_confirmed_at?:string;is_anonymous?:boolean;banned_until?:string|null;deleted_at?:string|null}|null|undefined):Identity|null{
  const email=u?.email?.trim().toLowerCase()
- return u&&!u.is_anonymous&&u.email_confirmed_at&&email?{id:u.id,email}:null
+ const banned=u?.banned_until&&( !Number.isFinite(Date.parse(u.banned_until))||Date.parse(u.banned_until)>Date.now())
+ return u&&!u.is_anonymous&&!u.deleted_at&&!banned&&u.email_confirmed_at&&email?{id:u.id,email}:null
 }
 async function owned(db:ReturnType<typeof createServiceClient>,u:Identity){
   const {data,error}=await db.from("user_profiles").select("id,name").eq("auth_user_id",u.id).eq("email",u.email).maybeSingle()
@@ -71,7 +93,7 @@ async function owned(db:ReturnType<typeof createServiceClient>,u:Identity){
   return data as {id:string;name:string|null}|null
 }
 async function lookup(db:ReturnType<typeof createServiceClient>,state:string){
- const {data,error}=await db.from(TABLE).select("request_hash,verifier_hash,return_view,expires_at,consent_hash,auth_user_id,profile_id,authorization_hash").eq("request_hash",digest(state)).gt("expires_at",now()).maybeSingle()
+ const {data,error}=await db.from(TABLE).select("request_hash,verifier_hash,return_view,expires_at,consent_hash,auth_user_id,profile_id,destination_profile_id,authorization_hash").eq("request_hash",digest(state)).gt("expires_at",now()).maybeSingle()
  if(error)throw Error("handoff")
  return data
 }
@@ -86,13 +108,25 @@ export async function start(req:NextRequest){
   const {data:{user},error}=await auth.auth.getUser()
   // An already signed-in app account must never be replaced silently.
   if(verified(user)||user||error&&error.name!=="AuthSessionMissingError")return redirect(account(dest))
+  const key=rateKey(req)
+  if(!localAllowed(key))return limited(dest)
   const db=createServiceClient()
+  // A legacy signed profile is not an Auth credential, but may be an existing
+  // destination identity. Preserve it and refuse to overwrite a different one.
+  const legacy=await verifiedOwner()
+  if(legacy){
+   const {data,error}=await db.from("user_profiles").select("id,auth_user_id").eq("id",legacy).maybeSingle()
+   if(error||!data?.auth_user_id)return redirect(account(dest))
+  }
   const previous=readStart(req)
-  if(previous)await db.from(TABLE).delete().eq("request_hash",digest(previous[0])).eq("verifier_hash",digest(previous[1]))
-  await db.from(TABLE).delete().lt("expires_at",now())
   const state=token(),verifier=token()
-  const {error:write}=await db.from(TABLE).insert({request_hash:digest(state),verifier_hash:digest(verifier),return_view:dest})
-  if(write)throw Error("start")
+  const {data:started,error:write}=await db.rpc("unibix_web_handoff_start",{
+   p_request_hash:digest(state),p_verifier_hash:digest(verifier),p_return_view:dest,p_rate_key:key,
+   p_destination_profile_id:legacy,p_previous_request:previous?digest(previous[0]):null,
+   p_previous_verifier:previous?digest(previous[1]):null
+  })
+  if(started==="rate_limited")return limited(dest)
+  if(write||started!=="ok")throw Error("start")
   // Only the random non-authorizing correlation identifier is in the URL.
   const res=redirect(HUB+SOURCE+"?request="+encodeURIComponent(state))
   // This short-lived, host-only cookie is needed on the top-level cross-origin form POST.
@@ -172,8 +206,9 @@ export async function finish(req:NextRequest){
   if(!row||row.verifier_hash!==digest(start[1])||row.authorization_hash!==digest(receipt[1])||!row.auth_user_id||!row.profile_id)return errorPage("This connection has expired or has already been used.",row?.return_view,true)
   dest=view(row.return_view)
   const auth=await createClient(),{data:{user:existing},error:existingError}=await auth.auth.getUser()
-  const signedIn=verified(existing)
-  if(existing&&(!signedIn||signedIn.id!==row.auth_user_id)||existingError&&existingError.name!=="AuthSessionMissingError")
+  const signedIn=verified(existing),legacy=await verifiedOwner()
+  const legacyConflict=(legacy&&legacy!==row.profile_id)||(row.destination_profile_id&&(row.destination_profile_id!==row.profile_id||legacy!==row.destination_profile_id))
+  if(legacyConflict||existing&&(!signedIn||signedIn.id!==row.auth_user_id)||existingError&&existingError.name!=="AuthSessionMissingError")
     return clear(page("Account already in use",'<p>Another session is open in UniBix. Sign out there first if you want to connect a different campus account.</p><a class="primary" href="'+dashboard(dest)+'">Back to UniBix</a>',409))
   // Atomic DELETE with all proofs; exactly one caller can consume this authorization.
   const {data:grant,error:consume}=await db.from(TABLE).delete().eq("request_hash",digest(start[0])).eq("verifier_hash",digest(start[1])).eq("authorization_hash",digest(receipt[1])).eq("auth_user_id",row.auth_user_id).eq("profile_id",row.profile_id).gt("expires_at",now()).select("auth_user_id,profile_id").maybeSingle()
