@@ -77,6 +77,9 @@ export async function POST(request: Request) {
     if (mode.error || !mode.data) return unavailable()
     if (body.trackId !== undefined && (typeof body.trackId !== "string" || !uidPattern.test(body.trackId))) return invalid()
     if (mode.data.builder_version === 1) {
+      // Old installed apps only save locally. Never enrol them into a builder attempt.
+      if (body.action === "start" && typeof body.trackId !== "string")
+        return reply({error:"Update UniBix or open app.unibix.com.ng/weekly-cbt in your browser to join this challenge."},426)
       const track = body.trackId ?? null
       if (body.sessionId !== undefined && (typeof body.sessionId !== "string" || !uidPattern.test(body.sessionId))) return invalid()
       const session = body.sessionId ?? null
@@ -120,7 +123,7 @@ export async function POST(request: Request) {
         const r=value.round
         if (!r || r.state==="draft") return reply({error:"No weekly challenge is available."},404)
         return reply({round:{id:r.id,title:r.title,state:r.state,opens_at:r.opens_at,closes_at:r.closes_at,duration_seconds:r.duration_seconds,questionCount:r.questionCount},
-          trackId:value.trackId,attempt:attempt(value.attempt),leaderboardReleased:value.leaderboardReleased===true,
+          requiresTrackSelection:true,trackId:value.trackId,attempt:attempt(value.attempt),leaderboardReleased:value.leaderboardReleased===true,
           result:value.leaderboardReleased===true?score(value.result):null,
           tracks:Array.isArray(value.tracks)?value.tracks.map((t:any)=>({id:t.id,title:t.title,kind:t.kind,prizeEligible:t.prizeEligible,questionCount:t.questionCount,duration_seconds:t.duration_seconds,attempt:attempt(t.attempt),result:value.leaderboardReleased===true?score(t.result):null})):[],serverNow})
       }
