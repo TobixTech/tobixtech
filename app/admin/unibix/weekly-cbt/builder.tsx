@@ -32,6 +32,7 @@ export function WeeklyChallengeBuilder({draft,onClose,onSaved}:{draft:BuilderDra
   const [busy,setBusy]=useState(false)
   const [status,setStatus]=useState("")
   const flight=useRef(false)
+  const picker=useRef<HTMLFieldSetElement>(null)
   useEffect(()=>{
     const controller=new AbortController()
     const timer=window.setTimeout(()=>{
@@ -96,7 +97,7 @@ export function WeeklyChallengeBuilder({draft,onClose,onSaved}:{draft:BuilderDra
         const allKnown=group.bankIds.every(id=>known[id])
         return <div key={j} className={"space-y-3 rounded-xl border p-3 "+(active?"border-cyan-300":"border-slate-700")}>
           <div className="flex flex-wrap justify-between gap-2"><span className="font-semibold">Subject {j+1}</span>
-            <div className="flex gap-2"><button type="button" className={button} onClick={()=>setTarget([i,j])} aria-pressed={active}><span>{active?"Bank picker selected":"Pick banks"}</span></button>
+            <div className="flex gap-2"><button type="button" className={button} onClick={()=>{setTarget([i,j]);picker.current?.scrollIntoView({block:"start",behavior:"auto"})}} aria-pressed={active}><span>{active?"Bank picker selected":"Pick banks"}</span></button>
               {track.kind==="mixed"&&track.groups.length>2&&<button type="button" className={button} onClick={()=>removeGroup(i,j)}>Remove</button>}</div></div>
           <label>Subject label<input className={inputClass} value={group.subject} required maxLength={80} onChange={e=>updateGroup(i,j,{subject:e.target.value})}/></label>
           <div className="flex flex-wrap gap-2 text-xs">{group.bankIds.length===0?<span className="text-slate-400">No banks selected</span>:group.bankIds.map(id=><button key={id} type="button" onClick={()=>updateGroup(i,j,{bankIds:group.bankIds.filter(x=>x!==id)})} className="min-h-11 rounded-lg bg-slate-800 px-3 text-cyan-100" aria-label={"Remove "+(known[id]?.title??"selected bank")}>{known[id]?.course_code||known[id]?.title||("Bank "+id.slice(0,8))} ×</button>)}</div>
@@ -110,7 +111,7 @@ export function WeeklyChallengeBuilder({draft,onClose,onSaved}:{draft:BuilderDra
       {track.kind==="mixed"&&<button type="button" disabled={track.groups.length>=10} className={button} onClick={()=>{updateTrack(i,t=>({...t,groups:[...t.groups,newGroup()]}));setTarget([i,track.groups.length])}}>+ Add subject</button>}
     </fieldset>)}
     <button type="button" disabled={tracks.length>=10} className={button} onClick={()=>{setTracks(items=>[...items,newTrack("subject")]);setTarget([tracks.length,0])}}>+ Add subject track</button>
-    <fieldset className="space-y-3 rounded-xl border border-cyan-700/60 p-3 sm:p-4">
+    <fieldset ref={picker} className="scroll-mt-20 space-y-3 rounded-xl border border-cyan-700/60 p-3 sm:p-4">
       <legend className="px-2 font-semibold text-cyan-200">Eligible bank picker</legend>
       <p className="text-sm text-slate-300">Assign to {tracks[target[0]]?.title||"track"} / {current?.subject||"Subject "+(target[1]+1)}. Only published, verified, unfrozen eligible banks appear. *Counts are estimates before duplicate removal; saving and scheduling verify exact available pools.</p>
       <label>Search by course code, title or department<input type="search" className={inputClass} value={search} maxLength={120} onChange={e=>{setOffset(0);setSearch(e.target.value)}}/></label>
