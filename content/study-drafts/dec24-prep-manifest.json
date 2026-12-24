@@ -474,11 +474,72 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact paired reader and offline pack verified for Dec24 09:00 WAT"
+    },
+    {
+      "lane": "0900",
+      "code": "EEE 210",
+      "official_title": "Electrical Engineering Materials",
+      "department": "Electrical and Electronics Engineering",
+      "exam": "e3e21000-1224-4a10-8210-000000000002",
+      "resource": "e3e21000-1224-4a10-8210-000000000003",
+      "slug": "eee-210-electrical-engineering-materials",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/eee-210-electrical-engineering-materials",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "5a6beacd-0575-4f05-b09e-4b374a502d8a"
+      ],
+      "questions": 100,
+      "digest": "d4fb7a3ac9f673c0a119a1be96e93510",
+      "reader_md5": "216beac833406de20098ef9633f4880b",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/public/profile_modal.php?id=156",
+      "scope": "Exact official FUOYE 2025/26 second-semester staff teaching listing line67, original representative properties/materials practice, no high-voltage practical or official past questions.",
+      "topics": [
+        "Bonding and crystal structures",
+        "Crystal defects and diffusion",
+        "Energy bands and mobile carriers",
+        "Conductors and resistivity",
+        "Semiconductor doping",
+        "Dielectric polarization and permittivity",
+        "Dielectric loss and insulation reliability",
+        "Magnetism and hysteresis",
+        "Thermal properties and superconductivity",
+        "Materials selection and composites"
+      ],
+      "offline": {
+        "pack_id": "eee-210-electrical-engineering-materials-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "124f03661575b8cc42c735919acabdca",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=156",
+          "https://ocw.mit.edu/courses/3-225-electronic-and-mechanical-properties-of-materials-fall-2007/",
+          "https://openstax.org/books/university-physics-volume-2/pages/9-3-resistivity-and-resistance",
+          "https://openstax.org/books/university-physics-volume-3/pages/9-5-band-theory-of-solids",
+          "https://openstax.org/books/university-physics-volume-2/pages/12-7-magnetism-in-matter",
+          "https://openstax.org/books/university-physics-volume-3/pages/9-8-superconductivity",
+          "https://openstax.org/books/physics/pages/18-5-capacitors-and-dielectrics"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact paired reader and offline pack verified; second semester frozen"
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 6,
+      "verified_private": 7,
       "previously_published_online": 2,
       "target": 10
     },
@@ -497,6 +558,7 @@
     "Dec24 04:00 WAT prep: ELE 201 exact 100/10/20 private, no normalized collisions; all five manifest rows reconciled. EDT113 and URP105 already published online; MAE101, AGE102 and ELE201 private. 3/10 early fresh private, 0/50 late. Remaining early 4×100L,2×200L,1 upper; late 30/15/5. No publication.",
     "Dec24 07:03 WAT: MAE102 private 100/10/20, second semester frozen, independently verified exact hashes and catalogue link; 4/10 early, late 0/50. No publication.",
     "Dec24 07:05 WAT: URP112 verified 100/10/20 exact, second semester frozen; 5/10 early and 0/50 late. All listing flags false. No publication.",
-    "Dec24 07:06 WAT: MTH315 verified private 100/10/20 exact readback; 6/10 early, 0/50 late, upper-level allocation complete. No publication."
+    "Dec24 07:06 WAT: MTH315 verified private 100/10/20 exact readback; 6/10 early, 0/50 late, upper-level allocation complete. No publication.",
+    "Dec24 07:07 WAT: EEE210 100/10/20 exact private, second semester frozen; 7/10 early, 0/50 late. No publication."
   ]
 }
