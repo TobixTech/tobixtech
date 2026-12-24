@@ -242,11 +242,68 @@
         "verified_offline_questions": 20
       },
       "release_status": "Fresh private triplet verified for Dec24 09:00 WAT; canonical reader URL normalized to same relative route on insert."
+    },
+    {
+      "lane": "0900",
+      "code": "ELE 201",
+      "official_title": "Introduction to Teaching Writing",
+      "department": "English Language Education",
+      "exam": "e1e20100-1224-4a10-8201-000000000002",
+      "resource": "e1e20100-1224-4a10-8201-000000000003",
+      "slug": "ele-201-introduction-to-teaching-writing",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "99bbc077-91b9-40b4-9338-71ac3f31aaec"
+      ],
+      "source": "https://staff.fuoye.edu.ng/public/profile_modal.php?id=530",
+      "scope": "Exact FUOYE 25/26 first-semester staff teaching listing, line 72, introductory writing pedagogy. Original representative practice, not an official past paper or complete official course outline. Credit units unlisted.",
+      "questions": 100,
+      "digest": "577652d01ac1d40d0d4dc3c959cecdcb",
+      "reader_md5": "55f8cf74b948193ea99e68e3e79054c8",
+      "offline": {
+        "pack_id": "ele-201-introduction-to-teaching-writing-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "status": "private-verified",
+        "digest": "ad24c41534f10fefdeffd87689e2c5db",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=530",
+          "https://ies.ed.gov/ncee/wwc/PracticeGuide/22",
+          "https://ies.ed.gov/ncee/wwc/PracticeGuide/17"
+        ]
+      },
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ele-201-introduction-to-teaching-writing",
+      "topics": [
+        "Writing purposes and audience",
+        "Writing process and planning",
+        "Paragraphs and coherence",
+        "Genre and text structures",
+        "Explicit strategy instruction",
+        "Sentence fluency and language conventions",
+        "Reading as a resource for writing",
+        "Feedback, peer review and assessment",
+        "Multilingual and inclusive writing teaching",
+        "Writing lesson design and responsible technology"
+      ],
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "exact_content_readback": true,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20
+      },
+      "release_status": "Fresh private triplet verified for Dec24 09:00 WAT"
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 2,
+      "verified_private": 3,
       "previously_published_online": 2,
       "target": 10
     },
@@ -261,6 +318,7 @@
     "URP 105 exact readback all three flags false; 100 distinct original answered and explained questions with balanced options, 10 substantial worked sections, 20 different offline questions. Full normalized collision guard passed.",
     "Continue early 1/10 private, late 0/50; select newly verified 100L and 200L gaps in distinct departments. Remaining private target 5×100L,3×200L,1 upper in early lane; late 30/15/5.",
     "Dec 23 20:00 WAT: URP 105 online exam and guide now independently published, exact original hashes match, offline remains private. Excluded from fresh buffer. MAE 101 verified exact 100/10/20 all flags off; no duplicate stems. No publication by prep.",
-    "Dec24 00:00 WAT prep: AGE 102 privately staged and exact 100/10/20 verified, reader URL normalized by existing database path to /study-resources/guides/age-102-practical-farm-work. Prior three rows reconciled exact hashes; EDT113 and URP105 online already published, MAE101 remains private. 2/10 early fresh private, 0/50 late. Early remaining 4×100L,3×200L,1 upper; late 30/15/5. No publication."
+    "Dec24 00:00 WAT prep: AGE 102 privately staged and exact 100/10/20 verified, reader URL normalized by existing database path to /study-resources/guides/age-102-practical-farm-work. Prior three rows reconciled exact hashes; EDT113 and URP105 online already published, MAE101 remains private. 2/10 early fresh private, 0/50 late. Early remaining 4×100L,3×200L,1 upper; late 30/15/5. No publication.",
+    "Dec24 04:00 WAT prep: ELE 201 exact 100/10/20 private, no normalized collisions; all five manifest rows reconciled. EDT113 and URP105 already published online; MAE101, AGE102 and ELE201 private. 3/10 early fresh private, 0/50 late. Remaining early 4×100L,2×200L,1 upper; late 30/15/5. No publication."
   ]
 }
