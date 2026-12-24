@@ -108,7 +108,7 @@ begin
  if not found then return false;end if;
  if v_current=p_round then return exists(select from public.unibix_cbt_rounds where id=p_round and state='open' and archived_at is null);end if;
  if exists(select from public.unibix_cbt_rounds where id=v_current and state='open' and closes_at>clock_timestamp()) then return false;end if;
- update public.unibix_cbt_rounds set state='open' where id=p_round and state='draft' and archived_at is null
+ update public.unibix_cbt_rounds set state='open',draft_revision=draft_revision+1 where id=p_round and state='draft' and archived_at is null
    and opens_at>clock_timestamp() and closes_at>opens_at;
  if not found then return false;end if;
  update public.unibix_launch_controls set active_round_id=p_round where feature='weeklyCbt';
