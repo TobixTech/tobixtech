@@ -41,6 +41,11 @@ export async function POST(request: Request) {
     if (!parsed.success) return reply({ error: "Check the title, dates, and 15–30 questions. Use four distinct choices and a correct option from 1 to 4." }, 400)
     const input = parsed.data
     const db = createServiceClient()
+    if(input.action==="read"||input.action==="edit"){
+      const builder=await db.rpc("unibix_cbt_builder_read",{p_round:input.id})
+      if(builder.error)throw builder.error
+      if(builder.data)return reply({error:"Use the question-bank builder to open or edit this draft."},409)
+    }
     if (input.action === "schedule") {
       const result = await db.rpc("unibix_select_weekly_round", { p_round: input.id })
       if (result.error) throw result.error
