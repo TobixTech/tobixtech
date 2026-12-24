@@ -1061,6 +1061,64 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; Dec24 late 100L slot, new verified catalogue placement"
+    },
+    {
+      "lane": "0920",
+      "code": "EDT 101",
+      "official_title": "Introduction to Educational Technology",
+      "department": "Educational Technology",
+      "exam": "ed710100-1224-4a20-8101-000000000002",
+      "resource": "ed710100-1224-4a20-8101-000000000003",
+      "slug": "edt-101-introduction-to-educational-technology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/edt-101-introduction-to-educational-technology",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ed710100-1224-4a20-8101-000000000001"
+      ],
+      "questions": 100,
+      "digest": "346087ab27770185e842a14a8eb6f3ff",
+      "reader_md5": "b7cecf939f4e518618f731a509f74244",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/staff/profile/275/dr-akinbiyi-benard-ambode",
+      "scope": "Official Educational Technology staff teaching listing explicitly EDT101 2025/26 FIRST, repeated 2024/25 FIRST, credit units unlisted. Original independent applied introductory practice, not past questions.",
+      "topics": [
+        "Educational technology concepts",
+        "Instructional design and alignment",
+        "Media and visual communication",
+        "Multimedia and cognitive usability",
+        "Accessibility and inclusion",
+        "Platforms, offline and online learning",
+        "Digital assessment and feedback",
+        "Digital literacy, open resources and copyright",
+        "Privacy, safeguarding and responsible use",
+        "Implementation, sustainability and evaluation"
+      ],
+      "offline": {
+        "pack_id": "edt-101-introduction-to-educational-technology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "1ea88e60d521b3588d84859128392e56",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/staff/profile/275/dr-akinbiyi-benard-ambode",
+          "https://www.unesco.org/en/digital-competencies-skills/ict-cft?hub=84636",
+          "https://www.unesco.org/gem-report/en/articles/what-are-appropriate-uses-technology-education",
+          "https://www.w3.org/WAI/media/av/captions/"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; Dec24 late 100L slot, new verified catalogue placement"
     }
   ],
   "lane_counts": {
@@ -1071,10 +1129,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 5,
+      "verified_private": 6,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 6
+      "prepared_for_date": 7
     }
   },
   "notes": [
@@ -1097,6 +1155,7 @@
     "Dec24 07:19 WAT: MTH231 200L first semester exact private 100/10/20; 10/10 early (6×100,3×200,1 upper) and 4/50 late. Initial connector timeouts resolved by guarded private incremental writes with complete exact readback. No publication.",
     "Dec24 07:19 WAT final reconciliation: all 16 exact hashes and counts match. 10 early fresh were prepared and verified privately (6/3/1), 4 late; however 8 early freshly prepared and 1 late were independently marked online published before release checkpoint. Existing 2 independently public remain excluded. 2 early / 3 late still wholly private; all offline packs remain private. Do not republish already live online sets or count as new private. No prep publication performed. Affected: MAE 101, AGE 102, ELE 201, MAE 102, URP 112, MTH 315, EEE 210, ESM 116, CHM 318.",
     "Dec24 07:21 WAT: ELE203 first-semester 200L late set exact private 100/10/20, 10 early prepared with 2 entirely private, 5 late prepared with 4 entirely private. No publication.",
-    "Dec24 07:25 WAT: KHE115 verified new 100L first-semester late triplet 100/10/20 private. Reconciled all exact rows; changes none. Early 10 prepared, late 6 prepared. No prep publication."
+    "Dec24 07:25 WAT: KHE115 verified new 100L first-semester late triplet 100/10/20 private. Reconciled all exact rows; changes none. Early 10 prepared, late 6 prepared. No prep publication.",
+    "Dec24 07:25 WAT: EDT101 new verified exact first-semester 100L late triplet 100/10/20 private; 10 early prepared, 7 late prepared. No publication."
   ]
 }
