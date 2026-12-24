@@ -3457,6 +3457,69 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
+    },
+    {
+      "lane": "0920",
+      "code": "EAE 141",
+      "official_title": "Historical Perspectives of Cooperatives in Nigeria",
+      "department": "Adult Education",
+      "exam": "ea141000-1224-4a10-8141-000000000002",
+      "resource": "ea141000-1224-4a10-8141-000000000003",
+      "slug": "eae-141-historical-perspectives-of-cooperatives-in-nigeria",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/eae-141-historical-perspectives-of-cooperatives-in-nigeria",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ea141000-1224-4a10-8141-000000000001"
+      ],
+      "questions": 100,
+      "digest": "d599368eef802f3b35fa45279685f666",
+      "reader_md5": "2cc50768337615c531c657694c50cacb",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-adult-education/",
+      "scope": "Official Adult Education programme lines398–399 confirms 100L first semester 2-unit Cooperative Management elective. Historical institutional evolution distinct from EAE142 theory/governance; archived reports clearly contextualized, no individualized legal/financial advice. Original practice not official past questions.",
+      "topics": [
+        "Historical interpretation and Nigerian cooperation",
+        "Traditional mutual assistance and early associations",
+        "Colonial formalisation and the 1930s",
+        "Agricultural marketing and the regional period",
+        "Thrift, credit and diversification of societies",
+        "Cooperative education and training institutions",
+        "Independence, regional change and post-war development",
+        "Economic reform and policy transitions",
+        "The 2007 Cooperative Baseline Survey",
+        "Interpreting continuity, evidence and development"
+      ],
+      "offline": {
+        "pack_id": "eae-141-historical-perspectives-of-cooperatives-in-nigeria-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "80cc64704e9acde669e847c0584fe3f0",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-adult-education/",
+          "https://microdata.nigerianstat.gov.ng/index.php/catalog/8/study-description",
+          "https://nou.edu.ng/coursewarecontent/CRD%20101%20PRINCIPLES%20AND%20PRACTICE%20OF%20COOP_0.pdf",
+          "https://nou.edu.ng/coursewarecontent/CRD%20203%20October%202020.pdf",
+          "https://nou.edu.ng/coursewarecontent/ENT722.pdf",
+          "https://nigeriareposit.nln.gov.ng/items/6958c593-4c0a-4b24-bbc4-28c9623c0afe",
+          "https://nigeriareposit.nln.gov.ng/items/78f52ea3-a997-470f-b295-36d130c7892b/full",
+          "https://www.fccibadan.edu.ng/fccib.php",
+          "https://fcck.edu.ng/history/"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot first semester unfrozen"
     }
   ],
   "lane_counts": {
@@ -3467,10 +3530,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 44,
+      "verified_private": 45,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 45
+      "prepared_for_date": 46
     }
   },
   "notes": [
@@ -3524,6 +3587,7 @@
     "Dec24 prep: REL106 and YOR104 independently verified new 100L private 100/10/20, second semester frozen. 10 early and 42 late prepared (22×100L,15×200L,5×upper). No publication.",
     "Dec24 prep: EAE142 verified exact new 100L private 100/10/20, second semester elective frozen. 10 early and 43 late prepared. No publication.",
     "Dec24 prep: BED108 verified exact new 100L private 100/10/20, second semester elective frozen; BED109 same-title unresolved, not duplicated. 10 early and 44 late prepared. No publication.",
-    "Dec24 prep: ISS112 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 45 late prepared. No publication."
+    "Dec24 prep: ISS112 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 45 late prepared. No publication.",
+    "Dec24 prep: EAE141 verified exact new 100L private 100/10/20, first semester elective unfrozen. 10 early and 46 late prepared. No publication."
   ]
 }
