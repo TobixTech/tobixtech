@@ -828,11 +828,70 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; Dec24 late 200L slot; second semester frozen"
+    },
+    {
+      "lane": "0900",
+      "code": "PED 114",
+      "official_title": "Social Studies in Primary Education",
+      "department": "Primary Education",
+      "exam": "aed11400-1224-4a10-8114-000000000002",
+      "resource": "aed11400-1224-4a10-8114-000000000003",
+      "slug": "ped-114-social-studies-in-primary-education",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ped-114-social-studies-in-primary-education",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "aed11400-1224-4a10-8114-000000000001"
+      ],
+      "questions": 100,
+      "digest": "47ab4d8d040ab1e1bdfb906b994252d6",
+      "reader_md5": "fe416d11d6ad0b2e0eafef9ac9790f0c",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/staff/profile/429/mrs-folusade-margaret-akinnaso-olowo",
+      "scope": "Exact official Primary Education teaching listing lines78–80, PED114 second semester. Credit not shown. Original representative academic examples, not official past papers; older NERDC thematic source clearly marked historical.",
+      "topics": [
+        "Nature and purpose of social studies",
+        "Families, groups and socialization",
+        "Culture, identity, diversity and inclusion",
+        "Community institutions, citizenship and shared rules",
+        "People, places and the local environment",
+        "Time, change and evidence about the past",
+        "Needs, resources, work and basic economic choices",
+        "Social wellbeing, safety and environmental responsibility",
+        "Peaceful relationships, empathy and conflict resolution",
+        "Teaching methods, resources and assessment"
+      ],
+      "offline": {
+        "pack_id": "ped-114-social-studies-in-primary-education-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "d2ca57f24101f68ce015b55a14c86b64",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/staff/profile/429/mrs-folusade-margaret-akinnaso-olowo",
+          "https://www.nerdc.gov.ng/content_manager/Basic%20and%20Senior%20Secondary%20Education%20Curriculum%20Offerings.pdf",
+          "https://nerdc.gov.ng/content_manager/primary/pri1-3_nvcf.pdf",
+          "https://www.unesco.org/en/articles/global-citizenship-education-topics-and-learning-objectives",
+          "https://www.unicef.org/child-rights-convention/convention-text"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack; new catalogue placement, frozen second semester"
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 8,
+      "verified_private": 9,
       "previously_published_online": 2,
       "target": 10
     },
@@ -857,6 +916,7 @@
     "Dec24 07:11 WAT: CHM318 first new late lane upper-level set exact 100/10/20 private, second semester frozen. 8/10 early, 1/50 late. No publication.",
     "Dec24 07:16 WAT: LPT203 Law first-semester 200L late set exact private 100/10/20; 8/10 early and 2/50 late. No publication.",
     "Dec24 07:16 WAT: ELE311 first-semester 300L late set exact private 100/10/20; 8/10 early and 3/50 late. No publication.",
-    "Dec24 07:18 WAT: AGE208 second-semester 200L late set exact private 100/10/20, frozen; 8/10 early and 4/50 late. No publication."
+    "Dec24 07:18 WAT: AGE208 second-semester 200L late set exact private 100/10/20, frozen; 8/10 early and 4/50 late. No publication.",
+    "Dec24 07:19 WAT: PED114 verified new exact Primary Education 100L second-semester placement and private 100/10/20, frozen; 9/10 early and 4/50 late. No publication."
   ]
 }
