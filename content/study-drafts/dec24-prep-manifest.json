@@ -2957,6 +2957,68 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot first semester unfrozen"
+    },
+    {
+      "lane": "0920",
+      "code": "CRS 106",
+      "official_title": "Pauline Epistles",
+      "department": "Religious Studies",
+      "exam": "c7410600-1224-4a10-8106-000000000002",
+      "resource": "c7410600-1224-4a10-8106-000000000003",
+      "slug": "crs-106-pauline-epistles",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/crs-106-pauline-epistles",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "c7410600-1224-4a10-8106-000000000001"
+      ],
+      "questions": 100,
+      "digest": "d38fb61d992b2f196e402cdd57e8019b",
+      "reader_md5": "462358a00c09fce45e54745d83f2b355",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
+      "scope": "Official Religious Studies programme confirms Year One second semester 2 units. Public-domain World English Bible and Yale academic sources; historical/literary/contextual practice, faith-neutral attribution and disputed authorship distinction. Original practice not official past questions.",
+      "topics": [
+        "Pauline corpus and literary genre",
+        "Historical setting, sources and chronology",
+        "Romans: argument, audience and themes",
+        "1 Corinthians: community matters and literary organisation",
+        "2 Corinthians and rhetorical relationship",
+        "Galatians: argument, identity and scripture",
+        "Philippians and Philemon: relationships and appeals",
+        "Thessalonian letters and eschatological themes",
+        "Disputed Pauline texts and pastoral concerns",
+        "Interpretation, reception and academic synthesis"
+      ],
+      "offline": {
+        "pack_id": "crs-106-pauline-epistles-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "e326f4e4e0f24b81fa4ea0486c4c6b8b",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
+          "https://ebible.org/bible/details.php?id=engwebp",
+          "https://oyc.yale.edu/religious-studies/rlst-152/lecture-5",
+          "https://oyc.yale.edu/religious-studies/rlst-152/lecture-14",
+          "https://oyc.yale.edu/religious-studies/rlst-152/lecture-15",
+          "https://oyc.yale.edu/religious-studies/rlst-152/lecture-16",
+          "https://oyc.yale.edu/religious-studies/rlst-152/lecture-17",
+          "https://oyc.yale.edu/religious-studies/rlst-152/lecture-2"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
     }
   ],
   "lane_counts": {
@@ -2967,10 +3029,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 36,
+      "verified_private": 37,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 37
+      "prepared_for_date": 38
     }
   },
   "notes": [
@@ -3018,6 +3080,7 @@
     "Dec24 prep: ENG104 verified exact new 100L private 100/10/20, current official title; second semester frozen. 10 early and 34 late prepared. No publication.",
     "Dec24 prep: EDT102 verified exact new 100L private 100/10/20, abbreviated official title preserved and second semester frozen. 10 early and 35 late prepared. No publication.",
     "Dec24 prep: ATR102 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 36 late prepared; prior REL113 held due existing published offline pack. No publication.",
-    "Dec24 prep: EAE111 verified exact new 100L private 100/10/20, first semester elective unfrozen. 10 early and 37 late prepared. No publication."
+    "Dec24 prep: EAE111 verified exact new 100L private 100/10/20, first semester elective unfrozen. 10 early and 37 late prepared. No publication.",
+    "Dec24 prep: CRS106 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 38 late prepared. No publication."
   ]
 }
