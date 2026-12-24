@@ -1368,6 +1368,67 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; Dec24 late 200L slot, frozen second semester"
+    },
+    {
+      "lane": "0920",
+      "code": "MAE 321",
+      "official_title": "Guidance and Counselling for Mathematics Teachers",
+      "department": "Mathematics Education",
+      "exam": "ae321000-1224-4a10-8321-000000000002",
+      "resource": "ae321000-1224-4a10-8321-000000000003",
+      "slug": "mae-321-guidance-and-counselling-for-mathematics-teachers",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/mae-321-guidance-and-counselling-for-mathematics-teachers",
+      "level": 300,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "62a34ddb-02a2-423e-adc1-831f6f54697a"
+      ],
+      "questions": 100,
+      "digest": "9a7c08df38a303dd13562464027b8f61",
+      "reader_md5": "660b8ea270ed7897720433a16253137f",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/public/profile_modal.php?id=384",
+      "scope": "Official staff teaching list line70 verifies 2025/26 first semester, credit unlisted. Original academic classroom educational guidance; non-clinical professional limits, referral and ethics. Independent source audit of six educational sources before final reader registration; ASCA is comparative guidance not Nigerian law.",
+      "topics": [
+        "Educational guidance and the mathematics teacher",
+        "Observation, learning needs and evidence",
+        "Learning conversations and listening",
+        "Motivation, confidence and participation",
+        "Study planning and self-regulated learning",
+        "Course choices and mathematics-related pathways",
+        "Inclusive guidance and equitable access",
+        "Professional ethics, records and referral",
+        "Peer support and a constructive mathematics classroom",
+        "Programme design and evaluating guidance"
+      ],
+      "offline": {
+        "pack_id": "mae-321-guidance-and-counselling-for-mathematics-teachers-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "8030a0dbc69cf7409d49be980caa8e44",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=384",
+          "https://ies.ed.gov/ncee/wwc/PracticeGuide/1",
+          "https://ies.ed.gov/ncee/wwc/practiceguide/20",
+          "https://ies.ed.gov/ncee/rel/algebra-middle-and-high-school/",
+          "https://www.schoolcounselor.org/About-School-Counseling/Ethical-Responsibilities/ASCA-Ethical-Standards-for-School-Counselors-(1)",
+          "https://www.unesco.org/en/inclusion-education",
+          "https://www.oecd.org/en/publications/oecd-skills-outlook-2025_26163cd3-en/full-report/widening-opportunities-by-investing-in-21st-century-skills_762bbcca.html"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 300L slot, six additional reviewed source references"
     }
   ],
   "lane_counts": {
@@ -1378,10 +1439,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 10,
+      "verified_private": 11,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 11
+      "prepared_for_date": 12
     }
   },
   "notes": [
@@ -1409,6 +1470,7 @@
     "Dec24 07:28 WAT: PED115 new verified first-semester 100L late triplet 100/10/20 exact private; 10 early prepared, 8 late prepared. No publication.",
     "Dec24 07:30 WAT: PED102 new verified exact second-semester 100L late triplet 100/10/20 private, frozen; 10 early prepared, 9 late prepared. No publication.",
     "Dec24 07:31 WAT: MAE202 verified frozen 200L late private 100/10/20; 10 early prepared and 10 late prepared. AGE102 source discrepancy flagged for curriculum review; no database flags or association changed. No publish.",
-    "Dec24 07:33 WAT: CHM204 frozen 200L second-semester late triplet exact private 100/10/20; 10 early, 11 late prepared. No publication."
+    "Dec24 07:33 WAT: CHM204 frozen 200L second-semester late triplet exact private 100/10/20; 10 early, 11 late prepared. No publication.",
+    "Dec24 07:34 WAT: MAE321 300L first late exact private 100/10/20 with independently checked seven reader references. 10 early, 12 late prepared. No publication."
   ]
 }
