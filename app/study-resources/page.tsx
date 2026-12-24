@@ -45,7 +45,7 @@ export default async function Page() {
     .map(({ code, slug }) => ({ code, slug }))).catch(() => [])
   try {
     const [resources, departmentOptions, practiceCourses] = await Promise.all([listPublishedStudentResources(), listDepartmentNames(), courseLinks])
-    return <><StudyPartnerEntry/><div className="px-4"><UniBixStudyRecommendation activity="reading"/></div><StudyResourcesClient resources={resources} departmentOptions={departmentOptions} practiceCourses={practiceCourses} /></>
+    return <StudyResourcesClient resources={resources} departmentOptions={departmentOptions} practiceCourses={practiceCourses} studyTools={<><StudyPartnerEntry compact /><UniBixStudyRecommendation activity="reading" compact /></>} />
   } catch (error) {
     console.error("[study-resources] failed to render resource library", error)
     return <StudyResourcesClient resources={[]} departmentOptions={[]} practiceCourses={await courseLinks} loadError="Study resources could not be loaded. Please try again." />

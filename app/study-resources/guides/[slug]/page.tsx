@@ -45,5 +45,5 @@ export default async function Page({ params, searchParams }: GuidePageProps) {
   const limited=limit!==null&&limit<guide.sections.length
   const additional={...guide,sections:guide.sections.slice(0,limit??guide.sections.length)}
   const related= (await import("./case-guides.json")).default.filter(entry=>entry.code===guide.code&&entry.slug!==slug).map(({slug,title})=>({slug,title}))
-  return <>{limited&&<p className="block bg-teal-950 p-4 text-center text-white">Reading the first {limit} chapters · Online preview</p>}<Reader limited={limited} related={related} key={slug} slug={slug} additional={additional} managedExamId={managedExamId} sourceExamId={typeof exam === "string" ? exam : undefined} /><div className="px-4"><UniBixStudyRecommendation activity="reading"/></div></>
+  return <>{limited&&<p className="block bg-teal-950 px-3 py-2 text-center text-xs font-medium text-white">Reading the first {limit} chapters · Online preview</p>}<Reader limited={limited} related={related} key={slug} slug={slug} additional={additional} managedExamId={managedExamId} sourceExamId={typeof exam === "string" ? exam : undefined} /><div className="mx-auto max-w-[72rem] px-4 pb-24"><UniBixStudyRecommendation activity="reading" compact /></div></>
 }

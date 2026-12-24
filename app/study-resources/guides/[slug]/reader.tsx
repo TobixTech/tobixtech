@@ -273,20 +273,22 @@ export default function GuideReader({ slug, additional, sourceExamId, managedExa
     }
   }
 
-  return <main className="min-h-screen bg-[#f6f3ea] px-4 pb-28 pt-24 text-stone-950 dark:bg-slate-950 dark:text-slate-100 sm:px-8">
+  return <main className="min-h-screen bg-[#f6f3ea] px-3 pb-28 pt-4 text-stone-950 dark:bg-slate-950 dark:text-slate-100 sm:px-8 sm:pt-6">
     <div className="mx-auto max-w-[72rem]">
-      <header className="border-b border-stone-300/80 pb-5 dark:border-slate-800 sm:pb-7">
+      <header className="border-b border-stone-300/80 pb-3 dark:border-slate-800 sm:pb-5">
         <Link href="/study-resources" className={textLink}>
           <span aria-hidden="true" className="mr-2">←</span> Study library
         </Link>
         <p className="mt-2 text-xs font-semibold uppercase tracking-[0.15em] text-teal-800 dark:text-teal-200">{code} · Study guide</p>
-        <h1 className="mt-2 max-w-[25ch] break-words font-serif text-[clamp(2rem,5vw,3.5rem)] leading-tight tracking-tight">{title}</h1>
-        <p className="mt-2 text-sm text-stone-600 dark:text-slate-300">{sections.length} {sections.length === 1 ? "chapter" : "chapters"}{limited?" in online preview":""} · Read on TobixFuoye</p>
-        <div className="mt-3"><ShareButton title={title} url={"https://tobixfuoye.com.ng/study-resources/guides/"+slug} label="Share this study guide"/></div>
+        <h1 className="mt-1 max-w-[32ch] break-words font-serif text-[clamp(1.65rem,4.5vw,3rem)] font-semibold leading-tight tracking-tight">{title}</h1>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+          <p className="text-xs text-stone-600 dark:text-slate-300">{sections.length} {sections.length === 1 ? "chapter" : "chapters"}{limited?" in online preview":""}</p>
+          <ShareButton title={title} url={"https://tobixfuoye.com.ng/study-resources/guides/"+slug} label="Share this study guide"/>
+        </div>
         <DropGuideOpen slug={slug} />
       </header>
 
-      <div className="sticky top-[4.5rem] z-20 -mx-1 mt-3 flex min-w-0 flex-wrap items-start justify-between gap-2 bg-[#f6f3ea] px-1 py-2 dark:bg-slate-950 lg:justify-end">
+      <div className="sticky top-[4.5rem] z-20 -mx-1 mt-2 flex min-w-0 flex-wrap items-start justify-between gap-2 bg-[#f6f3ea] px-1 py-2 dark:bg-slate-950 lg:justify-end">
         <details ref={mobileContents} onToggle={event => { if (event.currentTarget.open && readingOptions.current) readingOptions.current.open = false }} className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-white/75 dark:border-slate-700 dark:bg-slate-900 lg:hidden">
           <summary className="min-h-11 cursor-pointer px-3 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-teal-700">
             Contents <span className="ml-1 whitespace-nowrap font-normal tabular-nums text-stone-600 dark:text-slate-300">{page + 1}/{sections.length}</span>
@@ -317,7 +319,7 @@ export default function GuideReader({ slug, additional, sourceExamId, managedExa
       {mode === "scroll" && resumeChapter > 0 &&
         <p className="mt-2"><button type="button" className={textLink} onClick={() => goTo(resumeChapter)}>Continue at chapter {resumeChapter + 1}</button></p>}
 
-      <div className="mt-4 grid min-w-0 gap-8 lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
+      <div className="mt-2 grid min-w-0 gap-5 lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
         <aside className="hidden min-w-0 lg:block">
           <nav aria-label="Chapters" className="sticky top-36 max-h-[calc(100dvh-10.5rem)] overflow-y-auto overscroll-contain rounded-xl border border-stone-300 bg-white/70 px-2 py-3 dark:border-slate-700 dark:bg-slate-900">
             <h2 className="px-3 pb-2 text-sm font-semibold">Contents</h2>
@@ -328,12 +330,12 @@ export default function GuideReader({ slug, additional, sourceExamId, managedExa
         <div className="min-w-0">
           <div ref={reader} className="divide-y divide-stone-200 overflow-hidden rounded-2xl border border-stone-200 bg-[#fffdf7] dark:divide-slate-800 shadow-sm dark:border-slate-800 dark:bg-slate-900">
             {visible.map(({ section, index }) => <div key={index}>
-              <article id={`chapter-${index + 1}`} data-chapter={index} className="scroll-mt-36 px-4 py-7 sm:px-9 sm:py-10 xl:px-14">
+              <article id={`chapter-${index + 1}`} data-chapter={index} className="scroll-mt-36 px-4 py-5 sm:px-9 sm:py-9 xl:px-14">
                 <div className="mx-auto max-w-[63ch]">
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-800 dark:text-teal-200">Chapter {index + 1} of {sections.length}</p>
-                  <h2 tabIndex={-1} className="mt-2 break-words font-serif text-2xl font-semibold leading-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700 sm:text-4xl">{section.topic}</h2>
+                  <h2 tabIndex={-1} className="mt-1.5 break-words font-serif text-2xl font-semibold leading-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-700 sm:text-4xl">{section.topic}</h2>
 
-                  <div className={`mt-5 space-y-4 break-words font-serif leading-[1.75] ${size === "large" ? "text-[1.3rem] sm:text-[1.4rem]" : "text-[1.1rem] sm:text-[1.18rem]"}`}>
+                  <div className={`mt-4 space-y-4 break-words font-serif leading-[1.75] ${size === "large" ? "text-[1.3rem] sm:text-[1.4rem]" : "text-[1.1rem] sm:text-[1.18rem]"}`}>
                     <p>{section.lesson}</p>
                     {section.detail?.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
                     <div className="my-5 border-l-[3px] border-teal-700 bg-teal-50/80 px-4 py-3 dark:border-teal-300 dark:bg-teal-950/70 sm:px-5">
