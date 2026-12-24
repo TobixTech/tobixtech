@@ -17,11 +17,25 @@ const draft = z.object({ title: z.string().trim().min(3).max(120),
   questions: z.array(question).min(15).max(30),
 })
 const id = z.string().regex(uidPattern)
+const revision = z.number().int().min(1).max(1_000_000)
+const lifecycleError = new Map<string,[string,number]>([
+  ["round_not_found",["Challenge not found.",404]],
+  ["stale_round_revision",["This challenge changed. Reload before trying again.",409]],
+  ["round_not_unschedulable",["Only a scheduled challenge that has not opened can be cancelled.",409]],
+  ["round_has_attempts",["Students have attempted this challenge. Its history cannot be cancelled or archived.",409]],
+  ["round_not_archivable",["Only unselected private drafts without attempts can be archived.",409]],
+  ["round_not_restorable",["Only archived private drafts can be restored.",409]],
+  ["round_not_schedulable",["Choose a future draft that is not archived. The current scheduled round must finish or be cancelled first.",409]],
+  ["invalid_round_action",["Invalid challenge action.",400]],
+])
 const payload = z.discriminatedUnion("action", [
   draft.extend({ action: z.literal("create") }).strict(),
-  draft.extend({ action: z.literal("edit"), id, revision: z.number().int().min(1).max(1_000_000) }).strict(),
+  draft.extend({ action: z.literal("edit"), id, revision }).strict(),
   z.object({ action: z.literal("read"), id }).strict(),
-  z.object({ action: z.literal("schedule"), id }).strict(),
+  z.object({ action: z.literal("schedule"), id, revision }).strict(),
+  z.object({ action: z.literal("unschedule"), id, revision }).strict(),
+  z.object({ action: z.literal("archive"), id, revision }).strict(),
+  z.object({ action: z.literal("restore"), id, revision }).strict(),
 ])
 
 export async function POST(request: Request) {
@@ -38,7 +52,7 @@ export async function POST(request: Request) {
     let body: unknown
     try { body = JSON.parse(raw) } catch { return reply({ error: "Invalid challenge details." }, 400) }
     const parsed = payload.safeParse(body)
-    if (!parsed.success) return reply({ error: "Check the title, dates, and 15–30 questions. Use four distinct choices and a correct option from 1 to 4." }, 400)
+    if (!parsed.success) return reply({ error: "Check the challenge details. Reload to get the latest draft revision before scheduling or changing its status." }, 400)
     const input = parsed.data
     const db = createServiceClient()
     if(input.action==="read"||input.action==="edit"){
@@ -46,15 +60,22 @@ export async function POST(request: Request) {
       if(builder.error)throw builder.error
       if(builder.data)return reply({error:"Use the question-bank builder to open or edit this draft."},409)
     }
-    if (input.action === "schedule") {
-      const result = await db.rpc("unibix_select_weekly_round", { p_round: input.id })
-      if (result.error) throw result.error
-      return result.data === true ? reply({ scheduled: true })
-        : reply({ error: "Choose a future draft. A scheduled challenge must finish before you can replace it." }, 409)
+    if(input.action==="schedule"||input.action==="unschedule"||input.action==="archive"||input.action==="restore"){
+      const args={p_round:input.id,p_revision:input.revision}
+      const result=input.action==="schedule"
+        ? await db.rpc("unibix_cbt_schedule_round",args)
+        : await db.rpc("unibix_cbt_manage_round",{...args,p_action:input.action})
+      if(result.error){
+        const known=result.error.code==="P0001"?lifecycleError.get(result.error.message):undefined
+        if(known)return reply({error:known[0]},known[1])
+        throw result.error
+      }
+      if(!result.data)return reply({error:"Challenge status could not be confirmed. Reload before retrying."},409)
+      return reply({round:result.data})
     }
     if (input.action === "read") {
       const round = await db.from("unibix_cbt_rounds")
-        .select("id,title,opens_at,closes_at,duration_seconds,draft_revision").eq("id", input.id).eq("state", "draft").maybeSingle()
+        .select("id,title,opens_at,closes_at,duration_seconds,draft_revision").eq("id", input.id).eq("state", "draft").is("archived_at",null).maybeSingle()
       if (round.error) throw round.error
       if (!round.data) return reply({ error: "Only draft challenges can be edited." }, 409)
       const bank = await db.from("unibix_cbt_round_questions")
