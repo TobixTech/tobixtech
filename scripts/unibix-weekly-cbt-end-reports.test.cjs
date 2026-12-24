@@ -24,6 +24,7 @@ await db.exec("set role service_role");
 const pre=(await q("select public.unibix_cbt_admin_attempt($1,$2) as v",[r,s.attemptId]))[0].v;assert.equal(pre.questions[0].correctOption,null);assert.equal(pre.answersAvailable,true);assert.ok(pre.label.startsWith('Fixture Student'));assert.equal(pre.user_id,undefined);
 await assert.rejects(q("update public.unibix_cbt_rounds set state='closed',ended_at=clock_timestamp(),draft_revision=3 where id=$1",[r]),/round_not_endable/);
 await assert.rejects(q("select public.unibix_cbt_end_round($1,1)",[r]),/stale_round_revision/);
+await db.exec('begin');await q("select public.unibix_cbt_end_round($1,2)",[r]);await db.exec('rollback');assert.equal((await q("select state from public.unibix_cbt_rounds where id=$1",[r]))[0].state,'open');assert.equal((await q("select submitted_at from public.unibix_cbt_builder_attempts where id=$1",[s.attemptId]))[0].submitted_at,null);
 const ended=(await q("select public.unibix_cbt_end_round($1,2) as v",[r]))[0].v;assert.equal(ended.state,'closed');assert.ok(ended.ended_at);
 const report=(await q("select public.unibix_cbt_admin_report($1,0,1) as v",[r]))[0].v;assert.equal(report.summary.submitted,1);assert.equal(report.rows[0].score,1);assert.equal(report.total,1);
 const post=(await q("select public.unibix_cbt_admin_attempt($1,$2) as v",[r,s.attemptId]))[0].v;assert.equal(post.questions[0].isCorrect,true);assert.equal(post.questions[1].isCorrect,false);
@@ -33,7 +34,10 @@ const legacy=(await q("select public.unibix_create_weekly_draft('Legacy fixture'
 await q("select public.unibix_cbt_schedule_round($1,1)",[legacy]);await db.exec("reset role");await q("alter table public.unibix_cbt_rounds disable trigger unibix_cbt_guard_round");await q("update public.unibix_cbt_rounds set opens_at=clock_timestamp()-interval '1 second' where id=$1",[legacy]);await q("alter table public.unibix_cbt_rounds enable trigger unibix_cbt_guard_round");await db.exec("set role service_role");
 const old=(await q("select public.unibix_cbt_start($1,$2) as v",[legacy,user]))[0].v;
 const incomplete=(await q("select public.unibix_cbt_start($1,gen_random_uuid()) as v",[legacy]))[0].v;
+await assert.rejects(q("update public.unibix_cbt_rounds set state='closed' where id=$1",[legacy]),/round_not_ended/);
 await q("select public.unibix_cbt_submit($1,$2,$3,$4)",[legacy,user,old.attemptId,JSON.stringify({1:1,2:2})]);await q("select public.unibix_cbt_end_round($1,2)",[legacy]);
+await assert.rejects(q("select public.unibix_cbt_start($1,gen_random_uuid())",[legacy]),/round_not_open/);
+assert.equal((await q("select public.unibix_cbt_admin_attempt($1,$2) as v",[legacy,s.attemptId]))[0].v,null);
 const saved=(await q("select public.unibix_cbt_admin_attempt($1,$2) as v",[legacy,old.attemptId]))[0].v;assert.equal(saved.answersAvailable,true);assert.equal(saved.score,1);assert.equal(saved.questions[1].selectedOption,2);assert.equal(saved.questions[0].isCorrect,true);
 const missing=(await q("select public.unibix_cbt_admin_attempt($1,$2) as v",[legacy,incomplete.attemptId]))[0].v;assert.equal(missing.answersAvailable,false);assert.equal(missing.score,0);assert.equal(missing.questions[0].isCorrect,null);
 assert.equal((await q("select has_function_privilege('anon','public.unibix_cbt_admin_report(uuid,integer,integer)','EXECUTE') as v"))[0].v,false);
