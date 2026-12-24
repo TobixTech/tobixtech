@@ -2516,6 +2516,73 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot first semester unfrozen"
+    },
+    {
+      "lane": "0920",
+      "code": "PCS 107",
+      "official_title": "Ethnic Conflicts in Nigeria",
+      "department": "Peace And Conflict Studies",
+      "exam": "9c107000-1224-4a10-8107-000000000002",
+      "resource": "9c107000-1224-4a10-8107-000000000003",
+      "slug": "pcs-107-ethnic-conflicts-in-nigeria",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/pcs-107-ethnic-conflicts-in-nigeria",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "9c107000-1224-4a10-8107-000000000001"
+      ],
+      "questions": 100,
+      "digest": "d6f1b469a3ac8b27b79e703388b7e826",
+      "reader_md5": "48b758a720e3b59dd1424b78f1131d4d",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-peace-and-conflict-studies/",
+      "scope": "Official Peace and Conflict Studies programme line392 confirms 100L first semester 2 units. Peaceful academic Nigerian historical and constitutional institutions, civic equality, inclusion, federalism and research ethics, no attack details; original practice not official past questions.",
+      "topics": [
+        "Ethnicity and Nigerian national belonging",
+        "Historical formation and constitutional development",
+        "Federalism and the management of pluralism",
+        "Federal character and representative institutions",
+        "Citizenship, equality and minority inclusion",
+        "Resource access, development and grievances",
+        "Political participation and inclusive public decision-making",
+        "Land, livelihood and local dispute institutions",
+        "Nigeria’s peace research and national integration institutions",
+        "Comparative case interpretation and responsible evidence"
+      ],
+      "offline": {
+        "pack_id": "pcs-107-ethnic-conflicts-in-nigeria-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "3f6de2bbe92bbbd843e3c7499913aba6",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-peace-and-conflict-studies/",
+          "https://foreignaffairs.gov.ng/nigeria/history-of-nigeria/",
+          "https://www.nigerianstat.gov.ng/download/40#page=11",
+          "https://ir.nilds.gov.ng/bitstream/handle/123456789/1729/1999%20consitution.pdf?isAllowed=y&sequence=1#page=57",
+          "https://fcc.gov.ng/aboutfcc/fcp/",
+          "https://ipcr.gov.ng/who-we-are/",
+          "https://www.undp.org/nigeria/stories/livelihood-support-one-foundations-sustainable-peace",
+          "https://www.worldbank.org/en/topic/fragilityconflictviolence/publication/pathways-for-peace-inclusive-approaches-to-preventing-violent-conflict",
+          "https://doi.org/10.1017/S0022278X9700267X",
+          "https://doi.org/10.1080/14725843.2015.1128803",
+          "https://doi.org/10.1080/13597566.2022.2128339",
+          "https://nipc.gov.ng/assets/resources/land-use-act/land-use-act.pdf",
+          "https://openstax.org/books/introduction-sociology-3e/pages/2-3-ethical-concerns"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot first semester unfrozen"
     }
   ],
   "lane_counts": {
@@ -2526,10 +2593,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 29,
+      "verified_private": 30,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 30
+      "prepared_for_date": 31
     }
   },
   "notes": [
@@ -2571,6 +2638,7 @@
     "Dec24 prep: APH202 verified exact private 100/10/20, second semester frozen. 10 early and 25 late prepared. No publication.",
     "Dec24 prep: MEE202 and URP206 independently verified exact private 100/10/20, second semester frozen. 10 early and 27 late prepared; 200L and upper allocation complete (15 and 5); remaining 23 × 100L slots. No publication.",
     "Dec24 prep: PCS110 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 28 late prepared. No publication.",
-    "Dec24 prep: HTM110 and POL103 independently verified new 100L private 100/10/20. 10 early and 30 late prepared (10×100L,15×200L,5×upper). No publication."
+    "Dec24 prep: HTM110 and POL103 independently verified new 100L private 100/10/20. 10 early and 30 late prepared (10×100L,15×200L,5×upper). No publication.",
+    "Dec24 prep: PCS107 verified exact new 100L private 100/10/20, first semester unfrozen. 10 early and 31 late prepared. No publication."
   ]
 }
