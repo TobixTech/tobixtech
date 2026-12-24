@@ -2026,6 +2026,68 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 200L slot second semester frozen"
+    },
+    {
+      "lane": "0920",
+      "code": "HTM 102",
+      "official_title": "Nigeria Culture and Tourism",
+      "department": "Hospitality And Tourism Management",
+      "exam": "a7e10226-1224-4a10-8102-000000000002",
+      "resource": "a7e10226-1224-4a10-8102-000000000003",
+      "slug": "htm-102-nigeria-culture-and-tourism",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/htm-102-nigeria-culture-and-tourism",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "a7e10226-1224-4a10-8102-000000000001"
+      ],
+      "questions": 100,
+      "digest": "ab63b8e90b246b2ae537c47160c547da",
+      "reader_md5": "1aae86f35efb5e2d8ae29977bfed858f",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/staff/profile/703/mr-ifeanyi-jude-osuoha",
+      "scope": "Official lecturer profile lines 282–284 and 337–339 confirms 2024/25 and 2025/26 second semester. Original Nigerian culture and tourism academic practice, verified UNESCO heritage resources; not official past questions or complete syllabus.",
+      "topics": [
+        "Culture, heritage and cultural tourism",
+        "Nigeria's cultural diversity and respectful interpretation",
+        "World Heritage places: Sukur and Osun-Osogbo",
+        "Festivals and intangible cultural heritage",
+        "Arts, crafts, architecture and creative livelihoods",
+        "Museums, collections and visitor interpretation",
+        "Cultural destinations, tour planning and hospitality",
+        "Cultural tourism economics and community participation",
+        "Sustainability, conservation and visitor impacts",
+        "Responsible promotion, ethics and evidence-based evaluation"
+      ],
+      "offline": {
+        "pack_id": "htm-102-nigeria-culture-and-tourism-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "621ec7669d416db74f4ce1fbb1a310cb",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/staff/profile/703/mr-ifeanyi-jude-osuoha",
+          "https://whc.unesco.org/en/statesparties/ng",
+          "https://whc.unesco.org/en/list/938",
+          "https://whc.unesco.org/en/list/1118",
+          "https://ich.unesco.org/en-state/nigeria-NG",
+          "https://ich.unesco.org/en/RL/argungu-international-fishing-and-cultural-festival-00901",
+          "https://ich.unesco.org/convention",
+          "https://whc.unesco.org/en/sustainabletourismtoolkit/"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
     }
   ],
   "lane_counts": {
@@ -2036,10 +2098,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 21,
+      "verified_private": 22,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 22
+      "prepared_for_date": 23
     }
   },
   "notes": [
@@ -2075,6 +2137,7 @@
     "Dec24 07:53 WAT: ENG299 verified exact private 100/10/20, second semester frozen. 10 early and 19 late prepared. No publication.",
     "Dec24 prep: ENG301 verified exact private 100/10/20, first semester unfrozen. 10 early and 20 late prepared; all five upper slots complete. No publication.",
     "Dec24 prep: MTE204 verified exact private 100/10/20, second semester frozen. 10 early and 21 late prepared. No publication.",
-    "Dec24 prep: URP218 verified exact private 100/10/20, second semester frozen. 10 early and 22 late prepared. No publication."
+    "Dec24 prep: URP218 verified exact private 100/10/20, second semester frozen. 10 early and 22 late prepared. No publication.",
+    "Dec24 prep: HTM102 verified exact new 100L late private 100/10/20, second semester frozen. All 35 rows independently reconciled exact hashes/counts and unchanged prior publication flags. 10 early and 23 late prepared. No publication."
   ]
 }
