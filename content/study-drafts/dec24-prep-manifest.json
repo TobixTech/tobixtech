@@ -1488,6 +1488,244 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 200L slot frozen second semester"
+    },
+    {
+      "lane": "0920",
+      "code": "KHE 105",
+      "official_title": "Psychology and Sociology of Sports and Exercise",
+      "department": "Human Kinetics",
+      "exam": "ab105e26-1224-4a10-8105-000000000002",
+      "resource": "ab105e26-1224-4a10-8105-000000000003",
+      "slug": "khe-105-psychology-and-sociology-of-sports-and-exercise",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/khe-105-psychology-and-sociology-of-sports-and-exercise",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ab105e26-1224-4a10-8105-000000000001"
+      ],
+      "questions": 100,
+      "digest": "0cc72264695c7525be05502cf9bab64f",
+      "reader_md5": "c442a38e6bc2ac64e522fe654ae8c01a",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/staff/profile/649/dr-folajimi-adebolu-adekoya",
+      "scope": "Official FUOYE staff course teaching placements 2025/26 and 2024/25 first semester, lines 282–284 and 359–361. Original academic sports psychology and sociology practice; not official past questions.",
+      "topics": [
+        "Psychology, sociology and sport participation",
+        "Motivation, incentives and personal goals",
+        "Confidence, self-efficacy and attribution",
+        "Emotion, arousal, attention and perceived pressure",
+        "Socialization, culture and sport identity",
+        "Groups, roles, leadership and teamwork",
+        "Social influence, spectators and group decisions",
+        "Participation, inequality and inclusive sport",
+        "Sport institutions, media and fair conduct",
+        "Research methods, ethics and reflective application"
+      ],
+      "offline": {
+        "pack_id": "khe-105-psychology-and-sociology-of-sports-and-exercise-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "356fa3d515a4dfff5c61912ea5d04db2",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/staff/profile/649/dr-folajimi-adebolu-adekoya",
+          "https://openstax.org/books/psychology-2e/pages/10-1-motivation",
+          "https://openstax.org/books/psychology-2e/pages/12-1-what-is-social-psychology",
+          "https://openstax.org/books/introduction-sociology-3e/pages/5-3-agents-of-socialization",
+          "https://openstax.org/books/introduction-sociology-3e/pages/6-1-types-of-groups"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot open first semester"
+    },
+    {
+      "lane": "0920",
+      "code": "LPT 410",
+      "official_title": "Law of Property",
+      "department": "Law (No admission for 2026/2027)",
+      "exam": "ab410000-1224-4a10-8410-000000000002",
+      "resource": "ab410000-1224-4a10-8410-000000000003",
+      "slug": "lpt-410-law-of-property",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/lpt-410-law-of-property",
+      "level": 400,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "bd7489bb-38ff-4b83-933f-e7ca4e294d15"
+      ],
+      "questions": 100,
+      "digest": "8f999ceec16c3b53eca02f94eb262bb3",
+      "reader_md5": "0465741d3c2d2b3d5cf7ccfded66c6e3",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/staff/profile/485/barr-chikaodili-angela-adimoha",
+      "scope": "Official FUOYE Private Law programme lines 474–489 confirms Property Law I 400L first semester separately from LPT402 Property Law II. Foundational legal concepts and academic reasoning, no legal advice, original practice not official past questions.",
+      "topics": [
+        "Property concepts and interests",
+        "Historical development of land tenure",
+        "Sources and legal pluralism",
+        "Constitutional protection and the Land Use Act overview",
+        "Root and derivative title",
+        "Customary tenure, use and community interests",
+        "Family property and member interests",
+        "Management and representative authority",
+        "Collective property, allotment and determination",
+        "Academic problem analysis and verified authority"
+      ],
+      "offline": {
+        "pack_id": "lpt-410-law-of-property-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "602dcc8495e53734ed073d137eebebcc",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/staff/profile/485/barr-chikaodili-angela-adimoha",
+          "https://fuoye.edu.ng/rt-department/department-of-private-law/",
+          "https://nuc.edu.ng/wp-content/uploads/2015/09/Law%20Draft%20BMAS.pdf#page=40",
+          "https://nou.edu.ng/coursewarecontent/PPL421%20Land%20Law%20I.pdf",
+          "https://nipc.gov.ng/assets/resources/land-use-act/land-use-act.pdf",
+          "https://ir.nilds.gov.ng/bitstream/handle/123456789/1729/1999%20consitution.pdf?isAllowed=y&sequence=1"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 400L slot open first semester"
+    },
+    {
+      "lane": "0920",
+      "code": "PHS 201",
+      "official_title": "Introductory Physiology & Blood",
+      "department": "Physiology",
+      "exam": "9f520100-1224-4a10-8201-000000000002",
+      "resource": "9f520100-1224-4a10-8201-000000000003",
+      "slug": "phs-201-introductory-physiology-and-blood",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/phs-201-introductory-physiology-and-blood",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "e5c0fe43-da29-47f0-9477-dbb4e36d122f"
+      ],
+      "questions": 100,
+      "digest": "2b7a43b617d7481ca684b2684fecf159",
+      "reader_md5": "16f602d386611f9b77cbf90865759416",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-physiology/",
+      "scope": "Official FUOYE Physiology programme tables lines 415–420 confirm 200L first semester, 2 units. Academic nonclinical physiological principles only; original practice, not official past questions.",
+      "topics": [
+        "Levels of organisation and homeostasis",
+        "Membranes, transport and fluid compartments",
+        "Blood composition and functional roles",
+        "Plasma proteins and dissolved constituents",
+        "Erythrocytes and haemoglobin",
+        "Blood-cell formation and turnover",
+        "Leukocytes and physiological immune functions",
+        "Platelets and physiological haemostasis",
+        "ABO and Rh antigens: academic principles",
+        "Gas transport, buffers and integrated regulation"
+      ],
+      "offline": {
+        "pack_id": "phs-201-introductory-physiology-and-blood-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "073b4f5f44b4ebe2aef70470c946ee2a",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-physiology/",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-5-homeostasis",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-1-the-cell-membrane",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/18-introduction",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/22-5-transport-of-gases",
+          "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-introduction"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 200L slot open first semester"
+    },
+    {
+      "lane": "0920",
+      "code": "BCH 202",
+      "official_title": "General Biochemistry II",
+      "department": "Biochemistry",
+      "exam": "bc420200-1224-4a20-8202-000000000002",
+      "resource": "bc420200-1224-4a20-8202-000000000003",
+      "slug": "bch-202-general-biochemistry-ii",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/bch-202-general-biochemistry-ii",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "a2175bb0-e75c-4b00-a309-5641e1d22c70"
+      ],
+      "questions": 100,
+      "digest": "c56fcc904eff3b3f754be15926c86bcc",
+      "reader_md5": "2f5f4f1b297897849d0469a796f0a66e",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-biochemistry/",
+      "scope": "Official FUOYE Biochemistry course table line436 confirms 200L second compulsory 2 units. Benign academic metabolism and conceptual bookkeeping; distinct from BCH201 structural and enzyme topics; original practice, not official past questions.",
+      "topics": [
+        "Metabolic organization and coupling",
+        "Glycolysis and carbon accounting",
+        "Pyruvate pathways and redox",
+        "Citric acid cycle",
+        "Respiratory electron transfer concepts",
+        "Glycogen, glucose formation and pentose phosphate pathway",
+        "Lipids and carbon-energy connections",
+        "Amino acid carbon and nitrogen handling",
+        "Metabolic control and coordination",
+        "Pathway bookkeeping and interpretation"
+      ],
+      "offline": {
+        "pack_id": "bch-202-general-biochemistry-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "df777b620e6f68961c76d668c42277e2",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-biochemistry/",
+          "https://openstax.org/books/biology-2e/pages/7-chapter-summary",
+          "https://openstax.org/books/biology-2e/pages/7-2-glycolysis",
+          "https://openstax.org/books/biology-2e/pages/7-3-oxidation-of-pyruvate-and-the-citric-acid-cycle",
+          "https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 200L slot frozen second semester"
     }
   ],
   "lane_counts": {
@@ -1498,10 +1736,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 12,
+      "verified_private": 16,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 13
+      "prepared_for_date": 17
     }
   },
   "notes": [
@@ -1531,6 +1769,7 @@
     "Dec24 07:31 WAT: MAE202 verified frozen 200L late private 100/10/20; 10 early prepared and 10 late prepared. AGE102 source discrepancy flagged for curriculum review; no database flags or association changed. No publish.",
     "Dec24 07:33 WAT: CHM204 frozen 200L second-semester late triplet exact private 100/10/20; 10 early, 11 late prepared. No publication.",
     "Dec24 07:34 WAT: MAE321 300L first late exact private 100/10/20 with independently checked seven reader references. 10 early, 12 late prepared. No publication.",
-    "Dec24 07:39 WAT: ELE202 200L second late exact private 100/10/20, frozen; 10 early, 13 late prepared. No publication."
+    "Dec24 07:39 WAT: ELE202 200L second late exact private 100/10/20, frozen; 10 early, 13 late prepared. No publication.",
+    "Dec24 07:44 WAT: KHE105, LPT410, PHS201, BCH202 exact fresh private 100/10/20 verified, all publication flags false; BCH202 second semester frozen. All prior 25 exact row digests and states independently reconciled, unchanged. Early 10 prepared (2 wholly private), late 17 prepared (16 wholly private). No publication by prep."
   ]
 }
