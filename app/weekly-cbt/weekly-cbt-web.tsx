@@ -179,7 +179,7 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
         setLoading(true);saveGeneration.current++;setSelectedTrack(t.id);setAttempt(null);setAnswers({});answerRef.current={};setSubmitted(false);setStandings(null);setError("");setSaveNotice("");setSubmissionNote("");setQuestionIndex(0)
       }}>{t.title} · {t.questionCount} questions · {Math.ceil(t.duration_seconds/60)} min{t.prizeEligible?" · Official":""}</button>)}</div></section>}
     {submitted&&(result?<ResultCard title={title} result={result}/>:<section className={styles.card} role="status">
-      <h2>Attempt submitted</h2><p>{isBuilder?"Your attempt is sealed. Only answers saved to the server before the deadline count.":"Your answers were received."} Your verified score and shareable scorecard appear after staff release the standings.</p>{submissionNote&&<p role="alert">{submissionNote}</p>}
+      <h2>Attempt submitted</h2><p>{isBuilder?"Your attempt is sealed. Only answers saved to the server before the deadline count.":"Your attempt is recorded. Only answers received before the challenge ended count."} Your verified score and shareable scorecard appear after staff release the standings.</p>{submissionNote&&<p role="alert">{submissionNote}</p>}
     </section>)}
     {expired&&<section className={styles.card}>
       <h2>Time expired</h2><p>{isBuilder?"Your time is up. We’re checking the last answers saved to the server.":"No submission has been recorded. Refresh status if you pressed Submit before the deadline."}</p>
