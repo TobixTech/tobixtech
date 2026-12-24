@@ -48,10 +48,10 @@ export async function POST(request:Request){
       }
       return reply(result.data)
     }
-    const r=await db.from("unibix_cbt_rounds").select("title,state,closes_at,ended_at").eq("id",roundId).maybeSingle()
+    const r=await db.from("unibix_cbt_rounds").select("title,state,closes_at,ended_at,paused_at,effective_closes_at").eq("id",roundId).maybeSingle()
     if(r.error||!r.data)return reply({error:"Could not load the round."},503)
     const originalDeadlinePassed=Date.parse(r.data.closes_at)<=Date.now()
-    const closedByClock=r.data.state==="closed"?Date.parse(r.data.ended_at??r.data.closes_at)<=Date.now():originalDeadlinePassed
+    const closedByClock=r.data.state==="closed"?Date.parse(r.data.ended_at??r.data.effective_closes_at??r.data.closes_at)<=Date.now():!r.data.paused_at&&Date.parse(r.data.effective_closes_at??r.data.closes_at)<=Date.now()
     if(action==="publish"){
       if(request.headers.get("x-unibix-confirm")!=="release-standings")return reply({error:"Confirm release of standings first."},400)
       if(!closedByClock||r.data.state==="draft")return reply({error:"Wait until the round has ended."},409)
@@ -82,6 +82,6 @@ export async function POST(request:Request){
       if(gift.error||assigned.error)return reply({error:"Could not load airtime reward status."},503)
       if(gift.data||assigned.data)reward={giftTitle:gift.data?.title??null,maxWinners,awarded:assigned.data?.awarded_count??0}
     }
-    return reply({title:r.data.title,state:r.data.state,closedByClock,originalDeadlinePassed,published:Boolean(release.data),submissions:builder?.submissions??attempts.count??0,reward,builder:builder?{signals:builder.signals??[]}:null})
+    return reply({title:r.data.title,state:r.data.paused_at?"paused":r.data.state,closedByClock,originalDeadlinePassed,published:Boolean(release.data),submissions:builder?.submissions??attempts.count??0,reward,builder:builder?{signals:builder.signals??[]}:null})
   }catch{return reply({error:"Could not confirm this action."},503)}
 }
