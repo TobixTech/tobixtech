@@ -770,6 +770,64 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; Dec24 late upper slot"
+    },
+    {
+      "lane": "0920",
+      "code": "AGE 208",
+      "official_title": "Farm Tools and Equipment",
+      "department": "Agricultural Education",
+      "exam": "a9e20800-1224-4a20-8208-000000000002",
+      "resource": "a9e20800-1224-4a20-8208-000000000003",
+      "slug": "age-208-farm-tools-and-equipment",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/age-208-farm-tools-and-equipment",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "0beaa860-2c5f-4b14-ae71-f9fe25ffcfdb"
+      ],
+      "questions": 100,
+      "digest": "15245f4f683de4984480442529dfa2b0",
+      "reader_md5": "6b4b4b737d98afd5b42feccb3bfbed3b",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/public/profile_modal.php?id=201",
+      "scope": "Exact official Agricultural Education 200L second-semester staff course entry line96, distinct equipment specialist scope from AGE102 Practical Farm Work; original educational content, not past questions or hazardous operational procedures.",
+      "topics": [
+        "Classification of implements",
+        "Equipment selection and suitability",
+        "Cultivation and planting equipment concepts",
+        "Water, application and measurement equipment",
+        "Harvest and post-harvest equipment",
+        "Power sources, specification and performance",
+        "Materials, wear and condition checks",
+        "Safety systems and school farm instruction",
+        "Maintenance planning and ownership economics",
+        "Inventory, teaching assessment and equipment records"
+      ],
+      "offline": {
+        "pack_id": "age-208-farm-tools-and-equipment-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "5dbbf85e0ecf8fd6bd5f1e46e6c5dbfa",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=201",
+          "https://www.fao.org/4/a0229e/a0229e09.htm",
+          "https://www.ilo.org/topics-and-sectors/occupational-safety-and-health-guide-labour-inspectors-and-other/machinery-plant-and-equipment",
+          "https://www.ilo.org/resource/other/c184-safety-and-health-agriculture-convention-2001"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; Dec24 late 200L slot; second semester frozen"
     }
   ],
   "lane_counts": {
@@ -779,7 +837,7 @@
       "target": 10
     },
     "0920": {
-      "verified_private": 3,
+      "verified_private": 4,
       "previously_published_online": 0,
       "target": 50
     }
@@ -798,6 +856,7 @@
     "Dec24 07:10 WAT: ESM116 first verified Estate Management course, exact private 100/10/20, second semester frozen; 8/10 early, 0/50 late. No publication.",
     "Dec24 07:11 WAT: CHM318 first new late lane upper-level set exact 100/10/20 private, second semester frozen. 8/10 early, 1/50 late. No publication.",
     "Dec24 07:16 WAT: LPT203 Law first-semester 200L late set exact private 100/10/20; 8/10 early and 2/50 late. No publication.",
-    "Dec24 07:16 WAT: ELE311 first-semester 300L late set exact private 100/10/20; 8/10 early and 3/50 late. No publication."
+    "Dec24 07:16 WAT: ELE311 first-semester 300L late set exact private 100/10/20; 8/10 early and 3/50 late. No publication.",
+    "Dec24 07:18 WAT: AGE208 second-semester 200L late set exact private 100/10/20, frozen; 8/10 early and 4/50 late. No publication."
   ]
 }
