@@ -3019,6 +3019,141 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
+    },
+    {
+      "lane": "0920",
+      "code": "BED 101",
+      "official_title": "Introduction to Vocational and Technical Education",
+      "department": "Business Education",
+      "exam": "bed10126-1224-4a10-8101-000000000002",
+      "resource": "bed10126-1224-4a10-8101-000000000003",
+      "slug": "bed-101-introduction-to-vocational-and-technical-education",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/bed-101-introduction-to-vocational-and-technical-education",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "bed10126-1224-4a10-8101-000000000001"
+      ],
+      "questions": 100,
+      "digest": "e25d202d184002d79e24ebaf9928a5bc",
+      "reader_md5": "6a9058087a087500320fac674bed47e1",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-business-education/",
+      "scope": "Current official Business Education curriculum confirms 100L first semester 2-unit core; staff id266 corroborates historical teaching. Academic vocational and technical education institutions, curriculum, teamwork and general safety, no hazardous practical instructions; original practice not official past questions.",
+      "topics": [
+        "Meaning and purposes of vocational and technical education",
+        "Historical development and modes of vocational learning",
+        "The Nigerian TVET environment and institutions",
+        "Occupational competence, assessment and quality assurance",
+        "Curriculum design and task analysis",
+        "Teaching methods, demonstrations and guided practice",
+        "Workplace learning, SIWES and supervision",
+        "Workshop and workplace safety, ethics and responsibility",
+        "Employability, enterprise and lifelong vocational learning",
+        "Inclusion, sustainability and the vocational educator"
+      ],
+      "offline": {
+        "pack_id": "bed-101-introduction-to-vocational-and-technical-education-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "211e13c7ad5afe2bdc529dc035d2568f",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-business-education/",
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=266",
+          "https://www.unesco.org/en/legal-affairs/recommendation-concerning-technical-and-vocational-education-and-training-tvet",
+          "https://nbte.gov.ng/index.php/?page=1",
+          "https://web.nbte.gov.ng/nsq",
+          "https://web.nbte.gov.ng/nsqf",
+          "https://siwes.itf.gov.ng/identity/LandingPage/siwes",
+          "https://www.ilo.org/resource/other/r208-quality-apprenticeships-recommendation-2023"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot first semester unfrozen"
+    },
+    {
+      "lane": "0920",
+      "code": "EAE 171",
+      "official_title": "History of Distance Education",
+      "department": "Adult Education",
+      "exam": "ea171000-1224-4a10-8171-000000000002",
+      "resource": "ea171000-1224-4a10-8171-000000000003",
+      "slug": "eae-171-history-of-distance-education",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/eae-171-history-of-distance-education",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "ea171000-1224-4a10-8171-000000000001"
+      ],
+      "questions": 100,
+      "digest": "716b136b53722f423e35d61e9007b153",
+      "reader_md5": "d478e4c86fa9ed36a0ad63dc122d303a",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-adult-education/",
+      "scope": "Official Adult Education programme lines404–405 confirms 100L first 2-unit elective in Distance Education specialisation. Institutional comparative history with specific documented chronology, distinct from EDT102 technology chronology and ADE106 current design. NOUN precise-date ambiguity noted. Original practice not official past questions.",
+      "topics": [
+        "Historical method and distance institutions",
+        "External degrees and correspondence organisation",
+        "South African institutional evolution",
+        "British Open University and expanded teaching",
+        "Nigeria's conventional-university distance initiatives",
+        "National Open University of Nigeria and other national routes",
+        "Canadian and Pakistani open university developments",
+        "Indian institutional expansion and comparative chronology",
+        "Changing relationship between study and institutions",
+        "Contemporary transition and preserving historical perspective"
+      ],
+      "offline": {
+        "pack_id": "eae-171-history-of-distance-education-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "51772fa2317e41c4c788c7f2cd2349d7",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-adult-education/",
+          "https://www.london.ac.uk/centre-online-distance-education/about/history-distance-education",
+          "https://unisa.ac.za/sites/corporate/default/Unisa-History-and-Memory-Project/Themes/All-themes/A-brief-history-of-Unisa",
+          "https://unisa.ac.za/sites/corporate/default/About/The-leading-ODL-university",
+          "https://about.open.ac.uk/strategy-and-policies/history-ou",
+          "https://about.open.ac.uk/policies-and-reports/facts-and-figures",
+          "https://dli.unilag.edu.ng/history/",
+          "https://dli.unilag.edu.ng/leadership/",
+          "https://nou.edu.ng/registry/",
+          "https://nou.edu.ng/noun-kick-starts-two-decades-of-existence-celebration-with-round-table-discussion/",
+          "https://www.athabascau.ca/about-au/history.html",
+          "https://aiou.edu.pk/aiou-glance",
+          "https://www.ignou.ac.in/pages/20",
+          "https://www.ignou.ac.in/pages/189",
+          "https://www.unesco.org/en/articles/sustaining-learning-communities-through-and-beyond-covid-19",
+          "https://educ.ui.edu.ng/node/1378",
+          "https://dlc.ui.edu.ng/about",
+          "https://abu.edu.ng/abu-sets-up-committee-to-strengthen-distance-learning-programme/",
+          "https://abu.edu.ng/four-new-programmes-for-abu-distance-learning-centre-coming/"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot first semester unfrozen"
     }
   ],
   "lane_counts": {
@@ -3029,10 +3164,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 37,
+      "verified_private": 39,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 38
+      "prepared_for_date": 40
     }
   },
   "notes": [
@@ -3081,6 +3216,7 @@
     "Dec24 prep: EDT102 verified exact new 100L private 100/10/20, abbreviated official title preserved and second semester frozen. 10 early and 35 late prepared. No publication.",
     "Dec24 prep: ATR102 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 36 late prepared; prior REL113 held due existing published offline pack. No publication.",
     "Dec24 prep: EAE111 verified exact new 100L private 100/10/20, first semester elective unfrozen. 10 early and 37 late prepared. No publication.",
-    "Dec24 prep: CRS106 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 38 late prepared. No publication."
+    "Dec24 prep: CRS106 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 38 late prepared. No publication.",
+    "Dec24 prep: BED101 and EAE171 independently verified new 100L private 100/10/20. Full 52-row reconciliation shows unchanged prior hashes/counts and flags. 10 early and 40 late prepared (20×100L,15×200L,5×upper). No publication."
   ]
 }
