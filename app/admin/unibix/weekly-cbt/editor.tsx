@@ -1,6 +1,8 @@
 "use client"
 import { useRouter } from "next/navigation"
 import { useRef, useState, type FormEvent } from "react"
+import { WeeklyChallengeBuilder, builderRequest } from "./builder"
+import type { BuilderDraft } from "@/app/api/admin/unibix/weekly-cbt-builder/model"
 
 type Round = { id: string; title: string; state: string; opens_at: string; closes_at: string; duration_seconds: number }
 type Question = { prompt: string; options: string[]; correctOption: number }
@@ -23,6 +25,7 @@ export function WeeklyChallengeEditor({ rounds, selected }: { rounds: Round[]; s
   const router = useRouter()
   const flight = useRef(false)
   const [editing, setEditing] = useState(false)
+  const [builder, setBuilder] = useState<{draft:BuilderDraft|null}|null>(null)
   const [draft, setDraft] = useState<Draft | null>(null)
   const [questions, setQuestions] = useState(newBank)
   const [position, setPosition] = useState(0)
@@ -47,6 +50,14 @@ export function WeeklyChallengeEditor({ rounds, selected }: { rounds: Round[]; s
     setEditing(true); setDraft(null); setQuestions(newBank()); setPosition(0); setImports(""); setStatus("")
   }
   async function openDraft(id: string) {
+    // Probe for the bank-based draft first; null is the explicit legacy response.
+    if(flight.current)return
+    flight.current=true;setBusy(true);setStatus("")
+    try{
+      const data=await builderRequest({action:"read",id})
+      if(data.draft){setBuilder({draft:data.draft});return}
+    }catch(e){setStatus(e instanceof Error?e.message:"Could not open the draft.");return}
+    finally{flight.current=false;setBusy(false)}
     const data = await send({ action: "read", id })
     if (!data) return
     const next = data.draft as Draft
@@ -90,13 +101,18 @@ export function WeeklyChallengeEditor({ rounds, selected }: { rounds: Round[]; s
     if (result) { setEditing(false); setStatus("Challenge draft saved."); router.refresh() }
   }
   async function schedule(round: Round) {
-    if (!window.confirm("Schedule this challenge and lock its questions?")) return
+    if (!window.confirm("Schedule this challenge and lock its questions and bank pools?")) return
     if (await send({ action: "schedule", id: round.id })) {
       setStatus("Challenge scheduled."); router.refresh()
     }
   }
   return <section className="space-y-4">
-    {!editing && <button type="button" disabled={busy} onClick={startNew} className={primary}>Create challenge draft</button>}
+    {!editing && !builder && <div className="flex flex-wrap gap-2">
+      <button type="button" disabled={busy} onClick={()=>{setStatus("");setBuilder({draft:null})}} className={primary}>Build challenge from banks</button>
+      <button type="button" disabled={busy} onClick={startNew} className={button}>Create manual draft (legacy)</button>
+    </div>}
+    {builder&&<WeeklyChallengeBuilder key={builder.draft?.id??"new-builder"} draft={builder.draft}
+      onClose={()=>setBuilder(null)} onSaved={()=>{setBuilder(null);setStatus("Challenge builder draft saved privately.");router.refresh()}}/>}
     {editing && <form key={draft?.id??"new"} onSubmit={event => void saveDraft(event)} className="space-y-4 rounded-2xl border border-slate-700 bg-slate-900 p-5">
       <h2 className="text-lg font-semibold">{draft ? "Edit challenge draft" : "Create challenge draft"}</h2>
       <label className="block">Challenge title<input name="title" required minLength={3} maxLength={120} defaultValue={draft?.title} className={inputClass}/></label>
@@ -154,8 +170,8 @@ export function WeeklyChallengeEditor({ rounds, selected }: { rounds: Round[]; s
           <p className="text-sm text-slate-300">{round.id===selected ? "Selected" : round.state} · {localTime(round.opens_at)} to {localTime(round.closes_at)} WAT · {round.duration_seconds / 60} min</p>
         </div>
         {round.state==="draft" && <div className="flex flex-wrap gap-2">
-          <button type="button" disabled={busy||editing} onClick={()=>void openDraft(round.id)} className={button}>Edit draft</button>
-          <button type="button" disabled={busy||editing} onClick={()=>void schedule(round)} className={button}>Schedule challenge</button>
+          <button type="button" disabled={busy||editing||Boolean(builder)} onClick={()=>void openDraft(round.id)} className={button}>Edit draft</button>
+          <button type="button" disabled={busy||editing||Boolean(builder)} onClick={()=>void schedule(round)} className={button}>Schedule challenge</button>
         </div>}
       </li>)}
     </ul>

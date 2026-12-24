@@ -17,7 +17,7 @@ export default async function Page() {
   return <main className="space-y-5">
     <header className="space-y-2 rounded-2xl border border-slate-700 bg-slate-900 p-5">
       <h1 className="text-2xl font-bold">Weekly CBT challenges</h1>
-      <p className="text-slate-300">Save a draft, schedule it, then open it to students from feature controls.</p>
+      <p className="text-slate-300">Select verified practice banks and define one official mixed challenge plus optional subject tracks. Save privately, schedule to lock the pools, then open from feature controls. Legacy manual rounds remain available.</p>
       <Link href="/admin/unibix/features" className="text-cyan-200 underline">Student access is {launch.enabled ? "active" : "paused"}</Link>
     </header>
     {rounds.error ? <p role="alert">Couldn’t load challenges.</p>

@@ -21,11 +21,12 @@ export default async function WeeklyCbtPage() {
   if(launch.enabled&&launch.roundId){
     try{
       const db=createServiceClient()
-      const {data,error}=await db.from("unibix_cbt_rounds").select("id,title,state,opens_at,closes_at,duration_seconds").eq("id",launch.roundId).maybeSingle()
+      const {data,error}=await db.from("unibix_cbt_rounds").select("id,title,state,opens_at,closes_at,duration_seconds,builder_version").eq("id",launch.roundId).maybeSingle()
       // Expose only metadata of the active non-draft round, never questions or attempts.
       if(!error&&data&&data.state!=="draft"){
-        const bank=await db.from("unibix_cbt_round_questions").select("position",{count:"exact",head:true}).eq("round_id",data.id)
-        round={id:data.id,title:data.title,state:data.state,opens_at:data.opens_at,closes_at:data.closes_at,duration_seconds:data.duration_seconds,questionCount:!bank.error&&bank.count?bank.count:undefined}
+        // Builder tracks are fetched after verified student sign-in. The public hero has only round metadata.
+        const bank=data.builder_version===1?null:await db.from("unibix_cbt_round_questions").select("position",{count:"exact",head:true}).eq("round_id",data.id)
+        round={id:data.id,title:data.title,state:data.state,opens_at:data.opens_at,closes_at:data.closes_at,duration_seconds:data.duration_seconds,questionCount:bank&&!bank.error&&bank.count?bank.count:undefined}
       }
     }catch{}
   }

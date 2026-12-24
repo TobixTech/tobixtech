@@ -19,10 +19,14 @@ export async function POST(request:Request){
     const db=createServiceClient()
     const { roundId }=await readWeeklyLaunch(db)
     if(!roundId)return reply({error:"No challenge has been scheduled."},404)
+    const review=await db.rpc("unibix_cbt_builder_review",{p_round:roundId})
+    if(review.error)return reply({error:"Could not load challenge review status."},503)
+    const builder=review.data??null
     const giftId=process.env.UNIBIX_WEEKLY_CBT_AIRTIME_GIFT_ID??""
     const maxWinners=Number(process.env.UNIBIX_WEEKLY_CBT_AIRTIME_MAX_WINNERS)
-    const rewardEnabled=uidPattern.test(giftId)&&Number.isInteger(maxWinners)&&maxWinners>=1&&maxWinners<=30
+    const rewardEnabled=!builder&&uidPattern.test(giftId)&&Number.isInteger(maxWinners)&&maxWinners>=1&&maxWinners<=30
     if(action==="award-airtime"){
+      if(builder)return reply({error:"Builder rounds require separate reviewed prize configuration; no airtime has been assigned."},409)
       if(!rewardEnabled)return reply({error:"Configure the airtime gift and winner limit first."},409)
       if(request.headers.get("x-unibix-confirm")!=="award-airtime")return reply({error:"Confirm this airtime award first."},400)
       const result=await db.rpc("unibix_cbt_assign_airtime",{p_actor:user.id,p_round:roundId,p_gift:giftId,p_winner_limit:maxWinners})
@@ -76,6 +80,6 @@ export async function POST(request:Request){
       if(gift.error||assigned.error)return reply({error:"Could not load airtime reward status."},503)
       if(gift.data||assigned.data)reward={giftTitle:gift.data?.title??null,maxWinners,awarded:assigned.data?.awarded_count??0}
     }
-    return reply({title:r.data.title,state:r.data.state,closedByClock,published:Boolean(release.data),submissions:attempts.count??0,reward})
+    return reply({title:r.data.title,state:r.data.state,closedByClock,published:Boolean(release.data),submissions:builder?.submissions??attempts.count??0,reward,builder:builder?{signals:builder.signals??[]}:null})
   }catch{return reply({error:"Could not confirm this action."},503)}
 }
