@@ -2832,6 +2832,72 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
+    },
+    {
+      "lane": "0920",
+      "code": "ATR 102",
+      "official_title": "Survey of African Traditional Religion",
+      "department": "Religious Studies",
+      "exam": "a7a10200-1224-4a10-8102-000000000002",
+      "resource": "a7a10200-1224-4a10-8102-000000000003",
+      "slug": "atr-102-survey-of-african-traditional-religion",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/atr-102-survey-of-african-traditional-religion",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "a7a10200-1224-4a10-8102-000000000001"
+      ],
+      "questions": 100,
+      "digest": "226e91363cdb487f74f80f15738e1335",
+      "reader_md5": "fdf75ef3b66304cc033d140041f247a7",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
+      "scope": "Official Religious Studies programme confirms 100L second semester 2 units. Respectful academic comparative religious heritage and local variation, no unsafe ritual instructions or religious ranking; original practice not official past questions.",
+      "topics": [
+        "Scope and respectful academic methods",
+        "Oral traditions and knowledge transmission",
+        "Cosmology, spiritual concepts and local variation",
+        "Kinship, ancestors and commemorative heritage",
+        "Religious specialists, authority and symbolic mediation",
+        "Yoruba heritage: Ifa, oral corpus and Gelede",
+        "Sacred landscapes and environmental heritage",
+        "Community, life transitions and ethical expression",
+        "Comparative regional traditions and material culture",
+        "Historical change, diaspora and responsible safeguarding"
+      ],
+      "offline": {
+        "pack_id": "atr-102-survey-of-african-traditional-religion-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "15e0399c04877ff040ed79a3cf8f817d",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
+          "https://rpl.hds.harvard.edu/what-we-do/our-approach",
+          "https://ich.unesco.org/en/RL/ifa-divination-system-00146?lang=en",
+          "https://ich.unesco.org/en/RL/oral-heritage-of-gelede-00002",
+          "https://whc.unesco.org/en/list/1118",
+          "https://whc.unesco.org/en/list/1231",
+          "https://ich.unesco.org/en/RL/gadaa-system-01164",
+          "https://www.metmuseum.org/art/collection/search/812102",
+          "https://www.metmuseum.org/art/collection/search/310741",
+          "https://www.metmuseum.org/art/collection/search/844679",
+          "https://resources.metmuseum.org/resources/metpublications/pdf/Art_and_Oracle_African_Art_and_Rituals_of_Divination.pdf",
+          "https://cswr.hds.harvard.edu/news/2026/07/29/african-diasporic-religions-americas"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
     }
   ],
   "lane_counts": {
@@ -2842,10 +2908,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 34,
+      "verified_private": 35,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 35
+      "prepared_for_date": 36
     }
   },
   "notes": [
@@ -2891,6 +2957,7 @@
     "Dec24 prep: PCS107 verified exact new 100L private 100/10/20, first semester unfrozen. 10 early and 31 late prepared. No publication.",
     "Dec24 prep: EDM102 and CSS101 independently verified new 100L private 100/10/20. EDM102 current title/second semester corroborated by departmental table and current lecturer, historical conflict documented. 10 early and 33 late prepared (13×100L,15×200L,5×upper). No publication.",
     "Dec24 prep: ENG104 verified exact new 100L private 100/10/20, current official title; second semester frozen. 10 early and 34 late prepared. No publication.",
-    "Dec24 prep: EDT102 verified exact new 100L private 100/10/20, abbreviated official title preserved and second semester frozen. 10 early and 35 late prepared. No publication."
+    "Dec24 prep: EDT102 verified exact new 100L private 100/10/20, abbreviated official title preserved and second semester frozen. 10 early and 35 late prepared. No publication.",
+    "Dec24 prep: ATR102 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 36 late prepared; prior REL113 held due existing published offline pack. No publication."
   ]
 }
