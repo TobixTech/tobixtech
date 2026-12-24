@@ -27,6 +27,7 @@ const lifecycleError = new Map<string,[string,number]>([
   ["round_not_restorable",["Only archived private drafts can be restored.",409]],
   ["round_not_schedulable",["Choose a future draft that is not archived. The current scheduled round must finish or be cancelled first.",409]],
   ["invalid_round_action",["Invalid challenge action.",400]],
+  ["round_not_endable",["Only the selected running challenge can be ended early. Refresh its current status.",409]],
 ])
 const payload = z.discriminatedUnion("action", [
   draft.extend({ action: z.literal("create") }).strict(),
@@ -36,6 +37,7 @@ const payload = z.discriminatedUnion("action", [
   z.object({ action: z.literal("unschedule"), id, revision }).strict(),
   z.object({ action: z.literal("archive"), id, revision }).strict(),
   z.object({ action: z.literal("restore"), id, revision }).strict(),
+  z.object({ action: z.literal("end"), id, revision, confirm:z.literal(true) }).strict(),
 ])
 
 export async function POST(request: Request) {
@@ -60,10 +62,11 @@ export async function POST(request: Request) {
       if(builder.error)throw builder.error
       if(builder.data)return reply({error:"Use the question-bank builder to open or edit this draft."},409)
     }
-    if(input.action==="schedule"||input.action==="unschedule"||input.action==="archive"||input.action==="restore"){
+    if(input.action==="schedule"||input.action==="unschedule"||input.action==="archive"||input.action==="restore"||input.action==="end"){
       const args={p_round:input.id,p_revision:input.revision}
       const result=input.action==="schedule"
         ? await db.rpc("unibix_cbt_schedule_round",args)
+        : input.action==="end" ? await db.rpc("unibix_cbt_end_round",args)
         : await db.rpc("unibix_cbt_manage_round",{...args,p_action:input.action})
       if(result.error){
         const known=result.error.code==="P0001"?lifecycleError.get(result.error.message):undefined
