@@ -194,7 +194,7 @@ export function WeeklyChallengeEditor({ rounds, selected, serverNow }: { rounds:
         const ended=Date.parse(round.closes_at)<=now
         const isDraft=round.state==="draft"&&!isSelected
         const cancellable=isSelected&&round.state==="open"&&future
-        const label=isDraft?"Private draft":cancellable?"Scheduled · not yet open":ended||round.state==="closed"?"Historical · protected":round.state==="open"?"Open · protected":round.state
+        const label=isDraft?"Private draft":cancellable?"Scheduled · not yet open":ended||round.state==="closed"?"Historical · protected":round.state==="open"&&future?"Upcoming · not selected · protected":round.state==="open"?"Open · protected":round.state
         return <li key={round.id} className="space-y-3 p-4">
           <div><h3 className="font-semibold">{round.title}</h3>
             <p className="text-sm text-slate-300">{label} {isSelected?"· Selected":""} · {localTime(round.opens_at)} to {localTime(round.closes_at)} WAT · {round.duration_seconds / 60} min</p></div>
@@ -208,7 +208,7 @@ export function WeeklyChallengeEditor({ rounds, selected, serverNow }: { rounds:
           </div>:cancellable?<div className="space-y-2">
             <button type="button" disabled={controlsDisabled} onClick={()=>void lifecycle(round,"unschedule")} className={button}>Cancel schedule</button>
             <p className="text-xs text-slate-300">Cancel before opening if no student attempts exist. The database checks eligibility before returning it to drafts.</p>
-          </div>:<p className="text-xs text-slate-400">Once opened, attempted or completed, challenges cannot be edited, cancelled or deleted. Standings and student history are retained.</p>}
+          </div>:<p className="text-xs text-slate-400">{future&&!isSelected&&round.state==="open"?"This previously scheduled round is not selected and remains protected.":"Once opened, attempted or completed, challenges cannot be edited, cancelled or deleted. Standings and student history are retained."}</p>}
         </li>
       })}
     </ul>
