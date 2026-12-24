@@ -2,13 +2,15 @@
 
 import { AppLink } from "@/components/unibix/install-prompt"
 import {isLimitResponse,openLimitPrompt} from "@/public/uni-assets/limit-prompt.js"
-import { useRef, useEffect, useState, useCallback } from "react"
+import { useRef, useEffect, useState, useCallback, memo } from "react"
+import type { ReactNode } from "react"
+import { parseMessage, parseInline } from "@/lib/tobix-ai/markdown"
+import type { Inline } from "@/lib/tobix-ai/markdown"
 import { useChat } from "@ai-sdk/react"
 import { DefaultChatTransport } from "ai"
 import type { UIMessage } from "ai"
 import { ensureProfile, getLocalUserInfo } from "@/lib/user-profile"
 import {
-  Send,
   MapPin,
   Home,
   GraduationCap,
@@ -21,10 +23,11 @@ import {
   Sparkles,
   ArrowUp,
   Bot,
-  User,
   Mic,
   MicOff,
   Loader2,
+  ArrowDown,
+  ArrowUpRight,
 } from "lucide-react"
 import Link from "next/link"
 
@@ -116,45 +119,75 @@ function TypingDots() {
   )
 }
 
-// ── Message bubble ────────────────────────────────────────────────────────────
+// ── Safe, readable assistant responses ─────────────────────────────────────
 
-function MessageBubble({ message, index }: { message: UIMessage; index: number }) {
-  const text = getMsgText(message)
-  const isAssistant = message.role === "assistant"
+function InlineContent({ tokens }: { tokens: Inline[] }) {
+  return <>{tokens.map((token, i): ReactNode => {
+    switch (token.kind) {
+      case "text": return <span key={i} className="whitespace-pre-wrap">{token.text}</span>
+      case "code": return <code key={i} className="rounded bg-white/10 px-1 py-0.5 text-[0.9em] text-cyan-100 [overflow-wrap:anywhere]">{token.text}</code>
+      case "strong": return <strong key={i} className="font-semibold text-slate-100"><InlineContent tokens={token.children}/></strong>
+      case "em": return <em key={i}><InlineContent tokens={token.children}/></em>
+      case "link":
+        return <a key={i} href={token.href}
+          target={token.external ? "_blank" : undefined}
+          rel={token.external ? "noopener noreferrer" : undefined}
+          title={token.href}
+          className="inline text-cyan-300 decoration-cyan-500/70 underline underline-offset-4 hover:text-cyan-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300 rounded-sm [overflow-wrap:anywhere]">
+          {token.label}{token.external && token.label !== token.host && <span className="text-xs text-slate-400"> ({token.host})</span>}
+          <ArrowUpRight aria-hidden="true" className="inline-block ml-0.5 h-3.5 w-3.5 align-[-2px]"/>
+        </a>
+    }
+  })}</>
+}
 
+const AssistantText = memo(function AssistantText({ text, pending }: { text: string; pending: boolean }) {
+  const blocks = parseMessage(text)
   return (
-    <div
-      className={`flex items-end gap-2.5 ${isAssistant ? "" : "flex-row-reverse"}`}
-      style={{ animation: `fadeInUp 0.35s ease-out ${index * 0.04}s both` }}
-    >
-      {/* Avatar */}
-      <div
-        className={`w-8 h-8 rounded-full shrink-0 flex items-center justify-center border shadow-md ${
-          isAssistant
-            ? "bg-gradient-to-br from-cyan-500/20 to-teal-500/20 border-cyan-400/30 shadow-[0_0_12px_rgba(6,182,212,0.15)]"
-            : "bg-gradient-to-br from-sky-500/20 to-blue-600/20 border-sky-400/30"
-        }`}
-      >
-        {isAssistant ? (
-          <Bot className="w-4 h-4 text-cyan-400" />
-        ) : (
-          <User className="w-4 h-4 text-sky-400" />
-        )}
-      </div>
-
-      {/* Bubble */}
-      <div
-        className={`max-w-[80%] px-4 py-3 rounded-2xl text-sm leading-relaxed whitespace-pre-wrap break-words shadow-md ${
-          isAssistant
-            ? "bg-[#0f1c2e] border border-white/8 text-slate-200 rounded-bl-sm"
-            : "bg-gradient-to-br from-cyan-500 to-teal-500 text-white rounded-br-sm shadow-[0_4px_20px_rgba(6,182,212,0.25)]"
-        }`}
-      >
-        {text}
-      </div>
+    <div className="min-w-0 max-w-full space-y-3 text-[15px] leading-7 text-slate-200 sm:text-base [overflow-wrap:anywhere]">
+      {blocks.map((block, i) => {
+        const last = pending && i === blocks.length - 1
+        const render = (value: string, partial = last) => <InlineContent tokens={parseInline(value, partial)}/>
+        if (block.kind === "code") return <div key={i} className="min-w-0 overflow-hidden rounded-xl border border-white/10 bg-[#070d16]">
+          {block.language && <div className="border-b border-white/10 px-3 py-1.5 text-xs text-slate-400">{block.language}</div>}
+          <pre tabIndex={0} className="max-w-full overflow-x-auto px-3 py-3 text-xs leading-6"><code>{block.text}</code></pre>
+        </div>
+        if (block.kind === "list") {
+          const Tag = block.ordered ? "ol" : "ul"
+          return <Tag key={i} start={block.ordered ? block.start : undefined}
+            className={`ml-5 space-y-2 pl-1 marker:text-slate-400 ${block.ordered ? "list-decimal" : "list-disc"}`}>
+            {block.items.map((item, j) => <li key={j} className="min-w-0 pl-0.5">{render(item, last && j === block.items.length - 1)}</li>)}
+          </Tag>
+        }
+        if (block.kind === "heading") return <h2 key={i} className="pt-1 text-base font-semibold text-slate-100 sm:text-lg">{render(block.text)}</h2>
+        if (block.kind === "quote") return <blockquote key={i} className="border-l-2 border-cyan-400/40 pl-3 text-slate-300">{render(block.text)}</blockquote>
+        return <p key={i}>{render(block.text)}</p>
+      })}
     </div>
   )
-}
+})
+
+const MessageBubble = memo(function MessageBubble({ message, pending }: { message: UIMessage; pending: boolean }) {
+  const text = getMsgText(message)
+  if (!text.trim()) return null
+  if (message.role === "assistant") {
+    // No avatar column or narrow chat bubble: study summaries, lists and links use the entire available width.
+    return <article className="w-full min-w-0 py-1.5">
+      <div className="mb-2 flex items-center gap-2">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-cyan-400/20 bg-cyan-400/10">
+          <Sparkles className="h-4 w-4 text-cyan-300" aria-hidden="true"/>
+        </span>
+        <span className="text-xs font-semibold text-slate-400">TobixAI</span>
+      </div>
+      <AssistantText text={text} pending={pending}/>
+    </article>
+  }
+  return <div className="flex w-full min-w-0 justify-end">
+    <div className="max-w-[88%] min-w-0 rounded-2xl rounded-br-sm border border-cyan-400/15 bg-[#173341] px-3.5 py-2.5 text-[15px] leading-relaxed text-slate-100 whitespace-pre-wrap [overflow-wrap:anywhere] sm:max-w-[80%]">
+      {text}
+    </div>
+  </div>
+})
 
 // ── Main page ─────────────────────────────────────────────────────────────────
 
@@ -163,7 +196,9 @@ export default function TTXFPage() {
   useEffect(()=>{
     setInApp(document.documentElement.hasAttribute("data-unibix"))
   },[])
-  const messagesEndRef = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
+  const followLatestRef = useRef(true)
+  const [showLatest,setShowLatest] = useState(false)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const [inputValue, setInputValue] = useState("")
   const [profileName, setProfileName] = useState(() => getLocalUserInfo()?.name?.trim() ?? "")
@@ -204,33 +239,55 @@ export default function TTXFPage() {
 
   const isStreaming = status === "streaming" || status === "submitted"
 
+  const scrollLatest = useCallback(() => {
+    const list = listRef.current
+    followLatestRef.current = true
+    setShowLatest(false)
+    if (list) list.scrollTop = list.scrollHeight
+  }, [])
+
+  const onChatScroll = useCallback(() => {
+    const list = listRef.current
+    if (!list) return
+    const nearBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 80
+    followLatestRef.current = nearBottom
+    setShowLatest(!nearBottom)
+  }, [])
+
   useEffect(() => {
-    if (messages.length > 1) {
-      const list=messagesEndRef.current?.parentElement
-      if(list)list.scrollTop=list.scrollHeight
+    if (messages.length > 1 && followLatestRef.current) scrollLatest()
+  }, [messages, isStreaming, scrollLatest])
+
+  useEffect(() => {
+    const field = textareaRef.current
+    if (field) {
+      field.style.height = "auto"
+      field.style.height = `${Math.min(field.scrollHeight, 120)}px`
     }
-  }, [messages, isStreaming])
+  }, [inputValue])
 
   const handleSend = useCallback(() => {
     const trimmed = inputValue.trim()
     if (!trimmed || isStreaming) return
     setInputValue("")
     setChatNotice("")
+    scrollLatest()
     sendMessage({ text: trimmed })
     textareaRef.current?.focus()
-  }, [inputValue, isStreaming, sendMessage])
+  }, [inputValue, isStreaming, sendMessage, scrollLatest])
 
   const handleQuickAction = useCallback(
     (label: string) => {
       if (isStreaming) return
       setChatNotice("")
+      scrollLatest()
       sendMessage({ text: label })
     },
-    [isStreaming, sendMessage],
+    [isStreaming, sendMessage, scrollLatest],
   )
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault()
       handleSend()
     }
@@ -306,10 +363,10 @@ export default function TTXFPage() {
   const showUniBixLink = lastQuestion && /\b(unibix|android|cbt|offline|exam|reading|study|revision|[a-z]{2,8} ?[0-9]{3})\b/i.test(getMsgText(lastQuestion))
 
   return (
-    <div className="min-h-screen bg-[#060c18] text-white flex flex-col">
+    <div className="min-h-screen min-w-0 bg-[#060c18] text-white flex flex-col">
 
       {/* ── Hero header ───────────────────────────────────────────────��──── */}
-      {inApp ? <div className="mx-auto flex w-full max-w-2xl items-center gap-3 px-5 py-5">
+      {inApp ? <div className="mx-auto flex w-full max-w-3xl items-center gap-3 px-3 py-3 sm:px-5">
         <div className="rounded-2xl bg-cyan-300/10 p-3 text-cyan-200"><Sparkles/></div>
         <div><h1 className="text-xl font-bold">TobixAI</h1><p className="text-xs text-slate-400">Your study assistant · Powered by FrixTalk</p></div>
       </div> : <div className="pt-20 pb-0">
@@ -350,29 +407,37 @@ export default function TTXFPage() {
       </div>}
 
       {/* ── Chat container ───────────────────────────────────────────────── */}
-      <div className="flex-1 max-w-2xl w-full mx-auto px-4 pb-8 flex flex-col gap-4">
+      <div className="flex-1 min-w-0 max-w-3xl w-full mx-auto px-2 pb-5 flex flex-col gap-4 sm:px-4">
 
         {/* Messages area */}
-        <div className="bg-[#0a1628]/80 border border-white/6 rounded-3xl overflow-hidden shadow-2xl flex flex-col backdrop-blur-sm">
+        <div className="min-w-0 bg-[#0a1628]/80 border border-white/8 rounded-2xl overflow-hidden flex flex-col sm:rounded-3xl">
 
-          {/* Messages scroll */}
-          <div className={`${inApp && showQuickActions ? "min-h-28" : "min-h-[360px]"} max-h-[480px] overflow-y-auto p-5 flex flex-col gap-4`}>
-            {messages.map((msg, i) => (
-              <MessageBubble key={msg.id} message={inApp && msg.id==="ttxf-welcome"
-                ? {...msg, parts:[{type:"text",text:"What are you studying today? I can explain a topic, quiz you or help you plan your revision."}]}
-                : msg as UIMessage} index={i} />
-            ))}
-            {isStreaming && <TypingDots />}
-            <div ref={messagesEndRef} />
+          {/* Messages scroll independently; the composer stays visible. */}
+          <div className="relative min-w-0">
+            <div ref={listRef} onScroll={onChatScroll} role="log" aria-label="Chat messages" aria-live={isStreaming ? "off" : "polite"}
+              tabIndex={0}
+              className={`${showQuickActions ? "min-h-28" : "min-h-[min(38dvh,280px)]"} max-h-[min(58dvh,680px)] min-w-0 overflow-y-auto overscroll-contain px-3 py-3 flex flex-col gap-5 sm:px-5 sm:py-5 [scrollbar-width:thin] [scrollbar-color:#334155_transparent]`}>
+              {messages.map((msg, i) => (
+                <MessageBubble key={msg.id} message={inApp && msg.id==="ttxf-welcome"
+                  ? {...msg, parts:[{type:"text",text:"What are you studying today? I can explain a topic, quiz you or help you plan your revision."}]}
+                  : msg as UIMessage}
+                  pending={isStreaming && i === messages.length - 1 && msg.role === "assistant"} />
+              ))}
+              {isStreaming && (messages[messages.length-1]?.role !== "assistant" || !getMsgText(messages[messages.length-1]).trim()) && <TypingDots />}
+            </div>
+            {showLatest && <button type="button" onClick={scrollLatest}
+              className="absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1.5 rounded-full border border-cyan-400/25 bg-[#0c202d] px-3 py-2 text-xs font-semibold text-cyan-200 shadow-lg">
+              <ArrowDown aria-hidden="true" className="h-4 w-4"/> Latest
+            </button>}
           </div>
 
-          {showUniBixLink && !inApp && <div className="border-t border-white/10 px-5 py-3">
+          {showUniBixLink && !inApp && <div className="border-t border-white/10 px-3 py-1 sm:px-5">
             <AppLink className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-200"/>
           </div>}
 
           {/* Quick actions — visible only on fresh load */}
           {showQuickActions && (
-            <div className="px-5 py-4 border-t border-white/5 bg-white/[0.015]">
+            <div className="px-3 py-3 border-t border-white/5 bg-white/[0.015] sm:px-5">
               <p className="text-[11px] text-slate-500 uppercase tracking-widest mb-3 font-semibold">
                 Quick questions
               </p>
@@ -399,9 +464,9 @@ export default function TTXFPage() {
           )}
 
           {/* Input area */}
-          <div className="p-4 border-t border-white/6">
+          <div className="min-w-0 p-2.5 border-t border-white/8 sm:p-4">
             {chatNotice&&<p role="status" className="mb-3 rounded-xl border border-cyan-300/20 bg-cyan-400/10 p-3 text-sm text-cyan-100">{chatNotice}</p>}
-            <div className="flex items-end gap-2.5 bg-white/4 border border-white/8 focus-within:border-cyan-400/40 rounded-2xl px-4 py-3 transition-colors">
+            <div className="flex min-w-0 items-end gap-1.5 bg-white/4 border border-white/8 focus-within:border-cyan-400/40 rounded-2xl px-2 py-2 transition-colors sm:gap-2.5 sm:px-3">
               <textarea
                 ref={textareaRef}
                 value={inputValue}
@@ -410,8 +475,9 @@ export default function TTXFPage() {
                 placeholder={inApp && !isTranscribing && !isRecording ? "Ask about your course…" : isTranscribing ? "Transcribing..." : isRecording ? "Listening..." : "Ask me anything — FUOYE, accommodation, courses, or just talk..."}
                 rows={1}
                 disabled={isStreaming || isTranscribing}
-                className="flex-1 resize-none bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none leading-relaxed disabled:opacity-50"
-                style={{ minHeight: "24px", maxHeight: "100px" }}
+                aria-label="Ask TobixAI"
+                className="min-w-0 flex-1 resize-none overflow-y-auto bg-transparent px-1 py-2 text-base text-white placeholder-slate-400 focus:outline-none leading-relaxed disabled:opacity-50"
+                style={{ minHeight: "44px", maxHeight: "120px" }}
               />
               {/* Voice input button */}
               <button
@@ -419,7 +485,7 @@ export default function TTXFPage() {
                 onClick={handleVoiceButton}
                 disabled={isStreaming || isTranscribing}
                 aria-label={isRecording ? "Stop recording" : "Start voice input"}
-                className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all cursor-pointer ${
+                className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-all cursor-pointer ${
                   isRecording
                     ? "bg-red-500 hover:bg-red-400 text-white animate-pulse shadow-[0_0_20px_rgba(239,68,68,0.4)]"
                     : isTranscribing
@@ -439,9 +505,9 @@ export default function TTXFPage() {
               <button
                 type="button"
                 onClick={handleSend}
-                disabled={!inputValue.trim() || isStreaming}
+                disabled={!inputValue.trim() || isStreaming || isTranscribing}
                 aria-label="Send message"
-                className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 disabled:from-white/10 disabled:to-white/10 disabled:text-slate-500 text-white flex items-center justify-center shrink-0 transition-all shadow-[0_4px_14px_rgba(6,182,212,0.3)] disabled:shadow-none cursor-pointer"
+                className="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 disabled:from-white/10 disabled:to-white/10 disabled:text-slate-500 text-white flex items-center justify-center shrink-0 transition-all shadow-[0_4px_14px_rgba(6,182,212,0.3)] disabled:shadow-none cursor-pointer"
               >
                 {isStreaming ? (
                   <span className="w-3 h-3 rounded-full border-2 border-slate-400 border-t-transparent animate-spin" />
@@ -450,8 +516,8 @@ export default function TTXFPage() {
                 )}
               </button>
             </div>
-            <p className="text-[11px] text-slate-600 mt-2 text-center">
-              Enter to send &middot; Shift + Enter for new line &middot; Tap mic to speak &middot; TTXF may make mistakes
+            <p className="text-[11px] text-slate-400 mt-2 text-center">
+              TobixAI may make mistakes. Check important information.<span className="hidden sm:inline"> &middot; Shift + Enter for a new line.</span>
             </p>
           </div>
         </div>
