@@ -3579,6 +3579,65 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
+    },
+    {
+      "lane": "0920",
+      "code": "REL 107",
+      "official_title": "Religion and Security",
+      "department": "Religious Studies",
+      "exam": "7e110700-1224-4a10-8107-000000000002",
+      "resource": "7e110700-1224-4a10-8107-000000000003",
+      "slug": "rel-107-religion-and-security",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/rel-107-religion-and-security",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "7e110700-1224-4a10-8107-000000000001"
+      ],
+      "questions": 100,
+      "digest": "707b92ffad60157d12cf286fb0760e47",
+      "reader_md5": "f3f380f7d57d134a3d6cb9dcdfdcfc97",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
+      "scope": "Official Religious Studies programme lines426–436 confirms 100L first 2 units. Academic human security, livelihoods, dignity, social protection and heritage distinct from PCS110 faith-based mediation, no attack details or operational security guidance. Original practice not official past questions.",
+      "topics": [
+        "Human security framework",
+        "Interconnected risks and vulnerability",
+        "Religious institutions and social protection",
+        "Disaster impacts and community resilience",
+        "Displacement and continuity of identity",
+        "Religious heritage and security",
+        "Governance, mandates and institutional accountability",
+        "Rights, dignity and security policy analysis",
+        "Evidence, indicators and research ethics",
+        "Integrated recovery and policy evaluation"
+      ],
+      "offline": {
+        "pack_id": "rel-107-religion-and-security-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "bee6e7010eb24a36da1f33b99f2bd954",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-religious-studies/",
+          "https://digitallibrary.un.org/record/737105?ln=en",
+          "https://www.un.org/humansecurity/what-is-human-security/",
+          "https://2covenants.ohchr.org/About-ICCPR.html",
+          "https://www.unesco.org/en/culture-emergencies/heritage-emergency-fund/what-we-do"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot first semester unfrozen"
     }
   ],
   "lane_counts": {
@@ -3589,10 +3648,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 46,
+      "verified_private": 47,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 47
+      "prepared_for_date": 48
     }
   },
   "notes": [
@@ -3648,6 +3707,7 @@
     "Dec24 prep: BED108 verified exact new 100L private 100/10/20, second semester elective frozen; BED109 same-title unresolved, not duplicated. 10 early and 44 late prepared. No publication.",
     "Dec24 prep: ISS112 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 45 late prepared. No publication.",
     "Dec24 prep: EAE141 verified exact new 100L private 100/10/20, first semester elective unfrozen. 10 early and 46 late prepared. No publication.",
-    "Dec24 prep: KHE114 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 47 late prepared. No publication."
+    "Dec24 prep: KHE114 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 47 late prepared. No publication.",
+    "Dec24 prep: REL107 verified exact new 100L private 100/10/20 first semester unfrozen. 10 early and 48 late prepared. No publication."
   ]
 }
