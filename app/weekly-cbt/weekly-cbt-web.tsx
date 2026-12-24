@@ -33,7 +33,7 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
   const sessionId=useRef<string|null>(null),saveGeneration=useRef(0)
   const expiredCheck=useRef<string|null>(null)
   useEffect(()=>{if(typeof crypto.randomUUID==="function")sessionId.current=crypto.randomUUID()},[])
-  const context=()=>({...(selectedTrack?{trackId:selectedTrack}:{}),...(sessionId.current?{sessionId:sessionId.current}:{})})
+  const context=()=>({...(selected?.id?{trackId:selected.id}:{}),...(sessionId.current?{sessionId:sessionId.current}:{})})
   const isBuilder=!!status?.tracks?.length
   const selected=status?.tracks?.find(t=>t.id===(selectedTrack??status?.trackId))??status?.tracks?.find(t=>t.kind==="mixed")
   const previousRound=useRef<string|null>(null)
@@ -82,7 +82,7 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
       }else if(action==="submit"){
         if(!v.submittedAt)throw new Error("Submission not confirmed. Check your attempt before retrying.")
         if(attempt?.trackId&&Object.entries(answerRef.current).some(([k,answer])=>v.answers?.[k]!==answer))setSubmissionNote("Some changes did not reach the server before the deadline. Only previously saved answers count.")
-                saveGeneration.current++;setSubmitted(true);setAttempt(null);setRefresh(n=>n+1)
+        saveGeneration.current++;setSubmitted(true);setAttempt(null);setRefresh(n=>n+1)
         try{sessionStorage.removeItem("unibix:weekly-cbt:"+attempt?.attemptId)}catch{}
       }
       else if(v.standings===null)setError("The standings have not been released yet.")
