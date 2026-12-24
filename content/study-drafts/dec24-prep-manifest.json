@@ -2088,6 +2088,70 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
+    },
+    {
+      "lane": "0920",
+      "code": "PCS 104",
+      "official_title": "Socio-cultural Factors in Conflict",
+      "department": "Peace And Conflict Studies",
+      "exam": "9c104000-1224-4a10-8104-000000000002",
+      "resource": "9c104000-1224-4a10-8104-000000000003",
+      "slug": "pcs-104-socio-cultural-factors-in-conflict",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/pcs-104-socio-cultural-factors-in-conflict",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "9c104000-1224-4a10-8104-000000000001"
+      ],
+      "questions": 100,
+      "digest": "2bcbeca538b34467e5317ca63cee911e",
+      "reader_md5": "63e9365c251ca5fbddeca8ad8363e0c5",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-peace-and-conflict-studies/",
+      "scope": "Official Peace and Conflict Studies programme lines404–412 confirms 100L second semester 2 units. Peaceful abstract socio-cultural concepts, inclusion, dialogue and responsible analysis; original practice not official past questions.",
+      "topics": [
+        "Socio-cultural factors and conflict analysis",
+        "Culture, values and norms",
+        "Socialisation, identity and multiple belonging",
+        "Prejudice, discrimination and stereotypes",
+        "Inequality, exclusion and social status",
+        "Religion, language and symbolic meaning",
+        "Family, peer networks and social institutions",
+        "Gender, age and inclusive participation",
+        "Social cohesion, trust and intercultural dialogue",
+        "Ethical evidence, social context and peaceful interpretation"
+      ],
+      "offline": {
+        "pack_id": "pcs-104-socio-cultural-factors-in-conflict-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "bec485d4a5be126a1efef26052083546",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-peace-and-conflict-studies/",
+          "https://openstax.org/books/introduction-sociology-3e/pages/3-section-summary",
+          "https://openstax.org/books/introduction-sociology-3e/pages/5-2-why-socialization-matters",
+          "https://openstax.org/books/introduction-sociology-3e/pages/11-3-prejudice-discrimination-and-racism",
+          "https://openstax.org/books/introduction-sociology-3e/pages/9-1-what-is-social-stratification",
+          "https://openstax.org/books/introduction-sociology-3e/pages/2-3-ethical-concerns",
+          "https://www.unesco.org/en/legal-affairs/unesco-universal-declaration-cultural-diversity",
+          "https://www.unesco.org/interculturaldialogue/en/what-intercultural-dialogue",
+          "https://www.worldbank.org/en/topic/fragilityconflictviolence/publication/pathways-for-peace-inclusive-approaches-to-preventing-violent-conflict",
+          "https://hdr.undp.org/system/files/documents/global-report-document/hdr2023-24reporten.pdf#page=178"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
     }
   ],
   "lane_counts": {
@@ -2098,10 +2162,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 22,
+      "verified_private": 23,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 23
+      "prepared_for_date": 24
     }
   },
   "notes": [
@@ -2138,6 +2202,7 @@
     "Dec24 prep: ENG301 verified exact private 100/10/20, first semester unfrozen. 10 early and 20 late prepared; all five upper slots complete. No publication.",
     "Dec24 prep: MTE204 verified exact private 100/10/20, second semester frozen. 10 early and 21 late prepared. No publication.",
     "Dec24 prep: URP218 verified exact private 100/10/20, second semester frozen. 10 early and 22 late prepared. No publication.",
-    "Dec24 prep: HTM102 verified exact new 100L late private 100/10/20, second semester frozen. All 35 rows independently reconciled exact hashes/counts and unchanged prior publication flags. 10 early and 23 late prepared. No publication."
+    "Dec24 prep: HTM102 verified exact new 100L late private 100/10/20, second semester frozen. All 35 rows independently reconciled exact hashes/counts and unchanged prior publication flags. 10 early and 23 late prepared. No publication.",
+    "Dec24 prep: PCS104 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 24 late prepared. No publication."
   ]
 }
