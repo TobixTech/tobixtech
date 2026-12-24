@@ -2333,6 +2333,68 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 200L slot second semester frozen"
+    },
+    {
+      "lane": "0920",
+      "code": "PCS 110",
+      "official_title": "Religions in Conflict Resolution",
+      "department": "Peace And Conflict Studies",
+      "exam": "9c110000-1224-4a10-8110-000000000002",
+      "resource": "9c110000-1224-4a10-8110-000000000003",
+      "slug": "pcs-110-religions-in-conflict-resolution",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/pcs-110-religions-in-conflict-resolution",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "9c110000-1224-4a10-8110-000000000001"
+      ],
+      "questions": 100,
+      "digest": "8264a28b7ef4a550fb8ade15e52cd678",
+      "reader_md5": "4bbb96b74f74127ff6dd8d0ee68b3795",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-peace-and-conflict-studies/",
+      "scope": "Official Peace and Conflict Studies programme line411 confirms 100L second semester 2 units. Peaceful faith-specific dialogue, consent, freedom and inclusion, distinct from PCS104; original practice not official past questions.",
+      "topics": [
+        "Religion and conflict resolution as a field",
+        "Faith, ethical commitments and peaceful coexistence",
+        "Interfaith and intrafaith dialogue",
+        "Religious mediation and consent",
+        "Religious freedom, conscience and non-discrimination",
+        "Religious leaders and faith-based organisations",
+        "Faith-based peace education and responsible public messages",
+        "Religious cooperation in shared services",
+        "Repairing relationships and community reconciliation",
+        "Evaluating religious contributions ethically"
+      ],
+      "offline": {
+        "pack_id": "pcs-110-religions-in-conflict-resolution-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "f744122fbddab8a62784163a302dcccd",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-peace-and-conflict-studies/",
+          "https://peacemaker.un.org/en/thematic-areas/religion-mediation",
+          "https://peacemaker.un.org/sites/default/files/document/files/2022/08/guidanceeffectivemediationundpa2012english0.pdf#page=11",
+          "https://www.ohchr.org/Documents/Press/faith4rights-toolkit.pdf#page=14",
+          "https://ir.nilds.gov.ng/bitstream/handle/123456789/1729/1999%20consitution.pdf?isAllowed=y&sequence=1#page=54",
+          "https://www.unesco.org/interculturaldialogue/en/what-intercultural-dialogue",
+          "https://www.un.org/sites/un2.un.org/files/fez_anniversary_outcome_document_final_28december.pdf#page=1",
+          "https://openstax.org/books/introduction-sociology-3e/pages/2-3-ethical-concerns"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
     }
   ],
   "lane_counts": {
@@ -2343,10 +2405,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 26,
+      "verified_private": 27,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 27
+      "prepared_for_date": 28
     }
   },
   "notes": [
@@ -2386,6 +2448,7 @@
     "Dec24 prep: HTM102 verified exact new 100L late private 100/10/20, second semester frozen. All 35 rows independently reconciled exact hashes/counts and unchanged prior publication flags. 10 early and 23 late prepared. No publication.",
     "Dec24 prep: PCS104 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 24 late prepared. No publication.",
     "Dec24 prep: APH202 verified exact private 100/10/20, second semester frozen. 10 early and 25 late prepared. No publication.",
-    "Dec24 prep: MEE202 and URP206 independently verified exact private 100/10/20, second semester frozen. 10 early and 27 late prepared; 200L and upper allocation complete (15 and 5); remaining 23 × 100L slots. No publication."
+    "Dec24 prep: MEE202 and URP206 independently verified exact private 100/10/20, second semester frozen. 10 early and 27 late prepared; 200L and upper allocation complete (15 and 5); remaining 23 × 100L slots. No publication.",
+    "Dec24 prep: PCS110 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 28 late prepared. No publication."
   ]
 }
