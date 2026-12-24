@@ -1,5 +1,5 @@
 export type PublicRound = {
-  id?: string; title: string; state: string; opens_at: string; closes_at: string; duration_seconds: number
+  id?: string; title: string; state: string; opens_at: string; closes_at: string; ended_at?: string|null; duration_seconds: number
   questionCount?: number
 }
 export type ChallengePhase = "unavailable" | "upcoming" | "open" | "entry-closed" | "ended"
