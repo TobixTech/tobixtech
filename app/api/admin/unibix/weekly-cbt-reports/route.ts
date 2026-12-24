@@ -55,7 +55,7 @@ export async function POST(request:Request){
       const awards=rows.length?await db.from("unibix_cbt_ai_awards").select("attempt_id,units,awarded_at").eq("round_id",input.roundId).in("attempt_id",rows.map((row:any)=>row.attemptId)):null
       if(awards?.error)return reply({error:"Could not verify AI award status."},503)
       const byAttempt=new Map((awards?.data??[]).map((a:any)=>[a.attempt_id,{units:a.units,awardedAt:a.awarded_at}]))
-      return reply({round:{id:round.id,title:round.title,state:round.state,ended_at:round.ended_at,opens_at:round.opens_at,closes_at:round.closes_at},
+      return reply({round:{id:round.id,title:round.title,state:round.state,ended_at:round.ended_at,paused_at:round.paused_at,effective_closes_at:round.effective_closes_at,opens_at:round.opens_at,closes_at:round.closes_at},
         summary:{attempts:summary?.attempts,submitted:summary?.submitted,ongoing:summary?.ongoing,expired:summary?.expired},
         rows:rows.map((row:any)=>({...row,aiAward:byAttempt.get(row.attemptId)??null})),total:value.total,pageSize:25,leaderboardPublished:value.leaderboardPublished===true,rewardCount:Number.isInteger(value.rewardCount)?value.rewardCount:0})
     }
