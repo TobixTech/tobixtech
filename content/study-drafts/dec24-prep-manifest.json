@@ -3280,6 +3280,65 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
+    },
+    {
+      "lane": "0920",
+      "code": "EAE 142",
+      "official_title": "Introduction to Philosophy of Cooperatives and Cooperative Management",
+      "department": "Adult Education",
+      "exam": "ea142000-1224-4a10-8142-000000000002",
+      "resource": "ea142000-1224-4a10-8142-000000000003",
+      "slug": "eae-142-philosophy-of-cooperatives-and-cooperative-management",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/eae-142-philosophy-of-cooperatives-and-cooperative-management",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "ea142000-1224-4a10-8142-000000000001"
+      ],
+      "questions": 100,
+      "digest": "920669ee4ea72b532fca41c6e77c834f",
+      "reader_md5": "f3127a2f4b9bb519671245ea7f04361e",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-adult-education/",
+      "scope": "Official Adult Education programme lines423–424 verifies 100L second semester 2-unit Cooperative Management specialisation elective. ICA/ILO principles and academic comparative democracy, collective accountability and member education, not legal or financial advice. Original practice not official past questions.",
+      "topics": [
+        "Cooperative identity and philosophical foundations",
+        "Voluntary membership and participation",
+        "Democratic member governance",
+        "Member economic participation and collective resources",
+        "Autonomy and independent collective decision-making",
+        "Education, training and member learning",
+        "Cooperation across cooperative organisations",
+        "Concern for community and sustainable development",
+        "Management roles, records and accountability",
+        "Cooperative evaluation and responsible collective improvement"
+      ],
+      "offline": {
+        "pack_id": "eae-142-philosophy-of-cooperatives-and-cooperative-management-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "c846dc0c7e0504ab991c208aa9e40c88",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-adult-education/",
+          "https://ica.coop/en/cooperatives/cooperative-identity",
+          "https://www.ilo.org/resource/other/r193-promotion-cooperatives-recommendation-2002",
+          "https://www.ica.coop/sites/default/files/2021-11/ICA%20Guidance%20Notes%20EN.pdf",
+          "https://www.ilo.org/resource/recommendation-193-and-international-cooperative-day"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
     }
   ],
   "lane_counts": {
@@ -3290,10 +3349,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 41,
+      "verified_private": 42,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 42
+      "prepared_for_date": 43
     }
   },
   "notes": [
@@ -3344,6 +3403,7 @@
     "Dec24 prep: EAE111 verified exact new 100L private 100/10/20, first semester elective unfrozen. 10 early and 37 late prepared. No publication.",
     "Dec24 prep: CRS106 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 38 late prepared. No publication.",
     "Dec24 prep: BED101 and EAE171 independently verified new 100L private 100/10/20. Full 52-row reconciliation shows unchanged prior hashes/counts and flags. 10 early and 40 late prepared (20×100L,15×200L,5×upper). No publication.",
-    "Dec24 prep: REL106 and YOR104 independently verified new 100L private 100/10/20, second semester frozen. 10 early and 42 late prepared (22×100L,15×200L,5×upper). No publication."
+    "Dec24 prep: REL106 and YOR104 independently verified new 100L private 100/10/20, second semester frozen. 10 early and 42 late prepared (22×100L,15×200L,5×upper). No publication.",
+    "Dec24 prep: EAE142 verified exact new 100L private 100/10/20, second semester elective frozen. 10 early and 43 late prepared. No publication."
   ]
 }
