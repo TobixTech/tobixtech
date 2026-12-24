@@ -1,6 +1,14 @@
 'use strict'
 const $=q=>document.querySelector(q),main=$('main'),sheet=$('dialog')
 const clean=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+
+// The regular campus profile flow remains available on the FUOYE host and for
+// already verified, unlinked app users. New UniBix login uses an explicit POST.
+function accountEntry(label,from='me',unlinked=false){
+ const url='/uni/account'+(from==='attempts'?'?from=attempts':'')
+ if(location.origin!=='https://app.unibix.com.ng'||unlinked)return '<a class="btn" href="'+url+'">'+label+'</a>'
+ return '<form method="post" action="/api/unibix/account-bridge/start"><input type="hidden" name="from" value="'+from+'"><button class="btn" type="submit">'+label+'</button></form>'
+}
 function read(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{toast('Storage unavailable. Free space and try again.');return false}}
 let timeout
@@ -223,7 +231,7 @@ function profile(data,state){
  const line=(title,sub,value)=>'<div class="line"><span>'+clean(title)+'<small>'+clean(sub)+'</small></span><b>'+clean(value)+'</b></div>'
  const access=state==='offline'?'Offline · Showing local reading only':state==='error'?'Account unavailable':state==='loading'?'Checking your account…':''
  main.innerHTML='<section class="hero identity"><div class="bio"><strong>'+(student?clean(initials):icon('me',27))+'</strong><div><small>'+clean(identity)+'</small><h1>'+clean(full)+'</h1></div></div>'+
- (access?'<small role="status">'+access+'</small>':student?'':'<a class="btn" href="/uni/account">'+(data?.unlinked?'Link your student profile':'Continue with TobixFUOYE')+'</a>')+
+ (access?'<small role="status">'+access+'</small>':student?'':accountEntry(data?.unlinked?'Link your student profile':'Continue with TobixFUOYE','me',!!data?.unlinked))+
  '<div class="metrics">'+metrics.map(([k,v,l])=>'<div>'+icon(k,18)+'<b>'+v+'</b><small>'+l+'</small></div>').join('')+'</div></section>'+
  (state==='error'?'<button class="link" data-do="retry">Retry account</button>':'')+
  (data?.centre?'<div class="card">'+row('/plus','target','UniBix Plus','Access, credits and payments')+'</div>':'')+
@@ -274,7 +282,7 @@ async function attempts(rev){
    if(rev!==revision)return
    const panel=$('#history')
    if(res.status===401){
-     panel.innerHTML='<a class="btn" href="/uni/account?from=attempts">Sign in to view your attempts</a>'
+     panel.innerHTML=accountEntry('Sign in to view your attempts','attempts')
      return
    }
    if(!res.ok||!Array.isArray(data.attempts))throw Error()
@@ -310,7 +318,7 @@ async function welcome(){
    sheet.innerHTML='<div class="welcome"><img src="/uni-assets/icon-180.png" alt="" width="58" height="58"><div class="eyebrow">UNIBIX · FUOYE</div>'+
      '<h2 id="sheet-title">'+(data.unlinked?'Connect your profile':'Welcome to UniBix')+'</h2>'+
      '<p>Use your TobixFUOYE account to load your profile, CBT results and study history.</p>'+
-     '<a class="btn" href="/uni/account">Continue with TobixFUOYE '+icon('go',17)+'</a>'+
+     accountEntry('Continue with TobixFUOYE '+icon('go',17))+
      '<button class="link" data-do="close">Continue as guest</button></div>'
    sheet.addEventListener('close',()=>{try{sessionStorage.setItem('uni.guest','yes')}catch{}},{once:true})
    sheet.showModal()
