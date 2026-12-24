@@ -132,7 +132,7 @@ returns jsonb language sql stable security invoker set search_path='' as $$
  'leaderboardPublished',exists(select 1 from public.unibix_cbt_leaderboard_releases where round_id=r.id),
  'rewardCount',coalesce((select awarded_count from public.unibix_cbt_airtime_rewards where round_id=r.id),0),
  'total',(select count(*) from public.unibix_cbt_admin_rows(r.id)),
- 'rows',(select coalesce(jsonb_agg(to_jsonb(x) order by x."startedAt" desc,x."attemptId"),'[]'::jsonb) from (select * from public.unibix_cbt_admin_rows(r.id) order by "startedAt" desc,"attemptId" limit greatest(1,least(coalesce(p_limit,30),100)) offset greatest(0,least(coalesce(p_offset,0),100000))) x))
+ 'rows',(select coalesce(jsonb_agg(to_jsonb(x) order by x."prizeEligible" desc,x.rank nulls last,x.score desc nulls last,x."startedAt" desc,x."attemptId"),'[]'::jsonb) from (select * from public.unibix_cbt_admin_rows(r.id) order by "prizeEligible" desc,rank nulls last,score desc nulls last,"startedAt" desc,"attemptId" limit greatest(1,least(coalesce(p_limit,30),100)) offset greatest(0,least(coalesce(p_offset,0),100000))) x))
  from public.unibix_cbt_rounds r where r.id=p_round
 $$;
 create function public.unibix_cbt_admin_attempt(p_round uuid,p_attempt uuid)
