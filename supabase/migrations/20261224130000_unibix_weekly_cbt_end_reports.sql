@@ -13,8 +13,8 @@ begin
  select * into r from public.unibix_cbt_rounds where id=p_round for update;
  if not found then raise exception 'round_not_found';end if;
  if p_revision is distinct from r.draft_revision then raise exception 'stale_round_revision';end if;
- ended:=clock_timestamp();
- if selected is distinct from r.id or r.state<>'open' or r.archived_at is not null or ended<r.opens_at or ended>=r.closes_at
+ ended:=least(clock_timestamp(),r.closes_at);
+ if selected is distinct from r.id or r.state<>'open' or r.archived_at is not null or ended<r.opens_at
  then raise exception 'round_not_endable';end if;
  update public.unibix_cbt_rounds set ended_at=ended,state='closed',draft_revision=draft_revision+1 where id=r.id returning * into r;
  return jsonb_build_object('id',r.id,'state',r.state,'draft_revision',r.draft_revision,'archived_at',r.archived_at,'ended_at',r.ended_at);
@@ -112,12 +112,12 @@ $$;
 create function public.unibix_cbt_admin_rows(p_round uuid)
 returns table("attemptId" uuid,label text,track text,"trackKind" text,"prizeEligible" boolean,"startedAt" timestamptz,deadline timestamptz,"submittedAt" timestamptz,score integer,total integer,status text)
 language sql stable security invoker set search_path='' as $$
- select a.id,'Student '||substr(replace(a.id::text,'-',''),1,10),'Legacy challenge','legacy',true,a.started_at,a.deadline,a.submitted_at,a.score,
+ select a.id,coalesce((select case when count(*)=1 then nullif(left(btrim(min(up.name)),64),'') end from public.user_profiles up where up.auth_user_id=a.user_id),'Student')||' · '||substr(replace(a.id::text,'-',''),1,10),'Legacy challenge','legacy',true,a.started_at,a.deadline,a.submitted_at,a.score,
  (select count(*)::integer from public.unibix_cbt_round_questions q where q.round_id=a.round_id),
  case when a.submitted_at is not null then 'submitted' when a.deadline<=now() then 'expired' else 'ongoing' end
  from public.unibix_cbt_round_attempts a where a.round_id=p_round
  union all
- select a.id,'Student '||substr(replace(a.id::text,'-',''),1,10),t.title,t.kind,t.prize_eligible,a.started_at,a.deadline,a.submitted_at,a.score,t.question_count,
+ select a.id,coalesce((select case when count(*)=1 then nullif(left(btrim(min(up.name)),64),'') end from public.user_profiles up where up.auth_user_id=a.user_id),'Student')||' · '||substr(replace(a.id::text,'-',''),1,10),t.title,t.kind,t.prize_eligible,a.started_at,a.deadline,a.submitted_at,a.score,t.question_count,
  case when a.submitted_at is not null then 'submitted' when a.deadline<=now() then 'expired' else 'ongoing' end
  from public.unibix_cbt_builder_attempts a join public.unibix_cbt_builder_tracks t on t.id=a.track_id where t.round_id=p_round
 $$;
