@@ -1178,6 +1178,64 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; Dec24 late 100L slot, new verified catalogue placement"
+    },
+    {
+      "lane": "0920",
+      "code": "PED 102",
+      "official_title": "The Pre-school and Play in Primary Education",
+      "department": "Primary Education",
+      "exam": "9ed10200-1224-4a20-8102-000000000002",
+      "resource": "9ed10200-1224-4a20-8102-000000000003",
+      "slug": "ped-102-the-pre-school-and-play-in-primary-education",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ped-102-the-pre-school-and-play-in-primary-education",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "9ed10200-1224-4a20-8102-000000000001"
+      ],
+      "questions": 100,
+      "digest": "e9bbfeef8b28f3fef7527b3c468b15a8",
+      "reader_md5": "f326e88b5061fd1d05604d8a7ea55472",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/staff/profile/429/mrs-folusade-margaret-akinnaso-olowo",
+      "scope": "Official teaching listing explicitly PED102 2025/26 second semester lines74–76, canonical Primary Education 100L, credits not inferred. Distinct preschool/play pedagogy, not generic introductory Primary Education or official past questions.",
+      "topics": [
+        "Meaning and purposes of play",
+        "Forms and dimensions of play",
+        "Development through play",
+        "Designing the play environment",
+        "Teacher guidance and observation",
+        "Play and early curriculum concepts",
+        "Inclusion, relationships and emotional support",
+        "Safety, supervision and routines",
+        "Observation, documentation and play assessment",
+        "Family partnership and transition into primary education"
+      ],
+      "offline": {
+        "pack_id": "ped-102-the-pre-school-and-play-in-primary-education-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "265230d6823ebb96dff4685c4874bba2",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/staff/profile/429/mrs-folusade-margaret-akinnaso-olowo",
+          "https://www.naeyc.org/resources/position-statements/dap/principles",
+          "https://www.naeyc.org/resources/position-statements/dap/definition",
+          "https://www.unicef.org/sites/default/files/2018-12/UNICEF-Lego-Foundation-Learning-through-Play.pdf"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; Dec24 late 100L slot, new verified catalogue placement, frozen second semester"
     }
   ],
   "lane_counts": {
@@ -1188,10 +1246,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 7,
+      "verified_private": 8,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 8
+      "prepared_for_date": 9
     }
   },
   "notes": [
@@ -1216,6 +1274,7 @@
     "Dec24 07:21 WAT: ELE203 first-semester 200L late set exact private 100/10/20, 10 early prepared with 2 entirely private, 5 late prepared with 4 entirely private. No publication.",
     "Dec24 07:25 WAT: KHE115 verified new 100L first-semester late triplet 100/10/20 private. Reconciled all exact rows; changes none. Early 10 prepared, late 6 prepared. No prep publication.",
     "Dec24 07:25 WAT: EDT101 new verified exact first-semester 100L late triplet 100/10/20 private; 10 early prepared, 7 late prepared. No publication.",
-    "Dec24 07:28 WAT: PED115 new verified first-semester 100L late triplet 100/10/20 exact private; 10 early prepared, 8 late prepared. No publication."
+    "Dec24 07:28 WAT: PED115 new verified first-semester 100L late triplet 100/10/20 exact private; 10 early prepared, 8 late prepared. No publication.",
+    "Dec24 07:30 WAT: PED102 new verified exact second-semester 100L late triplet 100/10/20 private, frozen; 10 early prepared, 9 late prepared. No publication."
   ]
 }
