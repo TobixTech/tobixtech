@@ -1967,6 +1967,65 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 200L slot second semester frozen"
+    },
+    {
+      "lane": "0920",
+      "code": "URP 218",
+      "official_title": "Land Economics II",
+      "department": "Urban and Regional Planning",
+      "exam": "0a218000-1224-4a20-8218-000000000002",
+      "resource": "0a218000-1224-4a20-8218-000000000003",
+      "slug": "urp-218-land-economics-ii",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/urp-218-land-economics-ii",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "d875ff4c-aaf5-4bb6-9821-110d1cd3faf9"
+      ],
+      "questions": 100,
+      "digest": "b5098a06ef005e34b1594d85ca1e697e",
+      "reader_md5": "70cd1f8c352e20e65e35a65eef74d172",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/public/profile_modal.php?id=242",
+      "scope": "Official lecturer profile id242 line112 verifies URP218 Land Economics II second semester 2025/26. Original academic urban land economics, rent, valuation, spatial access and policy; no individualized advice. Not official past questions.",
+      "topics": [
+        "Urban land markets and scarcity",
+        "Rent and spatial competition",
+        "Land valuation and comparisons",
+        "Development intensity and residual value",
+        "Accessibility and urban form",
+        "Housing market and affordability",
+        "Externalities and environmental land use",
+        "Land-use policy and institutions",
+        "Land value capture and fiscal policy",
+        "Evidence, forecasting and welfare appraisal"
+      ],
+      "offline": {
+        "pack_id": "urp-218-land-economics-ii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "53312cf60ccff5a89ab7c68096287798",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=242",
+          "https://openstax.org/books/principles-economics-3e/pages/5-1-price-elasticity-of-demand-and-price-elasticity-of-supply",
+          "https://www.oecd.org/en/publications/global-compendium-of-land-value-capture-policies_4f9559ee-en/full-report/land-value-capture-across-the-globe_8476165e.html",
+          "https://www.oecd.org/en/publications/improving-transport-planning-for-accessible-cities_fcb2eae0-en/full-report/component-5.html",
+          "https://www.worldbank.org/en/topic/urbandevelopment/publication/financing-transit-oriented-development-with-land-values"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 200L slot second semester frozen"
     }
   ],
   "lane_counts": {
@@ -1977,10 +2036,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 20,
+      "verified_private": 21,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 21
+      "prepared_for_date": 22
     }
   },
   "notes": [
@@ -2015,6 +2074,7 @@
     "Dec24 07:45 WAT: CHM201 verified exact private 100/10/20, first semester unfrozen. 10 early and 18 late prepared. No publication.",
     "Dec24 07:53 WAT: ENG299 verified exact private 100/10/20, second semester frozen. 10 early and 19 late prepared. No publication.",
     "Dec24 prep: ENG301 verified exact private 100/10/20, first semester unfrozen. 10 early and 20 late prepared; all five upper slots complete. No publication.",
-    "Dec24 prep: MTE204 verified exact private 100/10/20, second semester frozen. 10 early and 21 late prepared. No publication."
+    "Dec24 prep: MTE204 verified exact private 100/10/20, second semester frozen. 10 early and 21 late prepared. No publication.",
+    "Dec24 prep: URP218 verified exact private 100/10/20, second semester frozen. 10 early and 22 late prepared. No publication."
   ]
 }
