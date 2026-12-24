@@ -416,11 +416,69 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact paired reader and offline pack verified; second semester frozen"
+    },
+    {
+      "lane": "0900",
+      "code": "MTH 315",
+      "official_title": "Dynamics of a Rigid Body",
+      "department": "Mathematics",
+      "exam": "a3152026-1224-4a10-8315-000000000002",
+      "resource": "a3152026-1224-4a10-8315-000000000003",
+      "slug": "mth-315-dynamics-of-a-rigid-body",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/mth-315-dynamics-of-a-rigid-body",
+      "level": 300,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "4141c9cf-2cb7-41c7-acc4-c244aa45cdb9"
+      ],
+      "questions": 100,
+      "digest": "875672b91335011be8b00d324ce82216",
+      "reader_md5": "74b871821f83b3204c944d4add80d3c9",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/public/profile_modal.php?id=656",
+      "scope": "Verified official Mathematics staff course list line72, 300L first semester, credit not shown. Original representative academic practice, not official past questions.",
+      "topics": [
+        "Rigid body geometry and angular kinematics",
+        "Centre of mass and scalar moments of inertia",
+        "Torque and fixed-axis angular acceleration",
+        "Angular momentum, energy and rotational work",
+        "Relative velocity and acceleration of material points",
+        "Rolling constraints and energy",
+        "Three-dimensional inertia tensor",
+        "Principal axes and tensor transformation",
+        "Euler equations and rotating versus inertial frames",
+        "Torque-free stability, physical pendulum and precession"
+      ],
+      "offline": {
+        "pack_id": "mth-315-dynamics-of-a-rigid-body-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "2ab1842f41d17874b25505527c21bfd0",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=656",
+          "https://openstax.org/books/university-physics-volume-1/pages/10-introduction",
+          "https://openstax.org/books/university-physics-volume-1/pages/11-introduction",
+          "https://ocw.mit.edu/courses/8-09-classical-mechanics-iii-fall-2014/pages/lecture-notes/"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact paired reader and offline pack verified for Dec24 09:00 WAT"
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 5,
+      "verified_private": 6,
       "previously_published_online": 2,
       "target": 10
     },
@@ -438,6 +496,7 @@
     "Dec24 00:00 WAT prep: AGE 102 privately staged and exact 100/10/20 verified, reader URL normalized by existing database path to /study-resources/guides/age-102-practical-farm-work. Prior three rows reconciled exact hashes; EDT113 and URP105 online already published, MAE101 remains private. 2/10 early fresh private, 0/50 late. Early remaining 4×100L,3×200L,1 upper; late 30/15/5. No publication.",
     "Dec24 04:00 WAT prep: ELE 201 exact 100/10/20 private, no normalized collisions; all five manifest rows reconciled. EDT113 and URP105 already published online; MAE101, AGE102 and ELE201 private. 3/10 early fresh private, 0/50 late. Remaining early 4×100L,2×200L,1 upper; late 30/15/5. No publication.",
     "Dec24 07:03 WAT: MAE102 private 100/10/20, second semester frozen, independently verified exact hashes and catalogue link; 4/10 early, late 0/50. No publication.",
-    "Dec24 07:05 WAT: URP112 verified 100/10/20 exact, second semester frozen; 5/10 early and 0/50 late. All listing flags false. No publication."
+    "Dec24 07:05 WAT: URP112 verified 100/10/20 exact, second semester frozen; 5/10 early and 0/50 late. All listing flags false. No publication.",
+    "Dec24 07:06 WAT: MTH315 verified private 100/10/20 exact readback; 6/10 early, 0/50 late, upper-level allocation complete. No publication."
   ]
 }
