@@ -1787,6 +1787,64 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 200L slot first semester unfrozen"
+    },
+    {
+      "lane": "0920",
+      "code": "ENG 299",
+      "official_title": "Student Work Experience Programme I",
+      "department": "Mechanical Engineering",
+      "exam": "e9929900-1224-4a20-8299-000000000002",
+      "resource": "e9929900-1224-4a20-8299-000000000003",
+      "slug": "eng-299-student-work-experience-programme-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/eng-299-student-work-experience-programme-i",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "d780a2db-53b4-4085-9d4e-d85a752c19d6"
+      ],
+      "questions": 100,
+      "digest": "08f9279dc1c898711770f6025d570a5d",
+      "reader_md5": "778aef410a8435b4867cc7bbf8dafa7f",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-mechanical-engineering/",
+      "scope": "Exact Mechanical Engineering 200L second semester zero units listed, official line434. Academic work-experience readiness, professional ethics, documentation and safety-awareness practice; not official past questions or evidence of actual practical completion.",
+      "topics": [
+        "Purpose and scope of work experience",
+        "Workplace structure and induction",
+        "General occupational safety awareness",
+        "Professional conduct and ethical judgment",
+        "Communication and teamwork",
+        "Documentation and experience logs",
+        "Quality, observation and traceability",
+        "Resources, work planning and simple analysis",
+        "Academic reflection and professional development",
+        "Reports, presentation and assessment"
+      ],
+      "offline": {
+        "pack_id": "eng-299-student-work-experience-programme-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "61608ffba604bc397d177d30b6f7130a",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-mechanical-engineering/",
+          "https://siwes.itf.gov.ng/identity/LandingPage/siwes",
+          "https://siwes.itf.gov.ng/Identity/LandingPage/Resourses",
+          "https://www.ilo.org/topics-and-sectors/occupational-safety-and-health-guide-labour-inspectors-and-other/machinery-plant-and-equipment"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 200L slot second semester frozen"
     }
   ],
   "lane_counts": {
@@ -1797,10 +1855,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 17,
+      "verified_private": 18,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 18
+      "prepared_for_date": 19
     }
   },
   "notes": [
@@ -1832,6 +1890,7 @@
     "Dec24 07:34 WAT: MAE321 300L first late exact private 100/10/20 with independently checked seven reader references. 10 early, 12 late prepared. No publication.",
     "Dec24 07:39 WAT: ELE202 200L second late exact private 100/10/20, frozen; 10 early, 13 late prepared. No publication.",
     "Dec24 07:44 WAT: KHE105, LPT410, PHS201, BCH202 exact fresh private 100/10/20 verified, all publication flags false; BCH202 second semester frozen. All prior 25 exact row digests and states independently reconciled, unchanged. Early 10 prepared (2 wholly private), late 17 prepared (16 wholly private). No publication by prep.",
-    "Dec24 07:45 WAT: CHM201 verified exact private 100/10/20, first semester unfrozen. 10 early and 18 late prepared. No publication."
+    "Dec24 07:45 WAT: CHM201 verified exact private 100/10/20, first semester unfrozen. 10 early and 18 late prepared. No publication.",
+    "Dec24 07:53 WAT: ENG299 verified exact private 100/10/20, second semester frozen. 10 early and 19 late prepared. No publication."
   ]
 }
