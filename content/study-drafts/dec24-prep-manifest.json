@@ -299,11 +299,67 @@
         "verified_offline_questions": 20
       },
       "release_status": "Fresh private triplet verified for Dec24 09:00 WAT"
+    },
+    {
+      "lane": "0900",
+      "code": "MAE 102",
+      "official_title": "Learning Theories for Mathematics Teachers",
+      "department": "Mathematics Education",
+      "exam": "0ae10200-1224-4a20-8102-000000000002",
+      "resource": "0ae10200-1224-4a20-8102-000000000003",
+      "slug": "mae-102-learning-theories-for-mathematics-teachers",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/mae-102-learning-theories-for-mathematics-teachers",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "02ef5cd8-9cfe-461f-a857-01441c6a0fb9"
+      ],
+      "questions": 100,
+      "digest": "5c91a20f4d87f93cd43fd43b59247e37",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "reader_md5": "88f4633878972d0d751e237df4c5be0e",
+      "topics": [
+        "Behavioral accounts",
+        "Cognition and working memory",
+        "Constructivist perspectives",
+        "Sociocultural learning and scaffolding",
+        "Representations and mathematical meaning",
+        "Problem solving and transfer",
+        "Metacognition and self-regulation",
+        "Formative assessment and feedback",
+        "Beliefs, motivation and accessibility",
+        "Model comparison and lesson design"
+      ],
+      "source": "https://staff.fuoye.edu.ng/staff/profile/117/dr-olukemi-oluranti-ayoola",
+      "scope": "Official FUOYE staff teaching entry lines 141–143, named MAE102 2025/26 second semester, Mathematics Education 100L verified catalogue; credits not inferred. Original independent applied practice, not official past questions.",
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true,
+        "checked_at_lagos": "2026-12-24 07:03 WAT"
+      },
+      "offline": {
+        "pack_id": "mae-102-learning-theories-for-mathematics-teachers-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "787bf444084abdff193d7f79e7c5f8a7",
+        "status": "private-verified",
+        "content_sources": [
+          "https://ies.ed.gov/ncee/wwc/practiceguide/16"
+        ]
+      },
+      "release_status": "fresh private exact linked reader + offline pack verified, second semester frozen"
     }
   ],
   "lane_counts": {
     "0900": {
-      "verified_private": 3,
+      "verified_private": 4,
       "previously_published_online": 2,
       "target": 10
     },
@@ -319,6 +375,7 @@
     "Continue early 1/10 private, late 0/50; select newly verified 100L and 200L gaps in distinct departments. Remaining private target 5×100L,3×200L,1 upper in early lane; late 30/15/5.",
     "Dec 23 20:00 WAT: URP 105 online exam and guide now independently published, exact original hashes match, offline remains private. Excluded from fresh buffer. MAE 101 verified exact 100/10/20 all flags off; no duplicate stems. No publication by prep.",
     "Dec24 00:00 WAT prep: AGE 102 privately staged and exact 100/10/20 verified, reader URL normalized by existing database path to /study-resources/guides/age-102-practical-farm-work. Prior three rows reconciled exact hashes; EDT113 and URP105 online already published, MAE101 remains private. 2/10 early fresh private, 0/50 late. Early remaining 4×100L,3×200L,1 upper; late 30/15/5. No publication.",
-    "Dec24 04:00 WAT prep: ELE 201 exact 100/10/20 private, no normalized collisions; all five manifest rows reconciled. EDT113 and URP105 already published online; MAE101, AGE102 and ELE201 private. 3/10 early fresh private, 0/50 late. Remaining early 4×100L,2×200L,1 upper; late 30/15/5. No publication."
+    "Dec24 04:00 WAT prep: ELE 201 exact 100/10/20 private, no normalized collisions; all five manifest rows reconciled. EDT113 and URP105 already published online; MAE101, AGE102 and ELE201 private. 3/10 early fresh private, 0/50 late. Remaining early 4×100L,2×200L,1 upper; late 30/15/5. No publication.",
+    "Dec24 07:03 WAT: MAE102 private 100/10/20, second semester frozen, independently verified exact hashes and catalogue link; 4/10 early, late 0/50. No publication."
   ]
 }
