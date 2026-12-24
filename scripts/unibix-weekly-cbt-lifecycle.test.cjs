@@ -1,0 +1,65 @@
+// Isolated PostgreSQL lifecycle regression. Synthetic questions only.
+const fs=require('node:fs');const path=require('node:path');const {PGlite}=require(process.env.PGLITE_PATH||'@electric-sql/pglite');const assert=require('node:assert/strict');
+const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+(async()=>{const db=new PGlite();await db.exec("create role anon;create role authenticated;create role service_role bypassrls;\ncreate table public.practice_exams(id uuid primary key,published boolean,is_frozen boolean,school text,title text,course_code text,department text,level text);\ncreate table public.practice_questions(id uuid primary key,exam_id uuid,question_text text,option_a text,option_b text,option_c text,option_d text,correct_option text,difficulty text);\ncreate table public.academic_course_catalog(id uuid primary key,verification_status text,school text);\ncreate table public.academic_practice_links(catalog_course_id uuid,exam_id uuid);\ncreate table public.practice_question_visuals(question_id uuid);\ngrant select on all tables in schema public to service_role;\n");
+for(const p of ['scripts/unibix_weekly_cbt_pilot.sql','supabase/migrations/20261211000001_unibix_launch_controls.sql','supabase/migrations/20261212000002_unibix_weekly_draft_edit.sql','scripts/unibix_weekly_cbt_leaderboard.sql','supabase/migrations/20261224090000_unibix_weekly_cbt_builder.sql'])await db.exec(read(p));
+await db.exec("create table public.unibix_cbt_airtime_rewards(round_id uuid primary key references public.unibix_cbt_rounds(id));grant select on public.unibix_cbt_airtime_rewards to service_role");
+await db.exec(read('supabase/migrations/20261224110000_unibix_weekly_cbt_lifecycle.sql'));
+const q=async(sql,params=[]) => (await db.query(sql,params)).rows;
+const b=["00000000-0000-4000-8000-000000000001","00000000-0000-4000-8000-000000000002"];
+const user="00000000-0000-4000-8000-000000000010";
+for(let i=0;i<2;i++){await q("insert into practice_exams values($1,true,false,'Federal University Oye-Ekiti (FUOYE)','Fixture bank','GST 10'||$2::text,'General','100')",[b[i],i]);await q("insert into academic_course_catalog values($1,'verified','Federal University Oye-Ekiti (FUOYE)')",[b[i]]);await q("insert into academic_practice_links values($1,$1)",[b[i]]);
+await q("insert into practice_questions select gen_random_uuid(),$1,'Synthetic prompt '||$2::text||' item '||n,'correct','wrong A','wrong B','wrong C','a',case when n<=14 then 'easy' else 'medium' end from generate_series(1,28) n",[b[i],i]);}
+const groups=b.map((id,i)=>({bankIds:[id],subject:'Subject '+i,quotas:{easy:5,medium:5,hard:0,unknown:0}}));
+const tracks=[{title:'Mixed fixture',kind:'mixed',prizeEligible:true,durationSeconds:60,groups}, {title:'Subject fixture',kind:'subject',prizeEligible:false,durationSeconds:60,groups:[{...groups[0],quotas:{easy:10,medium:10,hard:0,unknown:0}}]}];
+
+await db.exec("set role service_role");
+const r=(await q("select public.unibix_cbt_builder_create('Fixture lifecycle',clock_timestamp()+interval '3 minutes',clock_timestamp()+interval '10 minutes',$1) as id",[JSON.stringify(tracks)]))[0].id;
+const arch=(await q("select public.unibix_cbt_manage_round($1,1,'archive') as v",[r]))[0].v;assert.ok(arch.archived_at);assert.equal(arch.draft_revision,2);
+assert.equal((await q("select public.unibix_cbt_builder_read($1) as v",[r]))[0].v,null);
+assert.equal((await q("select public.unibix_select_weekly_round($1) as v",[r]))[0].v,false);
+await assert.rejects(q("select public.unibix_cbt_schedule_round($1,2)",[r]),/round_not_schedulable/);
+assert.equal((await q("select public.unibix_cbt_builder_update($1,2,'Test edit',clock_timestamp()+interval '3 minutes',clock_timestamp()+interval '10 minutes',$2) as v",[r,JSON.stringify(tracks)]))[0].v,false);
+await assert.rejects(q("update public.unibix_cbt_builder_tracks set title='Changed' where round_id=$1",[r]),/builder_locked/);
+await assert.rejects(q("update public.unibix_cbt_rounds set archived_at=null,draft_revision=3 where id=$1",[r]),/round_lifecycle_locked/);
+const restore=(await q("select public.unibix_cbt_manage_round($1,2,'restore') as v",[r]))[0].v;assert.equal(restore.archived_at,null);assert.equal(restore.draft_revision,3);
+await assert.rejects(q("select public.unibix_cbt_schedule_round($1,2)",[r]),/stale_round_revision/);
+await q("update public.unibix_launch_controls set enabled=true where feature='weeklyCbt'");
+const schedule=(await q("select public.unibix_cbt_schedule_round($1,3) as v",[r]))[0].v;assert.equal(schedule.state,'open');
+assert.equal((await q("select count(*)::int n from public.unibix_cbt_builder_pool"))[0].n,84);
+await assert.rejects(q("delete from public.unibix_cbt_builder_pool"),/permission denied/);
+await assert.rejects(q("update public.unibix_cbt_rounds set state='draft',draft_revision=4 where id=$1",[r]),/round_lifecycle_locked/);
+const unscheduled=(await q("select public.unibix_cbt_manage_round($1,3,'unschedule') as v",[r]))[0].v;assert.equal(unscheduled.state,'draft');assert.equal(unscheduled.draft_revision,4);
+assert.equal((await q("select count(*)::int n from public.unibix_cbt_builder_pool"))[0].n,0);
+const launch=(await q("select enabled,active_round_id from public.unibix_launch_controls where feature='weeklyCbt'"))[0];assert.equal(launch.enabled,true);assert.equal(launch.active_round_id,null);
+await assert.rejects(q("select public.unibix_cbt_schedule_round($1,3)",[r]),/stale_round_revision/);
+await q("select public.unibix_cbt_schedule_round($1,4)",[r]);assert.equal((await q("select count(*)::int n from public.unibix_cbt_builder_pool"))[0].n,84);
+await db.exec("reset role");
+await db.exec("begin");await q("select public.unibix_cbt_manage_round($1,4,'unschedule')",[r]);assert.equal((await q("select count(*)::int n from public.unibix_cbt_builder_pool"))[0].n,0);await db.exec("rollback");
+assert.equal((await q("select count(*)::int n from public.unibix_cbt_builder_pool"))[0].n,84);assert.equal((await q("select active_round_id from public.unibix_launch_controls where feature='weeklyCbt'"))[0].active_round_id,r);
+await q("alter table public.unibix_cbt_rounds disable trigger unibix_cbt_guard_round");await q("update public.unibix_cbt_rounds set opens_at=clock_timestamp()-interval '1 second' where id=$1",[r]);await q("alter table public.unibix_cbt_rounds enable trigger unibix_cbt_guard_round");
+await assert.rejects(q("select public.unibix_cbt_manage_round($1,4,'unschedule')",[r]),/round_not_unschedulable/);
+const s=(await q("select public.unibix_cbt_builder_start($1,$2,null,'session-a') as v",[r,user]))[0].v;assert.ok(s.attemptId);
+await assert.rejects(q("select public.unibix_cbt_manage_round($1,4,'unschedule')",[r]),/round_has_attempts/);
+assert.equal((await q("select has_function_privilege('anon','public.unibix_cbt_manage_round(uuid,integer,text)','EXECUTE') as v"))[0].v,false);
+assert.equal((await q("select has_function_privilege('authenticated','public.unibix_cbt_schedule_round(uuid,integer)','EXECUTE') as v"))[0].v,false);
+
+const legacy=(await q("select public.unibix_create_weekly_draft('Legacy fixture',clock_timestamp()+interval '3 minutes',clock_timestamp()+interval '10 minutes',60,$1) as id",[JSON.stringify(Array.from({length:15},(_,i)=>({prompt:'Legacy fixture '+i,options:['One','Two','Three','Four'],correctOption:1})))]))[0].id;
+await db.exec("set role service_role");
+await q("select public.unibix_cbt_manage_round($1,1,'archive')",[legacy]);
+assert.equal((await q("select public.unibix_update_weekly_draft($1,2,'Legacy edit',clock_timestamp()+interval '3 minutes',clock_timestamp()+interval '10 minutes',60,$2) as v",[legacy,JSON.stringify(Array.from({length:15},(_,i)=>({prompt:'Legacy fixture '+i,options:['One','Two','Three','Four'],correctOption:1})))]))[0].v,false);
+await assert.rejects(q("update public.unibix_cbt_round_questions set prompt='Not allowed' where round_id=$1",[legacy]),/bank_locked/);
+assert.equal((await q("select public.unibix_select_weekly_round($1) as v",[legacy]))[0].v,false);
+await q("select public.unibix_cbt_manage_round($1,2,'restore')",[legacy]);
+assert.equal((await q("select count(*)::int n from public.unibix_cbt_round_questions where round_id=$1",[legacy]))[0].n,15);
+await db.exec("reset role");
+await q("alter table public.unibix_cbt_rounds disable trigger unibix_cbt_guard_round");await q("update public.unibix_cbt_rounds set opens_at=clock_timestamp()-interval '20 minutes',closes_at=clock_timestamp()-interval '1 second' where id=$1",[r]);await q("alter table public.unibix_cbt_rounds enable trigger unibix_cbt_guard_round");
+await q("update public.unibix_cbt_rounds set state='closed' where id=$1",[r]);
+await db.exec("set role service_role");
+await q("select public.unibix_cbt_schedule_round($1,3)",[legacy]);
+await q("select public.unibix_cbt_manage_round($1,3,'unschedule')",[legacy]);
+assert.equal((await q("select count(*)::int n from public.unibix_cbt_round_questions where round_id=$1",[legacy]))[0].n,15);
+assert.equal((await q("select draft_revision from public.unibix_cbt_rounds where id=$1",[legacy]))[0].draft_revision,4);
+await assert.rejects(q("select public.unibix_cbt_manage_round($1,4,'archive')",[r]),/round_has_attempts/);
+await db.exec("reset role");
+console.log('Lifecycle OK');await db.close()})().catch(e=>{console.error(e);process.exit(1)})
