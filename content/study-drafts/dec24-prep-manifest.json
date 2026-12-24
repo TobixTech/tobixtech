@@ -1845,6 +1845,68 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 200L slot second semester frozen"
+    },
+    {
+      "lane": "0920",
+      "code": "ENG 301",
+      "official_title": "Engineering Mathematics III",
+      "department": "Mechanical Engineering",
+      "exam": "e3012026-1224-4a10-8301-000000000002",
+      "resource": "e3012026-1224-4a10-8301-000000000003",
+      "slug": "eng-301-engineering-mathematics-iii",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/eng-301-engineering-mathematics-iii",
+      "level": 300,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "90892021-ec26-4fb0-873b-517d897d8b8b"
+      ],
+      "questions": 100,
+      "digest": "2c18af97dac1d120a30307c56fb7d156",
+      "reader_md5": "d4bbb4b2b31bfe45723dc0cf06315260",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-mechanical-engineering/",
+      "scope": "Official FUOYE Mechanical Engineering line445 confirms 300L first semester 2 units; Computer Engineering corroborates same code-title semester, no additional link changed. Comparative NUC GET301 scope, pure mathematics and independent numerical checks; not official past questions.",
+      "topics": [
+        "Matrices, determinants and linear systems",
+        "Eigenvalues, eigenvectors and invariant quantities",
+        "Vector spaces, projections and coordinate transformations",
+        "Analytical geometry and alternate coordinates",
+        "Partial derivatives and multivariable differentiation",
+        "Multiple integration and Jacobians",
+        "Vector fields, divergence and curl",
+        "Line and surface integrals",
+        "Green, Stokes and divergence theorems",
+        "Complex functions, analyticity and contour integration"
+      ],
+      "offline": {
+        "pack_id": "eng-301-engineering-mathematics-iii-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "d0bfcd9d25f1717d5550547c9ea01570",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-mechanical-engineering/",
+          "https://fuoye.edu.ng/rt-department/department-of-computer-engineering/",
+          "https://www.nuc.edu.ng/wp-content/uploads/2022/12/Engineering-CCMAS.pdf#page=654",
+          "https://math.mit.edu/~gs/LectureNotes/",
+          "https://openstax.org/books/calculus-volume-3/pages/5-introduction",
+          "https://openstax.org/books/calculus-volume-3/pages/6-key-concepts",
+          "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/pages/lecture-notes/",
+          "https://ocw.mit.edu/courses/18-112-functions-of-a-complex-variable-fall-2008/pages/lecture-notes/"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 300L slot first semester unfrozen"
     }
   ],
   "lane_counts": {
@@ -1855,10 +1917,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 18,
+      "verified_private": 19,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 19
+      "prepared_for_date": 20
     }
   },
   "notes": [
@@ -1891,6 +1953,7 @@
     "Dec24 07:39 WAT: ELE202 200L second late exact private 100/10/20, frozen; 10 early, 13 late prepared. No publication.",
     "Dec24 07:44 WAT: KHE105, LPT410, PHS201, BCH202 exact fresh private 100/10/20 verified, all publication flags false; BCH202 second semester frozen. All prior 25 exact row digests and states independently reconciled, unchanged. Early 10 prepared (2 wholly private), late 17 prepared (16 wholly private). No publication by prep.",
     "Dec24 07:45 WAT: CHM201 verified exact private 100/10/20, first semester unfrozen. 10 early and 18 late prepared. No publication.",
-    "Dec24 07:53 WAT: ENG299 verified exact private 100/10/20, second semester frozen. 10 early and 19 late prepared. No publication."
+    "Dec24 07:53 WAT: ENG299 verified exact private 100/10/20, second semester frozen. 10 early and 19 late prepared. No publication.",
+    "Dec24 prep: ENG301 verified exact private 100/10/20, first semester unfrozen. 10 early and 20 late prepared; all five upper slots complete. No publication."
   ]
 }
