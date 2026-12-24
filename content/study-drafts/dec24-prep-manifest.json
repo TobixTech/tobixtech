@@ -2395,6 +2395,127 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
+    },
+    {
+      "lane": "0920",
+      "code": "HTM 110",
+      "official_title": "Introduction to Food Processing and Preservation",
+      "department": "Hospitality And Tourism Management",
+      "exam": "a7e11026-1224-4a10-8110-000000000002",
+      "resource": "a7e11026-1224-4a10-8110-000000000003",
+      "slug": "htm-110-introduction-to-food-processing-and-preservation",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/htm-110-introduction-to-food-processing-and-preservation",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "a7e11026-1224-4a10-8110-000000000001"
+      ],
+      "questions": 100,
+      "digest": "21457b8286722933ca0afc86a9086972",
+      "reader_md5": "2f22ac654389fa784138caf50cf36c14",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/staff/profile/581/dr-oluwatosin-olamide-okojie",
+      "scope": "Official FUOYE staff profile id581 lines115–117 confirms 2025/26 second semester. Academic food processing and preservation concepts supported by FAO, WHO, Codex, FDA, USDA; no unsupported process prescriptions. Original practice, not official past questions.",
+      "topics": [
+        "Purpose and scope of food processing",
+        "Raw materials, preparation and material balance",
+        "Spoilage, pathogens and conditions affecting stability",
+        "Thermal processing principles and limitations",
+        "Refrigeration, freezing and the cold chain",
+        "Drying, concentration and water activity",
+        "Fermentation, acidity and combined preservation barriers",
+        "Packaging, labelling and storage quality",
+        "Hygiene, cross-contamination and process monitoring",
+        "Quality assurance, shelf-life evidence and food business application"
+      ],
+      "offline": {
+        "pack_id": "htm-110-introduction-to-food-processing-and-preservation-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "7357edf31fb5d628605dbe230a749b82",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/staff/profile/581/dr-oluwatosin-olamide-okojie",
+          "https://www.fao.org/4/W6864E/w6864e04.htm",
+          "https://www.fao.org/4/V5030E/V5030E0b.htm",
+          "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/inspection-technical-guides/water-activity-aw-foods",
+          "https://www.who.int/activities/promoting-safe-food-handling/five-key-to-safer-food/",
+          "https://codex.fao.org/codex-committees/general-subject-committees/CCFH/about",
+          "https://ask.fsis.usda.gov/article/Will-E-coli-be-killed-by-freezing"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
+    },
+    {
+      "lane": "0920",
+      "code": "POL 103",
+      "official_title": "Introduction to Global Studies",
+      "department": "Political Science",
+      "exam": "0b103000-1224-4a10-8103-000000000002",
+      "resource": "0b103000-1224-4a10-8103-000000000003",
+      "slug": "pol-103-introduction-to-global-studies",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/pol-103-introduction-to-global-studies",
+      "level": 100,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "0b103000-1224-4a10-8103-000000000001"
+      ],
+      "questions": 100,
+      "digest": "05b5f6a8156afc43f82cc57e3aa149c9",
+      "reader_md5": "0a0291bcae580a07bdaadb738b1a7d73",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-political-science/",
+      "scope": "Official Political Science programme lines382–387 confirms 100L first semester 2 units. Interdisciplinary global connections, media, human development and sustainability distinct from HIS110; original practice not official past questions.",
+      "topics": [
+        "Global studies and interdependence",
+        "Global economic connections and livelihoods",
+        "Mobility, population and social connections",
+        "Culture, identity and communication",
+        "Technology, media and knowledge",
+        "Human development and inequality",
+        "Sustainable development and environment",
+        "Cities, spatial development and public services",
+        "Global citizenship and ethical inquiry",
+        "Reading indicators and comparing global trends"
+      ],
+      "offline": {
+        "pack_id": "pol-103-introduction-to-global-studies-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "29798d415b89b13b20d1eb4d05f80ab5",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-political-science/",
+          "https://hdr.undp.org/data-center/human-development-index",
+          "https://wmr-educatorstoolkit.iom.int/module-1-what-is-migration-resources",
+          "https://sdgs.un.org/2030agenda",
+          "https://www.unesco.org/en/interculturaldialogue",
+          "https://www.unesco.org/en/global-citizenship-peace-education"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot first semester unfrozen"
     }
   ],
   "lane_counts": {
@@ -2405,10 +2526,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 27,
+      "verified_private": 29,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 28
+      "prepared_for_date": 30
     }
   },
   "notes": [
@@ -2449,6 +2570,7 @@
     "Dec24 prep: PCS104 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 24 late prepared. No publication.",
     "Dec24 prep: APH202 verified exact private 100/10/20, second semester frozen. 10 early and 25 late prepared. No publication.",
     "Dec24 prep: MEE202 and URP206 independently verified exact private 100/10/20, second semester frozen. 10 early and 27 late prepared; 200L and upper allocation complete (15 and 5); remaining 23 × 100L slots. No publication.",
-    "Dec24 prep: PCS110 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 28 late prepared. No publication."
+    "Dec24 prep: PCS110 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 28 late prepared. No publication.",
+    "Dec24 prep: HTM110 and POL103 independently verified new 100L private 100/10/20. 10 early and 30 late prepared (10×100L,15×200L,5×upper). No publication."
   ]
 }
