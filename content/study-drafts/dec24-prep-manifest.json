@@ -241,7 +241,21 @@
         "verified_guide_sections": 10,
         "verified_offline_questions": 20
       },
-      "release_status": "Prepared and privately verified for Dec24; online exam/guide independently published before scheduled release check, offline pack remains private. Do not republish or count as fresh private; retain exact IDs for reconciliation."
+      "release_status": "Prepared and privately verified for Dec24; online exam/guide independently published before scheduled release check, offline pack remains private. Do not republish or count as fresh private; retain exact IDs for reconciliation.",
+      "source_review": {
+        "status": "conflicting semester evidence; manual curriculum review required",
+        "evidence": [
+          {
+            "url": "https://staff.fuoye.edu.ng/staff/profile/201/dr-gabriel-aderibigbe-oyegbami",
+            "detail": "AGE102 Practical Farm Work, first semester, 2023 till date, lines195–197"
+          },
+          {
+            "url": "https://staff.fuoye.edu.ng/staff/profile/802/dr-deborah-bolanle-olubamise",
+            "detail": "AGE102 Farm Practical, 2025/26 second semester, lines127–129"
+          }
+        ],
+        "handling": "Existing online pair independently published; preserve current official association and freeze, do not auto-reclassify or republish. Resolve semester with authoritative course handbook before counting a semester-specific new release."
+      }
     },
     {
       "lane": "0900",
@@ -1236,6 +1250,64 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; Dec24 late 100L slot, new verified catalogue placement, frozen second semester"
+    },
+    {
+      "lane": "0920",
+      "code": "MAE 202",
+      "official_title": "Mathematics Methodology",
+      "department": "Mathematics Education",
+      "exam": "4ae20200-1224-4a10-8202-000000000002",
+      "resource": "4ae20200-1224-4a10-8202-000000000003",
+      "slug": "mae-202-mathematics-methodology",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/mae-202-mathematics-methodology",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "82c6c57d-031e-4d3b-8ff3-0a9127e5b8a8"
+      ],
+      "questions": 100,
+      "digest": "993adddfeed67c9f26cd16d4cb5a6234",
+      "reader_md5": "5a45c6a23835e9314343ac71ca7156ae",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/staff/profile/117/dr-olukemi-oluranti-ayoola",
+      "scope": "Official FUOYE staff teaching entry lines118–120, 2024/25 second, original applied maths teaching methods, distinct from MAE101/102 theory, not official past questions.",
+      "topics": [
+        "Planning mathematical instruction",
+        "Representations and mathematical models",
+        "Worked examples and explicit modelling",
+        "Questioning and mathematical discourse",
+        "Problem solving and mathematical reasoning",
+        "Number, fraction and proportion pedagogy",
+        "Algebra and pattern methodology",
+        "Geometry, measurement and spatial reasoning",
+        "Assessment and responsive feedback",
+        "Inclusive and resource-efficient methodology"
+      ],
+      "offline": {
+        "pack_id": "mae-202-mathematics-methodology-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "aa83120f348944bd8e1a4ea0f360a369",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/staff/profile/117/dr-olukemi-oluranti-ayoola",
+          "https://ies.ed.gov/ncee/wwc/PracticeGuide/26",
+          "https://ies.ed.gov/ncee/wwc/docs/practiceguide/mps_pg_052212.pdf",
+          "https://educationendowmentfoundation.org.uk/newsletter/improving-mathematics-in-key-stages-2-and-3-email-course-3"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; Dec24 late 200L slot, frozen second semester"
     }
   ],
   "lane_counts": {
@@ -1246,10 +1318,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 8,
+      "verified_private": 9,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 9
+      "prepared_for_date": 10
     }
   },
   "notes": [
@@ -1275,6 +1347,7 @@
     "Dec24 07:25 WAT: KHE115 verified new 100L first-semester late triplet 100/10/20 private. Reconciled all exact rows; changes none. Early 10 prepared, late 6 prepared. No prep publication.",
     "Dec24 07:25 WAT: EDT101 new verified exact first-semester 100L late triplet 100/10/20 private; 10 early prepared, 7 late prepared. No publication.",
     "Dec24 07:28 WAT: PED115 new verified first-semester 100L late triplet 100/10/20 exact private; 10 early prepared, 8 late prepared. No publication.",
-    "Dec24 07:30 WAT: PED102 new verified exact second-semester 100L late triplet 100/10/20 private, frozen; 10 early prepared, 9 late prepared. No publication."
+    "Dec24 07:30 WAT: PED102 new verified exact second-semester 100L late triplet 100/10/20 private, frozen; 10 early prepared, 9 late prepared. No publication.",
+    "Dec24 07:31 WAT: MAE202 verified frozen 200L late private 100/10/20; 10 early prepared and 10 late prepared. AGE102 source discrepancy flagged for curriculum review; no database flags or association changed. No publish."
   ]
 }
