@@ -1308,6 +1308,66 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; Dec24 late 200L slot, frozen second semester"
+    },
+    {
+      "lane": "0920",
+      "code": "CHM 204",
+      "official_title": "Organic Chemistry I",
+      "department": "Chemistry",
+      "exam": "c2042026-1224-4a10-8204-000000000002",
+      "resource": "c2042026-1224-4a10-8204-000000000003",
+      "slug": "chm-204-organic-chemistry-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/chm-204-organic-chemistry-i",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "c98a8830-ea40-437f-b01c-eed3531f12bf"
+      ],
+      "questions": 100,
+      "digest": "82d249e1247664b44e717d3c4a2992f0",
+      "reader_md5": "27191df86a57a8331a8b83e647b80df2",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/public/profile_modal.php?id=522",
+      "scope": "Exact FUOYE Chemistry staff listing line101 second semester, credit unlisted. Original representative benign foundational organic chemistry, structural and conceptual examples distinct from Organic II. Not official past questions or complete syllabus. Only exact specified Chemistry catalogue linked.",
+      "topics": [
+        "1. Carbon bonding and structural representations",
+        "2. Molecular formulas, DBE and constitutional isomers",
+        "3. Systematic naming and recognising carbon skeletons",
+        "4. Functional groups, polarity and properties",
+        "5. Resonance, inductive effects and acid-base interpretation",
+        "6. Conformations, strain and cyclic structures",
+        "7. Stereoisomerism and configurational descriptors",
+        "8. Hydrocarbons, conjugation and aromatic systems",
+        "9. Reaction classes and energy diagrams: conceptual classification",
+        "10. Spectroscopy and evidence-based structure assignment"
+      ],
+      "offline": {
+        "pack_id": "chm-204-organic-chemistry-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "277365c366d7b65803f631330fbb581a",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=522",
+          "https://openstax.org/books/organic-chemistry/pages/3-1-functional-groups",
+          "https://openstax.org/books/organic-chemistry/pages/3-2-alkanes-and-alkane-isomers",
+          "https://openstax.org/books/organic-chemistry/pages/2-10-organic-acids-and-organic-bases",
+          "https://openstax.org/books/organic-chemistry/pages/12-7-interpreting-infrared-spectra",
+          "https://openstax.org/books/organic-chemistry/pages/13-why-this-chapter"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; Dec24 late 200L slot, frozen second semester"
     }
   ],
   "lane_counts": {
@@ -1318,10 +1378,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 9,
+      "verified_private": 10,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 10
+      "prepared_for_date": 11
     }
   },
   "notes": [
@@ -1348,6 +1408,7 @@
     "Dec24 07:25 WAT: EDT101 new verified exact first-semester 100L late triplet 100/10/20 private; 10 early prepared, 7 late prepared. No publication.",
     "Dec24 07:28 WAT: PED115 new verified first-semester 100L late triplet 100/10/20 exact private; 10 early prepared, 8 late prepared. No publication.",
     "Dec24 07:30 WAT: PED102 new verified exact second-semester 100L late triplet 100/10/20 private, frozen; 10 early prepared, 9 late prepared. No publication.",
-    "Dec24 07:31 WAT: MAE202 verified frozen 200L late private 100/10/20; 10 early prepared and 10 late prepared. AGE102 source discrepancy flagged for curriculum review; no database flags or association changed. No publish."
+    "Dec24 07:31 WAT: MAE202 verified frozen 200L late private 100/10/20; 10 early prepared and 10 late prepared. AGE102 source discrepancy flagged for curriculum review; no database flags or association changed. No publish.",
+    "Dec24 07:33 WAT: CHM204 frozen 200L second-semester late triplet exact private 100/10/20; 10 early, 11 late prepared. No publication."
   ]
 }
