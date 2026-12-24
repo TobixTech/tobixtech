@@ -3339,6 +3339,65 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
+    },
+    {
+      "lane": "0920",
+      "code": "BED 108",
+      "official_title": "Consumer Education",
+      "department": "Business Education",
+      "exam": "bed10826-1224-4a10-8108-000000000002",
+      "resource": "bed10826-1224-4a10-8108-000000000003",
+      "slug": "bed-108-consumer-education",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/bed-108-consumer-education",
+      "level": 100,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "bed10826-1224-4a10-8108-000000000001"
+      ],
+      "questions": 100,
+      "digest": "7043ce2ac42f67585e4fed17383dcd09",
+      "reader_md5": "983e3221288794d248bdf5176b11b9be",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-business-education/",
+      "scope": "Official Business Education programme lines397–409 and current staff id178 line52 corroborate BED108 100L second 2-unit elective. BED109 separately lists same title core; equivalence unresolved, no second bank/placement link. Academic hypothetical consumer literacy, no individual advice. Original practice not official past questions.",
+      "topics": [
+        "Consumer roles and literacy",
+        "Budgeting, priorities and opportunity cost",
+        "Comparison shopping and total costs",
+        "Information, labels and advertising",
+        "Consumer rights, responsibilities and fair dealing",
+        "Product safety and quality evaluation",
+        "Digital commerce and privacy",
+        "Payments, credit and agreements",
+        "Complaints, documentation and redress",
+        "Sustainable consumption and consumer education practice"
+      ],
+      "offline": {
+        "pack_id": "bed-108-consumer-education-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "004eb6a37badc9c8ac1abd04a863d7b2",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-business-education/",
+          "https://staff.fuoye.edu.ng/public/profile_modal.php?id=178",
+          "https://unctad.org/publication/united-nations-guidelines-consumer-protection",
+          "https://fccpc.gov.ng/consumers/consumer-rights-responsibilities/rights-responsibilities/",
+          "https://fccpc.gov.ng/consumers/complaint-handling/"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 100L slot second semester frozen"
     }
   ],
   "lane_counts": {
@@ -3349,10 +3408,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 42,
+      "verified_private": 43,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 43
+      "prepared_for_date": 44
     }
   },
   "notes": [
@@ -3404,6 +3463,7 @@
     "Dec24 prep: CRS106 verified exact new 100L private 100/10/20, second semester frozen. 10 early and 38 late prepared. No publication.",
     "Dec24 prep: BED101 and EAE171 independently verified new 100L private 100/10/20. Full 52-row reconciliation shows unchanged prior hashes/counts and flags. 10 early and 40 late prepared (20×100L,15×200L,5×upper). No publication.",
     "Dec24 prep: REL106 and YOR104 independently verified new 100L private 100/10/20, second semester frozen. 10 early and 42 late prepared (22×100L,15×200L,5×upper). No publication.",
-    "Dec24 prep: EAE142 verified exact new 100L private 100/10/20, second semester elective frozen. 10 early and 43 late prepared. No publication."
+    "Dec24 prep: EAE142 verified exact new 100L private 100/10/20, second semester elective frozen. 10 early and 43 late prepared. No publication.",
+    "Dec24 prep: BED108 verified exact new 100L private 100/10/20, second semester elective frozen; BED109 same-title unresolved, not duplicated. 10 early and 44 late prepared. No publication."
   ]
 }
