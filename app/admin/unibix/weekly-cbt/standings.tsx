@@ -1,11 +1,11 @@
 "use client"
 import {useState} from "react"
 type Signal={attemptId:string;trackId:string;kind:string;count:number}
-type Status={builder?:{signals:Signal[]}|null;title:string;state:string;closedByClock:boolean;published:boolean;submissions:number;reward:{giftTitle:string|null;maxWinners:number;awarded:number}|null}
+type Status={builder?:{signals:Signal[]}|null;title:string;state:string;closedByClock:boolean;originalDeadlinePassed:boolean;published:boolean;submissions:number;reward:{giftTitle:string|null;maxWinners:number;awarded:number}|null}
 export function WeeklyStandingsAdmin(){
   const [data,setData]=useState<Status|null>(null),[busy,setBusy]=useState(false),[message,setMessage]=useState("")
   async function request(action:string){
-    const r=await fetch("/api/admin/unibix/weekly-cbt-standings?action="+action,{method:"POST",cache:"no-store",headers:action==="award-airtime"?{"x-unibix-confirm":"award-airtime"}:undefined})
+    const r=await fetch("/api/admin/unibix/weekly-cbt-standings?action="+action,{method:"POST",cache:"no-store",headers:action==="award-airtime"?{"x-unibix-confirm":"award-airtime"}:action==="publish"?{"x-unibix-confirm":"release-standings"}:undefined})
     const result=await r.json()
     if(!r.ok)throw new Error(result.error||"Could not confirm the action.")
     return result
@@ -40,8 +40,9 @@ export function WeeklyStandingsAdmin(){
       </section>}
       {data.published?<button className={style} disabled={busy} onClick={()=>void run("unpublish")}>Withdraw standings</button>:
        <button className={style} disabled={busy||!data.closedByClock||data.state==="draft"} onClick={()=>void run("publish")}>Release standings</button>}
+      {data.reward?.giftTitle&&!data.originalDeadlinePassed&&<p className="text-xs text-slate-300">Airtime award review stays locked until the original scheduled closing time. Releasing standings does not award anything.</p>}
       {data.reward?.awarded?<p>{data.reward.awarded} airtime {data.reward.awarded===1?"Drop":"Drops"} assigned.</p>:
-        data.reward?.giftTitle&&<button type="button" className={style} disabled={busy||!data.published||!data.submissions} onClick={()=>void run("award-airtime")}>Assign {data.reward.giftTitle} to winners</button>}
+        data.reward?.giftTitle&&<button type="button" className={style} disabled={busy||!data.published||!data.submissions||!data.originalDeadlinePassed} onClick={()=>void run("award-airtime")}>Assign {data.reward.giftTitle} to winners</button>}
     </div>}
     {message&&<p role="alert">{message}</p>}
   </section>

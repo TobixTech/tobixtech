@@ -1,5 +1,5 @@
 export type PublicRound = {
-  id?: string; title: string; state: string; opens_at: string; closes_at: string; duration_seconds: number
+  id?: string; title: string; state: string; opens_at: string; closes_at: string; ended_at?: string|null; duration_seconds: number
   questionCount?: number
 }
 export type ChallengePhase = "unavailable" | "upcoming" | "open" | "entry-closed" | "ended"
@@ -22,6 +22,12 @@ export const phaseLabel: Record<ChallengePhase, string> = {
 export function wat(value: string) {
   if (!Number.isFinite(Date.parse(value))) return "To be announced"
   return new Intl.DateTimeFormat("en-NG", {dateStyle:"medium", timeStyle:"short", timeZone:"Africa/Lagos"}).format(new Date(value)) + " WAT"
+}
+export function challengeEntryWindow(round:PublicRound|null|undefined){
+  if(!round)return null
+  const closes=Date.parse(round.closes_at),opens=Date.parse(round.opens_at),latest=closes-round.duration_seconds*1000
+  if(!Number.isFinite(latest)||!Number.isFinite(opens)||latest<opens)return null
+  return {latestStart:wat(new Date(latest).toISOString()),closes:wat(round.closes_at)}
 }
 export function verifiedResult(value: unknown): value is {score:number;total:number} {
   if (!value || typeof value !== "object") return false

@@ -4,9 +4,10 @@ const ts=require("typescript")
 const source=fs.readFileSync("app/weekly-cbt/challenge-model.ts","utf8")
 const output=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText
 const model={};new Function("exports",output)(model)
-const {challengePhase,verifiedResult,shareCopy,whatsAppUrl}=model
+const {challengePhase,challengeEntryWindow,verifiedResult,shareCopy,whatsAppUrl}=model
 const now=Date.now(), round={title:"Round",opens_at:new Date(now-1000).toISOString(),closes_at:new Date(now+3600000).toISOString(),duration_seconds:900,state:"open"}
 assert.equal(challengePhase(round,now),"open")
+const sen={title:"SEN fixture",state:"open",opens_at:"2026-12-24T07:10:00Z",closes_at:"2026-12-24T07:20:00Z",duration_seconds:300};assert.equal(challengePhase(sen,Date.parse("2026-12-24T07:15:00Z")),"open");assert.equal(challengePhase(sen,Date.parse("2026-12-24T07:18:00Z")),"entry-closed");const times=challengeEntryWindow(sen);assert.match(times.latestStart,/8:15/);assert.match(times.closes,/8:20/);assert.equal(challengePhase({...sen,state:"closed"},Date.parse("2026-12-24T07:12:00Z")),"ended")
 assert.equal(challengePhase({...round,state:"scheduled"},now),"upcoming")
 assert.equal(challengePhase({...round,closes_at:new Date(now+300000).toISOString()},now),"entry-closed")
 assert.equal(challengePhase({...round,closes_at:new Date(now-100).toISOString()},now),"ended")
@@ -18,7 +19,7 @@ assert.match(shareCopy("Round",{score:18,total:20}).text,/18\/20/)
 assert.match(whatsAppUrl("Invite"),/^https:\/\/wa.me\/\?text=/)
 const page=fs.readFileSync("app/weekly-cbt/page.tsx","utf8")
 assert.match(page,/data.state!=="draft"/)
-assert.match(page,/select\("id,title,state,opens_at,closes_at,duration_seconds,builder_version"\)/)
+assert.match(page,/select\("id,title,state,opens_at,closes_at,duration_seconds,builder_version,ended_at"\)/)
 assert.match(page,/select\("position",\{count:"exact",head:true\}\)/)
 assert.doesNotMatch(page,/correct_option|correctOption|round_attempts/)
 const client=fs.readFileSync("app/weekly-cbt/weekly-cbt-web.tsx","utf8")
