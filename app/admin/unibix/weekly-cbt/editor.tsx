@@ -2,12 +2,13 @@
 import { useRouter } from "next/navigation"
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { WeeklyChallengeBuilder, builderRequest } from "./builder"
+import { ChallengeReports } from "./reports"
 import type { BuilderDraft } from "@/app/api/admin/unibix/weekly-cbt-builder/model"
 
-type Round = { id: string; title: string; state: string; opens_at: string; closes_at: string; duration_seconds: number; draft_revision:number; archived_at:string|null }
+type Round = { id: string; title: string; state: string; opens_at: string; closes_at: string; duration_seconds: number; draft_revision:number; archived_at:string|null; ended_at?:string|null }
 type Question = { prompt: string; options: string[]; correctOption: number }
 type Draft = Round & { questions: Question[] }
-type LifecycleAction = "schedule"|"unschedule"|"archive"|"restore"
+type LifecycleAction = "schedule"|"unschedule"|"archive"|"restore"|"end"
 const inputClass = "w-full rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-slate-100"
 const button = "min-h-11 rounded-lg border border-cyan-500/50 px-4 font-semibold text-cyan-100 disabled:opacity-50"
 const primary = "min-h-11 rounded-lg bg-cyan-300 px-4 font-bold text-slate-950 disabled:opacity-50"
@@ -43,6 +44,7 @@ export function WeeklyChallengeEditor({ rounds, selected, serverNow }: { rounds:
   const [busy, setBusy] = useState(false)
   const [status, setStatus] = useState("")
   const [imports, setImports] = useState("")
+  const [reportId,setReportId]=useState<string|null>(null)
   const question = questions[position]
   async function send(body: object) {
     if (flight.current) return null
@@ -117,14 +119,16 @@ export function WeeklyChallengeEditor({ rounds, selected, serverNow }: { rounds:
       unschedule:"Cancel the schedule for this unopened challenge? It will become a private editable draft. No attempts or results will be deleted.",
       archive:"Delete this private draft from the active list by archiving it? You can restore it later. Its questions and settings will be retained.",
       restore:"Restore this archived challenge as a private draft? It will not be scheduled automatically.",
+      end:"End this running challenge now? New entries will stop, submitted scores will remain, and in-progress attempts will be closed using only answers saved to the server. This cannot be undone. Standings and rewards will NOT be published automatically.",
     }
     if(!window.confirm(confirmation[action]))return
-    const result=await send({action,id:round.id,revision:round.draft_revision})
+    const result=await send({action,id:round.id,revision:round.draft_revision,...(action==="end"?{confirm:true}:{})})
     if(!result?.round)return
     setRows(items=>items.map(item=>item.id===round.id?{...item,...result.round}:item))
     if(action==="schedule")setSelectedId(round.id)
     if(action==="unschedule")setSelectedId(value=>value===round.id?null:value)
-    setStatus({schedule:"Challenge scheduled.",unschedule:"Schedule cancelled. You can edit and reschedule this private draft.",archive:"Draft archived. Restore it from Archived drafts anytime.",restore:"Draft restored privately."}[action])
+    setStatus({schedule:"Challenge scheduled.",unschedule:"Schedule cancelled. You can edit and reschedule this private draft.",archive:"Draft archived. Restore it from Archived drafts anytime.",restore:"Draft restored privately.",end:"Challenge ended. Existing scores retained; check Student submissions. Standings and rewards are not automatically published."}[action])
+    if(action==="end")setReportId(round.id)
     router.refresh()
   }
   const controlsDisabled=busy||editing||Boolean(builder)
@@ -191,13 +195,14 @@ export function WeeklyChallengeEditor({ rounds, selected, serverNow }: { rounds:
       {activeRows.map(round=>{
         const isSelected=round.id===selectedId
         const future=Date.parse(round.opens_at)>now
-        const ended=Date.parse(round.closes_at)<=now
+        const ended=Boolean(round.ended_at)||Date.parse(round.closes_at)<=now
         const isDraft=round.state==="draft"&&!isSelected
         const cancellable=isSelected&&round.state==="open"&&future
-        const label=isDraft?"Private draft":cancellable?"Scheduled · not yet open":ended||round.state==="closed"?"Historical · protected":round.state==="open"&&future?"Upcoming · not selected · protected":round.state==="open"?"Open · protected":round.state
+        const endable=isSelected&&round.state==="open"&&!future
+        const label=isDraft?"Private draft":cancellable?"Scheduled · not yet open":ended||round.state==="closed"?(round.state==="open"?"Time ended · ready to finalize":"Closed · protected"):round.state==="open"&&future?"Upcoming · not selected · protected":round.state==="open"?"Open · protected":round.state
         return <li key={round.id} className="space-y-3 p-4">
           <div><h3 className="font-semibold">{round.title}</h3>
-            <p className="text-sm text-slate-300">{label} {isSelected?"· Selected":""} · {localTime(round.opens_at)} to {localTime(round.closes_at)} WAT · {round.duration_seconds / 60} min</p></div>
+            <p className="text-sm text-slate-300">{label} {isSelected?"· Selected":""} · {localTime(round.opens_at)} to {localTime(round.closes_at)} WAT · {round.duration_seconds / 60} min</p>{round.ended_at&&<p className="text-sm text-cyan-200">Ended {localTime(round.ended_at)} WAT</p>}</div>
           {isDraft?<div className="space-y-2">
             <div className="flex flex-wrap gap-2">
               <button type="button" disabled={controlsDisabled} onClick={()=>void openDraft(round.id)} className={button}>Edit draft</button>
@@ -208,7 +213,13 @@ export function WeeklyChallengeEditor({ rounds, selected, serverNow }: { rounds:
           </div>:cancellable?<div className="space-y-2">
             <button type="button" disabled={controlsDisabled} onClick={()=>void lifecycle(round,"unschedule")} className={button}>Cancel schedule</button>
             <p className="text-xs text-slate-300">Cancel before opening if no student attempts exist. The database checks eligibility before returning it to drafts.</p>
-          </div>:<p className="text-xs text-slate-400">{future&&!isSelected&&round.state==="open"?"This previously scheduled round is not selected and remains protected.":"Once opened, attempted or completed, challenges cannot be edited, cancelled or deleted. Standings and student history are retained."}</p>}
+          </div>:endable?<div className="space-y-2">
+            <button type="button" disabled={controlsDisabled} onClick={()=>void lifecycle(round,"end")} className="min-h-11 rounded-lg border border-rose-400/50 px-4 font-bold text-rose-200 disabled:opacity-50">{ended?"Finalize ended challenge":"End running challenge"}</button>
+            <p className="text-xs text-slate-300">Stop entries and seal eligible saved answers. Existing question, timing and score history is protected.</p>
+          </div>:<p className="text-xs text-slate-400">{future&&!isSelected&&round.state==="open"?"This previously scheduled round is not selected and remains protected.":"Once opened, attempted or completed, challenge questions and dates cannot be edited or deleted. Student history is retained."}</p>}
+          {round.state!=="draft"&&<button type="button" disabled={controlsDisabled} onClick={()=>setReportId(v=>v===round.id?null:round.id)} className={button} aria-expanded={reportId===round.id}>{reportId===round.id?"Hide submissions":"Student submissions"}</button>}
+          {reportId===round.id&&<ChallengeReports key={round.id+":"+round.draft_revision} roundId={round.id} title={round.title} onClose={()=>setReportId(null)}/>}
+
         </li>
       })}
     </ul>
