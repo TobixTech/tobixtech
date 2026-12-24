@@ -408,3 +408,27 @@ begin
  loop execute format('revoke all on function %s from public,anon,authenticated',f.signature);
  execute format('grant execute on function %s to service_role',f.signature);end loop;
 end $$;
+
+-- Prevent even accidental service-role appends to issued snapshots.
+create function public.unibix_cbt_builder_guard_pool_insert() returns trigger
+language plpgsql security invoker set search_path='' as $$
+declare st text;
+begin
+ select r.state into st from public.unibix_cbt_rounds r join public.unibix_cbt_builder_tracks t on t.round_id=r.id where t.id=new.track_id for update of r;
+ if st is distinct from 'draft' then raise exception 'builder_pool_locked';end if;
+ return new;
+end $$;
+create trigger unibix_builder_pool_insert_guard before insert on public.unibix_cbt_builder_pool for each row execute function public.unibix_cbt_builder_guard_pool_insert();
+create function public.unibix_cbt_builder_guard_question_insert() returns trigger
+language plpgsql security invoker set search_path='' as $$
+declare n integer; finished timestamptz;
+begin
+ select t.question_count,a.submitted_at into n,finished from public.unibix_cbt_builder_attempts a join public.unibix_cbt_builder_tracks t on t.id=a.track_id where a.id=new.attempt_id for update of a;
+ if n is null or finished is not null or new.position>n or
+ (select count(*) from public.unibix_cbt_builder_questions where attempt_id=new.attempt_id)>=n
+ then raise exception 'builder_attempt_snapshot_locked';end if;
+ return new;
+end $$;
+create trigger unibix_builder_question_insert_guard before insert on public.unibix_cbt_builder_questions for each row execute function public.unibix_cbt_builder_guard_question_insert();
+revoke all on function public.unibix_cbt_builder_guard_pool_insert(),public.unibix_cbt_builder_guard_question_insert() from public,anon,authenticated;
+grant execute on function public.unibix_cbt_builder_guard_pool_insert(),public.unibix_cbt_builder_guard_question_insert() to service_role;
