@@ -1726,6 +1726,67 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 200L slot frozen second semester"
+    },
+    {
+      "lane": "0920",
+      "code": "CHM 201",
+      "official_title": "Inorganic Chemistry I",
+      "department": "Biochemistry",
+      "exam": "c2012026-1224-4a10-8201-000000000002",
+      "resource": "c2012026-1224-4a10-8201-000000000003",
+      "slug": "chm-201-inorganic-chemistry-i",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/chm-201-inorganic-chemistry-i",
+      "level": 200,
+      "semester": "first",
+      "frozen": false,
+      "catalog_ids": [
+        "1bee4dba-fdce-4f02-bed7-3e74ae4de4bf"
+      ],
+      "questions": 100,
+      "digest": "27a8ec206fde264151b639aabe5235f3",
+      "reader_md5": "93a6f310cf445e18af402c5752d9a146",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://fuoye.edu.ng/rt-department/department-of-biochemistry/",
+      "scope": "Verified FUOYE Biochemistry programme line 421, 200L first semester, 2 units R. Original benign conceptual inorganic chemistry and academic structure/periodicity practice, no hazardous procedures; not official past questions.",
+      "topics": [
+        "1. Atomic structure, isotopes and quantum principles",
+        "2. Effective nuclear charge and periodic trends",
+        "3. Electron configurations and formula charge balance",
+        "4. Bonding models and macroscopic properties",
+        "5. Lewis structures, resonance and VSEPR",
+        "6. Crystal structures, defects and elementary density",
+        "7. Oxidation numbers as formal electron bookkeeping",
+        "8. Coordination chemistry and geometrical isomerism",
+        "9. Transition compounds, d orbitals and magnetism",
+        "10. Aqueous coordination and relevance to biochemistry"
+      ],
+      "offline": {
+        "pack_id": "chm-201-inorganic-chemistry-i-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "5560093a7764221cd4d4a901b110c047",
+        "status": "private-verified",
+        "content_sources": [
+          "https://fuoye.edu.ng/rt-department/department-of-biochemistry/",
+          "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations",
+          "https://openstax.org/books/chemistry-2e/pages/6-summary",
+          "https://openstax.org/books/chemistry-2e/pages/7-summary",
+          "https://openstax.org/books/chemistry-2e/pages/10-6-lattice-structures-in-crystalline-solids",
+          "https://openstax.org/books/chemistry-2e/pages/19-2-coordination-chemistry-of-transition-metals",
+          "https://openstax.org/books/chemistry-2e/pages/19-3-spectroscopic-and-magnetic-properties-of-coordination-compounds"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 200L slot first semester unfrozen"
     }
   ],
   "lane_counts": {
@@ -1736,10 +1797,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 16,
+      "verified_private": 17,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 17
+      "prepared_for_date": 18
     }
   },
   "notes": [
@@ -1770,6 +1831,7 @@
     "Dec24 07:33 WAT: CHM204 frozen 200L second-semester late triplet exact private 100/10/20; 10 early, 11 late prepared. No publication.",
     "Dec24 07:34 WAT: MAE321 300L first late exact private 100/10/20 with independently checked seven reader references. 10 early, 12 late prepared. No publication.",
     "Dec24 07:39 WAT: ELE202 200L second late exact private 100/10/20, frozen; 10 early, 13 late prepared. No publication.",
-    "Dec24 07:44 WAT: KHE105, LPT410, PHS201, BCH202 exact fresh private 100/10/20 verified, all publication flags false; BCH202 second semester frozen. All prior 25 exact row digests and states independently reconciled, unchanged. Early 10 prepared (2 wholly private), late 17 prepared (16 wholly private). No publication by prep."
+    "Dec24 07:44 WAT: KHE105, LPT410, PHS201, BCH202 exact fresh private 100/10/20 verified, all publication flags false; BCH202 second semester frozen. All prior 25 exact row digests and states independently reconciled, unchanged. Early 10 prepared (2 wholly private), late 17 prepared (16 wholly private). No publication by prep.",
+    "Dec24 07:45 WAT: CHM201 verified exact private 100/10/20, first semester unfrozen. 10 early and 18 late prepared. No publication."
   ]
 }
