@@ -27,7 +27,7 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
   const [busy,setBusy]=useState(false),[now,setNow]=useState(initialNow),[offset,setOffset]=useState(0)
   const [signedOut,setSignedOut]=useState(false)
   const [selectedTrack,setSelectedTrack]=useState<string|null>(null)
-  const [saveNotice,setSaveNotice]=useState("")
+  const [saveNotice,setSaveNotice]=useState(""),[submissionNote,setSubmissionNote]=useState("")
   const flight=useRef(false),saveQueue=useRef<Promise<void>>(Promise.resolve())
   const answerRef=useRef<Record<number,number>>({})
   const sessionId=useRef<string|null>(null),saveGeneration=useRef(0)
@@ -81,7 +81,8 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
         setQuestionIndex(Math.max(0,next.questions.findIndex(q=>restored[q.position]===undefined)))
       }else if(action==="submit"){
         if(!v.submittedAt)throw new Error("Submission not confirmed. Check your attempt before retrying.")
-        saveGeneration.current++;setSubmitted(true);setAttempt(null);setRefresh(n=>n+1)
+        if(attempt?.trackId&&Object.entries(answerRef.current).some(([k,answer])=>v.answers?.[k]!==answer))setSubmissionNote("Some changes did not reach the server before the deadline. Only previously saved answers count.")
+                saveGeneration.current++;setSubmitted(true);setAttempt(null);setRefresh(n=>n+1)
         try{sessionStorage.removeItem("unibix:weekly-cbt:"+attempt?.attemptId)}catch{}
       }
       else if(v.standings===null)setError("The standings have not been released yet.")
@@ -109,7 +110,7 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
       saveQueue.current=saveQueue.current.then(async()=>{
         // Coalesce edits queued behind a slow connection. The newest snapshot contains every answer.
         if(generation!==saveGeneration.current)return
-        try{const v=await request("save",payload,AbortSignal.timeout(8000));sync(v.serverNow);if(v.submittedAt){setAttempt(null);setSubmitted(true);setRefresh(n=>n+1)}if(generation===saveGeneration.current)setSaveNotice("Saved")}
+        try{const v=await request("save",payload,AbortSignal.timeout(8000));sync(v.serverNow);if(v.submittedAt){if(Object.entries(answerRef.current).some(([k,answer])=>v.answers?.[k]!==answer))setSubmissionNote("Some changes did not reach the server before the deadline. Only previously saved answers count.");setAttempt(null);setSubmitted(true);setRefresh(n=>n+1)}if(generation===saveGeneration.current)setSaveNotice("Saved")}
         catch{if(generation===saveGeneration.current)setSaveNotice("Not yet saved. Your connection may be weak; submit before time runs out.")}
       })
     }else try{sessionStorage.setItem("unibix:weekly-cbt:"+attempt.attemptId,JSON.stringify(next))}catch{}
@@ -153,10 +154,10 @@ export function WeeklyCbtWeb({dropsEnabled=false,publicRound=null,initialNow=Dat
     {isBuilder&&!inAttempt&&<section className={styles.card}><h2>Choose your challenge track</h2><p>The mixed track is the official competition lane. Subject tracks are separate revision challenges.</p>
       <div className={styles.actions}>{status?.tracks?.map(t=><button key={t.id} type="button" aria-pressed={t.id===selected?.id} className={t.id===selected?.id?styles.primary:styles.secondary} disabled={busy||loading} onClick={()=>{
         if(t.id===selected?.id)return
-        setLoading(true);saveGeneration.current++;setSelectedTrack(t.id);setAttempt(null);setAnswers({});answerRef.current={};setSubmitted(false);setStandings(null);setError("");setSaveNotice("");setQuestionIndex(0)
+        setLoading(true);saveGeneration.current++;setSelectedTrack(t.id);setAttempt(null);setAnswers({});answerRef.current={};setSubmitted(false);setStandings(null);setError("");setSaveNotice("");setSubmissionNote("");setQuestionIndex(0)
       }}>{t.title} · {t.questionCount} questions · {Math.ceil(t.duration_seconds/60)} min{t.prizeEligible?" · Official":""}</button>)}</div></section>}
     {submitted&&(result?<ResultCard title={title} result={result}/>:<section className={styles.card} role="status">
-      <h2>Attempt submitted</h2><p>Your answers were received. Your verified score and shareable scorecard appear after staff release the standings.</p>
+      <h2>Attempt submitted</h2><p>{isBuilder?"Your attempt is sealed. Only answers saved to the server before the deadline count.":"Your answers were received."} Your verified score and shareable scorecard appear after staff release the standings.</p>{submissionNote&&<p role="alert">{submissionNote}</p>}
     </section>)}
     {expired&&<section className={styles.card}>
       <h2>Time expired</h2><p>{isBuilder?"Your time is up. We’re checking the last answers saved to the server.":"No submission has been recorded. Refresh status if you pressed Submit before the deadline."}</p>
