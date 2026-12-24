@@ -1429,6 +1429,65 @@
         "exact_content_readback": true
       },
       "release_status": "fresh private exact linked reader and offline pack verified; late 300L slot, six additional reviewed source references"
+    },
+    {
+      "lane": "0920",
+      "code": "ELE 202",
+      "official_title": "Business Communication and Professional English",
+      "department": "English Language Education",
+      "exam": "e1e20200-1224-4a10-8202-000000000002",
+      "resource": "e1e20200-1224-4a10-8202-000000000003",
+      "slug": "ele-202-business-communication-and-professional-english",
+      "guide_route": "https://tobixfuoye.com.ng/study-resources/guides/ele-202-business-communication-and-professional-english",
+      "level": 200,
+      "semester": "second",
+      "frozen": true,
+      "catalog_ids": [
+        "19d6713b-b720-477e-869d-6cbf023a1eca"
+      ],
+      "questions": 100,
+      "digest": "72f7798fc972aefb777673f52b978a8e",
+      "reader_md5": "dc4ff09bc2e13a2396712eb841847e54",
+      "digest_method": "md5 of newline-joined pipe-separated question_text,option_a,option_b,option_c,option_d,correct_option,explanation,topic,difficulty ordered by question_text",
+      "source": "https://staff.fuoye.edu.ng/staff/profile/133/mr-samuel-nse-akpama",
+      "scope": "Exact official staff entry lines73–75 second semester, English Language Education 200L. Distinct English register, grammar, business genres and editing from related ACC/BUS programmes, ELE201/203/311. Original representative practice, not official past questions.",
+      "topics": [
+        "Professional register and audience",
+        "Clarity, concision and precise vocabulary",
+        "Grammar, syntax and mechanics in workplace English",
+        "Business emails and digital correspondence",
+        "Letters, memoranda and formal requests",
+        "Reports, proposals and executive summaries",
+        "Meetings, agendas and minutes",
+        "Oral communication, presentations and interviews",
+        "Negotiation, service recovery and difficult messages",
+        "Editing, ethics and professional language quality"
+      ],
+      "offline": {
+        "pack_id": "ele-202-business-communication-and-professional-english-offline-v1",
+        "version": 1,
+        "question_count": 20,
+        "digest": "30ced0df2bf14588b328ec19e36c1d35",
+        "status": "private-verified",
+        "content_sources": [
+          "https://staff.fuoye.edu.ng/staff/profile/133/mr-samuel-nse-akpama",
+          "https://open.lib.umn.edu/businesscommunication/",
+          "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/basic_business_letters/",
+          "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/memos/index.html",
+          "https://owl.purdue.edu/owl/general_writing/academic_writing/email_etiquette.html"
+        ]
+      },
+      "checks": {
+        "exam_published": false,
+        "guide_published": false,
+        "offline_published": false,
+        "verified_online_questions": 100,
+        "catalog_question_count": 100,
+        "verified_guide_sections": 10,
+        "verified_offline_questions": 20,
+        "exact_content_readback": true
+      },
+      "release_status": "fresh private exact linked reader and offline pack verified; late 200L slot frozen second semester"
     }
   ],
   "lane_counts": {
@@ -1439,10 +1498,10 @@
       "prepared_for_date": 10
     },
     "0920": {
-      "verified_private": 11,
+      "verified_private": 12,
       "previously_published_online": 1,
       "target": 50,
-      "prepared_for_date": 12
+      "prepared_for_date": 13
     }
   },
   "notes": [
@@ -1471,6 +1530,7 @@
     "Dec24 07:30 WAT: PED102 new verified exact second-semester 100L late triplet 100/10/20 private, frozen; 10 early prepared, 9 late prepared. No publication.",
     "Dec24 07:31 WAT: MAE202 verified frozen 200L late private 100/10/20; 10 early prepared and 10 late prepared. AGE102 source discrepancy flagged for curriculum review; no database flags or association changed. No publish.",
     "Dec24 07:33 WAT: CHM204 frozen 200L second-semester late triplet exact private 100/10/20; 10 early, 11 late prepared. No publication.",
-    "Dec24 07:34 WAT: MAE321 300L first late exact private 100/10/20 with independently checked seven reader references. 10 early, 12 late prepared. No publication."
+    "Dec24 07:34 WAT: MAE321 300L first late exact private 100/10/20 with independently checked seven reader references. 10 early, 12 late prepared. No publication.",
+    "Dec24 07:39 WAT: ELE202 200L second late exact private 100/10/20, frozen; 10 early, 13 late prepared. No publication."
   ]
 }
