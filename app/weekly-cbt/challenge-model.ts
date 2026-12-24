@@ -1,14 +1,15 @@
 export type PublicRound = {
-  id?: string; title: string; state: string; opens_at: string; closes_at: string; ended_at?: string|null; duration_seconds: number
+  id?: string; title: string; state: string; opens_at: string; closes_at: string; ended_at?: string|null; paused_at?:string|null; scheduled_closes_at?:string; duration_seconds: number
   questionCount?: number
 }
-export type ChallengePhase = "unavailable" | "upcoming" | "open" | "entry-closed" | "ended"
+export type ChallengePhase = "unavailable" | "upcoming" | "open" | "entry-closed" | "ended" | "paused"
 export const challengeUrl = "https://app.unibix.com.ng/weekly-cbt"
 export function challengePhase(round: PublicRound | null | undefined, now: number): ChallengePhase {
   if (!round || !Number.isFinite(now)) return "unavailable"
   const opens = Date.parse(round.opens_at), closes = Date.parse(round.closes_at)
   if (!Number.isFinite(opens) || !Number.isFinite(closes) || opens >= closes ||
       !Number.isFinite(round.duration_seconds) || round.duration_seconds <= 0) return "unavailable"
+  if (round.state === "paused") return "paused"
   if (round.state === "closed" || now >= closes) return "ended"
   if (round.state === "draft") return "unavailable"
   if (now < opens || round.state === "scheduled") return "upcoming"
@@ -16,7 +17,7 @@ export function challengePhase(round: PublicRound | null | undefined, now: numbe
   return now > closes - round.duration_seconds * 1000 ? "entry-closed" : "open"
 }
 export const phaseLabel: Record<ChallengePhase, string> = {
-  unavailable:"Next round coming soon", upcoming:"Upcoming round", open:"Entries open",
+  paused:"Paused · timers frozen", unavailable:"Next round coming soon", upcoming:"Upcoming round", open:"Entries open",
   "entry-closed":"Entries closed", ended:"Round ended"
 }
 export function wat(value: string) {
