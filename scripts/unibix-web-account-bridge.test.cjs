@@ -11,11 +11,11 @@ const PROFILE={id:"00000000-0000-4000-8000-000000000003",name:"Tobix <Campus>",a
 const startName="__Host-ubx_sso_start",consentName="__Host-ubx_sso_consent",receiptName="__Host-ubx_sso_receipt"
 const hash=v=>crypto.createHash("sha256").update(v).digest("hex")
 class Result{
- constructor(body,opts={}){this.body=body;this.status=opts.status||200;this.headers=opts.headers||{};this.cookies=new Map();this.cookies.set=(k,v,o)=>{Map.prototype.set.call(this.cookies,k,{value:v,options:o})}}
+ constructor(body,opts={}){this.body=body;this.status=opts.status||200;this.headers=opts.headers||{};Object.defineProperty(this.headers,"set",{value:(k,v)=>{this.headers[k]=v},enumerable:false});this.cookies=new Map();this.cookies.set=(k,v,o)=>{Map.prototype.set.call(this.cookies,k,{value:v,options:o})}}
  static redirect(url,opts){const r=new Result(null,opts);r.headers={...r.headers,Location:url};return r}
 }
 function fixture(){
- let users=new Map([[A.id,A],[B.id,B]]),profiles=[{...PROFILE}],rows=new Map(),current=null,generated=0,exchanged=0,badMint=false,badExchange=false,rateLimited=false
+ let users=new Map([[A.id,A],[B.id,B]]),profiles=[{...PROFILE}],rows=new Map(),current=null,generated=0,exchanged=0,badMint=false,badExchange=false,rateLimited=false,startLimited=false,legacy=null
  function chain(table){
   let operation="select",payload={},filters=[]
   const q={
@@ -34,11 +34,11 @@ function fixture(){
   }
   return q
  }
- const db={from:chain,auth:{admin:{getUserById:async id=>({data:{user:users.get(id)||null},error:null}),generateLink:async ({email})=>{generated++;assert.equal(email,A.email);if(rateLimited)return {data:{user:null,properties:null},error:{status:429}};return {data:{user:badMint?B:A,properties:{hashed_token:"private-auth-hash"}},error:null}}}}}
+ const db={from:chain,rpc:async (name,p)=>{assert.equal(name,"unibix_web_handoff_start");if(startLimited)return {data:"rate_limited",error:null};if(p.p_previous_request&&rows.get(p.p_previous_request)?.verifier_hash===p.p_previous_verifier)rows.delete(p.p_previous_request);await chain("handoffs").insert({request_hash:p.p_request_hash,verifier_hash:p.p_verifier_hash,return_view:p.p_return_view,destination_profile_id:p.p_destination_profile_id});return {data:"ok",error:null}},auth:{admin:{getUserById:async id=>({data:{user:users.get(id)||null},error:null}),generateLink:async ({email})=>{generated++;assert.equal(email,A.email);if(rateLimited)return {data:{user:null,properties:null},error:{status:429}};return {data:{user:badMint?B:A,properties:{hashed_token:"private-auth-hash"}},error:null}}}}}
  const createClient=async()=>({auth:{getUser:async()=>({data:{user:current},error:current?null:{name:"AuthSessionMissingError"}})}})
  const createServerClient=(_url,_key,opts)=>({auth:{verifyOtp:async args=>{exchanged++;assert.equal(args.token_hash,"private-auth-hash");opts.cookies.setAll([{name:"supabase-session",value:"private-session-value",options:{path:"/"}}]);const user=badExchange?B:A;return {data:{user,session:{user}},error:null}}}})
  const stripped=stripTypeScriptTypes(source.replace(/^import .*\n/gm,"").replace(/^export /gm,""),{mode:"strip"})
- const sandbox={...crypto,NextRequest:Request,NextResponse:Result,createClient,createServiceClient:()=>db,createServerClient,profileCookie:id=>({name:"verified-profile",value:id,options:{path:"/"}}),URL,URLSearchParams,TextDecoder,Date,process:{env:{NEXT_PUBLIC_SUPABASE_URL:"https://fake.invalid",NEXT_PUBLIC_SUPABASE_ANON_KEY:"fake"}}}
+ const sandbox={...crypto,NextRequest:Request,NextResponse:Result,createClient,createServiceClient:()=>db,createServerClient,verifiedOwner:async()=>legacy,profileCookie:id=>({name:"verified-profile",value:id,options:{path:"/"}}),URL,URLSearchParams,TextDecoder,Date,process:{env:{NEXT_PUBLIC_SUPABASE_URL:"https://fake.invalid",NEXT_PUBLIC_SUPABASE_ANON_KEY:"fake",SUPABASE_SERVICE_ROLE_KEY:"synthetic-test-secret"}}}
  const route=vm.runInNewContext(stripped+"\n;({start,approvePage,approve,receive,finishPage,finish})",sandbox)
  function req(url,method="GET",origin,fields={},cookies={}){
   const r=new Request(url,{method,headers:{...(origin?{Origin:origin}:{}),...(method==="POST"?{"Content-Type":"application/x-www-form-urlencoded"}:{})},...(method==="POST"?{body:new URLSearchParams(fields)}:{})})
@@ -74,7 +74,7 @@ function fixture(){
   return route.finish(req(APP+ROOT+"/finish","POST",APP,{}, {[startName]:s.start,[receiptName]:receipt}))
  }
  return {route,req,rows,profiles,users,begin,authorize,receive,final,getCookie,value,
- get generated(){return generated},get exchanged(){return exchanged},changeUser:u=>{current=u},badMint:()=>{badMint=true},badExchange:()=>{badExchange=true},rateLimit:()=>{rateLimited=true}}
+ get generated(){return generated},get exchanged(){return exchanged},changeUser:u=>{current=u},badMint:()=>{badMint=true},badExchange:()=>{badExchange=true},rateLimit:()=>{rateLimited=true},startLimit:()=>{startLimited=true},legacy:id=>{legacy=id}}
 }
 test("same browser: verified consent, opaque posted grant, canonical account, one-time claim, no token URLs",async()=>{
  const f=fixture(),s=await f.authorize(await f.begin("attempts"))
@@ -199,4 +199,42 @@ test("bridge does not accept legacy signed-profile cookie as Auth proof or copy/
  const r=await f.route.approvePage(f.req(s.url,"GET",undefined,{},{"tbx_verified_profile":"synthetic-profile-cookie"}))
  assert.match(r.body,/find a verified TobixFUOYE session/);assert.equal(f.generated,0)
  assert(!source.includes(".signOut("));assert(!source.includes(".setSession("));assert(!source.includes("refresh_token"))
+})
+
+test("valid legacy destination profile A cannot be overwritten by source B or a midflow switch",async()=>{
+ const f=fixture(),otherProfile="00000000-0000-4000-8000-000000000004"
+ f.profiles.push({id:otherProfile,name:"Other",auth_user_id:B.id,email:B.email})
+ f.legacy(otherProfile)
+ const s=await f.authorize(await f.begin()),got=await f.receive(s),r=await f.final(s,f.getCookie(got,receiptName))
+ assert.equal(r.status,409);assert.equal(f.generated,0);assert(!f.getCookie(r,"verified-profile"))
+ const g=fixture();g.legacy(PROFILE.id)
+ const z=await g.authorize(await g.begin()),recv=await g.receive(z)
+ g.legacy(otherProfile)
+ assert.equal((await g.final(z,g.getCookie(recv,receiptName))).status,409);assert.equal(g.generated,0)
+})
+test("exact same linked legacy profile can proceed only with verified source Auth; unlinked start falls back",async()=>{
+ const f=fixture();f.legacy(PROFILE.id)
+ const s=await f.authorize(await f.begin()),got=await f.receive(s),r=await f.final(s,f.getCookie(got,receiptName))
+ assert.equal(r.status,303);assert.equal(f.getCookie(r,"verified-profile"),PROFILE.id);assert.equal(f.generated,1)
+ const g=fixture();g.legacy(PROFILE.id);g.profiles[0].auth_user_id=null
+ const res=await g.route.start(g.req(APP+ROOT+"/start","POST",APP,{from:"me"}))
+ assert.equal(res.headers.Location,APP+"/uni/account");assert.equal(g.rows.size,0);assert.equal(g.generated,0)
+})
+test("legacy destination disappeared following consent cannot be overwritten",async()=>{
+ const f=fixture();f.legacy(PROFILE.id)
+ const s=await f.authorize(await f.begin()),got=await f.receive(s);f.legacy(null)
+ assert.equal((await f.final(s,f.getCookie(got,receiptName))).status,409);assert.equal(f.generated,0)
+})
+test("durable rate gate rejects excessive requests with 429 before a handoff is created",async()=>{
+ const f=fixture();f.startLimit()
+ const r=await f.route.start(f.req(APP+ROOT+"/start","POST",APP,{from:"me"}))
+ assert.equal(r.status,429);assert.equal(r.headers["Retry-After"],"60");assert.equal(f.rows.size,0);assert.equal(f.generated,0)
+})
+test("banned/deleted/unverified canonical user fails closed before mint",async()=>{
+ for(const mutation of [{banned_until:"2099-01-01T00:00:00Z"},{deleted_at:"2026-12-24T00:00:00Z"},{email_confirmed_at:undefined}]){
+  const f=fixture(),s=await f.authorize(await f.begin()),got=await f.receive(s)
+  f.users.set(A.id,{...A,...mutation})
+  const r=await f.final(s,f.getCookie(got,receiptName))
+  assert.notEqual(r.status,303);assert.equal(f.generated,0);assert(!f.getCookie(r,"verified-profile"))
+ }
 })
